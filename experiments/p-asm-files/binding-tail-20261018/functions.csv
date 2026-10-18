@@ -1,0 +1,1302 @@
+id,function,scheduler,before_compiled,after_compiled,own_body_admitted,complete_load_admitted,load_rc,advanced,lost,observed_outside_edges_removed,after_phase,after_cause,failed_subprogram
+7175,trace_array_get_by_name,False,False,True,False,False,-13,True,False,4,load,memory_bounds: access beyond BTF type bounds,trace_array_get_by_name
+7178,trace_array_autoremove,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,trace_array_autoremove
+7179,trace_array_create_dir,False,False,True,False,False,-13,True,False,6,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",trace_array_create_dir
+7180,free_trace_buffers,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,free_trace_buffers
+7182,add_tracer,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+7186,trace_options_read,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,trace_options_read
+7187,trace_options_write,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: # invalid mem access 'scalar',trace_options_write
+7194,tracing_err_log_open,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,tracing_err_log_open
+7202,rb_simple_write,False,False,True,False,False,-13,True,False,6,load,pointer_provenance: # invalid mem access 'scalar',rb_simple_write
+7209,tracing_mark_raw_write,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',tracing_mark_raw_write
+7210,tracing_mark_open,False,False,True,False,False,-22,True,False,5,load,other: kernel function user_buffer_init args## pointer type PTR  is not supported,tracing_mark_open
+7211,tracing_mark_release,False,False,True,False,False,-22,True,False,2,load,other: kernel function user_buffer_put args## pointer type PTR  is not supported,tracing_mark_release
+7212,user_buffer_put,False,False,True,False,False,-22,True,False,4,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+7214,user_buffer_init,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,user_buffer_init
+7220,tracing_free_buffer_release,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,tracing_free_buffer_release
+7228,tracing_stats_read,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+7230,tracing_buffers_poll,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,tracing_buffers_poll
+7231,tracing_buffers_ioctl,False,False,True,False,False,-13,True,False,5,load,pointer_provenance: # invalid mem access 'scalar',tracing_buffers_ioctl
+7232,tracing_buffers_mmap,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',tracing_buffers_mmap
+7234,tracing_buffers_flush,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',tracing_buffers_flush
+7235,tracing_buffers_release,False,False,True,False,False,-13,True,False,5,load,pointer_provenance: # invalid mem access 'scalar',tracing_buffers_release
+7237,buffer_spd_release,False,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",buffer_spd_release
+7238,wait_on_pipe,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+7240,buffer_ref_release,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,buffer_ref_release
+7241,buffer_pipe_buf_release,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,buffer_pipe_buf_release
+7243,tracing_buffers_mmap_open,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',tracing_buffers_mmap_open
+7244,tracing_buffers_mmap_close,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',tracing_buffers_mmap_close
+7246,trace_poll,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',trace_poll
+7248,update_last_data_if_empty,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,update_last_data_if_empty
+7252,l_start,False,False,True,True,True,0,True,False,2,load,admitted,
+7256,trace_options_core_read,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,trace_options_core_read
+7257,trace_options_core_write,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: # invalid mem access 'scalar',trace_options_core_write
+7259,set_tracer_flag,False,False,True,False,False,-22,True,False,7,load,ownership: # must be referenced or trusted,set_tracer_flag
+7261,buffer_subbuf_size_write,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,buffer_subbuf_size_write
+7262,tracing_time_stamp_mode_open,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+7265,tracing_clock_write,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: # invalid mem access 'scalar',tracing_clock_write
+7266,tracing_clock_open,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+7268,tracing_set_clock,False,False,True,False,False,-13,True,False,5,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",tracing_set_clock
+7269,tracing_reset_online_cpus,False,False,True,False,False,-13,True,False,3,load,other: pointer store: destination is not writable,tracing_reset_online_cpus
+7272,tracing_entries_write,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',tracing_entries_write
+7273,tracing_read_pipe,False,False,True,False,False,-3,True,False,14,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+7274,tracing_poll_pipe,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,tracing_poll_pipe
+7275,tracing_open_pipe,False,False,True,False,False,-22,True,False,6,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,tracing_open_pipe
+7276,tracing_release_pipe,False,False,True,False,False,-13,True,False,6,load,other: # cannot write into rdonly_untrusted_mem,tracing_release_pipe
+7279,tracing_wait_pipe,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,tracing_wait_pipe
+7286,peek_next_entry,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,peek_next_entry
+7290,tracing_open,False,False,True,False,False,-22,True,False,6,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,tracing_open
+7291,tracing_release,False,False,True,False,False,-22,True,False,8,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,tracing_release
+7292,tracing_reset_cpu,False,False,True,False,False,-13,True,False,2,load,other: pointer store: destination is not writable,tracing_reset_cpu
+7293,__tracing_open,False,False,True,False,False,-22,True,False,10,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__tracing_open
+7294,tracing_iter_reset,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: # invalid mem access 'scalar',tracing_iter_reset
+7295,s_start.7590,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+7302,get_total_entries,False,False,True,True,True,0,True,False,1,load,admitted,
+7304,tracing_trace_options_write,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',tracing_trace_options_write
+7305,tracing_trace_options_open,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+7307,trace_set_options,False,False,True,False,False,-13,True,False,8,load,other: # cannot write into rdonly_mem,trace_set_options
+7309,tracing_cpumask_write,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',tracing_cpumask_write
+7312,tracing_set_trace_write,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,tracing_set_trace_write
+7319,trace_array_destroy,False,False,True,True,True,0,True,False,3,load,admitted,
+7326,trace_init_iter,False,False,True,False,False,-13,True,False,1,load,btf_metadata: pointer store: stored value is not a BTF pointer,trace_init_iter
+7333,tracer_init_tracefs_work_func,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+7335,update_tracer_options,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+7336,instance_mkdir,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,instance_mkdir
+7337,instance_rmdir,False,False,True,False,False,-13,True,False,4,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",instance_rmdir
+7339,tracing_readme_read,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,tracing_readme_read
+7340,tracing_thresh_read,False,False,True,False,False,-22,True,False,1,load,other: kernel function tracing_nsecs_read args## pointer type INT unsigned long is not supported,tracing_thresh_read
+7355,tracer_tracing_on,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,tracer_tracing_on
+7356,tracer_tracing_off,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,tracer_tracing_off
+7368,tracing_reset_all_online_cpus_unlocked,False,False,True,False,False,-13,True,False,1,load,memory_bounds: access beyond BTF type bounds,tracing_reset_all_online_cpus_unlocked
+7369,tracing_reset_all_online_cpus,False,False,True,True,True,0,True,False,3,load,admitted,
+7375,trace_buffered_event_disable,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+7381,trace_last_func_repeats,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,trace_last_func_repeats
+7386,trace_total_entries_cpu,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,trace_total_entries_cpu
+7387,trace_total_entries,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,trace_total_entries
+7388,trace_latency_header,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,trace_latency_header
+7393,tracer_init,False,False,True,True,True,0,True,False,2,load,admitted,
+7397,trace_user_fault_init,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,trace_user_fault_init
+7400,tracing_event_time_stamp,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,tracing_event_time_stamp
+7403,trace_create_cpu_file,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+7424,trace_print_bitmask_seq,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+7428,register_trace_event,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+7434,seq_print_ip_sym,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+7448,print_fn_trace,False,False,True,False,False,-13,True,False,3,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",print_fn_trace
+7456,trace_print_print,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+7458,trace_bprint_print,False,False,True,False,False,-13,True,False,3,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",trace_bprint_print
+7460,trace_bputs_print,False,False,True,False,False,-13,True,False,2,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",trace_bputs_print
+7462,trace_user_stack_print,False,False,False,False,False,,True,False,12,native-boundary,native-boundary: outside original still lacks checked binding,
+7463,trace_stack_print,False,False,True,False,False,-13,True,False,4,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",trace_stack_print
+7464,trace_wake_print,False,False,True,False,False,-13,True,False,1,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",trace_wake_print
+7465,trace_wake_raw,False,False,True,True,True,0,True,False,1,load,admitted,
+7466,trace_wake_hex,False,False,True,True,True,0,True,False,1,load,admitted,
+7471,trace_ctx_print,False,False,True,False,False,-13,True,False,1,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",trace_ctx_print
+7472,trace_ctx_raw,False,False,True,True,True,0,True,False,1,load,admitted,
+7473,trace_ctx_hex,False,False,True,True,True,0,True,False,1,load,admitted,
+7479,trace_seq_to_user,False,False,True,False,False,-13,True,False,1,load,other: # type=scalar expected=fp,trace_seq_to_user
+7485,trace_seq_path,False,False,True,False,False,-13,True,False,1,load,btf_metadata: pointer store: incompatible BTF pointee,trace_seq_path
+7493,destroy_session,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,destroy_session
+7495,tracing_stat_open,False,False,True,False,False,-13,True,False,5,load,other: # cannot write into rdonly_untrusted_mem,tracing_stat_open
+7496,tracing_stat_release,False,False,True,False,False,-13,True,False,5,load,other: # cannot write into rdonly_untrusted_mem,tracing_stat_release
+7503,unregister_stat_tracer,False,False,True,False,False,-13,True,False,3,load,memory_bounds: access beyond BTF type bounds,unregister_stat_tracer
+7504,trace_vprintk,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,trace_vprintk
+7505,__trace_array_vprintk,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+7507,trace_vbprintk,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+7510,trace_array_printk,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,trace_array_printk
+7511,trace_array_init_printk,False,False,True,True,True,0,True,False,1,load,admitted,
+7512,__trace_puts,False,False,True,False,False,-13,True,False,2,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",__trace_puts
+7513,__trace_array_puts,False,False,True,False,False,-13,True,False,6,load,pointer_provenance: # invalid mem access 'scalar',__trace_array_puts
+7514,__trace_printk,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__trace_printk
+7515,__trace_bputs,False,False,True,False,False,-22,True,False,8,load,ownership: # must be referenced or trusted,__trace_bputs
+7516,__trace_bprintk,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__trace_bprintk
+7519,init_trace_printk_function_export,False,False,True,False,False,-13,True,False,1,load,other: pointer store: immediate is not a nullable null pointer,init_trace_printk_function_export
+7525,__ftrace_vprintk,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__ftrace_vprintk
+7526,__ftrace_vbprintk,False,False,True,True,True,0,True,False,1,load,admitted,
+7531,trace_array_vprintk,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,trace_array_vprintk
+7532,trace_array_printk_buf,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,trace_array_printk_buf
+7539,trace_pid_write,False,False,True,False,False,-22,True,False,8,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,trace_pid_write
+7545,trace_pid_list_alloc,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+7555,tracing_stop_sched_switch,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+7558,trace_create_savedcmd,False,False,True,True,True,0,True,False,1,load,admitted,
+7565,tracing_record_tgid,False,False,True,True,True,0,True,False,1,load,admitted,
+7579,tracing_saved_cmdlines_size_write,False,False,True,False,False,-22,True,False,4,load,other: # is not a scalar,tracing_saved_cmdlines_size_write
+7580,ftrace_allocate_ftrace_ops,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+7581,function_trace_call,False,False,True,False,False,-2,True,False,3,open,unresolved_symbol: unresolved extern or call binding,
+7583,ftrace_create_function_files,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,ftrace_create_function_files
+7584,ftrace_destroy_function_files,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,ftrace_destroy_function_files
+7587,function_trace_init,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+7589,function_trace_start,False,False,True,True,True,0,True,False,1,load,admitted,
+7590,func_set_flag,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+7591,function_args_trace_call,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',function_args_trace_call
+7592,function_stack_trace_call,False,False,True,False,False,-2,True,False,4,open,unresolved_symbol: unresolved extern or call binding,
+7593,function_no_repeats_trace_call,False,False,True,False,False,-2,True,False,4,open,unresolved_symbol: unresolved extern or call binding,
+7594,function_stack_no_repeats_trace_call,False,False,True,False,False,-2,True,False,5,open,unresolved_symbol: unresolved extern or call binding,
+7597,ftrace_trace_probe_callback,False,False,True,False,False,-22,True,False,4,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+7603,ftrace_count_init,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+7604,ftrace_count_free,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+7607,ftrace_stacktrace_count,False,False,True,False,False,-13,True,False,3,load,memory_bounds: access beyond BTF type bounds,ftrace_stacktrace_count
+7609,ftrace_stacktrace,False,False,True,True,True,0,True,False,2,load,admitted,
+7613,update_traceon_count,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+7614,ftrace_traceoff,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ftrace_traceoff
+7617,ftrace_traceon,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ftrace_traceon
+7623,graph_trace_init,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+7624,graph_trace_reset,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,graph_trace_reset
+7625,graph_trace_update_thresh,False,False,True,True,True,0,True,False,2,load,admitted,
+7628,print_graph_headers,False,False,True,True,True,0,True,False,1,load,admitted,
+7629,print_graph_function,False,False,True,True,True,0,True,False,1,load,admitted,
+7630,func_graph_set_flag,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+7631,trace_graph_entry,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,trace_graph_entry
+7632,trace_graph_entry_args,False,False,True,False,False,-13,True,False,1,load,other: # cannot write into rdonly_untrusted_mem,trace_graph_entry_args
+7633,graph_entry,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,graph_entry
+7634,__graph_entry,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,__graph_entry
+7635,print_graph_function_flags,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+7636,print_graph_entry,False,False,False,False,False,,True,False,8,native-boundary,native-boundary: outside original still lacks checked binding,
+7637,print_graph_prologue,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+7638,print_graph_duration,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+7639,print_graph_irq,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+7644,trace_graph_return,False,False,True,False,False,-13,True,False,4,load,other: # cannot write into rdonly_untrusted_mem,trace_graph_return
+7645,trace_graph_thresh_return,False,False,True,False,False,-13,True,False,4,load,other: # cannot write into rdonly_untrusted_mem,trace_graph_thresh_return
+7646,__trace_graph_return,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__trace_graph_return
+7647,print_graph_function_event,False,False,True,True,True,0,True,False,1,load,admitted,
+7649,init_graph_tracefs,False,False,True,False,False,-13,True,False,1,load,other: pointer store: immediate is not a nullable null pointer,init_graph_tracefs
+7652,__trace_graph_entry,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__trace_graph_entry
+7654,trace_graph_function,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,trace_graph_function
+7655,allocate_fgraph_ops,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+7661,fgraph_retrieve_data,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),fgraph_retrieve_data
+7676,fgraph_update_pid_func,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+7685,unregister_ftrace_graph,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+7698,trace_get_event_file,False,False,True,False,False,-13,True,False,7,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",trace_get_event_file
+7699,find_event_file,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",find_event_file
+7704,process_pointer,False,False,True,False,False,-22,True,False,3,load,offset_bounds: value -# makes mem pointer be out of bounds,process_pointer
+7725,event_enable_read,False,False,True,False,False,-22,True,False,4,load,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,event_enable_read
+7727,event_filter_read,False,False,True,False,False,-22,True,False,6,load,ownership: # must be referenced or trusted,event_filter_read
+7731,system_enable_read,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,system_enable_read
+7736,subsystem_filter_read,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: # invalid mem access 'scalar',subsystem_filter_read
+7748,trace_event_follow_fork,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+7751,trace_event_update_all,False,False,True,False,False,-13,True,False,6,load,memory_bounds: access beyond BTF type bounds,trace_event_update_all
+7753,update_event_fields,False,False,True,False,False,-13,True,False,11,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",update_event_fields
+7759,show_header_page_file,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,show_header_page_file
+7760,show_header_event_file,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,show_header_event_file
+7761,system_tr_open,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,system_tr_open
+7762,ftrace_event_npid_write,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',ftrace_event_npid_write
+7763,ftrace_event_set_npid_open,False,False,True,False,False,-22,True,False,6,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,ftrace_event_set_npid_open
+7765,__ftrace_clear_event_pids,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+7767,event_filter_pid_sched_switch_probe_post,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,event_filter_pid_sched_switch_probe_post
+7768,event_filter_pid_sched_wakeup_probe_pre,False,False,True,False,False,-13,True,False,1,load,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",event_filter_pid_sched_wakeup_probe_pre
+7769,event_filter_pid_sched_wakeup_probe_post,False,False,True,False,False,-13,True,False,1,load,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",event_filter_pid_sched_wakeup_probe_post
+7770,np_start,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,np_start
+7773,__start,False,False,True,False,False,-13,True,False,2,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",__start
+7774,event_pid_write,False,False,False,False,False,,True,False,8,native-boundary,native-boundary: outside original still lacks checked binding,
+7775,ignore_task_cpu.8189,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ignore_task_cpu.8189
+7776,ftrace_event_pid_write,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',ftrace_event_pid_write
+7777,ftrace_event_set_pid_open,False,False,True,False,False,-22,True,False,6,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,ftrace_event_set_pid_open
+7778,p_start.8190,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,p_start.8190
+7788,ftrace_event_write,False,False,True,False,False,-13,True,False,5,load,pointer_provenance: # invalid mem access 'scalar',ftrace_event_write
+7797,early_event_add_tracer,False,False,True,False,False,-22,True,False,6,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+7804,event_enable_func,False,False,True,False,False,-22,True,False,12,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,event_enable_func
+7806,event_enable_init,False,False,True,False,False,-22,True,False,2,load,other: kernel function ftrace_func_mapper_add_ip args## expected pointer to STRUCT ftrace_func_ma,event_enable_init
+7807,event_enable_free,False,False,True,False,False,-22,True,False,3,load,other: arg1 expected pointer to func,event_enable_free
+7823,perf_ftrace_event_register,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+7836,process_preds,False,False,True,False,False,-13,True,False,18,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",process_preds
+7839,filter_build_regex,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+7845,apply_event_filter,False,False,False,False,False,,True,False,10,native-boundary,native-boundary: outside original still lacks checked binding,
+7846,free_filter_list_tasks,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+7849,apply_subsystem_event_filter,False,False,False,False,False,,True,False,16,native-boundary,native-boundary: outside original still lacks checked binding,
+7851,ftrace_profile_set_filter,False,False,True,False,False,-13,True,False,11,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,ftrace_profile_set_filter
+7856,trigger_data_free_init,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,trigger_data_free_init
+7860,trigger_data_free,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+7868,clear_event_triggers,False,False,True,False,False,-13,True,False,1,load,memory_bounds: access beyond BTF type bounds,clear_event_triggers
+7884,pause_named_trigger,False,False,True,True,True,0,True,False,1,load,admitted,
+7886,unpause_named_trigger,False,False,True,True,True,0,True,False,1,load,admitted,
+7890,event_enable_trigger_free,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+7892,event_enable_trigger_parse,False,False,True,False,False,-22,True,False,11,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,event_enable_trigger_parse
+7893,event_enable_register_trigger,False,False,True,False,False,-13,True,False,2,load,other: # is ptr_<type> invalid negative access: off=-#,event_enable_register_trigger
+7894,event_enable_unregister_trigger,False,False,True,False,False,-13,True,False,2,load,other: # is ptr_<type> invalid negative access: off=-#,event_enable_unregister_trigger
+7900,event_trigger_parse,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,event_trigger_parse
+7901,register_trigger,False,False,True,False,False,-13,True,False,2,load,other: # is ptr_<type> invalid negative access: off=-#,register_trigger
+7902,unregister_trigger,False,False,True,False,False,-13,True,False,2,load,other: # is ptr_<type> invalid negative access: off=-#,unregister_trigger
+7903,stacktrace_trigger,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',stacktrace_trigger
+7904,event_trigger_free,False,False,True,True,True,0,True,False,1,load,admitted,
+7905,stacktrace_trigger_print,False,False,True,False,False,-13,True,False,1,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",stacktrace_trigger_print
+7907,traceoff_trigger,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',traceoff_trigger
+7909,traceoff_trigger_print,False,False,True,False,False,-13,True,False,1,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",traceoff_trigger_print
+7910,traceon_trigger,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',traceon_trigger
+7912,traceon_trigger_print,False,False,True,False,False,-13,True,False,1,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",traceon_trigger_print
+7922,eprobe_dyn_event_create,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+7925,eprobe_dyn_event_release,False,False,True,False,False,-13,True,False,3,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+7926,eprobe_dyn_event_match,False,False,True,False,False,-13,True,False,4,load,other: # type=scalar expected=fp,eprobe_dyn_event_match
+7930,eprobe_register,False,False,True,False,False,-13,True,False,10,load,memory_bounds: access beyond BTF type bounds,eprobe_register
+7931,disable_eprobe,False,False,True,False,False,-13,True,False,6,load,other: # type=scalar expected=fp,disable_eprobe
+7935,eprobe_trigger_func,False,False,True,False,False,-22,True,False,4,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+7943,bpf_copy_from_user_dynptr,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## has invalid combination of tags,
+7944,bpf_copy_from_user_str_dynptr,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## has invalid combination of tags,
+7945,bpf_copy_from_user_task_dynptr,False,False,True,False,False,-22,True,False,4,load,btf_prototype: arg## has invalid combination of tags,
+7946,bpf_copy_from_user_task_str_dynptr,False,False,True,False,False,-22,True,False,4,load,btf_prototype: arg## has invalid combination of tags,
+7947,bpf_probe_read_kernel_dynptr,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## has invalid combination of tags,
+7948,bpf_probe_read_kernel_str_dynptr,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## has invalid combination of tags,
+7949,bpf_probe_read_user_dynptr,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## has invalid combination of tags,
+7950,bpf_probe_read_user_str_dynptr,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## has invalid combination of tags,
+7951,bpf_send_signal_task,False,False,True,True,True,0,True,False,1,load,admitted,
+7974,bpf_trace_kfuncs_init,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,bpf_trace_kfuncs_init
+7977,send_signal_irq_work_init,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+7980,bpf_probe_read_user,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_probe_read_user
+7984,bpf_probe_read_compat,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_probe_read_compat
+7986,bpf_probe_write_user,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_probe_write_user
+7995,bpf_seq_printf_btf,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+7996,bpf_btf_printf_prepare,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',bpf_btf_printf_prepare
+7997,bpf_perf_event_read,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',bpf_perf_event_read
+7998,bpf_perf_event_read_value,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',bpf_perf_event_read_value
+8000,bpf_perf_event_output,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,bpf_perf_event_output
+8001,bpf_event_output,False,False,True,False,False,-22,True,False,1,load,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,bpf_event_output
+8005,bpf_send_signal,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,bpf_send_signal
+8006,bpf_send_signal_thread,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,bpf_send_signal_thread
+8008,bpf_snprintf_btf,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+8022,bpf_perf_event_output_tp,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',bpf_perf_event_output_tp
+8023,bpf_get_stackid_tp,False,False,True,True,True,0,True,False,1,load,admitted,
+8025,bpf_perf_prog_read_value,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',bpf_perf_prog_read_value
+8027,bpf_perf_event_output_raw_tp,False,False,True,False,False,-22,True,False,1,load,offset_bounds: value -# makes ptr_ pointer be out of bounds,bpf_perf_event_output_raw_tp
+8028,bpf_get_stackid_raw_tp,False,False,True,False,False,-22,True,False,1,load,offset_bounds: value -# makes ptr_ pointer be out of bounds,bpf_get_stackid_raw_tp
+8031,raw_tp_prog_func_proto,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,raw_tp_prog_func_proto
+8033,bpf_tracing_func_proto,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_tracing_func_proto
+8040,bpf_probe_register,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,bpf_probe_register
+8045,uprobe_multi_link_handler,False,False,True,False,False,-13,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+8046,uprobe_multi_link_ret_handler,False,False,True,False,False,-13,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+8050,bpf_uprobe_multi_link_release,False,False,True,False,False,-13,True,False,3,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",bpf_uprobe_multi_link_release
+8055,kprobe_prog_func_proto,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,kprobe_prog_func_proto
+8057,tp_prog_func_proto,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,tp_prog_func_proto
+8060,tracing_prog_is_valid_access,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,tracing_prog_is_valid_access
+8062,pe_prog_func_proto,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,pe_prog_func_proto
+8148,init_dynamic_event,False,False,True,False,False,-13,True,False,1,load,other: pointer store: immediate is not a nullable null pointer,init_dynamic_event
+8149,dyn_event_write,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8150,dyn_event_open,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,dyn_event_open
+8151,dyn_events_release_all,False,False,True,False,False,-13,True,False,3,load,memory_bounds: access beyond BTF type bounds,dyn_events_release_all
+8156,create_dyn_event,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,create_dyn_event
+8157,dyn_event_release,False,False,True,False,False,-13,True,False,6,load,pointer_provenance: # invalid mem access 'scalar',dyn_event_release
+8194,parse_probe_arg,False,False,False,False,False,,True,False,11,native-boundary,native-boundary: outside original still lacks checked binding,
+8195,finalize_fetch_insn,False,False,True,False,False,-13,True,False,3,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",finalize_fetch_insn
+8201,traceprobe_update_arg,False,False,True,False,False,-13,True,False,3,load,memory_bounds: access beyond BTF type bounds,traceprobe_update_arg
+8219,init_uprobe_trace,False,False,True,False,False,-13,True,False,2,load,other: pointer store: immediate is not a nullable null pointer,init_uprobe_trace
+8222,probes_write,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8223,probes_open,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,probes_open
+8226,create_or_delete_trace_uprobe,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,create_or_delete_trace_uprobe
+8227,trace_uprobe_create,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8233,alloc_trace_uprobe,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+8236,trace_uprobe_register,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+8260,irq_work_queue,False,False,True,True,True,0,True,False,2,load,admitted,
+8262,__irq_work_queue_local,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,__irq_work_queue_local
+8264,irq_work_queue_on,False,False,True,True,True,0,True,False,3,load,admitted,
+8323,bpf_prog_select_runtime,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,bpf_prog_select_runtime
+8324,__bpf_prog_select_runtime,False,False,False,False,False,,True,False,10,native-boundary,native-boundary: outside original still lacks checked binding,
+8327,bpf_jit_blind_constants,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_jit_blind_constants
+8331,bpf_patch_insn_single,False,False,True,False,False,-13,True,False,2,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",bpf_patch_insn_single
+8335,bpf_prog_free,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+8338,bpf_prog_alloc,False,False,True,False,False,-13,True,False,5,load,btf_metadata: pointer store: stored value is not a BTF pointer,bpf_prog_alloc
+8339,bpf_prog_alloc_no_stats,False,False,True,False,False,-22,True,False,7,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_prog_alloc_no_stats
+8340,__initstub__kmod_core__565_3442_bpf_global_ma_init7,False,False,True,True,True,0,True,False,1,load,admitted,
+8341,__initstub__kmod_core__548_1103_bpf_jit_charge_init0,False,False,True,True,True,0,True,False,1,load,admitted,
+8347,bpf_remove_insns,False,False,True,True,False,-22,True,False,1,load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,bpf_remove_insns.bounded.step
+8358,search_bpf_extables,False,False,True,False,False,-13,True,False,2,load,memory_bounds: access beyond BTF type bounds,search_bpf_extables
+8365,bpf_prog_pack_free,False,False,True,False,False,-22,True,False,7,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8368,bpf_jit_binary_alloc,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,bpf_jit_binary_alloc
+8370,bpf_jit_binary_pack_alloc,False,False,True,False,False,-22,True,False,5,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8374,bpf_jit_get_func_addr,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_jit_get_func_addr
+8380,bpf_prog_map_compatible,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_prog_map_compatible
+8383,bpf_prog_array_free_sleepable,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8408,bpf_prog_get_file_line,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',bpf_prog_get_file_line
+8410,kern_sys_bpf,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8413,__sys_bpf,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8415,map_create,False,False,False,False,False,,True,False,12,native-boundary,native-boundary: outside original still lacks checked binding,
+8417,map_update_elem,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+8418,map_delete_elem,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+8421,bpf_prog_load,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8422,bpf_obj_pin,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_obj_pin
+8423,bpf_obj_get,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_obj_get
+8424,bpf_prog_attach,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8425,bpf_prog_detach,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8427,bpf_prog_test_run,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8429,bpf_prog_get_fd_by_id,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+8430,bpf_map_get_fd_by_id,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+8432,bpf_raw_tracepoint_open,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8433,bpf_btf_load,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+8434,bpf_btf_get_fd_by_id,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_btf_get_fd_by_id
+8438,link_create,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8439,link_update,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8440,bpf_link_get_fd_by_id,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+8442,bpf_iter_create,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_iter_create
+8443,link_detach,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,link_detach
+8444,bpf_prog_bind_map,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8445,token_create,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,token_create
+8446,prog_stream_read,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8447,prog_assoc_struct_ops,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8449,bpf_map_put,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+8451,bpf_map_free_rcu_gp,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8459,bpf_map_release,False,False,True,False,False,-3,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+8467,bpf_link_free,False,False,True,False,False,-3,True,False,4,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+8469,bpf_link_defer_dealloc_rcu_gp,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,bpf_link_defer_dealloc_rcu_gp
+8472,bpf_link_release,False,False,True,False,False,-13,True,False,1,load,memory_alignment: misaligned access off (#; #)+# size #,bpf_link_release
+8476,bpf_prog_attach_check_attach_type,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',bpf_prog_attach_check_attach_type
+8477,bpf_tracing_prog_attach,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8479,bpf_perf_link_attach,False,False,True,False,False,-22,True,False,8,load,ownership: # must be referenced or trusted,bpf_perf_link_attach
+8480,bpf_link_prime,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+8481,bpf_link_cleanup,False,False,True,False,False,-13,True,False,3,load,other: pointer store: destination is not writable,bpf_link_cleanup
+8492,bpf_raw_tp_link_fill_link_info,False,False,True,False,False,-13,True,False,2,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",bpf_raw_tp_link_fill_link_info
+8493,bpf_tracing_link_release,False,False,True,False,False,-13,True,False,3,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",bpf_tracing_link_release
+8500,bpf_task_fd_query_copy,False,False,True,False,False,-13,True,False,2,load,other: # type=scalar expected=fp,bpf_task_fd_query_copy
+8502,bpf_insn_prepare_dump,False,False,True,False,False,-13,True,False,4,load,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",bpf_insn_prepare_dump
+8503,token_get_info_by_fd,False,False,True,False,False,-22,True,False,2,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+8507,bpf_prog_by_id,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,bpf_prog_by_id
+8522,bpf_map_update_value,False,False,True,False,False,-22,True,False,7,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8523,bpf_obj_pin_uptrs,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8524,bpf_obj_unpin_uptrs,False,False,True,True,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_obj_unpin_uptrs.bounded.step
+8526,bpf_map_copy_value,False,False,False,False,False,,True,False,8,native-boundary,native-boundary: outside original still lacks checked binding,
+8529,map_check_btf,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,map_check_btf
+8539,bpf_prog_get_type_dev,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8544,bpf_link_put,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8545,bpf_link_put_deferred,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,bpf_link_put_deferred
+8552,bpf_map_area_alloc,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),bpf_map_area_alloc
+8554,bpf_map_area_mmapable_alloc,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),bpf_map_area_mmapable_alloc
+8562,bpf_obj_free_timer,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8563,bpf_obj_free_workqueue,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8564,bpf_obj_free_task_work,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8565,bpf_obj_cancel_fields,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8566,bpf_obj_free_fields,False,False,True,False,False,-22,True,False,7,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8576,bpf_prog_get,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8582,bpf_prog_get_curr_or_next,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,bpf_prog_get_curr_or_next
+8586,bpf_sys_close,False,False,True,True,True,0,True,False,1,load,admitted,
+8587,bpf_kallsyms_lookup_name,False,False,True,False,False,-22,True,False,2,load,other: # type=scalar expected=fp,
+8589,syscall_prog_func_proto,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,syscall_prog_func_proto
+8597,bpf_free_verifier_state,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,bpf_free_verifier_state
+8599,bpf_copy_verifier_state,False,False,True,False,False,-22,True,False,3,load,other: kernel function copy_array args## pointer type UNKNOWN  is not supported,bpf_copy_verifier_state
+8600,copy_array,False,False,True,False,False,-22,True,False,4,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8602,bpf_free_backedges,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,bpf_free_backedges
+8606,bpf_find_subprog,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_find_subprog
+8610,bpf_add_kfunc_call,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_add_kfunc_call
+8614,find_kfunc_desc_btf,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+8617,bpf_prog_kop_requirements,False,False,False,False,False,,False,False,0,kernel-globals,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,
+8619,bpf_verbose_insn,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8622,mark_chain_precision,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,mark_chain_precision
+8630,bpf_fetch_kfunc_arg_meta,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_fetch_kfunc_arg_meta
+8635,bpf_get_call_summary,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',bpf_get_call_summary
+8640,bpf_get_btf_vmlinux,False,False,False,False,False,,False,False,0,kernel-globals,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,
+8644,__add_used_map,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+8646,add_subprog_and_kfunc,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+8647,lower_kop_proof_regions,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8651,sort_subprogs_topo,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+8652,mark_fastcall_patterns,False,False,True,False,False,-22,True,False,1,load,loop_bound: infinite loop detected at insn #,mark_fastcall_patterns
+8653,do_check_common,False,False,False,False,False,,True,False,15,native-boundary,native-boundary: outside original still lacks checked binding,
+8654,do_check_subprogs,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+8659,subprog_returns_void,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8661,acquire_reference_state,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,acquire_reference_state
+8663,pop_stack,False,False,True,False,False,-3,True,False,4,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+8664,__check_reg_arg,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+8665,adjust_scalar_min_max_vals,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8670,reg_bounds_sync,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,reg_bounds_sync
+8671,adjust_reg_min_max_vals,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+8673,check_load_mem,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+8677,check_store_reg,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+8679,check_func_call,False,False,False,False,False,,True,False,11,native-boundary,native-boundary: outside original still lacks checked binding,
+8682,push_stack,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+8684,prepare_func_exit,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+8685,check_global_subprog_return_code,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+8686,check_return_code,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+8688,widen_imprecise_scalars,False,False,True,False,False,-13,True,False,1,load,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",widen_imprecise_scalars
+8690,sanitize_speculative_path,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,sanitize_speculative_path
+8693,regs_bounds_sanity_check_branches,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,regs_bounds_sanity_check_branches
+8694,sync_linked_regs,False,False,True,False,False,-13,True,False,4,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",sync_linked_regs
+8696,mark_ptr_or_null_regs,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8697,try_match_pkt_pointers,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,try_match_pkt_pointers
+8698,__check_ptr_off_reg,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8701,release_reference_nomark,False,False,True,False,False,-22,True,False,1,load,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,release_reference_nomark
+8702,mark_ptr_or_null_reg,False,False,True,False,False,-22,True,False,2,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+8703,reg_btf_record,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,reg_btf_record
+8711,check_func_arg_reg_off,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8714,get_constant_map_key,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',get_constant_map_key
+8715,in_rbtree_lock_required_cb,False,False,True,False,False,-22,True,False,1,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+8716,process_spin_lock,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+8719,check_mem_size_reg,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8720,process_dynptr_func,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+8722,process_kptr_func,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+8724,record_func_key,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8725,unmark_stack_slots_dynptr,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+8727,release_reference,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,release_reference
+8732,check_bpf_snprintf_call,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8733,update_loop_inline_state,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',update_loop_inline_state
+8736,dynptr_id,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,dynptr_id
+8737,dynptr_ref_obj_id,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,dynptr_ref_obj_id
+8740,helper_multiple_ref_obj_use,False,False,True,True,True,0,True,False,2,load,admitted,
+8743,do_refine_retval_range,False,False,True,False,False,-22,True,False,2,load,other: # type=scalar expected=fp,
+8744,check_map_func_compatibility,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8746,clear_all_pkt_pointers,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',clear_all_pkt_pointers
+8748,loop_flag_is_zero,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',loop_flag_is_zero
+8750,setup_func_entry,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+8751,check_mem_reg,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8753,check_map_access,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8757,destroy_if_dynptr_stack_slot,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8760,release_lock_state,False,False,True,False,False,-22,True,False,1,load,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,release_lock_state
+8761,invalidate_non_owning_refs,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',invalidate_non_owning_refs
+8766,check_stack_range_initialized,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8770,mark_btf_ld_reg,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8771,check_stack_access_within_bounds,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8774,map_kptr_match_type,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+8777,is_kfunc_arg_const_mem_size,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,is_kfunc_arg_const_mem_size
+8778,__btf_type_is_scalar_struct,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8781,process_iter_arg,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+8785,check_kfunc_mem_size_reg,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8787,set_rbtree_add_callback_state,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,set_rbtree_add_callback_state
+8789,ref_convert_owning_non_owning,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8790,btf_type_is_struct_ptr,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,btf_type_is_struct_ptr
+8792,ref_set_non_owning,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8794,process_iter_next_call,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+8797,unmark_stack_slots_iter,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',unmark_stack_slots_iter
+8798,clear_caller_saved_regs,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,clear_caller_saved_regs
+8801,add_scalar_to_reg,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,add_scalar_to_reg
+8802,check_ctx_access,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+8803,check_stack_read,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8804,check_stack_write,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8805,check_sock_access,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8808,coerce_reg_to_size,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,coerce_reg_to_size
+8812,mark_reg_stack_read,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',mark_reg_stack_read
+8814,check_reg_sane_offset_ptr,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8815,sanitize_ptr_alu,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',sanitize_ptr_alu
+8818,__update_reg_bounds,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8827,maybe_fork_scalars,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,maybe_fork_scalars
+8832,bpf_init,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,bpf_init
+8836,bpf_parse_param,False,False,False,False,False,,True,False,10,native-boundary,native-boundary: outside original still lacks checked binding,
+8837,bpf_get_tree,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8838,bpf_fill_super,False,False,True,False,False,-22,True,False,8,load,ownership: # must be referenced or trusted,bpf_fill_super
+8839,bpf_mkobj_ops,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8841,bpf_lookup,False,False,True,False,False,-13,True,False,2,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",bpf_lookup
+8842,bpf_symlink,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,bpf_symlink
+8843,bpf_mkdir,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,bpf_mkdir
+8844,bpf_destroy_inode,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_destroy_inode
+8847,find_bpffs_btf_enums,False,False,True,False,False,-13,True,False,2,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",find_bpffs_btf_enums
+8849,bpf_any_put,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8850,bpf_obj_pin_user,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8851,bpf_mkmap,False,False,True,False,False,-22,True,False,1,load,other: kernel function bpf_mkobj_ops args## pointer type UNKNOWN  is not supported,bpf_mkmap
+8852,bpf_mklink,False,False,True,False,False,-3,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+8853,bpf_mkprog,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8856,bpffs_map_release,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: # invalid mem access 'scalar',bpffs_map_release
+8862,bpf_obj_get_user,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+8866,bpf_copy_from_user_task_str,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8869,bpf_dynptr_copy,False,False,True,False,False,-22,True,False,4,load,btf_prototype: arg## has invalid combination of tags,
+8870,bpf_dynptr_file_discard,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## has invalid combination of tags,
+8871,bpf_dynptr_from_file,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## has invalid combination of tags,
+8874,bpf_dynptr_memset,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## has invalid combination of tags,
+8876,bpf_dynptr_slice,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## has invalid combination of tags,
+8877,bpf_dynptr_slice_rdwr,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## has invalid combination of tags,
+8878,bpf_iter_bits_destroy,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,bpf_iter_bits_destroy
+8879,bpf_iter_bits_new,False,False,True,False,False,-13,True,False,3,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",bpf_iter_bits_new
+8883,bpf_list_pop_back,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## expected pointer to map value or allocated object,bpf_list_pop_back
+8884,bpf_list_pop_front,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## expected pointer to map value or allocated object,bpf_list_pop_front
+8885,bpf_list_push_back,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_list_push_back
+8886,bpf_list_push_back_impl,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8887,bpf_list_push_front,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_list_push_front
+8888,bpf_list_push_front_impl,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8891,bpf_obj_drop,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8892,bpf_obj_drop_impl,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8893,bpf_obj_new,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,bpf_obj_new
+8894,bpf_obj_new_impl,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8895,bpf_percpu_obj_drop,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8896,bpf_percpu_obj_drop_impl,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8897,bpf_percpu_obj_new,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,bpf_percpu_obj_new
+8898,bpf_percpu_obj_new_impl,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8902,bpf_rbtree_add_impl,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8912,bpf_refcount_acquire_impl,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+8913,bpf_strcasecmp,False,False,True,True,True,0,True,False,1,load,admitted,
+8914,bpf_strcasestr,False,False,True,True,True,0,True,False,1,load,admitted,
+8915,bpf_strchr,False,False,True,True,True,0,True,False,1,load,admitted,
+8916,bpf_strchrnul,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_strchrnul
+8917,bpf_strcmp,False,False,True,True,True,0,True,False,1,load,admitted,
+8918,bpf_strcspn,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_strcspn
+8919,bpf_strlen,False,False,True,True,True,0,True,False,1,load,admitted,
+8920,bpf_strncasecmp,False,False,True,True,True,0,True,False,1,load,admitted,
+8921,bpf_strncasestr,False,False,True,True,True,0,True,False,1,load,admitted,
+8922,bpf_strnchr,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_strnchr
+8923,bpf_strnlen,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_strnlen
+8924,bpf_strnstr,False,False,True,True,True,0,True,False,1,load,admitted,
+8925,bpf_strrchr,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_strrchr
+8926,bpf_strspn,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_strspn
+8927,bpf_strstr,False,False,True,True,True,0,True,False,1,load,admitted,
+8929,bpf_task_from_pid,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,bpf_task_from_pid
+8930,bpf_task_from_vpid,False,False,True,False,False,-13,True,False,2,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",bpf_task_from_vpid
+8936,bpf_timer_cancel_async,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: # invalid mem access 'scalar',bpf_timer_cancel_async
+8937,bpf_wq_init,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,bpf_wq_init
+8938,bpf_wq_set_callback,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8939,bpf_wq_start,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: # invalid mem access 'scalar',bpf_wq_start
+8940,bpf_async_refcount_put,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+8941,bpf_async_schedule_op,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: # invalid mem access '<symbol>',bpf_async_schedule_op
+8942,worker_for_call_rcu,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+8945,__bpf_async_init,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+8949,bpf_async_cancel_and_free,False,False,True,False,False,-13,True,False,3,load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,bpf_async_cancel_and_free
+8950,bpf_async_process_op,False,False,True,False,False,-22,True,False,5,load,memory_bounds: access beyond BTF type bounds,bpf_async_process_op
+8951,bpf_task_work_schedule,False,False,False,False,False,,True,False,9,native-boundary,native-boundary: outside original still lacks checked binding,
+8952,bpf_task_work_ctx_put,False,False,True,False,False,-13,True,False,2,load,memory_bounds: access beyond BTF type bounds,bpf_task_work_ctx_put
+8954,bpf_task_work_callback,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+8955,bpf_task_work_irq,False,False,True,False,False,-13,True,False,4,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+8956,bpf_task_work_ctx_reset,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,bpf_task_work_ctx_reset
+8957,bpf_task_work_cancel,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+8958,bpf_task_work_cancel_scheduled,False,False,True,False,False,-13,True,False,2,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+8959,bpf_task_work_destroy,False,False,True,False,False,-13,True,False,2,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+8960,__bpf_strnstr,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__bpf_strnstr
+8961,__bpf_strncasecmp,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__bpf_strncasecmp
+8962,__bpf_obj_drop_impl,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8968,__bpf_dynptr_read,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+8969,bpf_base_func_proto,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',bpf_base_func_proto
+8983,bpf_strtol,False,False,True,False,False,-22,True,False,1,load,other: # type=scalar expected=fp,
+8984,__bpf_strtoull,False,False,True,False,False,-7,True,False,2,load,verifier_limit: The sequence of # jumps is too complex.,__bpf_strtoull
+8985,bpf_strtoul,False,False,True,False,False,-22,True,False,1,load,other: # type=scalar expected=fp,
+8993,bpf_timer_init,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_timer_init
+8994,bpf_timer_set_callback,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',bpf_timer_set_callback
+8995,bpf_timer_start,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: # invalid mem access 'scalar',bpf_timer_start
+8996,bpf_timer_cancel,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',bpf_timer_cancel
+8999,bpf_dynptr_read,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_dynptr_read
+9000,bpf_dynptr_write,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_dynptr_write
+9004,bpf_copy_from_user_task,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_copy_from_user_task
+9012,bpf_ktime_get_coarse_ns,False,False,True,True,True,0,True,False,1,load,admitted,
+9016,bpf_timer_cancel_and_free,False,False,True,True,True,0,True,False,1,load,admitted,
+9017,bpf_wq_cancel_and_free,False,False,True,True,True,0,True,False,1,load,admitted,
+9024,bpf_list_head_free,False,False,True,False,False,-13,True,False,2,load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,bpf_list_head_free
+9025,bpf_rb_root_free,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',bpf_rb_root_free
+9026,bpf_dynptr_from_file_sleepable,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## has invalid combination of tags,
+9027,__bpf_dynptr_data,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## expected pointer to stack or const struct bpf_dynptr,__bpf_dynptr_data
+9028,__bpf_dynptr_data_rw,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## expected pointer to stack or const struct bpf_dynptr,__bpf_dynptr_data_rw
+9029,bpf_map_free_internal_structs,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9063,bpf_vlog_finalize,False,False,True,True,True,0,True,False,1,load,admitted,
+9065,verbose_linfo,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+9070,print_verifier_state,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+9071,print_reg_state,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9073,print_insn_state,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9076,bpf_token_put,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9090,bpf_live_stack_query_init,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',bpf_live_stack_query_init
+9091,find_instance,False,False,True,True,True,0,True,False,1,load,admitted,
+9093,bpf_stack_slot_alive,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_stack_slot_alive
+9096,call_instance,False,False,True,False,False,-22,True,False,3,load,offset_bounds: value -# makes mem pointer be out of bounds,call_instance
+9106,arg_track_join,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9107,record_stack_access,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access '<symbol>',record_stack_access
+9108,record_imprecise,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access '<symbol>',record_imprecise
+9114,bpf_prune_dead_branches,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9120,bpf_iter_prog_supported,False,False,True,False,False,-13,True,False,5,load,other: # type=scalar expected=fp,bpf_iter_prog_supported
+9128,bpf_iter_link_attach,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+9130,bpf_iter_new_fd,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+9133,iter_open,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,iter_open
+9140,__initstub__kmod_map_iter__538_238_init_subsystem7,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__initstub__kmod_map_iter__538_238_init_subsystem7
+9143,bpf_iter_attach_map,False,False,True,True,True,0,True,False,4,load,admitted,
+9144,bpf_iter_detach_map,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,bpf_iter_detach_map
+9147,bpf_map_seq_start,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",bpf_map_seq_start
+9148,bpf_map_seq_stop,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,bpf_map_seq_stop
+9149,bpf_map_seq_next,False,False,True,False,False,-13,True,False,2,load,other: # cannot write into rdonly_untrusted_mem,bpf_map_seq_next
+9150,bpf_map_seq_show,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9151,__bpf_map_seq_show,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',__bpf_map_seq_show
+9157,bpf_iter_task_vma_destroy,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: # invalid mem access 'scalar',bpf_iter_task_vma_destroy
+9158,bpf_iter_task_vma_new,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,bpf_iter_task_vma_new
+9159,bpf_iter_task_vma_next,False,False,True,False,False,-13,True,False,5,load,pointer_provenance: # invalid mem access 'scalar',bpf_iter_task_vma_next
+9164,bpf_iter_attach_task,False,False,True,False,False,-13,True,False,2,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",bpf_iter_attach_task
+9169,task_vma_seq_start,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,task_vma_seq_start
+9170,task_vma_seq_stop,False,False,True,False,False,-13,True,False,5,load,other: # cannot write into rdonly_untrusted_mem,task_vma_seq_stop
+9171,task_vma_seq_next,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,task_vma_seq_next
+9172,task_vma_seq_show,False,False,True,True,True,0,True,False,1,load,admitted,
+9173,__task_vma_seq_show,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',__task_vma_seq_show
+9174,task_vma_seq_get_next,False,False,True,False,False,-22,True,False,10,load,ownership: # must be referenced or trusted,task_vma_seq_get_next
+9176,task_file_seq_start,False,False,True,False,False,-13,True,False,1,load,other: # cannot write into rdonly_untrusted_mem,task_file_seq_start
+9177,task_file_seq_stop,False,False,True,False,False,-3,True,False,3,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9178,task_file_seq_next,False,False,True,False,False,-3,True,False,2,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9179,task_file_seq_show,False,False,True,False,False,-3,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9180,__task_file_seq_show,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',__task_file_seq_show
+9181,task_file_seq_get_next,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,task_file_seq_get_next
+9182,task_seq_start,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,task_seq_start
+9183,task_seq_stop,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9184,task_seq_next,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9185,task_seq_show,False,False,True,True,True,0,True,False,1,load,admitted,
+9186,__task_seq_show,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',__task_seq_show
+9192,bpf_prog_seq_start,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",bpf_prog_seq_start
+9193,bpf_prog_seq_stop,False,False,True,False,False,-3,True,False,2,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9194,bpf_prog_seq_next,False,False,True,False,False,-3,True,False,2,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9195,bpf_prog_seq_show,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9196,__bpf_prog_seq_show,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',__bpf_prog_seq_show
+9199,bpf_link_seq_start,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",bpf_link_seq_start
+9200,bpf_link_seq_stop,False,False,True,False,False,-3,True,False,2,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9201,bpf_link_seq_next,False,False,True,False,False,-3,True,False,2,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9202,bpf_link_seq_show,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9203,__bpf_link_seq_show,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',__bpf_link_seq_show
+9205,bpf_percpu_hash_copy,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9206,__htab_map_lookup_elem,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__htab_map_lookup_elem
+9210,bpf_percpu_hash_update,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9211,__htab_lru_percpu_map_update_elem,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+9212,htab_map_update_elem_in_place,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+9214,pcpu_copy_value,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9215,alloc_htab_elem,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+9216,pcpu_init_value,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9218,bpf_fd_htab_map_lookup_elem,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_fd_htab_map_lookup_elem
+9221,htab_map_alloc,False,False,True,False,False,-13,True,False,13,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,htab_map_alloc
+9222,htab_map_free,False,False,True,False,False,-13,True,False,7,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9223,htab_map_get_next_key,False,False,True,False,False,-22,True,False,2,open,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,
+9224,htab_map_free_internal_structs,False,False,True,False,False,-13,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9228,htab_map_lookup_elem,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,htab_map_lookup_elem
+9229,htab_map_update_elem,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+9230,htab_map_delete_elem,False,False,True,False,False,-13,True,False,4,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9231,htab_map_gen_lookup,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+9232,htab_map_seq_show_elem,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9233,htab_map_check_btf,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+9237,bpf_iter_fini_hash_map,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,bpf_iter_fini_hash_map
+9238,bpf_hash_map_seq_start,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_hash_map_seq_start
+9239,bpf_hash_map_seq_stop,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,bpf_hash_map_seq_stop
+9240,bpf_hash_map_seq_next,False,False,True,False,False,-13,True,False,1,load,other: # cannot write into rdonly_untrusted_mem,bpf_hash_map_seq_next
+9241,bpf_hash_map_seq_show,False,False,True,True,True,0,True,False,1,load,admitted,
+9242,__bpf_hash_map_seq_show,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__bpf_hash_map_seq_show
+9244,htab_pcpu_mem_dtor,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,htab_pcpu_mem_dtor
+9245,htab_mem_dtor,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,htab_mem_dtor
+9247,free_htab_elem,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+9248,check_and_cancel_fields,False,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",check_and_cancel_fields
+9249,htab_elem_free,False,False,True,False,False,-22,True,False,2,load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,htab_elem_free
+9253,__htab_map_lookup_and_delete_elem,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+9254,prealloc_destroy,False,False,True,False,False,-22,True,False,2,load,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,prealloc_destroy
+9256,prealloc_init,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+9257,alloc_extra_elems,False,False,True,False,False,-13,True,False,2,load,btf_metadata: pointer store: stored value is not a BTF pointer,alloc_extra_elems
+9258,htab_lru_map_delete_node,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+9259,htab_lru_map_lookup_elem_sys,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,htab_lru_map_lookup_elem_sys
+9263,htab_lru_map_lookup_elem,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,htab_lru_map_lookup_elem
+9264,htab_lru_map_update_elem,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+9265,htab_lru_map_delete_elem,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+9266,htab_lru_map_gen_lookup,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+9270,htab_percpu_map_lookup_elem,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,htab_percpu_map_lookup_elem
+9272,htab_percpu_map_lookup_percpu_elem,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,htab_percpu_map_lookup_percpu_elem
+9273,htab_percpu_map_gen_lookup,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+9278,htab_lru_percpu_map_lookup_elem,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,htab_lru_percpu_map_lookup_elem
+9279,htab_lru_percpu_map_update_elem,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,htab_lru_percpu_map_update_elem
+9280,htab_lru_percpu_map_lookup_percpu_elem,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,htab_lru_percpu_map_lookup_percpu_elem
+9281,fd_htab_map_alloc_check,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,fd_htab_map_alloc_check
+9282,htab_of_map_alloc,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,htab_of_map_alloc
+9283,htab_of_map_free,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,htab_of_map_free
+9284,htab_of_map_lookup_elem,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,htab_of_map_lookup_elem
+9285,htab_of_map_gen_lookup,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+9289,bpf_percpu_array_update,False,False,True,False,False,-13,True,False,1,load,memory_bounds: access beyond BTF type bounds,bpf_percpu_array_update
+9292,array_map_alloc,False,False,True,False,False,-13,True,False,6,load,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",array_map_alloc
+9293,array_map_free,False,False,True,False,False,-13,True,False,3,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9294,array_map_free_internal_structs,False,False,True,False,False,-13,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9296,array_map_update_elem,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9301,array_map_check_btf,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9304,array_map_mmap,False,False,True,False,False,-13,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9305,array_map_meta_equal,False,False,True,True,True,0,True,False,1,load,admitted,
+9309,bpf_iter_fini_array_map,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,bpf_iter_fini_array_map
+9311,bpf_array_map_seq_stop,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,bpf_array_map_seq_stop
+9313,bpf_array_map_seq_show,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9314,__bpf_array_map_seq_show,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9319,fd_array_map_alloc_check,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,fd_array_map_alloc_check
+9320,prog_array_map_alloc,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+9321,prog_array_map_free,False,False,True,False,False,-13,True,False,2,load,memory_bounds: access beyond BTF type bounds,prog_array_map_free
+9324,fd_array_map_delete_elem,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9325,prog_fd_array_get_ptr,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9331,prog_array_map_poke_run,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",prog_array_map_poke_run
+9334,prog_array_map_clear_deferred,False,False,True,False,False,-13,True,False,2,load,other: # is ptr_<type> invalid negative access: off=-#,prog_array_map_clear_deferred
+9335,bpf_fd_array_map_clear,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9336,perf_event_fd_array_release,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9337,perf_event_fd_array_map_free,False,False,True,True,True,0,True,False,2,load,admitted,
+9338,perf_event_fd_array_get_ptr,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_event_fd_array_get_ptr
+9339,perf_event_fd_array_put_ptr,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9341,array_of_map_alloc,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,array_of_map_alloc
+9342,array_of_map_free,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,array_of_map_free
+9347,__pcpu_freelist_push,False,False,True,False,False,-22,True,False,2,load,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,__pcpu_freelist_push
+9348,pcpu_freelist_push,False,False,True,True,True,0,True,False,1,load,admitted,
+9350,__pcpu_freelist_pop,False,False,True,False,False,-13,True,False,2,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",__pcpu_freelist_pop
+9351,pcpu_freelist_pop,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),pcpu_freelist_pop
+9352,bpf_lru_pop_free,False,False,True,False,False,-22,True,False,5,load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,bpf_lru_pop_free
+9353,__bpf_lru_list_rotate,False,False,True,False,False,-13,True,False,1,load,memory_bounds: access beyond BTF type bounds,__bpf_lru_list_rotate
+9354,__bpf_lru_list_shrink,False,False,True,False,False,-13,True,False,2,load,memory_bounds: access beyond BTF type bounds,__bpf_lru_list_shrink
+9357,bpf_lru_push_free,False,False,True,False,False,-13,True,False,2,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",bpf_lru_push_free
+9361,trie_alloc,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,trie_alloc
+9362,trie_free,False,False,True,False,False,-13,True,False,3,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9363,trie_get_next_key,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9365,trie_update_elem,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9366,trie_delete_elem,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9370,bpf_map_meta_alloc,False,False,True,False,False,-13,True,False,5,load,pointer_provenance: # invalid mem access 'scalar',bpf_map_meta_alloc
+9372,bpf_map_meta_equal,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,bpf_map_meta_equal
+9374,bpf_map_fd_put_ptr,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+9378,bloom_map_alloc,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,bloom_map_alloc
+9392,queue_stack_map_alloc,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,queue_stack_map_alloc
+9398,queue_stack_map_push_elem,False,False,True,False,False,-22,True,False,1,load,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,queue_stack_map_push_elem
+9399,queue_map_pop_elem,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9400,queue_map_peek_elem,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9402,__queue_map_get,False,False,True,False,False,-22,True,False,1,open,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,
+9403,stack_map_pop_elem,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9404,stack_map_peek_elem,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9405,__stack_map_get,False,False,True,False,False,-22,True,False,1,open,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,
+9406,bpf_ringbuf_reserve,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',bpf_ringbuf_reserve
+9407,__bpf_ringbuf_reserve,False,False,True,False,False,-22,True,False,1,load,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,__bpf_ringbuf_reserve
+9408,bpf_ringbuf_submit,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_ringbuf_submit
+9410,bpf_ringbuf_discard,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_ringbuf_discard
+9411,bpf_ringbuf_output,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',bpf_ringbuf_output
+9413,bpf_ringbuf_reserve_dynptr,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',bpf_ringbuf_reserve_dynptr
+9414,bpf_ringbuf_submit_dynptr,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',bpf_ringbuf_submit_dynptr
+9415,bpf_ringbuf_discard_dynptr,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',bpf_ringbuf_discard_dynptr
+9417,ringbuf_map_alloc,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,ringbuf_map_alloc
+9423,ringbuf_map_mmap_kern,False,False,True,False,False,-13,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9426,bpf_ringbuf_alloc,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+9428,ringbuf_map_mmap_user,False,False,True,False,False,-13,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9437,insn_array_alloc,False,False,True,False,False,-13,True,False,2,load,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",insn_array_alloc
+9442,insn_array_check_btf,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9446,bpf_selem_free,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+9447,bpf_selem_free_trace_rcu,False,False,True,False,False,-13,True,False,2,load,memory_bounds: access beyond BTF type bounds,bpf_selem_free_trace_rcu
+9449,bpf_selem_link_map,False,False,True,False,False,-22,True,False,1,load,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,bpf_selem_link_map
+9450,bpf_selem_unlink,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9452,bpf_selem_free_list,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9455,__bpf_local_storage_insert_cache,False,False,True,False,False,-22,True,False,1,load,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,__bpf_local_storage_insert_cache
+9457,bpf_local_storage_update,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9459,bpf_local_storage_map_check_btf,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9460,bpf_local_storage_destroy,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,bpf_local_storage_destroy
+9461,bpf_selem_unlink_nofail,False,False,True,False,False,-13,True,False,5,load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",
+9463,bpf_local_storage_map_alloc,False,False,True,False,False,-13,True,False,6,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,bpf_local_storage_map_alloc
+9464,bpf_local_storage_map_free,False,False,True,False,False,-13,True,False,7,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9465,bpf_task_storage_free,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,bpf_task_storage_free
+9466,bpf_task_storage_get,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_task_storage_get
+9467,task_storage_lookup,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',task_storage_lookup
+9468,bpf_task_storage_delete,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_task_storage_delete
+9469,task_storage_delete,False,False,True,False,False,-13,True,False,2,load,other: negative offset trusted_ptr_ ptr # off=-# disallowed,task_storage_delete
+9470,task_storage_map_alloc,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,task_storage_map_alloc
+9471,task_storage_map_free,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,task_storage_map_free
+9473,bpf_pid_task_storage_lookup_elem,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,bpf_pid_task_storage_lookup_elem
+9474,bpf_pid_task_storage_update_elem,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9475,bpf_pid_task_storage_delete_elem,False,False,True,False,False,-22,True,False,3,load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),bpf_pid_task_storage_delete_elem
+9482,bpf_patch_insn_data,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+9483,insn_has_def32,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,insn_has_def32
+9486,bpf_verifier_remove_insns,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_verifier_remove_insns
+9487,verifier_remove_insns,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,verifier_remove_insns
+9490,bpf_opt_remove_dead_code,False,False,True,True,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_opt_remove_dead_code.bounded.step
+9491,bpf_opt_remove_nops,False,False,False,False,False,,False,False,0,kernel-globals,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,
+9492,bpf_opt_subreg_zext_lo32_rnd_hi32,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+9493,bpf_convert_ctx_accesses,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+9494,add_kfunc_in_insns,False,False,True,True,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,add_kfunc_in_insns.bounded.step
+9501,bpf_jit_subprogs,False,False,False,False,False,,True,False,16,native-boundary,native-boundary: outside original still lacks checked binding,
+9502,bpf_fixup_call_args,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_fixup_call_args
+9504,bpf_optimize_bpf_loop,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',bpf_optimize_bpf_loop
+9506,bpf_iarray_realloc,False,False,True,False,False,-22,True,False,2,load,other: kernel function kvrealloc_node_align_noprof args## pointer type UNKNOWN  is not supported,bpf_iarray_realloc
+9507,bpf_copy_insn_array_uniq,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_copy_insn_array_uniq
+9511,visit_func_call_insn,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,visit_func_call_insn
+9512,visit_abnormal_return_insn,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',visit_abnormal_return_insn
+9517,bpf_update_branch_counts,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+9521,propagate_precision,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9522,maybe_free_verifier_state,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,maybe_free_verifier_state
+9523,incomplete_read_marks,False,False,True,False,False,-3,True,False,2,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9524,bpf_is_state_visited,False,False,False,False,False,,True,False,18,native-boundary,native-boundary: outside original still lacks checked binding,
+9525,states_equal,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,states_equal
+9526,add_scc_backedge,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+9528,regsafe,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,regsafe
+9530,regs_exact,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,regs_exact
+9531,check_scalar_ids,False,False,True,False,False,-13,True,False,1,load,other: pointer store: destination is not writable,check_scalar_ids
+9536,bpf_mark_chain_precision,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+9546,bpf_mprog_attach,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9547,bpf_mprog_tuple_relative,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9551,bpf_mprog_tuple_put,False,False,True,False,False,-22,True,False,2,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+9552,bpf_mprog_detach,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9558,bpf_image_ksym_add,False,False,True,False,False,-22,True,False,2,load,other: kernel function perf_event_ksymbol args## pointer type INT char is not supported,bpf_image_ksym_add
+9560,bpf_trampoline_link_prog,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_trampoline_link_prog
+9563,hash_from_ip,False,False,True,False,False,-22,True,False,4,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9564,bpf_tramp_image_put,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+9565,__bpf_tramp_image_release,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9566,bpf_tramp_image_free,False,False,True,False,False,-22,True,False,5,load,other: kernel function perf_event_ksymbol args## pointer type INT char is not supported,bpf_tramp_image_free
+9567,__bpf_tramp_image_put_rcu,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9568,__bpf_tramp_image_put_deferred,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__bpf_tramp_image_put_deferred
+9569,__bpf_tramp_image_put_rcu_tasks,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9570,bpf_trampoline_unlink_prog,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_trampoline_unlink_prog
+9571,bpf_trampoline_get,False,False,True,False,False,-13,True,False,4,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",bpf_trampoline_get
+9572,bpf_tramp_ftrace_ops_func,False,False,True,False,False,-13,True,False,5,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",bpf_tramp_ftrace_ops_func
+9576,__bpf_prog_exit_recur,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+9578,__bpf_prog_exit_recur_rcu,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+9580,__bpf_prog_exit_sleepable_recur,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+9583,bpf_trampoline_enter,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+9587,bpf_trampoline_exit,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+9588,__bpf_prog_exit,False,False,True,False,False,-13,True,False,1,load,btf_metadata: pointer store: stored value is not a BTF pointer,__bpf_prog_exit
+9589,__bpf_prog_exit_sleepable,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+9591,register_btf_kfunc_id_set,False,False,True,True,True,0,True,False,2,load,admitted,
+9594,btf_get_module_btf,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),btf_get_module_btf
+9598,btf_put,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+9602,btf_check_iter_arg,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,btf_check_iter_arg
+9605,register_btf_fmodret_id_set,False,False,True,True,True,0,True,False,1,load,admitted,
+9608,btf_ctx_arg_idx,False,False,True,True,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,btf_ctx_arg_idx.bounded.step
+9609,btf_type_is_struct_ptr.10428,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,btf_type_is_struct_ptr.10428
+9611,btf_is_prog_ctx_type,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+9614,bpf_find_btf_id,False,False,True,False,False,-13,True,False,7,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",bpf_find_btf_id
+9625,btf_type_resolve_ptr,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,btf_type_resolve_ptr
+9626,btf_type_resolve_func_ptr,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),btf_type_resolve_func_ptr
+9628,btf_type_is_i32,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9630,btf_type_is_i64,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9631,btf_type_is_primitive,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9632,btf_member_is_reg_int,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,btf_member_is_reg_int
+9633,btf_type_id_size,False,False,True,False,False,-22,True,False,1,load,ownership: Unreleased reference id=# alloc_insn=#,btf_type_id_size
+9641,btf_find_decl_tag_value,False,False,True,False,False,-22,True,False,2,load,ownership: Unreleased reference id=# alloc_insn=#,btf_find_decl_tag_value
+9649,btf_find_kptr,False,False,True,False,False,-22,True,False,2,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9650,btf_find_graph_root,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,btf_find_graph_root
+9656,btf_parse_hdr,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9663,btf_enum64_check_meta,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9668,btf_enum64_show,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9677,btf_decl_tag_resolve,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9682,env_type_is_resolve_sink,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9690,btf_datasec_resolve,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9692,btf_datasec_show,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9694,btf_var_check_meta,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9695,btf_var_resolve,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9697,btf_var_show,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9701,btf_func_check_meta,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9704,btf_ref_type_check_meta,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9705,btf_modifier_resolve,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9706,btf_modifier_check_member,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9707,btf_modifier_check_kflag_member,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9708,btf_modifier_show,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9709,btf_fwd_check_meta,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9711,btf_enum_check_meta,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9712,btf_enum_show,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9713,btf_struct_check_meta,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9714,btf_struct_resolve,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9718,__btf_struct_show,False,False,True,False,False,-22,True,False,4,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9719,btf_show_start_aggr_type,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9720,btf_bitfield_show,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9722,btf_int128_print,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9724,btf_array_resolve,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9725,btf_array_check_member,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9728,__btf_array_show,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9729,btf_ptr_resolve,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9731,btf_ptr_show,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9734,btf_int_check_kflag_member,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9736,btf_int_show,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9745,btf_distill_func_proto,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9748,btf_check_type_match,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9749,btf_prepare_func_args,False,False,True,False,False,-3,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9751,btf_validate_prog_ctx_type,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+9753,btf_get_ptr_to_btf_id,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+9754,bpf_core_find_cands,False,False,False,False,False,,True,False,9,native-boundary,native-boundary: outside original still lacks checked binding,
+9756,check_cand_cache,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9757,bpf_core_add_cands,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: # invalid mem access 'scalar',bpf_core_add_cands
+9758,populate_cand_cache,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9761,btf_type_seq_show_flags,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9764,btf_type_seq_show,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9765,btf_type_snprintf_show,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9767,btf_new_fd,False,False,False,False,False,,True,False,16,native-boundary,native-boundary: outside original still lacks checked binding,
+9769,btf_parse_type_sec,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+9774,btf_resolve,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+9780,bpf_btf_find_by_name_kind,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+9784,btf_kfunc_flags,False,False,True,False,False,-22,True,False,2,load,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),btf_kfunc_flags
+9785,btf_kfunc_kop_desc,False,False,True,False,False,-13,True,False,2,load,"btf_prototype: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",btf_kfunc_kop_desc
+9787,bpf_core_types_are_compat,False,False,True,True,True,0,True,False,1,load,admitted,
+9795,bpf_mem_alloc_init,False,False,True,False,False,-13,True,False,3,load,btf_metadata: pointer store: stored value is not a BTF pointer,bpf_mem_alloc_init
+9796,init_refill_work,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+9797,alloc_bulk,False,False,True,False,False,-13,True,False,1,load,other: pointer store: immediate is not a nullable null pointer,alloc_bulk
+9799,bpf_mem_refill,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+9800,do_call_rcu_ttrace,False,False,True,False,False,-13,True,False,3,load,other: pointer store: immediate is not a nullable null pointer,do_call_rcu_ttrace
+9802,__free_by_rcu,False,False,True,False,False,-13,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9805,bpf_mem_alloc_percpu_unit_init,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',bpf_mem_alloc_percpu_unit_init
+9806,bpf_mem_alloc_destroy,False,False,True,False,False,-22,True,False,3,load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,bpf_mem_alloc_destroy
+9808,destroy_mem_alloc,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+9810,free_mem_alloc_deferred,False,False,True,False,False,-13,True,False,4,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9811,bpf_mem_alloc,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_mem_alloc
+9813,bpf_mem_free,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9815,bpf_mem_free_rcu,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9817,bpf_mem_cache_alloc,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_mem_cache_alloc
+9818,bpf_mem_cache_free,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9819,bpf_mem_cache_free_rcu,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9821,bpf_mem_cache_alloc_flags,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_mem_cache_alloc_flags
+9824,bpf_res_spin_lock,False,False,True,False,False,-22,True,False,1,load,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,bpf_res_spin_lock
+9825,bpf_res_spin_lock_irqsave,False,False,True,False,False,-22,True,False,1,load,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,bpf_res_spin_lock_irqsave
+9828,resilient_queued_spin_lock_slowpath,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9829,check_timeout,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,check_timeout
+9834,resilient_tas_spin_lock,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,resilient_tas_spin_lock
+9835,__initstub__kmod_rqspinlock__468_762_rqspinlock_register_kfuncs7,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__initstub__kmod_rqspinlock__468_762_rqspinlock_register_kfuncs7
+9847,bpf_arena_alloc_pages,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9848,bpf_arena_free_pages,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9849,bpf_arena_reserve_pages,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9850,arena_free_pages,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+9852,zap_pages,False,False,True,False,False,-13,True,False,10,load,memory_bounds: access beyond BTF type bounds,zap_pages
+9853,arena_alloc_pages,False,False,False,False,False,,True,False,9,native-boundary,native-boundary: outside original still lacks checked binding,
+9858,bpf_arena_alloc_pages_non_sleepable,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9859,bpf_arena_free_pages_non_sleepable,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9861,arena_map_alloc,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+9862,arena_map_free,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+9879,arena_vm_fault,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+9884,range_tree_clear,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+9885,range_it_remove,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9888,range_tree_set,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+9889,range_it_insert,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9890,range_tree_destroy,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,range_tree_destroy
+9892,bpf_dispatcher_change_prog,False,False,False,False,False,,True,False,12,native-boundary,native-boundary: outside original still lacks checked binding,
+9894,bpf_get_stackid,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',bpf_get_stackid
+9895,__bpf_get_stackid,False,False,True,False,False,-13,True,False,4,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9897,bpf_get_stackid_pe,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',bpf_get_stackid_pe
+9899,__bpf_get_stack,False,False,True,False,False,-22,True,False,4,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9901,bpf_get_task_stack,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_get_task_stack
+9903,bpf_get_task_stack_sleepable,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_get_task_stack_sleepable
+9906,stack_map_alloc,False,False,True,False,False,-13,True,False,6,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,stack_map_alloc
+9909,stack_map_lookup_and_delete_elem,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9914,prealloc_elems_and_freelist,False,False,True,False,False,-13,True,False,4,load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",
+9928,bpf_struct_ops_link_create,False,False,True,False,False,-13,True,False,9,load,memory_bounds: access beyond BTF type bounds,bpf_struct_ops_link_create
+9941,bpf_struct_ops_map_alloc,False,False,True,False,False,-22,True,False,8,load,other: kernel function strcmp args## pointer type INT char is not supported,bpf_struct_ops_map_alloc
+9947,bpf_struct_ops_map_seq_show_elem,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+9953,bpf_struct_ops_map_put_progs,False,False,True,True,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_struct_ops_map_put_progs.bounded.step
+9954,bpf_struct_ops_map_add_ksyms,False,False,True,True,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',bpf_struct_ops_map_add_ksyms.bounded.step
+9955,__bpf_struct_ops_map_free,False,False,True,False,False,-13,True,False,4,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+9963,bpf_cpumask_create,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,bpf_cpumask_create
+9973,bpf_cpumask_release,False,False,True,False,False,-13,True,False,1,load,other: pointer store: destination is not writable,bpf_cpumask_release
+9974,bpf_cpumask_release_dtor,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+9985,__bpf_core_types_are_compat,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+9986,bpf_core_parse_spec,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+9993,bpf_core_match_member,False,False,True,False,False,-22,True,False,4,load,call_structure: recursive call,
+9998,__bpf_core_types_match,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+9999,bpf_core_names_match,False,False,True,False,False,-22,True,False,2,load,ownership: Unreleased reference id=# alloc_insn=#,bpf_core_names_match
+10000,bpf_core_composites_match,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10005,bpf_iter_kmem_cache_destroy,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: # invalid mem access 'scalar',bpf_iter_kmem_cache_destroy
+10007,bpf_iter_kmem_cache_next,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: # invalid mem access 'scalar',bpf_iter_kmem_cache_next
+10011,kmem_cache_iter_seq_stop,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',kmem_cache_iter_seq_stop
+10012,kmem_cache_iter_seq_next,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## expected pointer to an iterator on stack,kmem_cache_iter_seq_next
+10013,kmem_cache_iter_seq_show,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',kmem_cache_iter_seq_show
+10026,ebpfos_admission_put,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,ebpfos_admission_put
+10029,ebpfos_admission_release,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,ebpfos_admission_release
+10035,ebpfos_binding_alloc_bpf,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,ebpfos_binding_alloc_bpf
+10040,ebpfos_admission_stage_bundle_locked,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: # invalid mem access 'scalar',ebpfos_admission_stage_bundle_locked
+10042,ebpfos_admission_burn_set_locked,False,False,True,True,False,-13,True,False,1,load,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",ebpfos_admission_burn_set_locked.bounded.step
+10049,bpf_ebpfos_executor_root_call,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+10050,bpf_ebpfos_executor_root_call_impl,False,False,True,False,False,-22,True,False,5,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+10051,ebpfos_executor_root_lease_begin,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,ebpfos_executor_root_lease_begin
+10052,ebpfos_executor_root_lease_end,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,ebpfos_executor_root_lease_end
+10053,__initstub__kmod_executor_root__540_830_ebpfos_executor_root_init7,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__initstub__kmod_executor_root__540_830_ebpfos_executor_root_init7
+10054,ebpfos_executor_root_publish_ioctl,False,False,False,False,False,,True,False,25,native-boundary,native-boundary: outside original still lacks checked binding,
+10055,ebpfos_executor_root_retire_work,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ebpfos_executor_root_retire_work
+10056,ebpfos_executor_root_bundle_release,False,False,True,True,False,-13,True,False,4,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",ebpfos_executor_root_bundle_release.bounded.step
+10057,ebpfos_executor_root_slot_get,False,False,True,False,False,-22,True,False,6,load,ownership: # must be referenced or trusted,ebpfos_executor_root_slot_get
+10059,ebpfos_executor_root_commit,False,False,True,False,False,-13,True,False,4,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",ebpfos_executor_root_commit
+10061,ebpfos_executor_root_lookup,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ebpfos_executor_root_lookup
+10064,ebpfos_executor_root_lease_try_begin,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10065,ebpfos_executor_root_quiesce,False,False,True,False,False,-22,True,False,9,load,ownership: # must be referenced or trusted,ebpfos_executor_root_quiesce
+10066,ebpfos_executor_root_resume,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,ebpfos_executor_root_resume
+10071,ebpfos_release,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',ebpfos_release
+10072,ebpfos_fops_route_call,False,False,True,False,False,-22,True,False,6,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+10075,ebpfos_component_entry_model,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+10111,ebpfos_component_typed_export,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+10178,bpf_ebpfos_effect_tty_emit,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+10186,ebpfos_effect_block_copy,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+10187,xa_insert,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+10198,ebpfos_effect_object_destroy,False,False,True,False,False,-22,True,False,7,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,ebpfos_effect_object_destroy
+10210,ebpfos_effect_fasync,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10225,ebpfos_fops_route_release,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+10232,ebpfos_fops_route_write,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+10233,ebpfos_fops_route_read,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+10234,ebpfos_fops_route_llseek,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+10236,ebpfos_fops_route_iter,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+10393,__initstub__kmod_pointer_tag__534_90_ptr_tag_register7,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__initstub__kmod_pointer_tag__534_90_ptr_tag_register7
+10397,ebpfos_component_typed_null_args,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',ebpfos_component_typed_null_args
+10398,ebpfos_component_context_null_args,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: # invalid mem access 'scalar',ebpfos_component_context_null_args
+10414,perf_tp_event_init,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10425,__perf_event_header__init_id,False,False,True,True,True,0,True,False,2,load,admitted,
+10429,ring_buffer_put,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10436,perf_log_throttle,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_log_throttle
+10437,perf_event__output_id_sample,False,False,True,False,False,-22,True,False,1,load,other: kernel function perf_output_copy args## pointer type UNKNOWN  is not supported,perf_event__output_id_sample
+10439,perf_report_aux_output_id,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: # invalid mem access 'scalar',perf_report_aux_output_id
+10440,perf_pmu_unregister,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+10443,perf_event_exit_event,False,False,True,False,False,-22,True,False,12,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+10446,put_pmu_ctx,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+10447,put_ctx,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+10453,detach_task_ctx_data,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10457,perf_event_stop,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10465,perf_uprobe_event_init,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+10469,perf_remove_from_context,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,perf_remove_from_context
+10471,__perf_remove_from_context,False,False,True,False,False,-13,True,False,7,load,other: pointer store: destination is not writable,__perf_remove_from_context
+10472,event_function_call,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+10474,task_function_call,False,False,True,False,False,-22,True,False,1,load,other: arg1 expected pointer to func,task_function_call
+10478,__perf_event_period,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',__perf_event_period
+10479,perf_event_unthrottle_group,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_event_unthrottle_group
+10481,perf_event_set_state,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,perf_event_set_state
+10488,event_sched_in,False,False,True,False,False,-13,True,False,8,load,pointer_provenance: # invalid mem access 'scalar',event_sched_in
+10499,pmu_dev_alloc,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+10500,perf_mux_hrtimer_handler,False,False,False,False,False,,True,False,9,native-boundary,native-boundary: outside original still lacks checked binding,
+10515,perf_event_mux_interval_ms_store,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+10522,perf_install_in_context,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+10524,add_event_to_ctx,False,False,True,False,False,-13,True,False,2,load,other: pointer store: stored value is untrusted or expired,add_event_to_ctx
+10527,perf_event_release_kernel,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+10529,perf_event_refresh,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+10530,_perf_event_refresh,False,False,True,True,True,0,True,False,1,load,admitted,
+10531,_perf_event_enable,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+10532,perf_event_read_value,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+10533,__perf_event_read_value,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,__perf_event_read_value
+10534,perf_event_read,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+10536,__perf_event_read,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,__perf_event_read
+10537,perf_event_period,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+10538,_perf_event_period,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10539,perf_event_pause,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+10540,_perf_event_disable,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+10541,perf_event_enable,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+10542,perf_event_disable,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+10544,perf_event_alloc,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+10545,find_get_context,False,False,True,False,False,-22,True,False,9,load,ownership: # must be referenced or trusted,find_get_context
+10549,perf_pending_irq,False,False,True,False,False,-13,True,False,2,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+10550,perf_pending_disable,False,False,True,False,False,-13,True,False,3,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+10551,perf_pending_task,False,False,True,False,False,-13,True,False,3,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+10552,perf_event_output_backward,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_event_output_backward
+10553,perf_event_output_forward,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_event_output_forward
+10554,perf_try_init_event,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+10560,perf_output_sample,False,False,True,False,False,-22,True,False,7,load,other: kernel function perf_output_copy args## pointer type UNKNOWN  is not supported,perf_output_sample
+10561,perf_output_sample_regs,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_output_sample_regs
+10562,perf_event_disable_local,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,perf_event_disable_local
+10579,__perf_event_task_sched_out,False,False,False,False,False,,True,False,10,native-boundary,native-boundary: outside original still lacks checked binding,
+10585,perf_event_sync_stat,False,False,True,False,False,-13,True,False,3,load,memory_bounds: access beyond BTF type bounds,perf_event_sync_stat
+10586,perf_event_switch_output,False,False,True,False,False,-22,True,False,6,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_event_switch_output
+10588,__perf_event_task_sched_in,False,False,False,False,False,,True,False,9,native-boundary,native-boundary: outside original still lacks checked binding,
+10591,perf_adjust_freq_unthr_events,False,False,True,False,False,-13,True,False,2,load,memory_bounds: access beyond BTF type bounds,perf_adjust_freq_unthr_events
+10592,perf_event_read_local,False,False,True,True,True,0,True,False,2,load,admitted,
+10593,perf_event_task_enable,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+10595,_perf_event_reset,False,False,True,True,True,0,True,False,2,load,admitted,
+10596,perf_event_addr_filters_apply,False,False,True,False,False,-22,True,False,12,load,ownership: # must be referenced or trusted,perf_event_addr_filters_apply
+10598,perf_event_task_disable,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+10603,perf_event_output,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_event_output
+10607,perf_event_task,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10608,perf_event_namespaces,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+10609,perf_event_namespaces_output,False,False,True,False,False,-22,True,False,6,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_event_namespaces_output
+10610,perf_event_task_output,False,False,True,False,False,-22,True,False,6,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_event_task_output
+10611,perf_event_comm,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+10612,perf_event_comm_output,False,False,True,False,False,-22,True,False,6,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_event_comm_output
+10613,perf_event_mmap,False,False,False,False,False,,True,False,12,native-boundary,native-boundary: outside original still lacks checked binding,
+10614,perf_event_mmap_output,False,False,True,False,False,-22,True,False,6,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_event_mmap_output
+10615,perf_event_aux_event,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_event_aux_event
+10616,perf_log_lost_samples,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_log_lost_samples
+10618,perf_event_ksymbol_output,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_event_ksymbol_output
+10619,perf_event_bpf_event,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+10620,perf_event_bpf_output,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_event_bpf_output
+10621,perf_event_text_poke,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10622,perf_event_text_poke_output,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_event_text_poke_output
+10628,___perf_sw_event,False,False,True,False,False,-13,True,False,2,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",___perf_sw_event
+10630,perf_event_set_bpf_prog,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+10631,__perf_event_set_bpf_prog,False,False,True,False,False,-13,True,False,1,load,btf_metadata: pointer store: stored value is not a BTF pointer,__perf_event_set_bpf_prog
+10632,perf_bp_event,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+10634,perf_copy_attr,False,False,True,False,False,-13,True,False,3,load,other: pointer store: destination is not writable,perf_copy_attr
+10636,perf_event_set_clock,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+10649,perf_mmap,False,False,False,False,False,,True,False,11,native-boundary,native-boundary: outside original still lacks checked binding,
+10651,perf_fasync,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: # invalid mem access 'scalar',perf_fasync
+10652,perf_mmap_rb,False,False,True,False,False,-13,True,False,5,load,other: pointer store: destination is not writable,perf_mmap_rb
+10655,map_range,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+10657,perf_mmap_close,False,False,True,False,False,-13,True,False,9,load,pointer_provenance: # invalid mem access 'scalar',perf_mmap_close
+10658,__perf_pmu_output_stop,False,False,True,False,False,-13,True,False,1,load,memory_bounds: access beyond BTF type bounds,__perf_pmu_output_stop
+10663,perf_event_modify_attr,False,False,True,False,False,-13,True,False,3,load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",
+10664,perf_event_modify_breakpoint,False,False,True,False,False,-13,True,False,3,load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",
+10665,__perf_read_group_add,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,__perf_read_group_add
+10674,inherit_task_group,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+10677,perf_event_exit_cpu,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+10679,perf_event_init,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+10680,perf_unwind_deferred_callback,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10683,task_clock_event_init,False,False,True,True,True,0,True,False,1,load,admitted,
+10684,task_clock_event_add,False,False,True,True,True,0,True,False,2,load,admitted,
+10685,task_clock_event_del,False,False,True,True,True,0,True,False,2,load,admitted,
+10686,task_clock_event_start,False,False,True,True,True,0,True,False,1,load,admitted,
+10687,task_clock_event_stop,False,False,True,True,True,0,True,False,2,load,admitted,
+10688,task_clock_event_read,False,False,True,True,True,0,True,False,2,load,admitted,
+10690,perf_swevent_cancel_hrtimer,False,False,True,False,False,-22,True,False,2,load,other: kernel function __hrtimer_get_remaining args## expected pointer to STRUCT hrtimer but # ha,perf_swevent_cancel_hrtimer
+10692,perf_swevent_init_hrtimer,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10693,perf_swevent_hrtimer,False,False,True,False,False,-13,True,False,4,load,other: # is ptr_<type> invalid negative access: off=-#,perf_swevent_hrtimer
+10695,cpu_clock_event_init,False,False,True,True,True,0,True,False,1,load,admitted,
+10696,cpu_clock_event_add,False,False,True,True,True,0,True,False,3,load,admitted,
+10697,cpu_clock_event_del,False,False,True,True,True,0,True,False,2,load,admitted,
+10698,cpu_clock_event_start,False,False,True,True,True,0,True,False,2,load,admitted,
+10699,cpu_clock_event_stop,False,False,True,True,True,0,True,False,2,load,admitted,
+10700,cpu_clock_event_read,False,False,True,True,True,0,True,False,1,load,admitted,
+10702,perf_swevent_init,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10705,swevent_hlist_get,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,swevent_hlist_get
+10706,sw_perf_event_destroy,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,sw_perf_event_destroy
+10708,perf_callchain_deferred_output,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,perf_callchain_deferred_output
+10710,perf_aux_output_skip,False,False,True,False,False,-13,True,False,1,load,other: pointer store: destination is not writable,perf_aux_output_skip
+10713,perf_aux_output_end,False,False,True,False,False,-13,True,False,5,load,other: pointer store: destination is not writable,perf_aux_output_end
+10714,rb_free_aux,False,False,True,True,True,0,True,False,1,load,admitted,
+10716,perf_aux_output_begin,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,perf_aux_output_begin
+10717,perf_output_begin_forward,False,False,True,False,False,-13,True,False,4,load,other: pointer store: destination is not writable,perf_output_begin_forward
+10719,perf_output_put_handle,False,False,True,False,False,-13,True,False,1,load,other: pointer store: destination is not writable,perf_output_put_handle
+10720,perf_output_begin_backward,False,False,True,False,False,-13,True,False,4,load,other: pointer store: destination is not writable,perf_output_begin_backward
+10721,perf_output_begin,False,False,True,False,False,-13,True,False,4,load,other: pointer store: destination is not writable,perf_output_begin
+10723,perf_output_end,False,False,True,True,True,0,True,False,1,load,admitted,
+10724,perf_output_copy_aux,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',perf_output_copy_aux
+10733,put_callchain_buffers,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+10740,register_wide_hw_breakpoint,False,False,True,False,False,-22,True,False,5,load,unresolved_symbol: unresolved extern or call binding,
+10741,register_user_hw_breakpoint,False,False,True,False,False,-22,True,False,1,load,unresolved_symbol: unresolved extern or call binding,
+10742,modify_user_hw_breakpoint,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,modify_user_hw_breakpoint
+10744,hw_breakpoint_parse,False,False,True,False,False,-22,True,False,3,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+10746,toggle_bp_slot,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+10747,__reserve_bp_slot,False,False,True,False,False,-13,True,False,2,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",__reserve_bp_slot
+10751,reserve_bp_slot,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,reserve_bp_slot
+10752,release_bp_slot,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,release_bp_slot
+10753,dbg_reserve_bp_slot,False,False,True,True,True,0,True,False,2,load,admitted,
+10754,bp_constraints_is_locked,False,False,True,True,True,0,True,False,1,load,admitted,
+10755,dbg_release_bp_slot,False,False,True,True,True,0,True,False,2,load,admitted,
+10756,register_perf_hw_breakpoint,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+10758,init_hw_breakpoint,False,False,True,True,True,0,True,False,3,load,admitted,
+10759,hw_breakpoint_event_init,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10760,hw_breakpoint_add,False,False,True,True,True,0,True,False,2,load,admitted,
+10761,hw_breakpoint_del,False,False,True,True,True,0,True,False,1,load,admitted,
+10764,bp_perf_event_destroy,False,False,True,True,True,0,True,False,1,load,admitted,
+10768,put_uprobe,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10769,uprobe_free_deferred,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+10771,uprobe_free_srcu,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+10773,install_breakpoint,False,False,True,False,False,-22,True,False,8,load,ownership: # must be referenced or trusted,install_breakpoint
+10775,is_trap_insn,False,False,True,True,True,0,True,False,1,load,admitted,
+10781,verify_opcode,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,verify_opcode
+10799,free_ret_instance,False,False,True,False,False,-22,True,False,2,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+10803,alloc_utask,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+10814,handle_syscall_uprobe,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+10824,ct_idle_exit,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+10825,ct_kernel_enter,False,False,True,False,False,-22,True,False,1,load,other: # is not a scalar,
+10828,ct_kernel_exit,False,False,True,False,False,-22,True,False,2,load,other: # is not a scalar,
+10830,ct_nmi_exit,False,False,True,True,True,0,True,False,1,load,admitted,
+10831,ct_nmi_enter,False,False,True,True,True,0,True,False,1,load,admitted,
+10832,ct_irq_enter,False,False,True,True,True,0,True,False,1,load,admitted,
+10833,ct_irq_exit,False,False,True,True,True,0,True,False,1,load,admitted,
+10834,ct_irq_enter_irqson,False,False,True,True,True,0,True,False,1,load,admitted,
+10835,ct_irq_exit_irqson,False,False,True,True,True,0,True,False,1,load,admitted,
+10838,devm_memunmap,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+10839,devm_memremap_release,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,devm_memremap_release
+10841,devm_memremap,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+10881,filemap_add_folio,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+10882,folio_wait_bit_common,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+10886,__filemap_add_folio,False,False,False,False,False,,True,False,8,native-boundary,native-boundary: outside original still lacks checked binding,
+10891,page_cache_prev_miss,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,page_cache_prev_miss
+10892,page_cache_next_miss,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,page_cache_next_miss
+10894,kiocb_write_and_wait,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',kiocb_write_and_wait
+10900,filemap_get_folios_tag,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,filemap_get_folios_tag
+10901,kiocb_invalidate_pages,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',kiocb_invalidate_pages
+10902,filemap_invalidate_pages,False,False,True,True,True,0,True,False,3,load,admitted,
+10905,generic_file_write_iter,False,False,True,False,False,-22,True,False,6,load,ownership: # must be referenced or trusted,generic_file_write_iter
+10906,__generic_file_write_iter,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,__generic_file_write_iter
+10907,generic_file_direct_write,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,generic_file_direct_write
+10909,generic_file_readonly_mmap_prepare,False,False,True,True,True,0,True,False,1,load,admitted,
+10911,filemap_fault,False,False,True,False,False,-22,True,False,14,load,ownership: # must be referenced or trusted,filemap_fault
+10917,filemap_fault_recheck_pte_none,False,False,True,True,True,0,True,False,3,load,admitted,
+10918,do_sync_mmap_readahead,False,False,True,False,False,-13,True,False,5,load,other: pointer store: destination is not writable,do_sync_mmap_readahead
+10920,generic_file_read_iter,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,generic_file_read_iter
+10921,filemap_read,False,False,True,False,False,-22,True,False,7,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,filemap_read
+10922,filemap_get_pages,False,False,True,False,False,-22,True,False,15,load,ownership: # must be referenced or trusted,filemap_get_pages
+10923,filemap_end_dropbehind,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,filemap_end_dropbehind
+10924,filemap_get_read_batch,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,filemap_get_read_batch
+10932,folio_end_writeback_no_dropbehind,False,False,True,True,True,0,True,False,4,load,admitted,
+10933,folio_end_writeback,False,False,True,True,True,0,True,False,3,load,admitted,
+10934,folio_end_dropbehind,False,False,True,True,True,0,True,False,2,load,admitted,
+10937,filemap_splice_read,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,filemap_splice_read
+10942,filemap_invalidate_inode,False,False,True,False,False,-22,True,False,6,load,ownership: # must be referenced or trusted,filemap_invalidate_inode
+10943,filemap_get_folios_contig,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,filemap_get_folios_contig
+10954,file_check_and_advance_wb_err,False,False,True,False,False,-3,True,False,3,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+10959,__filemap_set_wb_err,False,False,True,False,False,-22,True,False,2,load,other: kernel function errseq_set args## pointer type INT unsigned int is not supported,__filemap_set_wb_err
+10961,__filemap_remove_folio,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+10966,delete_from_page_cache_batch,False,False,False,False,False,,True,False,10,native-boundary,native-boundary: outside original still lacks checked binding,
+10972,mapping_seek_hole_data,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,mapping_seek_hole_data
+10978,mempool_init_node,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+10983,mempool_free,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+10984,mempool_destroy,False,False,True,False,False,-22,True,False,2,load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,mempool_destroy
+10986,mempool_alloc_preallocated,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,mempool_alloc_preallocated
+10987,mempool_alloc_from_pool,False,False,True,False,False,-13,True,False,5,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",mempool_alloc_from_pool
+10989,mempool_alloc_noprof,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,mempool_alloc_noprof
+10990,mempool_alloc_bulk_noprof,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,mempool_alloc_bulk_noprof
+11039,__oom_reap_task_mm,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__oom_reap_task_mm
+11049,queue_oom_reaper,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+11052,wake_oom_reaper,False,False,True,False,False,-22,True,False,5,load,other: arg1 expected pointer to func,wake_oom_reaper
+11056,__x64_sys_process_mrelease,False,False,True,False,False,-22,True,False,12,load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),__x64_sys_process_mrelease
+11057,vfs_fadvise,False,False,True,False,False,-3,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+11058,generic_fadvise,False,False,True,False,False,-3,True,False,7,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+11061,copy_from_kernel_nofault,False,False,True,False,False,-13,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+11064,strncpy_from_kernel_nofault,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+11067,writeback_iter,False,False,True,False,False,-13,True,False,8,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",writeback_iter
+11068,tag_pages_for_writeback,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,tag_pages_for_writeback
+11070,folio_clear_dirty_for_io,False,False,True,False,False,-13,True,False,5,load,pointer_provenance: # bitwise operator &= on pointer prohibited,folio_clear_dirty_for_io
+11074,wb_writeout_inc,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,wb_writeout_inc
+11078,folio_redirty_for_writepage,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,folio_redirty_for_writepage
+11079,filemap_dirty_folio,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,filemap_dirty_folio
+11080,__folio_mark_dirty,False,False,True,False,False,-22,True,False,8,load,ownership: # must be referenced or trusted,__folio_mark_dirty
+11083,bdi_set_max_ratio,False,False,True,True,True,0,True,False,1,load,admitted,
+11095,__folio_start_writeback,False,False,True,False,False,-13,True,False,9,load,pointer_provenance: # bitwise operator &= on pointer prohibited,__folio_start_writeback
+11100,wb_domain_init,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+11101,writeout_period,False,False,True,False,False,-13,True,False,2,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+11104,bdi_set_max_ratio_no_scale,False,False,True,True,True,0,True,False,1,load,admitted,
+11109,bdi_set_max_bytes,False,False,True,True,True,0,True,False,2,load,admitted,
+11116,page_writeback_init,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+11125,__folio_end_writeback,False,False,True,False,False,-13,True,False,10,load,pointer_provenance: # bitwise operator &= on pointer prohibited,__folio_end_writeback
+11128,set_page_writeback,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,set_page_writeback
+11131,redirty_page_for_writepage,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,redirty_page_for_writepage
+11134,end_page_writeback,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,end_page_writeback
+11135,clear_page_dirty_for_io,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,clear_page_dirty_for_io
+11157,readahead_expand,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,readahead_expand
+11158,page_cache_sync_ra,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,page_cache_sync_ra
+11160,force_page_cache_ra,False,False,True,True,True,0,True,False,1,load,admitted,
+11161,do_page_cache_ra,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,do_page_cache_ra
+11162,page_cache_ra_order,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,page_cache_ra_order
+11164,page_cache_ra_unbounded,False,False,True,False,False,-22,True,False,6,load,ownership: # must be referenced or trusted,page_cache_ra_unbounded
+11166,read_pages,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,read_pages
+11167,page_cache_async_ra,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,page_cache_async_ra
+11170,ksys_readahead,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: # invalid mem access 'scalar',ksys_readahead
+11171,__x64_sys_readahead,False,False,True,True,True,0,True,False,1,load,admitted,
+11188,folio_activate,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+11191,folio_batch_move_lru,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+11195,folio_add_lru,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+11199,lru_add_drain_cpu,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+11204,folio_rotate_reclaimable,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+11207,folio_add_lru_vma,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+11208,deactivate_file_folio,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+11209,folio_deactivate,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+11210,folio_mark_lazyfree,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+11211,lru_add_drain_cpu_zone,False,False,True,True,True,0,True,False,3,load,admitted,
+11213,__lru_add_drain_all,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+11219,pagecache_isize_extended,False,False,True,True,True,0,True,False,5,load,admitted,
+11222,truncate_folio_batch_exceptionals,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+11224,truncate_inode_partial_folio,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+11231,clear_shadow_entries,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+11234,invalidate_inode_pages2,False,False,True,True,True,0,True,False,1,load,admitted,
+11340,kswapd,False,False,False,False,False,,True,False,13,native-boundary,native-boundary: outside original still lacks checked binding,
+11341,prepare_kswapd_sleep,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,prepare_kswapd_sleep
+11349,folio_putback_lru,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+11350,move_folios_to_lru,False,False,True,False,False,-22,True,False,7,load,ownership: # must be referenced or trusted,move_folios_to_lru
+11353,kswapd_try_clear_hopeless,False,False,True,True,True,0,True,False,2,load,admitted,
+11354,kswapd_clear_hopeless,False,False,True,True,True,0,True,False,1,load,admitted,
+11357,__remove_mapping,False,False,True,False,False,-22,True,False,7,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+11362,drop_slab,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,drop_slab
+11367,reclaim_pages,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+11369,try_to_free_pages,False,False,True,False,False,-13,True,False,10,load,memory_bounds: access beyond BTF type bounds,try_to_free_pages
+11373,wakeup_kswapd,False,False,True,False,False,-13,True,False,3,load,other: pointer store: destination is not writable,wakeup_kswapd
+11377,user_proactive_reclaim,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+11379,shrinker_free,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+11393,shmem_get_folio_gfp,False,False,False,False,False,,True,False,15,native-boundary,native-boundary: outside original still lacks checked binding,
+11394,shmem_add_to_page_cache,False,False,True,False,False,-22,True,False,6,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+11395,shmem_inode_acct_blocks,False,False,True,False,False,-13,True,False,5,load,other: # is ptr_<type> invalid negative access: off=-#,shmem_inode_acct_blocks
+11405,shmem_file_llseek,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: # invalid mem access 'scalar',shmem_file_llseek
+11415,shmem_falloc_wait,False,False,False,False,False,,True,False,9,native-boundary,native-boundary: outside original still lacks checked binding,
+11433,shmem_get_link,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+11444,shmem_partial_swap_usage,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,shmem_partial_swap_usage
+11446,shmem_unlock_mapping,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,shmem_unlock_mapping
+11448,shmem_lock,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',shmem_lock
+11452,shmem_parse_monolithic,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+11453,shmem_get_tree,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+11454,shmem_reconfigure,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+11456,shmem_put_super,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,shmem_put_super
+11464,shmem_fh_to_dentry,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+11484,mmap_action_prepare,False,False,True,True,True,0,True,False,3,load,admitted,
+11500,compat_vma_mmap,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',compat_vma_mmap
+11501,__compat_vma_mmap,False,False,True,False,False,-13,True,False,3,load,other: pointer store: destination is not writable,__compat_vma_mmap
+11510,sync_overcommit_as,False,False,True,True,True,0,True,False,1,load,admitted,
+11519,get_cmdline,False,False,True,False,False,-22,True,False,6,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,get_cmdline
+11520,memcmp_pages,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,memcmp_pages
+11541,__inc_zone_page_state,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__inc_zone_page_state
+11545,__dec_zone_page_state,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__dec_zone_page_state
+11552,cpu_vm_stats_fold,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,cpu_vm_stats_fold
+11559,refresh_cpu_vm_stats,False,False,True,False,False,-13,True,False,2,load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,refresh_cpu_vm_stats
+11565,start_shepherd_timer,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+11571,zoneinfo_show,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+11582,frag_show,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+11588,bdi_register_va,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+11591,strict_limit_store,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,strict_limit_store
+11594,max_bytes_store,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,max_bytes_store
+11596,min_bytes_store,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,min_bytes_store
+11598,max_ratio_fine_store,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,max_ratio_fine_store
+11600,max_ratio_store,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,max_ratio_store
+11607,bdi_put,False,False,True,False,False,-22,True,False,2,load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,bdi_put
+11610,bdi_init,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+11613,__initstub__kmod_backing_dev__599_490_bdi_class_init2,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__initstub__kmod_backing_dev__599_490_bdi_class_init2
+11616,early_init_on_free,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",early_init_on_free
+11617,early_init_on_alloc,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",early_init_on_alloc
+11620,cmdline_parse_core,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,cmdline_parse_core
+11697,pcpu_alloc_area,False,False,True,False,False,-13,True,False,8,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",pcpu_alloc_area
+11699,pcpu_create_chunk,False,False,True,False,False,-13,True,False,6,load,pointer_provenance: # invalid mem access '<symbol>',pcpu_create_chunk
+11700,pcpu_populate_chunk,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+11702,pcpu_free_area,False,False,True,False,False,-13,True,False,6,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",pcpu_free_area
+11706,pcpu_chunk_refresh_hint,False,False,True,True,True,0,True,False,2,load,admitted,
+11708,pcpu_get_pages,False,False,True,False,False,-13,True,False,1,load,btf_metadata: pointer store: stored value is not a BTF pointer,pcpu_get_pages
+11711,pcpu_balance_workfn,False,False,True,False,False,-22,True,False,14,load,ownership: # must be referenced or trusted,pcpu_balance_workfn
+11712,pcpu_balance_free,False,False,True,False,False,-22,True,False,9,load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,pcpu_balance_free
+11713,pcpu_depopulate_chunk,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+11714,pcpu_chunk_depopulated,False,False,True,False,False,-22,True,False,1,load,other: kernel function __bitmap_clear args## pointer type INT unsigned long is not supported,pcpu_chunk_depopulated
+11720,pcpu_block_refresh_hint,False,False,True,False,False,-22,True,False,3,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",

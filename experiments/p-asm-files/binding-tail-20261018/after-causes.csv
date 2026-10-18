@@ -1,0 +1,78 @@
+phase,cause,functions
+compile,native-boundary: outside original still lacks checked binding,299
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,185
+compiled load,ownership: # must be referenced or trusted,119
+compiled load,pointer_provenance: # invalid mem access 'scalar',93
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,76
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,68
+compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),46
+compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",28
+compiled load,memory_bounds: access beyond BTF type bounds,23
+compiled load,other: pointer store: destination is not writable,17
+compile,source-image-link: unresolved descriptor or CPU coordinate,16
+compiled load,btf_prototype: arg## has invalid combination of tags,15
+compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",12
+compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,12
+compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,12
+compiled load,other: # cannot write into rdonly_untrusted_mem,10
+compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",10
+compiled load,other: # type=scalar expected=fp,9
+compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",9
+compiled load,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,8
+compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,7
+compiled load,other: # is ptr_<type> invalid negative access: off=-#,7
+compiled load,other: pointer store: immediate is not a nullable null pointer,6
+compiled load,unresolved_symbol: unresolved extern or call binding,6
+compiled load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,6
+compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,5
+compiled load,pointer_provenance: # invalid mem access '<symbol>',4
+compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",4
+compiled load,other: # is not a scalar,3
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),3
+compiled load,other: arg1 expected pointer to func,3
+compiled load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,3
+compiled load,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",3
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,3
+compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,3
+compiled load,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,3
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),3
+compiled load,ownership: Unreleased reference id=# alloc_insn=#,3
+compiled load,pointer_provenance: # bitwise operator &= on pointer prohibited,3
+compiled load,offset_bounds: value -# makes mem pointer be out of bounds,2
+compiled load,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",2
+compiled load,offset_bounds: value -# makes ptr_ pointer be out of bounds,2
+compiled load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2
+compiled load,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",2
+compiled load,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,2
+compiled load,btf_prototype: arg## expected pointer to map value or allocated object,2
+compiled load,btf_prototype: arg## expected pointer to stack or const struct bpf_dynptr,2
+compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,2
+compiled load,other: kernel function perf_event_ksymbol args## pointer type INT char is not supported,2
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),2
+compiled load,other: kernel function perf_output_copy args## pointer type UNKNOWN  is not supported,2
+compiled load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,2
+compiled load,other: kernel function user_buffer_init args## pointer type PTR  is not supported,1
+compiled load,other: kernel function user_buffer_put args## pointer type PTR  is not supported,1
+compiled load,other: # cannot write into rdonly_mem,1
+compiled load,other: kernel function tracing_nsecs_read args## pointer type INT unsigned long is not supported,1
+compiled load,btf_metadata: pointer store: incompatible BTF pointee,1
+compiled load,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1
+compiled load,other: kernel function ftrace_func_mapper_add_ip args## expected pointer to STRUCT ftrace_func_ma,1
+compiled load,memory_alignment: misaligned access off (#; #)+# size #,1
+compiled load,other: kernel function copy_array args## pointer type UNKNOWN  is not supported,1
+compiled load,loop_bound: infinite loop detected at insn #,1
+compiled load,other: kernel function bpf_mkobj_ops args## pointer type UNKNOWN  is not supported,1
+compiled load,verifier_limit: The sequence of # jumps is too complex.,1
+compiled load,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,1
+compiled load,other: negative offset trusted_ptr_ ptr # off=-# disallowed,1
+compiled load,other: kernel function kvrealloc_node_align_noprof args## pointer type UNKNOWN  is not supported,1
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),1
+compiled load,"btf_prototype: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",1
+compiled load,other: kernel function strcmp args## pointer type INT char is not supported,1
+compiled load,call_structure: recursive call,1
+compiled load,btf_prototype: arg## expected pointer to an iterator on stack,1
+compiled load,other: pointer store: stored value is untrusted or expired,1
+compiled load,other: kernel function __hrtimer_get_remaining args## expected pointer to STRUCT hrtimer but # ha,1
+compiled load,other: kernel function errseq_set args## pointer type INT unsigned int is not supported,1
+compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,1
+compiled load,other: kernel function __bitmap_clear args## pointer type INT unsigned long is not supported,1
