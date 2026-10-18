@@ -1,0 +1,10 @@
+check,passed,detail
+recovered_authority-controls,1,SCALAR_STORE_AUTHORITY_WIDTHS checks=21
+after-source/summary.json.gz,1,"{'selected': 109, 'compiled': 97, 'admitted': 15}"
+before-source/summary.json.gz,1,"{'selected': 109, 'compiled': 97, 'admitted': 11}"
+full_record_differential_retained,1,2048 complete96-byte records
+shared_named_switch_receipt,1,8→0→8→0; all six workload windows
+direct_handoffs_retained,1,63 hash-checked compressed artifacts
+retired_paths_absent,1,25913 files/links
+foreign_or_canonical_removal,1,0; symlink targets not followed
+own_build_trees_remaining,1,0
