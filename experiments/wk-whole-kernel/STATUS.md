@@ -27,7 +27,7 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 [Peer disruption](../eval/dup3-switch-disruption/analysis.md):4 KVM boots;32 priced transitions. Activate/restore API1.28–1.48/120–124ms;largest three-peer interval inside requests1.225ms. Controls/tails retained;isolated pause unmeasured;0new links.
 
-[Round delta](../../docs/history/wk-runs/wk-round-20261018T054700Z/analysis.md):**+50 linked/+2 witnesses** (3,039→3,089). First6,528 matched:compiled3871→3964,own1958→2052;106gains/12losses. [Every loss/owner](../../docs/history/wk-runs/wk-round-20261018T054700Z/regressions.csv);5 recovered in scoped variants.
+[Round delta](../../docs/history/wk-runs/wk-round-20261018T061049Z/analysis.md):**+3 linked/+0 witnesses** (3,089→3,092). First7,104 matched:compiled4166→4259,own2063→2163;112gains/12losses. [Every loss/owner](../../docs/history/wk-runs/wk-round-20261018T061049Z/regressions.csv);5 recovered in scoped variants.
 
 [Open entry wave](open-entry-wave/analysis.md): **10 new checked links,0 witnesses**;31 source-admitted/22 emitted/12 entry-body admitted/10 complete loads. Three KVM arms,100 entry-byte checks,rollback0errors. Largest gap:7 unregistered KOperation IDs(P);9 preparation/12 entry-load refusals retained. Cost/application benefit unmeasured.
 
@@ -41,7 +41,7 @@ All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
 [Caller repair](caller-input-replay/analysis.md):+26 own/full-load admissions of106,+3 checked links(+1VFS);10 BusyBox stops advance,0new/0regressed. [Image-variant ABI](entry-abi-refresh/analysis.md):+5links(+1VFS);3missing sites. Neither adds execution witnesses.
 
-unverified: hint-able 856 / not hint-able 1,139 / unknown 72; hint ceiling 856 additional (conditional upper bound; later stops censored; 7,040/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
+unverified: hint-able 868 / not hint-able 1,155 / unknown 73; hint ceiling 868 additional (conditional upper bound; later stops censored; 7,104/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
 
 Target **kernel/sched**: strict827-function cut **814 compiled /366 own /82 closure-complete**,declared native boundary satisfied. [Actual counts/kinds/delta](scheduler-bulk-bindings/analysis.md). Own gain/loss:21/1 logic,0/0 trace wrappers (compiler/image changed). **525 compiled/unlinked:330 rejected /87 not checked /108 admitted.** [Current source/entry causes](scheduler-bulk-bindings/gap/analysis.md).
 
