@@ -1,16 +1,16 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,2615,P
+compile,native-boundary: outside original function lacks a checked native binding,2638,P
 compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1119,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,585,U
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,616,U
 compile,codegen: unsupported argument ABI,87,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,25,V
-compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,20,SC
+compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,22,SC
 compile,codegen: BPF stack limit exceeded,15,U
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 compile,assembly: typed CPU/context storage binding required,5,U
+compile,codegen: unsupported LLVM opcode,4,U
 compile,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 compile,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
-compile,codegen: unsupported LLVM opcode,3,U
 compile,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P
 compile,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 compile,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
@@ -26,10 +26,10 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,515,V
-compiled load,ownership: # must be referenced or trusted,381,U
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,516,V
+compiled load,ownership: # must be referenced or trusted,382,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,196,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',183,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',185,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",125,V
 compiled load,other: pointer store: destination is not writable,120,V
 compiled load,other: # type=scalar expected=fp,117,V
@@ -59,8 +59,8 @@ compiled load,verifier_limit: The sequence of # jumps is too complex.,15,U
 compiled load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,13,V
 compiled load,btf_metadata: pointer store: incompatible BTF pointee,12,V
 compiled load,other: # is not a scalar,12,V
+compiled load,memory_alignment: misaligned access off (#; #)+# size #,11,V
 compiled load,other: arg1 expected pointer to func,11,V
-compiled load,memory_alignment: misaligned access off (#; #)+# size #,10,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (map_value),9,V
 compiled load,other: pointer store: immediate is not a nullable null pointer,7,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),7,V

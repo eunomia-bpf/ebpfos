@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+10184,ebpfos_effect_mutex_put,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10185,ebpfos_effect_mutex_get,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10186,ebpfos_effect_block_copy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10187,xa_insert,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10188,ebpfos_effect_bio_copy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10189,__initstub__kmod_services__636_1631_ebpfos_effect_init7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10190,ebpfos_effect_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10191,ebpfos_atomic_kfunc_filter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10192,ebpfos_nonsleep_kfunc_filter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10193,ebpfos_effect_kfunc_filter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10194,ebpfos_effect_kfunc_allowed,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10195,ebpfos_effect_wait_ref_get,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10196,ebpfos_effect_object_lookup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10197,ebpfos_effect_object_put,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10198,ebpfos_effect_object_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10199,ebpfos_effect_wait_ref_put,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10200,ebpfos_effect_wait_ref_sequence,1,admitted,0,,,,
+10201,ebpfos_effect_wait_ref_wait,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,15,V
+10202,ebpfos_effect_wait_ref_wake,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,20,20,V
+10203,ebpfos_effect_handle_get,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10204,ebpfos_effect_handle_put,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10205,ebpfos_effect_scope_enter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10206,ebpfos_effect_scope_set_nowait,1,admitted,0,,,,
+10207,ebpfos_effect_scope_enter_bio,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10208,ebpfos_effect_scope_exit,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10209,ebpfos_effect_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+10210,ebpfos_effect_fasync,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10211,bpf_ebpfos_effect_atomic_cmpxchg8,0,not_compiled,,codegen: unsupported LLVM opcode,,,U
+10212,__initstub__kmod_atomic_byte__534_59_ebpfos_atomic_byte_init7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10213,ebpfos_atomic_byte_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10214,ebpfos_atomic_byte_filter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10215,bpf_ebpfos_import_fget,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+10216,bpf_ebpfos_import_fput,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,7,7,V
+10217,__initstub__kmod_imports_generated__430_89_ebpfos_import_init7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10218,ebpfos_import_filter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10219,__initstub__kmod_fops_route__503_754_ebpfos_fops_route_init6,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10220,ebpfos_fops_route_ioctl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10221,ebpfos_fops_route_attach_flags,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10222,ebpfos_fops_route_quiesce,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10223,ebpfos_fops_route_switch,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10224,ebpfos_fops_route_resume,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10225,ebpfos_fops_route_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10226,ebpfos_fops_route_detach,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10227,ebpfos_fops_bridge_cleanup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10228,ebpfos_fops_route_invoke,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10229,ebpfos_fops_bridge_poll,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10230,ebpfos_fops_route_read_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10231,ebpfos_fops_route_write_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10232,ebpfos_fops_route_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10233,ebpfos_fops_route_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10234,ebpfos_fops_route_llseek,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10235,ebpfos_fops_route_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+10236,ebpfos_fops_route_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10237,ebpfos_fops_bridge_wake,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',16,16,V
+10238,ebpfos_fops_route_attach,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10239,ebpfos_fops_route_linux_entries,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10240,ebpfos_restricted_irq_wake,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10241,ebpfos_restricted_irq_event_unregister,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10242,ebpfos_restricted_irq_event_register,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10243,ebpfos_restricted_irq_event,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10244,__initstub__kmod_restricted_irq_event__553_393_restricted_irq_event_init6,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10245,control_ioctl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10246,ebpfos_restricted_completion_unregister,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10247,ebpfos_restricted_completion_register,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
