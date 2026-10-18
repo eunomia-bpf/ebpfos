@@ -86,7 +86,9 @@ def main():
  def prepare(row):
   d=o/str(row['id']);d.mkdir(exist_ok=True);b=w/str(row['id']);b.mkdir(exist_ok=True);name=row['function'];stage='source'
   try:
-   source=a.units/(str(row['id'])+'.bc');assert hashlib.sha256(source.read_bytes()).hexdigest()==row['ir_sha256']
+   source=a.units/(str(row['id'])+'.bc')
+   if hashlib.sha256(source.read_bytes()).hexdigest()!=row['ir_sha256']:
+    raise ValueError('retained source differs from manifest: '+name)
    # A stale or incompatible field in an unrelated original must not gate
    # this original. Filter existing owning rows only; infer no permissions.
    stage='source-fields';own_authority=authority.get(name,[])

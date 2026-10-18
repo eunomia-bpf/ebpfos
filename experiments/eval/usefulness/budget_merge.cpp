@@ -33,6 +33,17 @@ int main(int argc,char **argv) {
  if(matches.size()!=1)return 7;
  auto *comparison=matches.front();auto *left=cast<Instruction>(comparison->getOperand(0));
  auto *right=cast<Instruction>(comparison->getOperand(1));auto *block=left->getParent();
+ // The source vmg pointer may have moved into a scalar transport packet.
+ // Recover its actual typed GEP base rather than assuming native argument 0.
+ Value *vmg=nullptr;
+ for(auto &bb:*function)for(auto &instruction:bb)
+  if(auto *gep=dyn_cast<GetElementPtrInst>(&instruction))
+   if(auto *type=dyn_cast<StructType>(gep->getSourceElementType()))
+    if(type->hasName()&&type->getName()=="struct.vma_merge_struct"){
+     if(vmg&&vmg!=gep->getPointerOperand())return 10;
+     vmg=gep->getPointerOperand();
+    }
+ if(!vmg||!vmg->getType()->isPointerTy())return 11;
  auto *original=block->splitBasicBlock(block->getTerminator(),"merge.original");
  block->getTerminator()->eraseFromParent();
  auto *budget=BasicBlock::Create(context,"merge.budget",function,original);
@@ -42,7 +53,7 @@ int main(int argc,char **argv) {
  auto *equal=condition.CreateICmpEQ(left,right);
  condition.CreateCondBr(condition.CreateAnd(equal,condition.CreateIsNotNull(left)),budget,original);
  IRBuilder<> check(budget);check.SetCurrentDebugLocation(comparison->getDebugLoc());
- auto *allowed=check.CreateCall(guard,{function->getArg(0)});
+ auto *allowed=check.CreateCall(guard,{vmg});
  check.CreateCondBr(check.CreateICmpNE(allowed,check.getInt32(0)),defer,original);
  if(verifyModule(*module,&errs()))return 8;
  std::error_code ec;raw_fd_ostream output(argv[3],ec,sys::fs::OF_None);

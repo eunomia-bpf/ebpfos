@@ -1,0 +1,6 @@
+arm,variant,configured_map_limit,pages,completed,errno,data_ok,initial_vmas,final_vmas_before_unmap,remaining_region_vmas
+native,native,65530,65658,65658,0,1,13,13,0
+compiled,original,65530,65658,65658,0,1,13,13,0
+compiled,guarded64,65530,65658,65658,0,1,13,64,0
+compiled,unbounded,65530,65658,65518,12,1,13,65531,0
+compiled,native-restored,65530,65658,65658,0,1,13,13,0

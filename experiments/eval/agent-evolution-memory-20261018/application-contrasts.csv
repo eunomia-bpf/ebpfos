@@ -1,0 +1,5 @@
+arm,paired_windows,proposal_over_native,unchanged_over_native,scope
+counted,48,0.6226300954517208,1.1381520508496343,inner application work; pricing arm has no observer; not an isolated function-call cost
+native-after,48,1.0042555246733342,1.006581219613347,inner application work; pricing arm has no observer; not an isolated function-call cost
+native-before,48,1.031039374095506,1.0048709843387456,inner application work; pricing arm has no observer; not an isolated function-call cost
+priced,48,0.6005085866447233,1.0426052120507052,inner application work; pricing arm has no observer; not an isolated function-call cost

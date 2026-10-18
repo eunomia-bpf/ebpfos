@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-task-file-success-costs-20261018T145832Z,older pushed inactive WK scoped raw;latest scoped payloads are task-select timing and agent evolution,3275,33419264,"allocated path bytes,not unique storage or net reclamation"

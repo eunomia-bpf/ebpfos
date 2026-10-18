@@ -1,0 +1,3 @@
+metric,value,scope
+charged_current_preparation_ns,6511170838,"complete incremental source policy compilation,LLVM proposal transform,shared preparation and derived object/catalog materialization;first-round shared construction/failures remain charged there,guest transport excluded"
+whole_study_wall_through_this_extract_ns,1377016537466,"includes native/count validation boots,actual future jobs,manual inspection and extraction;not deployment-only cost"

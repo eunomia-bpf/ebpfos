@@ -1,0 +1,14 @@
+{
+  "parent_proposal": "../proposal.json",
+  "function": "is_mergeable_anon_vma",
+  "feedback": "bound the policy to observed map footprint plus16 maps of slack,rounded up to a power of two",
+  "peak_observed_vmas": 33,
+  "policy_map_limit": 64,
+  "previous_policy_map_limit": 128,
+  "future_jobs": 5000,
+  "minimum_gain": 0.05,
+  "minimum_win_fraction": 0.75,
+  "scope": "global native entry;exclusive-mm and actual map-limit headroom guards retained",
+  "cost_rule": "charge every current incremental command;first-round tooling construction and failures remain charged to first round and reported in cumulative study costs",
+  "proposed_at_utc": "2026-10-18T21:38:15.609461+00:00"
+}

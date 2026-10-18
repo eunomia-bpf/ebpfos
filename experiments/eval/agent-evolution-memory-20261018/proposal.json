@@ -1,0 +1,14 @@
+{
+  "component": "mm/vma.c:is_mergeable_anon_vma",
+  "already_linked": true,
+  "policy": "defer only shared nonnull anon-vma merges for exclusive mm, map_count<128 and >16 map-limit headroom; other source paths retained",
+  "source": "experiments/eval/usefulness/single_user_policy.c",
+  "application": "unchanged real libsodium secretbox/open client, explicitly unlocked buffers only",
+  "future_jobs": 5000,
+  "horizon_source": "fixed before the earlier task trial; selection-domain refusal, not adjusted after current timings",
+  "minimum_gain": 0.05,
+  "minimum_win_fraction": 0.75,
+  "scope": "global native entry; per-process inner helper selection remains unavailable",
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "proposed_at_utc": "2026-10-18T21:28:33.024371+00:00"
+}

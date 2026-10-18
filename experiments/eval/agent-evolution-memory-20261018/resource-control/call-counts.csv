@@ -1,0 +1,5 @@
+function,version,cpu,calls
+is_mergeable_anon_vma,1,0,0
+is_mergeable_anon_vma,1,1,205177
+is_mergeable_anon_vma,1,2,188489
+is_mergeable_anon_vma,1,3,0

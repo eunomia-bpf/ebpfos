@@ -1,0 +1,6 @@
+stage,elapsed_ns,clock,scope
+counted-host.json.gz,138098752008,CLOCK_MONOTONIC_RAW,complete host guest launch/export wall; not part of guest price or patch pause
+native-after-host.json.gz,135368743538,CLOCK_MONOTONIC_RAW,complete host guest launch/export wall; not part of guest price or patch pause
+native-before-host.json.gz,133568005108,CLOCK_MONOTONIC_RAW,complete host guest launch/export wall; not part of guest price or patch pause
+priced-host.json.gz,138102899507,CLOCK_MONOTONIC_RAW,complete host guest launch/export wall; not part of guest price or patch pause
+current_host_preparation,40596332744,CLOCK_MONOTONIC_RAW,"sum of all actual preparation command walls including failed attempts,dependency download,policy/source compilation and application/measurement builds; manual inspection pauses,archive intake,historical shared runtime/image/compiler construction and guest transport excluded; full preparation wall reported separately"

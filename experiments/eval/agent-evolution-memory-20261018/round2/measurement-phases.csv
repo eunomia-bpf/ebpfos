@@ -1,0 +1,13 @@
+arm,workload,variant,jobs,median_ns,min_ns,max_ns,scope
+counted,crypto,native,144,17962324.5,16759780,35284944,complete subprocess wall; probe-free pricing is a separate arm
+counted,crypto,original,48,20304472.5,18890152,29353299,complete subprocess wall; probe-free pricing is a separate arm
+counted,crypto,proposal,48,11495706.5,10985658,14380532,complete subprocess wall; probe-free pricing is a separate arm
+native-after,crypto,native,144,17420000.5,16641533,46706071,complete subprocess wall; probe-free pricing is a separate arm
+native-after,crypto,original,48,17537413.5,16885389,20826085,complete subprocess wall; probe-free pricing is a separate arm
+native-after,crypto,proposal,48,17600164.5,16977311,34679148,complete subprocess wall; probe-free pricing is a separate arm
+native-before,crypto,native,144,17207607.0,16517123,64840454,complete subprocess wall; probe-free pricing is a separate arm
+native-before,crypto,original,48,17142780.5,16645845,28897317,complete subprocess wall; probe-free pricing is a separate arm
+native-before,crypto,proposal,48,17111085.0,16577123,20133510,complete subprocess wall; probe-free pricing is a separate arm
+priced,crypto,native,144,18719631.0,17057441,58203682,complete subprocess wall; probe-free pricing is a separate arm
+priced,crypto,original,48,19534856.0,17495511,23095166,complete subprocess wall; probe-free pricing is a separate arm
+priced,crypto,proposal,48,11513062.5,10642896,13709161,complete subprocess wall; probe-free pricing is a separate arm

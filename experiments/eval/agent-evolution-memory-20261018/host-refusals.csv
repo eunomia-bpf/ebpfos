@@ -1,0 +1,5 @@
+stage,result,KVM_boots
+policy header,refused incomplete mm_struct;request complete pointee dump,0
+LLVM link,refused wchar_size mismatch;compile C proposal with inherited two-byte wchar,0
+variant source manifest,refused changed source digest;emit separate exact variant manifest,0
+shared refusal diagnostic,negative exact-source control now reports retained source differs from manifest: is_mergeable_anon_vma,0

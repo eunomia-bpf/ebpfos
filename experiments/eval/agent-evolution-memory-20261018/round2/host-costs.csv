@@ -1,0 +1,6 @@
+stage,elapsed_ns,clock,scope
+counted-host.json.gz,139314181737,CLOCK_MONOTONIC_RAW,complete host guest launch/export wall; not part of guest price or patch pause
+native-after-host.json.gz,133532327088,CLOCK_MONOTONIC_RAW,complete host guest launch/export wall; not part of guest price or patch pause
+native-before-host.json.gz,134587389418,CLOCK_MONOTONIC_RAW,complete host guest launch/export wall; not part of guest price or patch pause
+priced-host.json.gz,108098958883,CLOCK_MONOTONIC_RAW,complete host guest launch/export wall; not part of guest price or patch pause
+current_host_preparation,6511170838,CLOCK_MONOTONIC_RAW,"complete incremental source policy compilation,LLVM proposal transform,shared preparation and derived object/catalog materialization;first-round shared construction/failures remain charged there,guest transport excluded"

@@ -1,0 +1,4 @@
+metric,value,scope
+charged_current_preparation_ns,40596332744,"sum of all actual preparation command walls including failed attempts,dependency download,policy/source compilation and application/measurement builds; manual inspection pauses,archive intake,historical shared runtime/image/compiler construction and guest transport excluded; full preparation wall reported separately"
+complete_preparation_wall_including_manual_inspection_ns,195318397499,"actual host monotonic interval,not added a second time to command durations"
+whole_study_wall_through_this_extract_ns,1081576820044,"includes native/count validation boots,actual future jobs,manual inspection and extraction;not deployment-only cost"

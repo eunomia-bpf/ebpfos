@@ -1,0 +1,4 @@
+file,attempt,log_level,log_capacity,log_bytes,load_rc,program_fd,retry
+candidate1.load-attempts.csv.gz,0,1,16777216,187,0,10,0
+candidate3.load-attempts.csv.gz,0,1,16777216,187,0,27,0
+candidate5.load-attempts.csv.gz,0,1,16777216,187,0,42,0

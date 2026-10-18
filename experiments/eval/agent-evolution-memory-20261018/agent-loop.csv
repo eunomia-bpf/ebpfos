@@ -1,0 +1,3 @@
+round,policy_map_limit,application_gain,wins,samples,future_jobs,projected_credit_ns,charged_preparation_ns,guest_qualification_ns,charged_total_ns,kept,actual_future_compiled_jobs,offer_verify_link_API_median_ns,restore_or_noop_API_median_ns,ordinary_function_call_cost,isolated_switch_pause,scope
+round1,128,0.365859,48,48,5000,3.16041e+10,40596332744,6550797208,47147129952,0,0,42598659.0,25527359.5,unmeasured,unmeasured,global;CLOCK_MONOTONIC_RAW;complete jobs vs native and unchanged;API walls are cold control costs
+round2,64,0.358168,48,48,5000,3.20082e+10,6511170838,8185573929,14696744767,1,5000,50610949,28718752,unmeasured,unmeasured,global;CLOCK_MONOTONIC_RAW;complete jobs vs native and unchanged;API walls are cold control costs
