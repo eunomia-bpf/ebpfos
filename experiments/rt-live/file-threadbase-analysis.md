@@ -116,3 +116,17 @@ component/field triples remain under this run's artifacts. Expanded owned
 build/raw duplicates retire after this evidence is pushed.
 [Archives](file-threadbase-data/archives.csv),
 [triples](file-threadbase-data/artifacts.csv).
+
+After execution commit `142eb92e1` was pushed, cleanup removed **2,108
+owned files /38,338,560 allocated bytes summed by path** from the scoped
+build, expanded final guest outputs and disassembly. This is not net
+filesystem reclamation. Both ZIPs pass CRC and all13 retained archive, image
+and canonical triple paths keep identical hashes. Archive readback recovers
+23,286 passing child checks and96 GS/lifecycle receipts. The unchanged
+canonical reader still accepts31 exports,3,433 calls and410 graph checks.
+One RT input/toolkit tree remains:289 files,190,100,816 logical bytes and
+191,172,608 allocated path bytes, under3GB.
+[Removed](file-threadbase-data/cleanup.csv),
+[retained](file-threadbase-data/retained.csv),
+[readback](file-threadbase-data/post-retirement-readback.csv),
+[remaining tree](file-threadbase-data/remaining-builds.csv).
