@@ -1,8 +1,8 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,2567,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1118,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,543,U
-compile,codegen: unsupported argument ABI,81,V
+compile,native-boundary: outside original function lacks a checked native binding,2585,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1119,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,568,U
+compile,codegen: unsupported argument ABI,87,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,25,V
 compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,19,SC
 compile,codegen: BPF stack limit exceeded,15,U
@@ -24,10 +24,10 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,514,V
-compiled load,ownership: # must be referenced or trusted,379,U
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,191,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',180,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,515,V
+compiled load,ownership: # must be referenced or trusted,381,U
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,192,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',183,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",124,V
 compiled load,other: pointer store: destination is not writable,120,V
 compiled load,other: # type=scalar expected=fp,117,V
@@ -35,7 +35,7 @@ compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>')
 compiled load,unresolved_symbol: unresolved extern or call binding,96,P
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
 compiled load,memory_bounds: access beyond BTF type bounds,75,V
-compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",71,V
+compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",72,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,63,V
 compiled load,ownership: Unreleased reference id=# alloc_insn=#,44,U
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,43,V
