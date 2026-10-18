@@ -1,0 +1,121 @@
+function,group,before,after,added,removed
+__resched_curr,regression/hub control,0,0,0,0
+asym_cpu_capacity_scan,field-authority,23,23,0,0
+finish_task_switch,regression/hub control,77,77,0,0
+task_rq_unlock,regression/hub control,8,8,0,0
+ZSTD_copyDCtx,field-authority,99506,99506,0,0
+ZSTD_initDCtx_internal,field-authority,206,206,0,0
+__cpuhp_setup_state_cpuslocked,field-authority,732,1206,474,0
+__d_instantiate,field-authority,18,21,3,0
+__icl_update_topdown_event,regression/hub control,0,0,0,0
+__initstub__kmod_trampoline__545_1424_init_trampolines7,field-authority,1024,1024,0,0
+__mod_zone_page_state,regression/hub control,0,0,0,0
+__ns_common_init,field-authority,31,40,9,0
+__ns_ref_active_get,field-authority,0,0,0,0
+__ns_ref_active_put,field-authority,0,0,0,0
+__rdmsr_safe_on_cpu,field-authority,16,16,0,0
+__sg_page_iter_dma_next,field-authority,25,25,0,0
+__sg_page_iter_next,field-authority,25,25,0,0
+__wait_rcu_gp,field-authority,0,0,0,0
+_prb_read_valid,regression/hub control,288,288,0,0
+acpi_ns_detach_data,field-authority,0,0,0,0
+acpi_os_name_setup,field-authority,0,0,0,0
+acpi_unmap_cpu,regression/hub control,8,8,0,0
+add_page_to_zone_llist,field-authority,1,2,1,0
+amd_pmu_lbr_reset,field-authority,9,9,0,0
+anon_vma_ctor,field-authority,67,67,0,0
+arch_set_cpu_capacity,field-authority,0,0,0,0
+boot_cpu_hotplug_init,regression/hub control,16,16,0,0
+boot_cpu_init,regression/hub control,16,16,0,0
+bpf_ebpfos_effect_cpu_feature,regression/hub control,0,0,0,0
+bpf_iter_init_array_map,field-authority,0,0,0,0
+bpf_iter_init_hash_map,field-authority,0,0,0,0
+bpf_send_signal_common,field-authority,26,26,0,0
+cache_ap_offline,regression/hub control,0,0,0,0
+cpu_clock_event_update,regression/hub control,21,21,0,0
+cpuhp_kick_ap,regression/hub control,20,20,0,0
+cyc2ns_init_secondary_cpus,field-authority,84,84,0,0
+dentry_open,field-authority,0,0,0,0
+dentry_open_nonotify,field-authority,0,0,0,0
+detect_art,field-authority,45,45,0,0
+ec_parse_io_ports,regression/hub control,42,42,0,0
+execmem_arch_setup,field-authority,605,605,0,0
+fc_mount_longterm,field-authority,0,0,0,0
+finish_clean_context,field-authority,0,0,0,0
+finish_cpu,field-authority,1,1,0,0
+folio_add_anon_rmap_ptes,field-authority,0,0,0,0
+folio_add_file_rmap_ptes,field-authority,0,0,0,0
+folio_add_new_anon_rmap,field-authority,11,12,1,0
+folio_move_anon_rmap,field-authority,0,1,1,0
+folio_remove_rmap_ptes,field-authority,0,0,0,0
+ftrace_call_replace,field-authority,0,0,0,0
+get_perf_callchain,field-authority,21,21,0,0
+hrtimers_cpu_starting,field-authority,56,56,0,0
+init_once.15498,field-authority,92,94,2,0
+init_special_inode,field-authority,11,12,1,0
+intel_perf_event_update_pmc,regression/hub control,21,21,0,0
+intel_pmu_lbr_init,field-authority,9,9,0,0
+intel_pmu_lbr_init_core,field-authority,32,32,0,0
+intel_pmu_lbr_init_hsw,field-authority,54,55,1,0
+intel_pmu_lbr_init_knl,field-authority,61,62,1,0
+intel_pmu_lbr_init_nhm,field-authority,53,54,1,0
+intel_pmu_lbr_init_skl,field-authority,62,63,1,0
+intel_pmu_lbr_init_snb,field-authority,53,54,1,0
+intel_pmu_lbr_read_32,field-authority,42,42,0,0
+intel_pmu_lbr_read_64,field-authority,1386,1386,0,0
+iov_iter_bvec,field-authority,66,67,1,0
+iov_iter_discard,field-authority,78,78,0,0
+iov_iter_folio_queue,field-authority,46,47,1,0
+iov_iter_init,field-authority,66,67,1,0
+iov_iter_kvec,field-authority,66,67,1,0
+iov_iter_restore,field-authority,63,64,1,0
+iov_iter_xarray,field-authority,66,67,1,0
+irq_work_single,field-authority,8,8,0,0
+kern_unmount,field-authority,0,0,0,0
+mnt_add_to_ns,field-authority,7,7,0,0
+mnt_make_shortterm,field-authority,0,0,0,0
+msr_event_init,regression/hub control,3,3,0,0
+notify_cpu_starting,regression/hub control,0,0,0,0
+nsfs_init_inode,field-authority,25,26,1,0
+ntp_adjtimex,regression/hub control,628,628,0,0
+ntp_clear,regression/hub control,155,155,0,0
+pcpu_chunk_refresh_hint,regression/hub control,24,24,0,0
+pcpu_next_md_free_region,regression/hub control,0,0,0,0
+perf_output_skip,field-authority,29,30,1,0
+perf_swevent_event,regression/hub control,21,21,0,0
+perf_swevent_overflow,regression/hub control,0,0,0,0
+pgprot2cachemode,regression/hub control,0,0,0,0
+put_pipe_info,field-authority,8,9,1,0
+refresh_zone_stat_thresholds,field-authority,1,1,0,0
+release_evntsel_nmi,regression/hub control,0,0,0,0
+release_perfctr_nmi,regression/hub control,0,0,0,0
+remote_function,field-authority,8,8,0,0
+replace_page_cache_folio,field-authority,1,2,1,0
+reserve_evntsel_nmi,regression/hub control,0,0,0,0
+reserve_perfctr_nmi,regression/hub control,0,0,0,0
+select_collect2,field-authority,0,1,1,0
+set_cpu_online,regression/hub control,0,0,0,0
+set_cpu_possible,regression/hub control,8,8,0,0
+shmem_init_inode,field-authority,92,94,2,0
+sighand_ctor,field-authority,10,10,0,0
+task_clock_event_update,regression/hub control,21,21,0,0
+task_rq_unlock.4934,regression/hub control,8,8,0,0
+tasklet_init,field-authority,52,53,1,0
+tasklet_setup,field-authority,52,53,1,0
+tick_check_replacement,regression/hub control,0,0,0,0
+timers_prepare_cpu,field-authority,45,45,0,0
+tlb_finish_mmu,field-authority,1,1,0,0
+tlb_gather_mmu_fullmm,field-authority,28,28,0,0
+topology_hotunplug_apic,regression/hub control,8,8,0,0
+trace_buffer_lock_reserve,field-authority,10,10,0,0
+trace_event_buffer_lock_reserve,field-authority,10,10,0,0
+tracefs_setattr,field-authority,0,0,0,0
+tty_encode_baud_rate,regression/hub control,0,0,0,0
+update_cache_mode_entry,regression/hub control,74,74,0,0
+vfs_clean_context,field-authority,11,11,0,0
+vfs_cmd_create,field-authority,0,0,0,0
+workingset_eviction,regression/hub control,0,0,0,0
+workingset_test_recent,regression/hub control,0,0,0,0
+x86_default_set_root_pointer,field-authority,21,21,0,0
+x86_early_init_platform_quirks,field-authority,40,40,0,0
+x86_has_pat_wp,regression/hub control,0,0,0,0

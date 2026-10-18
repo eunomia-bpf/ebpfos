@@ -1878,13 +1878,19 @@ int main(int argc,char **argv) {
           // ordinary writer facts and instruction-width lowering stay exact.
           bool storage=ebpfos::scalarWriteRegion(image,binding.root,binding.offset,bytes,active,true,true);
           auto *sourceStore=dyn_cast<StoreInst>(&instruction);
-          if(sourceStore && !sourceStore->isAtomic() && value->getType()->isIntegerTy()) {
-            active.clear();
-            storage |= ebpfos::scalarTailWriteRegion(image,binding.root,binding.offset,bytes,active);
+          if(sourceStore && !sourceStore->isAtomic()) {
+            if(value->getType()->isIntegerTy()) {
+              active.clear();
+              storage |= ebpfos::scalarTailWriteRegion(image,binding.root,binding.offset,bytes,active);
+            }
             // A union representation is not a field-value/phase proof. Name
-            // only this original integer store; preserve the kernel's exact
+            // only this original store; preserve the kernel's exact
             // union walk and all typed-store checks, including refusals.
-            storage |= ebpfos::unionRepresentationWrite(image,binding.root,binding.offset,bytes);
+            if(value->getType()->isIntegerTy() ||
+                (value->getType()->isPointerTy() &&
+                 value->getType()->getPointerAddressSpace()==0 &&
+                 bytes==module->getDataLayout().getPointerSize(0)))
+              storage |= ebpfos::unionRepresentationWrite(image,binding.root,binding.offset,bytes);
           }
           bool preserved=sourceStore && source_writes::maskedBitFields(
               image.data,binding.root,binding.offset,*sourceStore).has_value();

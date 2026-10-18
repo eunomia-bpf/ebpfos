@@ -4,7 +4,7 @@
 #include <set>
 
 namespace ebpfos {
-// A source integer store can write a union's representation without proving
+// A source integer or pointer store can write a union's representation without proving
 // which alternative is live. Describe its exact bytes only. L1 still walks
 // that same union and checks stored pointer values, partial-pointer accesses,
 // address spaces, lifetime and read-side contracts. In particular, this is
