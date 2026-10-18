@@ -1,0 +1,33 @@
+function,result_bits,argument_bits,native_arguments,prior,source
+__native_set_fixmap,0,0|64,2,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2495.bc.gz
+arch_check_zapped_pmd,0,0|64,2,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2508.bc.gz
+arch_check_zapped_pte,0,0|64,2,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2507.bc.gz
+arch_check_zapped_pud,0,0|64,2,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2509.bc.gz
+cea_set_pte,0,0|0|64,3,emit: argument_register_type,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2540.bc.gz
+dma_pgprot,64,0|64|0,3,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/6092.bc.gz
+early_memremap_pgprot_adjust,64,0|0|64,3,replacement_result_not_scalar_or_void,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/12759.bc.gz
+folio_pte_batch,0,0|0|64|0,4,emit: argument_register_type,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/11525.bc.gz
+from_vfsgid,32,0|0|32,3,emit: result_register_type,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/14362.bc.gz
+from_vfsuid,32,0|0|32,3,emit: result_register_type,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/14361.bc.gz
+groups_search,0,0|32,2,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/4117.bc.gz
+in_egroup_p,0,32,1,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/4112.bc.gz
+in_group_or_capable,0,0|0|32,3,emit: logical_argument_layout,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/13507.bc.gz
+in_group_p,0,32,1,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/4111.bc.gz
+make_vfsgid,32,0|0|32,3,emit: result_register_type,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/14360.bc.gz
+make_vfsuid,32,0|0|32,3,emit: result_register_type,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/14359.bc.gz
+mprotect_folio_pte_batch,0,0|0|64|0|0,5,emit: argument_register_type,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/12152.bc.gz
+native_set_fixmap,0,0|0|64,3,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2496.bc.gz
+p4d_set_huge,0,0|0|64,3,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2497.bc.gz
+pgprot_writecombine,64,64,1,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2619.bc.gz
+pgprot_writethrough,64,64,1,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2618.bc.gz
+phys_mem_access_prot,64,0|0|0|64,4,emit: logical_argument_layout,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2634.bc.gz
+pmd_mkwrite,64,64|0,2,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2506.bc.gz
+pmd_set_huge,0,0|0|64,3,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2500.bc.gz
+proc_set_user,0,0|32|32,3,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/14639.bc.gz
+pte_mkwrite,64,64|0,2,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2505.bc.gz
+ptep_set_access_flags,0,0|0|0|64|0,5,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2490.bc.gz
+pud_set_huge,0,0|0|64,3,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2499.bc.gz
+remap_pfn_range,0,0|0|0|0|64,5,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/11995.bc.gz
+serial8250_suspend,0,0|32,2,emit: argument_register_type,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/18290.bc.gz
+vfsgid_in_group_p,0,32,1,emit: nonregister_argument,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/14355.bc.gz
+vm_get_page_prot,64,0,1,replacement_result_not_scalar_or_void,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2548.bc.gz

@@ -1,0 +1,4 @@
+check,cases,rc,diagnostic
+host-controls,36,0,"single-scalar argument/result records: 36 host controls; kernel parity; pointer, padding, qualifier and contract negatives retained"
+prior-two-word-controls,32,0,scalar-record ABI: 32 host checks;host/kernel parity and unchanged IR;reordered projections refuse
+prior-context-controls,270,0,native context contracts: 270 compiler/kernel parity controls passed

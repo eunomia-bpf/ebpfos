@@ -34,10 +34,13 @@ int main() {
   if(mode==15)actual=btf__add_ptr(c,actual);
   if(mode==16)actual=btf__add_type_tag(c,"protected",actual);
   bool expected=mode==0||mode==5||mode==11||mode==13;
-  assert(ebpfos::component_link::singleScalarRecordInput(n,input,c,actual)==expected);
-  assert(cell_single_scalar_record_input(n,input,c,actual)==expected);
+  assert(ebpfos::component_link::singleScalarRecordRegister(n,input,c,actual)==expected);
+  assert(cell_single_scalar_record_register(n,input,c,actual)==expected);
   assert(ebpfos::component_link::entryRegisterType(n,input,c,actual,true)==expected);
-  assert(!ebpfos::component_link::entryRegisterType(n,input,c,actual,false));
+  assert(ebpfos::component_link::entryRegisterType(n,input,c,actual,false)==expected);
+  int np=btf__add_func_proto(n,input),cp=btf__add_func_proto(c,actual);
+  int nf=btf__add_func(n,"entry",BTF_FUNC_GLOBAL,np),cf=btf__add_func(c,"entry",BTF_FUNC_GLOBAL,cp);
+  assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty()==expected);
   ++checks;
   btf__free(n);btf__free(c);
  }
@@ -59,5 +62,5 @@ int main() {
   assert(mismatch?reason=="argument_0":reason.empty());++checks;
   btf__free(n);btf__free(c);
  }
- std::printf("single-scalar input records: %u host controls; kernel parity; no pointer/result relaxation\n",checks);
+ std::printf("single-scalar argument/result records: %u host controls; kernel parity; pointer, padding, qualifier and contract negatives retained\n",checks);
 }

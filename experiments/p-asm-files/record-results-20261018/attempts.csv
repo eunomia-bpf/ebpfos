@@ -1,0 +1,9 @@
+attempt,result,KVM
+frozen builder root,missing kernel path;before native build,0
+WK toolkit missing source-control.so,12 host tool failures;not poison/source rejections,0
+corrected12 diagnostic,12 complete admissions on c1 image,1
+image packager relative git archive,1015 objects built;explicit tool-source resume,0
+first32 interface replay,23 compile/22 admit;8->10 preparations;observer missing generated header;no switch,1
+uncontrolled SDK comparison,host equality assertion fails with different caller cwd;not credited,0
+controlled SDK comparison,3 complete executable artifacts identical;SDK untouched,0
+final32 shared pipeline,23 compile/22 admit;8->19 prepare;18->0->18->0,3

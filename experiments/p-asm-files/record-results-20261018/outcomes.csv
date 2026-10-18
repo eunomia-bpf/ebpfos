@@ -1,0 +1,35 @@
+function,compiled,body_admitted,before,before_reason,after,after_reason,advanced,linked,new_unique_link,prior_link
+__native_set_fixmap,0,0,native,image-link: missing native entry: __ebpfos_native_abi_set_pte_vaddr,native,image-link: missing native entry: __ebpfos_native_abi_set_pte_vaddr,0,0,0,0
+arch_check_zapped_pmd,1,1,emitted,,emitted,,0,1,0,1
+arch_check_zapped_pte,1,1,emitted,,emitted,,0,1,0,1
+arch_check_zapped_pud,1,1,emitted,,emitted,,0,1,0,1
+cea_set_pte,0,0,native,image-link: missing native entry: __ebpfos_native_abi_set_pte_vaddr,native,image-link: missing native entry: __ebpfos_native_abi_set_pte_vaddr,0,0,0,0
+dma_pgprot,1,1,native,native-entry: replacement_result_not_scalar_or_void,emitted,,1,1,1,0
+early_memremap_pgprot_adjust,1,1,native,native-entry: replacement_result_not_scalar_or_void,native,native-entry: outside_live_core_text,0,0,0,0
+folio_pte_batch,1,1,native,emit: 1,emitted,,1,1,1,0
+from_vfsgid,1,1,native,emit: 1,emitted,,1,1,1,0
+from_vfsuid,1,1,native,emit: 1,emitted,,1,1,1,0
+groups_search,0,0,native,"error: unlowered x86 assembly: opcode=ADD32mr; memory instruction requires its lowering: ADD32mr in groups_search
+unlowered x86 assembly: opcode=ADD32mr; memory instruction requires its lowering: ADD32mr in groups_search",native,"error: unlowered x86 assembly: opcode=ADD32mr; memory instruction requires its lowering: ADD32mr in groups_search
+unlowered x86 assembly: opcode=ADD32mr; memory instruction requires its lowering: ADD32mr in groups_search",0,0,0,1
+in_egroup_p,0,0,native,image-link: unmatched source storage type 72935 task_struct,native,image-link: unmatched source storage type 72935 task_struct,0,0,0,0
+in_group_or_capable,0,0,native,image-link: missing native entry: __ebpfos_native_abi_in_group_p,native,image-link: missing native entry: __ebpfos_native_abi_in_group_p,0,0,0,0
+in_group_p,0,0,native,image-link: unmatched source storage type 72935 task_struct,native,image-link: unmatched source storage type 72935 task_struct,0,0,0,0
+make_vfsgid,1,1,native,emit: 1,emitted,,1,1,1,0
+make_vfsuid,1,1,native,emit: 1,emitted,,1,1,1,0
+mprotect_folio_pte_batch,1,1,native,emit: 1,emitted,,1,0,0,0
+native_set_fixmap,0,0,native,image-link: missing native entry: __ebpfos_native_abi_set_pte_vaddr,native,image-link: missing native entry: __ebpfos_native_abi_set_pte_vaddr,0,0,0,0
+p4d_set_huge,1,1,emitted,,emitted,,0,1,0,1
+pgprot_writecombine,1,1,native,native-entry: replacement_result_not_scalar_or_void,emitted,,1,1,1,0
+pgprot_writethrough,1,1,native,native-entry: replacement_result_not_scalar_or_void,emitted,,1,1,1,0
+phys_mem_access_prot,1,1,native,emit: 1,native,emit: 1,0,0,0,0
+pmd_mkwrite,1,1,native,native-entry: replacement_result_not_scalar_or_void,emitted,,1,1,1,0
+pmd_set_huge,1,1,emitted,,emitted,,0,1,0,1
+proc_set_user,1,1,emitted,,emitted,,0,1,0,1
+pte_mkwrite,1,1,native,native-entry: replacement_result_not_scalar_or_void,emitted,,1,1,1,0
+ptep_set_access_flags,1,1,emitted,,emitted,,0,1,0,1
+pud_set_huge,1,1,emitted,,emitted,,0,1,0,1
+remap_pfn_range,0,0,native,image-link: missing native entry: __ebpfos_native_abi_do_remap_pfn_range,native,image-link: missing native entry: __ebpfos_native_abi_do_remap_pfn_range,0,0,0,0
+serial8250_suspend,1,0,native,calling kernel function uart_suspend_port is not allowed,native,calling kernel function uart_suspend_port is not allowed,0,0,0,0
+vfsgid_in_group_p,0,0,native,image-link: missing native entry: __ebpfos_native_abi_in_group_p,native,image-link: missing native entry: __ebpfos_native_abi_in_group_p,0,0,0,0
+vm_get_page_prot,1,1,native,native-entry: replacement_result_not_scalar_or_void,native,native-entry: no_entry_trace_site,0,0,0,0

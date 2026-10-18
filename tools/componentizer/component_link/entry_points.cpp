@@ -119,7 +119,8 @@ int main(int argc,char**argv) {
   // pointer results supported by BPF_TRACE_REPLACE.
   const auto *prototype=image.type(image.type(f[0])->type);
   auto *result=prototype->type?image.type(image.strip(prototype->type)):nullptr;
-  if(prototype->type && (!result || !(btf_is_int(result)||btf_is_enum(result)||btf_is_enum64(result)) ||
+  unsigned recordResult=ebpfos::component_link::singleScalarRecordBits(image.data,prototype->type);
+  if(prototype->type && !recordResult && (!result || !(btf_is_int(result)||btf_is_enum(result)||btf_is_enum64(result)) ||
      !result->size || result->size>8))
    refuse("replacement_result_not_scalar_or_void");
   if(compiled){
@@ -159,7 +160,7 @@ int main(int argc,char**argv) {
   for(unsigned i=0;i<btf_vlen(prototype);++i){auto *type=image.type(image.strip(btf_params(prototype)[i].type));
    bool numeric=type && (btf_is_int(type)||btf_is_enum(type)||btf_is_enum64(type));widths.push_back(numeric?int(type->size*8):0);scalar&=numeric;}
   bool numericResult=result && (btf_is_int(result)||btf_is_enum(result)||btf_is_enum64(result));
-  row["argument_bits"]=std::move(widths);row["result_bits"]=numericResult?int(result->size*8):0;
+  row["argument_bits"]=std::move(widths);row["result_bits"]=numericResult?int(result->size*8):int(recordResult);
   row["scalar_differential"]=pure[name]&&scalar&&(!prototype->type||numericResult);
   row["native_btf_id"]=int(f[0]);row["entry_address"]=int64_t(sym.st_value);row["trace_address"]=int64_t(hasReservation?sym.st_value+4:*site);row["status"]="prepared";entries.push_back(std::move(row));
  }

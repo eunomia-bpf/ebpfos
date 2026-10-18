@@ -52,7 +52,11 @@ static Type *registerType(ebpfos::ImageTypes &types,unsigned id,LLVMContext &c) 
  if(btf_is_int(t)||btf_is_enum(t)||btf_is_enum64(t)){
   if(!t->size||t->size>8)return nullptr;
   return IntegerType::get(c,btf_is_int(t)&&(btf_int_encoding(t)&BTF_INT_BOOL)?1:t->size*8);
- }return nullptr;
+ }
+ // A padding-free one-field INTEGER record already uses this scalar
+ // register in the native x86 ABI, for both arguments and results.
+ unsigned bits=ebpfos::component_link::singleScalarRecordBits(types.image.data,id);
+ return bits ? IntegerType::get(c,bits) : nullptr;
 }
 #include "native_packet_import.h"
 static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Object &row) {
@@ -172,10 +176,17 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  DIBuilder debug(*m,true);
  SmallVector<Metadata *,6> publicTypes;
  for(auto *type:logical->getTypeArray())publicTypes.push_back(type);
+ // Keep a record result's already scalarized description; the saved logical
+ // ABI separately retains its native record layout for the entry audit.
+ if(ebpfos::component_link::singleScalarRecordBits(types.image.data,prototype->type))
+  publicTypes[0]=physicalTypes[0];
  for(unsigned physical=0;physical<plan.registers.size();++physical)
   if(!erased[physical])publicTypes[plan.registers[physical]+1]=physicalTypes[physical+1];
- for(unsigned i=0;i<count;++i)if(opaque[i])
-  publicTypes[i+1]=debug.createBasicType("unsigned long",64,dwarf::DW_ATE_unsigned);
+ for(unsigned i=0;i<count;++i) {
+  unsigned bits=ebpfos::component_link::singleScalarRecordBits(types.image.data,btf_params(prototype)[i].type);
+  if(opaque[i] || bits)
+   publicTypes[i+1]=debug.createBasicType(opaque[i]?"unsigned long":"unsigned register",opaque[i]?64:bits,dwarf::DW_ATE_unsigned);
+ }
  // The physical word has no pointee capability. Keep the original pointer
  // signature separately in source.value-abi for the native logical audit.
  auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray(publicTypes),logical->getFlags(),0);

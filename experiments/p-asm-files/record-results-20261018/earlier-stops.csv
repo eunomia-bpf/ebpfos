@@ -1,0 +1,7 @@
+stage,diagnostic,functions
+source-image,image-link: missing native entry: __ebpfos_native_abi_set_pte_vaddr,3
+source-image,image-link: unmatched source storage type 72935 task_struct,2
+source-image,image-link: missing native entry: __ebpfos_native_abi_in_group_p,2
+assembly-requirements,error: unlowered x86 assembly: opcode=ADD32mr; memory instruction requires its lowering: ADD32mr in groups_search,1
+source-image,image-link: missing native entry: __ebpfos_native_abi_do_remap_pfn_range,1
+ready,calling kernel function uart_suspend_port is not allowed,1

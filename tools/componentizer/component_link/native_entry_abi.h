@@ -111,7 +111,7 @@ inline bool entryScalarSpan(const btf *native,unsigned object,const btf *compile
 inline bool entryRegisterType(const btf *native, unsigned a,
                               const btf *compiled, unsigned b, bool input) {
   if (!a || !b) return a == b;
-  if (input && singleScalarRecordInput(native,a,compiled,b)) return true;
+  if (singleScalarRecordRegister(native,a,compiled,b)) return true;
   const auto *x = entryUnqualified(native, a), *y = entryUnqualified(compiled, b);
   if (!x || !y) return false;
   if (btf_is_ptr(x)) {

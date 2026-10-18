@@ -173,7 +173,14 @@ def main():
  if a.sample_size:
   specification=json.loads(a.build_inputs.read_text());sdk=(a.build_inputs.parent/Path(specification['sdk'])).resolve()
   observer=w/'sample-observer.o';source=RT/'entry_counts.bpf.c'if a.count_only else ROOT/'experiments/eval/overhead/reservoir.bpf.c'
-  argv=list(map(str,['clang-18','-target','bpf','-mcpu=v3','-g','-O2','-DRT_ENTRY_CAPACITY=16','-I'+str(sdk/'include/uapi'),'-I'+str(sdk/'tools/include'),'-I'+str(sdk/'tools/lib'),'-I/usr/include/x86_64-linux-gnu','-c',source,'-o',observer]))
+  from entry_build import sdk_includes
+  def sdk_command(label,argv):
+   argv=list(map(str,argv));q=subprocess.run(argv,capture_output=True)
+   packed(o/('sample-'+label+'.json.gz'),json.dumps(dict(argv=argv,rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr)
+   if q.returncode:raise RuntimeError(q.stderr.decode())
+   return q.stdout
+  includes=sdk_includes(sdk,w/'runtime-build',sdk_command)
+  argv=list(map(str,['clang-18','-target','bpf','-mcpu=v3','-g','-O2','-DRT_ENTRY_CAPACITY=16',*includes,'-I/usr/include/x86_64-linux-gnu','-c',source,'-o',observer]))
   q=subprocess.run(argv,capture_output=True);packed(o/'sample-build.json.gz',json.dumps(dict(argv=argv,rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr)
   if q.returncode:raise RuntimeError(q.stderr.decode())
   files['sample-observer.o']=observer

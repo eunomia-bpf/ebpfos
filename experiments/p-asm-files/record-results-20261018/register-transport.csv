@@ -1,0 +1,12 @@
+function,status,packet_eliminated,packet_allocas
+dma_pgprot,already_registers,already registers,0
+folio_pte_batch,registers_restored,False,1
+from_vfsgid,registers_restored,True,0
+from_vfsuid,registers_restored,True,0
+make_vfsgid,registers_restored,True,0
+make_vfsuid,registers_restored,True,0
+mprotect_folio_pte_batch,registers_restored,False,1
+pgprot_writecombine,already_registers,already registers,0
+pgprot_writethrough,already_registers,already registers,0
+pmd_mkwrite,already_registers,already registers,0
+pte_mkwrite,already_registers,already registers,0

@@ -1,0 +1,16 @@
+function,version,slot,rc
+arch_check_zapped_pte,1,1,0
+arch_check_zapped_pmd,1,0,0
+arch_check_zapped_pud,1,2,0
+dma_pgprot,1,3,0
+folio_pte_batch,1,4,0
+from_vfsgid,1,5,0
+from_vfsuid,1,6,0
+make_vfsgid,1,7,0
+make_vfsuid,1,8,0
+p4d_set_huge,1,10,0
+pgprot_writecombine,1,11,0
+pgprot_writethrough,1,12,0
+pmd_mkwrite,1,13,0
+pmd_set_huge,1,14,0
+proc_set_user,1,15,0

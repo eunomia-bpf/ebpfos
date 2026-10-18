@@ -15,19 +15,9 @@ def entry_capacity(sites,independent):
     if not capacity:raise ValueError('empty link selection')
     return capacity
 
-def build(sites,sdk,libbpf,authority,authority_load,work,out,source=HERE,independent=False,process_views=False,measure_task_select=False):
-    work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
-    capacity=entry_capacity(sites,independent)
-    defines=['-DRT_ENTRY_CAPACITY='+str(capacity),'-DRT_TASK_EXPORTS=32']
-    if independent:defines.append('-DRT_INDEPENDENT_OBJECTS')
-    if process_views:defines.append('-DRT_PROCESS_VIEWS')
-    if measure_task_select:defines.append('-DRT_MEASURE_TASK_SELECT')
+def sdk_includes(sdk,work,run):
+    """Share the frozen SDK setup across managers and removable observers."""
     includes=['-I'+str(sdk/'include/uapi'),'-I'+str(sdk/'tools/include'),'-I'+str(sdk/'tools/lib')]
-    def run(label,args):
-        args=list(map(str,args));p=subprocess.run(args,capture_output=True)
-        (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=args,rc=p.returncode)).encode()+b'\n'+p.stdout+p.stderr))
-        if p.returncode:raise RuntimeError(label+': '+p.stderr.decode(errors='replace')[-1600:])
-        return p.stdout
     # A frozen kernel source archive does not contain generated libbpf headers.
     # Build against its own UAPI without writing into a shared SDK checkout.
     if not (sdk/'tools/lib/bpf/bpf_helper_defs.h').is_file():
@@ -36,6 +26,22 @@ def build(sites,sdk,libbpf,authority,authority_load,work,out,source=HERE,indepen
             sys.executable,sdk/'scripts/bpf_doc.py','--header',
             '--filename',sdk/'include/uapi/linux/bpf.h']))
         includes.insert(0,'-I'+str(generated))
+    return includes
+
+
+def build(sites,sdk,libbpf,authority,authority_load,work,out,source=HERE,independent=False,process_views=False,measure_task_select=False):
+    work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
+    capacity=entry_capacity(sites,independent)
+    defines=['-DRT_ENTRY_CAPACITY='+str(capacity),'-DRT_TASK_EXPORTS=32']
+    if independent:defines.append('-DRT_INDEPENDENT_OBJECTS')
+    if process_views:defines.append('-DRT_PROCESS_VIEWS')
+    if measure_task_select:defines.append('-DRT_MEASURE_TASK_SELECT')
+    def run(label,args):
+        args=list(map(str,args));p=subprocess.run(args,capture_output=True)
+        (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=args,rc=p.returncode)).encode()+b'\n'+p.stdout+p.stderr))
+        if p.returncode:raise RuntimeError(label+': '+p.stderr.decode(errors='replace')[-1600:])
+        return p.stdout
+    includes=sdk_includes(sdk,work,run)
     for name in ['function_entries']+(['task_views']if independent else['function_entries_observe']):
         run(name,['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*defines,
             *includes,'-I/usr/include/x86_64-linux-gnu','-c',source/(name+'.bpf.c'),'-o',work/(name+'.bpf.o')])

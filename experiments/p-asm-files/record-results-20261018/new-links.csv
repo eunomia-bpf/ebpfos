@@ -1,0 +1,11 @@
+function,linked_in_place,own_body_admission,per_call_cost
+dma_pgprot,1,existing;not newly inferred,not measured
+folio_pte_batch,1,existing;not newly inferred,not measured
+from_vfsgid,1,existing;not newly inferred,not measured
+from_vfsuid,1,existing;not newly inferred,not measured
+make_vfsgid,1,existing;not newly inferred,not measured
+make_vfsuid,1,existing;not newly inferred,not measured
+pgprot_writecombine,1,existing;not newly inferred,not measured
+pgprot_writethrough,1,existing;not newly inferred,not measured
+pmd_mkwrite,1,existing;not newly inferred,not measured
+pte_mkwrite,1,existing;not newly inferred,not measured

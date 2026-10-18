@@ -33,7 +33,7 @@ inline bool scalarRecordWordType(const btf_type *type) {
     ((btf_is_int(type) && btf_int_bits(type)==64 && !btf_int_offset(type) &&
       !(btf_int_encoding(type)&BTF_INT_BOOL)) || btf_is_enum64(type));
 }
-// A one-field INTEGER wrapper has the same indexed x86 register as its
+// A one-field INTEGER wrapper has the same x86 argument/result register as its
 // 32/64-bit scalar. It contributes neither an address nor an object extent.
 // Reject padding, qualifiers, pointer fields and every record/field contract.
 inline unsigned singleScalarRecordBits(const btf *types,unsigned id,unsigned depth=0) {
@@ -50,7 +50,7 @@ inline unsigned singleScalarRecordBits(const btf *types,unsigned id,unsigned dep
   return btf_is_int(leaf) && btf_int_bits(leaf)==leaf->size*8 &&
       !btf_int_offset(leaf) && !(btf_int_encoding(leaf)&BTF_INT_BOOL) ? leaf->size*8:0;
 }
-inline bool singleScalarRecordInput(const btf *native,unsigned id,const btf *compiled,unsigned actual) {
+inline bool singleScalarRecordRegister(const btf *native,unsigned id,const btf *compiled,unsigned actual) {
   unsigned bits=singleScalarRecordBits(native,id);
   if(!bits || scalarRecordTypeTags(compiled,actual))return false;
   auto *type=scalarRecordType(compiled,actual);

@@ -1,0 +1,5 @@
+role,path,sha256,bytes
+image,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-results-20261018/final-image/arch/x86/boot/bzImage,2bb8a5d6f1567223bc7d210b943040a531e5ff8c19ad7d65a6470d9af13108fd,3027968
+BTF,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-results-20261018/final-image/vmlinux,e6a33ece6512da3a6d0718a8dfa700294ecdb1f6c4a0b1b912fae956d9fe9a34,71486248
+native_registration_source,/workspaces/canonical/rt-runtime-refusal-20261018-01/native-set.def,29a5748adc484160568e26f9b7cccac12f2fdb003e4e8c17f3c66a91099f33f5,2177
+kernel,kernel,0b2271a7ee280e356a2ec739e3cec2a5325bc9ca,not a file

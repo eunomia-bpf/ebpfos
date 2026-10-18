@@ -1,0 +1,21 @@
+metric,value
+selected,32
+compiled,23
+complete_body_admissions,22
+new_body_admissions,0
+prepared_before,8
+prepared_after,19
+advanced,11
+new_unique_links,10
+linked_together,18
+prior_preparations_retained,8
+lost_matched_preparations,0
+historical_prior_names_not_reproduced,1
+entry_byte_checks,90
+workload_windows,6
+compiled_calls_observed,0
+new_names_observed,0
+per_call_cost,not measured
+scheduler_new_links,0
+PoC2,unaccepted
+PoC4,unaccepted
