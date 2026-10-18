@@ -466,3 +466,13 @@ Coordinator plan for the usefulness experiments:
   3. Per-process specialization of a hot path: fold the configuration and drop unused generality, then measure syscall and application latency.
   4. Costs alongside: unchanged-code overhead (about 7% on the first matched function), switch pause and rollback.
 - Baselines: native Linux, and sched_ext/struct_ops where a hook exists, to show we match there and also reach code with no hook.
+
+> 持有运行队列锁、访问每 CPU 数据、在中断上下文里跑、依赖 RCU 有 poc 吗? 是不是得想办法?
+
+> (on the three proposed adjustments) 去做, 自己调整, 以后不要问我
+
+Coordinator:
+- Coverage is reported as one number, the whole image.
+- Per-process and agent-evolution demonstrations use components that are already linked (memory allocation, file and pipe paths, accounting), not the scheduler.
+- U returns to whole-image hints.
+- There are isolated PoCs for typed per-CPU access, RCU replacement controls and interrupt-work retries, but no composed one. P's acceptance PoC #2 (composable boundary contracts) now takes the scheduler's entry contexts as its test case: runqueue lock held by the native caller, interrupts off, RCU read side and per-CPU access.
