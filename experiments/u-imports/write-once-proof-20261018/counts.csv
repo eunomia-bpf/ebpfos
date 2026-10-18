@@ -1,0 +1,16 @@
+metric,value
+selected_U_regressions,24
+compiled,24
+complete_admissions,21
+later_return_ABI_stops,3
+new_five_regressions_recovered,5
+entries_linked_together,10
+new_linked_names,0
+new_scheduler_links,0
+inferred_read_hints,0
+Linux_annotation_read_hints,0
+proposed_read_hints,0
+new_annotations,0
+existing_annotation_total,1
+inserted_runtime_checks,0
+KVM_boots,3

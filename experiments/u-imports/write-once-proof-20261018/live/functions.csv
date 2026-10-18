@@ -1,0 +1,11 @@
+function,module,linked,first_target,trace_address,jit_version,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns
+__icl_update_topdown_event,,1,18446744072098939368,18446744071585279632,1,0,not measured,,
+__kthread_bind_mask,,1,18446744072098943260,18446744071581460644,1,6,not measured,,
+acpi_hw_read_multiple,,1,18446744072098953492,18446744071581919892,1,0,not measured,,
+acpi_hw_write_multiple,,1,18446744072098951816,18446744071581919828,1,0,not measured,,
+apply_workqueue_attrs,,1,18446744072098944904,18446744071583009492,1,0,not measured,,
+cpu_clock_event_update,,1,18446744072098950028,18446744071584895952,1,0,not measured,,
+perf_ibs_event_update,,1,18446744072098941216,18446744071585283312,1,0,not measured,,
+task_clock_event_update,,1,18446744072098948400,18446744071584896336,1,0,not measured,,
+trace_syscall_exit,,1,18446744072098946764,18446744071583149396,1,0,not measured,,
+tty_encode_baud_rate,,1,18446744072098955248,18446744071584247028,1,0,not measured,,
