@@ -1,0 +1,4 @@
+kind,path,files,symlinks,logical_bytes,status
+owned build,.build/u-field-readers-20261018,9110,77,727537047,removed after pushed archive and full post-push verification
+captured expanded raw outputs,results/u-field-readers-20261018;inventory members only,5093,0,179748721,removed;complete evidence archive retained
+remaining U build trees,.build/u-*,0,0,0,no foreign path removed
