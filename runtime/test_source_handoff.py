@@ -1,0 +1,39 @@
+"""Real handoff regressions: omitted stops, stale runner and lost boot memory."""
+import json,tempfile,unittest
+from pathlib import Path
+from unittest.mock import patch
+from runtime import source
+
+class SourceHandoff(unittest.TestCase):
+ def test_resume_uses_shared_entry_with_complete_catalog_and_matched_memory(self):
+  with tempfile.TemporaryDirectory()as temporary:
+   root=Path(temporary);out=root/'source';run=root/'run';manifest=root/'names.json'
+   rows=[dict(id=1,function='prepared',source='retired.bc',module='kernel/test',ready=True,stage='ready',verdict=dict(admitted=True,load_verification='admitted')),
+         dict(id=2,function='layout_stop',source='retired.bc',module='kernel/test',ready=False,stage='source-image',diagnostic='unmatched source storage type',verdict=dict(admitted=False)),
+         dict(id=3,function='verifier_stop',source='retired.bc',module='kernel/test',ready=True,stage='ready',verdict=dict(admitted=False,load_verification='verifier_failure',load_verifier_message='pointer store: field authority missing'))]
+   manifest.write_text(json.dumps(rows));source.packed(out/'verified.json.gz',rows)
+   source.packed(out/'prepared.json.gz',[dict(function='prepared',module='kernel/test',status='emitted',object='/unused.o',fields='/unused.tsv')])
+   argv=['source','--manifest',str(manifest),'--work',str(root/'work'),'--out',str(out),'--runtime-out',str(run),
+       '--compiler-tools',str(root/'retired-tools'),'--runtime-tools',str(root/'retired-tools'),
+       '--runtime-source',str(root/'retired-framework'),'--btf',str(root/'vmlinux'),'--image',str(root/'bzImage'),
+       '--native-set',str(root/'native.def'),'--runtime-inputs',str(root/'inputs.json'),'--scheduler-load',str(root/'app'),
+       '--from-phase','run','--through','run','--memory-mib','4096']
+   commands=[]
+   def execute(receipt,command):
+    commands.append(list(map(str,command)))
+    # A fixture acknowledgement, not admission or KVM execution evidence.
+    source.packed(run/'compiled/named-summary.json.gz',dict(active=[['prepared'],[],['prepared'],[]],differential=True))
+   with patch('sys.argv',argv),patch.object(source,'configure',side_effect=AssertionError('retired compiler reopened')),patch.object(source,'execute',side_effect=execute):
+    source.main()
+   command=commands[0]
+   self.assertEqual(command[1:3],[str(source.ROOT/'tools/rt.py'),'batch'])
+   self.assertEqual(command[command.index('--guest-memory-mib')+1],'4096')
+   self.assertEqual(command[command.index('--native-image')+1],command[command.index('--image')+1])
+   catalog=source.read(Path(command[command.index('--snapshot')+1]));byname={row['function']:row for row in catalog}
+   self.assertEqual(set(byname),{'prepared','layout_stop','verifier_stop'})
+   self.assertEqual(byname['layout_stop']['stage'],'source-image')
+   self.assertEqual(byname['layout_stop']['reason'],'unmatched source storage type')
+   self.assertEqual(byname['verifier_stop']['reason'],'pointer store: field authority missing')
+   summary=source.read(out/'summary.json.gz');self.assertEqual(summary['runtime']['linked_here'],1)
+
+if __name__=='__main__':unittest.main()

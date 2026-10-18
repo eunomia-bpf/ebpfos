@@ -224,6 +224,19 @@ def prepare(args,rows):
     execute(args.out/'prepare-command.json.gz',command)
     return read(args.out/'entry/functions.json.gz')
 
+def runtime_catalog(prepared,rows):
+    """Keep earlier compiler/load stops in the named offer list as refusals."""
+    catalog=list(prepared);retained={row['function']for row in prepared}
+    for row in rows:
+        if row['function']in retained:continue
+        verdict=row.get('verdict',{});stage=row.get('stage','prepare')
+        if stage=='ready':stage=verdict.get('compiler_stage')or('prepare'if verdict.get('admitted')else'admission')
+        reason=(row.get('diagnostic')or verdict.get('load_verifier_message')or
+                verdict.get('verifier_message')or verdict.get('diagnostic')or'entry not prepared')
+        catalog.append(dict(function=row['function'],module=row.get('module',''),
+                            status='native',stage=stage,reason=reason.strip()))
+    return catalog
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__,epilog=
         'Manifest rows contain id, function and source (bitcode or .bc.gz). '
@@ -277,25 +290,32 @@ def main():
         rows=completed
     else:rows=read(args.out/('compiled.json.gz'if first==1 else'verified.json.gz'))
     if first<=1<=last:rows=verify(wk,args,rows);packed(args.out/'verified.json.gz',rows)
-    if first<=2<=last:prepared=prepare(args,rows);packed(args.out/'prepared.json.gz',prepared)
+    if first<=2<=last:prepared=runtime_catalog(prepare(args,rows),rows);packed(args.out/'prepared.json.gz',prepared)
+    runtime_summary=None
     if last==3:
-        prepared=read(args.out/'prepared.json.gz')
+        prepared=runtime_catalog(read(args.out/'prepared.json.gz'),rows)
+        packed(args.out/'prepared.json.gz',prepared)
         if any(r.get('status')=='emitted'for r in prepared):
             if not args.runtime_inputs or not args.scheduler_load:parser.error('runtime needs --runtime-inputs and --scheduler-load')
             runtime_out=args.runtime_out or args.out/'runtime'
-            command=[sys.executable,args.runtime_source/'ondemand_run.py','--interface','named',
+            command=[sys.executable,ROOT/'tools/rt.py','batch','--interface','named',
                 '--work',args.work/runtime_out.name,'--out',runtime_out,'--native-image',args.image,
-                '--image',args.image,'--snapshot',args.out/'entry/functions.json.gz',
-                '--build-inputs',args.runtime_inputs,'--scheduler-load',args.scheduler_load,'--retire-staging']
+                '--image',args.image,'--snapshot',args.out/'prepared.json.gz',
+                '--build-inputs',args.runtime_inputs,'--scheduler-load',args.scheduler_load,
+                '--guest-memory-mib',str(args.memory_mib),'--retire-staging']
             if args.commands:command+=['--commands',args.commands]
             if args.sample_size:command+=['--sample-size',str(args.sample_size),'--count-only']
             if args.workload:command+=['--workload',args.workload]
             for path in args.workload_file:command+=['--workload-file',path]
             execute(runtime_out/'source-command.json.gz',command)
+            checked=read(runtime_out/'compiled/named-summary.json.gz')
+            runtime_summary=dict(linked_here=max(map(len,checked['active']),default=0),
+                                 differential=checked['differential'],per_call_cost='not measured')
         else:packed(args.out/'runtime-skipped.json.gz',dict(reason='no entry emitted; all preparation refusals retained'))
     summary=dict(selected=len(rows),compiled=sum(r['ready']for r in rows),
                  admitted=sum(bool(r.get('verdict',{}).get('admitted')and
                                    r['verdict'].get('load_verification')=='admitted')for r in rows))
+    if runtime_summary is not None:summary['runtime']=runtime_summary
     packed(args.out/'summary.json.gz',summary);print(json.dumps(summary),flush=True)
 
 if __name__=='__main__':main()

@@ -46,8 +46,14 @@ python3 tools/rt.py source \
   --work /path/to/owned-work --out /path/to/raw-results
 ```
 
-Use `--compiler-source` and `--runtime-source` to select retained orchestration
-sources with the selected tools. Preserve their relative Python dependencies.
+Use `--compiler-source` and `--runtime-source` to select retained compilation
+and entry-preparation sources with the selected tools. Preserve their relative
+Python dependencies. Live switching always uses `tools/rt.py batch` from this
+shared pipeline. `--memory-mib` (default4096) also sets both runtime guests,
+matching source admission. The complete named catalog retains compiler and
+verifier stops as non-emitted refusals instead of dropping those names.
+The final summary's `runtime.linked_here` comes from checked acknowledgements;
+it is a scoped peak active count,not a new-name or whole-image headline.
 The runtime inputs have the same schema as `runtime.batch`: `sdk`, `libbpf`,
 `authority`, `authority_load` and `source`. Named command files use the existing
 RT service schema; `--commands` passes one through unchanged. Without one, the

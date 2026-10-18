@@ -1,0 +1,2 @@
+entry,command,snapshot,memory_mib,returncode,catalog_rows
+/workspaces/repository/tools/rt.py,batch,/workspaces/repository/results/rt-percpu-context-20261018-01/framework-source/prepared.json.gz,4096,0,61

@@ -1,0 +1,9 @@
+category,functions
+native-entry: no_entry_trace_site,7
+program_load:koperation_registration,7
+image-link: unmatched source storage type 72935 task_struct,5
+image-link: missing native entry: __ebpfos_cpu_instance_637963326e73,1
+image-link: missing native entry: __ebpfos_native_abi_init_counter_refs,1
+pointer store: field authority missing for func#1 type=24326 off=0 size=8,1
+math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,1
+cold_link:entry_check,1

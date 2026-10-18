@@ -38,6 +38,13 @@ Per-function equivalence and per-call cost remain unmeasured unless the run
 contains separate evidence for them.
 
 This is the common entry point for global batches and caller-task versions.
+`source --through run` hands switching to this same `tools/rt.py batch` entry.
+Its `--memory-mib` setting also applies to both runtime guests (default4096),
+matching source admission. The named catalog retains earlier compiler and
+verifier stops as refusals. `--from-phase run` can resume retained triples
+without reopening compiler inputs;every offered object still gets its live
+current-image load. The final `runtime.linked_here` count comes from checked
+runtime acknowledgements,with per-call costs left unmeasured.
 For a retained original-source list, use `python3 tools/rt.py source --help`;
 the [source pipeline](../../runtime/SOURCE.md) compiles, verifies, prepares and
 links through this same named service. Retained bitcode with image-local

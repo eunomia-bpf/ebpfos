@@ -124,3 +124,29 @@ source module separately from those whole-image scope intersections.
 [new modules](percpu-context-20261018-01-data/new-links-by-module.csv),
 [historical gap](percpu-context-20261018-01-data/historical-gap-current-classes.csv),
 [remaining reasons](percpu-context-20261018-01-data/historical-gap-current-reasons.csv).
+
+The source command's run handoff exposed a separate orchestration gap:it invoked
+the selected compatibility wrapper,did not forward admission memory,and passed
+only the52 entry-phase rows to runtime. Nine earlier compiler/verifier stops
+were absent from that catalog. The generic fix delegates directly to the shared
+`tools/rt.py batch` entry,forwards --memory-mib to both runtime guests,and retains
+all61 selected names in the named catalog. The final runtime count comes from
+the checked acknowledgement summary rather than admitted/emitted labels.
+An initial host control reproduces the stale handoff;nine handoff/source controls
+pass after the repair. These host controls establish no execution.
+[Host controls](percpu-context-20261018-01-data/framework/host-controls.csv),
+[handoff](percpu-context-20261018-01-data/framework/handoff.csv).
+
+A real `tools/rt.py source --from-phase run --through run` resumes the current
+image's retained triples and exercises the repaired handoff in another separate
+native/replacement KVM pair. Every emitted object is reloaded and verified in the
+running image. Both guests use4 GiB;all61 catalog names retain outcomes. The
+command reports61 selected,54 compiled,52 admitted,and37 actually linked,with
+native differential true and cost unmeasured. It again validates37→0→37→0,
+185 entry-byte checks and six native-equal workload windows. This is repeated
+validation of the same37 names,with zero new link credit. Neither compatibility
+runner code nor per-function adapters are added.
+[Source summary](percpu-context-20261018-01-data/framework/source-summary.csv),
+[all outcomes](percpu-context-20261018-01-data/framework/outcomes.csv),
+[checked readback](percpu-context-20261018-01-data/framework/live/readback.csv),
+[repeat headline](percpu-context-20261018-01-data/framework/headline.csv).
