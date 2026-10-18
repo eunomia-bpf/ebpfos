@@ -1,0 +1,8 @@
+path,bytes,sha256,reason
+/workspaces/canonical/rt-task-catalog-20261018-01/vmlinux,71377656,5320f468cbedeea50395264ebe1c18f9070db6eaa93a3d8db844a0238ed83af3,execution image and compiler inputs for next scoped step; no replay archive
+/workspaces/canonical/rt-task-catalog-20261018-01/bzImage,3023872,c5ec1ded983fae6dc74b500b824256fdce331130281470aa0bf5378afa99acaf,execution image and compiler inputs for next scoped step; no replay archive
+/workspaces/canonical/rt-task-catalog-20261018-01/kernel/ebpfos/native_inline.o,11628,df68ae66fdeafe0de7193fccf2deab0dba0796713a7f1ec83169f8d3d09a8172,execution image and compiler inputs for next scoped step; no replay archive
+/workspaces/canonical/rt-task-catalog-20261018-01/native-set.def,1882,6afd1f0c1133cd5c6d1dc9da6d016ff21b927b4531ba2f1a58810f0e145eee11,execution image and compiler inputs for next scoped step; no replay archive
+/workspaces/canonical/rt-task-catalog-20261018-01/native-units.json.gz,339950,10911f2e179dd73cf6ed6ae1df508c011522c5d03298ffd19cc9611a0a31ac59,execution image and compiler inputs for next scoped step; no replay archive
+/workspaces/canonical/rt-task-catalog-20261018-01/.config,51154,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,execution image and compiler inputs for next scoped step; no replay archive
+/workspaces/canonical/rt-task-catalog-20261018-01/source-context.json.gz,91390,d63b9eef4cc242956654663d9e4c68637e91407e47fbd52674168a3ef51f9b5c,execution image and compiler inputs for next scoped step; no replay archive

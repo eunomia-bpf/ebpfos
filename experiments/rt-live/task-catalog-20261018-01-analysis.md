@@ -91,3 +91,16 @@ The existing shared coverage reader accepts these named task tables without a
 WK-specific reader change. Its readback is**3,418 linked/260 witnessed**,up16
 in both counts from the frozen baseline. Scheduler299,VFS198 andBusyBox165 are
 intersections of that union. [Current union](task-catalog-20261018-01-data/current-union.csv).
+
+After evidence commit`5c5e4e290` was pushed,retirement removed the complete owned
+build and raw roots:17,081 files/824,463,360 summed allocated path bytes,not a
+net-free measurement. No raw replay archive remains. Keep only74,897,532 bytes
+of the combined executable/BTF image and small compiler inputs under
+`/workspaces/canonical/rt-task-catalog-20261018-01/` for the next scoped step.
+Older RT results roots already contain only shared execution-image inputs;
+there is no older bulky RT raw run to retire. RT build trees are0. Re-reading
+the pushed compact named tables after retirement still yields22 selected
+functions/354 compiled entries and a3,418-name/260-witness source union.
+[Retirement](task-catalog-20261018-01-data/retirement.csv),
+[retained inputs](task-catalog-20261018-01-data/retained-inputs.csv),
+[post-retirement check](task-catalog-20261018-01-data/post-retirement.csv).
