@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+1288,__static_call_update_early,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+1289,idle_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1290,arch_cpu_idle,1,admitted,0,,,,
+1291,arch_dup_task_struct,1,admitted,-22,,,167,
+1292,arch_release_task_struct,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",14,14,V
+1293,exit_thread,1,admitted,0,,,,
+1294,ret_from_fork,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+1295,ptrace_report_syscall_exit.1307,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1296,copy_thread,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+1297,flush_thread,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+1298,disable_TSC,1,admitted,0,,,,
+1299,get_tsc_mode,1,admitted,0,,,,
+1300,set_tsc_mode,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1301,arch_setup_new_exec,1,admitted,0,,,,
+1302,enable_cpuid,1,admitted,0,,,,
+1303,speculation_ctrl_update,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1304,wrmsrq.1308,1,admitted,0,,,,
+1305,set_cpuid_faulting,1,admitted,0,,,,
+1306,speculative_store_bypass_ht_init,1,rejected,-13,other: pointer store: stored value is untrusted or expired,92,92,V
+1307,speculation_ctrl_update_current,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1308,speculation_ctrl_update_tif,1,admitted,0,,,,
+1309,__switch_to_xtra,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1310,default_idle,0,not_compiled,,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,,,P
+1311,arch_cpu_idle_enter,1,admitted,0,,,,
+1312,arch_cpu_idle_dead,1,admitted,0,,,,
+1313,stop_this_cpu,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1314,select_idle_routine,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1315,prefer_mwait_c1_over_halt,1,admitted,0,,,,
+1316,mwait_idle,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1317,amd_e400_c1e_apic_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1318,arch_post_acpi_subsys_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1319,arch_align_stack,1,admitted,0,,,,
+1320,arch_randomize_brk,1,admitted,0,,,,
+1321,__get_wchan,1,admitted,0,,,,
+1322,__x64_sys_arch_prctl,1,admitted,0,,,,
+1323,__x64_sys_ni_syscall,1,admitted,0,,,,
+1324,fpu__init_cpu,0,not_compiled,,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,,,P
+1325,fpu__init_system,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1326,fpu__init_system_early_generic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1327,fpu__init_system_generic,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1328,fpu__init_check_bugs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1329,trace_raw_output_x86_fpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1330,trace_event_raw_event_x86_fpu,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,40,40,V
+1331,perf_trace_x86_fpu,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,31,31,V
+1332,__traceiter_x86_fpu_xstate_check_failed,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+1333,__probestub_x86_fpu_xstate_check_failed,1,admitted,0,,,,
+1334,__traceiter_x86_fpu_regs_deactivated,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+1335,__probestub_x86_fpu_regs_deactivated,1,admitted,0,,,,
+1336,__traceiter_x86_fpu_regs_activated,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+1337,__probestub_x86_fpu_regs_activated,1,admitted,0,,,,
+1338,__traceiter_x86_fpu_dropped,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+1339,__probestub_x86_fpu_dropped,1,admitted,0,,,,
+1340,__traceiter_x86_fpu_copy_dst,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+1341,__probestub_x86_fpu_copy_dst,1,admitted,0,,,,
+1342,__traceiter_x86_fpu_before_save,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+1343,__probestub_x86_fpu_before_save,1,admitted,0,,,,
+1344,__traceiter_x86_fpu_after_save,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+1345,__probestub_x86_fpu_after_save,1,admitted,0,,,,
+1346,__bpf_trace_x86_fpu,1,admitted,0,,,,
+1347,kernel_fpu_end,1,admitted,0,,,,
+1348,kernel_fpu_begin_mask,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1349,save_fpregs_to_fpstate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1350,irq_fpu_usable,1,admitted,0,,,,
+1351,restore_fpregs_from_fpstate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
