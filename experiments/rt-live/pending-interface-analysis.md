@@ -108,3 +108,22 @@ The frozen committed WK union is3,293, scheduler296 and BusyBox163, RT gain0;
 it is an evidence union, not simultaneous activation. [Headline](pending-interface-data/headline.csv).
 Exact source, SDK, objects, cold binaries, plans and raw outputs remain in
 untracked checked ZIPs; expanded copies retire only after analysis/CSVs push.
+
+## Publication and retirement
+
+The framework step landed in `688198a72`. After its analysis and CSVs reached
+`origin/main`, cleanup removed2,081 files across five owned expanded paths:
+48,103,032 logical bytes and53,993,472 summed path-allocated bytes. These are
+inventory counts, not a measurement of physical disk space freed. No RT build
+tree remains. Exact source/SDK, candidate objects, authority tables, cold
+binaries and plans remain in the input ZIP; all four boot exports remain in
+the output ZIP. Shared images and other lanes' work were untouched.
+
+Both ZIPs passed CRC and unchanged-SHA checks after deletion. Reading them
+back into temporary scratch reran the actual shared task and batch readers,
+without a surviving build directory:14 file differentials,2,576 task syscall
+checks,10 kernel permission failures,6 acknowledged recoveries,6 blocked execs,
+and25 global entry checks still pass. This is receipt replay, not another
+KVM run. [Archives](pending-interface-data/archives.csv),
+[retirement](pending-interface-data/retirement.csv), [remaining builds](pending-interface-data/remaining-builds.csv),
+and [readback](pending-interface-data/post-retirement-readback.csv).

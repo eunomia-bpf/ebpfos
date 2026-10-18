@@ -1,0 +1,6 @@
+path,files,logical_bytes,summed_path_allocated_bytes,evidence_commit
+.build/rt-pending-interface-20261018-01,1629,47888422,52027392,688198a724c5f45fc04cc61db96c06b7043a01c8
+results/rt-pending-interface-20261018-01/build-final,3,1681,12288,688198a724c5f45fc04cc61db96c06b7043a01c8
+results/rt-pending-interface-20261018-01/run,372,152258,1605632,688198a724c5f45fc04cc61db96c06b7043a01c8
+results/rt-pending-interface-20261018-01/global,74,58998,335872,688198a724c5f45fc04cc61db96c06b7043a01c8
+results/rt-pending-interface-20261018-01/build,3,1673,12288,688198a724c5f45fc04cc61db96c06b7043a01c8
