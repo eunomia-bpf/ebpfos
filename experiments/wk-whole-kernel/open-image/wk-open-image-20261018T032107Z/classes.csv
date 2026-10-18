@@ -1,36 +1,36 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,3036,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1271,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,772,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,689,V
-ownership: # must be referenced or trusted,465,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,264,V
+native-boundary: outside original function lacks a checked native binding,3048,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1274,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,773,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,697,V
+ownership: # must be referenced or trusted,472,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,265,V
 pointer_provenance: # invalid mem access 'scalar',217,V
 other: pointer store: destination is not writable,144,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",135,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",136,V
 other: # type=scalar expected=fp,127,V
-offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,118,V
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,120,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),112,V
 unresolved_symbol: unresolved extern or call binding,112,P
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),111,V
-codegen: unsupported argument ABI,94,V
+codegen: unsupported argument ABI,96,V
 memory_bounds: access beyond BTF type bounds,86,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",75,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",76,V
 other: # cannot write into rdonly_untrusted_mem,67,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",56,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,49,U
 ownership: Unreleased reference id=# alloc_insn=#,49,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",48,V
 btf_metadata: pointer store: stored value is not a BTF pointer,46,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",42,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg0,38,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",43,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,39,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,38,V
 other: # is ptr_<type> invalid negative access: off=-#,37,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),29,V
 assembly: pointer exchange requires source alignment and typed pointer storage,27,V
 other: pointer store: stored value is untrusted or expired,25,V
 pointer_provenance: # invalid mem access '<symbol>',25,V
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,24,SC
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),23,V
-types: LLVM ERROR: unresolved indirect call target set before BPF code generation,23,SC
 codegen: BPF stack limit exceeded,22,U
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,20,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,20,V
@@ -41,8 +41,8 @@ assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 other: # is not a scalar,13,V
 btf_metadata: pointer store: incompatible BTF pointee,12,V
 other: arg1 expected pointer to func,12,V
+pointer_provenance: # bitwise operator &= on pointer prohibited,12,V
 memory_alignment: misaligned access off (#; #)+# size #,11,V
-pointer_provenance: # bitwise operator &= on pointer prohibited,11,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,11,V
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,10,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",10,V
@@ -55,6 +55,7 @@ offset_bounds: math between untrusted_ptr_ pointer and register with unbounded m
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),8,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,7,V
 other: pointer store: immediate is not a nullable null pointer,7,V
+return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),7,V
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,6,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,6,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),6,V
@@ -65,7 +66,6 @@ other: cannot access ptr member module with moff # in struct (anon) with off # s
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,5,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,5,V
 other: math between trusted_ptr_ pointer and # is not allowed,5,V
-return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
 codegen: unsupported LLVM opcode,4,U
 offset_bounds: value -# makes mem pointer be out of bounds,4,V
