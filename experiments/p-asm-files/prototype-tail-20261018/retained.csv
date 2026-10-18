@@ -1,0 +1,17 @@
+path,sha256
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/common/compile/17227/load/load.o,3cd06efcdfd0446db071f9f29098ead5d2aa4ac9a6af02f2281be05beed2188a
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/common/compile/17227/load/merged.fields,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/common/compile/17227/percpu-bounds.bc,64f1b5b4cea0be9548685688a9613dffee8fbd08bc822137a1b5422b0f982f4c
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/common/compile/17619/load/load.o,d9e2b06974bdf0135ecf940ee96a22f20e5fb623aff8303f9c94f9c82033e229
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/common/compile/17619/load/merged.fields,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/common/compile/17619/percpu-bounds.bc,d5eb36395b6bf4ba24e5b797496e2310cfc8e816022d430c2c9d218a80b87a03
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/common/entry/17619/component/component.o,fa1f19d3c68c238fd7628ea70ff36adac981f9dfb44958a4dbb1348566162824
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/common/entry/17619/component/fields.tsv,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/after/compile/17227/load/load.o,3cd06efcdfd0446db071f9f29098ead5d2aa4ac9a6af02f2281be05beed2188a
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/after/compile/17227/load/merged.fields,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/after/compile/17227/percpu-bounds.bc,64f1b5b4cea0be9548685688a9613dffee8fbd08bc822137a1b5422b0f982f4c
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/after/compile/17619/load/load.o,d9e2b06974bdf0135ecf940ee96a22f20e5fb623aff8303f9c94f9c82033e229
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/after/compile/17619/load/merged.fields,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/after/compile/17619/percpu-bounds.bc,d5eb36395b6bf4ba24e5b797496e2310cfc8e816022d430c2c9d218a80b87a03
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/after/entry/17619/component/component.o,fa1f19d3c68c238fd7628ea70ff36adac981f9dfb44958a4dbb1348566162824
+.build/p-native-binding-bulk-20261014/prototype-tail-20261018/after/entry/17619/component/fields.tsv,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743

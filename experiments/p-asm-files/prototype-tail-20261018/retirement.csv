@@ -1,0 +1,11 @@
+metric,value
+analysis_and_extract_pushed,8755c61723adea75ae62bfb17fca1522df5731d1
+retired_paths,5129
+allocated_path_bytes_retired,198844416
+net_freed_bytes,not inferred from shared path allocation
+retained_payload_hashes_checked,16
+admitted_stock_triples_kept,4
+prepared_entry_pairs_kept,2
+raw_removed,results/p-prototype-tail-20261018
+retained_actual_receipts,.build/p-native-binding-bulk-20261014/prototype-tail-20261018/receipts.tar.gz
+archive_sha256,f47662692f0757d6c10a1752fe2aa3850827a93d340d25105df346e2cc5f2c65

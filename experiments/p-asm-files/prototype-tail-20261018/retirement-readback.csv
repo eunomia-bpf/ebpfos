@@ -1,0 +1,8 @@
+check,value
+actual_archived_verdict_replays,109
+equal_workload_windows,6
+joint_linked,0
+actual_runner_rc,1
+empty_history_rollback_refusals,2
+retained_payload_hashes_checked,16
+raw_directory_exists,False
