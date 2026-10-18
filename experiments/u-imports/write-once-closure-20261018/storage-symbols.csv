@@ -1,0 +1,705 @@
+symbol,reason,count,example
+__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,187,__x64_sys_sched_getparam
+phys_base,missing or ambiguous image VAR,98,vdso_fault
+init_uts_ns,missing or ambiguous image VAR,47,start_thread
+memblock,no persistent allocation,46,e820__memblock_setup
+memblock_memory_init_regions,no persistent allocation,46,e820__memblock_setup
+memblock_reserved_init_regions,no persistent allocation,46,e820__memblock_setup
+ebpfos_kop_opcode_specs,physical layout mismatch,36,ebpfos_kop_prefetchw_requirements
+boot_cpu_data,no specific binder record,29,intel_pmu_arch_lbr_xsaves
+__end_rodata,missing or ambiguous image VAR,28,setup_kernel_resources
+ftrace_disabled,uncomposed variable contract,21,__ftrace_hash_update_ipmodify
+_acpi_module_name.18107,missing or ambiguous image VAR,19,acpi_update_all_gpes
+ebpfos_active_step,no specific binder record,16,ebpfos_native_call
+__const.intel_pstate_no_acpi_pss.buffer,no specific binder record,16,acpi_handle_path
+special_kfunc_list,missing or ambiguous image VAR,15,bpf_is_sync_callback_calling_insn
+pebs_data_source,physical layout mismatch,12,intel_pmu_pebs_data_source_nhm
+_acpi_module_name.19565,missing or ambiguous image VAR,12,acpi_tb_unload_table
+init_top_pgt,missing or ambiguous image VAR,11,map_vsyscall
+_acpi_module_name.17897,missing or ambiguous image VAR,11,acpi_ds_result_pop
+_acpi_module_name.18058,missing or ambiguous image VAR,11,acpi_remove_sci_handler
+dummy_bpf_prog,source layout mismatch,10,perf_event_attach_bpf_prog
+ebpfos_function_result,no specific binder record,10,bpf_ebpfos_function_output
+_acpi_module_name.20429,missing or ambiguous image VAR,10,acpi_ut_create_internal_object_dbg
+print_type_format_s8,source layout mismatch,9,wq_nice_store
+_acpi_module_name.17812,missing or ambiguous image VAR,9,acpi_ds_clear_implicit_return
+_acpi_module_name.17945,missing or ambiguous image VAR,9,acpi_ev_update_gpe_enable_mask
+_acpi_module_name.20386,missing or ambiguous image VAR,9,acpi_ex_convert_to_ascii
+_acpi_module_name.19002,missing or ambiguous image VAR,9,acpi_ns_get_type
+x86_init,no persistent allocation,8,x86_late_time_init
+_acpi_module_name.18032,missing or ambiguous image VAR,8,acpi_ev_system_memory_region_setup
+_acpi_module_name.18686,missing or ambiguous image VAR,8,acpi_hw_validate_register
+_acpi_module_name.19559,missing or ambiguous image VAR,8,acpi_walk_resources
+byte_count,no persistent allocation,7,flush_buffer
+victim,no persistent allocation,7,flush_buffer
+gdt_page,no specific binder record,7,perf_arch_instruction_pointer
+vmap_zone_size,uncomposed variable contract,7,free_vmap_block
+BIT_reloadDStream.zeroFilled.16641,missing or ambiguous image VAR,7,ZSTD_decompressBlock_internal
+_acpi_module_name.17759,missing or ambiguous image VAR,7,acpi_ds_method_data_init
+_acpi_module_name.18164,missing or ambiguous image VAR,7,acpi_ex_create_alias
+_acpi_module_name.18664,physical layout mismatch,7,acpi_hw_gpe_read
+_acpi_module_name.18782,missing or ambiguous image VAR,7,acpi_ns_create_node
+_acpi_module_name.19661,missing or ambiguous image VAR,7,acpi_unload_table
+state,no persistent allocation,6,flush_buffer
+this_header,no persistent allocation,6,do_start
+init_mm,unproved flexible allocation access,6,__kernel_physical_mapping_init
+console_may_schedule,uncomposed variable contract,6,vprintk_emit
+kallsyms_offsets,missing or ambiguous image VAR,6,get_symbol_pos
+__ebpfos_captured_runtime_shift_d_hash_shift,unproved runtime capture,6,___d_drop
+__const.acpi_execute_simple_method.obj,no specific binder record,6,acpi_execute_simple_method
+_acpi_module_name.17701,missing or ambiguous image VAR,6,acpi_ds_get_buffer_field_arguments
+_acpi_module_name.17727,missing or ambiguous image VAR,6,acpi_ds_create_buffer_field
+_acpi_module_name.17742,missing or ambiguous image VAR,6,acpi_ds_auto_serialize_method
+_acpi_module_name.17786,missing or ambiguous image VAR,6,acpi_ds_eval_buffer_field_operands
+_acpi_module_name.18010,missing or ambiguous image VAR,6,acpi_ev_initialize_op_regions
+_acpi_module_name.18086,missing or ambiguous image VAR,6,acpi_get_event_status
+_acpi_module_name.18367,missing or ambiguous image VAR,6,acpi_ex_access_region
+_acpi_module_name.18629,missing or ambiguous image VAR,6,acpi_ex_enter_interpreter
+_acpi_module_name.18749,missing or ambiguous image VAR,6,acpi_set_firmware_waking_vector
+_acpi_module_name.18896,missing or ambiguous image VAR,6,acpi_ns_get_external_pathname
+_acpi_module_name.19070,missing or ambiguous image VAR,6,acpi_ps_get_next_package_end
+_acpi_module_name.19550,missing or ambiguous image VAR,6,acpi_rs_get_prt_method_data
+_acpi_module_name.19644,missing or ambiguous image VAR,6,acpi_remove_table_handler
+message,no persistent allocation,5,flush_buffer
+tsc_unstable,uncomposed variable contract,5,tsc_cs_tick_stable
+console_locked,uncomposed variable contract,5,console_trylock
+.str.53.22021,missing or ambiguous image VAR,5,irq_sysfs_init
+kallsyms_names,missing or ambiguous image VAR,5,get_symbol_offset
+print_type_format_u8,source layout mismatch,5,print_eprobe_event
+btf_bpf_map_id,missing or ambiguous image VAR,5,do_check
+ebpfos_active_typed_call,no specific binder record,5,bpf_ebpfos_component_caller
+ebpfos_fops_route_lock,missing or ambiguous image VAR,5,ebpfos_fops_route_attach_flags
+irq_event_routes,missing or ambiguous image VAR,5,ebpfos_restricted_irq_wake
+work_routes,missing or ambiguous image VAR,5,ebpfos_restricted_work_unregister
+mirrored_kernelcore,no persistent allocation,5,cmdline_parse_kernelcore
+_acpi_module_name.17988,missing or ambiguous image VAR,5,acpi_ev_init_global_lock_handler
+_acpi_module_name.18357,missing or ambiguous image VAR,5,acpi_ex_get_protocol_buffer_length
+_acpi_module_name.18400,missing or ambiguous image VAR,5,acpi_ex_acquire_mutex_object
+_acpi_module_name.18590,missing or ambiguous image VAR,5,acpi_ex_system_wait_semaphore
+_acpi_module_name.18908,missing or ambiguous image VAR,5,acpi_ns_attach_object
+_acpi_module_name.19631,missing or ambiguous image VAR,5,acpi_tb_check_dsdt_header
+_acpi_module_name.19727,physical layout mismatch,5,acpi_ut_copy_iobject_to_eobject
+argv_init,physical layout mismatch,4,rdinit_setup
+boot_command_line,no persistent allocation,4,parse_early_param
+root_fs_names,no persistent allocation,4,fs_names_setup
+next_state,no persistent allocation,4,do_start
+_text,missing or ambiguous image VAR,4,early_reserve_memory
+topo_info.3,missing or ambiguous image VAR,4,topo_register_apic
+topo_info.0,missing or ambiguous image VAR,4,topo_register_apic
+kallsyms_num_syms,missing or ambiguous image VAR,4,get_symbol_pos
+__start___tracepoint_str,no specific binder record,4,ignore_event
+__stop___tracepoint_str,no specific binder record,4,ignore_event
+bpf_ctx_convert.0,missing or ambiguous image VAR,4,btf_ctx_access
+ebpfos_function_token,missing or ambiguous image VAR,4,ebpfos_function_route_call
+ebpfos_effect_tasks,missing or ambiguous image VAR,4,bpf_ebpfos_effect_current_handle
+ebpfos_effect_objects,missing or ambiguous image VAR,4,ebpfos_effect_object_lookup
+ebpfos_effect_objects_lock,missing or ambiguous image VAR,4,ebpfos_effect_object_lookup
+completion_routes,missing or ambiguous image VAR,4,ebpfos_restricted_completion_unregister
+ebpfos_kprog_terminal_ids,no specific binder record,4,ebpfos_kprog_terminal_filter
+__per_cpu_start,missing or ambiguous image VAR,4,free_percpu
+_acpi_module_name.17776,missing or ambiguous image VAR,4,acpi_ds_build_internal_object
+_acpi_module_name.17980,missing or ambiguous image VAR,4,acpi_ev_walk_gpe_list
+_acpi_module_name.18052,missing or ambiguous image VAR,4,acpi_ev_gpe_xrupt_handler
+_acpi_module_name.18144,missing or ambiguous image VAR,4,acpi_ex_load_table_op
+_acpi_module_name.18153,missing or ambiguous image VAR,4,acpi_ex_convert_to_integer
+_acpi_module_name.18430,missing or ambiguous image VAR,4,acpi_ex_opcode_0A_0T_1R
+_acpi_module_name.18447,missing or ambiguous image VAR,4,acpi_ex_opcode_2A_0T_0R
+_acpi_module_name.18487,missing or ambiguous image VAR,4,acpi_ex_system_memory_space_handler
+_acpi_module_name.18546,missing or ambiguous image VAR,4,acpi_ex_read_gpio
+_acpi_module_name.18560,missing or ambiguous image VAR,4,acpi_ex_store
+_acpi_module_name.18657,missing or ambiguous image VAR,4,acpi_hw_execute_sleep_method
+_acpi_module_name.18732,missing or ambiguous image VAR,4,acpi_write_bit_register
+_acpi_module_name.18874,physical layout mismatch,4,acpi_ns_initialize_objects
+_acpi_module_name.19093,missing or ambiguous image VAR,4,acpi_ps_build_named_op
+_acpi_module_name.19247,physical layout mismatch,4,acpi_ps_build_named_op
+_acpi_module_name.19267,missing or ambiguous image VAR,4,acpi_ps_init_scope
+_acpi_module_name.19316,missing or ambiguous image VAR,4,acpi_buffer_to_resource
+_acpi_module_name.20105,missing or ambiguous image VAR,4,acpi_ut_evaluate_object
+_acpi_module_name.20364,missing or ambiguous image VAR,4,acpi_ut_execute_HID
+_acpi_module_name.20414,missing or ambiguous image VAR,4,acpi_ut_mutex_initialize
+blank_timer_expired,uncomposed variable contract,4,blank_screen_t
+collect,no persistent allocation,3,do_start
+collected,no persistent allocation,3,do_start
+remains,no persistent allocation,3,do_start
+body_len,no persistent allocation,3,do_header
+mode,no persistent allocation,3,do_header
+csum_present,no persistent allocation,3,do_header
+__bss_start,missing or ambiguous image VAR,3,clear_bss
+memblock_debug,missing or ambiguous image VAR,3,e820__memblock_setup
+_stext,missing or ambiguous image VAR,3,smp_text_poke_batch_finish
+disable_apic_timer,missing or ambiguous image VAR,3,parse_nolapic_timer
+ftrace_poke_late,uncomposed variable contract,3,ftrace_arch_code_modify_prepare
+p_start,no persistent allocation,3,vmemmap_set_pmd
+node_start,no persistent allocation,3,vmemmap_set_pmd
+p_end,no persistent allocation,3,vmemmap_set_pmd
+watchdog_running,uncomposed variable contract,3,clocksource_unbind
+.str.20.21408,missing or ambiguous image VAR,3,__initstub__kmod_dma__290_144_proc_dma_init6
+kallsyms_markers,missing or ambiguous image VAR,3,get_symbol_offset
+kallsyms_seqs_of_names,missing or ambiguous image VAR,3,kallsyms_lookup_name
+buffers_allocated,uncomposed variable contract,3,trace_printk_start_comm
+bootup_event_buf,no persistent allocation,3,setup_trace_event
+__const.bpf_stream_vprintk.data,no specific binder record,3,bpf_trace_printk
+__stop__bpf_raw_tp,no specific binder record,3,bpf_get_raw_tracepoint
+__start__bpf_raw_tp,no specific binder record,3,bpf_get_raw_tracepoint
+print_type_format_x8,source layout mismatch,3,print_type_x8
+kf_arg_btf_ids,missing or ambiguous image VAR,3,__is_kfunc_ptr_arg_type
+__start_BTF,missing or ambiguous image VAR,3,btf_parse_vmlinux
+ebpfos_l1_nonsleep_services,no specific binder record,3,ebpfos_effect_init
+ebpfos_l1_atomic_services,no specific binder record,3,ebpfos_effect_init
+irq_event_lock,missing or ambiguous image VAR,3,ebpfos_restricted_irq_event_unregister
+completion_routes_lock,missing or ambiguous image VAR,3,ebpfos_restricted_completion_unregister
+work_routes_lock,missing or ambiguous image VAR,3,ebpfos_restricted_work_unregister
+ebpfos_kprog_cmp_mask_ids,no specific binder record,3,ebpfos_kop_cmp_mask_requirements
+ebpfos_kprog_current_task_ids,no specific binder record,3,ebpfos_kop_current_task_requirements
+ebpfos_kprog_load32_ids,no specific binder record,3,ebpfos_kop_load32_requirements
+ebpfos_kprog_tzcnt64_ids,no specific binder record,3,ebpfos_kop_tzcnt64_requirements
+ebpfos_kprog_compiler_barrier_ids,no specific binder record,3,ebpfos_kop_compiler_barrier_requirements
+ebpfos_kprog_bit64_ids,no specific binder record,3,ebpfos_kop_bit64_requirements
+ebpfos_kop_bit64_specs,physical layout mismatch,3,ebpfos_kop_bit64_requirements
+ebpfos_kop_atomic32_specs,physical layout mismatch,3,ebpfos_kop_atomic32_requirements
+ebpfos_kprog_atomic32_ids,no specific binder record,3,ebpfos_kop_atomic32_requirements
+ebpfos_kprog_atomic64_ids,no specific binder record,3,ebpfos_kop_atomic64_requirements
+ebpfos_kprog_prefetchw_ids,no specific binder record,3,ebpfos_kop_prefetchw_requirements
+ebpfos_kprog_prefetcht0_ids,no specific binder record,3,ebpfos_kop_prefetcht0_requirements
+ebpfos_kprog_invlpg_ids,no specific binder record,3,ebpfos_kop_invlpg_requirements
+ebpfos_kprog_clwb_ids,no specific binder record,3,ebpfos_kop_clwb_requirements
+ebpfos_kprog_clflushopt_ids,no specific binder record,3,ebpfos_kop_clflushopt_requirements
+ebpfos_kprog_clflush_ids,no specific binder record,3,ebpfos_kop_clflush_requirements
+ebpfos_kprog_cpuid_ids,no specific binder record,3,ebpfos_kop_cpuid_requirements
+ebpfos_kprog_rdseed64_ids,no specific binder record,3,ebpfos_kop_rdseed64_requirements
+ebpfos_kprog_rdtscp_ids,no specific binder record,3,ebpfos_kop_rdtscp_requirements
+ebpfos_kprog_rdtsc_ids,no specific binder record,3,ebpfos_kop_rdtsc_requirements
+ebpfos_kprog_reload_cr3_ids,no specific binder record,3,ebpfos_kop_reload_cr3_requirements
+ebpfos_kprog_read_cr4_ids,no specific binder record,3,ebpfos_kop_read_cr4_requirements
+ebpfos_kprog_read_cr3_ids,no specific binder record,3,ebpfos_kop_read_cr3_requirements
+ebpfos_kprog_read_cr2_ids,no specific binder record,3,ebpfos_kop_read_cr2_requirements
+ebpfos_kprog_read_cr0_ids,no specific binder record,3,ebpfos_kop_read_cr0_requirements
+ebpfos_kprog_sti_restore_ids,no specific binder record,3,ebpfos_kop_sti_restore_requirements
+ebpfos_kprog_popf64_restore_ids,no specific binder record,3,ebpfos_kop_popf64_restore_requirements
+ebpfos_kprog_cli_save_ids,no specific binder record,3,ebpfos_kop_cli_save_requirements
+ebpfos_kprog_pushf64_ids,no specific binder record,3,ebpfos_kop_pushf64_requirements
+ebpfos_ptr_tag_ids,no specific binder record,3,ptr_tag_requirements
+__stop_static_call_sites,missing or ambiguous image VAR,3,__static_call_update
+pmu_bus_running,uncomposed variable contract,3,perf_pmu_free
+ioremap_max_page_shift,uncomposed variable contract,3,set_nohugeiomap
+vmlist,no persistent allocation,3,vm_area_add_early
+sparsemap_buf_end,no persistent allocation,3,sparse_buffer_alloc
+sparsemap_buf,no persistent allocation,3,sparse_buffer_alloc
+nlink_tid,physical layout mismatch,3,proc_root_init
+nlink_tgid,physical layout mismatch,3,proc_root_init
+BIT_reloadDStream.zeroFilled.16694,missing or ambiguous image VAR,3,FSE_decompress_wksp_bmi2
+_acpi_module_name.17834,missing or ambiguous image VAR,3,acpi_ds_get_predicate_value
+_acpi_module_name.17880,missing or ambiguous image VAR,3,acpi_ds_scope_stack_clear
+_acpi_module_name.17938,missing or ambiguous image VAR,3,acpi_ev_initialize_events
+_acpi_module_name.17955,missing or ambiguous image VAR,3,acpi_ev_delete_gpe_block
+_acpi_module_name.17966,missing or ambiguous image VAR,3,acpi_ev_gpe_initialize
+_acpi_module_name.17995,missing or ambiguous image VAR,3,acpi_ev_install_region_handlers
+_acpi_module_name.18207,missing or ambiguous image VAR,3,acpi_ex_dump_operand
+_acpi_module_name.18391,missing or ambiguous image VAR,3,acpi_ex_get_object_reference
+_acpi_module_name.18416,missing or ambiguous image VAR,3,acpi_ex_get_name_string
+_acpi_module_name.18697,missing or ambiguous image VAR,3,acpi_hw_legacy_sleep
+_acpi_module_name.18922,missing or ambiguous image VAR,3,acpi_ns_execute_table
+_acpi_module_name.18953,missing or ambiguous image VAR,3,acpi_ns_repair_null_element
+_acpi_module_name.18968,missing or ambiguous image VAR,3,acpi_ns_complex_repairs
+_acpi_module_name.19032,missing or ambiguous image VAR,3,acpi_walk_namespace
+_acpi_module_name.19313,missing or ambiguous image VAR,3,acpi_rs_get_aml_length
+_acpi_module_name.19684,missing or ambiguous image VAR,3,acpi_ut_add_address_range
+_acpi_module_name.20050,missing or ambiguous image VAR,3,acpi_ut_update_object_reference
+_acpi_module_name.20716,missing or ambiguous image VAR,3,acpi_ut_walk_aml_resources
+_acpi_module_name.20776,missing or ambiguous image VAR,3,acpi_ut_strtoul64
+_acpi_module_name.20799,missing or ambiguous image VAR,3,acpi_initialize_subsystem
+__const.platform_profile_store.data,no specific binder record,3,platform_profile_store
+key_maps,physical layout mismatch,3,do_compute_shiftstate
+func_table,physical layout mismatch,3,k_fn
+thermal_class_unavailable,source layout mismatch,3,__thermal_cooling_device_register
+__initcall0_start,missing or ambiguous image VAR,2,do_pre_smp_initcalls
+saved_root_name,no persistent allocation,2,root_dev_setup
+root_mount_data,no persistent allocation,2,root_data_setup
+phys_initrd_start,no persistent allocation,2,early_initrdmem
+phys_initrd_size,no persistent allocation,2,early_initrdmem
+initramfs_async,no persistent allocation,2,initramfs_async_setup
+next_header,no persistent allocation,2,do_header
+name_len,no persistent allocation,2,do_header
+hdr_csum,no persistent allocation,2,do_copy
+mtime,no persistent allocation,2,do_copy
+io_csum,no persistent allocation,2,do_copy
+nlink,no persistent allocation,2,maybe_link
+major,no persistent allocation,2,maybe_link
+ino,no persistent allocation,2,maybe_link
+minor,no persistent allocation,2,maybe_link
+__const.__do_sys_clock_getres.rtn_tp,no specific binder record,2,x64_sys_call
+lnc_pebs_data_source,physical layout mismatch,2,intel_pmu_pebs_data_source_arl_h
+real_mode_blob_end,missing or ambiguous image VAR,2,setup_real_mode
+real_mode_blob,missing or ambiguous image VAR,2,setup_real_mode
+early_top_pgt,missing or ambiguous image VAR,2,__early_make_pgtable
+next_early_pgt,no persistent allocation,2,__early_make_pgtable
+__brk_base,missing or ambiguous image VAR,2,clear_bss
+def_idts,no persistent allocation,2,trap_init
+early_pf_idts,no persistent allocation,2,idt_setup_early_pf
+idt_setup_done,no persistent allocation,2,idt_setup_apic_and_irq_gates
+_etext,missing or ambiguous image VAR,2,setup_kernel_resources
+irq_trigger.1,missing or ambiguous image VAR,2,i8259A_suspend
+irq_trigger.0,missing or ambiguous image VAR,2,i8259A_suspend
+sbf_port,no persistent allocation,2,sbf_read
+memblock_can_resize,missing or ambiguous image VAR,2,e820__memblock_setup
+noreplace_smp,uncomposed variable contract,2,setup_noreplace_smp
+__smp_locks,missing or ambiguous image VAR,2,__initstub__kmod_alternative__429_2474_free_smp_locks3
+__smp_locks_end,missing or ambiguous image VAR,2,__initstub__kmod_alternative__429_2474_free_smp_locks3
+tsc_force_recalibrate,uncomposed variable contract,2,tsc_setup
+multi_checked,uncomposed variable contract,2,unsynchronized_tsc
+cpuid_0x2_table,physical layout mismatch,2,init_intel_cacheinfo
+__x86_cpu_dev_start,no specific binder record,2,init_cpu_devs
+__x86_cpu_dev_end,no specific binder record,2,init_cpu_devs
+cpu_vuln_blacklist,no persistent allocation,2,vulnerable_to_rfds
+acpi_sci_flags,no persistent allocation,2,setup_acpi_sci
+acpi_spcr_add,missing or ambiguous image VAR,2,parse_acpi
+earlycon_acpi_spcr_enable,no persistent allocation,2,acpi_boot_init
+x86_clear_cpu_buffers.ds.2446,missing or ambiguous image VAR,2,mwait_play_dead
+alloc_mptable,missing or ambiguous image VAR,2,parse_alloc_mptable_opt
+mpc_new_length,no persistent allocation,2,parse_alloc_mptable_opt
+show_lapic,no persistent allocation,2,setup_show_lapic
+no_timer_check,no persistent allocation,2,notimercheck
+uretprobe_trampoline_end,missing or ambiguous image VAR,2,arch_uretprobe_trampoline
+uretprobe_trampoline_entry,missing or ambiguous image VAR,2,arch_uretprobe_trampoline
+pgt_buf_end,no persistent allocation,2,early_alloc_pgt_buf
+pgt_buf_top,no persistent allocation,2,early_alloc_pgt_buf
+__init_end,missing or ambiguous image VAR,2,free_initmem
+__init_begin,missing or ambiguous image VAR,2,free_initmem
+pause_on_oops_flag,uncomposed variable contract,2,oops_may_print
+strict_iomem_checks,uncomposed variable contract,2,strict_iomem
+cpu_shard_id,no persistent allocation,2,cpus_share_cache_shard
+__stop___ex_table,missing or ambiguous image VAR,2,search_kernel_exception_table
+__start___ex_table,missing or ambiguous image VAR,2,search_kernel_exception_table
+finished_booting,uncomposed variable contract,2,__clocksource_unstable
+kallsyms_token_index,missing or ambiguous image VAR,2,kallsyms_expand_symbol
+kallsyms_token_table,missing or ambiguous image VAR,2,kallsyms_expand_symbol
+ftrace_graph_notrace_buf,no persistent allocation,2,set_graph_notrace_function
+ftrace_graph_buf,no persistent allocation,2,set_graph_function
+ftrace_notrace_buf,no persistent allocation,2,set_ftrace_notrace
+ftrace_filter_param,no persistent allocation,2,set_ftrace_notrace
+ftrace_filter_buf,no persistent allocation,2,set_ftrace_filter
+trace_boot_options_buf,no persistent allocation,2,set_trace_boot_options
+trace_init_wq,no persistent allocation,2,tracer_init_tracefs
+print_type_format_char,source layout mismatch,2,print_event_fields
+print_type_format_symbol,source layout mismatch,2,print_event_fields
+__start___trace_bprintk_fmt,no specific binder record,2,t_start.7888
+__stop___trace_bprintk_fmt,no specific binder record,2,t_start.7888
+__const.____bpf_snprintf.data,no specific binder record,2,bpf_seq_printf
+bpf_empty_prog_array,unproved flexible allocation access,2,bpf_prog_array_alloc
+btf_tracing_ids,missing or ambiguous image VAR,2,set_find_vma_callback_state
+unbound_reg,physical layout mismatch,2,__initstub__kmod_states__536_667_unbound_reg_init7
+.str.18.10436,missing or ambiguous image VAR,2,btf_ctx_access
+__stop_BTF,missing or ambiguous image VAR,2,btf_parse_vmlinux
+ebpfos_step_ids,no specific binder record,2,__initstub__kmod_step_scope__543_235_ebpfos_step_init7
+ebpfos_typed_fault_ids,no specific binder record,2,__initstub__kmod_typed_entry__545_489_ebpfos_typed_init7
+ebpfos_function_output_ids,no specific binder record,2,__initstub__kmod_function_route__546_121_ebpfos_function_output_init7
+ebpfos_function_routes_lock,missing or ambiguous image VAR,2,ebpfos_function_route_register
+ebpfos_function_routes,missing or ambiguous image VAR,2,ebpfos_function_route_register
+route_0,missing or ambiguous image VAR,2,__initstub__kmod_function_stubs_generated__0_23_register_07
+ebpfos_effect_mutexes,missing or ambiguous image VAR,2,ebpfos_effect_mutex_put
+ebpfos_effect_mutexes_lock,missing or ambiguous image VAR,2,ebpfos_effect_mutex_put
+ebpfos_l1_services,no specific binder record,2,ebpfos_effect_init
+ebpfos_atomic_byte_ids,no specific binder record,2,ebpfos_atomic_byte_init
+ebpfos_import_ids,no specific binder record,2,__initstub__kmod_imports_generated__430_89_ebpfos_import_init7
+ebpfos_kprog_invlpg_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_reload_cr3_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_rdtscp_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_read_cr4_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_clwb_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_read_cr3_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_cli_save_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_popf64_restore_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_prefetchw_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_read_cr2_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_rdseed64_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_clflush_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_rdtsc_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_cpuid_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_clflushopt_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_pushf64_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_read_cr0_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_prefetcht0_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_sti_restore_service_ids,no specific binder record,2,ebpfos_kprog_register
+ebpfos_kprog_atomic_ids,no specific binder record,2,ebpfos_kop_xadd64_instantiate
+__start_static_call_sites,missing or ambiguous image VAR,2,static_call_init
+vmstat_late_init_done,uncomposed variable contract,2,__initstub__kmod_vmstat__471_2231_vmstat_late_init7
+check_pages_enabled_early,no persistent allocation,2,early_check_pages
+arch_zone_highest_possible_pfn,no persistent allocation,2,zone_spanned_pages_in_node
+zone_movable_pfn,no persistent allocation,2,zone_absent_pages_in_node
+system_has_some_mirror,no persistent allocation,2,memblock_has_mirror
+reset_managed_pages_done,missing or ambiguous image VAR,2,reset_all_zones_managed_pages
+sparse_usagebuf,no persistent allocation,2,sparse_init_early_section
+sparse_usagebuf_end,no persistent allocation,2,sparse_init_early_section
+dhash_entries,no persistent allocation,2,set_dhash_entries
+ihash_entries,no persistent allocation,2,set_ihash_entries
+__const.__do_sys_file_getattr.fa,no specific binder record,2,ioctl_getflags
+tracefs_ops.1,missing or ambiguous image VAR,2,tracefs_create_instance_dir
+tracefs_ops.0,missing or ambiguous image VAR,2,tracefs_create_instance_dir
+vga_hardscroll_user_enable,source layout mismatch,2,no_scroll
+acpi_apic_instance,no persistent allocation,2,acpi_table_parse_entries_array
+.str.61.23223,missing or ambiguous image VAR,2,__acpi_device_uevent_modalias
+_acpi_module_name.17709,missing or ambiguous image VAR,2,acpi_ds_exec_begin_control_op
+_acpi_module_name.17718,missing or ambiguous image VAR,2,acpi_ds_dump_method_stack
+_acpi_module_name.17733,missing or ambiguous image VAR,2,acpi_ds_initialize_objects
+_acpi_module_name.17799,missing or ambiguous image VAR,2,acpi_ds_build_internal_package_obj
+_acpi_module_name.17853,missing or ambiguous image VAR,2,acpi_ds_load1_begin_op
+_acpi_module_name.17865,missing or ambiguous image VAR,2,acpi_ds_load2_begin_op
+_acpi_module_name.18001,missing or ambiguous image VAR,2,acpi_ev_queue_notify_request
+_acpi_module_name.18141,missing or ambiguous image VAR,2,acpi_ex_do_concatenate
+_acpi_module_name.18460,missing or ambiguous image VAR,2,acpi_ex_opcode_3A_0T_0R
+_acpi_module_name.18474,missing or ambiguous image VAR,2,acpi_ex_prep_common_field_object
+_acpi_module_name.18514,missing or ambiguous image VAR,2,acpi_ex_resolve_to_value
+_acpi_module_name.18529,missing or ambiguous image VAR,2,acpi_ex_resolve_operands
+_acpi_module_name.18576,missing or ambiguous image VAR,2,acpi_ex_resolve_object
+_acpi_module_name.18584,missing or ambiguous image VAR,2,acpi_ex_store_buffer_to_buffer
+_acpi_module_name.18612,missing or ambiguous image VAR,2,acpi_ex_trace_point
+_acpi_module_name.18649,missing or ambiguous image VAR,2,acpi_hw_set_mode
+_acpi_module_name.18703,missing or ambiguous image VAR,2,acpi_hw_validate_io_request
+_acpi_module_name.18757,missing or ambiguous image VAR,2,acpi_ns_root_initialize
+_acpi_module_name.18804,missing or ambiguous image VAR,2,acpi_ns_print_pathname
+_acpi_module_name.18985,missing or ambiguous image VAR,2,acpi_ns_search_one_scope
+_acpi_module_name.19308,missing or ambiguous image VAR,2,acpi_ps_execute_method
+_acpi_module_name.19483,missing or ambiguous image VAR,2,acpi_rs_convert_aml_to_resources
+_acpi_module_name.19508,missing or ambiguous image VAR,2,acpi_rs_convert_aml_to_resource
+_acpi_module_name.19617,missing or ambiguous image VAR,2,acpi_tb_uninstall_table
+_acpi_module_name.19677,missing or ambiguous image VAR,2,acpi_find_root_pointer
+_acpi_module_name.19721,missing or ambiguous image VAR,2,acpi_ut_verify_checksum
+_acpi_module_name.20375,missing or ambiguous image VAR,2,acpi_ut_init_globals
+_acpi_module_name.20493,missing or ambiguous image VAR,2,acpi_ut_allocate_owner_id
+_acpi_module_name.20784,missing or ambiguous image VAR,2,acpi_purge_cached_objects
+x86_clear_cpu_buffers.ds.20978,missing or ambiguous image VAR,2,acpi_idle_play_dead
+accent_table,physical layout mismatch,2,handle_diacr
+ignore_poke,uncomposed variable contract,2,poke_blanked_console
+trust_cpu,no persistent allocation,2,parse_trust_cpu
+trust_bootloader,no persistent allocation,2,parse_trust_bootloader
+sched_core_sysctls,missing or ambiguous image VAR,1,__initstub__kmod_core__1225_4682_sched_core_sysctl_init7
+sched_fair_sysctls,missing or ambiguous image VAR,1,__initstub__kmod_fair__823_162_sched_fair_sysctl_init7
+initialized,uncomposed variable contract,1,do_idle
+__sched_clock_stable_early,uncomposed variable contract,1,clear_sched_clock_stable
+ramdisk_execute_command_set,no persistent allocation,1,rdinit_setup
+parse_early_param.done,missing or ambiguous image VAR,1,parse_early_param
+parse_early_param.tmp_cmdline,no persistent allocation,1,parse_early_param
+envp_init,physical layout mismatch,1,unknown_bootoption
+kthreadd_done,no persistent allocation,1,rest_init
+__initcall_start,missing or ambiguous image VAR,1,do_pre_smp_initcalls
+__initcall1_start,missing or ambiguous image VAR,1,do_initcall_level
+__initcall_end,missing or ambiguous image VAR,1,do_initcall_level
+__start___param,no specific binder record,1,do_initcall_level
+__initcall3_start,missing or ambiguous image VAR,1,do_initcall_level
+__initcall6_start,missing or ambiguous image VAR,1,do_initcall_level
+__initcall4_start,missing or ambiguous image VAR,1,do_initcall_level
+__initcall7_start,missing or ambiguous image VAR,1,do_initcall_level
+__stop___param,no specific binder record,1,do_initcall_level
+__initcall5_start,missing or ambiguous image VAR,1,do_initcall_level
+__initcall2_start,missing or ambiguous image VAR,1,do_initcall_level
+root_delay,no persistent allocation,1,root_delay_setup
+mount_initrd,missing or ambiguous image VAR,1,initrd_load
+do_retain_initrd,missing or ambiguous image VAR,1,retain_initrd_param
+actions,no persistent allocation,1,flush_buffer
+dir_list,no persistent allocation,1,dir_utime
+hardlink_seen,no persistent allocation,1,free_hash
+head,no persistent allocation,1,free_hash
+header_buf,no persistent allocation,1,do_start
+symlink_buf,no persistent allocation,1,do_header
+name_buf,no persistent allocation,1,do_header
+wfile,no persistent allocation,1,do_copy
+wfile_pos,no persistent allocation,1,xwrite
+gid,no persistent allocation,1,parse_header.24796
+uid,no persistent allocation,1,parse_header.24796
+rdev,no persistent allocation,1,parse_header.24796
+__vsyscall_page,missing or ambiguous image VAR,1,map_vsyscall
+amd_pmu,no persistent allocation,1,amd_pmu_init
+amd_hw_cache_event_ids_f17h,no persistent allocation,1,amd_pmu_init
+amd_hw_cache_event_ids,no persistent allocation,1,amd_pmu_init
+perf_nmi_window,uncomposed variable contract,1,amd_pmu_handle_irq
+knc_hw_cache_event_ids,no persistent allocation,1,knc_pmu_init
+knc_pmu,no persistent allocation,1,knc_pmu_init
+knc_event_constraints,physical layout mismatch,1,knc_pmu_init
+p6_pmu_init.__quirk,no persistent allocation,1,p6_pmu_init
+p6_event_constraints,physical layout mismatch,1,p6_pmu_init
+p6_hw_cache_event_ids,no persistent allocation,1,p6_pmu_init
+p6_pmu,no persistent allocation,1,p6_pmu_init
+real_mode_relocs,missing or ambiguous image VAR,1,setup_real_mode
+secondary_startup_64,missing or ambiguous image VAR,1,setup_real_mode
+trampoline_lock,no specific binder record,1,setup_real_mode
+early_dynamic_pgts,missing or ambiguous image VAR,1,__early_make_pgtable
+early_idts,no persistent allocation,1,idt_setup_early_traps
+spurious_entries_start,missing or ambiguous image VAR,1,idt_setup_apic_and_irq_gates
+irq_entries_start,missing or ambiguous image VAR,1,idt_setup_apic_and_irq_gates
+apic_idts,no persistent allocation,1,idt_setup_apic_and_irq_gates
+early_idt_handler_array,missing or ambiguous image VAR,1,idt_setup_early_handler
+late_time_init,no persistent allocation,1,time_init
+__end_of_kernel_reserve,missing or ambiguous image VAR,1,early_reserve_memory
+__start_rodata,missing or ambiguous image VAR,1,setup_kernel_resources
+__bss_stop,missing or ambiguous image VAR,1,setup_kernel_resources
+_edata,missing or ambiguous image VAR,1,setup_kernel_resources
+_sdata,missing or ambiguous image VAR,1,setup_kernel_resources
+userdef,missing or ambiguous image VAR,1,parse_memmap_one
+change_point,no persistent allocation,1,e820__update_table
+overlap_list,no persistent allocation,1,e820__update_table
+change_point_list,no persistent allocation,1,e820__update_table
+new_entries,no persistent allocation,1,e820__update_table
+e820_res,no persistent allocation,1,e820__reserve_resources
+__alt_instructions_end,no specific binder record,1,alternative_instructions
+__ibt_endbr_seal,missing or ambiguous image VAR,1,alternative_instructions
+__ibt_endbr_seal_end,missing or ambiguous image VAR,1,alternative_instructions
+__alt_instructions,no specific binder record,1,alternative_instructions
+int3_selftest.int3_exception_nb,no persistent allocation,1,int3_selftest
+tsc_early_khz,no persistent allocation,1,tsc_early_khz_setup
+apic_physflat,no specific binder record,1,stop_this_cpu
+fpu__init_system_mxcsr.fxregs,no persistent allocation,1,fpu__init_system_generic
+__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture has non-read uses,1,arch_cpu_finalize_init
+l1d_flush_mitigation,missing or ambiguous image VAR,1,l1d_flush_parse_cmdline
+has_skx_turbo_ratio_limits,no persistent allocation,1,intel_set_max_freq_ratio
+has_knl_turbo_ratio_limits,no persistent allocation,1,intel_set_max_freq_ratio
+has_glm_turbo_ratio_limits,no persistent allocation,1,intel_set_max_freq_ratio
+max_possible_cpus,no persistent allocation,1,setup_possible_cpus
+topo_info.1,missing or ambiguous image VAR,1,topo_register_apic
+acpi_use_timer_override,no persistent allocation,1,parse_acpi_use_timer_override
+acpi_skip_timer_override,no persistent allocation,1,parse_acpi_skip_timer_override
+acpi_force,missing or ambiguous image VAR,1,parse_acpi
+hpet_res,no persistent allocation,1,__initstub__kmod_boot__402_968_hpet_insert_resource7
+acpi_lapic_addr,no persistent allocation,1,acpi_parse_lapic_addr_ovr
+__const.acpi_parse_ioapic.cfg,no specific binder record,1,acpi_parse_ioapic
+acpi_sci_override_gsi,no persistent allocation,1,acpi_sci_ioapic_setup
+__const.acpi_mp_setup_reset.info,no specific binder record,1,acpi_mp_setup_reset
+x86_clear_cpu_buffers.ds.2392,missing or ambiguous image VAR,1,acpi_processor_ffh_cstate_enter
+x86_clear_cpu_buffers.ds.2395,missing or ambiguous image VAR,1,crash_nmi_callback
+irq_used,no persistent allocation,1,get_MP_intsrc_index
+__const.MP_ioapic_info.cfg,no specific binder record,1,MP_ioapic_info
+mpc_new_phys,no persistent allocation,1,e820__memblock_alloc_reserved_mpc_new
+lapic_cal_j1,no persistent allocation,1,lapic_cal_handler
+lapic_cal_tsc2,no persistent allocation,1,lapic_cal_handler
+lapic_cal_pm2,no persistent allocation,1,lapic_cal_handler
+lapic_cal_t1,no persistent allocation,1,lapic_cal_handler
+lapic_cal_tsc1,no persistent allocation,1,lapic_cal_handler
+lapic_cal_pm1,no persistent allocation,1,lapic_cal_handler
+lapic_cal_loops,no persistent allocation,1,lapic_cal_handler
+lapic_cal_t2,no persistent allocation,1,lapic_cal_handler
+lapic_cal_j2,no persistent allocation,1,lapic_cal_handler
+__x86_apic_override,no persistent allocation,1,restore_override_callbacks
+disable_timer_pin_1,missing or ambiguous image VAR,1,disable_timer_pin_setup
+ioapic_initialized,uncomposed variable contract,1,mp_map_pin_to_irq
+__apicdrivers,no specific binder record,1,default_acpi_madt_oem_check
+__apicdrivers_end,no specific binder record,1,default_acpi_madt_oem_check
+hpet_base.0,missing or ambiguous image VAR,1,hpet_disable
+hpet_base.2,missing or ambiguous image VAR,1,hpet_disable
+hpet_base.3,missing or ambiguous image VAR,1,hpet_disable
+uprobe_trampoline_entry,missing or ambiguous image VAR,1,__initstub__kmod_uprobes__436_908_arch_uprobes_init7
+ibt_fatal,source layout mismatch,1,ibt_setup
+can_use_brk_pgt,no persistent allocation,1,init_range_memory_mapping
+level2_kernel_pgt,missing or ambiguous image VAR,1,cleanup_highmap
+unused_pmd_start,no persistent allocation,1,vmemmap_use_new_sub_pmd
+pt_regoff,no specific binder record,1,fixup_exception
+early_recursion_flag,missing or ambiguous image VAR,1,early_fixup_exception
+init_struct_pid,unproved flexible allocation access,1,copy_process
+__const.fork_idle.args,no specific binder record,1,fork_idle
+.str.4.1157,missing or ambiguous image VAR,1,oops_setup
+crash_smp_send_stop.cpus_stopped,uncomposed variable contract,1,crash_smp_send_stop
+__start___modver,no specific binder record,1,version_sysfs_builtin
+__stop___modver,no specific binder record,1,version_sysfs_builtin
+.str.35.4610,missing or ambiguous image VAR,1,type_store
+console_msg_format,uncomposed variable contract,1,console_msg_format_setup
+keep_bootcon,uncomposed variable contract,1,get_init_console_seq
+__con_initcall_start,missing or ambiguous image VAR,1,console_init
+__con_initcall_end,missing or ambiguous image VAR,1,console_init
+early_nbcon_pcpu_emergency_nesting,no persistent allocation,1,nbcon_get_cpu_emergency_nesting
+__const.irq_find_free_area.mas,no specific binder record,1,__irq_alloc_descs
+do_sys_settimeofday64.firsttime,uncomposed variable contract,1,do_sys_settimeofday64
+cs_jiffies_registered,no persistent allocation,1,clocksource_default_clock
+tick_broadcast_forced,uncomposed variable contract,1,tick_broadcast_control
+__const.futex_wait_requeue_pi.q,no specific binder record,1,futex_wait_requeue_pi
+__const.smp_call_function_single.csd_stack,no specific binder record,1,smp_call_function_single
+_end,missing or ambiguous image VAR,1,get_symbol_pos
+_einittext,missing or ambiguous image VAR,1,get_symbol_pos
+btf_ksym_iter_id,missing or ambiguous image VAR,1,__initstub__kmod_kallsyms__554_880_bpf_ksym_iter_register7
+__stop___tracepoints_ptrs,missing or ambiguous image VAR,1,for_each_kernel_tracepoint
+__start___tracepoints_ptrs,missing or ambiguous image VAR,1,for_each_kernel_tracepoint
+ftrace_check_wq,no persistent allocation,1,__initstub__kmod_libftrace__707_4396_ftrace_check_sync7s
+tracepoint_printk_stop_on_boot,no persistent allocation,1,set_tracepoint_printk_stop
+traceoff_after_boot,no persistent allocation,1,set_traceoff_after_boot
+trace_boot_clock_buf,no persistent allocation,1,set_trace_boot_clock
+trace_boot_clock,no persistent allocation,1,set_trace_boot_clock
+bootup_tracer_buf,no persistent allocation,1,set_cmdline_ftrace
+tracerfs_init_work,no persistent allocation,1,tracer_init_tracefs
+__stop_ftrace_eval_maps,no specific binder record,1,eval_map_work_func
+__start_ftrace_eval_maps,no specific binder record,1,eval_map_work_func
+ftrace_avail_fops.8209,missing or ambiguous image VAR,1,event_trace_init
+__start_ftrace_events,no specific binder record,1,event_trace_enable
+__stop_ftrace_events,no specific binder record,1,event_trace_enable
+eprobe_fields_array,physical layout mismatch,1,__trace_eprobe_create
+session_kfunc_set_ids,no specific binder record,1,bpf_session_filter
+bpf_seq_printf_btf_proto.8953,missing or ambiguous image VAR,1,tracing_prog_func_proto
+btf_seq_file_ids,missing or ambiguous image VAR,1,tracing_prog_func_proto
+btf_allowlist_d_path,no specific binder record,1,bpf_d_path_allowed
+print_type_format_u64,source layout mismatch,1,print_type_u64
+print_type_format_s64,source layout mismatch,1,print_type_s64
+print_type_format_x64,source layout mismatch,1,print_type_x64
+btf_id_deny,no specific binder record,1,check_attach_btf_id
+noreturn_deny,no specific binder record,1,check_attach_btf_id
+timer_types,physical layout mismatch,1,check_reg_type
+stack_ptr_types,physical layout mismatch,1,check_reg_type
+dynptr_types,physical layout mismatch,1,check_reg_type
+const_map_ptr_types,physical layout mismatch,1,check_reg_type
+spin_lock_types,physical layout mismatch,1,check_reg_type
+fullsock_types,physical layout mismatch,1,check_reg_type
+context_types,physical layout mismatch,1,check_reg_type
+scalar_types,physical layout mismatch,1,check_reg_type
+const_str_ptr_types,physical layout mismatch,1,check_reg_type
+ringbuf_mem_types,physical layout mismatch,1,check_reg_type
+func_ptr_types,physical layout mismatch,1,check_reg_type
+.str.510,missing or ambiguous image VAR,1,process_irq_flag
+rcu_protected_types,no specific binder record,1,check_map_kptr_access
+generic_dtor_ids,missing or ambiguous image VAR,1,kfunc_init
+.str.42.9560,missing or ambiguous image VAR,1,dynptr_type_str
+__const.const_reg_xfer.unknown,no specific binder record,1,bpf_compute_const_regs
+btf_bpf_prog_id,missing or ambiguous image VAR,1,__initstub__kmod_prog_iter__534_106_bpf_prog_iter_init7
+btf_bpf_link_id,missing or ambiguous image VAR,1,__initstub__kmod_link_iter__534_106_bpf_link_iter_init7
+__const.btf_get_field_type.field_types,no specific binder record,1,btf_find_field_one
+bpf_ctx_convert_btf_id,missing or ambiguous image VAR,1,btf_parse_vmlinux
+.str.355.10813,missing or ambiguous image VAR,1,btf_struct_walk
+common_kfunc_set.10997,missing or ambiguous image VAR,1,__initstub__kmod_arena__573_1002_kfunc_init7
+arena_kfuncs,no specific binder record,1,__initstub__kmod_arena__573_1002_kfunc_init7
+__const.bpf_struct_ops_map_free.__crcu_array,no specific binder record,1,bpf_struct_ops_map_free
+cpumask_dtor_ids,missing or ambiguous image VAR,1,cpumask_kfunc_init
+bpf_kmem_cache_btf_id,missing or ambiguous image VAR,1,__initstub__kmod_kmem_cache_iter__414_238_bpf_kmem_cache_iter_init7
+ebpfos_step_set,missing or ambiguous image VAR,1,__initstub__kmod_step_scope__543_235_ebpfos_step_init7
+ebpfos_result_service_ids,missing or ambiguous image VAR,1,ebpfos_step_filter
+ebpfos_typed_fault_set,missing or ambiguous image VAR,1,__initstub__kmod_typed_entry__545_489_ebpfos_typed_init7
+ebpfos_function_output_set,missing or ambiguous image VAR,1,__initstub__kmod_function_route__546_121_ebpfos_function_output_init7
+own_entry,missing or ambiguous image VAR,1,ebpfos_function_route_ioctl
+direct_calls,missing or ambiguous image VAR,1,ebpfos_function_route_ioctl
+ebpfos_effect_next_mutex_key,missing or ambiguous image VAR,1,bpf_ebpfos_effect_mutex_new
+ebpfos_atomic_kfunc_set,missing or ambiguous image VAR,1,ebpfos_effect_init
+ebpfos_effect_kfunc_set,missing or ambiguous image VAR,1,ebpfos_effect_init
+ebpfos_nonsleep_kfunc_set,missing or ambiguous image VAR,1,ebpfos_effect_init
+ebpfos_atomic_byte_set,missing or ambiguous image VAR,1,ebpfos_atomic_byte_init
+ebpfos_import_set,missing or ambiguous image VAR,1,__initstub__kmod_imports_generated__430_89_ebpfos_import_init7
+ebpfos_fops_route_device,missing or ambiguous image VAR,1,__initstub__kmod_fops_route__503_754_ebpfos_fops_route_init6
+ebpfos_fops_route_control_ops,missing or ambiguous image VAR,1,__initstub__kmod_fops_route__503_754_ebpfos_fops_route_init6
+irq_event_next_id,missing or ambiguous image VAR,1,ebpfos_restricted_irq_event_register
+control_device,missing or ambiguous image VAR,1,__initstub__kmod_restricted_irq_event__553_393_restricted_irq_event_init6
+control_ops,missing or ambiguous image VAR,1,__initstub__kmod_restricted_irq_event__553_393_restricted_irq_event_init6
+completion_next_id,missing or ambiguous image VAR,1,ebpfos_restricted_completion_register
+completion_device,missing or ambiguous image VAR,1,__initstub__kmod_restricted_completion__548_241_restricted_completion_init6
+completion_ops,missing or ambiguous image VAR,1,__initstub__kmod_restricted_completion__548_241_restricted_completion_init6
+work_next_id,missing or ambiguous image VAR,1,ebpfos_restricted_work_register
+work_device,missing or ambiguous image VAR,1,__initstub__kmod_restricted_work__550_286_restricted_work_init6
+work_ops,missing or ambiguous image VAR,1,__initstub__kmod_restricted_work__550_286_restricted_work_init6
+ebpfos_kop_prefetcht0,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_reload_cr3,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_sti_restore,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_clflushopt,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_read_cr0,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_popf64_restore,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_clwb,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_cpuid,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_rdtsc,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_read_cr2,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_rdtscp,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_clflush,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_invlpg,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_cli_save,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_rdseed64,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_pushf64,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_read_cr3,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_prefetchw,physical layout mismatch,1,ebpfos_kprog_register
+ebpfos_kop_read_cr4,physical layout mismatch,1,ebpfos_kprog_register
+required_movablecore,no persistent allocation,1,cmdline_parse_movablecore
+required_movablecore_percent,no persistent allocation,1,cmdline_parse_movablecore
+required_kernelcore_percent,no persistent allocation,1,cmdline_parse_kernelcore
+required_kernelcore,no persistent allocation,1,cmdline_parse_kernelcore
+overlap_memmap_init.r,no persistent allocation,1,overlap_memmap_init
+nr_kernel_pages,no persistent allocation,1,calc_nr_kernel_pages
+nr_all_pages,no persistent allocation,1,calc_nr_kernel_pages
+arch_zone_lowest_possible_pfn,no persistent allocation,1,zone_spanned_pages_in_node
+pcpu_build_alloc_info.mask,no persistent allocation,1,pcpu_build_alloc_info
+__per_cpu_end,missing or ambiguous image VAR,1,pcpu_build_alloc_info
+pcpu_build_alloc_info.group_cnt,no persistent allocation,1,pcpu_build_alloc_info
+pcpu_build_alloc_info.group_map,no persistent allocation,1,pcpu_build_alloc_info
+__const.zap_vma_for_reaping.details,no specific binder record,1,zap_vma_for_reaping
+__const.unmap_vmas.details,no specific binder record,1,unmap_vmas
+vmap_allow_huge,source layout mismatch,1,set_nohugevmalloc
+memblock_memory_in_slab,no persistent allocation,1,memblock_discard
+memblock_reserved_in_slab,no persistent allocation,1,memblock_discard
+early_ioremap_debug,missing or ambiguous image VAR,1,early_ioremap_debug_setup
+prev_map,no persistent allocation,1,__initstub__kmod_early_ioremap__438_105_check_early_ioremap_leak7
+after_paging_init,missing or ambiguous image VAR,1,early_ioremap_reset
+slot_virt,no persistent allocation,1,early_ioremap_setup
+__ebpfos_captured_runtime_ptr___filp_cache,runtime capture has non-read uses,1,files_init
+__ebpfos_captured_runtime_ptr___bfilp_cache,runtime capture has non-read uses,1,files_init
+__const.do_open_execat.open_exec_flags,no specific binder record,1,do_open_execat
+__ebpfos_captured_runtime_ptr___names_cache,runtime capture has non-read uses,1,filename_init
+__const.path_pts.this,no specific binder record,1,path_pts
+__ebpfos_captured_runtime_ptr_dentry_hashtable,runtime capture has non-read uses,1,dcache_init_early
+__ebpfos_captured_runtime_ptr___dentry_cache,runtime capture has non-read uses,1,dcache_init
+mphash_entries,no persistent allocation,1,set_mphash_entries
+mhash_entries,no persistent allocation,1,set_mhash_entries
+initramfs_options,no persistent allocation,1,initramfs_options_setup
+__const.ioctl_fsgetxattr.fa,no specific binder record,1,ioctl_fsgetxattr
+proc_mem_force_table,no persistent allocation,1,early_proc_mem_force_override
+page_uni2charset,physical layout mismatch,1,uni2char
+.str.1.16145,missing or ambiguous image VAR,1,cap_inode_getsecurity
+LL_base.16633,missing or ambiguous image VAR,1,ZSTD_decodeSeqHeaders
+LL_bits.16634,missing or ambiguous image VAR,1,ZSTD_decodeSeqHeaders
+OF_base.16635,missing or ambiguous image VAR,1,ZSTD_decodeSeqHeaders
+OF_bits.16636,missing or ambiguous image VAR,1,ZSTD_decodeSeqHeaders
+ML_base.16637,missing or ambiguous image VAR,1,ZSTD_decodeSeqHeaders
+ML_bits.16638,missing or ambiguous image VAR,1,ZSTD_decodeSeqHeaders
+vga_state.8,missing or ambiguous image VAR,1,vgacon_blank
+vga_state.7,missing or ambiguous image VAR,1,vgacon_blank
+vga_state.10,missing or ambiguous image VAR,1,vgacon_blank
+vga_state.9,missing or ambiguous image VAR,1,vgacon_blank
+vga_state.11,missing or ambiguous image VAR,1,vgacon_blank
+vga_state.1,missing or ambiguous image VAR,1,vgacon_blank
+vga_state.4,missing or ambiguous image VAR,1,vgacon_blank
+vga_state.5,missing or ambiguous image VAR,1,vgacon_blank
+vga_state.2,missing or ambiguous image VAR,1,vgacon_blank
+vga_state.6,missing or ambiguous image VAR,1,vgacon_blank
+vga_state.0,missing or ambiguous image VAR,1,vgacon_blank
+vga_state.3,missing or ambiguous image VAR,1,vgacon_blank
+vgacon_save_screen.vga_bootup_console,uncomposed variable contract,1,vgacon_save_screen
+acpi_verify_table_checksum,no persistent allocation,1,acpi_force_table_verification_setup
+osi_config.1,missing or ambiguous image VAR,1,__acpi_osi_setup_darwin
+__const.acpi_scan_is_offline.envp,no specific binder record,1,acpi_scan_is_offline
+unique_processor_ids,no persistent allocation,1,processor_validated_ids_update
+nr_unique_ids,no persistent allocation,1,processor_validated_ids_update
+__const.acpi_ec_burst_disable.t,no specific binder record,1,acpi_ec_space_handler
+attr_groups.17478,missing or ambiguous image VAR,1,acpi_power_add_remove_device
+acpi_masked_gpes_map,no persistent allocation,1,acpi_gpe_set_masked_gpes
+acpi_gpe_count.17949,missing or ambiguous image VAR,1,acpi_global_event_handler
+_acpi_module_name.18179,missing or ambiguous image VAR,1,acpi_ex_do_debug_object
+_acpi_module_name.18468,missing or ambiguous image VAR,1,acpi_ex_opcode_6A_0T_1R
+_acpi_module_name.18501,missing or ambiguous image VAR,1,acpi_ex_resolve_node_to_value
+acpi_ex_system_do_stall._done.2,physical layout mismatch,1,acpi_ex_system_do_stall
+acpi_ex_system_do_stall._done,physical layout mismatch,1,acpi_ex_system_do_stall
+_acpi_module_name.18801,missing or ambiguous image VAR,1,acpi_ns_convert_to_reference
+_acpi_module_name.18892,missing or ambiguous image VAR,1,acpi_ns_load_table
+_acpi_module_name.18933,missing or ambiguous image VAR,1,acpi_ns_check_return_value
+_acpi_module_name.18941,missing or ambiguous image VAR,1,acpi_ns_check_package_elements
+_acpi_module_name.19028,missing or ambiguous image VAR,1,acpi_ns_walk_namespace
+_acpi_module_name.19054,missing or ambiguous image VAR,1,acpi_install_method
+_acpi_module_name.19082,missing or ambiguous image VAR,1,acpi_ps_parse_loop
+_acpi_module_name.19279,missing or ambiguous image VAR,1,acpi_ps_append_arg
+_acpi_module_name.19289,missing or ambiguous image VAR,1,acpi_ps_free_op
+_acpi_module_name.19297,missing or ambiguous image VAR,1,acpi_ps_delete_parse_tree
+_acpi_module_name.19587,missing or ambiguous image VAR,1,acpi_tb_create_local_fadt
+_acpi_module_name.19610,missing or ambiguous image VAR,1,acpi_tb_find_table
+_acpi_module_name.19738,missing or ambiguous image VAR,1,acpi_format_exception
+_acpi_module_name.19939,missing or ambiguous image VAR,1,acpi_ut_get_object_type_name
+_acpi_module_name.20406,missing or ambiguous image VAR,1,acpi_ut_walk_package_tree
+_acpi_module_name.20487,missing or ambiguous image VAR,1,acpi_ut_osi_implementation
+_acpi_module_name.20744,missing or ambiguous image VAR,1,acpi_ut_create_thread_state
+_acpi_module_name.20771,missing or ambiguous image VAR,1,acpi_ut_repair_name
+cppc_perf_to_khz.max_khz,missing or ambiguous image VAR,1,cppc_perf_to_khz
+cppc_khz_to_perf.max_khz,missing or ambiguous image VAR,1,cppc_khz_to_perf
+__const.acpi_get_psd.format,no specific binder record,1,acpi_get_psd
+pnpacpi_disabled,no persistent allocation,1,pnpacpi_setup
+__earlycon_table_end,no specific binder record,1,setup_earlycon
+__earlycon_table,no specific binder record,1,setup_earlycon
+fw_devlink_sync_state,uncomposed variable contract,1,fw_devlink_sync_state_setup
+dev_attr_id.22849,missing or ambiguous image VAR,1,cache_default_attrs_is_visible
+dev_attr_type.22850,missing or ambiguous image VAR,1,cache_default_attrs_is_visible
+mount_dev,no persistent allocation,1,mount_param
+setup_done,no persistent allocation,1,devtmpfsd
+off.24101,missing or ambiguous image VAR,1,disable_cpufreq

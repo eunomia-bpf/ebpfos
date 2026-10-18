@@ -1,0 +1,8 @@
+metric,value
+frozen_storage_roots,1560
+observed_symbol_refusals,2188
+encoded_contract_functions,84
+encoded_contract_symbols,30
+new_closed_read_hints,0
+new_admissions,0
+new_in_place,0
