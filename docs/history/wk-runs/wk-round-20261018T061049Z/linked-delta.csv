@@ -1,0 +1,4 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources,new_linked,new_witness
+6578,clockevents_tick_resume,kernel/time,kernel-src/kernel/time/clockevents.c,False,False,False,False,WK-entry-inline-source,1,0
+6679,get_pi_state,kernel/futex,kernel-src/kernel/futex/pi.c,False,False,False,False,WK-entry-inline-source,1,0
+6528,timecounter_init,kernel/time,kernel-src/kernel/time/timecounter.c,False,False,False,False,WK-entry-inline-source,1,0

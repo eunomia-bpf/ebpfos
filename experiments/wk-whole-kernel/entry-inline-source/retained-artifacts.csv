@@ -1,0 +1,4 @@
+function,object_member,fields_member,ir_member
+clockevents_tick_resume,artifacts/frontier/artifacts/clockevents_tick_resume/component.o,artifacts/frontier/artifacts/clockevents_tick_resume/fields.tsv,artifacts/frontier/artifacts/clockevents_tick_resume/component-final.bc
+get_pi_state,artifacts/frontier/artifacts/get_pi_state/component.o,artifacts/frontier/artifacts/get_pi_state/fields.tsv,artifacts/frontier/artifacts/get_pi_state/component-final.bc
+timecounter_init,artifacts/frontier/artifacts/timecounter_init/component.o,artifacts/frontier/artifacts/timecounter_init/fields.tsv,artifacts/frontier/artifacts/timecounter_init/component-final.bc

@@ -1,0 +1,3 @@
+function,recorded_rc,saved_stop,source_unit_matches_published_hash,real_inline_source_input_supplied,emitted,KVM_calls,new_links
+intel_pmu_lbr_enable_all,-6,LLVM ERROR: native inline template target differs from source module,True,True,0,0,0
+x86_pmu_disable_all,-6,LLVM ERROR: native inline template target differs from source module,True,True,0,0,0

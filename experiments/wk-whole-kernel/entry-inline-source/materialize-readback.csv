@@ -1,0 +1,10 @@
+function,kind,bytes,archive_bytes_equal,KVM_calls
+clockevents_tick_resume,object,67448,True,0
+clockevents_tick_resume,fields,28,True,0
+clockevents_tick_resume,ir,104640,True,0
+get_pi_state,object,95352,True,0
+get_pi_state,fields,52,True,0
+get_pi_state,ir,145120,True,0
+timecounter_init,object,9032,True,0
+timecounter_init,fields,166,True,0
+timecounter_init,ir,14536,True,0

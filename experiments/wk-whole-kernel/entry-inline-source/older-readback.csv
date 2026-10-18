@@ -1,0 +1,24 @@
+scope,table,bytes,byte_identical
+older atomic admissions,causes.csv,518,True
+older atomic admissions,context.csv,553,True
+older atomic admissions,counts.csv,569,True
+older atomic admissions,functions.csv,25260,True
+older atomic admissions,pairs.csv,10276,True
+older atomic admissions,subprograms.csv,10588,True
+older atomic admissions,write_readback.csv,403,True
+older atomic checked entry,arms.csv,497,True
+older atomic checked entry,candidates.csv,352,True
+older atomic checked entry,entry-bytes.csv,2115,True
+older atomic checked entry,functions.csv,507,True
+older atomic checked entry,journals.csv,1455,True
+older atomic checked entry,modules.csv,143,True
+older atomic checked entry,offer-receipts.csv,62,True
+older atomic checked entry,progress.csv,85,True
+older atomic checked entry,sampled-attachments.csv,242,True
+older atomic checked entry,sampled-costs.csv,702,True
+older atomic checked entry,sampled-differentials.csv,580,True
+older atomic checked entry,sampled-entry-counts.csv,875,True
+older atomic checked entry,sampled-exclusions.csv,85,True
+older atomic checked entry,sampled-misses.csv,97,True
+older atomic checked entry,workload-retirement.csv,249,True
+older atomic checked entry,workload.csv,146,True
