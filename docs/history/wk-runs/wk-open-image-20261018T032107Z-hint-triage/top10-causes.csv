@@ -1,16 +1,16 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
 hint-able,1,ownership: # must be referenced or trusted,351,U,351,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',121,U,121,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',122,U,122,0
 hint-able,3,other: pointer store: destination is not writable,117,U,117,0
-hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,69,V,69,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",56,V,56,0
+hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V,77,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",58,V,58,0
 hint-able,6,other: # cannot write into rdonly_untrusted_mem,54,U,54,0
 hint-able,7,btf_metadata: pointer store: stored value is not a BTF pointer,40,U,40,0
 hint-able,8,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",38,U,38,0
 hint-able,9,field_authority: pointer store: field authority missing for func## type=# off=# size=#,37,U,37,0
 hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",35,V,0,35
-not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],269,P,269,0
-not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],124,P,124,0
+not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],274,P,274,0
+not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],132,P,132,0
 not hint-able,3,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],119,P,0,119
 not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",114,U,114,0
 not hint-able,5,other: # type=scalar expected=fp,102,P/V,84,18
@@ -23,8 +23,9 @@ unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only
 unknown,2,other: pointer store: stored value is untrusted or expired,23,U,23,0
 unknown,3,other: # is not a scalar,10,V,4,6
 unknown,4,btf_metadata: pointer store: incompatible BTF pointee,9,U,9,0
-unknown,5,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",5,V,5,0
-unknown,6,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,V,4,0
-unknown,7,no_diagnostic,3,V,3,0
-unknown,8,caller_contract: BTF type candidate matching failure,1,V,0,1
-unknown,9,pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,1,V,1,0
+unknown,5,caller_contract: ambiguous BTF type candidates,5,V,0,5
+unknown,6,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",5,V,5,0
+unknown,7,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,V,4,0
+unknown,8,no_diagnostic,3,V,3,0
+unknown,9,caller_contract: BTF type candidate matching failure,1,V,0,1
+unknown,10,pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,1,V,1,0
