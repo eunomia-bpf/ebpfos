@@ -1114,3 +1114,5 @@ closure plus four support units produces one image on which all23 selected
 syscall wrappers completely admit;22 switch at their real task entries.
 [Bounded KVM evidence](../../experiments/rt-live/task-catalog-20261018-01-analysis.md).
 No header/layout check is weakened and no whole-image eBPF batch is involved.
+
+The October18 [P entry-pointee comparison/CSVs](../../experiments/p-asm-files/entry-pointee-20261018/analysis.md) loses borrowed RT scratch metadata between phases. Shared source prepare/run now consume retained verified triples without configuring unused compiler catalogs. After RT promotes its image to /workspaces/canonical/rt-runtime-refusal-20261018-01/,P rebuilds the full219 scoped inputs against that target and compares both entry tools there. Old214/current18 source admissions remain separately identified;retired-image setup failures are not rule losses or new KVM results.

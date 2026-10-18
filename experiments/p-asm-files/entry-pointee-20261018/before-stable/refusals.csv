@@ -1,0 +1,17 @@
+function,reason,stage,errno,applied,candidate
+get_avenrun,not_verified_current_image,catalog,-2,False,0
+min_vruntime_cb_rotate,not_verified_current_image,catalog,-2,False,0
+is_endbr,not_verified_current_image,program_load,-2,False,0
+pt_event_addr_filters_validate,not_verified_current_image,catalog,-2,False,0
+find_equiv_id,not_verified_current_image,catalog,-2,False,0
+__range_it_augment_rotate,not_verified_current_image,catalog,-2,False,0
+static_call_site_swap,not_verified_current_image,catalog,-2,False,0
+bpf_insn_array_release,not_verified_current_image,catalog,-2,False,0
+set_tracefs_inode_owner,not_verified_current_image,catalog,-2,False,0
+lockref_put_return,not_verified_current_image,catalog,-2,False,0
+tracefs_drop_inode,not_verified_current_image,catalog,-2,False,0
+zlib_inflateEnd,not_verified_current_image,catalog,-2,False,0
+__wrmsr_safe_on_cpu,not_verified_current_image,catalog,-2,False,0
+param_get_event_clearing,not_verified_current_image,catalog,-2,False,0
+param_get_trace_state,not_verified_current_image,catalog,-2,False,0
+fast_mix,not_verified_current_image,catalog,-2,False,0

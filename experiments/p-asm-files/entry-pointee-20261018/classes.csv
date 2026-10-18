@@ -1,0 +1,9 @@
+arm,cause,functions
+common,complete,214
+common,assembly-requirements,3
+common,btf_prototype,2
+common-stable,native_call_permission,184
+common-stable,complete,18
+common-stable,btf_prototype,8
+common-stable,source-image,7
+common-stable,assembly-requirements,2

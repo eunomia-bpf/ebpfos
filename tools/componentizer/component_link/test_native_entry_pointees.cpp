@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "native_entry_pointees.h"
+#include <llvm/IR/IRBuilder.h>
+#include <llvm/IR/Verifier.h>
+#include <cassert>
+#include <fstream>
+#include <cstdio>
+using namespace llvm;
+int main(int argc,char **argv) {
+  assert(argc==2);
+  unsigned checks=0;
+  for (unsigned variant=0;variant<19;++variant) {
+    auto *btf=btf__new_empty();
+    int word=btf__add_int(btf,"unsigned long",8,0);
+    int record=variant==12 ? btf__add_union(btf,"object",16) : btf__add_struct(btf,"object",16);
+    assert(btf__add_field(btf,"first",word,0,0)==0);
+    assert(btf__add_field(btf,"second",word,variant==12 ? 0:64,0)==0);
+    int pointer=btf__add_ptr(btf,variant==11 ? 0:record);
+    int prototype=btf__add_func_proto(btf,word);
+    assert(btf__add_func_param(btf,"input",pointer)==0);
+    assert(btf__add_func(btf,"native_entry",BTF_FUNC_GLOBAL,prototype)>0);
+    __u32 bytes=0;const void *raw=btf__raw_data(btf,&bytes);
+    std::string path=std::string(argv[1])+"/native-"+std::to_string(variant)+".btf";
+    {std::ofstream stream(path,std::ios::binary);stream.write((const char *)raw,bytes);}
+    btf__free(btf);
+    LLVMContext context;Module module("entry-pointee-contract",context);
+    module.setDataLayout("e-p:64:64");module.setTargetTriple("bpfel");
+    auto *address=PointerType::get(context,variant==10 ? 1:0);
+    auto *function=Function::Create(FunctionType::get(Type::getInt64Ty(context),{address},false),
+        GlobalValue::ExternalLinkage,"native_entry",module);
+    if (variant==14)function->getArg(0)->addAttr(Attribute::getWithByValType(context,Type::getInt64Ty(context)));
+    DIBuilder debug(module);auto *file=debug.createFile("input.c","/");
+    debug.createCompileUnit(dwarf::DW_LANG_C11,file,"class control",false,"",0);
+    auto *integer=debug.createBasicType("unsigned long",64,dwarf::DW_ATE_unsigned);
+    // Source and native layouts must agree, including same-sized field order.
+    // The recovered description comes from actual BTF and keeps its spelling.
+    auto *sourceRecord=debug.createStructType(file,variant==2 ? "wrong":"object",file,1,
+        variant==16 ? 64:128,64,DINode::FlagZero,nullptr,debug.getOrCreateArray({}));
+    sourceRecord=MDNode::replaceWithDistinct(sourceRecord->clone());
+    SmallVector<Metadata *,2> fields;
+    fields.push_back(debug.createMemberType(sourceRecord,"first",file,1,64,0,
+        variant>=17 ? 64:0,DINode::FlagZero,integer));
+    if (variant!=16)fields.push_back(debug.createMemberType(sourceRecord,"second",file,1,
+        64,0,variant>=17 ? 0:64,DINode::FlagZero,integer));
+    debug.replaceArrays(sourceRecord,debug.getOrCreateArray(fields));
+    DIType *sourceType=variant==18 ? static_cast<DIType *>(
+        debug.createTypedef(sourceRecord,"view_alias",file,1,file)):sourceRecord;
+    auto *logical=debug.createPointerType(sourceType,variant==9 ? 32:64);
+    auto *erased=debug.createPointerType(nullptr,64,0,variant==13 ? std::optional<unsigned>(0):std::nullopt);
+    DIType *physical=variant==3 ? logical:erased;
+    auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({integer,physical}));
+    auto *scope=debug.createFunction(file,"native_entry","native_entry",file,1,signature,1,
+        DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+    function->setSubprogram(scope);
+    auto *source=debug.createSubroutineType(debug.getOrCreateTypeArray({integer,variant==1 ? erased:logical}));
+    if (variant!=8)function->setMetadata("ebpfos.source.value-abi",MDNode::get(context,{source}));
+    SmallVector<Metadata *,2> annotations;
+    auto tag=[&](StringRef value) {annotations.push_back(MDTuple::get(context,
+        {MDString::get(context,"btf_decl_tag"),MDString::get(context,value)}));};
+    if (variant!=7)tag(variant==4 ? "arg:trusted":"arg:untrusted");
+    if (variant==5)tag("arg:nonnull");
+    if (variant==6)tag("arg:ctx");
+    if (variant==15)tag("arg:mem_size:16");
+    auto *variable=debug.createParameterVariable(scope,"input",1,file,1,physical,true,
+        DINode::FlagZero,debug.getOrCreateArray(annotations));
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
+    auto *identity=builder.CreatePtrToInt(function->getArg(0),builder.getInt64Ty());
+    auto *ret=builder.CreateRet(identity);
+    debug.insertDbgValueIntrinsic(function->getArg(0),variable,debug.createExpression(),
+        DILocation::get(context,1,0,scope),ret);
+    debug.finalize();
+    auto *saved=function->getMetadata("ebpfos.source.value-abi");
+    unsigned instructionsBefore=function->getInstructionCount();
+    ebpfos::ImageTypes types(path.c_str(),module.getDataLayout());
+    unsigned changed=component_link::restoreNativeReadPointees(*function,types);
+    bool expected=variant==0 || variant==13;
+    if (changed!=unsigned(expected))std::fprintf(stderr,"variant %u changed %u expected %u\n",variant,changed,unsigned(expected));
+    assert(changed==unsigned(expected));
+    assert(function->getInstructionCount()==instructionsBefore);
+    assert(ret->getReturnValue()==identity && function->getArg(0)->getType()==address);
+    assert(function->getMetadata("ebpfos.source.value-abi")==saved);
+    if (expected) {
+      auto *recovered=cast<DIDerivedType>(function->getSubprogram()->getType()->getTypeArray()[1]);
+      assert(cast<DICompositeType>(recovered->getBaseType())->getSizeInBits()==128);
+      bool untrusted=false;
+      for (DINode *node:function->getSubprogram()->getRetainedNodes())
+        if (auto *parameter=dyn_cast<DILocalVariable>(node);parameter&&parameter->getArg()==1) {
+          assert(parameter->getType()==recovered && parameter->getAnnotations().size()==1);
+          auto *tuple=cast<MDTuple>(parameter->getAnnotations().get()->getOperand(0));
+          untrusted=cast<MDString>(tuple->getOperand(1))->getString()=="arg:untrusted";
+        }
+      assert(untrusted);
+    }
+    assert(component_link::restoreNativeReadPointees(*function,types)==0);
+    assert(!verifyModule(module,&errs()));++checks;
+  }
+  std::printf("native entry pointee family: %u controls, instructions/roles unchanged, repeat0 (host only)\n",checks);
+}

@@ -77,3 +77,5 @@ the in-memory pointer-size setting, and ImageTypes refuses on reread. The
 fixture now declares fundamental `unsigned long`; all 13 final controls pass
 without changing the product comparison. The first failure and both small
 metadata files remain in `results/sc-array-storage-20261014/evidence.tar.gz`.
+
+The October18 [P entry-pointee controls/CSVs](../../experiments/p-asm-files/entry-pointee-20261018/analysis.md) repeats unknown pointer width with raw integer word. Fundamental unsigned long8 fixes only the diagnostic BTF;the DI fundamental spelling and complete root layout must also match. The failed raw-width/integer-name/layout controls remain compressed under results/p-entry-pointee-20261018/;19 final controls pass without changing product layout checks.

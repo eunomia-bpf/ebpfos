@@ -5,6 +5,7 @@
 #include "../btf_object_layout.h"
 #include "packet_layout.h"
 #include "opaque_address.h"
+#include "native_entry_pointees.h"
 #include <llvm/Bitcode/BitcodeWriter.h>
 #include <llvm/IR/DIBuilder.h>
 #include <llvm/IR/IRBuilder.h>
@@ -242,7 +243,11 @@ int main(int argc,char **argv){
   std::string status=function&&!function->isDeclaration()?restore(*function,types,row):"missing_source";
   // Refusals can follow inlining and ordinary SSA cleanup. Publish only a
   // successful draft; a refused function keeps its original body and ABI.
-  if(status=="registers_restored")module=std::move(trial);
+  function=trial->getFunction(name);
+  unsigned pointees=function && (status=="registers_restored" || status=="already_registers") ?
+      component_link::restoreNativeReadPointees(*function,types):0;
+  row["native_read_pointees_restored"]=int(pointees);
+  if(status=="registers_restored" || pointees)module=std::move(trial);
   failed|=status=="entry_inline_failed"||status=="entry_inline_retained_callers"||status=="packet_reader_inline_failed";
   row["status"]=status;rows.push_back(std::move(row));
  }

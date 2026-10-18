@@ -55,3 +55,5 @@ nonempty contract arrays still must match. Seven controls retain trusted versus
 untrusted and absent versus tagged refusals. The real two-body LLVM comparisons
 pass, and focused KVM restores internal_add_timer admission without executing
 timer code. Raw: results/p-compiled-dependencies-20261015/.
+
+The October18 [P entry-pointee class/CSVs](../../experiments/p-asm-files/entry-pointee-20261018/analysis.md) repeats the assertion by ranging DINodeArray over Clang annotation tuples. Inspect raw MDOperand two-string tuples instead;preserve exact arg:untrusted and reject additional tags. Four rejected first-candidate emissions and failed host controls remain compressed under results/p-entry-pointee-20261018/. The final19 host controls pass;the shared RT pipeline links two additional bodies with unchanged installed instructions. No verifier relaxation.

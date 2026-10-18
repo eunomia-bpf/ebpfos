@@ -1,0 +1,5 @@
+function,linked_before,linked_after,in_initial_union,in_current_committed_ledger,observed_calls,per_function_differential,cost
+chacha_permute,True,True,True,True,634,unmeasured,unmeasured
+pt_event_addr_filters_validate,False,True,False,False,0,unmeasured,unmeasured
+tty_termios_encode_baud_rate,True,True,True,True,0,unmeasured,unmeasured
+zlib_inflateEnd,False,True,False,False,0,unmeasured,unmeasured

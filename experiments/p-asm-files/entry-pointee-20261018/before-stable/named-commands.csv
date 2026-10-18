@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""chacha_permute"", ""tty_termios_encode_baud_rate""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""chacha_permute"", ""tty_termios_encode_baud_rate""]"
+3,rollback,0,0,False,False,[]

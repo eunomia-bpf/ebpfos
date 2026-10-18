@@ -9,6 +9,26 @@ from unittest.mock import patch
 from runtime import source
 
 class SourcePipelineTests(unittest.TestCase):
+    def test_entry_phases_resume_without_retired_compile_inputs(self):
+        for phase in ['prepare','run']:
+            with self.subTest(phase=phase),tempfile.TemporaryDirectory()as temporary:
+                root=Path(temporary);out=root/'out';manifest=root/'manifest.json'
+                row=dict(id=1,function='member',source='retired.bc',ready=True,
+                    verdict=dict(admitted=True,load_verification='admitted'))
+                manifest.write_text(json.dumps([row]))
+                source.packed(out/'verified.json.gz',[row]);source.packed(out/'prepared.json.gz',[])
+                argv=['source','--manifest',str(manifest),'--work',str(root/'work'),'--out',str(out),
+                    '--compiler-tools',str(root/'retired-tools'),'--runtime-tools',str(root/'tools'),
+                    '--btf',str(root/'vmlinux'),'--image',str(root/'bzImage'),
+                    '--native-set',str(root/'native.def'),'--native-units',str(root/'retired-catalog.gz'),
+                    '--from-phase',phase,'--through',phase]
+                with patch('sys.argv',argv),\
+                     patch.object(source,'configure',side_effect=AssertionError('compile input reopened')),\
+                     patch.object(source,'prepare',return_value=[])as prepare:
+                    source.main()
+                self.assertEqual(prepare.call_count,int(phase=='prepare'))
+                if phase=='run':self.assertTrue((out/'runtime-skipped.json.gz').exists())
+
     def test_source_intake_records_explicit_scopes_without_discovering_hidden_inputs(self):
         with tempfile.TemporaryDirectory()as temporary:
             root=Path(temporary);image=root/'image';tools=root/'tools'

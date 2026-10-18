@@ -258,9 +258,12 @@ def main():
     for directory in [args.work,args.out]:directory.mkdir(parents=True,exist_ok=True)
     phases=['compile','verify','prepare','run'];first=phases.index(args.from_phase);last=phases.index(args.through)
     if first>last:parser.error('--from-phase follows --through')
-    wk=configure(args);rows=read(args.manifest)
+    # Entry preparation and switching consume verified triples. They need no
+    # source compiler/catalog setup, which may already have been retired.
+    wk=configure(args)if first<=1 else None
+    rows=read(args.manifest)
     for row in rows:row['source']=str((args.manifest.parent/row['source']).resolve())
-    if wk.NATIVE_UNITS:wk.NATIVE_UNITS.names={int(r['id']):r['function']for r in rows}
+    if wk is not None and wk.NATIVE_UNITS:wk.NATIVE_UNITS.names={int(r['id']):r['function']for r in rows}
     packed(args.out/'selection.json.gz',rows)
     if first==0:
         rows=prepare_sources(args,rows)
