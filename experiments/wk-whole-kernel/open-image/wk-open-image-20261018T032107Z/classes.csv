@@ -1,43 +1,43 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,2456,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1109,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,528,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,505,V
+native-boundary: outside original function lacks a checked native binding,2483,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1111,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,532,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,507,V
 ownership: # must be referenced or trusted,376,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,177,V
-pointer_provenance: # invalid mem access 'scalar',172,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,178,V
+pointer_provenance: # invalid mem access 'scalar',173,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",123,V
 other: pointer store: destination is not writable,118,V
-other: # type=scalar expected=fp,113,V
+other: # type=scalar expected=fp,115,V
 unresolved_symbol: unresolved extern or call binding,96,P
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),92,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),93,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
+codegen: unsupported argument ABI,74,V
 memory_bounds: access beyond BTF type bounds,74,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",71,V
-codegen: unsupported argument ABI,66,V
 other: # cannot write into rdonly_untrusted_mem,60,V
 btf_metadata: pointer store: stored value is not a BTF pointer,43,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",42,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",43,V
+ownership: Unreleased reference id=# alloc_insn=#,43,U
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,40,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,V
-ownership: Unreleased reference id=# alloc_insn=#,39,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,32,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",31,V
 other: # is ptr_<type> invalid negative access: off=-#,30,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg0,26,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,27,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
 other: pointer store: stored value is untrusted or expired,24,V
 pointer_provenance: # invalid mem access '<symbol>',20,V
 assembly: pointer exchange requires source alignment and typed pointer storage,18,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),18,V
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,18,SC
 offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
-types: LLVM ERROR: unresolved indirect call target set before BPF code generation,15,SC
-codegen: BPF stack limit exceeded,14,U
+codegen: BPF stack limit exceeded,15,U
+verifier_limit: The sequence of # jumps is too complex.,15,U
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,14,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,13,V
-verifier_limit: The sequence of # jumps is too complex.,13,U
 btf_metadata: pointer store: incompatible BTF pointee,12,V
 other: # is not a scalar,12,V
 other: arg1 expected pointer to func,11,V

@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+9736,btf_int_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9737,btf_check_sec_info,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9738,btf_sec_info_cmp,1,admitted,0,,,,
+9739,bpf_prog_get_target_btf,1,admitted,0,,,,
+9740,btf_ctx_arg_offset,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9741,btf_struct_access,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9742,btf_struct_walk,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9743,btf_types_are_same,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,72,72,U
+9744,btf_struct_ids_match,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9745,btf_distill_func_proto,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9746,__get_type_size,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,60,60,U
+9747,btf_integer_return,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9748,btf_check_type_match,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9749,btf_prepare_func_args,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9750,btf_prepare_func_arg_info,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9751,btf_validate_prog_ctx_type,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9752,btf_is_dynptr_ptr,1,not_checked,-22,other: # type=scalar expected=fp,,6,V
+9753,btf_get_ptr_to_btf_id,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9754,bpf_core_find_cands,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9755,bpf_core_essential_name_len,1,rejected,-13,other: # type=scalar expected=fp,54,54,V
+9756,check_cand_cache,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9757,bpf_core_add_cands,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9758,populate_cand_cache,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9759,hash_cands,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
+9760,btf_func_null_args,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+9761,btf_type_seq_show_flags,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9762,btf_seq_show,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,17,17,V
+9763,btf_type_show,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+9764,btf_type_seq_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9765,btf_type_snprintf_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9766,btf_snprintf_show,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,5,V
+9767,btf_new_fd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9768,btf_parse_layout_sec,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9769,btf_parse_type_sec,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9770,btf_parse_struct_metas,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9771,finalize_log,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9772,btf_release,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+9773,bpf_btf_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9774,btf_resolve,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9775,btf_get_by_fd,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',14,14,V
+9776,btf_get_info_by_fd,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9777,btf_get_fd_by_id,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9778,btf_obj_id,1,admitted,0,,,,
+9779,btf_try_get_module,1,admitted,0,,,,
+9780,bpf_btf_find_by_name_kind,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9781,btf_kfunc_is_allowed,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+9782,btf_kfunc_id_set_contains,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,441,441,U
+9783,__btf_kfunc_is_allowed,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+9784,btf_kfunc_flags,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9785,btf_kfunc_kop_desc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9786,btf_kfunc_is_modify_return,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+9787,bpf_core_types_are_compat,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9788,bpf_core_types_match,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9789,bpf_core_apply,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9790,__print_cand_cache,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9791,btf_nested_type_is_trusted,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9792,btf_type_ids_nocast_alias,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,44,44,U
+9793,bpf_struct_ops_find_value,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,49,49,U
+9794,bpf_struct_ops_find,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,49,49,U
+9795,bpf_mem_alloc_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9796,init_refill_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9797,alloc_bulk,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9798,__alloc,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,42,42,V
+9799,bpf_mem_refill,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
