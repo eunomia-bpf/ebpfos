@@ -175,6 +175,7 @@ __futex_unqueue,5,P
 __trace_stack,5,P
 __update_prog_stats,5,P
 __xas_next,5,P
+_get_random_bytes,5,P
 acpi_dev_pm_explicit_set,5,P
 add_ftrace_hash_entry_direct,5,P
 advance_transaction,5,P
@@ -251,6 +252,7 @@ __pcpu_freelist_pop,4,P
 __range_it_augment_rotate,4,P
 __text_poke,4,P
 __ww_mutex_check_waiters,4,P
+_credit_init_bits,4,P
 _parse_integer,4,P
 _perf_event_disable,4,P
 _perf_event_enable,4,P
@@ -327,6 +329,7 @@ mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 match_number,4,P
 memcmp,4,P
+mix_pool_bytes,4,P
 n_tty_kick_worker,4,P
 nbcon_kthreads_wake,4,P
 path_getxattrat,4,P
@@ -483,6 +486,7 @@ build_open_flags,3,P
 bus_find_device,3,P
 card_remove,3,P
 card_remove_first,3,P
+chacha_block_generic,3,P
 check_mem_region_access,3,P
 chown_common,3,P
 class_register,3,P
@@ -618,6 +622,8 @@ restore_cur,3,P
 ring_buffer_wake_waiters,3,P
 scalar32_min_max_add,3,P
 scalar_min_max_add,3,P
+serial8250_early_in,3,P
+serial8250_early_out,3,P
 set_inverse_trans_unicode,3,P
 set_inverse_transl,3,P
 set_user,3,P
@@ -665,6 +671,7 @@ vfs_fileattr_set,3,P
 vfs_fsync_range,3,P
 vma_interval_tree_augment_rotate,3,P
 vt8237_force_enable_hpet,3,P
+wait_for_lsr,3,P
 walk_system_ram_range,3,P
 writeback_single_inode,3,P
 x86_event_sysfs_show,3,P
@@ -1101,6 +1108,7 @@ event_pid_write,2,P
 event_trigger_parse_num,2,P
 event_trigger_separate_filter,2,P
 fair_server_pick_task,2,P
+fast_mix,2,P
 fasync_remove_entry,2,P
 fileattr_fill_xflags,2,P
 filemap_end_dropbehind,2,P
@@ -1420,8 +1428,10 @@ seq_put_hex_ll,2,P
 serial8250_console_setup,2,P
 serial8250_do_set_termios,2,P
 serial8250_em485_destroy,2,P
+serial8250_get_divisor,2,P
 serial8250_isa_init_ports,2,P
 serial8250_set_defaults,2,P
+serial8250_set_divisor,2,P
 serial8250_set_mctrl,2,P
 serial8250_setup_port,2,P
 serial8250_timeout,2,P
@@ -1554,7 +1564,6 @@ vrm_stat_account,2,P
 vrm_uncharge,2,P
 vt_event_post,2,P
 wait_for_common_io,2,P
-wait_for_lsr,2,P
 wake_q_add_safe,2,P
 wakeup_preempt_dl,2,P
 walk_kernel_page_table_range_lockless,2,P
@@ -2356,6 +2365,7 @@ check_vma_flags,1,P
 check_xstate_against_struct,1,P
 check_xtile_data_against_struct,1,P
 child_wait_callback,1,P
+chr_dev_init,1,P
 chrdev_show,1,P
 clean_sort_range,1,P
 clear_all_pkt_pointers,1,P
@@ -2447,6 +2457,7 @@ create_or_delete_trace_uprobe,1,P
 create_setup_data_node,1,P
 create_setup_data_nodes,1,P
 create_trace_instances,1,P
+crng_reseed,1,P
 csi_DEC_hl,1,P
 csi_hl,1,P
 ct_kernel_enter,1,P
@@ -2581,6 +2592,8 @@ early_fixup_exception,1,P
 early_init_intel,1,P
 early_initrdmem,1,P
 early_parse_cmdline,1,P
+early_serial8250_setup,1,P
+early_serial8250_write,1,P
 earlycon_init,1,P
 earlycon_print_info,1,P
 ebpfos_admission_binding_get,1,P
@@ -2638,6 +2651,7 @@ enable_percpu_irq,1,P
 enable_trace_buffered_event,1,P
 enable_trigger_private_data_free,1,P
 enqueue_pushable_dl_task,1,P
+entropy_timer,1,P
 errseq_set,1,P
 event_filter_pid_sched_process_exit,1,P
 event_filter_pid_sched_process_fork,1,P
@@ -2891,6 +2905,7 @@ init_once.16116,1,P
 init_per_zone_wmark_min,1,P
 init_pipe_fs,1,P
 init_pod_type,1,P
+init_port,1,P
 init_range_memory_mapping,1,P
 init_rmdir,1,P
 init_rt_rq,1,P
@@ -3166,6 +3181,7 @@ mm_free_global_asid,1,P
 mmap_action_prepare,1,P
 mmap_init,1,P
 mmap_write_unlock.15495,1,P
+mmap_zero_private_success,1,P
 mmput_async_fn,1,P
 mnt_init,1,P
 mnt_ns_release,1,P
@@ -3325,6 +3341,7 @@ pidfs_alloc_file,1,P
 pidfs_register_pid,1,P
 pin_user_pages_fast,1,P
 pipe_resize_ring,1,P
+pipe_to_null,1,P
 pit_hpet_ptimer_calibrate_cpu,1,P
 pit_timer_init,1,P
 platform_power_off_notify,1,P
@@ -3583,7 +3600,6 @@ serial8250_do_pm,1,P
 serial8250_do_set_ldisc,1,P
 serial8250_do_shutdown,1,P
 serial8250_do_startup,1,P
-serial8250_get_divisor,1,P
 serial8250_init,1,P
 serial8250_interrupt,1,P
 serial8250_read_char,1,P
@@ -3591,12 +3607,12 @@ serial8250_release_std_resource,1,P
 serial8250_request_std_resource,1,P
 serial8250_resume_port,1,P
 serial8250_rx_dma,1,P
-serial8250_set_divisor,1,P
 serial8250_tx_dma,1,P
 serial_base_ctrl_device_remove,1,P
 serial_base_port_device_remove,1,P
 serial_core_ctrl_find,1,P
 serial_match_port,1,P
+serial_putc,1,P
 set_anon_super_fc,1,P
 set_callee_state,1,P
 set_cpu_online,1,P
@@ -3634,9 +3650,11 @@ sha256_blocks_phe,1,P
 sha256_blocks_ssse3,1,P
 sha256_mod_init,1,P
 shmem_fill_super,1,P
+shmem_get_unmapped_area,1,P
 shmem_match,1,P
 shmem_next_opt,1,P
 shmem_put_link,1,P
+shmem_zero_setup_desc,1,P
 should_flush_tlb,1,P
 show_mountinfo,1,P
 show_smaps_rollup,1,P
@@ -3671,6 +3689,7 @@ sparse_buffer_alloc,1,P
 spawn_ksoftirqd,1,P
 spec_ctrl_current,1,P
 speculation_ctrl_update_current,1,P
+splice_from_pipe,1,P
 split_large_buddy,1,P
 split_mem_range,1,P
 spurious_kernel_fault,1,P
@@ -3818,6 +3837,7 @@ tracing_time_stamp_mode_show,1,P
 tracing_trace_options_show,1,P
 tracing_wait_pipe,1,P
 trigger_data_free_init,1,P
+try_to_generate_entropy,1,P
 try_to_migrate_one,1,P
 try_wait_for_completion,1,P
 tsc_sync_check_timer_fn,1,P
@@ -3966,6 +3986,7 @@ vt_set_leds_compute_shiftstate,1,P
 vt_waitactive,1,P
 vtconsole_class_init,1,P
 wait_for_partner,1,P
+wait_for_xmitr,1,P
 wait_on_pipe,1,P
 wait_pipe_cond,1,P
 wait_rcu_exp_gp,1,P

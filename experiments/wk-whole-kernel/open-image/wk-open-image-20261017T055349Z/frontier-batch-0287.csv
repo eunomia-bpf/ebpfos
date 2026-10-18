@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+18384,serial8250_console_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18385,serial8250_console_setup,1,rejected,-22,ownership: # must be referenced or trusted,133,133,U
+18386,serial8250_console_exit,1,admitted,0,,,,
+18387,early_serial8250_rs2_setup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18388,early_serial8250_setup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18389,serial8250_early_in,1,admitted,0,,,,
+18390,serial8250_early_out,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,83,83,V
+18391,init_port,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18392,early_serial8250_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18393,serial_putc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18394,__initstub__kmod_mem__447_791_chr_dev_init5,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18395,chr_dev_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18396,null_lseek,1,admitted,0,,,,
+18397,write_full,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,11,V
+18398,read_iter_zero,1,admitted,0,,,,
+18399,read_zero,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18400,write_null,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,11,V
+18401,write_iter_null,1,admitted,0,,,,
+18402,get_unmapped_area_zero,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18403,splice_write_null,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18404,mmap_zero_prepare,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18405,mmap_zero_private_success,1,admitted,0,,,,
+18406,pipe_to_null,1,admitted,0,,,,
+18407,read_null,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,11,V
+18408,read_iter_null,1,admitted,0,,,,
+18409,uring_cmd_null,1,admitted,0,,,,
+18410,mem_devnode,1,admitted,0,,,,
+18411,memory_open,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",58,58,V
+18412,parse_trust_cpu,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18413,parse_trust_bootloader,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18414,wait_for_random_bytes,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18415,try_to_generate_entropy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18416,entropy_timer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18417,mix_pool_bytes,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+18418,_credit_init_bits,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18419,crng_reseed,1,rejected,-22,ownership: # must be referenced or trusted,31,31,U
+18420,extract_entropy,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+18421,crng_set_ready,1,admitted,0,,,,
+18422,rng_is_initialized,1,admitted,0,,,,
+18423,get_random_u8,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18424,crng_make_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18425,_get_random_bytes,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18426,crng_fast_key_erasure,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18427,get_random_u64,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18428,get_random_u32,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18429,get_random_u16,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18430,get_random_bytes,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18431,add_interrupt_randomness,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18432,fast_mix,1,admitted,0,,,,
+18433,mix_interrupt_randomness,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18434,add_input_randomness,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18435,add_hwgenerator_randomness,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18436,add_device_randomness,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+18437,__initstub__kmod_random__542_1711_random_sysctls_init6,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+18438,proc_do_rointvec,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18439,proc_do_uuid,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18440,__get_random_u32_below,1,admitted,0,,,,
+18441,execute_with_initialized_rng,1,rejected,-22,ownership: # must be referenced or trusted,7,7,U
+18442,random_prepare_cpu,1,admitted,0,,,,
+18443,random_init_early,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18444,random_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18445,add_bootloader_randomness,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18446,random_online_cpu,1,admitted,0,,,,
+18447,__x64_sys_getrandom,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U

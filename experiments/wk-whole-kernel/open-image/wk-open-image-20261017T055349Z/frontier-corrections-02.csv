@@ -294,3 +294,31 @@ serial8250_fifo_wait_for_lsr_thre,18373,native-boundary,native-boundary: outside
 serial8250_em485_stop_tx,18374,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,serial8250_clear_fifos
 serial8250_em485_config,18377,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,serial8250_em485_destroy
 serial8250_clear_and_reinit_fifos,18383,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,serial8250_clear_fifos
+serial8250_console_write,18384,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,serial8250_get_divisor;serial8250_set_divisor;wait_for_lsr;wait_for_xmitr
+early_serial8250_rs2_setup,18387,native-boundary,native-boundary: outside original function lacks a checked native binding,early_serial8250_setup
+early_serial8250_setup,18388,native-boundary,native-boundary: outside original function lacks a checked native binding,early_serial8250_write;init_port;serial8250_early_in;serial8250_early_out
+init_port,18391,native-boundary,native-boundary: outside original function lacks a checked native binding,serial8250_early_in;serial8250_early_out
+early_serial8250_write,18392,native-boundary,native-boundary: outside original function lacks a checked native binding,serial_putc
+serial_putc,18393,native-boundary,native-boundary: outside original function lacks a checked native binding,serial8250_early_in;serial8250_early_out
+__initstub__kmod_mem__447_791_chr_dev_init5,18394,native-boundary,native-boundary: outside original function lacks a checked native binding,chr_dev_init
+get_unmapped_area_zero,18402,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,shmem_get_unmapped_area
+splice_write_null,18403,native-boundary,native-boundary: outside original function lacks a checked native binding,pipe_to_null;splice_from_pipe
+mmap_zero_prepare,18404,native-boundary,native-boundary: outside original function lacks a checked native binding,mmap_zero_private_success;shmem_zero_setup_desc
+wait_for_random_bytes,18414,"native-boundary: native inline get_current in wait_for_random_bytes: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,try_to_generate_entropy
+try_to_generate_entropy,18415,"native-boundary: native inline get_current in try_to_generate_entropy: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,entropy_timer;mix_pool_bytes
+entropy_timer,18416,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,_credit_init_bits;mix_pool_bytes
+get_random_u8,18423,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,_get_random_bytes
+crng_make_state,18424,"native-boundary: {""native_constant_formals"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forw",native-boundary: outside original function lacks a checked native binding,chacha_block_generic
+_get_random_bytes,18425,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,chacha_block_generic
+crng_fast_key_erasure,18426,native-boundary,native-boundary: outside original function lacks a checked native binding,chacha_block_generic
+get_random_u64,18427,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,_get_random_bytes
+get_random_u32,18428,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,_get_random_bytes
+get_random_u16,18429,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,_get_random_bytes
+get_random_bytes,18430,native-boundary,native-boundary: outside original function lacks a checked native binding,_get_random_bytes
+add_interrupt_randomness,18431,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fast_mix
+mix_interrupt_randomness,18433,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,_credit_init_bits;mix_pool_bytes
+add_input_randomness,18434,"native-boundary: native inline fls in add_input_randomness: refused frame: non-scalar, computational or mul",native-boundary: outside original function lacks a checked native binding,_credit_init_bits;fast_mix
+add_hwgenerator_randomness,18435,"native-boundary: native inline get_current in add_hwgenerator_randomness: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,_credit_init_bits;mix_pool_bytes
+random_init,18444,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,crng_reseed
