@@ -1,0 +1,15 @@
+cohort,metric,value
+initial,functions,37
+initial,entry_byte_checks,185
+initial,decoded_nonzero_targets,74
+initial,controller_errors,0
+initial,normal_restored,37
+initial,named_workload_windows,6
+initial,forced_failure_guests,0
+source_handoff,functions,37
+source_handoff,entry_byte_checks,185
+source_handoff,decoded_nonzero_targets,74
+source_handoff,controller_errors,0
+source_handoff,normal_restored,37
+source_handoff,named_workload_windows,6
+source_handoff,forced_failure_guests,0

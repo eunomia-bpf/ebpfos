@@ -150,3 +150,24 @@ runner code nor per-function adapters are added.
 [all outcomes](percpu-context-20261018-01-data/framework/outcomes.csv),
 [checked readback](percpu-context-20261018-01-data/framework/live/readback.csv),
 [repeat headline](percpu-context-20261018-01-data/framework/headline.csv).
+
+The handoff repair and its second KVM pair are pushed in `6e9bac43c`;the
+committed source bytes match the source used for that run. A compact-only
+post-publication readback passes both37-entry cohorts. The latest shared union
+is3,462 linked/264 witnessed,including four concurrent additions and one
+additional witness beyond this step's3,458/263 snapshot;RT's increment remains
+11 links/two witnessed. This is a union of scoped runs,not simultaneous whole-
+image activation. [Readback](percpu-context-20261018-01-data/post-publication-readback.csv),
+[scopes](percpu-context-20261018-01-data/post-publication-scopes.csv),
+[source comparison](percpu-context-20261018-01-data/source-handoff-committed-readback.csv).
+
+After both execution analyses and extracts were pushed,retired the completed
+RT build(15,149 files,817,793,339 logical bytes)and raw result tree(4,775 files,
+34,075,252 logical bytes);own RT build roots now0. Allocated path totals are
+recorded separately and do not claim net freed disk space. No active command
+named either tree as an input. Five current native-image/configuration inputs
+remain in the canonical input directory;the preceding canonical source IR and
+manifest are reused without copying. No new execution is claimed after raw
+retirement. [Removed](percpu-context-20261018-01-data/retirement.csv),
+[remaining inputs](percpu-context-20261018-01-data/retained-inputs.csv),
+[retirement readback](percpu-context-20261018-01-data/retirement-readback.csv).
