@@ -1,16 +1,16 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,2252,P
+native-boundary: outside original function lacks a checked native binding,2284,P
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1099,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,516,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,499,V
-ownership: # must be referenced or trusted,372,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,171,V
-pointer_provenance: # invalid mem access 'scalar',164,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",120,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,500,V
+ownership: # must be referenced or trusted,373,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,174,V
+pointer_provenance: # invalid mem access 'scalar',165,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",121,V
 other: pointer store: destination is not writable,118,V
-other: # type=scalar expected=fp,110,V
+other: # type=scalar expected=fp,111,V
 unresolved_symbol: unresolved extern or call binding,96,P
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),79,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),82,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
 memory_bounds: access beyond BTF type bounds,74,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",68,V
@@ -26,7 +26,7 @@ other: # is ptr_<type> invalid negative access: off=-#,30,V
 ownership: Unreleased reference id=# alloc_insn=#,27,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,26,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
-other: pointer store: stored value is untrusted or expired,23,V
+other: pointer store: stored value is untrusted or expired,24,V
 pointer_provenance: # invalid mem access '<symbol>',19,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 assembly: pointer exchange requires source alignment and typed pointer storage,17,V
