@@ -1,6 +1,6 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,1203,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,869,P
+compile,native-boundary: outside original function lacks a checked native binding,1225,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,879,P
 compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,338,U
 compile,codegen: unsupported argument ABI,29,V
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
@@ -24,20 +24,20 @@ compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
 compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,356,V
-compiled load,ownership: # must be referenced or trusted,278,U
+compiled load,ownership: # must be referenced or trusted,282,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,136,V
 compiled load,other: pointer store: destination is not writable,96,V
-compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",91,V
+compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",92,V
 compiled load,unresolved_symbol: unresolved extern or call binding,85,P
 compiled load,other: # type=scalar expected=fp,74,V
 compiled load,pointer_provenance: # invalid mem access 'scalar',72,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,57,V
-compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),53,V
+compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),54,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,41,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,32,U
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",32,V
+compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",31,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,30,V
-compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",29,V
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,27,V
 compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",27,V
 compiled load,memory_bounds: access beyond BTF type bounds,25,V
@@ -94,6 +94,7 @@ compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg3,2
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),2,V
 compiled load,stack: invalid write to stack # off=# size=#,2,U
+compiled load,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,1,V
 compiled load,btf_prototype: Arg## type UNION in <function>() is not supported yet.,1,V
 compiled load,call_structure: recursive call,1,SC
 compiled load,global_linkage: callback function not static,1,V
@@ -116,6 +117,7 @@ compiled load,other: kernel function _find_next_bit args## pointer type INT unsi
 compiled load,other: kernel function bitmap_parselist args## pointer type INT unsigned long is not supported,1,V
 compiled load,other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsigned int is not sup,1,V
 compiled load,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,1,V
+compiled load,other: kernel function kstrtoll args## pointer type INT long long is not supported,1,V
 compiled load,other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,1,V
 compiled load,other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
 compiled load,other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,1,V
