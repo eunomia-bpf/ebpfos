@@ -13,12 +13,14 @@ intel_get_event_constraints,6,P
 perf_aux_output_end,6,P
 smp_call_function_single,6,P
 update_curr_dl,6,P
+__flush_tlb_all,5,P
 __intel_pmu_enable_all,5,P
 __x86_pmu_enable_event,5,P
 avg_vruntime,5,P
 cpupri_set,5,P
 flush_tlb_one_user,5,P
 ftrace_call_replace,5,P
+lookup_address_in_pgd_attr,5,P
 memunmap,5,P
 vruntime_eligible,5,P
 x86_match_cpu,5,P
@@ -42,7 +44,6 @@ __copy_xstate_to_uabi_buf,3,P
 __die_body,3,P
 __die_header,3,P
 __e820__range_update,3,P
-__flush_tlb_all,3,P
 __kernel_physical_mapping_init,3,P
 __raw_xsave_addr,3,P
 _e820__mapped_any,3,P
@@ -113,6 +114,7 @@ __setup_pebs_counter_group,2,P
 __wait_on_bit,2,P
 __x86_pmu_enable_event.422,2,P
 __xstate_dump_leaves,2,P
+_set_pages_array,2,P
 amd_fill_cpuid4_info,2,P
 amd_pmu_lbr_reset,2,P
 amd_pmu_v2_disable_all,2,P
@@ -177,7 +179,6 @@ irqchip_fwnode_get_name,2,P
 is_prefetch,2,P
 is_swbp_insn,2,P
 kernelmode_fixup_or_oops,2,P
-lookup_address_in_pgd_attr,2,P
 math_error,2,P
 memblock_free,2,P
 mp_map_gsi_to_irq,2,P
@@ -371,6 +372,7 @@ do_kern_addr_fault,1,P
 do_sigbus,1,P
 do_sync_core,1,P
 do_user_addr_fault,1,P
+down_write_trylock,1,P
 driver_init,1,P
 e820__range_remove,1,P
 e820__register_nvs_regions,1,P
@@ -531,10 +533,12 @@ not_visible,1,P
 notify_debug,1,P
 oops_enter,1,P
 pagefault_out_of_memory,1,P
+pagerange_is_ram_callback,1,P
 paranoid_xstate_size_valid,1,P
 parse_legacy,1,P
 parse_memmap_one,1,P
 pat_bp_init,1,P
+pat_pagerange_is_ram,1,P
 pci_iommu_alloc,1,P
 pci_iommu_init,1,P
 pci_serr_error,1,P
@@ -666,6 +670,7 @@ verify_equivalence_table,1,P
 verify_patch,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
+walk_system_ram_range,1,P
 work_on_cpu_key,1,P
 write_cr0,1,P
 write_ok_or_segv,1,P

@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+2571,set_memory_uc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2572,set_pages_array_wc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2573,_set_pages_array,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,80,80,V
+2574,set_pages_array_wb,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,16,16,V
+2575,set_pages_array_uc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2576,set_memory_wc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2577,_set_memory_wc,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,22,22,V
+2578,set_memory_encrypted,1,admitted,0,,,,
+2579,set_memory_decrypted,1,admitted,0,,,,
+2580,set_mce_nospec,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2581,lookup_address,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2582,cpu_cache_invalidate_memregion,1,admitted,0,,,,
+2583,cpu_cache_has_invalidate_memregion,1,admitted,0,,,,
+2584,clflush_cache_range,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+2585,clear_mce_nospec,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,21,21,V
+2586,arch_invalidate_pmem,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+2587,update_page_count,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+2588,arch_report_meminfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2589,lookup_address_in_pgd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2590,lookup_pmd_address,1,rejected,-13,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",19,19,V
+2591,_set_memory_uc,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,21,21,V
+2592,_set_memory_wt,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,21,21,V
+2593,_set_memory_wb,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,19,19,V
+2594,set_memory_np,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,19,19,V
+2595,set_memory_p,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,19,19,V
+2596,set_memory_x,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,26,26,V
+2597,set_memory_nx,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,25,25,V
+2598,set_memory_ro,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,19,19,V
+2599,set_memory_rox,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,26,26,V
+2600,set_memory_rw,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,19,19,V
+2601,set_memory_np_noalias,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,19,19,V
+2602,set_memory_4k,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,19,19,V
+2603,set_memory_nonglobal,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,19,19,V
+2604,set_memory_global,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,19,19,V
+2605,set_memory_enc_stop_conversion,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2606,set_pages_ro,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,13,13,V
+2607,set_pages_rw,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,13,13,V
+2608,set_direct_map_invalid_noflush,1,admitted,0,,,,
+2609,__set_pages_np,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,12,12,V
+2610,set_direct_map_default_noflush,1,admitted,0,,,,
+2611,__set_pages_p,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,12,12,V
+2612,set_direct_map_valid_noflush,1,admitted,0,,,,
+2613,kernel_page_present,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2614,kernel_map_pages_in_pgd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2615,kernel_unmap_pages_in_pgd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2616,pat_debug_setup,1,admitted,0,,,,
+2617,nopat,1,admitted,0,,,,
+2618,pgprot_writethrough,1,admitted,0,,,,
+2619,pgprot_writecombine,1,admitted,0,,,,
+2620,pat_enabled,1,admitted,0,,,,
+2621,pat_cpu_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2622,pat_bp_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2623,init_cache_modes,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2624,pat_get_cache_mode,1,admitted,0,,,,
+2625,memtype_reserve,1,admitted,0,,,,
+2626,memtype_free,1,admitted,0,,,,
+2627,pat_pfn_immune_to_uc_mtrr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2628,pat_pagerange_is_ram,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2629,pagerange_is_ram_callback,1,admitted,0,,,,
+2630,memtype_reserve_io,1,admitted,0,,,,
+2631,memtype_kernel_map_sync,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2632,cattr_name,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),33,33,V
+2633,memtype_free_io,1,admitted,0,,,,
+2634,phys_mem_access_prot,1,admitted,0,,,,
