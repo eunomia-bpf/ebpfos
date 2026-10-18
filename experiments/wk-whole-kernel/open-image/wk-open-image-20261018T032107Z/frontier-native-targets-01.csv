@@ -441,6 +441,7 @@ intel_pmu_store_pebs_lbrs,2,P
 irq_domain_fix_revmap,2,P
 irq_domain_free_irqs,2,P
 irq_matrix_remove_managed,2,P
+irq_work_claim,2,P
 irqchip_fwnode_get_name,2,P
 is_prefetch,2,P
 is_swbp_insn,2,P
@@ -603,6 +604,9 @@ __add_preferred_console,1,P
 __apic_intr_mode_select,1,P
 __bad_area,1,P
 __bpf_arch_ibpb,1,P
+__bpf_prog_map_compatible,1,P
+__bpf_prog_ret0_warn,1,P
+__bpf_prog_select_runtime,1,P
 __checkparam_dl,1,P
 __control_devkmsg,1,P
 __cpa_addr,1,P
@@ -766,8 +770,15 @@ bad_area_access_error,1,P
 boot_params_ksysfs_init,1,P
 bp_init_aperfmperf,1,P
 bpf_base_func_proto,1,P
+bpf_dup_insn_aux_data,1,P
 bpf_get_btf_vmlinux,1,P
+bpf_int_jit_compile,1,P
 bpf_iter_run_prog,1,P
+bpf_jit_blind_constants,1,P
+bpf_patch_insn_data,1,P
+bpf_patch_insn_single,1,P
+bpf_prog_alloc_jited_linfo,1,P
+bpf_prog_jit_attempt_done,1,P
 bpf_prog_pack_alloc,1,P
 bpf_task_storage_free,1,P
 bpf_trace_kfuncs_init,1,P
@@ -1153,7 +1164,6 @@ irq_matrix_reserve_managed,1,P
 irq_redirect_work,1,P
 irq_set_msi_desc_off,1,P
 irq_sysfs_init,1,P
-irq_work_claim,1,P
 irqentry_exit_to_kernel_mode_preempt,1,P
 irqentry_nmi_enter,1,P
 irqentry_nmi_exit,1,P

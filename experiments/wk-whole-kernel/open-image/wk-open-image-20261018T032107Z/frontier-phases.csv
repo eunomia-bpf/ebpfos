@@ -1,6 +1,6 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,1779,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1061,P
+compile,native-boundary: outside original function lacks a checked native binding,1783,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1070,P
 compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,459,U
 compile,codegen: unsupported argument ABI,40,V
 compile,codegen: BPF stack limit exceeded,14,U
@@ -24,18 +24,18 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,458,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,471,V
 compiled load,ownership: # must be referenced or trusted,351,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,153,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',121,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',122,V
 compiled load,other: pointer store: destination is not writable,117,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",114,V
 compiled load,other: # type=scalar expected=fp,102,V
 compiled load,unresolved_symbol: unresolved extern or call binding,96,P
-compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,69,V
+compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
+compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),69,V
 compiled load,memory_bounds: access beyond BTF type bounds,65,V
-compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),64,V
-compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",56,V
+compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",58,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,54,V
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,40,V
 compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",38,V
