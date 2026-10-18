@@ -1,2 +1,2 @@
 start_utc,deadline_utc,class,status,new_verified,new_in_place
-2026-10-18T10:52:36Z,2026-10-18T16:52:36Z,write_once_before_publication,investigating,0,0
+2026-10-18T10:52:36Z,2026-10-18T16:52:36Z,write_once_before_publication,open_no_closed_read_facts,0,0

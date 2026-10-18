@@ -1,0 +1,12 @@
+function,version,slot,rc
+__icl_update_topdown_event,1,0,0
+perf_ibs_event_update,1,7,0
+__kthread_bind_mask,1,1,0
+intel_perf_event_update_pmc,1,6,0
+apply_workqueue_attrs,1,4,0
+trace_syscall_exit,1,10,0
+perf_swevent_event,1,8,0
+task_clock_event_update,1,9,0
+cpu_clock_event_update,1,5,0
+acpi_hw_write_multiple,1,3,0
+acpi_hw_read_multiple,1,2,0

@@ -2,6 +2,8 @@
 #pragma once
 #include "../btf_object_layout.h"
 #include "llvm/ADT/StringMap.h"
+#include "llvm/ADT/ScopeExit.h"
+#include <optional>
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/Operator.h"
@@ -64,30 +66,55 @@ public:
     SmallVector<const Value *,4> objects;
     getUnderlyingObjects(address,objects,nullptr,0);
     if(any_of(objects,[](const Value *value){return isa<GlobalValue>(value);}))return result;
-    APInt displacement(64,0);SmallPtrSet<Value *,8> seen;
-    while(seen.insert(address).second) {
-      if(auto *gep=dyn_cast<GEPOperator>(address)) {
+    // Joins select real source destinations; every arm must describe its
+    // complete access. This union is authority for this store only, never a
+    // field invariant or a proof about the pointer carried by the join.
+    SmallPtrSet<Value *,16> active;
+    std::function<std::optional<SmallVector<Address,4>>(Value *,APInt)> visit;
+    visit=[&](Value *value,APInt displacement)
+        -> std::optional<SmallVector<Address,4>> {
+      if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
+          !active.insert(value).second)return {};
+      auto leave=make_scope_exit([&]{active.erase(value);});
+      SmallVector<Address,4> found;
+      auto append=[&](ArrayRef<Address> items) {
+        for(auto item:items)if(!is_contained(found,item))found.push_back(item);
+      };
+      SmallVector<Value *,4> incoming;
+      if(auto *phi=dyn_cast<PHINode>(value))
+        incoming.append(phi->incoming_values().begin(),phi->incoming_values().end());
+      else if(auto *select=dyn_cast<SelectInst>(value))
+        incoming={select->getTrueValue(),select->getFalseValue()};
+      if(!incoming.empty()) {
+        for(Value *arm:incoming) {
+          auto fields=visit(arm,displacement);
+          if(!fields || fields->empty())return {};
+          append(*fields);
+        }
+        return found;
+      }
+      if(auto *gep=dyn_cast<GEPOperator>(value)) {
         APInt offset(64,0);
         if(gep->getPointerAddressSpace() ||
-            !gep->accumulateConstantOffset(types.layout,offset))break;
-        displacement+=offset;
+            !gep->accumulateConstantOffset(types.layout,offset))return {};
+        bool overflow=false;
+        displacement=displacement.sadd_ov(offset,overflow);
+        if(overflow)return {};
         if(auto *record=dyn_cast<StructType>(gep->getSourceElementType()))
           if(unsigned id=root(record);id && !displacement.isNegative()) {
             uint64_t at=displacement.getZExtValue();auto *native=types.image.type(id);
-            if(at<native->size && bytes<=native->size-at) {
-              Address item{id,int64_t(at)};
-              if(!is_contained(result,item))result.push_back(item);
-            }
+            if(at<native->size && bytes<=native->size-at)
+              found.push_back({id,int64_t(at)});
           }
-        address=gep->getPointerOperand();continue;
+        auto parents=visit(gep->getPointerOperand(),displacement);
+        if(parents)append(*parents);
+      } else if(auto *cast=dyn_cast<BitCastOperator>(value)) {
+        auto parents=visit(cast->getOperand(0),displacement);
+        if(parents)append(*parents);
       }
-      if(auto *cast=dyn_cast<BitCastOperator>(address)) {
-        address=cast->getOperand(0);
-        if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace())break;
-        continue;
-      }
-      break;
-    }
+      return found;
+    };
+    if(auto fields=visit(address,APInt(64,0)))result=*fields;
     return result;
   }
 };

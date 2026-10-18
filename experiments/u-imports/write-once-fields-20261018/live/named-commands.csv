@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""__icl_update_topdown_event"", ""__kthread_bind_mask"", ""acpi_hw_read_multiple"", ""acpi_hw_write_multiple"", ""apply_workqueue_attrs"", ""cpu_clock_event_update"", ""intel_perf_event_update_pmc"", ""perf_ibs_event_update"", ""perf_swevent_event"", ""task_clock_event_update"", ""trace_syscall_exit""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""__icl_update_topdown_event"", ""__kthread_bind_mask"", ""acpi_hw_read_multiple"", ""acpi_hw_write_multiple"", ""apply_workqueue_attrs"", ""cpu_clock_event_update"", ""intel_perf_event_update_pmc"", ""perf_ibs_event_update"", ""perf_swevent_event"", ""task_clock_event_update"", ""trace_syscall_exit""]"
+3,rollback,0,0,False,False,[]

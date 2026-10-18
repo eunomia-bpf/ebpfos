@@ -1,0 +1,4 @@
+control,admitted,stop,instruction
+only-16,0,pointer store: field authority missing for func#1 type=37528 off=24 size=8,36
+only-24,0,pointer store: field authority missing for func#1 type=37528 off=16 size=8,36
+foreign-function,0,pointer store: field authority missing for func#1 type=37528 off=16 size=8,36

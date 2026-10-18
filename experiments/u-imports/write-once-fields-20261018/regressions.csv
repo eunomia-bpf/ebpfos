@@ -1,0 +1,20 @@
+function,id,before,after,before_load,after_load,final_stop
+perf_ibs_event_update,311,admitted,admitted,1,1,
+__icl_update_topdown_event,443,admitted,admitted,1,1,
+__kthread_bind_mask,3663,admitted,admitted,1,1,
+apply_workqueue_attrs,3520,admitted,admitted,1,1,
+task_rq_unlock,4334,admitted,admitted,1,1,
+task_rq_unlock.4934,4549,admitted,admitted,1,1,
+exit_to_user_mode_loop,6149,admitted,admitted,1,1,
+trace_syscall_exit,6175,admitted,admitted,1,1,
+__trace_event_discard_commit,7167,admitted,admitted,1,1,
+t_next.7629,7317,rejected,rejected,0,0,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_)
+stat_seq_next,7501,rejected,rejected,0,0,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_)
+task_clock_event_update,10689,admitted,admitted,1,1,
+cpu_clock_event_update,10701,admitted,admitted,1,1,
+m_next,13778,rejected,rejected,0,0,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_)
+refcount_dec_and_lock_irqsave,15365,admitted,admitted,1,1,
+refcount_dec_and_lock,15366,admitted,admitted,1,1,
+ec_parse_io_ports,16312,rejected,admitted,0,1,
+acpi_hw_write_multiple,16779,admitted,admitted,1,1,
+acpi_hw_read_multiple,16780,admitted,admitted,1,1,

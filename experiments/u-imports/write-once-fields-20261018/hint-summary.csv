@@ -1,0 +1,12 @@
+metric,value
+source_globals,49866
+globals_with_observed_use,49479
+candidate_allocations,2239
+candidate_records,1242
+candidate_llvm_const,1371
+candidate_existing_ro_after_init_section,221
+candidate_nonconst_only_direct_init_writes,836
+classified_source_calls_still_requiring_writer_proof,55397
+read_facts_promoted,0
+new_verified_from_hints,0
+new_linked_from_hints,0

@@ -1,0 +1,14 @@
+suite,case,before,after
+joined-source-addresses,selected,0,2
+joined-source-addresses,phi,0,2
+joined-source-addresses,same_field,0,1
+joined-source-addresses,after_join,0,2
+joined-source-addresses,unknown_arm,0,0
+joined-source-addresses,null_arm,0,0
+joined-source-addresses,poison_arm,0,0
+joined-source-addresses,global_arm,0,0
+joined-source-addresses,outside_arm,0,0
+joined-source-addresses,crossing,0,0
+joined-source-addresses,negative,0,0
+joined-source-addresses,cycle,1,1
+joined-source-addresses,overflow,0,0

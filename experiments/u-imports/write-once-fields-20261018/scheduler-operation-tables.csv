@@ -1,0 +1,6 @@
+global,IR_record,LLVM_const,local,section,reads,writes,init_writes,publications_or_unknown_uses,IR_bytes
+fair_sched_class,struct.sched_class,1,0,__fair_sched_class,0,0,0,15,232
+idle_sched_class,struct.sched_class,1,0,__idle_sched_class,0,0,0,8,232
+rt_sched_class,struct.sched_class,1,0,__rt_sched_class,0,0,0,16,232
+dl_sched_class,struct.sched_class,1,0,__dl_sched_class,0,0,0,9,232
+stop_sched_class,struct.sched_class,1,0,__stop_sched_class,0,0,0,4,232
