@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+2699,perf_trace_task_rename,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,34,34,V
+2700,trace_event_raw_event_task_prctl_unknown,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,69,69,V
+2701,perf_trace_task_prctl_unknown,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,61,61,V
+2702,trace_event_raw_event_task_newtask,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+2703,perf_trace_task_newtask,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,36,36,V
+2704,__traceiter_task_rename,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+2705,__probestub_task_rename,1,admitted,0,,,,
+2706,__traceiter_task_prctl_unknown,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,61,61,V
+2707,__probestub_task_prctl_unknown,1,admitted,0,,,,
+2708,__traceiter_task_newtask,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+2709,__probestub_task_newtask,1,admitted,0,,,,
+2710,coredump_filter_setup,1,rejected,-22,other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,12,12,V
+2711,__bpf_trace_task_rename,1,admitted,0,,,,
+2712,__bpf_trace_task_prctl_unknown,1,admitted,0,,,,
+2713,__bpf_trace_task_newtask,1,admitted,0,,,,
+2714,mmput_async,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2715,mmput_async_fn,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+2716,__mmput,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2717,__mmdrop,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2718,mmput,1,admitted,0,,,,
+2719,get_task_mm,1,rejected,-13,other: pointer store: destination is not writable,22,22,V
+2720,free_task,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2721,__put_task_struct_rcu_cb,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2722,__put_task_struct,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2723,mmdrop_async_fn,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+2724,__initstub__kmod_fork__813_3384_init_fork_sysctl4,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+2725,sysctl_max_threads,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2726,nr_processes,1,admitted,0,,,,
+2727,exit_task_stack_account,1,admitted,0,,,,
+2728,put_task_stack,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2729,try_release_thread_stack_to_cache,1,admitted,0,,,,
+2730,thread_stack_free_rcu,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+2731,dup_mm_exe_file,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2732,get_mm_exe_file,1,rejected,-22,other: kernel function __get_file_rcu args## pointer type PTR  is not supported,36,36,V
+2733,arch_task_cache_init,1,admitted,0,,,,
+2734,fork_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2735,set_max_threads,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2736,free_vm_stack_cache,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,19,V
+2737,set_task_stack_end_magic,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,10,10,V
+2738,mm_alloc,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
+2739,mm_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2740,set_mm_exe_file,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',30,30,V
+2741,replace_mm_exe_file,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,70,70,V
+2742,get_task_exe_file,1,rejected,-22,ownership: # must be referenced or trusted,17,17,U
+2743,mm_access,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+2744,exit_mm_release,1,admitted,0,,,,
+2745,mm_release,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2746,exec_mm_release,1,admitted,0,,,,
+2747,__cleanup_sighand,1,rejected,-22,ownership: # must be referenced or trusted,26,26,U
+2748,__x64_sys_set_tid_address,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,10,10,V
+2749,pidfd_prepare,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2750,copy_process,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2751,dup_task_struct,1,rejected,-22,ownership: # must be referenced or trusted,16,16,U
+2752,copy_files,1,rejected,-13,other: pointer store: destination is not writable,33,33,V
+2753,copy_fs,1,rejected,-22,ownership: # must be referenced or trusted,22,22,U
+2754,copy_sighand,1,rejected,-13,other: pointer store: destination is not writable,32,32,V
+2755,copy_signal,1,rejected,-22,ownership: # must be referenced or trusted,17,17,U
+2756,copy_mm,1,rejected,-13,other: pointer store: destination is not writable,36,36,V
+2757,ptrace_init_task,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2758,__do_trace_task_newtask,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+2759,copy_oom_score_adj,1,rejected,-13,other: pointer store: destination is not writable,34,34,V
+2760,free_signal_struct,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2761,fork_idle,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2762,idle_dummy,1,admitted,0,,,,
