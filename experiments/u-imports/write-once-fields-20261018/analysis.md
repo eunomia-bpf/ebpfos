@@ -147,7 +147,12 @@ checks0; existing checked NULL paths remain. The authority repair adds no BPF
 instructions and no call-path mechanism; actual per-call latency is unmeasured.
 PoC#3 remains unaccepted. [Checks and counts](checks.csv).
 
-Canonical IR, BTF and images were borrowed in place. This step's single owned
-build is below0.5GB; no foreign build or raw result is removed. Archive and
-post-push retirement records will retain the exact source, tools and raw
-receipts before the owned build is deleted.
+Canonical IR, BTF and images were borrowed in place. Compiler rule
+`b652600f99dbc16f042862e6f5c679076b9fa5df` is pushed. The owned build is
+below0.5GB. The two [archives](archives.csv) retain its exact source, binaries,
+selected original units and raw KVM receipts:173,687,490 build bytes and
+29,569,164 evidence bytes. All12,156 archive members match the still-live
+files/links. Eighteen admitted-object handoffs (108 compressed files) also stay
+directly accessible. No build or raw output has yet been retired at this
+archive checkpoint; retirement follows its pushed analysis and a second full
+readback. No foreign or canonical file is removed.
