@@ -805,3 +805,19 @@ amd_pstate_fast_switch,20044,native-boundary,native-boundary: outside original f
 amd_pstate_cpu_exit,20045,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,amd_pstate_set_floor_perf;freq_qos_remove_request
 amd_pstate_resume,20046,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_set_floor_perf
 amd_pstate_update_freq,20047,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_update;amd_pstate_update_min_max_limit;cpufreq_freq_transition_begin;cpufreq_freq_transition_end
+amd_pstate_adjust_perf,20049,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_update;amd_pstate_update_min_max_limit
+amd_pstate_unregister_driver,20057,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_driver_cleanup;cpufreq_unregister_driver
+amd_pstate_change_driver_mode,20058,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_driver_cleanup;amd_pstate_register_driver;cpufreq_unregister_driver
+amd_pstate_change_mode_without_dvr_change,20059,native-boundary: native inline variable__ffs in amd_pstate_change_mode_without_dvr_change: refused frame: n,native-boundary: outside original function lacks a checked native binding,cppc_set_reg_val
+amd_pstate_driver_cleanup,20060,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,sched_clear_itmt_support
+store_amd_pstate_floor_freq,20067,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,amd_pstate_set_floor_perf
+__initstub__kmod_amd_pstate__732_2322_amd_pstate_init6,20077,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_init
+shmem_cppc_enable,20079,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_set_reg_val
+shmem_update_perf,20081,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_set_perf;shmem_set_epp
+shmem_get_epp,20082,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_get_reg_val
+shmem_set_epp,20083,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_set_epp_perf
+dynamic_epp_store,20085,"native-boundary: native inline get_current in dynamic_epp_store: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,amd_pstate_driver_cleanup;amd_pstate_register_driver;cpufreq_unregister_driver;kstrtobool
+status_store,20088,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,amd_pstate_update_status
+intel_cpufreq_verify_policy,20109,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_pstate_update_perf_limits;intel_pstate_verify_cpu_policy
+intel_cpufreq_target,20110,native-boundary,native-boundary: outside original function lacks a checked native binding,cpufreq_freq_transition_begin;cpufreq_freq_transition_end;intel_cpufreq_update_pstate
+intel_cpufreq_fast_switch,20111,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_cpufreq_update_pstate

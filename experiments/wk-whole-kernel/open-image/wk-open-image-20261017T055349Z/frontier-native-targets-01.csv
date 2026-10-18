@@ -10,8 +10,8 @@ ebpfos_effect_current,28,P
 kernfs_put,28,P
 __btf_verifier_log_type,26,P
 acpi_os_printf,22,P
+kstrtobool,22,P
 atomic_notifier_call_chain,21,P
-kstrtobool,21,P
 logfc,21,P
 acpi_evaluate_integer,20,P
 btf_type_skip_modifiers,20,P
@@ -63,13 +63,13 @@ add_uevent_var,10,P
 bpf_dynptr_slice_rdwr,10,P
 bpf_mark_chain_precision,10,P
 copy_from_kernel_nofault_allowed,10,P
+cppc_get_reg_val,10,P
 psmouse_reset,10,P
 sysfs_emit_at,10,P
 trace_create_file,10,P
 __tty_insert_flip_string_flags,9,P
 bpf_get_btf_vmlinux,9,P
 btf_show,9,P
-cppc_get_reg_val,9,P
 cpufreq_cpu_get,9,P
 generic_file_llseek_size,9,P
 htab_map_hash,9,P
@@ -85,6 +85,7 @@ __htab_map_lookup_and_delete_batch,8,P
 __vunmap_range_noflush,8,P
 __wake_up_klogd,8,P
 alloc_ftrace_hash,8,P
+amd_pstate_set_floor_perf,8,P
 bpf_map_put_with_uref,8,P
 bpf_obj_free_fields,8,P
 bpf_token_capable,8,P
@@ -105,7 +106,6 @@ tnum_strn,8,P
 __apply_to_page_range,7,P
 __nbcon_atomic_flush_pending,7,P
 __trace_array_vprintk,7,P
-amd_pstate_set_floor_perf,7,P
 bpf_async_cancel_and_free,7,P
 bpf_find_containing_subprog,7,P
 bpf_link_put,7,P
@@ -117,6 +117,7 @@ bus_find_device,7,P
 check_and_cancel_fields,7,P
 class_register,7,P
 class_unregister,7,P
+cppc_set_reg_val,7,P
 do_error_trap,7,P
 do_update_region,7,P
 ebpfos_component_gate_exit,7,P
@@ -213,7 +214,6 @@ btf_seq_show,5,P
 btf_type_resolve_ptr,5,P
 class_find_device,5,P
 con_free_unimap,5,P
-cppc_set_reg_val,5,P
 cpupri_set,5,P
 ebpfos_fops_route_invoke,5,P
 fasync_helper,5,P
@@ -506,6 +506,8 @@ alloc_bulk,3,P
 alloc_empty_file_noaccount,3,P
 alps_decode_buttons_v3,3,P
 alps_set_abs_params_mt_common,3,P
+amd_pstate_driver_cleanup,3,P
+amd_pstate_update_min_max_limit,3,P
 anon_transport_dummy_function,3,P
 apic_smt_update,3,P
 apic_soft_disable,3,P
@@ -558,6 +560,9 @@ cpu_has_cpufreq,3,P
 cpu_latency_qos_apply,3,P
 cpudl_clear,3,P
 cpudl_set,3,P
+cpufreq_freq_transition_begin,3,P
+cpufreq_freq_transition_end,3,P
+cpufreq_unregister_driver,3,P
 cpufreq_verify_current_freq,3,P
 cpupri_find_fitness,3,P
 crash_nmi_callback,3,P
@@ -965,8 +970,9 @@ amd_fill_cpuid4_info,2,P
 amd_get_highest_perf,2,P
 amd_pmu_check_overflow,2,P
 amd_pstate_epp_update_limit,2,P
+amd_pstate_register_driver,2,P
+amd_pstate_update,2,P
 amd_pstate_update_freq,2,P
-amd_pstate_update_min_max_limit,2,P
 apply_mlockall_flags,2,P
 apply_vma_lock_flags,2,P
 arch_cpu_rescan_dead_smt_siblings,2,P
@@ -1104,8 +1110,6 @@ cpu_cache_sysfs_exit,2,P
 cpu_map_shared_cache,2,P
 cpudl_heapify,2,P
 cpudl_heapify_up,2,P
-cpufreq_freq_transition_begin,2,P
-cpufreq_freq_transition_end,2,P
 cpufreq_notify_transition,2,P
 cpufreq_online,2,P
 cpufreq_policy_refresh,2,P
@@ -1330,6 +1334,7 @@ insn_def_regno,2,P
 insn_rip_relative,2,P
 instance_hash,2,P
 intel_collect_cpu_info,2,P
+intel_cpufreq_update_pstate,2,P
 intel_pmu_lbr_disable_all,2,P
 intel_set_tfa,2,P
 invalid_mkclean_vma,2,P
@@ -2259,8 +2264,9 @@ amd_pmu_lbr_disable_all,1,P
 amd_pmu_lbr_enable_all,1,P
 amd_pmu_lbr_reset,1,P
 amd_pstate_clear_dynamic_epp,1,P
+amd_pstate_init,1,P
 amd_pstate_set_driver,1,P
-amd_pstate_update,1,P
+amd_pstate_update_status,1,P
 anon_inode_init,1,P
 anon_pipe_read,1,P
 anon_pipe_write,1,P
@@ -2632,6 +2638,8 @@ core_sys_select,1,P
 cpc_read_ffh,1,P
 cpc_write_ffh,1,P
 cppc_perf_ctrs_in_pcc_cpu,1,P
+cppc_set_epp_perf,1,P
+cppc_set_perf,1,P
 cpu_capacity_sysctl_add,1,P
 cpu_capacity_sysctl_remove,1,P
 cpu_detect,1,P
@@ -3249,6 +3257,8 @@ intel_pmu_save_and_restart,1,P
 intel_pmu_save_and_restart_reload,1,P
 intel_pmu_store_lbr,1,P
 intel_pmu_store_pebs_lbrs,1,P
+intel_pstate_update_perf_limits,1,P
+intel_pstate_verify_cpu_policy,1,P
 intel_set_max_freq_ratio,1,P
 intellimouse_detect,1,P
 internal_container_klist_get,1,P
@@ -3892,6 +3902,7 @@ scalar_reg_for_stack,1,P
 scale64_check_overflow,1,P
 scan_containers,1,P
 scan_microcode,1,P
+sched_clear_itmt_support,1,P
 sched_clock_init_late,1,P
 sched_init_debug,1,P
 sched_init_domains,1,P
@@ -3983,6 +3994,7 @@ shmem_get_unmapped_area,1,P
 shmem_match,1,P
 shmem_next_opt,1,P
 shmem_put_link,1,P
+shmem_set_epp,1,P
 shmem_zero_setup_desc,1,P
 should_flush_tlb,1,P
 show_mountinfo,1,P
