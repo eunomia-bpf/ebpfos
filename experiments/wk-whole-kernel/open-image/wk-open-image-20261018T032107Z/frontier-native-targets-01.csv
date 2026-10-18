@@ -1,7 +1,7 @@
 callee,measured_roots_refused,owner
 irqentry_enter,16,P
 irqentry_exit,16,P
-on_each_cpu_cond_mask,15,P
+on_each_cpu_cond_mask,16,P
 delta_to_ns_safe,13,P
 smp_call_function_single,13,P
 _dev_printk,12,P
@@ -18,6 +18,7 @@ do_error_trap,7,P
 get_option,7,P
 old_ich_force_enable_hpet,7,P
 printk_get_console_flush_type,7,P
+rb_event_length,7,P
 __flush_work,6,P
 __queue_work,6,P
 alloc_and_copy_ftrace_hash,6,P
@@ -26,7 +27,6 @@ die,6,P
 double_rq_lock,6,P
 intel_get_event_constraints,6,P
 perf_aux_output_end,6,P
-rb_event_length,6,P
 register_syscore,6,P
 update_curr_dl,6,P
 __flush_tlb_all,5,P
@@ -46,6 +46,7 @@ memunmap,5,P
 nbcon_context_release,5,P
 nbcon_context_try_acquire,5,P
 pm_qos_update_target,5,P
+ring_buffer_record_off,5,P
 task_work_cancel_match,5,P
 try_to_take_rt_mutex,5,P
 vruntime_eligible,5,P
@@ -58,6 +59,7 @@ __ww_mutex_check_waiters,4,P
 add_ftrace_hash_entry_direct,4,P
 amd_pmu_check_overflow,4,P
 apic_update_irq_cfg,4,P
+arch_stack_walk,4,P
 cap_task_fix_setuid,4,P
 clockevents_config,4,P
 desc_read,4,P
@@ -75,7 +77,7 @@ rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
 release_pebs_buffer,4,P
 remove_proc_subtree,4,P
-ring_buffer_record_off,4,P
+stack_trace_consume_entry,4,P
 task_work_match,4,P
 umwait_update_control_msr,4,P
 unlock_device_hotplug,4,P
@@ -91,17 +93,18 @@ __ftrace_hash_move,3,P
 __kernel_physical_mapping_init,3,P
 __nbcon_atomic_flush_pending_con,3,P
 __raw_xsave_addr,3,P
+__rb_inc_dec_mapped,3,P
 __swiotlb_tbl_unmap_single,3,P
 __synchronize_irq,3,P
 __timer_delete,3,P
 __wq_cpumask_show,3,P
 _e820__mapped_any,3,P
 acpi_table_print_madt_entry,3,P
+alloc_buffer,3,P
 alloc_pebs_buffer,3,P
 amd_pmu_v2_enable_all,3,P
 apic_smt_update,3,P
 apic_soft_disable,3,P
-arch_stack_walk,3,P
 assign_vector_locked,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
@@ -163,7 +166,6 @@ setup_pebs_time,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
 simple_strtoull,3,P
 smp_call_function_many_cond,3,P
-stack_trace_consume_entry,3,P
 stop_machine_cpuslocked,3,P
 sugov_get_util,3,P
 sugov_iowait_apply,3,P
@@ -455,6 +457,7 @@ topology_register_apic,2,P
 trace_ignore_this_task,2,P
 trace_pid_list_free,2,P
 trace_pid_start,2,P
+trace_seq_printf,2,P
 try_one_irq,2,P
 tsc_enable_sched_clock,2,P
 uid_hash_find,2,P
@@ -561,6 +564,7 @@ __lapic_update_tsc_freq,1,P
 __ptrace_detach,1,P
 __ptrace_link,1,P
 __put_task_struct,1,P
+__rb_map_vma,1,P
 __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
 __setparam_dl,1,P
@@ -603,7 +607,6 @@ alarm_start,1,P
 alarm_try_to_cancel,1,P
 alarmtimer_fired,1,P
 alarmtimer_init,1,P
-alloc_buffer,1,P
 alloc_taint_buf,1,P
 alloc_uid,1,P
 allocate_fake_cpuc,1,P
@@ -1103,7 +1106,10 @@ ptrace_triggered,1,P
 pwq_release_workfn,1,P
 pwq_tryinc_nr_active,1,P
 raw_irqentry_exit_cond_resched,1,P
+rb_allocate_cpu_buffer,1,P
+rb_cpu_sync,1,P
 rb_free_cpu_buffer,1,P
+rb_watermark_hit,1,P
 rcu_barrier_callback,1,P
 rcu_barrier_handler,1,P
 rcu_barrier_tasks_generic_cb,1,P
@@ -1141,6 +1147,8 @@ reserve_perfctr_nmi,1,P
 restore_ioapic_entries,1,P
 resume_user_mode_work,1,P
 retrigger_next_event,1,P
+ring_buffer_empty,1,P
+ring_buffer_record_on,1,P
 romchecksum,1,P
 romsignature,1,P
 rt_mutex_futex_unlock,1,P
