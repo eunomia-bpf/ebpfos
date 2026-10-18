@@ -259,3 +259,54 @@ versus two native spans at640ns;p99 1,210/710ns. That tiny sample does not price
 all lock paths. Both measured distributions and every zero/failed attachment
 remain explicit. No function's unknown scalar/state differential becomes a
 pass. The standard complete-workload and binding restoration checks still pass.
+
+
+## batch-06: 16 more scoped links
+
+The cut offers128,retains88 entry/preparation checks
+and24 runtime refusals,and links16 in both switched KVM arms.
+All16 restore;160 matching target-byte checks and errors0. Complete
+BusyBox bodies match native:2 native,13 normal
+(2 after final publication),9 forced. The forced
+386-byte tail receives no complete-body credit.
+[Functions](link-gap-data/batch-06/functions.csv),
+[outcomes](link-gap-data/batch-06/link-outcomes.csv),
+[arms](link-gap-data/batch-06/arms.csv),
+[workload](link-gap-data/batch-06/workload.csv).
+
+Frozen-stage cumulative union:2801;current named ledger:2,803,
+including concurrent lane additions. This is a distinct scoped cohort;the
+common RT2,518 cohort remains unchanged. Automatic sampling:14 native spans,
+14 compiled instrumented spans across2 sampled functions; median/p99 distributions retained. Instrumented spans include callees and
+observer work;they do not isolate binding overhead.
+[Headline](link-gap-data/batch-06/headline-current.csv),
+[cost distributions](link-gap-data/batch-06/sampled-costs.csv),
+[scalar comparisons](link-gap-data/batch-06/sampled-differentials.csv).
+Raw: `results/rt-link-gap-20261018-01/batch-06/`;CRC-checked replay archives
+and accepted canonical triples remain.
+
+After the preceding evidence push,batch-03-cost retired382 owned expanded
+files/12632064 allocated bytes;all79 retained paths remain
+identical and2 ZIPs pass CRC.
+[Cleanup](link-gap-data/batch-03-cost/cleanup.csv),
+[retained inputs](link-gap-data/batch-03-cost/retained.csv).
+
+After the preceding evidence push,batch-05 retired6091 owned expanded
+files/93335552 allocated bytes;all124 retained paths remain
+identical and2 ZIPs pass CRC.
+[Cleanup](link-gap-data/batch-05/cleanup.csv),
+[retained inputs](link-gap-data/batch-05/retained.csv).
+
+
+Batch06's24 runtime refusals include **one previously failed differential
+version**,will_become_orphaned_pgrp. The unchanged object remains blocked by
+the existing fault ledger and was not replayed or credited as a new pass;
+23 other objects fail their current loads. No new differential failure is
+observed in this batch. The known failure remains visible.
+
+Batch07 has seven preparation refusals and emits zero callable entries;no
+zero-emission KVM replay was run. All seven retain their nested source/ABI
+reasons. This completes preparation of the initial775 retained-planner
+site-bearing candidates. [Seven outcomes](link-gap-data/batch-07/link-outcomes.csv).
+Raw: `results/rt-link-gap-20261018-01/batch-07/`;the input/output archives
+retain compiler diagnostics,not kernel execution.

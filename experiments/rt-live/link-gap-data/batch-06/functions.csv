@@ -1,0 +1,17 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+drivers/thermal,thermal_zone_get_temp,1,18446744072098939956,18446744072098940380,18446744071584469012,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/base,topology_is_visible,1,18446744072098945424,18446744072098945808,18446744071584367636,True,False,False,False,2,False,12,not measured,30.0,92092,1,0,2,instrumented unpaired body/callee span; binding overhead not isolated
+drivers/base,topology_set_cpu_scale,1,18446744072098944952,18446744072098945204,18446744071584368804,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/input/mouse,trackpoint_is_attr_visible,1,18446744072098949912,18446744072098950508,18446744071584443748,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty/serial,uart_add_one_port,1,18446744072098954808,18446744072098955024,18446744071584310452,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty/serial,uart_change_port,1,18446744072098958992,18446744072098959832,18446744071584651808,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/tty/serial,uart_read_and_validate_port_properties,1,18446744072098960584,18446744072098960788,18446744071584310436,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/tty/serial,uart_read_port_properties,1,18446744072098960852,18446744072098942280,18446744071584310404,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/tty/serial,uart_remove_one_port,1,18446744072098961464,18446744072098961712,18446744071584310388,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/tty/serial,uart_update_timeout,1,18446744072098960908,18446744072098961176,18446744071584287700,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/tty/serial,uart_xchar_out,1,18446744072098961952,18446744072098962292,18446744071582741572,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/base,unlock_device_hotplug,1,18446744072098966864,18446744072098967136,18446744071584348996,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel/apic,unlock_vector_lock,1,18446744072098944408,18446744072098962584,18446744071581020212,True,False,False,False,2,False,2,not measured,980.0,1000,1,0,2,instrumented unpaired body/callee span; binding overhead not isolated
+arch/x86/kernel,unmask_8259A,1,18446744072098967380,18446744072098967840,18446744071581369236,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+arch/x86/kernel,unmask_8259A_irq,1,18446744072098972056,18446744072098972576,18446744071581369108,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/char,write_iter_null,1,18446744072098966316,18446744072098973072,18446744071584333444,True,False,False,False,2,False,0,not measured,,,1,0,,not measured

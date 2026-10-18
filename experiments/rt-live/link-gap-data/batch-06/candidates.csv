@@ -1,0 +1,129 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+__probestub_amd_pstate_epp_perf,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_alloc_vmap_area,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_amd_pstate_perf,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_balance_dirty_pages,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_cpuhp_multi_enter,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_cap_capable,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_devres_log,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_dma_alloc,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_dma_alloc_pages,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_dma_alloc_sgt,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_dma_alloc_sgt_err,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_dma_free,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_dma_free_pages,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_dma_map_phys,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_dma_map_sg,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_dma_map_sg_err,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_dma_unmap_phys,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_kmalloc,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_dma_unmap_sg,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_file_check_and_advance_wb_err,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_mm_migrate_pages,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_kmem_cache_alloc,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_mm_shrink_slab_end,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_mm_page_alloc_extfrag,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_mm_shrink_slab_start,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_mm_vmscan_lru_isolate,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_mm_vmscan_lru_shrink_active,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_mm_vmscan_lru_shrink_inactive,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_percpu_alloc_percpu,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_reclaim_retry_zone,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_sched_compute_energy_tp,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_signal_generate,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_task_prctl_unknown,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_vector_clear,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+task_work_func_match,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"0: (18) r1 = 0xffff888000366150       ; R1=map_value(ks=4,vs=16) | 2: (18) r2 = 0xffff888000366350       ; R2=map_value(ks=4,vs=1) | 4: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('task_work_func_match') | processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+task_work_match,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"0: (18) r1 = 0xffff888000367150       ; R1=map_value(ks=4,vs=16) | 2: (18) r2 = 0xffff888000366b50       ; R2=map_value(ks=4,vs=1) | 4: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('task_work_match') | processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+tgid_pidfd_to_pid,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+thermal_clear_package_intr_status,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41272 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+thermal_get_trend,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tick_get_wakeup_device,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_result
+timespec64_add_safe,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_add,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+thermal_zone_get_temp,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tnum_and,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_arshift,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_bswap16,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_bswap32,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_bswap64,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_cast,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_clear_subreg,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_const,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_const_subreg,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_in,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_intersect,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_is_aligned,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_lshift,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_mul,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_neg,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_or,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_overlap,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_range,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_rshift,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_step,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_sub,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_subreg,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_union,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_with_subreg,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tnum_xor,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tracefs_alloc_inode,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+topology_set_cpu_scale,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+topology_is_visible,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracefs_drop_inode,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+trackpoint_sync,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+trackpoint_update_bit,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+trackpoint_is_attr_visible,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tsc_show,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_2
+tsx_disable,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41272 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+tsx_clear_cpuid,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41272 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+tsx_enable,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41272 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+tty_hung_up_p,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tty_devnode,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_result
+tty_name,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+tty_port_link_wq,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tty_termios_encode_baud_rate,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+uart_add_one_port,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+uart_console_device,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+uart_change_port,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+uart_read_and_validate_port_properties,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+uart_read_port_properties,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+uart_update_timeout,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+uart_remove_one_port,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+uart_xchar_out,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+umask_show,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_2
+umount_check,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+umwait_cpu_offline,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41272 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+umwait_update_control_msr,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41272 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+unlock_vector_lock,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+unlock_device_hotplug,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+unmask_8259A,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+unmask_8259A_irq,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+update_gds_msr,,False,False,False,False,False,False,False,,native-boundary,,,,,,,,native-boundary: -6
+unwind_user_next_common,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,";  @ whole-image-load-test:1 | 0: (18) r1 = 0xffff88800421ad50       ; R1=map_value(ks=4,vs=40) | 2: (18) r2 = 0xffff88800421af50       ; R2=map_value(ks=4,vs=16) | 4: (85) call pc+2 | sleepable global function unwind_user_next_common() called in non-sleepable prog | processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+unwind_get_return_address_ptr,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_result
+unwind_deferred_request,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41179 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+update_persistent_clock64,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+user_page_pipe_buf_try_steal,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+update_spec_ctrl,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41180 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+update_spec_ctrl_cond,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41180 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+utf8_to_utf32,,True,False,False,False,False,False,False,,,-13,-13,-13,0,,,,"18: (b4) w9 = 128                     ; R9=128 | 19: (b7) r7 = 0                       ; R7=0 | ;  @ nls_base.c:64 | 20: (07) r6 += 1 | R6 pointer arithmetic on mem_or_null prohibited, null-check it first | processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+vfs_setpos,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+vfsgid_in_group_p,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+vfs_symlink,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+validate_page_before_insert,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,33: (18) r1 = 0xffffffff819f8d48      ; R1=ptr___btf_global_storage_13() | 35: (79) r1 = *(u64 *)(r1 +0)         ; R1=scalar() | 36: (bf) r2 = r9                      ; R2=mem(sz=64) R9=mem(sz=64) | 37: (1f) r2 -= r1 | math between mem pointer and register with unbounded min value is not allowed | processed 102 insns (limit 1000000) max_states_per_insn 1 total_states 11 peak_states 11 mark_read 0
+vgacon_build_attr,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+vma_interval_tree_subtree_search,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+vga_set_palette,,True,False,False,False,False,False,False,,,-13,-13,-13,0,,,,"15: (b7) r9 = -1                      ; R9=-1 | ;  @ vgacon.c:654 | 16: (bf) r8 = r7                      ; R7=mem_or_null(id=1,sz=832) R8=mem_or_null(id=1,sz=832) | 17: (07) r8 += 706 | R8 pointer arithmetic on mem_or_null prohibited, null-check it first | processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+vma_interval_tree_iter_first,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+workingset_update_node,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+vmstat_next,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+xfeature_size,,False,False,False,False,False,False,False,,native-boundary,,,,,,,,native-boundary: -6
+will_become_orphaned_pgrp,,True,False,False,False,False,False,False,,,,,,,,,,
+wq_worker_last_func,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+write_iter_null,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+zext_32_to_64,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+xz_dec_bcj_reset,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+zlib_inflateEnd,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+zstd_reset_dstream,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+zstd_get_error_code,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0

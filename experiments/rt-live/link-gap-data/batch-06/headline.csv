@@ -1,0 +1,2 @@
+baseline_union,batch_linked,new_global_names,whole_image_linked,scope
+2785,16,16,2801,named union across scoped KVM cohorts; not one jointly active kernel
