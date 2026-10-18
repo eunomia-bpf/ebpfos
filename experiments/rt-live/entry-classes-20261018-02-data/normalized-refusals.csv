@@ -1,0 +1,33 @@
+function,stage,group,reason
+bpf_jit_get_prog_name,emit,pointer_or_nonscalar_result,native-entry: replacement_result_not_scalar_or_void
+bpf_jit_binary_pack_hdr,emit,pointer_or_nonscalar_result,native-entry: replacement_result_not_scalar_or_void
+pe_prog_convert_ctx_access,emit,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site
+bpf_prog_load_check_attach,emit,emit: 1,emit: 1
+bpf_explored_state,emit,pointer_or_nonscalar_result,native-entry: replacement_result_not_scalar_or_void
+bpf_find_containing_subprog,emit,pointer_or_nonscalar_result,native-entry: replacement_result_not_scalar_or_void
+bpf_prog_get_target_btf,emit,pointer_or_nonscalar_result,native-entry: replacement_result_not_scalar_or_void
+bpf_prog_get_assoc_struct_ops,emit,pointer_or_nonscalar_result,native-entry: replacement_result_not_scalar_or_void
+ebpfos_binding_prog,emit,pointer_or_nonscalar_result,native-entry: replacement_result_not_scalar_or_void
+perf_get_event,emit,pointer_or_nonscalar_result,native-entry: replacement_result_not_scalar_or_void
+get_pipe_info,emit,pointer_or_nonscalar_result,native-entry: replacement_result_not_scalar_or_void
+tgid_pidfd_to_pid,emit,pointer_or_nonscalar_result,native-entry: replacement_result_not_scalar_or_void
+pidfd_pid,emit,pointer_or_nonscalar_result,native-entry: replacement_result_not_scalar_or_void
+tracing_open_generic,admission,pointer store: stored value is not a BTF pointer,pointer store: stored value is not a BTF pointer
+__bpf_trace_xdp_exception,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'bpf_trace_run3' [454] section: -2
+__bpf_trace_xdp_bulk_tx,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'bpf_trace_run4' [426] section: -2
+bpf_prog_mark_insn_arrays_ready,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'bpf_insn_array_ready' [109] section: -2
+bpf_mark_reg_not_init,admission,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_'
+bpf_allow_tail_call_in_subprogs,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'bpf_jit_supports_subprog_tailcalls' [9] section: -2
+bpf_verifier_inlines_helper_call,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'bpf_jit_supports_percpu_insn' [12] section: -2
+map_set_for_each_callback_args,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'tnum_const' [165] section: -2
+atomic_ptr_type_ok,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'bpf_jit_supports_insn' [24] section: -2
+set_timer_callback_state,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'tnum_const' [165] section: -2
+set_loop_callback_state,admission,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8
+set_task_work_schedule_callback_state,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'tnum_const' [165] section: -2
+bpf_jit_get_kop_payload,source-intake,/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:1223:10: fatal error: 'native_rcu_requirements.h' file not found,/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:1223:10: fatal error: 'native_rcu_requirements.h' file not found
+__bpf_trace_file_check_and_advance_wb_err,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'bpf_trace_run2' [105] section: -2
+do_truncate,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'dentry_needs_remove_privs' [153] section: -2
+backing_file_user_path,admission,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),At subprogram exit the register R0 is not a scalar value (untrusted_ptr_)
+simple_transaction_release,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'free_pages' [74] section: -2
+simple_open,admission,pointer store: stored value is not a BTF pointer,pointer store: stored value is not a BTF pointer
+pts_unix98_lookup,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'mutex_lock': -2

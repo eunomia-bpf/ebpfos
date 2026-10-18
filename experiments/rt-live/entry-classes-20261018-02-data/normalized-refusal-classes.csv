@@ -1,0 +1,10 @@
+group,functions
+unregistered_native_callee,13
+pointer_or_nonscalar_result,11
+pointer store: stored value is not a BTF pointer,2
+native-entry: no_entry_trace_site,1
+emit: 1,1
+R2 invalid mem access 'trusted_ptr_or_null_',1
+access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,1
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:1223:10: fatal error: 'native_rcu_requirements.h' file not found,1
+At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),1

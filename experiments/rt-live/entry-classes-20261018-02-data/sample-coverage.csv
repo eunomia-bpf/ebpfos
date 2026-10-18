@@ -1,0 +1,17 @@
+function,calls
+bpf_attach_type_to_tramp,0
+bpf_insn_is_indirect_target,0
+bpf_is_reg64,0
+bpf_link_init,0
+bpf_link_is_iter,0
+bpf_prog_get_ok,0
+bpf_prog_get_stats,0
+bpf_prog_has_kfunc_call,0
+bpf_prog_has_kop_call,0
+bpf_prog_has_trampoline,0
+bpf_struct_ops_map_link_fill_link_info,0
+bpf_subprog_is_global,0
+bpf_tracing_link_fill_link_info,0
+noop_llseek,0
+proc_ns_file,0
+rw_verify_area,13365

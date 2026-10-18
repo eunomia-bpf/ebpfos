@@ -1,0 +1,1662 @@
+category,functions
+native-entry: replacement_result_not_scalar_or_void,11
+libbpf: failed to find BTF for extern 'tnum_const' [165] section: -2,3
+pointer store: stored value is not a BTF pointer,2
+native-entry: no_entry_trace_site,1
+libbpf: failed to find BTF for extern 'bpf_trace_run3' [454] section: -2,1
+libbpf: failed to find BTF for extern 'bpf_trace_run4' [426] section: -2,1
+needs_register_abi_lowering,1
+libbpf: failed to find BTF for extern 'bpf_insn_array_ready' [109] section: -2,1
+R2 invalid mem access 'trusted_ptr_or_null_',1
+libbpf: failed to find BTF for extern 'bpf_jit_supports_subprog_tailcalls' [9] section: -2,1
+libbpf: failed to find BTF for extern 'bpf_jit_supports_percpu_insn' [12] section: -2,1
+libbpf: failed to find BTF for extern 'bpf_jit_supports_insn' [24] section: -2,1
+access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,1
+"In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:538:42: warning: attribute declaration must precede definition [-Wignored-attributes]
+  538 | DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
+      |                                          ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:535:1: note: previous definition is here
+  535 | DEFINE_LOCK_GUARD_1(raw_spinlock, raw_spinlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:120:1: note: expanded from here
+  120 | class_raw_spinlock_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:542:46: warning: attribute declaration must precede definition [-Wignored-attributes]
+  542 | DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_try, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
+      |                                              ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:541:1: note: previous definition is here
+  541 | DEFINE_LOCK_GUARD_1_COND(raw_spinlock, _try, raw_spin_trylock(_T->lock))
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:585:40: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND'
+  585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_COND_, COUNT_ARGS(X))(X)
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:26:27: note: expanded from macro 'CONCATENATE'
+   26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+      |                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:571:2: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND_4'
+  571 |         EXTEND_CLASS_COND(_name, _ext, __GUARD_IS_ERR(_T->lock),        \
+      |         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:294:42: note: expanded from macro 'EXTEND_CLASS_COND'
+  294 | static __always_inline class_##_name##_t class_##_name##ext##_constructor(_init_args) \
+      |                                          ^
+<scratch space>:164:1: note: expanded from here
+  164 | class_raw_spinlock_try_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:548:49: warning: attribute declaration must precede definition [-Wignored-attributes]
+  548 | DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_nested, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:545:1: note: previous definition is here
+  545 | DEFINE_LOCK_GUARD_1(raw_spinlock_nested, raw_spinlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:6:1: note: expanded from here
+    6 | class_raw_spinlock_nested_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:554:46: warning: attribute declaration must precede definition [-Wignored-attributes]
+  554 | DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_irq, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
+      |                                              ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:551:1: note: previous definition is here
+  551 | DEFINE_LOCK_GUARD_1(raw_spinlock_irq, raw_spinlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:42:1: note: expanded from here
+   42 | class_raw_spinlock_irq_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:558:50: warning: attribute declaration must precede definition [-Wignored-attributes]
+  558 | DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_irq_try, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
+      |                                                  ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:557:1: note: previous definition is here
+  557 | DEFINE_LOCK_GUARD_1_COND(raw_spinlock_irq, _try, raw_spin_trylock_irq(_T->lock))
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:585:40: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND'
+  585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_COND_, COUNT_ARGS(X))(X)
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:26:27: note: expanded from macro 'CONCATENATE'
+   26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+      |                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:571:2: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND_4'
+  571 |         EXTEND_CLASS_COND(_name, _ext, __GUARD_IS_ERR(_T->lock),        \
+      |         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:294:42: note: expanded from macro 'EXTEND_CLASS_COND'
+  294 | static __always_inline class_##_name##_t class_##_name##ext##_constructor(_init_args) \
+      |                                          ^
+<scratch space>:86:1: note: expanded from here
+   86 | class_raw_spinlock_irq_try_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:564:45: warning: attribute declaration must precede definition [-Wignored-attributes]
+  564 | DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_bh, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
+      |                                             ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:561:1: note: previous definition is here
+  561 | DEFINE_LOCK_GUARD_1(raw_spinlock_bh, raw_spinlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:136:1: note: expanded from here
+  136 | class_raw_spinlock_bh_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:568:49: warning: attribute declaration must precede definition [-Wignored-attributes]
+  568 | DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_bh_try, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:567:1: note: previous definition is here
+  567 | DEFINE_LOCK_GUARD_1_COND(raw_spinlock_bh, _try, raw_spin_trylock_bh(_T->lock))
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:585:40: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND'
+  585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_COND_, COUNT_ARGS(X))(X)
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:26:27: note: expanded from macro 'CONCATENATE'
+   26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+      |                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:571:2: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND_4'
+  571 |         EXTEND_CLASS_COND(_name, _ext, __GUARD_IS_ERR(_T->lock),        \
+      |         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:294:42: note: expanded from macro 'EXTEND_CLASS_COND'
+  294 | static __always_inline class_##_name##_t class_##_name##ext##_constructor(_init_args) \
+      |                                          ^
+<scratch space>:29:1: note: expanded from here
+   29 | class_raw_spinlock_bh_try_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:575:50: warning: attribute declaration must precede definition [-Wignored-attributes]
+  575 | DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_irqsave, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
+      |                                                  ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:571:1: note: previous definition is here
+  571 | DEFINE_LOCK_GUARD_1(raw_spinlock_irqsave, raw_spinlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:79:1: note: expanded from here
+   79 | class_raw_spinlock_irqsave_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:580:54: warning: attribute declaration must precede definition [-Wignored-attributes]
+  580 | DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_irqsave_try, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
+      |                                                      ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:578:1: note: previous definition is here
+  578 | DEFINE_LOCK_GUARD_1_COND(raw_spinlock_irqsave, _try,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:585:40: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND'
+  585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_COND_, COUNT_ARGS(X))(X)
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:26:27: note: expanded from macro 'CONCATENATE'
+   26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+      |                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:571:2: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND_4'
+  571 |         EXTEND_CLASS_COND(_name, _ext, __GUARD_IS_ERR(_T->lock),        \
+      |         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:294:42: note: expanded from macro 'EXTEND_CLASS_COND'
+  294 | static __always_inline class_##_name##_t class_##_name##ext##_constructor(_init_args) \
+      |                                          ^
+<scratch space>:123:1: note: expanded from here
+  123 | class_raw_spinlock_irqsave_try_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:584:47: warning: attribute declaration must precede definition [-Wignored-attributes]
+  584 | DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_init, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
+      |                                               ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:583:1: note: previous definition is here
+  583 | DEFINE_LOCK_GUARD_1(raw_spinlock_init, raw_spinlock_t, raw_spin_lock_init(_T->lock), /* */)
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:34:1: note: expanded from here
+   34 | class_raw_spinlock_init_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:590:38: warning: attribute declaration must precede definition [-Wignored-attributes]
+  590 | DECLARE_LOCK_GUARD_1_ATTRS(spinlock, __acquires(_T), __releases(*(spinlock_t **)_T))
+      |                                      ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:587:1: note: previous definition is here
+  587 | DEFINE_LOCK_GUARD_1(spinlock, spinlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:70:1: note: expanded from here
+   70 | class_spinlock_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:594:42: warning: attribute declaration must precede definition [-Wignored-attributes]
+  594 | DECLARE_LOCK_GUARD_1_ATTRS(spinlock_try, __acquires(_T), __releases(*(spinlock_t **)_T))
+      |                                          ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:593:1: note: previous definition is here
+  593 | DEFINE_LOCK_GUARD_1_COND(spinlock, _try, spin_trylock(_T->lock))
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:585:40: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND'
+  585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_COND_, COUNT_ARGS(X))(X)
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:26:27: note: expanded from macro 'CONCATENATE'
+   26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+      |                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:571:2: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND_4'
+  571 |         EXTEND_CLASS_COND(_name, _ext, __GUARD_IS_ERR(_T->lock),        \
+      |         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:294:42: note: expanded from macro 'EXTEND_CLASS_COND'
+  294 | static __always_inline class_##_name##_t class_##_name##ext##_constructor(_init_args) \
+      |                                          ^
+<scratch space>:114:1: note: expanded from here
+  114 | class_spinlock_try_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:600:42: warning: attribute declaration must precede definition [-Wignored-attributes]
+  600 | DECLARE_LOCK_GUARD_1_ATTRS(spinlock_irq, __acquires(_T), __releases(*(spinlock_t **)_T))
+      |                                          ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:597:1: note: previous definition is here
+  597 | DEFINE_LOCK_GUARD_1(spinlock_irq, spinlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:164:1: note: expanded from here
+  164 | class_spinlock_irq_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:605:46: warning: attribute declaration must precede definition [-Wignored-attributes]
+  605 | DECLARE_LOCK_GUARD_1_ATTRS(spinlock_irq_try, __acquires(_T), __releases(*(spinlock_t **)_T))
+      |                                              ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:603:1: note: previous definition is here
+  603 | DEFINE_LOCK_GUARD_1_COND(spinlock_irq, _try,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:585:40: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND'
+  585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_COND_, COUNT_ARGS(X))(X)
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:26:27: note: expanded from macro 'CONCATENATE'
+   26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+      |                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:571:2: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND_4'
+  571 |         EXTEND_CLASS_COND(_name, _ext, __GUARD_IS_ERR(_T->lock),        \
+      |         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:294:42: note: expanded from macro 'EXTEND_CLASS_COND'
+  294 | static __always_inline class_##_name##_t class_##_name##ext##_constructor(_init_args) \
+      |                                          ^
+<scratch space>:29:1: note: expanded from here
+   29 | class_spinlock_irq_try_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:611:41: warning: attribute declaration must precede definition [-Wignored-attributes]
+  611 | DECLARE_LOCK_GUARD_1_ATTRS(spinlock_bh, __acquires(_T), __releases(*(spinlock_t **)_T))
+      |                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:608:1: note: previous definition is here
+  608 | DEFINE_LOCK_GUARD_1(spinlock_bh, spinlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:79:1: note: expanded from here
+   79 | class_spinlock_bh_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:616:45: warning: attribute declaration must precede definition [-Wignored-attributes]
+  616 | DECLARE_LOCK_GUARD_1_ATTRS(spinlock_bh_try, __acquires(_T), __releases(*(spinlock_t **)_T))
+      |                                             ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:614:1: note: previous definition is here
+  614 | DEFINE_LOCK_GUARD_1_COND(spinlock_bh, _try,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:585:40: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND'
+  585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_COND_, COUNT_ARGS(X))(X)
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:26:27: note: expanded from macro 'CONCATENATE'
+   26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+      |                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:571:2: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND_4'
+  571 |         EXTEND_CLASS_COND(_name, _ext, __GUARD_IS_ERR(_T->lock),        \
+      |         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:294:42: note: expanded from macro 'EXTEND_CLASS_COND'
+  294 | static __always_inline class_##_name##_t class_##_name##ext##_constructor(_init_args) \
+      |                                          ^
+<scratch space>:123:1: note: expanded from here
+  123 | class_spinlock_bh_try_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:623:46: warning: attribute declaration must precede definition [-Wignored-attributes]
+  623 | DECLARE_LOCK_GUARD_1_ATTRS(spinlock_irqsave, __acquires(_T), __releases(*(spinlock_t **)_T))
+      |                                              ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:619:1: note: previous definition is here
+  619 | DEFINE_LOCK_GUARD_1(spinlock_irqsave, spinlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:173:1: note: expanded from here
+  173 | class_spinlock_irqsave_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:628:50: warning: attribute declaration must precede definition [-Wignored-attributes]
+  628 | DECLARE_LOCK_GUARD_1_ATTRS(spinlock_irqsave_try, __acquires(_T), __releases(*(spinlock_t **)_T))
+      |                                                  ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:626:1: note: previous definition is here
+  626 | DEFINE_LOCK_GUARD_1_COND(spinlock_irqsave, _try,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:585:40: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND'
+  585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_COND_, COUNT_ARGS(X))(X)
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:26:27: note: expanded from macro 'CONCATENATE'
+   26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+      |                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:571:2: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND_4'
+  571 |         EXTEND_CLASS_COND(_name, _ext, __GUARD_IS_ERR(_T->lock),        \
+      |         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:294:42: note: expanded from macro 'EXTEND_CLASS_COND'
+  294 | static __always_inline class_##_name##_t class_##_name##ext##_constructor(_init_args) \
+      |                                          ^
+<scratch space>:44:1: note: expanded from here
+   44 | class_spinlock_irqsave_try_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:632:43: warning: attribute declaration must precede definition [-Wignored-attributes]
+  632 | DECLARE_LOCK_GUARD_1_ATTRS(spinlock_init, __acquires(_T), __releases(*(spinlock_t **)_T))
+      |                                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:631:1: note: previous definition is here
+  631 | DEFINE_LOCK_GUARD_1(spinlock_init, spinlock_t, spin_lock_init(_T->lock), /* */)
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:94:1: note: expanded from here
+   94 | class_spinlock_init_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:638:39: warning: attribute declaration must precede definition [-Wignored-attributes]
+  638 | DECLARE_LOCK_GUARD_1_ATTRS(read_lock, __acquires(_T), __releases(*(rwlock_t **)_T))
+      |                                       ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:635:1: note: previous definition is here
+  635 | DEFINE_LOCK_GUARD_1(read_lock, rwlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:130:1: note: expanded from here
+  130 | class_read_lock_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:644:43: warning: attribute declaration must precede definition [-Wignored-attributes]
+  644 | DECLARE_LOCK_GUARD_1_ATTRS(read_lock_irq, __acquires(_T), __releases(*(rwlock_t **)_T))
+      |                                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:641:1: note: previous definition is here
+  641 | DEFINE_LOCK_GUARD_1(read_lock_irq, rwlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:166:1: note: expanded from here
+  166 | class_read_lock_irq_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:651:47: warning: attribute declaration must precede definition [-Wignored-attributes]
+  651 | DECLARE_LOCK_GUARD_1_ATTRS(read_lock_irqsave, __acquires(_T), __releases(*(rwlock_t **)_T))
+      |                                               ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:647:1: note: previous definition is here
+  647 | DEFINE_LOCK_GUARD_1(read_lock_irqsave, rwlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:34:1: note: expanded from here
+   34 | class_read_lock_irqsave_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:657:40: warning: attribute declaration must precede definition [-Wignored-attributes]
+  657 | DECLARE_LOCK_GUARD_1_ATTRS(write_lock, __acquires(_T), __releases(*(rwlock_t **)_T))
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:654:1: note: previous definition is here
+  654 | DEFINE_LOCK_GUARD_1(write_lock, rwlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:70:1: note: expanded from here
+   70 | class_write_lock_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:663:44: warning: attribute declaration must precede definition [-Wignored-attributes]
+  663 | DECLARE_LOCK_GUARD_1_ATTRS(write_lock_irq, __acquires(_T), __releases(*(rwlock_t **)_T))
+      |                                            ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:660:1: note: previous definition is here
+  660 | DEFINE_LOCK_GUARD_1(write_lock_irq, rwlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:106:1: note: expanded from here
+  106 | class_write_lock_irq_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:670:48: warning: attribute declaration must precede definition [-Wignored-attributes]
+  670 | DECLARE_LOCK_GUARD_1_ATTRS(write_lock_irqsave, __acquires(_T), __releases(*(rwlock_t **)_T))
+      |                                                ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:666:1: note: previous definition is here
+  666 | DEFINE_LOCK_GUARD_1(write_lock_irqsave, rwlock_t,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:142:1: note: expanded from here
+  142 | class_write_lock_irqsave_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/workqueue.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timer.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/ktime.h:25:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/jiffies.h:10:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time.h:60:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/time32.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/timex.h:67:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/timex.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/tsc.h:11:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/include/asm/msr.h:16:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/percpu.h:12:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:674:41: warning: attribute declaration must precede definition [-Wignored-attributes]
+  674 | DECLARE_LOCK_GUARD_1_ATTRS(rwlock_init, __acquires(_T), __releases(*(rwlock_t **)_T))
+      |                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/spinlock.h:673:1: note: previous definition is here
+  673 | DEFINE_LOCK_GUARD_1(rwlock_init, rwlock_t, rwlock_init(_T->lock), /* */)
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:14:1: note: expanded from here
+   14 | class_rwlock_init_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:15:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rbtree_latch.h:37:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/seqlock.h:20:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mutex.h:259:35: warning: attribute declaration must precede definition [-Wignored-attributes]
+  259 | DECLARE_LOCK_GUARD_1_ATTRS(mutex,       __acquires(_T), __releases(*(struct mutex **)_T))
+      |                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mutex.h:253:1: note: previous definition is here
+  253 | DEFINE_LOCK_GUARD_1(mutex, struct mutex, mutex_lock(_T->lock), mutex_unlock(_T->lock))
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:80:1: note: expanded from here
+   80 | class_mutex_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:15:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rbtree_latch.h:37:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/seqlock.h:20:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mutex.h:261:39: warning: attribute declaration must precede definition [-Wignored-attributes]
+  261 | DECLARE_LOCK_GUARD_1_ATTRS(mutex_try,   __acquires(_T), __releases(*(struct mutex **)_T))
+      |                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mutex.h:254:1: note: previous definition is here
+  254 | DEFINE_LOCK_GUARD_1_COND(mutex, _try, mutex_trylock(_T->lock))
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:585:40: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND'
+  585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_COND_, COUNT_ARGS(X))(X)
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:26:27: note: expanded from macro 'CONCATENATE'
+   26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+      |                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:571:2: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND_4'
+  571 |         EXTEND_CLASS_COND(_name, _ext, __GUARD_IS_ERR(_T->lock),        \
+      |         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:294:42: note: expanded from macro 'EXTEND_CLASS_COND'
+  294 | static __always_inline class_##_name##_t class_##_name##ext##_constructor(_init_args) \
+      |                                          ^
+<scratch space>:112:1: note: expanded from here
+  112 | class_mutex_try_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:15:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rbtree_latch.h:37:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/seqlock.h:20:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mutex.h:263:40: warning: attribute declaration must precede definition [-Wignored-attributes]
+  263 | DECLARE_LOCK_GUARD_1_ATTRS(mutex_intr,  __acquires(_T), __releases(*(struct mutex **)_T))
+      |                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mutex.h:255:1: note: previous definition is here
+  255 | DEFINE_LOCK_GUARD_1_COND(mutex, _intr, mutex_lock_interruptible(_T->lock), _RET == 0)
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:585:40: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND'
+  585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_COND_, COUNT_ARGS(X))(X)
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:26:27: note: expanded from macro 'CONCATENATE'
+   26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+      |                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:571:2: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND_4'
+  571 |         EXTEND_CLASS_COND(_name, _ext, __GUARD_IS_ERR(_T->lock),        \
+      |         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:294:42: note: expanded from macro 'EXTEND_CLASS_COND'
+  294 | static __always_inline class_##_name##_t class_##_name##ext##_constructor(_init_args) \
+      |                                          ^
+<scratch space>:158:1: note: expanded from here
+  158 | class_mutex_intr_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:15:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rbtree_latch.h:37:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/seqlock.h:20:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mutex.h:265:40: warning: attribute declaration must precede definition [-Wignored-attributes]
+  265 | DECLARE_LOCK_GUARD_1_ATTRS(mutex_kill,  __acquires(_T), __releases(*(struct mutex **)_T))
+      |                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mutex.h:256:1: note: previous definition is here
+  256 | DEFINE_LOCK_GUARD_1_COND(mutex, _kill, mutex_lock_killable(_T->lock), _RET == 0)
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:585:40: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND'
+  585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_COND_, COUNT_ARGS(X))(X)
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:26:27: note: expanded from macro 'CONCATENATE'
+   26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+      |                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:571:2: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND_4'
+  571 |         EXTEND_CLASS_COND(_name, _ext, __GUARD_IS_ERR(_T->lock),        \
+      |         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:294:42: note: expanded from macro 'EXTEND_CLASS_COND'
+  294 | static __always_inline class_##_name##_t class_##_name##ext##_constructor(_init_args) \
+      |                                          ^
+<scratch space>:204:1: note: expanded from here
+  204 | class_mutex_kill_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:15:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rbtree_latch.h:37:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/seqlock.h:20:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mutex.h:267:40: warning: attribute declaration must precede definition [-Wignored-attributes]
+  267 | DECLARE_LOCK_GUARD_1_ATTRS(mutex_init,  __acquires(_T), __releases(*(struct mutex **)_T))
+      |                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mutex.h:257:1: note: previous definition is here
+  257 | DEFINE_LOCK_GUARD_1(mutex_init, struct mutex, mutex_init(_T->lock), /* */)
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:8:1: note: expanded from here
+    8 | class_mutex_init_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:15:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rbtree_latch.h:37:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/seqlock.h:1363:42: warning: attribute declaration must precede definition [-Wignored-attributes]
+ 1363 | DECLARE_LOCK_GUARD_1_ATTRS(seqlock_init, __acquires(_T), __releases(*(seqlock_t **)_T))
+      |                                          ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/seqlock.h:1362:1: note: previous definition is here
+ 1362 | DEFINE_LOCK_GUARD_1(seqlock_init, seqlock_t, seqlock_init(_T->lock), /* */)
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:149:1: note: expanded from here
+  149 | class_seqlock_init_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:17:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mm_types.h:13:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rwsem.h:274:41: warning: attribute declaration must precede definition [-Wignored-attributes]
+  274 | DECLARE_LOCK_GUARD_1_ATTRS(rwsem_write, __acquires(_T), __releases(*(struct rw_semaphore **)_T))
+      |                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rwsem.h:270:1: note: previous definition is here
+  270 | DEFINE_LOCK_GUARD_1(rwsem_write, struct rw_semaphore, down_write(_T->lock), up_write(_T->lock))
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:26:1: note: expanded from here
+   26 | class_rwsem_write_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:17:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mm_types.h:13:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rwsem.h:276:45: warning: attribute declaration must precede definition [-Wignored-attributes]
+  276 | DECLARE_LOCK_GUARD_1_ATTRS(rwsem_write_try, __acquires(_T), __releases(*(struct rw_semaphore **)_T))
+      |                                             ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rwsem.h:271:1: note: previous definition is here
+  271 | DEFINE_LOCK_GUARD_1_COND(rwsem_write, _try, down_write_trylock(_T->lock))
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:585:40: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND'
+  585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_COND_, COUNT_ARGS(X))(X)
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:26:27: note: expanded from macro 'CONCATENATE'
+   26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+      |                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:571:2: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND_4'
+  571 |         EXTEND_CLASS_COND(_name, _ext, __GUARD_IS_ERR(_T->lock),        \
+      |         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:294:42: note: expanded from macro 'EXTEND_CLASS_COND'
+  294 | static __always_inline class_##_name##_t class_##_name##ext##_constructor(_init_args) \
+      |                                          ^
+<scratch space>:58:1: note: expanded from here
+   58 | class_rwsem_write_try_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:17:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mm_types.h:13:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rwsem.h:278:46: warning: attribute declaration must precede definition [-Wignored-attributes]
+  278 | DECLARE_LOCK_GUARD_1_ATTRS(rwsem_write_kill, __acquires(_T), __releases(*(struct rw_semaphore **)_T))
+      |                                              ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rwsem.h:272:1: note: previous definition is here
+  272 | DEFINE_LOCK_GUARD_1_COND(rwsem_write, _kill, down_write_killable(_T->lock), _RET == 0)
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:585:40: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND'
+  585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_COND_, COUNT_ARGS(X))(X)
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:26:27: note: expanded from macro 'CONCATENATE'
+   26 | #define CONCATENATE(a, b) __CONCAT(a, b)
+      |                           ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:571:2: note: expanded from macro 'DEFINE_LOCK_GUARD_1_COND_4'
+  571 |         EXTEND_CLASS_COND(_name, _ext, __GUARD_IS_ERR(_T->lock),        \
+      |         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:294:42: note: expanded from macro 'EXTEND_CLASS_COND'
+  294 | static __always_inline class_##_name##_t class_##_name##ext##_constructor(_init_args) \
+      |                                          ^
+<scratch space>:104:1: note: expanded from here
+  104 | class_rwsem_write_kill_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:17:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mm_types.h:13:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rwsem.h:282:40: warning: attribute declaration must precede definition [-Wignored-attributes]
+  282 | DECLARE_LOCK_GUARD_1_ATTRS(rwsem_init, __acquires(_T), __releases(*(struct rw_semaphore **)_T))
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rwsem.h:281:1: note: previous definition is here
+  281 | DEFINE_LOCK_GUARD_1(rwsem_init, struct rw_semaphore, init_rwsem(_T->lock), /* */)
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:179:1: note: expanded from here
+  179 | class_rwsem_init_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:21:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/module.h:18:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/kmod.h:9:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/umh.h:4:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/gfp.h:7:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mmzone.h:24:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/local_lock.h:109:40: warning: attribute declaration must precede definition [-Wignored-attributes]
+  109 | DECLARE_LOCK_GUARD_1_ATTRS(local_lock, __acquires(_T), __releases(*(local_lock_t __percpu **)_T))
+      |                                        ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/local_lock.h:86:1: note: previous definition is here
+   86 | DEFINE_LOCK_GUARD_1(local_lock, local_lock_t __percpu,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:94:1: note: expanded from here
+   94 | class_local_lock_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:21:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/module.h:18:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/kmod.h:9:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/umh.h:4:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/gfp.h:7:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mmzone.h:24:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/local_lock.h:111:44: warning: attribute declaration must precede definition [-Wignored-attributes]
+  111 | DECLARE_LOCK_GUARD_1_ATTRS(local_lock_irq, __acquires(_T), __releases(*(local_lock_t __percpu **)_T))
+      |                                            ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/local_lock.h:89:1: note: previous definition is here
+   89 | DEFINE_LOCK_GUARD_1(local_lock_irq, local_lock_t __percpu,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:137:1: note: expanded from here
+  137 | class_local_lock_irq_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:21:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/module.h:18:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/kmod.h:9:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/umh.h:4:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/gfp.h:7:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mmzone.h:24:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/local_lock.h:113:48: warning: attribute declaration must precede definition [-Wignored-attributes]
+  113 | DECLARE_LOCK_GUARD_1_ATTRS(local_lock_irqsave, __acquires(_T), __releases(*(local_lock_t __percpu **)_T))
+      |                                                ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/local_lock.h:92:1: note: previous definition is here
+   92 | DEFINE_LOCK_GUARD_1(local_lock_irqsave, local_lock_t __percpu,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:180:1: note: expanded from here
+  180 | class_local_lock_irqsave_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:21:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/module.h:18:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/kmod.h:9:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/umh.h:4:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/gfp.h:7:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mmzone.h:24:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/local_lock.h:115:50: warning: attribute declaration must precede definition [-Wignored-attributes]
+  115 | DECLARE_LOCK_GUARD_1_ATTRS(local_lock_nested_bh, __acquires(_T), __releases(*(local_lock_t __percpu **)_T))
+      |                                                  ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/local_lock.h:103:1: note: previous definition is here
+  103 | DEFINE_LOCK_GUARD_1(local_lock_nested_bh, local_lock_t __percpu,
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:16:1: note: expanded from here
+   16 | class_local_lock_nested_bh_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:21:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/module.h:18:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/kmod.h:9:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/umh.h:4:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/gfp.h:7:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mmzone.h:24:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/local_lock.h:117:45: warning: attribute declaration must precede definition [-Wignored-attributes]
+  117 | DECLARE_LOCK_GUARD_1_ATTRS(local_lock_init, __acquires(_T), __releases(*(local_lock_t **)_T))
+      |                                             ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/local_lock.h:107:1: note: previous definition is here
+  107 | DEFINE_LOCK_GUARD_1(local_lock_init, local_lock_t, local_lock_init(_T->lock), /* */)
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:41:1: note: expanded from here
+   41 | class_local_lock_init_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:21:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/module.h:18:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/kmod.h:9:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/umh.h:4:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/gfp.h:7:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mmzone.h:24:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/local_lock.h:121:48: warning: attribute declaration must precede definition [-Wignored-attributes]
+  121 | DECLARE_LOCK_GUARD_1_ATTRS(local_trylock_init, __acquires(_T), __releases(*(local_trylock_t **)_T))
+      |                                                ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/local_lock.h:120:1: note: previous definition is here
+  120 | DEFINE_LOCK_GUARD_1(local_trylock_init, local_trylock_t, local_trylock_init(_T->lock), /* */)
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:130:1: note: expanded from here
+  130 | class_local_trylock_init_constructor
+      | ^
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:3:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/bpf.h:22:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/kallsyms.h:13:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/mm.h:36:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/rcuwait.h:6:
+In file included from /workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched/signal.h:9:
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched/task.h:229:39: warning: attribute declaration must precede definition [-Wignored-attributes]
+  229 | DECLARE_LOCK_GUARD_1_ATTRS(task_lock, __acquires(&_T->alloc_lock), __releases(&(*(struct task_struct **)_T)->alloc_lock))
+      |                                       ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/sched/task.h:228:1: note: previous definition is here
+  228 | DEFINE_LOCK_GUARD_1(task_lock, struct task_struct, task_lock(_T->lock), task_unlock(_T->lock))
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:144:1: note: expanded from here
+  144 | class_task_lock_constructor
+      | ^
+/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:1223:10: fatal error: 'native_rcu_requirements.h' file not found
+ 1223 | #include ""native_rcu_requirements.h""
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+43 warnings and 1 error generated.",1
+libbpf: failed to find BTF for extern 'bpf_trace_run2' [105] section: -2,1
+libbpf: failed to find BTF for extern 'dentry_needs_remove_privs' [153] section: -2,1
+At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),1
+libbpf: failed to find BTF for extern 'free_pages' [74] section: -2,1
+libbpf: failed to find BTF for extern 'mutex_lock': -2,1
