@@ -184,3 +184,34 @@ files/93974528 allocated bytes;all79 retained paths remain
 identical and2 ZIPs pass CRC.
 [Cleanup](link-gap-data/batch-03/cleanup.csv),
 [retained inputs](link-gap-data/batch-03/retained.csv).
+
+
+## batch-05: 24 more scoped links
+
+The cut offers128,retains69 entry/preparation checks
+and35 runtime refusals,and links24 in both switched KVM arms.
+All24 restore;240 matching target-byte checks and errors0. Complete
+BusyBox bodies match native:2 native,15 normal
+(2 after final publication),12 forced. The forced
+366-byte tail receives no complete-body credit.
+[Functions](link-gap-data/batch-05/functions.csv),
+[outcomes](link-gap-data/batch-05/link-outcomes.csv),
+[arms](link-gap-data/batch-05/arms.csv),
+[workload](link-gap-data/batch-05/workload.csv).
+
+Frozen-stage cumulative union:2695;current named ledger:2,697,
+including concurrent lane additions. This is a distinct scoped cohort;the
+common RT2,518 cohort remains unchanged. Automatic sampling:27 native spans,
+2 compiled instrumented spans across1 sampled functions; median/p99 distributions retained. Instrumented spans include callees and
+observer work;they do not isolate binding overhead.
+[Headline](link-gap-data/batch-05/headline-current.csv),
+[cost distributions](link-gap-data/batch-05/sampled-costs.csv),
+[scalar comparisons](link-gap-data/batch-05/sampled-differentials.csv).
+Raw: `results/rt-link-gap-20261018-01/batch-05/`;CRC-checked replay archives
+and accepted canonical triples remain.
+
+After the preceding evidence push,batch-04 retired6086 owned expanded
+files/102166528 allocated bytes;all59 retained paths remain
+identical and2 ZIPs pass CRC.
+[Cleanup](link-gap-data/batch-04/cleanup.csv),
+[retained inputs](link-gap-data/batch-04/retained.csv).

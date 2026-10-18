@@ -1,0 +1,10 @@
+module,prior_linked,linked_in_place,newly_linked,retained_first,retained_second,updated,new_timing_samples
+drivers/acpi,0,1,1,0,0,0,0
+drivers/base,0,3,3,0,0,0,0
+drivers/char,0,3,3,0,0,0,2
+drivers/input/mouse,0,1,1,0,0,0,0
+drivers/input/serio,0,5,5,0,0,0,0
+drivers/power/supply,0,1,1,0,0,0,0
+drivers/tty/serial,0,5,5,0,0,0,0
+drivers/tty/serial/8250,0,2,2,0,0,0,0
+drivers/tty/vt,0,3,3,0,0,0,0

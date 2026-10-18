@@ -1,0 +1,25 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+drivers/base,platform_device_unregister,1,18446744072098940120,18446744072098940308,18446744071582313524,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/base,platform_driver_unregister,1,18446744072098939860,18446744072098939980,18446744071584356436,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/power/supply,power_supply_put,1,18446744072098942060,18446744072098944104,18446744071584451748,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/acpi,profile_class_registered,1,18446744072098944720,18446744072098944528,18446744071582770372,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/input/mouse,ps2pp_attr_set_smartscroll,1,18446744072098949152,18446744072098949480,18446744071584442644,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/char,random_online_cpu,1,18446744072098951216,18446744072098953716,18446744071580944180,True,False,False,False,2,False,2,not measured,1305.0,1310,1,0,2,instrumented unpaired body/callee span; binding overhead not isolated
+drivers/char,random_prepare_cpu,1,18446744072098957864,18446744072098958168,18446744071580944084,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/char,read_iter_zero,1,18446744072098958372,18446744072098958832,18446744071584333108,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/base,register_syscore,1,18446744072098959268,18446744072098959560,18446744071584352196,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/tty/vt,rgb_background,1,18446744072098960316,18446744072098960760,18446744071584282772,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty/vt,rgb_foreground,1,18446744072098965168,18446744072098965712,18446744071584282628,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/tty/serial/8250,serial8250_em485_start_tx,1,18446744072098966152,18446744072098966472,18446744071584330596,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty/serial/8250,serial8250_pnp_exit,1,18446744072098964756,18446744072098971084,18446744071584317428,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/tty/serial,serial_base_ctrl_exit,1,18446744072098971284,18446744072098971476,18446744071584310356,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty/serial,serial_base_driver_unregister,1,18446744072098975500,18446744072098975624,18446744071584309428,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/tty/serial,serial_base_port_exit,1,18446744072098970444,18446744072098975320,18446744071584310596,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/tty/serial,serial_ctrl_register_port,1,18446744072098975888,18446744072098976168,18446744071584310260,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/tty/serial,serial_ctrl_unregister_port,1,18446744072098976444,18446744072098976660,18446744071584310276,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/input/serio,serio_close,1,18446744072098976792,18446744072098976972,18446744071584383588,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/input/serio,serio_disconnect_driver,1,18446744072098981272,18446744072098981640,18446744071584638516,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/input/serio,serio_open,1,18446744072098982060,18446744072098982288,18446744071584383332,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/input/serio,serio_reconnect_port,1,18446744072098982572,18446744072098983080,18446744071582745364,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/input/serio,serio_unregister_port,1,18446744072098980752,18446744072098983500,18446744071584382852,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/tty/vt,set_origin,1,18446744072098983880,18446744072098984392,18446744071584659952,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
