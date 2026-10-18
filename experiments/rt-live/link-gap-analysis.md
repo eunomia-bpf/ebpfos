@@ -566,3 +566,11 @@ observer. It supplies no per-call cost for reserved entries.
 [controls](link-gap-data/reserved-02/observer-controls.csv),
 [actual functions](link-gap-data/reserved-02/functions.csv). No per-function
 exception, verifier change or new call-path dispatcher was added.
+
+
+After summary commit dbf84cde8 reached origin/main,the remaining scoped
+toolkit retired313 owned files/75,149,312 allocated bytes. Every archived
+source/tool member matched before deletion; the retained ZIP SHA is unchanged
+and CRC passes. Accepted canonical triples and both good executable images
+remain outside the retired tree. Exactly two RT build roots remain.
+[Final toolkit cleanup](link-gap-data/summary/toolkit-cleanup.csv).
