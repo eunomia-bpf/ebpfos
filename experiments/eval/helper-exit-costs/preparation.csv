@@ -1,0 +1,3 @@
+function,already_linked,source_compilations,object_emissions,canonical_copies,new_KVM_calls
+__x64_sys_exit,True,0,0,0,0
+__x64_sys_exit_group,True,0,0,0,0
