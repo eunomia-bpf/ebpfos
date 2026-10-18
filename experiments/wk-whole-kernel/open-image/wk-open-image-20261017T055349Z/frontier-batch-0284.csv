@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+18192,uart_get_lsr_info,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,4,V
+18193,uart_get_rs485_config,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18194,uart_set_rs485_config,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18195,uart_set_iso7816_config,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18196,uart_get_iso7816_config,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18197,uart_port_unlock_irqrestore,1,rejected,-22,ownership: # must be referenced or trusted,23,23,U
+18198,uart_parse_options,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18199,uart_parse_earlycon,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18200,uart_match_port,1,admitted,0,,,,
+18201,uart_insert_char,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18202,uart_handle_dcd_change,1,rejected,-22,ownership: # must be referenced or trusted,19,19,U
+18203,uart_handle_cts_change,1,rejected,-22,ownership: # must be referenced or trusted,55,55,U
+18204,uart_get_rs485_mode,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18205,uart_get_divisor,1,admitted,0,,,,
+18206,uart_get_baud_rate,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",74,74,V
+18207,uart_console_write,1,rejected,-22,ownership: # must be referenced or trusted,44,44,U
+18208,uart_console_device,1,admitted,0,,,,
+18209,serial_core_register_port,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18210,serial_core_ctrl_find,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,65,65,U
+18211,console_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18212,console_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18213,iomem_reg_shift_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18214,iomem_base_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18215,io_type_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18216,custom_divisor_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18217,closing_wait_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18218,close_delay_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18219,xmit_fifo_size_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18220,flags_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18221,irq_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18222,port_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18223,line_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18224,type_show.22025,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18225,uartclk_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18226,serial_core_unregister_port,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18227,serial_base_exit,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+18228,serial_base_match,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",25,25,V
+18229,__initstub__kmod_serial_base__323_279_serial_base_init3,1,rejected,-22,ownership: # must be referenced or trusted,6,6,U
+18230,serial_base_driver_register,1,rejected,-13,other: cannot access ptr member name with moff # in struct bus_type with off # size #,8,8,V
+18231,serial_base_driver_unregister,1,admitted,0,,,,
+18232,serial_base_ctrl_device_remove,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
+18233,serial_base_ctrl_add,0,not_compiled,,codegen: unsupported argument ABI,,,V
+18234,serial_base_ctrl_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+18235,serial_base_device_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18236,serial_base_port_add,0,not_compiled,,codegen: unsupported argument ABI,,,V
+18237,serial_base_port_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+18238,serial_base_port_device_remove,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+18239,serial_base_match_and_update_preferred_console,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18240,serial_ctrl_register_port,1,admitted,0,,,,
+18241,serial_ctrl_unregister_port,1,admitted,0,,,,
+18242,serial_base_ctrl_init,1,rejected,-13,other: cannot access ptr member name with moff # in struct bus_type with off # size #,6,6,V
+18243,serial_ctrl_probe,1,admitted,0,,,,
+18244,serial_ctrl_remove,1,admitted,0,,,,
+18245,serial_base_ctrl_exit,1,admitted,0,,,,
+18246,uart_remove_one_port,1,admitted,0,,,,
+18247,uart_read_port_properties,1,admitted,0,,,,
+18248,__uart_read_properties,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18249,uart_read_and_validate_port_properties,1,admitted,0,,,,
+18250,uart_add_one_port,1,admitted,0,,,,
+18251,serial_base_port_startup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18252,serial_base_port_set_tx,1,rejected,-22,ownership: # must be referenced or trusted,30,30,U
+18253,serial_base_port_shutdown,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18254,serial_base_port_init,1,rejected,-13,other: cannot access ptr member name with moff # in struct bus_type with off # size #,6,6,V
+18255,serial_port_probe,1,admitted,0,,,,
