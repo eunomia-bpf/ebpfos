@@ -1,0 +1,25 @@
+function,census_id,census_cause,current_compile,current_complete_admission,current_class,current_stop,current_PC,entry_status,entry_reason,linked_in_scoped_run,execution_hits,source_analysis,source_commit
+__icl_update_topdown_event,443,field_authority: pointer store: field authority missing for func## type=# off=# size=#,True,True,,,,emitted,,1,0,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+perf_ibs_event_update,311,field_authority: pointer store: field authority missing for func## type=# off=# size=#,True,True,,,,emitted,,1,0,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+__kthread_bind_mask,3663,ownership: # must be referenced or trusted,True,True,,,,emitted,,1,6,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+apply_workqueue_attrs,3520,ownership: # must be referenced or trusted,True,True,,,,emitted,,1,0,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+task_rq_unlock,4334,ownership: # must be referenced or trusted,True,True,,,,native,native-entry: no_entry_trace_site,0,,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+task_rq_unlock.4934,4549,ownership: # must be referenced or trusted,True,True,,,,native,emit: 1,0,,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+exit_to_user_mode_loop,6149,ownership: # must be referenced or trusted,True,True,,,,native,native-entry: no_entry_trace_site,0,,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+trace_syscall_exit,6175,ownership: # must be referenced or trusted,True,True,,,,emitted,,1,0,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+__trace_event_discard_commit,7167,ownership: # must be referenced or trusted,True,True,,,,native,emit: 1,0,,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+t_next.7629,7317,ownership: Unreleased reference id=# alloc_insn=#,True,False,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),147,not offered,,0,,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+stat_seq_next,7501,ownership: Unreleased reference id=# alloc_insn=#,True,False,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),300,not offered,,0,,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+task_clock_event_update,10689,field_authority: pointer store: field authority missing for func## type=# off=# size=#,True,True,,,,emitted,,1,0,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+cpu_clock_event_update,10701,field_authority: pointer store: field authority missing for func## type=# off=# size=#,True,True,,,,emitted,,1,0,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+m_next,13778,ownership: Unreleased reference id=# alloc_insn=#,True,False,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),210,not offered,,0,,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+refcount_dec_and_lock_irqsave,15365,ownership: # must be referenced or trusted,True,True,,,,native,native-entry: no_entry_trace_site,0,,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+refcount_dec_and_lock,15366,ownership: # must be referenced or trusted,True,True,,,,native,native-entry: no_entry_trace_site,0,,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+ec_parse_io_ports,16312,field_authority: pointer store: field authority missing for func## type=# off=# size=#,True,True,,,,native,native-entry: emitted_native_contract_argument_1,0,,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+acpi_hw_write_multiple,16779,ownership: # must be referenced or trusted,True,True,,,,emitted,,1,0,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+acpi_hw_read_multiple,16780,ownership: # must be referenced or trusted,True,True,,,,emitted,,1,0,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+tty_encode_baud_rate,17835,ownership: # must be referenced or trusted,True,True,,,,emitted,,1,0,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+atomic_dec_and_raw_lock,20455,ownership: # must be referenced or trusted,True,True,,,,native,native-entry: no_entry_trace_site,0,,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+atomic_dec_and_lock,20456,ownership: # must be referenced or trusted,True,True,,,,native,native-entry: no_entry_trace_site,0,,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+_atomic_dec_and_raw_lock_irqsave,20457,ownership: # must be referenced or trusted,True,True,,,,native,native-entry: no_entry_trace_site,0,,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3
+_atomic_dec_and_lock_irqsave,20458,ownership: # must be referenced or trusted,True,True,,,,native,native-entry: no_entry_trace_site,0,,experiments/u-imports/write-once-proof-20261018/analysis.md,5bb5c67c3

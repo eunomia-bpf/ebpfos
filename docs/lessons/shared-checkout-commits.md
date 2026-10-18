@@ -535,3 +535,14 @@ change to the recorded admission/link results follows from this correction.
 
 
 The [completed-census publisher controls](../history/wk-runs/wk-final-20261018T115713Z/publication-controls.csv) catch another mutation flood after a quiet interval:two unchanged submissions one second apart perform add/push twice,even though neither creates a commit. The no-change branch cleared the queue without updating the interval timestamp. It now records the completed flush time,so the next tick performs no Git mutation. All11 temporary-repository controls pass;actual before/after outputs are compressed as `publication-noop-{before,after}.json.gz` under `results/wk-open-image-20261018T032107Z/`. The four reporting processes reload under their publication lock to adopt the changed imports;the compiler supervisor andcache collector stay untouched. This is additional index/push rate control,not a new execution or verifier result.
+
+The [resident-cost publication extract](../../experiments/eval/framework-task-resident-cost/csv-publication.csv)
+repeats default CSV CRLF at the12:49 guarded WK publication. Eight manually
+written metadata CSVs fail staged whitespace checking before a commit.
+The real refusal remains visible;an isolated no-index reproduction preserves
+CRLF bytes andasserts parsed-cell equality after LF normalization in
+`results/wk-framework-task-resident-cost-20261018T123622Z/csv-newline-control.json.gz`.
+Both new preparation writers request LF explicitly. Measurement artifacts,
+verdicts andtimings are unchanged;the corrected phase publishes as95767e275.
+This supplemental diagnostic receipt follows in the next shared phase.
+A worktree-only check before staging had omitted these new untracked CSVs.

@@ -1,0 +1,2 @@
+kind,exit_code,stage,error,source,repair
+host archive readback,1,before inventory/deletion,KeyError: linkname 'wk-sched-compiler-refresh-20261017T043830Z//workspaces/canonical/wk-live-20261017/runtime358/selected-candidate-definition-v2.json.gz' not found,transcribed from exec session 64756 tool output,omit metadata symlinks; keep canonical targets in place

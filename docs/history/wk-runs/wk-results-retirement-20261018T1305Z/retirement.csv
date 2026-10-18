@@ -1,0 +1,6 @@
+path,regular_files,symlinks,logical_bytes,allocated_regular_file_path_bytes,removed
+results/wk-open-image-20261017T055349Z,418658,984,2849430859,4389064704,True
+results/wk-sched-compiler-refresh-20261017T043830Z,28364,1,436108538,542859264,True
+results/ev-eval-20261017-39,15517,0,284859228,345911296,True
+results/wk-busybox-open-scope-20261017T030348Z,45327,0,89347741,260308992,True
+results/wk-busybox-open-scope-20261017T062801Z,9358,0,194274176,229351424,True

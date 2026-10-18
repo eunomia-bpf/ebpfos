@@ -1,0 +1,2 @@
+canonical_functions,regression_inputs,archive_members,archive_bytes,archive_sha256,archive_readback,active_commands_or_fds,build_aliases,canonical_assets_copied,new_compiler_calls,new_KVM_calls
+20965,64,232,26959995,622db10fa1301bf85d4da7fca712dd2a2acb4abc2667646fa88241160c633fa4,byte equal,0,0,0,0,0

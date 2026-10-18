@@ -156,9 +156,9 @@ addition,acpi_decode_space,False,False,False,P-binding-latest-20261018,former RT
 addition,acpi_dev_resource_io,False,False,False,P-binding-latest-20261018,former RT2230 headline
 addition,acpi_ec_start,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
 addition,acpi_ev_finish_gpe,False,False,False,P-binding-latest-20261018,former RT2230 headline
-addition,acpi_hw_read_multiple,False,False,False,RT-batch-38;U-write-once-fields-20261018,former RT2230 headline
+addition,acpi_hw_read_multiple,False,False,False,RT-batch-38;U-write-once-fields-20261018;U-write-once-proof-20261018,former RT2230 headline
 addition,acpi_hw_read_port,False,False,False,P-binding-latest-20261018,former RT2230 headline
-addition,acpi_hw_write_multiple,False,False,False,RT-batch-38;U-write-once-fields-20261018,former RT2230 headline
+addition,acpi_hw_write_multiple,False,False,False,RT-batch-38;U-write-once-fields-20261018;U-write-once-proof-20261018,former RT2230 headline
 addition,acpi_is_pnp_device,False,False,False,RT-batch-38,former RT2230 headline
 addition,acpi_lock_hp_context,False,False,False,RT-batch-38,former RT2230 headline
 addition,acpi_map_cpuid,False,False,False,RT-batch-38,former RT2230 headline
@@ -1017,7 +1017,7 @@ addition,trace_pid_list_is_set,False,False,False,RT-gap-reserved-03,former RT223
 addition,trace_printk_control,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,trace_probe_log_set_index,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,trace_syscall_enter,False,False,False,P-binding-class-20261018,former RT2230 headline
-addition,trace_syscall_exit,False,False,False,RT-batch-38;U-entry-storage-20261018;U-opaque-storage-20261018;U-write-once-fields-20261018,former RT2230 headline
+addition,trace_syscall_exit,False,False,False,RT-batch-38;U-entry-storage-20261018;U-opaque-storage-20261018;U-write-once-fields-20261018;U-write-once-proof-20261018,former RT2230 headline
 addition,trace_uprobe_is_busy,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,trace_user_fault_get,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,trace_user_fault_put,False,False,False,RT-gap-reserved-03,former RT2230 headline
@@ -1050,7 +1050,7 @@ addition,tsc_cs_enable,False,False,False,RT-gap-reserved-03,former RT2230 headli
 addition,tsc_resume,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,tsc_save_sched_clock_state,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,tty_buffer_lock_exclusive,False,False,False,RT-batch-38,former RT2230 headline
-addition,tty_encode_baud_rate,False,False,False,RT-batch-38,former RT2230 headline
+addition,tty_encode_baud_rate,False,False,False,RT-batch-38;U-write-once-proof-20261018,former RT2230 headline
 addition,tty_ldisc_setup,False,False,False,RT-batch-38,former RT2230 headline
 addition,tty_lock,False,False,False,RT-batch-38,former RT2230 headline
 addition,tty_lock_interruptible,False,False,False,RT-batch-38,former RT2230 headline
