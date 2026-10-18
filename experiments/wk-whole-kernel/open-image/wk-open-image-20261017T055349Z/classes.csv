@@ -1,20 +1,20 @@
 cause,functions,owner
-native-boundary,2178,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,2176,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1823,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1734,U
+native-boundary: source ABI differs from matching-image FUNC_PROTO,2195,P
+native-boundary,2189,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1826,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1737,U
 ownership: # must be referenced or trusted,911,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,886,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,850,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,889,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,856,V
 pointer_provenance: # invalid mem access 'scalar',438,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),352,V
 other: pointer store: destination is not writable,228,V
 codegen: unsupported argument ABI,183,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",175,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",142,V
 other: # type=scalar expected=fp,142,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",139,V
 memory_bounds: access beyond BTF type bounds,135,V
-unresolved_symbol: unresolved extern or call binding,120,P
+unresolved_symbol: unresolved extern or call binding,121,P
 other: # cannot write into rdonly_untrusted_mem,111,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,108,U
 btf_metadata: pointer store: stored value is not a BTF pointer,107,V
@@ -39,7 +39,7 @@ memory_alignment: misaligned access off (#; #)+# size #,31,V
 other: pointer store: stored value is untrusted or expired,31,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,31,V
 assembly: pointer exchange requires source alignment and typed pointer storage,30,V
-return_abi: At subprogram exit the register # is not a scalar value (map_value),27,V
+return_abi: At subprogram exit the register # is not a scalar value (map_value),28,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),27,V
 lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,24,U
 offset_bounds: value -# makes ptr_ pointer be out of bounds,22,V
@@ -69,11 +69,11 @@ other: arg1 expected pointer to func,11,V
 other: cannot access ptr member name with moff # in struct bus_type with off # size #,11,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,11,V
 return_abi: At subprogram exit the register # is not a scalar value (mem),11,V
+return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),11,V
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,10,V
 "native-boundary: {""native_scalar_results"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",10,V
 other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,10,V
-return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),10,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),10,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",9,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",9,V
@@ -792,6 +792,7 @@ native-boundary: native inline get_current in attribute_container_device_trigger
 "native-boundary: native inline get_current in dup_mmap: refused frame: non-scalar, computational or multi-b",1,V
 "native-boundary: native inline get_current in dyn_event_release: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in dyn_events_release_all: refused frame: non-scalar, computatio",1,V
+"native-boundary: native inline get_current in dynamic_epp_store: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in early_event_add_tracer: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline get_current in ebpfos_effect_block_copy: refused frame: non-scalar, computat",1,V
 native-boundary: native inline get_current in ebpfos_executor_root_publish_ioctl: refused frame: non-scalar,1,V
@@ -1202,6 +1203,7 @@ native-boundary: native inline variable__ffs in acpi_processor_unregister_idle_d
 "native-boundary: native inline variable__ffs in alloc_extra_elems: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline variable__ffs in allocate_fake_cpuc: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline variable__ffs in amd_detect_prefcore: refused frame: non-scalar, computation",1,V
+native-boundary: native inline variable__ffs in amd_pstate_change_mode_without_dvr_change: refused frame: n,1,V
 "native-boundary: native inline variable__ffs in array_map_free: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline variable__ffs in bpf_mark_chain_precision: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline variable__ffs in bpf_mem_alloc_destroy: refused frame: non-scalar, computati",1,V

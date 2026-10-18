@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+20048,amd_pstate_update,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+20049,amd_pstate_adjust_perf,0,not_compiled,,native-boundary,,V
+20050,amd_prefcore_param,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",8,V
+20051,amd_dynamic_epp_param,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",10,V
+20052,dmi_matched_7k62_bios_bug,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20053,store_energy_performance_preference,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20054,show_energy_performance_preference,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20055,amd_pstate_update_status,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",41,V
+20056,amd_pstate_register_driver,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20057,amd_pstate_unregister_driver,0,not_compiled,,native-boundary,,V
+20058,amd_pstate_change_driver_mode,0,not_compiled,,native-boundary,,V
+20059,amd_pstate_change_mode_without_dvr_change,0,not_compiled,,native-boundary: native inline variable__ffs in amd_pstate_change_mode_without_dvr_change: refused frame: n,,V
+20060,amd_pstate_driver_cleanup,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20061,always_visible,1,admitted,0,,,
+20062,prefcore_visibility,1,admitted,0,,,
+20063,epp_visibility,1,admitted,0,,,
+20064,floor_freq_visibility,1,admitted,0,,,
+20065,show_amd_pstate_floor_count,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20066,show_amd_pstate_floor_freq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20067,store_amd_pstate_floor_freq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20068,show_energy_performance_available_preferences,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20069,show_amd_pstate_hw_prefcore,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20070,show_amd_pstate_prefcore_ranking,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20071,show_amd_pstate_highest_perf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20072,show_amd_pstate_lowest_nonlinear_freq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20073,show_amd_pstate_max_freq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20074,amd_pstate_get_status,1,admitted,0,,,
+20075,amd_pstate_get_mode_string,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),28,V
+20076,amd_pstate_get_current_attrs,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),8,V
+20077,__initstub__kmod_amd_pstate__732_2322_amd_pstate_init6,0,not_compiled,,native-boundary,,V
+20078,amd_pstate_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20079,shmem_cppc_enable,0,not_compiled,,native-boundary,,V
+20080,shmem_init_perf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20081,shmem_update_perf,0,not_compiled,,native-boundary,,V
+20082,shmem_get_epp,0,not_compiled,,native-boundary,,V
+20083,shmem_set_epp,0,not_compiled,,native-boundary,,V
+20084,dynamic_epp_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20085,dynamic_epp_store,0,not_compiled,,"native-boundary: native inline get_current in dynamic_epp_store: refused frame: non-scalar, computational o",,V
+20086,prefcore_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20087,status_show.24297,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20088,status_store,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20089,trace_event_raw_event_amd_pstate_perf,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20090,perf_trace_amd_pstate_perf,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20091,trace_event_raw_event_amd_pstate_epp_perf,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20092,perf_trace_amd_pstate_epp_perf,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20093,trace_event_raw_event_amd_pstate_cppc_req2,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20094,perf_trace_amd_pstate_cppc_req2,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20095,trace_raw_output_amd_pstate_perf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20096,trace_raw_output_amd_pstate_epp_perf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20097,trace_raw_output_amd_pstate_cppc_req2,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20098,__traceiter_amd_pstate_perf,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,111,V
+20099,__probestub_amd_pstate_perf,1,admitted,0,,,
+20100,__traceiter_amd_pstate_epp_perf,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,95,V
+20101,__probestub_amd_pstate_epp_perf,1,admitted,0,,,
+20102,__traceiter_amd_pstate_cppc_req2,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,V
+20103,__probestub_amd_pstate_cppc_req2,1,admitted,0,,,
+20104,__bpf_trace_amd_pstate_perf,1,admitted,0,,,
+20105,__bpf_trace_amd_pstate_epp_perf,1,admitted,0,,,
+20106,__bpf_trace_amd_pstate_cppc_req2,1,admitted,0,,,
+20107,intel_pstate_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20108,intel_cpufreq_cpu_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20109,intel_cpufreq_verify_policy,0,not_compiled,,native-boundary,,V
+20110,intel_cpufreq_target,0,not_compiled,,native-boundary,,V
+20111,intel_cpufreq_fast_switch,0,not_compiled,,native-boundary,,V
