@@ -1,7 +1,7 @@
 callee,measured_roots_refused,owner
 verbose,61,P
 trace_seq_printf,46,P
-kernfs_remove_by_name_ns,39,P
+kernfs_remove_by_name_ns,40,P
 bpf_log,33,P
 console_unlock,31,P
 resilient_queued_spin_lock_slowpath,29,P
@@ -15,10 +15,10 @@ logfc,21,P
 acpi_evaluate_integer,20,P
 btf_type_skip_modifiers,20,P
 device_initialize,20,P
+kstrtobool,20,P
 on_each_cpu_cond_mask,20,P
 btf_verifier_log,19,P
 do_getname_kernel,19,P
-kstrtobool,19,P
 bpf_verifier_log_write,18,P
 kernfs_put_active,18,P
 perf_event__output_id_sample,18,P
@@ -61,6 +61,7 @@ __folio_batch_add_and_move,10,P
 bpf_dynptr_slice_rdwr,10,P
 bpf_mark_chain_precision,10,P
 copy_from_kernel_nofault_allowed,10,P
+psmouse_reset,10,P
 trace_create_file,10,P
 __tty_insert_flip_string_flags,9,P
 bpf_get_btf_vmlinux,9,P
@@ -110,6 +111,7 @@ btf_show_start_type,7,P
 btf_type_show,7,P
 bus_find_device,7,P
 check_and_cancel_fields,7,P
+class_unregister,7,P
 do_error_trap,7,P
 do_update_region,7,P
 ebpfos_component_gate_exit,7,P
@@ -137,13 +139,15 @@ __hmac_sha256_preparekey,6,P
 __queue_work,6,P
 __sha256_final,6,P
 __shmem_file_setup,6,P
+__timer_delete,6,P
 alloc_and_copy_ftrace_hash,6,P
+alps_command_mode_read_reg,6,P
+alps_enter_command_mode,6,P
 atkbd_attr_set_helper,6,P
 atkbd_set_device_attrs,6,P
 bpf_link_free,6,P
 btf_type_id_resolve,6,P
 class_register,6,P
-class_unregister,6,P
 console_trylock,6,P
 copy_map_value_locked,6,P
 die,6,P
@@ -162,7 +166,6 @@ pat_pagerange_is_ram,6,P
 perf_aux_output_end,6,P
 pidfd_get_pid,6,P
 print_verifier_state,6,P
-psmouse_reset,6,P
 put_queue,6,P
 register_syscore,6,P
 ring_buffer_record_on,6,P
@@ -187,7 +190,6 @@ __check_reg_arg,5,P
 __devm_add_action,5,P
 __flush_tlb_all,5,P
 __futex_unqueue,5,P
-__timer_delete,5,P
 __trace_stack,5,P
 __update_prog_stats,5,P
 __xas_next,5,P
@@ -195,7 +197,6 @@ _get_random_bytes,5,P
 acpi_dev_pm_explicit_set,5,P
 add_ftrace_hash_entry_direct,5,P
 advance_transaction,5,P
-alps_enter_command_mode,5,P
 avg_vruntime,5,P
 bpf_async_refcount_put,5,P
 bpf_free_verifier_state,5,P
@@ -254,6 +255,7 @@ ZSTD_initDCtx_internal,4,P
 __accumulate_pelt_segments,4,P
 __acpi_dev_get_resources,4,P
 __acpi_processor_set_throttling,4,P
+__alps_command_mode_write_reg,4,P
 __bpf_call_base,4,P
 __bpf_lru_node_move,4,P
 __bpf_obj_drop_impl,4,P
@@ -287,7 +289,6 @@ acpi_put_table,4,P
 acpi_table_parse_entries_array,4,P
 acpi_walk_resources,4,P
 acquire_reference_state,4,P
-alps_command_mode_read_reg,4,P
 alps_command_mode_set_addr,4,P
 apic_update_irq_cfg,4,P
 arch_stack_walk,4,P
@@ -374,6 +375,8 @@ pgdat_balanced,4,P
 pnp_build_option,4,P
 pnp_register_mem_resource,4,P
 proc_clear_tty,4,P
+ps2_sliced_command,4,P
+psmouse_report_standard_motion,4,P
 puts_queue,4,P
 ramfs_get_inode,4,P
 range_tree_clear,4,P
@@ -418,7 +421,6 @@ zap_vma_range,4,P
 zone_set_pageset_high_and_batch,4,P
 ZSTD_frameHeaderSize_internal,3,P
 __add_hash_entry,3,P
-__alps_command_mode_write_reg,3,P
 __arg_track_join,3,P
 __bpf_core_types_match,3,P
 __bpf_prog_map_compatible,3,P
@@ -600,6 +602,9 @@ htab_map_update_elem_in_place,3,P
 init_dl_rq_bw_ratio,3,P
 input_inject_event,3,P
 input_mt_init_slots,3,P
+input_mt_report_finger_count,3,P
+input_mt_report_slot_state,3,P
+input_mt_sync_frame,3,P
 intel_pmu_hw_config,3,P
 internal_add_timer,3,P
 invalidate_inode_pages2_range,3,P
@@ -635,7 +640,6 @@ poll_select_set_timeout,3,P
 print_graph_duration,3,P
 print_graph_irq,3,P
 printk_get_console_flush_type.5635,3,P
-ps2_sliced_command,3,P
 pt_config_start,3,P
 pt_config_stop,3,P
 pt_read_offset,3,P
@@ -926,8 +930,11 @@ allocate_cmdlines_buffer,2,P
 allow_direct_reclaim,2,P
 alps_command_mode_write_reg,2,P
 alps_get_v3_v7_resolution,2,P
+alps_identify,2,P
 alps_process_bitmap,2,P
+alps_report_buttons,2,P
 alps_report_semi_mt_data,2,P
+alps_set_slot,2,P
 amd_fill_cpuid4_info,2,P
 amd_pmu_check_overflow,2,P
 apply_mlockall_flags,2,P
@@ -1079,6 +1086,7 @@ csi_csr2_release_connections,2,P
 ct_kernel_enter_state,2,P
 ct_kernel_exit_state,2,P
 cursor_report,2,P
+cypress_send_ext_cmd,2,P
 data_push_tail,2,P
 dec_elem_count,2,P
 decay_va_pool_node,2,P
@@ -1278,7 +1286,7 @@ init_once,2,P
 init_refill_work,2,P
 init_tracer_tracefs,2,P
 inode_insert5,2,P
-input_mt_report_slot_state,2,P
+input_mt_assign_slots,2,P
 input_unregister_handle,2,P
 insert_page,2,P
 insert_page_into_pte_locked,2,P
@@ -1353,6 +1361,7 @@ matrix_alloc_area,2,P
 may_mount,2,P
 maybe_free_verifier_state,2,P
 mayday_cursor_func,2,P
+mc146818_avoid_UIP,2,P
 memblock_alloc_try_nid,2,P
 memblock_alloc_try_nid_raw,2,P
 memblock_double_array,2,P
@@ -1453,7 +1462,6 @@ processor_physically_present,2,P
 propagate_precision,2,P
 property_entry_free_data,2,P
 psmouse_matches_pnp_id,2,P
-psmouse_report_standard_motion,2,P
 pt_buffer_reset_markers,2,P
 pt_buffer_reset_offsets,2,P
 pt_config_buffer,2,P
@@ -2176,7 +2184,6 @@ alps_hw_init_v3,1,P
 alps_hw_init_v4,1,P
 alps_hw_init_v6,1,P
 alps_hw_init_v7,1,P
-alps_identify,1,P
 alps_passthrough_mode_v2,1,P
 alps_probe_trackstick_v3_v7,1,P
 alps_process_packet_ss4_v2,1,P
@@ -2186,12 +2193,10 @@ alps_process_packet_v4,1,P
 alps_process_packet_v6,1,P
 alps_process_packet_v7,1,P
 alps_process_touchpad_packet_v3_v5,1,P
-alps_report_buttons,1,P
 alps_set_abs_params_semi_mt,1,P
 alps_set_abs_params_ss4_v2,1,P
 alps_set_abs_params_st,1,P
 alps_set_abs_params_v7,1,P
-alps_set_slot,1,P
 alps_setup_trackstick_v3,1,P
 altmap_alloc_block_buf,1,P
 amd_get_highest_perf,1,P
@@ -2467,6 +2472,12 @@ bus_rescan_devices_helper,1,P
 bus_unregister_notifier,1,P
 buses_init,1,P
 bvec_npages,1,P
+byd_clear_touch,1,P
+byd_disconnect,1,P
+byd_process_byte,1,P
+byd_reconnect,1,P
+byd_report_input,1,P
+byd_reset_touchpad,1,P
 c_start,1,P
 cache_ap_offline,1,P
 cache_ap_online,1,P
@@ -2624,6 +2635,8 @@ ctx_event_to_rotate,1,P
 cyc2ns_init_boot_cpu,1,P
 cyc2ns_init_secondary_cpus,1,P
 cycles_to_nsec_safe,1,P
+cypress_process_packet,1,P
+cypress_ps2_ext_cmd,1,P
 d_alloc_cursor,1,P
 d_dispose_if_unused,1,P
 d_hash_and_lookup,1,P
@@ -3134,10 +3147,7 @@ input_handle_events_default,1,P
 input_handle_events_filter,1,P
 input_handle_events_null,1,P
 input_init,1,P
-input_mt_assign_slots,1,P
-input_mt_report_finger_count,1,P
 input_mt_report_pointer_emulation,1,P
-input_mt_sync_frame,1,P
 input_open_device,1,P
 input_proc_exit,1,P
 input_register_handle,1,P
@@ -3364,6 +3374,7 @@ may_write_xattr,1,P
 maybe_fork_scalars,1,P
 maybe_kfree_parameter,1,P
 maybe_widen_reg,1,P
+mc146818_get_time_callback,1,P
 mem16_serial_in,1,P
 mem16_serial_out,1,P
 mem32_serial_in,1,P
@@ -3641,6 +3652,10 @@ prog_array_map_clear_deferred,1,P
 prog_assoc_struct_ops,1,P
 prog_stream_read,1,P
 property_entries_free,1,P
+ps2_begin_command,1,P
+ps2_drain,1,P
+ps2_end_command,1,P
+ps2_sendbyte,1,P
 pseudo_fs_fill_super,1,P
 psmouse_poll,1,P
 psmouse_process_byte,1,P
@@ -3772,6 +3787,7 @@ rt_mutex_handle_deadlock,1,P
 rt_mutex_postunlock,1,P
 rt_mutex_slowtrylock,1,P
 rt_task_fits_capacity,1,P
+rtc_time64_to_tm,1,P
 rto_push_irq_work_func,1,P
 run_crash_ipi_callback,1,P
 rwsem_spin_on_owner,1,P
