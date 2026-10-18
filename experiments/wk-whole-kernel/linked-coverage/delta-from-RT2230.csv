@@ -643,6 +643,7 @@ addition,perf_get_aux_event,False,False,False,RT-batch-38,former RT2230 headline
 addition,perf_get_hw_event_config,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,perf_get_x86_pmu_capability,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,perf_sched_delayed,False,False,False,RT-batch-38;WK-callee-closure;WK-image-registration,former RT2230 headline
+addition,perf_swevent_event,False,False,False,WK-local-atomic-followup,former RT2230 headline
 addition,pfnmap_untrack,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,phys_package_first_cpu,False,False,False,RT-batch-38,former RT2230 headline
 addition,pid_update_inode,False,False,False,RT-batch-38;WK-ready-entry-round4,former RT2230 headline

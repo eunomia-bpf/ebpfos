@@ -454,6 +454,7 @@ pcpu_chunk_refresh_hint,11697,kernel-src/mm/percpu.c,False,False,True,other modu
 percpu_ref_noop_confirm_switch,15308,kernel-src/lib/percpu-refcount.c,False,False,False,other module,RT-gap-reserved-02
 perf_event_aux_pause,10415,kernel-src/kernel/events/core.c,False,False,False,other module,U-field-writer-spans-20261017
 perf_event_set_output,10630,kernel-src/kernel/events/core.c,False,False,False,other module,P-native-conditional-20261017
+perf_swevent_event,10402,kernel-src/kernel/events/core.c,False,False,False,other module,WK-local-atomic-followup
 pfnmap_untrack,2632,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,other module,P-binding-class-20261018
 pipe_double_lock,13086,kernel-src/fs/pipe.c,False,True,False,other module,U-object-writers-20261018
 platform_dev_attrs_visible,18809,kernel-src/drivers/base/platform.c,False,False,False,other module,RT-gap-batch-04

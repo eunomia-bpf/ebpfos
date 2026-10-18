@@ -203,6 +203,12 @@ WK-local-atomic-authority,decoded_nonzero_targets,8
 WK-local-atomic-authority,controller_errors,0
 WK-local-atomic-authority,normal_restored,1
 WK-local-atomic-authority,failure_restored,1
+WK-local-atomic-followup,functions,1
+WK-local-atomic-followup,entry_byte_checks,10
+WK-local-atomic-followup,decoded_nonzero_targets,8
+WK-local-atomic-followup,controller_errors,0
+WK-local-atomic-followup,normal_restored,1
+WK-local-atomic-followup,failure_restored,1
 WK-open-entry-wave,functions,10
 WK-open-entry-wave,entry_byte_checks,100
 WK-open-entry-wave,decoded_nonzero_targets,80
