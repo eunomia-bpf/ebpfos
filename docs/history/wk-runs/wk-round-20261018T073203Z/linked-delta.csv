@@ -1,0 +1,2 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources,new_linked,new_witness
+9147,bpf_iter_task_new,kernel/bpf,kernel-src/kernel/bpf/task_iter.c,False,False,False,False,WK-entry-fresh-sites,1,0

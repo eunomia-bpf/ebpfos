@@ -1,0 +1,149 @@
+function,id,scheduler,BusyBox,before_compiled,after_compiled,before_own,after_own,before_cause,after_cause,before_own_PC,after_own_PC,before_load_PC,after_load_PC,newly_admitted,regressed
+activate_task,4316,1,1,1,1,rejected,admitted,ownership: # must be referenced or trusted,,28,,28,,1,0
+task_rq_unlock,4334,1,0,1,1,admitted,rejected,,ownership: # must be referenced or trusted,,20,,20,0,1
+enqueue_task,4376,1,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,21,,21,,1,0
+dequeue_task,4377,1,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,20,,20,,1,0
+deactivate_task,4378,1,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,25,,25,,1,0
+switching_from_fair,4481,1,0,1,1,rejected,admitted,pointer_provenance: # invalid mem access 'scalar',,14,,14,,1,0
+cpu_util_cfs,4527,1,0,1,1,admitted,rejected,,pointer_provenance: Possibly NULL pointer passed to trusted arg1,,8,,8,0,1
+cpu_util_cfs_boost,4528,1,0,1,1,admitted,rejected,,pointer_provenance: Possibly NULL pointer passed to trusted arg1,,8,,8,0,1
+sched_cpu_util,4530,1,0,1,1,admitted,rejected,,pointer_provenance: Possibly NULL pointer passed to trusted arg1,,9,,9,0,1
+do_sched_yield,4541,1,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,57,,57,,1,0
+task_rq_unlock.4934,4549,1,0,1,1,admitted,rejected,,ownership: # must be referenced or trusted,,20,,20,0,1
+prepare_to_wait_exclusive,4795,1,0,1,1,rejected,admitted,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,,38,,38,,1,0
+prepare_to_wait_event,4796,1,1,1,1,rejected,admitted,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,,38,,38,,1,0
+prepare_to_wait,4797,1,0,1,1,rejected,admitted,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,,38,,38,,1,0
+prepare_to_swait_exclusive,4798,1,0,1,1,rejected,admitted,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,,22,,22,,1,0
+prepare_to_swait_event,4799,1,1,1,1,rejected,admitted,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,,38,,38,,1,0
+add_wait_queue_priority,4831,1,0,1,1,rejected,admitted,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,,27,,27,,1,0
+add_wait_queue_exclusive,4832,1,0,1,1,rejected,admitted,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,,28,,28,,1,0
+add_wait_queue,4833,1,1,1,1,rejected,admitted,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,,27,,27,,1,0
+x86_pmu_prepare_cpu,165,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+x86_pmu_dead_cpu,166,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+x86_pmu_starting_cpu,167,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+x86_pmu_dying_cpu,168,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+is_visible,170,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+x86_pmu_disable,173,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+x86_pmu_aux_output_match,187,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+x86_pmu_check_period,189,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+x86_pmu_max_precise,197,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+x86_pmu_extra_regs,204,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+x86_pmu_disable_all,206,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+perf_events_lapic_init,218,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+perf_check_microcode,222,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+arch_perf_update_userpage,223,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+perf_get_x86_pmu_capability,229,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+perf_get_hw_event_config,230,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+amd_pmu_test_overflow_topbit,238,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+amd_pmu_v2_enable_event,243,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+amd_pmu_limit_period,252,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+amd_branches_is_visible,257,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+amd_pmu_lbr_hw_config,286,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+amd_pmu_lbr_enable_all,291,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+amd_pmu_lbr_disable_all,292,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+perf_ibs_event_update,311,0,0,1,1,admitted,rejected,,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,93,,93,0,1
+intel_pebs_aliases_core2,356,0,0,1,1,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,16,,16,,1,0
+intel_pebs_aliases_snb,362,0,0,1,1,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,16,,16,,1,0
+intel_pebs_aliases_ivb,363,0,0,1,1,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,21,,21,,1,0
+intel_pebs_aliases_skl,368,0,0,1,1,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,21,,21,,1,0
+icl_set_topdown_event_period,374,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+check_msr,388,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+default_is_visible,405,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+acr_is_visible,412,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+evtsel_ext_is_visible,414,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+umask2_show,417,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+lbr_is_visible,418,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+exra_is_visible,426,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+mem_is_visible,428,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+td_is_visible,429,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+intel_pmu_large_pebs_flags,432,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+intel_pmu_has_pebs_counter_group,433,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+intel_pmu_set_acr_caused_constr,435,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+__icl_update_topdown_event,443,0,0,1,1,admitted,rejected,,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,111,,111,0,1
+__x86_pmu_enable_event.422,458,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+intel_pmu_check_period,478,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+intel_pmu_aux_output_match,479,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+x86_pmu_disable_event,485,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+pebs_update_adaptive_cfg,541,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+__intel_pmu_pebs_enable,552,0,0,1,1,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,12,,12,,1,0
+intel_pmu_lbr_reset_32,579,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+intel_pmu_lbr_reset_64,580,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+intel_pmu_lbr_reset,581,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+intel_pmu_lbr_restore,583,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+intel_pmu_lbr_enable_all,591,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+intel_pmu_setup_lbr_filter,598,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+intel_pmu_store_lbr,600,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,198,1,0
+intel_pmu_arch_lbr_reset,611,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+x86_perf_get_lbr,618,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+p4_pmu_disable_all,621,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+pt_config_stop,663,0,0,1,1,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,33,,33,,1,0
+pt_config_start,666,0,0,1,1,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,24,,24,,1,0
+zhaoxin_pmu_enable_all,699,0,0,0,1,not_compiled,admitted,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,,1,0
+parse_boot_params,1000,0,0,1,1,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,8,,8,,1,0
+read_persistent_clock64,1282,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,15,,15,,1,0
+fpstate_init_user,1356,0,0,1,1,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,10,,10,,1,0
+get_xsave_addr_user,1406,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,5,,1,0
+acpi_register_gsi,1803,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,29,,29,,1,0
+arch_cpuhp_kick_ap_alive,1926,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,21,,21,,1,0
+lapic_timer_broadcast,2019,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,9,,9,,1,0
+nmi_raise_cpu_backtrace,2167,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,9,,9,,1,0
+arch_uprobe_abort_xol,2325,0,0,1,1,rejected,admitted,pointer_provenance: # invalid mem access 'scalar',,17,,17,,1,0
+cpuhp_complete_idle_dead,2907,0,0,1,1,not_checked,admitted,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,,2,,1,0
+r_next,3062,0,0,1,1,admitted,rejected,,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),,116,,116,0,1
+sigprocmask,3165,0,0,1,1,not_checked,admitted,btf_prototype: arg## fixed memory cannot erase typed write authority,,,,8,,1,0
+set_user_sigmask,3245,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,5,,1,0
+arch_get_shadow_stack_status,3332,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,5,,1,0
+arch_prctl_get_branch_landing_pad_state,3335,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,5,,1,0
+__usermodehelper_set_disable_depth,3358,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,19,,19,26,1,0
+queue_delayed_work_on,3448,0,0,1,1,rejected,admitted,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",,26,,26,,1,0
+apply_workqueue_attrs,3520,0,0,1,1,admitted,rejected,,ownership: # must be referenced or trusted,,27,,27,0,1
+__kthread_bind_mask,3663,0,0,1,1,admitted,rejected,,ownership: # must be referenced or trusted,,31,,31,0,1
+__ns_tree_gen_id,3933,0,0,1,1,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,15,,15,,1,0
+unregister_die_notifier,3951,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,9,,9,,1,0
+register_die_notifier,3963,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,9,,9,,1,0
+unregister_restart_handler,4009,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,9,,9,,1,0
+unregister_reboot_notifier,4010,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,9,,9,,1,0
+register_restart_handler,4014,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,9,,9,,1,0
+register_reboot_notifier,4015,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,10,,10,,1,0
+kernel_shutdown_prepare,4027,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,13,,13,25,1,0
+atomic_dec_and_mutex_lock,4987,0,0,1,1,not_checked,admitted,btf_prototype: arg## fixed memory cannot erase typed write authority,,,,5,,1,0
+prb_first_valid_seq,5315,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,11,,11,,1,0
+prb_next_seq,5316,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,18,,18,,1,0
+handle_irq_desc,5350,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,31,,31,,1,0
+irq_domain_free_irqs_top,5558,0,0,1,1,rejected,admitted,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,45,,45,66,1,0
+irq_domain_associate_many,5567,0,0,1,1,rejected,admitted,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,51,,51,,1,0
+exit_to_user_mode_loop,6149,0,0,1,1,admitted,rejected,,ownership: # must be referenced or trusted,,23,,23,0,1
+trace_syscall_exit,6175,0,0,1,1,admitted,rejected,,ownership: # must be referenced or trusted,,14,,14,0,1
+get_timespec64,6220,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,4,,1,0
+__get_old_timespec32,6222,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,4,,1,0
+read_persistent_wall_and_boot_offset,6455,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,18,,18,,1,0
+timecounter_init,6534,0,0,1,1,rejected,admitted,btf_metadata: pointer store: stored value is not a BTF pointer,,14,,14,,1,0
+clockevents_tick_resume,6584,0,0,1,1,rejected,admitted,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,12,,12,,1,0
+get_pi_state,6685,0,0,1,1,not_checked,admitted,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,,2,,1,0
+uts_proc_notify,6814,0,0,1,1,rejected,admitted,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",,14,,14,33,1,0
+tp_rcu_cond_sync,6817,0,0,1,1,rejected,admitted,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",,62,,62,,1,0
+ftrace_ops_assist_func,6850,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,76,,76,,1,0
+__trace_event_discard_commit,7167,0,0,1,1,admitted,rejected,,ownership: # must be referenced or trusted,,48,,48,0,1
+__set_tracer_option,7191,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,38,,38,,1,0
+tracing_err_log_write,7193,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,11,,1,0
+tracing_free_buffer_write,7219,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,10,,1,0
+tracing_write_stub,7289,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,11,,1,0
+t_next.7629,7317,0,0,1,1,admitted,rejected,,ownership: Unreleased reference id=# alloc_insn=#,,151,,151,0,1
+trace_init_global_iter,7406,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,9,,9,,1,0
+stat_seq_next,7501,0,0,1,1,admitted,rejected,,ownership: Unreleased reference id=# alloc_insn=#,,302,,302,0,1
+trace_event_get_offsets,7744,0,0,1,1,rejected,admitted,pointer_provenance: # invalid mem access 'scalar',,7,,7,,1,0
+event_trigger_set_filter,7875,0,0,1,1,not_checked,admitted,btf_prototype: arg## fixed memory cannot erase typed write authority,,,,8,,1,0
+event_trigger_register,7877,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,27,,27,,1,0
+event_trigger_unregister,7878,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,28,,28,,1,0
+bpf_prog_test_run_tracing,8034,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,8,,1,0
+pe_prog_is_valid_access,8063,0,0,1,1,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,43,,43,,1,0
+dynevent_create,8146,0,0,1,1,rejected,admitted,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,10,,10,,1,0
+dyn_event_seq_show,8155,0,0,1,1,not_checked,admitted,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,,4,,1,0
+probes_seq_show,8224,0,0,1,1,rejected,admitted,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,13,,13,,1,0
+bpf_dummy_read,8455,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,11,,1,0
+bpf_dummy_write,8456,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,11,,1,0
+bpf_prog_test_run_syscall,8520,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,8,,1,0
+mark_reg_graph_node,8795,0,0,1,1,rejected,admitted,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",,16,,16,,1,0
+bpf_iter_task_new,9155,0,0,1,1,not_checked,admitted,btf_prototype: arg## fixed memory cannot erase typed write authority,,,,7,,1,0
+bpf_cpumask_test_and_clear_cpu,9978,0,0,1,1,not_checked,admitted,other: type_id=# offset=# size=#,,,,,,1,0
+bpf_cpumask_test_and_set_cpu,9979,0,0,1,1,not_checked,admitted,other: type_id=# offset=# size=#,,,,,,1,0
