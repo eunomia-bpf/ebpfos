@@ -31,3 +31,8 @@ per_call_cost_measured,0
 host_tests,2
 unconsumed_report_copy_files_removed,10454
 unconsumed_report_copy_logical_bytes_removed,1688241831
+owned_regular_files_retired,9205
+owned_links_retired,67
+owned_logical_bytes_retired,216342759
+owned_allocated_bytes_retired,239353856
+owned_build_trees_remaining,0

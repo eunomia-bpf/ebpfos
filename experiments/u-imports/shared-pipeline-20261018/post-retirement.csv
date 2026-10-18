@@ -1,0 +1,10 @@
+check,count,passed
+original_source_hashes,22,1
+complete_admissions,16,1
+complete_raw_triplets,22,1
+pipeline/runtime:native_equal_windows,5,1
+pipeline/runtime:entry_words,60,1
+runtime-observed:native_equal_windows,5,1
+runtime-observed:entry_words,60,1
+observed_compiled_calls,794,1
+direct_handoffs,72,1
