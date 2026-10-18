@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""__icl_update_topdown_event"", ""cache_ap_offline"", ""cpu_clock_event_update"", ""cpuhp_kick_ap"", ""intel_perf_event_update_pmc"", ""msr_event_init"", ""notify_cpu_starting"", ""perf_swevent_event"", ""perf_swevent_overflow"", ""set_cpu_online"", ""set_cpu_possible"", ""task_clock_event_update"", ""tty_encode_baud_rate"", ""x86_default_set_root_pointer"", ""x86_has_pat_wp""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""__icl_update_topdown_event"", ""cache_ap_offline"", ""cpu_clock_event_update"", ""cpuhp_kick_ap"", ""intel_perf_event_update_pmc"", ""msr_event_init"", ""notify_cpu_starting"", ""perf_swevent_event"", ""perf_swevent_overflow"", ""set_cpu_online"", ""set_cpu_possible"", ""task_clock_event_update"", ""tty_encode_baud_rate"", ""x86_default_set_root_pointer"", ""x86_has_pat_wp""]"
+3,rollback,0,0,False,False,[]

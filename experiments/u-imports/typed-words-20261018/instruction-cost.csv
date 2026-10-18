@@ -1,0 +1,16 @@
+function,before_load_instructions,after_load_instructions,cost_scope
+sched_cpu_activate,176,177,verifier input instruction count; per-call time unmeasured
+sched_cpu_deactivate,165,169,verifier input instruction count; per-call time unmeasured
+cache_ap_offline,19,21,verifier input instruction count; per-call time unmeasured
+topology_hotunplug_apic,69,71,verifier input instruction count; per-call time unmeasured
+acpi_unmap_cpu,69,71,verifier input instruction count; per-call time unmeasured
+cpu_disable_common,438,443,verifier input instruction count; per-call time unmeasured
+update_cache_mode_entry,31,74,verifier input instruction count; per-call time unmeasured
+cpuhp_kick_ap,87,126,verifier input instruction count; per-call time unmeasured
+notify_cpu_starting,35,37,verifier input instruction count; per-call time unmeasured
+set_cpu_online,41,49,verifier input instruction count; per-call time unmeasured
+set_cpu_possible,39,47,verifier input instruction count; per-call time unmeasured
+boot_cpu_init,53,62,verifier input instruction count; per-call time unmeasured
+boot_cpu_hotplug_init,34,36,verifier input instruction count; per-call time unmeasured
+workqueue_online_cpu,459,460,verifier input instruction count; per-call time unmeasured
+tick_broadcast_offline,47,51,verifier input instruction count; per-call time unmeasured

@@ -1,0 +1,52 @@
+id,function,group,before_compiled,after_compiled,before_admitted,after_admitted,advanced,lost,before_stage,after_stage,before_pc,after_pc,before_stop,after_stop
+4438,set_rq_online,variable typed offset,0,0,0,0,0,0,types,types,,,"20
+unresolved indirect call in set_rq_online: void (ptr) line=8520
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","20
+unresolved indirect call in set_rq_online: void (ptr) line=8520
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+4334,task_rq_unlock,regression/hub control,1,1,1,1,0,0,ready,ready,,,,
+4439,set_rq_offline,variable typed offset,0,0,0,0,0,0,types,types,,,"3
+unresolved indirect call in set_rq_offline: void (ptr) line=8533
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","3
+unresolved indirect call in set_rq_offline: void (ptr) line=8533
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+4399,__sched_fork,regression/hub control,1,1,0,0,0,0,ready,ready,,,R1 is not a scalar,R1 is not a scalar
+4344,__migrate_task,variable typed offset,1,1,0,0,0,0,ready,ready,,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+4473,select_task_rq_fair,variable typed offset,0,0,0,0,0,0,kernel-globals,kernel-globals,,,"e-tools/kernel-globals.so+0x307ea)
+#10 0x000072a622c1c261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005f0e5f006a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005f0e5f013411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000072a6218831ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000072a62188328b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005f0e5f000705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","r-tools/kernel-globals.so+0x307ea)
+#10 0x000076ffc6350261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000059c64be49a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000059c64be56411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000076ffc4fb71ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000076ffc4fb728b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000059c64be43705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+4549,task_rq_unlock.4934,regression/hub control,1,1,1,1,0,0,ready,ready,,,,
+4440,sched_cpu_activate,variable typed offset,1,1,0,0,1,0,ready,ready,73,85,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",Possibly NULL pointer passed to trusted arg1
+4442,sched_cpu_deactivate,variable typed offset,1,1,0,0,1,0,ready,ready,29,147,"R6 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",Possibly NULL pointer passed to trusted arg1
+4620,enqueue_pushable_task,variable typed offset,1,1,0,0,0,0,ready,ready,64,64,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)","R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+4812,housekeeping_test_cpu,variable typed offset,1,1,0,0,0,0,ready,ready,55,55,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)","R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+4678,enqueue_pushable_dl_task,variable typed offset,1,1,0,0,0,0,ready,ready,92,92,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)","R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+4643,wakeup_preempt_dl,variable typed offset,1,1,0,0,0,0,ready,ready,95,95,"R2 is ptr_task_struct invalid variable offset: off=808, var_off=(0x0; 0x1ffffff8)","R2 is ptr_task_struct invalid variable offset: off=808, var_off=(0x0; 0x1ffffff8)"
+4879,dirty_sched_domain_sysctl,variable typed offset,1,1,0,0,0,0,ready,ready,23,23,"R3 is ptr___btf_global_storage_1651 invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)","R3 is ptr___btf_global_storage_1651 invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+4854,sugov_should_update_freq,variable typed offset,1,1,0,0,0,0,ready,ready,25,25,"R1 is ptr_cpufreq_policy invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)","R1 is ptr_cpufreq_policy invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+4900,cpupri_set,variable typed offset,1,1,0,0,0,0,ready,ready,71,71,"R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)","R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+4905,rq_attach_root,variable typed offset,1,1,0,0,0,0,ready,ready,54,54,"R2 is ptr_root_domain invalid variable offset: off=32, var_off=(0x0; 0x1ffffff8)","R2 is ptr_root_domain invalid variable offset: off=32, var_off=(0x0; 0x1ffffff8)"

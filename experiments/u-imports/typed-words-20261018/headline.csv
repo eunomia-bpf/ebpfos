@@ -1,0 +1,2 @@
+previous_union,new_count,new_names,linked_union,offered,prepared,linked_here,refused,scope
+3462,5,cache_ap_offline;cpuhp_kick_ap;notify_cpu_starting;set_cpu_online;set_cpu_possible,3467,25,16,15,10,checked named-cohort union; not simultaneous whole-image activation

@@ -2,6 +2,7 @@
 // Check a complete word access into an existing one-word Linux global.
 #include "../component_link/exception_paths.h"
 #include "../plan/asm_terminal_trap.h"
+#include "checked_typed_words.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
@@ -68,10 +69,15 @@ struct CheckedGlobalWords:PassInfoMixin<CheckedGlobalWords>{
       {"failure",integer?"integer -ERANGE bits":"existing terminal operation"}});
    if(site.gep->use_empty())site.gep->eraseFromParent();changed.insert(function);
   }
+  unsigned typed=0;
+  if(const char *path=getenv("EBPFOS_TYPE_BTF")) {
+   ebpfos::BTF image(path);
+   typed=ebpfos::lowerCheckedTypedWords(m,image,records,changed);
+  }
   component_link::invalidateFailureEffects(m,changed);
   if(verifyModule(m,&errs()))report_fatal_error("invalid global word guard");
-  outs()<<json::Value(json::Object{{"word_checks",int64_t(sites.size())},{"sites",std::move(records)}})<<'\n';
-  return sites.empty()?PreservedAnalyses::all():PreservedAnalyses::none();
+  outs()<<json::Value(json::Object{{"word_checks",int64_t(sites.size())},{"typed_word_checks",typed},{"sites",std::move(records)}})<<'\n';
+  return sites.empty() && !typed?PreservedAnalyses::all():PreservedAnalyses::none();
  }
 };
 }

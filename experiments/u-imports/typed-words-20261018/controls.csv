@@ -1,0 +1,3 @@
+suite,controls,passed
+new complete-word allocation and operation controls,24,1
+legacy whole-word controls; 60 host pairs and six old error checks,11,1

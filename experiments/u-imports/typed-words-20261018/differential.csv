@@ -1,0 +1,2 @@
+records,record_bytes,native_sha256,compiled_sha256,differences,processed_instructions,scope
+2048,96,389588282580eb4a0c173a9a7597e97588c4c2675f93f4817b27ae6ed4835556,389588282580eb4a0c173a9a7597e97588c4c2675f93f4817b27ae6ed4835556,0,738,read-only real kernel CPU mask representative; native affinity and four-online-CPU oracle; not execution of original Linux functions
