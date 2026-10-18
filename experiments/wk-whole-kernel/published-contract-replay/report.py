@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read independent arm receipts and emitted BTF; never merge names across arms."""
 from pathlib import Path
-import argparse,csv,gzip,hashlib,importlib.util,json,sys,tempfile
+import argparse,csv,gzip,hashlib,importlib.util,json,sys,tempfile,zipfile
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
@@ -11,6 +11,11 @@ def unpack(path):
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+def artifact(raw,name):
+    path=raw/name
+    if path.is_file():return path.read_bytes()
+    with zipfile.ZipFile(raw/'replay-inputs.zip')as archive:return archive.read('artifacts/'+name)
 
 def write(out,name,rows):
     path=out/(name+'.csv')
@@ -56,8 +61,8 @@ def main():
                 receipt_archive=archive,verdict_cached=bool(row.get('verdict_cached')),
                 interfaces_match_source=meta['interfaces_match_published_source']))
             subprograms.extend(dict(load_id=index,arm=meta['arm'],**check)for check in actual['subprogram_verdicts'])
-            original=folder/'original.o';original.write_bytes(gzip.decompress((args.raw/'derived'/f"{meta['source_id']}-source.o.gz").read_bytes()))
-            loaded=folder/'loaded.o';data=gzip.decompress((args.raw/'load-objects'/f'{index}.o.gz').read_bytes());loaded.write_bytes(data)
+            original=folder/'original.o';original.write_bytes(gzip.decompress(artifact(args.raw,f"derived/{meta['source_id']}-source.o.gz")))
+            loaded=folder/'loaded.o';data=gzip.decompress(artifact(args.raw,f'load-objects/{index}.o.gz'));loaded.write_bytes(data)
             assert sha(data)==meta['object_sha256']
             source_btf=BTF(original);loaded_btf=BTF(loaded)
             source=source_btf.functions();output=loaded_btf.functions()

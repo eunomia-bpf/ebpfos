@@ -1,0 +1,5 @@
+check,value,result,scope
+post-retirement primary CSV tables,7,byte-identical;16 triplets /44 interface graphs,frozen readers and compressed artifacts; no build/load directories
+older task-route primary CSV tables,26,byte-identical before deletion,original direct retirement failure retained in committed extracts
+cache allocated bytes,189992734720,True,collector observation mtime 1792295205.6100602
+cache bound bytes,200000000000,unchanged,existing collector remains active

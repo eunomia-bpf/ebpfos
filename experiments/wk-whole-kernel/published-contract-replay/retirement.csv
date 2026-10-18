@@ -1,0 +1,5 @@
+path,regular_files,allocated_file_bytes,symlinks,analysis_and_data_pushed,readback,action
+.build/wk-published-contract-replay-current,48,15527936,4,eaa405b93 and89b25acca ancestors of origin/main,7 current /26 older tables match,remove disposable payload; retain compressed replay inputs
+results/wk-published-contract-replay-20261018T035329Z/derived,32,5820416,0,eaa405b93 and89b25acca ancestors of origin/main,7 current /26 older tables match,remove disposable payload; retain compressed replay inputs
+results/wk-published-contract-replay-20261018T035329Z/load-objects,16,1654784,0,eaa405b93 and89b25acca ancestors of origin/main,7 current /26 older tables match,remove disposable payload; retain compressed replay inputs
+results/wk-dup3-cost-20261018T024731Z,179,860160,0,eaa405b93 and89b25acca ancestors of origin/main,7 current /26 older tables match,remove disposable payload; retain compressed replay inputs
