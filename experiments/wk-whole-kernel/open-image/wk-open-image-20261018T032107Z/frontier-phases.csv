@@ -1,10 +1,10 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,1394,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,940,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,401,U
+compile,native-boundary: outside original function lacks a checked native binding,1403,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,942,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,402,U
 compile,codegen: unsupported argument ABI,33,V
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
-compile,assembly: pointer exchange requires source alignment and typed pointer storage,12,V
+compile,assembly: pointer exchange requires source alignment and typed pointer storage,13,V
 compile,codegen: BPF stack limit exceeded,10,U
 compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,5,SC
 compile,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
@@ -23,20 +23,20 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,376,V
-compiled load,ownership: # must be referenced or trusted,313,U
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,378,V
+compiled load,ownership: # must be referenced or trusted,318,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,146,V
-compiled load,other: pointer store: destination is not writable,102,V
-compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",100,V
+compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",109,V
+compiled load,other: pointer store: destination is not writable,107,V
 compiled load,unresolved_symbol: unresolved extern or call binding,89,P
-compiled load,other: # type=scalar expected=fp,80,V
+compiled load,other: # type=scalar expected=fp,81,V
 compiled load,pointer_provenance: # invalid mem access 'scalar',75,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,60,V
-compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),57,V
+compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),58,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,41,V
-compiled load,memory_bounds: access beyond BTF type bounds,39,V
+compiled load,memory_bounds: access beyond BTF type bounds,40,V
+compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",35,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",34,V
-compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",34,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,33,U
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,32,V
 compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",31,V
@@ -61,6 +61,7 @@ compiled load,offset_bounds: math between untrusted_ptr_ pointer and register wi
 compiled load,other: kernel function notifier_chain_register args## pointer type PTR  is not supported,5,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (map_value),5,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),5,V
 compiled load,verifier_limit: The sequence of # jumps is too complex.,5,U
 compiled load,btf_metadata: pointer store: incompatible BTF pointee,4,V
 compiled load,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,V
@@ -68,14 +69,13 @@ compiled load,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percp
 compiled load,other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,4,V
 compiled load,other: math between trusted_ptr_ pointer and # is not allowed,4,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),4,V
-compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),4,V
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),4,V
 compiled load,btf_prototype: arg## scalar exceeds declared maximum #,3,V
 compiled load,no_diagnostic,3,V
 compiled load,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V
 compiled load,other: pointer store: immediate is not a nullable null pointer,3,V
 compiled load,pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
-compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
 compiled load,instruction: last insn is not an exit or jmp,2,U
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,V
 compiled load,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
@@ -91,6 +91,7 @@ compiled load,other: kernel function kvfree args## pointer type UNKNOWN  is not 
 compiled load,other: kernel function strlen args## pointer type INT char is not supported,2,V
 compiled load,other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
 compiled load,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",2,V
+compiled load,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg3,2,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),2,V
@@ -131,11 +132,11 @@ compiled load,other: libbpf: failed to alloc map '<symbol>' content buffer: -EIN
 compiled load,other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
 compiled load,other: variable ? access var_off=(#; #) disallowed,1,V
 compiled load,pointer_provenance: # bitwise operator &= on pointer prohibited,1,V
-compiled load,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V
 compiled load,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1,V
 compiled load,pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
 compiled load,pointer_provenance: # tried to subtract pointer from scalar,1,V
 compiled load,pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,1,V
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (mem),1,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),1,V
 compiled load,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
 compiled load,verifier_limit: BPF program is too large. Processed # insn,1,U

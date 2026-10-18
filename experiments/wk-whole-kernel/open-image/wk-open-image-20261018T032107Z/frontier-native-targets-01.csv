@@ -26,6 +26,7 @@ die,6,P
 double_rq_lock,6,P
 intel_get_event_constraints,6,P
 perf_aux_output_end,6,P
+rb_event_length,6,P
 register_syscore,6,P
 update_curr_dl,6,P
 __flush_tlb_all,5,P
@@ -74,6 +75,7 @@ rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
 release_pebs_buffer,4,P
 remove_proc_subtree,4,P
+ring_buffer_record_off,4,P
 task_work_match,4,P
 umwait_update_control_msr,4,P
 unlock_device_hotplug,4,P
@@ -156,7 +158,6 @@ rcu_segcblist_entrain,3,P
 register_ftrace_direct_cb,3,P
 remove_waiter,3,P
 requeue_task_rt,3,P
-ring_buffer_record_off,3,P
 set_user,3,P
 setup_pebs_time,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
@@ -488,6 +489,7 @@ __cpa_flush_all,1,P
 __cpa_flush_tlb,1,P
 __cpuhp_remove_state_cpuslocked,1,P
 __cpuhp_state_add_instance_cpuslocked,1,P
+__cpuhp_state_remove_instance,1,P
 __do_trace_alarmtimer_cancel,1,P
 __do_trace_alarmtimer_fired,1,P
 __do_trace_alarmtimer_start,1,P
@@ -601,6 +603,7 @@ alarm_start,1,P
 alarm_try_to_cancel,1,P
 alarmtimer_fired,1,P
 alarmtimer_init,1,P
+alloc_buffer,1,P
 alloc_taint_buf,1,P
 alloc_uid,1,P
 allocate_fake_cpuc,1,P
@@ -1100,6 +1103,7 @@ ptrace_triggered,1,P
 pwq_release_workfn,1,P
 pwq_tryinc_nr_active,1,P
 raw_irqentry_exit_cond_resched,1,P
+rb_free_cpu_buffer,1,P
 rcu_barrier_callback,1,P
 rcu_barrier_handler,1,P
 rcu_barrier_tasks_generic_cb,1,P
