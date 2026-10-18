@@ -1,15 +1,15 @@
-**1,216 completed;829 compiled.** [All phase classes/owners](frontier-phases.csv).
+**1,280 completed;869 compiled.** [All phase classes/owners](frontier-phases.csv).
 
 | Phase | Leading first stop | Functions | Owner |
 |---|---|---:|---|
-| compile | native-boundary: outside original function lacks a checked native binding | 208 | P |
-| compile | native-boundary: source ABI differs from matching-image FUNC_PROTO | 121 | P |
+| compile | native-boundary: outside original function lacks a checked native binding | 224 | P |
+| compile | native-boundary: source ABI differs from matching-image FUNC_PROTO | 129 | P |
 | compile | kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 50 | U |
 | compile | assembly: pointer exchange requires source alignment and typed pointer storage | 4 | V |
 | compile | assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC | 2 | P |
 | compile | codegen: BPF stack limit exceeded | 1 | U |
 | compiled load | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 97 | V |
-| compiled load | ownership: # must be referenced or trusted | 43 | U |
+| compiled load | ownership: # must be referenced or trusted | 44 | U |
 | compiled load | other: pointer store: destination is not writable | 23 | V |
 | compiled load | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 22 | V |
 | compiled load | other: # type=scalar expected=fp | 22 | V |
