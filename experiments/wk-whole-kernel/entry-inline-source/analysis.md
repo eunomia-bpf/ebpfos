@@ -1,0 +1,7 @@
+# Supply the missing native inline source to two entry preparations
+
+Preparation raw: `results/wk-entry-inline-source-20261018T055951Z/`. The prior [untried entry wave](../open-entry-wave/analysis.md) has exactly2 saved native-boundary refusals for missing `EBPFOS_NATIVE_INLINE_IR`:[both originals and unchanged source-unit hashes](candidates.csv). Onlythese2 are reprepared;the other29 andthe whole-image census are not rerun. Bothoriginal source-unit complete loads admitted before entry preparation.
+
+The generic entry preparer accepts an explicit `--native-inline-ir` input andforwards it to the existing native boundary pass. Its original inline-frame/source/prototype comparisons still check each restoration. The actual runtime358 retained inline definitions are read in place;no canonical IR/BTF/image is copied. Native image,field tables,compiled producer tools andruntime source pin `f8fe21b1bad7e147fee5145162e848f805f0397c` remain the prior wave's context. Onlythe preparer's explicit input plumbing differs. Ordinary compiler andverifier checks,budgets andexisting KOperations remain unchanged.
+
+Preparation andnative/compiled/forced-rollback KVM receipts are pending. New linked,witnessed,cost andapplication-benefit credit is0. The active cache-backed census and200GB collector continue. This scoped build is inside the existing WK tree;bothWK trees remain below3GB. Raw/intermediate retirement follows pushed analysis andbounded CSV extracts. PoC8 stays stopped/unaccepted;this fixes a saved entry-preparation dependency,not a new usefulness profile.
