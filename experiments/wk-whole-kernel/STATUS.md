@@ -27,11 +27,11 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 [Peer disruption](../eval/dup3-switch-disruption/analysis.md):4 KVM boots;32 priced transitions. Activate/restore API1.28–1.48/120–124ms;largest three-peer interval inside requests1.225ms. Controls/tails retained;isolated pause unmeasured;0new links.
 
-[Round delta](../../docs/history/wk-runs/wk-linked-refresh-20261018T0407Z/analysis.md):**+124linked/+3witnesses** (2,803→2,927). [First384 matched](../../docs/history/wk-runs/wk-refresh-checkpoint-20261018T0345Z/analysis.md):5logic gains/1loss,0wrappers. [Paired mode replay](published-contract-replay/analysis.md):task_rq_unlock loss preserves its published untrusted interface;prediction strengthened it.7/8 admit faithfully;0new links.
+[Round delta](../../docs/history/wk-runs/wk-round-20261018T042838Z/analysis.md):**+108linked/+0witnesses** (2,927→3,035). First2,368 matched:compiled1325→1418,own749→819;77gains/7losses. Source/published-interface recipes differ;[all losses/owners](../../docs/history/wk-runs/wk-round-20261018T042838Z/regressions.csv) retained.
 
 Completed **prediction-interface** census: **11,094 compiled /4,362 own /4,294 full loads of20,965**;[328 batches replayed](../../docs/history/wk-runs/wk-open-image-completed-20261018/analysis.md). Refreshed published-interface counts below;all-eBPF closure unmeasured.
 
-Open-boundary whole image: **890 own admitted /1,522 compiled /2,624 completed of20,965**;18,341 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T032107Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **905 own admitted /1,542 compiled /2,688 completed of20,965**;18,277 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T032107Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
