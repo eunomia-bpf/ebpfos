@@ -650,3 +650,4 @@ psmouse_attr_set_helper,19472,304,unknown,not hint-able,Caller passes invalid ar
 psmouse_attr_set_resolution,19477,304,unknown,unknown,"arg#0 pointer type STRUCT psmouse must point to scalar, or struct with scalar",,,,,,,results/wk-open-image-20261017T055349Z/batches/0304/kvm/0.tar.gz::./19477.verifier
 psmouse_attr_set_rate,19478,304,unknown,unknown,"arg#0 pointer type STRUCT psmouse must point to scalar, or struct with scalar",,,,,,,results/wk-open-image-20261017T055349Z/batches/0304/kvm/0.tar.gz::./19478.verifier
 psmouse_initialize,19484,304,unknown,unknown,"arg#0 pointer type STRUCT psmouse must point to scalar, or struct with scalar",,,,,,,results/wk-open-image-20261017T055349Z/batches/0304/kvm/0.tar.gz::./19484.verifier
+synaptics_report_buttons,19538,305,unknown,unknown,"arg#0 pointer type STRUCT input_dev must point to scalar, or struct with scalar",,,,,,,results/wk-open-image-20261017T055349Z/batches/0305/kvm/0.tar.gz::./19538.verifier

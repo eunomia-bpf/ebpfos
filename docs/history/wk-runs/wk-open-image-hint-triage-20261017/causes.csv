@@ -1,8 +1,8 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
 hint-able,1,ownership: # must be referenced or trusted,898,U,898,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',429,U,429,0
-hint-able,3,other: pointer store: destination is not writable,221,U,221,0
-hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,163,V,163,0
+hint-able,3,other: pointer store: destination is not writable,223,U,223,0
+hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,167,V,167,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",138,V,138,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,108,U,108,0
 hint-able,7,other: # cannot write into rdonly_untrusted_mem,108,U,108,0
@@ -56,7 +56,7 @@ not hint-able,10,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
 not hint-able,11,btf_prototype: arg## fixed memory cannot erase typed write authority,86,P,2,84
 not hint-able,12,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,76,P,76,0
 not hint-able,13,ownership: Unreleased reference id=# alloc_insn=#,74,U,74,0
-not hint-able,14,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,61,U,61,0
+not hint-able,14,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,62,U,62,0
 not hint-able,15,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],55,P,0,55
 not hint-able,16,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee PTR],43,P,43,0
 not hint-able,17,verifier_limit: The sequence of # jumps is too complex.,37,U,37,0
@@ -120,7 +120,7 @@ not hint-able,74,stack: [#] VAR init_stack type_id=# linkage=# Linkage not suppo
 not hint-able,75,stack: invalid read from stack # off=# size=#,1,U,1,0
 not hint-able,76,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,1,U,1,0
 not hint-able,77,stack: invalid variable-offset write to stack # var_off=(#; #) off=# size=#,1,U,1,0
-unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],199,V,199,0
+unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],200,V,200,0
 unknown,2,other: pointer store: stored value is untrusted or expired,31,U,31,0
 unknown,3,native_argument: kernel function <symbol> args## expected pointer to STRUCT raw_spinlock but # has a pointe,27,V,27,0
 unknown,4,other: # is not a scalar,20,V,8,12

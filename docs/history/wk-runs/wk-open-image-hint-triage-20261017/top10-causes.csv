@@ -1,8 +1,8 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
 hint-able,1,ownership: # must be referenced or trusted,898,U,898,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',429,U,429,0
-hint-able,3,other: pointer store: destination is not writable,221,U,221,0
-hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,163,V,163,0
+hint-able,3,other: pointer store: destination is not writable,223,U,223,0
+hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,167,V,167,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",138,V,138,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,108,U,108,0
 hint-able,7,other: # cannot write into rdonly_untrusted_mem,108,U,108,0
@@ -19,7 +19,7 @@ not hint-able,7,unresolved_symbol: unresolved extern or call binding,118,P,0,118
 not hint-able,8,caller_contract: incompatible user-address representation,113,WK/V,0,113
 not hint-able,9,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],108,P,108,0
 not hint-able,10,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",100,V,0,100
-unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],199,V,199,0
+unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],200,V,200,0
 unknown,2,other: pointer store: stored value is untrusted or expired,31,U,31,0
 unknown,3,native_argument: kernel function <symbol> args## expected pointer to STRUCT raw_spinlock but # has a pointe,27,V,27,0
 unknown,4,other: # is not a scalar,20,V,8,12
