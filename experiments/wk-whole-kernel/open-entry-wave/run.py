@@ -48,15 +48,25 @@ def prepare(s,w,raw):
  for key,value in replacements.items():cmd[cmd.index(key)+1]=str(value)
  if '--discard-intermediates'not in cmd:cmd.append('--discard-intermediates')
  pack(raw/'prepare-command.json.gz',cmd);command(raw,'prepare-result',cmd)
- prepared=json.loads((w/'prepared/functions.json').read_text());table('entry-preparation',[dict(function=r['function'],status=r['status'],stage=r.get('stage',''),reason=r.get('reason',''),diagnostic=json.dumps(r.get('diagnostic',{}),sort_keys=True))for r in prepared]);ready=[r for r in prepared if r['status']=='emitted'];(w/'ready.json').write_text(json.dumps(ready));(w/'baseline.json').write_text('[]')
+ prepared=json.loads((w/'prepared/functions.json').read_text());table('preparation',[dict(function=r['function'],status=r['status'],stage=r.get('stage',''),reason=r.get('reason',''),diagnostic=json.dumps(r.get('diagnostic',{}),sort_keys=True))for r in prepared]);ready=[r for r in prepared if r['status']=='emitted'];(w/'ready.json').write_text(json.dumps(ready));(w/'baseline.json').write_text('[]')
  s.update(entry_phase='native entry prepared; actual KVM pending',entry_offers=len(ready));STATE.write_text(json.dumps(s));print(json.dumps(s))
 
 def runtime(s,w,raw):
  assert s['entry_offers']
- sdk=ROOT/'.build/rt-scheduler-frontier-20261015-07';source=w/'source/experiments/rt-live'
- (w/'runtime-inputs.json').write_text(json.dumps(dict(sdk=str(sdk/'kernel-source'),libbpf=str(sdk/'libbpf/libbpf.a'),authority=str(sdk/'tools/field_authority.o'),authority_load=str(sdk/'tools/field_authority_load.o'),source=str(source))))
+ source=w/'source/experiments/rt-live'
+ support=w/'runtime-support';support.mkdir(exist_ok=True)
+ # The former borrowed SDK was retired by its owner. Build this scope's
+ # minimal generic loader inputs from its committed runtime source pin.
+ sdk=ROOT/'kernel';libbpf=ROOT/'.build/kernel-x86_64/tools/bpf/resolve_btfids/libbpf/libbpf.a'
+ for name in ['field_authority.c','field_authority_load.c','field_authority.h']:
+  path='tools/componentizer/idioms/'+name
+  (support/name).write_bytes(subprocess.check_output(['git','show',s['entry_source_pin']+':'+path],cwd=ROOT))
+ for name in ['field_authority','field_authority_load']:
+  command(raw,name+'-support-build',['clang-18','-O2','-I'+str(sdk/'tools/lib'),'-I'+str(sdk/'tools/include'),'-I'+str(sdk/'tools/include/uapi'),'-c',support/(name+'.c'),'-o',support/(name+'.o')])
+ command(raw,'scheduler-support-build',['clang-18','-static','-O2',source/'scheduler_load.c','-o',support/'scheduler-load'])
+ (w/'runtime-inputs.json').write_text(json.dumps(dict(sdk=str(sdk),libbpf=str(libbpf),authority=str(support/'field_authority.o'),authority_load=str(support/'field_authority_load.o'),source=str(source))))
  pack(raw/'runtime-failures.json.gz',list(csv.DictReader((ROOT/'experiments/rt-live/image-intake-data/runtime-failures.csv').open())))
- command(raw,'runtime-result',['python3',source/'ondemand_run.py','--work',w/'runtime','--out',raw/'runtime','--native-image',IMAGE/'arch/x86/boot/bzImage','--image',IMAGE/'arch/x86/boot/bzImage','--scheduler-load',sdk/'scheduler-load','--build-inputs',w/'runtime-inputs.json','--snapshot',w/'ready.json','--batch-size',str(s['entry_offers']),'--sample-size','4','--sample-new','--count-only','--retire-staging','--runtime-failures',raw/'runtime-failures.json.gz'])
+ command(raw,'runtime-result',['python3',source/'ondemand_run.py','--work',w/'runtime','--out',raw/'runtime','--native-image',IMAGE/'arch/x86/boot/bzImage','--image',IMAGE/'arch/x86/boot/bzImage','--scheduler-load',support/'scheduler-load','--build-inputs',w/'runtime-inputs.json','--snapshot',w/'ready.json','--batch-size',str(s['entry_offers']),'--sample-size','4','--sample-new','--count-only','--retire-staging','--runtime-failures',raw/'runtime-failures.json.gz'])
  s['entry_phase']='shared native/compiled/forced-failure arms complete';STATE.write_text(json.dumps(s))
 
 def collect(s,w,raw):

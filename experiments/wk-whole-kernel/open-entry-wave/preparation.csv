@@ -1,0 +1,32 @@
+function,status,stage,reason,diagnostic
+__usermodehelper_set_disable_depth,emitted,,,{}
+amd_pmu_lbr_disable_all,emitted,,,{}
+amd_pmu_lbr_enable_all,emitted,,,{}
+amd_pmu_lbr_hw_config,emitted,,,{}
+check_msr,emitted,,,{}
+cpuhp_complete_idle_dead,native,emit,native-entry: emitted_native_contract_argument_0,{}
+dequeue_task,native,emit,native-entry: no_entry_trace_site,{}
+icl_set_topdown_event_period,emitted,,,{}
+intel_pmu_arch_lbr_reset,emitted,,,{}
+intel_pmu_has_pebs_counter_group,native,emit,native-entry: emitted_native_contract_argument_0,{}
+intel_pmu_lbr_enable_all,native,native-boundary,native-boundary: -6,{}
+intel_pmu_lbr_restore,native,image-link,image-link: 7,{}
+intel_pmu_set_acr_caused_constr,native,emit,native-entry: no_entry_trace_site,{}
+intel_pmu_setup_lbr_filter,emitted,,,{}
+intel_pmu_store_lbr,emitted,,,{}
+irq_domain_associate_many,emitted,,,{}
+kernel_shutdown_prepare,emitted,,,{}
+irq_domain_free_irqs_top,emitted,,,{}
+lapic_timer_broadcast,emitted,,,{}
+nmi_raise_cpu_backtrace,emitted,,,{}
+p4_pmu_disable_all,emitted,,,{}
+pt_config_start,emitted,,,{}
+pt_config_stop,emitted,,,{}
+queue_delayed_work_on,emitted,,,{}
+sigprocmask,native,emit,native-entry: emitted_native_contract_argument_1,{}
+umask2_show,emitted,,,{}
+x86_pmu_aux_output_match,emitted,,,{}
+x86_pmu_check_period,emitted,,,{}
+x86_pmu_disable_all,native,native-boundary,native-boundary: -6,{}
+x86_pmu_disable_event,native,emit,native-entry: no_entry_trace_site,{}
+x86_pmu_extra_regs,emitted,,,{}
