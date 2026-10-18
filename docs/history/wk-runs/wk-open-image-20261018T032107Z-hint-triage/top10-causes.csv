@@ -1,13 +1,13 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,382,U,382,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',185,U,185,0
-hint-able,3,other: pointer store: destination is not writable,120,U,120,0
+hint-able,1,ownership: # must be referenced or trusted,385,U,385,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',186,U,186,0
+hint-able,3,other: pointer store: destination is not writable,121,U,121,0
 hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V,77,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",72,V,72,0
 hint-able,6,other: # cannot write into rdonly_untrusted_mem,63,U,63,0
 hint-able,7,btf_metadata: pointer store: stored value is not a BTF pointer,43,U,43,0
 hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",43,V,0,43
-hint-able,9,field_authority: pointer store: field authority missing for func## type=# off=# size=#,40,U,40,0
+hint-able,9,field_authority: pointer store: field authority missing for func## type=# off=# size=#,41,U,41,0
 hint-able,10,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,U,39,0
 not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],301,P,301,0
 not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],161,P,0,161
@@ -17,9 +17,9 @@ not hint-able,5,other: # type=scalar expected=fp,117,P/V,89,28
 not hint-able,6,unresolved_symbol: unresolved extern or call binding,96,P,0,96
 not hint-able,7,memory_bounds: access beyond BTF type bounds,75,U,75,0
 not hint-able,8,pointer_provenance: Possibly NULL pointer passed to trusted arg#,75,P/WK,75,0
-not hint-able,9,caller_contract: BTF object/offset requirement not met,68,WK/V,0,68
+not hint-able,9,caller_contract: BTF object/offset requirement not met,69,WK/V,0,69
 not hint-able,10,ownership: Unreleased reference id=# alloc_insn=#,45,U,45,0
-unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],64,V,64,0
+unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],66,V,66,0
 unknown,2,other: pointer store: stored value is untrusted or expired,25,U,25,0
 unknown,3,caller_contract: ambiguous BTF type candidates,16,V,0,16
 unknown,4,btf_metadata: pointer store: incompatible BTF pointee,12,U,12,0

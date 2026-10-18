@@ -391,3 +391,6 @@ bpf_ebpfos_x86_clflushopt,10287,160,hint-able,hint-able,Possibly NULL pointer pa
 bpf_ebpfos_x86_clwb,10288,160,hint-able,hint-able,Possibly NULL pointer passed to trusted arg0,,,,,,,results/wk-open-image-20261018T032107Z/batches/0160/kvm/cached.tar.gz::10288.verifier
 bpf_ebpfos_x86_prefetcht0,10291,160,hint-able,hint-able,Possibly NULL pointer passed to trusted arg0,,,,,,,results/wk-open-image-20261018T032107Z/batches/0160/kvm/cached.tar.gz::10291.verifier
 bpf_ebpfos_x86_prefetchw,10292,160,hint-able,hint-able,Possibly NULL pointer passed to trusted arg0,,,,,,,results/wk-open-image-20261018T032107Z/batches/0160/kvm/cached.tar.gz::10292.verifier
+rb_free_rcu,10430,162,unknown,not hint-able,Caller passes invalid args into func#1 ('__wk_btf_72625f667265655f726375'),,,2,call pc+2,caller_contract,arg#0 requires BTF object offset 8,results/wk-open-image-20261018T032107Z/batches/0162/kvm/cached.tar.gz::10430.verifier
+perf_event_pid,10431,162,unknown,unknown,"arg#2 pointer type STRUCT pid_namespace must point to scalar, or struct with scalar",,,,,,,results/wk-open-image-20261018T032107Z/batches/0162/kvm/cached.tar.gz::10431.verifier
+perf_event_tid,10432,162,unknown,unknown,"arg#2 pointer type STRUCT pid_namespace must point to scalar, or struct with scalar",,,,,,,results/wk-open-image-20261018T032107Z/batches/0162/kvm/cached.tar.gz::10432.verifier
