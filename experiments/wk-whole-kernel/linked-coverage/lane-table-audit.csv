@@ -21,6 +21,8 @@ experiments/p-asm-files/semantic-source-scopes-20261017/scheduler-links.csv,link
 experiments/p-asm-files/sibling-parameter-contracts-20261018/live/candidates.csv,linked,2,2,,
 experiments/p-asm-files/sibling-parameter-contracts-20261018/live/functions.csv,linked,2,2,,
 experiments/p-asm-files/stock-source-scopes-20261017/scheduler-links.csv,linked_together,9,9,,
+experiments/p-asm-files/variadic-bulk-20261018/live/candidates.csv,linked,41,41,,
+experiments/p-asm-files/variadic-bulk-20261018/live/functions.csv,linked,41,41,,
 experiments/u-imports/allocator-entry-20261018/live/candidates.csv,linked,2,2,,
 experiments/u-imports/allocator-entry-20261018/live/functions.csv,linked,2,2,,
 experiments/u-imports/field-storage-layout-20261017/live/candidates.csv,linked,32,32,,

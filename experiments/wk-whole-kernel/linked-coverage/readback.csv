@@ -239,6 +239,12 @@ P-sibling-parameter-contracts-20261018,decoded_nonzero_targets,16
 P-sibling-parameter-contracts-20261018,controller_errors,0
 P-sibling-parameter-contracts-20261018,normal_restored,2
 P-sibling-parameter-contracts-20261018,failure_restored,2
+P-variadic-bulk-20261018,functions,41
+P-variadic-bulk-20261018,entry_byte_checks,410
+P-variadic-bulk-20261018,decoded_nonzero_targets,328
+P-variadic-bulk-20261018,controller_errors,0
+P-variadic-bulk-20261018,normal_restored,41
+P-variadic-bulk-20261018,failure_restored,41
 P-boundary-composition,linked_together,9
 P-boundary-composition,retained_lost,0
 P-boundary-composition,original_admission_gains,0
