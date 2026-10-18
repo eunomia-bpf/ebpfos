@@ -1,0 +1,14 @@
+metric,value
+offered,63
+current_image_load_pass,45
+linked_together,37
+program_load_refused,18
+cold_context_refused,7
+cold_entry_refused,1
+newly_admitted,0
+newly_linked,0
+lost,0
+entry_byte_checks,185
+workload_windows,6
+host_negative_and_positive_controls,7
+observed_mmap_action_prepare_calls,944

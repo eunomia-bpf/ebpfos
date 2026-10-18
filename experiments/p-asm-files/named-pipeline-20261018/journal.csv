@@ -1,0 +1,12 @@
+operation,transport_rc,result,active_version,rows
+close,0,0,-1,37
+link_all,0,0,1,74
+original,0,0,0,37
+prepare,0,-91,-1,1
+prepare,0,-95,-1,7
+prepare,0,0,0,37
+recover,0,0,0,111
+recover,0,0,1,111
+refused,0,-9,-1,8
+shutdown,0,0,0,74
+unlink,0,0,0,74

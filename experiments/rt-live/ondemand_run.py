@@ -25,7 +25,7 @@ def sample_functions(by_name, scores, size, arrivals=None):
    if len(chosen)==size:break
  return chosen
 
-def build_runtime(snapshots, inputs, work, out):
+def build_runtime(snapshots, inputs, work, out, named_client=False):
  from entry_build import build
  specification=json.loads(inputs.read_text())
  arguments={name:(inputs.parent/Path(specification[name])).resolve()
@@ -37,10 +37,62 @@ def build_runtime(snapshots, inputs, work, out):
                               if row['status']=='emitted']).encode())
  runtime=work/'runtime-build'
  capacity=build(selection,work=runtime,out=out/'runtime-build',
-                independent=True,**arguments)
+                independent=True,named_client=named_client,**arguments)
  packed(out/'runtime-build.json.gz',json.dumps(dict(capacity=capacity,
         inputs={name:str(path)for name,path in arguments.items()})).encode())
  return runtime/'controller',runtime/'function_entries.bpf.o'
+
+def named_launch(commands, observed=False):
+ """Drive the public resident interface; publication stays in RT's service."""
+ launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\n'
+ launch+='run_workload() { RT_CPU_HOTPLUG=1 /bin/busybox taskset -c 0 /workload > /output/workload-$1.log 2>&1; rc=$?; echo "$1,$rc" >> /output/workload-status.csv; return "$rc"; }\n'
+ launch+='echo phase,rc > /output/workload-status.csv\nrun_workload 0 || exit 1\n'
+ if commands:
+  launch+='mkfifo /tmp/requests /tmp/replies\nexec 3<> /tmp/requests 4<> /tmp/replies\n'
+  environment='RT_LINK_COUNT_PLAN=/sample-plan.json RT_LINK_COUNT_OBJECT=/sample-observer.o 'if observed else''
+  launch+=environment+'/bin/busybox taskset -c 0 /controller /snapshot0.json /manager.o commands - /output < /tmp/requests > /tmp/replies 2> /output/controller.log 3>&- 4>&- &\nserver=$!\nphase=0\n'
+  launch+='while IFS= read -r command; do\n printf "%s\\n" "$command" >&3\n IFS= read -r reply <&4 || exit 2\n printf "%s\\n" "$reply" >> /output/command-replies.jsonl\n phase=$((phase + 1))\n run_workload "$phase" || exit 3\ndone < /commands.jsonl\n'
+  launch+='exec 3>&-\nwait "$server"\necho $? > /output/controller.rc\nexec 4>&-\n'
+ else:launch+='echo 0 > /output/controller.rc\n'
+ return launch
+
+def check_named(out, arm, commands):
+ """Check protocol, rollback and workload evidence without granting admission."""
+ directory=out/arm
+ def read(name):return gzip.decompress((directory/(name+'.gz')).read_bytes())
+ if int(read('controller.rc')):raise RuntimeError(arm+' named controller failed')
+ statuses=list(csv.DictReader(read('workload-status.csv').decode().splitlines()))
+ if len(statuses)!=len(commands)+1 or any(int(row['rc'])for row in statuses):
+  raise RuntimeError(arm+' named workload failed or incomplete')
+ reference=gzip.decompress((out/'native/workload-0.log.gz').read_bytes())
+ for i in range(len(statuses)):
+  if read('workload-'+str(i)+'.log')!=reference:raise RuntimeError(arm+' workload differs from native at switch point '+str(i))
+ replies=[json.loads(line)for line in read('command-replies.jsonl').splitlines()]if commands else[]
+ if len(replies)!=len(commands):raise RuntimeError('missing named command reply')
+ active=set();history=[]
+ for command,reply in zip(commands,replies):
+  if reply.get('op')!=command['op']or reply.get('errno')!=0 or reply.get('recovery_errno')!=0 or reply.get('recovery_pending')!=False:
+   raise RuntimeError('named transition failed: '+json.dumps(reply))
+  before=set(active);op=command['op']
+  if op=='rollback':
+   if not history:raise RuntimeError('rollback acknowledged without a recorded transition')
+   active=history.pop()
+  elif op in ['link','link_all','unlink']:
+   for outcome in reply.get('functions',[]):
+    if outcome.get('applied'):
+     if outcome.get('errno')!=0:raise RuntimeError('failed function reported applied')
+     if op=='unlink':active.discard(outcome['function'])
+     else:active.add(outcome['function'])
+   if before!=active:history.append(before)
+  if set(reply.get('active',[]))!=active:raise RuntimeError('named active set differs from applied transition history')
+ if commands:
+  patches=list(csv.DictReader(read('entry-bytes.csv').decode().splitlines()))
+  applied=any(outcome.get('applied')for reply in replies for outcome in reply.get('functions',[]))
+  if (applied and not patches)or any(row['matched']!='1'for row in patches):raise RuntimeError('named entry-byte check failed')
+ summary=dict(arm=arm,commands=len(replies),workloads=len(statuses),differential=True,
+              active=[reply['active']for reply in replies],new_admissions='not inferred from interface replay')
+ packed(directory/'named-summary.json.gz',json.dumps(summary).encode())
+ print(json.dumps(summary),flush=True)
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
@@ -49,6 +101,8 @@ def main():
  for name in ['controller','manager','build-inputs']:
   p.add_argument('--'+name,type=Path)
  p.add_argument('--snapshot',type=Path,action='append',required=True)
+ p.add_argument('--interface',choices=['batch','named'],default='batch',help='named uses the resident link/unlink command service at workload switch points')
+ p.add_argument('--commands',type=Path,help='JSON-lines link/unlink/status/rollback commands for the named interface; default offers all, unlinks all, then rolls back both transitions')
  p.add_argument('--sample-history',type=Path,help='prior observed entry counts; default uses deterministic module sampling')
  p.add_argument('--sample-size',type=int,default=0,choices=range(0,17))
  p.add_argument('--sample-new',action='store_true',help='sample newly offered names across modules instead of repeatedly observing resident names')
@@ -60,10 +114,19 @@ def main():
  p.add_argument('--arm',choices=['native','compiled','failure'],action='append')
  p.add_argument('--workload',type=Path,default=Path(__file__).with_name('workload.sh'))
  p.add_argument('--workload-file',type=Path,action='append',default=[],help='additional application file,installed under its basename')
+ p.add_argument('--commands',type=Path,help='JSON-lines link/unlink/status/rollback commands with workload switch points')
+ p.add_argument('--named-client',type=Path,help='prebuilt named-workload client when using an existing controller/manager')
  a=p.parse_args()
  if a.batch_size<=0:p.error('--batch-size must be positive')
+ if a.commands and a.interface!='named':p.error('--commands requires --interface named')
+ if a.interface=='named':
+  if len(a.snapshot)!=1:p.error('named replay consumes one prepared catalog; streaming remains a batch operation')
+  if a.arm and a.arm!=['native','compiled']:p.error('named differential replay requires native then compiled arms')
+  if a.sample_size and not a.count_only:p.error('named observations currently support --count-only')
  if a.sample_size and not a.build_inputs:p.error('sampled run requires build-inputs')
  if a.count_only and not a.sample_size:p.error('--count-only requires a nonempty automatic sample selection')
+ if a.commands and a.sample_size and not a.count_only:p.error('named sessions currently provide removable counts; use --count-only')
+ if a.commands and not a.build_inputs and not a.named_client:p.error('--commands needs --build-inputs or --named-client')
  if bool(a.build_inputs)==bool(a.controller or a.manager) or (not a.build_inputs and not(a.controller and a.manager)):
   p.error('provide --build-inputs or both --controller and --manager')
  w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
@@ -81,7 +144,8 @@ def main():
      row['status']='failed_differential'
   packed(o/'runtime-refusals.json.gz',json.dumps(refusals).encode())
  if a.build_inputs:
-  a.controller,a.manager=build_runtime(raw_snapshots,a.build_inputs.resolve(),w,o)
+  a.controller,a.manager=build_runtime(raw_snapshots,a.build_inputs.resolve(),w,o,named_client=bool(a.commands))
+  if a.commands:a.named_client=w/'runtime-build/named-workload'
  files={'controller':a.controller.resolve(),'manager.o':a.manager.resolve(),'scheduler-load':a.scheduler_load.resolve(),'workload':a.workload.resolve()}
  for path in a.workload_file:
   if path.name in files:raise ValueError('workload file would replace runtime input: '+path.name)
@@ -131,12 +195,30 @@ def main():
   snapshots.append(rows);counts.append(len(attempts))
  for i,rows in enumerate(snapshots):
   target=w/f'snapshot{i}.json';target.write_text(json.dumps(rows));files[target.name]=target
+ if a.commands:
+  from named_run import run
+  return run(a,w,o,files,snapshots)
  # Publish each complete snapshot atomically, after verdicts for its predecessor.
  feed='#!/bin/busybox sh\n'
  for i in range(1,len(snapshots)):
   feed+=f'while [ "$(cat /output/rt-processed 2>/dev/null || echo 0)" -lt {counts[i-1]} ]; do /bin/busybox sleep 0.01; done\ncp /snapshot{i}.json /tmp/functions.new\nmv /tmp/functions.new /tmp/functions.json\n'
  feed+='echo done > /tmp/functions.complete\n';target=w/'feed.sh';target.write_text(feed);files['feed']=target
  packed(o/'snapshots.json.gz',json.dumps(snapshots).encode());packed(o/'input-files.json.gz',json.dumps({k:str(v)for k,v in files.items()}).encode())
+ if a.interface=='named':
+  names=sorted(by_name)
+  commands=([json.loads(line)for line in a.commands.read_text().splitlines()if line.strip()]if a.commands else
+            [dict(op='link_all'),dict(op='unlink',functions=names),dict(op='rollback'),dict(op='rollback')])
+  if any(command.get('op')not in ['link','link_all','unlink','status','rollback']for command in commands):
+   p.error('unsupported named command')
+  command_file=w/'commands.jsonl';command_file.write_text(''.join(json.dumps(command)+'\n'for command in commands));files[command_file.name]=command_file
+  packed(o/'named-commands.jsonl.gz',command_file.read_bytes())
+  for arm in ['native','compiled']:
+   selected=commands if arm=='compiled'else[]
+   launch=named_launch(bool(selected),a.sample_size>0)
+   packed(o/(arm+'-launch.sh.gz'),launch.encode())
+   guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm,retire_staging=a.retire_staging)
+   check_named(o,arm,selected)
+  return
  for arm in a.arm or ['native','compiled','failure']:
   launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\ncp /snapshot0.json /tmp/functions.json\n'
   if arm!='native':launch+='/feed > /output/feed.log 2>&1 &\nfeeder=$!\n'

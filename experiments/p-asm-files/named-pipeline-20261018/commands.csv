@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,partial,active,expected_active,matches
+0,link_all,0,0,True,37,37,True
+1,unlink,0,0,False,0,0,True
+2,rollback,0,0,False,37,37,True
+3,rollback,0,0,False,0,0,True

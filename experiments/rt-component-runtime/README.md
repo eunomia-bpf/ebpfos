@@ -2530,3 +2530,29 @@ a complete bounded session. A pipe/FIFO or interactive standard input supports
 ongoing decisions and intervening application work. This interface adds nothing
 to ordinary calls beyond the existing direct entry jump. Whole-body speed and
 per-call median/tail costs remain unmeasured in this step.
+
+
+The common scoped runner can consume that same prepared catalog through this
+resident interface, with an ordinary workload between each command:
+
+```sh
+python3 experiments/rt-live/ondemand_run.py --interface named \
+  --snapshot ready.json --build-inputs runtime-inputs.json \
+  --native-image IMAGE --image IMAGE --scheduler-load SCHEDULER_LOAD \
+  --work BUILD --out results/RUN --retire-staging
+```
+
+`runtime-inputs.json` supplies the SDK, libbpf and field-authority objects used
+by the common builder. Existing `ondemand_prepare.py` emits the candidate
+catalog; each named request verifies it again on the actual running image.
+The default session offers all catalog names, unlinks those names, then rolls
+back the unlink and the original link. `--commands FILE` supplies another
+JSON-lines name selection using the same public operations. The separate native
+boot and every workload switch point must have identical output and successful
+exit status. Replies retain every refusal; active sets are checked against
+applied transitions and rollback history, with actual entry-byte readbacks.
+`--sample-size N --count-only` enables the common removable observer without a
+timing study. Preparation refusals, native-entry refusals, observed calls and
+new admissions remain separate. Multi-name publication retains the interface's
+multiple switch points described above. This adds no lane-specific linker,
+workload fixture or KVM transport; legacy streaming snapshots retain batch mode.

@@ -1,0 +1,3 @@
+function,version,slot,rc
+mmap_action_prepare,1,0,0
+pcpu_chunk_refresh_hint,1,1,0

@@ -1,0 +1,4 @@
+check,result,sha256
+final active-history reader,pass,a65a402802049fa5fbf088674ed42d4a4f95682ae5387152f9c09ef28fd8d2d4
+named shell syntax,pass,64241f245f5c20f0482514d3b71f603d7a55d59543afd5e117e26f3fd27c389a
+host protocol/differential controls,7 pass,85b00a849a27e552e4971b9e3fb5f99da033a9b688490a25b225e6f8be2756a9
