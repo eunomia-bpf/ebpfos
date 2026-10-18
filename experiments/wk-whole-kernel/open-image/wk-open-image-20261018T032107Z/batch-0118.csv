@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+7559,allocate_cmdlines_buffer,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg3,17,17,V
+7560,trace_find_cmdline,1,admitted,0,,,,
+7561,__trace_find_cmdline,1,rejected,-13,pointer_provenance: # invalid mem access 'mem_or_null',9,9,V
+7562,trace_find_tgid,1,admitted,0,,,,
+7563,tracing_record_taskinfo,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,61,61,V
+7564,tracing_record_cmdline,1,admitted,0,,,,
+7565,tracing_record_tgid,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7566,trace_alloc_tgid_map,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,30,30,V
+7567,trace_free_saved_cmdlines_buffer,1,rejected,-22,other: # is not a scalar,14,14,V
+7568,tracing_saved_tgids_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,17,17,V
+7569,saved_tgids_start,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),35,35,V
+7570,saved_tgids_stop,1,admitted,0,,,,
+7571,saved_tgids_next,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),35,35,V
+7572,saved_tgids_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7573,tracing_saved_cmdlines_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,17,17,V
+7574,saved_cmdlines_start,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,76,76,U
+7575,saved_cmdlines_stop,1,admitted,0,,,,
+7576,saved_cmdlines_next,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,72,72,U
+7577,saved_cmdlines_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7578,tracing_saved_cmdlines_size_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7579,tracing_saved_cmdlines_size_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7580,ftrace_allocate_ftrace_ops,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7581,function_trace_call,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7582,ftrace_free_ftrace_ops,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,11,11,V
+7583,ftrace_create_function_files,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7584,ftrace_destroy_function_files,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7585,init_function_trace,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7586,init_func_cmd_traceon,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7587,function_trace_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7588,function_trace_reset,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+7589,function_trace_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7590,func_set_flag,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7591,function_args_trace_call,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7592,function_stack_trace_call,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7593,function_no_repeats_trace_call,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7594,function_stack_no_repeats_trace_call,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7595,handle_func_repeats,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,20,20,V
+7596,ftrace_cpudump_callback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7597,ftrace_trace_probe_callback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7598,ftrace_cpudump_probe,1,rejected,-13,memory_bounds: access beyond BTF type bounds,23,23,V
+7599,ftrace_cpudump_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7600,ftrace_probe_print,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7601,ftrace_dump_callback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7602,ftrace_dump_probe,1,rejected,-13,memory_bounds: access beyond BTF type bounds,23,23,V
+7603,ftrace_count_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7604,ftrace_count_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7605,ftrace_dump_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7606,ftrace_stacktrace_callback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7607,ftrace_stacktrace_count,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7608,ftrace_stacktrace_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7609,ftrace_stacktrace,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7610,ftrace_trace_onoff_callback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7611,ftrace_traceoff_count,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7612,ftrace_traceoff_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7613,update_traceon_count,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7614,ftrace_traceoff,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7615,ftrace_traceon_count,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7616,ftrace_traceon_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7617,ftrace_traceon,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7618,nop_trace_init,1,admitted,0,,,,
+7619,nop_trace_reset,1,admitted,0,,,,
+7620,nop_set_flag,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7621,__initstub__kmod_trace_functions_graph__434_1838_init_graph_trace1,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7622,init_graph_trace,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
