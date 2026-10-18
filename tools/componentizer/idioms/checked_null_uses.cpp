@@ -6,6 +6,7 @@
 #include "percpu_store_footprint.h"
 #include "atomic_memory_footprint.h"
 #include "locked_bits_footprint.h"
+#include "checked_loop_iterator_state.h"
 #include "nonnull_pointer_fields.h"
 #include "llvm/Analysis/DomTreeUpdater.h"
 #include "llvm/Object/ObjectFile.h"
@@ -204,6 +205,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
     }
     DenseMap<Function *,std::unique_ptr<DominatorTree>> trees;
     DenseMap<Function *,unsigned> inserted,comparisons,proven,conflicting;
+    SmallVector<BasicBlock *,32> failureBlocks;
     unsigned count=0,conflicts=0;
     Function *exception=nullptr;bool exitResolved=false;
     for (auto [use,pointer,contract]:uses) {
@@ -234,6 +236,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       DomTreeUpdater update(*tree,DomTreeUpdater::UpdateStrategy::Eager);
       Instruction *end=SplitBlockAndInsertIfThen(condition,use,true,nullptr,&update);
       IRBuilder<> failure(end);
+      failureBlocks.push_back(end->getParent());
       if(stockExit) {
         // -EFAULT is an error, not a substitute value for the failed load.
         // Stock bpf_throw exits the entire program and checks live resources.
@@ -253,12 +256,32 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       } else asm_lifter::emitTerminalTrap(failure,abort);
       ++count;++inserted[function];
     }
-    if(exception) {
+    // NULL failures are additional exits from the source loop. Release only
+    // private numeric iterators whose exact live state is known on that edge.
+    // Compute state after all splits: the source use's original block can also
+    // contain a later destroy, which says nothing about the new failure path.
+    DenseMap<Function *,std::unique_ptr<ebpfos::CheckedLoopIteratorState>> states;
+    DenseMap<Function *,unsigned> releases,unresolved;
+    SmallPtrSet<Function *,16> mayThrow;
+    unsigned releaseTotal=0,unresolvedTotal=0;
+    for(auto *block:failureBlocks) {
+      auto *function=block->getParent();auto &state=states[function];
+      if(!state)state=std::make_unique<ebpfos::CheckedLoopIteratorState>(*function);
+      if(!state->knownAt(block)) {
+        ++unresolved[function];++unresolvedTotal;
+        continue; // Keep the ordinary verifier's resource refusal visible.
+      }
+      unsigned live=state->cleanupKey(block).size();
+      if(!live)continue;
+      IRBuilder<> cleanup(&*block->getFirstInsertionPt());
+      state->emitCleanup(cleanup,block);
+      releases[function]+=live;releaseTotal+=live;mayThrow.insert(function);
+    }
+    if(exception || releaseTotal) {
       // Newly exceptional callees invalidate optimization-only control and
       // memory promises on their source callers too. Keep all pointer/caller
       // contracts intact; this changes no verifier resource obligation.
-      SmallPtrSet<Function *,16> mayThrow;
-      mayThrow.insert(exception);
+      if(exception)mayThrow.insert(exception);
       component_link::invalidateFailureEffects(module,mayThrow);
     }
     if (verifyModule(module,&errs()))report_fatal_error("invalid checked NULL use lowering");
@@ -269,11 +292,15 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
           {"sunk_address_computations",sunk.lookup(&function)},
           {"inserted_checks",checks},{"proven_nonnull_uses",proven.lookup(&function)},
           {"null_contract_conflicts",conflicting.lookup(&function)},
+          {"iterator_failure_releases",releases.lookup(&function)},
+          {"unresolved_iterator_failures",unresolved.lookup(&function)},
           {"added_ir_comparisons",comparisons.lookup(&function)},
           {"added_ir_conditional_branches",checks},
           {"added_ir_terminal_calls",checks},{"runtime_cycles",nullptr}});
     }
     outs()<<json::Value(json::Object{{"checked_null_uses",count},
+        {"iterator_failure_releases",releaseTotal},
+        {"unresolved_iterator_failures",unresolvedTotal},
         {"sunk_address_computations",sunkTotal},
         {"null_contract_conflicts",conflicts},{"functions",std::move(functions)}})<<'\n';
     return count || sunkTotal ? PreservedAnalyses::none() : PreservedAnalyses::all();

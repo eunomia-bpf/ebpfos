@@ -85,3 +85,5 @@ to a word; 2,048 fresh separate-native pairs match, ten globals verify at 614,
 and the corrected baseline caller rejects at 81 before execution. Both earlier
 and corrected raw archives are retained; matching output did not validate the
 initial alias. Review the storage/access types before crediting a native oracle.
+
+The [October18 iterator control](../../experiments/u-imports/null-iterator-exits-20261018/analysis.md) repeats the source-type error in C++: casting a request field to an unrelated `object *` yields 1,024 native mismatches. Constructing an actual `object` fixes the oracle without relaxing compiler alias rules. The corrected source-guarded loop has 2,048 matching separate native/compiled KVM records. A different generated-terminal control verifies but cannot execute through test-run (EPERM); its admission does not supply failure-path execution evidence. All attempts remain in raw receipts.

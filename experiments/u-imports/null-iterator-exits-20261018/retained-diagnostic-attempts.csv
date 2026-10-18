@@ -1,0 +1,6 @@
+attempt,arm,before_status,final_status,credited,reason
+differential-native-alias,native,0,1,False,invalid native alias
+differential-lifetime-refusal,native,0,0,False,unknown source lifetime
+differential-lifetime-refusal,compiled,0,5,False,unknown source lifetime
+differential,native,0,0,False,valid native run; paired terminal execution prohibited
+differential,compiled,0,8,False,terminal program test-run prohibited

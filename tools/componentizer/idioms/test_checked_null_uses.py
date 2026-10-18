@@ -210,8 +210,51 @@ def main():
         '-o',args.out/'offset-repeat.bc']))
     assert offset_repeat['checked_null_uses']==offset_repeat['sunk_address_computations']==0,offset_repeat
     run('offset-unchanged',['llvm-diff-18',args.out/'offset-guards.bc',args.out/'offset-repeat.bc'])
+    # A failed use can precede a destroy in the same source block. Outgoing
+    # state of that old block would miss the live iterator at the new exit.
+    declarations='''
+declare i32 @bpf_iter_num_new(ptr,i32,i32) section ".ksyms"
+declare void @bpf_iter_num_destroy(ptr) section ".ksyms"
+declare void @escape(ptr)
+declare void @llvm.lifetime.start.p0(i64 immarg,ptr nocapture)
+declare void @llvm.lifetime.end.p0(i64 immarg,ptr nocapture)
+'''
+    allocate='%a=alloca [2 x i64],align 8\n %b=getelementptr i64,ptr %a,i64 1\n'
+    first='%n=call i32 @bpf_iter_num_new(ptr %a,i32 0,i32 16)\n'
+    second='%m=call i32 @bpf_iter_num_new(ptr %b,i32 0,i32 16)\n'
+    destroy_a='call void @bpf_iter_num_destroy(ptr %a)\n'
+    destroy_b='call void @bpf_iter_num_destroy(ptr %b)\n'
+    read='%v=load i64,ptr %p\n'
+    cases=[
+        ('before-start',read+first+destroy_a+'ret i64 %v',0,0),
+        ('two-live',first+second+read+destroy_b+destroy_a+'ret i64 %v',2,0),
+        ('destroyed-inner',first+second+destroy_b+read+destroy_a+'ret i64 %v',1,0),
+        ('released',first+destroy_a+read+'ret i64 %v',0,0),
+        ('sequential',first+read+destroy_a+second+
+            '%w=load i64,ptr %other\n'+destroy_b+'%sum=add i64 %v,%w\nret i64 %sum',2,0),
+        ('conditional','br i1 %q,label %init,label %use\ninit:\n'+first+
+            'br label %use\nuse:\n'+read+'br i1 %q,label %clean,label %end\nclean:\n'+
+            destroy_a+'br label %end\nend:\nret i64 %v',0,1),
+        ('escaped',first+'call void @escape(ptr %a)\n'+read+destroy_a+'ret i64 %v',0,1),
+        ('source-lifetime','call void @llvm.lifetime.start.p0(i64 16,ptr %a)\n'+
+            first+read+destroy_a+'call void @llvm.lifetime.end.p0(i64 16,ptr %a)\nret i64 %v',0,1),
+    ]
+    for name,body,releases,unresolved in cases:
+        source=args.out/('iterator-'+name+'.ll')
+        source.write_text(declarations+'\ndefine i64 @iterator_fixture(ptr %p,ptr %other,i1 %q) {\nentry:\n'+allocate+body+'\n}\n')
+        inp=args.out/('iterator-'+name+'-input.bc')
+        out=args.out/('iterator-'+name+'-after.bc')
+        run('iterator-'+name+'-link',['llvm-link-18',args.input,source,'-o',inp])
+        counters=json.loads(run('iterator-'+name,[*command,inp,'-o',out]))
+        row=next(r for r in counters['functions']if r['function']=='iterator_fixture')
+        assert row['iterator_failure_releases']==releases,(name,row)
+        assert row['unresolved_iterator_failures']==unresolved,(name,row)
+        repeat=args.out/('iterator-'+name+'-repeat.bc')
+        again=json.loads(run('iterator-'+name+'-repeat',[*command,out,'-o',repeat]))
+        assert again['checked_null_uses']==again['iterator_failure_releases']==0,(name,again)
+        run('iterator-'+name+'-unchanged',['llvm-diff-18',out,repeat])
     print(json.dumps(dict(controls=len(expected)+len(expected_offsets),repeat_insertions=0,
-        stock_exception=args.expect_stock_exception,kvm_run=False)))
+        iterator_controls=len(cases),stock_exception=args.expect_stock_exception,kvm_run=False)))
 
 
 if __name__=='__main__':main()

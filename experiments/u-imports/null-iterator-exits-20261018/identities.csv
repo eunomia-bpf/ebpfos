@@ -1,0 +1,9 @@
+role,path,sha256
+null-before,/workspaces/repository/.build/u-null-iterator-exits-20261018/null-before.so,3092a15548b2affb4c2a6fbb247b19e26c6f31ee840d0493862e18555ac02ded
+null-final,/workspaces/repository/.build/u-null-iterator-exits-20261018/null-final.so,f5997c070eefd06a2890778785d1a31cb5018ed423259f6a5d4696145e24b8d7
+types,/workspaces/repository/.build/u-null-iterator-exits-20261018/types-final.so,cf7d15df17537905efb0e83ba7ff6652126c7af9c64246fb46a0246554298d90
+image,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+boot-image,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+catalogue,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562
+source-before,/workspaces/repository/.build/u-null-iterator-exits-20261018/source-before/tools/componentizer/idioms/checked_null_uses.cpp,aea72c4d836bc9ec3ef2db8d57e61e839207590dddcc757f7c2b95f1c0ceff5b
+source-final,/workspaces/repository/.build/u-null-iterator-exits-20261018/source-final/tools/componentizer/idioms/checked_null_uses.cpp,2f5fe26448d38b0bdec1f24c2b68092348f9e4790e6b7544ac0941b0da7aee8c
