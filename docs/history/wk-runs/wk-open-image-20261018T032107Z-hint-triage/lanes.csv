@@ -1,8 +1,8 @@
 group,lane,functions
 hint-able,U,72
-hint-able,V,28
-not hint-able,P,108
-not hint-able,P/V,19
+hint-able,V,31
+not hint-able,P,115
+not hint-able,P/V,20
 not hint-able,SC,5
 not hint-able,U,40
 not hint-able,V,21

@@ -1,36 +1,36 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
 hint-able,1,ownership: # must be referenced or trusted,36,U,36,0
 hint-able,2,other: pointer store: destination is not writable,21,U,21,0
-hint-able,3,btf_metadata: pointer store: stored value is not a BTF pointer,8,U,8,0
-hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,8,V,8,0
+hint-able,3,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,9,V,9,0
+hint-able,4,btf_metadata: pointer store: stored value is not a BTF pointer,8,U,8,0
 hint-able,5,pointer_provenance: Possibly NULL pointer passed to trusted arg#,8,V,8,0
 hint-able,6,"memory_bounds: invalid access to map value, value_size=# off=# size=#",6,V,0,6
-hint-able,7,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,U,2,0
-hint-able,8,other: # cannot write into rdonly_untrusted_mem,2,U,2,0
-hint-able,9,pointer_provenance: # invalid mem access 'scalar',2,U,2,0
-hint-able,10,field_authority: pointer store: field authority missing for func## type=# off=# size=#,1,U,1,0
-hint-able,11,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size ,1,V,1,0
-hint-able,12,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size #,1,V,1,0
-hint-able,13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",1,V,1,0
+hint-able,7,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",3,V,3,0
+hint-able,8,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,U,2,0
+hint-able,9,other: # cannot write into rdonly_untrusted_mem,2,U,2,0
+hint-able,10,pointer_provenance: # invalid mem access 'scalar',2,U,2,0
+hint-able,11,field_authority: pointer store: field authority missing for func## type=# off=# size=#,1,U,1,0
+hint-able,12,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size ,1,V,1,0
+hint-able,13,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size #,1,V,1,0
 hint-able,14,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,V,1,0
 hint-able,15,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,1,V,1,0
 hint-able,16,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],74,P,74,0
-not hint-able,2,other: # type=scalar expected=fp,19,P/V,17,2
+not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],76,P,76,0
+not hint-able,2,other: # type=scalar expected=fp,20,P/V,18,2
 not hint-able,3,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],17,P,0,17
 not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",17,U,17,0
-not hint-able,5,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],12,P,12,0
+not hint-able,5,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],13,P,13,0
 not hint-able,6,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,11,U,11,0
 not hint-able,7,caller_contract: BTF object/offset requirement not met,8,WK/V,0,8
 not hint-able,8,return_abi: At subprogram exit the register # is not a scalar value (ptr_),8,V,8,0
 not hint-able,9,memory_bounds: access beyond BTF type bounds,7,U,7,0
-not hint-able,10,other: arg# expected pointer to func,5,SC,5,0
-not hint-able,11,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V,5,0
-not hint-able,12,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",3,V,0,3
-not hint-able,13,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V,3,0
-not hint-able,14,native_argument: kernel function <symbol> args## pointer type INT char is not supported,2,P,2,0
-not hint-able,15,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,2,P,2,0
-not hint-able,16,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],1,P,0,1
+not hint-able,10,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],5,P,0,5
+not hint-able,11,other: arg# expected pointer to func,5,SC,5,0
+not hint-able,12,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V,5,0
+not hint-able,13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",3,V,0,3
+not hint-able,14,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V,3,0
+not hint-able,15,native_argument: kernel function <symbol> args## pointer type INT char is not supported,2,P,2,0
+not hint-able,16,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,2,P,2,0
 not hint-able,17,other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,U,1,0
 not hint-able,18,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,1,U,1,0
 not hint-able,19,pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,U,1,0
