@@ -1,25 +1,25 @@
 cause,functions,owner
-native-boundary,2020,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1868,P
+native-boundary,2027,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1879,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1718,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1642,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,851,V
-ownership: # must be referenced or trusted,850,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,822,V
-pointer_provenance: # invalid mem access 'scalar',392,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),311,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1647,V
+ownership: # must be referenced or trusted,860,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,853,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,826,V
+pointer_provenance: # invalid mem access 'scalar',393,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),317,V
 other: pointer store: destination is not writable,209,V
 codegen: unsupported argument ABI,174,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",163,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",129,V
-other: # type=scalar expected=fp,125,V
+other: # type=scalar expected=fp,126,V
+memory_bounds: access beyond BTF type bounds,119,V
 unresolved_symbol: unresolved extern or call binding,118,P
-memory_bounds: access beyond BTF type bounds,116,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,107,U
 other: # cannot write into rdonly_untrusted_mem,103,V
 btf_metadata: pointer store: stored value is not a BTF pointer,100,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",99,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",88,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",89,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,86,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",80,V
 ownership: Unreleased reference id=# alloc_insn=#,72,U
@@ -29,8 +29,8 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg1,57,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,51,SC
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,45,V
 pointer_provenance: # invalid mem access '<symbol>',42,V
-verifier_limit: The sequence of # jumps is too complex.,34,U
-other: kernel function kfree args## pointer type UNKNOWN  is not supported,33,V
+verifier_limit: The sequence of # jumps is too complex.,36,U
+other: kernel function kfree args## pointer type UNKNOWN  is not supported,34,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),33,V
 codegen: BPF stack limit exceeded,31,U
 other: pointer store: stored value is untrusted or expired,31,V
@@ -765,6 +765,7 @@ native-boundary: native inline get_current in acpi_processor_register_performanc
 "native-boundary: native inline get_current in do_wait: refused frame: non-scalar, computational or multi-bl",1,V
 "native-boundary: native inline get_current in do_writev: refused frame: non-scalar, computational or multi-",1,V
 "native-boundary: native inline get_current in drain_vmap_area_work: refused frame: non-scalar, computationa",1,V
+"native-boundary: native inline get_current in driver_set_override: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in dup_mmap: refused frame: non-scalar, computational or multi-b",1,V
 "native-boundary: native inline get_current in dyn_event_release: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in dyn_events_release_all: refused frame: non-scalar, computatio",1,V

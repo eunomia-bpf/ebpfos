@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+18768,driver_set_override,0,not_compiled,,"native-boundary: native inline get_current in driver_set_override: refused frame: non-scalar, computational",,V
+18769,driver_remove_file,0,not_compiled,,native-boundary,,V
+18770,driver_register,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18771,driver_for_each_device,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+18772,driver_find_device,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+18773,driver_create_file,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+18774,driver_add_groups,1,rejected,-22,ownership: # must be referenced or trusted,15,U
+18775,driver_remove_groups,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+18776,show_class_attr_string,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18777,class_unregister,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,V
+18778,class_to_subsys,1,rejected,-22,ownership: # must be referenced or trusted,12,U
+18779,class_remove_file_ns,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18780,class_register,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18781,klist_class_dev_get,1,rejected,-13,memory_bounds: access beyond BTF type bounds,6,V
+18782,klist_class_dev_put,1,rejected,-13,memory_bounds: access beyond BTF type bounds,7,V
+18783,class_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18784,class_child_ns_type,1,admitted,0,,,
+18785,class_attr_show,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18786,class_attr_store,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18787,class_is_registered,1,admitted,0,,,
+18788,class_interface_unregister,1,rejected,-22,ownership: # must be referenced or trusted,11,U
+18789,class_dev_iter_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18790,class_dev_iter_next,1,rejected,-13,memory_bounds: access beyond BTF type bounds,14,V
+18791,class_dev_iter_exit,1,rejected,-22,ownership: # must be referenced or trusted,10,U
+18792,class_interface_register,1,rejected,-22,ownership: # must be referenced or trusted,10,U
+18793,class_for_each_device,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+18794,class_find_device,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+18795,class_destroy,0,not_compiled,,native-boundary,,V
+18796,class_create_file_ns,1,rejected,-22,ownership: # must be referenced or trusted,23,U
+18797,class_create,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18798,class_create_release,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,7,V
+18799,class_compat_unregister,1,rejected,-22,ownership: # must be referenced or trusted,11,U
+18800,class_compat_remove_link,0,not_compiled,,native-boundary,,V
+18801,class_compat_register,1,rejected,-22,ownership: # must be referenced or trusted,12,U
+18802,class_compat_create_link,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',22,V
+18803,classes_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",6,V
+18804,platform_unregister_drivers,1,admitted,-22,,,
+18805,platform_irq_count,0,not_compiled,,native-boundary,,V
+18806,platform_get_irq_affinity,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18807,platform_get_resource_byname,1,rejected,-13,other: # type=scalar expected=fp,75,V
+18808,platform_get_resource,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,62,U
+18809,platform_get_mem_or_io,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,55,U
+18810,platform_get_irq_optional,0,not_compiled,,native-boundary,,V
+18811,platform_get_irq_byname_optional,0,not_compiled,,native-boundary,,V
+18812,__platform_get_irq_byname,0,not_compiled,,native-boundary,,V
+18813,platform_get_irq_byname,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18814,platform_get_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18815,platform_find_device_by_driver,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18816,__platform_match,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,V
+18817,platform_match,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18818,platform_uevent,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18819,platform_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18820,platform_remove,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18821,platform_shutdown,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18822,platform_dma_configure,1,admitted,0,,,
+18823,platform_dma_cleanup,1,admitted,0,,,
+18824,platform_probe_fail,1,admitted,0,,,
+18825,platform_dev_attrs_visible,1,admitted,0,,,
+18826,numa_node_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18827,modalias_show.22595,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18828,platform_driver_unregister,1,admitted,0,,,
+18829,platform_device_unregister,1,admitted,0,,,
+18830,platform_device_del,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18831,platform_device_register_full,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
