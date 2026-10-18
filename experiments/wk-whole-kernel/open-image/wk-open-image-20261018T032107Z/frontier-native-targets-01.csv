@@ -36,6 +36,7 @@ die,6,P
 double_rq_lock,6,P
 intel_get_event_constraints,6,P
 perf_aux_output_end,6,P
+perf_event_output,6,P
 register_syscore,6,P
 ring_buffer_record_on,6,P
 trace_ignore_this_task,6,P
@@ -77,6 +78,7 @@ add_ftrace_hash_entry_direct,4,P
 amd_pmu_check_overflow,4,P
 apic_update_irq_cfg,4,P
 arch_stack_walk,4,P
+bpf_tracing_func_proto,4,P
 cap_task_fix_setuid,4,P
 clockevents_config,4,P
 desc_read,4,P
@@ -91,7 +93,6 @@ intel_pmu_disable_bts,4,P
 intel_pmu_lbr_reset,4,P
 nbcon_kthreads_wake,4,P
 perf_aux_output_begin,4,P
-perf_event_output,4,P
 rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
 release_pebs_buffer,4,P
@@ -172,6 +173,7 @@ mark_wakeup_next_waiter,3,P
 microcode_loader_disabled,3,P
 pat_pagerange_is_ram,3,P
 pebs_update_adaptive_cfg,3,P
+perf_event_read_local,3,P
 perf_sched_cb_dec,3,P
 perf_sched_cb_inc,3,P
 print_graph_duration,3,P
@@ -226,6 +228,7 @@ __bad_area_nosemaphore,2,P
 __bitmap_andnot,2,P
 __bitmap_weight,2,P
 __bpf_arch_text_poke,2,P
+__bpf_get_stack,2,P
 __bts_event_start,2,P
 __change_pid,2,P
 __cleanup_nmi,2,P
@@ -294,6 +297,9 @@ async_run_entry_fn,2,P
 bad_area_nosemaphore,2,P
 bh_worker,2,P
 bit_wait,2,P
+bpf_btf_printf_prepare,2,P
+bpf_get_stackid,2,P
+btf_type_show,2,P
 bts_buffer_reset,2,P
 bts_event_start,2,P
 bts_event_stop,2,P
@@ -465,7 +471,6 @@ page_fault_oops,2,P
 parse_omr_data_source,2,P
 pebs_update_state,2,P
 perf_allow_kernel,2,P
-perf_event_read_local,2,P
 perf_ibs_pmu_init,2,P
 perf_pmu_register,2,P
 perf_sample_event_took,2,P
@@ -569,6 +574,7 @@ unregister_sysctl_table,2,P
 update_iter,2,P
 update_spec_ctrl_cond,2,P
 update_traceon_count,2,P
+uprobe_prog_run,2,P
 user_buffer_init,2,P
 user_buffer_put,2,P
 user_single_step_report,2,P
@@ -751,14 +757,16 @@ async_schedule_node_domain,1,P
 bad_area_access_error,1,P
 boot_params_ksysfs_init,1,P
 bp_init_aperfmperf,1,P
-bpf_btf_printf_prepare,1,P
+bpf_base_func_proto,1,P
 bpf_get_btf_vmlinux,1,P
 bpf_iter_run_prog,1,P
 bpf_prog_pack_alloc,1,P
 bpf_task_storage_free,1,P
 bpf_trace_kfuncs_init,1,P
+bpf_uprobe_unregister,1,P
+btf_ctx_access,1,P
 btf_seq_show,1,P
-btf_type_show,1,P
+btf_snprintf_show,1,P
 bts_buffer_free_aux,1,P
 bts_buffer_setup_aux,1,P
 bts_event_add,1,P
@@ -1502,6 +1510,7 @@ trace_set_options,1,P
 trace_syscall_enter,1,P
 trace_syscall_exit,1,P
 trace_user_fault_read,1,P
+tracepoint_probe_register_prio_may_exist,1,P
 tracer_init_tracefs,1,P
 tracing_clock_show,1,P
 tracing_nsecs_read,1,P
