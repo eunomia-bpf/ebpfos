@@ -1,0 +1,19 @@
+function,before,after,before_reason,after_reason
+get_avenrun,native,native,native-entry: emitted_native_contract_argument_0,native-entry: emitted_native_contract_argument_0
+min_vruntime_cb_rotate,native,native,native-entry: emitted_native_contract_argument_0,native-entry: emitted_native_contract_argument_0
+is_endbr,emitted,emitted,,
+pt_event_addr_filters_validate,emitted,emitted,,
+find_equiv_id,native,emitted,native-entry: emitted_native_contract_argument_0,
+__range_it_augment_rotate,native,native,native-entry: emitted_native_contract_argument_0,native-entry: emitted_native_contract_argument_0
+static_call_site_swap,native,native,native-entry: emitted_native_contract_argument_0,native-entry: emitted_native_contract_argument_0
+bpf_insn_array_release,native,native,native-entry: emitted_native_contract_argument_0,native-entry: emitted_native_contract_argument_0
+set_tracefs_inode_owner,native,native,native-entry: emitted_native_contract_argument_0,native-entry: emitted_native_contract_argument_0
+lockref_put_return,native,native,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site
+chacha_permute,emitted,emitted,,
+tracefs_drop_inode,native,native,native-entry: emitted_native_contract_argument_0,native-entry: emitted_native_contract_argument_0
+zlib_inflateEnd,emitted,emitted,,
+__wrmsr_safe_on_cpu,native,native,native-entry: emitted_native_contract_argument_0,native-entry: emitted_native_contract_argument_0
+param_get_event_clearing,native,native,native-entry: emitted_native_contract_argument_0,native-entry: emitted_native_contract_argument_0
+param_get_trace_state,native,native,native-entry: emitted_native_contract_argument_0,native-entry: emitted_native_contract_argument_0
+fast_mix,native,native,native-entry: emitted_native_contract_argument_0,native-entry: emitted_native_contract_argument_0
+tty_termios_encode_baud_rate,emitted,emitted,,

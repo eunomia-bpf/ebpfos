@@ -1,0 +1,20 @@
+metric,value
+original_class,219
+reused_current_image_complete_payloads,18
+new_source_compilations,0
+new_source_verdicts,0
+advanced,1
+additional_admitted,0
+prepared_before,5
+prepared_after,6
+linked_before,4
+linked_after,4
+lost,0
+scheduler_delta,0
+unique_delta,0
+host_controls,25
+instruction_authority_pairs_equal,18
+final_entry_byte_checks,20
+equal_workload_windows,6
+advanced_function_observed_calls,not linked
+per_call_cost,not measured

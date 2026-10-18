@@ -1,0 +1,2 @@
+function,entry_type_before,entry_type_after,runtime_stage,errno,verifier_detail,raw_log
+find_equiv_id,emitted_native_contract_argument_0,prepared,program_load,-22,arg#0 untrusted nonnull requires the matching BTF pointee at offset zero,results/p-entry-tags-20261018/after/runtime/compiled/candidate4.verifier.gz

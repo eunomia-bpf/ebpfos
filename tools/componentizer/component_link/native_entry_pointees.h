@@ -48,7 +48,7 @@ inline unsigned restoreNativeReadPointees(llvm::Function &function,
     auto inspect=[&](DILocalVariable *variable) {
       if (variable->getScope()!=scope || variable->getArg()!=index)return;
       described=true;
-      bool untrusted=false;
+      bool untrusted=false,nonnull=false,nullable=false;
       conflict|=variable->getType()!=current;
       auto *annotations=variable->getAnnotations().get();
       if (annotations)for (const MDOperand &annotation:annotations->operands()) {
@@ -59,9 +59,16 @@ inline unsigned restoreNativeReadPointees(llvm::Function &function,
             dyn_cast_or_null<MDString>(tuple->getOperand(1)):nullptr;
         bool reader=kind && value && kind->getString()=="btf_decl_tag" &&
             value->getString()=="arg:untrusted";
-        untrusted|=reader;conflict|=!reader;
+        bool retained=kind && value && kind->getString()=="btf_decl_tag" &&
+            (value->getString()=="arg:nonnull" || value->getString()=="arg:nullable" ||
+             value->getString()=="arg:readonly");
+        untrusted|=reader;conflict|=!(reader || retained);
+        nonnull|=retained && value->getString()=="arg:nonnull";
+        nullable|=retained && value->getString()=="arg:nullable";
       }
-      conflict|=!untrusted;
+      // These tags survive verbatim. Recovering a layout does not discharge
+      // them: ordinary loading and the cold native contract still check them.
+      conflict|=!untrusted || (nonnull && nullable);
     };
     for (DINode *node:scope->getRetainedNodes())
       if (auto *variable=dyn_cast<DILocalVariable>(node))inspect(variable);

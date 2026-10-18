@@ -684,3 +684,5 @@ Three final ordinary-entry arms admit/link/restore3 originals;five still refuse
 sleepable-global calls from a non-sleepable context. No context check is removed.
 All48 entry logs and30 entry-word checks remain in the linked study. Source
 admission alone neither repairs the entry context nor supplies execution hits.
+
+The October18 [P entry-tag composition/CSVs](../../experiments/p-asm-files/entry-tags-20261018/analysis.md) restores find_equiv_id's exact record type while retaining arg:untrusted plus arg:nonnull. It advances the entry ABI and then rejects the private16-byte map value:untrusted nonnull requires the matching BTF pointee at offset zero. Equal size and a nonzero map address do not establish that type or a native caller lifetime.25 host controls pass;both real shared RT sessions retain4 links with equal BusyBox output,while this function stays unlinked. The raw candidate verifier log and advanced-stop.csv retain the later refusal;no verifier or synthetic constructor relaxation follows.

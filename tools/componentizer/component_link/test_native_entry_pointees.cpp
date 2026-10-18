@@ -9,7 +9,7 @@ using namespace llvm;
 int main(int argc,char **argv) {
   assert(argc==2);
   unsigned checks=0;
-  for (unsigned variant=0;variant<19;++variant) {
+  for (unsigned variant=0;variant<25;++variant) {
     auto *btf=btf__new_empty();
     int word=btf__add_int(btf,"unsigned long",8,0);
     int record=variant==12 ? btf__add_union(btf,"object",16) : btf__add_struct(btf,"object",16);
@@ -39,9 +39,9 @@ int main(int argc,char **argv) {
     sourceRecord=MDNode::replaceWithDistinct(sourceRecord->clone());
     SmallVector<Metadata *,2> fields;
     fields.push_back(debug.createMemberType(sourceRecord,"first",file,1,64,0,
-        variant>=17 ? 64:0,DINode::FlagZero,integer));
+        (variant==17 || variant==18) ? 64:0,DINode::FlagZero,integer));
     if (variant!=16)fields.push_back(debug.createMemberType(sourceRecord,"second",file,1,
-        64,0,variant>=17 ? 0:64,DINode::FlagZero,integer));
+        64,0,(variant==17 || variant==18) ? 0:64,DINode::FlagZero,integer));
     debug.replaceArrays(sourceRecord,debug.getOrCreateArray(fields));
     DIType *sourceType=variant==18 ? static_cast<DIType *>(
         debug.createTypedef(sourceRecord,"view_alias",file,1,file)):sourceRecord;
@@ -61,6 +61,11 @@ int main(int argc,char **argv) {
     if (variant==5)tag("arg:nonnull");
     if (variant==6)tag("arg:ctx");
     if (variant==15)tag("arg:mem_size:16");
+    if (variant==19 || variant==23)tag("arg:readonly");
+    if (variant==20 || variant==21)tag("arg:nullable");
+    if (variant==21 || variant==23)tag("arg:nonnull");
+    if (variant==22)tag("arg:unknown");
+    if (variant==24)tag("arg:trusted");
     auto *variable=debug.createParameterVariable(scope,"input",1,file,1,physical,true,
         DINode::FlagZero,debug.getOrCreateArray(annotations));
     IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
@@ -73,7 +78,8 @@ int main(int argc,char **argv) {
     unsigned instructionsBefore=function->getInstructionCount();
     ebpfos::ImageTypes types(path.c_str(),module.getDataLayout());
     unsigned changed=component_link::restoreNativeReadPointees(*function,types);
-    bool expected=variant==0 || variant==13;
+    bool expected=variant==0 || variant==5 || variant==13 || variant==19 ||
+        variant==20 || variant==23;
     if (changed!=unsigned(expected))std::fprintf(stderr,"variant %u changed %u expected %u\n",variant,changed,unsigned(expected));
     assert(changed==unsigned(expected));
     assert(function->getInstructionCount()==instructionsBefore);
@@ -85,7 +91,8 @@ int main(int argc,char **argv) {
       bool untrusted=false;
       for (DINode *node:function->getSubprogram()->getRetainedNodes())
         if (auto *parameter=dyn_cast<DILocalVariable>(node);parameter&&parameter->getArg()==1) {
-          assert(parameter->getType()==recovered && parameter->getAnnotations().size()==1);
+          assert(parameter->getType()==recovered &&
+              parameter->getAnnotations().get()==variable->getAnnotations().get());
           auto *tuple=cast<MDTuple>(parameter->getAnnotations().get()->getOperand(0));
           untrusted=cast<MDString>(tuple->getOperand(1))->getString()=="arg:untrusted";
         }
