@@ -871,3 +871,6 @@ RT's [task-view close extraction](../../experiments/rt-live/policy-conflict/clos
 
 
 The [October18 native static-call pair/CSVs](../../experiments/p-asm-files/static-prototype-bulk-20261018/analysis.md) repeats saved instruction-ID drift:runtime358 ID41175 names percpu_area_read32,but the proposed image assigns it to function_entries_prepare. Initial unrebound KVM rejections are retained and not credited. The existing checked image linker relocates446 descriptor occurrences in88 units and all184 scoped source-write declarations;two dynamic per-CPU cases refuse. Both arms then compile the same derived inputs and receive160 fresh complete KVM receipt triplets. Source/native prototype,storage and payload checks remain enabled.
+
+
+The [October18 native-binding class scope/CSVs](../../experiments/p-asm-files/binding-class-20261018/analysis.md) catches a prose-only cutoff error:the immutable scope and counts include WK batch0111/7,168 completed functions,while the first analysis and commit message hardcode0110. Correct the prose from the frozen counts;the1,417 observed roots,1,178 selected callers and all input/relocation records are unchanged. A running frontier is not a frozen cutoff.
