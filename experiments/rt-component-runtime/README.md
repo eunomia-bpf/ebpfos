@@ -14,6 +14,9 @@ bindings takes `--source-btf ORIGINAL_VMLINUX` alongside the execution
 `--btf VMLINUX`, so the existing typed image linker resolves them before
 lowering. The [file/pipe cohort](../rt-live/file-arrivals-analysis.md) exercises
 this path and retains every admission and entry refusal.
+`source --native-inline-ir FILE.bc` supplies retained real inline definitions
+to both lowering and entry preparation. The default also searches the retained
+compiler inputs and image build;missing definitions remain ordinary failures.
 The command compiles no function-specific adapter in Python: `compile` (alias
 `prepare`) delegates to the existing `ondemand_prepare.py` compiler for an
 explicit retained-source manifest; `build` delegates to `entry_build.py`;

@@ -20,6 +20,10 @@ class BatchReportTests(unittest.TestCase):
  def test_native_result_refusal_is_not_an_instruction_statistic(self):
   log='replacement requires a scalar or void result\nprocessed 0 insns (limit 1000000) max_states_per_insn 0\n'
   self.assertEqual(refusal_detail('program_load','not_verified_current_image',[log]),('replacement requires a scalar or void result','program_load:return_abi'))
+ def test_native_call_permission_is_independent_of_function_name(self):
+  for name in ['do_mlock','__sys_setuid']:
+   message='calling kernel function '+name+' is not allowed'
+   self.assertEqual(refusal_detail('program_load','not_verified_current_image',[message]),(message,'program_load:native_call_permission'))
  def test_revalidated_functions_are_not_headline_growth(self):
   report=throughput(dict(jobs=2,arms=[dict(ok=True),dict(ok=True)],wall_seconds=60,scope='guest interval'),100,80,40,0)
   self.assertEqual(report['linked_revalidations_per_hour'],2400)

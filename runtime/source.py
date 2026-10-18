@@ -18,6 +18,15 @@ def read(path):
     data=path.read_bytes()
     return json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
 
+def native_inline_input(args):
+    """Carry real inline definitions through compilation and entry preparation."""
+    explicit=getattr(args,'native_inline_ir',None)
+    if explicit is not None:return explicit.resolve()
+    for path in [args.compiler_tools/'inputs/native-inline.bc',
+                 args.btf.parent/'kernel/ebpfos/native_inline.o']:
+        if path.is_file():return path.resolve()
+    return None
+
 def prepare_sources(args,rows):
     """Compile each configured C TU once, then extract only the named roots.
 
@@ -78,6 +87,8 @@ def configure(args):
     wk.ROOT=ROOT;wk.TOOLS=ROOT/'tools/componentizer';wk.KERNEL_BUILD=args.btf.resolve().parent
     wk.BPF_CPU=args.bpf_cpu;wk.CACHE=None;wk.NATIVE_SET=args.native_set.resolve()
     wk.image_binary=lambda:args.image.resolve()
+    inline=native_inline_input(args)
+    if inline is not None:wk.native_inline_ir=lambda build=None:inline
     from source_callsite_types import SourceCallsiteTypes
     wk.SOURCE_CALLSITE_TYPES=SourceCallsiteTypes(args.callsite_types)
     if args.native_units:
@@ -206,6 +217,8 @@ def prepare(args,rows):
         '--percpu-bounds-pass',compiler/'percpu-bounds.so','--compiled-imports',tools/'compiled-imports',
         '--register-entry',tools/'register-entry-tested','--jobs',str(args.jobs),
         '--discard-intermediates','--work',args.work/'entry','--out',args.out/'entry']
+    inline=native_inline_input(args)
+    if inline is not None:command+=['--native-inline-ir',inline]
     execute(args.out/'prepare-command.json.gz',command)
     return read(args.out/'entry/functions.json.gz')
 
@@ -225,6 +238,8 @@ def main():
     parser.add_argument('--source-btf',type=Path,help='BTF for image-local bindings already retained in bitcode; relocate before lowering')
     parser.add_argument('--source-plugin',type=Path,
                         help='native source-boundary plugin for configured C manifests')
+    parser.add_argument('--native-inline-ir',type=Path,
+                        help='real retained inline definitions for both lowering and entry preparation')
     parser.add_argument('--source-scopes',type=Path,
                         help='source-derived scope contracts; uses sibling source-context.so')
     parser.add_argument('--jobs',type=int,default=2)

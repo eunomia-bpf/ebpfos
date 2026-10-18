@@ -8,6 +8,22 @@ from unittest.mock import patch
 from runtime import source
 
 class SourcePipelineTests(unittest.TestCase):
+    def test_explicit_inline_input_survives_both_pipeline_phases(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            path=Path(temporary)/'inline.bc';path.write_bytes(b'fixture')
+            args=SimpleNamespace(native_inline_ir=path,compiler_tools=Path('/unused'),btf=Path('/unused/vmlinux'))
+            self.assertEqual(source.native_inline_input(args),path.resolve())
+
+    def test_retained_compiler_inline_input_is_selected(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);path=root/'inputs/native-inline.bc';path.parent.mkdir();path.write_bytes(b'fixture')
+            self.assertEqual(source.native_inline_input(SimpleNamespace(compiler_tools=root,btf=root/'image/vmlinux')),path.resolve())
+
+    def test_missing_inline_input_is_not_invented(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary)
+            self.assertIsNone(source.native_inline_input(SimpleNamespace(compiler_tools=root,btf=root/'image/vmlinux')))
+
     def test_missing_load_records_retry_only_missing_and_do_not_admit(self):
         with tempfile.TemporaryDirectory()as temporary:
             root=Path(temporary);work=root/'work';out=root/'out';tools=root/'tools'

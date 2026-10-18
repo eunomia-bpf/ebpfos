@@ -1,0 +1,9 @@
+role,path,sha256
+executed source,.build/rt-task-domain-20261018-01/source/runtime/source.py,26045e142d13dca42f42bd2d0c558a2991d553f422329b853a53401720543654
+executed source,.build/rt-task-domain-20261018-01/source/runtime/pipeline.py,127e444bbd6f1c0b3a1858597c6a11a8f029dd8ce3cc956f75ed4c0675c7d5b6
+executed source,.build/rt-task-domain-20261018-01/source/runtime/guest_pool.py,9efd6edafb0814b8f9b7dd110808aee8ecf06489c115c6564be65108f0daa300
+executed source,.build/rt-task-domain-20261018-01/source/experiments/rt-live/syscall_domain_workload.cpp,9bc994615d5ac280ae7d3c7f5889b665d0ae07c0ff1f3bca5d9f8de83f7b3c3e
+executed source,.build/rt-task-domain-20261018-01/source/experiments/rt-live/entry_counts.bpf.c,da9849cedb1217f830e560f00947fe7b9adfd58366bb6d07ccf576814e7708b5
+extraction source,experiments/wk-whole-kernel/verifier_diagnostics.py,ebd5ea652c5f2fe0f570706e732ec0a531b1c54be89eebf672a3232c993d6238
+boot image,results/rt-file-growth-20261018-01/execution-image/bzImage,3d95e1249585bbca18e57c969cce8fa9687302404af4ab69c64b2ad4f2d15f2b
+boot image,.build/p-native-binding-bulk-20261014/binding-class-20261018/context-image-fixed/arch/x86/boot/bzImage,5aefbb4de9dc89daf4099495165c5a761a30ba36749217e7df6ed33d29a3030e

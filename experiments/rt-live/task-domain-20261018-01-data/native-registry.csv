@@ -1,0 +1,17 @@
+function,callee,native_btf_id,registered,flags,native_set_count
+__x64_sys_setregid,__sys_setregid,35366,0,,8518
+__x64_sys_tkill,do_tkill,55756,0,,8518
+__x64_sys_setgid,__sys_setgid,35365,0,,8518
+__x64_sys_tgkill,do_tkill,55756,0,,8518
+__x64_sys_setreuid,__sys_setreuid,35369,0,,8518
+__x64_sys_setuid,__sys_setuid,35370,0,,8518
+__x64_sys_setresuid,__sys_setresuid,35368,0,,8518
+__x64_sys_setresgid,__sys_setresgid,35367,0,,8518
+__x64_sys_setfsuid,__sys_setfsuid,35364,0,,8518
+__x64_sys_setfsgid,__sys_setfsgid,35363,0,,8518
+__x64_sys_settimeofday,do_sys_settimeofday64,55743,0,,8518
+__x64_sys_readahead,ksys_readahead,63045,0,,8518
+__x64_sys_mlock,do_mlock,55654,0,,8518
+__x64_sys_mlock2,do_mlock,55654,0,,8518
+__x64_sys_mprotect,do_mprotect_pkey,55660,0,,8518
+__x64_sys_pkey_mprotect,do_mprotect_pkey,55660,0,,8518

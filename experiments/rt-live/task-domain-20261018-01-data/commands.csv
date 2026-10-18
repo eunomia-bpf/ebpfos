@@ -1,0 +1,10 @@
+session,command,op,errno,active,recovery_pending
+0,0,link_all,0,"[""__x64_sys_fallocate"", ""__x64_sys_fchown"", ""__x64_sys_fdatasync"", ""__x64_sys_fsync"", ""__x64_sys_ftruncate"", ""__x64_sys_sync_file_range""]",False
+0,1,exec,0,"[""__x64_sys_fallocate"", ""__x64_sys_fchown"", ""__x64_sys_fdatasync"", ""__x64_sys_fsync"", ""__x64_sys_ftruncate"", ""__x64_sys_sync_file_range""]",False
+0,2,unlink,0,[],False
+0,3,exec,0,[],False
+0,4,rollback,0,"[""__x64_sys_fallocate"", ""__x64_sys_fchown"", ""__x64_sys_fdatasync"", ""__x64_sys_fsync"", ""__x64_sys_ftruncate"", ""__x64_sys_sync_file_range""]",False
+0,5,exec,0,"[""__x64_sys_fallocate"", ""__x64_sys_fchown"", ""__x64_sys_fdatasync"", ""__x64_sys_fsync"", ""__x64_sys_ftruncate"", ""__x64_sys_sync_file_range""]",False
+0,6,rollback,0,[],False
+0,7,exec,0,[],False
+1,0,exec,0,[],False

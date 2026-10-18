@@ -902,3 +902,13 @@ was changed to read WK's committed `linked-coverage/functions.csv`; the frozen
 union is3,292 and RT gain0. The initial zero CSV remains in the raw diagnostic
 archive. A successful receipt parser is not evidence that its metadata schema
 matches the metric being reported; the separate KVM file checks were unchanged.
+
+The October18 [RT syscall-domain replay](../../experiments/rt-live/task-domain-20261018-01-analysis.md)
+finds two useful images with different interfaces:the bulk-link image lacks the
+task-view kfunc;the task image lacks13 declared native callees needed by16
+wrappers. Preserve the first failed exports,relocate/recompile all23 sources
+for the actual target,and retain16 fresh admission refusals. Six existing task
+entries execute with96 witnessed calls;headline gain0. A successful admission
+on the other image is not permission to link on this one. The common source
+command now carries an explicit real native-inline input through both stages;
+no image capability,registration or verifier check is inferred from a path.

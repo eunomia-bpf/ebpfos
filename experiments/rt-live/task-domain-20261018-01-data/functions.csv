@@ -1,0 +1,7 @@
+function,scope,linked,calls,per_function_differential,per_call_median_ns,per_call_tail_ns
+__x64_sys_fallocate,task syscall entry,1,16,not measured,,
+__x64_sys_fchown,task syscall entry,1,16,not measured,,
+__x64_sys_fdatasync,task syscall entry,1,16,not measured,,
+__x64_sys_fsync,task syscall entry,1,16,not measured,,
+__x64_sys_ftruncate,task syscall entry,1,16,not measured,,
+__x64_sys_sync_file_range,task syscall entry,1,16,not measured,,

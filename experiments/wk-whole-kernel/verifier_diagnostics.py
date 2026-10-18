@@ -29,6 +29,8 @@ def classify(text):
         return 'attachment'
     if re.search(r'^sleepable global function .* called in non-sleepable prog\b', text):
         return 'program_context'
+    if re.search(r'^calling kernel function \S+ is not allowed\b', text):
+        return 'native_call_permission'
     if re.search(r'^kernel func \S+ requires RCU critical section protection\b',text):
         return 'program_context'
     if re.search(r'^R\d+ tried to subtract pointer from scalar\b',text):

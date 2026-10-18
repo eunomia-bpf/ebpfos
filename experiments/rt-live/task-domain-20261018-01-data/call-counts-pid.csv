@@ -1,0 +1,13 @@
+function,version,tgid,pid,calls
+__x64_sys_fsync,1,66,66,8
+__x64_sys_fallocate,1,64,64,8
+__x64_sys_sync_file_range,1,66,66,8
+__x64_sys_fallocate,1,66,66,8
+__x64_sys_fsync,1,64,64,8
+__x64_sys_fdatasync,1,66,66,8
+__x64_sys_fchown,1,66,66,8
+__x64_sys_fchown,1,64,64,8
+__x64_sys_fdatasync,1,64,64,8
+__x64_sys_ftruncate,1,66,66,8
+__x64_sys_ftruncate,1,64,64,8
+__x64_sys_sync_file_range,1,64,64,8
