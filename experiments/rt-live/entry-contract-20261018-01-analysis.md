@@ -67,3 +67,21 @@ layout migration,state/effect rollback or usefulness result is claimed.
 [Headline](entry-contract-20261018-01-data/headline.csv),
 [throughput scope](entry-contract-20261018-01-data/throughput.csv),
 [common checked readback](entry-contract-20261018-01-data/live/readback.csv).
+
+The historical338 missing-entry names are reported separately. One now has
+own-entry evidence elsewhere;seven have a direct caller in the checked linked
+union according to the original static source call graph. That establishes a
+caller dependency connection,not retained inlined-body execution. The other
+331 have no linked direct caller in this graph. No missing-entry name is added
+to the own-entry or witnessed count on this basis;inlined-body retention and
+execution are unestablished for this report.
+[Per-name caller connections](entry-contract-20261018-01-data/missing-entry-caller-coverage.csv),
+[separate summary](entry-contract-20261018-01-data/missing-entry-summary.csv).
+
+After KVM evidence commit `a2f1b0218` was pushed,retirement removed30,493 files
+and1,249,472,512 summed allocated path bytes (not net freed). The completed
+owned image build,compiled objects and raw run outputs are retired. Active
+compiler/runtime tools,the frozen shared framework and native-unit metadata
+remain for the next scoped runtime repair;the small source-union input remains
+until its caller-connection extract is pushed. Two RT build roots remain,each
+under3GB. [Retirement](entry-contract-20261018-01-data/retirement.csv).
