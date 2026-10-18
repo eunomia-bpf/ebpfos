@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+6598,tick_periodic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6599,tick_setup_periodic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6600,tick_install_replacement,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U
+6601,tick_setup_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6602,tick_check_replacement,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",70,70,V
+6603,tick_check_new_device,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+6604,tick_assert_timekeeping_handover,1,admitted,0,,,,
+6605,tick_cpu_dying,1,admitted,0,,,,
+6606,tick_shutdown,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6607,tick_suspend_local,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+6608,tick_resume_local,1,rejected,-22,ownership: # must be referenced or trusted,42,42,U
+6609,tick_suspend,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6610,tick_resume,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6611,tick_init,1,admitted,0,,,,
+6612,tick_broadcast_control,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6613,tick_get_broadcast_device,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),4,4,V
+6614,tick_get_broadcast_mask,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),4,4,V
+6615,tick_get_wakeup_device,1,admitted,0,,,,
+6616,tick_install_broadcast_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6617,tick_is_broadcast_device,1,admitted,0,,,,
+6618,tick_broadcast_update_freq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6619,tick_device_uses_broadcast,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6620,tick_device_setup_broadcast_func,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6621,err_broadcast,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6622,tick_receive_broadcast,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+6623,tick_set_periodic_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6624,tick_handle_periodic_broadcast,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",51,51,V
+6625,tick_broadcast_offline,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",22,22,V
+6626,tick_suspend_broadcast,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+6627,tick_resume_check_broadcast,1,admitted,0,,,,
+6628,tick_resume_broadcast,1,rejected,-22,ownership: # must be referenced or trusted,19,19,U
+6629,__tick_broadcast_oneshot_control,1,admitted,0,,,,
+6630,tick_broadcast_init,1,admitted,0,,,,
+6631,update_vsyscall,1,admitted,0,,,,
+6632,update_vsyscall_tz,1,admitted,0,,,,
+6633,vdso_update_begin,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
+6634,vdso_update_end,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U
+6635,__initstub__kmod_core__465_2015_futex_init1,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6636,futex_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6637,futex_private_hash_put,1,rejected,-13,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",40,40,V
+6638,futex_hash_get,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6639,futex_private_hash_get,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+6640,futex_hash_put,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6641,futex_private_hash,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6642,futex_pivot_hash,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6643,__futex_pivot_hash,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6644,futex_ref_is_dead,1,admitted,0,,,,
+6645,__futex_hash,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,203,203,V
+6646,futex_hash,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6647,futex_setup_timer,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),48,48,V
+6648,get_futex_key,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6649,fault_in_user_writeable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6650,futex_top_waiter,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,52,52,U
+6651,wait_for_owner_exiting,1,rejected,-22,other: arg1 expected pointer to func,49,49,V
+6652,__futex_unqueue,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+6653,futex_q_lock,1,admitted,0,,,,
+6654,futex_q_unlock,1,admitted,0,,,,
+6655,__futex_queue,1,admitted,0,,,,
+6656,futex_unqueue,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6657,futex_q_lockptr_lock,1,rejected,-13,other: # type=scalar expected=fp,21,21,V
+6658,futex_unqueue_pi,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6659,futex_exit_recursive,1,admitted,0,,,,
+6660,futex_exec_release,1,admitted,0,,,,
+6661,futex_cleanup_begin,1,admitted,0,,,,
