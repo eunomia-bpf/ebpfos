@@ -1,0 +1,5 @@
+input,path,bytes,sha256
+original_IR,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+prepared_IR,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T152115Z/native.bc,141270120,dd3307f813d55ef207e4cdf29d1fde6889c1ed89ec9acea541dced1d6a2b9017
+query,/workspaces/repository/.build/u-write-once-resume-20261018/closed-fields,62728,80cc45ace5a9b2ce2fba722af7a464696cff797f67756cd7b441a5f40232436d
+query_source,/workspaces/repository/results/u-write-once-resume-20261018/closed-fields.cpp,5389,2e6b39d05af55dee6f600e2da24f1cd88afda555341db55a23524aaf7ef86b12

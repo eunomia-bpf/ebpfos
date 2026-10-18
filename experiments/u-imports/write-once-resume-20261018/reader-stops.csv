@@ -1,0 +1,7 @@
+function,saved_failure,stage,commit,newly_measured
+add_boot_memory_ranges,not in frozen failure snapshot; admission not inferred,,98a2145fe,0
+handle_mm_fault,libbpf: failed to find BTF for extern 'rep_movs_alternative': -2,open,98a2145fe,0
+internal_create_group,not in frozen failure snapshot; admission not inferred,,98a2145fe,0
+internal_create_groups,"arg#2 pointer type STRUCT attribute_group must point to scalar, or struct with scalar",load,98a2145fe,0
+remove_files,not in frozen failure snapshot; admission not inferred,,98a2145fe,0
+sysfs_remove_group,not in frozen failure snapshot; admission not inferred,,98a2145fe,0

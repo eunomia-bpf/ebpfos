@@ -1,0 +1,3 @@
+input,LLVM_functions,private_mutable_candidates,complete_IR_use_graphs,no_source_write_objects,distinct_field_candidates,read_contexts,module_assembly_bytes,replacement_closed,native_assembly_writers_closed,accepted_read_facts
+original,21482,11053,952,5,19,62,1342823,0,0,0
+prepared,21553,11053,952,5,19,62,1342823,0,0,0

@@ -1,0 +1,6 @@
+check,value,passed
+original and prepared candidate agreement,1,1
+original/prepared distinct field candidate agreement,19,1
+all controls pass with zero promoted reads,18,1
+frozen saved native binding stop retained,rep_movs_alternative,1
+actual query binary compressed roundtrip,62728,1

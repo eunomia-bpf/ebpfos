@@ -1,0 +1,2 @@
+scope,accepted_inferred,accepted_Linux_annotations,accepted_proposals,newly_verified_delivered,newly_linked_delivered,code_changed,new_KVM_runs,per_call_cost
+write-once field hints,0,0,0,0,0,0,0,unmeasured

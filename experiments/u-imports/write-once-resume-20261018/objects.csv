@@ -1,0 +1,6 @@
+global_object,bytes,source_reads,record,array,ordinary_reads,source_writes,accepted_read_fact
+msr,320,7,False,True,7,0,0
+umwait_attr_group,48,21,True,False,21,0,0
+fault_around_pages,8,2,False,False,1,0,0
+memory_range_groups,16,5,False,True,5,0,0
+cpuidle_attr_group,48,21,True,False,21,0,0
