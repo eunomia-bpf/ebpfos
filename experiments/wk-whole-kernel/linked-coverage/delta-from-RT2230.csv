@@ -82,6 +82,8 @@ addition,atomic_dec_and_mutex_lock,False,False,False,P-native-conditional-202610
 addition,bad_inode_readlink,False,True,False,WK-caller-input-replay,former RT2230 headline
 addition,bpf_cpumask_any_distribute,False,False,False,RT-batch-37,former RT2230 headline
 addition,bpf_cpumask_weight,False,False,False,RT-batch-37,former RT2230 headline
+addition,bpf_dummy_read,False,False,False,WK-entry-abi-refresh,former RT2230 headline
+addition,bpf_dummy_write,False,False,False,WK-entry-abi-refresh,former RT2230 headline
 addition,bpf_get_current_pid_tgid,False,False,False,RT-batch-37,former RT2230 headline
 addition,bpf_map_put_with_uref,False,False,False,RT-batch-37,former RT2230 headline
 addition,bpf_map_sum_elem_count,False,False,False,RT-batch-37,former RT2230 headline
@@ -115,6 +117,8 @@ addition,cpuset_cpumask_can_shrink,True,False,False,P-cold-entry-selection-20261
 addition,create_init_stack_vma,False,False,True,RT-batch-37,former RT2230 headline
 addition,deactivate_task,True,False,False,RT-batch-37;U-sized-object-contracts-20261017,former RT2230 headline
 addition,default_is_visible,False,False,False,RT-batch-37;U-field-storage-layout-20261017,former RT2230 headline
+addition,default_read_file,False,False,False,WK-entry-abi-refresh,former RT2230 headline
+addition,default_write_file,False,False,False,WK-entry-abi-refresh,former RT2230 headline
 addition,defer_free_barrier,False,False,False,RT-batch-37;WK-ready-entry-round3,former RT2230 headline
 addition,dequeue_task_dl,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
 addition,dev_is_pnp,False,False,False,RT-batch-37,former RT2230 headline
@@ -156,6 +160,7 @@ addition,futex_q_unlock,False,False,False,RT-batch-37,former RT2230 headline
 addition,generic_atomic_write_valid,False,True,False,WK-ready-entry-round3,former RT2230 headline
 addition,generic_fill_statx_atomic_writes,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,generic_fill_statx_attr,False,True,False,WK-ready-entry-round4,former RT2230 headline
+addition,generic_read_dir,False,True,False,WK-entry-abi-refresh,former RT2230 headline
 addition,generic_update_time,False,True,True,RT-batch-37,former RT2230 headline
 addition,generic_write_checks,False,True,False,RT-batch-37;WK-ready-entry-round3,former RT2230 headline
 addition,get_anon_bdev,False,True,False,RT-batch-37,former RT2230 headline

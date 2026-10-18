@@ -77,6 +77,12 @@ WK-caller-input-replay,decoded_nonzero_targets,24
 WK-caller-input-replay,controller_errors,0
 WK-caller-input-replay,normal_restored,3
 WK-caller-input-replay,failure_restored,3
+WK-entry-abi-refresh,functions,5
+WK-entry-abi-refresh,entry_byte_checks,50
+WK-entry-abi-refresh,decoded_nonzero_targets,40
+WK-entry-abi-refresh,controller_errors,0
+WK-entry-abi-refresh,normal_restored,5
+WK-entry-abi-refresh,failure_restored,5
 WK-image-registration,functions,1
 WK-image-registration,entry_byte_checks,10
 WK-image-registration,decoded_nonzero_targets,8

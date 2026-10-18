@@ -914,6 +914,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 9972,bpf_cpumask_test_cpu,kernel/bpf,kernel-src/kernel/bpf/cpumask.c,False,False,False,False,RT-batch-37
 9973,bpf_cpumask_weight,kernel/bpf,kernel-src/kernel/bpf/cpumask.c,False,False,False,False,RT-batch-37
 9974,bpf_cpumask_xor,kernel/bpf,kernel-src/kernel/bpf/cpumask.c,False,False,False,False,RT-batch-37
+8447,bpf_dummy_read,kernel/bpf,kernel-src/kernel/bpf/syscall.c,False,False,False,False,WK-entry-abi-refresh
+8448,bpf_dummy_write,kernel/bpf,kernel-src/kernel/bpf/syscall.c,False,False,False,False,WK-entry-abi-refresh
 9013,bpf_dynptr_check_size,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,False,RT-batch-37
 8993,bpf_dynptr_data,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,False,RT-batch-37
 9011,bpf_dynptr_set_rdonly,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,False,RT-batch-37
@@ -1208,6 +1210,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2062,default_init_apic_ldr,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic_common.c,False,False,False,False,RT-batch-37
 405,default_is_visible,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-37;U-field-storage-layout-20261017
 1013,default_nmi_init,arch/x86/kernel,kernel-src/arch/x86/kernel/x86_init.c,False,False,False,False,RT-batch-37
+15016,default_read_file,fs/tracefs,kernel-src/fs/tracefs/inode.c,False,False,False,False,WK-entry-abi-refresh
 2093,default_send_IPI_all,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/ipi.c,False,False,False,False,RT-batch-37
 2091,default_send_IPI_allbutself,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/ipi.c,False,False,False,False,RT-batch-37
 2088,default_send_IPI_mask_sequence_phys,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/ipi.c,False,False,False,False,RT-batch-37
@@ -1215,6 +1218,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2087,default_send_IPI_single_phys,arch/x86,kernel-src/arch/x86/kernel/apic/ipi.c,False,False,True,True,RT-batch-37;SCH-cpu-offset-joins;WK-EV364
 6137,default_swiotlb_base,kernel/dma,kernel-src/kernel/dma/swiotlb.c,False,False,False,False,RT-batch-37
 6138,default_swiotlb_limit,kernel/dma,kernel-src/kernel/dma/swiotlb.c,False,False,False,False,RT-batch-37
+15017,default_write_file,fs/tracefs,kernel-src/fs/tracefs/inode.c,False,False,False,False,WK-entry-abi-refresh
 12693,defer_free_barrier,mm,kernel-src/mm/slub.c,False,False,False,False,RT-batch-37;WK-ready-entry-round3
 20910,delay_loop,arch/x86/lib,kernel-src/arch/x86/lib/delay.c,False,False,False,False,RT-batch-37
 20911,delay_tsc,arch/x86/lib,kernel-src/arch/x86/lib/delay.c,False,False,False,False,RT-batch-37
@@ -1446,6 +1450,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 13013,generic_fill_statx_atomic_writes,fs,kernel-src/fs/stat.c,False,True,False,False,WK-ready-entry-round4
 13012,generic_fill_statx_attr,fs,kernel-src/fs/stat.c,False,True,False,False,WK-ready-entry-round4
 13004,generic_fillattr,fs,kernel-src/fs/stat.c,False,True,True,False,RT-batch-37
+13922,generic_read_dir,fs,kernel-src/fs/libfs.c,False,True,False,False,WK-entry-abi-refresh
 13947,generic_set_sb_d_ops,fs,kernel-src/fs/libfs.c,False,True,False,False,RT-batch-37
 6733,generic_smp_call_function_single_interrupt,kernel,kernel-src/kernel/smp.c,False,False,False,False,RT-batch-37
 13448,generic_update_time,fs,kernel-src/fs/inode.c,False,True,True,True,RT-batch-37
