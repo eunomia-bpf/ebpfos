@@ -7,8 +7,8 @@ nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
 atomic_notifier_call_chain,10,P
 kstrtobool,10,P
+smp_call_function_single,10,P
 console_unlock,9,P
-smp_call_function_single,9,P
 swiotlb_bounce,9,P
 nbcon_get_cpu_emergency_nesting,8,P
 __nbcon_atomic_flush_pending,7,P
@@ -105,6 +105,7 @@ fpu_sync_fpstate,3,P
 get_data_src,3,P
 get_push_task,3,P
 get_work_pool,3,P
+hrtimer_update_next_event,3,P
 init_dl_rq_bw_ratio,3,P
 intel_cpuc_finish,3,P
 intel_pmu_hw_config,3,P
@@ -175,6 +176,7 @@ __e820__mapped_all,2,P
 __find_resource_space,2,P
 __free_percpu_irq,2,P
 __get_old_timespec32,2,P
+__hrtimer_get_next_event,2,P
 __init_extra_mapping,2,P
 __insert_resource,2,P
 __intel_pmu_pebs_disable,2,P
@@ -249,6 +251,7 @@ dma_unmap_phys,2,P
 dmam_release,2,P
 do_getpgid,2,P
 do_idle,2,P
+do_nanosleep,2,P
 do_sched_setscheduler,2,P
 do_sched_yield,2,P
 do_send_specific,2,P
@@ -659,6 +662,7 @@ do_initcalls,1,P
 do_int3,1,P
 do_int3_user,1,P
 do_kern_addr_fault,1,P
+do_no_restart_syscall,1,P
 do_oops_enter_exit,1,P
 do_pidfd_send_signal,1,P
 do_settimeofday64,1,P
@@ -742,6 +746,12 @@ hpet_clkevt_set_state_periodic,1,P
 hpet_clkevt_set_state_shutdown,1,P
 hpet_disable,1,P
 hpet_late_init,1,P
+hrtimer_bases_first,1,P
+hrtimer_dummy_timeout,1,P
+hrtimer_nanosleep,1,P
+hrtimer_nanosleep_restart,1,P
+hrtimer_run_softirq,1,P
+hrtimer_wakeup,1,P
 hsw_hw_config,1,P
 hw_perf_event_destroy,1,P
 icl_get_event_constraints,1,P
@@ -990,6 +1000,7 @@ reserve_lbr_buffers,1,P
 reserve_perfctr_nmi,1,P
 restore_ioapic_entries,1,P
 resume_user_mode_work,1,P
+retrigger_next_event,1,P
 romchecksum,1,P
 romsignature,1,P
 rt_mutex_handle_deadlock,1,P
