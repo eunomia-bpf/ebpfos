@@ -2,12 +2,15 @@
 
 <!-- WK REAL ENTRY -->
 
-| Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
+**Whole image: 2,626/20,965 functions linked in place.** ≥196 witnessed at real entry across waves. Cost: 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured; prctl 1.02–1.04× syscall; binding unmeasured.
+
+Secondary cuts (intersections of the whole-image union):
+
+| Scope | Linked in place | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,626/20,965** | ≥196 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured; prctl 1.02–1.04× syscall; binding unmeasured |
-| Target kernel/sched | **287/827** | ≥73 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured |
-| VFS core fs/*.c | **172/1,684** | ≥15 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured |
-| BusyBox paths | **153/1,012** | ≥133 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured |
+| Target kernel/sched | 287/827 | ≥73 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured |
+| VFS core fs/*.c | 172/1,684 | ≥15 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured |
+| BusyBox paths | 153/1,012 | ≥133 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured |
 
 [One named union](linked-coverage/analysis.md):RT2,518 +108 distinct scoped lane names;scheduler +15 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,518,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
