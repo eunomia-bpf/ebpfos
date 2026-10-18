@@ -105,3 +105,20 @@ not five hand-picked examples. The replay is active;no extra link credit yet.
 [Whole eligible remainder](entry-contracts-20261018-03-data/remaining-wrapper-class.csv).
  PoCs5/6 remain unaccepted,timeboxes closed;no cost,execution or
 compatibility claim follows from name resolution alone.
+
+
+The remaining five wrapper-input candidates have now completed the same source
+pipeline: five compile, one completely admits and none prepares. Four retain
+missing registered dependencies (`set_pte_vaddr`, `vfsgid_in_group_p`,
+`pte_mkwrite`, `serial8250_get_port`). `folio_pte_batch` admits but the packet
+register transport still refuses `argument_register_type`. This is zero new
+links and no additional runtime workload pair; it does not extend the earlier
+nine-entry execution claim. Raw receipts are in `remaining/` under the same
+run. [All five outcomes](entry-contracts-20261018-03-data/remaining-wrapper-outcomes.csv).
+
+At 2026-10-18 21:18 UTC the operator restarts RT's compatibility PoC with a
+six-hour deadline of 2026-10-19 03:18 UTC. The next work is two different
+implementations of an already-linked component, with concurrent process groups,
+shared state and checked compatibility/refusal; complete pipe and allocation
+units are separate functional targets. None of these acceptance conditions is
+claimed by this wrapper-input replay. The prior PoC timebox remains historical.

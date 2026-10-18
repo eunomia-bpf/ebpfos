@@ -1,0 +1,6 @@
+function,compiled,complete_admitted,prepared,reason
+folio_pte_batch,1,1,0,"emit: 1 {""source"":""closure-selection"",""refused"":[{""function"":""folio_pte_batch"",""status"":""native_entry_dependency"",""dependencies"":[{""function"":""folio_pte_batch"",""callee"":"""",""reason"":""native_entry_abi"",""status"":""needs_register_abi_lowering""}]}],""register_refusals"":[{""function"":""folio_pte_batch"",""native_arguments"":4,""native_pointees_restored"":0,""status"":""argument_register_type""}]}"
+cea_set_pte,1,0,0,libbpf: failed to find BTF for extern 'set_pte_vaddr' [12] section: -2
+in_group_or_capable,1,0,0,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [109] section: -2
+mprotect_folio_pte_batch,1,0,0,libbpf: failed to find BTF for extern 'pte_mkwrite' [59] section: -2
+serial8250_suspend,1,0,0,libbpf: failed to find BTF for extern 'serial8250_get_port' [8] section: -2
