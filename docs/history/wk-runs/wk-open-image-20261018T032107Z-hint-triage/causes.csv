@@ -1,6 +1,6 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,381,U,381,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',183,U,183,0
+hint-able,1,ownership: # must be referenced or trusted,382,U,382,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',185,U,185,0
 hint-able,3,other: pointer store: destination is not writable,120,U,120,0
 hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V,77,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",72,V,72,0
@@ -12,7 +12,7 @@ hint-able,10,"memory_write_authority: write into map forbidden, value_size=# off
 hint-able,11,pointer_provenance: # invalid mem access '<symbol>',22,V,22,0
 hint-able,12,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,16,V,16,0
 hint-able,13,offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V,16,0
-hint-able,14,memory_alignment: misaligned access off (#; #)+# size #,10,V,10,0
+hint-able,14,memory_alignment: misaligned access off (#; #)+# size #,11,V,11,0
 hint-able,15,pointer_provenance: Possibly NULL pointer passed to trusted arg#,10,V,10,0
 hint-able,16,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size #,7,V,7,0
 hint-able,17,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,6,V,6,0
@@ -104,7 +104,7 @@ not hint-able,63,pointer_provenance: # tried to subtract pointer from scalar,1,U
 not hint-able,64,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U,0,1
 not hint-able,65,stack: invalid read from stack # off=# size=#,1,U,1,0
 not hint-able,66,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,1,U,1,0
-unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],63,V,63,0
+unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],64,V,64,0
 unknown,2,other: pointer store: stored value is untrusted or expired,25,U,25,0
 unknown,3,caller_contract: ambiguous BTF type candidates,16,V,0,16
 unknown,4,btf_metadata: pointer store: incompatible BTF pointee,12,U,12,0
