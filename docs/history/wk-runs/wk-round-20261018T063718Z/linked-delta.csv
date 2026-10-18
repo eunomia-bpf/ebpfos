@@ -1,0 +1,3 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources,new_linked,new_witness
+2934,__x64_sys_exit,kernel,kernel-src/kernel/exit.c,False,False,False,True,RT-file-exit,1,1
+2936,__x64_sys_exit_group,kernel,kernel-src/kernel/exit.c,False,False,True,True,RT-file-exit,1,1

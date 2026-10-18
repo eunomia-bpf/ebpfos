@@ -1,0 +1,10 @@
+source_scope,table,bytes,sha256,byte_identical,new_compiler_or_KVM_calls
+preceding actual entry-arrivals KVM receipts,blocking-callees.csv,145,2abbee5457c025b01d0932c1144be0fff83be7a3f5426c599253bd8ee986cf7d,True,0
+preceding actual entry-arrivals KVM receipts,busybox-first-stop-delta.csv,158,bc53e1571fbb691f858216b855d318c90a948e5b3d8ae82a9392be67ee7eaee6,True,0
+preceding actual entry-arrivals KVM receipts,classes.csv,226,ad1fb5e21d99e9985eb51c37192ea910aa48b5edf8db48af65728fde0f7d0ddb,True,0
+preceding actual entry-arrivals KVM receipts,first-stops.csv,502,d0b1a7636a38bbe34787d63d5f2a1adcf50cc0695c6606dcc3aa1daca5226daa,True,0
+preceding actual entry-arrivals KVM receipts,headline-delta.csv,160,526421fb545f841a6db7cb1940f40755963cbe4db92bd42cd2fb5c3ff328eaa8,True,0
+preceding actual entry-arrivals KVM receipts,per-function.csv,1136,9d68bbf4c29849074ea874c562e21648c4302c04099ad87b1c1ff5d56beb60a7,True,0
+preceding actual entry-arrivals KVM receipts,per-subprogram.csv,298,663cbb5fe44a3cfe4454cdae614e232b7d519b2f5067d038566e46a3a9423c17,True,0
+preceding actual entry-arrivals KVM receipts,runtime-loads.csv,2671,8dd3ada4a28c7b688e63fbcb9df61f74c7ff36e985ee7b7ce15b629b60bc3c03,True,0
+preceding actual entry-arrivals KVM receipts,runtime-refusals.csv,839,4d7c8a42833ca2966c3985db285eca9ab9a11a0b176e5da86620dbe14425f9e4,True,0

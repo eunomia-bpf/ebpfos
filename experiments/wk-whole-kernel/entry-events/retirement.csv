@@ -1,0 +1,5 @@
+path,allocated_regular_bytes,regular_files,symlinks,pushed_analysis_and_csv,removed
+.build/wk-whole-kernel/scoped/wk-entry-events-20261018T063050Z,50647040,235,2,True,True
+results/wk-entry-events-20261018T063050Z/entry,782336,180,0,True,True
+results/wk-entry-events-20261018T063050Z/null-adapter-feasibility.json.gz,4096,1,0,True,True
+results/wk-entry-events-20261018T063050Z/selection.json.gz,4096,1,0,True,True
