@@ -137,3 +137,12 @@ without rebuilding the kernel. Every archive passes CRC and has unique member
 names. Expanded raw paths are historical after post-push retirement.
 [Replay archives](file-journal-data/archives.csv),
 [retained prior dependencies](file-journal-data/replay-dependencies.csv).
+
+Post-push cleanup retired731 owned files/21,721,088 allocated bytes:the
+scoped resize-journal build,expanded six-boot raw and preliminary binary. Both
+new archives pass CRC with unique members;all six retained replay/image paths
+keep identical SHA256s. Reading outputs.zip after retirement recovers all
+11,784 passing final child checks,including both real EFBIG frontiers. Two RT
+build roots remain. [Cleanup](file-journal-data/cleanup.csv),
+[retained paths](file-journal-data/retained.csv),
+[post-retirement readback](file-journal-data/cleanup-readback.csv).
