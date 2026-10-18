@@ -388,6 +388,13 @@ RT-file-sleepable,primary_guests,3
 RT-file-sleepable,diagnostic_guests,0
 RT-file-sleepable,timing_samples,0
 RT-file-sleepable,native_control_rows_are_not_equivalence_proof,True
+RT-file-threadbase,linked_exports,31
+RT-file-threadbase,explicit_compiled_calls,3433
+RT-file-threadbase,compiled_graph_checks,410
+RT-file-threadbase,primary_guests,3
+RT-file-threadbase,diagnostic_guests,0
+RT-file-threadbase,timing_samples,0
+RT-file-threadbase,native_control_rows_are_not_equivalence_proof,True
 RT-memory-shared,linked_exports,12
 RT-memory-shared,explicit_compiled_calls,796
 RT-memory-shared,compiled_graph_checks,132

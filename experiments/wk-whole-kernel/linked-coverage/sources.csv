@@ -64,6 +64,7 @@ RT-file-flags,RT,results/rt-append-rollback-20261018-01,experiments/rt-live/file
 RT-file-journal,RT,results/rt-resize-journal-20261018-01,experiments/rt-live/file-journal-data/compiled-bindings.csv,experiments/rt-live/file-journal-analysis.md,16,16,0,2,2,1,0
 RT-file-resize,RT,results/rt-truncate-20261018-01,experiments/rt-live/file-resize-data/compiled-bindings.csv,experiments/rt-live/file-resize-analysis.md,16,16,0,2,2,1,0
 RT-file-sleepable,RT,results/rt-file-sleepable-20261018-01,experiments/rt-live/file-sleepable-data/compiled-bindings.csv,experiments/rt-live/file-sleepable-analysis.md,26,26,0,2,7,1,0
+RT-file-threadbase,RT,results/rt-file-threadbase-20261018-01,experiments/rt-live/file-threadbase-data/compiled-bindings.csv,experiments/rt-live/file-threadbase-analysis.md,31,31,0,2,7,3,0
 RT-memory-shared,RT,results/rt-memory-shared-20261018-01,experiments/rt-live/memory-shared-data/compiled-bindings.csv,experiments/rt-live/memory-shared-analysis.md,12,12,0,2,0,1,0
 RT-personality,RT,results/rt-personality-20261018-01,experiments/rt-live/personality-data/compiled-bindings.csv,experiments/rt-live/personality-analysis.md,15,15,0,2,1,1,0
 RT-unshare,RT,results/rt-unshare-20261018-01,experiments/rt-live/unshare-data/compiled-bindings.csv,experiments/rt-live/unshare-analysis.md,14,14,0,2,1,1,0
