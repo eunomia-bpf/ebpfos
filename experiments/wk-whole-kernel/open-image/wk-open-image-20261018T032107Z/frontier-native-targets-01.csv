@@ -27,6 +27,7 @@ copy_from_kernel_nofault_allowed,8,P
 mark_reg_unknown,8,P
 nbcon_get_cpu_emergency_nesting,8,P
 rb_event_length,8,P
+tnum_strn,8,P
 __nbcon_atomic_flush_pending,7,P
 __trace_array_vprintk,7,P
 __wake_up_klogd,7,P
@@ -36,7 +37,7 @@ do_error_trap,7,P
 get_option,7,P
 old_ich_force_enable_hpet,7,P
 printk_get_console_flush_type,7,P
-tnum_strn,7,P
+reg_type_str,7,P
 trace_event_trigger_enable_disable,7,P
 __flush_work,6,P
 __queue_work,6,P
@@ -48,7 +49,6 @@ double_rq_lock,6,P
 intel_get_event_constraints,6,P
 perf_aux_output_end,6,P
 perf_event_output,6,P
-reg_type_str,6,P
 register_syscore,6,P
 ring_buffer_record_on,6,P
 stack_slot_obj_get_spi,6,P
@@ -112,6 +112,7 @@ bpf_mkobj_ops,4,P
 bpf_task_work_cancel_and_free,4,P
 bpf_token_get_from_fd,4,P
 bpf_tracing_func_proto,4,P
+bpf_verifier_log_write,4,P
 btf_type_skip_modifiers,4,P
 cap_task_fix_setuid,4,P
 check_mem_access,4,P
@@ -130,6 +131,7 @@ mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 nbcon_kthreads_wake,4,P
 perf_aux_output_begin,4,P
+print_verifier_state,4,P
 rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
 release_pebs_buffer,4,P
@@ -187,6 +189,7 @@ bpf_prog_inc_not_zero,3,P
 bpf_send_signal_common,3,P
 bpf_task_acquire,3,P
 bpf_task_work_ctx_reset,3,P
+bpf_vlog_reset,3,P
 btf_get_by_fd,3,P
 check_mem_region_access,3,P
 clear_irq_vector,3,P
@@ -200,6 +203,7 @@ cpupri_find_fitness,3,P
 cr4_update_pce,3,P
 crash_nmi_callback,3,P
 do_no_restart_syscall,3,P
+dynptr_type_str,3,P
 entity_lag,3,P
 event_trigger_print,3,P
 fgraph_retrieve_parent_data,3,P
@@ -235,7 +239,6 @@ perf_sched_cb_dec,3,P
 perf_sched_cb_inc,3,P
 print_graph_duration,3,P
 print_graph_irq,3,P
-print_verifier_state,3,P
 printk_get_console_flush_type.5635,3,P
 pt_config_start,3,P
 pt_config_stop,3,P
@@ -394,7 +397,6 @@ bpf_push_jmp_history,2,P
 bpf_raw_tp_link_attach,2,P
 bpf_task_release,2,P
 bpf_task_work_cancel,2,P
-bpf_vlog_reset,2,P
 btf_find_by_name_kind,2,P
 btf_find_struct_meta,2,P
 btf_record_find,2,P
@@ -552,6 +554,7 @@ irq_work_claim,2,P
 irqchip_fwnode_get_name,2,P
 is_prefetch,2,P
 is_swbp_insn,2,P
+iter_type_str,2,P
 kallsyms_show_value,2,P
 kernel_restart,2,P
 kernelmode_fixup_or_oops,2,P
@@ -926,6 +929,7 @@ bpf_fd_htab_map_lookup_elem,1,P
 bpf_fd_htab_map_update_elem,1,P
 bpf_fetch_kfunc_arg_meta,1,P
 bpf_fill_super,1,P
+bpf_find_linfo,1,P
 bpf_free_backedges,1,P
 bpf_get_call_summary,1,P
 bpf_get_kfunc_addr,1,P
@@ -1015,6 +1019,7 @@ bpf_task_work_irq,1,P
 bpf_timer_cb,1,P
 bpf_token_create,1,P
 bpf_token_get_info_by_fd,1,P
+bpf_token_put_deferred,1,P
 bpf_trace_kfuncs_init,1,P
 bpf_tracing_prog_attach,1,P
 bpf_trampoline_get,1,P
@@ -1024,6 +1029,7 @@ bpf_uprobe_multi_link_attach,1,P
 bpf_uprobe_unregister,1,P
 bpf_validate_kop_proof_seq,1,P
 bpf_validate_kop_single_entry,1,P
+bpf_vlog_reverse_ubuf,1,P
 bpf_wq_work,1,P
 btf_check_and_fixup_fields,1,P
 btf_check_iter_arg,1,P
@@ -1207,7 +1213,6 @@ drain_dead_softirq_workfn,1,P
 driver_init,1,P
 dyn_event_create,1,P
 dyn_event_register,1,P
-dynptr_type_str,1,P
 e820__range_remove,1,P
 e820__register_nvs_regions,1,P
 e820__update_table_print,1,P
@@ -1254,6 +1259,7 @@ find_fetch_type,1,P
 find_first_fitting_seq,1,P
 find_get_task_by_vpid,1,P
 find_good_pkt_pointers,1,P
+find_instance,1,P
 find_irq_entry,1,P
 find_kfunc_desc_btf,1,P
 find_lock_lowest_rq,1,P
@@ -1393,6 +1399,7 @@ init_vdso_image,1,P
 initcall_blacklisted,1,P
 insert_resource,1,P
 insert_stat,1,P
+instance_hash,1,P
 intel_check_pebs_isolation,1,P
 intel_commit_scheduling,1,P
 intel_ds_pebs_init,1,P
@@ -1451,8 +1458,8 @@ irqentry_nmi_exit,1,P
 is_acquire_function,1,P
 is_bpf_rbtree_api_kfunc,1,P
 is_errata93,1,P
+is_live_before,1,P
 is_ptr_cast_function,1,P
-iter_type_str,1,P
 jhash,1,P
 kallsyms_callback,1,P
 kallsyms_on_each_symbol,1,P
@@ -1607,6 +1614,7 @@ print_bpf_insn,1,P
 print_graph_entry,1,P
 print_graph_headers_flags,1,P
 print_local_APIC,1,P
+print_reg_state,1,P
 print_s5_reset_status_mmio,1,P
 print_trace_header,1,P
 printk_kthreads_check_locked,1,P
