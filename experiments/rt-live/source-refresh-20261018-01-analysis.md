@@ -59,3 +59,15 @@ replacing that definition. The O0/O2/Os controls now also cover this case,with
 identical machine code and retained definition tags. The three current-task
 initializer/other storage obligations remain enforced. No new link has yet
 been credited in these diagnostic attempts.
+
+The catalog-free path also omitted the early native-boundary stage:late import
+reconciliation ran after checked pointer uses. The shared compiler now carries
+the explicit set and imports it before those checks,with per-unit catalog
+precedence preserved. The source-specific environment wrapper is removed.
+Twelve controls pass,including the actual shared compiler stage plan. In the
+preceding KVM attempt,tracing_record_cmdline reached verification but was
+refused for a possibly-null argument to trace_save_cmdline;set_power_ctl_ee_state
+was refused for unavailable mutex_lock. The other three roots still fail the
+current_task initializer obligation. No runtime link or execution is claimed
+from those source-admission diagnostics.
+[Early import controls](source-refresh-20261018-01-data/early-native-controls.csv).

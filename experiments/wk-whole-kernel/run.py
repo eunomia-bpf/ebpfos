@@ -463,7 +463,11 @@ def environment():
                 EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
                 P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
     env = SOURCE_CALLSITE_TYPES.environment(env)
-    return NATIVE_UNITS.environment(env) if NATIVE_UNITS else env
+    if NATIVE_UNITS:
+        return NATIVE_UNITS.environment(env)
+    if NATIVE_SET:
+        env['EBPFOS_NATIVE_SET'] = str(NATIVE_SET)
+    return env
 
 
 def preparation_linker_map(snapshot):
@@ -577,7 +581,7 @@ def stages(build, source, work):
     object_types = 'ebpfos-btf-object-types' if KERNEL_BUILD else 'ebpfos-btf-types'
     null_checks = ['null-checks'] if KERNEL_BUILD else []
     checked_uses = 'ebpfos-checked-null-uses,' if KERNEL_BUILD else ''
-    return ([('native-boundary', ['types'], 'ebpfos-native-set,verify')] if NATIVE_UNITS else []) + [
+    return ([('native-boundary', ['types'], 'ebpfos-native-set,verify')] if NATIVE_SET or NATIVE_UNITS else []) + [
         ('idioms', early, 'ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify'),
         ('assembly', ['kop-bindings', 'assembly'], 'ebpfos-koperation-bindings,p-x86-lower,verify'),
         *optimizer_stages(),
