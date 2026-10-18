@@ -13,11 +13,11 @@ __bpf_prog_get,17,P
 __bpf_map_area_alloc,16,P
 irqentry_enter,16,P
 irqentry_exit,16,P
+smp_call_function_single,16,P
 __htab_map_lookup_elem,15,P
 __anon_inode_getfd,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
-smp_call_function_single,13,P
 _dev_printk,12,P
 btf_type_id_size,12,P
 __bpf_dynptr_write,11,P
@@ -116,6 +116,7 @@ bpf_task_work_ctx_put,5,P
 btf_seq_show,5,P
 btf_type_resolve_ptr,5,P
 cpupri_set,5,P
+device_initialize,5,P
 ebpfos_fops_route_invoke,5,P
 find_event_file,5,P
 flush_tlb_one_user,5,P
@@ -127,6 +128,8 @@ lookup_address_in_pgd_attr,5,P
 memunmap,5,P
 nbcon_context_release,5,P
 nbcon_context_try_acquire,5,P
+perf_output_begin,5,P
+perf_output_end,5,P
 pm_qos_update_target,5,P
 push_stack,5,P
 reg_bounds_sync,5,P
@@ -189,7 +192,6 @@ clockevents_config,4,P
 compute_scc_callchain,4,P
 desc_read,4,P
 desc_update_last_finalized,4,P
-device_initialize,4,P
 devres_remove,4,P
 do_trap,4,P
 ebpfos_binding_put,4,P
@@ -204,6 +206,7 @@ mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 nbcon_kthreads_wake,4,P
 perf_aux_output_begin,4,P
+perf_event__output_id_sample,4,P
 perf_event_read_local,4,P
 range_tree_clear,4,P
 range_tree_set,4,P
@@ -341,8 +344,8 @@ microcode_loader_disabled,3,P
 pat_pagerange_is_ram,3,P
 pcpu_copy_value,3,P
 pebs_update_adaptive_cfg,3,P
-perf_output_begin,3,P
-perf_output_end,3,P
+perf_event_pid,3,P
+perf_event_tid,3,P
 perf_sched_cb_dec,3,P
 perf_sched_cb_inc,3,P
 print_graph_duration,3,P
@@ -611,6 +614,7 @@ desc_make_final,2,P
 desc_read_finalized_seq,2,P
 destroy_if_dynptr_stack_slot,2,P
 determine_cpu_tsc_frequencies,2,P
+dev_set_name,2,P
 devm_region_release,2,P
 devm_register_sys_off_handler,2,P
 disasm_kfunc_name,2,P
@@ -789,7 +793,6 @@ pcpu_init_value,2,P
 pebs_update_state,2,P
 percpu_counter_destroy_many,2,P
 perf_allow_kernel,2,P
-perf_event__output_id_sample,2,P
 perf_event_get,2,P
 perf_ibs_pmu_init,2,P
 perf_pmu_register,2,P
@@ -917,6 +920,7 @@ user_buffer_put,2,P
 user_single_step_report,2,P
 uts_proc_notify,2,P
 verbose_invalid_scalar,2,P
+visit_groups_merge,2,P
 wait_for_common_io,2,P
 wake_q_add_safe,2,P
 wakeup_preempt_dl,2,P
@@ -1041,6 +1045,7 @@ __early_set_events,1,P
 __emulate_vsyscall,1,P
 __find_event_file,1,P
 __free_by_rcu,1,P
+__free_perf_ctx_data_rcu,1,P
 __free_rcu,1,P
 __get_type_size,1,P
 __getparam_dl,1,P
@@ -1049,6 +1054,7 @@ __intel_shared_reg_get_constraints,1,P
 __kmalloc_large_noprof,1,P
 __lapic_update_tsc_freq,1,P
 __percpu_counter_compare,1,P
+__perf_event_stop,1,P
 __ptrace_detach,1,P
 __ptrace_link,1,P
 __put_task_struct,1,P
@@ -1439,6 +1445,7 @@ create_or_delete_trace_uprobe,1,P
 create_setup_data_node,1,P
 create_setup_data_nodes,1,P
 create_trace_instances,1,P
+ctx_event_to_rotate,1,P
 cyc2ns_init_boot_cpu,1,P
 cyc2ns_init_secondary_cpus,1,P
 cycles_to_nsec_safe,1,P
@@ -1454,7 +1461,6 @@ delayed_put_task_struct,1,P
 destroy_mem_alloc,1,P
 destroy_session,1,P
 detect_art,1,P
-dev_set_name,1,P
 devkmsg_emit,1,P
 devm_irq_desc_release,1,P
 devm_irq_domain_remove,1,P
@@ -1572,6 +1578,8 @@ enable_trigger_private_data_free,1,P
 enqueue_pushable_dl_task,1,P
 event_filter_pid_sched_process_exit,1,P
 event_filter_pid_sched_process_fork,1,P
+event_function.11313,1,P
+event_function_call,1,P
 event_trace_add_tracer,1,P
 event_trace_del_tracer,1,P
 event_trace_enable,1,P
@@ -1615,6 +1623,9 @@ fpu__init_system_early_generic,1,P
 fpu__init_system_generic,1,P
 fpu__init_system_xstate,1,P
 freader_cleanup,1,P
+free_cpc_rcu,1,P
+free_ctx,1,P
+free_epc_rcu,1,P
 free_equiv_cpu_table,1,P
 free_excl_cntrs,1,P
 free_filter_list_work,1,P
@@ -1711,6 +1722,7 @@ hw_perf_event_destroy,1,P
 icl_get_event_constraints,1,P
 idle_cull_fn,1,P
 idle_worker_timeout,1,P
+idr_cmpxchg,1,P
 ignore_task_cpu,1,P
 ignore_task_cpu.8189,1,P
 in_egroup_p,1,P
@@ -1921,12 +1933,16 @@ percpu_rwsem_wake_function,1,P
 perf_allow_cpu,1,P
 perf_assign_events,1,P
 perf_aux_output_skip,1,P
+perf_event__header_size,1,P
 perf_event_addr_filters_sync,1,P
 perf_event_create_kernel_counter,1,P
-perf_event_pid,1,P
+perf_event_ctx_lock_nested,1,P
 perf_event_print_debug,1,P
 perf_event_set_bpf_prog,1,P
-perf_event_tid,1,P
+perf_event_unthrottle,1,P
+perf_event_unthrottle_group,1,P
+perf_event_update_time,1,P
+perf_event_wakeup,1,P
 perf_ftrace_function_call,1,P
 perf_ibs_event_update,1,P
 perf_ibs_handle_irq,1,P
@@ -1936,10 +1952,13 @@ perf_ibs_stop,1,P
 perf_log_lost_samples,1,P
 perf_output_copy,1,P
 perf_output_copy_aux,1,P
+perf_output_read,1,P
 perf_output_sample,1,P
 perf_perm_irq_work_exit,1,P
+perf_pmu_free,1,P
 perf_pmu_resched,1,P
 perf_report_aux_output_id,1,P
+perf_uprobe_destroy,1,P
 pgtable_bad,1,P
 pi_state_update_owner,1,P
 pick_earliest_pushable_dl_task,1,P
@@ -1950,6 +1969,7 @@ pidfs_alloc_file,1,P
 pit_hpet_ptimer_calibrate_cpu,1,P
 pit_timer_init,1,P
 platform_power_off_notify,1,P
+pmu_dev_release,1,P
 pnc_latency_data,1,P
 poison_endbr,1,P
 pool_mayday_timeout,1,P
@@ -2068,6 +2088,7 @@ ring_buffer_subbuf_order_set,1,P
 ring_buffer_unmap,1,P
 romchecksum,1,P
 romsignature,1,P
+rotate_ctx,1,P
 rt_mutex_futex_unlock,1,P
 rt_mutex_handle_deadlock,1,P
 rt_mutex_postunlock,1,P
@@ -2185,6 +2206,7 @@ t_show.8201,1,P
 takeover_tasklets,1,P
 task_clear_jobctl_trapping,1,P
 task_contending,1,P
+task_function_call,1,P
 task_iter_init,1,P
 task_work_func_match,1,P
 tasklet_action,1,P
