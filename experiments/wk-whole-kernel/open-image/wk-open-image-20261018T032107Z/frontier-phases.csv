@@ -1,14 +1,14 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,606,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,488,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,203,U
+compile,native-boundary: outside original function lacks a checked native binding,619,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,495,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,212,U
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,12,P
+compile,codegen: unsupported argument ABI,6,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,4,V
 compile,codegen: BPF stack limit exceeded,4,U
 compile,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 compile,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 compile,assembly: typed CPU/context storage binding required,3,U
-compile,codegen: unsupported argument ABI,3,V
 compile,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 compile,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 compile,assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P
@@ -21,26 +21,26 @@ compile,codegen: aggregate returns are not supported,1,V
 compile,codegen: only small returns supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,167,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,169,V
 compiled load,ownership: # must be referenced or trusted,67,U
-compiled load,unresolved_symbol: unresolved extern or call binding,47,P
+compiled load,unresolved_symbol: unresolved extern or call binding,48,P
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",42,V
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,40,V
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,41,V
 compiled load,other: # type=scalar expected=fp,27,V
-compiled load,other: pointer store: destination is not writable,24,V
+compiled load,other: pointer store: destination is not writable,25,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,21,V
-compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,19,U
+compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,20,U
+compiled load,memory_bounds: access beyond BTF type bounds,17,V
+compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",17,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),17,V
-compiled load,memory_bounds: access beyond BTF type bounds,16,V
-compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",16,V
+compiled load,other: # cannot write into rdonly_untrusted_mem,16,V
 compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),15,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',14,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",13,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,12,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',12,V
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,11,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,11,V
 compiled load,offset_bounds: value -# makes ptr_ pointer be out of bounds,9,V
-compiled load,other: # cannot write into rdonly_untrusted_mem,9,V
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",9,V
 compiled load,other: pointer store: stored value is untrusted or expired,9,V
 compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",8,V
@@ -74,6 +74,7 @@ compiled load,memory_bounds: access beyond the end of member microcode (mend:#) 
 compiled load,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 compiled load,no_diagnostic,1,V
 compiled load,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
+compiled load,other: # cannot write into rdonly_mem,1,V
 compiled load,other: # pointer |= pointer prohibited,1,V
 compiled load,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 compiled load,other: invalid size of register spill,1,V
