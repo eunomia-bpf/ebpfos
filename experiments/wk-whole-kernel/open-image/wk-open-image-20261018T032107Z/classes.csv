@@ -2,16 +2,16 @@ cause,functions,owner
 native-boundary: outside original function lacks a checked native binding,2904,P
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1189,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,734,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,602,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,621,V
 ownership: # must be referenced or trusted,426,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,217,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,224,V
 pointer_provenance: # invalid mem access 'scalar',207,V
 other: pointer store: destination is not writable,134,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",130,V
 other: # type=scalar expected=fp,120,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),109,V
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,109,V
 unresolved_symbol: unresolved extern or call binding,106,P
-offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,102,V
 codegen: unsupported argument ABI,93,V
 memory_bounds: access beyond BTF type bounds,85,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",72,V

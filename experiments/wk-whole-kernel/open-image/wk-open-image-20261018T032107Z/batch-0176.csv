@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+11272,trace_event_raw_event_mm_vmscan_kswapd_sleep,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,41,V
+11273,perf_trace_mm_vmscan_kswapd_sleep,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,33,33,V
+11274,trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+11275,perf_trace_mm_vmscan_kswapd_reclaim_fail,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,37,37,V
+11276,trace_event_raw_event_mm_vmscan_kswapd_clear_hopeless,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+11277,perf_trace_mm_vmscan_kswapd_clear_hopeless,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,37,37,V
+11278,trace_event_raw_event_mm_vmscan_direct_reclaim_end_template,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+11279,perf_trace_mm_vmscan_direct_reclaim_end_template,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,36,36,V
+11280,trace_event_raw_event_mm_vmscan_direct_reclaim_begin_template,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,48,48,V
+11281,perf_trace_mm_vmscan_direct_reclaim_begin_template,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,40,40,V
+11282,trace_event_raw_event_mm_shrink_slab_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,90,90,V
+11283,perf_trace_mm_shrink_slab_start,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,82,82,V
+11284,trace_event_raw_event_mm_shrink_slab_end,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,83,83,V
+11285,perf_trace_mm_shrink_slab_end,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,76,76,V
+11286,__traceiter_mm_vmscan_write_folio,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+11287,__probestub_mm_vmscan_write_folio,1,admitted,0,,,,
+11288,__traceiter_mm_vmscan_wakeup_kswapd,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,V
+11289,__probestub_mm_vmscan_wakeup_kswapd,1,admitted,0,,,,
+11290,__traceiter_mm_vmscan_throttled,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,V
+11291,__probestub_mm_vmscan_throttled,1,admitted,0,,,,
+11292,__traceiter_mm_vmscan_reclaim_pages,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,V
+11293,__probestub_mm_vmscan_reclaim_pages,1,admitted,0,,,,
+11294,__traceiter_mm_vmscan_node_reclaim_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+11295,__probestub_mm_vmscan_node_reclaim_end,1,admitted,0,,,,
+11296,__traceiter_mm_vmscan_node_reclaim_begin,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,35,35,V
+11297,__probestub_mm_vmscan_node_reclaim_begin,1,admitted,0,,,,
+11298,__traceiter_mm_vmscan_lru_shrink_inactive,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,74,74,V
+11299,__probestub_mm_vmscan_lru_shrink_inactive,1,admitted,0,,,,
+11300,__traceiter_mm_vmscan_lru_shrink_active,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,82,82,V
+11301,__probestub_mm_vmscan_lru_shrink_active,1,admitted,0,,,,
+11302,__traceiter_mm_vmscan_lru_isolate,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,82,82,V
+11303,__probestub_mm_vmscan_lru_isolate,1,admitted,0,,,,
+11304,__traceiter_mm_vmscan_kswapd_wake,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,35,35,V
+11305,__probestub_mm_vmscan_kswapd_wake,1,admitted,0,,,,
+11306,__traceiter_mm_vmscan_kswapd_sleep,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+11307,__probestub_mm_vmscan_kswapd_sleep,1,admitted,0,,,,
+11308,__traceiter_mm_vmscan_kswapd_reclaim_fail,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,V
+11309,__probestub_mm_vmscan_kswapd_reclaim_fail,1,admitted,0,,,,
+11310,__traceiter_mm_vmscan_kswapd_clear_hopeless,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,V
+11311,__probestub_mm_vmscan_kswapd_clear_hopeless,1,admitted,0,,,,
+11312,__traceiter_mm_vmscan_direct_reclaim_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+11313,__probestub_mm_vmscan_direct_reclaim_end,1,admitted,0,,,,
+11314,__traceiter_mm_vmscan_direct_reclaim_begin,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+11315,__probestub_mm_vmscan_direct_reclaim_begin,1,admitted,0,,,,
+11316,__traceiter_mm_shrink_slab_start,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+11317,__probestub_mm_shrink_slab_start,1,admitted,0,,,,
+11318,__traceiter_mm_shrink_slab_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+11319,__probestub_mm_shrink_slab_end,1,admitted,0,,,,
+11320,__bpf_trace_mm_vmscan_write_folio,1,admitted,0,,,,
+11321,__bpf_trace_mm_vmscan_wakeup_kswapd,1,admitted,0,,,,
+11322,__bpf_trace_mm_vmscan_throttled,1,admitted,0,,,,
+11323,__bpf_trace_mm_vmscan_reclaim_pages,1,admitted,0,,,,
+11324,__bpf_trace_mm_vmscan_direct_reclaim_end_template,1,admitted,0,,,,
+11325,__bpf_trace_mm_vmscan_node_reclaim_begin,1,admitted,0,,,,
+11326,__bpf_trace_mm_vmscan_lru_shrink_inactive,1,admitted,0,,,,
+11327,__bpf_trace_mm_vmscan_lru_shrink_active,1,admitted,0,,,,
+11328,__bpf_trace_mm_vmscan_lru_isolate,1,admitted,0,,,,
+11329,__bpf_trace_mm_vmscan_kswapd_wake,1,admitted,0,,,,
+11330,__bpf_trace_mm_vmscan_kswapd_sleep,1,admitted,0,,,,
+11331,__bpf_trace_mm_vmscan_kswapd_reclaim_fail,1,admitted,0,,,,
+11332,__bpf_trace_mm_vmscan_kswapd_clear_hopeless,1,admitted,0,,,,
+11333,__bpf_trace_mm_vmscan_direct_reclaim_begin_template,1,admitted,0,,,,
+11334,__bpf_trace_mm_shrink_slab_start,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+11335,__bpf_trace_mm_shrink_slab_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
