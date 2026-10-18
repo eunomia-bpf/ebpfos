@@ -1,0 +1,8 @@
+check,passed,detail
+tool_value-effects-control,1,SOURCE_ASSEMBLY_VALUE_EFFECT_CONTROLS 152
+tool_atomic-field-controls,1,ATOMIC_STACK_FIELD_VALUE_CHECKS 28
+separate_native_record_receipt,1,2048 complete records remain in compressed archive
+retired_paths_absent,1,4092 files/links
+no_active_reader,1,fd/map/cwd/exe scan
+canonical_and_foreign_removed,1,0; only enumerated U paths
+own_build_count,1,0
