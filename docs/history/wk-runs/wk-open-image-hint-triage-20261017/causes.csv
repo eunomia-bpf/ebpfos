@@ -1,8 +1,8 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,865,U,865,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',408,U,408,0
+hint-able,1,ownership: # must be referenced or trusted,872,U,872,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',419,U,419,0
 hint-able,3,other: pointer store: destination is not writable,210,U,210,0
-hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,158,V,158,0
+hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,159,V,159,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",130,V,130,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,107,U,107,0
 hint-able,7,other: # cannot write into rdonly_untrusted_mem,103,U,103,0
@@ -45,10 +45,10 @@ hint-able,43,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, 
 hint-able,44,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
 not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],760,P,0,760
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],513,P,513,0
-not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",166,U,166,0
+not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",168,U,168,0
 not hint-able,4,caller_contract: BTF object/offset requirement not met,160,WK/V,0,160
 not hint-able,5,other: # type=scalar expected=fp,126,P/V,85,41
-not hint-able,6,memory_bounds: access beyond BTF type bounds,120,U,120,0
+not hint-able,6,memory_bounds: access beyond BTF type bounds,121,U,121,0
 not hint-able,7,unresolved_symbol: unresolved extern or call binding,118,P,0,118
 not hint-able,8,caller_contract: incompatible user-address representation,111,WK/V,0,111
 not hint-able,9,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],108,P,108,0
@@ -69,19 +69,19 @@ not hint-able,23,btf_prototype: arg## reference type('<symbol>') size cannot be 
 not hint-able,24,pointer_provenance: # bitwise operator &= on pointer prohibited,17,U,17,0
 not hint-able,25,other: pointer store: immediate is not a nullable null pointer,16,U,16,0
 not hint-able,26,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),16,V,16,0
-not hint-able,27,native_argument: kernel function <symbol> args## pointer type INT char is not supported,14,P,14,0
-not hint-able,28,native_argument: kernel function <symbol> args## pointer type PTR  is not supported,14,P,14,0
-not hint-able,29,other: arg# expected pointer to func,14,SC,14,0
-not hint-able,30,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),14,V,14,0
+not hint-able,27,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),15,V,15,0
+not hint-able,28,native_argument: kernel function <symbol> args## pointer type INT char is not supported,14,P,14,0
+not hint-able,29,native_argument: kernel function <symbol> args## pointer type PTR  is not supported,14,P,14,0
+not hint-able,30,other: arg# expected pointer to func,14,SC,14,0
 not hint-able,31,call_structure: recursive call,13,SC,0,13
 not hint-able,32,other: math between trusted_ptr_ pointer and # is not allowed,13,U,13,0
 not hint-able,33,return_abi: At subprogram exit the register # is not a scalar value (mem),11,V,11,0
 not hint-able,34,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),11,V,11,0
 not hint-able,35,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,10,P,0,10
 not hint-able,36,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),10,V,10,0
-not hint-able,37,"typed_pointer_offset: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",9,U,9,0
-not hint-able,38,caller_contract: incompatible address space,8,WK/V,0,8
-not hint-able,39,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),8,V,8,0
+not hint-able,37,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),10,V,10,0
+not hint-able,38,"typed_pointer_offset: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",9,U,9,0
+not hint-able,39,caller_contract: incompatible address space,8,WK/V,0,8
 not hint-able,40,loop_bound: infinite loop detected at insn #,7,U,7,0
 not hint-able,41,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),7,V,7,0
 not hint-able,42,caller_contract: global signature exceeds argument ABI,5,U,0,5
