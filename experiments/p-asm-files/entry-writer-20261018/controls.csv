@@ -1,0 +1,5 @@
+check,verdict,scope
+ABI family host controls,35 pass,host only
+first string-attribute build,failed:enum-only Argument API,host only;no execution credit
+same installed instructions,18 equal,before/after real source objects
+source field rows,17 equal;3 unchanged tty stores newly described;0 removed,BTF field coordinates and unchanged instructions

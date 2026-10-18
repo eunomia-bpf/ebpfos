@@ -1,0 +1,11 @@
+function,native_kind,native_type,native_bytes,compiled_byte_view,scope,advanced
+bpf_insn_array_release,4,bpf_map,320,336,complete payload retested,True
+param_get_trace_state,1,char,1,13,complete payload retested,False
+param_get_event_clearing,1,char,1,8,complete payload retested,False
+min_vruntime_cb_rotate,4,rb_node,24,240,complete payload retested,True
+fast_mix,1,unsigned long,8,32,complete payload retested,False
+get_avenrun,1,unsigned long,8,24,complete payload retested,False
+set_tracefs_inode_owner,4,inode,504,536,complete payload retested,True
+tracefs_drop_inode,4,inode,504,536,complete payload retested,True
+idle_inject_timer_fn,4,hrtimer,80,88,earlier source rejection retained,False
+__range_it_augment_rotate,4,rb_node,24,64,complete payload retested,True

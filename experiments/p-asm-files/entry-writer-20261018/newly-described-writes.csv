@@ -1,0 +1,4 @@
+function,btf_id,record,field,offset,size,reason
+tty_termios_encode_baud_rate.bounded.step,46856,ktermios,c_cflag,8,4,unchanged stores now retain native field coordinates
+tty_termios_encode_baud_rate.bounded.step,46856,ktermios,c_ispeed,36,4,unchanged stores now retain native field coordinates
+tty_termios_encode_baud_rate.bounded.step,46856,ktermios,c_ospeed,40,4,unchanged stores now retain native field coordinates

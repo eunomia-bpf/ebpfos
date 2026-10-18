@@ -245,8 +245,8 @@ int main(int argc,char **argv){
   // successful draft; a refused function keeps its original body and ABI.
   function=trial->getFunction(name);
   unsigned pointees=function && (status=="registers_restored" || status=="already_registers") ?
-      component_link::restoreNativeReadPointees(*function,types):0;
-  row["native_read_pointees_restored"]=int(pointees);
+      component_link::restoreNativePointees(*function,types):0;
+  row["native_pointees_restored"]=int(pointees);
   if(status=="registers_restored" || pointees)module=std::move(trial);
   failed|=status=="entry_inline_failed"||status=="entry_inline_retained_callers"||status=="packet_reader_inline_failed";
   row["status"]=status;rows.push_back(std::move(row));

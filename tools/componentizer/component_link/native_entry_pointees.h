@@ -6,11 +6,11 @@
 #include <llvm/IR/DIBuilder.h>
 
 namespace component_link {
-// A read graph can erase a record formal to untrusted void memory. At a native
-// entry, recover only the record already shared by the saved source signature
-// and the actual native prototype. Keep the untrusted contract and reverify the
-// resulting program normally; no instruction, trust or writer row is added.
-inline unsigned restoreNativeReadPointees(llvm::Function &function,
+// Lowered memory graphs can erase native record formals to void or generated
+// writer buffers. Recover only the record already shared by the saved source
+// signature and actual native prototype. Preserve every supported argument tag
+// and reverify normally; no instruction or writer row is added.
+inline unsigned restoreNativePointees(llvm::Function &function,
                                          ebpfos::ImageTypes &types) {
   using namespace llvm;
   auto *scope=function.getSubprogram();
@@ -33,11 +33,33 @@ inline unsigned restoreNativeReadPointees(llvm::Function &function,
     auto *source=dyn_cast_or_null<DIType>(logical->getTypeArray()[index]);
     if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
         !current || current->getTag()!=dwarf::DW_TAG_pointer_type ||
-        current->getBaseType() || !current->getAnnotations().empty() ||
+        !current->getAnnotations().empty() ||
         (current->getDWARFAddressSpace() && *current->getDWARFAddressSpace()) ||
         current->getSizeInBits()!=64 || argument.hasByValAttr() ||
         argument.hasAttribute(Attribute::ByRef) || argument.hasStructRetAttr() ||
         argument.hasInAllocaAttr() || argument.hasAttribute(Attribute::Preallocated))continue;
+    bool erased=!current->getBaseType(),writer=false;
+    if (auto *array=dyn_cast_or_null<DICompositeType>(current->getBaseType());
+        array && array->getTag()==dwarf::DW_TAG_array_type) {
+      auto *byte=dyn_cast_or_null<DIBasicType>(array->getBaseType());
+      uint64_t extent=0;
+      for (StringRef name:{"ebpfos.enclosing.writer.extent","ebpfos.byte.writer.extent"}) {
+        auto marker=function.getAttributes().getParamAttr(argument.getArgNo(),name);uint64_t bytes=0;
+        if (marker.isStringAttribute() && !marker.getValueAsString().getAsInteger(10,bytes))
+          extent=std::max(extent,bytes);
+      }
+      if (byte && byte->getSizeInBits()==8 &&
+          (byte->getEncoding()==dwarf::DW_ATE_unsigned_char ||
+           byte->getEncoding()==dwarf::DW_ATE_unsigned) &&
+          extent && extent<=UINT64_MAX/8 && array->getSizeInBits()==extent*8 &&
+          array->getElements().size()==1) {
+        auto *range=dyn_cast<DISubrange>(array->getElements()[0]);
+        auto *count=range ? range->getCount().dyn_cast<ConstantInt *>():nullptr;
+        auto *lower=range ? range->getLowerBound().dyn_cast<ConstantInt *>():nullptr;
+        writer=count && lower && lower->isZero() && count->getValue()==extent;
+      }
+    }
+    if (!erased && !writer)continue;
     unsigned nativeId=btf_params(prototype)[index-1].type;
     auto *pointer=types.image.type(types.image.strip(nativeId));
     auto *record=pointer && btf_is_ptr(pointer) ?
@@ -68,7 +90,7 @@ inline unsigned restoreNativeReadPointees(llvm::Function &function,
       }
       // These tags survive verbatim. Recovering a layout does not discharge
       // them: ordinary loading and the cold native contract still check them.
-      conflict|=!untrusted || (nonnull && nullable);
+      conflict|=(erased && !untrusted) || (nonnull && nullable);
     };
     for (DINode *node:scope->getRetainedNodes())
       if (auto *variable=dyn_cast<DILocalVariable>(node))inspect(variable);

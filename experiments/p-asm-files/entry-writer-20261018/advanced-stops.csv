@@ -1,0 +1,6 @@
+function,entry_type_before,entry_type_after,stage,errno,native_root_bytes,access_offset,access_bytes,reason,raw_log
+min_vruntime_cb_rotate,emitted_native_contract_argument_0,prepared,program_load,-13,24,32,8,enclosing-object extent not established,results/p-entry-writer-20261018/after/runtime/compiled/candidate1.verifier.gz
+__range_it_augment_rotate,emitted_native_contract_argument_0,prepared,program_load,-13,24,56,4,enclosing-object extent not established,results/p-entry-writer-20261018/after/runtime/compiled/candidate6.verifier.gz
+bpf_insn_array_release,emitted_native_contract_argument_0,prepared,program_load,-13,320,320,4,enclosing-object extent not established,results/p-entry-writer-20261018/after/runtime/compiled/candidate7.verifier.gz
+set_tracefs_inode_owner,emitted_native_contract_argument_0,prepared,program_load,-13,504,520,8,enclosing-object extent not established,results/p-entry-writer-20261018/after/runtime/compiled/candidate8.verifier.gz
+tracefs_drop_inode,emitted_native_contract_argument_0,prepared,program_load,-13,504,520,8,enclosing-object extent not established,results/p-entry-writer-20261018/after/runtime/compiled/candidate11.verifier.gz

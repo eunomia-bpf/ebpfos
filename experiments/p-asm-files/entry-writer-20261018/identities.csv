@@ -1,0 +1,6 @@
+role,path,sha256
+canonical image,/workspaces/canonical/rt-runtime-refusal-20261018-01/bzImage,64635870de1fbe3277dbaed6fa8fa9ce9b8d01f3409a82169917e486054e8a2c
+canonical BTF,/workspaces/canonical/rt-runtime-refusal-20261018-01/vmlinux,9ff45e6ae4fc982b059554ed6a9233331cd05fc80fcd5529d2764fac4f698576
+before entry tool,/workspaces/repository/.build/p-native-binding-bulk-20261014/entry-writer-20261018/register-entry-before,a93c3820ab8f924655e8d53fc55a50657e923ce1226ac4a520774ebd2e5d26f2
+after entry tool,/workspaces/repository/.build/p-native-binding-bulk-20261014/entry-writer-20261018/register-entry-after,8a81099145d2e7d9eef516e458f736ccf0e2c65d743a656edf67605388702a6a
+shared entry-sites tool,/workspaces/repository/.build/p-native-binding-bulk-20261014/entry-writer-20261018/entry-points,743016fac714340f33cb149f0378167c74ecd3457163f92ab4599ed97acce3c4
