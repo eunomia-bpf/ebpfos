@@ -22,10 +22,11 @@ python3 tools/rt.py batch --snapshot FUNCTIONS.json --build-inputs INPUTS.json \
   --work .build/RT/batch --out results/RT-batch --retire-staging
 ```
 
-`batch` defaults to the named service and performs link-all, unlink, and two
-rollbacks, with a workload differential at every switch point. Its explicit
-`--interface batch` mode retains the older streaming transport for existing
-receipts. `experiments/rt-live/ondemand_run.py` and `component_run.py` are
+`batch` defaults to the named service. One snapshot performs link-all, unlink,
+and two rollbacks. Multiple `--snapshot` arguments offer new/changed candidates
+from each successive snapshot through the same resident service, then unlink,
+restore, and unlink the accumulated selection. Every switch point runs a native
+differential. `--interface batch` remains only for legacy transport receipts. `experiments/rt-live/ondemand_run.py` and `component_run.py` are
 compatibility wrappers; owned KVM transport is in `runtime/pipeline.py`, batch
 orchestration in `runtime/batch.py`, and cold adapters in `runtime/host/`.
 The older per-process loader uses the same `rt_function_candidate` operation.
@@ -51,6 +52,29 @@ Commands use the same protocol for both scopes:
 {"op":"rollback"}
 {"op":"status"}
 ```
+
+A link request can offer a new catalog at its switch point:
+
+```json
+{"op":"link","functions":["__x64_sys_mmap"],"catalog":"next-functions.json"}
+```
+
+For `run`, catalog paths are relative to the host command file, and candidate
+paths are relative to that catalog. The shared transport stages both catalogs
+and artifacts. The raw guest protocol takes guest paths. Missing catalog
+requests retain their live refusal replies. In task scope, an explicit catalog
+loads/verifies fresh candidates and replaces selected bindings in one immutable
+view. Rollback retains and restores the previous view and binding indices;
+failed offers leave it selected. `bindings` reports session-local candidate
+indices, not a verification credential. Without a catalog, a link uses the
+startup offers and keeps already selected bindings.
+
+Global scope accepts new names from later catalogs. An explicit offer for a
+resident name returns `version_refresh_unsupported` (-95), preserving the old
+binding; global same-name replacement is not implemented by this extension.
+[Catalog refresh evidence](../rt-live/named-refresh-analysis.md) includes the
+refusal and both successful paths. No application effects are inverted by a
+code-only rollback.
 
 `link_all` offers the catalog. Requests check the actual current-image verifier
 load, native entry and allowed execution context. Replies give each offered
@@ -80,7 +104,10 @@ with no declared comparisons earns no differential credit.
 Optional `RT_LINK_COUNT_PLAN`/`RT_LINK_COUNT_OBJECT` in a session's
 `environment` attach existing removable counters; the plan needs `function`,
 `slot`, `result_bits` and `scalar_differential` for each sample. Counter outputs
-are separate per session. No new timing study is enabled by default; unsampled
+are separate per session. Multiple loaded copies of one compiled name share
+an aggregate counter, reported once per slot (not once per attachment). These
+counts include cold controller calls if its selected view uses that function.
+No new timing study is enabled by default; unsampled
 costs remain unavailable. [Framework-port evidence](../rt-live/framework-port-analysis.md)
 records the global and task migrations, initial failures and remaining gaps.
 

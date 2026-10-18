@@ -2,33 +2,36 @@
 #ifndef RT_TASK_LINK_SERVICE_H
 #define RT_TASK_LINK_SERVICE_H
 #include "../../experiments/rt-live/task_view_trial.h"
+#include "command_catalog.h"
 class RtTaskLinkService {
- struct Saved {int descriptor;std::set<std::string> names;};
+ using Selection=std::map<std::string,size_t>;
+ struct Saved {int descriptor;Selection bindings;};
  const llvm::json::Array &catalog;btf *native;Loaded manager;std::string output;
- std::map<std::string,RtFunctionCandidate> candidates;std::set<std::string> selected;
+ std::vector<RtFunctionCandidate> candidates;Selection selected;
  rt_task_view_owner owner=RT_TASK_VIEW_OWNER_INITIALIZER;
  std::vector<Saved> history;RtObserver observer;bool observing=false;unsigned serial=0;
  std::ofstream journal;
  static const char *reason(int rc){return rc==-ENOENT?"missing_native_entry":rc==-EPROTOTYPE||rc==-EINVAL||rc==-ENOTUNIQ?"entry_check":rc==-EOPNOTSUPP?"execution_context":"runtime_refusal";}
  int request_view(rt_task_request &r,const std::string &label){int rc=rt_task_view_request(manager.object,&r);journal<<label<<','<<rc<<','<<owner.active<<','<<owner.current<<','<<selected.size()<<'\n';journal.flush();return rc;}
- llvm::json::Object prepare(const std::string &name){
-  if(candidates.count(name))return llvm::json::Object{{"function",name},{"reason","ready"},{"stage","resident"},{"errno",0},{"applied",false}};
+ llvm::json::Object prepare(const std::string &name,const llvm::json::Array &offers,bool refresh,size_t &position){
+  auto found=selected.find(name);
+  if(!refresh&&found!=selected.end()){position=found->second;return llvm::json::Object{{"function",name},{"reason","ready"},{"stage","resident"},{"errno",0},{"applied",false}};}
   int nid=btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC);
   auto refused=[&](const char *kind,const char *stage,int rc){return llvm::json::Object{{"function",name},{"reason",kind},{"stage",stage},{"errno",rc},{"applied",false}};};
   if(nid<=0)return refused("missing_native_entry","native_entry",-ENOENT);
-  const llvm::json::Object *row=nullptr;for(auto &v:catalog)if(auto *r=v.getAsObject())if(r->getString("function")==name){if(row)return refused("ambiguous_candidate","catalog",-EEXIST);row=r;}
+  const llvm::json::Object *row=nullptr;for(auto &v:offers)if(auto *r=v.getAsObject())if(r->getString("function")==name){if(row)return refused("ambiguous_candidate","catalog",-EEXIST);row=r;}
   if(!row||row->getString("status")!="emitted")return refused("not_verified_current_image","catalog",-ENOENT);
   auto candidate=rt_function_candidate(*row,native,LoadContext::syscall,output+"/candidate"+std::to_string(++serial));
   if(candidate.result){int rc=candidate.result;bool failed=candidate.program.rc;close(candidate.program);return refused(failed?rt_candidate_load_reason(rc):"entry_check","program_load",rc);}
   rt_task_request r{};r.operation=1;r.count=1;r.generation=serial;r.sources[0]={unsigned(candidate.program.fd),unsigned(candidate.native_id),unsigned(candidate.compiled_id)};
   int fd=request_view(r,"prepare-"+name);if(fd<0){close(candidate.program);return refused(reason(fd),"cold_link",fd);}::close(fd);
   if(observing)observer.attach(candidate.program.fd,name,1);
-  candidates.emplace(name,candidate);return llvm::json::Object{{"function",name},{"reason","ready"},{"stage","current_image_verified"},{"errno",0},{"applied",false}};
+  position=candidates.size();candidates.push_back(candidate);return llvm::json::Object{{"function",name},{"reason","ready"},{"stage","current_image_verified"},{"errno",0},{"applied",false}};
  }
- int publish(const std::set<std::string> &next){
+ int publish(const Selection &next){
   if(next.size()>RT_TASK_EXPORTS)return -E2BIG;
   rt_task_request r{};r.operation=1;r.count=next.size();r.generation=++serial;unsigned slot=0;
-  for(auto &name:next){auto &c=candidates.at(name);r.sources[slot++]={unsigned(c.program.fd),unsigned(c.native_id),unsigned(c.compiled_id)};}
+  for(auto &[name,index]:next){auto &c=candidates.at(index);r.sources[slot++]={unsigned(c.program.fd),unsigned(c.native_id),unsigned(c.compiled_id)};}
   int fd=next.empty()?-1:request_view(r,"compose");if(!next.empty()&&fd<0)return fd;
   // Arm the existing caller-owned journal before selection; a lost reply keeps
   // both code leases and blocks further work until explicit recovery.
@@ -47,19 +50,22 @@ public:
   if(op=="rollback"){
    if(owner.active)error=rt_task_view_trial_finish(&owner,manager.object,0);
    else if(history.empty())error=-ENOENT;
-   else{auto &saved=history.back();error=rt_task_view_owner_choose(&owner,manager.object,saved.descriptor);if(!error){selected=saved.names;if(saved.descriptor>=0)::close(saved.descriptor);history.pop_back();}}
+   else{auto &saved=history.back();error=rt_task_view_owner_choose(&owner,manager.object,saved.descriptor);if(!error){selected=saved.bindings;if(saved.descriptor>=0)::close(saved.descriptor);history.pop_back();}}
   }else if(op=="status"){}
   else if(op=="link"||op=="unlink"||op=="link_all"){
    if(owner.active)error=-EOWNERDEAD;
    else{
+    RtCommandCatalog offered(command,catalog);
+    if(offered.error)error=offered.error;
+    if(op=="unlink"&&command.get("catalog"))error=-EINVAL;
     std::vector<std::string> names;std::set<std::string> seen;
-    if(op=="link_all"){for(auto &v:catalog)if(auto *r=v.getAsObject())if(auto n=r->getString("function"))names.push_back(n->str());}
+    if(op=="link_all"){for(auto &v:*offered.rows)if(auto *r=v.getAsObject())if(auto n=r->getString("function"))names.push_back(n->str());}
     else if(auto *list=command.getArray("functions")){for(auto &v:*list){auto n=v.getAsString();if(!n){error=-EINVAL;break;}names.push_back(n->str());}}else error=-EINVAL;
     auto next=selected;
     if(!error)for(auto &name:names){
      if(!seen.insert(name).second){outcomes.push_back(llvm::json::Object{{"function",name},{"reason","duplicate_request"},{"stage","selection"},{"errno",0},{"applied",false}});continue;}
      if(op=="unlink"){bool changed=next.erase(name);outcomes.push_back(llvm::json::Object{{"function",name},{"reason",changed?"unlinked":"not_owned"},{"stage","selection"},{"errno",0},{"applied",bool(changed)}});}
-     else{auto r=prepare(name);if(r.getInteger("errno").value_or(-EINVAL)){partial=true;}else{bool changed=next.insert(name).second;r["reason"]=changed?"linked":"already_linked";r["applied"]=changed;}outcomes.push_back(std::move(r));}
+     else{size_t position=0;auto r=prepare(name,*offered.rows,offered.supplied(),position);if(r.getInteger("errno").value_or(-EINVAL)){partial=true;}else{auto previous=next.find(name);bool changed=previous==next.end()||previous->second!=position;bool replaced=previous!=next.end()&&changed;next[name]=position;r["reason"]=replaced?"replaced":changed?"linked":"already_linked";r["candidate"]=int64_t(position);r["applied"]=changed;}outcomes.push_back(std::move(r));}
     }
     if(!error&&next!=selected){
      int previous=owner.current<0?-1:fcntl(owner.current,F_DUPFD_CLOEXEC,0);
@@ -69,11 +75,12 @@ public:
     if(error)for(auto &v:outcomes)if(auto *r=v.getAsObject()){if(r->getBoolean("applied").value_or(false)){(*r)["applied"]=false;(*r)["reason"]=reason(error);(*r)["errno"]=error;(*r)["stage"]="publication";}}
    }
   }else error=-EINVAL;
-  llvm::json::Array active;for(auto &n:selected)active.push_back(n);
+  if(error&&outcomes.empty()&&command.get("catalog")&&(op=="link"||op=="link_all"))outcomes=rt_catalog_request_refusals(command,error);
+  llvm::json::Array active,bindings;for(auto &[name,index]:selected){active.push_back(name);bindings.push_back(llvm::json::Object{{"function",name},{"candidate",int64_t(index)}});}
   return llvm::json::Object{{"op",op},{"scope","task"},{"errno",error},{"reason",owner.active?"recovery_required":error?"runtime_refusal":partial?"partial":"complete"},
-   {"recovery_pending",bool(owner.active)},{"partial",partial&&!error},{"active",std::move(active)},{"functions",std::move(outcomes)}};
+   {"recovery_pending",bool(owner.active)},{"partial",partial&&!error},{"active",std::move(active)},{"bindings",std::move(bindings)},{"functions",std::move(outcomes)}};
  }
- int finish(){int rc=owner.active?rt_task_view_trial_finish(&owner,manager.object,0):0;if(!rc)rc=rt_task_view_owner_close(&owner,manager.object);if(observing)observer.finish();for(auto &s:history)if(s.descriptor>=0)::close(s.descriptor);for(auto &[n,c]:candidates)close(c.program);close(manager);return rc;}
+ int finish(){int rc=owner.active?rt_task_view_trial_finish(&owner,manager.object,0):0;if(!rc)rc=rt_task_view_owner_close(&owner,manager.object);if(observing)observer.finish();for(auto &s:history)if(s.descriptor>=0)::close(s.descriptor);for(auto &c:candidates)close(c.program);close(manager);return rc;}
 };
 static int rt_task_link_service(const char *catalog,const char *manager,const char *commands,const char *output){
  auto bytes=llvm::MemoryBuffer::getFile(catalog);if(!bytes)return 2;auto parsed=llvm::json::parse((*bytes)->getBuffer());if(!parsed||!parsed->getAsArray())return 2;

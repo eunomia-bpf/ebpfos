@@ -124,17 +124,8 @@ def run_plan(arguments):
     sessions=plan.get('sessions',[])
     for job in sessions:
         if job.get('scope','global')not in ['global','task']:raise ValueError('scope must be global or task')
-    for i,job in enumerate(sessions):
-        catalog=json.loads(path(job['catalog']).read_text());rows=[]
-        for j,row in enumerate(catalog):
-            row=dict(row)
-            for key in ['object','fields']:
-                if key in row:
-                    name=f'candidate-{i}-{j}-{key}';files[name]=Path(row[key])if Path(row[key]).is_file()else (path(job[key+'-base'])if key+'-base'in job else path(job['catalog']).parent)/row[key].lstrip('/')
-                    row[key]='/'+name
-            rows.append(row)
-        dest=work/f'catalog-{i}.json';dest.write_text(json.dumps(rows));files[dest.name]=dest
-        files[f'commands-{i}.jsonl']=path(job['commands'])
+    from runtime.catalogs import stage_sessions
+    stage_sessions(sessions,base,work,files)
     def launch(arm):
         lines=['/bin/busybox --install -s /bin','mkdir -p /tmp']
         if arm=='native':lines+=[plan['native']]
@@ -143,7 +134,7 @@ def run_plan(arguments):
             for i,job in enumerate(sessions):
                 directory=f'/output/session-{i}';scope=job.get('scope','global');manager=plan['task_manager']if scope=='task'else plan['manager']
                 prefix=job.get('environment','')
-                lines += [f'mkdir -p {directory}',f'{prefix} /{plan["controller"]} /catalog-{i}.json /{manager} commands /commands-{i}.jsonl {directory} {scope} > {directory}/commands.jsonl 2> {directory}/stderr &',f'p{i}=$!'];pids.append(i)
+                lines += [f'mkdir -p {directory}',f'{prefix} /{plan["controller"]} {job["_guest_catalog"]} /{manager} commands /commands-{i}.jsonl {directory} {scope} > {directory}/commands.jsonl 2> {directory}/stderr &',f'p{i}=$!'];pids.append(i)
             for i in pids:lines += [f'wait "$p{i}"; result=$?',f'echo "$result" > /output/session-{i}/rc',f'[ "$result" -eq 0 ] || session_failed=1']
         else:lines += [plan['compiled']]
         lines += ['echo "$session_failed" > /output/launch.rc']if arm=='compiled'and sessions else ['echo $? > /output/launch.rc']

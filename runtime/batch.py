@@ -122,7 +122,6 @@ def main():
  if a.batch_size<=0:p.error('--batch-size must be positive')
  if a.commands and a.interface!='named':p.error('--commands requires --interface named')
  if a.interface=='named':
-  if len(a.snapshot)!=1:p.error('named replay consumes one prepared catalog; streaming remains a batch operation')
   if a.arm and a.arm!=['native','compiled']:p.error('named differential replay requires native then compiled arms')
   if a.sample_size and not a.count_only:p.error('named observations currently support --count-only')
  if a.sample_size and not a.build_inputs:p.error('sampled run requires build-inputs')
@@ -202,8 +201,18 @@ def main():
  packed(o/'snapshots.json.gz',json.dumps(snapshots).encode());packed(o/'input-files.json.gz',json.dumps({k:str(v)for k,v in files.items()}).encode())
  if a.interface=='named':
   names=sorted(by_name)
-  commands=([json.loads(line)for line in a.commands.read_text().splitlines()if line.strip()]if a.commands else
-            [dict(op='link_all'),dict(op='unlink',functions=names),dict(op='rollback'),dict(op='rollback')])
+  if a.commands:commands=[json.loads(line)for line in a.commands.read_text().splitlines()if line.strip()]
+  else:
+   commands=[dict(op='link_all')];previous={row['function']:(row.get('object'),row.get('fields'))for row in snapshots[0]if row.get('status')=='emitted'}
+   # Each snapshot is a switch point on the same resident interface. Offer new
+   # names and changed artifacts; global same-name refresh reports its refusal
+   # rather than silently reusing a cached version. Unchanged names stay bound.
+   for index,rows in enumerate(snapshots[1:],1):
+    current={row['function']:(row.get('object'),row.get('fields'))for row in rows if row.get('status')=='emitted'}
+    arrivals=sorted(name for name,artifact in current.items()if previous.get(name)!=artifact)
+    commands.append(dict(op='link',functions=arrivals,catalog=f'/snapshot{index}.json')if arrivals else dict(op='status'))
+    previous.update(current)
+   commands += [dict(op='unlink',functions=names),dict(op='rollback'),dict(op='rollback')if len(snapshots)==1 else dict(op='unlink',functions=names)]
   if any(command.get('op')not in ['link','link_all','unlink','status','rollback']for command in commands):
    p.error('unsupported named command')
   command_file=w/'commands.jsonl';command_file.write_text(''.join(json.dumps(command)+'\n'for command in commands));files[command_file.name]=command_file

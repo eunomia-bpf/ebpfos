@@ -40,7 +40,10 @@ public:
     if(starts<0)starts=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"starts")));
     if(records<0)records=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"records")));
    }
-   watches.push_back(watch);slots.push_back({name,slot,version});
+   watches.push_back(watch);
+   // Copies of one compiled name intentionally share an aggregate counter.
+   // Keep every attachment, but emit/read that map key only once per label.
+   if(std::none_of(slots.begin(),slots.end(),[&](auto &s){return s.name==name&&s.key==slot&&s.version==version;}))slots.push_back({name,slot,version});
   }
  }
  void native(){for(auto &cfg:plan)attach(0,cfg.name,0);}

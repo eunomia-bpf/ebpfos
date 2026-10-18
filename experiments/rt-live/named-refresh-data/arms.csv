@@ -1,0 +1,11 @@
+run,arm,workload_checks,failed,peak_task_exports,workload_windows
+task,native,736,0,0,8
+task,compiled,736,0,31,8
+counter-before,native,736,0,0,8
+counter-before,compiled,736,0,31,8
+final,native,736,0,0,8
+final,compiled,736,0,31,8
+batch-final,native,1,0,,1
+batch-final,compiled,7,0,,7
+global-refusal,native,1,0,,1
+global-refusal,compiled,7,0,,7

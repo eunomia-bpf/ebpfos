@@ -1,0 +1,2 @@
+commit,whole_image_union,scheduler,BusyBox,rt_gain,scope
+8373f73d9d3ab12c5d1e92a0a8b37b1445a44ebf,3283,291,163,0,committed WK evidence union; no whole-image KVM batch

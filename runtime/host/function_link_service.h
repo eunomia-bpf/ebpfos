@@ -3,6 +3,7 @@
 #define RT_FUNCTION_LINK_SERVICE_H
 #include <iostream>
 #include "workload.h"
+#include "command_catalog.h"
 #include <cstdlib>
 #include <llvm/Support/FormatVariadic.h>
 // Both the batch publisher and named interface use this cold journal operation.
@@ -46,12 +47,12 @@ class RtFunctionLinkService {
    pending.pop_back();
   }return 0;
  }
- Outcome prepare(const std::string &name){
-  if(members.count(name))return {name,"ready","resident",0};
+ Outcome prepare(const std::string &name,const llvm::json::Array &offers,bool refresh=false){
+  if(members.count(name))return refresh?Outcome{name,"version_refresh_unsupported","catalog",-EOPNOTSUPP}:Outcome{name,"ready","resident",0};
   int nid=btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC);
   if(nid<=0)return {name,"missing_native_entry","native_entry",-ENOENT};
   const llvm::json::Object *row=nullptr;
-  for(auto &value:catalog){auto *candidate=value.getAsObject();if(candidate&&candidate->getString("function")==name){
+  for(auto &value:offers){auto *candidate=value.getAsObject();if(candidate&&candidate->getString("function")==name){
    if(row)return {name,"ambiguous_candidate","catalog",-EEXIST};row=candidate;}}
   if(!row||row->getString("status")!="emitted")return {name,"not_verified_current_image","catalog",-ENOENT};
   auto object=row->getString("object"),table=row->getString("fields");
@@ -111,8 +112,11 @@ public:
   }else if(op=="link"||op=="unlink"||op=="link_all"){
    if(!pending.empty())error=-EOWNERDEAD;
    else{
+    RtCommandCatalog offered(command,catalog);
+    if(offered.error)error=offered.error;
+    if(op=="unlink"&&command.get("catalog"))error=-EINVAL;
     std::vector<std::string> names;
-    if(op=="link_all"){for(auto &item:catalog)if(auto *r=item.getAsObject())if(auto name=r->getString("function"))names.push_back(name->str());}
+    if(op=="link_all"){for(auto &item:*offered.rows)if(auto *r=item.getAsObject())if(auto name=r->getString("function"))names.push_back(name->str());}
     else if(auto *list=command.getArray("functions")){
      for(auto &item:*list){auto name=item.getAsString();if(!name){error=-EINVAL;break;}names.push_back(name->str());}
     }else error=-EINVAL;
@@ -121,7 +125,7 @@ public:
     if(!error)for(auto &name:names){
      if(!seen.insert(name).second){results.push_back({name,"duplicate_request","selection",0});continue;}
      auto found=members.find(name);Outcome result{name,"ready","resident",0};
-     if(op!="unlink")result=prepare(name);
+     if(op!="unlink")result=prepare(name,*offered.rows,offered.supplied());
      else if(found==members.end()){
       if(btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC)<=0)result={name,"missing_native_entry","native_entry",-ENOENT};
       else result={name,"not_owned","selection",0};
@@ -144,6 +148,7 @@ public:
      outcomes.push_back(llvm::json::Object{{"function",r.name},{"reason",r.reason},{"stage",r.stage},{"errno",r.result},{"applied",applied}});}
    }
   }else error=-EINVAL;
+  if(error&&outcomes.empty()&&command.get("catalog")&&(op=="link"||op=="link_all"))outcomes=rt_catalog_request_refusals(command,error);
   return llvm::json::Object{{"op",op},{"errno",error},{"recovery_errno",recovery},{"partial",refused&&!error},{"recovery_pending",!pending.empty()},{"recovery_function",pending.empty()?"":pending.back().name},
    {"reason",error?(error==-EOWNERDEAD?"recovery_required":op=="rollback"&&error==-ENOENT?"no_transaction":"runtime_refusal"):refused?"partial":"complete"},
    {"active",active()},{"functions",std::move(outcomes)}};
