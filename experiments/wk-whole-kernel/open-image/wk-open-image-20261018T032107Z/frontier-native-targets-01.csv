@@ -7,11 +7,11 @@ nvidia_force_enable_hpet,11,P
 atomic_notifier_call_chain,7,P
 do_error_trap,7,P
 old_ich_force_enable_hpet,7,P
+smp_call_function_single,7,P
 die,6,P
 double_rq_lock,6,P
 intel_get_event_constraints,6,P
 perf_aux_output_end,6,P
-smp_call_function_single,6,P
 update_curr_dl,6,P
 __flush_tlb_all,5,P
 __intel_pmu_enable_all,5,P
@@ -229,6 +229,7 @@ setup_pebs_fixed_sample_data,2,P
 show_signal,2,P
 simple_strtol,2,P
 speculation_ctrl_update_tif,2,P
+sysfs_add_file_to_group,2,P
 task_rq_unlock,2,P
 tick_nohz_user_enter_prepare.841,2,P
 topology_register_apic,2,P
@@ -253,6 +254,7 @@ __checkparam_dl,1,P
 __cpa_addr,1,P
 __cpa_flush_all,1,P
 __cpa_flush_tlb,1,P
+__cpuhp_remove_state_cpuslocked,1,P
 __cpuhp_state_add_instance_cpuslocked,1,P
 __do_trace_call_function_entry,1,P
 __do_trace_call_function_exit,1,P
@@ -345,6 +347,7 @@ check_msr,1,P
 check_system_tsc_reliable,1,P
 check_xstate_against_struct,1,P
 check_xtile_data_against_struct,1,P
+child_wait_callback,1,P
 clean_sort_range,1,P
 clear_ti_thread_flag,1,P
 clockevent_i8253_init,1,P
@@ -368,6 +371,10 @@ cpudl_find,1,P
 cpufreq_quick_get,1,P
 cpufreq_register_notifier,1,P
 cpufreq_register_tsc_scaling,1,P
+cpuhp_bringup_cpus_parallel,1,P
+cpuhp_bringup_mask,1,P
+cpuhp_complete_idle_dead,1,P
+cpuhp_init_state,1,P
 cpuhp_sysfs_init,1,P
 create_setup_data_node,1,P
 create_setup_data_nodes,1,P
@@ -377,6 +384,7 @@ dattrs_equal,1,P
 debug_locks_off,1,P
 decode_branch_type,1,P
 delay_loop,1,P
+delayed_put_task_struct,1,P
 detect_art,1,P
 disable_8259A_irq,1,P
 disable_TSC,1,P
@@ -594,6 +602,8 @@ perf_report_aux_output_id,1,P
 pgtable_bad,1,P
 pick_earliest_pushable_dl_task,1,P
 pick_next_task_fair,1,P
+pid_child_should_wake,1,P
+pidfd_get_pid,1,P
 pidfs_alloc_file,1,P
 pit_hpet_ptimer_calibrate_cpu,1,P
 pit_timer_init,1,P
@@ -675,7 +685,6 @@ swiotlb_init_remap,1,P
 sys_info_parse_param,1,P
 syscall_get_nr,1,P
 syscall_user_dispatch,1,P
-sysfs_add_file_to_group,1,P
 sysfs_emit_at,1,P
 task_contending,1,P
 task_work_cancel_match,1,P
