@@ -1,0 +1,6 @@
+question,result,limitation
+coverage,6 complete root admissions;0 new linked names,one already-linked entry; native ksys_dup3 retained; all-eBPF closure unmeasured
+overhead,direct/native1.022..1.111file;1.045..1.102pipe,whole syscall plus loop;not isolated binding/body cost
+switching,activation1.223ms;restoration105.835ms median,API plus journal walls;isolated pause unmeasured;old graphs retained
+safety,380 passing checks;1024 exact timed compiled calls;39 entry-word checks;6 retained IDs,bounded descriptor cases;no whole-call drain/reclamation proof
+usefulness,not measured by this unchanged-code cost experiment,application benefit stays in the separate conditional crypto agent-loop study
