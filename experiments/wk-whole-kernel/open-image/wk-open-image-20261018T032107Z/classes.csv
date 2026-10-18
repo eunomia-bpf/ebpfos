@@ -1,16 +1,16 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,2284,P
+native-boundary: outside original function lacks a checked native binding,2312,P
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1099,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,516,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,500,V
-ownership: # must be referenced or trusted,373,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,174,V
-pointer_provenance: # invalid mem access 'scalar',165,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",121,V
+ownership: # must be referenced or trusted,374,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,176,V
+pointer_provenance: # invalid mem access 'scalar',166,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",122,V
 other: pointer store: destination is not writable,118,V
 other: # type=scalar expected=fp,111,V
 unresolved_symbol: unresolved extern or call binding,96,P
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),82,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),88,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
 memory_bounds: access beyond BTF type bounds,74,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",68,V
@@ -23,22 +23,22 @@ field_authority: pointer store: field authority missing for func## type=# off=# 
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,32,V
 other: # is ptr_<type> invalid negative access: off=-#,30,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",30,V
-ownership: Unreleased reference id=# alloc_insn=#,27,U
+ownership: Unreleased reference id=# alloc_insn=#,28,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,26,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
 other: pointer store: stored value is untrusted or expired,24,V
 pointer_provenance: # invalid mem access '<symbol>',19,V
+assembly: pointer exchange requires source alignment and typed pointer storage,18,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
-assembly: pointer exchange requires source alignment and typed pointer storage,17,V
-return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),17,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),18,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
 codegen: BPF stack limit exceeded,14,U
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,14,V
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,14,SC
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,13,V
 verifier_limit: The sequence of # jumps is too complex.,13,U
 other: # is not a scalar,12,V
-types: LLVM ERROR: unresolved indirect call target set before BPF code generation,12,SC
 other: arg1 expected pointer to func,11,V
 btf_metadata: pointer store: incompatible BTF pointee,9,V
 memory_alignment: misaligned access off (#; #)+# size #,8,V
@@ -123,11 +123,13 @@ memory_bounds: access beyond the end of member poll_event (mend:#) in struct seq
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 memory_bounds: access beyond the end of member wd_cpu (mend:#) in struct clocksource with off # size #,1,V
 "offset_bounds: # unbounded memory access, make sure to bounds check any such access",1,V
+offset_bounds: invalid unbounded variable-offset write to stack #,1,V
 offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V
 "other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,V
 other: arg0 expected pointer to func,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
+other: cannot access ptr member first with moff # in struct hlist_head with off # size #,1,V
 other: cannot access ptr member head with moff # in struct rcu_cblist with off # size #,1,V
 other: cannot access ptr member head with moff # in struct rcu_segcblist with off # size #,1,V
 other: cannot access ptr member prev with moff # in struct list_head with off # size #,1,V

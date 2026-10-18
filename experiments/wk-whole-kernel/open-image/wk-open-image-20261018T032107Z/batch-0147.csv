@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+9416,bpf_user_ringbuf_drain,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',24,24,V
+9417,ringbuf_map_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9418,ringbuf_map_free,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+9419,ringbuf_map_get_next_key,1,admitted,0,,,,
+9420,ringbuf_map_lookup_elem,1,admitted,0,,,,
+9421,ringbuf_map_update_elem,1,admitted,0,,,,
+9422,ringbuf_map_delete_elem,1,admitted,0,,,,
+9423,ringbuf_map_mmap_kern,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9424,ringbuf_map_poll_kern,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+9425,ringbuf_map_mem_usage,1,admitted,0,,,,
+9426,bpf_ringbuf_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9427,bpf_ringbuf_notify,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+9428,ringbuf_map_mmap_user,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9429,ringbuf_map_poll_user,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+9430,bpf_insn_array_init,1,admitted,-22,,,201,
+9431,bpf_insn_array_ready,1,admitted,0,,,,
+9432,bpf_insn_array_release,1,admitted,0,,,,
+9433,bpf_insn_array_adjust,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,8,V
+9434,bpf_insn_array_adjust_after_remove,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,8,V
+9435,bpf_prog_update_insn_ptrs,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+9436,insn_array_alloc_check,1,admitted,0,,,,
+9437,insn_array_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9438,insn_array_free,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+9439,insn_array_lookup_elem,1,admitted,0,,,,
+9440,insn_array_update_elem,1,rejected,-13,offset_bounds: invalid unbounded variable-offset write to stack #,158,158,V
+9441,insn_array_delete_elem,1,admitted,0,,,,
+9442,insn_array_check_btf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9443,insn_array_map_direct_value_addr,1,admitted,0,,,,
+9444,insn_array_mem_usage,1,admitted,0,,,,
+9445,bpf_selem_alloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+9446,bpf_selem_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9447,bpf_selem_free_trace_rcu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9448,bpf_selem_link_storage_nolock,1,rejected,-13,other: cannot access ptr member first with moff # in struct hlist_head with off # size #,20,20,V
+9449,bpf_selem_link_map,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9450,bpf_selem_unlink,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9451,bpf_selem_unlink_storage_nolock,1,rejected,-22,ownership: # must be referenced or trusted,48,48,U
+9452,bpf_selem_free_list,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9453,bpf_local_storage_free_trace_rcu,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+9454,bpf_selem_unlink_storage_nolock_misc,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",27,27,V
+9455,__bpf_local_storage_insert_cache,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9456,bpf_local_storage_alloc,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+9457,bpf_local_storage_update,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9458,bpf_local_storage_map_alloc_check,1,admitted,0,,,,
+9459,bpf_local_storage_map_check_btf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9460,bpf_local_storage_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9461,bpf_selem_unlink_nofail,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9462,bpf_local_storage_map_mem_usage,1,admitted,0,,,,
+9463,bpf_local_storage_map_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9464,bpf_local_storage_map_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9465,bpf_task_storage_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9466,bpf_task_storage_get,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9467,task_storage_lookup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9468,bpf_task_storage_delete,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9469,task_storage_delete,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9470,task_storage_map_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9471,task_storage_map_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9472,notsupp_get_next_key,1,admitted,0,,,,
+9473,bpf_pid_task_storage_lookup_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9474,bpf_pid_task_storage_update_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9475,bpf_pid_task_storage_delete_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9476,task_storage_ptr,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),8,8,V
+9477,bpf_jit_find_kfunc_model,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,453,453,U
+9478,kfunc_desc_cmp_by_imm_off,1,admitted,0,,,,
+9479,bpf_jit_get_kop_payload,1,admitted,0,,,,
