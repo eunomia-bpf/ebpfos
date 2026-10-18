@@ -1,0 +1,16 @@
+path,files,logical_bytes,allocated_path_bytes
+.build/u-array-access-20261018,10873,620586487,648364032
+results/u-store-widths-20261018,89,282526177,282771456
+results/u-array-access-20261018/after,3825,10479909,24764416
+results/u-array-access-20261018/before,3277,10326571,22507520
+results/u-array-access-20261018/differential-after,28,1240380,1335296
+results/u-array-access-20261018/differential-before,28,1123443,1224704
+results/u-array-access-20261018/controls-record-after-fixed,24,718450,757760
+results/u-array-access-20261018/controls-record-before-fixed,24,718480,757760
+results/u-array-access-20261018/live,125,83004,557056
+results/u-array-access-20261018/controls-constant_table_loads,71,329659,425984
+results/u-array-access-20261018/controls-global,29,170711,221184
+results/u-array-access-20261018/controls-record,25,125679,163840
+results/u-array-access-20261018/controls-record-baseline,6,141909,151552
+results/u-array-access-20261018/controls-constant_record_tables,6,141964,151552
+results/u-array-access-20261018/controls-constant_field_tables,25,80270,114688

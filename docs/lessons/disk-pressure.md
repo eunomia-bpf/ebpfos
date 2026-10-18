@@ -619,3 +619,5 @@ Preserve shared execution images and the failed-version ledger. The common
 remain the historical evidence,but those raw archives are no longer available.
 Capturing the next scoped inputs before removing their producer archive keeps
 the active run intact. Archive retention alone is not disk retirement.
+
+The [October18 mutable-table replay](../../experiments/u-imports/array-access-20261018/analysis.md) initially snapshots the whole tracked RT directory, including1.5GB of old image-intake result tables. Remove unused result data from a compiler-source snapshot and borrow canonical full IR only at its original path; the explicit selected units and consumed binaries are sufficient. The measured pruning removes4,318 unused copied tables/full-IR hardlink paths,2.43GB logical path bytes including shared hardlinks, without touching their originals. This is preparation cleanup, not a measured filesystem-space gain or deletion of unpushed execution evidence.
