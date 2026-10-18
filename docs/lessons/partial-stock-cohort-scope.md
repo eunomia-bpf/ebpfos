@@ -1,5 +1,14 @@
 # An early stock checkpoint was not a whole-image delta
 
+The [October18 U storage comparison](../../experiments/u-imports/opaque-storage-20261018/analysis.md)
+retains an early launch made while selected-source extraction was still running.
+It fails on the missing manifest before any compiler pass or guest; it is not
+a compiler or verifier result. The completed comparison uses all938 selected
+roots and1,876 paired labels. Complete the dependent extraction before
+launching its source-list consumer; do not infer readiness from partial unit
+files. No additional product gate is needed: the existing missing-input error
+was correct.
+
 A selected subset can provide useful stock-verifier feedback while the complete batch is still running. Its admitted fraction and gained/lost functions cannot replace the whole-image result or isolate the effect of one compiler rule.
 
 The [October 13 scoped-board refresh/CSV](../history/wk-runs/wk-hub-scope-refresh-20261013.md)
