@@ -109,7 +109,7 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
   if(const char *imagePath=std::getenv("EBPFOS_TYPE_BTF")) {
     ebpfos::BTF image(imagePath);
     if(image.data && ebpfos::hasBufferSizeArguments(image)) {
-      ebpfos::describeBufferSizeArguments(*m);
+      if(!PublishedContracts)ebpfos::describeBufferSizeArguments(*m);
       auto contractRecords=image.find(BTF_KIND_FUNC,Entry);
       const btf_type *contractPrototype=contractRecords.size()==1 ?
           image.type(image.type(contractRecords.front())->type) : nullptr;
@@ -242,7 +242,7 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
     // emits. A native consumer demands a live object; that demand cannot
     // establish incoming non-NULL. Unknown inputs retain their optional role
     // and the normal checked-use pass checks required uses in the global body.
-    if(image.image.data && root->getSubprogram()) {
+    if(!PublishedContracts && image.image.data && root->getSubprogram()) {
       DIBuilder debug(*m,true);
       ebpfos::DebugTypes descriptions(image,debug,root->getSubprogram()->getFile(),true);
       ebpfos::native_set::describeForwardedTrustedArguments(*m,image,
@@ -450,7 +450,11 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
               }
               if(storageInputs.count(&argument))break;
             }
-            if(!fieldInputs.count(&argument) && !storageInputs.count(&argument))
+            // An ordinary field load does not satisfy a trusted optional
+            // input. Keep the already-selected NULL fallback in that case;
+            // the global body is verified independently with its full type.
+            if(!fieldInputs.count(&argument) && !storageInputs.count(&argument) &&
+                !nullableObjectInputs.contains(&argument))
               for(unsigned target:image.image.find(BTF_KIND_STRUCT,name)) {
                 if(!ebpfos::objectParameterLayout(image,target,input->record))continue;
                 for(unsigned start:image.image.find(BTF_KIND_STRUCT,"task_struct"))

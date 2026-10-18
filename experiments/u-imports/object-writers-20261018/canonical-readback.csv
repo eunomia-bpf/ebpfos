@@ -1,0 +1,5 @@
+scope,denominator,linked_in_place,RT_cohort,other_lane_unique_additions,observed_compiled_entries,per_call_cost_against_native,scope_note
+Whole image,20965,2593,2494,99,191,2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
+Target kernel/sched,827,287,272,15,73,2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
+VFS core fs/*.c,1684,169,128,41,15,Unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
+BusyBox paths,1012,153,149,4,133,Unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort

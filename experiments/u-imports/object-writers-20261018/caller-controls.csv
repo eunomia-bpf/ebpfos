@@ -1,0 +1,4 @@
+case,optional_NULL_selected,source_bodies_unchanged
+optional,True,True
+mandatory,False,True
+untrusted,False,True

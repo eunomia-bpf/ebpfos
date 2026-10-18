@@ -1,0 +1,4 @@
+batch,scope,advanced,newly_verified,lost,detail
+compiler writer rule:35 scheduler originals plus extra hub,36,1,0,0,One entry refusal cleared for zone;no scheduler advance;dequeue_task also a regression control
+compiler writer rule:80 typed-write entry refusals,80,2,0,0,"typed-write entry stop62→60;three existing complete admissions preserved;zone reaches body,pipe caller still censors body"
+diagnostic caller:122 distinct originals,122,2,1,0,pipe_double_lock full/global admission;wait_for_partner reaches actual own-body native wait_queue_entry argument refusal;122 source body instruction hashes and122 tables unchanged
