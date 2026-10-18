@@ -1,0 +1,6 @@
+cohort,role,errors,child_checks,lifecycle_cases,handover_cases,fault_captures,loaded_graphs,derived_exports,observed,scope
+capture,original-A,0,7972,32,8,0,0,0,0,"diagnostic reproduction only;zero new linked names,no causal fix"
+capture,leases-A,0,7972,32,8,0,41,31,0,"diagnostic reproduction only;zero new linked names,no causal fix"
+capture,leases-B,0,7972,32,8,0,41,31,0,"diagnostic reproduction only;zero new linked names,no causal fix"
+stress,original-stress,0,11780,256,8,0,0,0,0,"diagnostic reproduction only;zero new linked names,no causal fix"
+stress,leases-stress,0,11780,256,8,0,41,31,0,"diagnostic reproduction only;zero new linked names,no causal fix"

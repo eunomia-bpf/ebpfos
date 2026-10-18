@@ -1,0 +1,4 @@
+path,bytes,sha256,members,CRC
+results/rt-file-fork-debug-20261018-01/inputs.zip,13071138,8d89e758d070c448a137876a3747530e257db5e70877062f792b1b27fa0e74f4,1604,pass
+results/rt-file-fork-debug-20261018-01/outputs.zip,858875,f7a04f7a2060dcb23c4d3923b73bc47700a9223f1d1c942dc2094a198b828c7c,1431,pass
+results/rt-file-fork-debug-20261018-01/initial-capture/inputs.zip,3589348,0c185b956b547890623199328005bf01a606e76f74eeb05bb1c786a14c5a2c3d,5,pass

@@ -1,0 +1,4 @@
+cohort,native_role,compiled_role,ordered_check_rows,all_equal,scope
+capture,original-A,leases-A,7972,1,includes common controller receipts;not all rows are native-equivalence proof
+capture,original-A,leases-B,7972,1,includes common controller receipts;not all rows are native-equivalence proof
+stress,original-stress,leases-stress,11780,1,includes common controller receipts;not all rows are native-equivalence proof
