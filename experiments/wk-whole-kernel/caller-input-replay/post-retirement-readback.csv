@@ -1,0 +1,3 @@
+check,passed,new_KVM_calls
+source and actual entry KVM table readers after build deletion,True,0
+older primary tables replayed before raw deletion,True,0

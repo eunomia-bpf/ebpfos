@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Archive this scoped tool closure; retire only pushed WK rebuildables."""
 from pathlib import Path
-import argparse,csv,gzip,importlib.util,json,shutil,subprocess,tempfile,zipfile
+import argparse,csv,gzip,hashlib,importlib.util,json,shutil,subprocess,tempfile,zipfile
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 STATE=ROOT/'.build/wk-whole-kernel/caller-input-current.json'
 
@@ -69,6 +69,20 @@ def retire(s,raw,build):
  table('retirement',removed);table('post-retirement-readback',[dict(check='source and actual entry KVM table readers after build deletion',passed=True,new_KVM_calls=0),dict(check='older primary tables replayed before raw deletion',passed=True,new_KVM_calls=0)])
  s.update(phase='source and entry results published; owned build retired',removed_allocated_regular_bytes=sum(r['allocated_regular_bytes']for r in removed),latest_full_scoped_raws=[str(raw.relative_to(ROOT)),'results/wk-sqlite-agent-20261017T231554Z']);STATE.write_text(json.dumps(s));print(json.dumps(dict(removed=removed)))
 
+def compress(s,raw,build):
+ for p in [HERE/'analysis.md',HERE/'entry-first-stops.csv',HERE/'entry-loads.csv']:
+  assert subprocess.check_output(['git','show','origin/main:'+str(p.relative_to(ROOT))],cwd=ROOT)==p.read_bytes(),p
+ records=[]
+ for p in sorted(raw.rglob('*')):
+  if not p.is_file()or p.is_symlink()or p.suffix in ['.gz','.zip']:continue
+  data=p.read_bytes();target=p.with_name(p.name+'.gz');packed=gzip.compress(data,mtime=0)
+  if target.exists():assert gzip.decompress(target.read_bytes())==data
+  else:target.write_bytes(packed)
+  assert gzip.decompress(target.read_bytes())==data
+  records.append(dict(path=str(p.relative_to(raw)),source_bytes=len(data),compressed_bytes=target.stat().st_size,sha256=hashlib.sha256(data).hexdigest(),readback_equal=True))
+  p.unlink()
+ table('compression-readback',records);print(json.dumps(dict(compressed_files=len(records),source_bytes=sum(r['source_bytes']for r in records))))
+
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('step',choices=['archive','retire']);a=p.parse_args();s=json.loads(STATE.read_text());raw=Path(s['raw']);build=Path(s['build'])
- {'archive':archive,'retire':retire}[a.step](s,raw,build)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('step',choices=['archive','retire','compress']);a=p.parse_args();s=json.loads(STATE.read_text());raw=Path(s['raw']);build=Path(s['build'])
+ {'archive':archive,'retire':retire,'compress':compress}[a.step](s,raw,build)
