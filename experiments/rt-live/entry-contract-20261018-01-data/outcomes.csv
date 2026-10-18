@@ -1,0 +1,6 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+133,fixup_vdso_exception,kernel-src/arch/x86/entry/vdso,native,0,source-image,image-link: unmatched source storage type 72935 task_struct,image-link: unmatched source storage type 72935 task_struct,-2,
+1186,is_endbr,kernel-src/arch/x86/kernel,emitted,0,program_load,kfunc btf_id 33658 is not registered as a KOperation,program_load:koperation_registration,-2,candidate1.verifier.gz
+15105,lockref_put_return,kernel-src/lib,native,0,emit,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,-2,
+15466,chacha_permute,kernel-src/lib/crypto,emitted,1,linked,linked,linked,0,
+17833,tty_termios_encode_baud_rate,kernel-src/drivers/tty,emitted,1,linked,linked,linked,0,

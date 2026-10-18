@@ -1,0 +1,3 @@
+control,checks,result
+host_and_actual_kernel_scalar_span,11,native scalar span checks: 11 (host and kernel agreement; pointer result remains refused)
+configured_function_entries_compile,1,0

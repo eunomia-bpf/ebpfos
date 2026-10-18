@@ -1,0 +1,4 @@
+function,reason,stage,errno,applied,candidate
+lockref_put_return,not_verified_current_image,catalog,-2,False,0
+is_endbr,not_verified_current_image,program_load,-2,False,0
+fixup_vdso_exception,not_verified_current_image,catalog,-2,False,0

@@ -1,0 +1,9 @@
+command,function,reason,stage,errno,applied,candidate
+0,lockref_put_return,not_verified_current_image,catalog,-2,False,0
+0,is_endbr,not_verified_current_image,program_load,-2,False,0
+0,tty_termios_encode_baud_rate,linked,current_image_verified,0,True,1
+0,chacha_permute,linked,current_image_verified,0,True,1
+0,fixup_vdso_exception,not_verified_current_image,catalog,-2,False,0
+1,chacha_permute,unlinked,resident,0,True,0
+1,is_endbr,not_owned,selection,0,False,0
+1,tty_termios_encode_baud_rate,unlinked,resident,0,True,0
