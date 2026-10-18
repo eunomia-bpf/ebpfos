@@ -1,48 +1,48 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,2288,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,2291,P
 native-boundary,2246,V
 "native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1895,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1765,U
-ownership: # must be referenced or trusted,932,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,915,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,882,V
-pointer_provenance: # invalid mem access 'scalar',453,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1766,U
+ownership: # must be referenced or trusted,936,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,920,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,887,V
+pointer_provenance: # invalid mem access 'scalar',460,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),361,V
-other: pointer store: destination is not writable,233,V
+other: pointer store: destination is not writable,234,V
 codegen: unsupported argument ABI,199,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",178,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",150,V
-other: # type=scalar expected=fp,145,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",154,V
+other: # type=scalar expected=fp,146,V
 memory_bounds: access beyond BTF type bounds,136,V
 unresolved_symbol: unresolved extern or call binding,123,P
+other: # cannot write into rdonly_untrusted_mem,117,V
 btf_metadata: pointer store: stored value is not a BTF pointer,115,V
-other: # cannot write into rdonly_untrusted_mem,113,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,114,U
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",113,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,112,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",99,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,87,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",84,V
 ownership: Unreleased reference id=# alloc_insn=#,81,U
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,71,V
 other: # is ptr_<type> invalid negative access: off=-#,70,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg1,69,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,54,SC
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,47,V
-pointer_provenance: # invalid mem access '<symbol>',44,V
+pointer_provenance: # invalid mem access '<symbol>',46,V
 verifier_limit: The sequence of # jumps is too complex.,39,U
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,38,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),37,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,36,V
 codegen: BPF stack limit exceeded,33,U
-pointer_provenance: Possibly NULL pointer passed to trusted arg2,33,V
 "native-boundary: {""native_scalar_packets"":#}
-{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",32,V
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",33,V
+other: pointer store: stored value is untrusted or expired,32,V
 memory_alignment: misaligned access off (#; #)+# size #,31,V
-other: pointer store: stored value is untrusted or expired,31,V
 assembly: pointer exchange requires source alignment and typed pointer storage,30,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),28,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),27,V
 lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,24,U
-offset_bounds: math between mem pointer and register with unbounded min value is not allowed,23,V
+offset_bounds: math between mem pointer and register with unbounded min value is not allowed,24,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,22,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,22,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),21,V
@@ -52,10 +52,10 @@ btf_metadata: pointer store: incompatible BTF pointee,18,V
 other: pointer store: immediate is not a nullable null pointer,17,V
 pointer_provenance: # bitwise operator &= on pointer prohibited,17,V
 offset_bounds: value -# makes mem pointer be out of bounds,16,V
+offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,15,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),15,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),15,V
 native-reconcile: unresolved compiler packet ABI at native boundary,14,V
-offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,14,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 call_structure: recursive call,13,SC
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",13,V
@@ -1327,6 +1327,7 @@ other: cannot access ptr member head with moff # in struct rcu_cblist with off #
 other: cannot access ptr member head with moff # in struct rcu_segcblist with off # size #,1,V
 other: cannot access ptr member heap_default with moff # in struct perf_cpu_context with off # si,1,V
 other: cannot access ptr member next with moff # in struct callback_head with off # size #,1,V
+other: cannot access ptr member next with moff # in struct list_head with off # size #,1,V
 other: cannot access ptr member open with moff # in struct vm_operations_struct with off # size #,1,V
 other: cannot access ptr member owner with moff # in struct consw with off # size #,1,V
 other: cannot access ptr member procname with moff # in struct ctl_table with off # size #,1,V

@@ -1,0 +1,66 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+20688,radix_tree_tag_get,1,admitted,0,,,
+20689,radix_tree_tag_clear,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',53,V
+20690,node_tag_clear,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,49,V
+20691,radix_tree_replace_slot,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20692,__radix_tree_replace,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20693,delete_node,1,rejected,-22,other: cannot access ptr member next with moff # in struct list_head with off # size #,92,V
+20694,radix_tree_node_rcu_free,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,9,U
+20695,radix_tree_preload,1,admitted,0,,,
+20696,__radix_tree_preload,1,rejected,-22,ownership: # must be referenced or trusted,59,U
+20697,radix_tree_next_chunk,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',87,V
+20698,radix_tree_maybe_preload,1,admitted,0,,,
+20699,radix_tree_lookup_slot,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,36,V
+20700,__radix_tree_lookup,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',22,V
+20701,radix_tree_lookup,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,33,V
+20702,radix_tree_iter_resume,1,admitted,0,,,
+20703,radix_tree_iter_delete,1,rejected,-22,ownership: # must be referenced or trusted,39,U
+20704,__radix_tree_delete,1,rejected,-22,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,74,V
+20705,radix_tree_insert,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20706,radix_tree_extend,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,70,V
+20707,radix_tree_node_alloc,1,rejected,-22,ownership: # must be referenced or trusted,80,U
+20708,radix_tree_gang_lookup_tag_slot,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,62,V
+20709,radix_tree_gang_lookup_tag,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,V
+20710,radix_tree_gang_lookup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,52,V
+20711,radix_tree_delete_item,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,54,V
+20712,radix_tree_delete,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,32,V
+20713,idr_preload,1,admitted,0,,,
+20714,idr_destroy,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,V
+20715,radix_tree_iter_replace,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20716,radix_tree_iter_tag_clear,1,rejected,-22,ownership: # must be referenced or trusted,41,U
+20717,idr_get_free,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,116,V
+20718,radix_tree_init,0,not_compiled,,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",,V
+20719,radix_tree_node_ctor,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20720,radix_tree_cpu_dead,1,rejected,-13,other: pointer store: stored value is untrusted or expired,17,V
+20721,___ratelimit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20722,rb_replace_node_rcu,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',13,V
+20723,rb_replace_node,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',13,V
+20724,rb_prev,1,admitted,0,,,
+20725,rb_next_postorder,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',12,V
+20726,rb_next,1,admitted,0,,,
+20727,rb_insert_color,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,V
+20728,rb_first_postorder,1,admitted,0,,,
+20729,rb_erase_linked,1,rejected,-13,other: pointer store: destination is not writable,30,V
+20730,rb_erase,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',50,V
+20731,__rb_insert_augmented,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',21,V
+20732,__rb_erase_color,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,25,U
+20733,seq_buf_puts,1,rejected,-13,other: # type=scalar expected=fp,73,V
+20734,seq_buf_putc,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,24,V
+20735,seq_buf_printf,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",46,V
+20736,seq_buf_vprintf,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",25,V
+20737,seq_buf_do_printk,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20738,seq_buf_print_seq,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,121,V
+20739,seq_buf_bprintf,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",28,V
+20740,seq_buf_putmem,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,102,V
+20741,seq_buf_putmem_hex,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,102,V
+20742,seq_buf_path,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",27,V
+20743,seq_buf_to_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20744,seq_buf_hex_dump,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20745,siphash_4u64,1,admitted,0,,,
+20746,siphash_3u64,1,admitted,0,,,
+20747,siphash_3u32,1,admitted,0,,,
+20748,siphash_2u64,1,admitted,0,,,
+20749,siphash_1u64,1,admitted,0,,,
+20750,siphash_1u32,1,admitted,0,,,
+20751,hsiphash_4u32,1,admitted,0,,,
