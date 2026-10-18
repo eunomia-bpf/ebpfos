@@ -95,6 +95,12 @@ U-nominal-read-inputs-20261018,decoded_nonzero_targets,16
 U-nominal-read-inputs-20261018,controller_errors,0
 U-nominal-read-inputs-20261018,normal_restored,2
 U-nominal-read-inputs-20261018,failure_restored,2
+U-null-iterator-exits-20261018,functions,4
+U-null-iterator-exits-20261018,entry_byte_checks,40
+U-null-iterator-exits-20261018,decoded_nonzero_targets,32
+U-null-iterator-exits-20261018,controller_errors,0
+U-null-iterator-exits-20261018,normal_restored,4
+U-null-iterator-exits-20261018,failure_restored,4
 U-field-writer-spans-20261017,functions,9
 U-field-writer-spans-20261017,entry_byte_checks,90
 U-field-writer-spans-20261017,decoded_nonzero_targets,72

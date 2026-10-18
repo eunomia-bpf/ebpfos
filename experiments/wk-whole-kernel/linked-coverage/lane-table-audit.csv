@@ -43,6 +43,8 @@ experiments/u-imports/mixed-storage-calls-20261017/live/failure-linked.csv,linke
 experiments/u-imports/mixed-storage-calls-20261017/live-checked/functions.csv,linked,1,1,,
 experiments/u-imports/nominal-read-inputs-20261018/live/candidates.csv,linked,2,2,,
 experiments/u-imports/nominal-read-inputs-20261018/live/functions.csv,linked,2,2,,
+experiments/u-imports/null-iterator-exits-20261018/live/candidates.csv,linked,4,4,,
+experiments/u-imports/null-iterator-exits-20261018/live/functions.csv,linked,4,4,,
 experiments/u-imports/object-layout-application-20261017/live/compiled-linked.csv,linked,7,7,,
 experiments/u-imports/object-layout-application-20261017/live/failure-linked.csv,linked,7,7,,
 experiments/u-imports/object-layout-application-20261017/live-checked/functions.csv,linked,7,7,,

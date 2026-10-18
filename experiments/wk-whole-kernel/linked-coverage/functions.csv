@@ -1488,8 +1488,12 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4735,dl_task_check_affinity,kernel/sched,kernel-src/kernel/sched/syscalls.c,True,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4700,dl_task_needs_bw_move,kernel/sched,kernel-src/kernel/sched/deadline.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 6070,dma_can_mmap,kernel/dma,kernel-src/kernel/dma/mapping.c,False,False,False,False,RT-batch-38
+6088,dma_coherent_ok,kernel/dma,kernel-src/kernel/dma/direct.c,False,False,False,False,U-null-iterator-exits-20261018
 6099,dma_direct_can_mmap,kernel/dma,kernel-src/kernel/dma/direct.c,False,False,False,False,RT-batch-38
 6093,dma_direct_free_pages,kernel/dma,kernel-src/kernel/dma/direct.c,False,False,False,False,RT-batch-38
+6087,dma_direct_get_required_mask,kernel/dma,kernel-src/kernel/dma/direct.c,False,False,False,False,U-null-iterator-exits-20261018
+6105,dma_direct_need_sync,kernel/dma,kernel-src/kernel/dma/direct.c,False,False,False,False,U-null-iterator-exits-20261018
+6101,dma_direct_supported,kernel/dma,kernel-src/kernel/dma/direct.c,False,False,False,False,U-null-iterator-exits-20261018
 6065,dma_get_merge_boundary,kernel/dma,kernel-src/kernel/dma/mapping.c,False,False,False,False,RT-batch-38
 6064,dma_get_required_mask,kernel/dma,kernel-src/kernel/dma/mapping.c,False,False,False,False,P-binding-class-20261018
 6059,dma_map_resource,kernel/dma,kernel-src/kernel/dma/mapping.c,False,False,False,False,P-binding-class-20261018
