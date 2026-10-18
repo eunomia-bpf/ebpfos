@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+18704,bus_probe_device,1,rejected,-22,ownership: # must be referenced or trusted,11,U
+18705,bus_remove_device,0,not_compiled,,"native-boundary: native inline get_current in bus_remove_device: refused frame: non-scalar, computational o",,V
+18706,bus_add_driver,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18707,bind_store,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18708,bus_put,1,admitted,0,,,
+18709,unbind_store,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18710,uevent_store.22475,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,V
+18711,driver_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18712,drv_attr_show,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18713,drv_attr_store,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18714,bus_remove_driver,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18715,bus_notify,1,rejected,-22,ownership: # must be referenced or trusted,15,U
+18716,bus_is_registered,1,admitted,0,,,
+18717,buses_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18718,bus_uevent_filter,1,admitted,0,,,
+18719,deferred_probe_exit,1,admitted,0,,,
+18720,save_async_options,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18721,deferred_probe_timeout_setup,1,admitted,0,,,
+18722,wait_for_device_probe,0,not_compiled,,"native-boundary: native inline get_current in wait_for_device_probe: refused frame: non-scalar, computation",,V
+18723,deferred_probe_work_func,1,rejected,-13,memory_bounds: access beyond BTF type bounds,32,V
+18724,driver_deferred_probe_check_state,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18725,driver_attach,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18726,__driver_attach,0,not_compiled,,"native-boundary: native inline get_current in __driver_attach: refused frame: non-scalar, computational or ",,V
+18727,driver_deferred_probe_add,1,rejected,-13,other: pointer store: stored value is untrusted or expired,35,V
+18728,driver_allows_async_probing,1,rejected,-22,other: kernel function parse_option_str args## pointer type INT char is not supported,16,V
+18729,__driver_attach_async_helper,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+18730,__device_driver_lock,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+18731,driver_probe_device,1,rejected,-22,ownership: # must be referenced or trusted,45,U
+18732,__device_driver_unlock,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+18733,__driver_probe_device,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18734,driver_deferred_probe_trigger,1,rejected,-22,ownership: # must be referenced or trusted,70,U
+18735,really_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18736,driver_sysfs_add,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18737,driver_bound,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18738,device_remove,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18739,driver_sysfs_remove,0,not_compiled,,native-boundary,,V
+18740,device_unbind_cleanup,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,28,V
+18741,driver_deferred_probe_del,1,rejected,-13,other: pointer store: destination is not writable,32,V
+18742,state_synced_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18743,state_synced_store,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",19,V
+18744,device_release_driver,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,9,V
+18745,device_release_driver_internal,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+18746,device_is_bound,1,admitted,0,,,
+18747,device_driver_attach,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+18748,device_bind_driver,1,admitted,0,,,
+18749,device_attach,1,admitted,0,,,
+18750,__device_attach,0,not_compiled,,"native-boundary: native inline get_current in __device_attach: refused frame: non-scalar, computational or ",,V
+18751,__device_attach_driver,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18752,__device_attach_async_helper,0,not_compiled,,"native-boundary: native inline get_current in __device_attach_async_helper: refused frame: non-scalar, comp",,V
+18753,__initstub__kmod_dd__338_371_deferred_probe_initcall7,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18754,deferred_probe_timeout_work_func,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18755,__device_set_driver_override,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18756,device_block_probing,1,admitted,0,,,
+18757,device_unblock_probing,1,admitted,0,,,
+18758,device_set_deferred_probe_reason,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18759,deferred_probe_extend_timeout,1,rejected,-22,ownership: # must be referenced or trusted,21,U
+18760,driver_probe_done,1,admitted,0,,,
+18761,device_initial_probe,1,rejected,-22,ownership: # must be referenced or trusted,11,U
+18762,device_driver_detach,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,11,V
+18763,driver_detach,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in driver_detach: refused frame: non-scalar, computati",,V
+18764,unregister_syscore,1,rejected,-13,other: pointer store: destination is not writable,26,V
+18765,register_syscore,1,admitted,0,,,
+18766,syscore_shutdown,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18767,driver_unregister,1,rejected,-22,ownership: # must be referenced or trusted,12,U
