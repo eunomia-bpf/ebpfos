@@ -517,3 +517,18 @@ The October18 publication refusal also killed the frozen census atbatch222 becau
 The same October18 step catches CRLF trailing whitespace in three newly written kernel-call metadata CSVs before committing. The [publication check](../../experiments/eval/kernel-call-costs/publication-check.csv) retains the refusal andLF correction;unlike the earlier failure,the resumed census continues. Python CSV writers for repository extracts mustuse the established LF writer.
 
 The October18 [runtime measurement publication](../../experiments/eval/framework-measurement/publication-readback.csv) refuses a stale sharedTODO digest after P advances HEAD. The only uncommitted difference isWK's own row;reconstructing current HEAD plus that row equals the live file exactly. Resubmitting the reviewed file preserves the already committed P updates andselects no foreign uncommitted hunk. Source andKVM data areunchanged.
+
+
+## RT hunk deletion recurrence (2026-10-18)
+
+The [file/pipe publication](../../experiments/rt-live/file-arrivals-analysis.md)
+keeps foreign source cleanup out of its commit, but its hunk helper treats
+`new in body` as an already-applied edit. An empty replacement always passes
+that test; a replacement containing only an existing context line does too.
+The intended helper removal is skipped in `0698c9d66`, and the first follow-up
+`4af8d0f09` has no tree change. `aba5c5faa` uses adjoining context to remove the
+identical duplicate. The resulting committed source matches the retained
+working source after excluding the preserved foreign cleanup hunk. Verify the
+actual resulting tree against the intended edit before publishing; substring
+presence alone cannot establish that a deletion applied. No new KVM claim or
+change to the recorded admission/link results follows from this correction.
