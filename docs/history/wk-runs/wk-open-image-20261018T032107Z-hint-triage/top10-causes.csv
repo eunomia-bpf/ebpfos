@@ -1,19 +1,19 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,375,U,375,0
+hint-able,1,ownership: # must be referenced or trusted,376,U,376,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',172,U,172,0
 hint-able,3,other: pointer store: destination is not writable,118,U,118,0
 hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V,77,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",68,V,68,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",71,V,71,0
 hint-able,6,other: # cannot write into rdonly_untrusted_mem,59,U,59,0
-hint-able,7,btf_metadata: pointer store: stored value is not a BTF pointer,42,U,42,0
-hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",41,V,0,41
+hint-able,7,btf_metadata: pointer store: stored value is not a BTF pointer,43,U,43,0
+hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",42,V,0,42
 hint-able,9,field_authority: pointer store: field authority missing for func## type=# off=# size=#,40,U,40,0
 hint-able,10,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,U,39,0
 not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],297,P,297,0
 not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],143,P,0,143
-not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],134,P,134,0
+not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],136,P,136,0
 not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",123,U,123,0
-not hint-able,5,other: # type=scalar expected=fp,111,P/V,87,24
+not hint-able,5,other: # type=scalar expected=fp,112,P/V,87,25
 not hint-able,6,unresolved_symbol: unresolved extern or call binding,96,P,0,96
 not hint-able,7,memory_bounds: access beyond BTF type bounds,74,U,74,0
 not hint-able,8,pointer_provenance: Possibly NULL pointer passed to trusted arg#,73,P/WK,73,0

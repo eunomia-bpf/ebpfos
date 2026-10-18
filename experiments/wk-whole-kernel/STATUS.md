@@ -15,7 +15,7 @@ Secondary cuts (intersections of the whole-image union):
 [One named union](linked-coverage/analysis.md):RT2,518 +768 distinct scoped lane names;scheduler +20 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,518,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
-[Round delta](../../docs/history/wk-runs/wk-round-20261018T070229Z/analysis.md):**+182 linked/+2 witnesses** (3,100→3,282). First9,088 matched:compiled5157→5250,own2439→2554;130gains/15losses. [Every loss/owner](../../docs/history/wk-runs/wk-round-20261018T070229Z/regressions.csv);11 recovered in scoped variants.
+[Round delta](../../docs/history/wk-runs/wk-round-20261018T072056Z/analysis.md):**+4 linked/+0 witnesses** (3,282→3,286). First9,664 matched:compiled5383→5476,own2536→2652;131gains/15losses. [Every loss/owner](../../docs/history/wk-runs/wk-round-20261018T072056Z/regressions.csv);12 recovered in scoped variants.
 
 Open-boundary whole image: **2,652 own admitted /5,476 compiled /9,664 completed of20,965**;11,301 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T032107Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
@@ -39,7 +39,7 @@ Cause snapshot: **9,088 measured** ([all normalized causes](../../docs/history/w
 
 [Live cause ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md); [missing native targets by blocked roots](../../docs/history/wk-runs/wk-round-20261018T070229Z/missing-native-targets.csv). Checked-boundary omissions are not uncompiled-callee evidence.
 
-unverified: hint-able 1,167 / not hint-able 1,498 / unknown 136; hint ceiling 1,167 additional (conditional upper bound; later stops censored; 9,600/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
+unverified: hint-able 1,173 / not hint-able 1,515 / unknown 136; hint ceiling 1,173 additional (conditional upper bound; later stops censored; 9,664/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
 
 [Helper-isolated exit costs](../eval/helper-exit-costs/analysis.md):23,680 checked jobs/6 successful KVM boots;20 roots admit/release,0new names. Requester RSS26.24→2.49MB. BusyBox active/native-only **1.249–1.447×→1.002–1.077×**;helper copy/neighbor1.012–1.031×. Independent-guest histories remain;raw exits noisy. Select/restore API8.495/9.125µs,not pause/binding cost. [Prior loaded-floor evidence](../eval/exit-costs/analysis.md);initial socket boot retained as failure.
 
