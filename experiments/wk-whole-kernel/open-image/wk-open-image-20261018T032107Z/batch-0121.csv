@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+7752,eval_replace,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7753,update_event_fields,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7754,__trace_early_add_events,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7755,event_trace_add_tracer,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7756,create_event_toplevel_files,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7757,__trace_early_add_event_dirs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7758,events_callback,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",19,19,V
+7759,show_header_page_file,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7760,show_header_event_file,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7761,system_tr_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7762,ftrace_event_npid_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7763,ftrace_event_set_npid_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7764,ftrace_event_release,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,33,33,V
+7765,__ftrace_clear_event_pids,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7766,event_filter_pid_sched_switch_probe_pre,1,rejected,-22,ownership: # must be referenced or trusted,26,26,U
+7767,event_filter_pid_sched_switch_probe_post,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7768,event_filter_pid_sched_wakeup_probe_pre,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7769,event_filter_pid_sched_wakeup_probe_post,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7770,np_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7771,p_stop,1,admitted,0,,,,
+7772,np_next,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',22,22,V
+7773,__start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7774,event_pid_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7775,ignore_task_cpu.8189,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7776,ftrace_event_pid_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7777,ftrace_event_set_pid_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7778,p_start.8190,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7779,p_next,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',22,22,V
+7780,ftrace_event_show_triggers_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,13,V
+7781,t_start.8191,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7782,t_stop.8192,1,admitted,0,,,,
+7783,t_next.8193,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,141,141,U
+7784,t_show_triggers,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7785,get_call_len,1,rejected,-13,other: # type=scalar expected=fp,31,31,V
+7786,ftrace_event_show_filters_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,13,V
+7787,t_show_filters,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7788,ftrace_event_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7789,ftrace_event_set_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,16,V
+7790,s_start.8197,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7791,s_stop.8198,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+7792,s_next.8199,1,rejected,-13,memory_bounds: access beyond BTF type bounds,45,45,V
+7793,s_show.8200,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7794,t_show.8201,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7795,event_trace_del_tracer,0,not_compiled,,codegen: unsupported argument ABI,,,V
+7796,event_trace_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7797,early_event_add_tracer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7798,ftrace_event_avail_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,13,V
+7799,trace_event_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7800,event_trace_memsetup,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",15,15,V
+7801,event_trace_enable,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7802,event_trace_init_fields,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7803,register_event_cmds,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7804,event_enable_func,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7805,event_enable_count_probe,1,rejected,-13,memory_bounds: access beyond BTF type bounds,22,22,V
+7806,event_enable_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7807,event_enable_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7808,event_enable_print,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7809,free_probe_data,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+7810,event_enable_probe,1,rejected,-13,memory_bounds: access beyond BTF type bounds,22,22,V
+7811,ftrace_event_register,1,admitted,0,,,,
+7812,ftrace_event_is_function,1,admitted,0,,,,
+7813,perf_trace_buf_alloc,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",51,51,V
+7814,perf_trace_init,1,rejected,-13,memory_bounds: access beyond BTF type bounds,30,30,V
+7815,perf_trace_event_init,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,196,196,V
