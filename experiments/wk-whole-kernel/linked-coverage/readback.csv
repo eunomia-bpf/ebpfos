@@ -367,6 +367,13 @@ RT-file-flags,primary_guests,3
 RT-file-flags,diagnostic_guests,0
 RT-file-flags,timing_samples,0
 RT-file-flags,native_control_rows_are_not_equivalence_proof,True
+RT-file-handover,linked_exports,31
+RT-file-handover,explicit_compiled_calls,3516
+RT-file-handover,compiled_graph_checks,410
+RT-file-handover,primary_guests,3
+RT-file-handover,diagnostic_guests,0
+RT-file-handover,timing_samples,0
+RT-file-handover,native_control_rows_are_not_equivalence_proof,True
 RT-file-journal,linked_exports,16
 RT-file-journal,explicit_compiled_calls,942
 RT-file-journal,compiled_graph_checks,156
