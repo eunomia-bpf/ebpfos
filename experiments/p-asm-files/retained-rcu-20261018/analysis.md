@@ -11,3 +11,5 @@ Removing only71 cold unlock calls makes all20 ordinary IR modules match;actual p
 **Scheduler linked in place+0;whole-image headline+0.** All six admitted names already occur in WK’s linked union. PoCs2/4 remain unaccepted;this repair does not finish them. [Overlap](named-overlap.csv).
 
 Raw:`results/p-retained-rcu-20261018/`;[identities](identities.csv),[diagnostics](diagnostics.csv). LLVM18/BPFv4 and the unchanged retained L1 verifier are used;upstream-stock admission is not claimed. Full production plugin builds from committed sources plus the owned change. Retained BPF inputs go directly to codegen;re-running early native/assembly lowering is excluded from the credited comparison. Canonical inputs/images are borrowed in place.
+
+After evidence push `8138b1be1`,removed 3057 owned files/438 symlinks/109944832 allocated bytes;both checked compressed archives remain,one P build root. [Retirement](retired.csv).

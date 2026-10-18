@@ -1,0 +1,2 @@
+pushed_evidence,regular_files_removed,symlinks_removed,allocated_bytes_removed,canonical_files_removed,P_top_level_build_roots,compressed_archives_retained,inventory,inventory_sha256
+8138b1be1a826705900eea9456bb128df77dabd4,3057,438,109944832,0,1,2,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/retained-rcu-retirement.json.gz,017e6104c3ea3d3d8983a3792690aa89bfb5614ee319d348f6fd94126c695505
