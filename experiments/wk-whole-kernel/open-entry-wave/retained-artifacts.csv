@@ -1,0 +1,11 @@
+function,object_member,fields_member,ir_member
+amd_pmu_lbr_hw_config,artifacts/entry/artifacts/amd_pmu_lbr_hw_config/component.o,artifacts/entry/artifacts/amd_pmu_lbr_hw_config/fields.tsv,artifacts/entry/artifacts/amd_pmu_lbr_hw_config/component-final.bc
+icl_set_topdown_event_period,artifacts/entry/artifacts/icl_set_topdown_event_period/component.o,artifacts/entry/artifacts/icl_set_topdown_event_period/fields.tsv,artifacts/entry/artifacts/icl_set_topdown_event_period/component-final.bc
+intel_pmu_setup_lbr_filter,artifacts/entry/artifacts/intel_pmu_setup_lbr_filter/component.o,artifacts/entry/artifacts/intel_pmu_setup_lbr_filter/fields.tsv,artifacts/entry/artifacts/intel_pmu_setup_lbr_filter/component-final.bc
+irq_domain_associate_many,artifacts/entry/artifacts/irq_domain_associate_many/component.o,artifacts/entry/artifacts/irq_domain_associate_many/fields.tsv,artifacts/entry/artifacts/irq_domain_associate_many/component-final.bc
+lapic_timer_broadcast,artifacts/entry/artifacts/lapic_timer_broadcast/component.o,artifacts/entry/artifacts/lapic_timer_broadcast/fields.tsv,artifacts/entry/artifacts/lapic_timer_broadcast/component-final.bc
+nmi_raise_cpu_backtrace,artifacts/entry/artifacts/nmi_raise_cpu_backtrace/component.o,artifacts/entry/artifacts/nmi_raise_cpu_backtrace/fields.tsv,artifacts/entry/artifacts/nmi_raise_cpu_backtrace/component-final.bc
+queue_delayed_work_on,artifacts/entry/artifacts/queue_delayed_work_on/component.o,artifacts/entry/artifacts/queue_delayed_work_on/fields.tsv,artifacts/entry/artifacts/queue_delayed_work_on/component-final.bc
+x86_pmu_aux_output_match,artifacts/entry/artifacts/x86_pmu_aux_output_match/component.o,artifacts/entry/artifacts/x86_pmu_aux_output_match/fields.tsv,artifacts/entry/artifacts/x86_pmu_aux_output_match/component-final.bc
+x86_pmu_check_period,artifacts/entry/artifacts/x86_pmu_check_period/component.o,artifacts/entry/artifacts/x86_pmu_check_period/fields.tsv,artifacts/entry/artifacts/x86_pmu_check_period/component-final.bc
+x86_pmu_extra_regs,artifacts/entry/artifacts/x86_pmu_extra_regs/component.o,artifacts/entry/artifacts/x86_pmu_extra_regs/fields.tsv,artifacts/entry/artifacts/x86_pmu_extra_regs/component-final.bc
