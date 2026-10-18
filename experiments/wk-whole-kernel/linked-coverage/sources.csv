@@ -11,6 +11,7 @@ RT-gap-reserved-01,RT,results/rt-link-gap-20261018-01/reserved-01,experiments/rt
 RT-gap-reserved-02,RT,results/rt-link-gap-20261018-01/reserved-02,experiments/rt-live/link-gap-data/reserved-02/functions.csv,experiments/rt-live/link-gap-analysis.md,108,0,108,2,0,0,0
 RT-gap-reserved-03,RT,results/rt-link-gap-20261018-01/reserved-03,experiments/rt-live/link-gap-data/reserved-03/functions.csv,experiments/rt-live/link-gap-analysis.md,93,0,93,0,0,0,0
 RT-gap-reserved-05,RT,results/rt-link-gap-20261018-01/reserved-05,experiments/rt-live/link-gap-data/reserved-05/functions.csv,experiments/rt-live/link-gap-analysis.md,18,0,18,0,0,0,0
+U-allocator-entry-20261018,U,results/u-record-pointer-choices-20261018,experiments/u-imports/allocator-entry-20261018/live/functions.csv,experiments/u-imports/allocator-entry-20261018/analysis.md,2,1,1,0,0,2,0
 U-field-storage-layout-20261017,U,results/u-field-layout-20261017,experiments/u-imports/field-storage-layout-20261017/live/functions.csv,experiments/u-imports/field-storage-layout-20261017/analysis.md,32,32,0,0,0,0,0
 U-field-writer-spans-20261017,U,results/u-field-writer-spans-20261017/ready-run-receipts,experiments/u-imports/field-writer-spans-20261017/live/compiled-linked.csv,experiments/u-imports/field-writer-spans-20261017/analysis.md,9,0,9,0,0,0,0
 U-loop-pointer-origins-20261017,U,results/u-loop-pointer-origins-20261017/live-run-receipts,experiments/u-imports/loop-pointer-origins-20261017/live/compiled-linked.csv,experiments/u-imports/loop-pointer-origins-20261017/analysis.md,4,0,4,4,0,2,0
@@ -25,6 +26,7 @@ WK-callee-closure,WK,results/wk-callee-closure-20261017T162604Z,experiments/wk-w
 WK-caller-input-replay,WK,results/wk-caller-inputs-20261018T001502Z,experiments/wk-whole-kernel/caller-input-replay/live/functions.csv,experiments/wk-whole-kernel/caller-input-replay/analysis.md,3,0,3,0,1,0,0
 WK-entry-abi-refresh,WK,results/wk-entry-abi-refresh-20261018T005052Z,experiments/wk-whole-kernel/entry-abi-refresh/live/functions.csv,experiments/wk-whole-kernel/entry-abi-refresh/analysis.md,5,0,5,0,1,0,0
 WK-image-registration,WK,results/wk-image-registration-20261017T170822Z,experiments/wk-whole-kernel/image-registration/live/functions.csv,experiments/wk-whole-kernel/image-registration/analysis.md,1,1,0,0,0,0,0
+WK-local-atomic-authority,WK,results/wk-local-atomic-authority-20261018T050307Z/entry,experiments/wk-whole-kernel/local-atomic-authority/live/functions.csv,experiments/wk-whole-kernel/local-atomic-authority/analysis.md,1,0,1,0,0,0,0
 WK-ready-entry-round2,WK,results/wk-ready-entry-round2-20261017T180225Z,experiments/wk-whole-kernel/ready-entry-round2/live/functions.csv,experiments/wk-whole-kernel/ready-entry-round2/analysis.md,5,4,1,0,0,0,0
 WK-ready-entry-round3,WK,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3,experiments/wk-whole-kernel/ready-entry-round3/live/functions.csv,experiments/wk-whole-kernel/ready-entry-round3/analysis.md,11,10,1,0,2,0,0
 WK-ready-entry-round4,WK,results/wk-ready-entry-round4-20261017T204249Z,experiments/wk-whole-kernel/ready-entry-round4/live/functions.csv,experiments/wk-whole-kernel/ready-entry-round4/analysis.md,54,19,35,0,47,1,0
@@ -50,6 +52,8 @@ WK-task-agent-transport,WK/EV,results/wk-task-agent-transport-20261017T135240Z,e
 RT-task-sleeping,RT,results/rt-task-sleeping-20261017-01,experiments/rt-live/task-sleeping-data/explicit-routing.csv,experiments/rt-live/task-sleeping-analysis.md,10,3,7,2,0,1,0
 RT-task-derive,RT,results/rt-task-derive-20261017-01,experiments/rt-live/task-derive-data/derived-bindings.csv,experiments/rt-live/task-derive-analysis.md,11,11,0,2,0,1,0
 RT-file-effects,RT,results/rt-file-effects-20261018-01,experiments/rt-live/file-effects-data/compiled-bindings.csv,experiments/rt-live/file-effects-analysis.md,13,13,0,2,1,1,0
+RT-file-flags,RT,results/rt-append-rollback-20261018-01,experiments/rt-live/file-flags-data/compiled-bindings.csv,experiments/rt-live/file-flags-analysis.md,16,16,0,2,2,1,0
+RT-file-journal,RT,results/rt-resize-journal-20261018-01,experiments/rt-live/file-journal-data/compiled-bindings.csv,experiments/rt-live/file-journal-analysis.md,16,16,0,2,2,1,0
 RT-file-resize,RT,results/rt-truncate-20261018-01,experiments/rt-live/file-resize-data/compiled-bindings.csv,experiments/rt-live/file-resize-analysis.md,16,16,0,2,2,1,0
 RT-memory-shared,RT,results/rt-memory-shared-20261018-01,experiments/rt-live/memory-shared-data/compiled-bindings.csv,experiments/rt-live/memory-shared-analysis.md,12,12,0,2,0,1,0
 RT-personality,RT,results/rt-personality-20261018-01,experiments/rt-live/personality-data/compiled-bindings.csv,experiments/rt-live/personality-analysis.md,15,15,0,2,1,1,0
