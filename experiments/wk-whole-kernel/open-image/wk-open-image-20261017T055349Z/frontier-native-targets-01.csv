@@ -13,10 +13,10 @@ kstrtobool,23,P
 acpi_os_printf,22,P
 on_each_cpu_cond_mask,22,P
 atomic_notifier_call_chain,21,P
+device_initialize,21,P
 logfc,21,P
 acpi_evaluate_integer,20,P
 btf_type_skip_modifiers,20,P
-device_initialize,20,P
 btf_verifier_log,19,P
 do_getname_kernel,19,P
 bpf_verifier_log_write,18,P
@@ -131,6 +131,7 @@ printk_get_console_flush_type,7,P
 reg_type_str,7,P
 send_pcc_cmd,7,P
 set_console,7,P
+sscanf,7,P
 sysctl_head_finish,7,P
 sysctl_head_grab,7,P
 trace_event_trigger_enable_disable,7,P
@@ -153,6 +154,7 @@ atkbd_attr_set_helper,6,P
 atkbd_set_device_attrs,6,P
 bpf_link_free,6,P
 btf_type_id_resolve,6,P
+bus_for_each_dev,6,P
 class_for_each_device,6,P
 console_trylock,6,P
 copy_map_value_locked,6,P
@@ -177,7 +179,6 @@ put_queue,6,P
 register_syscore,6,P
 ring_buffer_record_on,6,P
 set_cursor,6,P
-sscanf,6,P
 stack_slot_obj_get_spi,6,P
 strcpy,6,P
 sx_hashfn,6,P
@@ -332,6 +333,7 @@ bpf_token_get_from_fd,4,P
 bpf_tracing_func_proto,4,P
 btf_find_by_name_kind,4,P
 btf_get_by_fd,4,P
+bus_for_each_drv,4,P
 cap_task_fix_setuid,4,P
 chacha_block_generic,4,P
 check_ids,4,P
@@ -365,6 +367,7 @@ ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
 get_acpi_device,4,P
 handle_diacr,4,P
+hid_close_report,4,P
 intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
 kernfs_find_ns,4,P
@@ -433,6 +436,7 @@ uart_shutdown,4,P
 umwait_update_control_msr,4,P
 unlock_device_hotplug,4,P
 unlock_rename,4,P
+up,4,P
 update_last_data_if_empty,4,P
 vc_allocate,4,P
 verifier_remove_insns,4,P
@@ -462,6 +466,7 @@ __find_nth_bit,3,P
 __ftrace_hash_move,3,P
 __get_random_u32_below,3,P
 __graph_entry,3,P
+__hid_request,3,P
 __input_mt_drop_unused,3,P
 __kernel_physical_mapping_init,3,P
 __kernfs_remove,3,P
@@ -546,7 +551,6 @@ bpf_trampoline_update,3,P
 bpf_vlog_reset,3,P
 btf_type_nosize_or_null,3,P
 build_open_flags,3,P
-bus_for_each_dev,3,P
 card_remove,3,P
 card_remove_first,3,P
 check_mem_region_access,3,P
@@ -745,7 +749,6 @@ tty_termios_input_baud_rate,3,P
 uart_startup,3,P
 unpin_uptr_kaddr,3,P
 unregister_ftrace_function_probe_func,3,P
-up,3,P
 vc_uniscr_alloc,3,P
 vfs_fileattr_set,3,P
 vfs_fsync_range,3,P
@@ -822,6 +825,7 @@ __do_trace_irq_matrix_remove_reserved,2,P
 __do_trace_reschedule_entry,2,P
 __do_trace_reschedule_exit,2,P
 __drain_all_pages,2,P
+__driver_attach,2,P
 __e820__mapped_all,2,P
 __find_resource_space,2,P
 __fprop_add_percpu_max,2,P
@@ -1071,7 +1075,7 @@ bts_buffer_reset,2,P
 bts_update,2,P
 bucket_table_alloc,2,P
 buffer_ref_release,2,P
-bus_for_each_drv,2,P
+bus_rescan_devices_helper,2,P
 cache_mod,2,P
 cache_rendezvous_handler,2,P
 calc_global_load,2,P
@@ -1202,6 +1206,7 @@ do_setxattr,2,P
 do_sys_settimeofday64,2,P
 do_tkill,2,P
 do_writev,2,P
+down_trylock,2,P
 down_write_trylock,2,P
 dr_node_free,2,P
 dyn_event_release,2,P
@@ -1323,8 +1328,9 @@ handle_level_irq,2,P
 handle_spurious_interrupt,2,P
 hash,2,P
 hash_cands,2,P
-hid_close_report,2,P
+hid_disconnect,2,P
 hid_match_device,2,P
+hid_match_one_id,2,P
 hpet_enable,2,P
 hrtimer_nanosleep,2,P
 htab_elem_free,2,P
@@ -1819,6 +1825,7 @@ __btf_array_show,1,P
 __btf_kfunc_is_allowed,1,P
 __btf_struct_show,1,P
 __build_all_zonelists,1,P
+__bus_removed_driver,1,P
 __check_mem_access,1,P
 __checkparam_dl,1,P
 __cleanup_mnt,1,P
@@ -1931,7 +1938,6 @@ __do_trace_x86_platform_ipi_entry,1,P
 __do_trace_x86_platform_ipi_exit,1,P
 __down_interruptible,1,P
 __down_killable,1,P
-__driver_attach,1,P
 __early_make_pgtable,1,P
 __early_set_events,1,P
 __emulate_vsyscall,1,P
@@ -1949,6 +1955,9 @@ __generic_remap_file_range_prep,1,P
 __get_type_size,1,P
 __getparam_dl,1,P
 __group_cpus_evenly,1,P
+__hid_bus_driver_added,1,P
+__hid_bus_reprobe_drivers,1,P
+__hidinput_change_resolution_multipliers,1,P
 __hrtimer_get_remaining,1,P
 __inc_zone_state,1,P
 __intel_pstate_cpu_init,1,P
@@ -2561,7 +2570,6 @@ bts_event_start,1,P
 bts_event_stop,1,P
 bts_init,1,P
 build_attr,1,P
-bus_rescan_devices_helper,1,P
 bus_unregister_notifier,1,P
 buses_init,1,P
 bvec_npages,1,P
@@ -2779,6 +2787,7 @@ device_links_supplier_sync_state_resume,1,P
 device_match_acpi_dev,1,P
 device_move_class_links,1,P
 device_remove_software_node,1,P
+device_reprobe,1,P
 devices_init,1,P
 devices_kset_move_after,1,P
 devices_kset_move_before,1,P
@@ -2883,7 +2892,6 @@ do_unregister_con_driver,1,P
 do_user_addr_fault,1,P
 dontunmap_complete,1,P
 down_interruptible,1,P
-down_trylock,1,P
 drain_dead_softirq_workfn,1,P
 drain_local_pages,1,P
 drain_mem_cache,1,P
@@ -3165,12 +3173,20 @@ has_ns_capability_noaudit,1,P
 hash_add,1,P
 hash_sub,1,P
 hashlen_string,1,P
-hid_disconnect,1,P
+hid_concatenate_last_usage_page,1,P
+hid_connect,1,P
+hid_device_release,1,P
 hid_hw_start,1,P
+hid_init,1,P
 hid_lookup_quirk,1,P
 hid_open_report,1,P
+hid_process_event,1,P
 hid_quirks_exit,1,P
+hid_report_raw_event,1,P
 hid_set_group,1,P
+hid_setup_resolution_multiplier,1,P
+hiddev_free,1,P
+hidinput_change_resolution_multipliers,1,P
 hidinput_disconnect,1,P
 housekeeping_affine,1,P
 housekeeping_setup,1,P
