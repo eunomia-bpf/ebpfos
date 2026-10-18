@@ -1,21 +1,21 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1862,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1080,P
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,484,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,478,U
+native-boundary: outside original function lacks a checked native binding,1885,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1081,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,486,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,485,V
 ownership: # must be referenced or trusted,364,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,158,V
-pointer_provenance: # invalid mem access 'scalar',135,V
+pointer_provenance: # invalid mem access 'scalar',139,V
 other: pointer store: destination is not writable,117,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",115,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",116,V
 other: # type=scalar expected=fp,102,V
 unresolved_symbol: unresolved extern or call binding,96,P
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),71,V
-memory_bounds: access beyond BTF type bounds,67,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",63,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),72,V
+memory_bounds: access beyond BTF type bounds,68,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",64,V
 other: # cannot write into rdonly_untrusted_mem,55,V
-codegen: unsupported argument ABI,43,V
+codegen: unsupported argument ABI,46,V
 btf_metadata: pointer store: stored value is not a BTF pointer,40,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",38,V
@@ -26,7 +26,7 @@ other: # is ptr_<type> invalid negative access: off=-#,28,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,26,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
 other: pointer store: stored value is untrusted or expired,23,V
-ownership: Unreleased reference id=# alloc_insn=#,22,U
+ownership: Unreleased reference id=# alloc_insn=#,23,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 pointer_provenance: # invalid mem access '<symbol>',17,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
@@ -35,8 +35,8 @@ codegen: BPF stack limit exceeded,14,U
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 assembly: pointer exchange requires source alignment and typed pointer storage,13,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,13,V
-other: kernel function kfree args## pointer type UNKNOWN  is not supported,12,V
-other: # is not a scalar,11,V
+other: kernel function kfree args## pointer type UNKNOWN  is not supported,13,V
+other: # is not a scalar,12,V
 other: arg1 expected pointer to func,11,V
 verifier_limit: The sequence of # jumps is too complex.,11,U
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,10,SC
@@ -67,6 +67,7 @@ assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 assembly: typed CPU/context storage binding required,3,U
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
 no_diagnostic,3,V
+offset_bounds: value -# makes mem pointer be out of bounds,3,V
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V
 other: # cannot write into rdonly_mem,3,V
 other: # pointer |= pointer prohibited,3,V
@@ -85,7 +86,6 @@ instruction: last insn is not an exit or jmp,2,U
 "memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,V
 native-reconcile: unresolved compiler packet ABI at native boundary,2,V
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
-offset_bounds: value -# makes mem pointer be out of bounds,2,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
 other: arg2 expected pointer to func,2,V
