@@ -1,0 +1,12 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources,new_linked,new_witness
+12802,__x64_sys_fallocate,fs,kernel-src/fs/open.c,False,True,False,True,P-live-prototype-bulk-20261018;RT-file-sleepable,0,1
+12824,__x64_sys_fchown,fs,kernel-src/fs/open.c,False,True,False,True,P-live-prototype-bulk-20261018;RT-file-sleepable,0,1
+14208,__x64_sys_fdatasync,fs,kernel-src/fs/sync.c,False,True,False,True,P-live-prototype-bulk-20261018;RT-file-sleepable,0,1
+14206,__x64_sys_fsync,fs,kernel-src/fs/sync.c,False,True,False,True,P-live-prototype-bulk-20261018;RT-file-sleepable,0,1
+3339,__x64_sys_getcpu,kernel,kernel-src/kernel/sys.c,False,False,False,True,RT-file-sleepable,1,1
+4112,__x64_sys_getgroups,kernel,kernel-src/kernel/groups.c,False,False,False,True,RT-file-sleepable,1,1
+3291,__x64_sys_getresgid,kernel,kernel-src/kernel/sys.c,False,False,False,True,RT-file-sleepable,1,1
+3288,__x64_sys_getresuid,kernel,kernel-src/kernel/sys.c,False,False,False,True,RT-file-sleepable,1,1
+3269,__x64_sys_rt_sigsuspend,kernel,kernel-src/kernel/signal.c,False,False,False,True,RT-file-sleepable,1,1
+14211,__x64_sys_sync_file_range,fs,kernel-src/fs/sync.c,False,True,False,True,P-live-prototype-bulk-20261018;RT-file-sleepable,0,1
+6811,tp_rcu_cond_sync,kernel,kernel-src/kernel/tracepoint.c,False,False,False,False,WK-entry-arrivals,1,0

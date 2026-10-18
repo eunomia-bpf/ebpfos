@@ -21,6 +21,8 @@ Open-boundary whole image: **2,260 own admitted /4,544 compiled /7,744 completed
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census. Real helpers and checked native calls are retained; no placeholder bodies. P9 caches and the sole frozen e98 census continue; coverage epochs stay twice daily.
 
+Cause snapshot: **7,744 measured** ([all normalized causes](../../docs/history/wk-runs/wk-round-20261018T062515Z/cause-snapshot.csv)).
+
 | Normalized first cause | Functions | Owner |
 |---|---:|---|
 | native-boundary: outside original function lacks a checked native binding | 1646 | P |
@@ -35,7 +37,7 @@ All-eBPF closure-complete: **unmeasured** in this open-boundary census. Real hel
 | Unimplemented opcode | 0 | U |
 | Dependency not compiled | 0 | P/U/V/SC |
 
-[Complete cause-only ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md); [missing native targets by blocked roots](open-image/wk-open-image-20261018T032107Z/frontier-native-targets-01.csv). Checked-boundary omissions are not uncompiled-callee evidence.
+[Live cause ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md); [missing native targets by blocked roots](../../docs/history/wk-runs/wk-round-20261018T062515Z/missing-native-targets.csv). Checked-boundary omissions are not uncompiled-callee evidence.
 
 unverified: hint-able 952 / not hint-able 1,228 / unknown 104; hint ceiling 952 additional (conditional upper bound; later stops censored; 7,744/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
 
