@@ -27,6 +27,7 @@ get_option,5,P
 kill_pid_info_type,5,P
 lookup_address_in_pgd_attr,5,P
 memunmap,5,P
+pm_qos_update_target,5,P
 try_to_take_rt_mutex,5,P
 vruntime_eligible,5,P
 x86_match_cpu,5,P
@@ -43,7 +44,6 @@ get_branch_type,4,P
 intel_pmu_disable_bts,4,P
 intel_pmu_lbr_reset,4,P
 perf_aux_output_begin,4,P
-pm_qos_update_target,4,P
 register_syscore,4,P
 release_pebs_buffer,4,P
 umwait_update_control_msr,4,P
@@ -66,6 +66,7 @@ apic_smt_update,3,P
 apic_soft_disable,3,P
 assign_vector_locked,3,P
 clear_irq_vector,3,P
+console_unlock,3,P
 copy_uabi_to_xstate,3,P
 cpu_latency_qos_apply,3,P
 cpudl_clear,3,P
@@ -246,6 +247,7 @@ mmdrop_async_fn,2,P
 mp_map_gsi_to_irq,2,P
 mpparse_get_smp_config,2,P
 msr_event_update,2,P
+nbcon_get_cpu_emergency_nesting,2,P
 notifier_call_chain_robust,2,P
 notify_die,2,P
 oops_begin,2,P
@@ -302,6 +304,7 @@ tick_nohz_user_enter_prepare.841,2,P
 topology_register_apic,2,P
 tsc_enable_sched_clock,2,P
 uid_hash_find,2,P
+unregister_console_locked,2,P
 unregister_sysctl_table,2,P
 update_spec_ctrl_cond,2,P
 user_single_step_report,2,P
@@ -330,6 +333,7 @@ __cpuhp_remove_state_cpuslocked,1,P
 __cpuhp_state_add_instance_cpuslocked,1,P
 __do_trace_call_function_entry,1,P
 __do_trace_call_function_exit,1,P
+__do_trace_console,1,P
 __do_trace_contention_begin.5500,1,P
 __do_trace_contention_begin.5507,1,P
 __do_trace_contention_end.5501,1,P
@@ -342,6 +346,7 @@ __do_trace_page_fault_kernel,1,P
 __do_trace_page_fault_user,1,P
 __do_trace_pm_qos_add_request,1,P
 __do_trace_pm_qos_remove_request,1,P
+__do_trace_pm_qos_update_flags,1,P
 __do_trace_pm_qos_update_request,1,P
 __do_trace_pm_qos_update_target,1,P
 __do_trace_tasklet_entry,1,P
@@ -369,6 +374,7 @@ __getparam_dl,1,P
 __intel_pmu_pebs_enable,1,P
 __intel_shared_reg_get_constraints,1,P
 __lapic_update_tsc_freq,1,P
+__nbcon_atomic_flush_pending,1,P
 __ptrace_detach,1,P
 __ptrace_link,1,P
 __put_task_struct,1,P
@@ -469,6 +475,8 @@ cond_local_irq_disable,1,P
 cond_local_irq_enable,1,P
 cond_tick_broadcast_enter,1,P
 cond_tick_broadcast_exit,1,P
+console_call_setup,1,P
+console_trylock,1,P
 construct_ioapic_table,1,P
 copy_bootdata,1,P
 copy_siginfo_from_user,1,P
@@ -476,7 +484,9 @@ cppc_get_reg_val,1,P
 cpu_detect,1,P
 cpu_detect_cache_sizes,1,P
 cpu_init_topology,1,P
+cpu_latency_qos_add_request,1,P
 cpu_latency_qos_init,1,P
+cpu_latency_qos_remove_request,1,P
 cpu_latency_qos_update_request,1,P
 cpu_parse_early_param,1,P
 cpu_set_bug_bits,1,P
@@ -509,6 +519,7 @@ decode_branch_type,1,P
 delay_loop,1,P
 delayed_put_pid,1,P
 delayed_put_task_struct,1,P
+desc_update_last_finalized,1,P
 detect_art,1,P
 dev_set_name,1,P
 device_initialize,1,P
@@ -532,6 +543,7 @@ do_pidfd_send_signal,1,P
 do_sigbus,1,P
 do_sync_core,1,P
 do_user_addr_fault,1,P
+down_trylock,1,P
 down_write_trylock,1,P
 drain_dead_softirq_workfn,1,P
 driver_init,1,P
@@ -557,6 +569,7 @@ exit_mmap,1,P
 fault_in_kernel_space,1,P
 ffh_cstate_init,1,P
 find_blobs_in_containers,1,P
+find_first_fitting_seq,1,P
 find_get_task_by_vpid,1,P
 find_irq_entry,1,P
 find_lock_lowest_rq,1,P
@@ -701,6 +714,7 @@ load_ucode_amd_bsp,1,P
 load_ucode_intel_bsp,1,P
 lock_mm_and_find_vma,1,P
 lock_vma_under_rcu,1,P
+log_buf_len_update,1,P
 lookup_or_create_module_kobject,1,P
 mask_and_ack_8259A,1,P
 match_id,1,P
@@ -722,7 +736,7 @@ native_calibrate_cpu,1,P
 native_calibrate_cpu_early,1,P
 native_kick_ap,1,P
 native_sched_clock_from_tsc,1,P
-nbcon_get_cpu_emergency_nesting,1,P
+nbcon_kthread_create,1,P
 nmi_cpu_backtrace,1,P
 nmi_handle,1,P
 not_visible,1,P
@@ -777,12 +791,19 @@ pnc_latency_data,1,P
 poison_endbr,1,P
 pool_mayday_timeout,1,P
 populate_rootfs,1,P
+prb_commit,1,P
+prb_next_reserve_seq,1,P
+prb_next_seq,1,P
+prb_reserve,1,P
+prb_reserve_in_last,1,P
 precompute_cache_shard_ids,1,P
 preempt_schedule_common,1,P
 prepare_to_wait_exclusive,1,P
 print_ICs,1,P
 print_local_APIC,1,P
 print_s5_reset_status_mmio,1,P
+printk_get_console_flush_type,1,P
+printk_sprint,1,P
 proc_clear_tty,1,P
 pt_buffer_fini_topa,1,P
 pt_cap_show,1,P

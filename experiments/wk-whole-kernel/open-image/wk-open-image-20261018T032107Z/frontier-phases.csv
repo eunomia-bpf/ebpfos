@@ -1,7 +1,7 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,958,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,718,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,310,U
+compile,native-boundary: outside original function lacks a checked native binding,975,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,731,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,317,U
 compile,codegen: unsupported argument ABI,26,V
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,12,V
@@ -23,33 +23,33 @@ compile,codegen: only small returns supported,1,V
 compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1,SC
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,264,V
-compiled load,ownership: # must be referenced or trusted,189,U
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,266,V
+compiled load,ownership: # must be referenced or trusted,191,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,105,V
-compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",81,V
+compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",82,V
 compiled load,other: pointer store: destination is not writable,66,V
-compiled load,unresolved_symbol: unresolved extern or call binding,56,P
+compiled load,unresolved_symbol: unresolved extern or call binding,57,P
+compiled load,other: # type=scalar expected=fp,49,V
 compiled load,pointer_provenance: # invalid mem access 'scalar',49,V
-compiled load,other: # type=scalar expected=fp,48,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,36,V
-compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),31,V
+compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),34,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,29,U
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,28,V
+compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",26,V
 compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",25,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,25,V
-compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",24,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",22,V
 compiled load,memory_bounds: access beyond BTF type bounds,21,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),20,V
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,18,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,18,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,18,V
+compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",15,V
 compiled load,other: pointer store: stored value is untrusted or expired,15,V
 compiled load,offset_bounds: value -# makes ptr_ pointer be out of bounds,14,V
-compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",14,V
 compiled load,pointer_provenance: # invalid mem access '<symbol>',11,V
+compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,11,V
 compiled load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,10,V
-compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,9,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),9,V
 compiled load,other: # is not a scalar,7,V
 compiled load,other: arg1 expected pointer to func,7,V
@@ -61,10 +61,11 @@ compiled load,offset_bounds: math between untrusted_ptr_ pointer and register wi
 compiled load,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,V
 compiled load,other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,4,V
 compiled load,other: math between trusted_ptr_ pointer and # is not allowed,4,V
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (map_value),4,V
 compiled load,btf_prototype: arg## scalar exceeds declared maximum #,3,V
+compiled load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,3,V
 compiled load,other: pointer store: immediate is not a nullable null pointer,3,V
 compiled load,pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
-compiled load,return_abi: At subprogram exit the register # is not a scalar value (map_value),3,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),3,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
 compiled load,verifier_limit: The sequence of # jumps is too complex.,3,U
@@ -72,7 +73,6 @@ compiled load,btf_metadata: pointer store: incompatible BTF pointee,2,V
 compiled load,instruction: last insn is not an exit or jmp,2,U
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,V
 compiled load,no_diagnostic,2,V
-compiled load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2,V
 compiled load,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
 compiled load,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,2,V
 compiled load,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,V
