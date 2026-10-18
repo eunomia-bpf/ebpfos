@@ -85,3 +85,10 @@ The [22-function U replay](../experiments/u-imports/shared-pipeline-20261018/ana
 records real admission, entry refusals, two native comparisons and removable
 counts. The two host tests cover the observed original/lowered writer-table
 distinction and own-body/complete-load distinction; they claim no execution.
+
+When refreshing original C with a relocated source tree,use `--source-tree TREE`
+alongside the configured C manifest and `--source-plugin`. Saved source include
+paths,forced headers and prefix maps move with that tree;generated configuration
+headers remain in the saved build. This prevents a fresh C file from silently
+using stale source headers. Retained bitcode keeps its strict image/layout
+checks;this option does not make an old layout acceptable.

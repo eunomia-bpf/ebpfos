@@ -1,0 +1,3 @@
+suite,tests,result,scope
+configured source tree,2,"pass; stale include yields 103,fresh include yields 142",real host Clang frontend;no KVM credit
+shared source and handoff,9,pass,host only

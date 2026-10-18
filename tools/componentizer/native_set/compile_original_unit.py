@@ -14,25 +14,35 @@ import shlex
 import subprocess
 
 
-def configured_command(build, command):
+def configured_command(build, command, *, source_root=None):
     saved = (build / command).read_text().splitlines()[0]
     argv = shlex.split(saved.split(":=", 1)[1].replace("$(pound)", "#"))
     argv = [argument for argument in argv
             if not argument.startswith(("-Wp,-MMD,", "-Wp,-MD,", "-Wp,-MT,"))]
     if not argv or not Path(argv[0]).name.startswith("clang"):
         raise ValueError("configured source intake requires a Kbuild Clang command")
+    if source_root is not None:
+        # Keep generated configuration includes relative to the saved build,
+        # but move source headers and forced includes with the refreshed C TU.
+        previous = str((build / "source").resolve()) + "/"
+        current = str(source_root.resolve()) + "/"
+        source_options = ("-I", "-isystem", "-iquote", "-fmacro-prefix-map=",
+                          "-fdebug-prefix-map=")
+        argv = [argument.replace(previous, current)
+                if argument.startswith(previous) or argument.startswith(source_options)
+                else argument for argument in argv]
     return argv
 
 
 def preserve_source(build, command, output, plugin, run, *, source=None,
-                    context_plugin=None):
+                    context_plugin=None, source_root=None):
     """Keep declared native boundaries before IPO; do not import the whole TU.
 
     Callers can extract a named root and use the common compiler afterwards.
     Importing this entire TU first could remove that root or reject an unrelated
     definition before the selected function reaches the compiler.
     """
-    argv = configured_command(build, command)
+    argv = configured_command(build, command, source_root=source_root)
     argv[argv.index("-o") + 1] = str(output.resolve())
     if source:
         argv[-1] = str(source.resolve())
@@ -51,6 +61,8 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--source", type=Path,
                         help="Original source location, if its saved path moved")
+    parser.add_argument("--source-tree", type=Path,
+                        help="Refresh saved source/include paths while retaining build configuration")
     args = parser.parse_args()
     build, output = args.build.resolve(), args.output.resolve()
     image, evidence = args.image.resolve(), args.evidence.resolve()
@@ -80,7 +92,7 @@ def main():
             print(result.stdout.decode(errors="replace"), end="", flush=True)
 
     preserve_source(build, args.command, output / "source.bc", args.source_plugin,
-                    run, source=args.source,
+                    run, source=args.source, source_root=args.source_tree,
                     context_plugin=args.source_plugin.resolve().with_name("source-context.so")
                     if scopes.is_file() else None)
     run("import-source-calls", [

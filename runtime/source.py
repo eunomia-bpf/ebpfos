@@ -63,6 +63,7 @@ def prepare_sources(args,rows):
         try:
             unit=work/'source.bc'
             preserve_source(build,command,unit,args.source_plugin,command_run,source=source,
+                source_root=getattr(args,'source_tree',None),
                 context_plugin=args.source_plugin.with_name('source-context.so')if scopes else None)
             (logs/'source.bc.gz').write_bytes(gzip.compress(unit.read_bytes()))
             extracted=work/'units'
@@ -251,6 +252,8 @@ def main():
         parser.add_argument('--'+name,type=Path)
     parser.add_argument('--workload-file',type=Path,action='append',default=[])
     parser.add_argument('--source-btf',type=Path,help='BTF for image-local bindings already retained in bitcode; relocate before lowering')
+    parser.add_argument('--source-tree',type=Path,
+                        help='Refresh saved source/include paths to this tree; keep the configured build headers')
     parser.add_argument('--source-plugin',type=Path,
                         help='native source-boundary plugin for configured C manifests')
     parser.add_argument('--native-inline-ir',type=Path,
