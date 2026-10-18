@@ -40,3 +40,6 @@ Test private, bound public, weak, preemptable and escaped definitions separately
 ## Related lessons
 
 [BPF call ABI](bpf-call-abi.md), [visible callee boundaries](px2-visible-callee-call-boundary.md), [source write attribution](source-census-authority.md), [extracted global definitions](extracted-global-definition.md).
+
+
+The [October18 bulk original-prototype selection/CSVs](../../experiments/p-asm-files/live-prototype-bulk-20261018/analysis.md) distinguishes metadata eligibility from actual call ABI:an opaque pointer can retain its original registration while NativeSet and the stock verifier still check each use. Every physical argument is inspected;an earlier opaque pointer must not hide a later aggregate or over-wide argument. Existing `NATIVE_ALIAS` source names remain owned by their ABI adapters,so bulk discovery cannot replace them with a conflicting direct signature. The21 host selection controls cover those cases,expired/ambiguous/missing bodies and repeat selection;registration alone receives no admission credit.

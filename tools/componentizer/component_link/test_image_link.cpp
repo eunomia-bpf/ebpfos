@@ -96,12 +96,17 @@ std::unique_ptr<Module> source(LLVMContext &context,Fixture f,const std::string 
  auto *table=m->getOrInsertNamedMetadata("ebpfos.koperation.bindings");
  table->addOperand(MDNode::get(context,{MDString::get(context,"percpu_area_read64"),constant(context,32,f.operation)}));
  if(mode=="missing_used_binding")table->clearOperands();
+ if(mode=="missing_binding_table")m->eraseNamedMetadata(table);
  if(mode=="contradictory_binding") {
   table->clearOperands();
   table->addOperand(MDNode::get(context,{MDString::get(context,"other"),constant(context,32,f.operation)}));
  }
  if(mode=="ordinary_function_id") {
   table->clearOperands();
+  site->addFnAttr(Attribute::get(context,"ebpfos.koperation.func",std::to_string(f.native)));
+ }
+ if(mode=="ordinary_function_no_table") {
+  m->eraseNamedMetadata(table);
   site->addFnAttr(Attribute::get(context,"ebpfos.koperation.func",std::to_string(f.native)));
  }
  if(mode=="wrong_descriptor")site->setCalledOperand(InlineAsm::get(assembly->getFunctionType(),prefix(f.operation,payload+1),assembly->getConstraintString(),true));
@@ -160,7 +165,7 @@ int main(int argc,char **argv) {
    unsigned materialized=mode=="constexpr_pointer"?1:mode=="constexpr_integer"?2:
        mode=="constexpr_negated"?3:mode=="constexpr_phi"?1:0;
    if(materialized)success=!structure && link.materializedInstructions==materialized;
-   if(mode=="missing_used_binding") {
+   if(mode=="missing_used_binding" || mode=="missing_binding_table") {
     auto *bindings=m->getNamedMetadata("ebpfos.koperation.bindings");
     success &= bindings && bindings->getNumOperands()==1 &&
         number(bindings->getOperand(0)->getOperand(1))==target.operation;
@@ -191,8 +196,10 @@ int main(int argc,char **argv) {
  check("merged_cpu_null_cycle_refuses",{32,80,3},"merge_cycle_null",false);
  check("merged_cpu_stale_coordinate_refuses",{32,80,3},"merge_stale",false);
  check("recover_used_source_descriptor",{32,80,3},"missing_used_binding",true);
+ check("recover_absent_source_table",{32,80,3},"missing_binding_table",true);
  check("explicit_descriptor_disagreement",{},"contradictory_binding",false);
  check("missing_row_is_not_ordinary_native_function",{},"ordinary_function_id",false);
+ check("absent_table_is_not_ordinary_native_function",{},"ordinary_function_no_table",false);
  check("unknown_pointee_stays_unknown",{},"unknown_pointee",true);
  check("invalid_nonzero_pointee",{},"invalid_pointee",false);
  check("moved_allocation_and_ids",{32,80,3},"",true);

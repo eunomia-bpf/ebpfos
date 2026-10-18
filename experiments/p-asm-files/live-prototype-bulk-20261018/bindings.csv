@@ -1,0 +1,3555 @@
+function,prototype_id,native_id,flags,call_abi_preview
+BIT_initDStream,11997,24040,64,void-pointer extent has no BTF contract
+ERR_getErrorString,11998,24065,68,
+FSE_readNCount_body_bmi2,12005,24095,64,variable buffer/string extent has no BTF contract
+HUF_decompress1X1_usingDTable_internal_bmi2,12010,24108,64,void-pointer extent has no BTF contract
+HUF_decompress1X2_usingDTable_internal_bmi2,12010,24111,64,void-pointer extent has no BTF contract
+HUF_decompress4X1_usingDTable_internal_bmi2,12010,24115,64,void-pointer extent has no BTF contract
+HUF_decompress4X2_usingDTable_internal_bmi2,12010,24118,64,void-pointer extent has no BTF contract
+HUF_selectDecoder,12019,24130,64,
+LZ4_decompress_fast,12021,24143,64,variable buffer/string extent has no BTF contract
+LZ4_decompress_fast_extDict,12023,24145,64,variable buffer/string extent has no BTF contract
+LZ4_decompress_safe,12025,24149,64,variable buffer/string extent has no BTF contract
+LZ4_decompress_safe_withPrefix64k,12030,24154,64,variable buffer/string extent has no BTF contract
+LZ4_decompress_safe_withSmallPrefix,12031,24155,64,variable buffer/string extent has no BTF contract
+ZSTD_DCtx_loadDictionary_advanced,12040,24315,64,void-pointer extent has no BTF contract
+ZSTD_DCtx_refDDict,12041,24317,64,
+ZSTD_DCtx_selectFrameDDict,12045,24322,64,
+ZSTD_DDictHashSet_emplaceDDict,12049,24328,64,
+ZSTD_copyDDictParameters,12057,24348,64,
+ZSTD_decodeFrameHeader,12066,24362,64,void-pointer extent has no BTF contract
+ZSTD_decompressBlock_deprecated,12073,24372,64,void-pointer extent has no BTF contract
+ZSTD_decompressContinue,12073,24375,64,void-pointer extent has no BTF contract
+ZSTD_decompressStream,12079,24384,64,
+ZSTD_frameHeaderSize_internal,12088,24406,64,void-pointer extent has no BTF contract
+ZSTD_freeDCtx,12072,24408,64,
+ZSTD_getFrameHeader_advanced,12098,24423,64,void-pointer extent has no BTF contract
+ZSTD_initDCtx_internal,12045,24427,64,
+ZSTD_initDDict_internal,12100,24428,64,void-pointer extent has no BTF contract
+ZSTD_loadDEntropy,12109,24441,64,void-pointer extent has no BTF contract
+ZSTD_safecopy,12113,24454,64,variable buffer/string extent has no BTF contract
+ZSTD_safecopyDstBeforeSrc,12114,24455,64,variable buffer/string extent has no BTF contract
+__acct_reclaim_writeback,12134,25225,64,
+__acpi_dev_get_resources,12137,25228,64,unsupported pointee contract
+__acpi_processor_set_throttling,12148,25240,64,
+__add_hash_entry,12150,25245,64,
+__alloc,12154,25250,68,
+__alps_command_mode_write_reg,12158,25258,64,
+__amd_pmu_enable_all,377,25262,64,
+__anon_vma_interval_tree_augment_rotate,12162,25265,64,
+__auxiliary_device_add,12174,25281,64,variable buffer/string extent has no BTF contract
+__bad_area_nosemaphore,12177,25284,64,
+__bdi_set_max_ratio,12180,25287,64,
+__bitmap_andnot,12182,25294,64,variable buffer/string extent has no BTF contract
+__bitmap_clear,12183,25295,64,variable buffer/string extent has no BTF contract
+__bitmap_weight,12190,25306,64,variable buffer/string extent has no BTF contract
+__bpf_arch_ibpb,12194,25314,64,void-pointer extent has no BTF contract
+__bpf_arch_text_poke,12195,25315,64,void-pointer extent has no BTF contract
+__bpf_array_map_seq_show,12196,25316,64,void-pointer extent has no BTF contract
+__bpf_async_init,12197,25317,64,
+__bpf_call_base,12198,25318,64,
+__bpf_core_types_are_compat,12199,25319,64,
+__bpf_dynptr_read,12204,25324,64,void-pointer extent has no BTF contract
+__bpf_dynptr_write,12206,25326,64,void-pointer extent has no BTF contract
+__bpf_event_entry_free,12207,25327,64,
+__bpf_get_stackid,12211,25331,64,
+__bpf_get_task_stack,12212,25332,64,void-pointer extent has no BTF contract
+__bpf_hash_map_seq_show,12213,25333,64,
+__bpf_link_seq_show,12214,25334,64,void-pointer extent has no BTF contract
+__bpf_list_add,12215,25335,64,
+__bpf_list_del,12216,25336,68,
+__bpf_local_storage_insert_cache,12217,25337,64,
+__bpf_lru_list_rotate,12218,25338,64,
+__bpf_lru_list_shrink,12219,25339,64,
+__bpf_lru_node_move,12220,25340,64,
+__bpf_lru_node_move_to_free,12221,25341,64,
+__bpf_map_area_alloc,12222,25342,68,
+__bpf_map_inc_not_zero,12223,25344,68,
+__bpf_map_seq_show,12214,25345,64,void-pointer extent has no BTF contract
+__bpf_obj_drop_impl,12224,25346,64,void-pointer extent has no BTF contract
+__bpf_prog_enter,12225,25348,64,
+__bpf_prog_enter_lsm_cgroup,12225,25349,64,
+__bpf_prog_enter_recur,12225,25350,64,
+__bpf_prog_enter_sleepable,12225,25352,64,
+__bpf_prog_enter_sleepable_recur,12225,25353,64,
+__bpf_prog_exit,12226,25354,64,
+__bpf_prog_exit_lsm_cgroup,12226,25355,64,
+__bpf_prog_exit_recur,12226,25356,64,
+__bpf_prog_exit_sleepable,12226,25358,64,
+__bpf_prog_exit_sleepable_recur,12226,25359,64,
+__bpf_prog_get,12228,25361,68,
+__bpf_prog_map_compatible,12229,25362,64,
+__bpf_prog_ret0_warn,12231,25365,64,void-pointer extent has no BTF contract
+__bpf_prog_select_runtime,12232,25367,68,
+__bpf_prog_seq_show,12214,25368,64,void-pointer extent has no BTF contract
+__bpf_ringbuf_reserve,12233,25369,68,
+__bpf_strncasecmp,12235,25371,64,variable buffer/string extent has no BTF contract
+__bpf_strnstr,12236,25372,64,variable buffer/string extent has no BTF contract
+__bpf_strtoull,12237,25373,64,variable buffer/string extent has no BTF contract
+__bpf_struct_ops_map_free,12238,25374,64,
+__bpf_tramp_image_put_deferred,12445,25912,64,
+__bpf_tramp_image_put_rcu,12207,25913,64,
+__bpf_tramp_image_put_rcu_tasks,12207,25914,64,
+__btf_kfunc_is_allowed,12448,27313,64,
+__btf_type_int_is_regular,12450,27315,64,
+__bts_event_start,12454,27319,64,
+__build_all_zonelists,12455,27320,64,void-pointer extent has no BTF contract
+__bus_removed_driver,12457,27323,64,void-pointer extent has no BTF contract
+__change_pid,12460,27330,64,unsupported pointee contract
+__check_hid_generic,12457,27332,64,void-pointer extent has no BTF contract
+__check_ptr_off_reg,12463,27334,64,
+__check_reg_arg,12464,27335,64,
+__cleanup_mnt,12467,27339,64,
+__cleanup_nmi,12468,27340,68,
+__clockevents_unbind,12159,27342,64,void-pointer extent has no BTF contract
+__clockevents_update_freq,12470,27343,64,
+__compat_vma_mmap,12479,27354,64,
+__component_add,12480,27355,64,
+__control_devkmsg,12485,27363,64,variable buffer/string extent has no BTF contract
+__copy_siginfo_from_user,12487,27365,64,
+__cpa_addr,12489,27367,64,
+__cpa_flush_all,12159,27368,64,void-pointer extent has no BTF contract
+__cpufreq_offline,12492,27384,64,
+__cpuhp_remove_state_cpuslocked,12495,27389,64,
+__cpuhp_state_add_instance_cpuslocked,12497,27393,64,
+__cpuhp_state_remove_instance,12497,27394,64,
+__create_dir,12498,27395,68,variable buffer/string extent has no BTF contract
+__d_free,12467,27403,64,
+__d_free_external,12467,27404,64,
+__d_obtain_alias,12508,27412,68,
+__dec_zone_state,12515,27419,64,
+__dev_printk,12526,27434,64,variable buffer/string extent has no BTF contract
+__devm_add_action,12537,27446,64,unsupported pointee contract
+__devm_ioremap,12540,27449,68,
+__devm_ioremap_resource,12541,27450,68,
+__devm_mbox_controller_unregister,12543,27452,64,void-pointer extent has no BTF contract
+__die_body,12547,27457,64,variable buffer/string extent has no BTF contract
+__die_header,12548,27458,64,variable buffer/string extent has no BTF contract
+__dma_direct_alloc_pages,12552,27463,68,
+__dma_map_sg_attrs,12553,27464,64,
+__do_SAK,12557,27470,64,
+__do_trace_alarmtimer_cancel,12565,27480,64,
+__do_trace_alarmtimer_fired,12565,27481,64,
+__do_trace_alarmtimer_start,12565,27482,64,
+__do_trace_call_function_entry,12571,27488,64,
+__do_trace_call_function_exit,12571,27489,64,
+__do_trace_cdev_update,12573,27493,64,
+__do_trace_console,12574,27494,64,variable buffer/string extent has no BTF contract
+__do_trace_contention_begin,12575,27495,64,void-pointer extent has no BTF contract
+__do_trace_contention_end,12576,27496,64,void-pointer extent has no BTF contract
+__do_trace_cpu_frequency,12577,27497,64,
+__do_trace_cpu_frequency_limits,12578,27498,64,
+__do_trace_dma_free_sgt,12591,27512,64,
+__do_trace_dma_sync_sg_for_cpu,12595,27516,64,
+__do_trace_dma_sync_sg_for_device,12595,27517,64,
+__do_trace_dma_sync_single_for_cpu,12596,27518,64,
+__do_trace_dma_sync_single_for_device,12596,27519,64,
+__do_trace_dma_unmap_phys,12597,27520,64,
+__do_trace_dma_unmap_sg,12598,27521,64,
+__do_trace_emulate_vsyscall,12599,27522,64,
+__do_trace_file_check_and_advance_wb_err,12601,27526,64,
+__do_trace_filemap_set_wb_err,12602,27527,64,
+__do_trace_fill_mg_cmtime,12603,27528,64,
+__do_trace_irq_matrix_alloc,12617,27543,64,
+__do_trace_irq_matrix_alloc_managed,12617,27544,64,
+__do_trace_irq_matrix_remove_managed,12617,27550,64,
+__do_trace_irq_matrix_remove_reserved,12619,27551,64,
+__do_trace_irq_matrix_reserve_managed,12617,27553,64,
+__do_trace_irq_work_entry,12571,27554,64,
+__do_trace_irq_work_exit,12571,27555,64,
+__do_trace_mm_filemap_fault,12629,27569,64,
+__do_trace_mm_filemap_get_pages,12630,27570,64,
+__do_trace_mm_vmscan_direct_reclaim_begin,12639,27582,64,unsupported pointee contract
+__do_trace_mm_vmscan_direct_reclaim_end,12640,27583,64,unsupported pointee contract
+__do_trace_mm_vmscan_kswapd_clear_hopeless,12641,27584,64,
+__do_trace_mm_vmscan_kswapd_reclaim_fail,12642,27585,64,
+__do_trace_mm_vmscan_reclaim_pages,12644,27587,64,
+__do_trace_mm_vmscan_wakeup_kswapd,12646,27589,64,
+__do_trace_page_cache_async_ra,12652,27599,64,
+__do_trace_page_cache_ra_order,12653,27600,64,
+__do_trace_page_cache_ra_unbounded,12654,27601,64,
+__do_trace_page_cache_sync_ra,12652,27602,64,
+__do_trace_page_fault_kernel,12655,27603,64,
+__do_trace_page_fault_user,12655,27604,64,
+__do_trace_percpu_create_chunk,12661,27611,64,void-pointer extent has no BTF contract
+__do_trace_percpu_destroy_chunk,12661,27612,64,void-pointer extent has no BTF contract
+__do_trace_pm_qos_add_request,12663,27614,64,
+__do_trace_pm_qos_remove_request,12663,27615,64,
+__do_trace_pm_qos_update_flags,12664,27616,64,
+__do_trace_pm_qos_update_request,12663,27617,64,
+__do_trace_pm_qos_update_target,12664,27618,64,
+__do_trace_purge_vmap_area_lazy,12666,27620,64,
+__do_trace_rdpmc,12669,27623,64,
+__do_trace_reschedule_entry,12571,27626,64,
+__do_trace_reschedule_exit,12571,27627,64,
+__do_trace_sb_clear_inode_writeback,12523,27629,64,
+__do_trace_sb_mark_inode_writeback,12523,27630,64,
+__do_trace_swiotlb_bounced,12697,27669,64,
+__do_trace_sys_enter,12698,27670,64,
+__do_trace_tasklet_entry,12703,27675,64,void-pointer extent has no BTF contract
+__do_trace_tasklet_exit,12703,27676,64,void-pointer extent has no BTF contract
+__do_trace_vector_alloc,12711,27688,64,
+__do_trace_vector_alloc_managed,12712,27689,64,
+__do_trace_vector_clear,12713,27690,64,
+__do_trace_vector_config,12714,27691,64,
+__do_trace_vector_deactivate,12710,27692,64,
+__do_trace_vector_reserve,12716,27694,64,
+__do_trace_vector_reserve_managed,12716,27695,64,
+__do_trace_vector_setup,12717,27696,64,
+__do_trace_vector_teardown,12718,27697,64,
+__do_trace_vector_update,12713,27698,64,
+__do_trace_wake_reaper,12720,27700,64,
+__do_trace_wbc_writepage,12721,27701,64,
+__do_trace_workqueue_activate_work,12445,27702,64,
+__do_trace_writeback_bdi_register,12724,27707,64,
+__do_trace_writeback_dirty_folio,12604,27708,64,
+__do_trace_x86_fpu_after_save,12732,27726,64,
+__do_trace_x86_fpu_before_save,12732,27727,64,
+__do_trace_x86_platform_ipi_entry,12571,27733,64,
+__do_trace_x86_platform_ipi_exit,12571,27734,64,
+__down_interruptible,12736,27738,64,
+__down_killable,12736,27739,64,
+__drain_all_pages,12739,27742,64,
+__e820__mapped_all,12742,27747,68,
+__emulate_vsyscall,14799,32956,64,
+__fd_array_map_delete_elem,14804,33271,64,void-pointer extent has no BTF contract
+__file_ref_put,14806,33274,64,
+__file_ref_put_badval,14806,33275,64,
+__find_event_file,14813,33284,68,variable buffer/string extent has no BTF contract
+__find_governor,14814,33285,68,variable buffer/string extent has no BTF contract
+__find_nth_bit,14818,33289,64,variable buffer/string extent has no BTF contract
+__find_resource_space,14819,33290,64,
+__flush_tlb_all,377,33295,64,
+__flush_work,14823,33296,64,
+__folio_batch_add_and_move,14826,33299,64,unsupported pointee contract
+__folio_end_writeback,14828,33302,64,
+__folio_mark_dirty,14831,33306,64,
+__folio_start_writeback,14832,33308,64,
+__fprop_add_percpu,14834,33310,64,
+__fprop_add_percpu_max,14835,33311,64,
+__free_by_rcu,12467,33316,64,
+__free_ftrace_hash_rcu,12207,33321,64,
+__free_percpu_irq,14843,33328,68,void-pointer extent has no BTF contract
+__free_perf_ctx_data_rcu,14844,33329,64,
+__free_rcu,12467,33330,64,
+__ftrace_clear_event_pids,14847,33333,64,
+__ftrace_hash_move,14849,33335,68,
+__ftrace_hash_move_and_update_ops,14850,33336,64,unsupported pointee contract
+__futex_hash,14859,33348,68,unsupported pointee contract
+__futex_pivot_hash,14860,33349,64,
+__futex_unqueue,14862,33351,64,
+__futex_wait,14863,33352,64,variable buffer/string extent has no BTF contract
+__g_next,14716,33359,68,
+__generic_file_write_iter,14869,33360,64,
+__get_old_timespec32,14879,33375,64,
+__get_random_u32_below,14880,33376,64,
+__get_type_size,14881,33377,64,unsupported pointee contract
+__graph_entry,14890,33386,64,
+__hid_bus_driver_added,12457,33394,64,void-pointer extent has no BTF contract
+__hid_bus_reprobe_drivers,12740,33395,64,void-pointer extent has no BTF contract
+__hid_register_driver,14899,33399,64,variable buffer/string extent has no BTF contract
+__hid_request,14900,33400,64,
+__hidinput_change_resolution_multipliers,14901,33401,64,
+__hmac_sha256_final,14902,33404,64,variable buffer/string extent has no BTF contract
+__hmac_sha256_preparekey,14904,33407,64,variable buffer/string extent has no BTF contract
+__hrtimer_get_next_event,14906,33409,64,
+__hrtimer_get_remaining,14907,33410,64,
+__htab_lru_percpu_map_update_elem,14911,33414,64,void-pointer extent has no BTF contract
+__htab_map_lookup_elem,14914,33417,68,void-pointer extent has no BTF contract
+__hw_protection_trigger,14915,33418,64,variable buffer/string extent has no BTF contract
+__inc_zone_state,12515,33427,64,
+__input_mt_drop_unused,14930,33724,64,
+__input_release_device,14931,33725,64,
+__insert_resource,14934,33728,68,
+__intel_pmu_enable_all,14935,33730,64,
+__intel_pmu_snapshot_branch_stack,14936,33733,64,
+__intel_pstate_cpu_init,14937,33734,64,
+__intel_pstate_update_max_freq,14938,33735,64,
+__is_kernel_percpu_address,14968,33773,64,variable buffer/string extent has no BTF contract
+__isig,14971,33776,64,
+__iterate_supers,14973,33778,64,unsupported pointee contract
+__kernfs_fh_to_dentry,14979,33813,68,
+__kernfs_remove,14982,33816,64,
+__kmalloc_large_noprof,15007,33847,68,
+__kmem_cache_release,15013,33855,64,
+__kmem_cache_shrink,15014,33856,64,
+__kmem_cache_shutdown,15014,33857,64,
+__kthread_queue_delayed_work,15022,33865,64,
+__lapic_update_tsc_freq,15025,33869,64,void-pointer extent has no BTF contract
+__ldsem_wake_readers,15026,33872,64,
+__mbox_bind_client,15037,33895,64,
+__memcpy_flushcache,15041,33900,64,void-pointer extent has no BTF contract
+__mincore_unmapped_range,15043,33903,64,variable buffer/string extent has no BTF contract
+__mod_node_page_state,15047,33927,64,
+__modify_ftrace_direct,15050,33930,64,
+__nbcon_atomic_flush_pending,15064,33951,64,
+__nbcon_atomic_flush_pending_con,15065,33952,64,
+__oom_reap_task_mm,15077,33977,64,
+__p4_pmu_enable_event,12454,33981,64,
+__page_get_link,15086,33987,68,
+__pause_named_trigger,15088,34316,64,
+__pcpu_freelist_pop,15089,34317,68,
+__pcpu_freelist_push,15090,34318,64,
+__percpu_counter_compare,15091,34321,64,
+__percpu_counter_limited_add,15093,34323,64,
+__percpu_ref_switch_mode,15098,34329,64,unsupported pointee contract
+__perf_event_disable,15101,34336,64,void-pointer extent has no BTF contract
+__perf_event_enable,15101,34337,64,void-pointer extent has no BTF contract
+__perf_event_output_stop,15104,34340,64,void-pointer extent has no BTF contract
+__perf_event_period,15101,34342,64,void-pointer extent has no BTF contract
+__perf_event_read,15025,34343,64,void-pointer extent has no BTF contract
+__perf_event_read_cpu,15106,34344,64,
+__perf_event_read_value,15107,34345,64,
+__perf_event_set_bpf_prog,15108,34346,64,
+__platform_get_irq_byname,15118,34367,64,variable buffer/string extent has no BTF contract
+__platform_match,15119,34368,64,void-pointer extent has no BTF contract
+__pollwait,15125,34376,64,
+__power_supply_am_i_supplied,15127,34379,64,void-pointer extent has no BTF contract
+__power_supply_get_property,15129,34382,64,unsupported pointee contract
+__power_supply_get_supplier_property,15127,34383,64,void-pointer extent has no BTF contract
+__power_supply_is_supplied_by,15130,34384,64,
+__power_supply_is_system_supplied,15131,34385,64,void-pointer extent has no BTF contract
+__power_supply_register,15132,34386,68,
+__proc_set_tty,12557,34716,64,
+__ptrace_detach,15147,34725,64,
+__ptrace_link,15148,34726,64,
+__purge_vmap_area_lazy,15152,34730,64,
+__put_task_struct,15158,34737,64,
+__queue_map_get,15164,34743,64,void-pointer extent has no BTF contract
+__queue_work,15165,34744,64,
+__range_it_augment_rotate,12162,34750,64,
+__raw_xsave_addr,15171,34751,68,
+__rb_free_aux,15174,34754,64,
+__rb_inc_dec_mapped,15175,34755,64,
+__rb_map_vma,15177,34757,64,
+__rcu_free_sheaf_prepare,15179,34759,64,
+__rdmsr_safe_on_cpu,15025,34763,64,void-pointer extent has no BTF contract
+__rdmsr_safe_regs_on_cpu,15025,34764,64,void-pointer extent has no BTF contract
+__reg_deduce_bounds,15180,34765,64,
+__register_btf_kfunc_id_set,15184,34769,64,
+__register_chrdev_region,15186,34771,68,variable buffer/string extent has no BTF contract
+__regset_get,15191,34777,64,unsupported pointee contract
+__release_child_resources,15192,34778,64,
+__remove_instance,15195,34782,64,
+__reserve_bp_slot,15202,34791,64,
+__reset_stat_session,15204,34793,64,
+__rhashtable_walk_find_next,15207,34797,68,
+__rt_mutex_slowtrylock,15217,34811,64,
+__rt_mutex_start_proxy_lock,15220,34812,64,
+__rwmsr_on_cpus,15221,34813,64,unsupported pointee contract
+__serio_register_driver,15230,34833,64,variable buffer/string extent has no BTF contract
+__set_cyc2ns_scale,15234,34838,64,
+__set_tracer_option,15241,34849,64,
+__setup_APIC_LVTT,15244,34853,64,
+__setup_pebs_counter_group,15246,34981,64,void-pointer extent has no BTF contract
+__sg_page_iter_next,15250,35303,64,
+__sha256_final,15252,35306,64,variable buffer/string extent has no BTF contract
+__simple_rmdir,15261,35319,64,
+__splice_from_pipe,15266,35327,64,unsupported pointee contract
+__stack_map_get,15164,35334,64,void-pointer extent has no BTF contract
+__start,15272,35335,68,variable buffer/string extent has no BTF contract
+__start_renaming,15275,35338,64,
+__start_tty,12557,35339,64,
+__synaptics_init,15287,35357,64,
+__synchronize_irq,12549,35360,64,
+__sys_setfsgid,15291,35363,64,
+__sys_setfsuid,15292,35364,64,
+__sys_setgid,15291,35365,64,
+__sys_setregid,15293,35366,64,
+__sys_setresgid,15294,35367,64,
+__sys_setresuid,15295,35368,64,
+__sys_setreuid,15296,35369,64,
+__sys_setuid,15292,35370,64,
+__task_file_seq_show,15299,35382,64,
+__task_seq_show,15301,35384,64,
+__task_vma_seq_show,15302,35385,64,
+__text_poke,15305,35389,68,unsupported pointee contract
+__thermal_cdev_update,15306,35390,64,
+__thermal_cooling_device_register,15307,35391,68,variable buffer/string extent has no BTF contract
+__thermal_thresholds_cmp,15308,35393,64,void-pointer extent has no BTF contract
+__thermal_thresholds_flush,12704,35394,64,
+__thermal_zone_cdev_bind,15309,35395,64,
+__thermal_zone_cdev_unbind,15310,35396,64,
+__thermal_zone_device_update,15311,35397,64,
+__timer_delete,15315,35401,64,
+__tlb_remove_table_one_rcu,12467,35406,64,
+__trace_array_puts,15321,35721,64,variable buffer/string extent has no BTF contract
+__trace_array_vprintk,15322,35722,64,variable buffer/string extent has no BTF contract
+__trace_early_add_event_dirs,15326,35726,64,
+__trace_eprobe_create,15327,35728,64,unsupported pointee contract
+__trace_graph_return,15332,35733,64,
+__trace_stack,15336,35739,64,
+__tracing_open,15545,36388,68,
+__tty_alloc_driver,15548,36393,68,
+__tty_buffer_request_room,15549,36394,64,
+__tty_fasync,15551,36396,64,
+__tty_insert_flip_string_flags,15553,36398,64,variable buffer/string extent has no BTF contract
+__tty_perform_flush,15554,36399,64,
+__tty_port_tty_hangup,15555,36400,64,
+__unregister_chrdev_region,15563,36414,68,
+__up,15567,36419,64,
+__update_prog_stats,15571,36424,64,
+__update_reg32_bounds,15180,36426,64,
+__update_reg_bounds,15180,36427,64,
+__uuid_parse,15578,36437,64,variable buffer/string extent has no BTF contract
+__vfs_removexattr_locked,15586,36448,64,variable buffer/string extent has no BTF contract
+__vm_insert_mixed,15592,36455,64,
+__vm_map_pages,15593,36456,64,unsupported pointee contract
+__vt_event_queue,15601,36468,64,
+__vt_event_wait,15601,36469,64,
+__vunmap_range_noflush,14841,36470,64,
+__wait_on_freeing_inode,15603,36473,64,
+__wake_up_klogd,15134,36479,64,
+__wbinvd,15618,36495,64,void-pointer extent has no BTF contract
+__wbnoinvd,15618,36496,64,void-pointer extent has no BTF contract
+__wrmsr_safe_on_cpu,15025,36502,64,void-pointer extent has no BTF contract
+__wrmsr_safe_regs_on_cpu,15025,36503,64,void-pointer extent has no BTF contract
+__ww_mutex_check_waiters,15623,36506,64,
+__ww_mutex_lock_interruptible_slowpath,15624,36507,64,
+__ww_mutex_lock_slowpath,15624,36508,64,
+__ww_mutex_wound,15625,36509,64,
+__x64_sys_getcpu,15627,36606,64,
+__x64_sys_gettimeofday,15627,36630,64,
+__x86_pmu_enable_event,14737,36950,64,
+__xa_clear_mark,15630,36954,64,
+__xa_insert,15633,36957,64,void-pointer extent has no BTF contract
+__xa_set_mark,15630,36958,64,
+__xas_next,14548,36960,68,
+__xas_prev,14548,36962,68,
+__xfd_enable_feature,15636,36963,64,
+_commmon_choices_show,15646,37115,64,variable buffer/string extent has no BTF contract
+_credit_init_bits,15651,37127,64,
+_e820__mapped_any,15654,37138,64,
+_find_first_and_bit,15656,37140,64,variable buffer/string extent has no BTF contract
+_get_random_bytes,15660,37152,64,void-pointer extent has no BTF contract
+_kstrtoull,15665,37159,64,variable buffer/string extent has no BTF contract
+_parse_integer,15666,37161,64,variable buffer/string extent has no BTF contract
+_parse_integer_fixup_radix,15667,37162,68,variable buffer/string extent has no BTF contract
+_parse_integer_limit,15668,37163,64,variable buffer/string extent has no BTF contract
+_perf_event_disable,12454,37164,64,
+_perf_event_enable,12454,37165,64,
+_perf_event_period,15669,37166,64,
+_perf_event_refresh,15670,37167,64,
+_raw_write_lock_irqsave,15677,37200,64,
+_raw_write_unlock_irqrestore,15678,37206,64,
+_set_pages_array,15686,37213,64,unsupported pointee contract
+access_process_vm,15690,37228,64,void-pointer extent has no BTF contract
+account_event,12454,37230,64,
+acpi_ac_get_state,15703,37250,64,
+acpi_ac_notify,15704,37252,64,void-pointer extent has no BTF contract
+acpi_acquire_global_lock,15707,37256,64,variable buffer/string extent has no BTF contract
+acpi_add_power_resource,15711,37260,68,void-pointer extent has no BTF contract
+acpi_add_single_object,15712,37261,64,unsupported pointee contract
+acpi_ata_match,15716,37277,64,void-pointer extent has no BTF contract
+acpi_attach_data,15717,37278,64,void-pointer extent has no BTF contract
+acpi_battery_get_info,15720,37289,64,
+acpi_battery_get_state,15720,37291,64,
+acpi_battery_init_alarm,15720,37297,64,
+acpi_battery_notify,15704,37299,64,void-pointer extent has no BTF contract
+acpi_battery_refresh,15722,37301,64,
+acpi_battery_set_alarm,15720,37303,64,
+acpi_battery_update,15723,37304,64,
+acpi_bus_attach,15730,37320,64,void-pointer extent has no BTF contract
+acpi_bus_check_add,15732,37322,64,void-pointer extent has no BTF contract
+acpi_bus_get_ejd,15737,37330,64,void-pointer extent has no BTF contract
+acpi_bus_get_status,15739,37332,64,
+acpi_bus_init_power,15739,37338,64,
+acpi_bus_private_data_handler,15745,37347,64,void-pointer extent has no BTF contract
+acpi_bus_register_early_device,15746,37348,64,
+acpi_bus_scan,15747,37349,64,void-pointer extent has no BTF contract
+acpi_button_notify,15704,37363,64,void-pointer extent has no BTF contract
+acpi_button_notify_run,12455,37364,64,void-pointer extent has no BTF contract
+acpi_button_remove_fs,15754,37368,64,
+acpi_check_resource_conflict,15760,37380,64,
+acpi_clear_gpe,15763,37384,64,void-pointer extent has no BTF contract
+acpi_container_offline,15766,37395,64,
+acpi_container_release,12533,37396,64,
+acpi_cppc_processor_probe,14739,37400,64,
+acpi_create_platform_device,15768,37403,68,
+acpi_data_add_props,15770,37408,68,unsupported pointee contract
+acpi_debug_trace,15775,37431,64,variable buffer/string extent has no BTF contract
+acpi_decode_space,15777,37433,64,
+acpi_default_enumeration,15778,37434,64,
+acpi_destroy_nondev_subnodes,15779,37440,64,
+acpi_detach_data,15780,37441,64,void-pointer extent has no BTF contract
+acpi_dev_filter_resource_type,15782,37443,64,
+acpi_dev_for_one_check,15784,37446,64,void-pointer extent has no BTF contract
+acpi_dev_get_next_consumer_dev_cb,15791,37455,64,void-pointer extent has no BTF contract
+acpi_dev_get_next_match_dev,15792,37456,68,variable buffer/string extent has no BTF contract
+acpi_dev_ioresource_flags,15796,37460,64,
+acpi_dev_match_cb,15798,37462,64,void-pointer extent has no BTF contract
+acpi_dev_new_resource_entry,15799,37464,64,
+acpi_dev_pm_explicit_set,15800,37465,64,
+acpi_dev_process_resource,15803,37469,64,void-pointer extent has no BTF contract
+acpi_dev_resource_address_space,15806,37472,64,
+acpi_dev_resource_interrupt,15807,37474,64,
+acpi_dev_resource_io,15808,37475,64,
+acpi_dev_resource_memory,15808,37476,64,
+acpi_device_add,15739,37480,64,
+acpi_device_get_power,15813,37497,64,
+acpi_device_hotplug,15815,37499,64,
+acpi_device_set_power,15826,37529,64,
+acpi_device_update_power,15829,37540,64,
+acpi_disable_gpe,15763,37549,64,void-pointer extent has no BTF contract
+acpi_disable_wakeup_device_power,15833,37551,64,
+acpi_ec_add_query_handler,15890,37645,64,void-pointer extent has no BTF contract
+acpi_ec_alloc,15891,37646,68,
+acpi_ec_complete_request,15892,37648,64,
+acpi_ec_event_handler,12445,37653,64,
+acpi_ec_event_processor,12445,37654,64,
+acpi_ec_handle_interrupt,15892,37657,64,
+acpi_ec_mask_events,15892,37660,64,
+acpi_ec_put_query_handler,15895,37663,64,
+acpi_ec_remove_query_handlers,15897,37671,64,
+acpi_ec_setup,15898,37672,64,
+acpi_ec_start,15899,37674,64,
+acpi_ec_stop,15900,37675,64,
+acpi_ec_submit_request,15892,37676,64,
+acpi_ec_transaction,15901,37677,64,
+acpi_ec_transaction_unlocked,15901,37678,64,
+acpi_ec_unmask_events,15892,37680,64,
+acpi_enable_gpe_cond,15902,37686,64,void-pointer extent has no BTF contract
+acpi_enable_wakeup_device_power,15904,37688,64,
+acpi_enter_sleep_state,15905,37692,64,
+acpi_ev_detach_region,15917,37710,64,unsupported pointee contract
+acpi_ev_execute_reg_methods,15921,37714,64,
+acpi_ev_finish_gpe,15919,37716,64,
+acpi_ev_install_space_handler,15930,37736,64,unsupported pointee contract
+acpi_evaluate_dsm,15938,37761,68,void-pointer extent has no BTF contract
+acpi_evaluate_integer,15940,37764,64,void-pointer extent has no BTF contract
+acpi_evaluate_reference,15945,37769,64,void-pointer extent has no BTF contract
+acpi_ex_dump_object,15970,37821,64,unsupported pointee contract
+acpi_ex_dump_package_obj,15974,37826,64,unsupported pointee contract
+acpi_ex_dump_reference_obj,15975,37830,64,unsupported pointee contract
+acpi_execute_reg_methods,16021,37912,64,void-pointer extent has no BTF contract
+acpi_expose_nondev_subnodes,16023,37915,64,
+acpi_fan_get_fst,16028,37931,64,void-pointer extent has no BTF contract
+acpi_fan_notify_handler,16029,37933,64,void-pointer extent has no BTF contract
+acpi_free_device_properties,15779,37951,64,
+acpi_free_pnp_ids,16034,37952,64,
+acpi_free_properties,15750,37953,64,
+acpi_get_devices,16053,38186,64,variable buffer/string extent has no BTF contract
+acpi_get_gpe_status,16059,38194,64,void-pointer extent has no BTF contract
+acpi_get_object_info,16066,38204,64,void-pointer extent has no BTF contract
+acpi_get_parent,16068,38206,64,void-pointer extent has no BTF contract
+acpi_get_phys_id,16069,38207,64,void-pointer extent has no BTF contract
+acpi_get_sleep_type_data,16075,38215,64,variable buffer/string extent has no BTF contract
+acpi_get_table,16078,38219,64,variable buffer/string extent has no BTF contract
+acpi_get_table_header,16080,38221,64,variable buffer/string extent has no BTF contract
+acpi_get_type,16081,38222,64,void-pointer extent has no BTF contract
+acpi_hotplug_schedule,16096,38269,64,
+acpi_hotplug_work_fn,12445,38270,64,
+acpi_hw_clear_gpe,15919,38278,64,
+acpi_idle_do_entry,16119,38316,64,
+acpi_idle_enter_bm,16121,38319,64,
+acpi_info_matches_ids,16124,38327,64,unsupported pointee contract
+acpi_init_device_object,16125,38329,64,void-pointer extent has no BTF contract
+acpi_install_interface_handler,16135,38351,64,unsupported pointee contract
+acpi_irq,16144,38373,64,void-pointer extent has no BTF contract
+acpi_lid_notify,15704,38394,64,void-pointer extent has no BTF contract
+acpi_lid_notify_state,16149,38395,64,
+acpi_lid_update_state,16150,38398,64,
+acpi_map_cpuid,16157,38433,64,
+acpi_mipi_add_crs_csi2,16165,38449,68,void-pointer extent has no BTF contract
+acpi_mipi_check_crs_csi2,15734,38450,64,void-pointer extent has no BTF contract
+acpi_mipi_data_tag,15745,38453,64,void-pointer extent has no BTF contract
+acpi_nondev_subnode_tag,15745,38482,64,void-pointer extent has no BTF contract
+acpi_notifier_call_chain,16172,38483,64,variable buffer/string extent has no BTF contract
+acpi_ns_attach_data,16173,38487,64,unsupported pointee contract
+acpi_ns_detach_data,16193,38512,64,unsupported pointee contract
+acpi_ns_get_next_node_typed,16204,38530,68,
+acpi_ns_validate_handle,16224,38572,68,void-pointer extent has no BTF contract
+acpi_nvs_register,16228,38576,64,
+acpi_object_path,16229,38600,64,void-pointer extent has no BTF contract
+acpi_os_map_generic_address,16242,38636,68,
+acpi_os_read_iomem,16249,38649,64,void-pointer extent has no BTF contract
+acpi_os_read_port,16251,38651,64,variable buffer/string extent has no BTF contract
+acpi_os_unmap_generic_address,16261,38663,64,
+acpi_osi_handler,16267,38679,64,variable buffer/string extent has no BTF contract
+acpi_power_add_resource_to_list,16282,38767,64,
+acpi_power_get_inferred_state,15813,38770,64,
+acpi_power_get_state,16284,38771,64,variable buffer/string extent has no BTF contract
+acpi_power_resource_remove_dependent,16287,38782,64,
+acpi_power_resources_list_free,15779,38784,64,
+acpi_power_sysfs_remove,15778,38786,64,
+acpi_power_up_if_adr_present,15744,38788,64,void-pointer extent has no BTF contract
+acpi_processor_ffh_cstate_enter,16119,38816,64,
+acpi_processor_ffh_cstate_probe_cpu,16295,38818,64,void-pointer extent has no BTF contract
+acpi_processor_ffh_lpi_enter,16296,38819,64,
+acpi_processor_get_performance_info,14739,38826,64,
+acpi_processor_get_platform_limit,14739,38827,64,
+acpi_processor_get_power_info,14739,38828,64,
+acpi_processor_get_psd,16299,38829,64,void-pointer extent has no BTF contract
+acpi_processor_get_throttling,14739,38830,64,
+acpi_processor_get_throttling_info,14739,38832,64,
+acpi_processor_hotplug,14739,38834,64,
+acpi_processor_init_invariance_cppc,377,38838,64,
+acpi_processor_notify,15704,38843,64,void-pointer extent has no BTF contract
+acpi_processor_power_exit,15767,38850,64,
+acpi_processor_power_init,15767,38851,64,
+acpi_processor_power_state_has_changed,14739,38853,64,
+acpi_processor_ppc_exit,12578,38856,64,
+acpi_processor_ppc_has_changed,16304,38857,64,
+acpi_processor_ppc_init,12578,38859,64,
+acpi_processor_ppc_ost,16305,38860,64,void-pointer extent has no BTF contract
+acpi_processor_reevaluate_tstate,16307,38864,64,
+acpi_processor_register_idle_driver,377,38865,64,
+acpi_processor_register_performance,16308,38866,64,
+acpi_processor_set_pdc,15734,38867,64,void-pointer extent has no BTF contract
+acpi_processor_setup_cpuidle_dev,16311,38872,64,
+acpi_processor_thermal_exit,16312,38874,64,
+acpi_processor_thermal_init,16309,38875,64,
+acpi_processor_throttling_init,377,38879,64,
+acpi_processor_tstate_has_changed,14739,38880,64,
+acpi_processor_unregister_idle_driver,377,38883,64,
+acpi_processor_unregister_performance,16166,38884,64,
+acpi_put_table,16348,38930,64,
+acpi_quirk_skip_acpi_ac_and_battery,566,38932,64,
+acpi_read_bit_register,16109,38936,64,variable buffer/string extent has no BTF contract
+acpi_release_power_resource,12533,38952,64,
+acpi_remove_fixed_event_handler,16359,38954,64,unsupported pointee contract
+acpi_res_consumer_cb,16365,38963,64,void-pointer extent has no BTF contract
+acpi_resource_to_address64,16367,39002,64,
+acpi_rs_convert_aml_to_resource,16368,39016,64,unsupported pointee contract
+acpi_rs_convert_resource_to_aml,16368,39042,64,unsupported pointee contract
+acpi_rs_match_vendor_resource,16383,39100,64,void-pointer extent has no BTF contract
+acpi_rs_set_resource_length,16387,39105,64,unsupported pointee contract
+acpi_run_osc,16391,39114,64,void-pointer extent has no BTF contract
+acpi_safe_halt,377,39117,64,
+acpi_sb_notify,15704,39118,64,void-pointer extent has no BTF contract
+acpi_scan_add_dep,16392,39120,64,void-pointer extent has no BTF contract
+acpi_scan_check_and_detach,16395,39123,64,void-pointer extent has no BTF contract
+acpi_scan_clear_dep,15791,39126,64,void-pointer extent has no BTF contract
+acpi_scan_clear_dep_fn,16398,39127,64,void-pointer extent has no BTF contract
+acpi_scan_hotplug_enabled,16399,39132,64,
+acpi_scan_is_offline,16400,39135,64,
+acpi_scan_match_handler,16401,39139,68,variable buffer/string extent has no BTF contract
+acpi_scan_table_notify,377,39143,64,
+acpi_set_gpe,16406,39154,64,void-pointer extent has no BTF contract
+acpi_set_gpe_wake_mask,16406,39155,64,void-pointer extent has no BTF contract
+acpi_soft_cpu_dead,16297,39167,64,
+acpi_soft_cpu_online,16297,39168,64,
+acpi_sysfs_add_hotplug_profile,16410,39182,64,variable buffer/string extent has no BTF contract
+acpi_sysfs_table_handler,15749,39184,64,void-pointer extent has no BTF contract
+acpi_table_attr_init,16411,39187,64,
+acpi_table_events_fn,12445,39195,64,
+acpi_table_print_madt_entry,16417,39214,64,
+acpi_tb_create_local_fadt,16422,39226,64,
+acpi_tb_put_table,16432,39247,64,
+acpi_thermal_adjust_trip,16445,39267,64,void-pointer extent has no BTF contract
+acpi_thermal_cpufreq_exit,12578,39269,64,
+acpi_thermal_cpufreq_init,12578,39270,64,
+acpi_thermal_free_thermal_zone,16446,39273,64,
+acpi_thermal_get_temperature,16447,39274,64,
+acpi_thermal_notify,15704,39277,64,void-pointer extent has no BTF contract
+acpi_thermal_unregister_thermal_zone,16446,39285,64,
+acpi_thermal_zone_sysfs_remove,16446,39289,64,
+acpi_tie_acpi_dev,16402,39291,64,
+acpi_trip_temp,16452,39295,64,variable buffer/string extent has no BTF contract
+acpi_untie_nondev_subnodes,16095,39307,64,
+acpi_ut_check_address_range,16466,39321,64,
+acpi_ut_evaluate_numeric_object,16494,39360,64,variable buffer/string extent has no BTF contract
+acpi_ut_execute_CID,16496,39362,64,unsupported pointee contract
+acpi_ut_execute_CLS,16497,39363,64,unsupported pointee contract
+acpi_ut_execute_HID,16497,39364,64,unsupported pointee contract
+acpi_ut_execute_STA,16498,39365,64,
+acpi_ut_execute_UID,16497,39366,64,unsupported pointee contract
+acpi_ut_execute_power_methods,16499,39367,64,unsupported pointee contract
+acpi_ut_get_interface,16508,39377,68,variable buffer/string extent has no BTF contract
+acpi_ut_get_mutex_object,16510,39379,64,void-pointer extent has no BTF contract
+acpi_ut_install_interface,16134,39400,64,variable buffer/string extent has no BTF contract
+acpi_ut_is_pci_root_bridge,16524,39402,64,variable buffer/string extent has no BTF contract
+acpi_ut_print_string,16530,39413,64,variable buffer/string extent has no BTF contract
+acpi_ut_remove_interface,16134,39422,64,variable buffer/string extent has no BTF contract
+acpi_ut_update_interfaces,16457,39447,64,
+acpi_ut_walk_package_tree,16564,39461,64,unsupported pointee contract
+acpi_video_bus_device_release,12533,39466,64,
+acpi_walk_dep_device_list,16566,39477,64,void-pointer extent has no BTF contract
+acpi_walk_resources,16569,39482,64,void-pointer extent has no BTF contract
+acquire_reference_state,16570,39488,68,
+add_cpu_dev_symlink,16574,39504,64,
+add_first_hash,16577,39509,64,unsupported pointee contract
+add_ftrace_hash_entry_direct,16578,39510,68,
+add_input_randomness,16580,39512,64,
+add_kfunc_in_insns,16582,39516,64,
+add_next_hash,16583,39518,64,unsupported pointee contract
+add_page_to_zone_llist,16584,39519,64,
+add_prop_uevent,16588,39523,64,variable buffer/string extent has no BTF contract
+add_range_with_merge,16589,39525,64,
+add_scc_backedge,16591,39528,64,
+add_softcursor,14734,39529,64,
+add_subprog,16592,39530,64,
+add_tracer,16599,39541,64,
+add_tracer_options,16600,39542,64,
+adjust_dual,16609,39560,64,variable buffer/string extent has no BTF contract
+adjust_historical_crosststamp,16610,39561,64,
+adjust_jmp_off,16611,39563,64,
+adjust_ptr_min_max_vals,16613,39565,64,
+adjust_range_page_size_mask,16614,39566,64,
+adl_hw_config,16620,39574,64,
+advance_transaction,16621,39582,64,
+alarm_forward,16624,39598,64,
+alarm_start,16628,39602,64,
+alarm_try_to_cancel,16622,39604,64,
+alarmtimer_enqueue,16629,39606,64,
+alarmtimer_fired,16630,39607,64,
+aligned_vread_iter,16631,39616,64,variable buffer/string extent has no BTF contract
+alloc_and_copy_ftrace_hash,16632,39624,68,
+alloc_anon_inode,16633,39625,68,
+alloc_bulk,16636,39630,64,
+alloc_empty_file_noaccount,16640,39637,68,
+alloc_extra_elems,16641,39638,64,
+alloc_frame_masks,16647,39645,68,
+alloc_ftrace_hash,16651,39649,68,
+alloc_groups_to_nodes,16652,39650,64,
+alloc_mnt_idmap,16658,39656,68,
+alloc_percpu_trace_buffer,1126,39665,64,
+alloc_perf_context,16664,39667,68,
+alloc_super,16671,39675,68,
+alloc_tty_struct,16673,39681,68,
+allocate_cmdlines_buffer,16684,39693,68,
+allocate_fgraph_ops,16686,39695,64,
+allow_direct_reclaim,16690,39700,64,
+alps_command_mode_read_reg,16691,39703,64,
+alps_command_mode_set_addr,16691,39704,64,
+alps_command_mode_write_reg,16692,39705,64,
+alps_decode_buttons_v3,16693,39707,64,variable buffer/string extent has no BTF contract
+alps_decode_dolphin,16694,39708,64,variable buffer/string extent has no BTF contract
+alps_decode_packet_v7,16694,39709,64,variable buffer/string extent has no BTF contract
+alps_decode_pinnacle,16694,39710,64,variable buffer/string extent has no BTF contract
+alps_decode_rushmore,16694,39711,64,variable buffer/string extent has no BTF contract
+alps_decode_ss4_v2,16694,39712,64,variable buffer/string extent has no BTF contract
+alps_enter_command_mode,16697,39715,64,
+alps_get_otp_values_ss4_v2,16699,39718,64,variable buffer/string extent has no BTF contract
+alps_get_pkt_id_ss4_v2,16700,39719,64,variable buffer/string extent has no BTF contract
+alps_get_v3_v7_resolution,16701,39720,64,
+alps_hw_init_dolphin_v1,16697,39721,64,
+alps_hw_init_rushmore_v3,16697,39722,64,
+alps_hw_init_ss4_v2,16697,39723,64,
+alps_hw_init_v1_v2,16697,39724,64,
+alps_hw_init_v3,16697,39725,64,
+alps_hw_init_v4,16697,39726,64,
+alps_hw_init_v6,16697,39727,64,
+alps_hw_init_v7,16697,39728,64,
+alps_identify,16702,39729,64,
+alps_passthrough_mode_v2,16704,39736,64,
+alps_probe_trackstick_v3_v7,16706,39739,64,
+alps_process_bitmap,16707,39740,64,
+alps_process_packet_v1_v2,16696,39743,64,
+alps_process_packet_v3,16696,39744,64,
+alps_process_packet_v4,16696,39745,64,
+alps_process_packet_v6,16696,39746,64,
+alps_report_buttons,16710,39753,64,
+alps_set_abs_params_mt_common,16712,39755,64,
+alps_set_abs_params_semi_mt,16712,39756,64,
+alps_set_abs_params_ss4_v2,16712,39757,64,
+alps_set_abs_params_st,16712,39758,64,
+alps_set_abs_params_v7,16712,39759,64,
+alps_set_slot,16714,39761,64,
+alps_setup_trackstick_v3,16706,39762,64,
+amd_fill_cpuid4_info,16722,39812,64,
+amd_get_boost_ratio_numerator,16723,39814,64,variable buffer/string extent has no BTF contract
+amd_get_highest_perf,16725,39820,64,variable buffer/string extent has no BTF contract
+amd_pmu_check_overflow,377,39837,64,
+amd_pmu_lbr_disable_all,377,39855,64,
+amd_pmu_lbr_enable_all,377,39856,64,
+amd_pmu_lbr_reset,377,39860,64,
+amd_pstate_clear_dynamic_epp,12578,39880,64,
+amd_pstate_driver_cleanup,377,39886,64,
+amd_pstate_epp_update_limit,16736,39893,64,
+amd_pstate_register_driver,16735,39921,64,
+amd_pstate_set_driver,16745,39924,64,
+amd_pstate_set_floor_perf,16746,39925,64,
+amd_pstate_update_freq,16749,39930,64,
+amd_pstate_update_min_max_limit,12578,39932,64,
+amd_pstate_update_status,16750,39933,64,variable buffer/string extent has no BTF contract
+anon_pipe_read,16769,40004,64,
+anon_pipe_write,14869,40005,64,
+anon_transport_dummy_function,16771,40009,64,
+anon_vma_ctor,12455,40015,64,void-pointer extent has no BTF contract
+apic_send_IPI_allbutself,16784,40066,64,
+apic_smt_update,377,40073,64,
+apic_soft_disable,377,40074,64,
+apic_update_irq_cfg,16788,40075,64,
+apply_mlockall_flags,16795,40089,64,
+apply_range_clear_cb,16796,40090,64,void-pointer extent has no BTF contract
+apply_range_set_cb,16797,40092,64,void-pointer extent has no BTF contract
+apply_vma_lock_flags,16801,40100,64,
+arch_acpi_add_auto_dep,16397,40107,64,void-pointer extent has no BTF contract
+arch_bp_generic_fields,16812,40118,64,variable buffer/string extent has no BTF contract
+arch_check_bp_in_kernelspace,16815,40121,64,
+arch_cpu_rescan_dead_smt_siblings,1126,40132,64,
+arch_enable_hybrid_capacity_scale,566,40147,64,
+arch_ftrace_match_adjust,16824,40151,68,variable buffer/string extent has no BTF contract
+arch_install_hw_breakpoint,16832,40163,64,
+arch_irq_work_raise,377,40168,64,
+arch_prepare_bpf_dispatcher,16846,40199,64,void-pointer extent has no BTF contract
+arch_ptrace,16850,40204,64,
+arch_release_task_struct,15158,40207,64,
+arch_set_user_pkey_access,16857,40218,64,
+arch_sort_irqchip_probe,16860,40224,64,
+arch_stack_walk,16861,40227,64,unsupported pointee contract
+arch_stack_walk_user,16863,40229,64,unsupported pointee contract
+arch_tlbbatch_flush,16866,40237,64,
+arch_uninstall_hw_breakpoint,16867,40241,64,
+arch_unregister_cpu,16868,40242,64,
+arch_uprobe_ignore,16873,40251,64,
+arch_vma_name,16881,40264,68,
+arena_alloc_pages,16883,40269,64,
+arena_free_irq,16884,40270,64,
+arena_free_pages,16885,40271,64,
+arena_free_worker,12445,40273,64,
+arg_to_dynptr_type,16897,40386,64,
+arg_track_eq,16898,40388,64,
+array_map_alloc,16887,40405,68,unsupported pointee contract
+array_map_alloc_check,16906,40406,64,unsupported pointee contract
+assign_managed_vector,16915,40434,64,
+assign_scalar_id_before_mov,16916,40435,64,
+assign_vector_locked,16915,40436,64,
+async_schedule_dev_nocall,16918,40455,64,unsupported pointee contract
+async_schedule_node_domain,16920,40457,64,unsupported pointee contract
+atkbd_activate,16925,40465,64,
+atkbd_attr_set_helper,16926,40473,64,variable buffer/string extent has no BTF contract
+atkbd_event_work,12445,40498,64,
+atkbd_pre_receive_byte,16932,40501,64,
+atkbd_probe,16925,40502,64,
+atkbd_receive_byte,16933,40503,64,
+atkbd_reset_state,16925,40507,64,
+atkbd_schedule_event_work,16935,40508,64,
+atkbd_select_set,16936,40511,64,
+atkbd_set_device_attrs,16937,40515,64,
+atkbd_set_extra,16938,40516,64,variable buffer/string extent has no BTF contract
+atkbd_set_force_release,16938,40517,64,variable buffer/string extent has no BTF contract
+atkbd_set_keycode_table,16937,40518,64,
+atkbd_set_leds,16925,40519,64,
+atkbd_set_repeat_rate,16925,40520,64,
+atkbd_set_scroll,16938,40521,64,variable buffer/string extent has no BTF contract
+atkbd_set_set,16938,40522,64,variable buffer/string extent has no BTF contract
+atkbd_set_softraw,16938,40523,64,variable buffer/string extent has no BTF contract
+atkbd_set_softrepeat,16938,40524,64,variable buffer/string extent has no BTF contract
+atomic_notifier_call_chain,16945,40540,64,void-pointer extent has no BTF contract
+attach_type_to_prog_type,16954,40554,64,
+attribute_container_add_attrs,16955,40583,64,
+attribute_container_add_device,16956,40585,64,unsupported pointee contract
+attribute_container_device_trigger,16956,40588,64,unsupported pointee contract
+attribute_container_device_trigger_safe,16959,40589,64,unsupported pointee contract
+attribute_container_register,16961,40593,64,
+attribute_container_remove_attrs,16957,40595,64,
+attribute_container_remove_device,16962,40596,64,unsupported pointee contract
+attribute_container_unregister,16963,40597,64,
+auxiliary_device_create,12539,40621,68,variable buffer/string extent has no BTF contract
+auxiliary_device_destroy,16966,40622,64,void-pointer extent has no BTF contract
+auxiliary_device_init,16967,40624,64,
+auxiliary_device_release,12533,40625,64,
+bad_area_access_error,16979,40653,64,
+bad_area_nosemaphore,16980,40654,64,
+barn_shrink,17008,40700,64,
+base_probe,17011,40709,68,variable buffer/string extent has no BTF contract
+battery_hook_register,17012,40722,64,
+battery_hook_unregister,17012,40723,64,
+battery_hook_unregister_unlocked,17012,40724,64,
+bcj_apply,17014,40728,64,variable buffer/string extent has no BTF contract
+bdi_set_max_bytes,17023,40748,64,
+bdi_set_min_bytes,17024,40751,64,
+bdi_set_strict_limit,17026,40755,64,
+bh_worker,17030,40768,64,
+bit_wait,17032,40805,64,
+bp_constraints_is_locked,17060,40942,64,
+bp_constraints_lock,17061,40943,68,
+bp_constraints_unlock,17062,40944,64,
+bp_perf_event_destroy,12454,40951,64,
+bpf_add_kfunc_desc,17064,40957,64,
+bpf_adj_branches,17066,40960,64,
+bpf_any_put,17069,40965,64,void-pointer extent has no BTF contract
+bpf_arch_poke_desc_update,17070,40967,64,
+bpf_arch_text_poke,12195,40970,64,void-pointer extent has no BTF contract
+bpf_async_cancel_and_free,17083,40989,64,
+bpf_async_cb_rcu_tasks_trace_free,12207,40991,64,
+bpf_async_irq_worker,14967,40993,64,
+bpf_async_process_op,17084,40996,64,
+bpf_async_refcount_put,17085,40997,64,
+bpf_async_schedule_op,17086,40998,64,
+bpf_async_update_prog_callback,17087,41000,64,void-pointer extent has no BTF contract
+bpf_attach_type_to_tramp,17088,41005,64,
+bpf_base_func_proto,17089,41008,68,
+bpf_bprintf_prepare,17091,41016,64,variable buffer/string extent has no BTF contract
+bpf_bt_sync_linked_regs,17092,41017,64,
+bpf_btf_get_fd_by_id,17094,41020,64,unsupported pointee contract
+bpf_btf_printf_prepare,17096,41023,64,unsupported pointee contract
+bpf_check_attach_target,17100,41034,64,
+bpf_clear_insn_aux_data,17104,41042,64,
+bpf_clear_singular_ids,17106,41044,64,
+bpf_compute_postorder,16593,41049,64,
+bpf_copy_to_user,17114,41067,64,variable buffer/string extent has no BTF contract
+bpf_copy_verifier_state,17115,41068,64,
+bpf_core_add_cands,17116,41070,68,
+bpf_core_essential_name_len,17123,41080,64,variable buffer/string extent has no BTF contract
+bpf_core_find_cands,17124,41081,68,
+bpf_core_names_match,17127,41084,64,
+bpf_cpumask_release,17136,41112,64,
+bpf_disable_instrumentation,377,41131,64,
+bpf_dispatcher_nop_func,17150,41135,64,void-pointer extent has no BTF contract
+bpf_dup_insn_aux_data,17153,41140,68,
+bpf_dynptr_slice,17169,41165,68,void-pointer extent has no BTF contract
+bpf_dynptr_slice_rdwr,17169,41166,68,void-pointer extent has no BTF contract
+bpf_ebpfos_executor_root_call_impl,17171,41171,64,void-pointer extent has no BTF contract
+bpf_ebpfos_map_external_put_rcu,12207,41396,64,
+bpf_ebpfos_map_prog_get,17227,41397,64,
+bpf_enable_instrumentation,377,41497,64,
+bpf_enable_stats,16906,41498,64,unsupported pointee contract
+bpf_fd_array_map_clear,17248,41510,64,
+bpf_fd_array_map_lookup_elem,17249,41511,64,void-pointer extent has no BTF contract
+bpf_fd_array_map_update_elem,17250,41512,64,void-pointer extent has no BTF contract
+bpf_fd_htab_map_lookup_elem,17249,41513,64,void-pointer extent has no BTF contract
+bpf_fd_htab_map_update_elem,17250,41514,64,void-pointer extent has no BTF contract
+bpf_fetch_kfunc_arg_meta,17251,41516,64,
+bpf_file_fetch_bytes,17252,41517,64,void-pointer extent has no BTF contract
+bpf_fill_super,17253,41518,64,
+bpf_find_btf_id,17254,41520,64,variable buffer/string extent has no BTF contract
+bpf_find_containing_subprog,17255,41521,68,
+bpf_find_linfo,17256,41522,68,
+bpf_fmt_stack_mask,17259,41529,64,variable buffer/string extent has no BTF contract
+bpf_free_backedges,17262,41534,64,
+bpf_free_verifier_state,17265,41538,64,
+bpf_get_btf_vmlinux,17269,41561,68,
+bpf_get_call_summary,17270,41562,64,
+bpf_get_inode,17274,41588,68,
+bpf_get_kfunc_addr,17276,41590,64,unsupported pointee contract
+bpf_get_linfo_file_line,17278,41592,64,unsupported pointee contract
+bpf_get_stackid,17287,41617,64,
+bpf_hash_map_seq_find_next,17294,41639,68,
+bpf_iarray_realloc,17297,41650,68,
+bpf_insn_array_adjust,17300,41662,64,
+bpf_insn_array_adjust_after_remove,17300,41663,64,
+bpf_insn_array_init,17301,41664,64,
+bpf_int_jit_compile,17307,41678,68,
+bpf_is_reg64,17311,41683,64,
+bpf_is_sync_callback_calling_insn,17309,41685,64,
+bpf_iter_create,16906,41711,64,unsupported pointee contract
+bpf_iter_kmem_cache_destroy,17327,41729,64,
+bpf_iter_kmem_cache_next,17329,41732,68,
+bpf_iter_new_fd,17338,41752,64,
+bpf_iter_run_prog,17344,41762,64,void-pointer extent has no BTF contract
+bpf_jit_alloc_exec,17356,41796,68,
+bpf_jit_alloc_exec_limit,779,41797,64,
+bpf_jit_blind_constants,17307,41804,68,
+bpf_jit_bypass_spec_v1,566,41805,64,
+bpf_jit_charge_modmem,17363,41807,64,
+bpf_jit_fill_hole_with_zero,17365,41812,64,void-pointer extent has no BTF contract
+bpf_jit_inlines_helper_call,17372,41821,64,
+bpf_jit_needs_zext,566,41825,64,
+bpf_jit_subprogs,16593,41829,64,
+bpf_jit_supports_far_kfunc_call,566,41832,64,
+bpf_ksym_add,17298,50840,64,
+bpf_link_by_id,17382,50856,68,
+bpf_link_cleanup,17383,50857,64,
+bpf_link_dealloc,17334,50858,64,
+bpf_link_free,17334,50862,64,
+bpf_link_free_id,17384,50863,64,
+bpf_link_get_curr_or_next,17385,50864,68,
+bpf_link_get_fd_by_id,17094,50865,64,unsupported pointee contract
+bpf_link_get_from_fd,17386,50866,68,
+bpf_link_prime,17392,50877,64,
+bpf_link_put,17334,50879,64,
+bpf_link_put_deferred,12445,50880,64,
+bpf_link_settle,17393,50889,64,
+bpf_list_head_free,17395,50896,64,void-pointer extent has no BTF contract
+bpf_list_push_back,24020,50901,64,
+bpf_list_push_front,24020,50903,64,
+bpf_live_stack_query_init,17398,50905,64,
+bpf_local_storage_alloc,17400,50910,64,void-pointer extent has no BTF contract
+bpf_local_storage_destroy,17401,50913,64,
+bpf_local_storage_free_trace_rcu,12207,50915,64,
+bpf_local_storage_map_alloc,17402,50917,68,unsupported pointee contract
+bpf_local_storage_map_free,17403,50921,64,
+bpf_local_storage_update,17404,50923,68,void-pointer extent has no BTF contract
+bpf_lru_init,17407,50934,64,unsupported pointee contract
+bpf_lru_pop_free,17408,50939,68,
+bpf_lru_populate,17409,50940,64,void-pointer extent has no BTF contract
+bpf_lru_push_free,17410,50941,64,
+bpf_map_alloc_id,17302,50943,64,
+bpf_map_alloc_pages,17411,50944,64,unsupported pointee contract
+bpf_map_do_batch,17417,50956,64,unsupported pointee contract
+bpf_map_free_internal_structs,17421,50965,64,void-pointer extent has no BTF contract
+bpf_map_get,17422,50968,68,
+bpf_map_get_curr_or_next,17423,50969,68,
+bpf_map_get_fd_by_id,17094,50970,64,unsupported pointee contract
+bpf_map_get_with_uref,17422,50971,68,
+bpf_map_init_from_attr,17425,50976,64,unsupported pointee contract
+bpf_map_meta_alloc,17428,50985,68,
+bpf_map_meta_equal,16911,50986,64,
+bpf_map_meta_free,17429,50987,64,
+bpf_map_put_with_uref,12238,51007,64,
+bpf_map_update_value,17438,51023,64,void-pointer extent has no BTF contract
+bpf_mark_all_scalars_precise,17106,51026,64,
+bpf_mark_chain_precision,17439,51027,64,variable buffer/string extent has no BTF contract
+bpf_mem_alloc,17441,51032,68,
+bpf_mem_alloc_destroy,17443,51034,64,
+bpf_mem_alloc_init,17444,51035,64,
+bpf_mem_alloc_set_dtor,17447,51038,64,unsupported pointee contract
+bpf_mem_free,17450,51046,64,void-pointer extent has no BTF contract
+bpf_mem_free_rcu,17450,51047,64,void-pointer extent has no BTF contract
+bpf_mem_refill,14967,51048,64,
+bpf_mkobj_ops,17453,51053,64,void-pointer extent has no BTF contract
+bpf_mprog_delete,17455,51060,64,unsupported pointee contract
+bpf_mprog_detach_empty,17457,51062,64,
+bpf_mprog_insert,17458,51065,64,unsupported pointee contract
+bpf_mprog_pos_after,17459,51066,64,
+bpf_mprog_pos_before,17459,51067,64,
+bpf_mprog_tuple_put,17461,51069,64,
+bpf_mprog_tuple_relative,17462,51070,64,
+bpf_obj_drop,24021,51076,64,void-pointer extent has no BTF contract
+bpf_obj_free_fields,17466,51078,64,void-pointer extent has no BTF contract
+bpf_obj_get,17094,51082,64,unsupported pointee contract
+bpf_obj_get_info_by_fd,17467,51083,64,unsupported pointee contract
+bpf_obj_get_next_id,17468,51084,64,unsupported pointee contract
+bpf_obj_get_user,17469,51085,64,variable buffer/string extent has no BTF contract
+bpf_obj_name_cpy,17470,51086,64,variable buffer/string extent has no BTF contract
+bpf_obj_new,24022,51087,68,
+bpf_obj_pin,17094,51089,64,unsupported pointee contract
+bpf_obj_pin_uptrs,17473,51090,64,void-pointer extent has no BTF contract
+bpf_obj_pin_user,17474,51091,64,variable buffer/string extent has no BTF contract
+bpf_obj_unpin_uptrs,17475,51092,64,void-pointer extent has no BTF contract
+bpf_patch_insn_data,17478,51103,68,
+bpf_patch_insn_single,17479,51104,68,
+bpf_percpu_array_copy,17481,51107,64,void-pointer extent has no BTF contract
+bpf_percpu_array_update,17481,51108,64,void-pointer extent has no BTF contract
+bpf_percpu_hash_copy,17481,51109,64,void-pointer extent has no BTF contract
+bpf_percpu_hash_update,17481,51110,64,void-pointer extent has no BTF contract
+bpf_percpu_obj_drop,24021,51112,64,void-pointer extent has no BTF contract
+bpf_percpu_obj_new,24022,51114,68,
+bpf_perf_link_attach,17379,51131,64,unsupported pointee contract
+bpf_prog_alloc,17494,51175,68,
+bpf_prog_alloc_id,17342,51176,64,
+bpf_prog_alloc_jited_linfo,17342,51177,64,
+bpf_prog_alloc_no_stats,17494,51178,68,
+bpf_prog_assoc_struct_ops,17505,51192,64,
+bpf_prog_attach,17094,51193,64,unsupported pointee contract
+bpf_prog_attach_check_attach_type,17506,51194,64,
+bpf_prog_bind_map,16906,51197,64,unsupported pointee contract
+bpf_prog_by_id,17507,51198,68,
+bpf_prog_calc_tag,17508,51199,64,
+bpf_prog_ctx_arg_info_init,17509,51200,64,
+bpf_prog_detach,17094,51201,64,unsupported pointee contract
+bpf_prog_get_curr_or_next,17514,51212,68,
+bpf_prog_get_fd_by_id,17094,51213,64,unsupported pointee contract
+bpf_prog_inc_not_zero,17521,51225,68,
+bpf_prog_jit_attempt_done,17364,51228,64,
+bpf_prog_kallsyms_add,12227,51229,64,
+bpf_prog_kop_requirements,17522,51232,64,variable buffer/string extent has no BTF contract
+bpf_prog_load_check_attach,17525,51238,64,
+bpf_prog_mark_insn_arrays_ready,17342,51240,64,
+bpf_prog_pack_alloc,17526,51245,68,unsupported pointee contract
+bpf_prog_query,17528,51250,64,unsupported pointee contract
+bpf_prog_realloc,17529,51251,68,
+bpf_prog_stream_init,17364,51267,64,
+bpf_prog_stream_read,17533,51268,64,void-pointer extent has no BTF contract
+bpf_prog_test_run,17467,51270,64,unsupported pointee contract
+bpf_prog_type_to_kfunc_hook,17535,51274,64,
+bpf_push_jmp_history,17537,51279,64,
+bpf_raw_tp_link_attach,17539,51285,64,variable buffer/string extent has no BTF contract
+bpf_raw_tracepoint_open,17094,51296,64,unsupported pointee contract
+bpf_rb_root_free,17540,51300,64,void-pointer extent has no BTF contract
+bpf_rbtree_add,24023,51301,64,unsupported pointee contract
+bpf_refcount_acquire,24024,51315,68,void-pointer extent has no BTF contract
+bpf_ringbuf_alloc,17554,51334,68,
+bpf_ringbuf_commit,17555,51335,64,void-pointer extent has no BTF contract
+bpf_ringbuf_notify,14967,51342,64,
+bpf_selem_alloc,17561,51361,68,void-pointer extent has no BTF contract
+bpf_selem_free,17562,51362,64,
+bpf_selem_free_list,17563,51363,64,
+bpf_selem_free_trace_rcu,12207,51364,64,
+bpf_selem_unlink,17566,51367,64,
+bpf_selem_unlink_nofail,17567,51368,64,
+bpf_selem_unlink_storage_nolock,17568,51369,64,
+bpf_send_signal_common,17571,51372,64,
+bpf_sock_convert_ctx_access,17583,51397,64,variable buffer/string extent has no BTF contract
+bpf_stack_slot_alive,17585,51408,64,
+bpf_stackmap_extract,17586,51411,64,void-pointer extent has no BTF contract
+bpf_strnchr,17599,51441,64,variable buffer/string extent has no BTF contract
+bpf_strnlen,17601,51444,64,variable buffer/string extent has no BTF contract
+bpf_struct_ops_link_create,16906,51465,64,unsupported pointee contract
+bpf_struct_ops_map_free_image,17612,51476,64,
+bpf_struct_ops_map_free_ksyms,17612,51477,64,
+bpf_struct_ops_map_put_progs,17612,51489,64,
+bpf_task_acquire,17622,51517,68,
+bpf_task_fd_query,17467,51518,64,unsupported pointee contract
+bpf_task_release,12686,51525,64,
+bpf_task_storage_free,12651,51529,64,
+bpf_task_work_callback,17630,51534,64,
+bpf_task_work_cancel,17631,51536,64,
+bpf_task_work_cancel_and_free,17632,51537,64,void-pointer extent has no BTF contract
+bpf_task_work_ctx_put,17631,51540,64,
+bpf_task_work_ctx_reset,17631,51541,64,
+bpf_task_work_destroy,17029,51542,64,
+bpf_task_work_irq,17029,51543,64,
+bpf_tcp_sock_convert_ctx_access,17583,51551,64,variable buffer/string extent has no BTF contract
+bpf_timer_cb,17639,51563,64,
+bpf_token_capable,17646,51574,64,
+bpf_token_create,16906,51575,64,unsupported pointee contract
+bpf_token_get_from_fd,17647,51577,68,
+bpf_token_get_info_by_fd,17648,51578,64,unsupported pointee contract
+bpf_tracing_func_proto,17089,51606,68,
+bpf_tracing_prog_attach,17665,51615,64,
+bpf_tramp_image_free,17667,51618,64,
+bpf_trampoline_enter,17669,51626,68,
+bpf_trampoline_exit,17670,51628,68,
+bpf_trampoline_get,17671,51630,68,
+bpf_trampoline_link_prog,17672,51631,64,
+bpf_trampoline_unlink_prog,17672,51633,64,
+bpf_trampoline_update,17674,51634,64,
+bpf_uprobe_multi_link_attach,17379,51645,64,unsupported pointee contract
+bpf_uprobe_unregister,17677,51652,64,
+bpf_validate_kop_proof_seq,17678,51661,64,
+bpf_validate_kop_single_entry,17679,51662,64,
+bpf_vlog_reset,17688,51680,64,
+bpf_vlog_reverse_ubuf,17689,51681,64,
+bpf_wq_work,12445,51689,64,
+bpf_xdp_sock_convert_ctx_access,17583,51692,64,variable buffer/string extent has no BTF contract
+bprm_stack_limits,17028,51704,64,
+btf__resolve_size,17701,51729,64,
+btf_alloc_id,17702,51730,64,
+btf_bitfield_show,17708,51739,64,void-pointer extent has no BTF contract
+btf_check_all_metas,17709,51845,64,
+btf_check_and_fixup_fields,17710,51846,64,
+btf_check_iter_arg,17711,51847,64,
+btf_check_sec_info,17712,51848,64,
+btf_check_subprog_call,17714,51850,64,
+btf_check_type_tags,17716,51852,64,
+btf_ctx_access,17717,51853,64,
+btf_distill_func_proto,17721,51868,64,variable buffer/string extent has no BTF contract
+btf_field_type_name,17724,51889,68,
+btf_find_by_name_kind,17725,51890,64,variable buffer/string extent has no BTF contract
+btf_find_decl_tag_value,17726,51891,68,variable buffer/string extent has no BTF contract
+btf_find_next_decl_tag,17730,51895,64,variable buffer/string extent has no BTF contract
+btf_find_struct_meta,17732,51897,68,
+btf_func_null_args,17733,51907,64,variable buffer/string extent has no BTF contract
+btf_get_by_fd,17734,51915,68,
+btf_get_fd_by_id,17735,51916,64,
+btf_int128_print,17740,51932,64,void-pointer extent has no BTF contract
+btf_integer_return,17741,51938,64,
+btf_is_projection_of,17744,51942,64,variable buffer/string extent has no BTF contract
+btf_kfunc_id_set_contains,17746,51949,68,
+btf_kfunc_is_allowed,17747,51950,64,
+btf_name_valid_identifier,17751,51969,64,
+btf_param_match_suffix,17756,51976,64,variable buffer/string extent has no BTF contract
+btf_parse_fields,17757,51977,68,
+btf_parse_hdr,17709,51979,64,
+btf_parse_layout_sec,17709,51980,64,
+btf_parse_str_sec,17709,51981,64,
+btf_parse_type_sec,17709,51982,64,
+btf_parse_vmlinux,17269,51983,68,
+btf_prepare_func_arg_info,17760,51985,64,
+btf_record_dup,17762,51994,68,
+btf_record_equal,17763,51995,64,
+btf_record_find,17764,51996,68,
+btf_resolve,17769,52004,64,
+btf_seq_show,17771,52009,64,variable buffer/string extent has no BTF contract
+btf_show_end_aggr_type,17774,52013,64,variable buffer/string extent has no BTF contract
+btf_show_name,17775,52014,68,
+btf_show_start_aggr_type,17776,52016,68,void-pointer extent has no BTF contract
+btf_show_start_type,17776,52017,68,void-pointer extent has no BTF contract
+btf_snprintf_show,17771,52018,64,variable buffer/string extent has no BTF contract
+btf_type_id_resolve,17785,52346,68,
+btf_type_id_size,17786,52347,68,
+btf_type_needs_resolve,17788,52355,64,
+btf_type_nosize_or_null,17788,52356,64,
+btf_type_resolve_ptr,17790,52358,68,variable buffer/string extent has no BTF contract
+btf_type_show,17793,52361,64,void-pointer extent has no BTF contract
+btf_type_skip_modifiers,17790,52362,68,variable buffer/string extent has no BTF contract
+btf_types_are_same,17796,52365,64,
+bts_buffer_reset,17801,52381,64,
+bts_event_start,17805,52391,64,
+bts_event_stop,17805,52392,64,
+bts_update,17806,52397,64,
+buffer_ref_release,17816,52505,64,
+build_open_flags,17824,52565,64,
+bus_find_device,17831,52580,68,void-pointer extent has no BTF contract
+bus_for_each_dev,17832,52582,64,void-pointer extent has no BTF contract
+bus_for_each_drv,17833,52583,64,void-pointer extent has no BTF contract
+bus_unregister_notifier,17839,52611,64,
+bvec_npages,17847,52615,64,
+byd_clear_touch,16698,52616,64,
+byd_disconnect,16696,52619,64,
+byd_process_byte,16708,52621,64,
+byd_reconnect,16697,52622,64,
+byd_report_input,16696,52623,64,
+byd_reset_touchpad,16697,52624,64,
+c_start,14716,52631,68,
+cache_ap_offline,16297,52633,64,
+cache_ap_online,16297,52634,64,
+cache_get_priv_group,17849,52649,68,
+cache_mod,17850,52650,64,variable buffer/string extent has no BTF contract
+cacheinfo_cpu_online,16297,52663,64,
+cacheinfo_cpu_pre_down,16297,52664,64,
+calc_global_load,377,52669,64,
+calc_wheel_index,17858,52677,64,variable buffer/string extent has no BTF contract
+calculate_min_free_kbytes,377,52678,64,
+calculate_normal_threshold,17859,52680,64,
+calculate_pressure_threshold,17859,52681,64,
+call_direct_funcs,17862,52692,64,
+call_rcu_tasks_generic,17867,52702,64,unsupported pointee contract
+call_rcu_tasks_generic_timer,17868,52703,64,
+can_change_locked_flags,17877,52726,64,
+can_nice,17881,52731,64,
+can_vma_merge_left,17883,52734,64,
+can_vma_merge_right,17884,52735,64,
+canon_copy_from_read_buf,17886,52741,64,unsupported pointee contract
+cap_capset,17890,52745,64,
+cap_ptrace_traceme,17897,52755,64,
+cap_settime,17899,52757,64,
+cap_task_fix_setuid,17900,52758,64,
+cap_validate_magic,17904,52765,64,
+card_probe,17908,52771,64,
+card_remove,17909,52772,64,
+card_remove_first,17909,52773,64,
+card_resume,15123,52774,64,
+cblist_init_generic,17912,52777,64,
+cdev_add,17914,52784,64,
+cdev_alloc,17915,52785,68,
+cdev_purge,17920,52794,64,
+chacha_block_generic,17928,52818,64,variable buffer/string extent has no BTF contract
+chacha_permute,17929,52820,64,
+change_pid,17933,52829,64,unsupported pointee contract
+check_all_holdout_tasks,17936,52842,64,variable buffer/string extent has no BTF contract
+check_and_cancel_fields,17937,52843,64,
+check_and_init_map_value,17938,52844,64,void-pointer extent has no BTF contract
+check_deadlock_AA,17946,52859,64,
+check_deadlock_ABBA,17947,52860,64,
+check_ebpfos_component_ctx_range,17948,52861,64,
+check_fastcall_stack_contract,17949,52862,64,
+check_flush_dependency,17951,52864,64,
+check_ids,17959,52874,64,
+check_kill_permission,17965,52881,64,
+check_move_unevictable_folios,14827,52891,64,
+check_one_child,17974,52897,64,void-pointer extent has no BTF contract
+check_pcc_chan,17977,52902,64,
+check_prep_vma,17980,52905,64,
+check_ram_in_range_map,17983,52910,64,void-pointer extent has no BTF contract
+check_resource_leak,17987,52914,64,variable buffer/string extent has no BTF contract
+check_scalar_ids,17959,52918,64,
+check_stack_access_within_bounds,17991,52920,64,
+check_timeout,17996,52927,64,
+check_tty_count,18000,52934,64,variable buffer/string extent has no BTF contract
+check_vma_flags,18001,52935,64,
+chip_data_update,18009,52948,64,
+chmod_common,18010,52951,64,
+chown_common,18015,52957,64,
+chrdev_show,18016,52961,64,
+class_create_release,18025,52990,64,
+class_find_device,18029,53011,68,void-pointer extent has no BTF contract
+class_for_each_device,18030,53013,64,void-pointer extent has no BTF contract
+class_interface_register,18031,53018,64,
+class_register,18034,53049,64,
+class_unregister,18025,53078,64,
+clean_sort_range,18038,53082,64,
+cleanup,377,53083,64,
+cleanup_mnt,18041,53087,64,
+clear_all_pkt_pointers,16608,53093,64,
+clear_buffer_attributes,14734,53096,64,
+clear_caller_saved_regs,18043,53097,64,
+clear_ftrace_pids,14847,53101,64,
+clear_irq_vector,16777,53104,64,
+clear_local_APIC,377,53105,64,
+clear_selection,377,53118,64,
+clear_ti_thread_flag,18052,53123,64,
+clear_tracing_err_log,15326,53124,64,
+clockevents_config,18059,53140,64,
+clockevents_handle_noop,18062,53143,64,
+clockevents_update_freq,12470,53158,64,
+clocksource_unbind,18073,53188,64,
+close_fd,18076,53197,64,
+close_pipe_on_cpu,18078,53199,64,
+cmdline_proc_show,14711,53212,64,void-pointer extent has no BTF contract
+cmt_get_event_constraints,16619,53226,68,
+cmt_latency_data,16905,53227,64,
+coerce_reg_to_size,18087,53235,64,
+collect_events,18092,53245,64,
+commit_echoes,12557,53256,64,
+compare_pnp_id,18104,53290,64,variable buffer/string extent has no BTF contract
+complement_pos,18111,53303,64,
+complete_change_console,14734,53310,64,
+component_match_realloc,18124,53335,64,
+component_unbind,18126,53340,64,void-pointer extent has no BTF contract
+compute_batch_value,16297,53345,64,
+compute_scc_callchain,18129,53346,64,
+con_allocate_new,18130,53347,64,
+con_do_clear_unimap,18130,53357,64,
+con_flush_chars,12557,53362,64,
+con_free_unimap,14734,53365,64,
+con_insert_unipair,18138,53371,64,
+con_release_unimap,18145,53381,64,
+con_scroll,18146,53383,64,
+con_set_default_unimap,18130,53385,64,
+con_unify_unimap,18148,53393,64,
+cond_local_irq_disable,15298,53397,64,
+cond_local_irq_enable,15298,53398,64,
+console_call_setup,18153,53413,64,variable buffer/string extent has no BTF contract
+console_device,18154,53419,68,
+console_resume,18162,53449,64,
+console_trylock,1126,53468,64,
+console_unlock,377,53470,64,
+context_equiv,18165,53543,64,
+conv_uni_to_pc,18168,53634,64,
+copy_array,18170,53642,68,void-pointer extent has no BTF contract
+copy_compat_iovec_from_user,18174,53646,64,
+copy_from_kernel_nofault_allowed,18182,53656,64,void-pointer extent has no BTF contract
+copy_from_read_buf,17886,53657,64,unsupported pointee contract
+copy_from_user_nofault,18183,53659,64,void-pointer extent has no BTF contract
+copy_iovec_from_user,18188,53664,64,
+copy_map_value_locked,18190,53666,64,void-pointer extent has no BTF contract
+copy_mnt_idmap,18194,53671,64,
+copy_page_to_iter_nofault,18200,53678,64,
+copy_remote_vm_str,15690,53681,64,void-pointer extent has no BTF contract
+copy_siginfo_from_user,18204,53684,64,
+copy_to_user_nofault,18211,53693,64,void-pointer extent has no BTF contract
+copy_uabi_to_xstate,18214,53696,64,void-pointer extent has no BTF contract
+copy_user_flushcache,18215,53697,64,void-pointer extent has no BTF contract
+copy_vma,18216,53698,68,unsupported pointee contract
+core_get_max_pstate,16454,53704,64,
+core_sys_select,18221,53722,64,
+cp_in_range16,18230,53746,64,
+cp_in_range32,18231,53747,64,
+cp_old_stat,18234,53750,64,
+cp_statx,18235,53752,64,
+cpc_read,18237,53760,64,variable buffer/string extent has no BTF contract
+cpc_read_ffh,18238,53761,64,variable buffer/string extent has no BTF contract
+cpc_write,18239,53765,64,
+cpc_write_ffh,18240,53766,64,
+cppc_get_perf_caps,18250,53782,64,
+cppc_get_reg_val,18253,53785,64,variable buffer/string extent has no BTF contract
+cppc_perf_ctrs_in_pcc_cpu,18256,53797,64,
+cppc_set_epp_perf,18261,53805,64,
+cppc_set_perf,18249,53806,64,
+cppc_set_reg_val,18263,53808,64,
+cpu_cache_sysfs_exit,16166,53830,64,
+cpu_capacity_sysctl_add,16297,53834,64,
+cpu_capacity_sysctl_remove,16297,53835,64,
+cpu_clock_event_update,12454,53844,64,
+cpu_detect,17699,53855,64,
+cpu_detect_cache_sizes,17699,53856,64,
+cpu_device_release,12533,53864,64,
+cpu_has_cpufreq,18256,53876,64,
+cpu_latency_qos_add_request,18274,53903,64,
+cpu_latency_qos_apply,18275,53904,64,
+cpu_latency_qos_remove_request,18278,53912,64,
+cpu_latency_qos_update_request,18280,53914,64,
+cpu_map_shared_cache,18282,53919,64,unsupported pointee contract
+cpu_maps_update_begin,377,53920,64,
+cpu_maps_update_done,377,53921,64,
+cpu_vm_stats_fold,12693,54006,64,
+cpufreq_add_device,18298,54022,64,variable buffer/string extent has no BTF contract
+cpufreq_cpu_get,18300,54029,68,
+cpufreq_freq_transition_begin,18304,54052,64,
+cpufreq_freq_transition_end,18305,54053,64,
+cpufreq_frequency_table_verify,18307,54058,64,
+cpufreq_init_governor,14937,54076,64,
+cpufreq_notify_transition,18312,54080,64,
+cpufreq_online,16297,54081,64,
+cpufreq_parse_policy,18313,54082,64,variable buffer/string extent has no BTF contract
+cpufreq_policy_free,12578,54085,64,
+cpufreq_policy_refresh,12578,54089,64,
+cpufreq_quick_get,18308,54092,64,
+cpufreq_register_driver,18316,54095,64,
+cpufreq_register_notifier,18318,54097,64,
+cpufreq_set_cur_state,18320,54102,64,
+cpufreq_set_policy,18321,54103,64,
+cpufreq_show_cpus,18322,54104,64,variable buffer/string extent has no BTF contract
+cpufreq_start_governor,14937,54105,64,
+cpufreq_table_index_unsorted,18323,54112,64,
+cpufreq_unregister_driver,18325,54119,64,
+cpufreq_unregister_governor,18326,54120,64,
+cpufreq_update_limits,16166,54122,64,
+cpufreq_update_policy,16166,54123,64,
+cpufreq_verify_current_freq,18327,54125,64,
+cpuhp_smt_disable,18334,54154,64,
+cpuhp_smt_enable,1126,54155,64,
+cpuidle_add_device_sysfs,18336,54187,64,
+cpuidle_add_interface,1126,54188,64,
+cpuidle_disable_device,18338,54200,64,
+cpuidle_enable_device,18337,54206,64,
+cpuidle_get_driver,18344,54212,68,
+cpuidle_pause_and_lock,377,54220,64,
+cpuidle_poll_time,18348,54223,64,
+cpuidle_register_device,18337,54227,64,
+cpuidle_register_governor,18351,54229,64,
+cpuidle_remove_device_sysfs,18352,54230,64,
+cpuidle_remove_sysfs,18338,54232,64,
+cpuidle_resume_and_unlock,377,54234,64,
+cpuidle_setup_broadcast_timer,12159,54236,64,void-pointer extent has no BTF contract
+cpuidle_switch_governor,18351,54250,64,
+cpuidle_uninstall_idle_handler,377,54253,64,
+cpuidle_unregister_device,18338,54255,64,
+cpuidle_unregister_device_no_lock,18338,54256,64,
+cpuidle_unregister_driver,18347,54257,64,
+cr4_update_pce,18369,54310,64,void-pointer extent has no BTF contract
+crash_nmi_callback,18370,54314,64,
+crc32_validate,18372,54320,64,
+create_dyn_event,18374,54327,64,variable buffer/string extent has no BTF contract
+create_event_toplevel_files,18377,54331,64,
+create_or_delete_trace_uprobe,18374,54342,64,variable buffer/string extent has no BTF contract
+create_percpu_irqaction,18386,54343,68,unsupported pointee contract
+crng_reseed,12445,54367,64,
+csi_DEC_hl,18397,54380,64,
+csi_J,18398,54382,64,
+csi_csr2_release_connections,15779,54383,64,
+csi_hl,18397,54384,64,
+ct_irq_enter,377,54397,64,
+ct_irq_exit,377,54399,64,
+ct_kernel_enter,18404,54401,64,
+ct_kernel_enter_state,18405,54403,64,
+ct_kernel_exit_state,18405,54406,64,
+ct_nmi_enter,377,54407,64,
+ct_nmi_exit,377,54410,64,
+ctrl_alt_del,377,54420,64,
+ctx_event_to_rotate,18406,54424,68,
+cursor_report,18411,54446,64,
+cycles_to_nsec_safe,18412,54463,64,
+cypress_process_packet,18413,54467,64,
+cypress_send_ext_cmd,18414,54471,64,variable buffer/string extent has no BTF contract
+d_alloc_cursor,18421,54484,68,
+d_dispose_if_unused,18425,54491,64,
+d_hash_and_lookup,18429,54498,68,
+d_walk,18440,54527,64,void-pointer extent has no BTF contract
+data_alloc,18441,54530,68,
+data_push_tail,18443,54535,64,
+dbg_pnp_show_option,18446,54541,64,
+dbg_pnp_show_resources,18447,54542,64,variable buffer/string extent has no BTF contract
+debug_locks_off,1126,54564,64,
+dec_elem_count,18451,54570,64,
+dec_vli,18455,54575,64,variable buffer/string extent has no BTF contract
+decay_va_pool_node,18457,54578,64,
+decode_branch_type,14878,54580,64,
+default_serial_dl_read,18470,54637,64,
+default_serial_dl_write,18471,54638,64,
+defer_free_barrier,377,54652,64,
+delay_loop,18480,54676,64,
+delayed_free_vfsmnt,12467,54685,64,
+delayed_put_pid,15159,54691,64,
+delete_gpe_attr_array,377,54703,64,
+delta_to_ns_safe,18489,54705,64,
+desc_make_final,18501,54739,64,
+desc_read,18502,54741,64,variable buffer/string extent has no BTF contract
+desc_read_finalized_seq,18503,54742,64,
+desc_update_last_finalized,18504,54745,64,
+destroy_if_dynptr_stack_slot,18505,54747,64,
+destroy_mem_alloc,18507,54750,64,
+destroy_session,15204,54753,64,
+destroy_super_work,12445,54755,64,
+destroy_unused_super,15155,54756,64,
+detect_cache_attributes,16297,54766,64,
+device_find_child,18536,55055,68,void-pointer extent has no BTF contract
+device_for_each_child,18537,55056,64,void-pointer extent has no BTF contract
+device_for_each_child_reverse,18537,55057,64,void-pointer extent has no BTF contract
+device_initialize,12533,55068,64,
+device_link_init_status,18548,55078,64,
+device_link_put_kref,18546,55079,64,
+device_links_supplier_sync_state_resume,377,55100,64,
+device_match_acpi_dev,18551,55102,64,void-pointer extent has no BTF contract
+device_match_devt,18554,55105,64,void-pointer extent has no BTF contract
+device_match_name,18556,55107,64,void-pointer extent has no BTF contract
+device_move_class_links,18560,55112,64,
+device_remove_software_node,12533,55146,64,
+device_reprobe,15823,55149,64,
+devices_kset_move_after,18580,55168,64,
+devices_kset_move_before,18580,55169,64,
+devm_action_free,18587,55199,64,
+devm_action_release,16575,55200,64,
+devm_arch_io_free_memtype_wc_release,12543,55202,64,void-pointer extent has no BTF contract
+devm_arch_phys_ac_add_release,12543,55204,64,void-pointer extent has no BTF contract
+devm_attr_group_remove,12543,55206,64,void-pointer extent has no BTF contract
+devm_battery_hook_unregister,12455,55208,64,void-pointer extent has no BTF contract
+devm_bitmap_alloc,18592,55209,68,
+devm_bitmap_free,12455,55210,64,void-pointer extent has no BTF contract
+devm_component_match_release,18593,55212,64,void-pointer extent has no BTF contract
+devm_free_irq,18595,55214,64,void-pointer extent has no BTF contract
+devm_input_device_match,18599,55218,64,void-pointer extent has no BTF contract
+devm_ioport_map_match,18601,55222,64,void-pointer extent has no BTF contract
+devm_ioport_map_release,12543,55223,64,void-pointer extent has no BTF contract
+devm_ioremap_match,18601,55226,64,void-pointer extent has no BTF contract
+devm_ioremap_release,12543,55227,64,void-pointer extent has no BTF contract
+devm_irq_desc_release,12543,55234,64,void-pointer extent has no BTF contract
+devm_irq_domain_remove,12543,55236,64,void-pointer extent has no BTF contract
+devm_irq_match,18599,55237,64,void-pointer extent has no BTF contract
+devm_irq_release,12543,55238,64,void-pointer extent has no BTF contract
+devm_kfree,18609,55242,64,void-pointer extent has no BTF contract
+devm_kfree_strarray,12543,55243,64,void-pointer extent has no BTF contract
+devm_kmalloc,18610,55244,68,
+devm_kmalloc_release,12543,55246,64,void-pointer extent has no BTF contract
+devm_memremap_match,18601,55255,64,void-pointer extent has no BTF contract
+devm_memremap_release,12543,55256,64,void-pointer extent has no BTF contract
+devm_pages_match,18620,55259,64,void-pointer extent has no BTF contract
+devm_pages_release,12543,55260,64,void-pointer extent has no BTF contract
+devm_percpu_release,18621,55261,64,void-pointer extent has no BTF contract
+devm_platform_get_and_ioremap_resource,18622,55262,68,unsupported pointee contract
+devm_platform_profile_release,12543,55268,64,void-pointer extent has no BTF contract
+devm_power_supply_put,12543,55270,64,void-pointer extent has no BTF contract
+devm_power_supply_release,12543,55272,64,void-pointer extent has no BTF contract
+devm_region_match,18601,55273,64,void-pointer extent has no BTF contract
+devm_region_release,12543,55274,64,void-pointer extent has no BTF contract
+devm_register_sys_off_handler,18630,55278,64,unsupported pointee contract
+devm_resource_match,18599,55285,64,void-pointer extent has no BTF contract
+devm_resource_release,18637,55286,64,void-pointer extent has no BTF contract
+devm_unregister_reboot_notifier,12543,55288,64,void-pointer extent has no BTF contract
+devm_unregister_sys_off_handler,12455,55289,64,void-pointer extent has no BTF contract
+devm_workqueue_release,18639,55290,64,void-pointer extent has no BTF contract
+devpts_acquire,18641,55292,68,
+devpts_fill_super,18642,55294,64,
+devpts_mntget,18645,55302,68,
+devpts_new_index,18646,55304,64,
+devpts_ptmx_path,18647,55307,64,
+devpts_pty_kill,12120,55308,64,
+devpts_pty_new,18648,55309,68,void-pointer extent has no BTF contract
+devres_group_free,18587,55324,64,
+devres_open_group,18658,55329,68,void-pointer extent has no BTF contract
+devres_release_group,18659,55332,64,void-pointer extent has no BTF contract
+devres_remove,18653,55333,68,unsupported pointee contract
+dict_repeat,18663,55354,64,variable buffer/string extent has no BTF contract
+die,12548,55356,64,variable buffer/string extent has no BTF contract
+direct_write_fallback,18668,55382,64,
+disable_TSC,377,55401,64,
+disable_eprobe,18670,55406,64,
+disable_percpu_irq,15701,55416,64,
+disable_trace_buffered_event,12455,55422,64,void-pointer extent has no BTF contract
+disasm_kfunc_name,18673,55427,68,void-pointer extent has no BTF contract
+dma_addressing_limited,18515,55470,64,
+dma_alloc_attrs,18694,55471,68,variable buffer/string extent has no BTF contract
+dma_coherent_ok,18697,55485,64,
+dma_direct_alloc_pages,18696,55499,68,variable buffer/string extent has no BTF contract
+dma_direct_free,18703,55501,64,void-pointer extent has no BTF contract
+dma_direct_get_required_mask,18705,55503,64,
+dma_direct_map_sg,18707,55505,64,
+dma_direct_max_mapping_size,18708,55506,64,
+dma_direct_need_sync,12554,55508,64,
+dma_direct_supported,18711,55510,64,
+dma_direct_sync_sg_for_cpu,18712,55511,64,
+dma_direct_sync_sg_for_device,18712,55512,64,
+dma_direct_unmap_sg,12598,55513,64,
+dma_flags,18713,55516,64,
+dma_free_attrs,18714,55517,64,void-pointer extent has no BTF contract
+dma_map_phys,18719,55526,64,
+dma_mmap_pages,18724,55533,64,
+dma_pool_destroy,18728,55543,64,
+dma_unmap_phys,12597,55558,64,
+dmam_match,18601,55570,64,void-pointer extent has no BTF contract
+dmam_pool_match,18601,55573,64,void-pointer extent has no BTF contract
+dmam_pool_release,12543,55574,64,void-pointer extent has no BTF contract
+dmam_release,12543,55575,64,void-pointer extent has no BTF contract
+dname_to_vma_addr,18736,55585,64,
+do_SAK_work,12445,55587,64,
+do_attribute_container_device_trigger_safe,18740,55591,64,unsupported pointee contract
+do_blank_screen,18741,55593,64,
+do_bpf_send_signal,18742,55594,64,
+do_call_rcu_ttrace,18744,55596,64,
+do_check,16593,55598,64,
+do_check_common,17761,55599,64,
+do_compute_shiftstate,377,55604,64,
+do_con_write,18747,55605,64,variable buffer/string extent has no BTF contract
+do_emergency_remount,12445,55614,64,
+do_faccessat,18757,55620,64,variable buffer/string extent has no BTF contract
+do_fchmodat,18758,55621,64,variable buffer/string extent has no BTF contract
+do_fchownat,18759,55622,64,variable buffer/string extent has no BTF contract
+do_fsync,18762,55627,64,
+do_ftruncate,18763,55628,64,
+do_futimesat,18765,55630,64,variable buffer/string extent has no BTF contract
+do_getname_kernel,18767,55632,68,variable buffer/string extent has no BTF contract
+do_getpgid,18768,55633,64,
+do_getxattr,18769,55634,64,
+do_int3,16865,55640,64,
+do_int3_user,15298,55641,64,
+do_iter_readv_writev,18772,55642,64,variable buffer/string extent has no BTF contract
+do_kern_addr_fault,18774,55645,64,
+do_mlock,16801,55654,64,
+do_mprotect_pkey,18783,55660,64,
+do_nanosleep,18786,55664,64,
+do_nothing,12194,55667,64,void-pointer extent has no BTF contract
+do_oops_enter_exit,377,55674,64,
+do_page_cache_ra,18795,55678,64,
+do_pidfd_send_signal,18798,55681,64,
+do_pipe2,18799,55682,64,variable buffer/string extent has no BTF contract
+do_preadv,18802,55687,64,
+do_pwritev,18802,55700,64,
+do_readlinkat,18812,55705,64,variable buffer/string extent has no BTF contract
+do_readv,18813,55706,64,
+do_restart_poll,18816,55710,64,
+do_select,18818,55713,64,
+do_send_specific,18820,55715,64,
+do_settimeofday64,18824,55719,64,
+do_setxattr,18825,55720,64,
+do_sigbus,18828,55723,64,
+do_statx,18834,55733,64,
+do_statx_fd,18835,55734,64,
+do_sync_mmap_readahead,18836,55738,68,
+do_sys_poll,18839,55742,64,
+do_sys_settimeofday64,18840,55743,64,
+do_syslog,18842,55747,64,variable buffer/string extent has no BTF contract
+do_tee,18845,55752,64,
+do_thaw_all,12445,55753,64,
+do_tkill,18846,55756,64,
+do_tty_hangup,12445,55764,64,
+do_unblank_screen,18852,55765,64,
+do_unregister_con_driver,18140,55766,64,
+do_update_region,18853,55767,64,
+do_user_addr_fault,16980,55768,64,
+do_utimes,18854,55769,64,variable buffer/string extent has no BTF contract
+do_writev,18813,55776,64,
+dontunmap_complete,18860,55782,64,
+down_interruptible,12736,55787,64,
+down_trylock,12736,55794,64,
+down_write_trylock,18863,55797,64,
+drain_dead_softirq_workfn,12445,55813,64,
+drain_local_pages,12636,55814,64,
+drain_mem_cache,18744,55815,64,
+drain_pages_zone,18865,55816,64,
+driver_allows_async_probing,18868,55822,64,
+dyn_event_create,18906,55933,64,variable buffer/string extent has no BTF contract
+dyn_event_register,18907,55939,64,
+dyn_event_release,18906,55940,64,variable buffer/string extent has no BTF contract
+dyn_events_release_all,18908,55947,64,
+dynptr_type_str,18920,55973,68,
+early_cache_level,16297,56024,64,
+early_init_intel,17699,56039,64,
+early_serial8250_write,18944,56071,64,variable buffer/string extent has no BTF contract
+ebpfos_admission_binding_get,18948,56120,68,
+ebpfos_admission_burn_locked,18949,56121,64,
+ebpfos_admission_consume_bundle_locked,18951,56123,64,unsupported pointee contract
+ebpfos_admission_gate_lock,377,56125,64,
+ebpfos_admission_gate_unlock,377,56126,64,
+ebpfos_admission_get_from_fd,18952,56127,68,
+ebpfos_admission_put,18949,56129,64,
+ebpfos_admission_stage_bundle_locked,18951,56133,64,unsupported pointee contract
+ebpfos_binding_invocation_enter,18958,56140,64,
+ebpfos_binding_put,18960,56146,64,
+ebpfos_binding_retire,18964,56147,64,
+ebpfos_check_program,18965,56148,64,unsupported pointee contract
+ebpfos_component_gate_abort,18969,56161,64,
+ebpfos_component_gate_engage,18970,56162,64,
+ebpfos_component_gate_enter,18969,56163,64,
+ebpfos_component_gate_exit,18969,56164,64,
+ebpfos_executor_root_bundle_release,18972,56170,64,
+ebpfos_executor_root_commit,18973,56171,64,unsupported pointee contract
+ebpfos_executor_root_lease_begin,18974,56174,64,
+ebpfos_executor_root_lease_end,18975,56175,64,
+ebpfos_executor_root_resume,18977,56179,64,
+ebpfos_executor_root_retire_rcu,12207,56180,64,
+ebpfos_executor_root_retire_work,12445,56181,64,
+ebpfos_executor_root_slot_get,18978,56186,68,
+ebpfos_executor_root_source_validate,18979,56187,64,
+ec_guard,18998,57123,64,
+ec_parse_device,18999,57126,64,void-pointer extent has no BTF contract
+ec_parse_io_ports,16383,57127,64,void-pointer extent has no BTF contract
+ec_remove_handlers,15892,57131,64,
+ec_transaction_completed,18998,57134,64,
+echo_char,19003,57137,64,
+emit_ldx,19012,57171,64,unsupported pointee contract
+emit_mov_imm32,19013,57172,64,unsupported pointee contract
+emit_mov_imm64,19014,57173,64,unsupported pointee contract
+emit_stx,19012,57176,64,unsupported pointee contract
+emulate_vsyscall_pf,19019,57196,64,
+enable_percpu_irq,19020,57209,64,
+enable_step,19021,57211,64,
+enable_trace_buffered_event,12455,57212,64,void-pointer extent has no BTF contract
+enable_trigger_private_data_free,18476,57214,64,
+entropy_timer,12706,57259,64,
+env_stack_push,17769,57287,64,
+env_type_is_resolve_sink,19041,57288,64,
+erase_effect,19055,57320,64,
+errseq_set,19063,57335,64,variable buffer/string extent has no BTF contract
+eval_replace,19065,57345,68,variable buffer/string extent has no BTF contract
+event_function_call,19081,57785,64,unsupported pointee contract
+event_pid_write,19082,57898,64,variable buffer/string extent has no BTF contract
+event_trace_add_tracer,18377,57978,64,
+event_trace_del_tracer,15195,57979,64,
+event_trigger_parse_num,19087,57995,64,variable buffer/string extent has no BTF contract
+event_trigger_print,19088,57996,64,variable buffer/string extent has no BTF contract
+event_trigger_separate_filter,19091,58000,64,variable buffer/string extent has no BTF contract
+eventfs_d_release,12120,58074,64,
+eventfs_remount,19100,58085,64,
+eventfs_remount_lock,1126,58086,64,
+eventfs_remount_unlock,19101,58087,64,
+exclusive_event_init,16620,58147,64,
+execdomains_proc_show,14711,58153,64,void-pointer extent has no BTF contract
+existing_page_cb,19118,58173,64,void-pointer extent has no BTF contract
+exit_mmap,12600,58181,64,
+fast_mix,19136,58241,64,variable buffer/string extent has no BTF contract
+fasync_helper,19139,58247,64,unsupported pointee contract
+fasync_insert_entry,19140,58248,68,unsupported pointee contract
+fasync_remove_entry,19141,58250,64,unsupported pointee contract
+fault_in_kernel_space,19143,58264,64,
+fault_in_safe_writeable,19144,58266,64,variable buffer/string extent has no BTF contract
+fault_in_writeable,19145,58269,64,variable buffer/string extent has no BTF contract
+faux_device_create_with_groups,19149,58323,68,variable buffer/string extent has no BTF contract
+fd_array_map_free,12238,58340,64,
+fetch_kfunc_meta,19156,58362,64,
+fgraph_pid_func,19162,58406,64,
+fgraph_reserve_data,19163,58407,68,
+fgraph_retrieve_parent_data,19165,58410,68,variable buffer/string extent has no BTF contract
+fgraph_update_pid_func,377,58414,64,
+file_end_write,14836,58447,64,
+file_setxattr,19183,58475,64,
+file_start_write,14836,58476,64,
+fileattr_fill_flags,19185,58483,64,
+fileattr_fill_xflags,19186,58484,64,
+filemap_dirty_folio,19189,58487,64,
+filemap_end_dropbehind,12628,58488,64,
+filemap_fault_recheck_pte_none,12558,58490,64,
+filemap_get_folios_contig,19195,58502,64,variable buffer/string extent has no BTF contract
+filemap_get_pages,19197,58505,64,
+filemap_get_read_batch,19198,58506,64,
+filemap_invalidate_pages,19201,58509,64,
+filemap_range_has_page,19203,58513,64,
+filemap_range_has_writeback,19203,58514,64,
+filemap_read,19204,58515,64,
+filename_getxattr,19211,58526,64,
+filename_linkat,19212,58528,64,
+filename_mkdirat,19214,58530,64,
+filename_renameat2,19216,58532,64,
+filename_rmdir,19217,58533,64,
+filename_setxattr,19218,58534,64,
+filesystems_freeze_callback,19221,58544,64,void-pointer extent has no BTF contract
+filesystems_proc_show,14711,58545,64,void-pointer extent has no BTF contract
+filesystems_thaw_callback,18753,58547,64,void-pointer extent has no BTF contract
+filter_parse_regex,19236,58574,64,variable buffer/string extent has no BTF contract
+find_active_uprobe_rcu,19241,58583,68,variable buffer/string extent has no BTF contract
+find_bpffs_btf_enums,19243,58585,64,
+find_canonical_prog_ctx_type,19244,58586,68,
+find_child_checks,19245,58587,64,
+find_deepest_state,19246,58589,64,
+find_dr,19247,58590,68,unsupported pointee contract
+find_event_field,19250,58593,68,variable buffer/string extent has no BTF contract
+find_event_file,14813,58594,68,variable buffer/string extent has no BTF contract
+find_first_fitting_seq,19252,58597,64,
+find_get_task_by_vpid,19259,58604,68,
+find_good_pkt_pointers,19260,58605,64,
+find_inode_fast,19263,58608,68,variable buffer/string extent has no BTF contract
+find_instance,19266,58611,68,
+find_irq_entry,19268,58613,64,
+find_lock_state,19275,58623,68,void-pointer extent has no BTF contract
+find_mergeable_anon_vma,19276,58626,68,
+find_next_ancestor,19278,58628,68,
+find_next_child,19279,58630,68,
+find_oprom,19282,58633,68,
+find_prev_entry,19285,58637,68,
+find_subdir,19288,58641,68,variable buffer/string extent has no BTF contract
+find_submount,19289,58642,64,void-pointer extent has no BTF contract
+find_unlink_vmap_area,19294,58647,68,
+find_vma_prev,19298,58653,68,unsupported pointee contract
+find_vmap_area_exceed_addr_lock,19299,58655,68,unsupported pointee contract
+first_iovec_segment,19307,58681,64,
+first_usable_entry,19309,58683,68,
+fix_up_power_if_applicable,15744,58686,64,void-pointer extent has no BTF contract
+fixup_user_fault,19315,58700,64,variable buffer/string extent has no BTF contract
+fixup_vdso_exception,19316,58701,64,
+flag_nproc_exceeded,15688,58703,64,
+flush_all_cpus_locked,15013,58716,64,
+flush_rcu_sheaf,18486,58723,64,
+flush_tlb_one_user,19327,58741,64,
+flush_to_ldisc,12445,58742,64,
+focaltech_init,16697,58779,64,
+fold_diff,19332,58788,64,
+folio_clear_dirty_for_io,14828,58806,64,
+folio_end_dropbehind,12628,58809,64,
+folio_end_writeback,12628,58812,64,
+folio_end_writeback_no_dropbehind,12628,58813,64,
+folio_mkclean,14829,58824,64,
+folio_not_mapped,14829,58826,64,
+folio_putback_lru,12628,58828,64,
+folio_redirty_for_writepage,19350,58830,64,
+folio_referenced_one,19352,58833,64,void-pointer extent has no BTF contract
+folio_rotate_reclaimable,12628,58838,64,
+folio_unmap_invalidate,19353,58840,64,
+follow_pfnmap_end,19360,58859,64,
+follow_pfnmap_start,19361,58860,64,
+follow_up,18647,58861,64,
+force_exit_sig,19367,58871,64,
+force_page_cache_ra,19368,58879,64,
+format_callchain,19379,58974,68,
+fprop_new_period,19389,59002,64,
+fpstate_reset,12732,59007,64,
+fpu__exception_code,19393,59012,64,
+fpu_sync_fpstate,12732,59035,64,
+freader_cleanup,19403,59055,64,
+free_aggregate_device,19408,59072,64,
+free_all,19409,59073,64,
+free_cache_attributes,16166,59082,64,
+free_dma,19414,59087,64,
+free_equiv_cpu_table,377,59090,64,
+free_excl_cntrs,19415,59093,64,
+free_fdtable_rcu,12207,59094,64,
+free_ftrace_func_mapper,19420,59104,64,unsupported pointee contract
+free_ftrace_mod,19422,59106,64,
+free_func_state,19423,59107,64,
+free_htab_elem,19424,59110,64,
+free_kthread_struct,19429,59118,64,
+free_mem_alloc_deferred,12445,59122,64,
+free_mem_alloc_no_barrier,17443,59123,64,
+free_probe_data,14853,59146,64,void-pointer extent has no BTF contract
+free_resource,19448,59150,64,
+free_trace_iter_content,19457,59162,64,
+free_unmap_vmap_area,19460,59166,64,
+free_vm_area,19462,59169,64,
+free_vm_stack_cache,16297,59170,64,
+free_vmap_area_noflush,19460,59173,64,
+free_vmap_area_rb_augment_cb_rotate,12162,59175,64,
+freeze_super,19468,59187,64,void-pointer extent has no BTF contract
+freq_invariance_enable,377,59201,64,
+freq_qos_remove_request,19475,59209,64,
+freq_qos_update_request,19476,59212,64,
+fs_param_is_string,19485,59244,64,
+fs_param_is_u32,19485,59245,64,
+fscontext_alloc_log,16765,59265,64,
+fscontext_create_fd,19487,59266,64,
+ftrace_call_replace,19493,59295,68,
+ftrace_check_record,19494,59297,64,
+ftrace_destroy_filter_files,16826,59313,64,
+ftrace_func_mapper_add_ip,19510,59397,64,void-pointer extent has no BTF contract
+ftrace_func_mapper_remove_ip,19512,59399,68,
+ftrace_graph_enable_direct,19514,59409,64,
+ftrace_graph_entry_stub,19162,59413,64,
+ftrace_graph_ret_stub,19519,59431,64,
+ftrace_graph_set_hash,19520,59434,64,variable buffer/string extent has no BTF contract
+ftrace_hash_move_and_update_ops,14850,59440,64,unsupported pointee contract
+ftrace_hash_move_and_update_subops,19522,59441,64,unsupported pointee contract
+ftrace_hash_rec_update_modify,19523,59442,64,
+ftrace_init_array_ops,19524,59444,64,unsupported pointee contract
+ftrace_location,19505,59455,64,
+ftrace_location_range,19527,59456,64,
+ftrace_modify_code_direct,19537,59472,64,variable buffer/string extent has no BTF contract
+ftrace_pid_follow_fork,19542,59499,64,
+ftrace_regex_open,19548,59518,64,
+ftrace_regex_write,19549,59520,64,variable buffer/string extent has no BTF contract
+ftrace_set_clr_event,19552,59527,64,variable buffer/string extent has no BTF contract
+ftrace_set_filter,19554,59532,64,variable buffer/string extent has no BTF contract
+ftrace_set_notrace,19554,59538,64,variable buffer/string extent has no BTF contract
+ftrace_set_regex,19559,59539,64,variable buffer/string extent has no BTF contract
+ftrace_shutdown_subops,19561,59545,64,
+ftrace_update_ops,19565,59582,64,
+ftrace_update_pid_func,377,59583,64,
+function_args_trace_call,16825,59611,64,
+function_graph_enter_regs,19571,59613,64,variable buffer/string extent has no BTF contract
+function_no_repeats_trace_call,16825,59614,64,
+function_stack_no_repeats_trace_call,16825,59615,64,
+function_stack_trace_call,16825,59616,64,
+function_trace_call,16825,59618,64,
+function_trace_probe_call,16825,59621,64,
+futex2_setup_timeout,19572,59625,64,
+futex_do_wait,19573,59630,64,
+futex_hash,19574,59634,68,unsupported pointee contract
+futex_hash_allocate,19575,59635,64,
+futex_lock_pi,19578,59644,64,variable buffer/string extent has no BTF contract
+futex_parse_waitv,19580,59647,64,unsupported pointee contract
+futex_pivot_hash,12600,59649,64,
+futex_pivot_pending,15077,59650,64,
+futex_private_hash,19581,59652,68,
+futex_private_hash_get,19582,59653,64,
+futex_private_hash_put,19583,59654,64,
+futex_ref_is_dead,19582,59660,64,
+futex_ref_rcu,12467,59661,64,
+futex_setup_timer,19586,59663,68,variable buffer/string extent has no BTF contract
+futex_unlock_pi,19588,59665,64,variable buffer/string extent has no BTF contract
+futex_unqueue,19589,59666,64,
+futex_wait,19591,59670,64,variable buffer/string extent has no BTF contract
+futex_wait_multiple,19592,59671,64,
+futex_wait_multiple_setup,19593,59672,64,variable buffer/string extent has no BTF contract
+futex_wait_restart,19595,59674,64,
+futex_wake_mark,19598,59679,64,
+fwnode_get_phy_mode,19613,59724,64,
+fwnode_graph_get_next_endpoint,16086,59728,68,
+fwnode_graph_get_port_parent,19616,59729,68,
+fwnode_graph_get_remote_port_parent,16168,59732,68,
+fwnode_graph_remote_available,19617,59734,64,
+fwnode_irq_get_byname,19620,59740,64,variable buffer/string extent has no BTF contract
+fwnode_links_purge_consumers,19601,59746,64,
+fwnode_name_eq,19622,59748,64,variable buffer/string extent has no BTF contract
+fwnode_property_match_string,19625,59752,64,variable buffer/string extent has no BTF contract
+fwnode_property_read_bool,16044,59754,64,variable buffer/string extent has no BTF contract
+fwnode_property_read_string_array,16046,59757,64,variable buffer/string extent has no BTF contract
+fwspec_to_domain,19632,59765,68,
+gcd,19633,59778,64,
+ged_shutdown,15706,59793,64,
+generic_fadvise,19642,59806,64,
+generic_file_direct_write,14869,59809,64,
+generic_file_llseek_size,19644,59811,64,
+generic_file_mmap_prepare,19645,59813,64,
+generic_file_rw_checks,19647,59818,64,
+generic_llseek_cookie,19653,59834,64,variable buffer/string extent has no BTF contract
+generic_remap_check_len,19659,59847,64,variable buffer/string extent has no BTF contract
+get_acpi_device,19667,59867,64,void-pointer extent has no BTF contract
+get_active_temp,19668,59868,64,
+get_boottime_timespec,19674,59875,64,
+get_branch_type,19675,59876,64,variable buffer/string extent has no BTF contract
+get_callchain_buffers,19676,59879,64,
+get_class_profile,16741,59881,64,
+get_cmdline,19679,59883,64,variable buffer/string extent has no BTF contract
+get_cpu_address_sizes,17699,59887,64,
+get_data,19685,59899,68,
+get_data_src,19686,59900,64,
+get_futex_key,19702,59919,64,variable buffer/string extent has no BTF contract
+get_governor,19704,59921,68,variable buffer/string extent has no BTF contract
+get_option,19725,59954,64,unsupported pointee contract
+get_options,19726,59955,68,variable buffer/string extent has no BTF contract
+get_setup_data_paddr,19745,59983,64,variable buffer/string extent has no BTF contract
+get_si_code,19748,59986,64,
+get_therm_status,19761,60004,64,variable buffer/string extent has no BTF contract
+get_timespec64,19762,60005,64,
+get_topology_cpu_type,19763,60006,64,
+get_total_entries,19765,60008,64,
+get_total_entries_cpu,19766,60009,64,variable buffer/string extent has no BTF contract
+get_trace_buf,3491,60010,68,
+get_tz_trend,19770,60015,64,
+get_user_pages_fast,19774,60019,64,unsupported pointee contract
+get_vm_area,19777,60024,68,
+get_work_pool,19781,60029,68,
+getkeycode_helper,19786,60038,64,void-pointer extent has no BTF contract
+getname_maybe_null,19789,60042,68,variable buffer/string extent has no BTF contract
+getreg,19791,60044,64,
+glc_get_event_constraints,16619,60060,68,
+gotoxy,19800,60096,64,
+grab_super,19805,60114,64,
+graph_entry,19162,60119,64,
+graph_trace_init,15195,60127,64,
+graph_trace_reset,15326,60129,64,
+group_close_release,16575,60139,64,
+group_cpus_evenly,19808,60141,68,variable buffer/string extent has no BTF contract
+group_open_release,16575,60166,64,
+handle_bug,16865,60201,64,
+handle_diacr,19823,60203,64,
+handle_func_repeats,19826,60210,64,
+handle_invalid_op,15298,60212,64,
+handle_pte_marker,12558,60223,64,
+handle_spurious_interrupt,19830,60226,64,
+handle_xfd_event,16865,60233,64,
+handler_chain,19834,60235,64,
+has_ns_capability,19837,60244,64,
+has_ns_capability_noaudit,19837,60245,64,
+hash_add,19839,60250,68,
+hash_cands,19840,60251,64,
+hash_sub,19839,60259,68,
+hashlen_string,19844,60260,64,void-pointer extent has no BTF contract
+hid_close_report,19857,60292,64,
+hid_concatenate_last_usage_page,19859,60295,64,
+hid_connect,19860,60296,64,
+hid_device_release,12533,60306,64,
+hid_disconnect,19861,60308,64,
+hid_hw_close,19861,60328,64,
+hid_hw_open,19851,60329,64,
+hid_hw_start,19860,60333,64,
+hid_lookup_quirk,19872,60346,64,
+hid_match_device,19875,60350,68,
+hid_match_one_id,19877,60352,64,
+hid_open_report,19878,60354,64,
+hid_output_report,19879,60355,64,variable buffer/string extent has no BTF contract
+hid_process_event,19882,60365,64,
+hid_quirks_exit,19883,60367,64,
+hid_report_release_tool,19887,60378,64,
+hid_report_set_tool,19888,60379,64,
+hid_set_group,19861,60385,64,
+hid_setup_resolution_multiplier,19890,60386,64,
+hid_unregister_driver,19891,60390,64,
+hiddev_free,19893,60396,64,
+hide_cursor,14734,60397,64,
+hidinput_change_resolution_multipliers,19890,60399,64,
+hidinput_disconnect,19890,60404,64,
+hidinput_get_led_field,19898,60405,68,
+hidinput_handle_scroll,19900,60407,64,
+hidinput_locate_usage,19902,60411,68,
+housekeeping_affine,19915,60458,64,
+hpet_disable,377,60486,64,
+hprobe_finalize,19927,60507,64,
+hrtimer_bases_first,19929,60513,64,variable buffer/string extent has no BTF contract
+hrtimer_dummy_timeout,19932,60518,64,
+hrtimer_nanosleep,19934,60521,64,
+hrtimer_nanosleep_restart,19595,60522,64,
+hrtimer_run_softirq,377,60526,64,
+hrtimer_update_next_event,19940,60535,64,
+hsw_hw_config,16620,60555,64,
+htab_dtor_ctx_free,19946,60563,64,void-pointer extent has no BTF contract
+htab_elem_free,19424,60565,64,
+htab_free_elems,18451,60566,64,
+htab_lru_map_delete_node,19947,60568,64,void-pointer extent has no BTF contract
+htab_map_alloc,16887,60584,68,unsupported pointee contract
+htab_map_alloc_check,16906,60585,64,unsupported pointee contract
+htab_map_free,12238,60588,64,
+htab_map_hash,19950,60592,64,void-pointer extent has no BTF contract
+htab_mem_dtor,19952,60602,64,void-pointer extent has no BTF contract
+htab_pcpu_mem_dtor,19952,60608,64,void-pointer extent has no BTF contract
+hub6_serial_in,19954,60619,64,
+hub6_serial_out,19955,60620,64,
+hw_breakpoint_arch_parse,19959,60629,64,
+hw_protection_action_parse,19962,60650,64,variable buffer/string extent has no BTF contract
+hybrid_refresh_cpu_capacity_scaling,377,60686,64,
+hybrid_set_capacity_of_cpus,377,60688,64,
+hybrid_set_cpu_capacity,19963,60689,64,
+hybrid_update_capacity,19963,60692,64,
+hybrid_update_cpu_capacity_scaling,377,60693,64,
+i8042_controller_reset,19965,60703,64,
+i8042_enable_aux_port,1126,60714,64,
+i8042_flush,1126,60718,64,
+i8042_free_irqs,377,60720,64,
+i8042_pnp_exit,377,60760,64,
+i8042_pnp_id_to_string,19972,60761,64,variable buffer/string extent has no BTF contract
+icl_get_event_constraints,16619,60841,68,
+idr_destroy,19993,60882,64,
+iget_locked,19262,60916,68,
+ignore_task_cpu,12455,60926,64,void-pointer extent has no BTF contract
+ilookup,19262,60932,68,
+ilookup5,19265,60933,68,unsupported pointee contract
+ilookup5_nowait,20006,60934,68,unsupported pointee contract
+in_task_stack,19752,60952,64,
+incomplete_read_marks,20023,61040,64,
+index_update,20024,61041,64,
+inflate_fast,20025,61051,64,
+init_file,20041,61106,64,
+init_func_state,20042,61113,64,
+init_ia32_feat_ctl,17699,61126,64,
+init_intel_cacheinfo,17699,61129,64,
+init_once,14718,61149,64,void-pointer extent has no BTF contract
+init_refill_work,18744,61163,64,
+init_scattered_cpuid_features,17699,61169,64,
+init_tracer_tracefs,19526,61194,64,
+inode_add_bytes,14928,61241,64,
+inode_dio_wait,12523,61246,64,
+inode_insert5,20078,61259,68,unsupported pointee contract
+input_close_device,14931,61302,64,
+input_handle_abs_event,20115,61382,64,variable buffer/string extent has no BTF contract
+input_handle_event,20102,61383,64,
+input_handle_events_default,20116,61384,64,
+input_handle_events_filter,20116,61385,64,
+input_handle_events_null,20116,61386,64,
+input_handler_for_each_handle,20117,61388,64,void-pointer extent has no BTF contract
+input_inject_event,20118,61398,64,
+input_mt_assign_slots,20120,61403,64,variable buffer/string extent has no BTF contract
+input_mt_init_slots,20122,61407,64,
+input_mt_report_finger_count,20123,61410,64,
+input_mt_report_pointer_emulation,20124,61411,64,
+input_mt_report_slot_state,20125,61412,64,
+input_mt_sync_frame,14932,61414,64,
+input_open_device,20114,61416,64,
+input_proc_exit,377,61427,64,
+input_register_handle,20114,61431,64,
+input_register_handler,20131,61432,64,
+input_set_keycode,20136,61442,64,
+input_unregister_handle,14931,61449,64,
+insert_char,20141,61452,64,
+insert_resource,20148,61460,64,
+insert_stat,20150,61463,64,void-pointer extent has no BTF contract
+insn_def_regno,20157,61484,64,
+insn_has_def32,17309,61502,64,
+insn_rip_relative,14878,61509,64,
+instance_hash,20168,61514,64,
+intel_collect_cpu_info,20173,61554,64,
+intel_cpuc_finish,19415,61561,64,
+intel_cpuc_prepare,20175,61562,64,
+intel_cpufreq_cpu_offline,14937,61567,64,
+intel_cpufreq_hwp_update,20176,61569,64,
+intel_cpufreq_trace,20177,61572,64,
+intel_cpufreq_update_pstate,20178,61573,64,
+intel_find_matching_signature,20179,61582,64,void-pointer extent has no BTF contract
+intel_get_event_constraints,16619,61585,68,
+intel_get_platform_id,4203,61586,64,
+intel_init_thermal,17699,61606,64,
+intel_microcode_sanity_check,20181,61615,64,void-pointer extent has no BTF contract
+intel_perf_event_update_pmc,20183,61630,64,
+intel_pmu_bts_config,16620,61645,64,
+intel_pmu_config_acr,20189,61652,64,
+intel_pmu_disable_bts,377,61659,64,
+intel_pmu_enable_bts,20191,61670,64,
+intel_pmu_hw_config,16620,61678,64,
+intel_pmu_lbr_add,12454,61693,64,
+intel_pmu_lbr_del,12454,61694,64,
+intel_pmu_lbr_disable_all,377,61695,64,
+intel_pmu_lbr_save_brstack,20197,61715,64,
+intel_pmu_lbr_sched_task,16727,61716,64,
+intel_pmu_pebs_add,12454,61719,64,
+intel_pmu_pebs_del,12454,61728,64,
+intel_pmu_pebs_late_setup,19415,61734,64,
+intel_pmu_pebs_sched_task,20200,61735,64,
+intel_pmu_save_and_restart,16620,61737,64,
+intel_pmu_save_and_restart_reload,20201,61738,64,
+intel_pmu_store_lbr,20203,61745,64,
+intel_pmu_store_pebs_lbrs,20204,61746,64,
+intel_pstate_clear_update_util_hook,16166,61756,64,
+intel_pstate_disable_hwp_interrupt,16941,61763,64,
+intel_pstate_driver_cleanup,377,61765,64,
+intel_pstate_get_epp,20205,61767,64,
+intel_pstate_get_hwp_cap,19963,61768,64,
+intel_pstate_hwp_enable,16941,61770,64,
+intel_pstate_init_acpi_perf_limits,12578,61773,64,
+intel_pstate_register_driver,20206,61781,64,
+intel_pstate_set_pstate,20208,61787,64,
+intel_pstate_update_max_freq,16819,61793,64,
+intel_pstate_update_perf_limits,20209,61794,64,
+intel_pstate_update_policies,377,61795,64,
+intel_pstate_update_util,20210,61796,64,
+intel_pstate_update_util_hwp,20210,61797,64,
+intel_pstate_verify_cpu_policy,20211,61798,64,
+intel_set_tfa,20215,61810,64,
+intellimouse_detect,16695,61837,64,
+internal_add_timer,20216,61838,64,
+internal_container_klist_get,20217,61840,64,
+internal_container_klist_put,20217,61841,64,
+intlog2,20220,61850,64,
+invalid_folio_referenced_vma,20221,61854,64,void-pointer extent has no BTF contract
+invalid_migration_vma,20221,61855,64,void-pointer extent has no BTF contract
+invalid_mkclean_vma,20221,61856,64,void-pointer extent has no BTF contract
+invalidate_dynptr,20222,61858,64,
+invalidate_inode_pages2_range,20223,61860,64,
+invalidate_non_owning_refs,16608,61862,64,
+invert_screen,20227,61865,64,
+io_check_error,20233,61879,64,
+io_idle,19327,61887,64,
+io_schedule_timeout,20235,61893,64,
+io_serial_in,19954,61894,64,
+io_serial_out,19955,61895,64,
+ioctl_preallocate,20246,61936,64,void-pointer extent has no BTF contract
+iov_iter_alignment_iovec,20257,61987,64,
+iov_iter_bvec_advance,20256,61989,64,
+iov_iter_folioq_advance,20256,61995,64,
+iov_iter_iovec_advance,20256,62000,64,
+iov_npages,17847,62009,64,
+ipipe_prep,20285,62037,64,
+irq_create_fwspec_mapping,20305,62108,64,
+irq_create_mapping_affinity_locked,20306,62110,64,
+irq_domain_fix_revmap,20318,62137,64,
+irq_domain_free_irqs,20320,62141,64,
+irq_domain_free_irqs_top,20321,62145,64,
+irq_domain_remove,20319,62154,64,
+irq_fpu_usable,566,62183,64,
+irq_matrix_alloc,20341,62207,64,variable buffer/string extent has no BTF contract
+irq_matrix_alloc_managed,20342,62208,64,
+irq_matrix_remove_managed,20349,62216,64,
+irq_matrix_reserve,20348,62218,64,
+irq_matrix_reserve_managed,20350,62219,64,
+irq_set_irq_wake,20360,62261,64,
+irq_set_msi_desc_off,20363,62264,64,
+irq_work_claim,20373,62294,64,
+irqchip_fwnode_get_name,16038,62305,68,
+is_acquire_function,19846,62333,64,
+is_bpf_rbtree_api_kfunc,20385,62342,64,
+is_errata93,20390,62350,64,
+is_flex_arr,20391,62352,64,
+is_live_before,20395,62360,64,
+is_memory,20396,62361,64,void-pointer extent has no BTF contract
+is_mergeable_anon_vma,20397,62362,64,
+is_prefetch,20401,62366,64,
+is_ptr_cast_function,17295,62371,64,
+is_range_tree_set,20402,62372,64,
+is_swbp_insn,20405,62377,64,variable buffer/string extent has no BTF contract
+is_trap_insn,20405,62382,64,variable buffer/string extent has no BTF contract
+is_valid_gup_args,20407,62386,64,unsupported pointee contract
+isig,14971,62392,64,
+iter_folioq_get_pages,20415,62399,64,unsupported pointee contract
+iter_type_str,20417,62406,68,
+iter_xarray_get_pages,20418,62407,64,unsupported pointee contract
+iterate_dir,18449,62408,64,
+jhash,14726,62427,64,void-pointer extent has no BTF contract
+juggle_array,20428,62443,64,unsupported pointee contract
+k_cur,20429,62454,64,
+k_fn,20429,62461,64,
+k_unicode,20431,62481,64,
+kallsyms_callback,20432,62486,64,void-pointer extent has no BTF contract
+kallsyms_on_each_symbol,20440,62495,64,unsupported pointee contract
+kallsyms_show_value,20441,62499,64,
+kasprintf_strarray,20444,62503,68,variable buffer/string extent has no BTF contract
+kbd_rate_helper,19786,62514,64,void-pointer extent has no BTF contract
+kbd_update_leds_helper,19786,62519,64,void-pointer extent has no BTF contract
+kd_sound_helper,19786,62534,64,void-pointer extent has no BTF contract
+kernel_halt,377,62562,64,
+kernel_restart,18775,62586,64,variable buffer/string extent has no BTF contract
+kernel_termios_to_user_termio,20471,62596,64,
+kernel_termios_to_user_termios,20472,62597,64,
+kernel_termios_to_user_termios_1,20473,62598,64,
+kernfs_create_empty_dir,20484,62617,68,variable buffer/string extent has no BTF contract
+kernfs_create_root,20486,62619,68,void-pointer extent has no BTF contract
+kernfs_destroy_root,20487,62620,64,
+kernfs_dir_pos,20488,62624,68,
+kernfs_drain,20490,62627,64,
+kernfs_find_and_get_node_by_id,20492,62638,68,
+kernfs_find_ns,20494,62640,68,variable buffer/string extent has no BTF contract
+kernfs_free_rcu,12207,62650,64,
+kernfs_get_inode,20497,62655,68,
+kernfs_get_parent,20496,62656,68,
+kernfs_get_tree,16765,62658,64,
+kernfs_kill_sb,17378,62673,64,
+kernfs_name_compare,20501,62678,64,variable buffer/string extent has no BTF contract
+kernfs_name_hash,20502,62679,64,variable buffer/string extent has no BTF contract
+kernfs_next_descendant_post,20504,62681,68,
+kernfs_notify,14982,62688,64,
+kernfs_put,14982,62700,64,
+kernfs_put_active,14982,62701,64,
+kernfs_remove_by_name_ns,20510,62704,64,variable buffer/string extent has no BTF contract
+kernfs_remove_self,20481,62705,64,
+kernfs_rename_ns,20511,62706,64,variable buffer/string extent has no BTF contract
+kernfs_root,20512,62708,68,
+kernfs_set_super,17253,62719,64,
+kernfs_setattr,14983,62720,64,
+kernfs_should_drain_open_files,20481,62721,64,
+kernfs_test_super,17253,62731,64,
+kernfs_unlink_open_file,20524,62734,64,
+kernfs_unlink_sibling,20481,62735,64,
+kernfs_xattr_get,20528,62746,64,variable buffer/string extent has no BTF contract
+kernfs_xattr_set,20529,62748,64,variable buffer/string extent has no BTF contract
+kfifo_copy_from_user,20530,62756,64,void-pointer extent has no BTF contract
+kfifo_copy_to_user,20531,62757,64,void-pointer extent has no BTF contract
+kfifo_out_copy_r,20532,62758,64,void-pointer extent has no BTF contract
+kfree_link,17627,62761,64,void-pointer extent has no BTF contract
+kfree_strarray,20536,62764,64,unsupported pointee contract
+kill_pid_info_type,20543,62784,64,
+kill_proc_info,20545,62786,64,
+kiocb_invalidate_post_direct_write,20547,62791,64,
+kiocb_write_and_wait,20546,62793,64,
+klist_prev,20556,62815,68,
+kmem_cache_alloc_from_sheaf_noprof,20562,62840,68,
+kmem_cache_destroy,15013,62846,64,
+kmem_cache_free_bulk,15012,62849,64,unsupported pointee contract
+kmem_cache_prefill_sheaf,20568,62865,68,
+kmem_cache_return_sheaf,20570,62867,64,
+knc_pmu_disable_all,377,62897,64,
+knc_pmu_enable_all,16728,62899,64,
+kobj_ns_current_may_mount,20589,62918,64,
+kobj_ns_drop,20590,62919,64,
+kobj_ns_grab_current,20591,62920,68,
+kobject_move,20603,62946,64,
+kobject_rename,20604,62949,64,variable buffer/string extent has no BTF contract
+ksize,20616,62988,64,void-pointer extent has no BTF contract
+kstrdup_quotable,20622,63001,68,variable buffer/string extent has no BTF contract
+kstrndup,20625,63004,68,variable buffer/string extent has no BTF contract
+kstrtobool,20626,63005,64,variable buffer/string extent has no BTF contract
+kstrtoint_from_user,20629,63008,64,variable buffer/string extent has no BTF contract
+kstrtos16,20633,63012,64,variable buffer/string extent has no BTF contract
+kstrtos8,20635,63014,64,variable buffer/string extent has no BTF contract
+kstrtou16,20637,63016,64,variable buffer/string extent has no BTF contract
+kswapd_clear_hopeless,20645,63026,64,
+ksym_prog_seq_show,20647,63035,64,
+ksys_fallocate,20649,63037,64,
+ksys_fchown,20650,63038,64,
+ksys_ftruncate,20651,63039,64,
+ksys_pread64,20654,63042,64,variable buffer/string extent has no BTF contract
+ksys_pwrite64,20655,63043,64,variable buffer/string extent has no BTF contract
+ksys_read,20656,63044,64,variable buffer/string extent has no BTF contract
+ksys_readahead,20657,63045,64,
+ksys_setsid,1126,63046,64,
+ksys_sync,377,63047,64,
+ksys_sync_file_range,20658,63048,64,
+ksys_truncate,20659,63049,64,variable buffer/string extent has no BTF contract
+ksys_umount,20660,63050,64,variable buffer/string extent has no BTF contract
+ksys_write,20662,63052,64,variable buffer/string extent has no BTF contract
+kthread_cancel_delayed_work_timer,20667,63065,64,
+kthreads_online_cpu,16297,63113,64,
+ktime_get_boottime,5884,63120,64,
+ktime_get_boottime_ns,779,63121,64,
+ktime_get_clocktai_ns,779,63123,64,
+ktime_get_coarse_ts64,19784,63126,64,
+ktime_get_raw_ts64,19784,63132,64,
+ktime_get_real,5884,63133,64,
+ktime_get_real_ns,779,63135,64,
+kvfree_atomic,20697,63162,64,void-pointer extent has no BTF contract
+kvrealloc_node_align_noprof,20701,63227,68,void-pointer extent has no BTF contract
+l1d_flush_force_sigbus,20703,63230,64,
+l_next,14712,63241,68,void-pointer extent has no BTF contract
+lapic_next_deadline,19923,63271,64,
+last_level_cache_is_valid,18256,63293,64,
+ldsem_down_write,20710,63320,64,
+lf,14734,63353,64,
+license_is_gpl_compatible,20715,63354,64,variable buffer/string extent has no BTF contract
+link_detach,20717,63363,64,unsupported pointee contract
+link_update,20717,63368,64,unsupported pointee contract
+list_sort,20730,63399,64,void-pointer extent has no BTF contract
+listxattr,20731,63400,64,variable buffer/string extent has no BTF contract
+llist_add,14767,63405,64,
+lnl_latency_data,16905,63414,64,
+load_nls,20740,63425,68,variable buffer/string extent has no BTF contract
+loadavg_proc_show,14711,63437,64,void-pointer extent has no BTF contract
+lock_device_hotplug,377,63455,64,
+lock_mm_and_find_vma,20746,63460,68,
+lock_mount_exact,20747,63462,64,
+lock_rename_child,20750,63465,68,
+lock_two_directories,18424,63469,68,
+lock_vma_under_rcu,20754,63472,68,
+longest_prefix_match,20769,63558,64,
+lookup_address_in_pgd_attr,20772,63561,68,variable buffer/string extent has no BTF contract
+lookup_elem_raw,20774,63564,68,void-pointer extent has no BTF contract
+lookup_noperm_positive_unlocked,20777,63570,68,
+lookup_noperm_unlocked,20777,63571,68,
+lookup_nulls_elem_raw,20779,63572,68,void-pointer extent has no BTF contract
+lookup_one_common,20781,63574,64,
+lookup_one_unlocked,20780,63578,68,
+loop_flag_is_zero,17068,63585,64,
+lru_activate,20791,63604,64,
+lru_add,20791,63605,64,
+lru_add_drain_per_cpu,18475,63610,64,
+lru_deactivate,20791,63613,64,
+lru_deactivate_file,20791,63614,64,
+lru_lazyfree,20791,63616,64,
+lru_move_tail,20791,63618,64,
+lruvec_unlock_irq,20793,63626,64,
+lzma_len,20795,63635,64,
+lzma_main,20796,63637,64,
+make_alloc_exact,20800,63667,68,
+make_bad_inode,12523,63668,64,
+make_file_dynptr,20801,63670,64,
+map_check_btf,20808,63680,64,
+map_freeze,17094,63687,64,unsupported pointee contract
+map_get_next_key,16906,63688,64,unsupported pointee contract
+map_iter_free,20810,63693,64,
+map_lookup_and_delete_elem,16906,63697,64,unsupported pointee contract
+map_lookup_elem,16906,63698,64,unsupported pointee contract
+map_madt_entry,20814,63700,64,
+map_range,20815,63702,64,
+mapping_wrprotect_range_one,19352,63732,64,void-pointer extent has no BTF contract
+mark_ptr_not_null_reg,15180,63741,64,
+mark_reg_invalid,15036,63744,64,
+mark_reg_stack_read,20829,63745,64,
+mark_reg_unknown,20830,63746,64,
+mark_wakeup_next_waiter,20832,63750,64,
+mas_dup_build,20837,63756,64,
+mas_dup_free,20836,63757,64,
+mas_next,20840,63769,68,
+mas_next_range,20840,63771,68,
+mas_prev,20842,63777,68,
+mas_prev_range,20842,63779,68,
+match_any,15744,63815,64,void-pointer extent has no BTF contract
+match_device,20858,63816,68,
+match_id,20861,63819,64,
+match_records,20862,63822,64,variable buffer/string extent has no BTF contract
+match_string,20865,63825,64,unsupported pointee contract
+match_token,20867,63828,64,variable buffer/string extent has no BTF contract
+math_error,18751,63833,64,
+matrix_alloc_area,20871,63834,64,
+may_linkat,20878,63871,64,
+may_mount,566,63872,64,
+may_update_sockmap,20885,63881,64,
+may_write_xattr,20887,63883,64,
+maybe_fork_scalars,20888,63884,64,
+maybe_free_verifier_state,20890,63886,64,
+maybe_kfree_parameter,20891,63887,64,void-pointer extent has no BTF contract
+maybe_widen_reg,20892,63889,64,
+mayday_cursor_func,12445,63890,64,
+mbox_chan_txdone,20895,63896,64,
+mbox_clean_and_put_channel,20896,63897,64,
+mbox_controller_register,20898,63903,64,
+mbox_controller_unregister,20899,63904,64,
+mbox_free_channel,20896,63906,64,
+mc146818_avoid_UIP,20904,63910,64,unsupported pointee contract
+mem16_serial_in,19954,63931,64,
+mem16_serial_out,19955,63932,64,
+mem32_serial_in,19954,63933,64,
+mem32_serial_out,19955,63934,64,
+mem32be_serial_in,19954,63935,64,
+mem32be_serial_out,19955,63936,64,
+mem_serial_in,19954,63959,64,
+mem_serial_out,19955,63960,64,
+memcmp,20942,64041,64,void-pointer extent has no BTF contract
+memcpy_fromio,20945,64044,64,void-pointer extent has no BTF contract
+memcpy_toio,20946,64045,64,void-pointer extent has no BTF contract
+memfd_add_seals,20948,64050,64,
+memfd_alloc_file,20949,64051,68,variable buffer/string extent has no BTF contract
+memfd_folio_has_extra_refs,14828,64055,64,
+memfd_wait_for_pins,19188,64058,64,
+meminfo_proc_show,14711,64059,64,void-pointer extent has no BTF contract
+mempool_alloc_from_pool,20964,64089,64,unsupported pointee contract
+mempool_exit,20969,64097,64,
+mempool_free_bulk,20971,64099,64,unsupported pointee contract
+mempool_kfree,20972,64105,64,void-pointer extent has no BTF contract
+mempool_kmalloc,20966,64106,68,void-pointer extent has no BTF contract
+memunmap,17367,64119,64,void-pointer extent has no BTF contract
+microcode_bsp_resume,377,64129,64,
+mix_pool_bytes,16573,64211,64,void-pointer extent has no BTF contract
+mlock_drain_remote,12693,64214,64,
+mm_drop_all_locks,12600,64234,64,
+mm_free_global_asid,12600,64237,64,
+mmap_action_prepare,19645,64255,64,
+mmap_zero_private_success,21006,64277,64,
+mmdrop_async_fn,12445,64278,64,
+mmput_async,12600,64290,64,
+mmput_async_fn,12445,64291,64,
+mnt_drop_write_file,14836,64306,64,
+mnt_ns_release,19432,64325,64,
+mnt_ns_release_rcu,12207,64326,64,
+mnt_pin_kill,21014,64329,64,
+mnt_want_write_file,19168,64337,64,
+modify_user_hw_breakpoint,21026,64366,64,
+modify_user_hw_breakpoint_check,21027,64367,64,
+move_freepages_block,21039,64418,64,
+move_iter,21040,64419,68,
+move_trip_to_sorted_list,21046,64425,64,
+move_vma,21047,64426,64,
+mp_map_gsi_to_irq,21058,64504,64,
+mp_unmap_irq,16581,64511,64,
+mremap_at,21047,64536,64,
+mremap_to,21047,64537,64,
+mseal_apply,21070,64543,64,
+msg_submit,20896,64546,64,
+msleep_interruptible,21074,64554,64,
+msr_event_start,17805,64563,64,
+msr_event_update,12454,64565,64,
+mtl_get_event_constraints,16619,64595,68,
+mtree_insert_range,21090,64607,64,void-pointer extent has no BTF contract
+mwait_play_dead,21096,64639,64,
+n_tty_check_unthrottle,12557,64646,64,
+n_tty_ioctl_helper,21100,64653,64,
+n_tty_kick_worker,21101,64654,64,
+n_tty_packet_mode_flush,12557,64660,64,
+n_tty_receive_buf_closing,21107,64665,64,variable buffer/string extent has no BTF contract
+n_tty_receive_buf_common,21108,64666,64,variable buffer/string extent has no BTF contract
+n_tty_receive_buf_standard,21107,64667,64,variable buffer/string extent has no BTF contract
+n_tty_receive_char,21109,64668,64,
+n_tty_receive_char_flagged,21110,64669,64,
+n_tty_receive_char_flow_ctrl,21111,64670,64,
+n_tty_receive_handle_newline,21109,64671,64,
+n_tty_receive_signal_char,21112,64672,64,
+n_tty_set_termios,21113,64673,64,
+native_calibrate_cpu,3514,64695,64,
+native_sched_clock_from_tsc,21127,64731,64,
+nbcon_context_can_proceed,21136,64753,64,
+nbcon_context_release,21137,64754,64,
+nbcon_context_try_acquire,21138,64755,64,
+nbcon_context_try_acquire_requested,21139,64756,64,
+nbcon_get_cpu_emergency_nesting,21141,64767,68,
+nbcon_kthread_create,21134,64772,64,
+nbcon_kthreads_wake,377,64775,64,
+nmi_cpu_backtrace,16865,64887,64,
+nmi_handle,21163,64893,64,
+no_serial_in,19954,64922,64,
+no_serial_out,19955,64923,64,
+not_visible,16571,64992,64,
+notifier_call_chain_robust,21179,64997,64,unsupported pointee contract
+notify_debug,21183,65003,64,
+nr_context_switches,14475,65022,64,
+nr_free_zone_pages,21186,65031,64,
+ns_tree_from_type,21200,65081,68,
+ns_tree_node_add,21202,65085,68,unsupported pointee contract
+nsproxy_ns_active_put,18450,65119,64,
+ntp_clear,21218,65122,64,
+nullfs_fs_fill_super,18642,65160,64,
+nvidia_force_enable_hpet,12117,65179,64,
+objpool_fini_percpu_slots,21226,65187,64,
+objpool_free,21226,65188,64,
+old_ich_force_enable_hpet,12117,65210,64,
+on_each_cpu_cond_mask,21231,65224,64,unsupported pointee contract
+oops_begin,3514,65256,64,
+oops_end,21236,65260,64,
+oops_enter,377,65261,64,
+open_namespace_file,21239,65277,68,
+open_new_namespace,21240,65278,68,
+opipe_prep,20285,65281,64,
+ops_equal,21243,65283,64,
+out_of_line_wait_on_bit,21248,65306,64,variable buffer/string extent has no BTF contract
+page_alloc_cpu_dead,16297,65377,64,
+page_alloc_cpu_online,16297,65378,64,
+page_cache_async_ra,21258,65383,64,
+page_cache_next_miss,21259,65385,64,
+page_cache_prev_miss,21259,65390,64,
+page_cache_ra_order,21261,65391,64,
+page_cache_ra_unbounded,18795,65392,64,
+page_cache_sync_ra,21262,65393,64,
+page_fault_oops,16980,65396,64,
+page_mkclean_one,19352,65406,64,void-pointer extent has no BTF contract
+page_put_link,12159,65416,64,void-pointer extent has no BTF contract
+page_symlink,21265,65422,64,variable buffer/string extent has no BTF contract
+page_vma_mkclean_one,21267,65428,64,
+page_writeback_cpu_online,16297,65431,64,
+pagefault_out_of_memory,377,65437,64,
+pagerange_is_ram_callback,21274,65456,64,void-pointer extent has no BTF contract
+param_attr_show,15051,65508,64,variable buffer/string extent has no BTF contract
+param_attr_store,21277,65509,64,variable buffer/string extent has no BTF contract
+parse_csi2_resource,21287,65599,64,void-pointer extent has no BTF contract
+parse_int_array,21290,65607,64,variable buffer/string extent has no BTF contract
+parse_legacy,18283,65611,64,
+parse_omr_data_source,21292,65618,64,
+pat_pagerange_is_ram,21300,65650,64,
+path_check_mount,21303,65656,64,void-pointer extent has no BTF contract
+path_listxattrat,21310,65664,64,variable buffer/string extent has no BTF contract
+path_pts,18647,65671,64,
+path_removexattrat,21316,65673,64,variable buffer/string extent has no BTF contract
+pcc_chan_acknowledge,21319,65684,64,
+pcc_chan_reg_read,21321,65690,64,
+pcc_chan_reg_read_modify_write,21322,65691,64,
+pcc_chan_reg_write,21323,65692,64,
+pcc_mbox_cmd_complete_check,21325,65700,64,
+pcc_mbox_free_channel,21326,65702,64,
+pci_serr_error,20233,65731,64,
+pcpu_balance_free,21338,65747,64,
+pcpu_block_update,21340,65753,64,
+pcpu_chunk_depopulated,21343,65761,64,
+pcpu_copy_value,21346,65767,64,void-pointer extent has no BTF contract
+pcpu_depopulate_chunk,21343,65770,64,
+pcpu_free_chunk,21354,65783,64,
+pcpu_free_vm_areas,21355,65785,64,unsupported pointee contract
+pcpu_freelist_init,21357,65789,64,
+pcpu_freelist_populate,21358,65792,64,void-pointer extent has no BTF contract
+pcpu_get_pages,21359,65795,68,
+pcpu_get_vm_areas,21360,65797,68,variable buffer/string extent has no BTF contract
+pcpu_init_md_blocks,21354,65802,64,
+pcpu_init_value,21346,65803,64,void-pointer extent has no BTF contract
+pcpu_mem_zalloc,21361,65807,68,
+pebs_update_adaptive_cfg,20180,65847,64,
+pebs_update_state,21369,65848,64,
+percpu_counter_cpu_dead,16297,66389,64,
+percpu_counter_destroy_many,21375,66390,64,
+percpu_counter_sync,21377,66393,64,
+percpu_is_read_locked,15096,66454,64,
+percpu_ref_exit,21379,66487,64,
+percpu_ref_is_zero,21381,66490,64,
+percpu_ref_kill_and_confirm,21382,66491,64,unsupported pointee contract
+percpu_ref_resurrect,21379,66494,64,
+percpu_ref_switch_to_atomic,15098,66496,64,unsupported pointee contract
+perf_addr_filter_vma_adjust,21385,66648,64,
+perf_allow_kernel,1126,66655,64,
+perf_aux_output_begin,21392,66663,68,
+perf_aux_output_end,21393,66664,64,
+perf_aux_output_skip,21395,66666,64,
+perf_callchain_deferred_output,15104,66680,64,void-pointer extent has no BTF contract
+perf_event__header_size,12454,66708,64,
+perf_event__output_id_sample,21406,66710,64,
+perf_event_addr_filters_sync,12454,66713,64,
+perf_event_attach_bpf_prog,15108,66716,64,
+perf_event_aux_event,21409,66719,64,
+perf_event_comm_output,15104,66725,64,void-pointer extent has no BTF contract
+perf_event_create_kernel_counter,21413,66727,68,unsupported pointee contract
+perf_event_ctx_lock_nested,21414,66728,68,
+perf_event_disable,12454,66731,64,
+perf_event_disable_local,12454,66733,64,
+perf_event_enable,12454,66734,64,
+perf_event_for_each_child,21418,66743,64,unsupported pointee contract
+perf_event_get,19157,66747,68,
+perf_event_mmap_output,15104,66770,64,void-pointer extent has no BTF contract
+perf_event_modify_breakpoint,21026,66773,64,
+perf_event_namespaces_output,15104,66777,64,void-pointer extent has no BTF contract
+perf_event_output,21426,66780,64,
+perf_event_output_backward,21427,66781,64,
+perf_event_output_forward,21427,66782,64,
+perf_event_pid,21429,66787,64,
+perf_event_print_debug,377,66789,64,
+perf_event_read,21431,66793,64,
+perf_event_read_local,21432,66795,64,
+perf_event_set_bpf_prog,15108,66801,64,
+perf_event_tid,21429,66821,64,
+perf_event_unthrottle,21441,66823,64,
+perf_event_unthrottle_group,21442,66824,64,
+perf_event_update_time,12454,66825,64,
+perf_event_wakeup,12454,66829,64,
+perf_exclude_event,21443,66832,64,
+perf_get_aux_event,21446,66838,64,
+perf_ibs_event_update,21451,66856,64,
+perf_ibs_handle_irq,21452,66859,64,
+perf_ibs_set_period,21454,66866,64,
+perf_ibs_start,17805,66867,64,
+perf_ibs_stop,17805,66868,64,
+perf_iterate_sb,21457,66874,64,unsupported pointee contract
+perf_mmap_calc_limits,21462,66883,64,
+perf_mmap_close,14778,66884,64,
+perf_mmap_rb,21463,66889,64,
+perf_mmap_to_page,21464,66890,68,
+perf_mmap_unaccount,21465,66891,64,
+perf_mux_hrtimer_restart_ipi,12179,66898,64,void-pointer extent has no BTF contract
+perf_output_begin,21469,66909,64,
+perf_output_begin_backward,21469,66910,64,
+perf_output_begin_forward,21469,66911,64,
+perf_output_copy,21470,66912,64,void-pointer extent has no BTF contract
+perf_output_copy_aux,21471,66913,64,
+perf_output_end,21472,66914,64,
+perf_output_put_handle,21472,66916,64,
+perf_output_read,21473,66917,64,
+perf_output_sample,21474,66918,64,
+perf_output_sample_regs,21475,66919,64,
+perf_output_skip,21476,66920,64,
+perf_output_wakeup,21472,66921,64,
+perf_pending_disable,18742,66923,64,
+perf_pending_irq,18742,66924,64,
+perf_pending_task,12467,66925,64,
+perf_perm_irq_work_exit,21477,66926,64,
+perf_pmu_free,20187,66936,64,
+perf_pmu_register,21481,66941,64,variable buffer/string extent has no BTF contract
+perf_pmu_resched,20187,66942,64,
+perf_report_aux_output_id,21490,66966,64,
+perf_sample_event_took,21491,66970,64,
+perf_swevent_cancel_hrtimer,12454,66987,64,
+perf_swevent_destroy_hrtimer,12454,66989,64,
+perf_swevent_hrtimer,17639,66993,64,
+perf_swevent_init_hrtimer,12454,66995,64,
+perf_swevent_start_hrtimer,12454,67001,64,
+perf_try_init_event,21504,67231,64,
+perf_unwind_deferred_callback,21505,67234,64,
+pfnmap_track,21511,67253,64,
+pgdat_balanced,21517,67266,64,
+pgtable_bad,16980,67281,64,
+phys_package_first_cpu,16454,67299,64,
+pi_state_update_owner,21528,67308,64,
+pid_child_should_wake,21534,67322,64,
+pid_list_refill_irq,21535,67328,64,
+pid_open,21537,67335,64,
+pid_write,19082,67348,64,variable buffer/string extent has no BTF contract
+pidfd_get_pid,21543,67349,68,variable buffer/string extent has no BTF contract
+pidfd_get_task,21544,67350,68,variable buffer/string extent has no BTF contract
+pidfs_alloc_file,21549,67358,68,
+pidfs_register_pid,21548,67391,64,
+pin_user_pages_fast,19774,67413,64,unsupported pointee contract
+pipe_double_lock,21555,67421,64,
+pipe_resize_ring,21557,67435,64,
+pipe_to_null,21558,67436,64,
+pit_hpet_ptimer_calibrate_cpu,3514,67450,64,
+platform_device_register,15705,67480,64,
+platform_device_release,12533,67482,64,
+platform_get_irq_affinity,21570,67492,64,unsupported pointee contract
+platform_get_resource_byname,21573,67498,68,variable buffer/string extent has no BTF contract
+platform_power_off_notify,16285,67503,64,
+platform_profile_register,18626,67518,68,variable buffer/string extent has no BTF contract
+platform_profile_remove,12533,67519,64,
+pm_qos_update_target,21581,67551,64,
+pmu_dev_release,12533,67579,64,
+pnc_latency_data,16905,67590,64,
+pnp_activate_dev,15123,67593,64,
+pnp_add_device,15123,67597,64,
+pnp_add_dma_resource,21592,67598,68,
+pnp_add_id,21593,67599,68,variable buffer/string extent has no BTF contract
+pnp_add_io_resource,21594,67600,68,
+pnp_add_irq_resource,21595,67601,68,
+pnp_add_mem_resource,21594,67602,68,
+pnp_alloc_dev,21598,67605,68,variable buffer/string extent has no BTF contract
+pnp_auto_config_dev,15123,67609,64,
+pnp_build_option,21600,67610,68,
+pnp_check_dma,21601,67624,64,
+pnp_check_irq,21601,67625,64,
+pnp_check_mem,21601,67626,64,
+pnp_check_port,21601,67627,64,
+pnp_clean_resource_table,17909,67628,64,
+pnp_device_attach,21602,67635,64,
+pnp_device_detach,21603,67636,64,
+pnp_device_probe,15823,67638,64,
+pnp_disable_dev,15123,67641,64,
+pnp_fixup_device,17909,67646,64,
+pnp_free_options,17909,67648,64,
+pnp_free_resources,17909,67650,64,
+pnp_register_dma_resource,21612,67673,64,
+pnp_register_irq_resource,21614,67675,64,
+pnp_release_device,21617,67681,64,
+pnp_start_dev,15123,67695,64,
+pnp_stop_dev,15123,67696,64,
+pnp_test_handler,16144,67697,64,void-pointer extent has no BTF contract
+pnpacpi_parse_allocated_resource,15123,67713,64,
+poke_blanked_console,377,67730,64,
+policy_set_boost,21635,67732,64,
+poll_idle,16120,67736,64,
+poll_select_finish,21637,67740,64,void-pointer extent has no BTF contract
+poll_select_set_timeout,21638,67741,64,
+pollwake,18008,67754,64,void-pointer extent has no BTF contract
+pop_stack,21642,67761,64,variable buffer/string extent has no BTF contract
+populate_cand_cache,21643,67763,68,unsupported pointee contract
+power_supply_battery_info_get_prop,21653,67798,64,unsupported pointee contract
+power_supply_battery_info_has_prop,21654,67799,64,
+power_supply_changed,21655,67803,64,
+power_supply_format_property,21663,67826,64,variable buffer/string extent has no BTF contract
+power_supply_get_by_reference,21666,67830,68,variable buffer/string extent has no BTF contract
+power_supply_has_property,21669,67836,64,
+power_supply_is_system_supplied,1126,67838,64,
+power_supply_match_device_by_name,15798,67840,64,void-pointer extent has no BTF contract
+power_supply_match_device_fwnode,15798,67841,64,void-pointer extent has no BTF contract
+power_supply_match_string,21670,67842,64,unsupported pointee contract
+power_supply_ocv2cap_simple,21671,67845,64,
+power_supply_property_is_writeable,21673,67848,64,
+power_supply_set_property,21677,67857,64,unsupported pointee contract
+power_supply_unregister,21655,67868,64,
+power_supply_update_sysfs_and_hwmon,21650,67870,64,
+prb_commit,21691,67898,64,
+prb_first_seq,21692,67905,64,
+prb_next_reserve_seq,21692,67908,64,
+prb_next_seq,21692,67909,64,
+prb_reserve,21697,67913,64,
+prb_reserve_in_last,21698,67914,64,
+prealloc_destroy,18451,67923,64,
+prealloc_elems_and_freelist,21703,67924,64,
+prealloc_init,16641,67925,64,
+prep_new_page,21705,67957,64,
+prepare_kswapd_sleep,21517,67964,64,
+prepare_seq_file,21709,67967,64,
+print_bpf_insn,21722,67989,64,
+print_graph_duration,21732,68220,64,
+print_graph_entry,21733,68221,64,
+print_graph_function_flags,21735,68224,64,
+print_graph_headers_flags,21737,68226,64,
+print_graph_lat_fmt,21739,68228,64,
+print_graph_proc,21740,68229,64,
+print_graph_prologue,21741,68230,64,
+print_reg_state,21748,68246,64,
+print_trace_header,21753,68257,64,
+print_verifier_state,21755,68292,64,
+printk_get_console_flush_type,14727,68310,64,
+printk_kthreads_check_locked,377,68314,64,
+proc_apply_options,21770,68374,64,
+proc_clear_tty,12686,68380,64,
+proc_fill_super,18642,68445,64,
+proc_pid_get_link,16985,68537,68,
+proc_put_link,17627,68565,64,void-pointer extent has no BTF contract
+proc_readfd_common,21809,68569,64,unsupported pointee contract
+proc_sys_call_handler,21818,68613,64,
+proc_sys_fill_cache,21821,68621,64,
+proc_sys_link_fill_cache,21821,68625,64,
+proc_sys_make_inode,21822,68627,68,
+process_fetch_insn_bottom,21831,68674,64,void-pointer extent has no BTF contract
+profile_class_registered,15798,68708,64,void-pointer extent has no BTF contract
+prog_array_map_clear_deferred,12445,68720,64,
+prog_assoc_struct_ops,16906,68727,64,unsupported pointee contract
+prog_stream_read,16906,68735,64,unsupported pointee contract
+propagate_precision,21849,68741,64,variable buffer/string extent has no BTF contract
+property_entries_free,21852,68746,64,
+property_entry_free_data,21854,68749,64,
+ps2_begin_command,21861,68765,64,
+ps2_drain,21863,68769,64,
+ps2_end_command,21861,68770,64,
+ps2_sendbyte,21867,68778,64,
+ps2_sliced_command,21868,68779,64,
+pseudo_fs_fill_super,18642,68794,64,
+psmouse_matches_pnp_id,21875,68844,64,unsupported pointee contract
+psmouse_process_byte,16708,68850,64,
+psmouse_report_standard_motion,21878,68858,64,variable buffer/string extent has no BTF contract
+psmouse_reset,16697,68860,64,
+psmouse_set_rate,18415,68869,64,
+psmouse_set_resolution,19330,68871,64,
+psmouse_set_scale,19331,68873,64,
+psmouse_try_protocol,21883,68879,64,variable buffer/string extent has no BTF contract
+psy_for_each_psy_cb,12740,68886,64,void-pointer extent has no BTF contract
+pt_buffer_fini_topa,21884,68896,64,
+pt_buffer_reset_markers,21885,68898,64,
+pt_buffer_reset_offsets,21886,68899,64,
+pt_cap_show,14729,68903,64,variable buffer/string extent has no BTF contract
+pt_config_buffer,21884,68906,64,
+pt_config_start,12454,68907,64,
+pt_config_stop,12454,68908,64,
+pt_event_start,17804,68918,64,
+pt_event_stop,17804,68919,64,
+pt_handle_status,21890,68925,64,
+pt_read_offset,21884,68931,64,
+pt_topa_entry_for_page,21892,68942,68,
+pt_update_head,21890,68943,64,
+pte_offset_map_ro_nolock,21895,68950,68,unsupported pointee contract
+ptrace_access_vm,15690,68975,64,void-pointer extent has no BTF contract
+ptrace_do_notify,21905,68977,64,
+ptrace_fill_bp_fields,21907,68979,64,
+ptrace_link,21911,68983,64,
+ptrace_register_breakpoint,21915,68988,68,
+ptrace_report_syscall_entry,16730,68990,64,
+ptrace_report_syscall_exit,14765,68991,64,
+ptrace_stop,21921,68996,64,
+ptrace_triggered,21922,69000,64,
+pty_common_install,21925,69013,64,
+pty_set_lock,21928,69025,64,
+pty_set_pktmode,21928,69026,64,
+pty_signal,15550,69029,64,
+purge_vmap_node,12445,69049,64,
+push_insn,21939,69056,64,
+push_stack,21941,69059,68,
+put_mnt_ns,19432,69077,64,
+put_pi_state,19732,69081,64,
+put_queue,21952,69092,64,
+put_queue_utf8,21953,69093,64,
+putconsxy,21958,69103,64,variable buffer/string extent has no BTF contract
+puts_queue,21962,69107,64,variable buffer/string extent has no BTF contract
+pwq_tryinc_nr_active,21964,69117,64,
+quirk_awe32_add_ports,21974,69166,64,
+radix_tree_cpu_dead,16297,69183,64,
+radix_tree_node_ctor,12159,69203,64,void-pointer extent has no BTF contract
+radix_tree_tag_get,21993,69210,64,
+ramfs_fill_super,17253,69225,64,
+ramfs_get_inode,21995,69230,68,
+ramfs_mknod,21996,69235,64,
+range_it_insert,22003,69263,64,
+range_it_remove,22003,69264,64,
+range_tree_clear,20402,69268,64,
+range_tree_destroy,22005,69269,64,
+range_tree_set,20402,69272,64,
+range_within,22007,69273,64,
+raw_irqentry_exit_cond_resched,377,69287,64,
+rb_alloc,22020,69312,68,
+rb_allocate_cpu_buffer,22022,69314,68,
+rb_cpu_sync,12455,69320,64,void-pointer extent has no BTF contract
+rb_event_length,22027,69325,64,
+rb_free_aux,15174,69329,64,
+rb_free_cpu_buffer,22019,69330,64,
+rb_watermark_hit,22037,69364,64,
+rcu_barrier,377,69481,64,
+rcu_barrier_callback,15159,69489,64,
+rcu_barrier_entrain,21177,69492,64,
+rcu_barrier_handler,22043,69495,64,void-pointer extent has no BTF contract
+rcu_barrier_tasks_generic_cb,15159,69498,64,
+rcu_free_sheaf,12467,69564,64,
+rcu_free_sheaf_nobarn,12467,69565,64,
+rcu_gp_cleanup,377,69574,64,
+rcu_gp_fqs_loop,377,69578,64,
+rcu_gp_init,566,69583,64,
+rcu_gpnum_ovf,22042,69598,64,
+rcu_is_cpu_rrupt_from_idle,1126,69604,64,
+rcu_segcblist_accelerate,22062,69648,64,
+rcu_segcblist_advance,22064,69650,64,
+rcu_segcblist_entrain,22067,69653,64,
+rcu_sync_dtor,22078,69696,64,
+rcu_tasks_be_rude,12445,69716,64,
+rcu_tasks_is_holdout,16877,69723,64,
+rcu_tasks_pertask,22083,69728,64,
+rcu_tasks_postgp,17912,69729,64,
+rcu_tasks_postscan,22084,69730,64,
+rcu_tasks_pregp_step,22084,69731,64,
+rcu_tasks_torture_stats_print_generic,22086,69738,64,variable buffer/string extent has no BTF contract
+rdmsr_safe_on_cpu,22093,69788,64,variable buffer/string extent has no BTF contract
+read_cr0,3514,69819,64,
+read_pages,22102,69826,64,
+realloc_array,22106,69841,68,void-pointer extent has no BTF contract
+rebuild_hashes,22108,69864,64,unsupported pointee contract
+recalc_sigpending_tsk,16877,69866,64,
+receive_fd,22109,69868,64,variable buffer/string extent has no BTF contract
+reclaim_list_global,18677,69876,64,
+redirected_tty_write,19646,69889,64,
+redraw_screen,22121,69892,64,
+ref_set_non_owning,18919,69898,64,
+refcount_dec_and_mutex_lock,22126,69903,64,
+reg_bounds_sanity_check,22129,69922,64,variable buffer/string extent has no BTF contract
+reg_bounds_sync,15180,69923,64,
+reg_btf_record,22130,69924,68,
+reg_type_str,22131,69926,68,
+regex_match_end,22132,69929,64,variable buffer/string extent has no BTF contract
+regex_match_front,22132,69930,64,variable buffer/string extent has no BTF contract
+regex_match_full,22132,69931,64,variable buffer/string extent has no BTF contract
+regex_match_glob,22132,69933,64,variable buffer/string extent has no BTF contract
+register_btf_kfunc_id_set,22138,69944,64,
+register_ftrace_direct_cb,15159,69956,64,
+register_ftrace_function_probe,22148,69960,64,variable buffer/string extent has no BTF contract
+register_ftrace_graph,22149,69961,64,
+register_perf_hw_breakpoint,16832,69971,64,
+register_pidns_sysctls,22153,69972,64,
+register_syscore,22158,69980,64,
+regs_exact,22165,69997,64,
+regsafe,22168,70004,64,
+release_bp_slot,16867,70014,64,
+release_lock_state,22173,70022,64,void-pointer extent has no BTF contract
+release_probe,22176,70029,64,
+release_reference,22177,70030,64,
+release_reference_nomark,22178,70031,64,
+release_reference_state,22179,70032,64,
+release_resource,22180,70033,64,
+release_tty,22182,70037,64,
+reload_ucode_amd,16166,70039,64,
+remap_vmalloc_range_partial,22186,70050,64,void-pointer extent has no BTF contract
+remove_action,22187,70058,68,unsupported pointee contract
+remove_hash,22189,70064,64,
+remove_one,22191,70067,64,
+remove_proc_subtree,22193,70070,64,variable buffer/string extent has no BTF contract
+remove_vm_area,19296,70072,68,void-pointer extent has no BTF contract
+remove_wait_queue,16603,70074,64,
+remove_waiter,22194,70075,64,
+removexattr,22195,70077,64,variable buffer/string extent has no BTF contract
+replace_fd,22199,70099,64,
+reserve_bp_slot,16832,70153,64,
+reserve_irq_vector_locked,16777,70160,64,
+reserve_mem_find_by_name_nolock,22218,70164,68,variable buffer/string extent has no BTF contract
+reserve_range,22219,70169,64,
+reset_direct,22221,70182,64,
+reset_palette,14734,70184,64,
+reset_terminal,22222,70185,64,
+reset_vc,14734,70186,64,
+resilient_queued_spin_lock_slowpath,22223,70190,64,
+resource_is_exclusive,22225,70200,64,
+resource_list_free,18677,70202,64,
+respond_ID,12557,70214,64,
+restore_cur,14734,70223,64,
+restore_ioapic_entries,1126,70225,64,
+resume_user_mode_work,15298,70231,64,
+reusable_anon_vma,22237,70253,68,
+rgb_background,22239,70263,64,
+rgb_foreground,22239,70264,64,
+rhashtable_jhash2,22243,70273,64,void-pointer extent has no BTF contract
+rht_deferred_irq_work,17029,70287,64,
+rht_deferred_worker,12445,70288,64,
+ri_free,22248,70293,64,
+ri_timer,12706,70294,64,
+ring_buffer_change_overwrite,22253,70300,64,
+ring_buffer_empty,22256,70309,64,
+ring_buffer_event_time_stamp,22260,70316,64,
+ring_buffer_free,22261,70318,64,
+ring_buffer_free_read_page,22262,70319,64,
+ring_buffer_iter_reset,22018,70326,64,
+ring_buffer_map,22268,70328,64,
+ring_buffer_map_dup,22269,70329,64,
+ring_buffer_map_get_reader,22270,70330,64,
+ring_buffer_nest_end,22261,70335,64,
+ring_buffer_oldest_event_ts,22275,70339,64,
+ring_buffer_overruns,22258,70341,64,
+ring_buffer_poll_wait,22276,70345,64,
+ring_buffer_print_entry_header,22277,70346,64,
+ring_buffer_print_page_header,22278,70347,64,
+ring_buffer_read_finish,22018,70350,64,
+ring_buffer_read_start,22281,70353,68,
+ring_buffer_record_off,22261,70361,64,
+ring_buffer_record_on,22261,70362,64,
+ring_buffer_reset_cpu,22269,70365,64,
+ring_buffer_reset_online_cpus,22261,70366,64,
+ring_buffer_subbuf_order_set,22286,70372,64,
+ring_buffer_unmap,22270,70378,64,
+ring_buffer_wait,22288,70379,64,unsupported pointee contract
+ring_buffer_wake_waiters,22269,70380,64,
+rmap_walk_locked,22291,70403,64,
+rotate_ctx,22296,70432,64,
+rt_mutex_futex_unlock,22303,70473,64,
+rt_mutex_postunlock,22307,70479,64,
+rt_mutex_schedule,377,70482,64,
+rt_mutex_slowtrylock,15217,70484,64,
+rtc_time64_to_tm,22316,70511,64,
+run_crash_ipi_callback,15298,70527,64,
+rw_verify_area,22323,70542,64,variable buffer/string extent has no BTF contract
+rwsem_spin_on_owner,22327,70549,64,
+save_aux_ptr_type,22335,70580,64,
+save_ioapic_entries,1126,70583,64,
+save_microcode_patch,22336,70585,64,
+sb_clear_inode_writeback,12523,70606,64,
+sb_mark_inode_writeback,12523,70609,64,
+scalar32_min_max_add,22341,70622,64,
+scalar32_min_max_sdiv,22341,70623,64,
+scalar32_min_max_smod,22341,70624,64,
+scalar32_min_max_sub,22341,70625,64,
+scalar_min_max_add,22341,70626,64,
+scalar_min_max_sdiv,22341,70627,64,
+scalar_min_max_smod,22341,70628,64,
+scalar_min_max_sub,22341,70629,64,
+scalar_reg_for_stack,22342,70630,68,
+scale64_check_overflow,22343,70632,64,variable buffer/string extent has no BTF contract
+scan_containers,22344,70643,64,variable buffer/string extent has no BTF contract
+scan_positives,22346,70646,68,unsupported pointee contract
+scc_visit_lookup,22347,70649,68,
+sched_clear_itmt_support,377,70666,64,
+sched_set_itmt_support,1126,70748,64,
+sched_set_stop_task,22360,70750,64,
+sched_update_asym_prefer_cpu,22364,70768,64,
+schedule_timeout_killable,20235,70784,64,
+screen_glyph_unicode,22372,70791,64,
+scrub_special_slot,22375,70798,64,
+search_extable,22378,70816,68,
+select_collect,19289,70825,64,void-pointer extent has no BTF contract
+select_collect2,19289,70826,64,void-pointer extent has no BTF contract
+select_comparison_fn,22382,70828,64,
+send_pcc_cmd,22390,70848,64,
+send_sig_perf,22395,70854,64,void-pointer extent has no BTF contract
+send_sigio_to_task,22397,70856,64,
+send_sigtrap,22399,70861,64,
+send_sigurg_to_task,22400,70863,64,
+seq_buf_path,22405,70870,64,variable buffer/string extent has no BTF contract
+seq_buf_to_user,22411,70877,64,variable buffer/string extent has no BTF contract
+seq_print_ip_sym,22429,70910,64,
+seq_put_hex_ll,22434,70915,64,variable buffer/string extent has no BTF contract
+serial8250_backup_timeout,16698,70937,64,
+serial8250_clear_fifos,15281,70940,64,
+serial8250_console_setup,22439,70944,64,variable buffer/string extent has no BTF contract
+serial8250_console_write,22440,70945,64,variable buffer/string extent has no BTF contract
+serial8250_default_handle_irq,18945,70946,64,
+serial8250_do_pm,22442,70950,64,
+serial8250_do_set_ldisc,22444,70952,64,
+serial8250_do_set_termios,22446,70954,64,
+serial8250_do_shutdown,22447,70955,64,
+serial8250_do_startup,18945,70956,64,
+serial8250_early_in,22448,70959,64,
+serial8250_early_out,22449,70960,64,
+serial8250_em485_destroy,15281,70962,64,
+serial8250_get_divisor,22455,70972,64,variable buffer/string extent has no BTF contract
+serial8250_interrupt,16144,70979,64,void-pointer extent has no BTF contract
+serial8250_read_char,22461,70994,64,
+serial8250_release_std_resource,22459,70999,64,
+serial8250_request_std_resource,22464,71002,64,
+serial8250_resume_port,22465,71004,64,
+serial8250_rx_dma,22467,71008,64,
+serial8250_set_defaults,22459,71009,64,
+serial8250_set_divisor,22468,71010,64,
+serial8250_set_mctrl,22445,71013,64,
+serial8250_setup_port,22470,71015,68,
+serial8250_timeout,16698,71024,64,
+serial8250_tx_dma,22467,71026,64,
+serial8250_unregister_port,22465,71030,64,
+serial_base_ctrl_device_remove,22476,71037,64,
+serial_base_port_device_remove,22482,71049,64,
+serial_base_port_set_tx,22483,71053,64,
+serial_core_ctrl_find,22484,71056,68,
+serial_do_unlink,22486,71066,64,
+serial_match_port,15798,71070,64,void-pointer extent has no BTF contract
+serial_putc,22489,71080,64,
+serio_match_port,22491,71115,64,
+serio_release_port,12533,71122,64,
+serio_unregister_driver,22495,71132,64,
+serio_unregister_port,16927,71133,64,
+set_anon_super_fc,17253,71153,64,
+set_callee_state,22502,71159,64,
+set_console,22504,71163,64,
+set_cpu_online,22505,71164,64,
+set_cursor,14734,71177,64,
+set_cyc2ns_scale,15234,71178,64,
+set_fs_pwd,22518,71190,64,
+set_fs_root,22518,71191,64,
+set_groups,22520,71203,64,
+set_inverse_trans_unicode,18145,71206,64,
+set_inverse_transl,22521,71207,64,
+set_io_from_upio,22522,71208,64,
+set_irq_wake_real,20360,71209,64,
+set_is_seen,14717,71210,64,
+set_memory_uc,15685,71233,64,
+set_one_prio,22533,71251,64,
+set_origin,14734,71253,64,
+set_pgdat_percpu_threshold,22538,71270,64,unsupported pointee contract
+set_power_ctl_ee_state,22539,71271,64,
+set_selection_kernel,22546,71289,64,
+set_termios,22551,71299,64,void-pointer extent has no BTF contract
+set_tracefs_inode_owner,12523,71304,64,
+set_tracer_flag,22553,71308,64,
+set_user,18097,71314,64,
+setledstate,22564,71327,64,
+setup_APIC_eilvt,22565,71328,64,
+setup_func_entry,22571,71356,64,unsupported pointee contract
+setup_pcp_cacheinfo,16166,71375,64,
+setup_pebs_time,22577,71378,64,
+setup_userns_sysctls,22582,71405,64,
+setxattr_copy,22583,71408,64,variable buffer/string extent has no BTF contract
+sg_alloc_table,22585,71423,64,
+sg_free_append_table,22590,71430,64,
+sg_free_table,22591,71432,64,
+sg_kmalloc,22594,71435,68,
+sg_miter_get_next_page,22596,71439,64,
+sg_miter_next,22596,71440,64,
+sg_miter_skip,22597,71441,64,
+sg_miter_stop,22599,71443,64,
+sget_fc,22608,71454,68,unsupported pointee contract
+sha224,22609,71456,64,variable buffer/string extent has no BTF contract
+shmem_get_unmapped_area,22631,71535,64,
+shmem_match,22636,71550,64,void-pointer extent has no BTF contract
+shmem_next_opt,22637,71554,68,unsupported pointee contract
+shmem_set_epp,21077,71574,64,
+shmem_zero_setup_desc,19645,71598,64,
+should_flush_tlb,22649,71604,64,void-pointer extent has no BTF contract
+show_available_freqs,22650,71616,64,variable buffer/string extent has no BTF contract
+show_rcu_tasks_generic_gp_kthread,22658,71679,64,variable buffer/string extent has no BTF contract
+show_softirqs,22652,71705,64,void-pointer extent has no BTF contract
+show_stat,22652,71708,64,void-pointer extent has no BTF contract
+shrink_node,22671,71747,64,
+shrink_slab,22672,71748,64,unsupported pointee contract
+shrink_vma,22673,71749,64,
+shrinker_free_rcu_cb,12467,71753,64,
+sigaction_compat_abi,22677,71763,64,
+sighand_ctor,12455,71768,64,void-pointer extent has no BTF contract
+siginfo_layout,22679,71772,64,
+simple_attr_write_xsigned,22687,71801,64,variable buffer/string extent has no BTF contract
+simple_fsync_noflush,21173,71809,64,
+simple_ioremap_prepare,19645,71813,64,
+simple_lookup,16988,71815,68,
+simple_read_from_buffer,22697,71826,64,void-pointer extent has no BTF contract
+simple_strtol,22703,71840,64,variable buffer/string extent has no BTF contract
+simple_strtoull,22706,71843,64,variable buffer/string extent has no BTF contract
+simple_xattr_alloc,22712,71858,68,void-pointer extent has no BTF contract
+simple_xattr_cache_cleanup,22713,71860,64,
+simple_xattr_free,22714,71861,64,
+simple_xattr_rcu_free,12467,71870,64,
+simple_xattrs_lazy_alloc,22724,71875,68,void-pointer extent has no BTF contract
+single_next,22725,71877,68,void-pointer extent has no BTF contract
+single_open_size,22727,71879,64,unsupported pointee contract
+single_start,22728,71881,68,
+single_stop,22729,71882,64,void-pointer extent has no BTF contract
+siphash_1u64,22731,71885,64,
+skb_copy_bits,22737,71912,64,void-pointer extent has no BTF contract
+slab_kmem_cache_release,15013,71931,64,
+smp_call_function,22744,71973,64,unsupported pointee contract
+smp_call_function_many_cond,22747,71976,64,unsupported pointee contract
+smp_call_function_single,22748,71977,64,unsupported pointee contract
+smp_call_on_cpu_callback,12445,71980,64,
+smp_text_poke_int3_handler,16730,72005,64,
+software_node_register,22765,72084,64,
+software_node_unregister,22768,72089,64,
+software_node_unregister_node_group,22769,72090,64,unsupported pointee contract
+sort_insn_array_uniq,22772,72093,64,variable buffer/string extent has no BTF contract
+space_used,22775,72102,64,
+sparse_index_alloc,22777,72106,68,
+spec_ctrl_current,779,72122,64,
+speculation_ctrl_update_current,377,72158,64,
+speculation_ctrl_update_tif,22787,72159,64,
+split_large_buddy,22798,72183,64,
+spurious_kernel_fault,22801,72194,64,
+spurious_kernel_fault_check,22802,72195,64,
+srcu_barrier,17960,72203,64,
+srcu_barrier_cb,15159,72204,64,
+srcu_barrier_one_cpu,22803,72205,64,
+srcu_expedite_current_cb,15159,72213,64,
+srcu_notifier_call_chain,22807,72225,64,void-pointer extent has no BTF contract
+srcu_notifier_chain_register,22808,72226,64,
+srcu_notifier_chain_unregister,22808,72227,64,
+stable_page_flags,22814,72259,64,
+stack_map_get_build_id_offset,22815,72271,64,
+stack_slot_obj_get_spi,22816,72281,64,variable buffer/string extent has no BTF contract
+start_poll_synchronize_rcu_expedited,3514,72318,64,
+start_tty,12557,72335,64,
+states_equal,22842,72358,64,
+statfs_by_dentry,20522,72362,64,
+statmount_mnt_idmap,22845,72382,64,
+status_report,12557,72385,64,
+stop_machine_cpuslocked,22849,72399,64,unsupported pointee contract
+stop_machine_from_inactive_cpu,22849,72400,64,unsupported pointee contract
+stop_machine_yield,22850,72404,64,
+stop_tty,12557,72412,64,
+stpcpy,22858,72503,68,variable buffer/string extent has no BTF contract
+strcasecmp,22859,72531,64,variable buffer/string extent has no BTF contract
+strcpy,22860,72536,68,variable buffer/string extent has no BTF contract
+strict_work_handler,12445,72546,64,
+strncasecmp,22870,72560,64,variable buffer/string extent has no BTF contract
+strncat,22871,72561,68,variable buffer/string extent has no BTF contract
+subprog_name,22888,72585,68,
+subprog_returns_void,22889,72586,64,
+subsys_interface_unregister,22891,72591,64,
+subsys_virtual_register,22893,72595,64,unsupported pointee contract
+super_s_dev_set,18642,72637,64,
+super_s_dev_test,18642,72638,64,
+sw_perf_event_destroy,12454,72651,64,
+swevent_hlist_get,1126,72669,64,
+swevent_hlist_put_cpu,12693,72670,64,
+swiotlb_adjust_nareas,22908,72674,64,
+swiotlb_bounce,22910,72676,64,
+swiotlb_map,22914,72684,64,
+swnode_register,22923,72717,68,
+sx_hashfn,22924,72721,64,variable buffer/string extent has no BTF contract
+synaptics_capability,22926,72725,64,
+synaptics_detect,16695,72727,64,
+synaptics_mode_cmd,22929,72737,64,
+synaptics_resolution,22926,72752,64,
+synaptics_send_cmd,18414,72753,64,variable buffer/string extent has no BTF contract
+sync_file_range,22933,72766,64,
+sync_timer_callback,16630,72787,64,
+synchronous_wake_function,18008,72803,64,void-pointer extent has no BTF contract
+sys_info_parse_param,22941,72808,64,variable buffer/string extent has no BTF contract
+syscall_get_nr,22943,72817,64,
+syscall_user_dispatch,16865,72825,64,
+sysctl_follow_link,22946,72840,64,unsupported pointee contract
+sysctl_head_finish,19056,72841,64,
+sysctl_head_grab,22947,72842,68,
+sysctl_perm,22949,72873,64,
+sysfs_add_battery,15720,72908,64,
+sysfs_add_file_to_group,22954,72911,64,variable buffer/string extent has no BTF contract
+sysfs_notify,22982,72964,64,variable buffer/string extent has no BTF contract
+sysfs_remove_battery,15722,72970,64,
+sysfs_remove_file_self,22986,72975,64,
+sysfs_rename_link_ns,22994,72983,64,variable buffer/string extent has no BTF contract
+t_probe_next,14716,73044,68,
+tag_pages_for_writeback,22997,73061,64,
+take_down_aggregate_device,19408,73069,64,
+takeover_tasklets,16297,73072,64,
+task_bp_pinned,23001,73078,64,
+task_clear_jobctl_trapping,12651,73086,64,
+task_clock_event_update,23004,73093,64,
+task_file_seq_get_next,23008,73102,68,
+task_function_call,23009,73111,64,unsupported pointee contract
+task_seq_get_next,23014,73126,68,variable buffer/string extent has no BTF contract
+task_set_jobctl_pending,23015,73133,64,
+task_storage_delete,23019,73139,64,
+task_storage_lookup,23020,73140,68,
+task_vma_seq_get_next,23025,73155,68,
+task_will_free_mem,23012,73163,64,
+task_work_cancel_match,23029,73169,68,unsupported pointee contract
+task_work_func_match,23030,73170,64,void-pointer extent has no BTF contract
+task_work_match,23030,73172,64,void-pointer extent has no BTF contract
+tasklet_action,377,73176,64,
+tasklet_action_common,23031,73177,64,
+tasklet_hi_action,377,73179,64,
+test_keyed_super,17253,73225,64,
+test_single_super,18642,73228,64,
+thaw_super_locked,19468,73257,64,void-pointer extent has no BTF contract
+thermal_build_list_of_policies,18937,73276,64,variable buffer/string extent has no BTF contract
+thermal_cdev_update,15306,73279,64,
+thermal_cooling_device_release,12543,73289,64,void-pointer extent has no BTF contract
+thermal_cooling_device_unregister,15306,73292,64,
+thermal_cooling_device_update,15306,73293,64,
+thermal_set_governor,23049,73313,64,
+thermal_throttle_offline,16297,73325,64,
+thermal_throttle_online,16297,73326,64,
+thermal_zone_device_check,12445,73346,64,
+thermal_zone_device_init,12704,73353,64,
+thermal_zone_device_set_mode,23062,73358,64,
+thermal_zone_device_set_policy,23063,73359,64,variable buffer/string extent has no BTF contract
+thermal_zone_device_unregister,12704,73362,64,
+thermal_zone_device_update,15311,73363,64,
+thermal_zone_for_each_trip,19365,73364,64,unsupported pointee contract
+thermal_zone_set_trip_temp,23069,73377,64,
+thread_stack_free_rcu,23074,73394,64,
+throttle_active_work,12445,73396,64,
+tick_broadcast_exit,377,73403,64,
+tick_broadcast_update_freq,12470,73414,64,
+tick_handle_periodic,18062,73430,64,
+tick_install_replacement,23076,73435,64,
+tick_nohz_user_enter_prepare,377,73439,64,
+tick_resume_broadcast,377,73445,64,
+tick_resume_local,377,73447,64,
+tick_suspend_broadcast,377,73453,64,
+timekeeping_resume,377,73485,64,
+timekeeping_suspend,1126,73486,64,
+timerqueue_add,23100,73522,64,
+timerqueue_del,23100,73523,64,
+tlb_remove_table_rcu,12467,73580,64,
+tlb_remove_table_smp_sync,12159,73581,64,void-pointer extent has no BTF contract
+tnt_get_event_constraints,16619,73597,68,
+to_utf8,23130,73632,64,
+toggle_bp_slot,23131,73633,64,
+token_create,16906,73634,64,unsupported pointee contract
+topology_add_dev,16297,73653,64,
+topology_get_logical_id,23136,73656,64,
+topology_remove_dev,16297,73666,64,
+total_mapping_size,23142,73673,64,
+touchscreen_set_params,23151,73689,64,
+trace_alloc_tgid_map,1126,73703,64,
+trace_array_create_systems,23155,73709,68,variable buffer/string extent has no BTF contract
+trace_array_destroy,23156,73710,64,
+trace_array_find_get,23157,73712,68,variable buffer/string extent has no BTF contract
+trace_buffer_lock_reserve,23163,73735,68,
+trace_buffer_unlock_commit_nostack,15328,73738,64,
+trace_create_file,23168,73760,68,variable buffer/string extent has no BTF contract
+trace_ctxwake_hex,23170,73769,64,
+trace_ctxwake_print,23171,73770,64,variable buffer/string extent has no BTF contract
+trace_ctxwake_raw,23170,73771,64,
+trace_event_enable_cmd_record,12144,73999,64,
+trace_event_enable_tgid_record,12144,74001,64,
+trace_event_follow_fork,19542,74211,64,
+trace_event_probe_cleanup,23185,74219,64,
+trace_event_trigger_enable_disable,23186,74637,64,
+trace_function,23196,74875,64,
+trace_get_user,23199,74879,64,variable buffer/string extent has no BTF contract
+trace_graph_entry,19162,74880,64,
+trace_graph_entry_args,19162,74881,64,
+trace_graph_return,19519,74883,64,
+trace_graph_thresh_return,19519,74884,64,
+trace_ignore_this_task,23202,74890,64,
+trace_last_func_repeats,23210,74905,64,
+trace_page_fault_kernel,12655,74933,64,
+trace_page_fault_user,12655,74934,64,
+trace_parse_run_command,23213,74936,64,variable buffer/string extent has no BTF contract
+trace_pid_list_alloc,23216,74942,68,
+trace_pid_list_free,23219,74945,64,
+trace_pid_start,23223,74951,68,
+trace_pid_write,23224,74952,64,unsupported pointee contract
+trace_poll,23225,74953,64,
+trace_print_graph_duration,23229,74964,64,
+trace_printk_start_stop_comm,23238,74980,64,
+trace_probe_create,23242,74986,64,variable buffer/string extent has no BTF contract
+trace_probe_match_command_args,23248,74997,64,unsupported pointee contract
+trace_reschedule_entry,12571,75292,64,
+trace_reschedule_exit,12571,75293,64,
+trace_seq_bitmask,23256,75298,64,variable buffer/string extent has no BTF contract
+trace_seq_bitmask_list,23256,75299,64,variable buffer/string extent has no BTF contract
+trace_seq_path,23259,75302,64,
+trace_seq_print_sym,23260,75303,64,
+trace_seq_to_user,23265,75309,64,variable buffer/string extent has no BTF contract
+trace_set_options,23269,75313,64,variable buffer/string extent has no BTF contract
+trace_syscall_enter,23270,75320,64,
+trace_syscall_exit,12699,75321,64,
+trace_user_fault_destroy,23273,75348,64,
+trace_user_fault_read,23276,75352,68,variable buffer/string extent has no BTF contract
+trace_vbprintk,23277,75356,64,variable buffer/string extent has no BTF contract
+tracefs_fill_super,17253,75380,64,
+tracefs_get_inode,16654,75385,68,
+tracefs_reconfigure,16765,75401,64,
+tracefs_remove,12120,75403,64,
+tracefs_start_creating,23278,75406,68,variable buffer/string extent has no BTF contract
+tracepoint_probe_register_prio_may_exist,23286,75434,64,void-pointer extent has no BTF contract
+traceprobe_split_symbol_offset,23296,75454,64,variable buffer/string extent has no BTF contract
+tracing_clock_show,14711,75493,64,void-pointer extent has no BTF contract
+tracing_iter_reset,23307,75524,64,
+tracing_nsecs_read,23309,75535,64,variable buffer/string extent has no BTF contract
+tracing_open_generic_tr,14756,75542,64,
+tracing_prog_func_proto,17089,75547,68,
+tracing_record_taskinfo,23311,75555,64,
+tracing_reset_all_online_cpus,377,75563,64,
+tracing_reset_all_online_cpus_unlocked,377,75564,64,
+tracing_reset_cpu,23313,75565,64,
+tracing_reset_online_cpus,23314,75566,64,
+tracing_resize_ring_buffer,23315,75567,64,
+tracing_set_clock,23316,75578,64,variable buffer/string extent has no BTF contract
+tracing_set_cpumask,23317,75579,64,
+tracing_set_tracer,23318,75583,64,variable buffer/string extent has no BTF contract
+tracing_time_stamp_mode_show,14711,75613,64,void-pointer extent has no BTF contract
+tracing_trace_options_show,14711,75617,64,void-pointer extent has no BTF contract
+tracing_wait_pipe,23323,75621,64,
+transport_add_class_device,23331,75670,64,
+transport_configure,23334,75675,64,
+transport_destroy_classdev,23335,75678,64,
+transport_remove_classdev,23331,75680,64,
+transport_setup_classdev,23331,75682,64,
+trigger_create_kthread_locked,377,75700,64,
+trigger_data_alloc,23341,75701,68,variable buffer/string extent has no BTF contract
+trigger_data_free,18476,75702,64,
+trigger_data_free_queued_locked,377,75705,64,
+try_one_irq,23358,75749,64,
+try_to_bring_up_aggregate_device,23360,75751,64,
+try_to_generate_entropy,377,75756,64,
+try_to_migrate_one,19352,75758,64,void-pointer extent has no BTF contract
+try_to_take_rt_mutex,23366,75760,64,
+try_wait_for_completion,18115,75769,64,
+tsc_sync_check_timer_fn,17054,75806,64,
+tty_buffer_flush,23378,75837,64,
+tty_buffer_free,23380,75839,64,
+tty_buffer_free_all,23379,75840,64,
+tty_buffer_lock_exclusive,23379,75842,64,
+tty_buffer_unlock_exclusive,23379,75848,64,
+tty_change_softcar,23385,75852,64,
+tty_do_resize,21927,75863,64,
+tty_driver_lookup_tty,21902,75868,68,
+tty_flush_works,12557,75879,64,
+tty_init_dev,16673,75890,68,
+tty_init_termios,12557,75893,64,
+tty_insert_flip_string_and_push_buffer,23394,75894,64,variable buffer/string extent has no BTF contract
+tty_ioctl,18797,75895,64,
+tty_kopen,23396,75898,68,
+tty_ldisc_deref,23398,75905,64,
+tty_ldisc_flush,12557,75907,64,
+tty_ldisc_get,23400,75908,68,
+tty_ldisc_hangup,23401,75909,64,
+tty_ldisc_kill,12557,75911,64,
+tty_ldisc_lock,23402,75912,64,
+tty_ldisc_receive_buf,23403,75915,64,variable buffer/string extent has no BTF contract
+tty_ldisc_reinit,23405,75918,64,
+tty_ldisc_release,12557,75919,64,
+tty_ldisc_restore,23406,75920,64,
+tty_ldisc_unlock,12557,75922,64,
+tty_line_name,23408,75931,64,variable buffer/string extent has no BTF contract
+tty_lock_interruptible,21103,75933,64,
+tty_lookup_driver,23409,75935,68,variable buffer/string extent has no BTF contract
+tty_mode_ioctl,21100,75936,64,
+tty_open_proc_set_tty,23410,75940,64,
+tty_port_block_til_ready,23412,75946,64,
+tty_port_close,23413,75949,64,
+tty_port_close_end,23414,75950,64,
+tty_port_close_start,23412,75951,64,
+tty_port_init,23379,75959,64,
+tty_port_open,23412,75964,64,
+tty_port_put,23379,75966,64,
+tty_port_shutdown,23414,75971,64,
+tty_port_tty_set,23414,75973,64,
+tty_read,16769,75978,64,
+tty_register_device_attr,23426,75980,68,void-pointer extent has no BTF contract
+tty_register_driver,23427,75981,64,
+tty_register_ldisc,23428,75982,64,
+tty_release,14756,75983,64,
+tty_reopen,21103,75985,64,
+tty_save_termios,12557,75986,64,
+tty_send_xchar,18144,75987,64,
+tty_set_ldisc,23405,75988,64,
+tty_set_termios,23429,75991,64,
+tty_set_termios_ldisc,23430,75992,64,
+tty_signal_session_leader,23432,75994,64,
+tty_standard_install,18139,75995,64,
+tty_termios_input_baud_rate,23433,76004,64,
+tty_throttle_safe,23437,76005,64,
+tty_unregister_driver,21825,76009,64,
+tty_unthrottle,12557,76011,64,
+tty_unthrottle_safe,23437,76012,64,
+tty_write,14869,76019,64,
+tty_write_unlock,12557,76022,64,
+turbo_is_disabled,566,76024,64,
+tx_tick,20895,76027,64,
+uart_change_line_settings,23444,76053,64,
+uart_change_port,23445,76054,64,
+uart_flush_buffer,12557,76062,64,
+uart_free_xmit_buf,23379,76064,64,
+uart_get_info,23451,76068,64,
+uart_get_iso7816_config,23453,76070,64,
+uart_get_rs485_config,23454,76071,64,
+uart_handle_break,18945,76073,64,
+uart_port_shutdown,23379,76093,64,
+uart_rs485_config,18945,76102,64,
+uart_sanitize_serial_rs485,23465,76103,64,
+uart_sanitize_serial_rs485_delays,23465,76106,64,
+uart_send_xchar,23466,76111,64,
+uart_set_iso7816_config,23467,76114,64,
+uart_set_rs485_config,23469,76118,64,
+uart_shutdown,23470,76120,64,
+uart_startup,23471,76122,64,
+uart_update_mctrl,23474,76132,64,
+umount_check,19289,76215,64,void-pointer extent has no BTF contract
+umwait_cpu_offline,16297,76222,64,
+umwait_cpu_online,16297,76223,64,
+umwait_update_control_msr,12194,76229,64,void-pointer extent has no BTF contract
+unit_alloc,23487,76250,68,
+unit_free,23488,76251,64,void-pointer extent has no BTF contract
+unit_free_rcu,23488,76252,64,void-pointer extent has no BTF contract
+unknown_nmi_error,20233,76267,64,
+unlock_device_hotplug,377,76280,64,
+unlock_new_inode,12523,76281,64,
+unlock_rename,23496,76283,64,
+unmark_stack_slots_iter,23505,76300,64,
+unpin_folios,23507,76312,64,unsupported pointee contract
+unpin_uptr_kaddr,23508,76313,64,void-pointer extent has no BTF contract
+unpin_user_pages,23511,76317,64,unsupported pointee contract
+unregister_chrdev_region,23515,76323,64,
+unregister_console,23516,76324,64,
+unregister_console_locked,23516,76325,64,
+unregister_ftrace_function_probe_func,23519,76334,64,variable buffer/string extent has no BTF contract
+unregister_ftrace_graph,23520,76335,64,
+unregister_sysctl_table,18881,76351,64,
+unregister_wide_hw_breakpoint,23527,76356,64,unsupported pointee contract
+unsynchronized_tsc,1126,76369,64,
+unwind_deferred_init,23534,76376,64,unsupported pointee contract
+up,12734,76405,64,
+update_cond_flag,19077,76410,64,
+update_event_fields,23549,76421,64,
+update_iter,23553,76430,64,
+update_last_data_if_empty,23166,76432,64,
+update_per_cpu_data_slice_size,23556,76442,64,
+update_region,18853,76448,64,
+update_spec_ctrl_cond,23564,76457,64,
+update_tfa_sched,18369,76461,64,void-pointer extent has no BTF contract
+update_trip_devices,23566,76463,64,
+uprobe_clear_state,12600,76479,64,
+uprobe_get_trap_addr,21390,76502,64,
+uprobe_pre_sstep_notifier,16730,76514,64,
+uprobe_prog_run,23578,76516,64,void-pointer extent has no BTF contract
+uptime_proc_show,14711,76537,64,void-pointer extent has no BTF contract
+user_buffer_init,23585,76711,64,unsupported pointee contract
+user_buffer_put,23586,76712,64,unsupported pointee contract
+user_shm_lock,23591,76737,64,
+user_shm_unlock,23592,76738,64,
+user_single_step_report,15298,76739,64,
+user_termio_to_kernel_termios,23594,76744,64,
+user_termios_to_kernel_termios,23595,76745,64,
+user_termios_to_kernel_termios_1,23596,76746,64,
+utf32_to_utf8,23599,76767,64,variable buffer/string extent has no BTF contract
+utf8_to_utf32,23600,76770,64,variable buffer/string extent has no BTF contract
+uts_proc_notify,23602,76778,64,
+validate_page_before_insert,23610,76797,64,
+vbin_printf,23613,76803,64,variable buffer/string extent has no BTF contract
+vc_allocate,23614,76807,64,
+vc_deallocate,23616,76813,68,
+vc_do_resize,23617,76814,64,
+vc_init,22222,76819,64,
+vc_t416_color,23620,76828,64,unsupported pointee contract
+vc_uniscr_alloc,23621,76830,68,
+vcs_make_sysfs,23247,76841,64,
+vcs_notifier,23625,76842,64,void-pointer extent has no BTF contract
+vcs_poll_data_get,23626,76846,68,
+vcs_remove_sysfs,23247,76849,64,
+verbose_arg_track,23632,76886,64,
+verifier_remove_insns,23635,76890,64,
+verify_equivalence_table,23636,76891,64,variable buffer/string extent has no BTF contract
+verify_patch,23639,76894,64,variable buffer/string extent has no BTF contract
+version_proc_show,14711,76895,64,void-pointer extent has no BTF contract
+vfs_clean_context,17263,76910,64,
+vfs_cmd_create,23641,76912,64,
+vfs_fallocate,23648,76921,64,
+vfs_fchown,23650,76923,64,
+vfs_fileattr_set,23652,76925,64,
+vfs_fsconfig_locked,23653,76926,64,
+vfs_fsync_range,21173,76930,64,
+vfs_link,23666,76944,64,
+vfs_move_mount,23670,76950,64,
+vfs_open_tree,23672,76953,68,variable buffer/string extent has no BTF contract
+vfs_parse_comma_sep,22637,76954,68,unsupported pointee contract
+vfs_parse_monolithic_sep,23674,76958,64,void-pointer extent has no BTF contract
+vfs_path_lookup,23675,76959,64,variable buffer/string extent has no BTF contract
+vfs_readv,23678,76964,64,variable buffer/string extent has no BTF contract
+vfs_removexattr,15585,76965,64,variable buffer/string extent has no BTF contract
+vfs_statfs,23682,76971,64,
+vfs_truncate,23687,76976,64,
+vfs_utimes,23688,76978,64,
+vfs_writev,23678,76980,64,variable buffer/string extent has no BTF contract
+vga_set_mem_top,23692,76997,64,
+vga_set_palette,23693,76998,64,variable buffer/string extent has no BTF contract
+vgacon_adjust_height,23694,77010,64,
+vgacon_cursor,23697,77014,64,
+vgacon_doresize,23698,77016,64,
+vgacon_set_cursor_size,23707,77029,64,
+visual_init,23712,77053,64,
+vivaldi_function_row_physmap_show,23713,77055,64,variable buffer/string extent has no BTF contract
+vm_flags_set,14735,77080,64,
+vm_insert_page,23720,77084,64,
+vm_insert_pages,23721,77085,64,unsupported pointee contract
+vm_stat_account,23730,77104,64,
+vma_end_read,14778,77116,64,
+vma_fs_can_writeback,23733,77121,64,
+vma_interval_tree_augment_rotate,12162,77123,64,
+vma_merge_extend,23743,77139,68,
+vma_needs_dirty_tracking,23733,77150,64,
+vma_set_page_prot,14778,77159,64,
+vmalloc_info_show,17332,77171,64,void-pointer extent has no BTF contract
+vrealloc_node_align_noprof,20701,77265,68,void-pointer extent has no BTF contract
+vrm_calc_charge,23782,77266,64,
+vrm_set_new_addr,21047,77267,64,
+vrm_stat_account,23783,77268,64,
+vrm_uncharge,23784,77269,64,
+vt8237_force_enable_hpet,12117,77280,64,
+vt_event_post,23801,77306,64,
+vt_kbd_con_start,23805,77315,64,
+vt_kbd_con_stop,23805,77316,64,
+vt_reset_keyboard,23805,77327,64,
+vt_reset_unicode,23805,77328,64,
+vt_set_leds_compute_shiftstate,377,77333,64,
+vt_waitactive,23814,77341,64,
+wait_for_lsr,23824,77375,64,
+wait_for_partner,23826,77377,64,
+wait_for_xmitr,23827,77381,64,
+wait_on_new_inode,12523,77382,64,
+wait_on_pipe,23828,77384,64,
+wait_pipe_cond,22036,77388,64,void-pointer extent has no BTF contract
+wake_oom_reaper,12706,77402,64,
+wake_q_add_safe,23832,77405,64,
+wake_up_all_idle_cpus,377,77409,64,
+wake_up_if_idle,12693,77412,64,
+wakeup_flusher_threads,23837,77425,64,
+walk_kernel_page_table_range_lockless,23841,77440,64,void-pointer extent has no BTF contract
+walk_page_range_vma_unsafe,23846,77447,64,void-pointer extent has no BTF contract
+walk_system_ram_range,23852,77456,64,void-pointer extent has no BTF contract
+want_pages_array,23854,77461,64,unsupported pointee contract
+wants_mount_setattr,23855,77462,64,
+warn_bad_vsyscall,23857,77466,64,variable buffer/string extent has no BTF contract
+widen_imprecise_scalars,23865,77535,64,
+work_for_cpu_fn,12445,77563,64,
+work_on_cpu_key,23870,77567,64,unsupported pointee contract
+worker_for_call_rcu,14967,77573,64,
+workingset_eviction,23874,77580,68,unsupported pointee contract
+workqueue_apply_unbound_cpumask,23877,77585,64,
+workqueue_softirq_action,23881,77596,64,
+workqueue_softirq_dead,16166,77597,64,
+wq_barrier_func,12445,77616,64,
+wqattrs_equal,23889,77666,64,
+write_cr0,23893,77672,64,
+write_ok_or_segv,23897,77680,64,
+write_pool_user,19737,77683,64,
+write_raw_marker_to_buffer,23898,77684,64,variable buffer/string extent has no BTF contract
+writeback_single_inode,15622,77692,64,
+writeout_period,16698,77694,64,
+x64_sys_call,23909,77739,64,
+x86_event_sysfs_show,23913,77778,64,variable buffer/string extent has no BTF contract
+x86_fwspec_is_hpet,23918,77787,64,
+x86_fwspec_is_ioapic,23918,77788,64,
+x86_match_cpu,23921,77830,68,
+x86_perf_event_set_period,16620,77842,64,
+x86_perf_event_update,20180,77843,64,
+x86_pmu_disable_all,377,77873,64,
+x86_pmu_hw_config,16620,77888,64,
+x86_read_arch_cap_msr,779,77904,64,
+x86_release_hardware,377,77907,64,
+x86_setup_perfctr,16620,77912,64,
+x86_vector_free_irqs,20321,77931,64,
+xa_destroy,23935,77940,64,
+xa_load,15632,77947,68,
+xas_clear_mark,23941,77961,64,
+xas_find_marked,23945,77967,68,
+xas_nomem,15635,77973,64,
+xas_pause,23943,77974,64,
+xattr_permission,23952,77983,64,variable buffer/string extent has no BTF contract
+xfeature_get_offset,23955,78020,64,
+xstate_calculate_size,23963,78044,64,
+xxh64,23966,78057,64,void-pointer extent has no BTF contract
+xxh64_digest,23967,78058,64,
+xxh64_update,23969,78061,64,void-pointer extent has no BTF contract
+xz_dec_bcj_run,23972,78068,64,
+xz_dec_lzma2_create,23975,78073,68,
+xz_dec_lzma2_end,23976,78074,64,
+xz_dec_lzma2_reset,23977,78075,64,
+xz_dec_lzma2_run,23978,78076,64,
+zap_pages,23982,78096,64,
+zap_vma_for_reaping,12163,78098,64,
+zap_vma_range,23983,78099,64,
+zen2_zenbleed_check,17699,78101,64,
+zenbleed_check_cpu,12194,78108,64,void-pointer extent has no BTF contract
+zero_iter,23985,78110,64,
+zext_32_to_64,15180,78119,64,
+zlib_adler32,23987,78135,64,variable buffer/string extent has no BTF contract
+zlib_inflate,23988,78138,64,
+zlib_inflateReset,23989,78143,64,
+zlib_updatewindow,23994,78151,64,
+zone_set_pageset_high_and_batch,23997,78164,64,
+zstd_decompress_dctx,24002,78182,64,void-pointer extent has no BTF contract

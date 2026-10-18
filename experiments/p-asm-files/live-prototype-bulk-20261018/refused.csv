@@ -1,0 +1,724 @@
+function,reason
+FSE_buildDTable_internal,more than five physical BPF arguments
+FSE_readNCount_bmi2,more than five physical BPF arguments
+HUF_DecompressFastArgs_init,more than five physical BPF arguments
+HUF_decompress1X1_DCtx_wksp,more than five physical BPF arguments
+HUF_decompress1X1_usingDTable_internal,more than five physical BPF arguments
+HUF_decompress1X2_DCtx_wksp,more than five physical BPF arguments
+HUF_decompress1X2_usingDTable_internal,more than five physical BPF arguments
+HUF_decompress1X_usingDTable,more than five physical BPF arguments
+HUF_decompress4X1_usingDTable_internal,more than five physical BPF arguments
+HUF_decompress4X1_usingDTable_internal_fast,more than five physical BPF arguments
+HUF_decompress4X2_usingDTable_internal,more than five physical BPF arguments
+HUF_decompress4X2_usingDTable_internal_fast,more than five physical BPF arguments
+HUF_decompress4X_hufOnly_wksp,more than five physical BPF arguments
+HUF_decompress4X_usingDTable,more than five physical BPF arguments
+HUF_readDTableX1_wksp,more than five physical BPF arguments
+HUF_readDTableX2_wksp,more than five physical BPF arguments
+LZ4_decompress_safe_forceExtDict,more than five physical BPF arguments
+MP_lintsrc_info,missing unique live executable symbol
+MP_processor_info,missing unique live executable symbol
+ZSTD_createDCtx_advanced,non-scalar argument ABI
+ZSTD_createDDict_advanced,non-scalar argument ABI
+ZSTD_decodeLiteralsBlock,more than five physical BPF arguments
+ZSTD_decompressBlock_internal,more than five physical BPF arguments
+ZSTD_findFrameSizeInfo,missing unique original FUNC prototype
+___bpf_copy_key,non-scalar argument ABI
+__absent_pages_in_range,missing unique live executable symbol
+__accumulate_pelt_segments,missing unique live executable symbol
+__add_preferred_console,more than five physical BPF arguments
+__anon_inode_getfd,more than five physical BPF arguments
+__anon_inode_getfile,more than five physical BPF arguments
+__apic_intr_mode_select,missing unique live executable symbol
+__apply_to_page_range,more than five physical BPF arguments
+__arg_track_join,non-scalar return ABI
+__bad_area,more than five physical BPF arguments
+__bpf_core_types_match,more than five physical BPF arguments
+__bpf_get_stack,more than five physical BPF arguments
+__btf_array_show,more than five physical BPF arguments
+__btf_struct_show,missing unique original FUNC prototype
+__btf_verifier_log,variadic prototype
+__btf_verifier_log_type,variadic prototype
+__check_buffer_access,more than five physical BPF arguments
+__check_mem_access,more than five physical BPF arguments
+__collect_linked_regs,more than five physical BPF arguments
+__copy_xstate_to_uabi_buf,non-scalar argument ABI
+__do_trace_contention_begin.10967,native name is not a C declaration identifier
+__do_trace_contention_begin.5440,native name is not a C declaration identifier
+__do_trace_contention_begin.5500,native name is not a C declaration identifier
+__do_trace_contention_begin.5507,native name is not a C declaration identifier
+__do_trace_contention_end.10968,native name is not a C declaration identifier
+__do_trace_contention_end.5441,native name is not a C declaration identifier
+__do_trace_contention_end.5501,native name is not a C declaration identifier
+__do_trace_contention_end.5508,native name is not a C declaration identifier
+__do_trace_dma_alloc_sgt,more than five physical BPF arguments
+__do_trace_dma_alloc_sgt_err,missing unique original FUNC prototype
+__do_trace_dma_free,missing unique original FUNC prototype
+__do_trace_dma_free_pages,more than five physical BPF arguments
+__do_trace_dma_map_phys,more than five physical BPF arguments
+__do_trace_dma_map_sg,more than five physical BPF arguments
+__do_trace_dma_map_sg_err,more than five physical BPF arguments
+__do_trace_ipi_send_cpu.7212,native name is not a C declaration identifier
+__do_trace_irq_handler_entry.5838,native name is not a C declaration identifier
+__do_trace_irq_handler_exit.5839,native name is not a C declaration identifier
+__do_trace_mm_shrink_slab_end,more than five physical BPF arguments
+__do_trace_mm_shrink_slab_start,more than five physical BPF arguments
+__do_trace_mm_vmscan_lru_isolate,more than five physical BPF arguments
+__do_trace_set_migration_pte,missing unique original FUNC prototype
+__do_trace_thermal_zone_trip.24068,native name is not a C declaration identifier
+__e820__range_add,missing unique live executable symbol
+__e820__range_update,missing unique live executable symbol
+__early_ioremap,missing unique live executable symbol
+__early_make_pgtable,missing unique live executable symbol
+__early_set_events,missing unique live executable symbol
+__execmem_init,missing unique live executable symbol
+__free_pages_core,missing unique live executable symbol
+__generic_remap_file_range_prep,more than five physical BPF arguments
+__get_pfnblock_flags_mask,missing unique original FUNC prototype
+__group_cpus_evenly,more than five physical BPF arguments
+__htab_map_lookup_and_delete_batch,more than five physical BPF arguments
+__htab_map_lookup_and_delete_elem,more than five physical BPF arguments
+__init_extra_mapping,missing unique live executable symbol
+__kernel_physical_mapping_init,missing unique live executable symbol
+__memblock_alloc_or_panic,missing unique live executable symbol
+__memblock_reserve,missing unique live executable symbol
+__perf_pmu_remove,missing unique original FUNC prototype
+__pnp_bus_suspend,non-scalar argument ABI
+__serial8250_isa_init_ports,missing unique live executable symbol
+__sg_alloc_table,more than five physical BPF arguments
+__shmem_file_setup,non-scalar argument ABI
+__swiotlb_tbl_unmap_single,more than five physical BPF arguments
+__sys_bpf,non-scalar argument ABI
+__timekeeping_inject_offset,missing unique original FUNC prototype
+__vfs_setxattr_noperm,more than five physical BPF arguments
+__wq_cpumask_show,missing unique original FUNC prototype
+__ww_mutex_die,missing unique original FUNC prototype
+__ww_mutex_lock,missing unique original FUNC prototype
+__x86_pmu_enable_event.422,native name is not a C declaration identifier
+__xstate_dump_leaves,missing unique live executable symbol
+__zone_watermark_ok,more than five physical BPF arguments
+_dev_alert,variadic prototype
+_dev_emerg,variadic prototype
+_dev_notice,variadic prototype
+_dev_printk,variadic prototype
+_load_microcode_amd,missing unique original FUNC prototype
+acpi_ac_init,missing unique live executable symbol
+acpi_battery_init,missing unique live executable symbol
+acpi_button_init,missing unique live executable symbol
+acpi_data_show,more than five physical BPF arguments
+acpi_debug_print,more than five physical BPF arguments
+acpi_debug_print_raw,more than five physical BPF arguments
+acpi_dev_get_irqresource,more than five physical BPF arguments
+acpi_early_processor_osc,missing unique live executable symbol
+acpi_early_processor_set_pdc,missing unique live executable symbol
+acpi_handle_printk,variadic prototype
+acpi_info,variadic prototype
+acpi_init,missing unique live executable symbol
+acpi_install_address_space_handler_internal,more than five physical BPF arguments
+acpi_locate_initial_tables,missing unique live executable symbol
+acpi_match_madt,missing unique live executable symbol
+acpi_os_printf,variadic prototype
+acpi_osi_dmi_darwin,missing unique live executable symbol
+acpi_osi_setup_late,missing unique live executable symbol
+acpi_parse_entries_array,missing unique live executable symbol
+acpi_parse_mrrm,missing unique live executable symbol
+acpi_pcc_cpufreq_init,missing unique live executable symbol
+acpi_processor_check_duplicates,missing unique live executable symbol
+acpi_processor_driver_init,missing unique live executable symbol
+acpi_processor_get_platform_limit.21027,native name is not a C declaration identifier
+acpi_request_region,missing unique live executable symbol
+acpi_reserve_initial_tables,missing unique live executable symbol
+acpi_reserve_motherboard_resources,missing unique live executable symbol
+acpi_reserve_resources,missing unique live executable symbol
+acpi_table_initrd_scan,missing unique live executable symbol
+acpi_table_parse,missing unique live executable symbol
+acpi_table_parse_entries_array,missing unique live executable symbol
+acpi_thermal_init,missing unique live executable symbol
+add_boot_memory_ranges,missing unique live executable symbol
+add_rtc_cmos,missing unique live executable symbol
+add_sysfs_param,missing unique live executable symbol
+add_uevent_var,variadic prototype
+adjust_scalar_min_max_vals,non-scalar argument ABI
+alarmtimer_init,missing unique live executable symbol
+alloc_buffer,more than five physical BPF arguments
+alloc_htab_elem,more than five physical BPF arguments
+alloc_taint_buf,missing unique live executable symbol
+alloc_uid,non-scalar argument ABI
+alps_report_semi_mt_data,missing unique original FUNC prototype
+altmap_alloc_block_buf,missing unique live executable symbol
+amd_ibs_init,missing unique live executable symbol
+amd_pstate_init,missing unique live executable symbol
+amd_pstate_update,more than five physical BPF arguments
+anon_inode_init,missing unique live executable symbol
+apic_needs_pit,missing unique live executable symbol
+apic_set_fixmap,missing unique live executable symbol
+append_e820_table,missing unique live executable symbol
+apply_alternatives,missing unique live executable symbol
+arch_early_ioapic_init,missing unique live executable symbol
+arch_exit_to_user_mode_prepare,missing unique original FUNC prototype
+arch_exit_to_user_mode_prepare.6674,native name is not a C declaration identifier
+arch_exit_to_user_mode_prepare.842,native name is not a C declaration identifier
+arch_task_cache_init,missing unique live executable symbol
+arg_join_imprecise,non-scalar return ABI
+arg_merge_offsets,non-scalar return ABI
+assign_cpus_to_groups,more than five physical BPF arguments
+bitmap_print_to_buf,more than five physical BPF arguments
+blake2s_mod_init,missing unique live executable symbol
+boot_params_ksysfs_init,missing unique live executable symbol
+bp_init_aperfmperf,missing unique live executable symbol
+bpf_adj_delta_to_imm,more than five physical BPF arguments
+bpf_btf_load,non-scalar argument ABI
+bpf_check,non-scalar argument ABI
+bpf_check_uarg_tail_zero,non-scalar argument ABI
+bpf_core_composites_match,missing unique original FUNC prototype
+bpf_event_output,more than five physical BPF arguments
+bpf_init,missing unique live executable symbol
+bpf_iter_link_attach,non-scalar argument ABI
+bpf_log,variadic prototype
+bpf_map_iter_init,missing unique live executable symbol
+bpf_prog_load,non-scalar argument ABI
+bpf_trace_kfuncs_init,missing unique live executable symbol
+bpf_verifier_log_write,variadic prototype
+btf_new_fd,non-scalar argument ABI
+btf_parse_struct_metas,missing unique original FUNC prototype
+btf_show,variadic prototype
+btf_struct_ids_match,more than five physical BPF arguments
+btf_verifier_log,variadic prototype
+btf_verifier_log_member,variadic prototype
+btf_verifier_log_vsi,variadic prototype
+btf_vmlinux_init,missing unique live executable symbol
+bts_init,missing unique live executable symbol
+bucket_table_alloc,missing unique original FUNC prototype
+build_attr,more than five physical BPF arguments
+buses_init,missing unique live executable symbol
+cache_ap_register,missing unique live executable symbol
+card_suspend,non-scalar argument ABI
+cea_map_percpu_pages,missing unique live executable symbol
+check_cand_cache,missing unique original FUNC prototype
+check_helper_mem_access,more than five physical BPF arguments
+check_map_access,more than five physical BPF arguments
+check_mem_access,more than five physical BPF arguments
+check_mem_region_access,more than five physical BPF arguments
+check_mem_size_reg,missing unique live executable symbol
+check_multiple_madt,missing unique live executable symbol
+check_stack_range_initialized,more than five physical BPF arguments
+check_system_tsc_reliable,missing unique live executable symbol
+check_xstate_against_struct,missing unique live executable symbol
+check_xtile_data_against_struct,missing unique live executable symbol
+chr_dev_init,missing unique live executable symbol
+clockevent_i8253_init,missing unique live executable symbol
+clockevents_init_sysfs,missing unique live executable symbol
+clocksource_done_booting,missing unique live executable symbol
+compound_section_tail_page,missing unique live executable symbol
+con_init,missing unique live executable symbol
+construct_ioapic_table,missing unique live executable symbol
+container_dev_init,missing unique live executable symbol
+copy_bootdata,missing unique live executable symbol
+copy_from_bpfptr,non-scalar argument ABI
+copy_from_bpfptr.9709,native name is not a C declaration identifier
+copy_map_value,missing unique original FUNC prototype
+cpu_dev_init,missing unique live executable symbol
+cpu_device_create,variadic prototype
+cpu_init_topology,missing unique live executable symbol
+cpu_latency_qos_init,missing unique live executable symbol
+cpu_parse_early_param,missing unique live executable symbol
+cpu_set_bug_bits,missing unique live executable symbol
+cpu_smt_sysfs_init,missing unique live executable symbol
+cpu_stop_init,missing unique live executable symbol
+cpufreq_core_init,missing unique live executable symbol
+cpufreq_register_tsc_scaling,missing unique live executable symbol
+cpuhp_bringup_cpus_parallel,missing unique live executable symbol
+cpuhp_bringup_mask,missing unique live executable symbol
+cpuhp_init_state,missing unique live executable symbol
+cpuhp_sysfs_init,missing unique live executable symbol
+cpumask_kfunc_init,missing unique live executable symbol
+cpus_dont_share,missing unique live executable symbol
+cpus_share_cache_shard,missing unique live executable symbol
+cpus_share_numa,missing unique live executable symbol
+cpus_share_smt,missing unique live executable symbol
+create_kmalloc_cache,missing unique live executable symbol
+create_setup_data_node,missing unique live executable symbol
+create_setup_data_nodes,missing unique live executable symbol
+create_trace_instances,missing unique live executable symbol
+cyc2ns_init_boot_cpu,missing unique live executable symbol
+cyc2ns_init_secondary_cpus,missing unique live executable symbol
+cypress_ps2_ext_cmd,missing unique original FUNC prototype
+dcache_init,missing unique live executable symbol
+dcache_init_early,missing unique live executable symbol
+detect_art,missing unique live executable symbol
+determine_cpu_tsc_frequencies,missing unique live executable symbol
+dev_set_name,variadic prototype
+device_create,more than five physical BPF arguments
+device_create_release.22633,native name is not a C declaration identifier
+devices_init,missing unique live executable symbol
+devkmsg_emit,variadic prototype
+devlink_class_init,missing unique live executable symbol
+devtmpfs_init,missing unique live executable symbol
+dma_direct_get_sgtable,more than five physical BPF arguments
+dma_direct_mmap,more than five physical BPF arguments
+dma_pool_create_node,more than five physical BPF arguments
+do_error_trap,more than five physical BPF arguments
+do_futex,more than five physical BPF arguments
+do_initcalls,missing unique live executable symbol
+do_mount_setattr,missing unique original FUNC prototype
+do_move_mount,missing unique original FUNC prototype
+do_swap,missing unique original FUNC prototype
+do_trap,more than five physical BPF arguments
+driver_init,missing unique live executable symbol
+e820__end_ram_pfn,missing unique live executable symbol
+e820__range_remove,missing unique live executable symbol
+e820__register_nvs_regions,missing unique live executable symbol
+e820__update_table,missing unique live executable symbol
+e820__update_table_print,missing unique live executable symbol
+early_fixup_exception,missing unique live executable symbol
+early_initrdmem,missing unique live executable symbol
+early_iounmap,missing unique live executable symbol
+early_memremap,missing unique live executable symbol
+early_memremap_pgprot_adjust,missing unique live executable symbol
+early_parse_cmdline,missing unique live executable symbol
+early_platform_cleanup,missing unique live executable symbol
+early_serial8250_setup,missing unique live executable symbol
+earlycon_init,missing unique live executable symbol
+earlycon_print_info,missing unique live executable symbol
+ebpfos_atomic_byte_init,missing unique live executable symbol
+ebpfos_component_context_export,missing unique live executable symbol
+ebpfos_component_context_null_args,missing unique live executable symbol
+ebpfos_component_entry_model,missing unique live executable symbol
+ebpfos_component_typed_enter_inner,missing unique live executable symbol
+ebpfos_component_typed_export,missing unique live executable symbol
+ebpfos_component_typed_null_args,missing unique live executable symbol
+ebpfos_effect_bio_copy,missing unique live executable symbol
+ebpfos_effect_block_copy,missing unique live executable symbol
+ebpfos_effect_current,missing unique live executable symbol
+ebpfos_effect_handle_put,missing unique live executable symbol
+ebpfos_effect_init,missing unique live executable symbol
+ebpfos_effect_kfunc_allowed,missing unique live executable symbol
+ebpfos_effect_mutex_get,missing unique live executable symbol
+ebpfos_effect_mutex_put,missing unique live executable symbol
+ebpfos_effect_object_lookup,missing unique live executable symbol
+ebpfos_effect_object_put,missing unique live executable symbol
+ebpfos_effect_scope_enter,missing unique live executable symbol
+ebpfos_effect_scope_exit,missing unique live executable symbol
+ebpfos_effect_wait_ref_put,missing unique live executable symbol
+ebpfos_effect_wait_ref_wait,missing unique live executable symbol
+ebpfos_executor_root_lease_try_begin_slot,missing unique live executable symbol
+ebpfos_fops_bridge_cleanup,missing unique live executable symbol
+ebpfos_fops_bridge_wake,missing unique live executable symbol
+ebpfos_fops_route_attach_flags,missing unique live executable symbol
+ebpfos_fops_route_call,missing unique live executable symbol
+ebpfos_fops_route_invoke,missing unique live executable symbol
+ebpfos_fops_route_iter,missing unique live executable symbol
+ebpfos_fops_route_release,missing unique live executable symbol
+ebpfos_init,missing unique live executable symbol
+ebpfos_kprog_register,missing unique live executable symbol
+ebpfos_native_arg_alignment,missing unique live executable symbol
+ebpfos_step_calls_native,missing unique live executable symbol
+ebpfos_step_pointer_clear,missing unique live executable symbol
+ebpfos_step_program_needs_scope,missing unique live executable symbol
+emit_insn_suffix_SIB,missing unique original FUNC prototype
+enable_IO_APIC,missing unique live executable symbol
+enable_instances,missing unique live executable symbol
+event_function.11313,native name is not a C declaration identifier
+event_trace_enable,missing unique live executable symbol
+event_trace_enable_again,missing unique live executable symbol
+event_trace_init,missing unique live executable symbol
+event_trace_init_fields,missing unique live executable symbol
+event_trace_memsetup,missing unique live executable symbol
+eventfs_set_attrs,more than five physical BPF arguments
+faux_bus_init,missing unique live executable symbol
+ffh_cstate_init,missing unique live executable symbol
+filename_init,missing unique live executable symbol
+files_init,missing unique live executable symbol
+filldir,more than five physical BPF arguments
+filldir64,more than five physical BPF arguments
+fillonedir,more than five physical BPF arguments
+finalize_log,non-scalar argument ABI
+find_blobs_in_containers,missing unique live executable symbol
+find_fetch_type,missing unique original FUNC prototype
+find_kfunc_desc_btf,missing unique live executable symbol
+find_microcode_in_initrd,missing unique live executable symbol
+find_user,non-scalar argument ABI
+fixup_ht_bug,missing unique live executable symbol
+fmt_reg_mask,missing unique original FUNC prototype
+follow_pfn_pte,missing unique original FUNC prototype
+fpu__init_system_early_generic,missing unique live executable symbol
+fpu__init_system_generic,missing unique live executable symbol
+fpu__init_system_xstate,missing unique live executable symbol
+free_area_init,missing unique live executable symbol
+ftrace_check_for_weak_functions,missing unique live executable symbol
+ftrace_init_dyn_tracefs,missing unique live executable symbol
+ftrace_probe_print,missing unique original FUNC prototype
+ftrace_process_regex,missing unique original FUNC prototype
+ftrace_run_modify_code,missing unique original FUNC prototype
+ftrace_set_hash,more than five physical BPF arguments
+ftrace_trace_probe_callback,missing unique original FUNC prototype
+futex_init,missing unique live executable symbol
+futex_requeue,more than five physical BPF arguments
+futex_wait_requeue_pi,more than five physical BPF arguments
+futex_wait_setup,more than five physical BPF arguments
+futex_wake_op,more than five physical BPF arguments
+fwnode_property_get_reference_args,more than five physical BPF arguments
+get_bits,missing unique live executable symbol
+get_microcode_blob,missing unique live executable symbol
+get_mpc_size,missing unique live executable symbol
+get_next_block,missing unique live executable symbol
+get_setup_data_total_num,missing unique live executable symbol
+get_xsave_compacted_size,missing unique live executable symbol
+handle_zstd_error,missing unique live executable symbol
+hash,missing unique original FUNC prototype
+hid_init,missing unique live executable symbol
+hid_report_raw_event,more than five physical BPF arguments
+housekeeping_setup,missing unique live executable symbol
+hpet_enable,missing unique live executable symbol
+hpet_late_init,missing unique live executable symbol
+htab_map_update_elem_in_place,more than five physical BPF arguments
+hw_breakpoint_parse,missing unique original FUNC prototype
+i8042_init,missing unique live executable symbol
+i8042_pnp_init,missing unique live executable symbol
+idr_cmpxchg,missing unique original FUNC prototype
+ignore_task_cpu.8189,native name is not a C declaration identifier
+in_egroup_p,non-scalar argument ABI
+inherit_event,missing unique original FUNC prototype
+init_acpi_pm_clocksource,missing unique live executable symbol
+init_bsp_APIC,missing unique live executable symbol
+init_cea_offsets,missing unique live executable symbol
+init_chdir,missing unique live executable symbol
+init_chroot,missing unique live executable symbol
+init_clocksource_sysfs,missing unique live executable symbol
+init_currently_empty_zone,missing unique live executable symbol
+init_devpts_fs,missing unique live executable symbol
+init_dynamic_event,missing unique live executable symbol
+init_fs_dcache_sysctls,missing unique live executable symbol
+init_func_cmd_traceon,missing unique live executable symbol
+init_graph_trace,missing unique live executable symbol
+init_graph_tracefs,missing unique live executable symbol
+init_hw_breakpoint,missing unique live executable symbol
+init_hw_perf_events,missing unique live executable symbol
+init_idle,missing unique live executable symbol
+init_mount,missing unique live executable symbol
+init_once.15498,native name is not a C declaration identifier
+init_once.16116,native name is not a C declaration identifier
+init_per_zone_wmark_min,missing unique live executable symbol
+init_pipe_fs,missing unique live executable symbol
+init_pod_type,missing unique live executable symbol
+init_port,missing unique live executable symbol
+init_range_memory_mapping,missing unique live executable symbol
+init_rmdir,missing unique live executable symbol
+init_sched_dl_class,missing unique live executable symbol
+init_sched_fair_class,missing unique live executable symbol
+init_sched_rt_class,missing unique live executable symbol
+init_sigframe_size,missing unique live executable symbol
+init_signal_sysctls,missing unique live executable symbol
+init_stat,missing unique live executable symbol
+init_timer_cpus,missing unique live executable symbol
+init_trace_printk_function_export,missing unique live executable symbol
+init_tsc_clocksource,missing unique live executable symbol
+init_unavailable_range,missing unique live executable symbol
+init_unlink,missing unique live executable symbol
+init_uprobe_trace,missing unique live executable symbol
+init_vdso_image,missing unique live executable symbol
+initcall_blacklisted,missing unique live executable symbol
+inode_init_early,missing unique live executable symbol
+inode_set_ctime_deleg,non-scalar return ABI
+input_init,missing unique live executable symbol
+input_set_abs_params,more than five physical BPF arguments
+insert_page,non-scalar argument ABI
+insert_page_into_pte_locked,more than five physical BPF arguments
+insert_pfn,non-scalar argument ABI
+intel_pstate_init,missing unique live executable symbol
+intel_set_max_freq_ratio,missing unique live executable symbol
+iomem_init_inode,missing unique live executable symbol
+ioremap_prot,non-scalar argument ABI
+ioresources_init,missing unique live executable symbol
+iov_iter_extract_bvec_pages,missing unique original FUNC prototype
+iov_iter_extract_folioq_pages,missing unique original FUNC prototype
+iov_iter_extract_kvec_pages,missing unique original FUNC prototype
+iov_iter_extract_pages,more than five physical BPF arguments
+iov_iter_extract_xarray_pages,missing unique original FUNC prototype
+irq_alloc_matrix,missing unique live executable symbol
+irq_sysfs_init,missing unique live executable symbol
+irqentry_enter,non-scalar return ABI
+irqentry_exit,non-scalar argument ABI
+irqentry_exit_to_kernel_mode_preempt,non-scalar argument ABI
+irqentry_nmi_enter,non-scalar return ABI
+irqentry_nmi_exit,non-scalar argument ABI
+ispnpidacpi,missing unique live executable symbol
+jhash.14808,native name is not a C declaration identifier
+jhash.16363,native name is not a C declaration identifier
+jhash.9748,native name is not a C declaration identifier
+jhash.9831,native name is not a C declaration identifier
+kernel_add_sysfs_param,missing unique live executable symbol
+kernel_read_file,more than five physical BPF arguments
+kernelmode_fixup_or_oops,more than five physical BPF arguments
+kernfs_lock_init,missing unique live executable symbol
+kfunc_init,missing unique live executable symbol
+kobject_add,variadic prototype
+kpage_read,missing unique original FUNC prototype
+kswapd_init,missing unique live executable symbol
+kswapd_run,missing unique live executable symbol
+ksysfs_init,missing unique live executable symbol
+kthread_create_worker_on_node,variadic prototype
+kvmemdup_bpfptr_noprof,non-scalar argument ABI
+lapic_update_legacy_vectors,missing unique live executable symbol
+late_trace_init,missing unique live executable symbol
+legacy_pty_init,missing unique live executable symbol
+link_create,non-scalar argument ABI
+llist_add.15339,native name is not a C declaration identifier
+load_builtin_intel_microcode,missing unique live executable symbol
+load_ucode_amd_bsp,missing unique live executable symbol
+load_ucode_intel_bsp,missing unique live executable symbol
+log_buf_len_update,missing unique live executable symbol
+logfc,variadic prototype
+lookup_or_create_module_kobject,missing unique live executable symbol
+make_uffd_wp_pte,non-scalar argument ABI
+map_create,non-scalar argument ABI
+map_delete_elem,non-scalar argument ABI
+map_update_elem,non-scalar argument ABI
+mark_ptr_or_null_reg,missing unique original FUNC prototype
+mas_alloc_cyclic,more than five physical BPF arguments
+match_number,missing unique original FUNC prototype
+mem_init_print_info,missing unique live executable symbol
+memblock_alloc_exact_nid_raw,missing unique live executable symbol
+memblock_alloc_range_nid,missing unique live executable symbol
+memblock_alloc_try_nid,missing unique live executable symbol
+memblock_alloc_try_nid_raw,missing unique live executable symbol
+memblock_discard,missing unique live executable symbol
+memblock_double_array,missing unique live executable symbol
+memblock_free,missing unique live executable symbol
+memblock_insert_region,missing unique live executable symbol
+memblock_is_region_memory,missing unique live executable symbol
+memblock_isolate_range,missing unique live executable symbol
+memblock_merge_regions,missing unique live executable symbol
+memblock_remove_region,missing unique live executable symbol
+memmap_init_range,missing unique live executable symbol
+microcode_init,missing unique live executable symbol
+microcode_loader_disabled,missing unique live executable symbol
+misc_init,missing unique live executable symbol
+mlock_fixup,more than five physical BPF arguments
+mm_compute_batch_init,missing unique live executable symbol
+mmap_init,missing unique live executable symbol
+mmap_write_unlock.15495,native name is not a C declaration identifier
+mnt_init,missing unique live executable symbol
+mpparse_get_smp_config,missing unique live executable symbol
+mrrm_init,missing unique live executable symbol
+msr_init,missing unique live executable symbol
+nested_table_alloc,missing unique original FUNC prototype
+new_kmalloc_cache,missing unique live executable symbol
+nofill,missing unique live executable symbol
+notify_die,more than five physical BPF arguments
+oom_init,missing unique live executable symbol
+page_writeback_init,missing unique live executable symbol
+param_setup_earlycon,missing unique live executable symbol
+param_sysfs_builtin,missing unique live executable symbol
+param_sysfs_builtin_init,missing unique live executable symbol
+param_sysfs_init,missing unique live executable symbol
+paranoid_xstate_size_valid,missing unique live executable symbol
+parse_memmap_one,missing unique live executable symbol
+parse_options,missing unique live executable symbol
+pat_bp_init,missing unique live executable symbol
+path_getxattrat,more than five physical BPF arguments
+path_setxattrat,more than five physical BPF arguments
+pcc_init,missing unique live executable symbol
+pci_iommu_alloc,missing unique live executable symbol
+pci_iommu_init,missing unique live executable symbol
+pcpu_free_pages,missing unique original FUNC prototype
+peek_old_byte,missing unique live executable symbol
+percpu_counter_startup,missing unique live executable symbol
+perf_event_init_all_cpus,missing unique live executable symbol
+perf_event_sysfs_init,missing unique live executable symbol
+perf_ibs_pmu_init,missing unique live executable symbol
+pfn_modify_allowed,non-scalar argument ABI
+pgdat_init_internals,missing unique live executable symbol
+pit_timer_init,missing unique live executable symbol
+platform_bus_init,missing unique live executable symbol
+platform_profile_init,missing unique live executable symbol
+pmd_set_huge,non-scalar argument ABI
+pnp_printf,variadic prototype
+pnp_register_mem_resource,more than five physical BPF arguments
+pnp_register_port_resource,more than five physical BPF arguments
+pnpacpi_add_device,missing unique live executable symbol
+pnpacpi_init,missing unique live executable symbol
+pnpacpi_parse_resource_option_data,missing unique live executable symbol
+poison_endbr,missing unique live executable symbol
+populate_extra_pmd,missing unique live executable symbol
+populate_rootfs,missing unique live executable symbol
+post_copy_siginfo_from_user,missing unique original FUNC prototype
+power_supply_init_attrs,missing unique live executable symbol
+power_supply_show_enum_with_available,more than five physical BPF arguments
+precompute_cache_shard_ids,missing unique live executable symbol
+print_ICs,missing unique live executable symbol
+print_fn_trace,more than five physical BPF arguments
+print_graph_irq,more than five physical BPF arguments
+print_local_APIC,missing unique live executable symbol
+print_s5_reset_status_mmio,missing unique live executable symbol
+printk_get_console_flush_type.5635,native name is not a C declaration identifier
+printk_late_init,missing unique live executable symbol
+printk_set_kthreads_ready,missing unique live executable symbol
+printk_sprint,more than five physical BPF arguments
+proc_cmdline_init,missing unique live executable symbol
+proc_devices_init,missing unique live executable symbol
+proc_page_init,missing unique live executable symbol
+processor_physically_present,missing unique live executable symbol
+processor_validated_ids_update,missing unique live executable symbol
+pt_init,missing unique live executable symbol
+pud_set_huge,non-scalar argument ABI
+rb_alloc_aux,more than five physical BPF arguments
+rc_do_normalize,missing unique live executable symbol
+rc_is_bit_0,missing unique live executable symbol
+rcu_spawn_gp_kthread,missing unique live executable symbol
+rcu_spawn_tasks_kthread,missing unique live executable symbol
+rcu_spawn_tasks_kthread_generic,missing unique live executable symbol
+reboot_ksysfs_init,missing unique live executable symbol
+refcount_inc_not_zero.15179,native name is not a C declaration identifier
+register_event_command,missing unique live executable symbol
+register_ftrace_command,missing unique live executable symbol
+register_tracer,missing unique live executable symbol
+register_trigger_enable_disable_cmds,missing unique live executable symbol
+register_trigger_traceon_traceoff_cmds,missing unique live executable symbol
+remap_pfn_range,non-scalar argument ABI
+rhashtable_rehash_alloc,missing unique original FUNC prototype
+rht_assign_unlock,missing unique original FUNC prototype
+rht_lock,missing unique original FUNC prototype
+rht_unlock,missing unique original FUNC prototype
+rht_unlock.14809,native name is not a C declaration identifier
+romchecksum,missing unique live executable symbol
+romsignature,missing unique live executable symbol
+rt_mutex_handle_deadlock,missing unique original FUNC prototype
+rt_mutex_slowlock_block,missing unique original FUNC prototype
+s_next.7592,native name is not a C declaration identifier
+s_next.8199,native name is not a C declaration identifier
+sane_fdtable_size,missing unique original FUNC prototype
+save_builtin_microcode,missing unique live executable symbol
+save_microcode_in_initrd,missing unique live executable symbol
+save_mr,missing unique live executable symbol
+save_register_state,missing unique original FUNC prototype
+sbf_init,missing unique live executable symbol
+scan_microcode,missing unique live executable symbol
+sched_clock_init_late,missing unique live executable symbol
+sched_init_debug,missing unique live executable symbol
+sched_init_domains,missing unique live executable symbol
+sched_init_granularity,missing unique live executable symbol
+send_signal_irq_work_init,missing unique live executable symbol
+seq_buf_hex_dump,more than five physical BPF arguments
+serial8250_init,missing unique live executable symbol
+serial8250_isa_init_ports,missing unique live executable symbol
+serio_init,missing unique live executable symbol
+serport_init,missing unique live executable symbol
+set_is_seen.4661,native name is not a C declaration identifier
+set_max_threads,missing unique live executable symbol
+setup_IO_APIC,missing unique live executable symbol
+setup_cpu_entry_area,missing unique live executable symbol
+setup_default_timer_irq,missing unique live executable symbol
+setup_new_dl_entity,missing unique live executable symbol
+setup_sgl,more than five physical BPF arguments
+setup_sgl_buf,more than five physical BPF arguments
+setup_zone_pageset,missing unique live executable symbol
+sg_alloc_append_table_from_pages,more than five physical BPF arguments
+sg_copy_buffer,more than five physical BPF arguments
+sha256_mod_init,missing unique live executable symbol
+show_signal,more than five physical BPF arguments
+show_vma_header_prefix,more than five physical BPF arguments
+shrink_folio_list,more than five physical BPF arguments
+smp_scan_config,missing unique live executable symbol
+software_node_init,missing unique live executable symbol
+sparse_buffer_alloc,missing unique live executable symbol
+spawn_ksoftirqd,missing unique live executable symbol
+splice_from_pipe,more than five physical BPF arguments
+split_mem_range,missing unique live executable symbol
+srcu_bootup_announce,missing unique live executable symbol
+sscanf,variadic prototype
+start_dirtytime_writeback,missing unique live executable symbol
+start_kernel,missing unique live executable symbol
+start_sync_check_timer,missing unique live executable symbol
+static_call_init,missing unique live executable symbol
+string_unescape,missing unique original FUNC prototype
+strncpy_from_bpfptr,non-scalar argument ABI
+super_setup_bdi_name,variadic prototype
+swiotlb_init_remap,missing unique live executable symbol
+swiotlb_tbl_map_single,more than five physical BPF arguments
+sysfs_change_owner,non-scalar argument ABI
+sysfs_emit_at,variadic prototype
+sysfs_file_change_owner,non-scalar argument ABI
+sysfs_group_change_owner,non-scalar argument ABI
+sysfs_groups_change_owner,non-scalar argument ABI
+sysfs_link_change_owner,non-scalar argument ABI
+t_next.8193,native name is not a C declaration identifier
+t_show.8201,native name is not a C declaration identifier
+task_blocks_on_rt_mutex,missing unique original FUNC prototype
+task_iter_init,missing unique live executable symbol
+therm_throt_process,missing unique original FUNC prototype
+thermal_init,missing unique live executable symbol
+thermal_throttle_init_device,missing unique live executable symbol
+tick_broadcast_init_sysfs,missing unique live executable symbol
+tick_init_sysfs,missing unique live executable symbol
+tick_nohz_user_enter_prepare.6673,native name is not a C declaration identifier
+tick_nohz_user_enter_prepare.841,native name is not a C declaration identifier
+timestamp_truncate,non-scalar return ABI
+tnum_mul,non-scalar return ABI
+tnum_step,non-scalar argument ABI
+tnum_strn,non-scalar argument ABI
+topology_register_apic,missing unique live executable symbol
+trace_eval_init,missing unique live executable symbol
+trace_event_init,missing unique live executable symbol
+trace_events_eprobe_init_early,missing unique live executable symbol
+trace_initcall_finish_cb,missing unique live executable symbol
+trace_initcall_level_cb,missing unique live executable symbol
+trace_initcall_start_cb,missing unique live executable symbol
+trace_output_call,variadic prototype
+trace_seq_hex_dump,more than five physical BPF arguments
+trace_seq_printf,variadic prototype
+tracefs_init,missing unique live executable symbol
+tracer_init_tracefs,missing unique live executable symbol
+trigger_data_free_init,missing unique live executable symbol
+tsc_enable_sched_clock,missing unique live executable symbol
+uart_get_lsr_info,missing unique original FUNC prototype
+uid_cache_init,missing unique live executable symbol
+uid_hash_find,non-scalar argument ABI
+umwait_init,missing unique live executable symbol
+univ8250_console_init,missing unique live executable symbol
+unix98_pty_init,missing unique live executable symbol
+unregister_event_command,missing unique live executable symbol
+unregister_ftrace_command,missing unique live executable symbol
+update_attr.21798,native name is not a C declaration identifier
+update_mp_table,missing unique live executable symbol
+update_traceon_count,missing unique original FUNC prototype
+update_tracer_options,missing unique live executable symbol
+uprobes_init,missing unique live executable symbol
+user_namespace_sysctl_init,missing unique live executable symbol
+vc_uniscr_copy_area,more than five physical BPF arguments
+verbose,variadic prototype
+verbose_invalid_scalar,non-scalar argument ABI
+verbose_linfo,variadic prototype
+version_sysfs_builtin,missing unique live executable symbol
+vfs_clone_file_range,more than five physical BPF arguments
+vfs_dedupe_file_range_compare,more than five physical BPF arguments
+vfs_dedupe_file_range_one,more than five physical BPF arguments
+vfs_setxattr,more than five physical BPF arguments
+vgacon_do_font_op,missing unique original FUNC prototype
+visit_groups_merge,missing unique original FUNC prototype
+vm_flags_set.13568,native name is not a C declaration identifier
+vma_state_init,missing unique live executable symbol
+vma_wants_writenotify,non-scalar argument ABI
+vmemmap_alloc_block,missing unique live executable symbol
+vmemmap_alloc_block_buf,missing unique live executable symbol
+vmemmap_check_pmd,missing unique live executable symbol
+vmemmap_p4d_populate,missing unique live executable symbol
+vmemmap_pgd_populate,missing unique live executable symbol
+vmemmap_populate,missing unique live executable symbol
+vmemmap_populate_address,missing unique live executable symbol
+vmemmap_populate_compound_pages,missing unique live executable symbol
+vmemmap_populate_hugepages,missing unique live executable symbol
+vmemmap_pud_populate,missing unique live executable symbol
+vmemmap_set_pmd,missing unique live executable symbol
+vmf_insert_pfn_prot,non-scalar argument ABI
+vtconsole_class_init,missing unique live executable symbol
+walk_res_desc,more than five physical BPF arguments
+walk_zones_in_node,missing unique original FUNC prototype
+workingset_init,missing unique live executable symbol
+wq_cpu_intensive_thresh_init,missing unique live executable symbol
+write_byte,missing unique live executable symbol
+x86_early_init_platform_quirks,missing unique live executable symbol
+xa_insert,missing unique live executable symbol
+zlib_inflate_table,more than five physical BPF arguments
+zone_absent_pages_in_node,missing unique live executable symbol
+zone_spanned_pages_in_node,missing unique live executable symbol

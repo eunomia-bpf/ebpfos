@@ -350,7 +350,7 @@ struct Link {
    // from the supplied source image, never from the target ID or environment.
    // This records identity only: target prototype, payload, instruction bytes
    // and the ordinary verifier still check the complete operation below.
-   if (table && !names.count(id)) {
+   if (!names.count(id)) {
     const auto *record=old.type(id);
     std::string spelling=old.name(id); StringRef name=spelling;
     if (!record || !btf_is_func(record) || !name.consume_front("bpf_ebpfos_kop_") || name.empty())
@@ -429,6 +429,7 @@ struct Link {
    call->setMetadata("ebpfos.koperation.func",MDNode::get(context,constant(context,32,target)));
    call->setMetadata("ebpfos.koperation.payload",MDNode::get(context,constant(context,64,updated)));
   }
+  if (!table && !names.empty()) table=module.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
   if (table) {
    table->clearOperands();
    for (auto &[id,name] : names) {

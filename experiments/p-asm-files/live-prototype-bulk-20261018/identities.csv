@@ -1,0 +1,13 @@
+role,path,sha256
+tested source,tools/componentizer/native_set/register_declared.cpp,de09fe310d5797d6067b9a1eaa13e452ad7290b719cb0c2437e702e1ed570684
+tested source,tools/componentizer/native_set/test_live_binding_selection.py,fed391ca2cc09624aee16041ef19c825eb513d350e19e93a48b00ced4913e67c
+tested source,tools/componentizer/component_link/image_link.cpp,a2ec3afaaaf5c00933a19cbe3f1c27fe3cbab690a9b6f0436335b85f8234c499
+tested source,tools/componentizer/component_link/test_image_link.cpp,2c0eb80cb06f21c9f2685b3b163ee9dc074d1a19afb0c1d2ace575ccaead9614
+source image,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+paired before image,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/entry-rcu-composition/image-current/vmlinux,459ba7290e616fd7b6c7e1c29497435d6df6a86d127271dda714d462d9a5660c
+paired after image,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/live-prototype-bulk/image/vmlinux,b32d41dd1cae24b28adb2762dd3d81d2dd88ad1d0d50f1a9218577409f8c62bd
+after kernel,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/live-prototype-bulk/image/arch/x86/boot/bzImage,bf1f51d498e889922240fc7a7b510ec49c2dc66e48dfd928bc528279f59c5eb8
+selector,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/live-prototype-bulk/register-declared,cbb359d26a802c6d743026efbd17d9113531379fc5ee5e563c8804797ae39852
+image linker,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/live-prototype-bulk/image-link,d16a9664921a0e8a547f19b802427c7a85e5334b9e812863f24bd632605e6dd7
+reference family,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/final-guest-inputs/lifetime,367f3d1f8d3065d7930ef0529e06c6093cc8304c2fc7124596acdca8fc1976a7
+entry controller,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/runtime/controller,c6b0984644d04059b4f5bbff82a8d7490693e3dc0d0a41e6aa0e1d83c3e56d86

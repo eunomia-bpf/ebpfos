@@ -22,7 +22,7 @@ static bool flexible(const ebpfos::BTF &b, unsigned id, std::set<unsigned> &seen
  if (btf_is_struct(t) || btf_is_union(t)) for (unsigned i=0;i<btf_vlen(t);++i) if (flexible(b,btf_members(t)[i].type,seen)) return true;
  return false;
 }
-static std::string unsupported(const ebpfos::BTF &b, unsigned id) {
+static std::string unsupported(const ebpfos::BTF &b, unsigned id,bool deferPointerContracts=false) {
  auto *p=b.type(id); if (!p || !btf_is_func_proto(p)) return "missing FUNC_PROTO";
  if (btf_vlen(p)>5) return "more than five physical BPF arguments";
  auto *ret=b.type(b.strip(p->type));
@@ -36,6 +36,10 @@ static std::string unsupported(const ebpfos::BTF &b, unsigned id) {
   if (!t) return "missing argument type";
   if (btf_is_int(t)||btf_is_enum(t)||btf_is_enum64(t)) { if (t->size>8) return "argument wider than 64 bits"; continue; }
   if (!btf_is_ptr(t)) return "non-scalar argument ABI";
+  // Registration preserves the original prototype. An opaque pointee does
+  // not justify an extent or permission: leave those checks to NativeSet
+  // and the ordinary verifier at every actual use of this interface.
+  if(deferPointerContracts)continue;
   unsigned leaf=b.strip(t->type); auto *target=b.type(leaf);
   if (!leaf || !target) return "void-pointer extent has no BTF contract";
   if (btf_is_int(target) && (target->size==1 || scalar)) return "variable buffer/string extent has no BTF contract";
@@ -182,16 +186,17 @@ static bool originalStaticTarget(const object::ObjectFile &object,
 }
 int main(int argc,char **argv) {
  bool registerStaticPrototypes=false,discoverStaticPrototypes=false;
- const char *staticSourceIR=nullptr,*prototypeBTF=nullptr;
+ const char *staticSourceIR=nullptr,*prototypeBTF=nullptr,*liveTargets=nullptr;
  while(argc>1) {
   if(StringRef(argv[1])=="--register-static-prototypes")registerStaticPrototypes=true;
   else if(StringRef(argv[1])=="--discover-static-prototypes")discoverStaticPrototypes=true;
   else if(StringRef(argv[1])=="--static-source-ir" && argc>2){staticSourceIR=argv[2];--argc;++argv;}
   else if(StringRef(argv[1])=="--prototype-btf" && argc>2){prototypeBTF=argv[2];--argc;++argv;}
+  else if(StringRef(argv[1])=="--register-live-prototypes" && argc>2){liveTargets=argv[2];--argc;++argv;}
   else break;
   --argc;++argv;
  }
- if (argc!=8 && argc!=9 && argc!=10) { errs()<<"usage: register-declared [--register-static-prototypes] [--discover-static-prototypes --static-source-ir MODULE] [--prototype-btf OUTPUT_BTF] PLAN BASE_DEF INLINE_CAPTURE IMAGE_BTF IMAGE_ELF INLINE_BTF OUTPUT_DEF [SOURCE_PROTO_BTF [STATIC_BINDINGS_TSV]]\n";return 2; }
+ if (argc!=8 && argc!=9 && argc!=10) { errs()<<"usage: register-declared [--register-live-prototypes TARGET_NAMES] [--register-static-prototypes] [--discover-static-prototypes --static-source-ir MODULE] [--prototype-btf OUTPUT_BTF] PLAN BASE_DEF INLINE_CAPTURE IMAGE_BTF IMAGE_ELF INLINE_BTF OUTPUT_DEF [SOURCE_PROTO_BTF [STATIC_BINDINGS_TSV]]\n";return 2; }
  if(prototypeBTF && !discoverStaticPrototypes){errs()<<"prototype BTF requires source-checked static discovery\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;std::unique_ptr<Module> staticSource;
  if(discoverStaticPrototypes) {
@@ -204,9 +209,27 @@ int main(int argc,char **argv) {
  auto object=object::ObjectFile::createObjectFile(argv[5]); if (!object) { errs()<<toString(object.takeError());return 1; }
  std::set<std::string> code;
  for (auto symbol:object->getBinary()->symbols()) { auto name=symbol.getName();auto section=symbol.getSection(); if (!name||!section) { if(!name)consumeError(name.takeError());if(!section)consumeError(section.takeError());continue; } if (*section!=object->getBinary()->section_end() && (*section)->isText() && object::ELFSymbolRef(symbol).getSize()) code.insert(name->str()); }
+ std::map<std::string,unsigned> liveCode,allCode;
+ if(liveTargets)for(auto symbol:object->getBinary()->symbols()) {
+  auto name=symbol.getName();auto section=symbol.getSection();
+  if(!name || !section){if(!name)consumeError(name.takeError());if(!section)consumeError(section.takeError());continue;}
+  if(*section==object->getBinary()->section_end() || !(*section)->isText() ||
+      !object::ELFSymbolRef(symbol).getSize())continue;
+  ++allCode[name->str()];
+  auto area=(*section)->getName();if(!area){consumeError(area.takeError());continue;}
+  if(*area!=".init" && !area->starts_with(".init.") &&
+      *area!=".exit" && !area->starts_with(".exit."))++liveCode[name->str()];
+ }
  std::string base=read(argv[2]),plan=read(argv[1]);std::set<std::string> existing,headers,names;
  std::regex entry("NATIVE_(?:FUNCTION|INLINE_FUNCTION|STATIC_CALL)\\(([A-Za-z_0-9]+),\\s*([A-Za-z_0-9]+),");
  for (auto it=std::sregex_iterator(base.begin(),base.end(),entry);it!=std::sregex_iterator();++it) { existing.insert((*it)[1]);existing.insert((*it)[2]); }
+ // An existing adapter owns its source name even though the registered
+ // prototype belongs to the adapter. Do not append a conflicting direct ABI.
+ if(liveTargets) {
+  std::regex alias("NATIVE_ALIAS\\(([A-Za-z_0-9]+),");
+  for(auto it=std::sregex_iterator(base.begin(),base.end(),alias);it!=std::sregex_iterator();++it)
+   existing.insert((*it)[1]);
+ }
  std::string capture=read(argv[3]);std::regex retained("RETAIN\\(([A-Za-z_0-9]+)\\);");
  for (auto it=std::sregex_iterator(capture.begin(),capture.end(),retained);it!=std::sregex_iterator();++it) headers.insert((*it)[1]);
  std::istringstream lines(plan);std::string line;bool entries=false;
@@ -216,6 +239,14 @@ int main(int argc,char **argv) {
   auto end=line.find('|',1);auto cell=line.substr(1,end-1);std::regex tick("`([A-Za-z_0-9]+)`");bool found=false;
   for (auto it=std::sregex_iterator(cell.begin(),cell.end(),tick);it!=std::sregex_iterator();++it) { names.insert((*it)[1]);found=true; }
   if (!found && cell.find("APIC read/write")!=std::string::npos) { names.insert("__SCT__apic_call_read");names.insert("__SCT__apic_call_write"); }
+ }
+ std::set<std::string> requestedLive;
+ if(liveTargets) {
+  std::istringstream input(read(liveTargets));
+  while(std::getline(input,line)) {
+   StringRef name=StringRef(line).trim();if(name.empty())continue;
+   requestedLive.insert(name.str());names.insert(name.str());
+  }
  }
  std::map<std::string,StaticBinding> staticBindings;
  std::map<std::string,std::string> discoveryFailures;
@@ -255,11 +286,22 @@ int main(int argc,char **argv) {
  unsigned admitted=0,failed=0,appended=0;
  for (const auto &name:names) {
   json::Object row{{"function",name}};if (existing.count(name)) { row["status"]="existing";rows.push_back(std::move(row));continue; }
+  if(requestedLive.count(name) && !std::regex_match(name,std::regex("[A-Za-z_][A-Za-z_0-9]*"))) {
+   row["status"]="failed";row["reason"]="native name is not a C declaration identifier";
+   ++failed;rows.push_back(std::move(row));continue;
+  }
   auto discoveryFailure=discoveryFailures.find(name);
   if(discoveryFailure!=discoveryFailures.end()) {
    row["status"]="failed";row["reason"]=discoveryFailure->second;++failed;rows.push_back(std::move(row));continue;
   }
   auto binding=staticBindings.find(name);
+  bool livePrototype=requestedLive.count(name);
+  // This mode reuses a complete original graph, never a captured header,
+  // absent assembly declaration, initial target or expired native body.
+  if(livePrototype && (allCode[name]!=1 || liveCode[name]!=1)) {
+   row["status"]="failed";row["reason"]="missing unique live executable symbol";
+   ++failed;rows.push_back(std::move(row));continue;
+  }
   if(binding!=staticBindings.end()) {
    const auto &entry=binding->second;unsigned proto=memberPrototype(image,entry);
    auto originals=image.find(BTF_KIND_FUNC,name);std::string why;
@@ -303,13 +345,13 @@ int main(int argc,char **argv) {
   // copy of a header body can make pahole's consistent_func omit its FUNC.
   // An ambiguous existing FUNC never falls back to a different header type.
   auto original=image.find(BTF_KIND_FUNC,name);
-  bool header=headers.count(name) && original.empty();
+  bool header=!livePrototype && headers.count(name) && original.empty();
   const ebpfos::BTF *b=header?&inlined:&image;
   auto ids=header?inlined.find(BTF_KIND_FUNC,name):original;std::string why;
   unsigned proto=ids.size()==1 ? b->type(ids.front())->type : 0;bool captured=false,capturedRecord=false;
   // Only an absent FUNC can borrow a configured source declaration. Existing
   // ambiguity is never resolved by selecting another prototype.
-  if (ids.empty() && source) {
+  if (!livePrototype && ids.empty() && source) {
    auto variables=source->find(BTF_KIND_VAR,"ebpfos_proto_"+name);
    if (variables.size()==1) {
     auto *variable=source->type(variables.front());auto *pointer=source->type(source->strip(variable->type));
@@ -330,7 +372,8 @@ int main(int argc,char **argv) {
   if (!proto) why="missing unique original FUNC prototype";
   else if ((captured || !header) && !code.count(name)) why="missing original executable symbol";
   else {
-   why=unsupported(*b,proto);
+   why=unsupported(*b,proto,livePrototype);
+   if(livePrototype)row["call_abi_preview"]=unsupported(*b,proto);
    // A C array parameter decays to a pointer in FUNC_PROTO. For assembly,
    // even a single primitive pointer cannot establish its accessed extent.
    if (captured && why.empty()) {
