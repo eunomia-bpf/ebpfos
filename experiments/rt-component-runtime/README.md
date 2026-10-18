@@ -2851,3 +2851,10 @@ timing study. Preparation refusals, native-entry refusals, observed calls and
 new admissions remain separate. Multi-name publication retains the interface's
 multiple switch points described above. This adds no lane-specific linker,
 workload fixture or KVM transport; legacy streaming snapshots retain batch mode.
+
+The generated batch replay marks rollback requests with the host receipt annotation
+`allow_empty_history: true`. If every candidate refuses, no transition was
+recorded, so the checked reply must retain the service's actual−ENOENT. After
+any recorded transition rollback must still succeed; explicit rollback requests
+remain strict. This changes neither the service nor its binding eligibility and
+never counts an all-refused run as activation.

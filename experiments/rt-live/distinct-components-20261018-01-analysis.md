@@ -215,3 +215,41 @@ Pipe remains4/46 linked definitions and the three allocation source units24/305;
 no complete-unit success or cost is claimed. getgroups was already linked, so
 this PoC adds **zero linked names**; its new contribution is distinct-algorithm
 shared-object execution and an actual incompatible-candidate refusal.
+
+## Full pipe closure and zero-link runtime readback
+
+Follow-up after191e9edee uses the shared closure frontend on **all46 original
+pipe definitions** in one scoped source/admission run (`pipe-closure/`). It
+retains real source callees rather than crossing them as native dependencies.
+Compared with the earlier own-body preparation,36→25 compile,6→6 completely
+admit and4→4 prepare; **no link gain**. Source failures exposed by the larger
+closure are retained, not labeled compiler regressions in a matched same-object
+comparison. The exact remaining refusal classes and counts are in the adjacent CSV;
+no admitted helper is credited as closing a refused constructor or callback. No whole-unit or new linking
+claim follows from the unchanged six complete admissions.
+[Every result](distinct-components-20261018-01-data/groups/pipe-closure.csv),
+[actual classes](distinct-components-20261018-01-data/groups/pipe-classes.csv).
+
+The default shared batch previously unconditionally rolled back after a fully
+refused cut, turning the legitimate absence of history into an outer failure.
+Its generated requests now carry an explicit host receipt annotation. The
+common reader reconstructs actual transitions: with empty history it requires
+−ENOENT; with any recorded history it still requires successful rollback.
+Explicit rollbacks remain strict, fabricated success and missing rollback
+history after publication still fail, and unknown recovery still blocks work.
+Five new host controls and seven existing complete-selection controls pass.
+
+`empty-history-final/` replays the same23 current-task candidates on their
+retained33-declaration image, through the common batch/named service. The actual
+missing-entry/context/not-verified refusals remain, all four commands retain
+empty active sets, both real−ENOENT replies are preserved, and all six native
+and compiled workload windows agree. This is **zero links, not activation or
+an empty component success**. [Full replies](distinct-components-20261018-01-data/groups/empty-history.csv),
+[workloads](distinct-components-20261018-01-data/groups/empty-history-workloads.csv).
+The checked whole-image union remains3,568,with271 witnessed entries; this PoC
+adds no names or new witnessed function. [Readback](distinct-components-20261018-01-data/groups/headline.csv).
+
+Disk: retired16,040 own pushed raw/build files,513,420,769 logical bytes,
+including the old entry-contract raw outputs and inactive four-unit/compiler
+intermediates; all active shared-PoC, current image and next pipe inputs remain.
+[Exact retired directories](distinct-components-20261018-01-data/groups/retirement.csv).

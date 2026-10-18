@@ -5,7 +5,14 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
  if len(replies)!=len(commands):raise RuntimeError('missing named command reply')
  selected={};history=[];pending=False;recoveries=0
  for command,reply in zip(commands,replies):
-  if reply.get('op')!=command['op']or reply.get('errno')!=command.get('expect_errno',0):
+  expected=command.get('expect_errno',0)
+  if 'allow_empty_history'in command:
+   if command['op']!='rollback'or command['allow_empty_history']is not True or 'expect_errno'in command:
+    raise RuntimeError('invalid conditional rollback expectation')
+   # A fully refused cut creates no journal. Preserve its real -ENOENT,
+   # but never accept a lost rollback after an actual recorded transition.
+   expected=-2 if not history and not pending else 0
+  if reply.get('op')!=command['op']or reply.get('errno')!=expected:
    raise RuntimeError('named transition failed: '+json.dumps(reply))
   op=command['op']
   if command.get('require_all') is True and not reply.get('errno'):

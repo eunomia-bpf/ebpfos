@@ -200,7 +200,7 @@ def main():
     arrivals=sorted(name for name,artifact in current.items()if previous.get(name)!=artifact)
     commands.append(dict(op='link',functions=arrivals,catalog=f'/snapshot{index}.json')if arrivals else dict(op='status'))
     previous.update(current)
-   commands += [dict(op='unlink',functions=names),dict(op='rollback'),dict(op='rollback')if len(snapshots)==1 else dict(op='unlink',functions=names)]
+   commands += [dict(op='unlink',functions=names),dict(op='rollback',allow_empty_history=True),dict(op='rollback',allow_empty_history=True)if len(snapshots)==1 else dict(op='unlink',functions=names)]
   if any(command.get('op')not in ['link','link_all','unlink','status','rollback']for command in commands):
    p.error('unsupported named command')
   command_file=w/'commands.jsonl';command_file.write_text(''.join(json.dumps(command)+'\n'for command in commands));files[command_file.name]=command_file

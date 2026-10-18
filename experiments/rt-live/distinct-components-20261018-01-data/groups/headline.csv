@@ -1,0 +1,5 @@
+scope,denominator,linked_in_place,RT_cohort,other_lane_unique_additions,observed_compiled_entries
+Whole image,20965,3568,2518,1050,271
+Target kernel/sched,827,299,272,27,74
+VFS core fs/*.c,1684,205,128,77,28
+BusyBox paths,1012,170,149,21,144
