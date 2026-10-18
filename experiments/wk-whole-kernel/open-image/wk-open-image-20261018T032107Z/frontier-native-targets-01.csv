@@ -4,11 +4,11 @@ irqentry_exit,16,P
 on_each_cpu_cond_mask,14,P
 delta_to_ns_safe,13,P
 _dev_printk,12,P
+smp_call_function_single,12,P
 nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
 atomic_notifier_call_chain,10,P
 kstrtobool,10,P
-smp_call_function_single,10,P
 console_unlock,9,P
 swiotlb_bounce,9,P
 nbcon_get_cpu_emergency_nesting,8,P
@@ -52,8 +52,10 @@ __ww_mutex_check_waiters,4,P
 amd_pmu_check_overflow,4,P
 apic_update_irq_cfg,4,P
 cap_task_fix_setuid,4,P
+clockevents_config,4,P
 desc_read,4,P
 desc_update_last_finalized,4,P
+device_initialize,4,P
 devres_remove,4,P
 do_trap,4,P
 get_branch_type,4,P
@@ -148,6 +150,7 @@ sugov_iowait_boost,3,P
 sugov_should_update_freq,3,P
 sysfs_add_file_to_group,3,P
 sysfs_emit_at,3,P
+timerqueue_del,3,P
 vt8237_force_enable_hpet,3,P
 walk_system_ram_range,3,P
 x86_event_sysfs_show,3,P
@@ -162,6 +165,7 @@ __bpf_arch_text_poke,2,P
 __bts_event_start,2,P
 __change_pid,2,P
 __cleanup_nmi,2,P
+__clockevents_unbind,2,P
 __copy_siginfo_from_user,2,P
 __devm_add_action,2,P
 __dma_direct_alloc_pages,2,P
@@ -199,6 +203,7 @@ __ww_mutex_wound,2,P
 __x86_pmu_enable_event.422,2,P
 __xstate_dump_leaves,2,P
 _set_pages_array,2,P
+alarmtimer_enqueue,2,P
 amd_fill_cpuid4_info,2,P
 amd_pmu_lbr_reset,2,P
 amd_pmu_v2_disable_all,2,P
@@ -222,7 +227,6 @@ check_ram_in_range_map,2,P
 chip_data_update,2,P
 cleanup,2,P
 clear_local_APIC,2,P
-clockevents_config,2,P
 clocksource_unbind,2,P
 cmt_get_event_constraints,2,P
 collect_events,2,P
@@ -241,7 +245,6 @@ dequeue_rt_stack,2,P
 desc_make_final,2,P
 desc_read_finalized_seq,2,P
 determine_cpu_tsc_frequencies,2,P
-device_initialize,2,P
 devm_region_release,2,P
 devm_register_sys_off_handler,2,P
 dma_direct_get_required_mask,2,P
@@ -255,9 +258,11 @@ dmam_release,2,P
 do_getpgid,2,P
 do_idle,2,P
 do_nanosleep,2,P
+do_no_restart_syscall,2,P
 do_sched_setscheduler,2,P
 do_sched_yield,2,P
 do_send_specific,2,P
+do_sys_settimeofday64,2,P
 do_tkill,2,P
 ds_clear_cea,2,P
 ds_update_cea,2,P
@@ -285,6 +290,7 @@ handle_edge_irq,2,P
 handle_level_irq,2,P
 handle_spurious_interrupt,2,P
 hpet_enable,2,P
+hrtimer_nanosleep,2,P
 hw_perf_lbr_event_destroy,2,P
 hw_protection_action_parse,2,P
 init_debug_store_on_cpu,2,P
@@ -412,12 +418,16 @@ __apic_intr_mode_select,1,P
 __bad_area,1,P
 __bpf_arch_ibpb,1,P
 __checkparam_dl,1,P
+__clockevents_update_freq,1,P
 __control_devkmsg,1,P
 __cpa_addr,1,P
 __cpa_flush_all,1,P
 __cpa_flush_tlb,1,P
 __cpuhp_remove_state_cpuslocked,1,P
 __cpuhp_state_add_instance_cpuslocked,1,P
+__do_trace_alarmtimer_cancel,1,P
+__do_trace_alarmtimer_fired,1,P
+__do_trace_alarmtimer_start,1,P
 __do_trace_call_function_entry,1,P
 __do_trace_call_function_exit,1,P
 __do_trace_console,1,P
@@ -520,6 +530,11 @@ add_sysfs_param,1,P
 adjust_historical_crosststamp,1,P
 adjust_range_page_size_mask,1,P
 adl_hw_config,1,P
+alarm_forward,1,P
+alarm_start,1,P
+alarm_try_to_cancel,1,P
+alarmtimer_fired,1,P
+alarmtimer_init,1,P
 alloc_taint_buf,1,P
 alloc_uid,1,P
 allocate_fake_cpuc,1,P
@@ -585,6 +600,7 @@ child_wait_callback,1,P
 clean_sort_range,1,P
 clear_ti_thread_flag,1,P
 clockevent_i8253_init,1,P
+clockevents_init_sysfs,1,P
 clockevents_update_freq,1,P
 clocksource_done_booting,1,P
 cmt_latency_data,1,P
@@ -672,13 +688,11 @@ do_initcalls,1,P
 do_int3,1,P
 do_int3_user,1,P
 do_kern_addr_fault,1,P
-do_no_restart_syscall,1,P
 do_oops_enter_exit,1,P
 do_pidfd_send_signal,1,P
 do_settimeofday64,1,P
 do_sigbus,1,P
 do_sync_core,1,P
-do_sys_settimeofday64,1,P
 do_syslog,1,P
 do_user_addr_fault,1,P
 down_trylock,1,P
@@ -730,6 +744,7 @@ free_vm_stack_cache,1,P
 ftrace_check_record,1,P
 ftrace_ops_assist_func,1,P
 fwspec_to_domain,1,P
+get_boottime_timespec,1,P
 get_cpu_address_sizes,1,P
 get_data,1,P
 get_mpc_size,1,P
@@ -758,7 +773,6 @@ hpet_disable,1,P
 hpet_late_init,1,P
 hrtimer_bases_first,1,P
 hrtimer_dummy_timeout,1,P
-hrtimer_nanosleep,1,P
 hrtimer_nanosleep_restart,1,P
 hrtimer_run_softirq,1,P
 hrtimer_wakeup,1,P
@@ -861,7 +875,10 @@ ksys_setsid,1,P
 ksysfs_init,1,P
 kthread,1,P
 kthreads_online_cpu,1,P
+ktime_get_boottime,1,P
 ktime_get_raw_ts64,1,P
+ktime_get_real,1,P
+ktime_get_real_ts64,1,P
 kvrealloc_node_align_noprof,1,P
 l1d_flush_force_sigbus,1,P
 lapic_next_deadline,1,P
@@ -1103,10 +1120,15 @@ tasklet_hi_action,1,P
 tell_cpu_to_push,1,P
 text_poke_memset,1,P
 thread_stack_free_rcu,1,P
+tick_broadcast_init_sysfs,1,P
+tick_broadcast_update_freq,1,P
+tick_init_sysfs,1,P
+tick_install_replacement,1,P
 tick_nohz_user_enter_prepare,1,P
 tick_nohz_user_enter_prepare.6673,1,P
 timekeeping_resume,1,P
 timekeeping_suspend,1,P
+timerqueue_add,1,P
 tnt_get_event_constraints,1,P
 topology_get_logical_id,1,P
 trace_initcall_finish_cb,1,P
