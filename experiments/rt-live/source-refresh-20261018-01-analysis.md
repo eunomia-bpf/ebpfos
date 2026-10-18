@@ -136,3 +136,15 @@ rollback,layout migration or new per-process compatibility/usefulness result.
 PoCs5/6 remain unaccepted with their timeboxes closed. Only the next image's
 five compact inputs are retained for follow-on scoped work.
 [Next inputs](source-refresh-20261018-01-data/retained-inputs.csv).
+
+Execution evidence is pushed in81259a4e4. Post-publication compact readback
+passes all44 bindings/restorations and220 entry-byte records. After that push,
+retired both completed RT build trees and this raw tree:34,595 files and
+1,029,534,211 logical bytes. Allocated path totals are recorded separately;
+this is not a net-freed-disk measurement. No active process argument named a
+retired input,own RT build roots are now0,and five next-image inputs remain
+canonical. Compact readback still passes after retirement. No execution is
+claimed after deleting the raw outputs.
+[Post-publication checks](source-refresh-20261018-01-data/post-publication-readback.csv),
+[retirement](source-refresh-20261018-01-data/retirement.csv),
+[retirement checks](source-refresh-20261018-01-data/retirement-readback.csv).
