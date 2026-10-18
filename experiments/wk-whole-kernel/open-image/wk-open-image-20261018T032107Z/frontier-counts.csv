@@ -1,11 +1,11 @@
 metric,value
 total,20965
-completed,5632
-pending,15333
-compiled,3366
-own_body_admitted,1758
-complete_load_admitted,1743
+completed,5696
+pending,15269
+compiled,3414
+own_body_admitted,1774
+complete_load_admitted,1759
 corrected_cause_rows,0
-unchecked_with_load_instruction,224
+unchecked_with_load_instruction,227
 compiler_calls,0
 kvm_calls,0
