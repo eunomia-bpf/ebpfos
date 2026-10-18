@@ -1,0 +1,9 @@
+function,status,stage,reason,diagnostic
+bpf_dummy_write,emitted,,,{}
+bpf_dummy_read,emitted,,,{}
+default_write_file,emitted,,,{}
+default_read_file,emitted,,,{}
+generic_read_dir,emitted,,,{}
+tracing_err_log_write,native,emit,native-entry: no_entry_trace_site,{}
+tracing_free_buffer_write,native,emit,native-entry: no_entry_trace_site,{}
+tracing_write_stub,native,emit,native-entry: no_entry_trace_site,{}

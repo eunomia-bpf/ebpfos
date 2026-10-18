@@ -1,0 +1,9 @@
+function,native_function_btf,argument,selected_pointee_btf,selected_pointee_bytes,source_complete_bytes,matching_image_pointee_btf,unused_scalar_word,complete_alternative_layout_checked
+bpf_dummy_read,41022,0,58224,160,168,58225,True,True
+bpf_dummy_write,41023,0,58224,160,168,58225,True,True
+default_read_file,54440,0,58224,160,168,58225,True,True
+default_write_file,54459,0,58224,160,168,58225,True,True
+generic_read_dir,59637,0,58224,160,168,58225,True,True
+tracing_err_log_write,75303,0,58224,160,168,58225,True,True
+tracing_free_buffer_write,75308,0,58224,160,168,58225,True,True
+tracing_write_stub,75412,0,58224,160,168,58225,True,True

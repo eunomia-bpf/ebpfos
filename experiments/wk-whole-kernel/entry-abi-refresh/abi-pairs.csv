@@ -1,0 +1,17 @@
+arm,compiled_arguments,erased_address_formals,erased_trailing_formals,function,native_arguments,native_btf_id,opaque_identity_address_formals,opaque_unused_address_formals,pure,status,unused_object_address_formals,rc
+before,4,0,0,bpf_dummy_read,4,41022,0,0,True,logical_argument_layout,0,6
+after,4,2,0,bpf_dummy_read,4,41022,0,0,True,compatible,1,0
+before,4,0,0,bpf_dummy_write,4,41023,0,0,True,logical_argument_layout,0,6
+after,4,2,0,bpf_dummy_write,4,41023,0,0,True,compatible,1,0
+before,4,0,0,default_read_file,4,54440,0,0,True,logical_argument_layout,0,6
+after,4,2,0,default_read_file,4,54440,0,0,True,compatible,1,0
+before,4,0,0,default_write_file,4,54459,0,0,True,logical_argument_layout,0,6
+after,4,2,0,default_write_file,4,54459,0,0,True,compatible,1,0
+before,4,0,0,generic_read_dir,4,59637,0,0,True,logical_argument_layout,0,6
+after,4,2,0,generic_read_dir,4,59637,0,0,True,compatible,1,0
+before,4,0,0,tracing_err_log_write,4,75303,0,0,True,logical_argument_layout,0,6
+after,4,2,0,tracing_err_log_write,4,75303,0,0,True,compatible,1,0
+before,4,0,0,tracing_free_buffer_write,4,75308,0,0,False,logical_argument_layout,0,6
+after,4,1,0,tracing_free_buffer_write,4,75308,0,0,False,compatible,1,0
+before,4,0,0,tracing_write_stub,4,75412,0,0,True,logical_argument_layout,0,6
+after,4,2,0,tracing_write_stub,4,75412,0,0,True,compatible,1,0

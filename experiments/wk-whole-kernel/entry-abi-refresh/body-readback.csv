@@ -1,0 +1,9 @@
+function,identical_pre_audit_unit_bytes,unchanged_root_instructions,new_original_body_compiles
+bpf_dummy_read,True,True,0
+bpf_dummy_write,True,True,0
+default_read_file,True,True,0
+default_write_file,True,True,0
+generic_read_dir,True,True,0
+tracing_err_log_write,True,True,0
+tracing_free_buffer_write,True,True,0
+tracing_write_stub,True,True,0

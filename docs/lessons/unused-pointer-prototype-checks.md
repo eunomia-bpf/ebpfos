@@ -106,3 +106,20 @@ The [callback-import repair/CSVs](../../experiments/sc-static-calls/CALLBACK-IMP
 The [RT opaque-address cut](../../experiments/rt-live/layout-frontier-analysis.md) finds three original task-group no-op bodies whose unused pointers were already erased to64-bit scalar formals. The native-entry audit still required complete task_group layout,although the retained source declares it only as a forward record. One read-only compiler rule checks its nominal identity/qualifiers only when the word has no executable users and the declaration has no size or members. It neither restores a pointer capability nor changes caller operands or their producing effects;readnone alone is not the proof. Physical pointers,observed words,wrong source types,widths,qualifiers,address spaces and malformed forwards retain refusal.
 
 Same-header before/after checkers compare identical real IR:three advance and the cpu_idle_poll result-register control stays refused. Thirteen typed controls give26 paired results;all final object/IR/authority bytes match the executed inputs. Separate native/normal/forced-failure KVM links/restores362 functions (259 scheduler),+3 configuration-disabled no-op entries,with5774 entry-byte checks and zero errors. BusyBox membership134/1012 stays unchanged;no new entry hit,individual differential,timing or scheduler task-group behavior is claimed. Existing verifier/L1 checks remain unchanged. This recurrence is a compiler ABI audit repair,not a new verifier rule or general permission to ignore pointee layouts.
+
+
+## An unused address retained a different image record variant, 2026-10-18
+
+The [eight file-entry audits and controls](../../experiments/wk-whole-kernel/entry-abi-refresh/analysis.md)
+first reproduce every refusal with the current auditor;an old binary was not
+the cause. The actual image's function prototypes still refer to a160-byte
+file record,while the retained complete source matches a second168-byte file
+record in that same image. All eight arguments are already integer64 words
+without executable users. For this existing unused-address case only,the
+compiler can check the full source layout against the complete same-nominal
+image variant. It keeps kind,name,qualifiers,tags and the no-use proof;it grants
+no pointer capability. Used words and physical pointers keep the selected
+prototype's full check. Thirty-four paired controls reject altered layout,
+qualifier,width,address-space and executable uses. All eight pre-audit units
+remain byte-identical;five entries emit and three reach missing sites. Actual
+KVM admission,linking and execution remain separate results in that analysis.
