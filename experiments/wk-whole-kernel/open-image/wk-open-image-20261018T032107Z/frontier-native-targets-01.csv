@@ -27,6 +27,7 @@ get_option,5,P
 kill_pid_info_type,5,P
 lookup_address_in_pgd_attr,5,P
 memunmap,5,P
+try_to_take_rt_mutex,5,P
 vruntime_eligible,5,P
 x86_match_cpu,5,P
 x86_perf_event_update,5,P
@@ -42,6 +43,7 @@ get_branch_type,4,P
 intel_pmu_disable_bts,4,P
 intel_pmu_lbr_reset,4,P
 perf_aux_output_begin,4,P
+pm_qos_update_target,4,P
 register_syscore,4,P
 release_pebs_buffer,4,P
 umwait_update_control_msr,4,P
@@ -65,6 +67,7 @@ apic_soft_disable,3,P
 assign_vector_locked,3,P
 clear_irq_vector,3,P
 copy_uabi_to_xstate,3,P
+cpu_latency_qos_apply,3,P
 cpudl_clear,3,P
 cpudl_set,3,P
 cpupri_find_fitness,3,P
@@ -84,6 +87,7 @@ intel_pmu_hw_config,3,P
 intel_pmu_save_and_restart,3,P
 intel_pmu_save_and_restart_reload,3,P
 intel_set_tfa,3,P
+mark_wakeup_next_waiter,3,P
 microcode_loader_disabled,3,P
 pat_pagerange_is_ram,3,P
 pebs_update_adaptive_cfg,3,P
@@ -98,6 +102,7 @@ ptrace_stop,3,P
 pull_dl_task,3,P
 pull_rt_task,3,P
 put_mnt_ns,3,P
+remove_waiter,3,P
 requeue_task_rt,3,P
 set_user,3,P
 setup_pebs_time,3,P
@@ -136,6 +141,7 @@ __memblock_reserve,2,P
 __migrate_task,2,P
 __p4_pmu_enable_event,2,P
 __regset_get,2,P
+__rt_mutex_slowtrylock,2,P
 __sched_setaffinity,2,P
 __set_cyc2ns_scale,2,P
 __setup_APIC_LVTT,2,P
@@ -277,6 +283,8 @@ release_perfctr_nmi,2,P
 release_resource,2,P
 reserve_irq_vector_locked,2,P
 resource_is_exclusive,2,P
+rt_mutex_schedule,2,P
+rt_mutex_slowlock_block,2,P
 rto_next_cpu,2,P
 select_fallback_rq,2,P
 set_cpus_allowed_common,2,P
@@ -285,6 +293,7 @@ show_signal,2,P
 simple_strtol,2,P
 speculation_ctrl_update_tif,2,P
 sysfs_add_file_to_group,2,P
+task_blocks_on_rt_mutex,2,P
 task_rq_unlock,2,P
 task_set_jobctl_pending,2,P
 task_work_match,2,P
@@ -321,12 +330,20 @@ __cpuhp_remove_state_cpuslocked,1,P
 __cpuhp_state_add_instance_cpuslocked,1,P
 __do_trace_call_function_entry,1,P
 __do_trace_call_function_exit,1,P
+__do_trace_contention_begin.5500,1,P
+__do_trace_contention_begin.5507,1,P
+__do_trace_contention_end.5501,1,P
+__do_trace_contention_end.5508,1,P
 __do_trace_emulate_vsyscall,1,P
 __do_trace_irq_matrix_remove_reserved,1,P
 __do_trace_irq_work_entry,1,P
 __do_trace_irq_work_exit,1,P
 __do_trace_page_fault_kernel,1,P
 __do_trace_page_fault_user,1,P
+__do_trace_pm_qos_add_request,1,P
+__do_trace_pm_qos_remove_request,1,P
+__do_trace_pm_qos_update_request,1,P
+__do_trace_pm_qos_update_target,1,P
 __do_trace_tasklet_entry,1,P
 __do_trace_tasklet_exit,1,P
 __do_trace_vector_alloc,1,P
@@ -356,6 +373,7 @@ __ptrace_detach,1,P
 __ptrace_link,1,P
 __put_task_struct,1,P
 __release_child_resources,1,P
+__rt_mutex_start_proxy_lock,1,P
 __setparam_dl,1,P
 __sys_setfsgid,1,P
 __sys_setfsuid,1,P
@@ -458,6 +476,8 @@ cppc_get_reg_val,1,P
 cpu_detect,1,P
 cpu_detect_cache_sizes,1,P
 cpu_init_topology,1,P
+cpu_latency_qos_init,1,P
+cpu_latency_qos_update_request,1,P
 cpu_parse_early_param,1,P
 cpu_set_bug_bits,1,P
 cpu_smt_sysfs_init,1,P
@@ -663,6 +683,7 @@ kernel_add_sysfs_param,1,P
 kernel_halt,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
+kstrtoint_from_user,1,P
 kstrtos16,1,P
 kstrtou16,1,P
 ksys_setsid,1,P
@@ -795,6 +816,9 @@ restore_ioapic_entries,1,P
 ring_buffer_record_off,1,P
 romchecksum,1,P
 romsignature,1,P
+rt_mutex_handle_deadlock,1,P
+rt_mutex_postunlock,1,P
+rt_mutex_slowtrylock,1,P
 rt_task_fits_capacity,1,P
 rto_push_irq_work_func,1,P
 run_crash_ipi_callback,1,P
@@ -834,6 +858,7 @@ should_flush_tlb,1,P
 sigaction_compat_abi,1,P
 sighand_ctor,1,P
 siginfo_layout,1,P
+simple_read_from_buffer,1,P
 simple_strtoull,1,P
 smp_scan_config,1,P
 smp_text_poke_int3_handler,1,P
@@ -900,6 +925,7 @@ version_sysfs_builtin,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
 wake_q_add_safe,1,P
+wake_up_all_idle_cpus,1,P
 walk_system_ram_range,1,P
 work_for_cpu_fn,1,P
 work_on_cpu_key,1,P
