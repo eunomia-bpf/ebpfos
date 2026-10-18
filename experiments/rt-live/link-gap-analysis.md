@@ -1,0 +1,90 @@
+# Link the complete-load offers in scoped arrival batches
+
+**Batch01: whole-image named union2,626→2,631 (+5).** Five new functions link
+and restore in separate normal and injected-failure KVM boots; the separate
+native boot supplies the workload oracle. This is a union of scoped cohorts,
+not2,631 simultaneously active functions. RT's largest common cohort stays2,518.
+[Batch headline](link-gap-data/batch-01/headline.csv),
+The current ledger readback is2,633 after concurrent lane additions;
+the five names above remain this batch's contribution.
+[Current scoped totals](link-gap-data/batch-01/headline-current.csv),
+[actual functions](link-gap-data/batch-01/functions.csv),
+[arms](link-gap-data/batch-01/arms.csv).
+
+The frozen coordinator-stage input contains4,206 complete-load offers, rather
+than all4,273 own-body admissions. A helper can fail after the original body
+passes. Of the4,206 names,2,471 overlap the2,626 linked-name ledger and1,735 do
+not. Thus simple subtraction of the two headline totals does not describe the
+actual offered gap. Newer WK arrivals do not alter this frozen intake.
+No whole-image compilation/verifier census is duplicated.
+
+The first cut takes128 names with a site reported by the retained entry planner.
+The ordinary compiler emits61;67 retain preparation/ABI/entry checks. KVM admits
+and cold-links five;56 retain real runtime refusals. Each outcome names its
+actual reason, with no verifier budget or semantic change.
+[All128 outcomes](link-gap-data/batch-01/link-outcomes.csv),
+[classes](link-gap-data/batch-01/link-classes.csv),
+[verifier stops](link-gap-data/batch-01/load-refusals.csv).
+
+The new names are __device_links_supplier_defer_sync,arch_register_cpu,
+arch_scale_cpu_capacity,atkbd_attr_is_visible and atom_get_val. Both switched
+arms restore all five;50 target-byte checks agree, and the workload is reaped
+through ECHILD before program release. Complete BusyBox workload bodies match
+native:2 native,12 normal (two after final publication),nine forced. The forced
+183-byte tail is not a complete body. No individual pointer/state differential
+is inferred from the workload comparison.
+[Entry bytes](link-gap-data/batch-01/entry-bytes.csv),
+[workload](link-gap-data/batch-01/workload.csv),
+[process drain](link-gap-data/batch-01/workload-retirement.csv).
+
+Sampling was requested automatically for16 offered functions. The native boot
+retains2,109 instrumented spans; none of the selected offered functions produces
+a compiled timing sample. Consequently **all five new functions' per-call
+median/tail and individual differentials remain unmeasured**, rather than zero.
+The sampling result is explicit and will guide later sampling of admitted
+survivors. These observer spans would include instrumentation and callees;
+they would not isolate direct-binding overhead.
+[Sample costs](link-gap-data/batch-01/sampled-costs.csv),
+[scalar differential coverage](link-gap-data/batch-01/sampled-differentials.csv),
+[per-function status](link-gap-data/batch-01/functions.csv).
+
+## Preserve source-image identities and real refusals
+
+An initial host copy lost executable modes; all128 preparations stopped before
+execution. After restoring modes, the first setup incorrectly treated the final
+WK units as bound to the older admission BTF. WK's actual identity receipt says
+these final units are bound to runtime358 (vmlinux SHA256
+a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0).
+The initial preparation and three boots remain a wrong-source-image diagnostic;
+they supply no accepted link or differential credit. The entire128-name cut was
+prepared and run again with the recorded source image. The final five links and
+runtime-refusal totals happen to be the same; no loading gain is attributed to
+correcting this setup mistake.
+
+The generic [offer importer](ondemand_intake.py) now compares the provided
+source BTF with the producer's recorded final-unit BTF before materializing an
+available unit. This protects image-relative BTF/kfunc IDs from an older,
+possibly layout-compatible image. Historical offers without that receipt retain
+their explicit source-image contract. Four focused host tests pass; all128 actual
+mismatched offers now refuse before materialization. No call-path operation,
+compiler body, verifier rule or execution budget is changed. The ledger reader
+uses its existing full activation/decoded-target/restoration checks to discover
+these scoped RT arrival batches without replacing the common RT cohort.
+
+The retained site planner also predates the reservation and native-result
+checks in current source. Its initial site-only classification is diagnostic,
+not a callable-contract verdict. A current reader and a report-driven use of
+the existing native entry-padding rule are being checked against the missing
+site class. Their generated image has not yet earned execution/linking credit
+in this batch. Missing sites, entry checks and runtime refusals stay distinct;
+functions with no successful complete receipt remain native.
+
+## Evidence
+
+Raw: `results/rt-link-gap-20261018-01/batch-01/`. The input/output replay archives
+retain the actual source/authority/compiler and runtime closure, all native,
+normal and forced outputs, and initial setup diagnostics. Accepted five canonical
+object/IR/field triples remain under artifacts/. All three accepted boots use
+the same retained four-CPU/2GiB L1-enabled Linux7.1.8#358 image, with TSC selected;
+the native oracle is a separate boot, not a new stock build. No all-eBPF closure,
+zero-overhead, new per-process algorithm or PoC5/6 acceptance is claimed.

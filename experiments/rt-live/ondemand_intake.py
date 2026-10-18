@@ -97,13 +97,24 @@ def intake_offers(offers, image, out, previous=()):
    gzip.decompress(data) if path.suffix=='.gz' else data)))
  selected={}
  for offer in offers:
-  for row in csv.DictReader(offer.open()):
-   if row['complete_load_admitted']=='1' and row['function'] not in attempted:
-    selected[row['function']]=dict(row,verdict=str(offer))
- manifest=[]
+  with offer.open() as stream:
+   for row in csv.DictReader(stream):
+    if row['complete_load_admitted']=='1' and row['function'] not in attempted:
+     selected[row['function']]=dict(row,verdict=str(offer))
+ manifest=[];source_image_digest=None;identities={}
  for index,(name,row) in enumerate(sorted(selected.items())):
   record=dict(id=index,function=name,source_own_admitted=True,verdict=row['verdict'],status='source_refused',module='unknown',source_file='')
   try:
+   # Final units carry image-relative BTF/kfunc IDs. An older source-producer
+   # image can be layout-compatible yet silently renumber those identities.
+   # Use the producer's recorded final-unit image when that receipt exists.
+   identity=Path(row['unit']).parent.parent/'identity.json.gz'
+   if identity.is_file():
+    if identity not in identities:
+     identities[identity]=json.loads(gzip.decompress(identity.read_bytes()))['input']['btf']
+    if source_image_digest is None:source_image_digest=hashlib.sha256(image.read_bytes()).hexdigest()
+    if identities[identity]!=source_image_digest:
+     raise ValueError('final-unit source BTF differs from producer image: '+str(identity))
    payload=gzip.decompress(Path(row['unit']).read_bytes());unit=units/(str(index)+'.bc');unit.write_bytes(payload)
    file,module=source_location(unit,name)
    # These are already-lowered units. Their actual authority and type image

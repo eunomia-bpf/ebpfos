@@ -1,0 +1,6 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+drivers/base,__device_links_supplier_defer_sync,1,18446744072098939900,18446744072098940312,18446744071582009012,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/base,arch_register_cpu,1,18446744072098944272,18446744072098944948,18446744071584643060,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel/cpu,arch_scale_cpu_capacity,1,18446744072098945176,18446744072098945568,18446744071581346084,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/input/keyboard,atkbd_attr_is_visible,1,18446744072098950036,18446744072098950536,18446744071584412916,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/cpufreq,atom_get_val,1,18446744072098954932,18446744072098955552,18446744071584500916,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
