@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+20624,mtree_range_walk,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',56,V
+20625,mte_dead_walk,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,V
+20626,mas_wr_walk_descend,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+20627,mas_alloc_nodes,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20628,mas_wr_store_type,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+20629,mtree_store,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20630,mtree_load,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",40,V
+20631,__do_trace_ma_read,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+20632,mtree_insert_range,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20633,mtree_insert,0,not_compiled,,native-boundary,,V
+20634,mtree_erase,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",48,V
+20635,mas_erase,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,36,V
+20636,mtree_dup,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20637,mas_dup_build,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20638,mas_dup_free,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20639,mtree_destroy,1,admitted,0,,,
+20640,__mt_destroy,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20641,mtree_alloc_rrange,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20642,mas_empty_area_rev,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,48,V
+20643,mtree_alloc_range,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20644,mas_empty_area,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,44,V
+20645,mas_skip_node,1,rejected,-13,pointer_provenance: # #-bit pointer arithmetic prohibited,22,V
+20646,mtree_alloc_cyclic,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20647,mas_alloc_cyclic,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20648,mt_prev,0,not_compiled,,"native-boundary: native inline __preempt_count_add in mt_prev: refused frame: non-scalar, computational or ",,V
+20649,mas_prev,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,V
+20650,mas_prev_setup,1,admitted,0,,,
+20651,mas_prev_slot,1,rejected,-13,pointer_provenance: # #-bit pointer arithmetic prohibited,21,V
+20652,mas_state_walk,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,23,V
+20653,mas_prev_node,1,rejected,-13,pointer_provenance: # #-bit pointer arithmetic prohibited,54,V
+20654,mas_walk,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,39,U
+20655,mt_next,0,not_compiled,,"native-boundary: native inline __preempt_count_add in mt_next: refused frame: non-scalar, computational or ",,V
+20656,mas_next,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,V
+20657,mas_next_setup,1,admitted,0,,,
+20658,mas_next_slot,1,rejected,-13,pointer_provenance: # #-bit pointer arithmetic prohibited,24,V
+20659,mas_next_node,1,rejected,-13,pointer_provenance: # #-bit pointer arithmetic prohibited,40,V
+20660,mt_find_after,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),32,V
+20661,mt_find,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",44,V
+20662,mas_store_prealloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20663,mas_store,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20664,mas_prev_range,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,V
+20665,mas_preallocate,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20666,mas_pause,1,admitted,0,,,
+20667,mas_next_range,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,V
+20668,mas_find_rev,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,V
+20669,mas_find_rev_setup,1,admitted,0,,,
+20670,mas_find_range_rev,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,V
+20671,mas_find_range,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),89,V
+20672,mas_find,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),90,V
+20673,__mt_dup,0,not_compiled,,native-boundary,,V
+20674,maple_tree_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",16,V
+20675,__memcat_p,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",15,V
+20676,nmi_trigger_cpumask_backtrace,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20677,nmi_cpu_backtrace,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20678,objpool_init,0,not_compiled,,"native-boundary: native inline fls64 in objpool_init: refused frame: non-scalar, computational or multi-blo",,V
+20679,objpool_fini_percpu_slots,1,admitted,-13,,,
+20680,objpool_free,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20681,objpool_fini,0,not_compiled,,"native-boundary: native inline variable__ffs in objpool_fini: refused frame: non-scalar, computational or m",,V
+20682,objpool_drop,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in objpool_drop: refused frame: non-scalar, computatio",,V
+20683,plist_add,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,23,V
+20684,plist_del,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,20,V
+20685,plist_requeue,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,48,V
+20686,radix_tree_tagged,1,admitted,0,,,
+20687,radix_tree_tag_set,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,89,V
