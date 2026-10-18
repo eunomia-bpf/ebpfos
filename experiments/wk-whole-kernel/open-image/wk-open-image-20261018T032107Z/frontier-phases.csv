@@ -1,6 +1,6 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,2813,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1147,P
+compile,native-boundary: outside original function lacks a checked native binding,2837,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1148,P
 compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,732,U
 compile,codegen: unsupported argument ABI,93,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,26,V
@@ -26,15 +26,15 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,534,V
-compiled load,ownership: # must be referenced or trusted,413,U
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,205,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',200,V
-compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",128,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,543,V
+compiled load,ownership: # must be referenced or trusted,415,U
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,207,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',201,V
+compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",129,V
 compiled load,other: pointer store: destination is not writable,128,V
 compiled load,other: # type=scalar expected=fp,117,V
 compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),109,V
-compiled load,unresolved_symbol: unresolved extern or call binding,96,P
+compiled load,unresolved_symbol: unresolved extern or call binding,98,P
 compiled load,memory_bounds: access beyond BTF type bounds,84,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,82,V
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",72,V
@@ -45,14 +45,14 @@ compiled load,ownership: Unreleased reference id=# alloc_insn=#,46,U
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,45,V
 compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",41,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,36,V
-compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",35,V
+compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",36,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,35,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,34,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),26,V
 compiled load,other: pointer store: stored value is untrusted or expired,25,V
 compiled load,pointer_provenance: # invalid mem access '<symbol>',22,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),22,V
-compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,19,V
+compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,20,V
 compiled load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,18,V
 compiled load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,18,V
 compiled load,offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
@@ -61,6 +61,7 @@ compiled load,other: # is not a scalar,13,V
 compiled load,btf_metadata: pointer store: incompatible BTF pointee,12,V
 compiled load,other: arg1 expected pointer to func,12,V
 compiled load,memory_alignment: misaligned access off (#; #)+# size #,11,V
+compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,10,V
 compiled load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,9,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (map_value),9,V
 compiled load,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
@@ -77,7 +78,6 @@ compiled load,other: cannot access ptr member module with moff # in struct (anon
 compiled load,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,5,V
 compiled load,other: kernel function notifier_chain_register args## pointer type PTR  is not supported,5,V
 compiled load,other: math between trusted_ptr_ pointer and # is not allowed,5,V
-compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,5,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
 compiled load,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,4,V
 compiled load,offset_bounds: value -# makes mem pointer be out of bounds,4,V
@@ -111,12 +111,14 @@ compiled load,other: kernel function kstrtoull args## pointer type INT unsigned 
 compiled load,other: kernel function kvfree args## pointer type UNKNOWN  is not supported,2,V
 compiled load,other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supported,2,V
 compiled load,other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
+compiled load,pointer_provenance: # bitwise operator &= on pointer prohibited,2,V
 compiled load,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V
 compiled load,stack: invalid write to stack # off=# size=#,2,U
 compiled load,verifier_limit: BPF program is too large. Processed # insn,2,U
 compiled load,btf_prototype: Arg## type UNION in <function>() is not supported yet.,1,V
 compiled load,btf_prototype: arg## fixed memory cannot erase typed write authority,1,V
+compiled load,"component_link: br i1 %#, label %scalar_allowed, label %scalar_outside, !dbg !#",1,SC
 compiled load,global_linkage: callback function not static,1,V
 compiled load,"lock_state: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",1,U
 compiled load,lock_state: kernel function __wake_up_common_lock args## pointer type UNKNOWN  is not supported,1,U
@@ -167,7 +169,6 @@ compiled load,other: kernel function trace_seq_puts args## pointer type INT char
 compiled load,other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
 compiled load,other: same insn cannot be used with different pointers,1,V
 compiled load,other: variable ? access var_off=(#; #) disallowed,1,V
-compiled load,pointer_provenance: # bitwise operator &= on pointer prohibited,1,V
 compiled load,pointer_provenance: # invalid mem access 'mem_or_null',1,V
 compiled load,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1,V
 compiled load,pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
