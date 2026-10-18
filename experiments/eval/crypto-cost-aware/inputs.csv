@@ -1,0 +1,7 @@
+role,path,sha256,bytes
+machine image,/workspaces/repository/results/rt-task-sleeping-20261017-01/execution-image/bzImage,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,3453952
+original retained body,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-crypto-cost-aware-20261018T083725Z/v0.o,a6ad0c88a510b4d327b5f983a1b6227115a79fd9810e8386f47923af0059eef1,209848
+proposal retained body,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-crypto-cost-aware-20261018T083725Z/v1.o,69c7350619c9850d9d988606c69d3943e67b668e4b7b1f71e38b0ad79c4e262a,213232
+unchanged crypto client,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-crypto-cost-aware-20261018T083725Z/crypto-client,84c34c99221b9155bfe40458354609eb21dedd7c1660469c2ba03b81465d8ef7,21912
+cost-aware controller,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-crypto-cost-aware-20261018T083725Z/controller,cccb51364b3f1e4b490c603e6ec7022a841fdd8e1a9d37ba9a6c0add0e4ea597,6973336
+counted controller,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-crypto-cost-aware-20261018T083725Z/controller-counted,d6a3185efcce1b40ebfd5b9dcde386bc418aa04340dcfd2493440c3804462047,6973440

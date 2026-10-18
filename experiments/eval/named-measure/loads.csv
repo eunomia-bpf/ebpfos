@@ -1,0 +1,5 @@
+arm,file,attempt,log_level,log_capacity,log_bytes,load_rc,program_fd,retry
+counted,candidate1-manager.load-attempts.csv.gz,0,1,16777216,101,0,13,0
+counted,candidate1.load-attempts.csv.gz,0,1,16777216,172,0,9,0
+priced,candidate1-manager.load-attempts.csv.gz,0,1,16777216,101,0,13,0
+priced,candidate1.load-attempts.csv.gz,0,1,16777216,172,0,9,0

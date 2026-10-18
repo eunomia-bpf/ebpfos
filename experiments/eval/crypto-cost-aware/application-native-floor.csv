@@ -1,0 +1,9 @@
+arm,target,version,phase,job_median_ns,separate_native_same_phase_median_ns,ratio,scope
+unlocked-forward,unlocked,1,1,19879504.5,18787891.5,1.0581019429455403,same inputs/image/clock; independent guests and loaded residency differ; not a causal binding price
+unlocked-forward,unlocked,2,3,11688515.5,18323316.5,0.6379039242159027,same inputs/image/clock; independent guests and loaded residency differ; not a causal binding price
+unlocked-reverse,unlocked,2,1,10988594.5,18787891.5,0.5848764082973334,same inputs/image/clock; independent guests and loaded residency differ; not a causal binding price
+unlocked-reverse,unlocked,1,3,19941666.0,18323316.5,1.0883218657495766,same inputs/image/clock; independent guests and loaded residency differ; not a causal binding price
+locked-forward,locked,1,1,11327762.5,14802898.0,0.7652395159380279,same inputs/image/clock; independent guests and loaded residency differ; not a causal binding price
+locked-forward,locked,2,3,11165554.5,12352974.5,0.9038757831160422,same inputs/image/clock; independent guests and loaded residency differ; not a causal binding price
+locked-reverse,locked,2,1,11024980.0,14802898.0,0.7447852440785582,same inputs/image/clock; independent guests and loaded residency differ; not a causal binding price
+locked-reverse,locked,1,3,11270610.5,12352974.5,0.9123802935074463,same inputs/image/clock; independent guests and loaded residency differ; not a causal binding price

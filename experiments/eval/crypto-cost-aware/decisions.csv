@@ -1,0 +1,9 @@
+arm,wins,samples,median_gain,projected_credit_ns,qualification_ns,future_jobs,keep,errors,scope,known_cost_ns,predecision_guest_ns,charged_cost_ns,guest_only_keep
+unlocked-native,0,12,-0.0686454,0,59812,100,0,0,global memory-policy trial; arbitrary inner per-process binding unavailable,0,1513935059,1513935059,0
+unlocked-forward,12,12,0.360221,7.25316e+08,770404683,100,0,0,global memory-policy trial; arbitrary inner per-process binding unavailable,9237106138,2516609538,11753715676,0
+unlocked-reverse,12,12,0.359406,7.03493e+08,478313647,100,0,0,global memory-policy trial; arbitrary inner per-process binding unavailable,9237106138,2016878733,11253984871,1
+unlocked-counted,2,2,0.422515,2.0416e+07,367445140,2,0,0,global memory-policy trial; arbitrary inner per-process binding unavailable,0,710121007,710121007,0
+locked-native,3,12,-0.0528617,0,216815,100,0,0,global memory-policy trial; arbitrary inner per-process binding unavailable,0,1348233924,1348233924,0
+locked-forward,0,12,-0.0155172,0,685903435,100,0,0,global memory-policy trial; arbitrary inner per-process binding unavailable,9254405223,1910805944,11165211167,0
+locked-reverse,0,12,0.0015066,1.67596e+06,491064148,100,0,0,global memory-policy trial; arbitrary inner per-process binding unavailable,9254405223,1710725763,10965130986,0
+locked-counted,0,2,-0.0299614,0,803364256,2,0,0,global memory-policy trial; arbitrary inner per-process binding unavailable,0,1066890563,1066890563,0

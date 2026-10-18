@@ -1,0 +1,5 @@
+arm,paired_windows,paired_ratio_median,ratio_of_medians,scope
+counted,16,1.1723697595340732,1.1593003769995571,same-input invalid-munmap syscall windows; not ordinary inner-function binding cost
+native-after,16,1.003304259240688,1.0246954490102118,same-input invalid-munmap syscall windows; not ordinary inner-function binding cost
+native-before,16,1.0073678202450287,1.0017341028981823,same-input invalid-munmap syscall windows; not ordinary inner-function binding cost
+priced,16,1.0423726611084763,1.0411106005472692,same-input invalid-munmap syscall windows; not ordinary inner-function binding cost

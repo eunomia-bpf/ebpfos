@@ -1,0 +1,9 @@
+arm,setup_share_ns,preflight_share_ns,known_cost_ns,clock,scope
+locked-counted,0,0,0,CLOCK_MONOTONIC_RAW,shared measured setup/4 plus this stratum fresh preflight host wall/2; other historical/boot costs excluded
+locked-forward,2494533744,6759871479,9254405223,CLOCK_MONOTONIC_RAW,shared measured setup/4 plus this stratum fresh preflight host wall/2; other historical/boot costs excluded
+locked-native,0,0,0,CLOCK_MONOTONIC_RAW,shared measured setup/4 plus this stratum fresh preflight host wall/2; other historical/boot costs excluded
+locked-reverse,2494533744,6759871479,9254405223,CLOCK_MONOTONIC_RAW,shared measured setup/4 plus this stratum fresh preflight host wall/2; other historical/boot costs excluded
+unlocked-counted,0,0,0,CLOCK_MONOTONIC_RAW,shared measured setup/4 plus this stratum fresh preflight host wall/2; other historical/boot costs excluded
+unlocked-forward,2494533744,6742572394,9237106138,CLOCK_MONOTONIC_RAW,shared measured setup/4 plus this stratum fresh preflight host wall/2; other historical/boot costs excluded
+unlocked-native,0,0,0,CLOCK_MONOTONIC_RAW,shared measured setup/4 plus this stratum fresh preflight host wall/2; other historical/boot costs excluded
+unlocked-reverse,2494533744,6742572394,9237106138,CLOCK_MONOTONIC_RAW,shared measured setup/4 plus this stratum fresh preflight host wall/2; other historical/boot costs excluded

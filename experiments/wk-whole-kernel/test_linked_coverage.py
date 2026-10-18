@@ -5,6 +5,20 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_named_cost_uses_probe_free_windows_and_keeps_syscall_scope(self):
+        source=coverage.ROOT/'experiments/eval/named-measure'
+        value=coverage.named_measurement_call_cost(source)
+        self.assertIn('1.042× syscall',value)
+        self.assertIn('binding unmeasured',value)
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary)
+            for name in ['summary.csv','syscall-contrasts.csv']:shutil.copyfile(source/name,root/name)
+            path=root/'syscall-contrasts.csv';data=coverage.rows(path)
+            next(r for r in data if r['arm']=='counted')['paired_ratio_median']='999'
+            coverage.write(path,data);self.assertEqual(coverage.named_measurement_call_cost(root),value)
+            coverage.write(path,[r for r in data if r['arm']!='priced'])
+            with self.assertRaises(AssertionError):coverage.named_measurement_call_cost(root)
+
     def test_source_run_reference_accepts_the_observed_descriptive_label(self):
         for label in ['Raw:','Raw evidence:','Raw output:','Raw output is','Raw commands, complete verifier logs and three-arm outputs:']:
             self.assertEqual(coverage.raw_reference(label+' `results/checked-run/`, retained here.'),'results/checked-run')

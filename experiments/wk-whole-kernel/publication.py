@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import time
 
-INTERVAL = 900
+INTERVAL = 30 * 60
 
 
 def git(root, *args):
@@ -90,17 +90,11 @@ def _flush(root, path, state, now, completed_run=None):
     paths = state.get('paths', {})
     if not paths:
         return False
-    completed = False
-    if completed_run is not None:
-        import gzip
-        run = Path(completed_run)
-        completed = (run/'whole-run-audit.json.gz').is_file() and (run/'summary.json.gz').is_file()
-        if completed:
-            summary = json.loads(gzip.decompress((run/'summary.json.gz').read_bytes()))
-            completed = not summary.get('diagnostic', True)
-        if not completed:
-            raise ValueError('publication interval exception requires an audited completed full run')
-    if not completed and now-max(state.get('last', 0), last_publication(root)) < INTERVAL:
+    # Every WK publisher shares this limit, including completed full runs.
+    # The state timestamp avoids even a Git history read during cooldown.
+    if now-state.get('last', 0) < INTERVAL:
+        return False
+    if now-last_publication(root) < INTERVAL:
         return False
     # A changed shared file must be submitted again; never overwrite its edits.
     for name, expected in paths.items():
@@ -113,8 +107,7 @@ def _flush(root, path, state, now, completed_run=None):
     if difference.returncode not in (0, 1):
         raise RuntimeError('WK staged phase comparison failed')
     if difference.returncode == 1:
-        message = ('WK: publish completed whole-image counts and batched evidence' if completed
-                   else 'WK: publish batched lane evidence and verified steps')
+        message = 'WK: publish batched lane evidence and verified steps'
         output = git(root, 'commit', '--only', '-m', message, '--', *selected)
         import re
         match = re.search(rb'\[main ([0-9a-f]+)\]', output)
@@ -135,16 +128,28 @@ def _flush(root, path, state, now, completed_run=None):
     return True
 
 
+def submit_locked(root, path, paths, *, completed_run=None, now=None):
+    """Submit while holding locked(root), including shared report edits."""
+    root = Path(root)
+    state = json.loads(path.read_text()) if path.exists() else dict(paths={})
+    requested = {}
+    for name in paths:
+        name = str(name)
+        source = root/name
+        if source.suffix == '.csv' and source.stat().st_size > 1_000_000:
+            raise ValueError('WK evidence CSV exceeds 1 MB: '+name)
+        requested[name] = digest(source.read_bytes())
+    state.setdefault('paths', {}).update(requested)
+    save(path, state)
+    _flush(root, path, state, time.time() if now is None else now, completed_run)
+    return published(root, requested)
+
+
 def submit(root, paths, *, completed_run=None, now=None):
     """Queue exact selected paths; defer without stopping compilation or KVM."""
     root = Path(root)
     with locked(root) as path:
-        state = json.loads(path.read_text()) if path.exists() else dict(paths={})
-        requested = {name:digest((root/name).read_bytes()) for name in paths}
-        state.setdefault('paths', {}).update(requested)
-        save(path, state)
-        _flush(root, path, state, time.time() if now is None else now, completed_run)
-        return published(root, requested)
+        return submit_locked(root, path, paths, completed_run=completed_run, now=now)
 
 
 def flush(root, now=None):

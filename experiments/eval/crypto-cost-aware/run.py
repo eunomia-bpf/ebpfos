@@ -51,7 +51,7 @@ def run(target,arm):
   for v in [1,2]:
    rows=[r for r in windows if int(r['active_version'])==v];assert len(rows)==2
    if target=='unlocked':assert all(int(r['original_calls'if v==1 else'proposed_calls'])>0 for r in rows)
-  attempt=json.loads(gzip.decompress((raw/(target+'-counted-attempt.json.gz')).read_bytes()));setup_share=(s['setup_ns']+3)//4;preflight_share=(attempt['host_guest_wall_ns']+1)//2
+  attempt=json.loads(gzip.decompress((raw/(target+'-counted-attempt.json.gz')).read_bytes()));setup_share=s['setup_ns']//4;preflight_share=attempt['host_guest_wall_ns']//2
  known=setup_share+preflight_share;cost=build/(label+'-known-cost.ns');cost.write_text(str(known)+'\n');budget=dict(arm=label,setup_share_ns=setup_share,preflight_share_ns=preflight_share,known_cost_ns=known,clock='CLOCK_MONOTONIC_RAW',scope='shared measured setup/4 plus this stratum fresh preflight host wall/2; other historical/boot costs excluded');pack(raw/(label+'-budget.json.gz'),budget)
  sys.path.insert(0,str(build/'source/experiments/rt-live'));from component_run import guest
  files={n:build/n for n in ['manager.o','observer.o','v0.o','v1.o','fields-v0.tsv','fields-v1.tsv','site.json','sample-plan.json','crypto-client']};files['controller']=build/('controller-counted'if arm=='counted'else'controller');files['known-cost.ns']=cost

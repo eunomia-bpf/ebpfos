@@ -41,7 +41,7 @@ class TerminalRetention(unittest.TestCase):
             self.assertEqual(gzip.decompress((run/'units/1.bc.gz').read_bytes()), b'units1')
             self.assertFalse((run/'units/2.bc.gz').is_symlink())
 
-    def test_two_collections_one_phase_commit_with_fifteen_minute_cooldown(self):
+    def test_two_collections_one_phase_commit_with_thirty_minute_cooldown(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); run = self.fixture(root)
             with patch.object(retention, 'ROOT', root), patch.object(retention, 'commit_publication') as commit:
@@ -49,24 +49,24 @@ class TerminalRetention(unittest.TestCase):
                 (run/'rows/2.json.gz').write_bytes(gzip.compress(json.dumps(dict(id=2, compiled=True)).encode()))
                 publisher.collect(); raw = publisher.active
                 self.assertEqual(len(list((raw/'steps').iterdir())), 2)
-                self.assertFalse(publisher.flush(now=999)); commit.assert_not_called()
-                self.assertTrue(publisher.flush(now=1000)); commit.assert_called_once()
+                self.assertFalse(publisher.flush(now=1899)); commit.assert_not_called()
+                self.assertTrue(publisher.flush(now=1900)); commit.assert_called_once()
                 self.assertFalse(raw.exists())
                 extract = (root/'docs/history/wk-runs'/(raw.name+'.csv')).read_text()
                 self.assertIn('total,steps,2,', extract); self.assertIn('total,unique_inputs,4,', extract)
                 self.assertEqual(len(commit.call_args.args[0]), 2)
                 self.assertLess(len(extract.encode()), 1_000_000)
-                # A further phase cannot publish during the next fifteen minutes.
+                # A further phase cannot publish during the next thirty minutes.
                 pending = root/'results/wk-input-retention-phase-next'; pending.mkdir()
                 publisher.pending.append(pending)
-                self.assertFalse(publisher.flush(now=1899)); commit.assert_called_once()
+                self.assertFalse(publisher.flush(now=3699)); commit.assert_called_once()
 
     def test_failed_push_retains_entire_phase_and_cooldown_does_not_advance(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); run = self.fixture(root)
             with patch.object(retention, 'ROOT', root), patch.object(retention, 'commit_publication', side_effect=RuntimeError('push failed')):
                 publisher = self.publisher(root, run); publisher.collect(); raw = publisher.active
-                with self.assertRaisesRegex(RuntimeError, 'push failed'): publisher.flush(now=1000)
+                with self.assertRaisesRegex(RuntimeError, 'push failed'): publisher.flush(now=1900)
                 self.assertTrue(raw.exists()); self.assertEqual(publisher.last, 100)
                 self.assertTrue((raw/'steps/000000/operation.json.gz').exists())
                 self.assertEqual(gzip.decompress((run/'units/1.bc.gz').read_bytes()), b'units1')
@@ -78,8 +78,8 @@ class TerminalRetention(unittest.TestCase):
                 publisher = self.publisher(root, run); publisher.collect(); raw = publisher.active
                 restarted = self.publisher(root, run)
                 self.assertEqual(restarted.active, raw)
-                self.assertFalse(restarted.flush(now=999)); commit.assert_not_called()
-                self.assertTrue(restarted.flush(now=1000)); commit.assert_called_once()
+                self.assertFalse(restarted.flush(now=1899)); commit.assert_not_called()
+                self.assertTrue(restarted.flush(now=1900)); commit.assert_called_once()
 
     def test_persisted_completion_time_extends_git_timestamp_cooldown(self):
         with tempfile.TemporaryDirectory() as tmp:

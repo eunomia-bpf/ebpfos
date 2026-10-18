@@ -9,7 +9,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from report import cause,owner
 from verifier_diagnostics import classify
 from module_readiness import table_parts
-from publication import locked,git,save
+from publication import locked,submit_locked
 OUT=ROOT/'docs/history/wk-runs/wk-open-image-hint-triage-20261017'
 GROUPS=('hint-able','not hint-able','unknown')
 PRODUCER_FIELDS=('producer_register','producer_state','producer_instruction','producer_native_call','producer_source','producer_kind','producer_detail')
@@ -333,13 +333,7 @@ def refresh(raw,commit=False):
    marker=next(x for x in text.splitlines()if x.startswith('All-eBPF closure-complete:'));text=text.replace(marker,marker+'\n\n'+line)
   status.write_text(text)
   selected=[str(p.relative_to(ROOT))for p in out_files(out)]+['experiments/wk-whole-kernel/STATUS.md']
-  if commit and git(ROOT,'status','--porcelain','--',*selected):
-   git(ROOT,'add','--',*selected);git(ROOT,'diff','--cached','--check','--',*selected)
-   output=git(ROOT,'commit','--only','-m',f"WK: classify batch{snapshot['through_batch']} unverified: hints {snapshot['hint_able']}/{snapshot['not_hint_able']}/{snapshot['unknown']}; conditional ceiling",'--',*selected)
-   identity=re.search(rb'\[main ([0-9a-f]+)\]',output)[1].decode();git(ROOT,'push','origin','main');git(ROOT,'merge-base','--is-ancestor',identity,'origin/main')
-   state=json.loads(phase.read_text());state['last']=time.time()
-   for p in selected:state.get('paths',{}).pop(p,None)
-   save(phase,state)
+  if commit:submit_locked(ROOT,phase,selected)
   return snapshot
 
 def out_files(out=OUT):return sorted(p for p in out.iterdir()if p.is_file())

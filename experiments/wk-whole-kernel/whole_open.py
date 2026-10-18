@@ -42,6 +42,12 @@ def class_rows(rows):
 
 
 def publish(runner, args, raw, identity, rows, roots, number, batch, audit):
+    from publication import locked
+    with locked(runner.ROOT) as phase:
+        return _publish(runner,args,raw,identity,rows,roots,number,batch,audit,phase)
+
+
+def _publish(runner, args, raw, identity, rows, roots, number, batch, audit, phase):
     from report import cause, owner
     root=runner.ROOT
     out=root/'experiments/wk-whole-kernel/open-image'/raw.name
@@ -100,9 +106,8 @@ committed compiler changes trigger the next content-addressed refresh after the 
     else:lines[existing]=line
     status.write_text('\n'.join(lines)+'\n')
     selected_paths=[table,offers,totals,causes,analysis,status]
-    subprocess.run([sys.executable,'-P','/tmp/wk-commit-explicit-step.py',
-        f'WK: open-image batch {number}; {counts["own_body_admitted"]} named own admissions handed to RT',
-        *[str(p.relative_to(root)) for p in selected_paths]],cwd=root,check=True)
+    from publication import submit_locked
+    submit_locked(root,phase,[str(p.relative_to(root)) for p in selected_paths])
     runner.packed(raw/'stream-publication.json.gz',json.dumps(dict(counts=counts,
         batch=number,analysis=str(analysis.relative_to(root)),rt_list=str(offers.relative_to(root)))).encode())
     return counts

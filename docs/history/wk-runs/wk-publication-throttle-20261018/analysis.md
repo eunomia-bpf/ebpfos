@@ -1,0 +1,9 @@
+# Shared WK publication interval, 2026-10-18
+
+The classification, linked-coverage and whole-image/frontier publishers bypassed the existing publication service and committed each update. The service itself used15 minutes and exempted completed full runs. All WK publication paths now enter one durable1800-second queue, including scoped result/retirement publishers and supervisor launch/failure reports. Classification batches, per-function CSVs, RT offers and STATUS continue refreshing locally. One explicit-path commit publishes accumulated evidence at the next eligible window;push retries reuse an existing commit. No completed-run exception remains.
+
+Four reporting watchers were stopped and restarted with the corrected code. The active frozen whole-image controller and its supervisor were preserved. Their already-loaded callers invoke a temporary legacy helper;that helper now delegates to the same tracked publication service. New controllers use that service directly. The cache collector remains active. There is no compiler, verifier or KVM behavior change.
+
+[Host controls](checks.csv) cover411 successive classification updates with zero Git mutations before the deadline,one combined commit at1800 seconds,restart persistence,concurrent publishers,failed-push recovery,foreign staging preservation,changed shared files and completed-run deferral. All73 focused tests pass. These are host publication controls,not kernel execution evidence. The earlier three-hour history and restarted-process record are compressed under`results/wk-open-image-20261018T032107Z/publication-throttle/`;the extracted counts use a frozen HEAD and a rolling window distinct from the coordinator's earlier411-commit observation.
+
+The repair itself is queued with the other accumulated WK paths. It obeys the same interval;raw evidence is retained until the associated analysis/extracts are actually pushed. No history rewrite or deletion of another lane's work was performed.

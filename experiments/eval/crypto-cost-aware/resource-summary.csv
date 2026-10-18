@@ -1,0 +1,21 @@
+target,arm,version,jobs,warm_vmas_min,warm_vmas_max,timed_vmas_min,timed_vmas_max,locked_kb_min,locked_kb_max,scope
+unlocked,native,0,60,31,31,31,31,0,0,fresh private process per job; no shared-mm/high-map resource claim
+unlocked,forward,0,36,31,31,31,31,0,0,fresh private process per job; no shared-mm/high-map resource claim
+unlocked,forward,1,12,31,31,31,31,0,0,fresh private process per job; no shared-mm/high-map resource claim
+unlocked,forward,2,12,33,33,33,33,0,0,fresh private process per job; no shared-mm/high-map resource claim
+unlocked,reverse,0,36,31,31,31,31,0,0,fresh private process per job; no shared-mm/high-map resource claim
+unlocked,reverse,1,12,31,31,31,31,0,0,fresh private process per job; no shared-mm/high-map resource claim
+unlocked,reverse,2,12,33,33,33,33,0,0,fresh private process per job; no shared-mm/high-map resource claim
+unlocked,counted,0,6,31,31,31,31,0,0,fresh private process per job; no shared-mm/high-map resource claim
+unlocked,counted,1,2,31,31,31,31,0,0,fresh private process per job; no shared-mm/high-map resource claim
+unlocked,counted,2,2,33,33,33,33,0,0,fresh private process per job; no shared-mm/high-map resource claim
+locked,native,0,60,33,33,33,33,4,4,fresh private process per job; no shared-mm/high-map resource claim
+locked,forward,0,36,33,33,33,33,4,4,fresh private process per job; no shared-mm/high-map resource claim
+locked,forward,1,12,33,33,33,33,4,4,fresh private process per job; no shared-mm/high-map resource claim
+locked,forward,2,12,33,33,33,33,4,4,fresh private process per job; no shared-mm/high-map resource claim
+locked,reverse,0,36,33,33,33,33,4,4,fresh private process per job; no shared-mm/high-map resource claim
+locked,reverse,1,12,33,33,33,33,4,4,fresh private process per job; no shared-mm/high-map resource claim
+locked,reverse,2,12,33,33,33,33,4,4,fresh private process per job; no shared-mm/high-map resource claim
+locked,counted,0,6,33,33,33,33,4,4,fresh private process per job; no shared-mm/high-map resource claim
+locked,counted,1,2,33,33,33,33,4,4,fresh private process per job; no shared-mm/high-map resource claim
+locked,counted,2,2,33,33,33,33,4,4,fresh private process per job; no shared-mm/high-map resource claim

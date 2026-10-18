@@ -1,0 +1,25 @@
+arm,workload,phase,linked,jobs,median_ns,min_ns,max_ns,scope
+counted,syscall,0,0,16,3028877.0,2870118,3350298,full subprocess/application wall; warmups excluded
+counted,syscall,1,1,16,3359588.5,3289737,3799887,full subprocess/application wall; warmups excluded
+counted,syscall,2,0,16,3009331.0,2918949,3152585,full subprocess/application wall; warmups excluded
+counted,crypto,0,0,16,17047973.0,16543957,31658397,full subprocess/application wall; warmups excluded
+counted,crypto,1,1,16,17733447.0,16642180,54973803,full subprocess/application wall; warmups excluded
+counted,crypto,2,0,16,16996332.5,16302393,19717373,full subprocess/application wall; warmups excluded
+native-after,syscall,0,0,16,3083525.0,2889386,3795306,full subprocess/application wall; warmups excluded
+native-after,syscall,1,0,16,3069285.0,2897116,3857798,full subprocess/application wall; warmups excluded
+native-after,syscall,2,0,16,3040729.0,2898936,3316006,full subprocess/application wall; warmups excluded
+native-after,crypto,0,0,16,19630542.0,17082189,43058351,full subprocess/application wall; warmups excluded
+native-after,crypto,1,0,16,18380863.5,16683870,59641059,full subprocess/application wall; warmups excluded
+native-after,crypto,2,0,16,18189559.5,17018778,21598382,full subprocess/application wall; warmups excluded
+native-before,syscall,0,0,16,3150224.0,3005755,9529288,full subprocess/application wall; warmups excluded
+native-before,syscall,1,0,16,3121938.0,2981315,8721911,full subprocess/application wall; warmups excluded
+native-before,syscall,2,0,16,3171444.5,3016546,3773332,full subprocess/application wall; warmups excluded
+native-before,crypto,0,0,16,19652884.5,17331189,55337840,full subprocess/application wall; warmups excluded
+native-before,crypto,1,0,16,25044772.5,17917182,37132722,full subprocess/application wall; warmups excluded
+native-before,crypto,2,0,16,19480825.5,17329549,24057386,full subprocess/application wall; warmups excluded
+priced,syscall,0,0,16,3117856.0,2895966,4214386,full subprocess/application wall; warmups excluded
+priced,syscall,1,1,16,2998268.5,2934867,3351267,full subprocess/application wall; warmups excluded
+priced,syscall,2,0,16,2973482.5,2891996,3059400,full subprocess/application wall; warmups excluded
+priced,crypto,0,0,16,18220665.0,16564178,28171901,full subprocess/application wall; warmups excluded
+priced,crypto,1,1,16,17835691.5,16503666,19898014,full subprocess/application wall; warmups excluded
+priced,crypto,2,0,16,17064353.5,16273311,21820856,full subprocess/application wall; warmups excluded

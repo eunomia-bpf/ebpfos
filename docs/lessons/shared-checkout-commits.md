@@ -498,3 +498,13 @@ The [October17 strict scheduler publication recovery](../../experiments/wk-whole
 
 
 WK's [single-headline publication/CSV](../history/wk-runs/wk-single-headline-20261018.md) catches a host-only self-wait:the selected-blob publisher owns .git/index.lock,then calls publication.git for rev-parse;that helper waits for every index lock,including its caller's. Interrupting the owned PID runs its finally block and releases only its own lock before any Git mutation. Use a direct read-only Git query inside a deliberately held shared-index critical section;keep private-index mutations separate. The initial script/diagnostic remain compressed in results/wk-open-image-20261017T055349Z/single-headline-initial-*.gz. No KVM call or verdict changes.
+
+
+## Per-batch publishers bypassed the shared interval, 2026-10-18
+
+WK classification, coverage, frontier and whole-image reports called direct commit helpers even though a central batching service existed. Updating that service alone therefore could not stop the history flood. The [repair and host controls](../history/wk-runs/wk-publication-throttle-20261018/analysis.md) route every WK publisher through one durable30-minute interval,remove the completed-run exception,and replace the helper used by the already-loaded controller. Restart the reporting watchers so they adopt the changed imports;preserve the active compiler/cache processes. A411-update temporary-Git regression produces no mutation before the deadline and one combined commit at1800 seconds;push retries reuse that commit. Local report refresh and admission measurement continue throughout. Explicit paths protect the other lanes' staging,but do not limit commit frequency.
+
+
+The [named measurement integration](../../experiments/eval/named-measure/analysis.md) finds concurrent RT named-client additions inentry_build.py after WK added its measurement helper. Explicit-path publication would include foreign hunks. WK removes that shared file fromits pending queue,moves only its owned helper tofunction_measure_build.py,andpreserves RT's live work. A fresh host rebuild isbyte-identical to the executed measurement client;the actual old recipe remains archived. Neither the shared index nor foreign work isreset.
+
+The same step's batched staged check then refuses an extra EOF blank line inthe newly relocated helper. A worktree diff before staging didnot inspect that then-untracked file. The actual refusal and[small extract](../../experiments/eval/named-measure/publication-check.csv) retain the stop before commit. Normalize the owned final newline andresubmit the same batch;foreign staging andall executed bytes remain unchanged.

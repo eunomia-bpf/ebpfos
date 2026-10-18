@@ -1,0 +1,9 @@
+metric,value
+measured_setup_ns,9978134978
+clock,CLOCK_MONOTONIC_RAW
+setup_shares,4
+counted_preflight_shares_per_stratum,2
+source_body_compilations,0
+new_controller_compilations,2
+canonical_copies,0
+future_jobs_per_priced_decision,100

@@ -1,0 +1,11 @@
+path,allocated_regular_file_bytes,removed
+.build/wk-whole-kernel/wk-open-image-20261018T032107Z/measurement,14688256,False
+results/wk-entry-reserved-source-20261018T081812Z/archive-summary.json.gz,4096,False
+results/wk-entry-reserved-source-20261018T081812Z/attribution-controls.json.gz,4096,False
+results/wk-entry-reserved-source-20261018T081812Z/entry,7516160,False
+results/wk-entry-reserved-source-20261018T081812Z/geometry-screen.json.gz,8192,False
+results/wk-entry-reserved-source-20261018T081812Z/independent-attribution-controls.gz,4096,False
+results/wk-entry-reserved-source-20261018T081812Z/independent-diagnostic-replay.json.gz,4096,False
+results/wk-entry-reserved-source-20261018T081812Z/independent-live-collector.gz,4096,False
+results/wk-entry-reserved-source-20261018T081812Z/retirement-script.py.gz,4096,False
+results/wk-entry-reserved-source-20261018T081812Z/selection.json.gz,4096,False

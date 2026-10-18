@@ -1,0 +1,8 @@
+metric,value,scope
+cache_allocated_bytes,189999955968,last completed collector
+cache_bound_bytes,200000000000,configured maximum; collector active
+cache_bounded,True,last completed collector
+filesystem_used_percent,81.64092174074422,host filesystem at readback
+active_census_build_bytes,825184256,allocated regular files; symlinks excluded
+scoped_build_bytes,35205120,allocated regular files; retained until evidence push
+pending_retirement_bytes,39342080,build plus older raw; no net-free-space claim

@@ -1,0 +1,5 @@
+function,version,cpu,calls
+__x64_sys_munmap,1,0,655380
+__x64_sys_munmap,1,1,0
+__x64_sys_munmap,1,2,0
+__x64_sys_munmap,1,3,0

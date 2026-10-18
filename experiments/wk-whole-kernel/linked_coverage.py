@@ -8,7 +8,7 @@ import os,re,subprocess,sys,time,traceback
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from publication import git,locked,save
+from publication import locked,submit_locked
 from scheduler_kinds import kind
 
 OUT=ROOT/'experiments/wk-whole-kernel/linked-coverage'
@@ -54,6 +54,16 @@ def dup3_task_call_cost(directory=None,route='task'):
     retention='; old graphs retained'if route=='direct'else''
     return f'dup3 {label} {min(ratios):.2f}–{max(ratios):.2f}× syscall (file/pipe); binding unmeasured{retention}'
 
+def named_measurement_call_cost(directory=None):
+    directory=directory or ROOT/'experiments/eval/named-measure'
+    if not(directory/'summary.csv').exists():return None
+    summary={r['metric']:r['value']for r in rows(directory/'summary.csv')}
+    if summary.get('boots')!='4':return None
+    assert int(summary['counted_compiled_entries'])>=655360
+    priced=[r for r in rows(directory/'syscall-contrasts.csv')if r['arm']=='priced']
+    assert len(priced)==1 and int(priced[0]['paired_windows'])==16
+    return f'munmap {float(priced[0]["paired_ratio_median"]):.3f}× syscall via named link; binding unmeasured'
+
 def scoped_call_cost(label,directory=None):
     """Retain a priced syscall scope without projecting it onto the module."""
     file_cost=dup3_task_call_cost()if directory is None else None
@@ -92,7 +102,8 @@ def scoped_call_cost(label,directory=None):
         assert {(r['arm'],r['baseline'])for r in overhead}=={(a,b)for a in ['forward','reverse']for b in ['before','after']}and len(overhead)==4
         ratios.extend(float(r['ratio'])for r in overhead)
         value=f'2 measured syscalls: {min(ratios):.2f}–{max(ratios):.2f}× (priority_max unstable); binding unmeasured'
-        return '; '.join([value]+([exec_cost]if exec_cost and label=='Whole image'else[])+([accounting_cost]if accounting_cost else[])+([file_cost]if file_cost and label=='Whole image'else[])+([direct_file_cost]if direct_file_cost and label=='Whole image'else[]))
+        named_cost=named_measurement_call_cost()if label=='Whole image'and include_specialization else None
+        return '; '.join([value]+([exec_cost]if exec_cost and label=='Whole image'else[])+([accounting_cost]if accounting_cost else[])+([file_cost]if file_cost and label=='Whole image'else[])+([direct_file_cost]if direct_file_cost and label=='Whole image'else[])+([named_cost]if named_cost else[]))
     return f'1 function: sched_yield {min(ratios):.2f}–{max(ratios):.2f}× syscall; binding unmeasured'
 
 def leading_classes(data,limit=8):
@@ -722,14 +733,7 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
 def refresh(commit=False):
     with locked(ROOT)as phase:
         data=collect();paths=render(data);relative=[str(p.relative_to(ROOT))for p in paths]
-        if commit and git(ROOT,'status','--porcelain','--',*relative):
-            git(ROOT,'add','--',*relative);git(ROOT,'diff','--cached','--check','--',*relative)
-            output=git(ROOT,'commit','--only','-m',f'WK: reconcile all checked lanes: {len(data["ledger"])} distinct linked functions; preserve cohort scope','--',*relative)
-            commit_id=re.search(rb'\[main ([0-9a-f]+)\]',output)[1].decode()
-            git(ROOT,'push','origin','main');git(ROOT,'merge-base','--is-ancestor',commit_id,'origin/main')
-            state=json.loads(phase.read_text());state['last']=time.time()
-            for name in relative:state.get('paths',{}).pop(name,None)
-            save(phase,state)
+        if commit:submit_locked(ROOT,phase,relative)
         return data
 
 def main():

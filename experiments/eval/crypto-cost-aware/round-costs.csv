@@ -1,0 +1,9 @@
+arm,host_guest_wall_ns,guest_round_ns,guest_qualification_ns,scope
+unlocked-native,16080535637,3319247283,59812,qualification excludes fixture setup and host compilation; round excludes fixture setup
+unlocked-forward,18725140197,4438758441,770404683,qualification excludes fixture setup and host compilation; round excludes fixture setup
+unlocked-reverse,17702170018,3837075617,478313647,qualification excludes fixture setup and host compilation; round excludes fixture setup
+unlocked-counted,13485144788,748153493,367445140,qualification excludes fixture setup and host compilation; round excludes fixture setup
+locked-native,19200787117,2563008412,216815,qualification excludes fixture setup and host compilation; round excludes fixture setup
+locked-forward,16124060078,3093980031,685903435,qualification excludes fixture setup and host compilation; round excludes fixture setup
+locked-reverse,15636753337,2856032341,491064148,qualification excludes fixture setup and host compilation; round excludes fixture setup
+locked-counted,13519742958,1100183695,803364256,qualification excludes fixture setup and host compilation; round excludes fixture setup

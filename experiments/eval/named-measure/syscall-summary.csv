@@ -1,0 +1,13 @@
+arm,phase,linked,windows,calls_per_window,median_ns,min_ns,max_ns,scope
+counted,0,0,16,32768,75.40023803710938,73.073974609375,84.93460083007812,invalid-munmap syscall batch; not isolated ordinary helper-call or binding cost
+counted,1,1,16,32768,86.6646728515625,84.90957641601562,92.870849609375,invalid-munmap syscall batch; not isolated ordinary helper-call or binding cost
+counted,2,0,16,32768,75.83711242675781,73.37460327148438,78.6417236328125,invalid-munmap syscall batch; not isolated ordinary helper-call or binding cost
+native-after,0,0,16,32768,75.35723876953125,72.90786743164062,88.29058837890625,invalid-munmap syscall batch; not isolated ordinary helper-call or binding cost
+native-after,1,0,16,32768,76.344970703125,73.60519409179688,102.94912719726562,invalid-munmap syscall batch; not isolated ordinary helper-call or binding cost
+native-after,2,0,16,32768,75.75123596191406,73.46878051757812,82.33554077148438,invalid-munmap syscall batch; not isolated ordinary helper-call or binding cost
+native-before,0,0,16,32768,78.63180541992188,75.64923095703125,219.09109497070312,invalid-munmap syscall batch; not isolated ordinary helper-call or binding cost
+native-before,1,0,16,32768,76.95939636230469,75.10479736328125,251.08978271484375,invalid-munmap syscall batch; not isolated ordinary helper-call or binding cost
+native-before,2,0,16,32768,77.38954162597656,75.25433349609375,84.60479736328125,invalid-munmap syscall batch; not isolated ordinary helper-call or binding cost
+priced,0,0,16,32768,75.27561950683594,72.88650512695312,82.31570434570312,invalid-munmap syscall batch; not isolated ordinary helper-call or binding cost
+priced,1,1,16,32768,76.74981689453125,74.58908081054688,84.29208374023438,invalid-munmap syscall batch; not isolated ordinary helper-call or binding cost
+priced,2,0,16,32768,74.68569946289062,72.95547485351562,76.01705932617188,invalid-munmap syscall batch; not isolated ordinary helper-call or binding cost

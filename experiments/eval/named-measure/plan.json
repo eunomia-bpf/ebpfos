@@ -1,0 +1,28 @@
+{
+  "functions": [
+    "__x64_sys_munmap"
+  ],
+  "rounds": 4,
+  "samples": 4,
+  "warmups": 1,
+  "workloads": [
+    {
+      "name": "syscall",
+      "argv": [
+        "/call-batch",
+        "@OUTPUT@"
+      ]
+    },
+    {
+      "name": "crypto",
+      "argv": [
+        "/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/",
+        "/crypto-client",
+        "@OUTPUT@",
+        "unlocked"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+arm,number,function,own_body_admitted,log,scope
+counted,1,__x64_sys_munmap,True,server/candidate1.verifier.gz,actual verifier prototype; checked native imports remain satisfied
+priced,1,__x64_sys_munmap,True,server/candidate1.verifier.gz,actual verifier prototype; checked native imports remain satisfied

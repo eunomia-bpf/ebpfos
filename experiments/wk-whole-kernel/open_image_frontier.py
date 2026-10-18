@@ -11,6 +11,7 @@ import sys
 import time
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from publication import locked,submit_locked
 from report import cause,enrich_compiler_failures
 from whole_open import class_rows,csv_bytes,verdict_record
 from module_readiness import table_parts
@@ -204,12 +205,10 @@ def main():
         number=read(args.raw/'stream-publication.json.gz')['batch']
         cursor=(str(args.raw.resolve()),number)
         if cursor!=last:
-            number,paths=render(args.raw)
-            relative=[str(p.relative_to(ROOT))for p in paths]
-            if args.commit and subprocess.check_output(['git','status','--porcelain','--',*relative],cwd=ROOT):
-                subprocess.run([sys.executable,'-P','/tmp/wk-commit-explicit-step.py',
-                    f'WK: published open-image frontier through batch{number}; preserve actual scope refusals and separate body/load PCs',
-                    *relative],cwd=ROOT,check=True)
+            with locked(ROOT) as phase:
+                number,paths=render(args.raw)
+                relative=[str(p.relative_to(ROOT))for p in paths]
+                if args.commit:submit_locked(ROOT,phase,relative)
             print(f'frontier through batch{number}; compiler calls0 KVM calls0',flush=True)
             last=cursor
         if not args.watch:return

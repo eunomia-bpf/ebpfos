@@ -1,0 +1,9 @@
+check,value,scope
+publication_interval_seconds,1800,One shared durable interval for every WK publisher
+classification_updates_before_deadline,411,Temporary Git repository; no add/commit/push before deadline
+commits_at_deadline,1,Latest classification plus another publisher in one explicit-path commit
+host_regression_tests_passed,73,Publication10;retention8;linked18;classification9;supervisor10;frontier2;evidence16
+restarted_reporting_watchers,4,Publication;linked coverage;frontier;classification
+whole_image_controller_restarts,0,PID4037171 and supervisor4018512 preserved
+observed_WK_commits_previous_three_hours,394,Frozen HEAD ba489dfdbde8b7c39aa20029b8eb2a31351809cc; Git commit timestamp >= 1792302486
+observed_classification_commits_previous_three_hours,103,Same frozen history; subset of WK commits

@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse,csv,gzip,hashlib,importlib.util,io,json,re,shutil,subprocess,sys,tarfile,time
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 STATE=ROOT/'.build/wk-whole-kernel/scheduler-bulk-bindings-current.json'
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,git,save,digest
+sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,git,submit_locked,digest
 import linked_coverage as coverage
 
 def read(p):return json.loads(gzip.decompress(p.read_bytes()))
@@ -14,13 +14,11 @@ def table(p,data):
   q=csv.DictWriter(f,fieldnames=list(data[0]),lineterminator='\n');q.writeheader();q.writerows(data)
  assert p.stat().st_size<=1000000,p
 
-def commit(message,selected):
+def commit(message,selected,phase):
  selected=list(dict.fromkeys(str(p.relative_to(ROOT))if isinstance(p,Path)else p for p in selected))
- for p in selected:
-  assert(ROOT/p).is_file()
-  if p.endswith('.csv'):assert(ROOT/p).stat().st_size<=1000000
- git(ROOT,'add','--',*selected);git(ROOT,'diff','--cached','--check','--',*selected)
- out=git(ROOT,'commit','--only','-m',message,'--',*selected);identity=re.search(rb'\[main ([0-9a-f]+)\]',out)[1].decode();git(ROOT,'push','origin','main');git(ROOT,'merge-base','--is-ancestor',identity,'origin/main');return identity,selected
+ if not submit_locked(ROOT,phase,selected):return None,selected
+ return git(ROOT,'rev-parse','HEAD').decode().strip(),selected
+
 
 def finish(wait=False):
  s=json.loads(STATE.read_text());raw=Path(s['raw']);work=Path(s['build']);arm=raw/'sched'
@@ -66,10 +64,9 @@ def finish(wait=False):
   new=coverage.scheduler_status_line(coverage.scheduler_gap(joined)['counts']);assert new
   text=text.replace(oldline,new);text=text.replace('The827-function strict bulk-binding cut is running;closure/cost/benefit claims remain separate.','The strict bulk-binding cut is complete;its native-boundary closure,cost and benefit scopes remain separate.');status.write_text(text)
   selected=[p for p in HERE.rglob('*')if p.is_file()and '__pycache__'not in p.parts]+generated+[ROOT/'experiments/wk-module-cut/module_inputs.py',ROOT/'experiments/wk-module-cut/run.py',ROOT/'docs/lessons/failure-cause-clustering.md']
-  result_commit,paths=commit(f"WK: publish strict scheduler {result['compiled']} compiled/{result['admitted']} own/{result['closure_complete']} closed; keep link and image scopes",selected)
-  flags=json.loads(phase.read_text());flags['last']=time.time()
-  for n in paths:flags.get('paths',{}).pop(n,None)
-  save(phase,flags)
+  result_commit,paths=commit(f"WK: publish strict scheduler {result['compiled']} compiled/{result['admitted']} own/{result['closure_complete']} closed; keep link and image scopes",selected,phase)
+  if result_commit is None:
+   s.update(phase='strict result queued for shared WK publication; raw retained');STATE.write_text(json.dumps(s));return
  s.update(phase='strict cut complete; all analysis/extracts pushed; retirement pending',result_commit=result_commit);STATE.write_text(json.dumps(s))
  # Immutable evidence excludes the live join,whose membership keeps refreshing.
  evidence={str(p.relative_to(ROOT)):digest(p.read_bytes())for p in HERE.rglob('*')if p.is_file()and p.suffix in ['.md','.csv']and 'gap'not in p.relative_to(HERE).parts}
@@ -82,9 +79,7 @@ def finish(wait=False):
  p=HERE/'analysis.md';p.write_text(p.read_text()+f'\nAfter pushed result`{result_commit}`,the generic helper retires generated raw objects/units/load objects. [Owned-build retirement](strict-retirement.csv) removes{amount:,} allocated regular-file bytes,not net filesystem space freed. Compressed source/module inputs and real KVM evidence remain;only the main census build stays active.\n')
  with locked(ROOT)as phase:
   status=ROOT/'experiments/wk-whole-kernel/STATUS.md';text=status.read_text();oldline=next(x for x in text.splitlines()if x.startswith('Cache bound:'));status.write_text(text.replace(oldline,'Cache bound:**190/200GB**,collector active. Pushed scoped build and generated units retired;latest full scoped raws are scheduler/entry and switch-progress,plus minimal frozen replay inputs and the active census. Only the census build remains active. No canonical copies. [Coverage cadence: twice daily](../eval/agent-evolution/cadence.md). Inherited subprogram cap2048 versus upstream256 is unchanged.'))
-  cleanup,paths=commit(f'WK: retire pushed strict scheduler build ({amount} allocated bytes) and generated load units',[HERE/'analysis.md',HERE/'strict-retirement.csv',status]);flags=json.loads(phase.read_text());flags['last']=time.time()
-  for n in paths:flags.get('paths',{}).pop(n,None)
-  save(phase,flags)
- s.update(phase='strict cut and cleanup pushed; only census build active',cleanup_commit=cleanup);STATE.write_text(json.dumps(s));print(json.dumps(dict(result_commit=result_commit,cleanup_commit=cleanup,summary=summary,linked=len(joined['ledger']))),flush=True)
+  cleanup,paths=commit(f'WK: retire pushed strict scheduler build ({amount} allocated bytes) and generated load units',[HERE/'analysis.md',HERE/'strict-retirement.csv',status],phase)
+ s.update(phase='strict cut pushed; cleanup '+('pushed' if cleanup else 'queued for shared WK publication'),cleanup_commit=cleanup);STATE.write_text(json.dumps(s));print(json.dumps(dict(result_commit=result_commit,cleanup_commit=cleanup,summary=summary,linked=len(joined['ledger']))),flush=True)
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--wait',action='store_true');a=p.parse_args();finish(a.wait)

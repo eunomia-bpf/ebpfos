@@ -1,0 +1,6 @@
+question,result,limitation
+coverage,12 root instances; 0 new linked or witnessed names,all-eBPF closure unmeasured
+overhead,unchanged whole-job and mprotect-pair controls retain both orders,not isolated ordinary helper-call or binding cost
+switching,actual native/compiled targets checked; restore/release in all6 nonnative guests,API/journal walls are not isolated pause; global inner function
+safety,984 checked real-library jobs with state/COW/access/authentication/cleanup checks,bounded clients; explicit unlock not security-equivalent; no general shared-mm/state rollback proof
+usefulness,0 keeps; 4 cost-aware rejections on fixed100-job horizon,measured-loop lower bound; not an intrinsic minimal deployment-cost bound or full historical payback

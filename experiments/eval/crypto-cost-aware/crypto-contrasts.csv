@@ -1,0 +1,9 @@
+target,arm,version,application_internal_ns,native_neighbor_ns,ratio,scope
+unlocked,forward,1,15240798.0,15128340.5,1.007433564838126,crypto pairs and protection changes; not binding-only; fresh allocation per job
+unlocked,forward,2,8620178.5,14264486.5,0.6043104671170603,crypto pairs and protection changes; not binding-only; fresh allocation per job
+unlocked,reverse,1,14968357.0,13643203.5,1.0971292042957506,crypto pairs and protection changes; not binding-only; fresh allocation per job
+unlocked,reverse,2,8328037.0,13823387.0,0.6024599470448162,crypto pairs and protection changes; not binding-only; fresh allocation per job
+locked,forward,1,8474730.5,8445530.0,1.0034575094754266,crypto pairs and protection changes; not binding-only; fresh allocation per job
+locked,forward,2,8583172.5,8453289.5,1.0153647878734071,crypto pairs and protection changes; not binding-only; fresh allocation per job
+locked,reverse,1,8510611.0,8433060.0,1.009196068805392,crypto pairs and protection changes; not binding-only; fresh allocation per job
+locked,reverse,2,8458810.5,8447895.5,1.001292037762541,crypto pairs and protection changes; not binding-only; fresh allocation per job

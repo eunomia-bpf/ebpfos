@@ -38,7 +38,7 @@ def selection(run):
                 selected_paths=len(records), captured_allocated_bytes=sum(p['allocated_bytes'] for p in records))
 
 
-PUBLICATION_INTERVAL = 15 * 60
+from publication import INTERVAL as PUBLICATION_INTERVAL
 
 
 def commit_publication(paths):
@@ -84,7 +84,7 @@ def publish_phase(raw):
             'Closed compiler outputs share equal, validated compressed P9 blobs; their consumed '
             'paths and decoded bytes remain available throughout the phase under the live cache lease. '
             'The phase accumulates readbacks while the full batch continues, then publishes one commit, '
-            'with retention publications at least 15 minutes apart. Unused phase raw is deleted only '
+            'with retention publications at least 30 minutes apart. Unused phase raw is deleted only '
             'after its analysis and CSV are pushed and read back. Canonical IR/BTF/images remain in '
             'place. No compiler, KVM, verifier, admission or closure result is added by retention.\n')
     history = ROOT/'docs/history/wk-runs'; history.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,6 @@
+control,refused,expected_refusal,passed,new_KVM_calls
+unchanged,False,False,True,0
+failed_job,True,True,True,0
+mixed_clock,True,True,True,0
+changed_duration,True,True,True,0
+entry_mismatch,True,True,True,0

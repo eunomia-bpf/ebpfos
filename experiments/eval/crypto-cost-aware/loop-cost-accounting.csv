@@ -1,0 +1,6 @@
+metric,value,scope
+measured_shared_setup_ns,9978134978,consumed archive restoration and two changed controller builds; excludes historical source/client/image construction and evidence packaging
+two_counted_preflight_host_walls_ns,27004887746,observed complete host guest intervals
+allocated_known_setup_and_preflight_ns,36983022722,setup/4 per decision plus same-stratum preflight/2; integer truncation at most5ns total
+cost_rejections_after_qualification_only_shadow_keep,1,shadow uses new trial data; no extra executed legacy treatment
+actual_priced_future_jobs,400,"actual decision-controlled jobs,not an extrapolated horizon"

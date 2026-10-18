@@ -1,0 +1,5 @@
+arm,function,version,slot,rc
+unlocked-counted,is_mergeable_anon_vma,1,0,0
+unlocked-counted,is_mergeable_anon_vma,2,16,0
+locked-counted,is_mergeable_anon_vma,1,0,0
+locked-counted,is_mergeable_anon_vma,2,16,0

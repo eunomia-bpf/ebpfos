@@ -1,0 +1,2 @@
+observed_stop,repair,new_KVM_calls,execution_bytes_changed
+staged diff --check rejects new blank line at EOF,remove extra final blank line in owned Python helper,0,False

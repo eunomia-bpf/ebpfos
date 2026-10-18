@@ -1,0 +1,13 @@
+arm,version,function,btf_id,address,jit_offset,jit_bytes
+locked-counted,original,is_mergeable_anon_vma,22,18446744072098939912,57,498
+locked-counted,proposed,is_mergeable_anon_vma,22,18446744072098941096,57,705
+locked-forward,original,is_mergeable_anon_vma,22,18446744072098939920,57,498
+locked-forward,proposed,is_mergeable_anon_vma,22,18446744072098941100,57,705
+locked-reverse,original,is_mergeable_anon_vma,22,18446744072098939940,57,498
+locked-reverse,proposed,is_mergeable_anon_vma,22,18446744072098941064,57,705
+unlocked-counted,original,is_mergeable_anon_vma,22,18446744072098939956,57,498
+unlocked-counted,proposed,is_mergeable_anon_vma,22,18446744072098941092,57,705
+unlocked-forward,original,is_mergeable_anon_vma,22,18446744072098940208,57,498
+unlocked-forward,proposed,is_mergeable_anon_vma,22,18446744072098941064,57,705
+unlocked-reverse,original,is_mergeable_anon_vma,22,18446744072098939940,57,498
+unlocked-reverse,proposed,is_mergeable_anon_vma,22,18446744072098941100,57,705

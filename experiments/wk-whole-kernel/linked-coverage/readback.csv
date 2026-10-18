@@ -269,6 +269,12 @@ P-binding-class-20261018,decoded_nonzero_targets,1144
 P-binding-class-20261018,controller_errors,0
 P-binding-class-20261018,normal_restored,143
 P-binding-class-20261018,failure_restored,143
+P-binding-tail-20261018,functions,37
+P-binding-tail-20261018,entry_byte_checks,370
+P-binding-tail-20261018,decoded_nonzero_targets,296
+P-binding-tail-20261018,controller_errors,0
+P-binding-tail-20261018,normal_restored,37
+P-binding-tail-20261018,failure_restored,37
 P-cold-entry-selection-20261017,functions,12
 P-cold-entry-selection-20261017,entry_byte_checks,192
 P-cold-entry-selection-20261017,decoded_nonzero_targets,72

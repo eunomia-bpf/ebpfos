@@ -151,9 +151,8 @@ The prior closed-callee full batch022937 is superseded, with its partial evidenc
         # Do not leave the superseded batch labeled active.
         lines=[l.replace('Active022937:', 'Superseded022937:') for l in lines]
         status.write_text('\n'.join(lines)+'\n')
-        subprocess.run([sys.executable,'-P','/tmp/wk-commit-explicit-step.py',
-            'WK: launch sole checked open-boundary census of all 20965 originals',
-            str(analysis.relative_to(ROOT)),str(counts.relative_to(ROOT)),str(status.relative_to(ROOT))],cwd=ROOT,check=True)
+        from publication import submit
+        submit(ROOT,[str(p.relative_to(ROOT)) for p in [analysis,counts,status]])
         with (build/'controller.log').open('ab') as log:
             child=subprocess.Popen(argv,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
         record['pid']=child.pid
@@ -164,8 +163,8 @@ The prior closed-callee full batch022937 is superseded, with its partial evidenc
         write_packed(raw/'controller-exit.json.gz',dict(returncode=rc))
         if rc:
             with analysis.open('a') as s:s.write(f'\nController exited{rc}; exact failure remains in `{build}/controller.log`. No pending body receives a verdict.\n')
-            subprocess.run([sys.executable,'-P','/tmp/wk-commit-explicit-step.py',
-                'WK: retain interrupted open-image measurement without admission credit',str(analysis.relative_to(ROOT))],cwd=ROOT,check=True)
+            from publication import submit
+            submit(ROOT,[str(analysis.relative_to(ROOT))])
         if not a.watch:return rc
         wait_for_refresh(revision,key,record['started_at'],a.refresh_seconds)
 
