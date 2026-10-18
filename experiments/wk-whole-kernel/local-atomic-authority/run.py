@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 BUILD=ROOT/'.build/wk-local-atomic-authority-current';CURRENT=ROOT/'results/wk-open-image-20261018T032107Z'
 ACTIVE=ROOT/'.build/wk-whole-kernel/wk-open-image-20261018T032107Z';FROZEN=ACTIVE/'sources/e98bb0237fc343adeb66ee1a3af148ac85b7f790'
 STATE=ROOT/'.build/wk-whole-kernel/local-atomic-authority-current.json'
+sys.path.insert(0,str(HERE.parent))
 def sha(data):return hashlib.sha256(data).hexdigest()
 def unpack(p):return json.loads(gzip.decompress(p.read_bytes()))
 def pack(p,data):
@@ -48,7 +49,9 @@ def prepare():
    ownset={tuple(r[k]for k in ['function','btf_id','offset','size'])for r in own}
    if arm=='before':before=ownset
    assert arm!='after'or before<=ownset,(name,'existing writes lost')
-   extras=sorted(ownset-before)if arm=='after'else[]
+   from terminal_authority import declarations
+   baseline=declarations(gzip.decompress((raw/'field-authority.tsv.gz').read_bytes()))|declarations(original)
+   extras=sorted(ownset-before-baseline)if arm=='after'else[]
    buffer=io.StringIO();csv.writer(buffer,delimiter='\t',lineterminator='\n').writerows(extras)
    local=original+buffer.getvalue().encode()
    for r in extras:added.append(dict(function=r[0],btf_id=r[1],offset=r[2],size=r[3],source_id=index))
@@ -75,5 +78,29 @@ def verify():
   pack(raw/'per-function.jsonl.gz',b''.join(json.dumps(r,sort_keys=True).encode()+b'\n'for r in rows.values()))
  finally:runner.CACHE.close(False)
  state['phase']='actual paired KVM/cache receipts complete';STATE.write_text(json.dumps(state));print(json.dumps(state))
+
+def deduplicate():
+ # Preserve the first preparation, then avoid appending a coordinate that
+ # was already in the image/prepared table. Compiler facts/objects stay fixed.
+ state=json.loads(STATE.read_text());raw=Path(state['raw']);assert state['phase']=='paired source-derived authority tables ready; KVM pending'
+ sys.path.insert(0,str(HERE.parent));from terminal_authority import declarations
+ saved=raw/'preparation-before-dedup';saved.mkdir()
+ for name in ['host-controls','scope','added-writes']:pack(saved/(name+'.csv.gz'),(HERE/(name+'.csv')).read_bytes())
+ controls=list(csv.DictReader((HERE/'host-controls.csv').open()));added=[]
+ base=declarations(gzip.decompress((raw/'field-authority.tsv.gz').read_bytes()))
+ for r in controls:
+  if r['arm']!='after':continue
+  index=int(r['id']);load_id=int(r['load_id'])
+  original=gzip.decompress((raw/'link'/str(load_id-1)/'field-authority.tsv.gz').read_bytes())
+  fields=declarations(gzip.decompress((raw/'field-analysis'/f'{index}-after-fields.tsv.gz').read_bytes()))
+  before=declarations(gzip.decompress((raw/'field-analysis'/f'{index}-before-fields.tsv.gz').read_bytes()))
+  extras=sorted(x for x in fields-before-base-declarations(original)if x[0]==r['function'])
+  current=raw/'link'/str(load_id)/'field-authority.tsv.gz';pack(saved/(str(load_id)+'-fields.tsv.gz'),gzip.decompress(current.read_bytes()))
+  buf=io.StringIO();csv.writer(buf,delimiter='\t',lineterminator='\n').writerows(extras);local=original+buf.getvalue().encode();pack(current,local)
+  r.update(local_sha256=sha(local),added_rows=len(extras))
+  added.extend(dict(function=x[0],btf_id=x[1],offset=x[2],size=x[3],source_id=index)for x in extras)
+ table('host-controls',controls);table('added-writes',added)
+ scope=list(csv.DictReader((HERE/'scope.csv').open()));scope[0]['new_scalar_write_declarations']=len(added);table('scope',scope)
+ print(json.dumps(dict(new_writes=len(added),already_declared_coordinate_omitted=1)))
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('step',choices=['prepare','verify']);args=p.parse_args();globals()[args.step]()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('step',choices=['prepare','deduplicate','verify']);args=p.parse_args();globals()[args.step]()

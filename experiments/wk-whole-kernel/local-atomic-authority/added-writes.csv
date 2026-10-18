@@ -1,6 +1,5 @@
 function,btf_id,offset,size,source_id
 perf_ibs_event_update,66497,176,8,311
-perf_ibs_event_update,66497,512,8,311
 perf_ibs_event_update,66497,536,8,311
 __icl_update_topdown_event,66497,176,8,443
 intel_perf_event_update_pmc,66497,176,8,565
