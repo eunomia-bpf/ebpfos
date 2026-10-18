@@ -15,9 +15,9 @@ Secondary cuts (intersections of the whole-image union):
 [One named union](linked-coverage/analysis.md):RT2,518 +582 distinct scoped lane names;scheduler +17 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,518,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
-[Round delta](../../docs/history/wk-runs/wk-round-20261018T062515Z/analysis.md):**+6 linked/+10 witnesses** (3,092→3,098). First7,680 matched:compiled4414→4507,own2153→2255;117gains/15losses. [Every loss/owner](../../docs/history/wk-runs/wk-round-20261018T062515Z/regressions.csv);5 recovered in scoped variants.
+[Round delta](../../docs/history/wk-runs/wk-round-20261018T063718Z/analysis.md):**+2 linked/+2 witnesses** (3,098→3,100). First8,128 matched:compiled4674→4767,own2225→2333;123gains/15losses. [Every loss/owner](../../docs/history/wk-runs/wk-round-20261018T063718Z/regressions.csv);5 recovered in scoped variants.
 
-Open-boundary whole image: **2,333 own admitted /4,767 compiled /8,128 completed of20,965**;12,837 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T032107Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **2,351 own admitted /4,802 compiled /8,192 completed of20,965**;12,773 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T032107Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census. Real helpers and checked native calls are retained; no placeholder bodies. P9 caches and the sole frozen e98 census continue; coverage epochs stay twice daily.
 
