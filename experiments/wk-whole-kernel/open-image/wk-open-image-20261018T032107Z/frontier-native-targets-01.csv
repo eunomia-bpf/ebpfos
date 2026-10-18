@@ -48,6 +48,7 @@ htab_map_hash,9,P
 perf_iterate_sb,9,P
 swiotlb_bounce,9,P
 __btf_type_int_is_regular,8,P
+__get_pfnblock_flags_mask,8,P
 __htab_map_lookup_and_delete_batch,8,P
 __vunmap_range_noflush,8,P
 alloc_ftrace_hash,8,P
@@ -179,7 +180,6 @@ __bpf_strnstr,4,P
 __btf_verifier_log,4,P
 __check_ptr_off_reg,4,P
 __e820__range_add,4,P
-__get_pfnblock_flags_mask,4,P
 __htab_map_lookup_and_delete_elem,4,P
 __pcpu_freelist_pop,4,P
 __range_it_augment_rotate,4,P
@@ -267,6 +267,7 @@ verifier_remove_insns,4,P
 walk_res_desc,4,P
 x86_add_exclusive,4,P
 zap_vma_range,4,P
+zone_set_pageset_high_and_batch,4,P
 __add_hash_entry,3,P
 __amd_pmu_enable_all,3,P
 __arg_track_join,3,P
@@ -295,6 +296,7 @@ __timer_delete,3,P
 __trace_graph_return,3,P
 __wq_cpumask_show,3,P
 __xas_next,3,P
+__zone_watermark_ok,3,P
 _e820__mapped_any,3,P
 acpi_table_print_madt_entry,3,P
 alloc_buffer,3,P
@@ -347,6 +349,7 @@ ct_nmi_enter,3,P
 ct_nmi_exit,3,P
 do_no_restart_syscall,3,P
 do_page_cache_ra,3,P
+drain_pages_zone,3,P
 dynptr_type_str,3,P
 ebpfos_admission_burn_locked,3,P
 ebpfos_admission_put,3,P
@@ -502,6 +505,7 @@ __do_trace_contention_end.5441,2,P
 __do_trace_irq_matrix_remove_reserved,2,P
 __do_trace_reschedule_entry,2,P
 __do_trace_reschedule_exit,2,P
+__drain_all_pages,2,P
 __e820__mapped_all,2,P
 __find_resource_space,2,P
 __fprop_add_percpu_max,2,P
@@ -559,7 +563,6 @@ __ww_mutex_wound,2,P
 __x86_pmu_enable_event.422,2,P
 __xa_insert,2,P
 __xstate_dump_leaves,2,P
-__zone_watermark_ok,2,P
 _set_pages_array,2,P
 add_tracer_options,2,P
 alarmtimer_enqueue,2,P
@@ -938,6 +941,7 @@ prb_commit,2,P
 prb_next_seq,2,P
 prb_reserve,2,P
 prealloc_destroy,2,P
+prep_new_page,2,P
 prepare_seq_file,2,P
 print_bpf_insn,2,P
 print_fn_trace,2,P
@@ -1121,6 +1125,7 @@ __bpf_tramp_image_put_rcu_tasks,1,P
 __btf_array_show,1,P
 __btf_kfunc_is_allowed,1,P
 __btf_struct_show,1,P
+__build_all_zonelists,1,P
 __check_mem_access,1,P
 __checkparam_dl,1,P
 __collect_linked_regs,1,P
@@ -1584,6 +1589,7 @@ cache_ap_offline,1,P
 cache_ap_online,1,P
 cache_ap_register,1,P
 calc_global_load_tick,1,P
+calculate_min_free_kbytes,1,P
 calculate_normal_threshold,1,P
 calculate_pressure_threshold,1,P
 call_rcu_hurry,1,P
@@ -1656,6 +1662,7 @@ cpu_parse_early_param,1,P
 cpu_set_bug_bits,1,P
 cpu_smt_sysfs_init,1,P
 cpu_stop_init,1,P
+cpu_vm_stats_fold,1,P
 cpudl_find,1,P
 cpufreq_quick_get,1,P
 cpufreq_register_notifier,1,P
@@ -1753,7 +1760,6 @@ down_write_trylock,1,P
 drain_dead_softirq_workfn,1,P
 drain_local_pages,1,P
 drain_mem_cache,1,P
-drain_pages_zone,1,P
 driver_init,1,P
 dyn_event_create,1,P
 dyn_event_register,1,P
@@ -2016,6 +2022,7 @@ init_hybrid_pmu,1,P
 init_ia32_feat_ctl,1,P
 init_idle,1,P
 init_intel_cacheinfo,1,P
+init_per_zone_wmark_min,1,P
 init_pod_type,1,P
 init_range_memory_mapping,1,P
 init_rmdir,1,P
@@ -2161,6 +2168,7 @@ lookup_or_create_module_kobject,1,P
 loop_flag_is_zero,1,P
 lru_add_drain_per_cpu,1,P
 lruvec_unlock_irq,1,P
+make_alloc_exact,1,P
 map_check_btf,1,P
 map_create,1,P
 map_delete_elem,1,P
@@ -2194,6 +2202,7 @@ memmap_init_range,1,P
 mempool_free_bulk,1,P
 microcode_bsp_resume,1,P
 microcode_init,1,P
+mlock_drain_remote,1,P
 mm_compute_batch_init,1,P
 mm_drop_all_locks,1,P
 mm_free_global_asid,1,P
@@ -2201,6 +2210,7 @@ mmap_action_prepare,1,P
 mmap_init,1,P
 mmput_async_fn,1,P
 modify_user_hw_breakpoint,1,P
+move_freepages_block,1,P
 mp_unmap_irq,1,P
 mremap_at,1,P
 mremap_to,1,P
@@ -2229,6 +2239,8 @@ ntp_clear,1,P
 oom_init,1,P
 oops_enter,1,P
 ops_equal,1,P
+page_alloc_cpu_dead,1,P
+page_alloc_cpu_online,1,P
 page_cache_next_miss,1,P
 page_cache_prev_miss,1,P
 page_cache_ra_unbounded,1,P
@@ -2337,7 +2349,6 @@ prealloc_elems_and_freelist,1,P
 prealloc_init,1,P
 precompute_cache_shard_ids,1,P
 preempt_schedule_common,1,P
-prep_new_page,1,P
 prepare_kswapd_sleep,1,P
 prepare_to_wait_exclusive,1,P
 print_ICs,1,P
@@ -2525,6 +2536,7 @@ setup_default_timer_irq,1,P
 setup_func_entry,1,P
 setup_new_dl_entity,1,P
 setup_userns_sysctls,1,P
+setup_zone_pageset,1,P
 shmem_fill_super,1,P
 shmem_match,1,P
 shmem_next_opt,1,P
