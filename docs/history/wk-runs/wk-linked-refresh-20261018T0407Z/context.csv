@@ -1,0 +1,13 @@
+metric,value
+before_commit,eaa405b93
+after_commit,0762a716f
+before_linked,2803
+after_linked,2927
+new_linked,124
+before_witnesses,210
+after_witnesses,213
+new_witnesses,3
+new_KVM_calls,0
+new_source_compilations,0
+new_link_credit_from_contract_replay,0
+largest_common_cohort,2518

@@ -1,0 +1,7 @@
+# Checked-lane receipt refresh
+
+**Whole-image linked union2,803→2,927 (+124);witnessed names210→213 (+3).** Fixed comparison:`eaa405b93`→`0762a716f`. [Every changed name and its source run](delta.csv),[context](context.csv),[secondary intersections](scopes.csv). The named ledger's checked RT reserved-entry cohorts and P bulk cohort supply these additions; overlaps are counted once. This is receipt bookkeeping,not another coverage epoch or a new KVM run. The [published-contract control](../../../../experiments/wk-whole-kernel/published-contract-replay/analysis.md) supplies0 new linked names.
+
+The one headline is a union of scoped execution contexts;the largest common cohort remains2,518. It does not mean2,927 functions were resident together or all executed. Actual positive compiled-entry observations supply the213-name historical lower bound. Call prices remain the existing matched syscall measurements,not isolated binding overhead. Whole-image compile/verifier admission and all-eBPF closure remain separate.
+
+No new results directory,compiler call,guest or canonical-input copy. The active raw `results/wk-open-image-20261018T032107Z/` retains this readback snapshot/reader compressed;the source ledger's normalized per-arm receipts retain actual jump targets,native restoration and completed workload evidence. All CSVs are≤1MB. The existing collector and sole cache-backed census continue;this report does not restart them.
