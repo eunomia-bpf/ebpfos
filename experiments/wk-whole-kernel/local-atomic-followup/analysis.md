@@ -1,0 +1,5 @@
+# Later source-atomic authority failures
+
+Protocol: take every published own-body field-authority refusal after the earlier 26-root scope, together with the same three controls. Replay the retained generic C++ local-atomic footprint analyzer on each exact terminal source unit. Compare paired, byte-identical prepared load objects using the inherited KVM image, configuration and limits; P9 reuses exact verdicts. Only newly derived owning-function coordinates absent from existing global/local tables are added. Real compiled helpers and checked native imports remain; all-eBPF closure is unmeasured. No new kernel rule, opcode or bytecode rewrite is proposed.
+
+Preparation and execution are pending. The controller refuses overwriting its first attempt. `run.py` reuses the prior measured preparation and per-subprogram report rather than creating another verifier. The whole-image census continues separately; coverage epochs remain twice daily. Both successful and unsuccessful scoped outcomes will be published before scratch retirement.
