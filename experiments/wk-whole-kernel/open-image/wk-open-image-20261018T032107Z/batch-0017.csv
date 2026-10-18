@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+261,amd_pmu_handle_irq,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+262,amd_pmu_disable_all,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+263,amd_pmu_enable_all,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+264,amd_pmu_enable_event,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+265,amd_pmu_disable_event,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+266,amd_pmu_add_event,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+267,amd_pmu_del_event,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+268,amd_pmu_hw_config,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+269,amd_pmu_addr_offset,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,19,19,V
+270,amd_pmu_event_map,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,16,16,V
+271,amd_get_event_constraints,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+272,amd_put_event_constraints,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+273,amd_event_sysfs_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+274,amd_pmu_cpu_prepare,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+275,amd_pmu_cpu_starting,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+276,amd_pmu_cpu_dead,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,13,13,V
+277,cmask_show,1,admitted,0,,,,
+278,inv_show,1,admitted,0,,,,
+279,edge_show,1,admitted,0,,,,
+280,umask_show,1,admitted,0,,,,
+281,event_show,1,admitted,0,,,,
+282,__amd_pmu_enable_all,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+283,amd_pmu_enable_virt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+284,amd_pmu_disable_virt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+285,amd_pmu_lbr_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+286,amd_pmu_lbr_hw_config,1,admitted,0,,,,
+287,amd_pmu_lbr_reset,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,92,92,U
+288,amd_pmu_lbr_add,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+289,amd_pmu_lbr_del,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+290,amd_pmu_lbr_sched_task,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+291,amd_pmu_lbr_enable_all,1,admitted,0,,,,
+292,amd_pmu_lbr_disable_all,1,admitted,0,,,,
+293,amd_pmu_lbr_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+294,get_ibs_caps,1,admitted,0,,,,
+295,__initstub__kmod_ibs__450_2018_amd_ibs_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+296,amd_ibs_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+297,__get_ibs_caps,1,admitted,0,,,,
+298,x86_pmu_amd_ibs_starting_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+299,x86_pmu_amd_ibs_dying_cpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+300,perf_event_ibs_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+301,perf_ibs_fetch_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+302,perf_ibs_op_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+303,perf_ibs_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+304,perf_ibs_add,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+305,perf_ibs_del,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+306,perf_ibs_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+307,perf_ibs_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+308,perf_ibs_read,1,admitted,0,,,,
+309,perf_ibs_check_period,1,admitted,0,,,,
+310,get_ibs_fetch_count,1,admitted,0,,,,
+311,perf_ibs_event_update,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,93,93,U
+312,perf_ibs_set_period,1,admitted,0,,,,
+313,get_ibs_op_count,1,admitted,0,,,,
+314,perf_ibs_nmi_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+315,perf_ibs_handle_irq,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+316,native_read_msr.269,1,admitted,0,,,,
+317,perf_ibs_pmu_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+318,ibs_op_rmtsocket_is_visible,1,admitted,0,,,,
+319,ibs_op_strmst_is_visible,1,admitted,0,,,,
+320,ibs_op_dtlb_pgsize_is_visible,1,admitted,0,,,,
+321,ibs_op_ldlat_is_visible,1,admitted,0,,,,
+322,zen4_ibs_extensions_is_visible,1,admitted,0,,,,
+323,cnt_ctl_is_visible,1,admitted,0,,,,
+324,cnt_ctl_show,1,admitted,0,,,,
