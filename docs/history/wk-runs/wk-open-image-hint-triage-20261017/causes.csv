@@ -1,14 +1,14 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,898,U,898,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',429,U,429,0
+hint-able,1,ownership: # must be referenced or trusted,901,U,901,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',431,U,431,0
 hint-able,3,other: pointer store: destination is not writable,223,U,223,0
-hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,167,V,167,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",138,V,138,0
-hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,108,U,108,0
-hint-able,7,other: # cannot write into rdonly_untrusted_mem,108,U,108,0
-hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,106,U,106,0
+hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,169,V,169,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",139,V,139,0
+hint-able,6,other: # cannot write into rdonly_untrusted_mem,110,U,110,0
+hint-able,7,field_authority: pointer store: field authority missing for func## type=# off=# size=#,108,U,108,0
+hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,107,U,107,0
 hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",93,U,93,0
-hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",81,V,0,81
+hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",82,V,0,82
 hint-able,11,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,U,0,51
 hint-able,12,pointer_provenance: # invalid mem access '<symbol>',43,V,43,0
 hint-able,13,memory_alignment: misaligned access off (#; #)+# size #,30,V,30,0
@@ -36,14 +36,14 @@ hint-able,34,offset_bounds: value -# makes untrusted_ptr_ pointer be out of boun
 hint-able,35,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",3,U,3,0
 hint-able,36,pointer_provenance: # invalid mem access 'mem_or_null',3,V,3,0
 hint-able,37,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",2,V,2,0
-hint-able,38,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size,1,V,1,0
-hint-able,39,"memory_bounds: invalid access to context, ctx_size=# off=# size=#",1,V,0,1
-hint-able,40,offset_bounds: invalid unbounded variable-offset write to stack #,1,V,1,0
-hint-able,41,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V,1,0
+hint-able,38,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,2,V,2,0
+hint-able,39,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size,1,V,1,0
+hint-able,40,"memory_bounds: invalid access to context, ctx_size=# off=# size=#",1,V,0,1
+hint-able,41,offset_bounds: invalid unbounded variable-offset write to stack #,1,V,1,0
 hint-able,42,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V,1,0
 hint-able,43,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
 hint-able,44,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],765,P,0,765
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],766,P,0,766
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],516,P,516,0
 not hint-able,3,caller_contract: BTF object/offset requirement not met,175,WK/V,0,175
 not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",174,U,174,0
