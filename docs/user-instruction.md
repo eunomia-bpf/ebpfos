@@ -476,3 +476,8 @@ Coordinator:
 - Per-process and agent-evolution demonstrations use components that are already linked (memory allocation, file and pipe paths, accounting), not the scheduler.
 - U returns to whole-image hints.
 - There are isolated PoCs for typed per-CPU access, RCU replacement controls and interrupt-work retries, but no composed one. P's acceptance PoC #2 (composable boundary contracts) now takes the scheduler's entry contexts as its test case: runqueue lock held by the native caller, interrupts off, RCU read side and per-CPU access.
+
+
+2026-10-18 coordinator (disk87%):
+
+> .build/p-native-binding-bulk-20261014 has grown to10.4GB. Commit what you have,then cut it down to the objects your active run reads;rebuildable intermediates go. Keep future builds under3GB by deleting intermediates after each phase. Then continue.
