@@ -1,7 +1,7 @@
 callee,measured_roots_refused,owner
 verbose,61,P
 trace_seq_printf,46,P
-kernfs_remove_by_name_ns,41,P
+kernfs_remove_by_name_ns,42,P
 bpf_log,33,P
 console_unlock,31,P
 resilient_queued_spin_lock_slowpath,29,P
@@ -58,6 +58,7 @@ prb_next_reserve_seq,11,P
 ring_buffer_record_off,11,P
 ZSTD_getFrameHeader_advanced,10,P
 __folio_batch_add_and_move,10,P
+add_uevent_var,10,P
 bpf_dynptr_slice_rdwr,10,P
 bpf_mark_chain_precision,10,P
 copy_from_kernel_nofault_allowed,10,P
@@ -79,7 +80,6 @@ __get_pfnblock_flags_mask,8,P
 __htab_map_lookup_and_delete_batch,8,P
 __vunmap_range_noflush,8,P
 __wake_up_klogd,8,P
-add_uevent_var,8,P
 alloc_ftrace_hash,8,P
 bpf_map_put_with_uref,8,P
 bpf_obj_free_fields,8,P
@@ -239,6 +239,7 @@ seq_print_ip_sym,5,P
 serial_base_port_set_tx,5,P
 set_fs_pwd,5,P
 strcasecmp,5,P
+strncasecmp,5,P
 synaptics_mode_cmd,5,P
 task_work_match,5,P
 trace_function,5,P
@@ -276,6 +277,7 @@ __pcpu_freelist_pop,4,P
 __power_supply_get_property,4,P
 __range_it_augment_rotate,4,P
 __text_poke,4,P
+__thermal_zone_device_update,4,P
 __ww_mutex_check_waiters,4,P
 _credit_init_bits,4,P
 _parse_integer,4,P
@@ -456,6 +458,7 @@ __reset_stat_session,3,P
 __swiotlb_tbl_unmap_single,3,P
 __synchronize_irq,3,P
 __sys_bpf,3,P
+__thermal_cooling_device_register,3,P
 __trace_graph_return,3,P
 __tty_buffer_request_room,3,P
 __unregister_chrdev_region,3,P
@@ -687,7 +690,6 @@ srcu_barrier,3,P
 sscanf,3,P
 stop_machine_cpuslocked,3,P
 stop_tty,3,P
-strncasecmp,3,P
 sugov_get_util,3,P
 sugov_iowait_apply,3,P
 sugov_iowait_boost,3,P
@@ -699,6 +701,7 @@ task_clock_event_update,3,P
 task_storage_lookup,3,P
 test_single_super,3,P
 thaw_super_locked,3,P
+thermal_zone_device_set_mode,3,P
 tick_handle_periodic,3,P
 timerqueue_del,3,P
 toggle_bp_slot,3,P
@@ -809,6 +812,7 @@ __g_next,2,P
 __get_old_timespec32,2,P
 __hrtimer_get_next_event,2,P
 __htab_lru_percpu_map_update_elem,2,P
+__hw_protection_trigger,2,P
 __init_extra_mapping,2,P
 __input_release_device,2,P
 __insert_resource,2,P
@@ -852,6 +856,8 @@ __synaptics_init,2,P
 __task_file_seq_show,2,P
 __task_seq_show,2,P
 __task_vma_seq_show,2,P
+__thermal_zone_cdev_bind,2,P
+__thermal_zone_cdev_unbind,2,P
 __trace_array_puts,2,P
 __tty_fasync,2,P
 __tty_perform_flush,2,P
@@ -867,6 +873,7 @@ __ww_mutex_lock,2,P
 __ww_mutex_wound,2,P
 __xa_insert,2,P
 __xstate_dump_leaves,2,P
+_dev_emerg,2,P
 _kstrtoull,2,P
 _parse_integer_fixup_radix,2,P
 _set_pages_array,2,P
@@ -1383,6 +1390,7 @@ mmdrop_async_fn,2,P
 mmput_async,2,P
 modify_user_hw_breakpoint_check,2,P
 move_iter,2,P
+move_trip_to_sorted_list,2,P
 move_vma,2,P
 mp_map_gsi_to_irq,2,P
 mpparse_get_smp_config,2,P
@@ -1446,6 +1454,9 @@ poke_blanked_console,2,P
 poll_select_finish,2,P
 populate_extra_pmd,2,P
 post_copy_siginfo_from_user,2,P
+power_supply_format_property,2,P
+power_supply_has_property,2,P
+power_supply_match_string,2,P
 power_supply_show_enum_with_available,2,P
 prb_commit,2,P
 prb_next_seq,2,P
@@ -1573,7 +1584,9 @@ task_set_jobctl_pending,2,P
 task_storage_delete,2,P
 task_vma_seq_get_next,2,P
 tasklet_action_common,2,P
+thermal_cooling_device_unregister,2,P
 thermal_zone_device_unregister,2,P
+thermal_zone_device_update,2,P
 tick_handle_periodic_broadcast,2,P
 tick_nohz_user_enter_prepare.841,2,P
 to_utf8,2,P
@@ -1866,6 +1879,7 @@ __emulate_vsyscall,1,P
 __execmem_init,1,P
 __file_ref_put_badval,1,P
 __find_event_file,1,P
+__find_governor,1,P
 __folio_end_writeback,1,P
 __folio_mark_dirty,1,P
 __folio_start_writeback,1,P
@@ -1878,7 +1892,6 @@ __get_type_size,1,P
 __getparam_dl,1,P
 __group_cpus_evenly,1,P
 __hrtimer_get_remaining,1,P
-__hw_protection_trigger,1,P
 __inc_zone_state,1,P
 __is_kernel_percpu_address,1,P
 __isig,1,P
@@ -1933,6 +1946,7 @@ __sys_setresgid,1,P
 __sys_setresuid,1,P
 __sys_setreuid,1,P
 __sys_setuid,1,P
+__thermal_thresholds_flush,1,P
 __timekeeping_inject_offset,1,P
 __tlb_remove_table_one_rcu,1,P
 __trace_early_add_event_dirs,1,P
@@ -1960,7 +1974,6 @@ __xas_prev,1,P
 __xfd_enable_feature,1,P
 _commmon_choices_show,1,P
 _dev_alert,1,P
-_dev_emerg,1,P
 _dev_notice,1,P
 _load_microcode_amd,1,P
 _parse_integer_limit,1,P
@@ -2152,6 +2165,7 @@ add_input_randomness,1,P
 add_kfunc_in_insns,1,P
 add_next_hash,1,P
 add_page_to_zone_llist,1,P
+add_prop_uevent,1,P
 add_range_with_merge,1,P
 add_rtc_cmos,1,P
 add_scc_backedge,1,P
@@ -3626,15 +3640,14 @@ pop_stack,1,P
 populate_cand_cache,1,P
 populate_rootfs,1,P
 power_supply_battery_info_get_prop,1,P
-power_supply_format_property,1,P
 power_supply_get_by_reference,1,P
-power_supply_has_property,1,P
 power_supply_init_attrs,1,P
 power_supply_is_system_supplied,1,P
 power_supply_match_device_by_name,1,P
 power_supply_match_device_fwnode,1,P
-power_supply_match_string,1,P
 power_supply_ocv2cap_simple,1,P
+power_supply_property_is_writeable,1,P
+power_supply_set_property,1,P
 power_supply_update_sysfs_and_hwmon,1,P
 prb_first_seq,1,P
 prb_reserve_in_last,1,P
@@ -4040,10 +4053,11 @@ tasklet_hi_action,1,P
 tell_cpu_to_push,1,P
 test_keyed_super,1,P
 text_poke_memset,1,P
-thermal_cooling_device_unregister,1,P
+thermal_cooling_device_release,1,P
 thermal_cooling_device_update,1,P
-thermal_zone_device_set_mode,1,P
-thermal_zone_device_update,1,P
+thermal_init,1,P
+thermal_set_governor,1,P
+thermal_zone_device_check,1,P
 thermal_zone_for_each_trip,1,P
 thermal_zone_set_trip_temp,1,P
 thread_stack_free_rcu,1,P
