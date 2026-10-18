@@ -25,7 +25,7 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 [File/pipe costs](../eval/dup3-direct-costs/analysis.md):global direct unchanged dup3 **1.022–1.111×native**;select/restore API+journal1.223/105.835ms,not pause.6 graphs deliberately retained. Earlier [task route](../eval/dup3-entry-costs/analysis.md):1.038–1.731×;its separate direct-retirement preflight stays failed. Binding/pause unmeasured;0new names.
 
-[Round delta](../../docs/history/wk-runs/wk-refresh-checkpoint-20261018T0345Z/analysis.md):**+106linked/+6witnesses**. First384 matched:compiled328→328,own166→170;5logic gains/1loss,0wrappers. [Paired mode replay](published-contract-replay/analysis.md):task_rq_unlock loss preserves its published untrusted interface;old prediction strengthened it.7/8 admit faithfully;0new links.
+[Round delta](../../docs/history/wk-runs/wk-linked-refresh-20261018T0407Z/analysis.md):**+124linked/+3witnesses** (2,803→2,927). [First384 matched](../../docs/history/wk-runs/wk-refresh-checkpoint-20261018T0345Z/analysis.md):5logic gains/1loss,0wrappers. [Paired mode replay](published-contract-replay/analysis.md):task_rq_unlock loss preserves its published untrusted interface;prediction strengthened it.7/8 admit faithfully;0new links.
 
 Completed **prediction-interface** census: **11,094 compiled /4,362 own /4,294 full loads of20,965**;[328 batches replayed](../../docs/history/wk-runs/wk-open-image-completed-20261018/analysis.md). Refreshed published-interface counts below;all-eBPF closure unmeasured.
 
