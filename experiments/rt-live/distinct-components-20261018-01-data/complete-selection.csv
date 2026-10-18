@@ -1,0 +1,7 @@
+command,operation,errno,active,history_depth,applied,reason
+0,link,-125,0,not exported,0,runtime_refusal
+1,link,0,28,not exported,28,complete
+2,unlink,-125,28,not exported,0,runtime_refusal
+3,unlink,0,0,not exported,28,complete
+4,rollback,0,28,not exported,0,complete
+5,rollback,0,0,not exported,0,complete

@@ -1,0 +1,8 @@
+metric,value
+functions,28
+entry_byte_checks,140
+decoded_nonzero_targets,56
+controller_errors,0
+normal_restored,28
+named_workload_windows,8
+forced_failure_guests,0

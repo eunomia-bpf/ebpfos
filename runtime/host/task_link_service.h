@@ -3,6 +3,7 @@
 #define RT_TASK_LINK_SERVICE_H
 #include "../../experiments/rt-live/task_view_trial.h"
 #include "command_catalog.h"
+#include "complete_selection.h"
 #include "selection_transport.h"
 #include "../include/task_select_timing.h"
 class RtTaskLinkService {
@@ -82,6 +83,7 @@ public:
     std::vector<std::string> names;std::set<std::string> seen;
     if(op=="link_all"){for(auto &v:*offered.rows)if(auto *r=v.getAsObject())if(auto n=r->getString("function"))names.push_back(n->str());}
     else if(auto *list=command.getArray("functions")){for(auto &v:*list){auto n=v.getAsString();if(!n){error=-EINVAL;break;}names.push_back(n->str());}}else error=-EINVAL;
+    bool require_all=false;if(!error)error=rt_complete_selection(command,op,require_all);
     auto next=selected;
     if(!error)for(auto &name:names){
      if(!seen.insert(name).second){outcomes.push_back(llvm::json::Object{{"function",name},{"reason","duplicate_request"},{"stage","selection"},{"errno",0},{"applied",false}});continue;}
@@ -97,6 +99,13 @@ public:
        else{position=*index;r=llvm::json::Object{{"function",name},{"reason","ready"},{"stage","resident"},{"errno",0},{"applied",false}};}
       }else r=prepare(name,*offered.rows,offered.supplied(),position);
       if(r.getInteger("errno").value_or(-EINVAL)){partial=true;}else{auto previous=next.find(name);bool changed=previous==next.end()||previous->second!=position;bool replaced=previous!=next.end()&&changed;next[name]=position;r["reason"]=replaced?"replaced":changed?"linked":"already_linked";r["candidate"]=int64_t(position);r["applied"]=changed;}outcomes.push_back(std::move(r));}
+    }
+    if(!error&&require_all&&partial){
+     error=-ECANCELED;
+     for(auto &v:outcomes)if(auto *r=v.getAsObject())if(r->getBoolean("applied").value_or(false)){
+      (*r)["applied"]=false;(*r)["reason"]="component_incomplete";
+      (*r)["errno"]=-ECANCELED;
+     }
     }
     if(!error&&next!=selected){
      int previous=owner.current<0?-1:fcntl(owner.current,F_DUPFD_CLOEXEC,0);

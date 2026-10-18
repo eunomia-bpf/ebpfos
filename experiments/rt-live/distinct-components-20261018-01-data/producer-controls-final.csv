@@ -1,0 +1,10 @@
+case,passed
+checked-read-no-template-initializer,1
+checked-read-null-template,1
+missing-source-type-refuses,1
+constant-source-refuses,1
+thread-local-source-refuses,1
+unrelated-section-refuses,1
+forged-metadata-unrelated-symbol-refuses,1
+wrong-storage-type-refuses,1
+producer-repeat-revalidated,1

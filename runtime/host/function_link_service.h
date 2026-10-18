@@ -4,6 +4,7 @@
 #include <iostream>
 #include "workload.h"
 #include "command_catalog.h"
+#include "complete_selection.h"
 #include <cstdlib>
 #include <llvm/Support/FormatVariadic.h>
 // Both the batch publisher and named interface use this cold journal operation.
@@ -162,6 +163,7 @@ public:
     std::vector<std::string> names;
     if(op=="link_all"){for(auto &v:*offered.rows)if(auto *r=v.getAsObject())if(auto name=r->getString("function"))names.push_back(name->str());}
     else if(auto *list=command.getArray("functions")){for(auto &v:*list){auto name=v.getAsString();if(!name){error=-EINVAL;break;}names.push_back(name->str());}}else error=-EINVAL;
+    bool require_all=false;if(!error)error=rt_complete_selection(command,op,require_all);
     std::vector<Outcome> results;std::vector<Change> changes;std::set<std::string> seen;
     if(!error)for(auto &name:names){
      if(!seen.insert(name).second){results.push_back({name,"duplicate_request","selection",0});continue;}
@@ -174,6 +176,14 @@ public:
       unsigned to=op=="unlink"?0:result.version;auto &m=*found->second;
       if(m.selected==to)result.reason=to?"already_linked":"already_native";else changes.push_back({name,m.selected,to});
      }results.push_back(result);
+    }
+    // A complete component must not become a partial selection. Cold
+    // preparation may retain candidates; no entry is switched on refusal.
+    if(!error&&require_all&&refused){
+     error=-ECANCELED;
+     for(auto &r:results)if(!r.result&&r.reason=="ready"){
+      r.result=-ECANCELED;r.reason="component_incomplete";
+     }
     }
     if(!error)for(auto &c:changes){pending.push_back(c);error=change(*members.at(c.name),c.after,op+"-"+c.name);
      if(error){for(auto &r:results)if(r.name==c.name){r.result=error;r.reason="runtime_refusal";r.stage="switch";}recovery=recover();break;}}

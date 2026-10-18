@@ -1,0 +1,455 @@
+function,unit,native_object,original_definition,compile_stage,complete_admitted,entry_prepared,reason
+.Ltmp10,allocation,mm/slab_common.o,0,source-intake,0,0,ambiguous configured C source recipes
+.Ltmp0,allocation,mm/slab_common.o,0,source-intake,0,0,ambiguous configured C source recipes
+.Ltmp1,allocation,mm/slab_common.o,0,source-intake,0,0,ambiguous configured C source recipes
+.Ltmp12,allocation,mm/slab_common.o,0,source-intake,0,0,ambiguous configured C source recipes
+.Ltmp11,allocation,mm/slab_common.o,0,source-intake,0,0,ambiguous configured C source recipes
+.Ltmp13,allocation,mm/slab_common.o,0,source-intake,0,0,ambiguous configured C source recipes
+.Ltmp2,allocation,mm/slab_common.o,0,source-intake,0,0,ambiguous configured C source recipes
+.Ltmp4,allocation,mm/slab_common.o,0,source-intake,0,0,ambiguous configured C source recipes
+.Ltmp3,allocation,mm/slab_common.o,0,source-intake,0,0,ambiguous configured C source recipes
+.Ltmp5,allocation,mm/slab_common.o,0,source-intake,0,0,ambiguous configured C source recipes
+.Ltmp6,allocation,mm/slab_common.o,0,source-intake,0,0,ambiguous configured C source recipes
+.Ltmp7,allocation,mm/slab_common.o,0,source-intake,0,0,ambiguous configured C source recipes
+.Ltmp9,allocation,mm/slab_common.o,0,source-intake,0,0,ambiguous configured C source recipes
+.Ltmp8,allocation,mm/slab_common.o,0,source-intake,0,0,ambiguous configured C source recipes
+__SCT__tp_func_kfree,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __SCT__tp_func_kfree
+__SCT__tp_func_kmalloc,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __SCT__tp_func_kmalloc
+__SCT__tp_func_kmem_cache_alloc,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __SCT__tp_func_kmem_cache_alloc
+__SCT__tp_func_kmem_cache_free,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __SCT__tp_func_kmem_cache_free
+__SCT__tp_func_mm_page_alloc,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __SCT__tp_func_mm_page_alloc
+__SCT__tp_func_mm_calculate_totalreserve_pages,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __SCT__tp_func_mm_calculate_totalreserve_pages
+__SCT__tp_func_mm_page_alloc_extfrag,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __SCT__tp_func_mm_page_alloc_extfrag
+__SCT__tp_func_mm_page_alloc_zone_locked,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __SCT__tp_func_mm_page_alloc_zone_locked
+__SCT__tp_func_mm_page_free,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __SCT__tp_func_mm_page_free
+__SCT__tp_func_mm_page_free_batched,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __SCT__tp_func_mm_page_free_batched
+__SCT__tp_func_mm_page_pcpu_drain,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __SCT__tp_func_mm_page_pcpu_drain
+__SCT__tp_func_mm_setup_per_zone_lowmem_reserve,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __SCT__tp_func_mm_setup_per_zone_lowmem_reserve
+__SCT__tp_func_mm_setup_per_zone_wmarks,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __SCT__tp_func_mm_setup_per_zone_wmarks
+__SCT__tp_func_rss_stat,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __SCT__tp_func_rss_stat
+__bpf_trace_kmalloc,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bpf_trace_run6': -2
+__bpf_trace_kfree,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bpf_trace_run2' [43] section: -2
+__bpf_trace_kmem_cache_alloc,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bpf_trace_run5': -2
+__bpf_trace_mm_calculate_totalreserve_pages,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bpf_trace_run1' [41] section: -2
+__bpf_trace_kmem_cache_free,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bpf_trace_run3' [85] section: -2
+__bpf_trace_mm_page,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bpf_trace_run4' [73] section: -2
+__bpf_trace_mm_page_alloc_extfrag,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bpf_trace_run5': -2
+__bpf_trace_mm_page_alloc,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bpf_trace_run4' [74] section: -2
+__bpf_trace_mm_page_free,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bpf_trace_run2' [73] section: -2
+__bpf_trace_mm_page_free_batched,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bpf_trace_run1' [73] section: -2
+__bpf_trace_mm_page_pcpu_drain,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bpf_trace_run3' [73] section: -2
+__bpf_trace_mm_setup_per_zone_lowmem_reserve,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bpf_trace_run3' [90] section: -2
+__export_symbol___SCK__tp_func_kfree,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___SCK__tp_func_kfree
+__export_symbol___SCK__tp_func_kmalloc,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___SCK__tp_func_kmalloc
+__export_symbol___SCK__tp_func_kmem_cache_alloc,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___SCK__tp_func_kmem_cache_alloc
+__export_symbol___SCK__tp_func_kmem_cache_free,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___SCK__tp_func_kmem_cache_free
+__export_symbol___SCT__tp_func_kfree,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___SCT__tp_func_kfree
+__export_symbol___SCT__tp_func_kmalloc,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___SCT__tp_func_kmalloc
+__export_symbol___SCT__tp_func_kmem_cache_alloc,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___SCT__tp_func_kmem_cache_alloc
+__export_symbol___SCT__tp_func_kmem_cache_free,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___SCT__tp_func_kmem_cache_free
+__export_symbol___kmem_cache_create_args,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___kmem_cache_create_args
+__export_symbol___traceiter_kfree,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___traceiter_kfree
+__export_symbol___traceiter_kmalloc,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___traceiter_kmalloc
+__export_symbol___traceiter_kmem_cache_alloc,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___traceiter_kmem_cache_alloc
+__export_symbol___traceiter_kmem_cache_free,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___traceiter_kmem_cache_free
+__export_symbol___tracepoint_kfree,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___tracepoint_kfree
+__export_symbol___tracepoint_kmalloc,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___tracepoint_kmalloc
+__export_symbol___tracepoint_kmem_cache_alloc,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___tracepoint_kmem_cache_alloc
+__export_symbol___tracepoint_kmem_cache_free,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___tracepoint_kmem_cache_free
+__export_symbol_kfree_sensitive,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kfree_sensitive
+__export_symbol_kmalloc_caches,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmalloc_caches
+__export_symbol_kmalloc_size_roundup,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmalloc_size_roundup
+__export_symbol_kmem_buckets_create,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmem_buckets_create
+__export_symbol_kmem_cache_destroy,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmem_cache_destroy
+__export_symbol_kmem_cache_shrink,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmem_cache_shrink
+__export_symbol_kmem_cache_size,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmem_cache_size
+__export_symbol_kmem_dump_obj,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmem_dump_obj
+__export_symbol_kvfree_call_rcu,allocation,mm/slab_common.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kvfree_call_rcu
+__bpf_trace_rss_stat,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bpf_trace_run2' [145] section: -2
+__bpf_trace_mm_setup_per_zone_wmarks,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bpf_trace_run1' [89] section: -2
+__kmem_cache_create_args,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'mutex_lock': -2
+__probestub_kfree,allocation,mm/slab_common.o,1,ready,1,1,
+__probestub_kmalloc,allocation,mm/slab_common.o,1,ready,1,1,
+__probestub_kmem_cache_alloc,allocation,mm/slab_common.o,1,ready,1,1,
+__probestub_mm_calculate_totalreserve_pages,allocation,mm/slab_common.o,1,ready,1,1,
+__probestub_kmem_cache_free,allocation,mm/slab_common.o,1,ready,1,1,
+__probestub_mm_page_alloc,allocation,mm/slab_common.o,1,ready,1,1,
+__probestub_mm_page_alloc_extfrag,allocation,mm/slab_common.o,1,ready,1,1,
+__probestub_mm_page_alloc_zone_locked,allocation,mm/slab_common.o,1,ready,1,1,
+__probestub_mm_page_free_batched,allocation,mm/slab_common.o,1,ready,1,1,
+__probestub_mm_page_free,allocation,mm/slab_common.o,1,ready,1,1,
+__probestub_mm_page_pcpu_drain,allocation,mm/slab_common.o,1,ready,1,1,
+__probestub_mm_setup_per_zone_wmarks,allocation,mm/slab_common.o,1,ready,1,1,
+__probestub_mm_setup_per_zone_lowmem_reserve,allocation,mm/slab_common.o,1,ready,1,1,
+__probestub_rss_stat,allocation,mm/slab_common.o,1,ready,1,1,
+__traceiter_kfree,allocation,mm/slab_common.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__traceiter_kmalloc,allocation,mm/slab_common.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__traceiter_kmem_cache_alloc,allocation,mm/slab_common.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__traceiter_mm_calculate_totalreserve_pages,allocation,mm/slab_common.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__traceiter_kmem_cache_free,allocation,mm/slab_common.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__traceiter_mm_page_alloc,allocation,mm/slab_common.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__traceiter_mm_page_alloc_extfrag,allocation,mm/slab_common.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__traceiter_mm_page_alloc_zone_locked,allocation,mm/slab_common.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__traceiter_mm_page_free,allocation,mm/slab_common.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__traceiter_mm_page_free_batched,allocation,mm/slab_common.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__traceiter_mm_page_pcpu_drain,allocation,mm/slab_common.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__traceiter_mm_setup_per_zone_lowmem_reserve,allocation,mm/slab_common.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__traceiter_mm_setup_per_zone_wmarks,allocation,mm/slab_common.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+bpf_get_kmem_cache,allocation,mm/slab_common.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59774,""var"":60609},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59774,""var"":48843}],""native_kernel_storage"":true}"
+__traceiter_rss_stat,allocation,mm/slab_common.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+create_kmalloc_caches,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'create_kmalloc_cache' [10] section: -2
+create_kmalloc_cache,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'kmem_cache_alloc_noprof' [48] section: -2
+create_boot_cache,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'do_kmem_cache_create' [89] section: -2
+kfree_sensitive,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'ksize' [17] section: -2
+kmalloc_fix_flags,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern '_printk': -2
+kmalloc_size_roundup,allocation,mm/slab_common.o,1,ready,0,0,"R1 is ptr___btf_global_storage_12104 invalid variable offset: off=0, var_off=(0x0; 0x7f8)"
+kmem_buckets_create,allocation,mm/slab_common.o,1,ready,1,0,native-entry: replacement_result_not_scalar_or_void
+kmem_cache_destroy,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'rcu_barrier' [49] section: -2
+kmem_cache_shrink,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern '__kmem_cache_shrink' [83] section: -2
+kmem_dump_obj,allocation,mm/slab_common.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.39""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59774,""var"":60609},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59774,""var"":48843},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.40""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.41""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.43""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.44""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.45""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.46""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.47""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.48""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.49""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.50""}],""native_kernel_storage"":true}"
+kmem_cache_size,allocation,mm/slab_common.o,1,ready,1,1,
+kvfree_call_rcu,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'kvfree_rcu_cb' [13] section: -2
+new_kmalloc_cache,allocation,mm/slab_common.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23540,""storage_view"":true,""symbol"":""kmalloc_caches"",""value"":8245,""var"":46294},{""status"":""no persistent allocation"",""symbol"":""kmalloc_info""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.52""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.53""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.54""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.55""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.56""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.57""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.58""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.59""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.60""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.61""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.62""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.63""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.64""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.65""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.66""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.67""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.68""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.69""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.70""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.71""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.72""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.73""}],""native_kernel_storage"":true}"
+kvfree_rcu_init,allocation,mm/slab_common.o,1,ready,1,0,native-entry: outside_live_core_text
+perf_trace_kfree,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_kfree at line 2148255965
+perf_trace_kmalloc,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_kmalloc at line 2148255965
+perf_trace_kmem_cache_alloc,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_kmem_cache_alloc at line 2148255965
+perf_trace_mm_calculate_totalreserve_pages,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_mm_calculate_totalreserve_pages at line 2148255965
+perf_trace_kmem_cache_free,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_kmem_cache_free at line 2148255965
+perf_trace_mm_page,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_mm_page at line 2148255965
+perf_trace_mm_page_alloc,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_mm_page_alloc at line 2148255965
+perf_trace_mm_page_alloc_extfrag,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_mm_page_alloc_extfrag at line 2148255965
+perf_trace_mm_page_free,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_mm_page_free at line 2148255965
+perf_trace_mm_page_free_batched,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_mm_page_free_batched at line 2148255965
+perf_trace_mm_page_pcpu_drain,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_mm_page_pcpu_drain at line 2148255965
+perf_trace_mm_setup_per_zone_lowmem_reserve,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_mm_setup_per_zone_lowmem_reserve at line 2148255965
+perf_trace_rss_stat,allocation,mm/slab_common.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+perf_trace_mm_setup_per_zone_wmarks,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_mm_setup_per_zone_wmarks at line 2148255965
+setup_kmalloc_cache_index_table,allocation,mm/slab_common.o,1,ready,1,0,native-entry: outside_live_core_text
+setup_slab_merge,allocation,mm/slab_common.o,1,ready,1,0,native-entry: outside_live_core_text
+setup_slab_nomerge,allocation,mm/slab_common.o,1,ready,1,0,native-entry: outside_live_core_text
+slab_args_unmergeable,allocation,mm/slab_common.o,1,ready,1,1,
+slab_is_available,allocation,mm/slab_common.o,1,ready,1,1,
+trace_event_raw_event_kfree,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_kfree at line 2148255965
+slab_kmem_cache_release,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern '__kmem_cache_release' [83] section: -2
+slab_unmergeable,allocation,mm/slab_common.o,1,ready,1,1,
+trace_event_raw_event_kmalloc,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_kmalloc at line 2148255965
+trace_event_raw_event_kmem_cache_alloc,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_kmem_cache_alloc at line 2148255965
+trace_event_raw_event_kmem_cache_free,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_kmem_cache_free at line 2148255965
+trace_event_raw_event_mm_calculate_totalreserve_pages,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_mm_calculate_totalreserve_pages at line 2148255965
+trace_event_raw_event_mm_page,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_mm_page at line 2148255965
+trace_event_raw_event_mm_page_alloc,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_mm_page_alloc at line 2148255965
+trace_event_raw_event_mm_page_alloc_extfrag,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_mm_page_alloc_extfrag at line 2148255965
+trace_event_raw_event_mm_page_free,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_mm_page_free at line 2148255965
+trace_event_raw_event_mm_page_free_batched,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_mm_page_free_batched at line 2148255965
+trace_event_raw_event_mm_page_pcpu_drain,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_mm_page_pcpu_drain at line 2148255965
+trace_event_raw_event_mm_setup_per_zone_lowmem_reserve,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_mm_setup_per_zone_lowmem_reserve at line 2148255965
+trace_event_raw_event_rss_stat,allocation,mm/slab_common.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+trace_event_raw_event_mm_setup_per_zone_wmarks,allocation,mm/slab_common.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_mm_setup_per_zone_wmarks at line 2148255965
+trace_raw_output_kfree,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [129] section: -2
+trace_raw_output_kmalloc,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [129] section: -2
+trace_raw_output_kmem_cache_alloc,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [129] section: -2
+trace_raw_output_kmem_cache_free,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [129] section: -2
+trace_raw_output_mm_calculate_totalreserve_pages,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [129] section: -2
+trace_raw_output_mm_page,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [129] section: -2
+trace_raw_output_mm_page_alloc,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [129] section: -2
+trace_raw_output_mm_page_alloc_extfrag,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [129] section: -2
+trace_raw_output_mm_page_free,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [129] section: -2
+trace_raw_output_mm_page_free_batched,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [129] section: -2
+trace_raw_output_mm_page_pcpu_drain,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [129] section: -2
+trace_raw_output_mm_setup_per_zone_lowmem_reserve,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [129] section: -2
+trace_raw_output_mm_setup_per_zone_wmarks,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [129] section: -2
+trace_raw_output_rss_stat,allocation,mm/slab_common.o,1,ready,0,0,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [129] section: -2
+__alloc_frozen_pages_noprof,allocation,mm/page_alloc.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+___free_pages,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__free_frozen_pages' [82] section: -2
+__alloc_pages_direct_reclaim,allocation,mm/page_alloc.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+__alloc_pages_may_oom,allocation,mm/page_alloc.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+__alloc_pages_slowpath,allocation,mm/page_alloc.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+__alloc_pages_cpuset_fallback,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'get_page_from_freelist' [25] section: -2
+__alloc_pages_noprof,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [19] section: -2
+__build_all_zonelists,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2
+__do_trace_mm_calculate_totalreserve_pages,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_calculate_totalreserve_pages': -2
+__do_trace_mm_page_alloc,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_page_alloc': -2
+__do_trace_mm_page_alloc_extfrag,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_page_alloc_extfrag': -2
+__do_trace_mm_page_alloc_zone_locked,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_page_alloc_zone_locked': -2
+__do_trace_mm_page_free,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_page_free': -2
+__do_trace_mm_page_free_batched,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_page_free_batched': -2
+__do_trace_mm_setup_per_zone_wmarks,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_setup_per_zone_wmarks': -2
+__export_symbol___alloc_frozen_pages_noprof,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___alloc_frozen_pages_noprof
+__export_symbol___alloc_pages_noprof,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___alloc_pages_noprof
+__export_symbol___folio_alloc_noprof,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___folio_alloc_noprof
+__export_symbol___free_pages,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___free_pages
+__export_symbol_adjust_managed_page_count,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_adjust_managed_page_count
+__export_symbol_alloc_pages_bulk_noprof,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_alloc_pages_bulk_noprof
+__export_symbol_alloc_pages_exact_noprof,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_alloc_pages_exact_noprof
+__export_symbol_alloc_pages_nolock_noprof,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_alloc_pages_nolock_noprof
+__export_symbol_free_pages,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_free_pages
+__export_symbol_free_pages_exact,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_free_pages_exact
+__export_symbol_free_reserved_page,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_free_reserved_page
+__export_symbol_get_free_pages_noprof,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_get_free_pages_noprof
+__export_symbol_get_zeroed_page_noprof,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_get_zeroed_page_noprof
+__export_symbol_is_free_buddy_page,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_is_free_buddy_page
+__export_symbol_movable_zone,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_movable_zone
+__export_symbol_node_states,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_node_states
+__export_symbol_nr_free_buffer_pages,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_nr_free_buffer_pages
+__export_symbol_split_page,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_split_page
+__do_trace_reclaim_retry_zone,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__SCT__tp_func_reclaim_retry_zone': -2
+__folio_alloc_noprof,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [19] section: -2
+__drain_all_pages,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'mutex_trylock': -2
+__free_frozen_pages,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__free_pages_ok' [73] section: -2
+__free_pages,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '___free_pages' [71] section: -2
+__free_one_page,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__mod_zone_page_state' [128] section: -2
+__free_pages_core,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__free_pages_ok' [82] section: -2
+__free_pages_ok,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__do_trace_mm_page_free' [75] section: -2
+__free_pages_prepare,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__do_trace_mm_page_free' [77] section: -2
+__initcall__kmod_page_alloc__733_6511_init_per_zone_wmark_min2,allocation,mm/page_alloc.o,0,source-intake,0,0,configured source has no retained definition: __initcall__kmod_page_alloc__733_6511_init_per_zone_wmark_min2
+__gfp_pfmemalloc_flags,allocation,mm/page_alloc.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+__get_pfnblock_flags_mask,allocation,mm/page_alloc.o,1,ready,0,0,R1 invalid mem access 'scalar'
+__initstub__kmod_page_alloc__733_6511_init_per_zone_wmark_min2,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'init_per_zone_wmark_min' [5] section: -2
+__isolate_free_page,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__get_pfnblock_flags_mask' [69] section: -2
+__move_freepages_block,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__mod_zone_page_state' [100] section: -2
+__pageblock_pfn_to_page,allocation,mm/page_alloc.o,1,ready,0,0,R9 invalid mem access 'scalar'
+__putback_isolated_page,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__free_one_page' [106] section: -2
+__set_pfnblock_flags_mask,allocation,mm/page_alloc.o,1,ready,0,0,R1 invalid mem access 'scalar'
+__rmqueue_pcplist,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '_raw_spin_trylock': -2
+__zone_set_pageset_high_and_batch,allocation,mm/page_alloc.o,1,ready,0,0,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+__zone_watermark_ok,allocation,mm/page_alloc.o,1,ready,1,0,emit: 1
+alloc_frozen_pages_nolock_noprof,allocation,mm/page_alloc.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+add_page_to_zone_llist,allocation,mm/page_alloc.o,1,ready,0,0,pointer store: field authority missing for func#1 type=48805 off=8 size=8
+alloc_pages_bulk_noprof,allocation,mm/page_alloc.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+adjust_managed_page_count,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'setup_per_zone_lowmem_reserve' [41] section: -2
+alloc_pages_exact_nid_noprof,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '_printk': -2
+alloc_pages_exact_noprof,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'get_free_pages_noprof' [11] section: -2
+bad_page,allocation,mm/page_alloc.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+alloc_pages_nolock_noprof,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'alloc_frozen_pages_nolock_noprof' [9] section: -2
+build_all_zonelists,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'build_all_zonelists_init' [74] section: -2
+build_all_zonelists_init,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__build_all_zonelists' [5] section: -2
+build_zonelists,allocation,mm/page_alloc.o,1,ready,0,0,math between mem pointer and register with unbounded min value is not allowed
+calculate_min_free_kbytes,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'nr_free_zone_pages' [6] section: -2
+calculate_totalreserve_pages,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'first_online_pgdat' [5] section: -2
+check_new_page_bad,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bad_page' [73] section: -2
+clear_pfnblock_bit,allocation,mm/page_alloc.o,1,ready,0,0,R1 invalid mem access 'scalar'
+decay_pcp_high,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'free_pcppages_bulk' [121] section: -2
+drain_all_pages,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__drain_all_pages' [98] section: -2
+drain_local_pages,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'drain_pages_zone' [99] section: -2
+drain_pages,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'first_online_pgdat' [6] section: -2
+find_suitable_fallback,allocation,mm/page_alloc.o,1,ready,1,1,
+drain_pages_zone,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'free_pcppages_bulk' [121] section: -2
+free_frozen_pages,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__free_frozen_pages' [71] section: -2
+free_frozen_page_commit,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'free_pcppages_bulk' [133] section: -2
+free_frozen_pages_nolock,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__free_frozen_pages' [71] section: -2
+free_pages,allocation,mm/page_alloc.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59774,""var"":60609},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59774,""var"":48843}],""native_kernel_storage"":true}"
+free_page_is_bad,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bad_page' [75] section: -2
+free_pages_exact,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'free_pages' [10] section: -2
+free_one_page,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '_raw_spin_trylock': -2
+free_pages_nolock,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '___free_pages' [71] section: -2
+free_pages_prepare,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__do_trace_mm_page_free' [76] section: -2
+free_pcppages_bulk,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2
+free_reserved_page,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '___free_pages' [72] section: -2
+free_tail_page_prepare,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'bad_page' [75] section: -2
+free_unref_folios,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__do_trace_mm_page_free' [102] section: -2
+get_free_pages_noprof,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [15] section: -2
+get_pfnblock_bit,allocation,mm/page_alloc.o,1,ready,0,0,R1 invalid mem access 'scalar'
+get_page_from_freelist,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'node_dirty_ok' [89] section: -2
+get_pfnblock_migratetype,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__get_pfnblock_flags_mask' [42] section: -2
+gfp_pfmemalloc_allowed,allocation,mm/page_alloc.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+get_zeroed_page_noprof,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'get_free_pages_noprof' [7] section: -2
+init_per_zone_wmark_min,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'calculate_min_free_kbytes' [5] section: -2
+has_managed_zone,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'first_online_pgdat' [8] section: -2
+init_pageblock_migratetype,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__set_pfnblock_flags_mask' [69] section: -2
+kernel_init_pages,allocation,mm/page_alloc.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; function reads incoming state not bound by its caller ABI: unbound.register.0 in kernel_init_pages.bounded.callback at line 2149530877
+is_free_buddy_page,allocation,mm/page_alloc.o,1,ready,1,1,
+lowmem_reserve_ratio_sysctl_handler,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'proc_dointvec_minmax' [46] section: -2
+make_alloc_exact,allocation,mm/page_alloc.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59774,""var"":60609},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59774,""var"":48843}],""native_kernel_storage"":true}"
+min_free_kbytes_sysctl_handler,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'proc_dointvec_minmax' [46] section: -2
+nr_free_buffer_pages,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'nr_free_zone_pages' [6] section: -2
+move_freepages_block,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__move_freepages_block' [121] section: -2
+nr_free_zone_pages,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__next_zones_zonelist' [16] section: -2
+page_alloc_cpu_dead,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'lru_add_drain_cpu' [6] section: -2
+page_alloc_cpu_online,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'first_online_pgdat' [7] section: -2
+page_alloc_init_cpuhp,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'page_alloc_cpu_online' [6] section: -2
+page_alloc_sysctl_init,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__register_sysctl_init' [27] section: -2
+post_alloc_hook,allocation,mm/page_alloc.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+prep_new_page,allocation,mm/page_alloc.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+percpu_pagelist_high_fraction_sysctl_handler,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'proc_dointvec_minmax' [46] section: -2
+prep_compound_page,allocation,mm/page_alloc.o,1,ready,0,0,"R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+set_pageblock_migratetype,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__set_pfnblock_flags_mask' [66] section: -2
+reserve_highatomic_pageblock,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2
+set_pfnblock_bit,allocation,mm/page_alloc.o,1,ready,0,0,R1 invalid mem access 'scalar'
+setup_per_cpu_pageset,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'first_online_pgdat' [5] section: -2
+setup_pcp_cacheinfo,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'first_online_pgdat' [6] section: -2
+setup_per_zone_lowmem_reserve,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'first_online_pgdat' [5] section: -2
+should_reclaim_retry,allocation,mm/page_alloc.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+setup_per_zone_wmarks,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'first_online_pgdat' [26] section: -2
+setup_zone_pageset,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'pcpu_alloc_noprof' [63] section: -2
+split_large_buddy,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__get_pfnblock_flags_mask' [106] section: -2
+split_page,allocation,mm/page_alloc.o,1,ready,0,0,"R5 is ptr_page invalid variable offset: off=52, var_off=(0x0; 0x3fffffffc0)"
+try_to_claim_block,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__mod_zone_page_state' [126] section: -2
+warn_alloc,allocation,mm/page_alloc.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+unreserve_highatomic_pageblock,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__next_zones_zonelist' [30] section: -2
+warn_alloc_show_mem,allocation,mm/page_alloc.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+wake_all_kswapds,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__next_zones_zonelist' [31] section: -2
+watermark_scale_factor_sysctl_handler,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'proc_dointvec_minmax' [46] section: -2
+zone_highsize,allocation,mm/page_alloc.o,1,ready,1,0,emit: 1
+zone_pcp_disable,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'mutex_lock': -2
+zone_pcp_enable,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__zone_set_pageset_high_and_batch' [98] section: -2
+zone_pcp_init,allocation,mm/page_alloc.o,1,ready,1,0,native-entry: outside_live_core_text
+zone_pcp_reset,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'drain_zonestat' [105] section: -2
+zone_set_pageset_high_and_batch,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern 'zone_highsize' [85] section: -2
+zone_watermark_ok,allocation,mm/page_alloc.o,1,ready,0,0,libbpf: failed to find BTF for extern '__zone_watermark_ok' [87] section: -2
+___kmalloc_large_node,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'kmalloc_fix_flags' [13] section: -2
+__do_trace_kfree,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__SCT__tp_func_kfree': -2
+___slab_alloc,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2
+__do_trace_kmalloc,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__SCT__tp_func_kmalloc': -2
+__export_symbol___kmalloc_cache_node_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___kmalloc_cache_node_noprof
+__export_symbol___kmalloc_cache_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___kmalloc_cache_noprof
+__export_symbol___kmalloc_large_node_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___kmalloc_large_node_noprof
+__export_symbol___kmalloc_large_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___kmalloc_large_noprof
+__export_symbol___kmalloc_node_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___kmalloc_node_noprof
+__export_symbol___kmalloc_node_track_caller_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___kmalloc_node_track_caller_noprof
+__export_symbol___kmalloc_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___kmalloc_noprof
+__export_symbol___kvmalloc_node_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol___kvmalloc_node_noprof
+__export_symbol_kfree,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kfree
+__export_symbol_kfree_nolock,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kfree_nolock
+__export_symbol_kmalloc_nolock_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmalloc_nolock_noprof
+__export_symbol_kmem_cache_alloc_bulk_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmem_cache_alloc_bulk_noprof
+__export_symbol_kmem_cache_alloc_lru_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmem_cache_alloc_lru_noprof
+__export_symbol_kmem_cache_alloc_node_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmem_cache_alloc_node_noprof
+__export_symbol_kmem_cache_alloc_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmem_cache_alloc_noprof
+__export_symbol_kmem_cache_charge,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmem_cache_charge
+__export_symbol_kmem_cache_free,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmem_cache_free
+__export_symbol_kmem_cache_free_bulk,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kmem_cache_free_bulk
+__export_symbol_krealloc_node_align_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_krealloc_node_align_noprof
+__export_symbol_ksize,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_ksize
+__export_symbol_kvfree,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kvfree
+__export_symbol_kvfree_atomic,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kvfree_atomic
+__export_symbol_kvfree_sensitive,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kvfree_sensitive
+__export_symbol_kvrealloc_node_align_noprof,allocation,mm/slub.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_kvrealloc_node_align_noprof
+__free_slab,allocation,mm/slub.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+__do_trace_kmem_cache_alloc,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__SCT__tp_func_kmem_cache_alloc': -2
+__do_trace_kmem_cache_free,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__SCT__tp_func_kmem_cache_free': -2
+__kfree_rcu_sheaf,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'rcu_free_sheaf' [49] section: -2
+__kmalloc_cache_node_noprof,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'slab_alloc_node' [75] section: -2
+__kmalloc_cache_noprof,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'slab_alloc_node' [75] section: -2
+__kmalloc_large_node_noprof,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '___kmalloc_large_node' [12] section: -2
+__kmalloc_large_noprof,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '___kmalloc_large_node' [12] section: -2
+__kmalloc_node_noprof,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__kmalloc_large_node_noprof' [12] section: -2
+__kmalloc_node_track_caller_noprof,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__kmalloc_large_node_noprof' [12] section: -2
+__kmalloc_noprof,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__kmalloc_large_node_noprof' [12] section: -2
+__kmem_cache_alloc_bulk,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '___slab_alloc' [84] section: -2
+__kmem_cache_do_shrink,allocation,mm/slub.o,1,codegen,0,0,"/workspaces/repository/.build/rt-entry-contracts-20261018-03/kernel-source/include/linux/list.h:0:0: in function __kmem_cache_do_shrink i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+__kmem_cache_empty,allocation,mm/slub.o,1,ready,1,1,
+__kmem_cache_free_bulk,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'build_detached_freelist' [90] section: -2
+__kmem_cache_shrink,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'cpus_read_lock' [44] section: -2
+__kmem_cache_release,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'free_percpu' [47] section: -2
+__kmem_cache_shutdown,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'flush_all_cpus_locked' [80] section: -2
+__kvmalloc_node_noprof,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__kmalloc_large_node_noprof' [12] section: -2
+__kmem_obj_info,allocation,mm/slub.o,1,ready,0,0,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+__rcu_free_sheaf_prepare,allocation,mm/slub.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":55788,""storage_view"":false,""symbol"":""init_on_free"",""value"":55788,""var"":44624},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59774,""var"":60609},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59774,""var"":48843}],""native_kernel_storage"":true}"
+alloc_from_pcs,allocation,mm/slub.o,1,ready,0,0,R0 invalid mem access 'scalar'
+__prefill_sheaf_pfmemalloc,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'gfp_pfmemalloc_allowed' [59] section: -2
+barn_put_full_sheaf,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2
+build_detached_freelist,allocation,mm/slub.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59774,""var"":60609},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59774,""var"":48843}],""native_kernel_storage"":true}"
+bootstrap,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'kmem_cache_alloc_noprof' [46] section: -2
+barn_shrink,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2
+defer_free,allocation,mm/slub.o,1,ready,0,0,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+defer_free_barrier,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'irq_work_sync' [20] section: -2
+do_kmem_cache_create,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'reciprocal_value': -2
+fixup_red_left,allocation,mm/slub.o,1,ready,1,0,native-entry: replacement_result_not_scalar_or_void
+flush_all_cpus_locked,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'lockdep_assert_cpus_held' [5] section: -2
+flush_all_rcu_sheaves,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'cpus_read_lock' [4] section: -2
+flush_rcu_sheaf,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'rcu_free_sheaf_nobarn' [30] section: -2
+free_deferred_objects,allocation,mm/slub.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59774,""var"":60609},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59774,""var"":48843}],""native_kernel_storage"":true}"
+flush_rcu_sheaves_on_cache,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'lockdep_assert_cpus_held' [44] section: -2
+free_large_kmalloc,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '_printk': -2
+free_slab,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__free_slab' [103] section: -2
+kfree,allocation,mm/slub.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":58831,""storage_view"":false,""symbol"":""__tracepoint_kfree"",""value"":58831,""var"":28368},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59774,""var"":60609},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59774,""var"":48843}],""native_kernel_storage"":true}"
+kfree_nolock,allocation,mm/slub.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59774,""var"":60609},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59774,""var"":48843}],""native_kernel_storage"":true}"
+free_to_partial_list,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2
+free_to_pcs,allocation,mm/slub.o,1,ready,0,0,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+kmem_cache_alloc_bulk_noprof,allocation,mm/slub.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+kmalloc_nolock_noprof,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'alloc_from_pcs' [48] section: -2
+kmem_cache_alloc_from_sheaf_noprof,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__do_trace_kmem_cache_alloc' [95] section: -2
+kmem_cache_alloc_lru_noprof,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'slab_alloc_node' [76] section: -2
+kmem_cache_alloc_node_noprof,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'slab_alloc_node' [75] section: -2
+kmem_cache_charge,allocation,mm/slub.o,1,ready,1,1,
+kmem_cache_alloc_noprof,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'slab_alloc_node' [75] section: -2
+kmem_cache_free,allocation,mm/slub.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59774,""var"":60609},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59774,""var"":48843},{""status"":""typed kernel symbol"",""storage"":58831,""storage_view"":false,""symbol"":""__tracepoint_kmem_cache_free"",""value"":58831,""var"":28371}],""native_kernel_storage"":true}"
+kmem_cache_init,allocation,mm/slub.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""no persistent allocation"",""symbol"":""kmem_cache_init.boot_kmem_cache_node""},{""status"":""typed kernel symbol"",""storage"":24323,""storage_view"":true,""symbol"":""kmem_cache_node"",""value"":334,""var"":46332},{""status"":""no persistent allocation"",""symbol"":""kmem_cache_init.boot_kmem_cache""},{""status"":""typed kernel symbol"",""storage"":24323,""storage_view"":true,""symbol"":""kmem_cache"",""value"":334,""var"":46308},{""status"":""typed kernel symbol"",""storage"":7938,""storage_view"":false,""symbol"":""slab_nodes"",""value"":7938,""var"":55344},{""status"":""typed kernel symbol"",""storage"":7938,""storage_view"":false,""symbol"":""slab_barn_nodes"",""value"":7938,""var"":55336},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str""},{""status"":""typed kernel symbol"",""storage"":23541,""storage_view"":true,""symbol"":""slab_state"",""value"":55347,""var"":55348},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.1""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.2""},{""status"":""typed kernel symbol"",""storage"":37882,""storage_view"":false,""symbol"":""boot_cpu_data"",""value"":37882,""var"":33035},{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""slub_min_order"",""value"":59773,""var"":55369},{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""slub_max_order"",""value"":59773,""var"":55367},{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""slub_min_objects"",""value"":59773,""var"":55368},{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""nr_cpu_ids"",""value"":59773,""var"":48457},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.3""}],""native_kernel_storage"":true}"
+kmem_cache_flags,allocation,mm/slub.o,1,ready,1,1,
+kmem_cache_init_late,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'alloc_workqueue_noprof' [14] section: -2
+kmem_cache_free_bulk,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'build_detached_freelist' [90] section: -2
+kmem_cache_prefill_sheaf,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__kmalloc_noprof' [49] section: -2
+kmem_cache_refill_sheaf,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__prefill_sheaf_pfmemalloc' [101] section: -2
+kmem_cache_return_sheaf,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__kmem_cache_free_bulk' [96] section: -2
+kmem_cache_sheaf_size,allocation,mm/slub.o,1,ready,1,1,
+krealloc_node_align_noprof,allocation,mm/slub.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59774,""var"":60609},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59774,""var"":48843},{""status"":""typed kernel symbol"",""storage"":55788,""storage_view"":false,""symbol"":""init_on_alloc"",""value"":55788,""var"":44623}],""native_kernel_storage"":true}"
+ksize,allocation,mm/slub.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59774,""var"":60609},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59774,""var"":48843}],""native_kernel_storage"":true}"
+kvfree_rcu_cb,allocation,mm/slub.o,1,kernel-globals,0,0,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59774,""var"":60609},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59774,""var"":48843}],""native_kernel_storage"":true}"
+kvfree,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'is_vmalloc_addr' [9] section: -2
+kvfree_atomic,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'is_vmalloc_addr' [9] section: -2
+kvfree_sensitive,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'kvfree' [16] section: -2
+kvrealloc_node_align_noprof,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'is_vmalloc_addr' [17] section: -2
+new_slab,allocation,mm/slub.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+rcu_free_sheaf,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__rcu_free_sheaf_prepare' [60] section: -2
+rcu_free_slab,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__free_slab' [69] section: -2
+rcu_free_sheaf_nobarn,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern '__rcu_free_sheaf_prepare' [60] section: -2
+refill_sheaf,allocation,mm/slub.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering in refill_sheaf at line 2148721159
+slab_alloc_node,allocation,mm/slub.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+setup_slub_max_order,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'kstrtouint' [14] section: -2
+setup_slub_min_order,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'kstrtouint' [14] section: -2
+slub_cpu_dead,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'mutex_lock': -2
+slub_cpu_setup,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'mutex_lock': -2
+__export_symbol_generic_pipe_buf_get,pipe,fs/pipe.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_generic_pipe_buf_get
+__export_symbol_generic_pipe_buf_release,pipe,fs/pipe.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_generic_pipe_buf_release
+__export_symbol_generic_pipe_buf_try_steal,pipe,fs/pipe.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_generic_pipe_buf_try_steal
+__export_symbol_pipe_lock,pipe,fs/pipe.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_pipe_lock
+__export_symbol_pipe_unlock,pipe,fs/pipe.o,0,source-intake,0,0,configured source has no retained definition: __export_symbol_pipe_unlock
+__initcall__kmod_pipe__467_1552_init_pipe_fs5,pipe,fs/pipe.o,0,source-intake,0,0,configured source has no retained definition: __initcall__kmod_pipe__467_1552_init_pipe_fs5
+slab_free,allocation,mm/slub.o,1,ready,0,0,libbpf: failed to find BTF for extern 'free_to_pcs' [101] section: -2
+__initstub__kmod_pipe__467_1552_init_pipe_fs5,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'init_pipe_fs' [5] section: -2
+__x64_sys_pipe,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'do_pipe2' [23] section: -2
+__do_pipe_flags,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'create_pipe_files' [139] section: -2
+alloc_pipe_info,pipe,fs/pipe.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+__x64_sys_pipe2,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'do_pipe2' [23] section: -2
+account_pipe_buffers,pipe,fs/pipe.o,1,ready,1,1,
+anon_pipe_buf_try_steal,pipe,fs/pipe.o,1,ready,0,0,R1 invalid mem access 'scalar'
+anon_pipe_buf_release,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'anon_pipe_put_page' [138] section: -2
+anon_pipe_write,pipe,fs/pipe.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+anon_pipe_put_page,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern '__folio_put' [130] section: -2
+anon_pipe_read,pipe,fs/pipe.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+create_pipe_files,pipe,fs/pipe.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+do_proc_uint_conv_pipe_maxsz,pipe,fs/pipe.o,1,codegen,0,0,"/workspaces/repository/.build/rt-entry-contracts-20261018-03/kernel-source/fs/pipe.c:1497:9: in function do_proc_uint_conv_pipe_maxsz i32 (ptr, ptr, i32, ptr): 0x579cd72339e0: i64 = GlobalAddress<ptr @proc_uint_conv> 0, /workspaces/repository/.build/rt-entry-contracts-20261018-03/kernel-source/fs/pipe.c:1497:9 too many arguments"
+do_pipe2,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern '__do_pipe_flags' [76] section: -2
+do_pipe_flags,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern '__do_pipe_flags' [74] section: -2
+fifo_open,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'alloc_pipe_info' [386] section: -2
+fifo_pipe_read,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'anon_pipe_read' [89] section: -2
+fifo_pipe_write,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'anon_pipe_write' [89] section: -2
+free_pipe_info,pipe,fs/pipe.o,1,types,0,0,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+generic_pipe_buf_get,pipe,fs/pipe.o,1,ready,0,0,R1 invalid mem access 'scalar'
+generic_pipe_buf_release,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern '__folio_put' [70] section: -2
+generic_pipe_buf_try_steal,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern '__folio_lock' [72] section: -2
+get_pipe_info,pipe,fs/pipe.o,1,ready,1,0,native-entry: replacement_result_not_scalar_or_void
+init_pipe_fs,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'register_filesystem' [209] section: -2
+pipe_double_lock,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'mutex_lock': -2
+pipe_fasync,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'mutex_lock': -2
+pipe_ioctl,pipe,fs/pipe.o,1,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in pipe_ioctl.bounded.callback at line 2158018296
+pipe_fcntl,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'mutex_lock': -2
+pipe_is_unprivileged_user,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'capable' [8] section: -2
+pipe_poll,pipe,fs/pipe.o,1,types,0,0,bpf_full_fence_function pipe_poll sites=2 scratch_bytes=4
+pipe_lock,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'mutex_lock': -2
+pipe_release,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'mutex_lock': -2
+pipe_resize_ring,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern '__kmalloc_noprof' [83] section: -2
+pipe_unlock,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'mutex_unlock': -2
+pipe_wait_readable,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'mutex_unlock': -2
+pipe_wait_writable,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'mutex_unlock': -2
+pipefs_dname,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'dynamic_dname' [82] section: -2
+proc_dopipe_max_size,pipe,fs/pipe.o,1,codegen,0,0,"/workspaces/repository/.build/rt-entry-contracts-20261018-03/kernel-source/fs/pipe.c:1505:9: in function proc_dopipe_max_size i32 (ptr, i32, ptr, ptr, ptr): 0x646b5ab6fef0: i64 = GlobalAddress<ptr @proc_douintvec_conv> 0, /workspaces/repository/.build/rt-entry-contracts-20261018-03/kernel-source/fs/pipe.c:1505:9 too many arguments"
+pipefs_init_fs_context,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'init_pseudo' [96] section: -2
+put_pipe_info,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'free_pipe_info' [217] section: -2
+round_pipe_size,pipe,fs/pipe.o,1,ready,1,1,
+round_pipe_size_ul,pipe,fs/pipe.o,1,ready,1,0,emit: 1
+too_many_pipe_buffers_hard,pipe,fs/pipe.o,1,ready,1,1,
+too_many_pipe_buffers_soft,pipe,fs/pipe.o,1,ready,1,1,
+wait_for_partner,pipe,fs/pipe.o,1,kernel-globals,0,0,Per-CPU initializer violates field obligation: current_task
+u2k_pipe_maxsz,pipe,fs/pipe.o,1,ready,0,0,libbpf: failed to find BTF for extern 'round_pipe_size_ul' [12] section: -2

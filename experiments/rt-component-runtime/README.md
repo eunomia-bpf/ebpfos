@@ -198,6 +198,21 @@ pending transaction; a refused command cannot report applied changes. History
 is checked by logical bindings, including same-name changes, rather than only
 by active names. Physical slots may differ after restoring an old version.
 
+For a complete component, set `"require_all": true` on `link`, `link_all`
+or `unlink`. The service prepares and checks every requested member first. If
+any refuses, it returns `-ECANCELED` (`-125`), reports every original refusal,
+and leaves all bindings and rollback history unchanged. Eligible changes report
+`component_incomplete`, preserving the last completed preparation stage. Prepared code may remain resident for a
+later retry; no eligible member is published by the refused request. The shared
+reader also rejects successful partial selections in this mode. This checks
+selection completeness, not cross-version state invariants or atomic visibility
+of independent global entry journals. A component with unresolved members is
+not a completed replacement.
+
+```json
+{"op":"link","functions":["component_read","component_write"],"require_all":true}
+```
+
 `link_all` offers the catalog. Requests check the actual current-image verifier
 load, native entry and allowed execution context. Replies give each offered
 name's raw errno, stage, refusal reason and applied state. Eligible names may

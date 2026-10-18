@@ -1,0 +1,3 @@
+version,before,after,complete_admitted,entry_prepared,reason
+scalar,kernel-globals,assembly-requirements,0,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_getgroups.bounded.callback at line 2157669246
+batched,kernel-globals,ready,0,0,libbpf: failed to find BTF for extern '_copy_to_user' [24] section: -2

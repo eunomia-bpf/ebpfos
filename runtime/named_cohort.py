@@ -18,6 +18,18 @@ def write(path,data,columns=None):
   writer=csv.DictWriter(stream,fieldnames=columns,lineterminator='\n');writer.writeheader();writer.writerows(data)
  if path.stat().st_size>1_000_000:raise ValueError('split the complete named evidence table: '+str(path))
 
+def verified_publication(outcomes,name):
+ """A resident publication needs an earlier matching cold-preparation receipt."""
+ for index,r in enumerate(outcomes):
+  if r['function']!=name or str(r['errno'])!='0' or str(r.get('applied'))not in TRUE:continue
+  if r['stage']=='current_image_verified':return True
+  if r['stage']!='resident' or 'candidate'not in r:continue
+  if any(old['function']==name and old.get('candidate')==r['candidate'] and
+         old['stage']=='current_image_verified' and old['reason']=='component_incomplete' and
+         str(old['errno'])=='-125' and str(old.get('applied'))not in TRUE
+         for old in outcomes[:index]):return True
+ return False
+
 def checked_tables(directory):
  """Read explicit named-session scope; never relabel it a legacy failure arm."""
  commands=rows(directory/'named-commands.csv')
@@ -36,12 +48,25 @@ def checked_tables(directory):
   assert r['execution_hits']==(str(counts[r['function']])if r['function']in observed else'not measured')
  assert names and len(names)==len(functions) and all(r['linked']in TRUE for r in functions)
  commands=rows(directory/'named-commands.csv');active=set();history=[];largest=set()
+ # Expected refusal controls use the exact retained requests and full replies.
+ # Older tables without those receipts continue to require command success.
+ recorded=any(r.get('request')or r.get('reply')for r in commands)
+ if recorded:
+  from runtime.transactions import check_replies
+  assert all(r.get('request')and r.get('reply')for r in commands)
+  try:
+   check_replies([json.loads(r['request'])for r in commands],
+                 [json.loads(r['reply'])for r in commands],require_bindings=True)
+  except RuntimeError as error:raise AssertionError(str(error))from error
  outcomes=rows(directory/'named-outcomes.csv')
  for index,command in enumerate(commands):
   assert int(command['command'])==index
-  assert command['errno']==command['recovery_errno']=='0' and command['recovery_pending']in {'False','false','0'}
+  expected=json.loads(command['request']).get('expect_errno',0)if recorded else 0
+  assert int(command['errno'])==expected and command['recovery_errno']=='0' and command['recovery_pending']in {'False','false','0'}
   op=command['operation'];before=set(active)
-  if op=='rollback':assert history;active=history.pop()
+  if int(command['errno']):
+   assert all(r['applied']not in TRUE for r in outcomes if int(r['command'])==index)
+  elif op=='rollback':assert history;active=history.pop()
   elif op in ['link','link_all','unlink']:
    for outcome in outcomes:
     if int(outcome['command'])!=index or outcome['applied']not in TRUE:continue
@@ -73,7 +98,7 @@ def checked_tables(directory):
  for function in names:
   writes=[r for r in patches if r['function']==function];assert writes[-1]['target']=='0'
   native_bytes={(r['word0'],r['word1'])for r in writes if r['target']=='0'};assert len(native_bytes)==1
-  assert any(r['function']==function and r['stage']=='current_image_verified' and r['reason']=='linked' and r['errno']=='0' and r['applied']in TRUE for r in outcomes)
+  assert verified_publication(outcomes,function)
  return functions,dict(functions=len(names),entry_byte_checks=checks,decoded_nonzero_targets=sum(int(r['target'])>0 for r in patches),controller_errors=0,normal_restored=len(restored),named_workload_windows=len(workload),forced_failure_guests=0)
 
 def checked_session_tables(directory):
@@ -153,7 +178,11 @@ def collect(run,ready,directory):
  def table(arm,name):return list(csv.DictReader(io.StringIO(read(arm,name).decode())))
  for arm in ['native','compiled']:assert int(read(arm,'controller.rc'))==0
  replies=[json.loads(line)for line in read('compiled','command-replies.jsonl').splitlines()]
- write(directory/'named-commands.csv',[dict(command=i,operation=r['op'],errno=r['errno'],recovery_errno=r['recovery_errno'],recovery_pending=r['recovery_pending'],partial=r['partial'],active=json.dumps(r['active']))for i,r in enumerate(replies)])
+ command_source=run/'named-commands.jsonl.gz'
+ requests=[json.loads(line)for line in gzip.decompress(command_source.read_bytes()).splitlines()]if command_source.exists()else None
+ if requests is not None:assert len(requests)==len(replies)
+ write(directory/'named-commands.csv',[dict(command=i,operation=r['op'],errno=r['errno'],recovery_errno=r['recovery_errno'],recovery_pending=r['recovery_pending'],partial=r['partial'],active=json.dumps(r['active']),
+     **(dict(request=json.dumps(requests[i]),reply=json.dumps(r))if requests is not None else{}))for i,r in enumerate(replies)])
  write(directory/'named-outcomes.csv',[dict(command=i,**r)for i,reply in enumerate(replies)for r in reply['functions']],['command','function','reason','stage','errno','applied'])
  workload=[]
  for arm in ['native','compiled']:

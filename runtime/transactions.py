@@ -8,6 +8,13 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
   if reply.get('op')!=command['op']or reply.get('errno')!=command.get('expect_errno',0):
    raise RuntimeError('named transition failed: '+json.dumps(reply))
   op=command['op']
+  if command.get('require_all') is True and not reply.get('errno'):
+   if reply.get('partial') or any(r.get('errno') for r in reply.get('functions',[])):
+    raise RuntimeError('complete component accepted with refused members')
+   requested=set(command.get('functions',[]))
+   active=set(reply.get('active',[]))
+   if (op=='link' and not requested<=active) or (op=='unlink' and requested&active):
+    raise RuntimeError('complete component selection is incomplete')
   if op=='exec':
    if pending and (reply.get('errno')!=-130 or reply.get('recovery_pending')is not True or reply.get('selection_known')is not False):raise RuntimeError('pending recovery permitted workload execution')
    if not reply.get('errno')and reply.get('children_drained')is not True:raise RuntimeError('workload children not drained')

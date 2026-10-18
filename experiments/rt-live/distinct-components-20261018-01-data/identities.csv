@@ -1,0 +1,5 @@
+kind,value
+kernel,ed435a7497c9a44a104982efd46bea465cac135b
+native_BTF_sha256,ff1872f2bbad7c51c1241cb663753634a56e9d9c46e394b09d351b270ca1100b
+source_compiler,Ubuntu Clang/LLVM18.1.3; frozen3ec4cbcff with source-control0acf73a4a
+new_call_path_instructions,none added by require_all; cold selection only
