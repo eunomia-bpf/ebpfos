@@ -208,6 +208,11 @@ long inferred_lock_owner(struct lock_owner *p __attribute__((btf_decl_tag("arg:u
 long conditional_lock_owner(struct lock_owner *p __attribute__((btf_decl_tag("arg:untrusted"))),int flag) { return flag ? scalar_consume(&p->lock) : 3; }
 long explicit_lock_owner(struct lock_owner *p __attribute__((btf_decl_tag("arg:untrusted")))) { return scalar_consume(&p->lock); }
 long bounded_lock_memory(struct scalar *p) { p->value=3;return scalar_consume(p); }
+long nominal_scalar_late(struct scalar *p __attribute__((btf_decl_tag("arg:untrusted")))) { long n=opaque_scalar();return n+scalar_consume(p); }
+long nominal_scalar_conditional(struct scalar *p __attribute__((btf_decl_tag("arg:untrusted"))),int flag) { return flag ? scalar_consume(p) : 3; }
+long nominal_scalar_buffer(struct scalar *p __attribute__((btf_decl_tag("arg:untrusted"))),int flag) { return flag ? scalar_consume(p) : 3; }
+long explicit_scalar_late(struct scalar *p __attribute__((btf_decl_tag("arg:untrusted")))) { long n=opaque_scalar();return n+scalar_consume(p); }
+
 '''
 
 def main():
@@ -236,6 +241,13 @@ def main():
   role=' "ebpfos.inferred.read.object"' if name in ['inferred_lock_owner','conditional_lock_owner'] else ''
   extent='8' if name=='bounded_lock_memory' else '16'
   incoming,n=re.subn(r'(^define[^\n]*@'+name+r'\(ptr)( )',r'\1 "ebpfos.record.writer.extent"="'+extent+'"'+role+r'\2',incoming,flags=re.M)
+  assert n==1,name
+ # A selected nominal scalar input has no retained bounded-memory role.
+ # Preserve scalar buffers and explicit source read contracts as controls.
+ for name in ['nominal_scalar_late','nominal_scalar_conditional','nominal_scalar_buffer']:
+  role=' "ebpfos.inferred.read.object" "ebpfos.typed.object"'
+  if name=='nominal_scalar_buffer':role+=' "ebpfos.required.memory.extent"="8"'
+  incoming,n=re.subn(r'(^define[^\n]*@'+name+r'\(ptr)( )',r'\1'+role+r'\2',incoming,flags=re.M)
   assert n==1,name
  # These are already-retained source facts, distinct from an optimization-only
  # nonnull attribute or a native consumer's demand. Both must survive forwarding.
@@ -309,8 +321,12 @@ def main():
  positive.update(conditional);negative.difference_update(conditional)
  positive.update({'mixed_scalar_forward','mixed_address_forward'})
  negative.update({'mixed_same_forward','mixed_protocol_forward','mixed_explicit_forward'})
- positive.update({'inferred_lock_owner','conditional_lock_owner'})
- negative.update({'explicit_lock_owner','bounded_lock_memory'})
+ positive.update({'inferred_lock_owner','conditional_lock_owner','nominal_scalar_late','nominal_scalar_conditional'})
+ # These closed forwarders also acquire a nominal read interface during
+ # typing. Its scalar-only pointee does not remove a native object demand.
+ positive.update({'scalar_closed','scalar_guarded_caller','scalar_union_conditional'})
+ negative.difference_update({'scalar_closed','scalar_guarded_caller','scalar_union_conditional'})
+ negative.update({'explicit_lock_owner','bounded_lock_memory','nominal_scalar_buffer','explicit_scalar_late'})
  for name in positive|negative:assert ((name,'arg:trusted',0) in tags)==(name in positive),(name,tags)
  for name in {'nonnull_scalar','nonnull_untrusted','nonnull_reload'}:
   assert (name,'arg:nonnull',0) in tags,(name,tags)
@@ -321,10 +337,10 @@ def main():
  nullable.update({'source_cast_read','source_cast_write','source_cast_inline','source_cast_loaded','source_cast_forward'})
  nullable.update({'scalar_union_forward','scalar_union_alias_forward','delayed_read','delayed_inferred','late_write_conditional'})
  nullable.add('guarded_displaced_compare')
- nullable.update({'compiled_direct','compiled_member','inferred_lock_owner','conditional_lock_owner'})
+ nullable.update({'compiled_direct','compiled_member','inferred_lock_owner','conditional_lock_owner','nominal_scalar_late','nominal_scalar_conditional'})
  nullable.update({'guarded_value_escape','guarded_escape','guarded_local_frame'})
  nullable.update(conditional)
- nullable.update({'mixed_scalar_forward','mixed_address_forward'})
+ nullable.update({'mixed_scalar_forward','mixed_address_forward','scalar_guarded_caller','scalar_union_conditional'})
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
  assert ('explicit','arg:untrusted',0) in tags
  # Inferred nominal interfaces remain distinguishable when real providers

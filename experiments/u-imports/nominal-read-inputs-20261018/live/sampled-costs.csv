@@ -1,0 +1,11 @@
+arm,function,version,samples,native_samples,median_ns,p99_ns,maximum_ns,native_median_ns,median_delta_ns,scope
+native,__kthread_bind_mask,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,__kthread_bind_mask,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,__kthread_bind_mask,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,__kthread_bind_mask,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,__kthread_bind_mask,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,apply_workqueue_attrs,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,apply_workqueue_attrs,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,apply_workqueue_attrs,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,apply_workqueue_attrs,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,apply_workqueue_attrs,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated

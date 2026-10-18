@@ -651,6 +651,17 @@ The [October16 native-global call check/CSVs](../../experiments/u-imports/native
 
 The [U inferred-input repair/CSVs](../../experiments/u-imports/writer-entry-contracts-20261018/analysis.md) repairs the source interface instead of replacing the diagnostic caller:two unlock copies recover their native embedded-lock requirement,with all45 instruction/authority pairs unchanged. A retained byte-span marker is not a substitute for that typed input. The first candidate also strengthens an ordinary scalar buffer;the existing control rejects it before KVM. Restricting composition to already inferred pointer-bearing parents preserves those buffers. All126 host controls/two pass orders pass,four invalid callers reject,and2,048 native affinity-query records match. Both common native-entry preparations still refuse,so scheduler links gain0.
 
+The [nominal scalar-record continuation](../../experiments/u-imports/nominal-read-inputs-20261018/analysis.md)
+recovers two further losses by retaining the native consumer's requirement
+when a typed read interface has no bounded-memory role. One diagnostic caller
+then changes from a private object to permitted NULL; that is an interface
+check, not an execution witness. Four invalid callers reject. The common
+native-entry run independently binds both originals and observes six compiled
+kthread-binding calls, while the other original remains unobserved. Two
+separate-native affinity guests match2,048 records; that representative query
+is not a differential of either recovered original. No new field invariant or
+native entry-context proof follows from these input requirements.
+
 The [106-original caller replay](../../experiments/wk-whole-kernel/caller-input-replay/analysis.md)
 finds that an explicit user-address-value argument received a byte-map pointer.
 Repairing that input exposes26 independent global admissions and79 later body

@@ -1,0 +1,5 @@
+case,admitted,rc,message
+apply_workqueue_attrs_scalar,False,-22,Caller passes invalid args into func#1 ('__wk_btf_6170706c795f776f726b71756575655f6174747273')
+apply_workqueue_attrs_wrong_type,False,-13,Caller passes invalid args into func#1 ('__wk_btf_6170706c795f776f726b71756575655f6174747273')
+__kthread_bind_mask_scalar,False,-22,Caller passes invalid args into func#1 ('__wk_btf_5f5f6b7468726561645f62696e645f6d61736b')
+__kthread_bind_mask_wrong_type,False,-13,Caller passes invalid args into func#1 ('__wk_btf_5f5f6b7468726561645f62696e645f6d61736b')

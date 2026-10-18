@@ -582,6 +582,8 @@ its older image; the new kernel pair remains separately measured.
 
 The [inferred input repair/CSVs](../../experiments/u-imports/writer-entry-contracts-20261018/analysis.md) composes a scalar-member native consumer with an already inferred pointer-bearing parent interface. A retained byte extent cannot substitute for that checked nominal input. Ordinary scalar buffers and explicit source contracts keep their existing roles; every caller must meet the resulting object requirement. The two unlock copies recover admission with identical source bodies, executable sections and authority. No field read or lifetime fact follows, and native entry delivery still refuses.
 
+The [scalar-record continuation/CSVs](../../experiments/u-imports/nominal-read-inputs-20261018/analysis.md) also composes a selected nominal read interface for a pointer-free record when it has no bounded-memory role. Conditional forwarding or a preceding call cannot erase the native consumer's object requirement. A retained scalar byte window and an explicit source read contract remain distinct. Every compiled caller is checked against the resulting trusted-or-NULL input; the source NULL checks and all loaded-field obligations remain. This recovers two lost original admissions without changing their bodies or write authority; it establishes no new field invariant.
+
 ### Retained CPU-instance NULL comparisons, October16
 
 The [scheduler comparison repair and controls](../../experiments/sch-file-link/cpu-instance-nulls-20261016/analysis.md)

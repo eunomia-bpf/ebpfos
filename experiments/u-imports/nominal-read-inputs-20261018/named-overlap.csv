@@ -1,0 +1,3 @@
+function,already_linked,previously_witnessed,compiled_calls_this_run,new_named_replacement
+__kthread_bind_mask,True,False,6,0
+apply_workqueue_attrs,True,False,0,0

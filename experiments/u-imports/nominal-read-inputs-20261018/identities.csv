@@ -1,0 +1,11 @@
+path,bytes,sha256
+/workspaces/repository/tools/componentizer/native_set/forwarded_trusted_arguments.h,46598,b8b87410b4afd90ce50610d476c3f6360f69875a9b18ca27e4bd187e864795d8
+/workspaces/repository/tools/componentizer/native_set/test_forwarded_trusted_arguments.py,34250,f1aae575fc8165dcbe85c76be81b75a2968aaa888d34265fc97a6951d873ceb5
+/workspaces/repository/.build/u-nominal-read-inputs-20261018/types-before.so,2670752,ec545488c29a0934a97f6122bf1ea4040a5649406983d10aea8fad7affc065f2
+/workspaces/repository/.build/u-nominal-read-inputs-20261018/types-final.so,2671808,cf7d15df17537905efb0e83ba7ff6652126c7af9c64246fb46a0246554298d90
+/workspaces/repository/.build/u-nominal-read-inputs-20261018/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+/workspaces/repository/.build/u-nominal-read-inputs-20261018/runtime-tools/entry-points-current,2041248,2f79e2f9ddb4e4e96cac6c5ec2ef58fa521e434c2cc937a172b1670cd134cac4
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced

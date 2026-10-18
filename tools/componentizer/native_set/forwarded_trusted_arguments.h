@@ -317,8 +317,19 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
       };
       auto inferredNominalObject=[&](unsigned index) {
         auto *source=dyn_cast_or_null<DIType>(signature[index+1]);
-        return function.getAttributes().hasParamAttr(index,"ebpfos.inferred.read.object") &&
-            nativeRecordHasPointer(types,objectParameterPointer(types,source));
+        auto attributes=function.getAttributes();
+        if(!attributes.hasParamAttr(index,"ebpfos.inferred.read.object"))return false;
+        if(nativeRecordHasPointer(types,objectParameterPointer(types,source)))return true;
+        // A pointer-free record may already have a nominal read interface.
+        // Compose its consumer's object requirement even after another call
+        // or on a conditional path. A retained byte-window role still takes
+        // precedence for scalar buffers; only a selected typed interface with
+        // no such memory role qualifies here. This adds a caller obligation,
+        // never trust to an arbitrary incoming address or loaded field.
+        return attributes.hasParamAttr(index,"ebpfos.typed.object") &&
+            !attributes.hasParamAttr(index,"ebpfos.required.memory.extent") &&
+            !attributes.hasParamAttr(index,"ebpfos.record.writer.extent") &&
+            !attributes.hasParamAttr(index,"ebpfos.enclosing.writer.extent");
       };
       auto select=[&](unsigned index,unsigned type,bool mayNull,uint64_t offset=0) {
         // A pointer-free native consumer accepts the existing checked byte
