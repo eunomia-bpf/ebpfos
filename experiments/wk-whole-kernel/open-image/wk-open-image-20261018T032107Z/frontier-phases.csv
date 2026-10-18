@@ -1,7 +1,7 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,3289,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1354,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,864,U
+compile,native-boundary: outside original function lacks a checked native binding,3303,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1358,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,867,U
 compile,codegen: unsupported argument ABI,103,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,28,V
 compile,codegen: BPF stack limit exceeded,24,U
@@ -27,17 +27,17 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,765,V
-compiled load,ownership: # must be referenced or trusted,508,U
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,769,V
+compiled load,ownership: # must be referenced or trusted,516,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,294,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',248,V
-compiled load,other: pointer store: destination is not writable,148,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',250,V
+compiled load,other: pointer store: destination is not writable,150,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",145,V
-compiled load,other: # type=scalar expected=fp,137,V
-compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),131,V
+compiled load,other: # type=scalar expected=fp,144,V
+compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),132,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,127,V
-compiled load,unresolved_symbol: unresolved extern or call binding,113,P
-compiled load,memory_bounds: access beyond BTF type bounds,90,V
+compiled load,unresolved_symbol: unresolved extern or call binding,114,P
+compiled load,memory_bounds: access beyond BTF type bounds,91,V
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",81,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,67,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",63,V
@@ -56,8 +56,8 @@ compiled load,return_abi: At subprogram exit the register # is not a scalar valu
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,22,V
 compiled load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,20,V
 compiled load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,19,V
+compiled load,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,17,V
 compiled load,pointer_provenance: # bitwise operator &= on pointer prohibited,17,V
-compiled load,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,16,V
 compiled load,offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
 compiled load,other: # is not a scalar,15,V
 compiled load,verifier_limit: The sequence of # jumps is too complex.,15,U
@@ -144,6 +144,7 @@ compiled load,memory_bounds: access beyond the end of member t_offs (mend:#) in 
 compiled load,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 compiled load,memory_bounds: access beyond the end of member wd_cpu (mend:#) in struct clocksource with off # size #,1,V
 compiled load,"memory_bounds: invalid access to context, ctx_size=# off=# size=#",1,V
+compiled load,no_diagnostic_store,1,U
 compiled load,offset_bounds: invalid unbounded variable-offset write to stack #,1,V
 compiled load,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 compiled load,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V
