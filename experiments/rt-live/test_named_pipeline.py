@@ -3,7 +3,10 @@
 from pathlib import Path
 import sys,tempfile,json,gzip,contextlib,io
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from ondemand_run import check_named,packed,named_launch
+import ondemand_run as runner
+if not hasattr(runner,"check_named"):
+ from runtime import batch as runner
+check_named,packed=runner.check_named,runner.packed
 with tempfile.TemporaryDirectory()as temporary:
  root=Path(temporary);commands=[dict(op='link_all'),dict(op='unlink',functions=['body']),dict(op='rollback'),dict(op='rollback')]
  for arm in ['native','compiled']:
