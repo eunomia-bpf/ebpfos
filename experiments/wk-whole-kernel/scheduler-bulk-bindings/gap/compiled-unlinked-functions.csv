@@ -319,8 +319,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 3973,play_idle_precise,1,not_checked,-2,dependency not compiled,,,P / U / V / SC,,,
 3847,preempt_model_str,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,P / V,,,
 3763,preempt_schedule,1,admitted,-13,,,175,,,,
-3764,preempt_schedule_common,1,admitted,-13,,,163,,native_entry: no entry trace site,RT,results/wk-ready-entry-round2-20261017T180225Z/prepare
-3762,preempt_schedule_notrace,1,admitted,-13,,,173,,native_entry: no entry trace site,RT,results/wk-ready-entry-round2-20261017T180225Z/prepare
 4296,print_cfs_rq,1,rejected,-13,memory_bounds: access beyond BTF type bounds,646,608,U / V,,,
 4076,prio_changed_dl,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,37,37,U / V,,,
 4024,prio_changed_rt,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,41,41,U / V,,,

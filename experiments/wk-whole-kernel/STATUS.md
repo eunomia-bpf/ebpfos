@@ -2,17 +2,17 @@
 
 <!-- WK REAL ENTRY -->
 
-**Whole image: 2,927/20,965 functions linked in place.** ≥213 witnessed at real entry across waves. Cost: 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured; prctl 1.02–1.04× syscall; binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured; dup3 task-view 1.04–1.73× syscall (file/pipe); binding unmeasured; dup3 global-direct 1.02–1.11× syscall (file/pipe); binding unmeasured; old graphs retained.
+**Whole image: 3,035/20,965 functions linked in place.** ≥213 witnessed at real entry across waves. Cost: 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured; prctl 1.02–1.04× syscall; binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured; dup3 task-view 1.04–1.73× syscall (file/pipe); binding unmeasured; dup3 global-direct 1.02–1.11× syscall (file/pipe); binding unmeasured; old graphs retained.
 
 Secondary cuts (intersections of the whole-image union):
 
 | Scope | Linked in place | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Target kernel/sched | 287/827 | ≥73 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured |
+| Target kernel/sched | 289/827 | ≥73 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured |
 | VFS core fs/*.c | 186/1,684 | ≥18 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured; dup3 task-view 1.04–1.73× syscall (file/pipe); binding unmeasured; dup3 global-direct 1.02–1.11× syscall (file/pipe); binding unmeasured; old graphs retained |
 | BusyBox paths | 154/1,012 | ≥134 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,518 +409 distinct scoped lane names;scheduler +15 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,518,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,518 +517 distinct scoped lane names;scheduler +17 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,518,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process:[15-export/two-group task-field policy](../rt-live/personality-analysis.md);[ledger readback](../../docs/history/wk-runs/wk-resident-personality-20261018/analysis.md):25 graphs,266 personality calls,+1 witnessed name,0new links. Memory specialization below. **PoC8 stopped/unaccepted** ([gaps](../eval/agent-evolution/acceptance/analysis.md)).
@@ -37,7 +37,7 @@ All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
 unverified: hint-able 130 / not hint-able 236 / unknown 15; hint ceiling 130 additional (conditional upper bound; later stops censored; 1,216/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
 
-Target **kernel/sched**: strict827-function cut **814 compiled /366 own /82 closure-complete**,declared native boundary satisfied. [Actual counts/kinds/delta](scheduler-bulk-bindings/analysis.md). Own gain/loss:21/1 logic,0/0 trace wrappers (compiler/image changed). **527 compiled/unlinked:330 rejected /87 not checked /110 admitted.** [Current source/entry causes](scheduler-bulk-bindings/gap/analysis.md).
+Target **kernel/sched**: strict827-function cut **814 compiled /366 own /82 closure-complete**,declared native boundary satisfied. [Actual counts/kinds/delta](scheduler-bulk-bindings/analysis.md). Own gain/loss:21/1 logic,0/0 trace wrappers (compiler/image changed). **525 compiled/unlinked:330 rejected /87 not checked /108 admitted.** [Current source/entry causes](scheduler-bulk-bindings/gap/analysis.md).
 
 | Normalized compiled-gap cause | Functions | Owner |
 |---|---:|---|

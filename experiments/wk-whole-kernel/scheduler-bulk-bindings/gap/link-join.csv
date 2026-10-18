@@ -495,9 +495,9 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 3879,post_init_entity_util_avg,1,admitted,0,,,,,True,True
 3847,preempt_model_str,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,P / V,False,False
 3763,preempt_schedule,1,admitted,-13,,,175,,False,False
-3764,preempt_schedule_common,1,admitted,-13,,,163,,False,False
+3764,preempt_schedule_common,1,admitted,-13,,,163,,True,False
 3840,preempt_schedule_irq,1,admitted,-13,,,176,,True,True
-3762,preempt_schedule_notrace,1,admitted,-13,,,173,,False,False
+3762,preempt_schedule_notrace,1,admitted,-13,,,173,,True,False
 4215,prepare_to_swait_event,1,admitted,-22,,,155,,True,True
 4214,prepare_to_swait_exclusive,1,admitted,-22,,,115,,True,True
 4213,prepare_to_wait,1,rejected,-22,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,295,295,WK,True,False

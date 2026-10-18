@@ -53,6 +53,12 @@ RT-gap-reserved-01,decoded_nonzero_targets,1296
 RT-gap-reserved-01,controller_errors,0
 RT-gap-reserved-01,normal_restored,90
 RT-gap-reserved-01,failure_restored,90
+RT-gap-reserved-02,functions,108
+RT-gap-reserved-02,entry_byte_checks,2232
+RT-gap-reserved-02,decoded_nonzero_targets,2016
+RT-gap-reserved-02,controller_errors,0
+RT-gap-reserved-02,normal_restored,108
+RT-gap-reserved-02,failure_restored,108
 RT-gap-reserved-03,functions,93
 RT-gap-reserved-03,entry_byte_checks,1506
 RT-gap-reserved-03,decoded_nonzero_targets,1320
