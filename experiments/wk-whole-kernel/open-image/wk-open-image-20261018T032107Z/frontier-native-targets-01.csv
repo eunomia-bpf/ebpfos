@@ -9,6 +9,7 @@ atomic_notifier_call_chain,10,P
 kstrtobool,10,P
 console_unlock,9,P
 smp_call_function_single,9,P
+swiotlb_bounce,9,P
 nbcon_get_cpu_emergency_nesting,8,P
 __nbcon_atomic_flush_pending,7,P
 __wake_up_klogd,7,P
@@ -74,6 +75,7 @@ __e820__range_update,3,P
 __kernel_physical_mapping_init,3,P
 __nbcon_atomic_flush_pending_con,3,P
 __raw_xsave_addr,3,P
+__swiotlb_tbl_unmap_single,3,P
 __synchronize_irq,3,P
 __wq_cpumask_show,3,P
 _e820__mapped_any,3,P
@@ -131,15 +133,16 @@ ring_buffer_record_off,3,P
 set_user,3,P
 setup_pebs_time,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
+simple_strtoull,3,P
 sugov_get_util,3,P
 sugov_iowait_apply,3,P
 sugov_iowait_boost,3,P
 sugov_should_update_freq,3,P
-swiotlb_bounce,3,P
 sysfs_add_file_to_group,3,P
 sysfs_emit_at,3,P
 task_work_cancel_match,3,P
 vt8237_force_enable_hpet,3,P
+walk_system_ram_range,3,P
 x86_event_sysfs_show,3,P
 x86_pmu_disable_all,3,P
 x86_pmu_hw_config,3,P
@@ -154,6 +157,7 @@ __change_pid,2,P
 __cleanup_nmi,2,P
 __copy_siginfo_from_user,2,P
 __devm_add_action,2,P
+__dma_direct_alloc_pages,2,P
 __dma_map_sg_attrs,2,P
 __do_trace_contention_begin,2,P
 __do_trace_contention_begin.5440,2,P
@@ -204,6 +208,7 @@ call_rcu_tasks_generic,2,P
 cea_map_percpu_pages,2,P
 change_pid,2,P
 check_kill_permission,2,P
+check_ram_in_range_map,2,P
 chip_data_update,2,P
 cleanup,2,P
 clear_local_APIC,2,P
@@ -226,6 +231,7 @@ devm_register_sys_off_handler,2,P
 dma_direct_get_required_mask,2,P
 dma_direct_max_mapping_size,2,P
 dma_direct_supported,2,P
+dma_direct_unmap_sg,2,P
 dma_free_attrs,2,P
 dma_map_phys,2,P
 dma_unmap_phys,2,P
@@ -339,6 +345,7 @@ release_bts_buffer,2,P
 release_evntsel_nmi,2,P
 release_perfctr_nmi,2,P
 release_resource,2,P
+remap_pfn_range,2,P
 reserve_irq_vector_locked,2,P
 resource_is_exclusive,2,P
 rt_mutex_schedule,2,P
@@ -347,11 +354,13 @@ rto_next_cpu,2,P
 select_fallback_rq,2,P
 set_cpus_allowed_common,2,P
 setup_pebs_fixed_sample_data,2,P
+sg_alloc_table,2,P
 sg_free_table,2,P
 show_signal,2,P
 simple_strtol,2,P
-simple_strtoull,2,P
 speculation_ctrl_update_tif,2,P
+swiotlb_init_remap,2,P
+swiotlb_map,2,P
 task_blocks_on_rt_mutex,2,P
 task_rq_unlock,2,P
 task_set_jobctl_pending,2,P
@@ -369,7 +378,6 @@ user_single_step_report,2,P
 uts_proc_notify,2,P
 wait_for_common_io,2,P
 wakeup_preempt_dl,2,P
-walk_system_ram_range,2,P
 warn_bad_vsyscall,2,P
 workqueue_apply_unbound_cpumask,2,P
 workqueue_softirq_action,2,P
@@ -407,6 +415,8 @@ __do_trace_dma_free_sgt,1,P
 __do_trace_dma_map_phys,1,P
 __do_trace_dma_map_sg,1,P
 __do_trace_dma_map_sg_err,1,P
+__do_trace_dma_sync_sg_for_cpu,1,P
+__do_trace_dma_sync_sg_for_device,1,P
 __do_trace_dma_sync_single_for_cpu,1,P
 __do_trace_dma_sync_single_for_device,1,P
 __do_trace_dma_unmap_phys,1,P
@@ -427,6 +437,7 @@ __do_trace_pm_qos_remove_request,1,P
 __do_trace_pm_qos_update_flags,1,P
 __do_trace_pm_qos_update_request,1,P
 __do_trace_pm_qos_update_target,1,P
+__do_trace_swiotlb_bounced,1,P
 __do_trace_tasklet_entry,1,P
 __do_trace_tasklet_exit,1,P
 __do_trace_vector_alloc,1,P
@@ -458,7 +469,6 @@ __put_task_struct,1,P
 __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
 __setparam_dl,1,P
-__swiotlb_tbl_unmap_single,1,P
 __sys_setfsgid,1,P
 __sys_setfsuid,1,P
 __sys_setgid,1,P
@@ -543,7 +553,6 @@ cblist_init_generic,1,P
 check_all_holdout_tasks,1,P
 check_flush_dependency,1,P
 check_msr,1,P
-check_ram_in_range_map,1,P
 check_system_tsc_reliable,1,P
 check_xstate_against_struct,1,P
 check_xtile_data_against_struct,1,P
@@ -624,13 +633,17 @@ disable_percpu_irq,1,P
 dl_clear_root_domain,1,P
 dl_cpuset_cpumask_can_shrink,1,P
 dl_task_check_affinity,1,P
+dma_addressing_limited,1,P
 dma_alloc_attrs,1,P
+dma_coherent_ok,1,P
 dma_direct_alloc_pages,1,P
 dma_direct_free,1,P
 dma_direct_get_sgtable,1,P
 dma_direct_map_sg,1,P
 dma_direct_mmap,1,P
-dma_direct_unmap_sg,1,P
+dma_direct_need_sync,1,P
+dma_direct_sync_sg_for_cpu,1,P
+dma_direct_sync_sg_for_device,1,P
 dma_mmap_pages,1,P
 dmam_match,1,P
 do_initcalls,1,P
@@ -956,7 +969,6 @@ register_pidns_sysctls,1,P
 release_ds_buffers,1,P
 release_lbr_buffers,1,P
 reload_ucode_amd,1,P
-remap_pfn_range,1,P
 reserve_ds_buffers,1,P
 reserve_evntsel_nmi,1,P
 reserve_lbr_buffers,1,P
@@ -1003,7 +1015,6 @@ setup_cpu_entry_area,1,P
 setup_default_timer_irq,1,P
 setup_new_dl_entity,1,P
 setup_userns_sysctls,1,P
-sg_alloc_table,1,P
 should_flush_tlb,1,P
 sigaction_compat_abi,1,P
 sighand_ctor,1,P
@@ -1035,8 +1046,8 @@ strict_work_handler,1,P
 subsys_virtual_register,1,P
 sugov_kthread_stop,1,P
 sugov_update_single_freq,1,P
-swiotlb_init_remap,1,P
-swiotlb_map,1,P
+swiotlb_adjust_nareas,1,P
+swiotlb_tbl_map_single,1,P
 sys_info_parse_param,1,P
 sys_off_notify,1,P
 syscall_get_nr,1,P
