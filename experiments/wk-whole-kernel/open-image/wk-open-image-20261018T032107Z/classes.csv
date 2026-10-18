@@ -1,11 +1,11 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1842,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1078,P
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,483,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,474,U
-ownership: # must be referenced or trusted,359,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,155,V
-pointer_provenance: # invalid mem access 'scalar',133,V
+native-boundary: outside original function lacks a checked native binding,1862,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1080,P
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,484,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,478,U
+ownership: # must be referenced or trusted,364,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,158,V
+pointer_provenance: # invalid mem access 'scalar',135,V
 other: pointer store: destination is not writable,117,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",115,V
 other: # type=scalar expected=fp,102,V
@@ -17,20 +17,20 @@ memory_bounds: access beyond BTF type bounds,67,V
 other: # cannot write into rdonly_untrusted_mem,55,V
 codegen: unsupported argument ABI,43,V
 btf_metadata: pointer store: stored value is not a BTF pointer,40,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",38,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",38,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,37,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,32,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",30,V
-other: # is ptr_<type> invalid negative access: off=-#,27,V
+other: # is ptr_<type> invalid negative access: off=-#,28,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,26,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
 other: pointer store: stored value is untrusted or expired,23,V
-ownership: Unreleased reference id=# alloc_insn=#,21,U
+ownership: Unreleased reference id=# alloc_insn=#,22,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 pointer_provenance: # invalid mem access '<symbol>',17,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
-return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),15,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),16,V
 codegen: BPF stack limit exceeded,14,U
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 assembly: pointer exchange requires source alignment and typed pointer storage,13,V
@@ -43,6 +43,8 @@ types: LLVM ERROR: unresolved indirect call target set before BPF code generatio
 btf_metadata: pointer store: incompatible BTF pointee,9,V
 other: pointer store: immediate is not a nullable null pointer,7,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,6,V
+btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,5,V
+memory_alignment: misaligned access off (#; #)+# size #,5,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,5,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",5,V
@@ -53,7 +55,6 @@ return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),5,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),5,V
-btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,4,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,4,V
 other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,4,V
@@ -71,6 +72,7 @@ other: # cannot write into rdonly_mem,3,V
 other: # pointer |= pointer prohibited,3,V
 other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
+"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),3,V
@@ -80,7 +82,6 @@ assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 call_structure: recursive call,2,SC
 codegen: only small returns supported,2,V
 instruction: last insn is not an exit or jmp,2,U
-memory_alignment: misaligned access off (#; #)+# size #,2,V
 "memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,V
 native-reconcile: unresolved compiler packet ABI at native boundary,2,V
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
@@ -95,8 +96,8 @@ other: kernel function kvfree args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,2,V
-"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",2,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2,V
+return_abi: At subprogram exit the register # is not a scalar value (mem),2,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V
 stack: invalid write to stack # off=# size=#,2,U
 assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P
@@ -133,6 +134,7 @@ other: kernel function __ebpfos_native_unit_524ff505bb9b___do_trace_contention_b
 other: kernel function __find_next_entry args## pointer type INT int is not supported,1,V
 other: kernel function __get_file_rcu args## pointer type PTR  is not supported,1,V
 other: kernel function _find_next_bit args## pointer type INT unsigned long is not supported,1,V
+other: kernel function bcmp args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function bitmap_parselist args## pointer type INT unsigned long is not supported,1,V
 other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsigned int is not sup,1,V
 other: kernel function bpf_jit_free_exec args## pointer type UNKNOWN  is not supported,1,V
@@ -154,7 +156,6 @@ pointer_provenance: # invalid mem access 'mem_or_null',1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
 pointer_provenance: # tried to subtract pointer from scalar,1,V
 pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,1,V
-return_abi: At subprogram exit the register # is not a scalar value (mem),1,V
 stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
 verifier_limit: BPF program is too large. Processed # insn,1,U
 dependency not compiled,0,P/U/V/SC (callees)
