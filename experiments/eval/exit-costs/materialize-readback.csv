@@ -1,0 +1,7 @@
+function,role,bytes,byte_identical,new_compiler_or_KVM_calls
+__x64_sys_exit,IR,15144,True,0
+__x64_sys_exit,object,9616,True,0
+__x64_sys_exit,fields,28,True,0
+__x64_sys_exit_group,IR,15188,True,0
+__x64_sys_exit_group,object,9560,True,0
+__x64_sys_exit_group,fields,28,True,0

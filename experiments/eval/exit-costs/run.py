@@ -23,7 +23,7 @@ def archive(s):
   for p in sorted(w.rglob('*')):
    if p.is_file()and'guests'not in p.parts and'__pycache__'not in p.parts:z.write(p,'build/'+str(p.relative_to(w)))
   for p in HERE.iterdir():
-   if p.suffix in ['.py','.cpp']or p.name=='inputs.csv':z.write(p,'readers/'+p.name)
+   if p.suffix in ['.py','.cpp']or p.name in ['inputs.csv','retained-artifacts.csv']:z.write(p,'readers/'+p.name)
  with zipfile.ZipFile(raw/'replay-inputs.zip')as z:assert z.testzip()is None
 
 def prepare():
