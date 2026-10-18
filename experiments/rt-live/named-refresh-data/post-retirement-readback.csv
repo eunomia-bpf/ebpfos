@@ -1,0 +1,13 @@
+kind,scope,count,failed
+unique counter rows,group0,16,0
+native differential,group0-phase0,92,0
+native differential,group0-phase1,92,0
+native differential,group0-phase2,92,0
+native differential,group0-phase3,92,0
+unique counter rows,group1,16,0
+native differential,group1-phase0,92,0
+native differential,group1-phase1,92,0
+native differential,group1-phase2,92,0
+native differential,group1-phase3,92,0
+global active sequence,batch-final,6,0
+global active sequence,global-refusal,6,0

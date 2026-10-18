@@ -101,3 +101,12 @@ remains3,283, RT gain0. It is not3,283 simultaneous activations. PoCs5/6 and
 the conflicting-policy usefulness experiment remain unaccepted. No whole-image
 batch ran. RT's old319KB implementation row is preserved verbatim in history,
 leaving the current table with the result and next work only.
+
+After `e0fd912b0` and its CSVs were pushed, retirement removed3381 owned
+build/expanded-raw files (68676467 logical bytes;79351808 summed allocated
+path bytes). Both archives retain their recorded CRC/SHA256. Task binding
+rollback, all eight phase differentials, unique counter rows and both global
+sequences pass direct archive readback. No RT build tree remains.
+[Removal](named-refresh-data/cleanup.csv),
+[readback](named-refresh-data/post-retirement-readback.csv), and
+[remaining builds](named-refresh-data/remaining-builds.csv).

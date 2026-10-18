@@ -633,3 +633,13 @@ The [October18 cost-aware memory-policy trial](../../experiments/eval/crypto-cos
 
 
 The [shared named-interface measurement](../../experiments/eval/named-measure/analysis.md) reuses the actual resident link service and unchanged munmap body. Four KVM boots/240 real libsodium jobs separate complete application walls,32768-call invalid-munmap windows,and cold/warm command API walls under CLOCK_MONOTONIC_RAW. Probe-free paired syscall/application ratios are1.042/1.047;native-only phase drift retains1.116/1.013 application ratios. Warm link1.695ms andrestore47.135ms medians include IPC/journaling,not isolated kernel pause. Counted entries655380 establish execution in a separate arm,not a probe-free per-call price;655360 are the expected syscall controls and20 remaining entries only aggregate corroboration for crypto. The shared reader's copied-real-receipt controls refuse failed jobs,mixed clocks,inconsistent durations andentry mismatches. Raw`results/wk-named-measure-20261018T090210Z/`;this framework integration adds0 linked names anddoesnot complete PoC8.
+
+The [RT per-request catalog step/CSVs](../../experiments/rt-live/named-refresh-analysis.md)
+exposes duplicate counter readback when two loaded copies of one compiled name
+share an aggregate map slot. Both KVM groups retain two mapping attachments but
+emit that slot twice (four duplicate CPU keys per group). The cold observer now
+keeps both attachments and records each labelled slot once:16 unique rows per
+group,36 aggregate calls total. These include selected cold-controller calls;
+they establish neither per-copy timing nor workload-only cost. Preserve failed
+row summations separately from actual event counts and leave timings unavailable.
+Raw archives: `results/rt-named-refresh-20261018-01/`.
