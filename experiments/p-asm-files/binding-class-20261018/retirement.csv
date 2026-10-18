@@ -1,0 +1,23 @@
+path,removed_paths,files,allocated_path_bytes,reason,evidence_commit
+.build/p-native-binding-bulk-20261014/binding-class-20261018/aligned,1,1170,559820800,pushed rebuildable intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/context-image,1,2,79548416,pushed rebuildable intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/before,1,0,0,pushed rebuildable intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/after,1,0,0,pushed rebuildable intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/tools,1,0,0,pushed rebuildable intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/sources,1,1,2719744,pushed rebuildable intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/__pycache__,1,2,245760,pushed rebuildable intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/context-controls,1,56,544768,pushed rebuildable intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/context-controls-verified,1,65,638976,pushed rebuildable intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/context-controls-complete,1,14,131072,pushed rebuildable intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/context-controls-composed,1,14,131072,pushed rebuildable intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/context-controls-final,1,14,126976,pushed rebuildable intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/context-controls-published,1,65,638976,pushed rebuildable intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/context-loads,1,0,0,pushed rebuildable intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/entry/runtime,1,7,7077888,pushed entry preparation intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/entry/context-runtime,1,7,7073792,pushed entry preparation intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/entry/tools,1,57,47058944,pushed entry preparation intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/entry/prepared/* (except ready objects/fields),2602,2602,69656576,pushed rebuildable entry intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+".build/p-native-binding-bulk-20261014/binding-class-20261018/entry/intake/*.{bc,o,ll,s}",289,289,60268544,pushed rebuildable intake object,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/context-image-fixed/arch/x86/boot/* (except bzImage),6,10,36151296,pushed rebuildable boot compression intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+.build/p-native-binding-bulk-20261014/binding-class-20261018/{diagnostic executables},8,8,3710976,pushed diagnostic executable/intermediate,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
+results/p-binding-class-20261018,1,74701,1206870016,pushed execution raw retired after final analysis and CSV,5fbc4b00a0c64aa572e1d6fb10350dce9abbb343
