@@ -1,0 +1,5 @@
+target,function,version,active_application_windows,positive_application_windows,application_window_calls,total_counted_calls,application_engaged,scope
+unlocked,is_mergeable_anon_vma,1,2,2,18476,18480,1,separate counted guest; application plus output validation window; global scope
+unlocked,is_mergeable_anon_vma,2,2,2,18480,18484,1,separate counted guest; application plus output validation window; global scope
+locked,is_mergeable_anon_vma,1,2,2,24,28,1,separate counted guest; application plus output validation window; global scope
+locked,is_mergeable_anon_vma,2,2,2,24,28,1,separate counted guest; application plus output validation window; global scope

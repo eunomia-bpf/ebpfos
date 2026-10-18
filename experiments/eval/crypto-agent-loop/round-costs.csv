@@ -1,0 +1,3 @@
+arm,host_guest_wall_ns,guest_round_ns,guest_qualification_ns,scope
+unlocked-counted,12470827156,900330396,540281226,qualification excludes fixture setup and host compilation; round excludes fixture setup
+locked-counted,12971704816,633705226,377302004,qualification excludes fixture setup and host compilation; round excludes fixture setup

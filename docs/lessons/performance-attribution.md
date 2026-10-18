@@ -560,3 +560,13 @@ The [matched accounting agent loop/CSVs](../../experiments/eval/accounting-agent
 
 
 The [resident task-view reconciliation/CSVs](../history/wk-runs/wk-resident-task-views-20261018/analysis.md) catches two more omitted historical witnesses:the completed12-export memory view records258 compiled mseal calls,and the13-export file-effects view records133 dup3 calls. Both names are already linked,so the global name count stays2626 while its any-wave witness count rises196→198. The reader joins each binding to its actual admitted graph/target/unique observer slot and requires complete zero-live retirement in both observed/probe-free arms. It rejects a coupled slot substitution that would label mmap calls as mseal. Thirteen host methods pass;initial final-stage/Raw-label schema refusals remain under results/wk-open-image-20261017T055349Z/rt-resident-views-*.gz. Counter-only cells give no timings or blanket native-equivalence proof for placeholder/refusal controls. No new KVM execution or policy acceptance is inferred.
+
+2026-10-18 WK crypto-loop recurrence: a full application counter window is
+not the application's inner timing span. On the same task image the locked
+negative stratum records12 predicate calls per job,while the unlocked client
+records9238/9240. The locked jobs still allocate,change protection for checks,
+fork and clean up outside their measured4096-pair loop. Keep these whole-job
+counts as entry evidence,without relabeling them timed-loop hits or assigning
+locked-mode timing changes to the merge policy. The [counted preflight and
+CSVs](../../experiments/eval/crypto-agent-loop/analysis.md) retain both strata;
+raw `results/wk-crypto-agent-20261018T022619Z/kvm/` contains the exact windows.

@@ -1,0 +1,12 @@
+metric,value
+successful_KVM_boots,2
+application_jobs,24
+priced_decisions,0
+kept,0
+rejected,0
+root_instances_admitted,4
+new_linked_names,0
+application_engaged_workload_strata,2
+component_functions,1
+positive_application_calls,37004
+total_counted_calls,37020

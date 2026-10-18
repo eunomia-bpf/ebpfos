@@ -1,0 +1,11 @@
+arm,target,phase,version,windows,units_per_window,median_ns,p95_ns,scope
+unlocked-counted,unlocked,0,0,2,64,716.421875,723.765625,full mprotect NONE/RW syscall pair
+unlocked-counted,unlocked,1,1,2,64,710.640625,716.109375,full mprotect NONE/RW syscall pair
+unlocked-counted,unlocked,2,0,2,64,701.421875,710.953125,full mprotect NONE/RW syscall pair
+unlocked-counted,unlocked,3,2,2,64,707.4375,711.265625,full mprotect NONE/RW syscall pair
+unlocked-counted,unlocked,4,0,2,64,763.140625,791.734375,full mprotect NONE/RW syscall pair
+locked-counted,locked,0,0,2,64,709.9375,716.265625,full mprotect NONE/RW syscall pair
+locked-counted,locked,1,1,2,64,925.640625,1143.609375,full mprotect NONE/RW syscall pair
+locked-counted,locked,2,0,2,64,716.03125,717.046875,full mprotect NONE/RW syscall pair
+locked-counted,locked,3,2,2,64,712.828125,715.328125,full mprotect NONE/RW syscall pair
+locked-counted,locked,4,0,2,64,804.9375,894.546875,full mprotect NONE/RW syscall pair

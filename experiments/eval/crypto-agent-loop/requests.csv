@@ -1,0 +1,15 @@
+arm,phase,from,to,elapsed_ns,rc,scope
+unlocked-counted,0,0,0,1820,0,global API plus journal receipt wall
+unlocked-counted,1,0,1,1163564,0,global API plus journal receipt wall
+unlocked-counted,2,1,0,26418783,0,global API plus journal receipt wall
+unlocked-counted,3,0,2,1207565,0,global API plus journal receipt wall
+unlocked-counted,4,2,0,55843299,0,global API plus journal receipt wall
+unlocked-counted,5,0,0,1830,0,global API plus journal receipt wall
+unlocked-counted,6,0,0,1910,0,global API plus journal receipt wall
+locked-counted,0,0,0,1860,0,global API plus journal receipt wall
+locked-counted,1,0,1,1524685,0,global API plus journal receipt wall
+locked-counted,2,1,0,33788133,0,global API plus journal receipt wall
+locked-counted,3,0,2,1276109,0,global API plus journal receipt wall
+locked-counted,4,2,0,73202976,0,global API plus journal receipt wall
+locked-counted,5,0,0,1850,0,global API plus journal receipt wall
+locked-counted,6,0,0,1820,0,global API plus journal receipt wall

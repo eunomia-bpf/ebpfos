@@ -1,0 +1,6 @@
+role,path,sha256,bytes
+kernel,results/rt-task-sleeping-20261017-01/execution-image/bzImage,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,3453952
+original,.build/wk-crypto-agent-current/bodies/original/component-final.bc,52d4f34389e468862128dbd3c24b8d167902d60a3d4f1d868787149cf930c274,215700
+proposal,.build/wk-crypto-agent-current/bodies/revised/component-final.bc,1afde94fdcec7ffc079e49914c992c25e68d47c1079b4b538f185735a657a374,219456
+controller,.build/wk-crypto-agent-current/controller,ed5b90f609805dab20a373d27eacd21db7428b073434b54a9d052e58c9dd3e2f,6973096
+client,.build/wk-crypto-agent-current/crypto-client,84c34c99221b9155bfe40458354609eb21dedd7c1660469c2ba03b81465d8ef7,21912

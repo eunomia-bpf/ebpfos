@@ -1,0 +1,11 @@
+arm,target,phase,version,jobs,median_ns,min_ns,max_ns,scope
+unlocked-counted,unlocked,0,0,2,38070873.0,29912927,46228819,full protected-state crypto application wall; counted is never priced
+unlocked-counted,unlocked,1,1,2,22773977.0,22721756,22826198,full protected-state crypto application wall; counted is never priced
+unlocked-counted,unlocked,2,0,2,26027610.0,18234462,33820758,full protected-state crypto application wall; counted is never priced
+unlocked-counted,unlocked,3,2,2,11242355.5,11058462,11426249,full protected-state crypto application wall; counted is never priced
+unlocked-counted,unlocked,4,0,2,18885545.5,17374414,20396677,full protected-state crypto application wall; counted is never priced
+locked-counted,locked,0,0,2,15559355.5,13036782,18081929,full protected-state crypto application wall; counted is never priced
+locked-counted,locked,1,1,2,11294801.5,11244260,11345343,full protected-state crypto application wall; counted is never priced
+locked-counted,locked,2,0,2,11154343.5,11119007,11189680,full protected-state crypto application wall; counted is never priced
+locked-counted,locked,3,2,2,11385083.5,11353833,11416334,full protected-state crypto application wall; counted is never priced
+locked-counted,locked,4,0,2,11765908.0,11643530,11888286,full protected-state crypto application wall; counted is never priced
