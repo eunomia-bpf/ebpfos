@@ -149,3 +149,14 @@ canonical Batch05 IR is rebound with the existing image/field linker: one
 descriptor changes, zero GEPs, and ordinary llc emits the object admitted here.
 There is no bytecode patch. The pinned exact execution/source images remain
 under the preceding task-sleeping/cpu-arrivals result directories.
+
+## Pushed evidence and retired duplicates
+
+After `081a8de74` reached origin/main, retired514 owned expanded
+build/raw files (13,217,792 allocated bytes). All three replay
+ZIPs pass CRC and all10 retained canonical/archive/image files remain exact.
+The expanded KVM/code paths above are historical; their complete contents are
+in outputs.zip. Two RT build roots remain. Inventory, deletion plan and receipt
+are retained under the raw run's `cleanup/`.
+[Removed roots](file-effects-data/cleanup.csv),
+[Retained artifacts](file-effects-data/retained.csv).

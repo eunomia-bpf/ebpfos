@@ -1,0 +1,11 @@
+path,bytes,sha256,identical_after_cleanup
+results/rt-file-effects-20261018-01/outputs.zip,381127,c4aad348683997b28049a09d10e85a1862cf05895e427523a950b0abbdf2d352,1
+results/rt-file-effects-20261018-01/inputs.zip,8912095,e421f26270a1aa4ea16a580e179e06b51e752cc781bc58834317cc1fa1f00685,1
+results/rt-file-effects-20261018-01/four-effects-inputs.zip,2917312,46435331009791bc56cd09ca13a3e90870e59937f95eeca0aa7e7df09786e749,1
+results/rt-file-effects-20261018-01/artifacts/__x64_sys_dup3/component.o,9752,28dea150d8b2b3c6524a7326591287ead1239a6aeb52794c0853407baa73f580,1
+results/rt-file-effects-20261018-01/artifacts/__x64_sys_dup3/component-final.bc,15612,ffc3fbbb76b73ece3600e2f4536a0ccb0b76def2f2bede1a770ed42fd1e58186,1
+results/rt-file-effects-20261018-01/artifacts/__x64_sys_dup3/fields.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,1
+results/rt-task-sleeping-20261017-01/execution-image/vmlinux,78124376,0b77bd998940bfb8c4def76d8b08e734ea70b85f0ba237247f0178693d7a879a,1
+results/rt-task-sleeping-20261017-01/execution-image/bzImage,3453952,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,1
+results/rt-cpu-arrivals-20261017-01/execution-image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,1
+results/rt-cpu-arrivals-20261017-01/execution-image/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,1
