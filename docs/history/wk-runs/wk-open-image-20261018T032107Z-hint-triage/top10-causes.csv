@@ -1,18 +1,18 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,185,U,185,0
-hint-able,2,other: pointer store: destination is not writable,64,U,64,0
+hint-able,1,ownership: # must be referenced or trusted,187,U,187,0
+hint-able,2,other: pointer store: destination is not writable,66,U,66,0
 hint-able,3,pointer_provenance: # invalid mem access 'scalar',48,U,48,0
 hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,36,V,36,0
 hint-able,5,field_authority: pointer store: field authority missing for func## type=# off=# size=#,29,U,29,0
 hint-able,6,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",24,V,24,0
 hint-able,7,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",24,U,24,0
 hint-able,8,other: # cannot write into rdonly_untrusted_mem,24,U,24,0
-hint-able,9,"memory_bounds: invalid access to map value, value_size=# off=# size=#",20,V,0,20
+hint-able,9,"memory_bounds: invalid access to map value, value_size=# off=# size=#",22,V,0,22
 hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,16,U,16,0
 not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],164,P,164,0
 not hint-able,2,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",81,U,81,0
-not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],77,P,77,0
-not hint-able,4,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],67,P,0,67
+not hint-able,3,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],77,P,0,77
+not hint-able,4,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],77,P,77,0
 not hint-able,5,pointer_provenance: Possibly NULL pointer passed to trusted arg#,55,P/WK,55,0
 not hint-able,6,unresolved_symbol: unresolved extern or call binding,52,P,0,52
 not hint-able,7,other: # type=scalar expected=fp,48,P/V,35,13
