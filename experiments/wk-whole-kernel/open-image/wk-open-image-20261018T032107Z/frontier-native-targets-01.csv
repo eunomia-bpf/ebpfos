@@ -12,6 +12,7 @@ atomic_notifier_call_chain,10,P
 kstrtobool,10,P
 ring_buffer_record_off,10,P
 console_unlock,9,P
+simple_read_from_buffer,9,P
 swiotlb_bounce,9,P
 nbcon_get_cpu_emergency_nesting,8,P
 rb_event_length,8,P
@@ -53,7 +54,6 @@ nbcon_context_try_acquire,5,P
 pm_qos_update_target,5,P
 ring_buffer_record_on,5,P
 seq_print_ip_sym,5,P
-simple_read_from_buffer,5,P
 task_work_cancel_match,5,P
 trace_function,5,P
 tracing_reset_online_cpus,5,P
@@ -629,7 +629,9 @@ __do_trace_x86_platform_ipi_exit,1,P
 __down_interruptible,1,P
 __down_killable,1,P
 __early_make_pgtable,1,P
+__early_set_events,1,P
 __emulate_vsyscall,1,P
+__find_event_file,1,P
 __getparam_dl,1,P
 __intel_pmu_pebs_enable,1,P
 __intel_shared_reg_get_constraints,1,P
@@ -877,8 +879,12 @@ enable_instances,1,P
 enable_percpu_irq,1,P
 enable_trace_buffered_event,1,P
 enqueue_pushable_dl_task,1,P
+eval_replace,1,P
+event_filter_pid_sched_process_exit,1,P
+event_filter_pid_sched_process_fork,1,P
 event_trace_add_tracer,1,P
 event_trace_del_tracer,1,P
+event_trace_enable_again,1,P
 event_trace_init,1,P
 execdomains_proc_show,1,P
 exit_mmap,1,P
@@ -888,6 +894,8 @@ fgraph_pid_func,1,P
 fgraph_reserve_data,1,P
 fgraph_update_pid_func,1,P
 find_blobs_in_containers,1,P
+find_event_field,1,P
+find_event_file,1,P
 find_first_fitting_seq,1,P
 find_get_task_by_vpid,1,P
 find_irq_entry,1,P
@@ -1390,6 +1398,7 @@ tnt_get_event_constraints,1,P
 topology_get_logical_id,1,P
 trace_alloc_tgid_map,1,P
 trace_array_destroy,1,P
+trace_array_find_get,1,P
 trace_eval_init,1,P
 trace_event_enable_cmd_record,1,P
 trace_event_enable_tgid_record,1,P
@@ -1440,6 +1449,7 @@ umwait_init,1,P
 unknown_nmi_error,1,P
 unregister_ftrace_command,1,P
 unsynchronized_tsc,1,P
+update_event_fields,1,P
 update_mp_table,1,P
 update_protect_slice,1,P
 update_tfa_sched,1,P
