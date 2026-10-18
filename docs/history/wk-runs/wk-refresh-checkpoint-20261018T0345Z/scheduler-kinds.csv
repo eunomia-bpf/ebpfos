@@ -1,0 +1,5 @@
+kind,measured,own_gained,own_lost,entry_credit_from_admission
+trace-forwarding wrappers,42,0,0,0
+tracepoint/perf instrumentation,160,0,0,0
+boot initstub wrappers,3,0,0,0
+scheduler logic and initialization,179,5,1,0

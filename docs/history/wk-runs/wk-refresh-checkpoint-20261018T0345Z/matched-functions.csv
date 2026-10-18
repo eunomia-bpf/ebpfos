@@ -1,0 +1,385 @@
+id,function,scheduler,BusyBox,before_compiled,after_compiled,before_own,after_own,before_cause,after_cause,before_own_PC,after_own_PC,before_load_PC,after_load_PC,input_IR_changed,newly_admitted,regressed
+4121,trace_raw_output_sched_wakeup_template,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4122,trace_raw_output_sched_wake_idle_without_ipi,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4123,trace_raw_output_sched_process_template,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4124,trace_raw_output_sched_switch,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4125,trace_raw_output_sched_stat_runtime,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4126,trace_raw_output_sched_process_wait,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4127,trace_raw_output_sched_process_fork,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4128,trace_raw_output_sched_process_exit,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4129,trace_raw_output_sched_process_exec,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4130,trace_raw_output_sched_prepare_exec,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4131,trace_raw_output_sched_pi_setprio,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4132,trace_raw_output_sched_migrate_task,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4133,trace_raw_output_sched_kthread_work_queue_work,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4134,trace_raw_output_sched_kthread_work_execute_start,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4135,trace_raw_output_sched_kthread_work_execute_end,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4136,trace_raw_output_sched_kthread_stop_ret,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4137,trace_raw_output_sched_kthread_stop,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4138,trace_raw_output_ipi_send_cpumask,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4139,trace_raw_output_ipi_send_cpu,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4140,trace_event_raw_event_sched_wakeup_template,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,40,4,40,1,0,0
+4141,perf_trace_sched_wakeup_template,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4142,trace_event_raw_event_sched_wake_idle_without_ipi,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,41,5,41,1,0,0
+4143,perf_trace_sched_wake_idle_without_ipi,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,33,5,33,1,0,0
+4144,trace_event_raw_event_sched_switch,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,50,11,50,1,0,0
+4145,perf_trace_sched_switch,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,42,11,42,1,0,0
+4146,trace_event_raw_event_sched_stat_runtime,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,53,7,53,1,0,0
+4147,perf_trace_sched_stat_runtime,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,38,7,38,1,0,0
+4148,trace_event_raw_event_sched_process_wait,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: kernel function strlen args## pointer type INT char is not supported,,49,4,49,1,0,0
+4149,perf_trace_sched_process_wait,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: kernel function strlen args## pointer type INT char is not supported,,35,4,35,1,0,0
+4150,trace_event_raw_event_sched_process_template,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,49,4,49,1,0,0
+4151,perf_trace_sched_process_template,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,34,4,34,1,0,0
+4152,trace_event_raw_event_sched_process_fork,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,59,4,59,1,0,0
+4153,perf_trace_sched_process_fork,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,43,4,43,1,0,0
+4154,trace_event_raw_event_sched_process_exit,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,44,7,44,1,0,0
+4155,perf_trace_sched_process_exit,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,35,7,35,1,0,0
+4156,trace_event_raw_event_sched_process_exec,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,67,9,67,1,0,0
+4157,perf_trace_sched_process_exec,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,54,9,54,1,0,0
+4158,trace_event_raw_event_sched_prepare_exec,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,69,4,69,1,0,0
+4159,perf_trace_sched_prepare_exec,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,54,4,54,1,0,0
+4160,trace_event_raw_event_sched_pi_setprio,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,52,6,52,1,0,0
+4161,perf_trace_sched_pi_setprio,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,37,6,37,1,0,0
+4162,trace_event_raw_event_sched_migrate_task,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,53,7,53,1,0,0
+4163,perf_trace_sched_migrate_task,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,38,7,38,1,0,0
+4164,trace_event_raw_event_sched_kthread_work_queue_work,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,43,7,43,1,0,0
+4165,perf_trace_sched_kthread_work_queue_work,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,34,7,34,1,0,0
+4166,trace_event_raw_event_sched_kthread_work_execute_start,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,40,5,40,1,0,0
+4167,perf_trace_sched_kthread_work_execute_start,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,31,5,31,1,0,0
+4168,trace_event_raw_event_sched_kthread_work_execute_end,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,45,7,45,1,0,0
+4169,perf_trace_sched_kthread_work_execute_end,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,38,7,38,1,0,0
+4170,trace_event_raw_event_sched_kthread_stop_ret,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,41,5,41,1,0,0
+4171,perf_trace_sched_kthread_stop_ret,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,33,5,33,1,0,0
+4172,trace_event_raw_event_sched_kthread_stop,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,49,4,49,1,0,0
+4173,perf_trace_sched_kthread_stop,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,34,4,34,1,0,0
+4174,trace_event_raw_event_ipi_send_cpumask,1,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,9,8,1,0,0
+4175,perf_trace_ipi_send_cpumask,1,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,9,9,1,0,0
+4176,trace_event_raw_event_ipi_send_cpu,1,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,10,9,1,0,0
+4177,perf_trace_ipi_send_cpu,1,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,10,10,1,0,0
+4178,__traceiter_sched_waking,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26,0,0,0
+4179,__probestub_sched_waking,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4180,__traceiter_sched_wakeup_new,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26,0,0,0
+4181,__probestub_sched_wakeup_new,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4182,__traceiter_sched_wakeup,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26,0,0,0
+4183,__probestub_sched_wakeup,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4184,__traceiter_sched_wake_idle_without_ipi,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,25,25,0,0,0
+4185,__probestub_sched_wake_idle_without_ipi,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4186,__traceiter_sched_wait_task,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26,0,0,0
+4187,__probestub_sched_wait_task,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4188,__traceiter_sched_util_est_se_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,27,27,0,0,0
+4189,__probestub_sched_util_est_se_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4190,__traceiter_sched_util_est_cfs_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,30,26,30,0,0,0
+4191,__probestub_sched_util_est_cfs_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4192,__traceiter_sched_update_nr_running_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,34,34,34,34,0,0,0
+4193,__probestub_sched_update_nr_running_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4194,__traceiter_sched_switch,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44,0,0,0
+4195,__probestub_sched_switch,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4196,__traceiter_sched_stat_runtime,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31,0,0,0
+4197,__probestub_sched_stat_runtime,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4198,__traceiter_sched_set_state_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31,0,0,0
+4199,__probestub_sched_set_state_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4200,__traceiter_sched_set_need_resched_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,36,36,0,0,0
+4201,__probestub_sched_set_need_resched_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4202,__traceiter_sched_process_wait,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26,0,0,0
+4203,__probestub_sched_process_wait,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4204,__traceiter_sched_process_free,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26,0,0,0
+4205,__probestub_sched_process_free,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4206,__traceiter_sched_process_fork,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31,0,0,0
+4207,__probestub_sched_process_fork,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4208,__traceiter_sched_process_exit,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,32,32,0,0,0
+4209,__probestub_sched_process_exit,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4210,__traceiter_sched_process_exec,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,36,37,36,0,0,0
+4211,__probestub_sched_process_exec,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4212,__traceiter_sched_prepare_exec,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,31,32,31,0,0,0
+4213,__probestub_sched_prepare_exec,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4214,__traceiter_sched_pi_setprio,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31,0,0,0
+4215,__probestub_sched_pi_setprio,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4216,__traceiter_sched_overutilized_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,32,32,0,0,0
+4217,__probestub_sched_overutilized_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4218,__traceiter_sched_migrate_task,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31,0,0,0
+4219,__probestub_sched_migrate_task,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4220,__traceiter_sched_kthread_work_queue_work,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,32,32,0,0,0
+4221,__probestub_sched_kthread_work_queue_work,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4222,__traceiter_sched_kthread_work_execute_start,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,27,26,27,0,0,0
+4223,__probestub_sched_kthread_work_execute_start,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4224,__traceiter_sched_kthread_work_execute_end,1,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,7,8,0,0,0
+4225,__probestub_sched_kthread_work_execute_end,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4226,__traceiter_sched_kthread_stop_ret,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,25,25,0,0,0
+4227,__probestub_sched_kthread_stop_ret,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4228,__traceiter_sched_kthread_stop,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26,0,0,0
+4229,__probestub_sched_kthread_stop,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4230,__traceiter_sched_exit_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26,0,0,0
+4231,__probestub_sched_exit_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4232,__traceiter_sched_entry_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26,0,0,0
+4233,__probestub_sched_entry_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4234,__traceiter_sched_dl_update_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,38,38,0,0,0
+4235,__probestub_sched_dl_update_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4236,__traceiter_sched_dl_throttle_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,38,38,0,0,0
+4237,__probestub_sched_dl_throttle_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4238,__traceiter_sched_dl_server_stop_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,38,38,0,0,0
+4239,__probestub_sched_dl_server_stop_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4240,__traceiter_sched_dl_server_start_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,38,38,0,0,0
+4241,__probestub_sched_dl_server_start_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4242,__traceiter_sched_dl_replenish_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,38,38,0,0,0
+4243,__probestub_sched_dl_replenish_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4244,__traceiter_sched_cpu_capacity_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,29,29,0,0,0
+4245,__probestub_sched_cpu_capacity_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4246,__traceiter_sched_compute_energy_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,62,62,62,62,0,0,0
+4247,__probestub_sched_compute_energy_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4248,__traceiter_pelt_se_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,27,27,0,0,0
+4249,__probestub_pelt_se_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4250,__traceiter_pelt_rt_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,29,29,0,0,0
+4251,__probestub_pelt_rt_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4252,__traceiter_pelt_irq_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,29,29,0,0,0
+4253,__probestub_pelt_irq_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4254,__traceiter_pelt_hw_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,29,29,0,0,0
+4255,__probestub_pelt_hw_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4256,__traceiter_pelt_dl_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,29,29,0,0,0
+4257,__probestub_pelt_dl_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4258,__traceiter_pelt_cfs_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,30,26,30,0,0,0
+4259,__probestub_pelt_cfs_tp,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4260,__traceiter_ipi_send_cpumask,1,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,11,11,0,0,0
+4261,__probestub_ipi_send_cpumask,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4262,__traceiter_ipi_send_cpu,1,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,11,11,0,0,0
+4263,__probestub_ipi_send_cpu,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4264,setup_resched_latency_warn_ms,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4265,setup_proxy_exec,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4266,__bpf_trace_sched_wakeup_template,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4267,__bpf_trace_sched_wake_idle_without_ipi,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4268,__bpf_trace_sched_process_template,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4269,__bpf_trace_sched_util_est_se_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4270,__bpf_trace_sched_util_est_cfs_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4271,__bpf_trace_sched_update_nr_running_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4272,__bpf_trace_sched_switch,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4273,__bpf_trace_sched_stat_runtime,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4274,__bpf_trace_sched_set_need_resched_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4275,__bpf_trace_sched_process_wait,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4276,__bpf_trace_sched_process_fork,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4277,__bpf_trace_sched_process_exit,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4278,__bpf_trace_sched_process_exec,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4279,__bpf_trace_sched_prepare_exec,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4280,__bpf_trace_sched_pi_setprio,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4281,__bpf_trace_sched_overutilized_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4282,__bpf_trace_sched_migrate_task,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4283,__bpf_trace_sched_kthread_work_queue_work,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4284,__bpf_trace_sched_kthread_work_execute_start,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4285,__bpf_trace_sched_kthread_work_execute_end,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4286,__bpf_trace_sched_kthread_stop_ret,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4287,__bpf_trace_sched_kthread_stop,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4288,__bpf_trace_sched_exit_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4289,__bpf_trace_sched_entry_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4290,__bpf_trace_sched_dl_update_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4291,__bpf_trace_sched_dl_throttle_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4292,__bpf_trace_sched_dl_server_stop_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4293,__bpf_trace_sched_dl_server_start_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4294,__bpf_trace_sched_dl_replenish_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4295,__bpf_trace_sched_cpu_capacity_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4296,__bpf_trace_sched_compute_energy_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4297,__bpf_trace_pelt_se_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4298,__bpf_trace_pelt_rt_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4299,__bpf_trace_pelt_irq_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4300,__bpf_trace_pelt_hw_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4301,__bpf_trace_pelt_dl_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4302,__bpf_trace_pelt_cfs_tp,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4303,__bpf_trace_ipi_send_cpumask,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4304,__bpf_trace_ipi_send_cpu,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4305,wake_up_process,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4306,try_to_wake_up,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4307,__do_trace_sched_waking,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44,0,0,0
+4308,__do_trace_sched_wakeup,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44,0,0,0
+4309,___task_rq_lock,1,1,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),52,52,52,52,0,0,0
+4310,update_rq_clock,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4311,wakeup_preempt,1,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',other: pointer store: stored value is untrusted or expired,25,60,25,60,1,0,0
+4312,ttwu_queue_wakelist,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4313,select_task_rq,1,0,0,0,not_compiled,not_compiled,"native-boundary: native inline variable__ffs in select_task_rq: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4314,set_task_cpu,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4315,ttwu_do_activate,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4316,activate_task,1,1,1,1,rejected,admitted,ownership: # must be referenced or trusted,,28,,28,,0,1,0
+4317,__do_trace_sched_migrate_task,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,49,49,0,0,0
+4318,select_fallback_rq,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4319,set_cpus_allowed_force,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44,0,0,0
+4320,sched_change_begin,1,0,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',other: pointer store: stored value is untrusted or expired,34,68,34,68,0,0,0
+4321,sched_change_end,1,0,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',9,9,9,9,1,0,0
+4322,__resched_curr,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,37,41,37,41,1,0,0
+4323,__do_trace_sched_set_need_resched_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,55,55,55,0,0,0
+4324,__do_trace_ipi_send_cpu,1,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,6,6,0,0,0
+4325,__do_trace_sched_wake_idle_without_ipi,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,45,45,0,0,0
+4326,single_task_running,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4327,set_cpus_allowed_ptr,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,13,13,13,0,0,0
+4328,__set_cpus_allowed_ptr,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4329,_task_rq_lock,1,0,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),59,59,59,59,0,0,0
+4330,__set_cpus_allowed_ptr_locked,1,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in __set_cpus_allowed_ptr_locked: refused frame: non-scalar, com",native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4331,push_cpu_stop,1,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: arg1 expected pointer to func,,71,2,71,1,0,0
+4332,migration_cpu_stop,1,0,0,0,not_compiled,not_compiled,"native-boundary: native inline __preempt_count_add in migration_cpu_stop: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,,,,,1,0,0
+4333,move_queued_task,1,0,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),92,92,92,92,0,0,0
+4334,task_rq_unlock,1,0,1,1,admitted,rejected,,ownership: # must be referenced or trusted,,20,,20,0,0,1
+4335,schedule,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4336,__schedule,1,0,0,0,not_compiled,not_compiled,"native-boundary: native inline __preempt_count_add in __schedule: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4337,__do_trace_sched_entry_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,46,46,0,0,0
+4338,__schedule_bug,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4339,do_set_cpus_allowed,1,0,1,1,rejected,not_checked,ownership: # must be referenced or trusted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",28,,28,4,0,0,0
+4340,put_prev_set_next_task,1,0,1,1,rejected,rejected,other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,21,21,21,21,0,0,0
+4341,__do_trace_sched_switch,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,60,60,0,0,0
+4342,finish_task_switch,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,147,174,147,174,0,0,0
+4343,__do_trace_sched_exit_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,46,46,0,0,0
+4344,__migrate_task,1,0,1,1,not_checked,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",,27,12,27,0,0,0
+4345,sched_show_task,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4346,preempt_schedule_notrace,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4347,preempt_schedule,1,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4348,preempt_schedule_common,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4349,migrate_enable,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4350,___migrate_enable,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,14,14,14,0,0,0
+4351,migrate_disable,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4352,kick_process,1,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg2,pointer_provenance: Possibly NULL pointer passed to trusted arg2,40,40,40,40,0,0,0
+4353,io_schedule_timeout,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4354,io_schedule,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4355,default_wake_function,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,18,18,18,0,0,0
+4356,__trace_set_need_resched,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4357,__trace_set_current_state,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4358,__do_trace_sched_set_state_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,61,61,61,61,0,0,0
+4359,__initstub__kmod_core__1269_8858_migration_initearly,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4360,__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,1,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+4361,__cond_resched_rwlock_write,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4362,__cond_resched_rwlock_read,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4363,__cond_resched_lock,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4364,raw_spin_rq_lock_nested,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4365,raw_spin_rq_trylock,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4366,double_rq_lock,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4367,wake_q_add,1,0,0,0,not_compiled,not_compiled,assembly: pointer exchange requires source alignment and typed pointer storage,assembly: pointer exchange requires source alignment and typed pointer storage,,,,,0,0,0
+4368,wake_q_add_safe,1,0,0,0,not_compiled,not_compiled,assembly: pointer exchange requires source alignment and typed pointer storage,assembly: pointer exchange requires source alignment and typed pointer storage,,,,,0,0,0
+4369,wake_up_q,1,0,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,11,11,11,11,0,0,0
+4370,resched_curr,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4371,resched_curr_lazy,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4372,resched_cpu,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4373,set_load_weight,1,0,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,231,231,231,231,0,0,0
+4374,sched_task_on_rq,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4375,get_wchan,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4376,enqueue_task,1,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,21,,21,,0,1,0
+4377,dequeue_task,1,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,20,,20,,0,1,0
+4378,deactivate_task,1,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,25,,25,,0,1,0
+4379,task_curr,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4380,wait_task_inactive,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4381,__do_trace_sched_wait_task,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44,0,0,0
+4382,set_cpus_allowed_common,1,0,1,1,rejected,rejected,other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,16,16,16,16,0,0,0
+4383,dup_user_cpus_ptr,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,25,25,25,25,0,0,0
+4384,release_user_cpus_ptr,1,0,1,1,rejected,rejected,other: kernel function kfree args## pointer type UNKNOWN  is not supported,other: kernel function kfree args## pointer type UNKNOWN  is not supported,12,12,12,12,0,0,0
+4385,force_compatible_cpus_allowed_ptr,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4386,relax_compatible_cpus_allowed_ptr,1,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4387,sched_set_stop_task,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4388,update_rq_avg_idle,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4389,sched_ttwu_pending,1,1,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # is ptr_<type> invalid negative access: off=-#,,64,2,64,1,0,0
+4390,call_function_single_prep_ipi,1,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,19,19,19,19,0,0,0
+4391,wake_up_if_idle,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4392,cpus_equal_capacity,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4393,cpus_share_cache,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4394,cpus_share_resources,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4395,task_call_func,1,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,7,7,0,0,0
+4396,cpu_curr_snapshot,1,0,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),56,56,56,56,0,0,0
+4397,wake_up_state,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4398,sched_fork,1,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,pointer_provenance: Possibly NULL pointer passed to trusted arg0,9,9,9,9,0,0,0
+4399,__sched_fork,1,1,1,1,not_checked,not_checked,other: # is not a scalar,other: # is not a scalar,,,2,2,0,0,0
+4400,sched_cgroup_fork,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4401,sched_cancel_fork,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4402,sched_post_fork,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4403,to_ratio,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4404,wake_up_new_task,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4405,__do_trace_sched_wakeup_new,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44,0,0,0
+4406,splice_balance_callbacks,1,0,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),16,16,16,16,0,0,0
+4407,balance_push,1,0,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,88,88,88,88,0,0,0
+4408,__balance_push_cpu_stop,1,0,0,0,not_compiled,not_compiled,"native-boundary: native inline __preempt_count_add in __balance_push_cpu_stop: refused frame: non-scalar, c",native-boundary: outside original function lacks a checked native binding,,,,,1,0,0
+4409,__balance_callbacks,1,0,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,21,21,21,21,0,0,0
+4410,balance_callbacks,1,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,other: pointer store: destination is not writable,15,18,15,18,0,0,0
+4411,_raw_spin_rq_lock_irqsave,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4412,schedule_tail,1,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg2,pointer_provenance: Possibly NULL pointer passed to trusted arg2,39,39,39,39,0,0,0
+4413,nr_running,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4414,nr_context_switches_cpu,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4415,nr_context_switches,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4416,nr_iowait_cpu,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4417,nr_iowait,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4418,sched_exec,1,1,1,1,rejected,rejected,other: arg1 expected pointer to func,other: arg1 expected pointer to func,69,69,69,69,0,0,0
+4419,task_sched_runtime,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4420,sched_tick,1,1,0,0,not_compiled,not_compiled,"native-boundary: native inline __preempt_count_add in sched_tick: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,,,,,1,0,0
+4421,do_task_dead,1,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,60,60,0,0,0
+4422,schedule_idle,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4423,schedule_preempt_disabled,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4424,preempt_schedule_irq,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4425,__setscheduler_class,1,0,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (ptr_),return_abi: At subprogram exit the register # is not a scalar value (ptr_),17,17,17,17,0,0,0
+4426,rt_mutex_pre_schedule,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4427,rt_mutex_schedule,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4428,rt_mutex_post_schedule,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4429,rt_mutex_setprio,1,0,1,1,rejected,rejected,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,114,114,114,114,0,0,0
+4430,__do_trace_sched_pi_setprio,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,47,47,0,0,0
+4431,preempt_model_str,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4432,io_schedule_prepare,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4433,io_schedule_finish,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4434,show_state_filter,1,0,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,28,28,28,28,0,0,0
+4435,init_idle,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4436,cpuset_cpumask_can_shrink,1,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4437,task_can_attach,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4438,set_rq_online,1,0,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,32,32,32,0,0,0
+4439,set_rq_offline,1,0,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",67,67,67,67,0,0,0
+4440,sched_cpu_activate,1,0,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",73,73,73,73,0,0,0
+4441,balance_push_set,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4442,sched_cpu_deactivate,1,0,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",29,29,29,29,1,0,0
+4443,sched_cpu_starting,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4444,sched_cpu_wait_empty,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4445,sched_cpu_dying,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4446,sched_init_smp,1,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in sched_init_smp: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4447,in_sched_functions,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4448,sched_init,1,0,0,0,not_compiled,not_compiled,"native-boundary: native inline variable__ffs in sched_init: refused frame: non-scalar, computational or mul",native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4449,dump_cpu_task,1,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,46,46,46,46,0,0,0
+4450,call_trace_sched_update_nr_running,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4451,__do_trace_sched_update_nr_running_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,51,51,51,51,0,0,0
+4452,setup_sched_thermal_decay_shift,1,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+4453,__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,1,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+4454,sched_init_granularity,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4455,avg_vruntime,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4456,entity_eligible,1,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4457,vruntime_eligible,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4458,__pick_root_entity,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4459,__pick_first_entity,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4460,__pick_last_entity,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4461,sched_update_scaling,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4462,init_entity_runnable_average,1,0,1,1,rejected,rejected,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,17,17,17,17,0,0,0
+4463,post_init_entity_util_avg,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4464,enqueue_task_fair,1,1,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4465,dequeue_task_fair,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4466,yield_task_fair,1,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4467,yield_to_task_fair,1,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4468,wakeup_preempt_fair,1,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,1,0,0
+4469,pick_task_fair,1,1,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),42,34,42,34,0,0,0
+4470,pick_next_task_fair,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4471,put_prev_task_fair,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,63,63,63,63,0,0,0
+4472,set_next_task_fair,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,83,83,83,83,0,0,0
+4473,select_task_rq_fair,1,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",76,75,76,75,1,0,0
+4474,migrate_task_rq_fair,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4475,set_cpus_allowed_fair,1,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4476,rq_online_fair,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4477,rq_offline_fair,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4478,task_tick_fair,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,59,59,59,59,0,0,0
+4479,task_fork_fair,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4480,task_dead_fair,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+4481,switching_from_fair,1,0,1,1,rejected,admitted,pointer_provenance: # invalid mem access 'scalar',,14,,14,,0,1,0
+4482,switched_from_fair,1,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,50,50,50,50,0,0,0
+4483,switched_to_fair,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4484,prio_changed_fair,1,0,1,1,admitted,admitted,,,,,,,1,0,0
+4485,reweight_task_fair,1,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4486,get_rr_interval_fair,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4487,update_curr_fair,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4488,update_curr,1,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,1,0,0
+4489,update_se,1,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,19,19,19,19,0,0,0
+4490,update_deadline,1,1,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4491,__do_trace_sched_stat_runtime,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,49,49,0,0,0
+4492,entity_lag,1,1,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,9,9,0,0,0
+4493,__dequeue_entity,1,1,1,1,rejected,rejected,other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,50,50,50,50,0,0,0
+4494,__enqueue_entity,1,1,1,1,rejected,rejected,other: arg2 expected pointer to func,other: arg2 expected pointer to func,380,380,380,380,0,0,0
+4495,min_vruntime_cb_rotate,1,0,1,1,admitted,admitted,,,,,,,0,0,0
+4496,update_load_avg,1,0,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,22,22,22,22,0,0,0
+4497,attach_entity_load_avg,1,1,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,96,96,96,96,0,0,0
+4498,set_task_max_allowed_capacity,1,1,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,36,36,36,36,0,0,0
+4499,__do_trace_pelt_cfs_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44,0,0,0
+4500,update_cfs_rq_load_avg,1,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4501,detach_entity_load_avg,1,0,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,122,122,122,122,0,0,0
+4502,__do_trace_sched_util_est_se_tp,1,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,45,45,0,0,0
+4503,dequeue_entities,1,1,0,0,not_compiled,not_compiled,"native-boundary: native inline arch_atomic_inc in dequeue_entities: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+4504,remove_entity_load_avg,1,1,1,1,rejected,rejected,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,9,9,9,9,0,0,0

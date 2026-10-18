@@ -1,0 +1,7 @@
+id,function,scheduler,BusyBox,before_compiled,after_compiled,before_own,after_own,before_cause,after_cause,before_own_PC,after_own_PC,before_load_PC,after_load_PC,input_IR_changed,newly_admitted,regressed
+4316,activate_task,1,1,1,1,rejected,admitted,ownership: # must be referenced or trusted,,28,,28,,0,1,0
+4334,task_rq_unlock,1,0,1,1,admitted,rejected,,ownership: # must be referenced or trusted,,20,,20,0,0,1
+4376,enqueue_task,1,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,21,,21,,0,1,0
+4377,dequeue_task,1,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,20,,20,,0,1,0
+4378,deactivate_task,1,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,25,,25,,0,1,0
+4481,switching_from_fair,1,0,1,1,rejected,admitted,pointer_provenance: # invalid mem access 'scalar',,14,,14,,0,1,0

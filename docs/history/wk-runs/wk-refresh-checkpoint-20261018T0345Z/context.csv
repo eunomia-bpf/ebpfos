@@ -1,0 +1,15 @@
+metric,value
+previous_run,wk-open-image-20261017T055349Z
+current_run,wk-open-image-20261018T032107Z
+through_batch,5
+previous_compiler,d3897b148618d797a1f1fd06f23584cb01192fb6
+current_compiler,e98bb0237fc343adeb66ee1a3af148ac85b7f790
+canonical_image_inputs_equal,True
+linked_baseline,b0fe9bcbe
+linked_endpoint,a07ce6c94bb4fae58bba7e53275ce96d6b4da92d
+linked_before,2697
+linked_after,2787
+new_linked,90
+new_witnesses,4
+witnessed_after,208
+largest_joint_cohort,2518

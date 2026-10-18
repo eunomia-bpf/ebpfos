@@ -398,3 +398,13 @@ The [October17 callee-closure chronology control](../../experiments/wk-whole-ker
 The [October17 hint-triage normalization readback](../history/wk-runs/wk-open-image-hint-triage-20261017/semantic-normalization-readback.csv) finds old parser categories influenced by a native symbol or record name containing lock/RCU. On the same4676 batch221 compiled/unverified originals,normalizing the actual native-argument or pointer-offset/member operation before ranking changes316 labels and0 lane assignments,with0 hint-group/verdict changes. Native symbols are replaced before diagnostic truncation,and argument positions remain breakdowns of one NULL cause. Four host regression methods cover cross-category symbol spelling and an RCU-named record's actual pointer-member operation. Earlier tables/reader remain compressed under the active census's hint-triage directory;no compiler/KVM run or verifier change.
 
 The [October17 strict scheduler publication readback](../../experiments/wk-whole-kernel/scheduler-bulk-bindings/publication-recovery.csv) stops on two normalized display labels clipped immediately after a space(`sched_init`,`set_load_weight`). This is a CSV publication failure,not a verifier failure. The generic module-input reader strips trailing display whitespace while retaining raw stops;all827 original IDs,flags and body hashes,and exact result/audit/per-function bytes remain unchanged. Four additional existing dependency enrichments previously reached source retention only on a second report pass;the parent now passes the same inventory-enriched rows on the first pass. Four existing source-retention controls pass. Raw refusal and readback remain beside the real812-load scheduler result;no KVM rerun is needed. A retry replaces its result section rather than appending the same outcome twice.
+
+The [matched refresh checkpoint/CSVs](../history/wk-runs/wk-refresh-checkpoint-20261018T0345Z/analysis.md)
+repeats the failure-only helper trap:a read-only query passes an admitted row
+with compiler_stage=None to cause(),which stops before extraction. Successful
+causes stay blank in the corrected projection. The actual384-name matched
+cohort gains5 own admissions and loses1;the lost task_rq_unlock has unchanged
+original unit/object bytes but a different prepared load object and untrusted
+global arguments. Retain this real load-preparation refusal and its owning
+trust class rather than assigning a fabricated compiler failure to success
+or treating original-object equality as equality of the verified input.
