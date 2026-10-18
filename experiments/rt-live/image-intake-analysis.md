@@ -2661,3 +2661,5 @@ retain exact selected source,authority,tools,controller closure,commands,all
 three output tarballs and machine-code dumps. Completed expanded duplicates
 retire after evidence publication;canonical artifacts and two reusable RT roots
 stay.
+
+After `a9704de85` was pushed,[retirement](image-intake-data/batch-36/retirement.csv) removed 41,022 completed raw/build files/245,284,864 allocated bytes across10 owned paths. Inventory was persisted before deletion. Raw directory citations above are now historical;all7,482 current canonical object/authority/final-IR references,prior/current manifests,quarantine,three before/after readbacks,two image pairs and all replay archives remain hash-identical. All21 retained ZIPs passed CRC. [Readback checks](image-intake-data/batch-36/retirement-checks.csv). No live reader or foreign path was removed;two reusable RT roots remain below3GiB.

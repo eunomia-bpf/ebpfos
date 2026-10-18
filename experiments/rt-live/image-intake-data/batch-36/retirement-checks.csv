@@ -1,0 +1,4 @@
+check,count,result
+2494 current cohort object/authority/final-IR references,7482,present and hash-identical before/after
+retained canonical paths and archives,7513,hash-identical;all21 ZIP CRC readbacks passed
+RT build roots,2,retained;each below3GiB
