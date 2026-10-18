@@ -1,33 +1,33 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1109,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,819,P
+native-boundary: outside original function lacks a checked native binding,1117,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,832,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,329,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,304,V
-ownership: # must be referenced or trusted,263,U
+ownership: # must be referenced or trusted,266,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,121,V
 other: pointer store: destination is not writable,94,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",88,V
 pointer_provenance: # invalid mem access 'scalar',72,V
 unresolved_symbol: unresolved extern or call binding,64,P
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),50,V
 other: # type=scalar expected=fp,50,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),49,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,44,V
-other: # cannot write into rdonly_untrusted_mem,31,V
+other: # cannot write into rdonly_untrusted_mem,38,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,30,U
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",30,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,30,V
 codegen: unsupported argument ABI,27,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",27,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",26,V
+btf_metadata: pointer store: stored value is not a BTF pointer,25,V
 memory_bounds: access beyond BTF type bounds,25,V
-btf_metadata: pointer store: stored value is not a BTF pointer,23,V
 other: # is ptr_<type> invalid negative access: off=-#,21,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",21,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,20,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),20,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
+other: pointer store: stored value is untrusted or expired,17,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,15,V
-other: pointer store: stored value is untrusted or expired,15,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 assembly: pointer exchange requires source alignment and typed pointer storage,12,V
 pointer_provenance: # invalid mem access '<symbol>',12,V
@@ -105,6 +105,8 @@ offset_bounds: math between fp pointer and register with unbounded min value is 
 other: # cannot write into rdonly_mem,1,V
 "other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
+other: cannot access ptr member head with moff # in struct rcu_cblist with off # size #,1,V
+other: cannot access ptr member head with moff # in struct rcu_segcblist with off # size #,1,V
 other: invalid size of register spill,1,V
 other: kernel function __ebpfos_native_unit_524ff505bb9b___do_trace_contention_begin args## point,1,V
 other: kernel function __get_file_rcu args## pointer type PTR  is not supported,1,V
