@@ -1,0 +1,4 @@
+root,files,allocated_bytes,evidence_commit
+.build/rt-whole-scheduler-20261016-01/append-rollback,97,12718080,8658a3a831923b1df671029fc4d24d70f8ca21c2
+results/rt-append-rollback-20261018-01/kvm,334,1552384,8658a3a831923b1df671029fc4d24d70f8ca21c2
+results/rt-append-rollback-20261018-01/before-fix,2,1007616,8658a3a831923b1df671029fc4d24d70f8ca21c2

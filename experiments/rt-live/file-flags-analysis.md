@@ -113,3 +113,12 @@ the preceding retained resize replay. Archives have unique members and pass CRC;
 expanded raw paths become historical after post-push retirement.
 [Archives](file-flags-data/archives.csv),
 [retained replay dependencies](file-flags-data/replay-dependencies.csv).
+
+Post-push cleanup retired433 owned files/15,278,080 allocated
+bytes:the scoped append-rollback build,expanded four-boot raw and old diagnostic
+binary. Six retained replay/image paths are SHA-identical;two new archives have
+unique members and pass CRC. Post-retirement archive readback recovers all
+11,832 passing final child checks and the old32KiB append counterexample. Two
+RT build roots remain. [Cleanup](file-flags-data/cleanup.csv),
+[retained paths](file-flags-data/retained.csv),
+[post-retirement readback](file-flags-data/cleanup-readback.csv).

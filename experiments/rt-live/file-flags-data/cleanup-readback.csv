@@ -1,0 +1,4 @@
+role,child_checks,all_pass,append_refusal,size_after_refusal,retained_prefix,source
+original,3944,1,-95,16384,12288,outputs.zip after retirement
+compiled,3944,1,-95,16384,12288,outputs.zip after retirement
+leases,3944,1,-95,16384,12288,outputs.zip after retirement
