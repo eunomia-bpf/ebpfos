@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+69,root_data_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+70,readwrite,1,admitted,0,,,,
+71,readonly,1,admitted,0,,,,
+72,fs_names_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+73,mount_root_generic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+74,split_fs_names,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+75,do_mount_root,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+76,mount_root,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+77,mount_nodev_root,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+78,prepare_namespace,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+79,parse_root_device,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+80,wait_for_root,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+81,init_rootfs,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+82,rootfs_init_fs_context,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U
+83,no_initrd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+84,early_initrdmem,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+85,early_initrd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+86,initrd_load,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+87,retain_initrd_param,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+88,initramfs_async_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+89,wait_for_initramfs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+90,__initstub__kmod_initramfs__455_784_populate_rootfsrootfs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+91,populate_rootfs,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+92,do_populate_rootfs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+93,unpack_to_rootfs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+94,show_mem,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,6,6,V
+95,flush_buffer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+96,error,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+97,dir_utime,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+98,free_hash,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+99,do_start,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+100,do_collect,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+101,do_header,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+102,do_skip,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+103,do_name,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+104,do_copy,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+105,do_symlink,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+106,do_reset,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+107,clean_path,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+108,xwrite,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+109,maybe_link,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+110,dir_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+111,find_link,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+112,parse_header.24796,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+113,reserve_initrd_mem,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+114,lpj_setup,1,rejected,-22,other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,9,9,V
+115,calibration_delay_done,1,admitted,0,,,,
+116,calibrate_delay,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+117,x64_sys_call,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+118,do_syscall_64,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+119,ptrace_report_syscall_entry,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,0,V
+120,syscall_get_nr,1,not_checked,-22,other: # type=scalar expected=fp,,3,V
+121,ptrace_report_syscall_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+122,tick_nohz_user_enter_prepare,1,admitted,0,,,,
+123,arch_exit_to_user_mode_prepare,1,not_checked,-22,other: # type=scalar expected=fp,,3,V
+124,vdso_setup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+125,init_vdso_image,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+126,map_vdso_once,1,rejected,-22,ownership: # must be referenced or trusted,36,36,U
+127,map_vdso,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U
+128,vvar_vclock_fault,1,admitted,0,,,,
+129,vdso_fault,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+130,vdso_mremap,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,49,49,V
+131,arch_setup_additional_pages,1,rejected,-22,ownership: # must be referenced or trusted,16,16,U
+132,arch_syscall_is_vdso_sigreturn,1,admitted,0,,,,
