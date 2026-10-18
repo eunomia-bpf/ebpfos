@@ -58,12 +58,7 @@ struct rt_task_component_views {
     programs.back().compiled_id=cid;programs.back().native_id=nid;programs.back().entry=address;
     request.sources[f]={(unsigned)p.fd,(unsigned)nid,(unsigned)cid};
     if(observed&&v>=observe_from){
-     auto &record=programs.back();auto *o=bpf_object__open_file("/observer.o",nullptr);rc=libbpf_get_error(o);if(rc)break;record.observer=o;
-     if(counts>=0&&bpf_map__reuse_fd(bpf_object__find_map_by_name(o,"calls"),counts)){rc=-errno;break;}
-     bpf_map *m;bpf_object__for_each_map(m,o){size_t n=0;auto *data=bpf_map__initial_value(m,&n);if(data&&bpf_map__is_internal(m)&&n==sizeof(slot))bpf_map__set_initial_value(m,&slot,n);}
-     auto *b=bpf_object__next_program(o,nullptr);rc=bpf_program__set_attach_target(b,p.fd,name->str().c_str());if(!rc)rc=bpf_object__load(o);if(rc)break;
-     record.link=bpf_program__attach(b);rc=libbpf_get_error(record.link);if(rc){record.link=nullptr;break;}
-     if(counts<0)counts=dup(bpf_map__fd(bpf_object__find_map_by_name(o,"calls")));
+     rc=observe_program(programs.back(),p.fd);if(rc)break;
     }
    }
    if(!rc&&refusal_control&&request.count>1){
@@ -79,6 +74,32 @@ struct rt_task_component_views {
   }
   btf__free(native);return rc;
  }
+ // Cold observation can live in a different descriptor table from the tested
+ // tasks. The caller must retain the source views/tasks while reopening IDs.
+ // On error, detach partial observations before retrying. This adds no
+ // ownership to ordinary component calls.
+ int attach_observers(){
+  for(auto &p:programs){
+   if(p.link)continue;
+   int fd=bpf_prog_get_fd_by_id(p.id);if(fd<0)return -errno;
+   int rc=observe_program(p,fd);::close(fd);if(rc)return rc;
+  }
+  return 0;
+ }
+private:
+ int observe_program(rt_task_component_program &record,int fd){
+  // Clean a previous failed attach before retrying its owned object.
+  if(record.observer){bpf_object__close(record.observer);record.observer=nullptr;}
+  auto *o=bpf_object__open_file("/observer.o",nullptr);int rc=libbpf_get_error(o);if(rc)return rc;record.observer=o;
+  if(counts>=0){rc=bpf_map__reuse_fd(bpf_object__find_map_by_name(o,"calls"),counts);if(rc)return rc;}
+  unsigned slot=record.slot;
+  bpf_map *m;bpf_object__for_each_map(m,o){size_t n=0;auto *data=bpf_map__initial_value(m,&n);if(data&&bpf_map__is_internal(m)&&n==sizeof(slot))bpf_map__set_initial_value(m,&slot,n);}
+  auto *b=bpf_object__next_program(o,nullptr);rc=bpf_program__set_attach_target(b,fd,record.function.c_str());if(!rc)rc=bpf_object__load(o);if(rc)return rc;
+  record.link=bpf_program__attach(b);rc=libbpf_get_error(record.link);if(rc){record.link=nullptr;return rc;}
+  if(counts<0){counts=dup(bpf_map__fd(bpf_object__find_map_by_name(o,"calls")));if(counts<0)return -errno;}
+  return 0;
+ }
+public:
  void detach(unsigned version){
   for(auto &p:programs)if(p.version==version){
    if(p.link){bpf_link__destroy(p.link);p.link=nullptr;}

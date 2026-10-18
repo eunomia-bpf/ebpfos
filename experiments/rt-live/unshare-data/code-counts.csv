@@ -1,0 +1,4 @@
+body,instructions,bytes
+compiled-unshare,24,82
+native-unshare-allocated,17,32
+native-unshare-through-return,6,21

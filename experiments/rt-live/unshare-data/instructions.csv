@@ -1,0 +1,42 @@
+body,address,bytes,instruction
+compiled-unshare,0,f3 0f 1e fa,endbr64
+compiled-unshare,4,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)"
+compiled-unshare,9,0f 1f 00,nopl   (%rax)
+compiled-unshare,c,55,push   %rbp
+compiled-unshare,d,48 89 e5,"mov    %rsp,%rbp"
+compiled-unshare,10,f3 0f 1e fa,endbr64
+compiled-unshare,14,48 85 ff,"test   %rdi,%rdi"
+compiled-unshare,17,75 02,jne    0x1b
+compiled-unshare,19,0f 0b,ud2
+compiled-unshare,1b,49 c7 c2 00 00 60 ff,"mov    $0xffffffffff600000,%r10"
+compiled-unshare,22,49 89 fb,"mov    %rdi,%r11"
+compiled-unshare,25,49 81 c3 70 00 00 00,"add    $0x70,%r11"
+compiled-unshare,2c,4d 29 d3,"sub    %r10,%r11"
+compiled-unshare,2f,49 ba 00 00 a0 00 00 80 00 00,"movabs $0x800000a00000,%r10"
+compiled-unshare,39,4d 39 d3,"cmp    %r10,%r11"
+compiled-unshare,3c,77 04,ja     0x42
+compiled-unshare,3e,31 ff,"xor    %edi,%edi"
+compiled-unshare,40,eb 04,jmp    0x46
+compiled-unshare,42,48 8b 7f 70,"mov    0x70(%rdi),%rdi"
+compiled-unshare,46,e8 c1 51 3e e1,call   0xffffffffe13e520c
+compiled-unshare,4b,89 c7,"mov    %eax,%edi"
+compiled-unshare,4d,48 63 c7,"movslq %edi,%rax"
+compiled-unshare,50,c9,leave
+compiled-unshare,51,c3,ret
+native-unshare-allocated,ffffffff81348a50,f3 0f 1e fa,endbr64
+native-unshare-allocated,ffffffff81348a54,0f 1f 44 00 00,"nopl	(%rax,%rax)"
+native-unshare-allocated,ffffffff81348a59,48 8b 7f 70,"movq	0x70(%rdi), %rdi"
+native-unshare-allocated,ffffffff81348a5d,e8 3e eb 09 00,callq	0xffffffff813e75a0 <ksys_unshare>
+native-unshare-allocated,ffffffff81348a62,48 98,cltq
+native-unshare-allocated,ffffffff81348a64,c3,retq
+native-unshare-allocated,ffffffff81348a65,cc,int3
+native-unshare-allocated,ffffffff81348a66,cc,int3
+native-unshare-allocated,ffffffff81348a67,cc,int3
+native-unshare-allocated,ffffffff81348a68,cc,int3
+native-unshare-allocated,ffffffff81348a69,cc,int3
+native-unshare-allocated,ffffffff81348a6a,cc,int3
+native-unshare-allocated,ffffffff81348a6b,cc,int3
+native-unshare-allocated,ffffffff81348a6c,cc,int3
+native-unshare-allocated,ffffffff81348a6d,cc,int3
+native-unshare-allocated,ffffffff81348a6e,cc,int3
+native-unshare-allocated,ffffffff81348a6f,cc,int3

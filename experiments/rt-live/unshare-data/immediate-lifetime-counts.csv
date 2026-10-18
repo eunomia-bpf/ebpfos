@@ -1,0 +1,6 @@
+stage,live,expected,checks,errors
+selected-no-parent-producers-or-observers,24,24,24,0
+first-native-peer-selected,24,24,24,0
+both-native-tasks-live,24,24,24,0
+first-table-reaped,24,24,24,0
+both-tables-reaped,0,0,24,0

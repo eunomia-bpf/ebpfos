@@ -312,3 +312,6 @@ the entire journal. Separate native/compiled KVM matches512 file cases and24
 BusyBox outputs. Retained open descriptors preserve writes completed during
 absence. This is the runtime's actual entry ledger; these source bodies do not
 register timers/work, and general effect/producer discovery remains open.
+
+
+The [two descriptor-table version experiment](../../experiments/rt-live/unshare-analysis.md) adds an explicit copied-observer holder. Immediate fentry handles copied by CLONE_FILES/unshare keep all24 target graphs live after both tasks restore native;only both table exits retire them. Attaching the same checked observers in a separate supervisor table gives24→14→0 while tasks remain alive,matching an independent probe-free KVM arm. All264 target observations pass across the three compiled arms. The generic loader now supports deferred attachment while source views/tasks retain actual program ownership. Parent detachment cannot revoke handles copied into another table;record their owners rather than label their retention a kernel failure. This is target-code retirement,not automatic effect discovery or reclamation of every control-manager resource.

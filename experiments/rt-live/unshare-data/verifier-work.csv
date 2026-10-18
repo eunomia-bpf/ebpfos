@@ -1,0 +1,13 @@
+role,program,processed,limit
+compiled,manager,348700,1000000
+compiled,manager-g0,348700,1000000
+compiled,manager-g1,348700,1000000
+compiled,v5-f0,11,1000000
+leases,manager,348700,1000000
+leases,manager-g0,348700,1000000
+leases,manager-g1,348700,1000000
+leases,v5-f0,11,1000000
+immediate,manager,348700,1000000
+immediate,manager-g0,348700,1000000
+immediate,manager-g1,348700,1000000
+immediate,v5-f0,11,1000000
