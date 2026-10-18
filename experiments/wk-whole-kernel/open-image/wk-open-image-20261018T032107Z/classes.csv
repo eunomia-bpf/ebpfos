@@ -1,27 +1,27 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1369,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,933,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,396,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,371,V
-ownership: # must be referenced or trusted,311,U
+native-boundary: outside original function lacks a checked native binding,1394,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,940,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,401,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,376,V
+ownership: # must be referenced or trusted,313,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,146,V
-other: pointer store: destination is not writable,101,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",99,V
-unresolved_symbol: unresolved extern or call binding,88,P
-other: # type=scalar expected=fp,78,V
-pointer_provenance: # invalid mem access 'scalar',73,V
+other: pointer store: destination is not writable,102,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",100,V
+unresolved_symbol: unresolved extern or call binding,89,P
+other: # type=scalar expected=fp,80,V
+pointer_provenance: # invalid mem access 'scalar',75,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,60,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),57,V
 other: # cannot write into rdonly_untrusted_mem,41,V
 memory_bounds: access beyond BTF type bounds,39,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",34,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",34,V
 codegen: unsupported argument ABI,33,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",33,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,33,U
 btf_metadata: pointer store: stored value is not a BTF pointer,32,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,32,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",31,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,30,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",27,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",29,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,25,V
 other: # is ptr_<type> invalid negative access: off=-#,23,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),23,V
@@ -35,8 +35,8 @@ assembly: pointer exchange requires source alignment and typed pointer storage,1
 ownership: Unreleased reference id=# alloc_insn=#,12,U
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),11,V
 codegen: BPF stack limit exceeded,10,U
+other: # is not a scalar,9,V
 other: arg1 expected pointer to func,9,V
-other: # is not a scalar,8,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,8,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,5,V
@@ -45,17 +45,17 @@ other: kernel function notifier_chain_register args## pointer type PTR  is not s
 return_abi: At subprogram exit the register # is not a scalar value (map_value),5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,5,SC
+verifier_limit: The sequence of # jumps is too complex.,5,U
+btf_metadata: pointer store: incompatible BTF pointee,4,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",4,V
 other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,4,V
 other: math between trusted_ptr_ pointer and # is not allowed,4,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),4,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),4,V
-verifier_limit: The sequence of # jumps is too complex.,4,U
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 assembly: typed CPU/context storage binding required,3,U
-btf_metadata: pointer store: incompatible BTF pointee,3,V
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
 no_diagnostic,3,V
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V
@@ -128,6 +128,7 @@ other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supp
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
 other: variable ? access var_off=(#; #) disallowed,1,V
+pointer_provenance: # bitwise operator &= on pointer prohibited,1,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V
 "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
