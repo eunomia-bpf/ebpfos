@@ -1,0 +1,3 @@
+scope,path,allocated_bytes,limit,within_bound,measured_utc
+retained WK build tree,.build/wk-whole-kernel,913084416,3000000000,True,2026-10-18T08:13:29Z
+latest completed collector inventory,results/wk-cache,189999865856,200000000000,True,2026-10-18T08:07:19Z
