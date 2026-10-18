@@ -1,1 +1,6 @@
 callee,measured_roots_refused,owner
+task_rq_unlock,2,P
+__migrate_task,1,P
+pick_next_task_fair,1,P
+preempt_schedule_common,1,P
+select_fallback_rq,1,P

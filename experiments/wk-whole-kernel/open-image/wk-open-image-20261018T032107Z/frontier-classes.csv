@@ -1,12 +1,22 @@
 cause,functions,owner,verdict_scope
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,V,"{""rejected"": 50}"
-native-boundary: source ABI differs from matching-image FUNC_PROTO,22,P,"{""not_compiled"": 22}"
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,61,V,"{""rejected"": 61}"
+native-boundary: source ABI differs from matching-image FUNC_PROTO,25,P,"{""not_compiled"": 25}"
 other: # type=scalar expected=fp,16,V,"{""rejected"": 16}"
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,7,V,"{""not_checked"": 7}"
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,8,V,"{""not_checked"": 8}"
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,7,V,"{""rejected"": 7}"
+native-boundary: outside original function lacks a checked native binding,5,P,"{""not_compiled"": 5}"
+other: pointer store: stored value is untrusted or expired,3,V,"{""rejected"": 3}"
+ownership: # must be referenced or trusted,3,U,"{""rejected"": 3}"
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),3,V,"{""rejected"": 3}"
+assembly: pointer exchange requires source alignment and typed pointer storage,2,V,"{""not_compiled"": 2}"
 other: kernel function strlen args## pointer type INT char is not supported,2,V,"{""rejected"": 2}"
-other: pointer store: stored value is untrusted or expired,1,V,"{""rejected"": 1}"
-return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),1,V,"{""rejected"": 1}"
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1,U,"{""not_compiled"": 1}"
+memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,1,V,"{""rejected"": 1}"
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",1,V,"{""rejected"": 1}"
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,V,"{""not_checked"": 1}"
+other: arg1 expected pointer to func,1,V,"{""rejected"": 1}"
+other: pointer store: destination is not writable,1,V,"{""rejected"": 1}"
+pointer_provenance: # invalid mem access 'scalar',1,V,"{""rejected"": 1}"
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,1,V,"{""rejected"": 1}"
 dependency not compiled,0,P/U/V/SC (callees),{}
-assembly: inline asm,0,P/U,{}
 codegen: unimplemented opcode,0,U,{}
