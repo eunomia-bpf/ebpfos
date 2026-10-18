@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+8968,__bpf_dynptr_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8969,bpf_base_func_proto,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8970,bpf_spin_lock,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,38,38,V
+8971,bpf_map_lookup_elem,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+8972,bpf_map_update_elem,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+8973,bpf_map_delete_elem,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+8974,bpf_map_push_elem,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+8975,bpf_map_pop_elem,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+8976,bpf_map_peek_elem,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+8977,bpf_map_lookup_percpu_elem,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+8978,bpf_get_numa_node_id,1,admitted,0,,,,
+8979,bpf_ktime_get_ns,1,admitted,0,,,,
+8980,bpf_ktime_get_boot_ns,1,admitted,0,,,,
+8981,bpf_ktime_get_tai_ns,1,admitted,0,,,,
+8982,bpf_strncmp,1,rejected,-13,other: # type=scalar expected=fp,26,26,V
+8983,bpf_strtol,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8984,__bpf_strtoull,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8985,bpf_strtoul,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8986,bpf_get_current_pid_tgid,1,admitted,0,,,,
+8987,bpf_get_ns_current_pid_tgid,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',88,88,V
+8988,bpf_get_current_uid_gid,1,rejected,-13,memory_bounds: access beyond BTF type bounds,25,25,V
+8989,bpf_spin_unlock,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',26,26,V
+8990,bpf_jiffies64,1,admitted,0,,,,
+8991,bpf_per_cpu_ptr,1,admitted,0,,,,
+8992,bpf_this_cpu_ptr,1,admitted,0,,,,
+8993,bpf_timer_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8994,bpf_timer_set_callback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8995,bpf_timer_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8996,bpf_timer_cancel,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8997,bpf_kptr_xchg,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,21,21,V
+8998,bpf_dynptr_from_mem,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',26,26,V
+8999,bpf_dynptr_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9000,bpf_dynptr_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9001,bpf_dynptr_data,1,admitted,0,,,,
+9002,bpf_get_current_comm,1,rejected,-13,other: # type=scalar expected=fp,95,95,V
+9003,bpf_copy_from_user,1,rejected,-13,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",74,74,V
+9004,bpf_copy_from_user_task,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9005,bpf_snprintf,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9006,bpf_bprintf_prepare,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9007,bpf_put_buffers,1,admitted,0,,,,
+9008,bpf_try_get_buffers,1,rejected,-22,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,75,75,V
+9009,__initstub__kmod_helpers__834_4911_kfunc_init7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9010,kfunc_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9011,bpf_get_smp_processor_id,1,admitted,0,,,,
+9012,bpf_ktime_get_coarse_ns,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9013,copy_map_value_locked,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+9014,bpf_event_output_data,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9015,bpf_bprintf_cleanup,1,admitted,0,,,,
+9016,bpf_timer_cancel_and_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9017,bpf_wq_cancel_and_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9018,__bpf_dynptr_is_rdonly,1,admitted,0,,,,
+9019,bpf_dynptr_set_rdonly,1,admitted,0,,,,
+9020,__bpf_dynptr_size,1,admitted,0,,,,
+9021,bpf_dynptr_check_size,1,admitted,0,,,,
+9022,bpf_dynptr_init,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+9023,bpf_dynptr_set_null,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',4,4,V
+9024,bpf_list_head_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9025,bpf_rb_root_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9026,bpf_dynptr_from_file_sleepable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9027,__bpf_dynptr_data,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9028,__bpf_dynptr_data_rw,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9029,bpf_map_free_internal_structs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9030,tnum_const,1,admitted,0,,,,
+9031,tnum_range,1,admitted,0,,,,
