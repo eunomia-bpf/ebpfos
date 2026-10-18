@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope,pushed_analysis_and_key_CSVs,pushed_commit
+.build/wk-whole-kernel/wk-current-gains-entry-20261018T2041Z,published rebuildable WK entry build;derived inputs byte checked in ZIP,384,75157504,"allocated path bytes,not unique storage or net reclamation",67,4cb2ee25bb74312701dc988592252d8710c08d59
