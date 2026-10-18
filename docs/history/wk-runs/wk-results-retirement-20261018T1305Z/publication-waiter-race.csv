@@ -1,0 +1,2 @@
+kind,published_commit,waiter_PID,waiter_exit_code,stopped,shared_WK_phase_lock_reacquired,new_git_commit,new_KVM_calls,canonical_copies,repair,cause
+one-off host publication waiter race,d3b5ac3af,986957,143,True,True,False,0,0,stop the one-off waiter; use the existing nonblocking/deferred publisher only,one-off helper recomputed a full new cooldown after another publisher already drained the phase; it held the phase lock while sleeping

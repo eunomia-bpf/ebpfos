@@ -1,0 +1,7 @@
+arm,file,own_body_admitted,positive_name,unchanged_instruction_budget
+counted,kvm/counted/server/candidate7.verifier.gz,True,__x64_sys_dup3,True
+counted,kvm/counted/server/candidate2.verifier.gz,True,__x64_sys_dup3,True
+priced,kvm/priced/server/candidate7.verifier.gz,True,__x64_sys_dup3,True
+priced,kvm/priced/server/candidate2.verifier.gz,True,__x64_sys_dup3,True
+controls,selection-controls/controls/selection/candidate2.verifier.gz,True,__x64_sys_dup3,True
+controls,selection-controls/controls/selection/candidate5.verifier.gz,True,__x64_sys_dup3,True

@@ -1,0 +1,4 @@
+pattern,tests,returncode,scope
+test_runtime*measurement*.py,25,0,host controls; no KVM credit
+test_runtime_resident_versions.py,4,0,host controls; no KVM credit
+test_publication.py,13,0,host controls; no KVM credit

@@ -1,0 +1,2 @@
+path,regular_files,allocated_regular_file_path_bytes,removed,source_analysis,reason
+results/wk-framework-task-file-20261018T122751Z,8579,53493760,True,experiments/eval/framework-task-file/analysis.md,old pushed scoped payload; all consumed binaries re-read in new self-contained archive; prior derived units preserved

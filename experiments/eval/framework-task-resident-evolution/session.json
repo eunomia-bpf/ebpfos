@@ -1,0 +1,28 @@
+{
+  "image": "/workspaces/repository/results/rt-task-sleeping-20261017-01/execution-image/bzImage",
+  "files": {
+    "v0.o": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-resident-evolution-20261018T133223Z/v0.o",
+    "v1.o": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-resident-evolution-20261018T133223Z/v1.o",
+    "fields.tsv": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-resident-evolution-20261018T133223Z/fields.tsv",
+    "catalog-v0.json": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-resident-evolution-20261018T133223Z/catalog-v0.json",
+    "catalog-v1.json": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-resident-evolution-20261018T133223Z/catalog-v1.json",
+    "sample-plan.json": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-resident-evolution-20261018T133223Z/sample-plan.json",
+    "manager.o": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-resident-evolution-20261018T133223Z/manager.o",
+    "observer.o": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-resident-evolution-20261018T133223Z/observer.o",
+    "workload": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-resident-evolution-20261018T133223Z/workload",
+    "plan.json": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-resident-evolution-20261018T133223Z/plan.json",
+    "known-cost.ns": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-resident-evolution-20261018T133223Z/known-cost.ns",
+    "function-link": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-resident-evolution-20261018T133223Z/function-link",
+    "function-measure": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-resident-evolution-20261018T133223Z/function-measure"
+  },
+  "controller": "function-link",
+  "manager": "manager.o",
+  "catalog": "catalog-v0.json",
+  "measurement": "plan.json",
+  "count_environment": {
+    "RT_LINK_COUNT_PLAN": "/sample-plan.json",
+    "RT_LINK_COUNT_OBJECT": "/observer.o"
+  },
+  "memory_mib": 2048,
+  "timeout_seconds": 600
+}

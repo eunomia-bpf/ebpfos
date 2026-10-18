@@ -1,0 +1,5 @@
+service,old_pid,new_pid,argv,scope
+publication,929868,1039075,"[""python3"", ""experiments/wk-whole-kernel/publication.py"", ""--watch""]",metadata/publication only; no compiler or KVM restarted
+linked_coverage,929869,1039076,"[""/usr/bin/python3"", ""-P"", ""/workspaces/repository/experiments/wk-whole-kernel/linked_coverage.py"", ""--watch"", ""--commit""]",metadata/publication only; no compiler or KVM restarted
+hint_triage,929870,1039077,"[""/usr/bin/python3"", ""-P"", ""/workspaces/repository/experiments/wk-whole-kernel/hint_triage.py"", ""--raw"", ""/workspaces/repository/results/wk-open-image-20261018T032107Z"", ""--watch"", ""--commit"", ""--follow-current""]",metadata/publication only; no compiler or KVM restarted
+open_image_frontier,929871,1039078,"[""python3"", ""experiments/wk-whole-kernel/open_image_frontier.py"", ""--raw"", ""/workspaces/repository/results/wk-open-image-20261018T032107Z"", ""--watch"", ""--commit"", ""--follow-current""]",metadata/publication only; no compiler or KVM restarted

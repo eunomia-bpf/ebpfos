@@ -59,6 +59,23 @@ class Publication(unittest.TestCase):
         self.assertFalse(publication.submit(self.root,[a],now=self.previous+1799))
         self.assertEqual(self.count(),1)
 
+    def test_phase_notes_accumulate_without_an_extra_commit(self):
+        a=self.write('api.md','verified API')
+        b=self.write('retirement.csv','pushed old raw retired')
+        self.assertFalse(publication.submit(self.root,[a],now=self.previous+1,note='WK implemented the shared task API.'))
+        self.assertFalse(publication.submit(self.root,[b],now=self.previous+2,note='Retired inactive raw outputs.'))
+        self.assertEqual(self.count(),1)
+        self.assertTrue(publication.flush(self.root,now=self.previous+1800))
+        self.assertEqual(self.count(),2)
+        message=self.command('log','-1','--format=%B').decode()
+        self.assertIn('WK implemented the shared task API.',message)
+        self.assertIn('Retired inactive raw outputs.',message)
+        self.assertEqual(json.loads(publication.state_path(self.root).read_text())['notes'],[])
+
+    def test_note_only_submission_does_not_claim_a_push(self):
+        self.assertFalse(publication.submit(self.root,[],now=self.previous+1,note='Pending phase note.'))
+        self.assertEqual(self.count(),1)
+
     def test_persistent_state_blocks_next_phase_after_restart(self):
         a=self.write('a.md','a')
         publication.submit(self.root,[a],now=self.previous+1800)

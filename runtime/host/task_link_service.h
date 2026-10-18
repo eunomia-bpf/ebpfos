@@ -63,6 +63,8 @@ public:
     RtCommandCatalog offered(command,catalog);
     if(offered.error)error=offered.error;
     if(op=="unlink"&&command.get("catalog"))error=-EINVAL;
+    auto *resident=command.getObject("candidates");
+    if(command.get("candidates")&&(!resident||op!="link"||command.get("catalog")))error=-EINVAL;
     std::vector<std::string> names;std::set<std::string> seen;
     if(op=="link_all"){for(auto &v:*offered.rows)if(auto *r=v.getAsObject())if(auto n=r->getString("function"))names.push_back(n->str());}
     else if(auto *list=command.getArray("functions")){for(auto &v:*list){auto n=v.getAsString();if(!n){error=-EINVAL;break;}names.push_back(n->str());}}else error=-EINVAL;
@@ -72,7 +74,15 @@ public:
      if(op=="unlink"){
       if(btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC)<=0){partial=true;outcomes.push_back(llvm::json::Object{{"function",name},{"reason","missing_native_entry"},{"stage","native_entry"},{"errno",-ENOENT},{"applied",false}});continue;}
       bool changed=next.erase(name);outcomes.push_back(llvm::json::Object{{"function",name},{"reason",changed?"unlinked":"not_owned"},{"stage","selection"},{"errno",0},{"applied",bool(changed)}});}
-     else{size_t position=0;auto r=prepare(name,*offered.rows,offered.supplied(),position);if(r.getInteger("errno").value_or(-EINVAL)){partial=true;}else{auto previous=next.find(name);bool changed=previous==next.end()||previous->second!=position;bool replaced=previous!=next.end()&&changed;next[name]=position;r["reason"]=replaced?"replaced":changed?"linked":"already_linked";r["candidate"]=int64_t(position);r["applied"]=changed;}outcomes.push_back(std::move(r));}
+     else{
+      size_t position=0;llvm::json::Object r;
+      if(resident){
+       auto index=resident->getInteger(name);
+       if(!index||*index<0||uint64_t(*index)>=candidates.size()||candidates[*index].native_id!=btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC))
+        r=llvm::json::Object{{"function",name},{"reason","invalid_resident_candidate"},{"stage","selection"},{"errno",-EINVAL},{"applied",false}};
+       else{position=*index;r=llvm::json::Object{{"function",name},{"reason","ready"},{"stage","resident"},{"errno",0},{"applied",false}};}
+      }else r=prepare(name,*offered.rows,offered.supplied(),position);
+      if(r.getInteger("errno").value_or(-EINVAL)){partial=true;}else{auto previous=next.find(name);bool changed=previous==next.end()||previous->second!=position;bool replaced=previous!=next.end()&&changed;next[name]=position;r["reason"]=replaced?"replaced":changed?"linked":"already_linked";r["candidate"]=int64_t(position);r["applied"]=changed;}outcomes.push_back(std::move(r));}
     }
     if(!error&&next!=selected){
      int previous=owner.current<0?-1:fcntl(owner.current,F_DUPFD_CLOEXEC,0);

@@ -717,3 +717,5 @@ measurements,not comparable labels for one switch operation or an isolated
 pause. Candidate bindings andone-load count are checked in the reader;
 multiple-version reuse refuses. Raw:`results/wk-framework-task-resident-cost-20261018T123622Z/`,
 with adjacent load,binding andcommand-cost CSVs.
+
+The [shared resident-version evolution/CSVs](../../experiments/eval/framework-task-resident-evolution/analysis.md) distinguish offering a catalog from selecting an already checked candidate. A catalog re-offer causes a real load. The generic task service now exposes its existing verified candidate leases;five KVM boots retain two preflight bodies per resident service and check exact candidate numbers throughout. Warm view composition/selection still costs237µs API median,not an isolated pause or the single-view rollback's32.5µs. The15.9% adverse full-job decision and native-only drift remain visible;zero proposals are kept. Selecting retained versions does not itself establish application benefit or zero per-call overhead. Native restoration/noop cost rows also explicitly exclude fresh target loads.

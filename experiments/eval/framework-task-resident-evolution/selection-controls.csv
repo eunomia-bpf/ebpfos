@@ -1,0 +1,16 @@
+command,request,errno,partial,recovery_pending,active,bindings,individual_errors
+0,"{""catalog"": ""/catalog-v0.json"", ""functions"": [""__x64_sys_dup3""], ""op"": ""link""}",0,False,False,"[""__x64_sys_dup3""]","[{""candidate"": 0, ""function"": ""__x64_sys_dup3""}]",0
+1,"{""catalog"": ""/catalog-v1.json"", ""functions"": [""__x64_sys_dup3""], ""op"": ""link""}",0,False,False,"[""__x64_sys_dup3""]","[{""candidate"": 1, ""function"": ""__x64_sys_dup3""}]",0
+2,"{""candidates"": {""__x64_sys_dup3"": 0}, ""functions"": [""__x64_sys_dup3""], ""op"": ""link""}",0,False,False,"[""__x64_sys_dup3""]","[{""candidate"": 0, ""function"": ""__x64_sys_dup3""}]",0
+3,"{""candidates"": {""__x64_sys_dup3"": -1}, ""functions"": [""__x64_sys_dup3""], ""op"": ""link""}",0,True,False,"[""__x64_sys_dup3""]","[{""candidate"": 0, ""function"": ""__x64_sys_dup3""}]",-22
+4,"{""candidates"": {""__x64_sys_dup3"": 999999}, ""functions"": [""__x64_sys_dup3""], ""op"": ""link""}",0,True,False,"[""__x64_sys_dup3""]","[{""candidate"": 0, ""function"": ""__x64_sys_dup3""}]",-22
+5,"{""candidates"": ""bad-shape"", ""functions"": [""__x64_sys_dup3""], ""op"": ""link""}",-22,False,False,"[""__x64_sys_dup3""]","[{""candidate"": 0, ""function"": ""__x64_sys_dup3""}]",
+6,"{""candidates"": {}, ""functions"": [""__x64_sys_dup3""], ""op"": ""link""}",0,True,False,"[""__x64_sys_dup3""]","[{""candidate"": 0, ""function"": ""__x64_sys_dup3""}]",-22
+7,"{""candidates"": {""__x64_sys_dup3"": 1}, ""catalog"": ""/catalog-v1.json"", ""functions"": [""__x64_sys_dup3""], ""op"": ""link""}",-22,False,False,"[""__x64_sys_dup3""]","[{""candidate"": 0, ""function"": ""__x64_sys_dup3""}]",-22
+8,"{""candidates"": {""__x64_sys_mmap"": 0}, ""functions"": [""__x64_sys_mmap""], ""op"": ""link""}",0,True,False,"[""__x64_sys_dup3""]","[{""candidate"": 0, ""function"": ""__x64_sys_dup3""}]",-22
+9,"{""functions"": [""__x64_sys_dup3""], ""op"": ""unlink""}",0,False,False,[],[],0
+10,"{""candidates"": {""__x64_sys_dup3"": 1}, ""functions"": [""__x64_sys_dup3""], ""op"": ""link""}",0,False,False,"[""__x64_sys_dup3""]","[{""candidate"": 1, ""function"": ""__x64_sys_dup3""}]",0
+11,"{""op"": ""rollback""}",0,False,False,[],[],
+12,"{""op"": ""rollback""}",0,False,False,"[""__x64_sys_dup3""]","[{""candidate"": 0, ""function"": ""__x64_sys_dup3""}]",
+13,"{""functions"": [""__x64_sys_dup3""], ""op"": ""unlink""}",0,False,False,[],[],0
+14,"{""op"": ""status""}",0,False,False,[],[],

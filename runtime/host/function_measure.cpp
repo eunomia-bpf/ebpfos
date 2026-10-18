@@ -31,6 +31,7 @@ static llvm::json::Value read_json(const char *path){auto b=llvm::MemoryBuffer::
 
 struct Session {
  FILE *input=nullptr,*output=nullptr;pid_t pid=-1;std::ofstream commands,replies,work_replies;unsigned serial=0;
+ std::map<std::string,int64_t> bindings;
  void start(char **argv,bool task=false){
   std::string directory=std::string(argv[4])+"/server";if(mkdir(directory.c_str(),0700))exit(3);
   int in[2],out[2];if(pipe2(in,O_CLOEXEC)||pipe2(out,O_CLOEXEC))exit(3);
@@ -40,9 +41,10 @@ struct Session {
   commands.open(std::string(argv[4])+"/command-times.csv");commands<<"command,operation,begin_ns,end_ns,elapsed_ns,errno,partial,recovery_pending,active_matches,clock\n";
   replies.open(std::string(argv[4])+"/command-replies.jsonl");work_replies.open(std::string(argv[4])+"/workload-replies.jsonl");
  }
- bool command(const std::string &op,const std::vector<std::string>&names,bool linked,const std::string &catalog=""){
+ bool command(const std::string &op,const std::vector<std::string>&names,bool linked,const std::string &catalog="",const std::map<std::string,int64_t> *resident=nullptr){
   llvm::json::Array functions;for(auto &n:names)functions.push_back(n);
   llvm::json::Object request{{"op",op},{"functions",std::move(functions)}};if(!catalog.empty())request["catalog"]=catalog;
+  if(resident){llvm::json::Object choices;for(auto &[name,candidate]:*resident)choices[name]=candidate;request["candidates"]=std::move(choices);}
   auto line=json(std::move(request));auto begin=now();
   if(fputs((line+"\n").c_str(),input)<0||fflush(input))return false;
   char *buffer=nullptr;size_t size=0;ssize_t count=getline(&buffer,&size,output);auto end=now();
@@ -51,6 +53,8 @@ struct Session {
   auto rc=r.getInteger("errno").value_or(-999);bool partial=r.getBoolean("partial").value_or(true),pending=r.getBoolean("recovery_pending").value_or(true);
   std::set<std::string> actual,expected;if(linked)expected.insert(names.begin(),names.end());auto *a=r.getArray("active");
   if(a)for(auto &v:*a)if(auto n=v.getAsString())actual.insert(n->str());bool matches=a&&actual==expected;
+  bindings.clear();if(auto *items=r.getArray("bindings"))for(auto &item:*items){auto *b=item.getAsObject();if(!b){matches=false;continue;}auto n=b->getString("function");auto c=b->getInteger("candidate");if(!n||!c||*c<0||!bindings.emplace(n->str(),*c).second)matches=false;}
+  if(resident&&bindings!=*resident)matches=false;
   commands<<serial++<<','<<op<<','<<begin<<','<<end<<','<<end-begin<<','<<rc<<','<<partial<<','<<pending<<','<<matches<<','<<timing_name<<'\n';commands.flush();
   return !rc&&!partial&&!pending&&matches;
  }
@@ -97,15 +101,21 @@ int main(int argc,char **argv){
  // Multiple offered variants need explicit version selection instead.
  bool resident_reuse=plan->getBoolean("resident_reuse").value_or(false);
  if(resident_reuse&&(!task||extended||evolution))return 2;
+ bool resident_versions=plan->getBoolean("resident_versions").value_or(false);
+ if(resident_versions&&(!task||!extended||resident_reuse))return 2;
  if(evolution&&!extended)return 2;
  uint64_t known_cost=0;
  if(evolution){auto file=evolution->getString("known_cost_file");if(!file)return 2;std::ifstream in(file->str());if(!(in>>known_cost))return 2;}
  std::ofstream jobs(std::string(argv[4])+"/measurement-jobs.csv");jobs<<"job,round,phase,linked,workload,warmup,begin_ns,end_ns,elapsed_ns,exit_status,clock"<<((extended||task)?",variant":"")<<(task?",pid,scope":"")<<'\n';
  auto begin=now();
- Session server;if(!native){server.start(argv,task);
+ Session server;std::map<std::string,std::map<std::string,int64_t>> resident_bindings;if(!native){server.start(argv,task);
   // Preflight every real offered body. A later catalog offer is another actual
   // verification/materialization, not a warm selection of a cached candidate.
-  if(extended){for(auto &phase:phases)if(!phase.catalog.empty())if(!server.command("link",names,true,phase.catalog)||!server.command("unlink",names,false))return 4;}
+  if(extended){for(auto &phase:phases)if(!phase.catalog.empty()){
+   if(!server.command("link",names,true,phase.catalog))return 4;
+   if(resident_versions){if(server.bindings.size()!=names.size())return 4;resident_bindings[phase.catalog]=server.bindings;}
+   if(!server.command("unlink",names,false))return 4;
+  }}
   else if(!server.command("link",names,true)||!server.command("unlink",names,false))return 4;
  }
  unsigned serial=0;int errors=0;
@@ -145,7 +155,7 @@ int main(int argc,char **argv){
   auto order=phases;if(reverse&&round%2)std::reverse(order.begin(),order.end());
   for(unsigned phase=0;phase<order.size()&&!errors;++phase){
    auto &selected=order[phase];bool linked=!native&&!selected.catalog.empty();
-   if(!native&&!server.command(linked?(resident_reuse?"rollback":"link"):"unlink",names,linked,linked&&extended?selected.catalog:"")){errors++;break;}
+   if(!native&&!server.command(linked?(resident_reuse?"rollback":"link"):"unlink",names,linked,linked&&extended&&!resident_versions?selected.catalog:"",linked&&resident_versions?&resident_bindings.at(selected.catalog):nullptr)){errors++;break;}
    for(auto &v:*workloads){auto *w=v.getAsObject();if(!w)return 2;if(!work(*w,round,phase,linked,selected.name,samples,warmups,true)){errors++;break;}}
   }
  }
@@ -168,7 +178,7 @@ int main(int argc,char **argv){
   double gain=median(gains),credit=median(credits)*future;uint64_t elapsed=now()-begin;
   bool observed=getenv("RT_MEASURE_OBSERVED"),keep=!native&&!observed&&gain>=threshold&&wins>=fraction*gains.size()&&credit>known_cost+elapsed;
   std::ofstream decision(std::string(argv[4])+"/measurement-decision.csv");decision<<"proposal,reference,workload,wins,samples,median_gain,future_jobs,projected_credit_ns,known_cost_ns,predecision_guest_ns,charged_cost_ns,keep,native,observed,clock\n"<<proposal->str()<<','<<reference->str()<<','<<workload->str()<<','<<wins<<','<<gains.size()<<','<<gain<<','<<future<<','<<credit<<','<<known_cost<<','<<elapsed<<','<<known_cost+elapsed<<','<<keep<<','<<native<<','<<observed<<','<<timing_name<<'\n';decision.flush();
-  if(!native&&!server.command(keep?"link":"unlink",names,keep,keep?choice->catalog:""))errors++;
+  if(!native&&!server.command(keep?"link":"unlink",names,keep,keep&&!resident_versions?choice->catalog:"",keep&&resident_versions?&resident_bindings.at(choice->catalog):nullptr))errors++;
   if(!errors&&!work(*chosen_work,rounds,0,keep,keep?choice->name:"native",future,0,false))errors++;
   if(!native&&!server.command("unlink",names,false))errors++;
  }

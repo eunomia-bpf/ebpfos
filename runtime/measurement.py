@@ -34,6 +34,8 @@ def report(raw,out):
  with zipfile.ZipFile(raw/'consumed-inputs.zip')as z:plan=json.loads(z.read('build/plan.json'))
  if plan.get('resident_reuse') and (plan.get('scope')!='task' or 'phases'in plan or plan.get('evolution')):
   raise ValueError('resident reuse requires the single-candidate task protocol')
+ if plan.get('resident_versions')and(plan.get('scope')!='task'or not plan.get('phases')or plan.get('resident_reuse')):
+  raise ValueError('resident versions require explicit task phases')
  if 'phases'in plan or plan.get('scope')=='task':
   plan.setdefault('phases',[{'name':'native'},{'name':'compiled','catalog':'initial'},{'name':'native'}])
   return report_versions(raw,out,plan)
@@ -79,6 +81,31 @@ def report(raw,out):
    command_groups.append(dict(arm=arm,kind=kind,requests=len(v),median_ns=statistics.median(v),min_ns=min(v),max_ns=max(v),scope='client IPC plus complete command/journal wall; not isolated switch pause'))
  for name,data in [('measurement-jobs',jobs),('measurement-commands',commands),('measurement-runs',summaries),('measurement-phases',phases),('measurement-contrasts',contrasts),('measurement-command-costs',command_groups)]:table(out,name,data)
  return dict(boots=len(summaries),jobs=len(jobs),commands=len(commands),new_linked_names=0)
+
+def checked_resident_versions(commands,replies,plan,keep=False):
+ """Warm phases must select the exact candidates actually loaded in preflight."""
+ offered=[p for p in plan['phases']if 'catalog'in p];expected=[]
+ for p in offered:expected.extend([('link',p['catalog']),('unlink','')])
+ preflight=len(expected)
+ for round in range(plan['rounds']):
+  order=plan['phases'][::-1]if plan.get('reverse_rounds')and round%2 else plan['phases']
+  expected.extend(('link',p['catalog'])if 'catalog'in p else('unlink','')for p in order)
+ if plan.get('evolution'):
+  choice=next(p for p in plan['phases']if p['name']==plan['evolution']['proposal'])
+  expected.extend([('link',choice['catalog'])if keep else('unlink',''),('unlink','')])
+ assert len(expected)==len(commands)==len(replies)
+ snapshots={};warm=set()
+ for index,((operation,catalog),command,reply)in enumerate(zip(expected,commands,replies)):
+  assert command['operation']==operation and reply['op']==operation
+  if operation!='link':continue
+  binding=sorted((r['function'],r['candidate'])for r in reply['bindings'])
+  assert [n for n,c in binding]==sorted(plan['functions'])and all(c>=0 for n,c in binding)
+  if index<preflight:snapshots[catalog]=binding
+  else:
+   assert binding==snapshots[catalog],'resident version differs from its preflight candidate'
+   assert len(reply['functions'])==len(plan['functions'])and all(r['stage']=='resident'for r in reply['functions']),'warm selection re-offered a candidate'
+   warm.add(index)
+ return warm
 
 def report_versions(raw,out,plan):
  """Keep candidate selection, measured benefit and charged loop cost separate."""
@@ -138,7 +165,8 @@ def report_versions(raw,out,plan):
    cc=rows(boot/'command-times.csv.gz');replies=[json.loads(l)for l in gzip.decompress((boot/'command-replies.jsonl.gz').read_bytes()).decode().splitlines()]
    assert len(cc)==len(replies)==2*sum('catalog'in p for p in plan['phases'])+plan['rounds']*len(plan['phases'])+(2 if evolution else 0)
    last=set();resident_binding=None;reuse=plan.get('resident_reuse',False)
-   for c,r in zip(cc,replies):
+   warm_versions=checked_resident_versions(cc,replies,plan,bool(evolution and d['keep']=='1'))if plan.get('resident_versions')else set()
+   for index,(c,r)in enumerate(zip(cc,replies)):
     assert c['clock']==clock and c['errno']=='0'and c['partial']=='0'and c['recovery_pending']=='0'and c['active_matches']=='1'
     assert r['errno']==0 and not r['partial']and not r['recovery_pending']
     active=c['operation']=='link'or(reuse and c['operation']=='rollback')
@@ -150,6 +178,7 @@ def report_versions(raw,out,plan):
      else:assert binding==resident_binding, 'warm selection changed the resident candidate'
     assert int(c['end_ns'])-int(c['begin_ns'])==int(c['elapsed_ns'])>0
     kind='resident_select'if reuse and c['operation']=='rollback'else'verify_materialize_link'if c['operation']=='link'else('restore'if last else'native_noop')if task else'restore_or_native_noop'
+    if index in warm_versions:kind='resident_compose_select'
     commands.append(dict(arm=boot.name,kind=kind,**c));last=set(r['active'])
    if task:
     if reuse:
@@ -169,6 +198,8 @@ def report_versions(raw,out,plan):
    values=[int(r['elapsed_ns'])for r in commands if r['arm']==arm and r['kind']==kind]
    scope='resident task-view selection plus IPC/journal; no fresh program load; not isolated pause'if plan.get('resident_reuse')and kind=='resident_select'else'actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause'
    if plan.get('resident_reuse')and kind=='verify_materialize_link':scope='first command including service initialization, verify/materialize/link and IPC/journal; not isolated verifier cost'
+   if kind=='resident_compose_select':scope='compose/select a view of already verified resident candidates plus IPC/journal; no fresh program load; not isolated pause'
+   if plan.get('scope')=='task'and kind in ['restore','native_noop']:scope='restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause'
    costs.append(dict(arm=arm,kind=kind,requests=len(values),median_ns=statistics.median(values),min_ns=min(values),max_ns=max(values),scope=scope))
  for name,data in [('measurement-jobs',jobs),('measurement-commands',commands),('measurement-runs',runs),('measurement-phases',groups),('measurement-contrasts',contrasts),('measurement-command-costs',costs),('measurement-decisions',decisions),('measurement-task-engagement',engagement),('measurement-peers',peers)]:table(out,name,data)
  return dict(boots=len(runs),jobs=len(jobs),commands=len(commands),keeps=sum(r['keep']=='1'for r in decisions),new_linked_names=0)

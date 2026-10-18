@@ -1,0 +1,30 @@
+cause,functions,owner
+native-entry: emitted_native_contract_argument_#,306,V
+native-entry: outside_live_core_text,183,RT
+native-entry: replacement_result_not_scalar_or_void,172,V
+needs_register_abi_lowering,148,V
+native-entry: no_entry_trace_site,143,RT
+runtime_targets_unestablished,74,SC
+missing_source_or_native_entry,72,RT
+compiler:native-boundary,57,P
+logical_argument_layout,51,V
+program_load:btf_prototype,43,V
+poison_control,33,RT
+native_omits_used_formal,33,RT
+native-text-variants: 1,29,RT
+nonregister_argument,23,RT
+native-boundary: -6,22,RT
+program_load:koperation_registration,15,U
+physical_result_register,12,RT
+program_load:program_context,6,V
+compiler:assembly-requirements,5,P
+emit: 1,4,RT
+multiple entry stops; first cause order unmeasured,3,RT/P/V/SC
+program_load:offset_bounds,3,V
+logical_result_layout,3,V
+native-entry: native_symbol,3,RT
+cold_link:no_diagnostic,3,RT
+image-link: 7,2,RT
+program_load:attachment,2,RT/P
+program_load:pointer_provenance,2,V
+admission:btf_prototype,1,V

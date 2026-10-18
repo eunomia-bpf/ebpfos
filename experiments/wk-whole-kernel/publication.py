@@ -80,6 +80,9 @@ def _push(root, path, state, now):
             raise RuntimeError('WK committed phase differs from selected evidence: '+name)
         if state['paths'].get(name) == expected:
             state['paths'].pop(name)
+    for note in receipt.get('notes', []):
+        if note in state.get('notes', []):
+            state['notes'].remove(note)
     state['last'] = max(state.get('last', 0), now)
     state.pop('committed')
     save(path, state)
@@ -111,6 +114,9 @@ def _flush(root, path, state, now, completed_run=None):
         raise RuntimeError('WK staged phase comparison failed')
     if difference.returncode == 1:
         message = 'WK: publish batched lane evidence and verified steps'
+        notes = list(state.get('notes', []))
+        if notes:
+            message += '\n\n' + '\n'.join(notes)
         output = git(root, 'commit', '--only', '-m', message, '--', *selected)
         import re
         match = re.search(rb'\[main ([0-9a-f]+)\]', output)
@@ -118,7 +124,7 @@ def _flush(root, path, state, now, completed_run=None):
             raise RuntimeError('WK phase commit identity unavailable: '+output.decode())
         commit = match[1].decode()
         # Save before push, preserving retry state and raw on a failed push.
-        state['committed'] = dict(commit=commit, paths=dict(paths))
+        state['committed'] = dict(commit=commit, paths=dict(paths), notes=notes)
         state['last'] = now
         save(path, state)
         _push(root, path, state, now)
@@ -127,6 +133,7 @@ def _flush(root, path, state, now, completed_run=None):
         if not published(root, paths):
             raise RuntimeError('WK selected evidence has not been pushed')
         state['paths'] = {}
+        state['notes'] = []
         # A completed no-change flush also holds the shared mutation interval.
         # Otherwise unchanged reporters stage/push again on every watch tick.
         state['last'] = now
@@ -134,7 +141,7 @@ def _flush(root, path, state, now, completed_run=None):
     return True
 
 
-def submit_locked(root, path, paths, *, completed_run=None, now=None):
+def submit_locked(root, path, paths, *, completed_run=None, now=None, note=None):
     """Submit while holding locked(root), including shared report edits."""
     root = Path(root)
     state = json.loads(path.read_text()) if path.exists() else dict(paths={})
@@ -146,10 +153,13 @@ def submit_locked(root, path, paths, *, completed_run=None, now=None):
             raise ValueError('WK evidence CSV exceeds 1 MB: '+name)
         requested[name] = digest(source.read_bytes())
     state.setdefault('paths', {}).update(requested)
+    if note and note not in state.setdefault('notes', []):
+        state['notes'].append(note)
     save(path, state)
     try:
         _flush(root, path, state, time.time() if now is None else now, completed_run)
-        return published(root, requested)
+        ready = published(root, requested)
+        return ready and (not note or note not in json.loads(path.read_text()).get('notes', []))
     except RuntimeError as error:
         # The durable submission already exists. A publishing failure must
         # leave measurements running and raw evidence retained for retry.
@@ -160,11 +170,11 @@ def submit_locked(root, path, paths, *, completed_run=None, now=None):
         return False
 
 
-def submit(root, paths, *, completed_run=None, now=None):
+def submit(root, paths, *, completed_run=None, now=None, note=None):
     """Queue exact selected paths; defer without stopping compilation or KVM."""
     root = Path(root)
     with locked(root) as path:
-        return submit_locked(root, path, paths, completed_run=completed_run, now=now)
+        return submit_locked(root, path, paths, completed_run=completed_run, now=now, note=note)
 
 
 def flush(root, now=None):

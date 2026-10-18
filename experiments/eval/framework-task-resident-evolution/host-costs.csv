@@ -1,0 +1,8 @@
+stage,elapsed_ns,clock,scope
+counted-host.json.gz,22665892156,CLOCK_MONOTONIC_RAW,complete host guest-launch/export duration
+native-after-host.json.gz,24052349516,CLOCK_MONOTONIC_RAW,complete host guest-launch/export duration
+native-before-host.json.gz,15056609678,CLOCK_MONOTONIC_RAW,complete host guest-launch/export duration
+priced-host.json.gz,18073869457,CLOCK_MONOTONIC_RAW,complete host guest-launch/export duration
+controller-build.log.gz,7225896489,CLOCK_MONOTONIC_RAW,actual current preparation command
+setup,12757826678,CLOCK_MONOTONIC_RAW,"actual current archive intake/source capture/controller and measurement builds; historical input/image construction excluded; overlaps command/guest stages, do not sum again"
+observed-round,97237299074,CLOCK_MONOTONIC_RAW,"actual five-guest invocation/export interval; control and counted transport included; guest decision charges its own interval plus setup only; overlaps command/guest stages, do not sum again"
