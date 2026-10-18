@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+20560,kobject_create_and_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20561,kobject_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20562,dynamic_kobj_release,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,7,V
+20563,kobj_ns_grab_current,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20564,kobj_ns_drop,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20565,kobj_ns_ops,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',7,V
+20566,kobject_get_ownership,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',14,V
+20567,kset_init,1,admitted,0,,,
+20568,kobj_ns_type_register,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20569,kobj_ns_type_registered,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20570,kobj_child_ns_ops,1,rejected,-22,ownership: # must be referenced or trusted,15,U
+20571,kobj_ns_current_may_mount,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20572,kobject_uevent_env,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20573,add_uevent_var,1,rejected,-22,offset_bounds: value -# makes mem pointer be out of bounds,51,V
+20574,zap_modalias_env,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20575,kobject_uevent,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,13,V
+20576,kobject_synth_uevent,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20577,logic_pio_register_range,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20578,logic_pio_unregister_range,1,rejected,-13,other: pointer store: destination is not writable,25,V
+20579,find_io_range_by_fwnode,1,rejected,-13,memory_bounds: access beyond BTF type bounds,27,V
+20580,logic_pio_to_hwaddr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20581,logic_pio_trans_hwaddr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20582,logic_pio_trans_cpuaddr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20583,trace_raw_output_ma_write,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20584,trace_raw_output_ma_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20585,trace_raw_output_ma_op,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20586,trace_event_raw_event_ma_write,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20587,perf_trace_ma_write,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20588,trace_event_raw_event_ma_read,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20589,perf_trace_ma_read,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20590,trace_event_raw_event_ma_op,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20591,perf_trace_ma_op,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20592,__traceiter_ma_write,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20593,__probestub_ma_write,1,admitted,0,,,
+20594,__traceiter_ma_read,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,V
+20595,__probestub_ma_read,1,admitted,0,,,
+20596,__traceiter_ma_op,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,V
+20597,__probestub_ma_op,1,admitted,0,,,
+20598,__bpf_trace_ma_write,1,admitted,0,,,
+20599,__bpf_trace_ma_read,1,admitted,0,,,
+20600,__bpf_trace_ma_op,1,admitted,0,,,
+20601,mtree_store_range,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20602,__do_trace_ma_write,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20603,mas_store_gfp,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20604,mas_wr_preallocate,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20605,mas_nomem,1,rejected,-22,ownership: # must be referenced or trusted,22,U
+20606,mas_wr_store_entry,0,not_compiled,,codegen: BPF stack limit exceeded,,U
+20607,mas_destroy,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20608,mas_update_gap,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',25,V
+20609,__do_trace_ma_op,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,48,V
+20610,mas_new_root,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20611,mas_wr_walk_index,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+20612,mas_ascend,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,56,V
+20613,multi_src_setup,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+20614,dst_setup,0,not_compiled,,native-boundary,,V
+20615,cp_data_write,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+20616,cp_dst_to_slots,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+20617,cp_is_new_root,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+20618,mas_wmb_replace,0,not_compiled,,codegen: BPF stack limit exceeded,,U
+20619,push_data_sib,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+20620,mas_root_expand,0,not_compiled,,native-boundary,,V
+20621,mas_find_child,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',87,V
+20622,mt_destroy_walk,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20623,mt_free_walk,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
