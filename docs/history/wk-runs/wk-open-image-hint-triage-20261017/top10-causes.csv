@@ -1,9 +1,9 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
 hint-able,1,ownership: # must be referenced or trusted,936,U,936,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',461,U,461,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',462,U,462,0
 hint-able,3,other: pointer store: destination is not writable,234,U,234,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,179,V,179,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",159,V,159,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",165,V,165,0
 hint-able,6,other: # cannot write into rdonly_untrusted_mem,117,U,117,0
 hint-able,7,btf_metadata: pointer store: stored value is not a BTF pointer,115,U,115,0
 hint-able,8,field_authority: pointer store: field authority missing for func## type=# off=# size=#,114,U,114,0
