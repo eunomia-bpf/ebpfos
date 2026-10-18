@@ -1,0 +1,7 @@
+normalized_cause,functions,owner
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,3,V
+ownership: # must be referenced or trusted,2,U
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,2,U
+inline assembly,0,P
+unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC

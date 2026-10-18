@@ -1,0 +1,6 @@
+check,value,result
+post-retirement current tables,18,byte-identical; frozen reader
+older direct-cost tables,22,byte-identical before deletion
+archived build source/input files,1298,byte-identical before deletion
+cache allocated bytes,189979832320,collector bounded observation
+cache bound bytes,200000000000,unchanged

@@ -1,0 +1,3 @@
+path,regular_files,allocated_file_bytes,symlinks,evidence_pushed,readback,action
+.build/wk-dup3-switch-disruption-current,1300,24461312,0,ab42468d3 /3a7c47303 ancestors of origin/main,1298 build files;18 current /22 older tables match,remove disposable build or obsolete raw payload; keep consumed replay ZIP
+results/wk-dup3-direct-cost-20261018T033645Z,140,868352,0,ab42468d3 /3a7c47303 ancestors of origin/main,1298 build files;18 current /22 older tables match,remove disposable build or obsolete raw payload; keep consumed replay ZIP
