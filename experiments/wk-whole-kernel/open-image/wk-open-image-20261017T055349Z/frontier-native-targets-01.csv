@@ -6,9 +6,9 @@ console_unlock,31,P
 resilient_queued_spin_lock_slowpath,29,P
 ebpfos_effect_current,28,P
 kernfs_put,28,P
+kernfs_remove_by_name_ns,28,P
 smp_call_function_single,28,P
 __btf_verifier_log_type,26,P
-kernfs_remove_by_name_ns,26,P
 acpi_os_printf,22,P
 atomic_notifier_call_chain,21,P
 logfc,21,P
@@ -37,11 +37,11 @@ acpi_ns_validate_handle,14,P
 acpi_handle_printk,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
+dev_set_name,13,P
+device_initialize,13,P
 simple_read_from_buffer,13,P
 btf_type_id_size,12,P
-dev_set_name,12,P
 device_for_each_child,12,P
-device_initialize,12,P
 perf_event_ctx_lock_nested,12,P
 simple_strtoull,12,P
 xa_load,12,P
@@ -292,6 +292,7 @@ bpf_token_get_from_fd,4,P
 bpf_tracing_func_proto,4,P
 btf_find_by_name_kind,4,P
 btf_get_by_fd,4,P
+bus_find_device,4,P
 cap_task_fix_setuid,4,P
 chacha_block_generic,4,P
 check_ids,4,P
@@ -486,7 +487,6 @@ bpf_trampoline_update,3,P
 bpf_vlog_reset,3,P
 btf_type_nosize_or_null,3,P
 build_open_flags,3,P
-bus_find_device,3,P
 card_remove,3,P
 card_remove_first,3,P
 check_mem_region_access,3,P
@@ -572,6 +572,7 @@ iterate_dir,3,P
 kernel_read_file,3,P
 kernfs_get_parent,3,P
 kernfs_rename_ns,3,P
+klist_prev,3,P
 ksize,3,P
 kstrndup,3,P
 kvrealloc_node_align_noprof,3,P
@@ -875,6 +876,7 @@ acpi_ut_is_pci_root_bridge,2,P
 acpi_ut_print_string,2,P
 acpi_walk_dep_device_list,2,P
 add_tracer_options,2,P
+add_uevent_var,2,P
 alarmtimer_enqueue,2,P
 alloc_anon_inode,2,P
 alloc_frame_masks,2,P
@@ -968,6 +970,7 @@ bts_buffer_reset,2,P
 bts_update,2,P
 bucket_table_alloc,2,P
 buffer_ref_release,2,P
+bus_for_each_dev,2,P
 cache_mod,2,P
 cache_rendezvous_handler,2,P
 calc_global_load,2,P
@@ -991,6 +994,7 @@ check_ram_in_range_map,2,P
 check_timeout,2,P
 check_tty_count,2,P
 chip_data_update,2,P
+class_for_each_device,2,P
 cleanup,2,P
 clear_buffer_attributes,2,P
 clear_ftrace_pids,2,P
@@ -1250,7 +1254,6 @@ kfifo_copy_from_user,2,P
 kfifo_copy_to_user,2,P
 kfifo_out_copy_r,2,P
 kill_proc_info,2,P
-klist_prev,2,P
 kobj_ns_drop,2,P
 kobject_add,2,P
 kpage_read,2,P
@@ -1472,6 +1475,7 @@ swiotlb_init_remap,2,P
 swiotlb_map,2,P
 sysctl_follow_link,2,P
 sysctl_perm,2,P
+sysfs_groups_change_owner,2,P
 take_down_aggregate_device,2,P
 task_blocks_on_rt_mutex,2,P
 task_bp_pinned,2,P
@@ -2056,7 +2060,6 @@ add_scc_backedge,1,P
 add_subprog,1,P
 add_sysfs_param,1,P
 add_tracer,1,P
-add_uevent_var,1,P
 adjust_historical_crosststamp,1,P
 adjust_jmp_off,1,P
 adjust_ptr_min_max_vals,1,P
@@ -2331,7 +2334,7 @@ bts_event_start,1,P
 bts_event_stop,1,P
 bts_init,1,P
 build_attr,1,P
-bus_for_each_dev,1,P
+bus_rescan_devices_helper,1,P
 bvec_npages,1,P
 c_start,1,P
 cache_ap_offline,1,P
@@ -2511,6 +2514,7 @@ device_link_init_status,1,P
 device_link_release_fn,1,P
 device_links_supplier_sync_state_resume,1,P
 device_match_acpi_dev,1,P
+device_match_name,1,P
 device_move_class_links,1,P
 devices_kset_move_after,1,P
 devices_kset_move_before,1,P
@@ -2825,6 +2829,8 @@ futex_wait_requeue_pi,1,P
 futex_wait_restart,1,P
 futex_wait_setup,1,P
 futex_wake_op,1,P
+fw_devlink_dev_sync_state,1,P
+fw_devlink_no_driver,1,P
 fwnode_property_read_bool,1,P
 fwspec_to_domain,1,P
 ged_shutdown,1,P
@@ -3764,10 +3770,13 @@ sys_info_parse_param,1,P
 sys_off_notify,1,P
 syscall_get_nr,1,P
 syscall_user_dispatch,1,P
+sysfs_change_owner,1,P
+sysfs_file_change_owner,1,P
 sysfs_group_change_owner,1,P
-sysfs_groups_change_owner,1,P
+sysfs_link_change_owner,1,P
 sysfs_remove_file_self,1,P
 sysfs_rename_link_ns,1,P
+system_root_device_release,1,P
 t_next.8193,1,P
 t_probe_next,1,P
 t_show.8201,1,P
