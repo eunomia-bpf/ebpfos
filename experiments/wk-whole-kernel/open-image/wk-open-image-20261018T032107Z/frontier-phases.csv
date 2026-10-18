@@ -1,8 +1,8 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,3160,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1310,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,792,U
-compile,codegen: unsupported argument ABI,97,V
+compile,native-boundary: outside original function lacks a checked native binding,3166,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1326,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,818,U
+compile,codegen: unsupported argument ABI,99,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,28,V
 compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,24,SC
 compile,codegen: BPF stack limit exceeded,23,U
@@ -28,20 +28,20 @@ compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
 compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,756,V
 compiled load,ownership: # must be referenced or trusted,488,U
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,276,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',229,V
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,277,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',231,V
 compiled load,other: pointer store: destination is not writable,148,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",141,V
 compiled load,other: # type=scalar expected=fp,131,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,126,V
-compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),119,V
+compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),120,V
 compiled load,unresolved_symbol: unresolved extern or call binding,113,P
-compiled load,memory_bounds: access beyond BTF type bounds,89,V
-compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",78,V
+compiled load,memory_bounds: access beyond BTF type bounds,90,V
+compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",79,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,67,V
-compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",59,V
+compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",60,V
+compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",60,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,58,U
-compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",58,V
 compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",50,V
 compiled load,ownership: Unreleased reference id=# alloc_insn=#,49,U
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,47,V
@@ -71,11 +71,11 @@ compiled load,return_abi: At subprogram exit the register # is not a scalar valu
 compiled load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,8,V
 compiled load,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,8,V
 compiled load,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
+compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg3,8,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),8,V
 compiled load,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,7,V
 compiled load,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",7,V
 compiled load,other: pointer store: immediate is not a nullable null pointer,7,V
-compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg3,7,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),7,V
 compiled load,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,6,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),6,V
