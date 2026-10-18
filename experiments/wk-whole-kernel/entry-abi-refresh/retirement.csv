@@ -1,0 +1,3 @@
+path,allocated_regular_bytes,reason
+.build/wk-entry-abi-refresh-current,161148928,analysis/CSV pushed; compressed replay and primary table readback passed
+results/wk-sqlite-agent-20261017T231554Z,28106752,analysis/CSV pushed; compressed replay and primary table readback passed

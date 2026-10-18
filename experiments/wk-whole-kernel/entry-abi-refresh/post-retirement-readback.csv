@@ -1,0 +1,3 @@
+check,tables,passed,new_KVM_calls
+old primary application tables replayed before deletion,30,True,0
+source closure and entry verdicts replay after build deletion,13,True,0

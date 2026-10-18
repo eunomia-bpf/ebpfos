@@ -28,7 +28,7 @@ def retire(s,raw,build):
   work=Path(directory)
   with zipfile.ZipFile(older/'replay-inputs.zip')as z:
    p=work/'reader.py';p.write_bytes(z.read('published-source/experiments/eval/sqlite-agent-loop/report.py'))
-  spec=importlib.util.spec_from_file_location('older_agent_reader',p);reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader);out=work/'tables';out.mkdir();reader.HERE=out;reader.report(older)
+  spec=importlib.util.spec_from_file_location('older_agent_reader',p);reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader);out=work/'tables';out.mkdir();reader.report(older,out)
   tables=list(out.glob('*.csv'));assert len(tables)==30
   for p in tables:assert p.read_bytes()==(old/p.name).read_bytes(),p
  with zipfile.ZipFile(raw/'replay-inputs.zip')as z:assert z.testzip()is None
