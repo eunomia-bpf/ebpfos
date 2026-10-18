@@ -124,6 +124,7 @@ __init_extra_mapping,2,P
 __insert_resource,2,P
 __intel_pmu_pebs_disable,2,P
 __intel_pmu_snapshot_branch_stack,2,P
+__kthread_queue_delayed_work,2,P
 __memblock_reserve,2,P
 __migrate_task,2,P
 __p4_pmu_enable_event,2,P
@@ -213,6 +214,9 @@ is_prefetch,2,P
 is_swbp_insn,2,P
 kernelmode_fixup_or_oops,2,P
 kill_proc_info,2,P
+kthread_cancel_delayed_work_timer,2,P
+kthread_create_worker_on_node,2,P
+kthread_flush_work_fn,2,P
 lock_device_hotplug,2,P
 math_error,2,P
 mayday_cursor_func,2,P
@@ -638,7 +642,8 @@ kstrtos16,1,P
 kstrtou16,1,P
 ksys_setsid,1,P
 ksysfs_init,1,P
-kthread_create_worker_on_node,1,P
+kthread,1,P
+kthreads_online_cpu,1,P
 kvrealloc_node_align_noprof,1,P
 l1d_flush_force_sigbus,1,P
 lapic_next_deadline,1,P
