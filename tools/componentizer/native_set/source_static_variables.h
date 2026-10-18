@@ -29,6 +29,7 @@ private:
   const char *path;
   const StaticDataIdentities &allocations;
   std::map<Key,std::set<uint64_t>> addresses;
+  std::set<Key> unresolved;
   bool loaded=false;
 public:
   static std::optional<Key> sourceKey(llvm::GlobalVariable &global,bool valueExpression=false) {
@@ -86,6 +87,10 @@ private:
       std::function<void(DWARFDie,unsigned)> visit=[&](DWARFDie die,unsigned depth) {
         if(depth>128)return;
         if(auto key=nativeKey(die,line)) {
+            // Header statics can have this same declaration key in distinct
+            // translation units. An optimized-out or encoded instance must
+            // not disappear and leave another unit's allocation as a match.
+            bool exact=false;
             auto locations=die.getLocations(dwarf::DW_AT_location);
             if(!locations)consumeError(locations.takeError());
             else if(locations->size()==1 && !locations->front().Range) {
@@ -100,9 +105,10 @@ private:
               auto failure=cursor.takeError();
               if(failure)consumeError(std::move(failure));
               else if(address && cursor.tell()==bytes.size()) {
-                addresses[*key].insert(*address);
+                addresses[*key].insert(*address);exact=true;
               }
             }
+            if(!exact)unresolved.insert(*key);
         }
         for(auto child:die.children())visit(child,depth+1);
       };
@@ -119,7 +125,7 @@ public:
       if(&other!=&global && sourceKey(other)==key)return {};
     if(!loaded)load();
     auto found=addresses.find(*key);
-    if(found==addresses.end() || found->second.size()!=1)return {};
+    if(found==addresses.end() || found->second.size()!=1 || unresolved.count(*key))return {};
     auto &layout=global.getParent()->getDataLayout();
     auto bytes=layout.getTypeAllocSize(global.getValueType());
     if(bytes.isScalable())return {};

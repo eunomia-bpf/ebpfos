@@ -33,3 +33,5 @@ extent,before,5,2,6,False
 extent,after,5,2,6,False
 type,before,5,2,6,False
 type,after,5,2,6,False
+header-instance,before,1,1,0,False
+header-instance,after,0,1,6,False

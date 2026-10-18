@@ -97,6 +97,36 @@ def main():
             repeat=folder/(arm+'-repeat.bc');run(case+'-'+arm+'-repeat',[tool.resolve(),output,folder/'typed-image',repeat])
             run(case+'-'+arm+'-idempotent',['llvm-diff-18',output,repeat])
             rows.append(dict(case=case,arm=arm,bound=len(bound),source_functions_preserved=len(functions),strict_rc=result.returncode,executed=False))
+    # One header declaration can denote different objects in different TUs.
+    # Keep the optimized-out native instance as unresolved evidence, rather
+    # than selecting the other TU's sole allocated copy.
+    folder=args.out/'header-instance';folder.mkdir(exist_ok=True)
+    (folder/'shared.h').write_text('static unsigned long common = INITIAL;\n')
+    (folder/'one.c').write_text('#define INITIAL 1\n#include "shared.h"\nunsigned long one(void){return *(volatile unsigned long *)&common;}\n')
+    (folder/'two.c').write_text('#define INITIAL 2\n#include "shared.h"\nunsigned long two(void){return common;}\n')
+    (folder/'main.c').write_text('#include <stdio.h>\nunsigned long one(void),two(void); int main(void){printf("%lu,%lu\\n",one(),two());return 0;}\n')
+    run('header-native',['clang-18','-O2','-g','-gdwarf-5','-no-pie',
+        folder/'one.c',folder/'two.c',folder/'main.c','-o',folder/'native'])
+    assert run('header-native-values',[folder/'native']).stdout==b'1,2\n'
+    run('header-vocabulary',[generator,folder/'native','poc',folder/'vocabulary.btf'])
+    run('header-image',['llvm-objcopy-18','--add-section=.BTF='+str(folder/'vocabulary.btf'),folder/'native',folder/'image'])
+    run('header-encoder',[args.encoder.resolve(),folder/'image',folder/'vocabulary.btf',folder/'native.btf'])
+    run('header-native-types',['llvm-objcopy-18','--update-section=.BTF='+str(folder/'native.btf'),folder/'image',folder/'typed-image'])
+    run('header-source',['clang-18','-target','bpf','-O0','-g','-S','-emit-llvm',folder/'two.c','-o',folder/'source.ll'])
+    text=re.sub(r'@common(?=[^a-zA-Z0-9_.$]|$)','@common.source.instance',(folder/'source.ll').read_text())
+    (folder/'input.ll').write_text(text)
+    for arm,tool in [('before',args.before),('after',args.after)]:
+        output=folder/(arm+'.bc')
+        result=run('header-'+arm,[tool.resolve(),folder/'input.ll',folder/'typed-image',output])
+        bindings=json.loads(result.stdout)
+        bound=[r for r in bindings if r['status']=='typed kernel symbol']
+        unsafe=arm=='before'and args.before_has_source_lookup
+        assert len(bound)==int(unsafe),(arm,bindings)
+        result=run('header-'+arm+'-strict',[tool.resolve(),folder/'input.ll',folder/'typed-image',folder/(arm+'-strict.bc'),'--require-bound'],True)
+        assert result.returncode==(0 if unsafe else 6),(arm,result.returncode)
+        assert unsafe or not(folder/(arm+'-strict.bc')).exists()
+        rows.append(dict(case='header-instance',arm=arm,bound=len(bound),
+                         source_functions_preserved=1,strict_rc=result.returncode,executed=False))
     (args.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n')
     print(json.dumps(rows))
 
