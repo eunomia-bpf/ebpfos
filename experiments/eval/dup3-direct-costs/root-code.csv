@@ -1,3 +1,7 @@
 boot,route,version,function,btf_id,address,jit_offset,jit_bytes
 direct-counted,direct,1,__x64_sys_dup3,17,18446744072098939868,39,168
 direct-counted,direct,2,__x64_sys_dup3,17,18446744072098940260,39,168
+direct-forward,direct,1,__x64_sys_dup3,17,18446744072098939020,39,168
+direct-forward,direct,2,__x64_sys_dup3,17,18446744072098940264,39,168
+direct-reverse,direct,1,__x64_sys_dup3,17,18446744072098939876,39,168
+direct-reverse,direct,2,__x64_sys_dup3,17,18446744072098940256,39,168

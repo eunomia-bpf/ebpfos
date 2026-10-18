@@ -1,2 +1,5 @@
 boot,host_guest_wall_ns,guest_round_ns,guest_qualification_ns,scope
 direct-counted,13508851434,692478146,542212810,qualification/round exclude host preparation and VM startup
+native-native,12011042500,357323390,264226,qualification/round exclude host preparation and VM startup
+direct-forward,11982314724,1041863101,460436063,qualification/round exclude host preparation and VM startup
+direct-reverse,15558578719,1168283245,572634375,qualification/round exclude host preparation and VM startup

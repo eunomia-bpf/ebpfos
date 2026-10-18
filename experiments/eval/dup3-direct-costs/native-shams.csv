@@ -1,0 +1,9 @@
+phase,family,flags,labelled_median_ns,native_neighbors_median_ns,ratio,scope
+1,file,0,70.1444091796875,68.4061279296875,1.0254111919883366,all native; phase labels only; no component effect
+1,file,524288,69.3729248046875,68.4366455078125,1.0136809641958286,all native; phase labels only; no component effect
+1,pipe,0,69.4168701171875,69.1324462890625,1.0041141872361314,all native; phase labels only; no component effect
+1,pipe,524288,68.9615478515625,68.6221923828125,1.0049452729061306,all native; phase labels only; no component effect
+3,file,0,69.6329345703125,68.2999267578125,1.0195169727959852,all native; phase labels only; no component effect
+3,file,524288,69.0103759765625,67.9178466796875,1.0160860414498645,all native; phase labels only; no component effect
+3,pipe,0,69.4742431640625,67.7640380859375,1.0252376500343168,all native; phase labels only; no component effect
+3,pipe,524288,68.8358154296875,68.6881103515625,1.0021503732941408,all native; phase labels only; no component effect

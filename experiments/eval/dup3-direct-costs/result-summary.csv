@@ -1,13 +1,13 @@
 metric,value
-successful_primary_KVM_boots,1
-completed_KVM_boots,1
-published_graph_IDs_retained,2
+successful_primary_KVM_boots,4
+completed_KVM_boots,4
+published_graph_IDs_retained,6
 retirement,not assessed; published graphs deliberately retained
-priced_guests,0
-timed_syscalls,2560
+priced_guests,3
+timed_syscalls,15239680
 timed_counted_compiled_calls,1024
-functional_checks,95
-root_instances,2
+functional_checks,380
+root_instances,6
 new_linked_names,0
 source_compilations,0
 source_emissions,0

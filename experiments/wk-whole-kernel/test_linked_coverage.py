@@ -5,6 +5,17 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_global_direct_cost_retains_route_and_retained_graph_scope(self):
+        source=coverage.ROOT/'experiments/eval/dup3-direct-costs'
+        value=coverage.dup3_task_call_cost(source,route='direct')
+        self.assertIn('global-direct',value)
+        self.assertIn('old graphs retained',value)
+        self.assertIn('binding unmeasured',value)
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary)/'data';shutil.copytree(source,root)
+            path=root/'comparisons.csv';coverage.write(path,[r for r in coverage.rows(path)if r['boot']=='direct-forward'])
+            with self.assertRaises(AssertionError):coverage.dup3_task_call_cost(root,route='direct')
+
     def test_shared_task_views_keep_real_calls_and_unmeasured_cost(self):
         for name,count,function,calls in [('memory-shared',12,'__x64_sys_mseal',258),('file-effects',13,'__x64_sys_dup3',133),('unshare',14,'__x64_sys_unshare',3),('personality',15,'__x64_sys_personality',266)]:
             functions,metrics=coverage.checked_resident_task_views(coverage.ROOT/'experiments/rt-live'/(name+'-data'))

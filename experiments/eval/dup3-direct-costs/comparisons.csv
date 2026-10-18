@@ -1,0 +1,17 @@
+boot,route,version,family,flags,compiled_median_ns,native_neighbor_median_ns,ratio,delta_ns,paired_median_ratio,scope
+direct-forward,direct,1,file,0,72.2159423828125,67.488037109375,1.070055456877123,4.7279052734375,1.075986412522474,same source object; whole syscall+loop; not isolated binding or body cost
+direct-forward,direct,1,file,524288,73.2999267578125,65.959716796875,1.1112832243282957,7.3402099609375,1.102568449605832,same source object; whole syscall+loop; not isolated binding or body cost
+direct-forward,direct,1,pipe,0,72.881103515625,66.8958740234375,1.089470831789873,5.9852294921875,1.0935890659485867,same source object; whole syscall+loop; not isolated binding or body cost
+direct-forward,direct,1,pipe,524288,73.132568359375,66.4710693359375,1.1002165165986877,6.6614990234375,1.0992794838444184,same source object; whole syscall+loop; not isolated binding or body cost
+direct-forward,direct,2,file,0,72.1756591796875,69.062744140625,1.04507372357988,3.1129150390625,1.0437113964226914,same source object; whole syscall+loop; not isolated binding or body cost
+direct-forward,direct,2,file,524288,74.7574462890625,67.6087646484375,1.105736019254276,7.148681640625,1.116985212027699,same source object; whole syscall+loop; not isolated binding or body cost
+direct-forward,direct,2,pipe,0,71.5347900390625,68.39501953125,1.0459064202237405,3.1397705078125,1.0493542386204786,same source object; whole syscall+loop; not isolated binding or body cost
+direct-forward,direct,2,pipe,524288,72.9276123046875,68.5390625,1.0640299071013337,4.3885498046875,1.0559015264869724,same source object; whole syscall+loop; not isolated binding or body cost
+direct-reverse,direct,2,file,0,72.1820068359375,70.623046875,1.0220743798224508,1.5589599609375,1.0186671504553835,same source object; whole syscall+loop; not isolated binding or body cost
+direct-reverse,direct,2,file,524288,74.1632080078125,67.6529541015625,1.0962301497799583,6.51025390625,1.1037815896482668,same source object; whole syscall+loop; not isolated binding or body cost
+direct-reverse,direct,2,pipe,0,72.6275634765625,67.4393310546875,1.0769318488296953,5.188232421875,1.064385250888539,same source object; whole syscall+loop; not isolated binding or body cost
+direct-reverse,direct,2,pipe,524288,73.7738037109375,66.93896484375,1.1021055357390346,6.8348388671875,1.1005305683670286,same source object; whole syscall+loop; not isolated binding or body cost
+direct-reverse,direct,1,file,0,72.0721435546875,68.1962890625,1.056833803502642,3.8758544921875,1.040889685684552,same source object; whole syscall+loop; not isolated binding or body cost
+direct-reverse,direct,1,file,524288,72.1612548828125,67.4307861328125,1.0701529526985316,4.73046875,1.0679287969165328,same source object; whole syscall+loop; not isolated binding or body cost
+direct-reverse,direct,1,pipe,0,72.218505859375,69.1373291015625,1.0445660368696954,3.0811767578125,1.0523526751299617,same source object; whole syscall+loop; not isolated binding or body cost
+direct-reverse,direct,1,pipe,524288,72.2552490234375,67.6444091796875,1.0681629110175532,4.61083984375,1.071999823136997,same source object; whole syscall+loop; not isolated binding or body cost

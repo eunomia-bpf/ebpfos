@@ -5,3 +5,21 @@ direct-counted,2,1,0,27949156,0,global select API plus journal wall
 direct-counted,3,0,2,5042548,0,global select API plus journal wall
 direct-counted,4,2,0,113877790,0,global select API plus journal wall
 direct-counted,5,0,0,1760,0,global select API plus journal wall
+native-native,0,0,0,70,0,native sham clock wall
+native-native,1,0,0,240,0,native sham clock wall
+native-native,2,0,0,120,0,native sham clock wall
+native-native,3,0,0,40,0,native sham clock wall
+native-native,4,0,0,40,0,native sham clock wall
+native-native,5,0,0,40,0,native sham clock wall
+direct-forward,0,0,0,1840,0,global select API plus journal wall
+direct-forward,1,0,1,1319097,0,global select API plus journal wall
+direct-forward,2,1,0,16148049,0,global select API plus journal wall
+direct-forward,3,0,2,1301008,0,global select API plus journal wall
+direct-forward,4,2,0,194396821,0,global select API plus journal wall
+direct-forward,5,0,0,2030,0,global select API plus journal wall
+direct-reverse,0,0,0,2100,0,global select API plus journal wall
+direct-reverse,1,0,2,1144057,0,global select API plus journal wall
+direct-reverse,2,2,0,17272506,0,global select API plus journal wall
+direct-reverse,3,0,1,1141637,0,global select API plus journal wall
+direct-reverse,4,1,0,211836573,0,global select API plus journal wall
+direct-reverse,5,0,0,2200,0,global select API plus journal wall

@@ -1,0 +1,6 @@
+metric,value
+host_ledger_tests_passed,17
+independently_replayed_primary_tables,22
+new_compiler_rules,0
+new_verifier_rules,0
+new_linked_names,0

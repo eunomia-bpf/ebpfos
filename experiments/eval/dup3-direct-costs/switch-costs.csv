@@ -1,0 +1,4 @@
+route,kind,requests,median_ns,min_ns,max_ns,scope
+direct,activate,4,1222532.5,1141637,1319097,global select API plus journal wall; not an isolated kernel pause bound
+direct,restore,4,105834663.5,16148049,211836573,global select API plus journal wall; not an isolated kernel pause bound
+direct,sham,4,2065.0,1840,2200,global select API plus journal wall; not an isolated kernel pause bound

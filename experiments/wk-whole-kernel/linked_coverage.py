@@ -30,24 +30,28 @@ def write(path,data):
     body=stream.getvalue().encode();assert len(body)<=1000000,path
     if not path.exists()or path.read_bytes()!=body:path.write_bytes(body)
 
-def dup3_task_call_cost(directory=None):
-    directory=directory or ROOT/'experiments/eval/dup3-entry-costs'
+def dup3_task_call_cost(directory=None,route='task'):
+    assert route in ['task','direct']
+    directory=directory or ROOT/'experiments/eval'/('dup3-entry-costs'if route=='task'else'dup3-direct-costs')
     p=directory/'result-summary.csv'
     if not p.exists():return None
     result={r['metric']:r['value']for r in rows(p)}
     if result.get('successful_primary_KVM_boots')!='4':return None
     data=rows(directory/'comparisons.csv')
-    expected={(arm,str(v),family,flags)for arm in ['task-forward','task-reverse']for v in [1,2]for family in ['file','pipe']for flags in ['0','524288']}
+    expected={(arm,str(v),family,flags)for arm in [route+'-forward',route+'-reverse']for v in [1,2]for family in ['file','pipe']for flags in ['0','524288']}
     assert len(data)==16 and {(r['boot'],r['version'],r['family'],r['flags'])for r in data}==expected
     engagement=rows(directory/'timed-engagement.csv')
-    assert len(engagement)==1 and engagement[0]['route']=='task' and engagement[0]['inactive_and_native_timed_calls']=='0'
+    assert len(engagement)==1 and engagement[0]['route']==route and engagement[0]['inactive_and_native_timed_calls']=='0'
     assert all(int(engagement[0][k])>0 for k in ['original_timed_calls','copy_timed_calls'])
     ratios=[float(r['ratio'])for r in data]
-    return f'dup3 task-view {min(ratios):.2f}–{max(ratios):.2f}× syscall (file/pipe); binding unmeasured'
+    label='task-view'if route=='task'else'global-direct'
+    retention='; old graphs retained'if route=='direct'else''
+    return f'dup3 {label} {min(ratios):.2f}–{max(ratios):.2f}× syscall (file/pipe); binding unmeasured{retention}'
 
 def scoped_call_cost(label,directory=None):
     """Retain a priced syscall scope without projecting it onto the module."""
     file_cost=dup3_task_call_cost()if directory is None else None
+    direct_file_cost=dup3_task_call_cost(route='direct')if directory is None else None
     app=ROOT/'experiments/eval/pipe-exec-global'
     exec_cost=None
     if directory is None and (app/'syscall-comparisons.csv').exists():
@@ -66,7 +70,7 @@ def scoped_call_cost(label,directory=None):
             assert len(old)==len(new)==4 and all(r['compiled_entry_observed']=='1'for r in measured)
             accounting_cost=f'getrusage {min(old):.2f}–{max(old):.2f}× (changed {min(new):.2f}–{max(new):.2f}×) syscall; binding unmeasured'
     if label in ['VFS core fs/*.c','BusyBox paths']:
-        costs=[v for v in [exec_cost,accounting_cost if label=='BusyBox paths'else None,file_cost if label=='VFS core fs/*.c'else None]if v]
+        costs=[v for v in [exec_cost,accounting_cost if label=='BusyBox paths'else None,file_cost if label=='VFS core fs/*.c'else None,direct_file_cost if label=='VFS core fs/*.c'else None]if v]
         return '; '.join(costs)or'Unmeasured'
     if label not in ['Whole image','Target kernel/sched']:return 'Unmeasured'
     include_specialization=directory is None
@@ -82,7 +86,7 @@ def scoped_call_cost(label,directory=None):
         assert {(r['arm'],r['baseline'])for r in overhead}=={(a,b)for a in ['forward','reverse']for b in ['before','after']}and len(overhead)==4
         ratios.extend(float(r['ratio'])for r in overhead)
         value=f'2 measured syscalls: {min(ratios):.2f}–{max(ratios):.2f}× (priority_max unstable); binding unmeasured'
-        return '; '.join([value]+([exec_cost]if exec_cost and label=='Whole image'else[])+([accounting_cost]if accounting_cost else[])+([file_cost]if file_cost and label=='Whole image'else[]))
+        return '; '.join([value]+([exec_cost]if exec_cost and label=='Whole image'else[])+([accounting_cost]if accounting_cost else[])+([file_cost]if file_cost and label=='Whole image'else[])+([direct_file_cost]if direct_file_cost and label=='Whole image'else[]))
     return f'1 function: sched_yield {min(ratios):.2f}–{max(ratios):.2f}× syscall; binding unmeasured'
 
 def leading_classes(data,limit=8):

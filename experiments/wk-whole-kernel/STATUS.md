@@ -23,7 +23,7 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 [Memory-policy agent loop](../eval/crypto-agent-loop/analysis.md):984 libsodium jobs;unlocked36.5%/40.8%faster than matched native,2keeps;locked2rejections.200 future jobs proposed/200native. Guest-only qualification paid;end-to-end payback unproved. Global switch API1.38ms/restore40.8ms;pause/binding unmeasured,0new names.
 
-[File/pipe costs](../eval/dup3-entry-costs/analysis.md):unchanged task-view dup3 1.038–1.091×native(pipe),1.061–1.731×(file);both copy orders retained. Select/restore APIs4.545/4.085µs medians;pause/binding unmeasured. Direct pricing stopped:published graphs remain after native restoration/close.0new names.
+[File/pipe costs](../eval/dup3-direct-costs/analysis.md):global direct unchanged dup3 **1.022–1.111×native**;select/restore API+journal1.223/105.835ms,not pause.6 graphs deliberately retained. Earlier [task route](../eval/dup3-entry-costs/analysis.md):1.038–1.731×;its separate direct-retirement preflight stays failed. Binding/pause unmeasured;0new names.
 
 [Round delta](../../docs/history/wk-runs/wk-open-image-completed-20261018/analysis.md):**+35linked**, +3witnesses versus last round;exact names/source runs in CSV. Secondary intersections update above.
 
