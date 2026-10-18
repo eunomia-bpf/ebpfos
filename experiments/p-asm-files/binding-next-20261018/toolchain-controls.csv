@@ -1,0 +1,5 @@
+control,cases,result
+incomplete source snapshot,38,"38 identical ModuleNotFoundError, not body refusals"
+component preflight positive/negative,2,real entry passes; missing import raises once
+old retired tools root,1,FileNotFoundError before compilation; owned hardlinks reused
+named reader positive/counterfactual,8,real cohort passes; seven false-receipt mutations refuse

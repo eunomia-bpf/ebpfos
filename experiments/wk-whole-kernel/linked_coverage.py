@@ -115,6 +115,10 @@ def leading_classes(data,limit=8):
 
 def checked_cohort(path):
     """Common runtime collector schema: full activation, checked bytes and rollback."""
+    if (path/'named-commands.csv').exists():
+        sys.path.insert(0,str(ROOT))
+        from runtime.named_cohort import checked_tables
+        return checked_tables(path)
     functions=rows(path/'functions.csv');names={r['function']for r in functions if r['linked']in TRUE}
     assert len(names)==len(functions)>0
     arms={r['arm']:r for r in rows(path/'arms.csv')}

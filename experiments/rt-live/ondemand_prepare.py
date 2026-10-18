@@ -1,8 +1,18 @@
 #!/usr/bin/env python3
 """Emit independent functions from retained WK verdicts; failures stay native."""
-import argparse,csv,gzip,hashlib,io,json,os,re,shlex,subprocess
+import argparse,csv,gzip,hashlib,io,json,os,re,shlex,subprocess,sys
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor,as_completed
+
+def preflight_component(directory, source=None):
+ # A missing Python dependency is one broken toolchain, not a source/body
+ # refusal for every member of the class. Run the common entry before jobs.
+ source=Path(source)if source else Path(__file__).with_name('component.py')
+ argv=[sys.executable,str(source),'--help']
+ result=subprocess.run(argv,capture_output=True)
+ receipt=directory/'component-preflight.log.gz'
+ receipt.write_bytes(gzip.compress(json.dumps(dict(argv=argv,rc=result.returncode)).encode()+b'\n'+result.stdout+result.stderr))
+ if result.returncode:raise RuntimeError('component toolchain unavailable; see '+str(receipt))
 
 def refusal_details(directory, name, build=None):
  # A failed nested compiler used to collapse every structured ABI refusal
@@ -41,6 +51,7 @@ def main():
  p.add_argument('--body-only',action='store_true',help='emit compiled providers without claiming native-entry eligibility or verification')
  p.add_argument('--discard-intermediates',action='store_true',help='keep final object/authority/IR and entry diagnostics after each completed preparation')
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
+ preflight_component(o)
  providers=set()
  if a.provider_manifest:
   payload=a.provider_manifest.read_bytes()

@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""__file_ref_put"", ""fill_mg_cmtime"", ""nr_free_buffer_pages"", ""vfs_get_fsid"", ""vm_area_unmap_pages"", ""vunmap_range"", ""vunmap_range_noflush""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""__file_ref_put"", ""fill_mg_cmtime"", ""nr_free_buffer_pages"", ""vfs_get_fsid"", ""vm_area_unmap_pages"", ""vunmap_range"", ""vunmap_range_noflush""]"
+3,rollback,0,0,False,False,[]

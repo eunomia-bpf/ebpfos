@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Collect the shared named service's actual KVM receipts for lane/WK readback."""
+import argparse,csv,gzip,hashlib,io,json
+from collections import Counter
+from pathlib import Path
+TRUE={'1','True','true'}
+
+def rows(path):
+ with path.open()as stream:return list(csv.DictReader(stream))
+
+def write(path,data,columns=None):
+ data=list(data);path.parent.mkdir(parents=True,exist_ok=True)
+ with path.open('w')as stream:
+  writer=csv.DictWriter(stream,fieldnames=columns or list(data[0]),lineterminator='\n');writer.writeheader();writer.writerows(data)
+ if path.stat().st_size>1_000_000:raise ValueError('split the complete named evidence table: '+str(path))
+
+def checked_tables(directory):
+ """Read explicit named-session scope; never relabel it a legacy failure arm."""
+ functions=rows(directory/'functions.csv');names={r['function']for r in functions}
+ counts=Counter();attachments=rows(directory/'sample-attachments.csv')
+ observed={r['function']for r in attachments if r['rc']=='0'}
+ for r in rows(directory/'call-counts.csv'):
+  assert r['function']in observed and r['version']=='1' and int(r['calls'])>=0
+  counts[r['function']]+=int(r['calls'])
+ for r in functions:
+  assert r['execution_hits']==(str(counts[r['function']])if r['function']in observed else'not measured')
+ assert names and len(names)==len(functions) and all(r['linked']in TRUE for r in functions)
+ commands=rows(directory/'named-commands.csv');active=set();history=[];largest=set()
+ outcomes=rows(directory/'named-outcomes.csv')
+ for index,command in enumerate(commands):
+  assert int(command['command'])==index
+  assert command['errno']==command['recovery_errno']=='0' and command['recovery_pending']in {'False','false','0'}
+  op=command['operation'];before=set(active)
+  if op=='rollback':assert history;active=history.pop()
+  elif op in ['link','link_all','unlink']:
+   for outcome in outcomes:
+    if int(outcome['command'])!=index or outcome['applied']not in TRUE:continue
+    assert outcome['errno']=='0'
+    if op=='unlink':assert outcome['function']in active;active.remove(outcome['function'])
+    else:active.add(outcome['function'])
+   if before!=active:history.append(before)
+  else:assert op=='status'
+  assert active==set(json.loads(command['active']))
+  if len(active)>len(largest):largest=set(active)
+ assert largest==names and not active
+ workload=rows(directory/'named-workload.csv');native=[r for r in workload if r['arm']=='native']
+ assert len(native)==1 and native[0]['phase']=='0'
+ assert len(workload)==len(commands)+2
+ assert {(r['arm'],int(r['phase']))for r in workload}=={('native',0)}|{('compiled',i)for i in range(len(commands)+1)}
+ assert all(r['rc']=='0' and r['sha256']==native[0]['sha256'] and r['bytes']==native[0]['bytes']for r in workload)
+ patches=rows(directory/'entry-bytes.csv');direct=set();restored=set();checks=0
+ for row in patches:
+  assert row['matched']in TRUE
+  if row['function']not in names:continue
+  checks+=1;target=int(row['target'])
+  if target:
+   data=int(row['word0']).to_bytes(8,'little');displacement=int.from_bytes(data[1:5],'little',signed=True)
+   assert data[0]==0xe9 and int(row['trace_address'])+5+displacement==target
+   assert str(target)==next(r['first_target']for r in functions if r['function']==row['function'])
+   direct.add(row['function'])
+  else:restored.add(row['function'])
+ assert direct==restored==names
+ for function in names:
+  writes=[r for r in patches if r['function']==function];assert writes[-1]['target']=='0'
+  native_bytes={(r['word0'],r['word1'])for r in writes if r['target']=='0'};assert len(native_bytes)==1
+  assert any(r['function']==function and r['stage']=='current_image_verified' and r['reason']=='linked' and r['errno']=='0' and r['applied']in TRUE for r in outcomes)
+ return functions,dict(functions=len(names),entry_byte_checks=checks,decoded_nonzero_targets=sum(int(r['target'])>0 for r in patches),controller_errors=0,normal_restored=len(restored),named_workload_windows=len(workload),forced_failure_guests=0)
+
+def collect(run,ready,directory):
+ directory.mkdir(parents=True,exist_ok=True)
+ def read(arm,name):return gzip.decompress((run/arm/(name+'.gz')).read_bytes())
+ def table(arm,name):return list(csv.DictReader(io.StringIO(read(arm,name).decode())))
+ for arm in ['native','compiled']:assert int(read(arm,'controller.rc'))==0
+ replies=[json.loads(line)for line in read('compiled','command-replies.jsonl').splitlines()]
+ write(directory/'named-commands.csv',[dict(command=i,operation=r['op'],errno=r['errno'],recovery_errno=r['recovery_errno'],recovery_pending=r['recovery_pending'],partial=r['partial'],active=json.dumps(r['active']))for i,r in enumerate(replies)])
+ write(directory/'named-outcomes.csv',[dict(command=i,**r)for i,reply in enumerate(replies)for r in reply['functions']],['command','function','reason','stage','errno','applied'])
+ workload=[]
+ for arm in ['native','compiled']:
+  for r in table(arm,'workload-status.csv'):
+   data=read(arm,'workload-'+r['phase']+'.log');workload.append(dict(arm=arm,phase=r['phase'],rc=r['rc'],bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
+ write(directory/'named-workload.csv',workload)
+ patches=table('compiled','entry-bytes.csv');write(directory/'entry-bytes.csv',patches)
+ counts=table('compiled','call-counts.csv');write(directory/'call-counts.csv',counts,['function','version','cpu','calls'])
+ attachments=table('compiled','sample-attachments.csv');write(directory/'sample-attachments.csv',attachments,['function','version','slot','rc'])
+ observed={r['function']for r in attachments if r['rc']=='0'};hits=Counter()
+ for row in counts:
+  assert row['function']in observed and row['version']=='1' and int(row['calls'])>=0
+  hits[row['function']]+=int(row['calls'])
+ largest=max((set(reply['active'])for reply in replies),key=len);catalog={r['function']:r for r in json.loads(ready.read_text())}
+ functions=[]
+ for name in sorted(largest):
+  first=next(r for r in patches if r['function']==name and int(r['target']))
+  functions.append(dict(function=name,module=catalog[name]['module'],linked=1,first_target=first['target'],trace_address=first['trace_address'],jit_version=1,execution_hits=hits[name]if name in observed else'not measured',per_function_differential='not measured',per_call_median_ns='',per_call_tail_ns=''))
+ write(directory/'functions.csv',functions)
+ # Preserve all preparation/load/context refusals; they are not bindings.
+ write(directory/'refusals.csv',[r for r in replies[0]['functions']if r['errno']],['function','reason','stage','errno','applied'])
+ checked=checked_tables(directory);write(directory/'readback.csv',[dict(metric=k,value=v)for k,v in checked[1].items()])
+ return checked
+
+def main():
+ p=argparse.ArgumentParser(description=__doc__)
+ for name in ['run','ready','out']:p.add_argument('--'+name,type=Path,required=True)
+ a=p.parse_args();functions,metrics=collect(a.run,a.ready,a.out);print(json.dumps(metrics))
+if __name__=='__main__':main()

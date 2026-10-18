@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""A missing common Python import is a toolchain failure, not N body refusals."""
+import gzip,json,tempfile
+from pathlib import Path
+from ondemand_prepare import preflight_component
+with tempfile.TemporaryDirectory()as temporary:
+ directory=Path(temporary);preflight_component(directory)
+ assert json.loads(gzip.decompress((directory/'component-preflight.log.gz').read_bytes()).splitlines()[0])['rc']==0
+ broken=directory/'component.py';broken.write_text('import absent_component_toolchain_dependency\n')
+ try:preflight_component(directory,broken)
+ except RuntimeError:
+  receipt=gzip.decompress((directory/'component-preflight.log.gz').read_bytes())
+  assert b'ModuleNotFoundError'in receipt and b'absent_component_toolchain_dependency'in receipt
+ else:raise AssertionError('broken common toolchain was reported usable')
+print('Component preflight: real common entry passes; missing import refuses once')
