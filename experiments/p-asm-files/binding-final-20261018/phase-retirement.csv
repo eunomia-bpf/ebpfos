@@ -1,0 +1,4 @@
+paths,allocated_path_bytes,retained_payload_pairs_checked,reason
+693,343703552,693,"completed duplicate input copies;manifest input,terminal,object and authority retained"
+603,273100800,603,"completed duplicate input copies;manifest input,terminal,object and authority retained"
+105,55554048,105,"completed duplicate input copies;manifest input,terminal,object and authority retained"

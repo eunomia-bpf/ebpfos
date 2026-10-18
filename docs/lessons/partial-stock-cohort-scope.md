@@ -425,3 +425,6 @@ The completed [reserved-entry intake](../../experiments/wk-whole-kernel/entry-re
 
 
 The [October18 P final-census binding continuation/CSV](../../experiments/p-asm-files/binding-final-20261018/analysis.md) repeats the streamed-extraction trap:the units tool exposes its TSV while still producing selected bitcode. An early host alignment consumes167 of707 requested names;no compiler or KVM starts from that partial manifest. Finish the producer before consuming the index,and retain/reuse only the already completed aligned payloads. Inventory presence is not producer completion. The initial167-row host diagnostic remains compressed under results/p-binding-final-20261018/initial-streamed-extraction.json.gz.
+
+
+The same [P707-caller checkpoint/CSV](../../experiments/p-asm-files/binding-final-20261018/analysis.md) also shows the consequence of cleaning up during extraction:84 produced but unconsumed unit files disappear. Finish the producer and regenerate those84 selected inputs from the unchanged canonical source before aligning all707 and launching either compiler arm. The partial manifest earns no compilation/KVM credit;the original and corrected host diagnostics remain compressed with the paired run.

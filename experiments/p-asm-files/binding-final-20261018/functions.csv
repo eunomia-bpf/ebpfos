@@ -1,0 +1,708 @@
+id,function,before_load_object,after_load_object,before_admitted,after_admitted,before_class,after_class,advanced,after_message
+17879,pty_bsd_ioctl,True,True,False,False,unresolved_symbol,other,True,R2 type=scalar expected=fp
+17877,pty_install,True,True,False,True,unresolved_symbol,admitted,True,
+17881,pm_set_vt_switch,True,True,False,True,unresolved_symbol,admitted,True,
+17883,vt_waitactive,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT vt_event_wait must point to scalar, or struct with scalar"
+17880,ptm_open_peer,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar"
+17887,vt_kdsetmode,True,True,False,True,unresolved_symbol,admitted,True,
+17889,vt_reldisp,True,True,False,False,unresolved_symbol,other,True,"R1 is ptr___btf_global_storage_15798 invalid variable offset: off=0, var_off=(0x0; 0x1ffffffff8)"
+17888,vt_setactivate,True,True,False,False,unresolved_symbol,other,True,"R2 is ptr___btf_global_storage_15798 invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+17891,vt_disallocate,True,True,False,False,unresolved_symbol,other,True,"R7 is ptr___btf_global_storage_15798 invalid variable offset: off=0, var_off=(0x0; 0x3ffffffff8)"
+17892,vt_resizex,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17894,complete_change_console,True,True,False,False,unresolved_symbol,offset_bounds,True,value -85899345920 makes ptr_ pointer be out of bounds
+17895,reset_vc,True,True,False,False,unresolved_symbol,field_authority,True,pointer store: field authority missing for func#1 type=76812 off=616 size=4
+17896,vc_SAK,True,True,False,False,unresolved_symbol,other,True,R6 is ptr_work_struct invalid negative access: off=-8
+17897,change_console,True,True,False,False,unresolved_symbol,offset_bounds,True,value -85899345920 makes ptr_ pointer be out of bounds
+17898,vt_move_to_console,True,True,False,True,unresolved_symbol,admitted,True,
+17902,vcs_lseek,True,True,False,False,unresolved_symbol,other,True,"R3 is ptr___btf_global_storage_15798 invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+17904,vcs_write,True,True,False,False,unresolved_symbol,other,True,"R3 is ptr___btf_global_storage_15798 invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+17906,vcs_open,True,True,False,False,unresolved_symbol,other,True,"R1 is ptr___btf_global_storage_15798 invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+17908,vcs_fasync,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar"
+17909,vcs_poll_data_get,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_7663735f706f6c6c5f646174615f676574')
+17912,clear_selection,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17913,sel_pos,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17916,sel_loadlut,True,True,False,True,unresolved_symbol,admitted,True,
+17914,paste_selection,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT tty_port must point to scalar, or struct with scalar"
+17917,set_selection_user,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17921,kd_mksound,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17922,kd_sound_helper,True,True,False,True,unresolved_symbol,admitted,True,
+17925,kbd_connect,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17926,kbd_disconnect,True,True,False,False,unresolved_symbol,other,True,kernel function kfree args#0 pointer type UNKNOWN  is not supported
+17927,kbd_start,True,True,False,False,unresolved_symbol,other,True,kernel function out_of_line_wait_on_bit args#0 pointer type INT unsigned long is not supported
+17928,kbd_update_leds_helper,True,True,False,True,unresolved_symbol,admitted,True,
+17929,kbd_bh,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17930,put_queue,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+17932,k_unicode,True,True,False,True,unresolved_symbol,admitted,True,
+17933,k_self,True,True,False,False,unresolved_symbol,other,True,"R5 is ptr___btf_global_storage_15840 invalid variable offset: off=1536, var_off=(0x0; 0x1fe)"
+17936,k_pad,True,True,False,False,unresolved_symbol,other,True,kernel function puts_queue args#1 pointer type INT char is not supported
+17937,k_dead,True,True,False,True,unresolved_symbol,admitted,True,
+17938,k_cons,True,True,False,True,unresolved_symbol,admitted,True,
+17939,k_cur,True,True,False,False,unresolved_symbol,other,True,kernel function puts_queue args#1 pointer type INT char is not supported
+17940,k_shift,True,True,False,False,unresolved_symbol,field_authority,True,pointer store: field authority missing for func#1 type=62517 off=2 size=1
+17941,k_meta,True,True,False,True,unresolved_symbol,admitted,True,
+17946,k_dead2,True,True,False,True,unresolved_symbol,admitted,True,
+17948,k_csi,True,True,False,True,unresolved_symbol,admitted,True,
+17949,puts_queue,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+17950,k_brlcommit,True,True,False,False,unresolved_symbol,load_entry,True,"invalid access to map value, value_size=1 off=0 size=832"
+17952,put_queue_utf8,True,True,False,True,unresolved_symbol,admitted,True,
+17953,to_utf8,True,True,False,True,unresolved_symbol,admitted,True,
+17954,fn_null,True,True,False,True,unresolved_symbol,admitted,True,
+17955,fn_enter,True,True,False,True,unresolved_symbol,admitted,True,
+17959,fn_send_intr,True,True,False,False,unresolved_symbol,other,True,"R5 is ptr_tty_buffer invalid variable offset: off=0, var_off=(0x0; 0x3ffffffff)"
+17960,fn_lastcons,True,True,False,True,unresolved_symbol,admitted,True,
+17962,fn_num,True,True,False,False,unresolved_symbol,other,True,kernel function puts_queue args#1 pointer type INT char is not supported
+17963,fn_hold,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17966,fn_boot_it,True,True,False,True,unresolved_symbol,admitted,True,
+17970,fn_dec_console,True,True,False,False,unresolved_symbol,other,True,"R3 is ptr___btf_global_storage_15798 invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+17971,fn_inc_console,True,True,False,False,unresolved_symbol,other,True,"R3 is ptr___btf_global_storage_15798 invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+17972,fn_spawn_con,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17974,kd_nosound,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17975,kbd_rate,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17976,kbd_rate_helper,True,True,False,True,unresolved_symbol,admitted,True,
+17977,vt_set_leds_compute_shiftstate,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17979,vt_set_led_state,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17984,vt_do_kdskbmode,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17982,kbd_init,True,True,False,False,unresolved_symbol,field_authority,True,pointer store: field authority missing for func#1 type=26388 off=2 size=1
+17991,vt_do_kdskled,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+17986,vt_do_kbkeycode_ioctl,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18002,update_region,True,True,False,True,unresolved_symbol,admitted,True,
+18003,hide_cursor,True,True,False,False,unresolved_symbol,pointer_provenance,True,R2 invalid mem access 'scalar'
+18005,set_cursor,True,True,False,True,unresolved_symbol,admitted,True,
+18012,redraw_screen,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'update_attr.21798': -2
+18017,give_up_console,True,True,False,True,unresolved_symbol,admitted,True,
+18019,con_driver_unregister_callback,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18026,visual_init,True,True,False,False,unresolved_symbol,offset_bounds,True,math between ptr_ pointer and register with unbounded min value is not allowed
+18029,store_bind,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+18034,__vc_resize,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18035,vc_do_resize,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'vc_uniscr_copy_area' [252] section: -2
+18043,vc_init,True,True,False,True,unresolved_symbol,admitted,True,
+18044,csi_J,True,True,False,False,unresolved_symbol,pointer_provenance,True,R4 invalid mem access 'scalar'
+18045,vt_console_print,True,True,False,False,unresolved_symbol,offset_bounds,True,value -85899345920 makes ptr_ pointer be out of bounds
+18047,unblank_screen,True,True,False,True,unresolved_symbol,admitted,True,
+18050,con_scroll,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type PTR  must point to scalar, or struct with scalar"
+18049,lf,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18051,juggle_array,True,True,False,False,unresolved_symbol,offset_bounds,True,"R9 unbounded memory access, make sure to bounds check any such access"
+18052,reset_terminal,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'update_attr.21798': -2
+18054,vc_uniscr_check,True,True,False,False,unresolved_symbol,pointer_provenance,True,R1 invalid mem access 'scalar'
+18056,invert_screen,True,True,False,False,unresolved_symbol,other,True,R2 type=scalar expected=fp
+18057,complement_pos,True,True,False,False,unresolved_symbol,pointer_provenance,True,R2 invalid mem access 'scalar'
+18059,vc_allocate,True,True,False,False,unresolved_symbol,other,True,"R9 is ptr___btf_global_storage_15798 invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+18061,vc_deallocate,True,True,False,False,unresolved_symbol,other,True,"R9 is ptr___btf_global_storage_15798 invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+18069,set_vesa_blanking,True,True,False,True,unresolved_symbol,admitted,True,
+18071,con_install,True,True,False,False,unresolved_symbol,other,True,"R2 is ptr___btf_global_storage_15798 invalid variable offset: off=0, var_off=(0x0; 0x3ffffffff8)"
+18074,con_shutdown,True,True,False,False,unresolved_symbol,other,True,R6 cannot write into rdonly_untrusted_mem
+18075,con_cleanup,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT tty_port must point to scalar, or struct with scalar"
+18076,con_write,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+18077,con_put_char,True,True,False,True,unresolved_symbol,admitted,True,
+18078,con_flush_chars,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT vc_data must point to scalar, or struct with scalar"
+18082,con_stop,True,True,False,False,unresolved_symbol,other,True,"R3 is ptr___btf_global_storage_15798 invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+18083,con_start,True,True,False,False,unresolved_symbol,other,True,"R3 is ptr___btf_global_storage_15798 invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+18085,vt_resize,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#1 pointer type STRUCT vc_data must point to scalar, or struct with scalar"
+18087,handle_esc,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond the end of member italic (mend:17) in struct vc_state with off 16 size 4
+18089,csi_DEC,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18090,csi_ECMA,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'update_attr.21798': -2
+18092,insert_char,True,True,False,False,unresolved_symbol,pointer_provenance,True,R4 invalid mem access 'scalar'
+18093,respond_ID,True,True,False,False,unresolved_symbol,other,True,kernel function __tty_insert_flip_string_flags args#0 expected pointer to STRUCT tty_port but R1 has a pointer to STRUCT tty_struct
+18098,status_report,True,True,False,False,unresolved_symbol,other,True,kernel function __tty_insert_flip_string_flags args#0 expected pointer to STRUCT tty_port but R1 has a pointer to STRUCT tty_struct
+18100,restore_cur,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'update_attr.21798': -2
+18101,csi_DEC_hl,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'update_attr.21798': -2
+18103,con_set_cmap,True,True,False,False,unresolved_symbol,field_authority,True,pointer store: field authority missing for func#1 type=76812 off=704 size=1
+18107,putconsxy,True,True,False,True,unresolved_symbol,admitted,True,
+18109,vcs_scr_writew,True,True,False,True,unresolved_symbol,admitted,True,
+18110,vcs_scr_updated,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18112,con_set_default_unimap,True,True,False,False,unresolved_symbol,other,True,R2 cannot write into rdonly_untrusted_mem
+18114,con_do_clear_unimap,True,True,False,False,unresolved_symbol,pointer_provenance,True,R2 invalid mem access 'scalar'
+18118,set_inverse_transl,True,True,False,False,unresolved_symbol,other,True,"R8 is ptr_uni_pagedict invalid variable offset: off=272, var_off=(0x0; 0x7fffffff8)"
+18121,con_copy_unimap,True,True,False,False,unresolved_symbol,pointer_provenance,True,R1 invalid mem access 'scalar'
+18122,con_free_unimap,True,True,False,False,unresolved_symbol,other,True,R1 cannot write into rdonly_untrusted_mem
+18125,update_user_maps,True,True,False,True,unresolved_symbol,admitted,True,
+18129,con_clear_unimap,True,True,False,True,unresolved_symbol,admitted,True,
+18130,con_set_unimap,True,True,False,False,unresolved_symbol,pointer_provenance,True,R1 invalid mem access 'scalar'
+18134,console_map_init,True,True,False,True,unresolved_symbol,admitted,True,
+18135,ucs_is_zero_width,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+18138,ucs_is_double_width,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+18144,uart_unregister_driver,True,True,False,True,unresolved_symbol,admitted,True,
+18150,uart_rs485_config,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18148,uart_resume_port,True,True,False,False,unresolved_symbol,other,True,"R1 is ptr_uart_state invalid variable offset: off=0, var_off=(0x0; 0x1fffffffff0)"
+18151,uart_shutdown,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18158,uart_register_driver,True,True,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
+18160,uart_dtr_rts,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_756172745f6474725f727473')
+18161,uart_tty_port_shutdown,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_756172745f7474795f706f72745f73687574646f776e')
+18162,uart_port_activate,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_756172745f706f72745f6163746976617465')
+18164,uart_install,True,True,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
+18163,uart_startup,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18165,uart_open,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT tty_port must point to scalar, or struct with scalar"
+18166,uart_close,True,True,False,False,unresolved_symbol,other,True,R1 type=scalar expected=fp
+18173,uart_set_termios,True,True,False,False,unresolved_symbol,other,True,R1 cannot write into rdonly_untrusted_mem
+18172,uart_ioctl,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'uart_get_lsr_info' [706] section: -2
+18174,uart_throttle,True,True,False,False,unresolved_symbol,other,True,R2 cannot write into rdonly_untrusted_mem
+18175,uart_unthrottle,True,True,False,False,unresolved_symbol,other,True,R2 cannot write into rdonly_untrusted_mem
+18182,uart_wait_until_sent,True,True,False,False,unresolved_symbol,other,True,R2 cannot write into rdonly_untrusted_mem
+18178,uart_hangup,True,True,False,False,unresolved_symbol,other,True,R1 cannot write into rdonly_untrusted_mem
+18187,uart_get_info_user,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT tty_port must point to scalar, or struct with scalar"
+18185,uart_tiocmset,True,True,False,False,unresolved_symbol,other,True,R1 cannot write into rdonly_untrusted_mem
+18198,uart_parse_options,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+18199,uart_parse_earlycon,True,True,False,False,unresolved_symbol,memory_write_authority,True,"write into map forbidden, value_size=53 off=0 size=1"
+18188,uart_set_info_user,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern '_dev_notice' [458] section: -2
+18201,uart_insert_char,True,True,False,False,unresolved_symbol,other,True,"R3 is ptr_tty_buffer invalid variable offset: off=32, var_off=(0x0; 0x1ffffffff)"
+18204,uart_get_rs485_mode,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18212,console_store,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+18235,serial_base_device_init,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'dev_set_name' [491] section: -2
+18226,serial_core_unregister_port,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern '_dev_alert' [222] section: -2
+18251,serial_base_port_startup,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+18253,serial_base_port_shutdown,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+18263,earlycon_init,True,True,False,False,unresolved_symbol,load_entry,True,"invalid access to map value, value_size=1 off=0 size=576"
+18266,univ8250_console_write,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18265,serial8250_unregister_port,True,True,False,False,unresolved_symbol,offset_bounds,True,value -1683627180032 makes ptr_ pointer be out of bounds
+18267,univ8250_console_setup,True,True,False,True,unresolved_symbol,admitted,True,
+18269,univ8250_console_match,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+18270,serial8250_setup_port,True,True,False,False,unresolved_symbol,offset_bounds,True,value -1683627180032 makes ptr_ pointer be out of bounds
+18272,univ8250_setup_irq,True,True,False,False,unresolved_symbol,other,True,"R7 is ptr___btf_global_storage_16093 invalid variable offset: off=0, var_off=(0x0; 0xf8)"
+18273,univ8250_release_irq,True,True,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
+18274,univ8250_setup_timer,True,True,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
+18286,early_serial_setup,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'serial8250_isa_init_ports' [103] section: -2
+18289,serial8250_remove,True,True,False,True,unresolved_symbol,admitted,True,
+18291,serial8250_resume,True,True,False,True,unresolved_symbol,admitted,True,
+18296,__serial8250_isa_init_ports,True,True,False,False,unresolved_symbol,pointer_provenance,True,R1 invalid mem access 'ptr_or_null_'
+18299,serial_pnp_remove,True,True,False,False,unresolved_symbol,other,True,R1 is not a scalar
+18301,serial8250_update_uartclk,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18302,serial8250_do_set_termios,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_73657269616c383235305f646f5f7365745f7465726d696f73')
+18309,serial8250_set_defaults,True,True,False,False,unresolved_symbol,other,True,"R3 is ptr___btf_global_storage_16112 invalid variable offset: off=8, var_off=(0x0; 0x1ffffffff8)"
+18310,set_io_from_upio,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_7365745f696f5f66726f6d5f7570696f')
+18332,serial8250_rx_chars,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+18334,serial8250_read_char,True,True,False,True,unresolved_symbol,admitted,True,
+18347,serial8250_startup,True,True,False,True,unresolved_symbol,admitted,True,
+18348,serial8250_shutdown,True,True,False,True,unresolved_symbol,admitted,True,
+18350,serial8250_set_termios,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+18351,serial8250_set_ldisc,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+18354,serial8250_release_port,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_73657269616c383235305f72656c656173655f706f7274')
+18352,serial8250_pm,True,True,False,True,unresolved_symbol,admitted,True,
+18355,serial8250_request_port,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_73657269616c383235305f726571756573745f706f7274')
+18365,rx_trig_bytes_store,True,True,False,False,unresolved_symbol,other,True,R1 cannot write into rdonly_untrusted_mem
+18368,serial8250_do_shutdown,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_73657269616c383235305f646f5f73687574646f776e')
+18371,wait_for_xmitr,True,True,False,False,unresolved_symbol,verifier_limit,True,The sequence of 8193 jumps is too complex.
+18373,serial8250_fifo_wait_for_lsr_thre,True,True,False,True,unresolved_symbol,admitted,True,
+18374,serial8250_em485_stop_tx,True,True,False,True,unresolved_symbol,admitted,True,
+18377,serial8250_em485_config,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond struct uart_port at off 664 size 8
+18383,serial8250_clear_and_reinit_fifos,True,True,False,True,unresolved_symbol,admitted,True,
+18384,serial8250_console_write,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg2
+18388,early_serial8250_setup,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'init_port' [332] section: -2
+18391,init_port,True,True,False,True,unresolved_symbol,admitted,True,
+18392,early_serial8250_write,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT uart_port must point to scalar, or struct with scalar"
+18393,serial_putc,True,True,False,True,unresolved_symbol,admitted,True,
+18402,get_unmapped_area_zero,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg0
+18403,splice_write_null,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'splice_from_pipe' [261] section: -2
+18404,mmap_zero_prepare,True,True,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
+18414,wait_for_random_bytes,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18415,try_to_generate_entropy,True,True,False,False,unresolved_symbol,pointer_provenance,True,R7 bitwise operator &= on pointer prohibited
+18416,entropy_timer,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+18423,get_random_u8,True,True,False,False,unresolved_symbol,other,True,kernel function _get_random_bytes args#0 pointer type UNKNOWN  is not supported
+18424,crng_make_state,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18425,_get_random_bytes,True,True,False,False,unresolved_symbol,load_entry,True,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+18426,crng_fast_key_erasure,True,True,False,False,unresolved_symbol,load_entry,True,"invalid access to map value, value_size=1 off=0 size=64"
+18427,get_random_u64,True,True,False,False,unresolved_symbol,other,True,kernel function _get_random_bytes args#0 pointer type UNKNOWN  is not supported
+18428,get_random_u32,True,True,False,False,unresolved_symbol,other,True,kernel function _get_random_bytes args#0 pointer type UNKNOWN  is not supported
+18429,get_random_u16,True,True,False,False,unresolved_symbol,other,True,kernel function _get_random_bytes args#0 pointer type UNKNOWN  is not supported
+18430,get_random_bytes,True,True,False,False,unresolved_symbol,load_entry,True,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+18431,add_interrupt_randomness,True,True,False,False,unresolved_symbol,other,True,kernel function fast_mix args#0 pointer type INT unsigned long is not supported
+18433,mix_interrupt_randomness,True,True,False,False,unresolved_symbol,other,True,R1 is ptr_timer_list invalid negative access: off=-40
+18434,add_input_randomness,True,True,False,False,unresolved_symbol,other,True,kernel function fast_mix args#0 pointer type INT unsigned long is not supported
+18435,add_hwgenerator_randomness,True,True,False,False,unresolved_symbol,load_entry,True,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+18444,random_init,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18450,random_write_iter,True,True,False,True,unresolved_symbol,admitted,True,
+18448,get_random_bytes_user,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+18453,random_fasync,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#1 pointer type STRUCT file must point to scalar, or struct with scalar"
+18454,write_pool_user,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+18467,component_unbind_all,True,True,False,False,unresolved_symbol,load_entry,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+18468,component_unbind,True,True,False,False,unresolved_symbol,load_entry,True,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+18471,__component_match_add,True,True,False,False,unresolved_symbol,load_entry,True,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+18476,component_master_del,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond struct list_head at off 32 size 8
+18477,take_down_aggregate_device,True,True,False,False,unresolved_symbol,load_entry,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+18479,component_master_add_with_match,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18481,component_del,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond struct list_head at off 48 size 8
+18486,component_add_typed,True,True,False,True,unresolved_symbol,admitted,True,
+18487,__component_add,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18488,component_add,True,True,False,True,unresolved_symbol,admitted,True,
+18490,fw_devlink_strict_setup,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+18494,root_device_unregister,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_726f6f745f6465766963655f756e7265676973746572')
+18496,device_remove_class_symlinks,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18497,device_remove_attrs,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+18500,devlink_dev_release,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_6465766c696e6b5f6465765f72656c65617365')
+18507,online_store,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+18510,device_offline,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+18511,device_check_offline,True,True,False,False,unresolved_symbol,global_linkage,True,callback function not static
+18517,_dev_err,True,True,False,False,unresolved_symbol,memory_write_authority,True,"write into map forbidden, value_size=3 off=0 size=1"
+18526,fw_devlink_purge_absent_suppliers,True,True,False,False,unresolved_symbol,load_entry,True,recursive call from __wk_btf_66775f6465766c696e6b5f70757267655f616273656e745f737570706c69657273() to __wk_btf_66775f6465766c696e6b5f70757267655f616273656e745f737570706c69657273()
+18528,devm_device_add_group,True,True,False,False,unresolved_symbol,other,True,arg0 expected pointer to func
+18533,device_store_bool,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_6465766963655f73746f72655f626f6f6c')
+18540,device_rename,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+18543,device_remove_file_self,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+18544,device_remove_file,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18545,device_remove_bin_file,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18546,device_register,True,True,False,True,unresolved_symbol,admitted,True,
+18548,device_add,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'dev_set_name' [224] section: -2
+18553,device_add_class_symlinks,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18554,device_add_attrs,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#2 pointer type PTR  must point to scalar, or struct with scalar"
+18565,device_link_add,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set device_link_init_status: source ABI differs from matching-image FUNC_PROTO
+18567,device_is_dependent,True,True,False,False,unresolved_symbol,load_entry,True,recursive call from __wk_btf_6465766963655f69735f646570656e64656e74() to __wk_btf_6465766963655f69735f646570656e64656e74()
+18569,device_reorder_to_tail,True,True,False,False,unresolved_symbol,load_entry,True,recursive call from __wk_btf_6465766963655f72656f726465725f746f5f7461696c() to __wk_btf_6465766963655f72656f726465725f746f5f7461696c()
+18578,device_move,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18579,device_move_class_links,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18591,device_link_remove,True,True,False,False,unresolved_symbol,pointer_provenance,True,R1 invalid mem access 'scalar'
+18593,device_link_del,True,True,False,True,unresolved_symbol,admitted,True,
+18594,device_for_each_child_reverse_from,True,True,False,False,unresolved_symbol,load_entry,True,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+18595,device_for_each_child_reverse,True,True,False,False,unresolved_symbol,load_entry,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+18597,device_destroy,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+18608,_dev_warn,True,True,False,False,unresolved_symbol,memory_write_authority,True,"write into map forbidden, value_size=3 off=0 size=1"
+18611,_dev_printk,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#2 pointer type STRUCT va_format must point to scalar, or struct with scalar"
+18612,_dev_notice,True,True,False,False,unresolved_symbol,memory_write_authority,True,"write into map forbidden, value_size=3 off=0 size=1"
+18613,_dev_info,True,True,False,False,unresolved_symbol,memory_write_authority,True,"write into map forbidden, value_size=3 off=0 size=1"
+18614,_dev_emerg,True,True,False,False,unresolved_symbol,memory_write_authority,True,"write into map forbidden, value_size=3 off=0 size=1"
+18615,_dev_crit,True,True,False,False,unresolved_symbol,memory_write_authority,True,"write into map forbidden, value_size=3 off=0 size=1"
+18616,_dev_alert,True,True,False,False,unresolved_symbol,memory_write_authority,True,"write into map forbidden, value_size=3 off=0 size=1"
+18617,__root_device_register,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'dev_set_name' [158] section: -2
+18619,__initstub__kmod_core__558_1293_sync_state_resume_initcall7,True,True,False,True,unresolved_symbol,admitted,True,
+18624,devlink_class_init,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18629,fwnode_links_purge,True,True,False,True,unresolved_symbol,admitted,True,
+18651,fw_devlink_drivers_done,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18643,device_links_driver_bound,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18667,subsys_register,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'dev_set_name' [419] section: -2
+18653,fw_devlink_probing_done,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18672,bus_remove_file,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18674,drivers_probe_store,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+18694,bus_rescan_devices,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+18700,bus_find_device_reverse,True,True,False,False,unresolved_symbol,load_entry,True,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+18707,bind_store,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18705,bus_remove_device,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18709,unbind_store,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT bus_type must point to scalar, or struct with scalar"
+18714,bus_remove_driver,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18722,wait_for_device_probe,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18725,driver_attach,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18736,driver_sysfs_add,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18726,__driver_attach,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+18738,device_remove,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18739,driver_sysfs_remove,True,True,False,False,unresolved_symbol,pointer_provenance,True,R7 invalid mem access 'scalar'
+18751,__device_attach_driver,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18750,__device_attach,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18753,__initstub__kmod_dd__338_371_deferred_probe_initcall7,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+18752,__device_attach_async_helper,True,True,False,False,unresolved_symbol,load_entry,True,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+18755,__device_set_driver_override,True,True,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
+18763,driver_detach,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+18768,driver_set_override,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+18769,driver_remove_file,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18779,class_remove_file_ns,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18795,class_destroy,True,True,False,True,unresolved_symbol,admitted,True,
+18797,class_create,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18800,class_compat_remove_link,True,True,False,False,unresolved_symbol,pointer_provenance,True,R1 invalid mem access 'scalar'
+18805,platform_irq_count,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg2
+18810,platform_get_irq_optional,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg2
+18811,platform_get_irq_byname_optional,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+18812,__platform_get_irq_byname,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18815,platform_find_device_by_driver,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+18830,platform_device_del,True,True,False,True,unresolved_symbol,admitted,True,
+18832,platform_device_alloc,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+18835,platform_device_release_full,True,True,False,True,unresolved_symbol,admitted,True,
+18838,platform_device_register,True,True,False,False,unresolved_symbol,btf_metadata,True,pointer store: incompatible BTF pointee
+18840,platform_add_devices,True,True,False,True,unresolved_symbol,admitted,True,
+18841,devm_platform_ioremap_resource_byname,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+18842,devm_platform_ioremap_resource,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg2
+18843,devm_platform_get_and_ioremap_resource,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond struct resource at off 88 size 8
+18852,platform_bus_init,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'early_platform_cleanup' [5] section: -2
+18860,cpu_device_create,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'device_create_release.22633': -2
+18863,register_cpu,True,True,False,False,unresolved_symbol,field_authority,True,pointer store: field authority missing for func#1 type=53810 off=15 size=1
+18883,devres_remove_group,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond struct list_head at off 16 size 8
+18886,devres_remove,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: extern (func ksym) 'find_dr': func_proto [140] incompatible with vmlinux [19247]
+18887,find_dr,True,True,False,False,unresolved_symbol,load_entry,True,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+18889,devres_release_group,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond struct list_head at off 16 size 8
+18890,remove_nodes,True,True,False,False,unresolved_symbol,load_entry,True,"invalid access to map value, value_size=1 off=0 size=464"
+18893,devres_release,True,True,False,False,unresolved_symbol,load_entry,True,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+18894,devres_open_group,True,True,False,False,unresolved_symbol,load_entry,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+18898,devres_get,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: extern (func ksym) 'find_dr': func_proto [133] incompatible with vmlinux [19247]
+18901,devres_find,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: extern (func ksym) 'find_dr': func_proto [136] incompatible with vmlinux [19247]
+18902,devres_destroy,True,True,False,False,unresolved_symbol,load_entry,True,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+18903,devres_close_group,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond struct list_head at off 16 size 8
+18905,devm_remove_action_nowarn,True,True,False,False,unresolved_symbol,load_entry,True,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+18906,remove_action,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond struct list_head at off 16 size 8
+18908,devm_release_action,True,True,False,False,unresolved_symbol,load_entry,True,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+18909,devm_kvasprintf,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond the end of member gp_offset (mend:4) in struct __va_list_tag with off 0 size 8
+18910,devm_kmalloc,True,True,False,False,unresolved_symbol,pointer_provenance,True,R0 invalid mem access 'scalar_or_null'
+18914,devm_kstrdup,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+18919,devm_kmemdup,True,True,False,False,unresolved_symbol,pointer_provenance,True,"R1 pointer arithmetic on scalar_or_null prohibited, null-check it first"
+18921,devm_is_action_added,True,True,False,True,unresolved_symbol,admitted,True,
+18922,devm_get_free_pages,True,True,False,False,unresolved_symbol,other,True,arg0 expected pointer to func
+18924,__devres_alloc_node,True,True,False,False,unresolved_symbol,pointer_provenance,True,R0 invalid mem access 'scalar_or_null'
+18925,devm_free_pages,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+18927,__devm_alloc_percpu,True,True,False,False,unresolved_symbol,other,True,arg0 expected pointer to func
+18929,__devm_add_action,True,True,False,False,unresolved_symbol,load_entry,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+18936,attribute_container_register,True,True,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
+18944,attribute_container_add_class_device,True,True,False,True,unresolved_symbol,admitted,True,
+18946,attribute_container_remove_attrs,True,True,False,False,unresolved_symbol,other,True,R6 is ptr_device invalid negative access: off=-8
+18945,attribute_container_remove_device,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond struct list_head at off 88 size 8
+18950,attribute_container_class_device_del,True,True,False,True,unresolved_symbol,admitted,True,
+18947,attribute_container_device_trigger_safe,True,True,False,False,unresolved_symbol,load_entry,True,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+18953,transport_remove_device,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+18951,transport_setup_device,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+18956,transport_destroy_device,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+18954,transport_remove_classdev,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_7472616e73706f72745f72656d6f76655f636c617373646576')
+18957,transport_destroy_classdev,True,True,False,True,unresolved_symbol,admitted,True,
+18958,transport_configure_device,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+18960,transport_class_unregister,True,True,False,True,unresolved_symbol,admitted,True,
+18961,transport_class_register,True,True,False,True,unresolved_symbol,admitted,True,
+18962,transport_add_device,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+18963,transport_add_class_device,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_7472616e73706f72745f6164645f636c6173735f646576696365')
+18964,anon_transport_class_unregister,True,True,False,True,unresolved_symbol,admitted,True,
+18965,anon_transport_class_register,True,True,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
+18966,__initstub__kmod_topology__339_262_register_cpu_capacity_sysctl4,True,True,False,False,unresolved_symbol,memory_write_authority,True,"write into map forbidden, value_size=22 off=0 size=1"
+18970,__initstub__kmod_topology__336_210_topology_sysfs_init6,True,True,False,False,unresolved_symbol,memory_write_authority,True,"write into map forbidden, value_size=22 off=0 size=1"
+18968,cpu_capacity_sysctl_remove,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19001,fwnode_property_read_string,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#2 pointer type PTR  must point to scalar, or struct with scalar"
+19004,fwnode_property_match_string,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg2
+19005,fwnode_property_match_property_string,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#2 pointer type PTR  must point to scalar, or struct with scalar"
+19008,fwnode_irq_get_byname,True,True,False,False,unresolved_symbol,memory_write_authority,True,"write into map forbidden, value_size=16 off=0 size=1"
+19013,fwnode_graph_get_remote_port_parent,True,True,False,False,unresolved_symbol,return_abi,True,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_)
+19018,fwnode_graph_get_next_endpoint,True,True,False,False,unresolved_symbol,load_entry,True,recursive call from __wk_btf_66776e6f64655f67726170685f6765745f6e6578745f656e64706f696e74() to __wk_btf_66776e6f64655f67726170685f6765745f6e6578745f656e64706f696e74()
+19019,fwnode_graph_get_endpoint_count,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+19020,fwnode_graph_remote_available,True,True,False,False,unresolved_symbol,load_entry,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+19021,fwnode_graph_get_endpoint_by_id,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+19022,fwnode_get_phy_mode,True,True,False,False,unresolved_symbol,memory_write_authority,True,"write into map forbidden, value_size=331 off=0 size=1"
+19027,fwnode_get_named_child_node_count,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+19042,device_property_read_string_array,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19043,device_property_read_string,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19044,device_property_read_bool,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19046,device_property_match_string,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19047,device_get_phy_mode,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19056,__initstub__kmod_cacheinfo__188_1048_cacheinfo_sysfs_init6,True,True,False,False,unresolved_symbol,memory_write_authority,True,"write into map forbidden, value_size=22 off=0 size=1"
+19057,cacheinfo_cpu_online,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'cpu_device_create' [191] section: -2
+19058,cacheinfo_cpu_pre_down,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#2 pointer type PTR  must point to scalar, or struct with scalar"
+19059,cpu_map_shared_cache,True,True,False,True,unresolved_symbol,admitted,True,
+19062,update_per_cpu_data_slice_size,True,True,False,True,unresolved_symbol,admitted,True,
+19081,last_level_cache_is_shared,True,True,False,False,unresolved_symbol,other,True,"R3 is ptr_cacheinfo invalid variable offset: off=40, var_off=(0x0; 0x7ffffffff8)"
+19084,fetch_cache_info,True,True,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
+19105,software_node_unregister_node_group,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=8 off=8 size=8"
+19107,software_node_register_node_group,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT software_node must point to scalar, or struct with scalar"
+19110,software_node_release,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_736f6674776172655f6e6f64655f72656c65617365')
+19108,software_node_register,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19111,property_entries_free,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19115,property_entries_dup,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond struct property_entry at off 32 size 8
+19131,faux_device_create,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg3
+19143,auxiliary_device_create,True,True,False,False,unresolved_symbol,load_entry,True,arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+19146,__devm_auxiliary_device_create,True,True,False,False,unresolved_symbol,load_entry,True,arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+19183,serio_bus_match,True,True,False,False,unresolved_symbol,other,True,R1 type=scalar expected=fp
+19158,devtmpfs_work_loop,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO
+19217,i8042_exit,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19202,__serio_register_port,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'dev_set_name' [351] section: -2
+19220,i8042_pnp_aux_probe,True,True,False,False,unresolved_symbol,other,True,kernel function sized_strscpy args#0 pointer type INT char is not supported
+19222,i8042_pnp_kbd_probe,True,True,False,False,unresolved_symbol,other,True,kernel function sized_strscpy args#0 pointer type INT char is not supported
+19225,i8042_shutdown,True,True,False,True,unresolved_symbol,admitted,True,
+19224,i8042_remove,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19229,i8042_set_mux_mode,True,True,False,True,unresolved_symbol,admitted,True,
+19239,i8042_enable_mux_ports,True,True,False,True,unresolved_symbol,admitted,True,
+19246,i8042_set_reset,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+19282,input_exit,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19291,input_dev_release_keys,True,True,False,False,unresolved_symbol,other,True,kernel function _find_next_bit args#0 pointer type INT unsigned long is not supported
+19287,input_unregister_device,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19293,input_pass_values,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19294,input_handle_event,True,True,False,False,unresolved_symbol,other,True,"R1 is ptr_input_dev invalid variable offset: off=48, var_off=(0x0; 0x78)"
+19304,input_release_device,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+19309,input_register_handle,True,True,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
+19314,input_repeat_key,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_696e7075745f7265706561745f6b6579')
+19318,input_inject_event,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19328,input_event,True,True,False,True,unresolved_symbol,admitted,True,
+19325,input_free_device,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19333,input_allocate_device,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'dev_set_name' [257] section: -2
+19332,input_close_device,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+19361,devm_input_allocate_device,True,True,False,False,unresolved_symbol,other,True,arg0 expected pointer to func
+19355,inhibited_store,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+19380,input_mt_sync_frame,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+19381,__input_mt_drop_unused,True,True,False,True,unresolved_symbol,admitted,True,
+19382,input_mt_report_pointer_emulation,True,True,False,False,unresolved_symbol,other,True,"R4 is ptr_input_mt invalid variable offset: off=68, var_off=(0x0; 0x1fffffffc0)"
+19387,input_mt_drop_unused,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+19389,input_mt_assign_slots,True,True,False,False,unresolved_symbol,other,True,R9 cannot write into rdonly_untrusted_mem
+19391,input_mt_release_slots,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+19408,input_ff_flush,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+19411,input_ff_erase,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+19416,touchscreen_parse_properties,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19421,touch_overlay_map,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19424,atkbd_exit,True,True,False,True,unresolved_symbol,admitted,True,
+19426,atkbd_reconnect,True,True,False,False,unresolved_symbol,other,True,R1 cannot write into rdonly_untrusted_mem
+19425,atkbd_connect,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19430,atkbd_do_show_function_row_physmap,True,True,False,False,unresolved_symbol,other,True,R1 type=scalar expected=fp
+19433,atkbd_do_set_softraw,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT device must point to scalar, or struct with scalar"
+19434,atkbd_set_softraw,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19437,atkbd_event,True,True,False,False,unresolved_symbol,pointer_provenance,True,R1 invalid mem access 'scalar'
+19440,atkbd_do_set_softrepeat,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT device must point to scalar, or struct with scalar"
+19441,atkbd_set_softrepeat,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19443,atkbd_do_set_set,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT device must point to scalar, or struct with scalar"
+19444,atkbd_set_set,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19450,atkbd_do_set_scroll,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT device must point to scalar, or struct with scalar"
+19451,atkbd_set_scroll,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19453,atkbd_do_set_force_release,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT device must point to scalar, or struct with scalar"
+19456,atkbd_do_set_extra,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT device must point to scalar, or struct with scalar"
+19457,atkbd_set_extra,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19464,__initstub__kmod_atkbd__343_1956_atkbd_init6,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19463,atkbd_event_work,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_61746b62645f6576656e745f776f726b')
+19465,psmouse_exit,True,True,False,True,unresolved_symbol,admitted,True,
+19490,im_explorer_detect,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+19492,psmouse_apply_defaults,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+19493,psmouse_extensions,True,True,False,False,unresolved_symbol,other,True,kernel function psmouse_matches_pnp_id args#1 pointer type PTR  is not supported
+19499,psmouse_process_byte,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19502,__psmouse_reconnect,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT psmouse must point to scalar, or struct with scalar"
+19510,__initstub__kmod_psmouse__335_2034_psmouse_init6,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19513,psmouse_matches_pnp_id,True,True,False,False,unresolved_symbol,other,True,kernel function strncmp args#0 pointer type INT char is not supported
+19512,psmouse_report_standard_packet,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+19515,synaptics_reset,True,True,False,True,unresolved_symbol,admitted,True,
+19516,synaptics_mode_cmd,True,True,False,True,unresolved_symbol,admitted,True,
+19518,synaptics_init_absolute,True,True,False,True,unresolved_symbol,admitted,True,
+19520,synaptics_query_hardware,True,True,False,True,unresolved_symbol,admitted,True,
+19525,synaptics_set_rate,True,True,False,False,unresolved_symbol,other,True,R3 cannot write into rdonly_untrusted_mem
+19526,synaptics_disconnect,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19530,synaptics_set_disable_gesture,True,True,False,False,unresolved_symbol,other,True,R8 cannot write into rdonly_untrusted_mem
+19531,synaptics_pt_write,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT ps2dev must point to scalar, or struct with scalar"
+19539,synaptics_report_semi_mt_slot,True,True,False,False,unresolved_symbol,load_entry,True,"invalid access to map value, value_size=1 off=0 size=1088"
+19540,synaptics_send_cmd,True,True,False,True,unresolved_symbol,admitted,True,
+19543,synaptics_init_relative,True,True,False,True,unresolved_symbol,admitted,True,
+19546,focaltech_detect,True,True,False,False,unresolved_symbol,other,True,kernel function psmouse_matches_pnp_id args#1 pointer type PTR  is not supported
+19550,focaltech_disconnect,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+19552,focaltech_reset,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+19558,alps_process_byte,True,True,False,False,unresolved_symbol,other,True,kernel function alps_report_bare_ps2_packet args#1 pointer type INT unsigned char is not supported
+19559,alps_poll,True,True,False,True,unresolved_symbol,admitted,True,
+19560,alps_disconnect,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT timer_list must point to scalar, or struct with scalar"
+19561,alps_reconnect,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#1 pointer type STRUCT alps_data must point to scalar, or struct with scalar"
+19564,alps_set_protocol,True,True,False,False,unresolved_symbol,load_entry,True,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+19567,alps_process_packet_v1_v2,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT input_dev must point to scalar, or struct with scalar"
+19572,alps_decode_pinnacle,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT alps_fields must point to scalar, or struct with scalar"
+19571,alps_set_abs_params_semi_mt,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+19573,alps_probe_trackstick_v3_v7,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+19574,alps_hw_init_rushmore_v3,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+19575,alps_decode_rushmore,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT alps_fields must point to scalar, or struct with scalar"
+19577,alps_process_packet_v4,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'alps_report_semi_mt_data' [195] section: -2
+19579,alps_process_touchpad_packet_v3_v5,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'alps_report_semi_mt_data' [251] section: -2
+19580,alps_decode_dolphin,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT alps_fields must point to scalar, or struct with scalar"
+19584,alps_hw_init_v7,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+19587,alps_set_abs_params_v7,True,True,False,True,unresolved_symbol,admitted,True,
+19590,alps_decode_ss4_v2,True,True,False,False,unresolved_symbol,other,True,R1 type=scalar expected=fp
+19588,alps_hw_init_ss4_v2,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+19593,alps_command_mode_read_reg,True,True,False,True,unresolved_symbol,admitted,True,
+19591,alps_set_abs_params_ss4_v2,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+19597,alps_report_mt_data,True,True,False,False,unresolved_symbol,load_entry,True,"invalid access to map value, value_size=1 off=0 size=424"
+19598,alps_set_slot,True,True,False,True,unresolved_symbol,admitted,True,
+19599,alps_command_mode_write_reg,True,True,False,True,unresolved_symbol,admitted,True,
+19601,alps_get_v3_v7_resolution,True,True,False,False,unresolved_symbol,other,True,R7 cannot write into rdonly_untrusted_mem
+19602,alps_passthrough_mode_v2,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+19607,alps_report_semi_mt_data,True,True,False,False,unresolved_symbol,load_entry,True,"invalid access to map value, value_size=1 off=0 size=424"
+19609,alps_passthrough_mode_v3,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+19611,alps_report_bare_ps2_packet,True,True,False,False,unresolved_symbol,pointer_provenance,True,R3 invalid mem access 'scalar'
+19612,alps_detect,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
+19614,byd_init,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19616,byd_clear_touch,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set byd_report_input: source ABI differs from matching-image FUNC_PROTO
+19617,byd_disconnect,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT timer_list must point to scalar, or struct with scalar"
+19622,ps2pp_cmd,True,True,False,True,unresolved_symbol,admitted,True,
+19624,ps2pp_process_byte,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19626,ps2pp_disconnect,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19637,trackpoint_set_bit_attr,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+19640,cypress_detect,True,True,False,True,unresolved_symbol,admitted,True,
+19642,cypress_ps2_ext_cmd,True,True,False,False,unresolved_symbol,load_entry,True,"invalid access to map value, value_size=1 off=0 size=424"
+19644,cypress_set_absolute_mode,True,True,False,False,unresolved_symbol,other,True,R7 cannot write into rdonly_untrusted_mem
+19645,cypress_protocol_handler,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set cypress_process_packet: source ABI differs from matching-image FUNC_PROTO
+19647,cypress_disconnect,True,True,False,False,unresolved_symbol,other,True,R1 cannot write into rdonly_untrusted_mem
+19649,cypress_reset,True,True,False,False,unresolved_symbol,other,True,R2 cannot write into rdonly_untrusted_mem
+19650,cypress_process_packet,True,True,False,False,unresolved_symbol,load_entry,True,"invalid access to map value, value_size=1 off=0 size=424"
+19657,rtc_ktime_to_tm,True,True,False,True,unresolved_symbol,admitted,True,
+19659,mc146818_get_time,True,True,False,False,unresolved_symbol,other,True,arg0 expected pointer to func
+19662,mc146818_does_rtc_work,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg0
+19663,power_supply_class_exit,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19666,power_supply_update_sysfs_and_hwmon,True,True,False,True,unresolved_symbol,admitted,True,
+19673,power_supply_register_extension,True,True,False,False,unresolved_symbol,load_entry,True,arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+19668,power_supply_unregister,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19674,power_supply_has_property,True,True,False,False,unresolved_symbol,ownership,True,Unreleased reference id=7 alloc_insn=50
+19676,power_supply_register,True,True,False,False,unresolved_symbol,return_abi,True,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_)
+19680,power_supply_deferred_register_work,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_706f7765725f737570706c795f64656665727265645f72656769737465725f776f726b')
+19683,power_supply_read_temp,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT power_supply must point to scalar, or struct with scalar"
+19685,power_supply_battery_info_get_prop,True,True,False,True,unresolved_symbol,admitted,True,
+19684,__power_supply_get_property,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond struct list_head at off 16 size 8
+19686,power_supply_put_battery_info,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#1 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+19687,__power_supply_changed_work,True,True,False,True,unresolved_symbol,admitted,True,
+19694,power_supply_is_system_supplied,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19696,power_supply_get_property_from_supplier,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19697,__power_supply_get_supplier_property,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+19698,power_supply_get_property_direct,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#2 pointer type UNION power_supply_propval must point to scalar, or struct with scalar"
+19699,power_supply_get_property,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#2 pointer type UNION power_supply_propval must point to scalar, or struct with scalar"
+19702,power_supply_get_by_reference,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'fwnode_property_get_reference_args' [37] section: -2
+19704,power_supply_get_by_name,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19706,power_supply_for_each_psy,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19710,power_supply_batinfo_ocv2cap,True,True,False,False,unresolved_symbol,other,True,R1 type=scalar expected=fp
+19711,power_supply_am_i_supplied,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19712,__power_supply_am_i_supplied,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+19713,devm_power_supply_register,True,True,False,False,unresolved_symbol,other,True,arg0 expected pointer to func
+19714,devm_power_supply_release,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT power_supply must point to scalar, or struct with scalar"
+19715,devm_power_supply_get_by_reference,True,True,False,False,unresolved_symbol,other,True,arg0 expected pointer to func
+19717,__initstub__kmod_power_supply__233_1785_power_supply_class_init4,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'power_supply_init_attrs' [5] section: -2
+19722,power_supply_charge_types_parse,True,True,False,False,unresolved_symbol,other,True,kernel function power_supply_match_string args#0 pointer type PTR  is not supported
+19727,power_supply_show_property,True,True,False,True,unresolved_symbol,admitted,True,
+19728,power_supply_store_property,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_706f7765725f737570706c795f73746f72655f70726f7065727479')
+19730,power_supply_uevent,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'add_uevent_var' [127] section: -2
+19731,add_prop_uevent,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'add_uevent_var' [260] section: -2
+19734,power_supply_attr_is_visible,True,True,False,False,unresolved_symbol,offset_bounds,True,value -188978561024 makes ptr_ pointer be out of bounds
+19753,thermal_zone_set_trip_temp,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_746865726d616c5f7a6f6e655f7365745f747269705f74656d70')
+19755,thermal_zone_get_zone_by_name,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+19757,thermal_zone_device_update,True,True,False,True,unresolved_symbol,admitted,True,
+19762,thermal_zone_device_unregister,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+19763,__thermal_zone_cdev_unbind,True,True,False,False,unresolved_symbol,other,True,R8 is ptr_list_head invalid negative access: off=-160
+19766,thermal_zone_device_critical,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern '_dev_emerg' [342] section: -2
+19767,thermal_zone_device_init,True,True,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
+19768,thermal_zone_init_governor,True,True,False,False,unresolved_symbol,load_entry,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+19771,__find_governor,True,True,False,False,unresolved_symbol,other,True,R7 is ptr_list_head invalid negative access: off=-48
+19769,thermal_zone_init_complete,True,True,False,False,unresolved_symbol,load_entry,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+19773,thermal_zone_device_check,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_746865726d616c5f7a6f6e655f6465766963655f636865636b')
+19777,thermal_zone_device_enable,True,True,False,True,unresolved_symbol,admitted,True,
+19779,thermal_zone_device_disable,True,True,False,True,unresolved_symbol,admitted,True,
+19778,thermal_zone_device_set_mode,True,True,False,True,unresolved_symbol,admitted,True,
+19782,thermal_of_cooling_device_register,True,True,False,False,unresolved_symbol,load_entry,True,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+19784,thermal_cooling_device_init_complete,True,True,False,False,unresolved_symbol,load_entry,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+19786,thermal_cooling_device_unregister,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+19787,thermal_cooling_device_register,True,True,False,False,unresolved_symbol,load_entry,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+19788,devm_thermal_of_cooling_device_register,True,True,False,False,unresolved_symbol,load_entry,True,arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+19789,thermal_cooling_device_release,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT thermal_cooling_device must point to scalar, or struct with scalar"
+19793,thermal_unregister_governor,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+19795,thermal_zone_device_set_policy,True,True,False,False,unresolved_symbol,other,True,R1 cannot write into rdonly_mem
+19798,thermal_zone_device_critical_shutdown,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern '_dev_emerg' [342] section: -2
+19799,thermal_zone_device_critical_reboot,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern '_dev_emerg' [342] section: -2
+19800,thermal_zone_set_trip_hyst,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_746865726d616c5f7a6f6e655f7365745f747269705f68797374')
+19807,thermal_zone_device_resume,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_746865726d616c5f7a6f6e655f6465766963655f726573756d65')
+19811,trip_point_temp_store,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_747269705f706f696e745f74656d705f73746f7265')
+19813,trip_point_hyst_store,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_747269705f706f696e745f687973745f73746f7265')
+19815,mode_store.24004,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_6d6f64655f73746f72652e3234303034')
+19832,available_policies_show,True,True,False,True,unresolved_symbol,admitted,True,
+19834,policy_store,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19859,__thermal_cdev_update,True,True,False,True,unresolved_symbol,admitted,True,
+19861,thermal_cdev_update,True,True,False,True,unresolved_symbol,admitted,True,
+19862,thermal_cdev_update_nocheck,True,True,False,True,unresolved_symbol,admitted,True,
+19864,thermal_thresholds_flush,True,True,False,True,unresolved_symbol,admitted,True,
+19866,thermal_thresholds_exit,True,True,False,True,unresolved_symbol,admitted,True,
+19868,thermal_thresholds_add,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond struct list_head at off 16 size 4
+19870,thermal_thresholds_delete,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond struct list_head at off 16 size 4
+19877,thermal_throttle_init_device,True,True,False,False,unresolved_symbol,memory_write_authority,True,"write into map forbidden, value_size=17 off=0 size=1"
+19872,step_wise_manage,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern '__do_trace_thermal_zone_trip.24068': -2
+19878,thermal_throttle_online,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19891,therm_throt_process,True,True,False,False,unresolved_symbol,load_entry,True,R3 is not a scalar
+19895,refresh_frequency_limits,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+19896,cpufreq_set_policy,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond the end of member max_freq (mend:4) in struct cpufreq_cpuinfo with off 0 size 8
+19897,__resolve_freq,True,True,False,False,unresolved_symbol,memory_bounds,True,access beyond struct cpufreq_frequency_table at off 20 size 4
+19900,cpufreq_start_governor,True,True,False,True,unresolved_symbol,admitted,True,
+19901,cpufreq_verify_current_freq,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#1 pointer type STRUCT cpufreq_freqs must point to scalar, or struct with scalar"
+19902,cpufreq_freq_transition_begin,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar"
+19903,cpufreq_freq_transition_end,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg4
+19910,cpufreq_update_policy,True,True,False,True,unresolved_symbol,admitted,True,
+19904,cpufreq_notify_transition,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19912,cpufreq_policy_refresh,True,True,False,False,unresolved_symbol,load_entry,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+19913,cpufreq_update_limits,True,True,False,True,unresolved_symbol,admitted,True,
+19914,cpufreq_unregister_notifier,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19916,cpufreq_unregister_driver,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19920,cpufreq_add_dev,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19919,policy_set_boost,True,True,False,True,unresolved_symbol,admitted,True,
+19929,handle_update,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_68616e646c655f757064617465')
+19921,cpufreq_remove_dev,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19932,cpufreq_parse_policy,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+19931,get_governor,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+19934,store_local_boost,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+19944,store_scaling_governor,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'sscanf' [110] section: -2
+19945,show_related_cpus,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19947,show_affected_cpus,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19949,store_scaling_max_freq,True,True,False,True,unresolved_symbol,admitted,True,
+19951,store_scaling_min_freq,True,True,False,True,unresolved_symbol,admitted,True,
+19958,cpufreq_register_notifier,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+19959,cpufreq_register_governor,True,True,False,False,unresolved_symbol,other,True,kernel function strncasecmp args#0 pointer type INT char is not supported
+19962,cpuhp_cpufreq_online,True,True,False,True,unresolved_symbol,admitted,True,
+19963,cpuhp_cpufreq_offline,True,True,False,False,unresolved_symbol,other,True,"R2 is ptr_cpufreq_policy invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+19964,cpufreq_quick_get_max,True,True,False,True,unresolved_symbol,admitted,True,
+19965,cpufreq_quick_get,True,True,False,True,unresolved_symbol,admitted,True,
+19967,cpufreq_get_hw_max_freq,True,True,False,True,unresolved_symbol,admitted,True,
+19970,cpufreq_get,True,True,False,True,unresolved_symbol,admitted,True,
+19994,cpufreq_ready_for_eas,True,True,False,True,unresolved_symbol,admitted,True,
+19996,cpufreq_generic_frequency_table_verify,True,True,False,True,unresolved_symbol,admitted,True,
+20001,scaling_available_frequencies_show,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20003,scaling_boost_frequencies_show,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20004,cpufreq_gov_performance_exit,True,True,False,True,unresolved_symbol,admitted,True,
+20013,msr_update_perf,True,False,False,False,unresolved_symbol,native-reconcile,True,LLVM ERROR: native-set __ebpfos_bound_tp_func_amd_pstate_epp_perf: unresolved compiler packet ABI at native boundary
+20015,msr_init_perf,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+20016,msr_get_epp,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+20017,msr_cppc_enable,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+20018,amd_pstate_param,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+20021,amd_pstate_verify,True,True,False,True,unresolved_symbol,admitted,True,
+20022,amd_pstate_epp_set_policy,True,True,False,False,unresolved_symbol,other,True,R1 cannot write into rdonly_untrusted_mem
+20023,amd_pstate_update_limits,True,True,False,False,unresolved_symbol,other,True,R1 cannot write into rdonly_untrusted_mem
+20024,amd_pstate_cpu_online,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT cpufreq_policy must point to scalar, or struct with scalar"
+20025,amd_pstate_cpu_offline,True,False,False,False,unresolved_symbol,codegen,True,"kernel-src/drivers/cpufreq/amd-pstate.c:288:9: in function amd_pstate_cpu_offline i32 (ptr): 0x57b5c0534dc0: i64 = GlobalAddress<ptr @__SCT__amd_pstate_update_perf> 0, kernel-src/drivers/cpufreq/amd-pstate.c:288:9 @[ kernel-src/drivers/cpufreq/amd-pstate.c:2066:8 ] too many arguments"
+20026,amd_pstate_epp_cpu_exit,True,False,False,False,unresolved_symbol,codegen,True,"kernel-src/drivers/cpufreq/amd-pstate.c:288:9: in function amd_pstate_epp_cpu_exit void (ptr): 0x5e35dce1e220: i64 = GlobalAddress<ptr @__SCT__amd_pstate_update_perf> 0, kernel-src/drivers/cpufreq/amd-pstate.c:288:9 @[ kernel-src/drivers/cpufreq/amd-pstate.c:1985:3 ] too many arguments"
+20027,amd_pstate_suspend,True,False,False,False,unresolved_symbol,codegen,True,"kernel-src/drivers/cpufreq/amd-pstate.c:288:9: in function amd_pstate_suspend i32 (ptr): 0x63e0ac0041b0: i64 = GlobalAddress<ptr @__SCT__amd_pstate_update_perf> 0, kernel-src/drivers/cpufreq/amd-pstate.c:288:9 @[ kernel-src/drivers/cpufreq/amd-pstate.c:2088:8 ] too many arguments"
+20028,amd_pstate_epp_resume,True,True,False,False,unresolved_symbol,other,True,R8 cannot write into rdonly_untrusted_mem
+20030,amd_pstate_epp_update_limit,True,False,False,False,unresolved_symbol,codegen,True,"kernel-src/drivers/cpufreq/amd-pstate.c:288:9: in function amd_pstate_epp_update_limit i32 (ptr, i1): 0x5aa059d8abf0: i64 = GlobalAddress<ptr @__SCT__amd_pstate_update_perf> 0, kernel-src/drivers/cpufreq/amd-pstate.c:288:9 @[ kernel-src/drivers/cpufreq/amd-pstate.c:2013:9 ] too many arguments"
+20034,amd_pstate_clear_dynamic_epp,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20043,amd_pstate_target,True,True,False,True,unresolved_symbol,admitted,True,
+20044,amd_pstate_fast_switch,True,True,False,True,unresolved_symbol,admitted,True,
+20045,amd_pstate_cpu_exit,True,False,False,False,unresolved_symbol,codegen,True,"kernel-src/drivers/cpufreq/amd-pstate.c:288:9: in function amd_pstate_cpu_exit void (ptr): 0x5dc64ace6dc0: i64 = GlobalAddress<ptr @__SCT__amd_pstate_update_perf> 0, kernel-src/drivers/cpufreq/amd-pstate.c:288:9 @[ kernel-src/drivers/cpufreq/amd-pstate.c:1148:2 ] too many arguments"
+20046,amd_pstate_resume,True,False,False,False,unresolved_symbol,codegen,True,"kernel-src/drivers/cpufreq/amd-pstate.c:288:9: in function amd_pstate_resume i32 (ptr): 0x590f29e2f260: i64 = GlobalAddress<ptr @__SCT__amd_pstate_update_perf> 0, kernel-src/drivers/cpufreq/amd-pstate.c:288:9 @[ kernel-src/drivers/cpufreq/amd-pstate.c:2115:8 ] too many arguments"
+20047,amd_pstate_update_freq,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'amd_pstate_update' [268] section: -2
+20049,amd_pstate_adjust_perf,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'amd_pstate_update' [262] section: -2
+20057,amd_pstate_unregister_driver,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20058,amd_pstate_change_driver_mode,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20059,amd_pstate_change_mode_without_dvr_change,True,True,False,True,unresolved_symbol,admitted,True,
+20060,amd_pstate_driver_cleanup,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+20079,shmem_cppc_enable,True,True,False,True,unresolved_symbol,admitted,True,
+20067,store_amd_pstate_floor_freq,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT cpufreq_policy must point to scalar, or struct with scalar"
+20082,shmem_get_epp,True,True,False,True,unresolved_symbol,admitted,True,
+20081,shmem_update_perf,True,False,False,False,unresolved_symbol,native-reconcile,True,LLVM ERROR: native-set __ebpfos_bound_tp_func_amd_pstate_epp_perf: unresolved compiler packet ABI at native boundary
+20083,shmem_set_epp,True,False,False,False,unresolved_symbol,native-reconcile,True,LLVM ERROR: native-set __ebpfos_bound_tp_func_amd_pstate_epp_perf: unresolved compiler packet ABI at native boundary
+20085,dynamic_epp_store,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+20088,status_store,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+20109,intel_cpufreq_verify_policy,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT cpudata must point to scalar, or struct with scalar"
+20110,intel_cpufreq_target,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#1 pointer type STRUCT cpufreq_freqs must point to scalar, or struct with scalar"
+20111,intel_cpufreq_fast_switch,True,True,False,False,unresolved_symbol,pointer_provenance,True,R6 invalid mem access 'scalar'
+20112,intel_pstate_update_limits,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#1 pointer type STRUCT cpudata must point to scalar, or struct with scalar"
+20113,intel_pstate_cpu_online,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT cpudata must point to scalar, or struct with scalar"
+20114,intel_cpufreq_cpu_offline,True,True,False,False,unresolved_symbol,pointer_provenance,True,R7 invalid mem access 'scalar'
+20115,intel_cpufreq_cpu_exit,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT freq_qos_request must point to scalar, or struct with scalar"
+20116,intel_cpufreq_suspend,True,True,False,False,unresolved_symbol,pointer_provenance,True,R1 invalid mem access 'scalar'
+20117,intel_pstate_resume,True,True,False,False,unresolved_symbol,pointer_provenance,True,R6 invalid mem access 'scalar'
+20120,intel_pstate_notify_work,True,True,False,False,unresolved_symbol,load_entry,True,Caller passes invalid args into func#1 ('__wk_btf_696e74656c5f7073746174655f6e6f746966795f776f726b')
+20121,intel_pstate_get_epp,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+20122,intel_pstate_set_epp,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+20123,intel_pstate_update_max_freq,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#1 pointer type STRUCT cpudata must point to scalar, or struct with scalar"
+20124,hybrid_update_capacity,True,True,False,True,unresolved_symbol,admitted,True,
+20125,intel_pstate_get_hwp_cap,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+20126,hybrid_set_capacity_of_cpus,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT cpudata must point to scalar, or struct with scalar"
+20129,__intel_pstate_update_max_freq,True,True,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+20133,intel_pstate_init_acpi_perf_limits,True,True,False,False,unresolved_symbol,offset_bounds,True,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+20134,intel_pstste_sched_itmt_work_fn,True,True,False,True,unresolved_symbol,admitted,True,
+20136,intel_cpufreq_hwp_update,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+20138,intel_pstate_verify_cpu_policy,True,True,False,True,unresolved_symbol,admitted,True,
+20142,intel_pstate_verify_policy,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT cpudata must point to scalar, or struct with scalar"
+20141,intel_pstate_cpu_init,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT cpudata must point to scalar, or struct with scalar"
+20144,intel_pstate_cpu_offline,True,True,False,True,unresolved_symbol,admitted,True,
+20143,intel_pstate_set_policy,True,True,False,False,unresolved_symbol,pointer_provenance,True,R7 invalid mem access 'scalar'
+20146,intel_pstate_suspend,True,True,False,False,unresolved_symbol,pointer_provenance,True,R1 invalid mem access 'scalar'
+20151,core_get_max_pstate,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+20152,core_get_max_pstate_physical,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+20153,core_get_min_pstate,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+20154,knl_get_turbo_pstate,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+20165,core_get_turbo_pstate,True,True,False,False,unresolved_symbol,other,True,arg1 expected pointer to func
+20171,intel_cpufreq_adjust_perf,True,True,False,False,unresolved_symbol,pointer_provenance,True,R6 invalid mem access 'scalar'
+20174,intel_pstate_sysfs_expose_params,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20176,intel_pstate_sysfs_remove,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20175,intel_pstate_register_driver,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20181,intel_pstate_update_policies,True,True,False,True,unresolved_symbol,admitted,True,
+20178,store_energy_efficiency,True,True,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+20192,intel_pstate_driver_cleanup,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+20191,store_status,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+20194,store_hwp_dynamic_boost,True,True,False,True,unresolved_symbol,admitted,True,
+20195,hybrid_refresh_cpu_capacity_scaling,True,True,False,True,unresolved_symbol,admitted,True,
+20204,cpuidle_unregister_device_no_lock,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
+20205,cpuidle_disable_device,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20208,cpuidle_unregister,True,True,False,True,unresolved_symbol,admitted,True,
+20211,cpuidle_enable_device,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20213,cpuidle_pause_and_lock,True,True,False,True,unresolved_symbol,admitted,True,
+20214,__initstub__kmod_cpuidle__591_831_cpuidle_init1,True,True,False,True,unresolved_symbol,admitted,True,
+20221,cpuidle_enter_state,True,True,False,False,unresolved_symbol,offset_bounds,True,value -223338299392 makes trusted_ptr_ pointer be out of bounds
+20234,cpuidle_pause,True,True,False,True,unresolved_symbol,admitted,True,
+20239,cpuidle_register_driver,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20236,cpuidle_unregister_driver,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted

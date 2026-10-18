@@ -1,0 +1,132 @@
+function,module,status,stage,reason
+pm_set_vt_switch,drivers/tty/vt,emitted,,
+pty_install,drivers/tty,emitted,,
+vt_move_to_console,drivers/tty/vt,emitted,,
+vt_kdsetmode,drivers/tty/vt,emitted,,
+sel_loadlut,drivers/tty/vt,emitted,,
+kd_sound_helper,drivers/tty/vt,emitted,,
+kbd_update_leds_helper,drivers/tty/vt,emitted,,
+k_unicode,drivers/tty/vt,emitted,,
+k_dead,drivers/tty/vt,emitted,,
+k_cons,drivers/tty/vt,emitted,,
+k_meta,drivers/tty/vt,emitted,,
+k_dead2,drivers/tty/vt,emitted,,
+k_csi,drivers/tty/vt,emitted,,
+put_queue_utf8,drivers/tty/vt,emitted,,
+to_utf8,drivers/tty/vt,emitted,,
+fn_null,drivers/tty/vt,emitted,,
+fn_lastcons,drivers/tty/vt,emitted,,
+fn_enter,drivers/tty/vt,emitted,,
+fn_boot_it,drivers/tty/vt,emitted,,
+kbd_rate_helper,drivers/tty/vt,native,emit,native-entry: emitted_native_contract_argument_1
+set_cursor,drivers/tty/vt,native,emit,emit: 1
+update_region,drivers/tty/vt,emitted,,
+give_up_console,drivers/tty/vt,emitted,,
+vc_init,drivers/tty/vt,emitted,,
+unblank_screen,drivers/tty/vt,emitted,,
+set_vesa_blanking,drivers/tty/vt,emitted,,
+con_put_char,drivers/tty/vt,emitted,,
+putconsxy,drivers/tty/vt,emitted,,
+vcs_scr_writew,drivers/tty/vt,emitted,,
+update_user_maps,drivers/tty/vt,emitted,,
+console_map_init,drivers/tty/vt,native,emit,native-entry: outside_live_core_text
+con_clear_unimap,drivers/tty/vt,emitted,,
+univ8250_console_setup,drivers/tty/serial/8250,emitted,,
+uart_unregister_driver,drivers/tty/serial,emitted,,
+serial8250_remove,drivers/tty/serial/8250,emitted,,
+serial8250_resume,drivers/tty/serial/8250,emitted,,
+serial8250_read_char,drivers/tty/serial/8250,native,emit,emit: 1
+serial8250_startup,drivers/tty/serial/8250,native,emit,emit: 1
+serial8250_shutdown,drivers/tty/serial/8250,native,emit,emit: 1
+serial8250_pm,drivers/tty/serial/8250,native,emit,emit: 1
+serial8250_em485_stop_tx,drivers/tty/serial/8250,native,emit,emit: 1
+serial8250_fifo_wait_for_lsr_thre,drivers/tty/serial/8250,emitted,,
+serial8250_clear_and_reinit_fifos,drivers/tty/serial/8250,native,emit,emit: 1
+init_port,drivers/tty/serial/8250,native,emit,native-entry: outside_live_core_text
+serial_putc,drivers/tty/serial/8250,emitted,,
+random_write_iter,drivers/char,emitted,,
+component_add_typed,drivers/base,emitted,,
+component_add,drivers/base,emitted,,
+device_register,drivers/base,emitted,,
+__initstub__kmod_core__558_1293_sync_state_resume_initcall7,drivers/base,native,emit,native-entry: outside_live_core_text
+device_link_del,drivers/base,emitted,,
+fwnode_links_purge,drivers/base,emitted,,
+class_destroy,drivers/base,emitted,,
+platform_device_del,drivers/base,emitted,,
+platform_device_release_full,drivers/base,emitted,,
+platform_add_devices,drivers/base,emitted,,
+devm_is_action_added,drivers/base,emitted,,
+attribute_container_add_class_device,drivers/base,emitted,,
+attribute_container_class_device_del,drivers/base,emitted,,
+transport_destroy_classdev,drivers/base,emitted,,
+transport_class_unregister,drivers/base,emitted,,
+transport_class_register,drivers/base,emitted,,
+anon_transport_class_unregister,drivers/base,emitted,,
+cpu_map_shared_cache,drivers/base,emitted,,
+update_per_cpu_data_slice_size,drivers/base,emitted,,
+i8042_set_mux_mode,drivers/input/serio,emitted,,
+i8042_shutdown,drivers/input/serio,emitted,,
+i8042_enable_mux_ports,drivers/input/serio,emitted,,
+input_event,drivers/input,emitted,,
+__input_mt_drop_unused,drivers/input,native,emit,native-entry: emitted_native_contract_argument_1
+atkbd_exit,drivers/input/keyboard,native,emit,native-entry: outside_live_core_text
+psmouse_exit,drivers/input/mouse,native,emit,native-entry: outside_live_core_text
+synaptics_reset,drivers/input/mouse,emitted,,
+synaptics_mode_cmd,drivers/input/mouse,emitted,,
+synaptics_init_absolute,drivers/input/mouse,emitted,,
+synaptics_query_hardware,drivers/input/mouse,emitted,,
+synaptics_send_cmd,drivers/input/mouse,emitted,,
+synaptics_init_relative,drivers/input/mouse,emitted,,
+alps_poll,drivers/input/mouse,emitted,,
+alps_set_abs_params_v7,drivers/input/mouse,emitted,,
+alps_command_mode_read_reg,drivers/input/mouse,emitted,,
+alps_set_slot,drivers/input/mouse,emitted,,
+alps_command_mode_write_reg,drivers/input/mouse,emitted,,
+ps2pp_cmd,drivers/input/mouse,native,emit,emit: 1
+cypress_detect,drivers/input/mouse,emitted,,
+rtc_ktime_to_tm,drivers/rtc,native,emit,emit: 1
+power_supply_update_sysfs_and_hwmon,drivers/power/supply,native,emit,emit: 1
+power_supply_battery_info_get_prop,drivers/power/supply,emitted,,
+__power_supply_changed_work,drivers/power/supply,native,emit,emit: 1
+power_supply_show_property,drivers/power/supply,emitted,,
+thermal_zone_device_update,drivers/thermal,emitted,,
+thermal_zone_device_enable,drivers/thermal,emitted,,
+thermal_zone_device_set_mode,drivers/thermal,native,emit,emit: 1
+available_policies_show,drivers/thermal,emitted,,
+thermal_zone_device_disable,drivers/thermal,emitted,,
+__thermal_cdev_update,drivers/thermal,native,emit,emit: 1
+thermal_cdev_update,drivers/thermal,emitted,,
+thermal_cdev_update_nocheck,drivers/thermal,emitted,,
+thermal_thresholds_flush,drivers/thermal,emitted,,
+thermal_thresholds_exit,drivers/thermal,emitted,,
+cpufreq_start_governor,drivers/cpufreq,native,emit,emit: 1
+cpufreq_update_limits,drivers/cpufreq,native,emit,emit: 1
+cpufreq_update_policy,drivers/cpufreq,emitted,,
+policy_set_boost,drivers/cpufreq,native,emit,emit: 1
+store_scaling_max_freq,drivers/cpufreq,emitted,,
+store_scaling_min_freq,drivers/cpufreq,emitted,,
+cpuhp_cpufreq_online,drivers/cpufreq,emitted,,
+cpufreq_quick_get_max,drivers/cpufreq,emitted,,
+cpufreq_get_hw_max_freq,drivers/cpufreq,emitted,,
+cpufreq_quick_get,drivers/cpufreq,native,emit,emit: 1
+cpufreq_get,drivers/cpufreq,emitted,,
+cpufreq_ready_for_eas,drivers/cpufreq,emitted,,
+cpufreq_generic_frequency_table_verify,drivers/cpufreq,emitted,,
+cpufreq_gov_performance_exit,drivers/cpufreq,native,emit,native-entry: outside_live_core_text
+amd_pstate_verify,drivers/cpufreq,emitted,,
+amd_pstate_target,drivers/cpufreq,emitted,,
+amd_pstate_fast_switch,drivers/cpufreq,emitted,,
+amd_pstate_change_mode_without_dvr_change,drivers/cpufreq,emitted,,
+shmem_cppc_enable,drivers/cpufreq,emitted,,
+shmem_get_epp,drivers/cpufreq,emitted,,
+intel_pstste_sched_itmt_work_fn,drivers/cpufreq,emitted,,
+hybrid_update_capacity,drivers/cpufreq,emitted,,
+intel_pstate_verify_cpu_policy,drivers/cpufreq,emitted,,
+intel_pstate_cpu_offline,drivers/cpufreq,emitted,,
+intel_pstate_update_policies,drivers/cpufreq,emitted,,
+store_hwp_dynamic_boost,drivers/cpufreq,emitted,,
+hybrid_refresh_cpu_capacity_scaling,drivers/cpufreq,emitted,,
+cpuidle_unregister,drivers/cpuidle,emitted,,
+__initstub__kmod_cpuidle__591_831_cpuidle_init1,drivers/cpuidle,native,emit,native-entry: outside_live_core_text
+cpuidle_pause_and_lock,drivers/cpuidle,emitted,,
+cpuidle_pause,drivers/cpuidle,emitted,,
