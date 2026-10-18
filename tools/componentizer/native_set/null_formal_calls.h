@@ -64,11 +64,16 @@ inline unsigned bindNullFormalCalls(llvm::Module &module,List &list,
       for(Attribute a:attrs) {
         // These compiler facts describe only reads of this pointer's graph.
         // They grant no authority and impose no other argument's contract.
-        // A proved literal NULL has no graph to transport. Unknown facts and
-        // every retained parameter annotation keep the existing refusal.
+        // A proved literal NULL has no graph to transport. Unknown facts
+        // keep the existing refusal on removed and retained parameters.
         bool nullRead=(mask&(1u<<i)) && a.isStringAttribute() && a.getValueAsString()=="read" &&
             (a.getKindAsString()=="ebpfos.address.value" || a.getKindAsString()=="ebpfos.read.graph");
-        if(a.isTypeAttribute() || (a.isStringAttribute() && !nullRead) ||
+        // Closed-image integer bounds describe this retained scalar itself,
+        // without another parameter index. Transport the obligation unchanged;
+        // do not let it prevent selecting an already checked NULL adapter.
+        bool retainedBound=!(mask&(1u<<i)) && arg->getType()->isIntegerTy() &&
+            a.isStringAttribute() && a.getKindAsString()=="ebpfos.source.unsigned_max";
+        if(a.isTypeAttribute() || (a.isStringAttribute() && !nullRead && !retainedBound) ||
             a.hasAttribute(Attribute::InReg) || a.hasAttribute(Attribute::Nest) ||
             a.hasAttribute(Attribute::SwiftSelf) || a.hasAttribute(Attribute::SwiftError))valid=false;
       }

@@ -11,7 +11,7 @@
 using namespace llvm;
 int main(int argc,char **argv) {
  if(argc!=2)return 2;
- for(StringRef mode:{"plain","null_transport","wrong_transport","unknown_transport","retained_prototype","compose","compose_flags","compose_contract","repeat","partial","shortened","collision","direct","nonnull_value","poison","undef",
+ for(StringRef mode:{"plain","null_transport","wrong_transport","unknown_transport","retained_bound","pointer_bound","unknown_retained","retained_prototype","compose","compose_flags","compose_contract","repeat","partial","shortened","collision","direct","nonnull_value","poison","undef",
      "missing_original","missing_projection","wrong_result","wrong_pointee","wrong_name",
      "contract","projected_contract","nonnull_attr","nonnull_call_attr","address","musttail","bundle","bad_mask"}) {
   LLVMContext c;Module m("null-formals",c);m.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");m.setTargetTriple("x86_64-unknown-linux-gnu");
@@ -36,6 +36,12 @@ int main(int argc,char **argv) {
   }
   if(mode=="wrong_transport")source->addParamAttr(7,Attribute::get(c,"ebpfos.read.graph","write"));
   if(mode=="unknown_transport")source->addParamAttr(7,Attribute::get(c,"custom-contract","read"));
+  if(mode=="retained_bound") {
+   source->addParamAttr(4,Attribute::get(c,"ebpfos.source.unsigned_max","64:1"));
+   source->addParamAttr(1,Attribute::get(c,"ebpfos.source.unsigned_max","64:7"));
+  }
+  if(mode=="pointer_bound")source->addParamAttr(7,Attribute::get(c,"ebpfos.source.unsigned_max","64:1"));
+  if(mode=="unknown_retained")source->addParamAttr(4,Attribute::get(c,"custom-contract","4:7"));
   if(mode=="nonnull_attr")source->addParamAttr(7,Attribute::NonNull);
   auto *caller=Function::Create(FunctionType::get(word,ArrayRef<Type *>(args).drop_back(),false),GlobalValue::ExternalLinkage,"before_lowered",m);
   IRBuilder<> b(BasicBlock::Create(c,"entry",caller));SmallVector<Value *,8> values;
@@ -44,6 +50,7 @@ int main(int argc,char **argv) {
   SmallVector<OperandBundleDef,1> bundles;if(mode=="bundle")bundles.emplace_back("deopt",ArrayRef<Value *>({caller->getArg(1)}));
   auto *site=b.CreateCall(source,values,bundles);b.CreateRet(site);
   if(mode=="nonnull_call_attr")site->addParamAttr(7,Attribute::NonNull);
+  if(mode=="retained_bound")site->addParamAttr(4,Attribute::get(c,"ebpfos.source.unsigned_max","64:1"));
   if(mode=="musttail")site->setTailCallKind(CallInst::TCK_MustTail);
   if(mode=="address")new GlobalVariable(m,ptr,false,GlobalValue::ExternalLinkage,source,"stored");
   Function *collision=nullptr;
@@ -91,8 +98,15 @@ int main(int argc,char **argv) {
   unsigned restored=ebpfos::native_set::bindConstantFormalCalls(m,list,types,[](ebpfos::ImageTypes &types,Type *value,unsigned id){auto *t=types.image.type(types.image.strip(id));return t&&((value->isPointerTy()&&btf_is_ptr(t))||(value->isIntegerTy(64)&&btf_is_int(t)&&t->size==8));});
   if(restored!=unsigned(mode=="shortened"))return 1;
   unsigned reduced=ebpfos::native_set::bindNullFormalCalls(m,list,types,match);
+  if(mode=="retained_bound") {
+   auto *entry=m.getFunction("__ebpfos_native_packet___ebpfos_native_null_128_operation.source-null-formals");
+   if(!entry || entry->getAttributes().getParamAttr(4,"ebpfos.source.unsigned_max").getValueAsString()!="64:1" ||
+       entry->getAttributes().getParamAttr(1,"ebpfos.source.unsigned_max").getValueAsString()!="64:7")return 1;
+   auto *call=dyn_cast<CallInst>(cast<ReturnInst>(caller->getEntryBlock().getTerminator())->getReturnValue());
+   if(!call || call->getAttributes().getParamAttr(4,"ebpfos.source.unsigned_max").getValueAsString()!="64:1")return 1;
+  }
   unsigned bound=ebpfos::native_set::bindScalarPacketCalls(m,list,types,match);
-  bool ok=mode=="null_transport"||mode=="retained_prototype"||mode=="compose"||mode=="plain"||mode=="repeat"||mode=="partial"||mode=="shortened"||mode=="address";
+  bool ok=mode=="retained_bound"||mode=="null_transport"||mode=="retained_prototype"||mode=="compose"||mode=="plain"||mode=="repeat"||mode=="partial"||mode=="shortened"||mode=="address";
   if(reduced!=unsigned(ok)||bound!=unsigned(ok)){errs()<<mode<<" reduced="<<reduced<<" packed="<<bound<<'\n';return 1;}
   // musttail deliberately has an invalid source signature; refusals retain it.
   if(mode!="musttail"&&verifyModule(m,&errs()))return 1;
