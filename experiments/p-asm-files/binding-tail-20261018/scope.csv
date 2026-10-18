@@ -1,0 +1,1811 @@
+id,function,source_batch,scheduler,touched,missing_targets,newly_bound_targets,relocation_rc
+41,initcall_debug_enable,0013,False,False,3,0,not run
+49,do_basic_setup,0013,False,False,3,0,not run
+55,do_one_initcall,0013,False,False,1,0,not run
+85,early_initrd,0014,False,False,1,0,not run
+90,__initstub__kmod_initramfs__455_784_populate_rootfsrootfs,0014,False,False,1,0,not run
+107,clean_path,0014,False,False,3,0,not run
+125,init_vdso_image,0014,False,False,1,0,not run
+134,__initstub__kmod_vdso64_image__119_569_init_vdso64_image4,0015,False,False,1,0,not run
+157,__initstub__kmod_core__493_2280_init_hw_perf_eventsearly,0015,False,False,1,0,not run
+172,x86_pmu_enable,0015,False,False,2,0,not run
+178,x86_pmu_del,0015,False,False,1,0,not run
+190,collect_events,0015,False,False,1,0,not run
+192,x86_reserve_hardware,0015,False,False,6,0,not run
+195,x86_release_hardware,0015,False,False,4,0,not run
+203,x86_setup_perfctr,0016,False,False,1,0,not run
+212,x86_schedule_events,0016,False,False,1,0,not run
+249,amd_pmu_v2_snapshot_branch_stack,0016,False,False,2,0,not run
+259,amd_pmu_check_overflow,0016,False,False,1,0,not run
+265,amd_pmu_disable_event,0017,False,False,1,0,not run
+289,amd_pmu_lbr_del,0017,False,False,1,0,not run
+295,__initstub__kmod_ibs__450_2018_amd_ibs_init6,0017,False,False,1,0,not run
+301,perf_ibs_fetch_init,0017,False,False,1,0,not run
+302,perf_ibs_op_init,0017,False,False,1,0,not run
+329,__initstub__kmod_msr__421_243_msr_init6,0018,False,False,1,0,not run
+344,__initstub__kmod_core__521_8606_fixup_ht_bug4,0018,False,False,1,0,not run
+387,intel_pmu_check_event_constraints_all,0018,False,False,1,0,not run
+392,intel_pmu_check_extra_regs,0019,False,False,1,0,not run
+431,intel_pmu_bts_config,0019,False,False,2,0,not run
+445,intel_get_event_constraints,0019,False,False,3,0,not run
+450,intel_ht_bug,0019,False,False,3,0,not run
+454,intel_sandybridge_quirk,0020,False,False,1,0,not run
+483,core_pmu_enable_all,0020,False,False,1,0,not run
+488,__initstub__kmod_bts__425_646_bts_initearly,0020,False,False,1,0,not run
+522,release_ds_buffers,0021,False,False,3,0,not run
+523,release_pebs_buffer,0021,False,False,1,0,not run
+524,release_bts_buffer,0021,False,False,1,0,not run
+526,reserve_ds_buffers,0021,False,False,5,0,not run
+528,alloc_pebs_buffer,0021,False,False,1,0,not run
+529,alloc_arch_pebs_buf_on_cpu,0021,False,False,1,0,not run
+530,release_arch_pebs_buf_on_cpu,0021,False,False,1,0,not run
+546,intel_pmu_pebs_disable,0021,False,False,1,0,not run
+550,intel_pebs_init,0021,False,False,4,0,not run
+585,intel_pmu_lbr_sched_task,0022,False,False,1,0,not run
+587,intel_pmu_lbr_add,0022,False,False,2,0,not run
+590,intel_pmu_lbr_del,0022,False,False,2,0,not run
+596,intel_pmu_lbr_read,0022,False,False,1,0,not run
+616,intel_pmu_arch_lbr_restore,0022,False,False,1,0,not run
+646,__initstub__kmod_pt__457_1893_pt_init3,0023,False,False,1,0,not run
+649,pt_event_init,0023,False,False,2,0,not run
+700,zhaoxin_pmu_enable_event,0023,False,False,1,0,not run
+701,zhaoxin_pmu_disable_event,0023,False,False,1,0,not run
+719,do_early_exception,0024,False,False,2,0,not run
+725,x86_64_start_reservations,0024,False,False,3,0,not run
+727,reserve_bios_regions,0024,False,False,1,0,not run
+750,__initstub__kmod_signal__431_228_init_sigframe_sizeearly,0024,False,False,1,0,not run
+765,exc_overflow,0024,False,False,3,0,not run
+768,handle_invalid_op,0024,False,False,1,0,not run
+769,exc_coproc_segment_overrun,0024,False,False,3,0,not run
+770,exc_invalid_tss,0024,False,False,3,0,not run
+771,exc_segment_not_present,0024,False,False,3,0,not run
+772,exc_stack_segment,0024,False,False,3,0,not run
+782,gp_user_force_sig_segv,0025,False,False,1,0,not run
+806,exc_spurious_interrupt_bug,0025,False,False,2,0,not run
+946,hpet_time_init,0027,False,False,3,0,not run
+1005,trim_bios_range,0028,False,False,3,0,not run
+1067,probe_roms,0029,False,False,2,0,not run
+1074,__initstub__kmod_ksysfs__325_401_boot_params_ksysfs_init3,0029,False,False,1,0,not run
+1075,boot_params_ksysfs_init,0029,False,False,1,0,not run
+1076,create_setup_data_nodes,0029,False,False,2,0,not run
+1085,__initstub__kmod_bootflag__317_89_sbf_init3,0029,False,False,1,0,not run
+1093,parse_memmap_opt,0029,False,False,1,0,not run
+1098,__initstub__kmod_e820__435_822_e820__register_nvs_regions1,0030,False,False,1,0,not run
+1104,e820__range_add,0030,False,False,1,0,not run
+1107,e820__range_update,0030,False,False,1,0,not run
+1108,e820__range_update_table,0030,False,False,1,0,not run
+1115,append_e820_table,0030,False,False,1,0,not run
+1118,e820__end_of_ram_pfn,0030,False,False,1,0,not run
+1120,e820__end_of_low_ram_pfn,0030,False,False,1,0,not run
+1126,e820__memory_setup_default,0030,False,False,3,0,not run
+1130,__initstub__kmod_pci_dma__350_189_pci_iommu_initrootfs,0030,False,False,1,0,not run
+1132,pci_iommu_alloc,0030,False,False,1,0,not run
+1138,old_ich_force_enable_hpet,0030,False,False,1,0,not run
+1157,__UNIQUE_ID_ich_force_enable_hpet_355,0030,False,False,1,0,not run
+1158,__UNIQUE_ID_ich_force_enable_hpet_353,0031,False,False,1,0,not run
+1159,__UNIQUE_ID_ich_force_enable_hpet_351,0031,False,False,1,0,not run
+1160,__UNIQUE_ID_ich_force_enable_hpet_349,0031,False,False,1,0,not run
+1161,__UNIQUE_ID_ich_force_enable_hpet_347,0031,False,False,1,0,not run
+1162,__UNIQUE_ID_ich_force_enable_hpet_345,0031,False,False,1,0,not run
+1163,__UNIQUE_ID_ich_force_enable_hpet_343,0031,False,False,1,0,not run
+1164,__UNIQUE_ID_ich_force_enable_hpet_341,0031,False,False,1,0,not run
+1165,__UNIQUE_ID_ich_force_enable_hpet_339,0031,False,False,1,0,not run
+1166,__UNIQUE_ID_ich_force_enable_hpet_337,0031,False,False,1,0,not run
+1168,__UNIQUE_ID_e6xx_force_enable_hpet_401,0031,False,False,1,0,not run
+1187,apply_seal_endbr,0031,False,False,1,0,not run
+1215,pit_timer_init,0031,False,False,2,0,not run
+1238,__initstub__kmod_tsc__396_1453_init_tsc_clocksource6,0032,False,False,1,0,not run
+1244,__initstub__kmod_tsc__393_1071_cpufreq_register_tsc_scaling1,0032,False,False,1,0,not run
+1260,tsc_early_init,0032,False,False,2,0,not run
+1277,__initstub__kmod_rtc__323_147_add_rtc_cmos6,0032,False,False,1,0,not run
+1325,fpu__init_system,0033,False,False,3,0,not run
+1399,check_xstate_against_struct,0034,False,False,2,0,not run
+1409,copy_xstate_to_uabi_buf,0034,False,False,1,0,not run
+1452,__initstub__kmod_cacheinfo__337_820_cache_ap_registerearly,0035,False,False,1,0,not run
+1470,cache_bp_init,0035,False,False,1,0,not run
+1642,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,0038,False,False,1,0,not run
+1665,__initstub__kmod_umwait__425_246_umwait_init6,0038,False,False,1,0,not run
+1717,__initstub__kmod_amd__389_1391_print_s5_reset_status_mmio7,0039,False,False,1,0,not run
+1732,__initstub__kmod_microcode__356_932_microcode_init7,0039,False,False,1,0,not run
+1741,load_ucode_bsp,0040,False,False,4,0,not run
+1749,__initstub__kmod_microcode__342_779_save_builtin_microcodeearly,0040,False,False,1,0,not run
+1755,load_ucode_intel_bsp,0040,False,False,1,0,not run
+1769,__initstub__kmod_microcode__428_1221_save_microcode_in_initrdearly,0040,False,False,1,0,not run
+1809,__acpi_map_table,0041,False,False,1,0,not run
+1810,__acpi_unmap_table,0041,False,False,1,0,not run
+1815,acpi_boot_table_init,0041,False,False,2,0,not run
+1847,arch_reserve_mem_area,0041,False,False,2,0,not run
+1864,alloc_pgt_page,0041,False,False,1,0,not run
+1865,free_pgt_page,0041,False,False,1,0,not run
+1872,__initstub__kmod_cstate__223_249_ffh_cstate_init3,0042,False,False,1,0,not run
+1951,__initstub__kmod_tsc_sync__257_121_start_sync_check_timer7,0043,False,False,1,0,not run
+1961,pcpu_populate_pte,0043,False,False,1,0,not run
+1966,__initstub__kmod_mpparse__354_943_update_mp_table7,0043,False,False,1,0,not run
+1975,mpparse_parse_early_smp_config,0043,False,False,1,0,not run
+1977,construct_default_ISA_mptable,0043,False,False,3,0,not run
+1986,mpparse_parse_smp_config,0043,False,False,1,0,not run
+1987,mpparse_find_mptable,0043,False,False,1,0,not run
+1989,smp_reserve_memory,0043,False,False,2,0,not run
+2031,apic_intr_mode_select,0044,False,False,1,0,not run
+2035,apic_bsp_setup,0044,False,False,3,0,not run
+2046,register_lapic_address,0044,False,False,1,0,not run
+2102,__initstub__kmod_vector__612_1387_print_ICs7,0045,False,False,1,0,not run
+2119,arch_early_irq_init,0045,False,False,2,0,not run
+2281,__initstub__kmod_hpet__303_1156_hpet_late_init5,0048,False,False,1,0,not run
+2282,hpet_late_init,0048,False,False,1,0,not run
+2343,exc_control_protection,0049,False,False,2,0,not run
+2363,adjust_range_page_size_mask,0049,False,False,1,0,not run
+2366,memory_map_bottom_up,0049,False,False,1,0,not run
+2395,populate_extra_pte,0050,False,False,1,0,not run
+2396,init_extra_mapping_wb,0050,False,False,1,0,not run
+2398,init_extra_mapping_uc,0050,False,False,1,0,not run
+2400,kernel_physical_mapping_init,0050,False,False,1,0,not run
+2406,kernel_physical_mapping_change,0050,False,False,1,0,not run
+2409,arch_mm_preinit,0050,False,False,1,0,not run
+2418,vmemmap_populate,0050,False,False,2,0,not run
+2438,bad_area_access_error,0050,False,False,1,0,not run
+2541,setup_cpu_entry_areas,0052,False,False,2,0,not run
+2545,percpu_setup_exception_stacks,0052,False,False,1,0,not run
+2546,percpu_setup_debug_store,0052,False,False,1,0,not run
+2676,emit_ldx_index,0054,False,False,1,0,not run
+2677,emit_stx_index,0054,False,False,1,0,not run
+2803,__initstub__kmod_panic__378_898_alloc_taint_buf2,0056,False,False,1,0,not run
+2851,__initstub__kmod_cpu__632_3046_cpuhp_sysfs_init6,0057,False,False,1,0,not run
+2852,cpuhp_sysfs_init,0057,False,False,1,0,not run
+2877,states_show,0057,False,False,1,0,not run
+2901,cpuhp_threads_init,0058,False,False,1,0,not run
+2914,bringup_nonboot_cpus,0058,False,False,2,0,not run
+3002,__initstub__kmod_softirq__502_1176_spawn_ksoftirqdearly,0059,False,False,1,0,not run
+3029,walk_soft_reserve_res,0060,False,False,1,0,not run
+3032,walk_iomem_res_desc,0060,False,False,1,0,not run
+3055,__initstub__kmod_resource__451_2204_iomem_init_inode5,0060,False,False,1,0,not run
+3058,__initstub__kmod_resource__413_167_ioresources_init6,0060,False,False,1,0,not run
+3071,walk_system_ram_res,0060,False,False,1,0,not run
+3073,walk_mem_res,0060,False,False,1,0,not run
+3147,__initstub__kmod_user__350_261_uid_cache_init4,0062,False,False,1,0,not run
+3149,find_user,0062,False,False,1,0,not run
+3151,alloc_uid,0062,False,False,1,0,not run
+3201,__initstub__kmod_signal__538_5014_init_signal_sysctlsearly,0062,False,False,1,0,not run
+3250,copy_siginfo_from_user,0063,False,False,1,0,not run
+3262,__copy_siginfo_from_user,0063,False,False,1,0,not run
+3281,__x64_sys_getpriority,0064,False,False,1,0,not run
+3287,set_user,0064,False,False,1,0,not run
+3503,cpumask_isolated_show,0067,False,False,1,0,not run
+3505,cpumask_requested_show,0067,False,False,1,0,not run
+3506,cpumask_show,0067,False,False,1,0,not run
+3536,workqueue_init,0068,False,False,1,0,not run
+3537,wq_cpu_intensive_thresh_init,0068,False,False,1,0,not run
+3565,pid_table_root_permissions,0068,False,False,1,0,not run
+3637,__initstub__kmod_params__461_976_param_sysfs_builtin_init7,0069,False,False,1,0,not run
+3638,param_sysfs_builtin_init,0069,False,False,2,0,not run
+3640,param_sysfs_builtin,0069,False,False,1,0,not run
+3641,kernel_add_sysfs_param,0069,False,False,2,0,not run
+3650,__initstub__kmod_params__459_960_param_sysfs_init4,0069,False,False,1,0,not run
+3690,kthread_create_worker_on_cpu,0070,False,False,1,0,not run
+4037,__initstub__kmod_reboot__471_1417_reboot_ksysfs_init7,0075,False,False,1,0,not run
+4086,__initstub__kmod_ucount__186_362_user_namespace_sysctl_init4,0076,False,False,1,0,not run
+4088,setup_userns_sysctls,0076,False,False,1,0,not run
+4446,sched_init_smp,0005,False,False,4,0,not run
+4614,update_rt_rq_load_avg,0007,False,False,1,0,not run
+4634,__update_load_avg_se,0008,False,False,1,0,not run
+4635,__update_load_avg_cfs_rq,0008,False,False,1,0,not run
+4637,update_dl_rq_load_avg,0008,False,False,1,0,not run
+4763,housekeeping_nohz_full_setup,0010,False,False,1,0,not run
+4841,__initstub__kmod_build_utility__844_641_sched_init_debug7,0011,False,False,1,0,not run
+4864,__initstub__kmod_build_utility__808_247_sched_clock_init_late7,0011,False,False,1,0,not run
+4934,housekeeping_init,0012,False,False,1,0,not run
+4969,__ww_mutex_lock_interruptible_slowpath,0077,False,False,1,0,not run
+4976,__ww_mutex_lock_slowpath,0077,False,False,1,0,not run
+5018,rwsem_down_read_slowpath,0078,False,False,2,0,not run
+5066,queued_spin_lock_slowpath,0079,False,False,2,0,not run
+5100,rt_mutex_wait_proxy_lock,0079,False,False,1,0,not run
+5122,__initstub__kmod_qos__547_540_cpu_latency_qos_init7,0079,False,False,1,0,not run
+5140,log_buf_len_setup,0080,False,False,1,0,not run
+5204,__initstub__kmod_printk__520_4465_printk_late_init7,0081,False,False,1,0,not run
+5207,__initstub__kmod_printk__514_3858_printk_set_kthreads_readyearly,0081,False,False,1,0,not run
+5225,add_preferred_console,0081,False,False,1,0,not run
+5337,actions_show,0083,False,False,1,0,not run
+5343,per_cpu_count_show,0083,False,False,1,0,not run
+5344,__initstub__kmod_irqdesc__312_402_irq_sysfs_init2,0083,False,False,1,0,not run
+5491,handle_fasteoi_nmi,0085,False,False,2,0,not run
+5725,__initstub__kmod_update__574_1591_rcu_init_tasks_generic1,0089,False,False,2,0,not run
+5793,__initstub__kmod_srcutree__416_2097_srcu_bootup_announceearly,0090,False,False,1,0,not run
+5878,__initstub__kmod_tree__719_4615_rcu_spawn_gp_kthreadearly,0091,False,False,1,0,not run
+6056,dma_mmap_pages,0094,False,False,1,0,not run
+6058,dma_mmap_attrs,0094,False,False,1,0,not run
+6069,dma_get_sgtable_attrs,0094,False,False,1,0,not run
+6072,dma_free_pages,0094,False,False,1,0,not run
+6106,dma_direct_mmap,0095,False,False,1,0,not run
+6129,swiotlb_init,0095,False,False,1,0,not run
+6340,timers_init,0098,False,False,1,0,not run
+6448,timekeeping_warp_clock,0100,False,False,1,0,not run
+6491,__initstub__kmod_clocksource__221_1562_init_clocksource_sysfs6,0101,False,False,1,0,not run
+6497,__initstub__kmod_clocksource__210_1201_clocksource_done_booting5,0101,False,False,1,0,not run
+6559,__initstub__kmod_alarmtimer__468_895_alarmtimer_init6,0102,False,False,1,0,not run
+6576,__initstub__kmod_clockevents__196_827_clockevents_init_sysfs6,0102,False,False,1,0,not run
+6577,clockevents_init_sysfs,0102,False,False,1,0,not run
+6635,__initstub__kmod_core__465_2015_futex_init1,0103,False,False,1,0,not run
+6677,__x64_sys_futex,0104,False,False,1,0,not run
+6738,__smp_call_single_queue,0105,False,False,1,0,not run
+6799,__initstub__kmod_stop_machine__341_585_cpu_stop_initearly,0106,False,False,1,0,not run
+6901,ftrace_set_filter_ips,0107,False,False,1,0,not run
+6902,ftrace_set_filter_ip,0107,False,False,1,0,not run
+6907,__initstub__kmod_libftrace__723_5248_ftrace_mod_cmd_init1,0107,False,False,1,0,not run
+6910,__initstub__kmod_libftrace__709_4397_ftrace_check_for_weak_functions4,0107,False,False,1,0,not run
+7010,ftrace_init_tracefs_toplevel,0109,False,False,1,0,not run
+7104,__ring_buffer_alloc,0110,False,False,1,0,not run
+7111,ring_buffer_print_entry_header,0111,False,False,1,0,not run
+7112,ring_buffer_print_page_header,0111,False,False,1,0,not run
+7125,__ring_buffer_alloc_range,0111,False,False,1,0,not run
+7126,__ring_buffer_alloc_remote,0111,False,False,1,0,not run
+7175,trace_array_get_by_name,0112,False,True,1,1,0
+7178,trace_array_autoremove,0112,False,True,1,1,0
+7179,trace_array_create_dir,0112,False,True,6,6,0
+7180,free_trace_buffers,0112,False,True,1,1,0
+7182,add_tracer,0112,False,True,1,1,0
+7186,trace_options_read,0112,False,True,1,1,0
+7187,trace_options_write,0112,False,True,1,1,0
+7194,tracing_err_log_open,0112,False,True,1,1,0
+7202,rb_simple_write,0112,False,True,3,3,0
+7209,tracing_mark_raw_write,0112,False,True,2,2,0
+7210,tracing_mark_open,0112,False,True,3,3,0
+7211,tracing_mark_release,0112,False,True,1,1,0
+7212,user_buffer_put,0112,False,True,1,1,0
+7214,user_buffer_init,0112,False,True,1,1,0
+7220,tracing_free_buffer_release,0112,False,True,2,2,0
+7228,tracing_stats_read,0112,False,True,3,2,0
+7230,tracing_buffers_poll,0112,False,True,1,1,0
+7231,tracing_buffers_ioctl,0112,False,True,3,3,0
+7232,tracing_buffers_mmap,0112,False,True,1,1,0
+7234,tracing_buffers_flush,0112,False,True,1,1,0
+7235,tracing_buffers_release,0112,False,True,1,1,0
+7237,buffer_spd_release,0112,False,True,1,1,0
+7238,wait_on_pipe,0112,False,True,2,2,0
+7240,buffer_ref_release,0113,False,True,1,1,0
+7241,buffer_pipe_buf_release,0113,False,True,1,1,0
+7243,tracing_buffers_mmap_open,0113,False,True,1,1,0
+7244,tracing_buffers_mmap_close,0113,False,True,1,1,0
+7246,trace_poll,0113,False,True,1,1,0
+7248,update_last_data_if_empty,0113,False,True,1,1,0
+7252,l_start,0113,False,True,1,1,0
+7256,trace_options_core_read,0113,False,True,1,1,0
+7257,trace_options_core_write,0113,False,True,1,1,0
+7259,set_tracer_flag,0113,False,True,7,7,0
+7261,buffer_subbuf_size_write,0113,False,True,1,1,0
+7262,tracing_time_stamp_mode_open,0113,False,True,1,1,0
+7265,tracing_clock_write,0113,False,True,1,1,0
+7266,tracing_clock_open,0113,False,True,1,1,0
+7268,tracing_set_clock,0113,False,True,2,2,0
+7269,tracing_reset_online_cpus,0113,False,True,1,1,0
+7272,tracing_entries_write,0113,False,True,1,1,0
+7273,tracing_read_pipe,0113,False,True,3,3,0
+7274,tracing_poll_pipe,0113,False,True,1,1,0
+7275,tracing_open_pipe,0113,False,True,2,2,0
+7276,tracing_release_pipe,0113,False,True,2,2,0
+7279,tracing_wait_pipe,0113,False,True,1,1,0
+7281,print_trace_line,0113,False,False,1,0,not run
+7283,print_raw_fmt,0113,False,False,1,0,not run
+7284,print_trace_fmt,0113,False,False,1,0,not run
+7286,peek_next_entry,0113,False,True,1,1,0
+7290,tracing_open,0113,False,True,4,4,0
+7291,tracing_release,0113,False,True,2,2,0
+7292,tracing_reset_cpu,0113,False,True,1,1,0
+7293,__tracing_open,0113,False,True,3,3,0
+7294,tracing_iter_reset,0113,False,True,1,1,0
+7295,s_start.7590,0113,False,True,2,1,0
+7302,get_total_entries,0113,False,True,1,1,0
+7304,tracing_trace_options_write,0114,False,True,1,1,0
+7305,tracing_trace_options_open,0114,False,True,1,1,0
+7307,trace_set_options,0114,False,True,2,2,0
+7309,tracing_cpumask_write,0114,False,True,1,1,0
+7312,tracing_set_trace_write,0114,False,True,1,1,0
+7319,trace_array_destroy,0114,False,True,1,1,0
+7326,trace_init_iter,0114,False,True,1,1,0
+7328,__initstub__kmod_trace__605_10017_late_trace_init7s,0114,False,False,1,0,not run
+7331,__initstub__kmod_trace__601_9253_tracer_init_tracefs5,0114,False,False,1,0,not run
+7333,tracer_init_tracefs_work_func,0114,False,True,6,2,0
+7335,update_tracer_options,0114,False,True,1,1,0
+7336,instance_mkdir,0114,False,True,1,1,0
+7337,instance_rmdir,0114,False,True,1,1,0
+7339,tracing_readme_read,0114,False,True,1,1,0
+7340,tracing_thresh_read,0114,False,True,1,1,0
+7344,__initstub__kmod_trace__597_9073_trace_eval_init4,0114,False,False,1,0,not run
+7355,tracer_tracing_on,0114,False,True,1,1,0
+7356,tracer_tracing_off,0114,False,True,1,1,0
+7368,tracing_reset_all_online_cpus_unlocked,0115,False,True,1,1,0
+7369,tracing_reset_all_online_cpus,0115,False,True,1,1,0
+7375,trace_buffered_event_disable,0115,False,True,3,3,0
+7381,trace_last_func_repeats,0115,False,True,1,1,0
+7386,trace_total_entries_cpu,0115,False,True,1,1,0
+7387,trace_total_entries,0115,False,True,1,1,0
+7388,trace_latency_header,0115,False,True,1,1,0
+7393,tracer_init,0115,False,True,2,2,0
+7397,trace_user_fault_init,0115,False,True,2,2,0
+7400,tracing_event_time_stamp,0115,False,True,1,1,0
+7403,trace_create_cpu_file,0115,False,True,1,1,0
+7412,trace_init,0115,False,False,2,0,not run
+7419,trace_raw_output_prep,0115,False,False,1,0,not run
+7420,trace_print_symbols_seq,0115,False,False,1,0,not run
+7421,trace_print_hex_seq,0115,False,False,1,0,not run
+7422,trace_print_hex_dump_seq,0115,False,False,1,0,not run
+7423,trace_print_flags_seq,0115,False,False,1,0,not run
+7424,trace_print_bitmask_seq,0115,False,True,2,2,0
+7425,trace_print_array_seq,0115,False,False,1,0,not run
+7426,trace_output_call,0115,False,False,1,0,not run
+7428,register_trace_event,0115,False,True,1,1,0
+7429,trace_nop_print,0115,False,False,1,0,not run
+7434,seq_print_ip_sym,0116,False,True,2,1,0
+7435,trace_print_lat_fmt,0116,False,False,1,0,not run
+7437,trace_print_context,0116,False,False,1,0,not run
+7438,trace_print_time,0116,False,False,1,0,not run
+7439,trace_print_lat_context,0116,False,False,1,0,not run
+7444,print_array,0116,False,False,1,0,not run
+7446,trace_func_repeats_print,0116,False,False,2,0,not run
+7447,trace_func_repeats_raw,0116,False,False,1,0,not run
+7448,print_fn_trace,0116,False,True,1,1,0
+7449,trace_raw_data,0116,False,False,1,0,not run
+7451,trace_timerlat_raw,0116,False,False,1,0,not run
+7452,trace_osnoise_print,0116,False,False,1,0,not run
+7453,trace_osnoise_raw,0116,False,False,1,0,not run
+7454,trace_hwlat_print,0116,False,False,1,0,not run
+7455,trace_hwlat_raw,0116,False,False,1,0,not run
+7456,trace_print_print,0116,False,True,2,1,0
+7457,trace_print_raw,0116,False,False,1,0,not run
+7458,trace_bprint_print,0116,False,True,1,1,0
+7459,trace_bprint_raw,0116,False,False,1,0,not run
+7460,trace_bputs_print,0116,False,True,1,1,0
+7461,trace_bputs_raw,0116,False,False,1,0,not run
+7462,trace_user_stack_print,0116,False,True,2,1,0
+7463,trace_stack_print,0116,False,True,1,1,0
+7464,trace_wake_print,0116,False,True,1,1,0
+7465,trace_wake_raw,0116,False,True,1,1,0
+7466,trace_wake_hex,0116,False,True,1,1,0
+7469,trace_ctxwake_raw,0116,False,False,1,0,not run
+7470,trace_ctxwake_print,0116,False,False,1,0,not run
+7471,trace_ctx_print,0116,False,True,1,1,0
+7472,trace_ctx_raw,0116,False,True,1,1,0
+7473,trace_ctx_hex,0116,False,True,1,1,0
+7474,trace_fn_trace,0116,False,False,1,0,not run
+7475,trace_fn_raw,0116,False,False,1,0,not run
+7479,trace_seq_to_user,0116,False,True,1,1,0
+7485,trace_seq_path,0116,False,True,1,1,0
+7486,trace_seq_hex_dump,0116,False,False,1,0,not run
+7493,destroy_session,0116,False,True,2,2,0
+7495,tracing_stat_open,0117,False,True,2,2,0
+7496,tracing_stat_release,0117,False,True,1,1,0
+7503,unregister_stat_tracer,0117,False,True,1,1,0
+7504,trace_vprintk,0117,False,True,1,1,0
+7505,__trace_array_vprintk,0117,False,True,2,2,7
+7507,trace_vbprintk,0117,False,True,4,4,7
+7510,trace_array_printk,0117,False,True,1,1,0
+7511,trace_array_init_printk,0117,False,True,1,1,0
+7512,__trace_puts,0117,False,True,1,1,0
+7513,__trace_array_puts,0117,False,True,1,1,0
+7514,__trace_printk,0117,False,True,1,1,0
+7515,__trace_bputs,0117,False,True,2,2,0
+7516,__trace_bprintk,0117,False,True,1,1,0
+7518,__initstub__kmod_trace_printk__448_824_init_trace_printk_function_export5,0117,False,False,1,0,not run
+7519,init_trace_printk_function_export,0117,False,True,1,1,0
+7525,__ftrace_vprintk,0117,False,True,1,1,0
+7526,__ftrace_vbprintk,0117,False,True,1,1,0
+7531,trace_array_vprintk,0117,False,True,1,1,0
+7532,trace_array_printk_buf,0117,False,True,1,1,0
+7539,trace_pid_write,0117,False,True,3,3,0
+7545,trace_pid_list_alloc,0117,False,True,1,1,0
+7555,tracing_stop_sched_switch,0117,False,True,2,2,0
+7558,trace_create_savedcmd,0117,False,True,1,1,0
+7565,tracing_record_tgid,0118,False,True,1,1,0
+7579,tracing_saved_cmdlines_size_write,0118,False,True,1,1,0
+7580,ftrace_allocate_ftrace_ops,0118,False,True,1,1,0
+7581,function_trace_call,0118,False,True,1,1,0
+7583,ftrace_create_function_files,0118,False,True,2,2,0
+7584,ftrace_destroy_function_files,0118,False,True,1,1,0
+7585,init_function_trace,0118,False,False,2,0,not run
+7586,init_func_cmd_traceon,0118,False,False,2,0,not run
+7587,function_trace_init,0118,False,True,7,7,0
+7589,function_trace_start,0118,False,True,1,1,0
+7590,func_set_flag,0118,False,True,6,6,0
+7591,function_args_trace_call,0118,False,True,1,1,0
+7592,function_stack_trace_call,0118,False,True,2,2,0
+7593,function_no_repeats_trace_call,0118,False,True,2,2,0
+7594,function_stack_no_repeats_trace_call,0118,False,True,3,3,0
+7596,ftrace_cpudump_callback,0118,False,False,1,0,not run
+7597,ftrace_trace_probe_callback,0118,False,True,2,2,0
+7599,ftrace_cpudump_print,0118,False,False,1,0,not run
+7601,ftrace_dump_callback,0118,False,False,1,0,not run
+7603,ftrace_count_init,0118,False,True,2,2,0
+7604,ftrace_count_free,0118,False,True,1,1,0
+7605,ftrace_dump_print,0118,False,False,1,0,not run
+7606,ftrace_stacktrace_callback,0118,False,False,1,0,not run
+7607,ftrace_stacktrace_count,0118,False,True,1,1,0
+7608,ftrace_stacktrace_print,0118,False,False,1,0,not run
+7609,ftrace_stacktrace,0118,False,True,1,1,0
+7610,ftrace_trace_onoff_callback,0118,False,False,1,0,not run
+7611,ftrace_traceoff_count,0118,False,False,1,0,not run
+7612,ftrace_traceoff_print,0118,False,False,1,0,not run
+7613,update_traceon_count,0118,False,True,2,2,0
+7614,ftrace_traceoff,0118,False,True,1,1,0
+7615,ftrace_traceon_count,0118,False,False,1,0,not run
+7616,ftrace_traceon_print,0118,False,False,1,0,not run
+7617,ftrace_traceon,0118,False,True,1,1,0
+7621,__initstub__kmod_trace_functions_graph__434_1838_init_graph_trace1,0118,False,False,1,0,not run
+7623,graph_trace_init,0119,False,True,5,5,0
+7624,graph_trace_reset,0119,False,True,1,1,0
+7625,graph_trace_update_thresh,0119,False,True,2,2,0
+7628,print_graph_headers,0119,False,True,1,1,0
+7629,print_graph_function,0119,False,True,1,1,0
+7630,func_graph_set_flag,0119,False,True,4,4,0
+7631,trace_graph_entry,0119,False,True,1,1,0
+7632,trace_graph_entry_args,0119,False,True,1,1,0
+7633,graph_entry,0119,False,True,2,2,0
+7634,__graph_entry,0119,False,True,2,2,0
+7635,print_graph_function_flags,0119,False,True,5,3,0
+7636,print_graph_entry,0119,False,True,4,2,0
+7637,print_graph_prologue,0119,False,True,4,2,0
+7638,print_graph_duration,0119,False,True,2,1,0
+7639,print_graph_irq,0119,False,True,4,3,0
+7644,trace_graph_return,0119,False,True,2,2,0
+7645,trace_graph_thresh_return,0119,False,True,2,2,0
+7646,__trace_graph_return,0119,False,True,2,2,0
+7647,print_graph_function_event,0119,False,True,1,1,0
+7648,__initstub__kmod_trace_functions_graph__432_1812_init_graph_tracefs5,0119,False,False,1,0,not run
+7649,init_graph_tracefs,0119,False,True,1,1,0
+7652,__trace_graph_entry,0119,False,True,1,1,0
+7654,trace_graph_function,0119,False,True,2,2,0
+7655,allocate_fgraph_ops,0119,False,True,2,2,0
+7661,fgraph_retrieve_data,0119,False,True,1,1,0
+7676,fgraph_update_pid_func,0119,False,True,1,1,0
+7685,unregister_ftrace_graph,0119,False,True,5,5,0
+7698,trace_get_event_file,0120,False,True,2,2,0
+7699,find_event_file,0120,False,True,1,1,0
+7704,process_pointer,0120,False,True,1,1,0
+7725,event_enable_read,0120,False,True,1,1,0
+7727,event_filter_read,0120,False,True,1,1,0
+7731,system_enable_read,0120,False,True,1,1,0
+7736,subsystem_filter_read,0120,False,True,1,1,0
+7738,__initstub__kmod_trace_events__713_4804_event_trace_enable_againearly,0120,False,False,1,0,not run
+7740,early_enable_events,0120,False,False,1,0,not run
+7748,trace_event_follow_fork,0120,False,True,2,2,0
+7751,trace_event_update_all,0120,False,True,2,2,0
+7753,update_event_fields,0121,False,True,2,2,0
+7759,show_header_page_file,0121,False,True,2,2,0
+7760,show_header_event_file,0121,False,True,2,2,0
+7761,system_tr_open,0121,False,True,1,1,0
+7762,ftrace_event_npid_write,0121,False,True,1,1,0
+7763,ftrace_event_set_npid_open,0121,False,True,1,1,0
+7765,__ftrace_clear_event_pids,0121,False,True,5,5,0
+7767,event_filter_pid_sched_switch_probe_post,0121,False,True,1,1,0
+7768,event_filter_pid_sched_wakeup_probe_pre,0121,False,True,1,1,0
+7769,event_filter_pid_sched_wakeup_probe_post,0121,False,True,1,1,0
+7770,np_start,0121,False,True,1,1,0
+7773,__start,0121,False,True,1,1,0
+7774,event_pid_write,0121,False,True,8,7,0
+7775,ignore_task_cpu.8189,0121,False,True,1,1,0
+7776,ftrace_event_pid_write,0121,False,True,1,1,0
+7777,ftrace_event_set_pid_open,0121,False,True,1,1,0
+7778,p_start.8190,0121,False,True,1,1,0
+7781,t_start.8191,0121,False,False,1,0,not run
+7788,ftrace_event_write,0121,False,True,2,2,0
+7790,s_start.8197,0121,False,False,1,0,not run
+7793,s_show.8200,0121,False,False,1,0,not run
+7797,early_event_add_tracer,0121,False,True,2,2,0
+7799,trace_event_init,0121,False,False,3,0,not run
+7803,register_event_cmds,0121,False,False,2,0,not run
+7804,event_enable_func,0121,False,True,3,3,0
+7806,event_enable_init,0121,False,True,2,2,0
+7807,event_enable_free,0121,False,True,3,3,0
+7823,perf_ftrace_event_register,0122,False,True,1,1,0
+7827,print_event_filter,0122,False,False,1,0,not run
+7828,print_subsystem_event_filter,0122,False,False,1,0,not run
+7836,process_preds,0122,False,True,1,1,0
+7837,append_filter_err,0122,False,False,1,0,not run
+7839,filter_build_regex,0122,False,True,6,6,0
+7845,apply_event_filter,0122,False,True,1,1,0
+7846,free_filter_list_tasks,0122,False,True,1,1,0
+7849,apply_subsystem_event_filter,0122,False,True,1,1,0
+7851,ftrace_profile_set_filter,0122,False,True,3,3,0
+7855,__initstub__kmod_trace_events_trigger__434_141_trigger_data_free_init7,0122,False,False,1,0,not run
+7856,trigger_data_free_init,0122,False,True,2,2,0
+7860,trigger_data_free,0122,False,True,3,3,0
+7868,clear_event_triggers,0122,False,True,1,1,0
+7884,pause_named_trigger,0123,False,True,1,1,0
+7886,unpause_named_trigger,0123,False,True,1,1,0
+7890,event_enable_trigger_free,0123,False,True,2,2,0
+7892,event_enable_trigger_parse,0123,False,True,5,5,0
+7893,event_enable_register_trigger,0123,False,True,2,2,0
+7894,event_enable_unregister_trigger,0123,False,True,2,2,0
+7895,register_trigger_cmds,0123,False,False,3,0,not run
+7896,register_trigger_traceon_traceoff_cmds,0123,False,False,2,0,not run
+7897,register_trigger_enable_disable_cmds,0123,False,False,2,0,not run
+7900,event_trigger_parse,0123,False,True,4,4,0
+7901,register_trigger,0123,False,True,2,2,0
+7902,unregister_trigger,0123,False,True,2,2,0
+7903,stacktrace_trigger,0123,False,True,1,1,0
+7904,event_trigger_free,0123,False,True,1,1,0
+7905,stacktrace_trigger_print,0123,False,True,1,1,0
+7907,traceoff_trigger,0123,False,True,1,1,0
+7909,traceoff_trigger_print,0123,False,True,1,1,0
+7910,traceon_trigger,0123,False,True,1,1,0
+7912,traceon_trigger_print,0123,False,True,1,1,0
+7920,__initstub__kmod_trace_eprobe__451_988_trace_events_eprobe_init_early1,0123,False,False,1,0,not run
+7922,eprobe_dyn_event_create,0123,False,True,2,2,0
+7925,eprobe_dyn_event_release,0123,False,True,1,1,0
+7926,eprobe_dyn_event_match,0123,False,True,1,1,0
+7930,eprobe_register,0123,False,True,4,4,0
+7931,disable_eprobe,0123,False,True,3,3,0
+7935,eprobe_trigger_func,0123,False,True,1,1,0
+7943,bpf_copy_from_user_dynptr,0123,False,True,2,2,0
+7944,bpf_copy_from_user_str_dynptr,0124,False,True,2,2,0
+7945,bpf_copy_from_user_task_dynptr,0124,False,True,3,3,0
+7946,bpf_copy_from_user_task_str_dynptr,0124,False,True,3,3,0
+7947,bpf_probe_read_kernel_dynptr,0124,False,True,2,2,0
+7948,bpf_probe_read_kernel_str_dynptr,0124,False,True,2,2,0
+7949,bpf_probe_read_user_dynptr,0124,False,True,3,3,0
+7950,bpf_probe_read_user_str_dynptr,0124,False,True,2,2,0
+7951,bpf_send_signal_task,0124,False,True,1,1,0
+7973,__initstub__kmod_bpf_trace__845_3404_bpf_trace_kfuncs_init7,0124,False,False,1,0,not run
+7974,bpf_trace_kfuncs_init,0124,False,True,1,1,0
+7976,__initstub__kmod_bpf_trace__839_2230_send_signal_irq_work_init4,0124,False,False,1,0,not run
+7977,send_signal_irq_work_init,0124,False,True,1,1,0
+7980,bpf_probe_read_user,0124,False,True,1,1,0
+7984,bpf_probe_read_compat,0124,False,True,1,1,0
+7986,bpf_probe_write_user,0124,False,True,1,1,0
+7995,bpf_seq_printf_btf,0124,False,True,3,3,0
+7996,bpf_btf_printf_prepare,0124,False,True,1,1,0
+7997,bpf_perf_event_read,0124,False,True,1,1,0
+7998,bpf_perf_event_read_value,0124,False,True,1,1,0
+8000,bpf_perf_event_output,0124,False,True,1,1,0
+8001,bpf_event_output,0124,False,True,1,1,0
+8005,bpf_send_signal,0124,False,True,1,1,0
+8006,bpf_send_signal_thread,0124,False,True,1,1,0
+8008,bpf_snprintf_btf,0125,False,True,3,3,0
+8022,bpf_perf_event_output_tp,0125,False,True,1,1,0
+8023,bpf_get_stackid_tp,0125,False,True,1,1,0
+8024,bpf_get_stack_tp,0125,False,False,1,0,not run
+8025,bpf_perf_prog_read_value,0125,False,True,1,1,0
+8027,bpf_perf_event_output_raw_tp,0125,False,True,1,1,0
+8028,bpf_get_stackid_raw_tp,0125,False,True,1,1,0
+8029,bpf_get_stack_raw_tp,0125,False,False,1,0,not run
+8031,raw_tp_prog_func_proto,0125,False,True,1,1,0
+8033,bpf_tracing_func_proto,0125,False,True,1,1,0
+8040,bpf_probe_register,0125,False,True,1,1,0
+8045,uprobe_multi_link_handler,0125,False,True,1,1,0
+8046,uprobe_multi_link_ret_handler,0125,False,True,1,1,0
+8050,bpf_uprobe_multi_link_release,0125,False,True,1,1,0
+8055,kprobe_prog_func_proto,0125,False,True,1,1,0
+8057,tp_prog_func_proto,0125,False,True,1,1,0
+8060,tracing_prog_is_valid_access,0125,False,True,1,1,0
+8062,pe_prog_func_proto,0125,False,True,1,1,0
+8076,trace_raw_output_pm_qos_update_flags,0126,False,False,1,0,not run
+8147,__initstub__kmod_trace_dynevent__428_287_init_dynamic_event5,0127,False,False,1,0,not run
+8148,init_dynamic_event,0127,False,True,1,1,0
+8149,dyn_event_write,0127,False,True,2,2,0
+8150,dyn_event_open,0127,False,True,1,1,0
+8151,dyn_events_release_all,0127,False,True,1,1,0
+8156,create_dyn_event,0127,False,True,1,1,0
+8157,dyn_event_release,0127,False,True,1,1,0
+8183,print_type_string,0127,False,False,1,0,not run
+8194,parse_probe_arg,0127,False,True,2,1,0
+8195,finalize_fetch_insn,0127,False,True,1,1,0
+8201,traceprobe_update_arg,0128,False,True,1,1,0
+8217,trace_probe_print_args,0128,False,False,1,0,not run
+8218,__initstub__kmod_trace_uprobe__707_1710_init_uprobe_trace5,0128,False,False,1,0,not run
+8219,init_uprobe_trace,0128,False,True,2,2,0
+8222,probes_write,0128,False,True,2,2,0
+8223,probes_open,0128,False,True,1,1,0
+8226,create_or_delete_trace_uprobe,0128,False,True,2,2,0
+8227,trace_uprobe_create,0128,False,True,2,2,0
+8233,alloc_trace_uprobe,0128,False,True,2,2,0
+8236,trace_uprobe_register,0128,False,True,1,1,0
+8244,print_uprobe_event,0128,False,False,1,0,not run
+8260,irq_work_queue,0128,False,True,1,1,0
+8262,__irq_work_queue_local,0128,False,True,1,1,0
+8264,irq_work_queue_on,0129,False,True,1,1,0
+8323,bpf_prog_select_runtime,0129,False,True,1,1,0
+8324,__bpf_prog_select_runtime,0129,False,True,7,7,0
+8327,bpf_jit_blind_constants,0129,False,True,2,2,0
+8331,bpf_patch_insn_single,0130,False,True,2,2,0
+8332,bpf_adj_branches,0130,False,False,1,0,not run
+8335,bpf_prog_free,0130,False,True,1,1,0
+8338,bpf_prog_alloc,0130,False,True,1,1,0
+8339,bpf_prog_alloc_no_stats,0130,False,True,2,2,0
+8340,__initstub__kmod_core__565_3442_bpf_global_ma_init7,0130,False,True,1,1,0
+8341,__initstub__kmod_core__548_1103_bpf_jit_charge_init0,0130,False,True,1,1,0
+8347,bpf_remove_insns,0130,False,True,1,1,0
+8358,search_bpf_extables,0130,False,True,1,1,0
+8365,bpf_prog_pack_free,0130,False,True,1,1,0
+8368,bpf_jit_binary_alloc,0130,False,True,3,3,0
+8370,bpf_jit_binary_pack_alloc,0130,False,True,3,3,0
+8374,bpf_jit_get_func_addr,0130,False,True,2,2,0
+8380,bpf_prog_map_compatible,0130,False,True,1,1,0
+8383,bpf_prog_array_free_sleepable,0130,False,True,1,1,0
+8408,bpf_prog_get_file_line,0131,False,True,1,1,0
+8410,kern_sys_bpf,0131,False,True,4,3,0
+8413,__sys_bpf,0131,False,True,34,27,0
+8415,map_create,0131,False,True,9,7,0
+8417,map_update_elem,0131,False,True,3,1,0
+8418,map_delete_elem,0131,False,True,3,2,0
+8421,bpf_prog_load,0131,False,True,17,12,0
+8422,bpf_obj_pin,0131,False,True,1,1,0
+8423,bpf_obj_get,0131,False,True,1,1,0
+8424,bpf_prog_attach,0131,False,True,3,3,0
+8425,bpf_prog_detach,0131,False,True,3,3,0
+8427,bpf_prog_test_run,0131,False,True,1,1,0
+8429,bpf_prog_get_fd_by_id,0131,False,True,2,1,0
+8430,bpf_map_get_fd_by_id,0131,False,True,3,2,0
+8432,bpf_raw_tracepoint_open,0131,False,True,2,2,0
+8433,bpf_btf_load,0131,False,True,3,2,0
+8434,bpf_btf_get_fd_by_id,0131,False,True,2,2,0
+8438,link_create,0131,False,True,8,7,0
+8439,link_update,0131,False,True,4,4,0
+8440,bpf_link_get_fd_by_id,0131,False,True,3,2,0
+8441,bpf_enable_stats,0131,False,False,1,0,not run
+8442,bpf_iter_create,0131,False,True,3,3,0
+8443,link_detach,0131,False,True,2,2,0
+8444,bpf_prog_bind_map,0131,False,True,3,3,0
+8445,token_create,0131,False,True,1,1,0
+8446,prog_stream_read,0131,False,True,2,2,0
+8447,prog_assoc_struct_ops,0131,False,True,3,3,0
+8449,bpf_map_put,0131,False,True,2,2,0
+8451,bpf_map_free_rcu_gp,0131,False,True,1,1,0
+8459,bpf_map_release,0132,False,True,1,1,0
+8467,bpf_link_free,0132,False,True,2,2,0
+8469,bpf_link_defer_dealloc_rcu_gp,0132,False,True,1,1,0
+8472,bpf_link_release,0132,False,True,1,1,0
+8476,bpf_prog_attach_check_attach_type,0132,False,True,2,2,0
+8477,bpf_tracing_prog_attach,0132,False,True,7,7,0
+8479,bpf_perf_link_attach,0132,False,True,5,5,0
+8480,bpf_link_prime,0132,False,True,2,1,0
+8481,bpf_link_cleanup,0132,False,True,1,1,0
+8492,bpf_raw_tp_link_fill_link_info,0132,False,True,1,1,0
+8493,bpf_tracing_link_release,0132,False,True,1,1,0
+8500,bpf_task_fd_query_copy,0132,False,True,1,1,0
+8502,bpf_insn_prepare_dump,0132,False,True,1,1,0
+8503,token_get_info_by_fd,0132,False,True,1,1,0
+8507,bpf_prog_by_id,0132,False,True,1,1,0
+8522,bpf_map_update_value,0133,False,True,6,6,0
+8523,bpf_obj_pin_uptrs,0133,False,True,1,1,0
+8524,bpf_obj_unpin_uptrs,0133,False,True,1,1,0
+8526,bpf_map_copy_value,0133,False,True,8,7,0
+8529,map_check_btf,0133,False,True,4,4,0
+8539,bpf_prog_get_type_dev,0133,False,True,1,1,0
+8544,bpf_link_put,0133,False,True,1,1,0
+8545,bpf_link_put_deferred,0133,False,True,1,1,0
+8552,bpf_map_area_alloc,0133,False,True,1,1,0
+8554,bpf_map_area_mmapable_alloc,0133,False,True,1,1,0
+8562,bpf_obj_free_timer,0133,False,True,1,1,0
+8563,bpf_obj_free_workqueue,0133,False,True,1,1,0
+8564,bpf_obj_free_task_work,0133,False,True,1,1,0
+8565,bpf_obj_cancel_fields,0133,False,True,1,1,0
+8566,bpf_obj_free_fields,0133,False,True,7,7,0
+8567,bpf_map_new_fd,0133,False,False,1,0,not run
+8574,bpf_prog_new_fd,0133,False,False,1,0,not run
+8576,bpf_prog_get,0133,False,True,1,1,0
+8580,bpf_link_new_fd,0133,False,False,1,0,not run
+8582,bpf_prog_get_curr_or_next,0133,False,True,1,1,0
+8584,__x64_sys_bpf,0134,False,False,1,0,not run
+8585,bpf_sys_bpf,0134,False,False,1,0,not run
+8586,bpf_sys_close,0134,False,True,1,1,0
+8587,bpf_kallsyms_lookup_name,0134,False,True,1,1,0
+8589,syscall_prog_func_proto,0134,False,True,2,2,0
+8597,bpf_free_verifier_state,0134,False,True,1,1,0
+8599,bpf_copy_verifier_state,0134,False,True,2,2,0
+8600,copy_array,0134,False,True,1,1,0
+8602,bpf_free_backedges,0134,False,True,1,1,0
+8606,bpf_find_subprog,0134,False,True,1,1,0
+8610,bpf_add_kfunc_call,0134,False,True,1,1,0
+8614,find_kfunc_desc_btf,0134,False,True,2,1,0
+8617,bpf_prog_kop_requirements,0134,False,True,1,1,0
+8619,bpf_verbose_insn,0134,False,True,3,2,0
+8620,disasm_kfunc_name,0134,False,False,1,0,not run
+8622,mark_chain_precision,0134,False,True,1,1,0
+8630,bpf_fetch_kfunc_arg_meta,0134,False,True,2,2,0
+8635,bpf_get_call_summary,0134,False,True,2,2,0
+8640,bpf_get_btf_vmlinux,0134,False,True,1,1,0
+8644,__add_used_map,0134,False,True,2,1,0
+8645,__add_used_btf,0134,False,False,1,0,not run
+8646,add_subprog_and_kfunc,0134,False,True,5,4,0
+8647,lower_kop_proof_regions,0134,False,True,7,6,0
+8648,check_subprogs,0135,False,False,1,0,not run
+8651,sort_subprogs_topo,0135,False,True,3,2,0
+8652,mark_fastcall_patterns,0135,False,True,1,1,0
+8653,do_check_common,0135,False,True,14,12,0
+8654,do_check_subprogs,0135,False,True,3,2,0
+8659,subprog_returns_void,0135,False,True,2,1,0
+8661,acquire_reference_state,0135,False,True,1,1,0
+8663,pop_stack,0135,False,True,3,3,0
+8664,__check_reg_arg,0135,False,True,3,2,0
+8665,adjust_scalar_min_max_vals,0135,False,True,16,14,0
+8670,reg_bounds_sync,0135,False,True,2,2,0
+8671,adjust_reg_min_max_vals,0135,False,True,6,4,0
+8672,reg_bounds_sanity_check,0135,False,False,1,0,not run
+8673,check_load_mem,0135,False,True,4,3,0
+8676,save_aux_ptr_type,0135,False,False,1,0,not run
+8677,check_store_reg,0135,False,True,3,2,0
+8679,check_func_call,0135,False,True,14,12,0
+8682,push_stack,0135,False,True,2,1,0
+8683,check_resource_leak,0135,False,False,1,0,not run
+8684,prepare_func_exit,0135,False,True,8,5,0
+8685,check_global_subprog_return_code,0135,False,True,4,3,0
+8686,check_return_code,0135,False,True,8,6,0
+8688,widen_imprecise_scalars,0135,False,True,1,1,0
+8690,sanitize_speculative_path,0135,False,True,2,2,0
+8691,collect_linked_regs,0135,False,False,1,0,not run
+8693,regs_bounds_sanity_check_branches,0135,False,True,1,1,0
+8694,sync_linked_regs,0135,False,True,4,4,0
+8696,mark_ptr_or_null_regs,0135,False,True,2,1,0
+8697,try_match_pkt_pointers,0135,False,True,1,1,0
+8698,__check_ptr_off_reg,0135,False,True,3,1,0
+8701,release_reference_nomark,0135,False,True,1,1,0
+8702,mark_ptr_or_null_reg,0135,False,True,2,2,0
+8703,reg_btf_record,0135,False,True,1,1,0
+8709,verbose_invalid_scalar,0135,False,False,1,0,not run
+8711,check_func_arg_reg_off,0135,False,True,2,1,0
+8712,stack_slot_obj_get_spi,0136,False,False,1,0,not run
+8714,get_constant_map_key,0136,False,True,1,1,0
+8715,in_rbtree_lock_required_cb,0136,False,True,1,1,0
+8716,process_spin_lock,0136,False,True,6,5,0
+8717,check_map_field_pointer,0136,False,False,2,0,not run
+8718,check_ptr_alignment,0136,False,False,2,0,not run
+8719,check_mem_size_reg,0136,False,True,3,1,0
+8720,process_dynptr_func,0136,False,True,8,5,0
+8721,check_reg_const_str,0136,False,False,2,0,not run
+8722,process_kptr_func,0136,False,True,3,2,0
+8723,record_func_map,0136,False,False,2,0,not run
+8724,record_func_key,0136,False,True,2,1,0
+8725,unmark_stack_slots_dynptr,0136,False,True,4,3,0
+8727,release_reference,0136,False,True,2,2,0
+8728,set_map_elem_callback_state,0136,False,False,1,0,not run
+8732,check_bpf_snprintf_call,0136,False,True,2,1,0
+8733,update_loop_inline_state,0136,False,True,1,1,0
+8735,get_dynptr_arg_reg,0136,False,False,1,0,not run
+8736,dynptr_id,0136,False,True,1,1,0
+8737,dynptr_ref_obj_id,0136,False,True,1,1,0
+8738,dynptr_get_type,0136,False,False,1,0,not run
+8740,helper_multiple_ref_obj_use,0136,False,True,2,2,0
+8743,do_refine_retval_range,0136,False,True,2,2,0
+8744,check_map_func_compatibility,0136,False,True,2,1,0
+8745,check_get_func_ip,0136,False,False,1,0,not run
+8746,clear_all_pkt_pointers,0136,False,True,1,1,0
+8747,may_update_sockmap,0136,False,False,1,0,not run
+8748,loop_flag_is_zero,0136,False,True,1,1,0
+8750,setup_func_entry,0136,False,True,3,1,0
+8751,check_mem_reg,0136,False,True,2,1,0
+8753,check_map_access,0136,False,True,3,1,0
+8754,check_mem_region_access,0136,False,False,2,0,not run
+8756,__check_mem_access,0136,False,False,1,0,not run
+8757,destroy_if_dynptr_stack_slot,0136,False,True,2,1,0
+8760,release_lock_state,0136,False,True,1,1,0
+8761,invalidate_non_owning_refs,0136,False,True,1,1,0
+8763,check_packet_access,0136,False,False,2,0,not run
+8764,check_map_access_type,0136,False,False,1,0,not run
+8765,check_buffer_access,0136,False,False,1,0,not run
+8766,check_stack_range_initialized,0136,False,True,3,1,0
+8768,check_ebpfos_component_ctx_range,0136,False,False,1,0,not run
+8770,mark_btf_ld_reg,0136,False,True,2,1,0
+8771,check_stack_access_within_bounds,0136,False,True,3,1,0
+8773,__check_buffer_access,0136,False,False,2,0,not run
+8774,map_kptr_match_type,0136,False,True,4,2,0
+8777,is_kfunc_arg_const_mem_size,0137,False,True,2,2,0
+8778,__btf_type_is_scalar_struct,0137,False,True,2,1,0
+8781,process_iter_arg,0137,False,True,7,5,0
+8785,check_kfunc_mem_size_reg,0137,False,True,2,1,0
+8787,set_rbtree_add_callback_state,0137,False,True,3,3,0
+8789,ref_convert_owning_non_owning,0137,False,True,2,1,0
+8790,btf_type_is_struct_ptr,0137,False,True,1,1,0
+8792,ref_set_non_owning,0137,False,True,2,1,0
+8794,process_iter_next_call,0137,False,True,5,4,0
+8797,unmark_stack_slots_iter,0137,False,True,2,2,0
+8798,clear_caller_saved_regs,0137,False,True,1,1,0
+8801,add_scalar_to_reg,0137,False,True,3,3,0
+8802,check_ctx_access,0137,False,True,5,2,0
+8803,check_stack_read,0137,False,True,9,5,0
+8804,check_stack_write,0137,False,True,8,5,0
+8805,check_sock_access,0137,False,True,2,1,0
+8806,check_tp_buffer_access,0137,False,False,1,0,not run
+8808,coerce_reg_to_size,0137,False,True,1,1,0
+8812,mark_reg_stack_read,0137,False,True,1,1,0
+8814,check_reg_sane_offset_ptr,0137,False,True,2,1,0
+8815,sanitize_ptr_alu,0137,False,True,1,1,0
+8817,sanitize_check_bounds,0137,False,False,3,0,not run
+8818,__update_reg_bounds,0137,False,True,2,1,0
+8827,maybe_fork_scalars,0137,False,True,1,1,0
+8831,__initstub__kmod_inode__640_1106_bpf_init5,0137,False,False,1,0,not run
+8832,bpf_init,0137,False,True,1,1,0
+8836,bpf_parse_param,0137,False,True,4,3,0
+8837,bpf_get_tree,0137,False,True,1,1,0
+8838,bpf_fill_super,0137,False,True,2,2,0
+8839,bpf_mkobj_ops,0137,False,True,1,1,0
+8841,bpf_lookup,0138,False,True,1,1,0
+8842,bpf_symlink,0138,False,True,1,1,0
+8843,bpf_mkdir,0138,False,True,1,1,0
+8844,bpf_destroy_inode,0138,False,True,1,1,0
+8847,find_bpffs_btf_enums,0138,False,True,2,2,0
+8849,bpf_any_put,0138,False,True,2,2,0
+8850,bpf_obj_pin_user,0138,False,True,4,4,0
+8851,bpf_mkmap,0138,False,True,1,1,0
+8852,bpf_mklink,0138,False,True,1,1,0
+8853,bpf_mkprog,0138,False,True,1,1,0
+8856,bpffs_map_release,0138,False,True,1,1,0
+8862,bpf_obj_get_user,0138,False,True,2,1,0
+8866,bpf_copy_from_user_task_str,0138,False,True,1,1,0
+8869,bpf_dynptr_copy,0138,False,True,4,4,0
+8870,bpf_dynptr_file_discard,0138,False,True,1,1,0
+8871,bpf_dynptr_from_file,0138,False,True,1,1,0
+8874,bpf_dynptr_memset,0138,False,True,2,2,0
+8876,bpf_dynptr_slice,0138,False,True,2,2,0
+8877,bpf_dynptr_slice_rdwr,0138,False,True,1,1,0
+8878,bpf_iter_bits_destroy,0138,False,True,1,1,0
+8879,bpf_iter_bits_new,0138,False,True,2,2,0
+8883,bpf_list_pop_back,0138,False,True,1,1,0
+8884,bpf_list_pop_front,0138,False,True,1,1,0
+8885,bpf_list_push_back,0138,False,True,1,1,0
+8886,bpf_list_push_back_impl,0138,False,True,1,1,0
+8887,bpf_list_push_front,0138,False,True,1,1,0
+8888,bpf_list_push_front_impl,0138,False,True,1,1,0
+8891,bpf_obj_drop,0138,False,True,1,1,0
+8892,bpf_obj_drop_impl,0138,False,True,1,1,0
+8893,bpf_obj_new,0138,False,True,1,1,0
+8894,bpf_obj_new_impl,0138,False,True,1,1,0
+8895,bpf_percpu_obj_drop,0138,False,True,1,1,0
+8896,bpf_percpu_obj_drop_impl,0138,False,True,1,1,0
+8897,bpf_percpu_obj_new,0138,False,True,1,1,0
+8898,bpf_percpu_obj_new_impl,0138,False,True,1,1,0
+8902,bpf_rbtree_add_impl,0138,False,True,1,1,0
+8912,bpf_refcount_acquire_impl,0139,False,True,1,1,0
+8913,bpf_strcasecmp,0139,False,True,1,1,0
+8914,bpf_strcasestr,0139,False,True,1,1,0
+8915,bpf_strchr,0139,False,True,1,1,0
+8916,bpf_strchrnul,0139,False,True,1,1,0
+8917,bpf_strcmp,0139,False,True,1,1,0
+8918,bpf_strcspn,0139,False,True,1,1,0
+8919,bpf_strlen,0139,False,True,1,1,0
+8920,bpf_strncasecmp,0139,False,True,1,1,0
+8921,bpf_strncasestr,0139,False,True,1,1,0
+8922,bpf_strnchr,0139,False,True,1,1,0
+8923,bpf_strnlen,0139,False,True,1,1,0
+8924,bpf_strnstr,0139,False,True,1,1,0
+8925,bpf_strrchr,0139,False,True,1,1,0
+8926,bpf_strspn,0139,False,True,1,1,0
+8927,bpf_strstr,0139,False,True,1,1,0
+8929,bpf_task_from_pid,0139,False,True,1,1,0
+8930,bpf_task_from_vpid,0139,False,True,1,1,0
+8936,bpf_timer_cancel_async,0139,False,True,2,2,0
+8937,bpf_wq_init,0139,False,True,1,1,0
+8938,bpf_wq_set_callback,0139,False,True,1,1,0
+8939,bpf_wq_start,0139,False,True,2,2,0
+8940,bpf_async_refcount_put,0139,False,True,2,2,0
+8941,bpf_async_schedule_op,0139,False,True,1,1,0
+8942,worker_for_call_rcu,0139,False,True,1,1,0
+8945,__bpf_async_init,0139,False,True,4,4,0
+8949,bpf_async_cancel_and_free,0139,False,True,3,3,0
+8950,bpf_async_process_op,0139,False,True,1,1,0
+8951,bpf_task_work_schedule,0139,False,True,7,7,0
+8952,bpf_task_work_ctx_put,0139,False,True,1,1,0
+8954,bpf_task_work_callback,0139,False,True,2,2,7
+8955,bpf_task_work_irq,0139,False,True,3,3,0
+8956,bpf_task_work_ctx_reset,0139,False,True,1,1,0
+8957,bpf_task_work_cancel,0139,False,True,3,3,0
+8958,bpf_task_work_cancel_scheduled,0139,False,True,2,2,0
+8959,bpf_task_work_destroy,0139,False,True,1,1,0
+8960,__bpf_strnstr,0139,False,True,1,1,0
+8961,__bpf_strncasecmp,0139,False,True,1,1,0
+8962,__bpf_obj_drop_impl,0139,False,True,2,2,0
+8968,__bpf_dynptr_read,0140,False,True,1,1,0
+8969,bpf_base_func_proto,0140,False,True,1,1,0
+8983,bpf_strtol,0140,False,True,1,1,0
+8984,__bpf_strtoull,0140,False,True,2,2,0
+8985,bpf_strtoul,0140,False,True,1,1,0
+8993,bpf_timer_init,0140,False,True,1,1,0
+8994,bpf_timer_set_callback,0140,False,True,1,1,0
+8995,bpf_timer_start,0140,False,True,2,2,0
+8996,bpf_timer_cancel,0140,False,True,1,1,0
+8999,bpf_dynptr_read,0140,False,True,1,1,0
+9000,bpf_dynptr_write,0140,False,True,1,1,0
+9004,bpf_copy_from_user_task,0140,False,True,1,1,0
+9009,__initstub__kmod_helpers__834_4911_kfunc_init7,0140,False,False,1,0,not run
+9012,bpf_ktime_get_coarse_ns,0140,False,True,1,1,0
+9014,bpf_event_output_data,0140,False,False,1,0,not run
+9016,bpf_timer_cancel_and_free,0140,False,True,1,1,0
+9017,bpf_wq_cancel_and_free,0140,False,True,1,1,0
+9024,bpf_list_head_free,0140,False,True,1,1,0
+9025,bpf_rb_root_free,0140,False,True,1,1,0
+9026,bpf_dynptr_from_file_sleepable,0140,False,True,1,1,0
+9027,__bpf_dynptr_data,0140,False,True,1,1,0
+9028,__bpf_dynptr_data_rw,0140,False,True,1,1,0
+9029,bpf_map_free_internal_structs,0140,False,True,2,2,0
+9063,bpf_vlog_finalize,0141,False,True,1,1,0
+9065,verbose_linfo,0141,False,True,2,1,0
+9070,print_verifier_state,0141,False,True,4,3,0
+9071,print_reg_state,0141,False,True,4,2,0
+9073,print_insn_state,0141,False,True,3,2,0
+9076,bpf_token_put,0141,False,True,1,1,0
+9090,bpf_live_stack_query_init,0141,False,True,1,1,0
+9091,find_instance,0141,False,True,1,1,0
+9093,bpf_stack_slot_alive,0141,False,True,1,1,0
+9096,call_instance,0142,False,True,2,2,0
+9101,fill_from_stack,0142,False,False,1,0,not run
+9102,__arg_track_join,0142,False,False,2,0,not run
+9103,clear_stack_for_all_offs,0142,False,False,1,0,not run
+9105,verbose_arg_track,0142,False,False,1,0,not run
+9106,arg_track_join,0142,False,True,4,2,0
+9107,record_stack_access,0142,False,True,1,1,0
+9108,record_imprecise,0142,False,True,1,1,0
+9114,bpf_prune_dead_branches,0142,False,True,2,1,0
+9120,bpf_iter_prog_supported,0142,False,True,1,1,0
+9128,bpf_iter_link_attach,0142,False,True,5,3,0
+9130,bpf_iter_new_fd,0142,False,True,2,1,0
+9133,iter_open,0142,False,True,1,1,0
+9140,__initstub__kmod_map_iter__538_238_init_subsystem7,0142,False,True,1,1,0
+9141,__initstub__kmod_map_iter__534_203_bpf_map_iter_init7,0142,False,False,1,0,not run
+9143,bpf_iter_attach_map,0142,False,True,2,2,0
+9144,bpf_iter_detach_map,0142,False,True,1,1,0
+9147,bpf_map_seq_start,0142,False,True,1,1,0
+9148,bpf_map_seq_stop,0142,False,True,1,1,0
+9149,bpf_map_seq_next,0142,False,True,1,1,0
+9150,bpf_map_seq_show,0142,False,True,1,1,0
+9151,__bpf_map_seq_show,0142,False,True,1,1,0
+9157,bpf_iter_task_vma_destroy,0142,False,True,2,2,0
+9158,bpf_iter_task_vma_new,0142,False,True,2,2,0
+9159,bpf_iter_task_vma_next,0142,False,True,2,2,0
+9161,__initstub__kmod_task_iter__541_1191_task_iter_init7,0143,False,False,1,0,not run
+9164,bpf_iter_attach_task,0143,False,True,1,1,0
+9169,task_vma_seq_start,0143,False,True,1,1,0
+9170,task_vma_seq_stop,0143,False,True,1,1,0
+9171,task_vma_seq_next,0143,False,True,1,1,0
+9172,task_vma_seq_show,0143,False,True,1,1,0
+9173,__task_vma_seq_show,0143,False,True,1,1,0
+9174,task_vma_seq_get_next,0143,False,True,1,1,0
+9176,task_file_seq_start,0143,False,True,1,1,0
+9177,task_file_seq_stop,0143,False,True,1,1,0
+9178,task_file_seq_next,0143,False,True,1,1,0
+9179,task_file_seq_show,0143,False,True,1,1,0
+9180,__task_file_seq_show,0143,False,True,1,1,0
+9181,task_file_seq_get_next,0143,False,True,1,1,0
+9182,task_seq_start,0143,False,True,1,1,0
+9183,task_seq_stop,0143,False,True,1,1,0
+9184,task_seq_next,0143,False,True,1,1,0
+9185,task_seq_show,0143,False,True,1,1,0
+9186,__task_seq_show,0143,False,True,1,1,0
+9192,bpf_prog_seq_start,0143,False,True,1,1,0
+9193,bpf_prog_seq_stop,0143,False,True,1,1,0
+9194,bpf_prog_seq_next,0143,False,True,1,1,0
+9195,bpf_prog_seq_show,0143,False,True,1,1,0
+9196,__bpf_prog_seq_show,0143,False,True,1,1,0
+9199,bpf_link_seq_start,0143,False,True,1,1,0
+9200,bpf_link_seq_stop,0143,False,True,2,2,0
+9201,bpf_link_seq_next,0143,False,True,2,2,0
+9202,bpf_link_seq_show,0143,False,True,1,1,0
+9203,__bpf_link_seq_show,0143,False,True,1,1,0
+9205,bpf_percpu_hash_copy,0143,False,True,1,1,0
+9206,__htab_map_lookup_elem,0143,False,True,2,2,0
+9207,htab_map_hash,0143,False,False,1,0,not run
+9210,bpf_percpu_hash_update,0143,False,True,2,1,0
+9211,__htab_lru_percpu_map_update_elem,0143,False,True,7,7,7
+9212,htab_map_update_elem_in_place,0143,False,True,5,4,0
+9214,pcpu_copy_value,0143,False,True,1,1,0
+9215,alloc_htab_elem,0143,False,True,7,7,7
+9216,pcpu_init_value,0143,False,True,1,1,0
+9218,bpf_fd_htab_map_lookup_elem,0143,False,True,1,1,0
+9219,bpf_fd_htab_map_update_elem,0143,False,False,1,0,not run
+9221,htab_map_alloc,0143,False,True,8,8,0
+9222,htab_map_free,0143,False,True,5,5,0
+9223,htab_map_get_next_key,0143,False,True,2,2,0
+9224,htab_map_free_internal_structs,0144,False,True,1,1,0
+9225,htab_map_lookup_batch,0144,False,False,1,0,not run
+9226,htab_map_lookup_and_delete_elem,0144,False,False,1,0,not run
+9227,htab_map_lookup_and_delete_batch,0144,False,False,1,0,not run
+9228,htab_map_lookup_elem,0144,False,True,1,1,0
+9229,htab_map_update_elem,0144,False,True,8,7,0
+9230,htab_map_delete_elem,0144,False,True,4,4,0
+9231,htab_map_gen_lookup,0144,False,True,2,2,0
+9232,htab_map_seq_show_elem,0144,False,True,3,3,0
+9233,htab_map_check_btf,0144,False,True,5,5,0
+9237,bpf_iter_fini_hash_map,0144,False,True,1,1,0
+9238,bpf_hash_map_seq_start,0144,False,True,1,1,0
+9239,bpf_hash_map_seq_stop,0144,False,True,1,1,0
+9240,bpf_hash_map_seq_next,0144,False,True,1,1,0
+9241,bpf_hash_map_seq_show,0144,False,True,1,1,0
+9242,__bpf_hash_map_seq_show,0144,False,True,1,1,0
+9244,htab_pcpu_mem_dtor,0144,False,True,1,1,0
+9245,htab_mem_dtor,0144,False,True,1,1,0
+9247,free_htab_elem,0144,False,True,4,4,7
+9248,check_and_cancel_fields,0144,False,True,1,1,0
+9249,htab_elem_free,0144,False,True,2,2,0
+9253,__htab_map_lookup_and_delete_elem,0144,False,True,7,7,7
+9254,prealloc_destroy,0144,False,True,1,1,0
+9256,prealloc_init,0144,False,True,7,7,0
+9257,alloc_extra_elems,0144,False,True,1,1,0
+9258,htab_lru_map_delete_node,0144,False,True,2,2,7
+9259,htab_lru_map_lookup_elem_sys,0144,False,True,1,1,0
+9260,htab_lru_map_lookup_batch,0144,False,False,1,0,not run
+9261,htab_lru_map_lookup_and_delete_elem,0144,False,False,1,0,not run
+9262,htab_lru_map_lookup_and_delete_batch,0144,False,False,1,0,not run
+9263,htab_lru_map_lookup_elem,0144,False,True,1,1,0
+9264,htab_lru_map_update_elem,0144,False,True,6,6,7
+9265,htab_lru_map_delete_elem,0144,False,True,5,5,7
+9266,htab_lru_map_gen_lookup,0144,False,True,2,2,0
+9267,htab_percpu_map_lookup_batch,0144,False,False,1,0,not run
+9268,htab_percpu_map_lookup_and_delete_elem,0144,False,False,1,0,not run
+9269,htab_percpu_map_lookup_and_delete_batch,0144,False,False,1,0,not run
+9270,htab_percpu_map_lookup_elem,0144,False,True,1,1,0
+9271,htab_percpu_map_update_elem,0144,False,False,1,0,not run
+9272,htab_percpu_map_lookup_percpu_elem,0144,False,True,1,1,0
+9273,htab_percpu_map_gen_lookup,0144,False,True,2,2,0
+9275,htab_lru_percpu_map_lookup_batch,0144,False,False,1,0,not run
+9276,htab_lru_percpu_map_lookup_and_delete_elem,0144,False,False,1,0,not run
+9277,htab_lru_percpu_map_lookup_and_delete_batch,0144,False,False,1,0,not run
+9278,htab_lru_percpu_map_lookup_elem,0144,False,True,1,1,0
+9279,htab_lru_percpu_map_update_elem,0144,False,True,1,1,0
+9280,htab_lru_percpu_map_lookup_percpu_elem,0144,False,True,1,1,0
+9281,fd_htab_map_alloc_check,0144,False,True,1,1,0
+9282,htab_of_map_alloc,0144,False,True,3,3,0
+9283,htab_of_map_free,0144,False,True,2,2,0
+9284,htab_of_map_lookup_elem,0144,False,True,1,1,0
+9285,htab_of_map_gen_lookup,0144,False,True,2,2,0
+9289,bpf_percpu_array_update,0145,False,True,1,1,0
+9292,array_map_alloc,0145,False,True,3,3,0
+9293,array_map_free,0145,False,True,1,1,0
+9294,array_map_free_internal_structs,0145,False,True,1,1,0
+9296,array_map_update_elem,0145,False,True,2,2,0
+9301,array_map_check_btf,0145,False,True,1,1,0
+9304,array_map_mmap,0145,False,True,1,1,0
+9305,array_map_meta_equal,0145,False,True,1,1,0
+9309,bpf_iter_fini_array_map,0145,False,True,1,1,0
+9311,bpf_array_map_seq_stop,0145,False,True,1,1,0
+9313,bpf_array_map_seq_show,0145,False,True,1,1,0
+9314,__bpf_array_map_seq_show,0145,False,True,1,1,0
+9319,fd_array_map_alloc_check,0145,False,True,1,1,0
+9320,prog_array_map_alloc,0145,False,True,2,2,0
+9321,prog_array_map_free,0145,False,True,1,1,0
+9324,fd_array_map_delete_elem,0145,False,True,1,1,0
+9325,prog_fd_array_get_ptr,0145,False,True,2,2,0
+9331,prog_array_map_poke_run,0145,False,True,1,1,0
+9334,prog_array_map_clear_deferred,0145,False,True,1,1,0
+9335,bpf_fd_array_map_clear,0145,False,True,1,1,0
+9336,perf_event_fd_array_release,0145,False,True,1,1,0
+9337,perf_event_fd_array_map_free,0145,False,True,2,2,0
+9338,perf_event_fd_array_get_ptr,0145,False,True,2,2,0
+9339,perf_event_fd_array_put_ptr,0145,False,True,1,1,0
+9341,array_of_map_alloc,0145,False,True,3,3,0
+9342,array_of_map_free,0145,False,True,3,3,0
+9347,__pcpu_freelist_push,0145,False,True,1,1,0
+9348,pcpu_freelist_push,0145,False,True,1,1,0
+9350,__pcpu_freelist_pop,0145,False,True,1,1,0
+9351,pcpu_freelist_pop,0145,False,True,1,1,0
+9352,bpf_lru_pop_free,0146,False,True,5,5,0
+9353,__bpf_lru_list_rotate,0146,False,True,1,1,0
+9354,__bpf_lru_list_shrink,0146,False,True,2,2,0
+9357,bpf_lru_push_free,0146,False,True,2,2,0
+9361,trie_alloc,0146,False,True,3,3,0
+9362,trie_free,0146,False,True,1,1,0
+9363,trie_get_next_key,0146,False,True,1,1,0
+9365,trie_update_elem,0146,False,True,5,5,0
+9366,trie_delete_elem,0146,False,True,3,3,0
+9370,bpf_map_meta_alloc,0146,False,True,1,1,0
+9372,bpf_map_meta_equal,0146,False,True,1,1,0
+9374,bpf_map_fd_put_ptr,0146,False,True,1,1,0
+9378,bloom_map_alloc,0146,False,True,2,2,0
+9384,bloom_map_push_elem,0146,False,False,1,0,not run
+9386,bloom_map_peek_elem,0146,False,False,1,0,not run
+9389,hash,0146,False,False,1,0,not run
+9392,queue_stack_map_alloc,0146,False,True,2,2,0
+9398,queue_stack_map_push_elem,0146,False,True,1,1,0
+9399,queue_map_pop_elem,0146,False,True,1,1,0
+9400,queue_map_peek_elem,0146,False,True,1,1,0
+9402,__queue_map_get,0146,False,True,1,1,0
+9403,stack_map_pop_elem,0146,False,True,1,1,0
+9404,stack_map_peek_elem,0146,False,True,1,1,0
+9405,__stack_map_get,0146,False,True,1,1,0
+9406,bpf_ringbuf_reserve,0146,False,True,1,1,0
+9407,__bpf_ringbuf_reserve,0146,False,True,1,1,0
+9408,bpf_ringbuf_submit,0146,False,True,1,1,0
+9410,bpf_ringbuf_discard,0146,False,True,1,1,0
+9411,bpf_ringbuf_output,0146,False,True,2,2,0
+9413,bpf_ringbuf_reserve_dynptr,0146,False,True,1,1,0
+9414,bpf_ringbuf_submit_dynptr,0146,False,True,1,1,0
+9415,bpf_ringbuf_discard_dynptr,0146,False,True,1,1,0
+9417,ringbuf_map_alloc,0147,False,True,3,3,0
+9423,ringbuf_map_mmap_kern,0147,False,True,1,1,0
+9426,bpf_ringbuf_alloc,0147,False,True,2,2,0
+9428,ringbuf_map_mmap_user,0147,False,True,1,1,0
+9437,insn_array_alloc,0147,False,True,2,2,0
+9442,insn_array_check_btf,0147,False,True,1,1,0
+9446,bpf_selem_free,0147,False,True,2,2,0
+9447,bpf_selem_free_trace_rcu,0147,False,True,1,1,0
+9449,bpf_selem_link_map,0147,False,True,1,1,0
+9450,bpf_selem_unlink,0147,False,True,4,4,0
+9452,bpf_selem_free_list,0147,False,True,1,1,0
+9455,__bpf_local_storage_insert_cache,0147,False,True,1,1,0
+9457,bpf_local_storage_update,0147,False,True,7,7,0
+9459,bpf_local_storage_map_check_btf,0147,False,True,1,1,0
+9460,bpf_local_storage_destroy,0147,False,True,1,1,0
+9461,bpf_selem_unlink_nofail,0147,False,True,3,3,0
+9463,bpf_local_storage_map_alloc,0147,False,True,2,2,0
+9464,bpf_local_storage_map_free,0147,False,True,3,3,0
+9465,bpf_task_storage_free,0147,False,True,1,1,0
+9466,bpf_task_storage_get,0147,False,True,2,2,0
+9467,task_storage_lookup,0147,False,True,1,1,0
+9468,bpf_task_storage_delete,0147,False,True,1,1,0
+9469,task_storage_delete,0147,False,True,2,2,0
+9470,task_storage_map_alloc,0147,False,True,1,1,0
+9471,task_storage_map_free,0147,False,True,1,1,0
+9473,bpf_pid_task_storage_lookup_elem,0147,False,True,2,2,0
+9474,bpf_pid_task_storage_update_elem,0147,False,True,2,2,0
+9475,bpf_pid_task_storage_delete_elem,0147,False,True,2,2,0
+9480,bpf_validate_kop_proof_seq,0148,False,False,1,0,not run
+9481,bpf_validate_kop_single_entry,0148,False,False,1,0,not run
+9482,bpf_patch_insn_data,0148,False,True,5,4,0
+9483,insn_has_def32,0148,False,True,2,2,0
+9486,bpf_verifier_remove_insns,0148,False,True,1,1,0
+9487,verifier_remove_insns,0148,False,True,3,3,0
+9490,bpf_opt_remove_dead_code,0148,False,True,1,1,0
+9491,bpf_opt_remove_nops,0148,False,True,1,1,0
+9492,bpf_opt_subreg_zext_lo32_rnd_hi32,0148,False,True,5,4,0
+9493,bpf_convert_ctx_accesses,0148,False,True,7,6,0
+9494,add_kfunc_in_insns,0148,False,True,1,1,0
+9501,bpf_jit_subprogs,0148,False,True,10,8,0
+9502,bpf_fixup_call_args,0148,False,True,1,1,0
+9504,bpf_optimize_bpf_loop,0148,False,True,1,1,0
+9506,bpf_iarray_realloc,0148,False,True,1,1,0
+9507,bpf_copy_insn_array_uniq,0148,False,True,1,1,0
+9511,visit_func_call_insn,0148,False,True,2,2,0
+9512,visit_abnormal_return_insn,0148,False,True,2,2,0
+9513,push_insn,0148,False,False,3,0,not run
+9517,bpf_update_branch_counts,0148,False,True,9,7,0
+9521,propagate_precision,0148,False,True,2,1,0
+9522,maybe_free_verifier_state,0148,False,True,2,2,0
+9523,incomplete_read_marks,0148,False,True,2,2,0
+9524,bpf_is_state_visited,0148,False,True,19,16,0
+9525,states_equal,0148,False,True,3,3,0
+9526,add_scc_backedge,0148,False,True,5,3,0
+9528,regsafe,0148,False,True,4,4,0
+9530,regs_exact,0148,False,True,1,1,0
+9531,check_scalar_ids,0148,False,True,1,1,0
+9533,bpf_push_jmp_history,0148,False,False,1,0,not run
+9535,bpf_mark_all_scalars_precise,0148,False,False,1,0,not run
+9536,bpf_mark_chain_precision,0148,False,True,12,8,0
+9540,check_abnormal_return,0148,False,False,1,0,not run
+9546,bpf_mprog_attach,0149,False,True,5,5,0
+9547,bpf_mprog_tuple_relative,0149,False,True,5,5,0
+9551,bpf_mprog_tuple_put,0149,False,True,1,1,0
+9552,bpf_mprog_detach,0149,False,True,5,5,0
+9558,bpf_image_ksym_add,0149,False,True,1,1,0
+9560,bpf_trampoline_link_prog,0149,False,True,3,3,0
+9563,hash_from_ip,0149,False,True,3,3,0
+9564,bpf_tramp_image_put,0149,False,True,3,3,0
+9565,__bpf_tramp_image_release,0149,False,True,2,2,0
+9566,bpf_tramp_image_free,0149,False,True,1,1,0
+9567,__bpf_tramp_image_put_rcu,0149,False,True,1,1,0
+9568,__bpf_tramp_image_put_deferred,0149,False,True,1,1,0
+9569,__bpf_tramp_image_put_rcu_tasks,0149,False,True,3,3,0
+9570,bpf_trampoline_unlink_prog,0149,False,True,3,3,0
+9571,bpf_trampoline_get,0149,False,True,1,1,0
+9572,bpf_tramp_ftrace_ops_func,0149,False,True,1,1,0
+9576,__bpf_prog_exit_recur,0149,False,True,1,1,7
+9578,__bpf_prog_exit_recur_rcu,0149,False,True,1,1,7
+9580,__bpf_prog_exit_sleepable_recur,0149,False,True,1,1,7
+9583,bpf_trampoline_enter,0149,False,True,5,5,0
+9587,bpf_trampoline_exit,0149,False,True,5,5,0
+9588,__bpf_prog_exit,0149,False,True,1,1,0
+9589,__bpf_prog_exit_sleepable,0149,False,True,1,1,7
+9591,register_btf_kfunc_id_set,0149,False,True,2,2,0
+9594,btf_get_module_btf,0149,False,True,1,1,0
+9598,btf_put,0149,False,True,1,1,0
+9602,btf_check_iter_arg,0149,False,True,1,1,0
+9605,register_btf_fmodret_id_set,0149,False,True,1,1,0
+9608,btf_ctx_arg_idx,0150,False,True,1,1,0
+9609,btf_type_is_struct_ptr.10428,0150,False,True,1,1,0
+9611,btf_is_prog_ctx_type,0150,False,True,3,2,0
+9614,bpf_find_btf_id,0150,False,True,2,2,0
+9625,btf_type_resolve_ptr,0150,False,True,1,1,0
+9626,btf_type_resolve_func_ptr,0150,False,True,1,1,0
+9628,btf_type_is_i32,0150,False,True,1,1,0
+9630,btf_type_is_i64,0150,False,True,1,1,0
+9631,btf_type_is_primitive,0150,False,True,1,1,0
+9632,btf_member_is_reg_int,0150,False,True,1,1,0
+9633,btf_type_id_size,0150,False,True,1,1,0
+9641,btf_find_decl_tag_value,0150,False,True,1,1,0
+9649,btf_find_kptr,0150,False,True,1,1,0
+9650,btf_find_graph_root,0150,False,True,3,3,0
+9656,btf_parse_hdr,0150,False,True,3,1,0
+9657,btf_parse_str_sec,0150,False,False,1,0,not run
+9658,btf_check_all_metas,0150,False,False,1,0,not run
+9659,btf_check_type_tags,0150,False,False,1,0,not run
+9663,btf_enum64_check_meta,0150,False,True,3,1,0
+9664,btf_df_resolve,0150,False,False,1,0,not run
+9665,btf_enum_check_member,0150,False,False,1,0,not run
+9666,btf_enum_check_kflag_member,0150,False,False,1,0,not run
+9667,btf_enum_log,0150,False,False,1,0,not run
+9668,btf_enum64_show,0150,False,True,3,2,0
+9672,btf_verifier_log_member,0151,False,False,2,0,not run
+9673,__btf_verifier_log_type,0151,False,False,1,0,not run
+9676,btf_decl_tag_check_meta,0151,False,False,1,0,not run
+9677,btf_decl_tag_resolve,0151,False,True,3,2,0
+9678,btf_df_check_member,0151,False,False,1,0,not run
+9679,btf_df_check_kflag_member,0151,False,False,1,0,not run
+9680,btf_decl_tag_log,0151,False,False,1,0,not run
+9681,btf_df_show,0151,False,False,1,0,not run
+9682,env_type_is_resolve_sink,0151,False,True,1,1,0
+9685,btf_float_check_meta,0151,False,False,1,0,not run
+9686,btf_float_check_member,0151,False,False,1,0,not run
+9687,btf_generic_check_kflag_member,0151,False,False,1,0,not run
+9688,btf_float_log,0151,False,False,1,0,not run
+9689,btf_datasec_check_meta,0151,False,False,2,0,not run
+9690,btf_datasec_resolve,0151,False,True,4,3,0
+9691,btf_datasec_log,0151,False,False,1,0,not run
+9692,btf_datasec_show,0151,False,True,3,2,0
+9693,btf_verifier_log_vsi,0151,False,False,2,0,not run
+9694,btf_var_check_meta,0151,False,True,2,1,0
+9695,btf_var_resolve,0151,False,True,5,4,0
+9696,btf_var_log,0151,False,False,1,0,not run
+9697,btf_var_show,0151,False,True,1,1,0
+9699,btf_func_proto_check_meta,0151,False,False,1,0,not run
+9700,btf_func_proto_log,0151,False,False,1,0,not run
+9701,btf_func_check_meta,0151,False,True,2,1,0
+9702,btf_func_resolve,0151,False,False,1,0,not run
+9703,btf_ref_type_log,0151,False,False,1,0,not run
+9704,btf_ref_type_check_meta,0151,False,True,2,1,0
+9705,btf_modifier_resolve,0151,False,True,5,4,0
+9706,btf_modifier_check_member,0151,False,True,2,1,0
+9707,btf_modifier_check_kflag_member,0151,False,True,2,1,0
+9708,btf_modifier_show,0151,False,True,2,2,0
+9709,btf_fwd_check_meta,0151,False,True,2,1,0
+9710,btf_fwd_type_log,0151,False,False,1,0,not run
+9711,btf_enum_check_meta,0151,False,True,3,1,0
+9712,btf_enum_show,0151,False,True,3,2,0
+9713,btf_struct_check_meta,0151,False,True,3,1,0
+9714,btf_struct_resolve,0151,False,True,4,3,0
+9715,btf_struct_check_member,0151,False,False,1,0,not run
+9716,btf_struct_log,0151,False,False,1,0,not run
+9717,btf_struct_show,0151,False,False,1,0,not run
+9718,__btf_struct_show,0151,False,True,4,4,0
+9719,btf_show_start_aggr_type,0151,False,True,3,2,0
+9720,btf_bitfield_show,0151,False,True,1,1,0
+9721,btf_show_end_aggr_type,0151,False,False,1,0,not run
+9722,btf_int128_print,0151,False,True,2,1,0
+9723,btf_array_check_meta,0151,False,False,1,0,not run
+9724,btf_array_resolve,0151,False,True,6,5,0
+9725,btf_array_check_member,0151,False,True,2,1,0
+9726,btf_array_log,0151,False,False,1,0,not run
+9727,btf_array_show,0151,False,False,1,0,not run
+9728,__btf_array_show,0151,False,True,3,3,0
+9729,btf_ptr_resolve,0151,False,True,5,4,0
+9730,btf_ptr_check_member,0151,False,False,1,0,not run
+9731,btf_ptr_show,0151,False,True,3,2,0
+9732,btf_int_check_meta,0151,False,False,1,0,not run
+9733,btf_int_check_member,0151,False,False,1,0,not run
+9734,btf_int_check_kflag_member,0151,False,True,2,1,0
+9735,btf_int_log,0151,False,False,1,0,not run
+9736,btf_int_show,0152,False,True,5,4,0
+9745,btf_distill_func_proto,0152,False,True,3,2,0
+9748,btf_check_type_match,0152,False,True,2,1,0
+9749,btf_prepare_func_args,0152,False,True,1,1,0
+9751,btf_validate_prog_ctx_type,0152,False,True,2,1,0
+9753,btf_get_ptr_to_btf_id,0152,False,True,2,1,0
+9754,bpf_core_find_cands,0152,False,True,5,4,0
+9756,check_cand_cache,0152,False,True,1,1,0
+9757,bpf_core_add_cands,0152,False,True,1,1,0
+9758,populate_cand_cache,0152,False,True,1,1,0
+9761,btf_type_seq_show_flags,0152,False,True,2,2,0
+9764,btf_type_seq_show,0152,False,True,2,2,0
+9765,btf_type_snprintf_show,0152,False,True,2,2,0
+9767,btf_new_fd,0152,False,True,10,7,0
+9768,btf_parse_layout_sec,0152,False,False,1,0,not run
+9769,btf_parse_type_sec,0152,False,True,7,5,0
+9774,btf_resolve,0152,False,True,4,3,0
+9777,btf_get_fd_by_id,0152,False,False,1,0,not run
+9780,bpf_btf_find_by_name_kind,0152,False,True,2,1,0
+9784,btf_kfunc_flags,0152,False,True,2,2,0
+9785,btf_kfunc_kop_desc,0152,False,True,2,2,0
+9787,bpf_core_types_are_compat,0152,False,True,1,1,0
+9788,bpf_core_types_match,0152,False,False,1,0,not run
+9795,bpf_mem_alloc_init,0152,False,True,2,2,0
+9796,init_refill_work,0152,False,True,1,1,0
+9797,alloc_bulk,0152,False,True,1,1,0
+9799,bpf_mem_refill,0152,False,True,4,4,0
+9800,do_call_rcu_ttrace,0153,False,True,2,2,0
+9802,__free_by_rcu,0153,False,True,1,1,0
+9805,bpf_mem_alloc_percpu_unit_init,0153,False,True,2,2,0
+9806,bpf_mem_alloc_destroy,0153,False,True,2,2,0
+9808,destroy_mem_alloc,0153,False,True,4,4,0
+9810,free_mem_alloc_deferred,0153,False,True,3,3,0
+9811,bpf_mem_alloc,0153,False,True,1,1,0
+9813,bpf_mem_free,0153,False,True,1,1,0
+9815,bpf_mem_free_rcu,0153,False,True,1,1,0
+9817,bpf_mem_cache_alloc,0153,False,True,1,1,0
+9818,bpf_mem_cache_free,0153,False,True,1,1,0
+9819,bpf_mem_cache_free_rcu,0153,False,True,1,1,0
+9821,bpf_mem_cache_alloc_flags,0153,False,True,2,2,0
+9824,bpf_res_spin_lock,0153,False,True,1,1,0
+9825,bpf_res_spin_lock_irqsave,0153,False,True,1,1,0
+9828,resilient_queued_spin_lock_slowpath,0153,False,True,4,2,0
+9829,check_timeout,0153,False,True,2,2,0
+9834,resilient_tas_spin_lock,0153,False,True,1,1,0
+9835,__initstub__kmod_rqspinlock__468_762_rqspinlock_register_kfuncs7,0153,False,True,1,1,0
+9847,bpf_arena_alloc_pages,0153,False,True,1,1,0
+9848,bpf_arena_free_pages,0153,False,True,1,1,0
+9849,bpf_arena_reserve_pages,0153,False,True,3,3,0
+9850,arena_free_pages,0153,False,True,5,4,0
+9852,zap_pages,0153,False,True,1,1,0
+9853,arena_alloc_pages,0153,False,True,8,7,0
+9858,bpf_arena_alloc_pages_non_sleepable,0153,False,True,1,1,0
+9859,bpf_arena_free_pages_non_sleepable,0153,False,True,1,1,0
+9861,arena_map_alloc,0153,False,True,10,9,0
+9862,arena_map_free,0153,False,True,5,4,0
+9879,arena_vm_fault,0154,False,True,6,5,0
+9884,range_tree_clear,0154,False,True,2,2,0
+9885,range_it_remove,0154,False,True,1,1,0
+9888,range_tree_set,0154,False,True,4,4,0
+9889,range_it_insert,0154,False,True,1,1,0
+9890,range_tree_destroy,0154,False,True,1,1,0
+9892,bpf_dispatcher_change_prog,0154,False,True,6,6,0
+9894,bpf_get_stackid,0154,False,True,1,1,0
+9895,__bpf_get_stackid,0154,False,True,3,3,0
+9897,bpf_get_stackid_pe,0154,False,True,2,2,0
+9898,bpf_get_stack,0154,False,False,1,0,not run
+9899,__bpf_get_stack,0154,False,True,1,1,0
+9900,bpf_get_stack_sleepable,0154,False,False,1,0,not run
+9901,bpf_get_task_stack,0154,False,True,1,1,0
+9902,__bpf_get_task_stack,0154,False,False,1,0,not run
+9903,bpf_get_task_stack_sleepable,0154,False,True,1,1,0
+9904,bpf_get_stack_pe,0154,False,False,1,0,not run
+9906,stack_map_alloc,0154,False,True,4,4,0
+9909,stack_map_lookup_and_delete_elem,0154,False,True,1,1,0
+9914,prealloc_elems_and_freelist,0154,False,True,3,3,0
+9915,__initstub__kmod_sysfs_btf__340_69_btf_vmlinux_init4,0154,False,False,1,0,not run
+9928,bpf_struct_ops_link_create,0155,False,True,4,4,0
+9941,bpf_struct_ops_map_alloc,0155,False,True,6,6,0
+9947,bpf_struct_ops_map_seq_show_elem,0155,False,True,2,2,0
+9953,bpf_struct_ops_map_put_progs,0155,False,True,1,1,0
+9954,bpf_struct_ops_map_add_ksyms,0155,False,True,1,1,0
+9955,__bpf_struct_ops_map_free,0155,False,True,3,3,0
+9963,bpf_cpumask_create,0155,False,True,1,1,0
+9973,bpf_cpumask_release,0155,False,True,1,1,0
+9974,bpf_cpumask_release_dtor,0155,False,True,1,1,0
+9983,__initstub__kmod_cpumask__440_534_cpumask_kfunc_init7,0155,False,False,1,0,not run
+9985,__bpf_core_types_are_compat,0155,False,True,2,1,0
+9986,bpf_core_parse_spec,0155,False,True,5,3,0
+9989,bpf_core_patch_insn,0155,False,False,1,0,not run
+9993,bpf_core_match_member,0156,False,True,2,2,0
+9998,__bpf_core_types_match,0156,False,True,4,2,0
+9999,bpf_core_names_match,0156,False,True,1,1,0
+10000,bpf_core_composites_match,0156,False,True,2,1,0
+10005,bpf_iter_kmem_cache_destroy,0156,False,True,1,1,0
+10007,bpf_iter_kmem_cache_next,0156,False,True,1,1,0
+10011,kmem_cache_iter_seq_stop,0156,False,True,2,2,0
+10012,kmem_cache_iter_seq_next,0156,False,True,1,1,0
+10013,kmem_cache_iter_seq_show,0156,False,True,1,1,0
+10026,ebpfos_admission_put,0156,False,True,2,2,0
+10029,ebpfos_admission_release,0156,False,True,1,1,0
+10035,ebpfos_binding_alloc_bpf,0156,False,True,2,2,0
+10040,ebpfos_admission_stage_bundle_locked,0156,False,True,1,1,0
+10042,ebpfos_admission_burn_set_locked,0156,False,True,1,1,0
+10049,bpf_ebpfos_executor_root_call,0156,False,True,1,1,0
+10050,bpf_ebpfos_executor_root_call_impl,0156,False,True,4,4,0
+10051,ebpfos_executor_root_lease_begin,0156,False,True,3,3,0
+10052,ebpfos_executor_root_lease_end,0156,False,True,2,2,0
+10053,__initstub__kmod_executor_root__540_830_ebpfos_executor_root_init7,0156,False,True,1,1,0
+10054,ebpfos_executor_root_publish_ioctl,0156,False,True,23,18,0
+10055,ebpfos_executor_root_retire_work,0156,False,True,1,1,0
+10056,ebpfos_executor_root_bundle_release,0157,False,True,2,2,0
+10057,ebpfos_executor_root_slot_get,0157,False,True,2,2,0
+10059,ebpfos_executor_root_commit,0157,False,True,2,2,0
+10061,ebpfos_executor_root_lookup,0157,False,True,1,1,0
+10064,ebpfos_executor_root_lease_try_begin,0157,False,True,2,1,0
+10065,ebpfos_executor_root_quiesce,0157,False,True,6,6,0
+10066,ebpfos_executor_root_resume,0157,False,True,2,2,0
+10067,__initstub__kmod_core__411_146_ebpfos_init4,0157,False,False,1,0,not run
+10071,ebpfos_release,0157,False,True,1,1,0
+10072,ebpfos_fops_route_call,0157,False,True,5,5,0
+10075,ebpfos_component_entry_model,0157,False,True,4,3,0
+10093,ebpfos_step_result_reset,0157,False,False,1,0,not run
+10095,ebpfos_step_program_needs_scope,0157,False,False,1,0,not run
+10100,ebpfos_component_typed_enter_caller_args,0157,False,False,1,0,not run
+10102,ebpfos_component_typed_enter_caller,0157,False,False,1,0,not run
+10103,ebpfos_component_typed_enter_args,0157,False,False,1,0,not run
+10104,ebpfos_component_typed_enter,0157,False,False,1,0,not run
+10111,ebpfos_component_typed_export,0157,False,True,3,1,0
+10138,bpf_ebpfos_effect_bio_peek,0158,False,False,1,0,not run
+10139,bpf_ebpfos_effect_bio_read,0158,False,False,1,0,not run
+10140,bpf_ebpfos_effect_bio_write,0158,False,False,1,0,not run
+10141,bpf_ebpfos_effect_block_read,0158,False,False,1,0,not run
+10142,bpf_ebpfos_effect_block_write,0158,False,False,1,0,not run
+10144,bpf_ebpfos_effect_cond_resched,0158,False,False,1,0,not run
+10145,bpf_ebpfos_effect_copy_from_iter,0158,False,False,1,0,not run
+10146,bpf_ebpfos_effect_copy_from_user,0158,False,False,1,0,not run
+10147,bpf_ebpfos_effect_copy_to_iter,0158,False,False,1,0,not run
+10151,bpf_ebpfos_effect_fasync,0158,False,False,1,0,not run
+10153,bpf_ebpfos_effect_file_flags,0158,False,False,1,0,not run
+10157,bpf_ebpfos_effect_irq_cmpxchg,0158,False,False,1,0,not run
+10158,bpf_ebpfos_effect_iter_advance,0158,False,False,1,0,not run
+10159,bpf_ebpfos_effect_iter_revert,0158,False,False,1,0,not run
+10160,bpf_ebpfos_effect_iter_zero,0158,False,False,1,0,not run
+10161,bpf_ebpfos_effect_lock,0158,False,False,1,0,not run
+10162,bpf_ebpfos_effect_locked_u64_irqsave,0158,False,False,1,0,not run
+10164,bpf_ebpfos_effect_mutex_lock,0158,False,False,2,0,not run
+10166,bpf_ebpfos_effect_mutex_unlock,0158,False,False,2,0,not run
+10169,bpf_ebpfos_effect_ref_get,0158,False,False,1,0,not run
+10170,bpf_ebpfos_effect_ref_put,0158,False,False,1,0,not run
+10172,bpf_ebpfos_effect_sequence,0158,False,False,1,0,not run
+10173,bpf_ebpfos_effect_signal,0158,False,False,1,0,not run
+10174,bpf_ebpfos_effect_signal_pending,0158,False,False,1,0,not run
+10175,bpf_ebpfos_effect_task_flags,0158,False,False,1,0,not run
+10178,bpf_ebpfos_effect_tty_emit,0158,False,True,2,1,0
+10179,bpf_ebpfos_effect_unlock,0158,False,False,1,0,not run
+10180,bpf_ebpfos_effect_wait,0158,False,False,1,0,not run
+10181,bpf_ebpfos_effect_wait_locked,0158,False,False,1,0,not run
+10182,bpf_ebpfos_effect_wake,0158,False,False,1,0,not run
+10186,ebpfos_effect_block_copy,0159,False,True,3,1,0
+10187,xa_insert,0159,False,True,1,1,0
+10188,ebpfos_effect_bio_copy,0159,False,False,1,0,not run
+10189,__initstub__kmod_services__636_1631_ebpfos_effect_init7,0159,False,False,1,0,not run
+10193,ebpfos_effect_kfunc_filter,0159,False,False,1,0,not run
+10195,ebpfos_effect_wait_ref_get,0159,False,False,2,0,not run
+10198,ebpfos_effect_object_destroy,0159,False,True,1,1,0
+10199,ebpfos_effect_wait_ref_put,0159,False,False,1,0,not run
+10207,ebpfos_effect_scope_enter_bio,0159,False,False,1,0,not run
+10210,ebpfos_effect_fasync,0159,False,True,3,1,0
+10212,__initstub__kmod_atomic_byte__534_59_ebpfos_atomic_byte_init7,0159,False,False,1,0,not run
+10225,ebpfos_fops_route_release,0159,False,True,5,2,0
+10227,ebpfos_fops_bridge_cleanup,0159,False,False,1,0,not run
+10228,ebpfos_fops_route_invoke,0159,False,False,3,0,not run
+10229,ebpfos_fops_bridge_poll,0159,False,False,1,0,not run
+10230,ebpfos_fops_route_read_iter,0159,False,False,1,0,not run
+10231,ebpfos_fops_route_write_iter,0159,False,False,1,0,not run
+10232,ebpfos_fops_route_write,0159,False,True,3,2,0
+10233,ebpfos_fops_route_read,0159,False,True,3,2,0
+10234,ebpfos_fops_route_llseek,0159,False,True,3,2,0
+10236,ebpfos_fops_route_iter,0159,False,True,4,2,0
+10238,ebpfos_fops_route_attach,0159,False,False,1,0,not run
+10239,ebpfos_fops_route_linux_entries,0159,False,False,1,0,not run
+10302,__initstub__kmod_koperation__581_1791_ebpfos_kprog_register7,0160,False,False,1,0,not run
+10393,__initstub__kmod_pointer_tag__534_90_ptr_tag_register7,0162,False,True,1,1,0
+10397,ebpfos_component_typed_null_args,0162,False,True,1,1,0
+10398,ebpfos_component_context_null_args,0162,False,True,3,3,0
+10401,__initstub__kmod_static_call_inline__188_523_static_call_initearly,0162,False,False,1,0,not run
+10414,perf_tp_event_init,0162,False,True,1,1,0
+10425,__perf_event_header__init_id,0162,False,True,2,2,0
+10429,ring_buffer_put,0162,False,True,1,1,0
+10436,perf_log_throttle,0162,False,True,3,3,0
+10437,perf_event__output_id_sample,0162,False,True,1,1,0
+10439,perf_report_aux_output_id,0162,False,True,3,3,0
+10440,perf_pmu_unregister,0163,False,True,3,2,0
+10443,perf_event_exit_event,0163,False,True,7,7,0
+10446,put_pmu_ctx,0163,False,True,2,2,0
+10447,put_ctx,0163,False,True,1,1,0
+10453,detach_task_ctx_data,0163,False,True,1,1,0
+10457,perf_event_stop,0163,False,True,2,2,0
+10465,perf_uprobe_event_init,0163,False,True,1,1,0
+10469,perf_remove_from_context,0163,False,True,1,1,0
+10471,__perf_remove_from_context,0163,False,True,1,1,0
+10472,event_function_call,0163,False,True,3,2,0
+10474,task_function_call,0163,False,True,1,1,0
+10478,__perf_event_period,0163,False,True,1,1,0
+10479,perf_event_unthrottle_group,0163,False,True,1,1,0
+10481,perf_event_set_state,0163,False,True,1,1,0
+10486,__pmu_ctx_sched_in,0163,False,False,1,0,not run
+10488,event_sched_in,0163,False,True,5,5,0
+10499,pmu_dev_alloc,0163,False,True,3,2,0
+10500,perf_mux_hrtimer_handler,0163,False,True,3,2,0
+10515,perf_event_mux_interval_ms_store,0164,False,True,2,2,0
+10518,perf_pmu_migrate_context,0164,False,False,1,0,not run
+10522,perf_install_in_context,0164,False,True,3,3,0
+10524,add_event_to_ctx,0164,False,True,1,1,0
+10527,perf_event_release_kernel,0164,False,True,1,1,0
+10529,perf_event_refresh,0164,False,True,2,2,0
+10530,_perf_event_refresh,0164,False,True,1,1,0
+10531,_perf_event_enable,0164,False,True,2,2,0
+10532,perf_event_read_value,0164,False,True,2,2,0
+10533,__perf_event_read_value,0164,False,True,1,1,0
+10534,perf_event_read,0164,False,True,4,4,0
+10536,__perf_event_read,0164,False,True,1,1,0
+10537,perf_event_period,0164,False,True,2,2,0
+10538,_perf_event_period,0164,False,True,2,2,0
+10539,perf_event_pause,0164,False,True,2,2,0
+10540,_perf_event_disable,0164,False,True,2,2,0
+10541,perf_event_enable,0164,False,True,2,2,0
+10542,perf_event_disable,0164,False,True,2,2,0
+10544,perf_event_alloc,0164,False,True,10,10,7
+10545,find_get_context,0164,False,True,1,1,0
+10549,perf_pending_irq,0164,False,True,1,1,0
+10550,perf_pending_disable,0164,False,True,1,1,0
+10551,perf_pending_task,0164,False,True,1,1,0
+10552,perf_event_output_backward,0164,False,True,3,3,0
+10553,perf_event_output_forward,0164,False,True,3,3,0
+10554,perf_try_init_event,0164,False,True,1,1,0
+10560,perf_output_sample,0164,False,True,4,4,0
+10561,perf_output_sample_regs,0164,False,True,1,1,0
+10562,perf_event_disable_local,0164,False,True,1,1,0
+10565,__initstub__kmod_core__819_15344_perf_event_sysfs_init6,0164,False,False,1,0,not run
+10579,__perf_event_task_sched_out,0165,False,True,3,3,0
+10585,perf_event_sync_stat,0165,False,True,1,1,0
+10586,perf_event_switch_output,0165,False,True,5,5,0
+10588,__perf_event_task_sched_in,0165,False,True,2,2,0
+10591,perf_adjust_freq_unthr_events,0165,False,True,1,1,0
+10592,perf_event_read_local,0165,False,True,1,1,0
+10593,perf_event_task_enable,0165,False,True,3,3,0
+10595,_perf_event_reset,0165,False,True,1,1,0
+10596,perf_event_addr_filters_apply,0165,False,True,1,1,0
+10598,perf_event_task_disable,0165,False,True,3,3,0
+10603,perf_event_output,0165,False,True,3,3,0
+10607,perf_event_task,0165,False,True,2,2,0
+10608,perf_event_namespaces,0165,False,True,2,2,0
+10609,perf_event_namespaces_output,0165,False,True,5,5,0
+10610,perf_event_task_output,0165,False,True,5,5,0
+10611,perf_event_comm,0165,False,True,2,2,0
+10612,perf_event_comm_output,0165,False,True,5,5,0
+10613,perf_event_mmap,0165,False,True,4,4,0
+10614,perf_event_mmap_output,0165,False,True,5,5,0
+10615,perf_event_aux_event,0165,False,True,3,3,0
+10616,perf_log_lost_samples,0165,False,True,3,3,0
+10618,perf_event_ksymbol_output,0165,False,True,3,3,0
+10619,perf_event_bpf_event,0165,False,True,2,2,0
+10620,perf_event_bpf_output,0165,False,True,3,3,0
+10621,perf_event_text_poke,0165,False,True,2,2,0
+10622,perf_event_text_poke_output,0165,False,True,3,3,0
+10628,___perf_sw_event,0165,False,True,1,1,0
+10630,perf_event_set_bpf_prog,0165,False,True,2,2,0
+10631,__perf_event_set_bpf_prog,0165,False,True,1,1,0
+10632,perf_bp_event,0166,False,True,1,1,0
+10634,perf_copy_attr,0166,False,True,1,1,0
+10636,perf_event_set_clock,0166,False,True,5,5,0
+10649,perf_mmap,0166,False,True,7,6,0
+10651,perf_fasync,0166,False,True,1,1,0
+10652,perf_mmap_rb,0166,False,True,3,3,0
+10655,map_range,0166,False,True,3,2,0
+10657,perf_mmap_close,0166,False,True,3,3,0
+10658,__perf_pmu_output_stop,0166,False,True,1,1,0
+10663,perf_event_modify_attr,0166,False,True,1,1,0
+10664,perf_event_modify_breakpoint,0166,False,True,3,3,0
+10665,__perf_read_group_add,0166,False,True,1,1,0
+10674,inherit_task_group,0166,False,True,3,2,0
+10677,perf_event_exit_cpu,0166,False,True,2,2,0
+10679,perf_event_init,0166,False,True,5,3,0
+10680,perf_unwind_deferred_callback,0166,False,True,2,2,0
+10683,task_clock_event_init,0166,False,True,1,1,0
+10684,task_clock_event_add,0166,False,True,1,1,0
+10685,task_clock_event_del,0166,False,True,2,2,0
+10686,task_clock_event_start,0166,False,True,1,1,0
+10687,task_clock_event_stop,0166,False,True,2,2,0
+10688,task_clock_event_read,0166,False,True,1,1,0
+10690,perf_swevent_cancel_hrtimer,0166,False,True,1,1,0
+10692,perf_swevent_init_hrtimer,0166,False,True,2,2,0
+10693,perf_swevent_hrtimer,0166,False,True,1,1,0
+10695,cpu_clock_event_init,0166,False,True,1,1,0
+10696,cpu_clock_event_add,0167,False,True,1,1,0
+10697,cpu_clock_event_del,0167,False,True,2,2,0
+10698,cpu_clock_event_start,0167,False,True,1,1,0
+10699,cpu_clock_event_stop,0167,False,True,2,2,0
+10700,cpu_clock_event_read,0167,False,True,1,1,0
+10702,perf_swevent_init,0167,False,True,2,2,0
+10705,swevent_hlist_get,0167,False,True,1,1,0
+10706,sw_perf_event_destroy,0167,False,True,1,1,0
+10708,perf_callchain_deferred_output,0167,False,True,3,3,0
+10710,perf_aux_output_skip,0167,False,True,1,1,0
+10713,perf_aux_output_end,0167,False,True,3,3,0
+10714,rb_free_aux,0167,False,True,1,1,0
+10716,perf_aux_output_begin,0167,False,True,2,2,0
+10717,perf_output_begin_forward,0167,False,True,3,3,0
+10719,perf_output_put_handle,0167,False,True,1,1,0
+10720,perf_output_begin_backward,0167,False,True,3,3,0
+10721,perf_output_begin,0167,False,True,3,3,0
+10723,perf_output_end,0167,False,True,1,1,0
+10724,perf_output_copy_aux,0167,False,True,1,1,0
+10733,put_callchain_buffers,0167,False,True,1,1,0
+10740,register_wide_hw_breakpoint,0167,False,True,2,2,0
+10741,register_user_hw_breakpoint,0167,False,True,1,1,0
+10742,modify_user_hw_breakpoint,0167,False,True,4,4,0
+10744,hw_breakpoint_parse,0167,False,True,2,2,0
+10746,toggle_bp_slot,0167,False,True,2,1,0
+10747,__reserve_bp_slot,0167,False,True,2,2,0
+10751,reserve_bp_slot,0167,False,True,3,3,0
+10752,release_bp_slot,0167,False,True,3,3,0
+10753,dbg_reserve_bp_slot,0167,False,True,2,2,0
+10754,bp_constraints_is_locked,0167,False,True,1,1,0
+10755,dbg_release_bp_slot,0167,False,True,2,2,0
+10756,register_perf_hw_breakpoint,0167,False,True,3,2,0
+10758,init_hw_breakpoint,0167,False,True,1,1,0
+10759,hw_breakpoint_event_init,0167,False,True,2,2,0
+10760,hw_breakpoint_add,0168,False,True,1,1,0
+10761,hw_breakpoint_del,0168,False,True,1,1,0
+10764,bp_perf_event_destroy,0168,False,True,1,1,0
+10768,put_uprobe,0168,False,True,1,1,0
+10769,uprobe_free_deferred,0168,False,True,1,1,0
+10771,uprobe_free_srcu,0168,False,True,1,1,0
+10773,install_breakpoint,0168,False,True,1,1,0
+10775,is_trap_insn,0168,False,True,1,1,0
+10781,verify_opcode,0168,False,True,1,1,0
+10799,free_ret_instance,0168,False,True,2,2,0
+10803,alloc_utask,0168,False,True,1,1,0
+10814,handle_syscall_uprobe,0168,False,True,3,3,7
+10824,ct_idle_exit,0169,False,True,1,1,0
+10825,ct_kernel_enter,0169,False,True,1,1,0
+10828,ct_kernel_exit,0169,False,True,1,1,0
+10830,ct_nmi_exit,0169,False,True,1,1,0
+10831,ct_nmi_enter,0169,False,True,1,1,0
+10832,ct_irq_enter,0169,False,True,1,1,0
+10833,ct_irq_exit,0169,False,True,1,1,0
+10834,ct_irq_enter_irqson,0169,False,True,1,1,0
+10835,ct_irq_exit_irqson,0169,False,True,1,1,0
+10838,devm_memunmap,0169,False,True,4,4,0
+10839,devm_memremap_release,0169,False,True,1,1,0
+10841,devm_memremap,0169,False,True,1,1,0
+10881,filemap_add_folio,0169,False,True,2,2,0
+10882,folio_wait_bit_common,0169,False,True,1,1,0
+10886,__filemap_add_folio,0169,False,True,2,2,0
+10891,page_cache_prev_miss,0170,False,True,1,1,0
+10892,page_cache_next_miss,0170,False,True,1,1,0
+10894,kiocb_write_and_wait,0170,False,True,1,1,0
+10900,filemap_get_folios_tag,0170,False,True,1,1,0
+10901,kiocb_invalidate_pages,0170,False,True,1,1,0
+10902,filemap_invalidate_pages,0170,False,True,2,2,0
+10905,generic_file_write_iter,0170,False,True,2,2,0
+10906,__generic_file_write_iter,0170,False,True,2,2,0
+10907,generic_file_direct_write,0170,False,True,2,2,0
+10909,generic_file_readonly_mmap_prepare,0170,False,True,1,1,0
+10911,filemap_fault,0170,False,True,4,4,0
+10917,filemap_fault_recheck_pte_none,0170,False,True,1,1,0
+10918,do_sync_mmap_readahead,0170,False,True,2,2,0
+10920,generic_file_read_iter,0170,False,True,2,2,0
+10921,filemap_read,0170,False,True,2,2,0
+10922,filemap_get_pages,0170,False,True,4,4,0
+10923,filemap_end_dropbehind,0170,False,True,1,1,0
+10924,filemap_get_read_batch,0170,False,True,1,1,0
+10932,folio_end_writeback_no_dropbehind,0170,False,True,3,3,0
+10933,folio_end_writeback,0170,False,True,2,2,0
+10934,folio_end_dropbehind,0170,False,True,1,1,0
+10937,filemap_splice_read,0170,False,True,1,1,0
+10942,filemap_invalidate_inode,0170,False,True,1,1,0
+10943,filemap_get_folios_contig,0170,False,True,1,1,0
+10954,file_check_and_advance_wb_err,0171,False,True,1,1,0
+10959,__filemap_set_wb_err,0171,False,True,2,2,0
+10961,__filemap_remove_folio,0171,False,True,1,1,0
+10966,delete_from_page_cache_batch,0171,False,True,1,1,0
+10967,pagecache_init,0171,False,False,1,0,not run
+10972,mapping_seek_hole_data,0171,False,True,1,1,0
+10978,mempool_init_node,0171,False,True,1,1,0
+10983,mempool_free,0171,False,True,1,1,0
+10984,mempool_destroy,0171,False,True,1,1,0
+10986,mempool_alloc_preallocated,0171,False,True,1,1,0
+10987,mempool_alloc_from_pool,0171,False,True,1,1,0
+10989,mempool_alloc_noprof,0171,False,True,1,1,0
+10990,mempool_alloc_bulk_noprof,0171,False,True,1,1,0
+11036,__initstub__kmod_oom_kill__563_734_oom_init4,0172,False,False,1,0,not run
+11039,__oom_reap_task_mm,0172,False,True,1,1,0
+11049,queue_oom_reaper,0172,False,True,1,1,0
+11052,wake_oom_reaper,0172,False,True,1,1,0
+11056,__x64_sys_process_mrelease,0172,False,True,3,3,0
+11057,vfs_fadvise,0172,False,True,1,1,0
+11058,generic_fadvise,0172,False,True,1,1,0
+11061,copy_from_kernel_nofault,0172,False,True,1,1,0
+11064,strncpy_from_kernel_nofault,0172,False,True,1,1,0
+11067,writeback_iter,0172,False,True,3,3,0
+11068,tag_pages_for_writeback,0172,False,True,2,2,0
+11070,folio_clear_dirty_for_io,0172,False,True,1,1,0
+11074,wb_writeout_inc,0172,False,True,1,1,0
+11078,folio_redirty_for_writepage,0172,False,True,1,1,0
+11079,filemap_dirty_folio,0172,False,True,1,1,0
+11080,__folio_mark_dirty,0173,False,True,3,3,0
+11083,bdi_set_max_ratio,0173,False,True,1,1,0
+11095,__folio_start_writeback,0173,False,True,2,2,0
+11100,wb_domain_init,0173,False,True,1,1,0
+11101,writeout_period,0173,False,True,1,1,0
+11104,bdi_set_max_ratio_no_scale,0173,False,True,1,1,0
+11109,bdi_set_max_bytes,0173,False,True,1,1,0
+11116,page_writeback_init,0173,False,True,2,2,0
+11125,__folio_end_writeback,0173,False,True,3,3,0
+11128,set_page_writeback,0173,False,True,1,1,0
+11131,redirty_page_for_writepage,0173,False,True,1,1,0
+11134,end_page_writeback,0173,False,True,1,1,0
+11135,clear_page_dirty_for_io,0173,False,True,1,1,0
+11157,readahead_expand,0174,False,True,1,1,0
+11158,page_cache_sync_ra,0174,False,True,5,5,0
+11160,force_page_cache_ra,0174,False,True,1,1,0
+11161,do_page_cache_ra,0174,False,True,1,1,0
+11162,page_cache_ra_order,0174,False,True,2,2,0
+11164,page_cache_ra_unbounded,0174,False,True,3,3,0
+11166,read_pages,0174,False,True,1,1,0
+11167,page_cache_async_ra,0174,False,True,3,3,0
+11170,ksys_readahead,0174,False,True,1,1,0
+11171,__x64_sys_readahead,0174,False,True,1,1,0
+11188,folio_activate,0174,False,True,2,2,0
+11191,folio_batch_move_lru,0174,False,True,1,1,0
+11195,folio_add_lru,0174,False,True,2,2,0
+11199,lru_add_drain_cpu,0174,False,True,6,6,0
+11204,folio_rotate_reclaimable,0174,False,True,2,2,0
+11207,folio_add_lru_vma,0174,False,True,2,2,0
+11208,deactivate_file_folio,0175,False,True,2,2,0
+11209,folio_deactivate,0175,False,True,2,2,0
+11210,folio_mark_lazyfree,0175,False,True,2,2,0
+11211,lru_add_drain_cpu_zone,0175,False,True,1,1,0
+11213,__lru_add_drain_all,0175,False,True,2,2,0
+11219,pagecache_isize_extended,0175,False,True,1,1,0
+11222,truncate_folio_batch_exceptionals,0175,False,True,1,1,0
+11224,truncate_inode_partial_folio,0175,False,True,3,3,0
+11231,clear_shadow_entries,0175,False,True,1,1,0
+11234,invalidate_inode_pages2,0175,False,True,1,1,0
+11337,__initstub__kmod_vmscan__730_7700_kswapd_init6,0177,False,False,1,0,not run
+11338,kswapd_init,0177,False,False,1,0,not run
+11340,kswapd,0177,False,True,8,8,0
+11341,prepare_kswapd_sleep,0177,False,True,1,1,0
+11342,pgdat_balanced,0177,False,False,1,0,not run
+11348,isolate_lru_folios,0177,False,False,1,0,not run
+11349,folio_putback_lru,0177,False,True,2,2,0
+11350,move_folios_to_lru,0177,False,True,2,2,0
+11353,kswapd_try_clear_hopeless,0177,False,True,2,2,0
+11354,kswapd_clear_hopeless,0177,False,True,1,1,0
+11357,__remove_mapping,0177,False,True,1,1,0
+11362,drop_slab,0177,False,True,1,1,0
+11365,reclaim_clean_pages_from_list,0177,False,False,1,0,not run
+11367,reclaim_pages,0177,False,True,3,2,0
+11369,try_to_free_pages,0177,False,True,4,4,0
+11373,wakeup_kswapd,0177,False,True,2,2,0
+11377,user_proactive_reclaim,0177,False,True,2,1,0
+11379,shrinker_free,0177,False,True,1,1,0
+11382,shrink_slab,0177,False,False,2,0,not run
+11393,shmem_get_folio_gfp,0177,False,True,2,2,0
+11394,shmem_add_to_page_cache,0177,False,True,1,1,0
+11395,shmem_inode_acct_blocks,0177,False,True,2,2,0
+11402,shmem_kernel_file_setup,0178,False,False,1,0,not run
+11405,shmem_file_llseek,0178,False,True,1,1,0
+11415,shmem_falloc_wait,0178,False,True,1,1,0
+11433,shmem_get_link,0178,False,True,1,1,0
+11438,shmem_file_setup_with_mnt,0178,False,False,1,0,not run
+11439,shmem_file_setup,0178,False,False,1,0,not run
+11444,shmem_partial_swap_usage,0178,False,True,1,1,0
+11446,shmem_unlock_mapping,0178,False,True,1,1,0
+11448,shmem_lock,0178,False,True,2,2,0
+11451,shmem_parse_one,0178,False,False,1,0,not run
+11452,shmem_parse_monolithic,0178,False,True,2,2,0
+11453,shmem_get_tree,0178,False,True,1,1,0
+11454,shmem_reconfigure,0178,False,True,2,1,0
+11456,shmem_put_super,0178,False,True,1,1,0
+11464,shmem_fh_to_dentry,0179,False,True,2,2,0
+11471,shmem_zero_setup,0179,False,False,1,0,not run
+11472,shmem_zero_setup_desc,0179,False,False,1,0,not run
+11484,mmap_action_prepare,0179,False,True,1,1,0
+11500,compat_vma_mmap,0179,False,True,1,1,0
+11501,__compat_vma_mmap,0179,False,True,1,1,0
+11510,sync_overcommit_as,0179,False,True,1,1,0
+11519,get_cmdline,0179,False,True,1,1,0
+11520,memcmp_pages,0179,False,True,1,1,0
+11541,__inc_zone_page_state,0180,False,True,1,1,0
+11545,__dec_zone_page_state,0180,False,True,1,1,0
+11552,cpu_vm_stats_fold,0180,False,True,1,1,0
+11559,refresh_cpu_vm_stats,0180,False,True,1,1,0
+11565,start_shepherd_timer,0180,False,True,1,1,0
+11571,zoneinfo_show,0180,False,True,2,1,0
+11582,frag_show,0180,False,True,2,1,0
+11588,bdi_register_va,0180,False,True,2,1,0
+11591,strict_limit_store,0180,False,True,1,1,0
+11594,max_bytes_store,0181,False,True,1,1,0
+11596,min_bytes_store,0181,False,True,1,1,0
+11598,max_ratio_fine_store,0181,False,True,1,1,0
+11600,max_ratio_store,0181,False,True,1,1,0
+11607,bdi_put,0181,False,True,1,1,0
+11610,bdi_init,0181,False,True,3,3,0
+11613,__initstub__kmod_backing_dev__599_490_bdi_class_init2,0181,False,True,1,1,0
+11616,early_init_on_free,0181,False,True,1,1,0
+11617,early_init_on_alloc,0181,False,True,1,1,0
+11620,cmdline_parse_core,0181,False,True,1,1,0
+11623,__initstub__kmod_mm_init__456_233_mm_compute_batch_init6,0181,False,False,1,0,not run
+11631,absent_pages_in_range,0181,False,False,1,0,not run
+11635,memmap_alloc,0181,False,False,2,0,not run
+11640,page_alloc_init_late,0181,False,False,2,0,not run
+11643,memblock_free_pages,0181,False,False,1,0,not run
+11645,mm_core_init_early,0181,False,False,1,0,not run
+11651,memmap_init_zone_range,0181,False,False,2,0,not run
+11654,calculate_node_totalpages,0181,False,False,2,0,not run
+11655,free_area_init_core,0181,False,False,2,0,not run
+11697,pcpu_alloc_area,0182,False,True,2,2,0
+11699,pcpu_create_chunk,0182,False,True,5,5,0
+11700,pcpu_populate_chunk,0182,False,True,3,2,0
+11702,pcpu_free_area,0182,False,True,2,2,0
+11706,pcpu_chunk_refresh_hint,0182,False,True,1,1,0
+11708,pcpu_get_pages,0182,False,True,1,1,0
+11711,pcpu_balance_workfn,0182,False,True,3,3,0
+11712,pcpu_balance_free,0182,False,True,5,5,0
+11713,pcpu_depopulate_chunk,0182,False,True,3,2,0
+11714,pcpu_chunk_depopulated,0182,False,True,1,1,0
+11720,pcpu_block_refresh_hint,0182,False,True,1,1,0
