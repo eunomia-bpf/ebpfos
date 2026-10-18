@@ -6,6 +6,24 @@ Run from the repository root:
 python3 tools/rt.py run --plan PLAN.json --work .build/RT/step --out results/RT-step
 ```
 
+The same command can prepare a retained native L1 image when a scoped source
+cut needs newer landed support or native declarations:
+
+```sh
+python3 tools/rt.py image --base RETAINED_LINUX_BUILD --native-set DECLARED.def \
+  --needed-native-set CUT_IMPORTS.def --pahole PAHOLE_1_31 \
+  --support-unit kernel/ebpfos/task_views \
+  --work BUILD/image --out RESULTS/image --jobs 4
+```
+
+`--support-unit` is repeatable for landed L1 units absent from the retained
+archive. The builder reuses configured compiler flags, rebuilds every retained
+object that depends on a changed frozen header, and links extra support units
+through Linux's normal initcall, BTF and boot-image tools. The optional import
+subset keeps the selected declarations' argument contracts and context flags.
+This command does not compile or admit a whole-image eBPF batch. Feed the output
+image and BTF to `source`, then use `run` for named link/unlink/rollback requests.
+
 This is the common entry point for global batches and caller-task versions.
 For a retained original-source list, use `python3 tools/rt.py source --help`;
 the [source pipeline](../../runtime/SOURCE.md) compiles, verifies, prepares and

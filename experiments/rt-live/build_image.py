@@ -10,11 +10,29 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 
+def support_command(base,source,original_source,stem,target):
+ """Reuse the configured C recipe for a newly landed L1 translation unit."""
+ saved=base/str(Path(stem).parent)/('.'+Path(stem).name+'.o.cmd')
+ retained=saved.is_file()
+ if not retained:saved=base/'kernel/ebpfos/.native_set.o.cmd'
+ args=shlex.split(saved.read_text().splitlines()[0].split(':=',1)[1].replace('$(pound)','#'))
+ args=[x for x in args if not x.startswith(('-Wp,-MMD,','-Wp,-MD,','-Wp,-MT,'))]
+ args=[x.replace(str(original_source),str(source)).replace(str(ROOT/'kernel'),str(source))for x in args]
+ args=[('-I'+str(base/x[2:]))if x.startswith('-I')and len(x)>2 and not Path(x[2:]).is_absolute()else x for x in args]
+ if not retained:
+  for i,arg in enumerate(args):
+   if arg.startswith(('-DKBUILD_','-D__KBUILD_')):
+    args[i]=arg.replace('kernel/ebpfos/native_set',stem).replace('native_set',Path(stem).name)
+ args[args.index('-o')+1]=str(target)
+ if not retained:args[-1]=str(source/(stem+'.c'))
+ return args
+
 def main():
  script_source=Path(__file__).read_bytes()
  p=argparse.ArgumentParser(description=__doc__)
  for name in ['work','out','base','native-set','pahole']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--needed-native-set',type=Path,help='Select required registrations while retaining their full declaration metadata')
+ p.add_argument('--support-unit',action='append',default=[],help='Additional landed L1 C unit,without .c; reuse its saved recipe or the configured native-set recipe')
  p.add_argument('--jobs',type=int,default=2);p.add_argument('--archive',type=Path);p.add_argument('--tool-source',type=Path);p.add_argument('--resume',action='store_true');a=p.parse_args()
  w=a.work.resolve();o=a.out.resolve();base=a.base.resolve();w.mkdir(exist_ok=a.resume);o.mkdir(parents=True,exist_ok=True)
  archive=a.archive.resolve() if a.archive else base/'vmlinux.a'
@@ -59,6 +77,13 @@ def main():
  original_source=(base/'source').resolve()
  objects={stem for stem in ['kernel/bpf/'+s for s in ['syscall','trampoline','btf','verifier']]+
           ['kernel/ebpfos/'+s for s in ['percpu_stores','percpu_arithmetic','locked_bits']]}
+ # Refresh the existing substrate together; new units may not yet be members
+ # of the retained archive. Their callers still rebuild by header dependency.
+ objects.update(str(Path(s).relative_to(base).with_suffix(''))for s in members
+                if Path(s).parent==base/'kernel/ebpfos')
+ objects.update(a.support_unit)
+ for stem in a.support_unit:
+  if not(source/(stem+'.c')).is_file():raise RuntimeError('missing frozen support source: '+stem)
  dependencies={};round_number=0
  while True:
   changed={str(original_source/path.relative_to(source)) for path in source.rglob('*.h')
@@ -83,38 +108,40 @@ def main():
  # The linker regenerates these two objects using the selected declarations.
  # Do not replace them again with objects compiled against the source default.
  objects-={'kernel/ebpfos/native_set','kernel/ebpfos/native_inline'}
- replacements=[];builds=[]
+ replacements=[];extras=[];builds=[]
  for stem in sorted(objects):
   suffix=str(base/(stem+'.o'))
-  if sum(s.endswith(suffix) for s in members)!=1:raise RuntimeError('archive must contain exactly one '+stem)
-  args=shlex.split((base/str(Path(stem).parent)/('.'+Path(stem).name+'.o.cmd')).read_text().splitlines()[0].split(':=',1)[1].replace('$(pound)','#'))
-  args=[x for x in args if not x.startswith(('-Wp,-MMD,','-Wp,-MD,','-Wp,-MT,'))]
-  args=[x.replace(str(original_source),str(source)).replace(str(ROOT/'kernel'),str(source)) for x in args]
-  args=[('-I'+str(base/x[2:])) if x.startswith('-I') and len(x)>2 and not Path(x[2:]).is_absolute() else x for x in args]
+  count=sum(s.endswith(suffix)for s in members)
+  if count!=1 and not(count==0 and stem in a.support_unit):raise RuntimeError('archive must contain exactly one '+stem)
   target=w/'objects'/(stem+'.o');target.parent.mkdir(parents=True,exist_ok=True)
-  args[args.index('-o')+1]=str(target)
+  args=support_command(base,source,original_source,stem,target)
   label=stem.replace('/','-')+'-build';log=o/(label+'.log.gz')
   completed=target.is_file() and log.is_file() and json.loads(gzip.decompress(log.read_bytes()).split(b'\n',1)[0])['rc']==0
   if not a.resume or not completed:builds.append((label,args))
-  replacements.append(suffix+'='+str(target))
+  if count:replacements.append(suffix+'='+str(target))
+  else:extras.append(target)
  with ThreadPoolExecutor(max_workers=max(1,a.jobs)) as pool:
   futures=[pool.submit(run,label,args,cwd=base) for label,args in builds]
   for future in futures:future.result()
- helper=w/'native_set';helper.mkdir(exist_ok=a.resume)
+ # Helpers invoke sibling programs and include headers across componentizer
+ # subdirectories. Preserve that relative tree,including dynamically selected
+ # siblings,just as the configured kernel source snapshot does.
  parent=run('parent-pin',['git','-C',ROOT,'rev-parse','HEAD']).decode().strip()
- tool_hashes={};pending=['relink_registered_image.py','prepare_global_vars.cpp']
- while pending:
-  name=pending.pop(0)
-  if name in tool_hashes:continue
-  data=(a.tool_source.resolve()/name).read_bytes() if a.tool_source else run('freeze-'+name,['git','-C',ROOT,'show',parent+':tools/componentizer/native_set/'+name])
-  (helper/name).parent.mkdir(parents=True,exist_ok=True)
-  (helper/name).write_bytes(data)
-  tool_hashes[name]=hashlib.sha256(data).hexdigest()
-  pending.extend(str(Path(name).parent/relative) for relative in re.findall(rb'^\s*#\s*include\s+"([^"]+)"',data,re.M) for relative in [relative.decode()])
- record=dict(kernel=pin,parent=parent,tools=tool_hashes,base=str(base),archive=str(archive),native_set=str(native),declarations=str(a.native_set.resolve()),replacements=replacements,canonical_inputs_copied=False)
+ tool_root=w/'tools';tool_root.mkdir(exist_ok=a.resume)
+ if a.tool_source:
+  import shutil
+  shutil.copytree(a.tool_source.resolve().parent,tool_root/'componentizer',dirs_exist_ok=True)
+ else:
+  data=run('freeze-linker-tree',['git','-C',ROOT,'archive',parent,'tools/componentizer'])
+  with tarfile.open(fileobj=io.BytesIO(data)) as t:t.extractall(w,filter='data')
+ helper=tool_root/'componentizer/native_set'
+ tool_hashes={str(path.relative_to(tool_root)):hashlib.sha256(path.read_bytes()).hexdigest()
+              for path in tool_root.rglob('*') if path.is_file()}
+ record=dict(kernel=pin,parent=parent,tools=tool_hashes,base=str(base),archive=str(archive),native_set=str(native),declarations=str(a.native_set.resolve()),replacements=replacements,extra_objects=list(map(str,extras)),canonical_inputs_copied=False)
  (o/'source-context.json.gz').write_bytes(gzip.compress(json.dumps(record,indent=2).encode()))
  args=['python3',helper/'relink_registered_image.py','--base',base,'--source',source,'--archive',archive,'--initcall-archive',archive,'--native-set',native,'--typed-globals','--output',w/'image','--raw',o/'image','--pahole',a.pahole.resolve()]
  for replacement in replacements:args+=['--replacement',replacement]
+ for extra in extras:args+=['--extra-object',extra]
  run('relink',args,cwd=ROOT)
  image=w/'image/arch/x86/boot/bzImage'
  (o/'ready.json.gz').write_bytes(gzip.compress(json.dumps(dict(image=str(image),sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode()))
