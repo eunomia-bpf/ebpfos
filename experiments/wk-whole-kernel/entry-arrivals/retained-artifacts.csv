@@ -1,0 +1,2 @@
+function,object_member,fields_member,ir_member
+tp_rcu_cond_sync,artifacts/entry/artifacts/tp_rcu_cond_sync/component.o,artifacts/entry/artifacts/tp_rcu_cond_sync/fields.tsv,artifacts/entry/artifacts/tp_rcu_cond_sync/component-final.bc

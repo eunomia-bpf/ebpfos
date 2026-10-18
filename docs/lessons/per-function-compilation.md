@@ -817,3 +817,5 @@ preserving the frozen relative layout reproduces all328 batch rows. The
 extends the existing [complete snapshot lesson](frozen-compiler-header-layout.md)
 with this observed reader dependency;the refused import gets no execution
 credit,and the canonical inputs remain borrowed in place.
+
+The [October18 newly arrived entry cohort](../../experiments/wk-whole-kernel/entry-arrivals/analysis.md) repeats own-body versus complete-load attribution:both emitted roots have explicit safe-body verdicts,but `uts_proc_notify` still fails its real `__ebpfos_storage_native___wake_up_common_lock` helper at instruction33 (possibly NULL trusted arg4). Only `tp_rcu_cond_sync` has a complete entry load andchecked link;neither has an observed execution hit. The adjacent per-subprogram/runtime-load CSVs andactual8 copy/arm verifier logs under `results/wk-entry-arrivals-20261018T062053Z/entry/runtime/` retain the evidence. Counting the two root successes as two links would conflate independently checked subprograms with their complete objects.

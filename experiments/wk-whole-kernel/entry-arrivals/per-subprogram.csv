@@ -1,0 +1,4 @@
+function,body,verdict,basis,instruction
+tp_rcu_cond_sync,tp_rcu_cond_sync,admitted,complete real-body load admitted,
+tp_rcu_cond_sync,__ebpfos_native_member_synchronize_srcu,admitted,explicit safe-body verifier message,
+uts_proc_notify,uts_proc_notify,admitted,no independent root check before load refusal,

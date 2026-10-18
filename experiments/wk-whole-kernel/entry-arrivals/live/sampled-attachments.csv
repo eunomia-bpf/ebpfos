@@ -1,0 +1,7 @@
+arm,function,version,slot,rc
+native,tp_rcu_cond_sync,0,0,0
+native,uts_proc_notify,0,1,0
+compiled,tp_rcu_cond_sync,1,0,0
+compiled,tp_rcu_cond_sync,2,16,0
+failure,tp_rcu_cond_sync,1,0,0
+failure,tp_rcu_cond_sync,2,16,0

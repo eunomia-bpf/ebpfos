@@ -1,0 +1,6 @@
+function,stage,cause,owner,instruction,processed,stop_subprogram,source_scope
+uts_proc_notify,actual entry load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,U/V,33,42,__ebpfos_storage_native___wake_up_common_lock,results/wk-entry-arrivals-20261018T062053Z/entry/runtime/compiled
+close_pipe_on_cpu,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-entry-arrivals-20261018T062053Z/entry/prepare
+__set_tracer_option,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-entry-arrivals-20261018T062053Z/entry/prepare
+ftrace_ops_assist_func,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-entry-arrivals-20261018T062053Z/entry/prepare
+trace_init_global_iter,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-entry-arrivals-20261018T062053Z/entry/prepare

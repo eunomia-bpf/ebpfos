@@ -1,0 +1,4 @@
+function,role,bytes,sha256,byte_identical,new_compiler_or_KVM_calls
+tp_rcu_cond_sync,object,68976,6ec2e8be1da3b80d68b5db5f3621d9de071d9e5067267e052ba2fd61a98b759b,True,0
+tp_rcu_cond_sync,fields,84,b3a962acd133f62eefe1c5cc7a3e8b55880265feab5cf6cbb98bef70ebdf30c2,True,0
+tp_rcu_cond_sync,ir,312136,60cba95dc124060a8cd0e0ec62647b6b73dcf833607bb382cb6126b8253e4af8,True,0

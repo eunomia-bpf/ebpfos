@@ -1,0 +1,9 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,tp_rcu_cond_sync,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,tp_rcu_cond_sync,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,tp_rcu_cond_sync,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,tp_rcu_cond_sync,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,uts_proc_notify,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,uts_proc_notify,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,uts_proc_notify,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,uts_proc_notify,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

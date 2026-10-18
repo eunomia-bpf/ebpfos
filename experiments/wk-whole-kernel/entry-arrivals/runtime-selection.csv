@@ -1,0 +1,7 @@
+function,offered,basis
+close_pipe_on_cpu,False,shared ordinary-entry preparer
+__set_tracer_option,False,shared ordinary-entry preparer
+ftrace_ops_assist_func,False,shared ordinary-entry preparer
+tp_rcu_cond_sync,True,shared ordinary-entry preparer
+uts_proc_notify,True,shared ordinary-entry preparer
+trace_init_global_iter,False,shared ordinary-entry preparer

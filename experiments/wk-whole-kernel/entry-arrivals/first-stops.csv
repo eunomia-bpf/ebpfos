@@ -1,0 +1,6 @@
+function,stage,cause,owner,instruction,diagnostic
+close_pipe_on_cpu,cold preparation,native_entry: no entry trace site,RT,,{}
+__set_tracer_option,cold preparation,native_entry: no entry trace site,RT,,{}
+ftrace_ops_assist_func,cold preparation,native_entry: no entry trace site,RT,,{}
+uts_proc_notify,actual entry load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,U/V,33,see actual copy/arm load logs
+trace_init_global_iter,cold preparation,native_entry: no entry trace site,RT,,{}
