@@ -92,3 +92,21 @@ counter or timing samples; per-name median/tail costs stay unavailable in
 [the cost extract](shared-readback-data/per-call-cost.csv). The archived source,
 plans, exact objects/cold binaries and all raw outputs remain untracked;
 analysis and small CSVs are committed before expanded copies retire.
+
+## Publication and retirement
+
+The framework change landed in `897f27bc0`. After its analysis and extracts
+reached `origin/main`, this lane removed2,440 expanded files from five owned
+paths:63,279,368 logical bytes,70,471,680 summed path-allocated bytes. These
+are inventory counts, not net freed-space measurements. No RT build tree
+remains. Exact candidates, cold binaries, source and plans stay in the checked
+input ZIP; all four boot exports and initial diagnostics stay in the output
+ZIP. Shared images and other lanes' files were untouched.
+
+Both archives passed CRC and unchanged-SHA checks after deletion. A temporary
+readback from the output ZIP ran the actual shared `check` implementation with
+only exported requests/results:12 differentials,2,208 syscall workload checks,
+two16-command histories ending native at depth0, and both absent-symbol
+refusals still pass. No guest ran during this replay. [Archive inventory](shared-readback-data/archives.csv),
+[removal](shared-readback-data/retirement.csv), [remaining builds](shared-readback-data/remaining-builds.csv)
+and [post-retirement readback](shared-readback-data/post-retirement-readback.csv).

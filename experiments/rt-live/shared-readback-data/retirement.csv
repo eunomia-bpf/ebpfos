@@ -1,0 +1,6 @@
+path,files,logical_bytes,summed_path_allocated_bytes,evidence_commit
+.build/rt-shared-readback-20261018-01,1769,62992624,67575808,897f27bc00fa0b86f034231bc0caec580e14fe02
+results/rt-shared-readback-20261018-01/diagnostics,2,527,8192,897f27bc00fa0b86f034231bc0caec580e14fe02
+results/rt-shared-readback-20261018-01/before,332,141959,1433600,897f27bc00fa0b86f034231bc0caec580e14fe02
+results/rt-shared-readback-20261018-01/build,3,1677,12288,897f27bc00fa0b86f034231bc0caec580e14fe02
+results/rt-shared-readback-20261018-01/final,334,142581,1441792,897f27bc00fa0b86f034231bc0caec580e14fe02
