@@ -108,3 +108,9 @@ per-process algorithm or usefulness result.
 
 Twelve shared report/source/environment/handoff host checks pass. They are
 diagnostics; the KVM receipts above supply the execution evidence.
+
+After `5c848f34a` was pushed, the remaining completed RT build tree and
+raw run directory were retired: 13,509 files / 234,020,585 logical bytes.
+[Retirement record](entry-classes-20261018-02-data/retirement.csv). Both compact
+receipt sets still validate 34 links and 170 entry checks after retirement.
+No RT build tree or active run from this step remains.
