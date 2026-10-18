@@ -1,0 +1,2 @@
+scope,mutation,previous_reader,shared_reader,detail
+host readback only,wrong candidate after rollback,accepted,rejected,named versions differ from applied transition history

@@ -64,7 +64,9 @@ public:
     auto next=selected;
     if(!error)for(auto &name:names){
      if(!seen.insert(name).second){outcomes.push_back(llvm::json::Object{{"function",name},{"reason","duplicate_request"},{"stage","selection"},{"errno",0},{"applied",false}});continue;}
-     if(op=="unlink"){bool changed=next.erase(name);outcomes.push_back(llvm::json::Object{{"function",name},{"reason",changed?"unlinked":"not_owned"},{"stage","selection"},{"errno",0},{"applied",bool(changed)}});}
+     if(op=="unlink"){
+      if(btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC)<=0){partial=true;outcomes.push_back(llvm::json::Object{{"function",name},{"reason","missing_native_entry"},{"stage","native_entry"},{"errno",-ENOENT},{"applied",false}});continue;}
+      bool changed=next.erase(name);outcomes.push_back(llvm::json::Object{{"function",name},{"reason",changed?"unlinked":"not_owned"},{"stage","selection"},{"errno",0},{"applied",bool(changed)}});}
      else{size_t position=0;auto r=prepare(name,*offered.rows,offered.supplied(),position);if(r.getInteger("errno").value_or(-EINVAL)){partial=true;}else{auto previous=next.find(name);bool changed=previous==next.end()||previous->second!=position;bool replaced=previous!=next.end()&&changed;next[name]=position;r["reason"]=replaced?"replaced":changed?"linked":"already_linked";r["candidate"]=int64_t(position);r["applied"]=changed;}outcomes.push_back(std::move(r));}
     }
     if(!error&&next!=selected){

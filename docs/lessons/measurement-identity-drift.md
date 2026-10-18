@@ -891,3 +891,14 @@ and repeat tables account for the other four real boots.
 
 
 The October18 [P binding-class continuation](../../experiments/p-asm-files/binding-next-20261018/analysis.md) initially reused an orchestration literal naming the previous retired tools directory. Its FileNotFoundError occurs before compilation; the retained initial-orchestration log records it. Retargeting the explicit run root and checking the new scope/identities avoids treating an old baseline as the current cut. The canonical inputs are borrowed unchanged; this failed host launch receives no execution or admission credit.
+
+
+## Shared runtime headline schema recurrence (2026-10-18)
+
+The [shared-reader report](../../experiments/rt-live/shared-readback-analysis.md)
+first counted own-admission CSVs using an `emitted` column those files did not
+have and produced a false zero headline. Before publication, the extractor
+was changed to read WK's committed `linked-coverage/functions.csv`; the frozen
+union is3,292 and RT gain0. The initial zero CSV remains in the raw diagnostic
+archive. A successful receipt parser is not evidence that its metadata schema
+matches the metric being reported; the separate KVM file checks were unchanged.

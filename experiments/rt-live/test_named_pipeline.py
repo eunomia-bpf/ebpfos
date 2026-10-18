@@ -56,3 +56,23 @@ with tempfile.TemporaryDirectory()as temporary:
  except RuntimeError:pass
  else:raise AssertionError('wrong restored version accepted')
  print('Same-name version history controls passed: 2')
+
+# Task and global runners consume the same transaction reader. Exercise task
+# candidate index zero, synchronous child drain and exact request/reply length.
+from runtime.transactions import check_replies
+import copy
+commands=[dict(op='link',functions=['body']),dict(op='exec'),dict(op='status'),dict(op='rollback')]
+linked=dict(errno=0,recovery_pending=False,active=['body'],bindings=[dict(function='body',candidate=0)])
+replies=[dict(op='link',functions=[dict(function='body',candidate=0,errno=0,applied=True)],**linked),dict(op='exec',errno=0,children_drained=True),dict(op='status',**linked),dict(op='rollback',errno=0,recovery_pending=False,active=[],bindings=[])]
+check_replies(commands,replies,require_bindings=True,scope="task")
+mutations=[]
+bad=copy.deepcopy(replies);bad[1]['children_drained']=False;mutations.append(bad)
+bad=copy.deepcopy(replies);bad[2]['bindings'].append(dict(function='body',candidate=0));mutations.append(bad)
+bad=copy.deepcopy(replies);bad[2]['active'].append('body');mutations.append(bad)
+bad=copy.deepcopy(replies);bad[2]['bindings'][0]['candidate']=1;mutations.append(bad)
+mutations.append(replies[:-1])
+for bad in mutations:
+ try:check_replies(commands,bad,require_bindings=True,scope="task")
+ except RuntimeError:pass
+ else:raise AssertionError('incomplete or changed task transcript accepted')
+print('Shared task transcript controls passed:',len(mutations)+1)

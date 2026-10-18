@@ -1,0 +1,3 @@
+scope,run,commands,history_depth,active
+retained KVM receipt readback; no new guest,ordinary-final,14,0,0
+retained KVM receipt readback; no new guest,observed-final,14,0,0

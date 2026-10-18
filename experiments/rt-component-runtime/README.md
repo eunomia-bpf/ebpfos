@@ -110,8 +110,13 @@ Declare per-command expectations with session `expect` entries (`errno`,
 `active_count`, etc.) and workload byte comparisons with `compare`.
 `table_checks` checks explicit CSV columns; `compare_tables` compares declared
 columns and explicitly excluded control kinds. Missing data or differences
-fail. `check --plan PLAN --out RAW` rechecks exported results without another
-boot. These are bounded differentials, not proofs for every argument. A plan
+fail. Both `run` and `batch` use the shared logical transaction reader. New
+`run` receipts retain each staged request list and check all replies, rollback
+versions and child drain, independently of optional plan expectations.
+`check --plan PLAN --out RAW` rechecks exported requests/results without another
+boot or surviving build tree. Older receipts lacking requests cannot establish
+this automatic history check. Pending recovery is not credited as a complete
+run. [Shared reader evidence](../rt-live/shared-readback-analysis.md). These are bounded differentials, not proofs for every argument. A plan
 with no declared comparisons earns no differential credit.
 
 Optional `RT_LINK_COUNT_PLAN`/`RT_LINK_COUNT_OBJECT` in a session's

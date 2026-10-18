@@ -72,28 +72,8 @@ def check_named(out, arm, commands):
  for i in range(len(statuses)):
   if read('workload-'+str(i)+'.log')!=reference:raise RuntimeError(arm+' workload differs from native at switch point '+str(i))
  replies=[json.loads(line)for line in read('command-replies.jsonl').splitlines()]if commands else[]
- if len(replies)!=len(commands):raise RuntimeError('missing named command reply')
- selected={};history=[]
- for command,reply in zip(commands,replies):
-  if reply.get('op')!=command['op']or reply.get('errno')!=command.get('expect_errno',0)or reply.get('recovery_errno')!=0 or reply.get('recovery_pending')!=False:
-   raise RuntimeError('named transition failed: '+json.dumps(reply))
-  before=dict(selected);op=command['op']
-  if reply.get('errno'):
-   if any(row.get('applied')for row in reply.get('functions',[])):raise RuntimeError('refused command reported applied changes')
-  elif op=='rollback':
-   if not history:raise RuntimeError('rollback acknowledged without a recorded transition')
-   selected=history.pop()
-  elif op in ['link','link_all','unlink']:
-   for outcome in reply.get('functions',[]):
-    if outcome.get('applied'):
-     if outcome.get('errno')!=0:raise RuntimeError('failed function reported applied')
-     if op=='unlink':selected.pop(outcome['function'],None)
-     else:selected[outcome['function']]=outcome.get('candidate')
-   if before!=selected:history.append(before)
-  if set(reply.get('active',[]))!=set(selected):raise RuntimeError('named active set differs from applied transition history')
-  if 'bindings'in reply:
-   declared={row['function']:row['candidate']for row in reply['bindings']}
-   if declared!=selected:raise RuntimeError('named versions differ from applied transition history')
+ from runtime.transactions import check_replies
+ check_replies(commands,replies)
  if commands:
   patches=list(csv.DictReader(read('entry-bytes.csv').decode().splitlines()))
   applied=any(outcome.get('applied')for reply in replies for outcome in reply.get('functions',[]))

@@ -1,0 +1,5 @@
+run,arm,checks,failures,groups,windows
+before,native,1104,0,2,12
+before,compiled,1104,0,2,12
+final,native,1104,0,2,12
+final,compiled,1104,0,2,12

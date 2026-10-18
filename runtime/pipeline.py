@@ -126,6 +126,8 @@ def run_plan(arguments):
         if job.get('scope','global')not in ['global','task']:raise ValueError('scope must be global or task')
     from runtime.catalogs import stage_sessions
     stage_sessions(sessions,base,work,files)
+    for i in range(len(sessions)):
+        packed(out/f'session-{i}-requests.jsonl.gz',(work/f'commands-{i}.jsonl').read_bytes())
     def launch(arm):
         lines=['/bin/busybox --install -s /bin','mkdir -p /tmp']
         if arm=='native':lines+=[plan['native']]
@@ -152,7 +154,19 @@ def check_plan(plan,out):
     for i,session in enumerate(sessions):
         if gzip.decompress((out/'compiled'/f'session-{i}/rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError('session failed: '+str(i))
         results=[json.loads(line)for line in gzip.decompress((out/'compiled'/f'session-{i}/commands.jsonl.gz').read_bytes()).decode().splitlines()]
+        # Read the actual staged requests, so replay does not depend on a
+        # retired build tree and publication cannot escape history checking.
+        request_file=out/f'session-{i}-requests.jsonl.gz'
+        if request_file.is_file():requests=gzip.decompress(request_file.read_bytes()).decode()
+        else:
+            raise RuntimeError('missing staged named requests: '+str(request_file))
+        commands=[json.loads(line)for line in requests.splitlines()if line.strip()]
         expected=session.get('expect',[])
+        for index,rule in enumerate(expected):
+            if 'errno'in rule:commands[index]['expect_errno']=rule['errno']
+        from runtime.transactions import check_replies
+        receipt=check_replies(commands,results,require_bindings=True,scope=session.get("scope","global"))
+        packed(out/f'session-{i}-transactions.json.gz',json.dumps(receipt).encode())
         for index,rule in enumerate(expected):
             row=results[index]
             for key,value in rule.items():
