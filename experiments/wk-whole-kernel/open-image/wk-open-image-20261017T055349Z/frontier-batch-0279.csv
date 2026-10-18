@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+17872,pty_resize,1,rejected,-22,ownership: # must be referenced or trusted,82,82,U
+17873,pty_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17874,pty_set_lock,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,4,V
+17875,pty_set_pktmode,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,3,V
+17876,pty_signal,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+17877,pty_install,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17878,pty_remove,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,16,16,V
+17879,pty_bsd_ioctl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17880,ptm_open_peer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17881,pm_set_vt_switch,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17882,vt_event_post,1,rejected,-22,ownership: # must be referenced or trusted,17,17,U
+17883,vt_waitactive,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17884,__vt_event_queue,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+17885,__vt_event_wait,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+17886,vt_ioctl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17887,vt_kdsetmode,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17888,vt_setactivate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17889,vt_reldisp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17890,vt_disallocate_all,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+17891,vt_disallocate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17892,vt_resizex,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17893,vt_event_wait_ioctl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17894,complete_change_console,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17895,reset_vc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17896,vc_SAK,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17897,change_console,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17898,vt_move_to_console,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17899,vcs_make_sysfs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17900,vcs_remove_sysfs,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+17901,vcs_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17902,vcs_lseek,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17903,vcs_read,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17904,vcs_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17905,vcs_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+17906,vcs_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17907,vcs_release,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+17908,vcs_fasync,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17909,vcs_poll_data_get,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17910,vcs_notifier,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,7,V
+17911,set_selection_kernel,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17912,clear_selection,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17913,sel_pos,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17914,paste_selection,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17915,vc_is_sel,1,admitted,0,,,,
+17916,sel_loadlut,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17917,set_selection_user,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17918,vt_get_leds,1,rejected,-22,ownership: # must be referenced or trusted,16,16,U
+17919,unregister_keyboard_notifier,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+17920,register_keyboard_notifier,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+17921,kd_mksound,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17922,kd_sound_helper,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17923,kbd_event,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17924,kbd_match,1,admitted,0,,,,
+17925,kbd_connect,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17926,kbd_disconnect,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17927,kbd_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17928,kbd_update_leds_helper,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17929,kbd_bh,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17930,put_queue,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17931,do_compute_shiftstate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17932,k_unicode,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17933,k_self,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17934,k_fn,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17935,k_spec,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
