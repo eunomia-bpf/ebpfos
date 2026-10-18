@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renamed file-static reads bind only to the same native C declaration."""
+"""Renamed file-static storage binds to the same native C declaration."""
 import argparse
 import gzip
 import json
@@ -23,6 +23,8 @@ int main(void){return observe(1);}
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for key in ['encoder','before','after','out']:parser.add_argument('--'+key,type=Path,required=True)
+    parser.add_argument('--before-has-source-lookup',action='store_true',
+                        help='compare against the existing read-use-only lookup')
     args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True);commands=[];rows=[]
     def run(label,argv,allow=False):
         argv=list(map(str,argv));result=subprocess.run(argv,capture_output=True)
@@ -35,10 +37,19 @@ def main():
     run('generator',['clang++-18','-std=c++17','-I'+str(root/'kernel/tools/lib'),'-I'+str(root/'kernel/tools/include'),
         Path(__file__).with_name('test_direct_storage.cpp'),'-l:libbpf.so.1','-lelf','-lz','-o',generator])
     names={'flags','states','numbers','matrix','record','scalar'}
-    for case in ['poc','unrelated-spelling','existing','checksum','line','name','local-scope','writer','escape','duplicate-source','extent','type']:
+    use_cases={'writer':'scalar','escape':'numbers','call':'numbers',
+               'publication':'scalar','atomic':'scalar','volatile-store':'scalar',
+               'pointer-store':'record'}
+    for case in ['poc','unrelated-spelling','existing','checksum','line','name','local-scope',
+                 *use_cases,'duplicate-source','extent','type']:
         folder=args.out/case;folder.mkdir(exist_ok=True);source=SOURCE
         if case=='writer':source+='void change(void){scalar=0;}\n'
         if case=='escape':source+='void sink(word *p){asm volatile(""::"r"(p):"memory");} void escape(void){sink(numbers);}\n'
+        if case=='call':source+='word consume(const word *p){return p[0];} word called(void){return consume(numbers);}\n'
+        if case=='publication':source+='word *publish(void){return &scalar;}\n'
+        if case=='atomic':source+='word atomic_change(word v){return __atomic_fetch_add(&scalar,v,__ATOMIC_RELAXED);}\n'
+        if case=='volatile-store':source+='void volatile_change(word v){*(volatile word *)&scalar=v;}\n'
+        if case=='pointer-store':source+='void pointer_change(const char *v){record.name=v;}\n'
         if case=='local-scope':source=source.replace('static word scalar=41;','').replace('word observe(word i){','word observe(word i){static word scalar=41;')
         file=folder/'source.c';file.write_text(source)
         run(case+'-native',['clang-18','-g','-gdwarf-5','-O0','-no-pie',file,'-o',folder/'native'])
@@ -64,24 +75,28 @@ def main():
             start=re.search(r'^@',text,re.M).start()
             text=text[:start]+line.replace('@scalar.source.314','@another_source_allocation',1)+'\n'+text[start:]
         (folder/'input.ll').write_text(text)
-        expected=names if case in ['poc','unrelated-spelling','existing']else set()if case in ['checksum','line']else names-{'numbers'}if case=='escape'else names-{'scalar'}
+        functions=re.findall(r'^define [^\n]*@(\w+)\(',text,re.M)
+        expected=names if case in ['poc','unrelated-spelling','existing',*use_cases]else set()if case in ['checksum','line']else names-{'scalar'}
         for arm,tool in [('before',args.before),('after',args.after)]:
             output=folder/(arm+'.bc');result=run(case+'-'+arm,[tool.resolve(),folder/'input.ll',folder/'typed-image',output])
             bindings=json.loads(result.stdout);bound={row['symbol']for row in bindings if row['status']=='typed kernel symbol'}
-            wanted=names if case=='existing'else expected if arm=='after'else set()
+            if arm=='after' or (arm=='before' and args.before_has_source_lookup):
+                wanted=expected
+                if arm=='before' and case in use_cases:wanted=names-{use_cases[case]}
+            else:wanted=names if case=='existing'else set()
             assert bound==wanted,(case,arm,bound,wanted,bindings)
             run(case+'-'+arm+'-text',['llvm-dis-18',output,'-o',folder/(arm+'.ll')])
             restored=(folder/(arm+'.ll')).read_text()
             for native,old in spelling.items():
                 if native in bound:restored=re.sub(r'@'+re.escape(native)+r'(?=[^a-zA-Z0-9_.$]|$)','@'+old,restored)
             (folder/(arm+'-projected.ll')).write_text(restored)
-            run(case+'-'+arm+'-functions',['llvm-diff-18',folder/'input.ll',folder/(arm+'-projected.ll'),'observe','main'])
+            run(case+'-'+arm+'-functions',['llvm-diff-18',folder/'input.ll',folder/(arm+'-projected.ll'),*functions])
             strict=folder/(arm+'-strict.bc');result=run(case+'-'+arm+'-strict',[tool.resolve(),folder/'input.ll',folder/'typed-image',strict,'--require-bound'],True)
             assert (result.returncode==0)==(wanted==names),(case,arm,result.returncode)
             if result.returncode:assert result.returncode==6 and not strict.exists()
             repeat=folder/(arm+'-repeat.bc');run(case+'-'+arm+'-repeat',[tool.resolve(),output,folder/'typed-image',repeat])
             run(case+'-'+arm+'-idempotent',['llvm-diff-18',output,repeat])
-            rows.append(dict(case=case,arm=arm,bound=len(bound),source_functions_preserved=2,strict_rc=result.returncode,executed=False))
+            rows.append(dict(case=case,arm=arm,bound=len(bound),source_functions_preserved=len(functions),strict_rc=result.returncode,executed=False))
     (args.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n')
     print(json.dumps(rows))
 

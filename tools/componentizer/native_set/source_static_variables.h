@@ -17,9 +17,11 @@
 
 namespace ebpfos::native_set {
 // Compiler-local symbol suffixes are not C declaration identities. Match only
-// read-only uses of a file-static declaration with an exact source checksum,
+// a file-static declaration with an exact source checksum,
 // C name and line, then require one real native allocation. Ordinary storage
 // binding still checks its complete BTF/source type, section and extent.
+// Calls, stores and escaping addresses do not change that identity. Their
+// ordinary value, access, lifetime and writer checks remain separate.
 class SourceStaticVariables {
 public:
   using Key=std::tuple<std::string,unsigned,std::string>;
@@ -72,24 +74,6 @@ public:
     return Key{entry.Checksum.digest().str().str(),unsigned(*number),name};
   }
 private:
-  static bool readUses(llvm::GlobalVariable &global) {
-    using namespace llvm;
-    SmallVector<Value *,16> work{&global};SmallPtrSet<Value *,16> seen;
-    for(unsigned n=0;n<work.size();++n) {
-      auto *value=work[n];if(!seen.insert(value).second)continue;
-      for(auto *user:value->users()) {
-        if(auto *load=dyn_cast<LoadInst>(user)) {
-          if(load->getPointerOperand()==value)continue;
-        } else if(auto *gep=dyn_cast<GEPOperator>(user)) {
-          if(gep->getPointerOperand()==value) {work.push_back(cast<Value>(user));continue;}
-        } else if(auto *cast=dyn_cast<BitCastOperator>(user)) {
-          if(cast->getOperand(0)==value) {work.push_back(llvm::cast<Value>(user));continue;}
-        }
-        return false;
-      }
-    }
-    return true;
-  }
   void load() {
     using namespace llvm;
     loaded=true;if(!path || !*path)return;
@@ -129,7 +113,7 @@ public:
   SourceStaticVariables(const char *image,const StaticDataIdentities &objects):path(image),allocations(objects) {}
   std::optional<std::string> find(llvm::GlobalVariable &global) {
     if(global.getAddressSpace() || global.isThreadLocal() ||
-        !global.getValueType()->isSized() || !readUses(global))return {};
+        !global.getValueType()->isSized())return {};
     auto key=sourceKey(global);if(!key)return {};
     for(auto &other:global.getParent()->globals())
       if(&other!=&global && sourceKey(other)==key)return {};

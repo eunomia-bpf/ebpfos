@@ -1,0 +1,11 @@
+cause,live_allocations,roots
+missing or ambiguous image VAR,929,780
+no persistent allocation,412,187
+no binding row,265,196
+runtime capture is not immutable after boot,186,186
+physical layout mismatch,99,65
+uncomposed variable contract,92,86
+source layout mismatch,37,36
+unproved flexible allocation access,9,9
+runtime capture has non-read uses,6,5
+unproved runtime capture,6,6
