@@ -1,0 +1,8 @@
+attempt,stage,KVM_boots,complete_objects,linked,outcome
+source-before,KVM admission,1,112,,all complete loads admitted
+source-after,KVM admission,1,112,,all complete loads admitted
+initial-controller-build,host bootstrap,0,,0,frozen source omitted field_authority.h; fixed complete header capture
+native-printf-before,KVM workload,1,,0,incorrect printf exit-status expectation; failed before publication
+native-printf-after,KVM workload,1,,0,incorrect printf exit-status expectation; failed before publication
+runtime-before,native and compiled KVM,2,,38,3504 native-equal workload checks; 190 entry checks
+runtime-after,native and compiled KVM,2,,41,3504 native-equal workload checks; 205 entry checks

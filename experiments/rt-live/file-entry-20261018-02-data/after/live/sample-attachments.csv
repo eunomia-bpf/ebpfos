@@ -1,0 +1,4 @@
+function,version,slot,rc
+read_null,1,0,0
+write_full,1,1,0
+write_null,1,2,0

@@ -1086,3 +1086,12 @@ The [P binding-class continuation/controls](../../experiments/p-asm-files/bindin
 
 
 The [October18 C-source intake/CSVs](../../experiments/p-asm-files/source-prototypes-20261018/analysis.md) finds the live `.build/kernel-x86_64` saved commands use GCC;the retained configured Clang image has the identical `.config`. Replay its actual Clang command rather than feeding LLVM plugin flags to GCC;the shared source compiler now rejects a GCC recipe before launch. The first frozen Python reader also lacks sibling `wk-busybox-open/scoped.py`. Restoring the complete Python dependencies from the same e98bb0237 pin fixes setup before any compiler or verifier result;the failure remains compressed. Two old source units differ from current L1 plumbing and remain identified in the frontend CSV;all five linked scheduler sources match current bytes.
+
+
+The [RT user-address entry replay](../../experiments/rt-live/file-entry-20261018-02-analysis.md)
+first captures only runtime/ and experiments/rt-live/ C++ sources. The cold
+controller includes tools/componentizer/idioms/field_authority.h through a
+relative path and fails before KVM. Capture that complete committed relative
+header tree as well;do not silently borrow another lane's pending task-service
+changes. Both final paired controllers then build against that same snapshot.
+The failed build remains a host diagnostic,not an admission or execution.

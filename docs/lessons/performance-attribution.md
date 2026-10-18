@@ -719,3 +719,13 @@ multiple-version reuse refuses. Raw:`results/wk-framework-task-resident-cost-202
 with adjacent load,binding andcommand-cost CSVs.
 
 The [shared resident-version evolution/CSVs](../../experiments/eval/framework-task-resident-evolution/analysis.md) distinguish offering a catalog from selecting an already checked candidate. A catalog re-offer causes a real load. The generic task service now exposes its existing verified candidate leases;five KVM boots retain two preflight bodies per resident service and check exact candidate numbers throughout. Warm view composition/selection still costs237µs API median,not an isolated pause or the single-view rollback's32.5µs. The15.9% adverse full-job decision and native-only drift remain visible;zero proposals are kept. Selecting retained versions does not itself establish application benefit or zero per-call overhead. Native restoration/noop cost rows also explicitly exclude fresh target loads.
+
+
+The [RT user-address workload](../../experiments/rt-live/file-entry-20261018-02-analysis.md)
+initially expects BusyBox printf to fail on /dev/full. Both initial native
+workloads stop before publication;the exact host BusyBox also returns0 with
+no stderr,while BusyBox dd returns1 and reports the failed write. Use the
+latter error-reporting workload and rerun complete native/compiled pairs;
+never treat that fixture correction as a compiler gain or omit the failed
+native attempts. The final bounded workload equality and96 counted ordinary
+calls do not supply per-call timings or exhaustive function differentials.

@@ -146,3 +146,20 @@ checked16-byte memory input. Complete canonical IR and that exact extent are
 checked;the before plugin reproduces both old harness stops.26 positive/39
 excluded final controls pass;the before arm excludes the new marker case.
 No call witness,individual differential or per-call price is inferred.
+
+
+## An unused user-address contract survived to the native prototype, October18
+
+The [RT112-entry replay](../../experiments/rt-live/file-entry-20261018-02-analysis.md)
+reproduces read_null/write_full/write_null complete admissions followed by
+L1-EPROTOTYPE. Their wholly unused user buffers retain arg:address metadata,
+which blocked the existing zero-word ABI. Allow that annotation only when
+there are no executable argument uses;retain logical source types,argument
+producer effects,and all used or context-tagged arguments. Both112-root
+arms admit/emit112;only those3 load objects change. Shared switching grows
+38→41 active together and the checked union3,381→3,384,with32 actual ordinary
+BusyBox calls to each new function.27 positive/41 excluded argument cases and
+11 reader controls pass. The native/kernel/verifier contract is unchanged.
+The shared reporter also keeps successful candidate-verifier transcripts
+separate from a later cold-link errno;the previous no_diagnostic labels for
+these3 refusals were an attribution bug,not a verifier failure.

@@ -1,0 +1,7 @@
+category,functions
+program_load:btf_prototype,43
+program_load:koperation_registration,15
+program_load:program_context,6
+program_load:offset_bounds,3
+program_load:attachment,2
+program_load:pointer_provenance,2

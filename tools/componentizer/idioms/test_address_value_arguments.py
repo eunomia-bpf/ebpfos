@@ -134,6 +134,24 @@ define internal i64 @forward(ptr %output, ptr %input) !dbg !20 {
         ('unused-nonnull', 'ret i64 %n', '', 'nonnull', None, '', True),
         ('unused-inferred-nonnull', 'ret i64 %n', '', '"ebpfos.inferred.nonnull"', None, '', True),
         ('live-inferred-nonnull', plain, '', '"ebpfos.inferred.nonnull"', None, '', False),
+        ('unused-address-tag', 'call void @llvm.dbg.value(metadata ptr %a, metadata !10, metadata !DIExpression())\n ret i64 %n', '''
+declare void @llvm.dbg.value(metadata, metadata, metadata)
+!10 = !DILocalVariable(name: "a", arg: 1, scope: !4, file: !1, line: 1, type: !3, annotations: !11)
+!11 = !{!12}
+!12 = !{!"btf_decl_tag", !"arg:address"}
+''', '', None, '', True),
+        ('observed-address-tag', 'call void @llvm.dbg.value(metadata ptr %a, metadata !10, metadata !DIExpression())\n' + plain, '''
+declare void @llvm.dbg.value(metadata, metadata, metadata)
+!10 = !DILocalVariable(name: "a", arg: 1, scope: !4, file: !1, line: 1, type: !3, annotations: !11)
+!11 = !{!12}
+!12 = !{!"btf_decl_tag", !"arg:address"}
+''', '', None, '', False),
+        ('unused-context-tag', 'call void @llvm.dbg.value(metadata ptr %a, metadata !10, metadata !DIExpression())\n ret i64 %n', '''
+declare void @llvm.dbg.value(metadata, metadata, metadata)
+!10 = !DILocalVariable(name: "a", arg: 1, scope: !4, file: !1, line: 1, type: !3, annotations: !11)
+!11 = !{!12}
+!12 = !{!"btf_decl_tag", !"arg:ctx"}
+''', '', None, '', False),
         ('unused-local-tag', 'call void @llvm.dbg.value(metadata ptr %a, metadata !10, metadata !DIExpression())\n ret i64 %n', '''
 declare void @llvm.dbg.value(metadata, metadata, metadata)
 !10 = !DILocalVariable(name: "a", arg: 1, scope: !4, file: !1, line: 1, type: !3, annotations: !7)

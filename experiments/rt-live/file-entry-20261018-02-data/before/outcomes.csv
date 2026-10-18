@@ -1,0 +1,113 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+1,LZ4_setStreamDecode,lib/lz4,emitted,0,program_load,value -2147483648 makes mem pointer be out of bounds,program_load:offset_bounds,-22,candidate2.verifier.gz
+5,ZSTD_frameHeaderSize_internal,lib/zstd/decompress,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate3.verifier.gz
+6,ZSTD_getDictID_fromDict,lib/zstd/decompress,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate1.verifier.gz
+8,ZSTD_getcBlockSize,lib/zstd/decompress,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate4.verifier.gz
+252,__get_old_timespec32,kernel/time,emitted,0,program_load,sleepable global function __get_old_timespec32() called in non-sleepable prog,program_load:program_context,-22,candidate5.verifier.gz
+317,__probestub_file_check_and_advance_wb_err,mm,emitted,1,linked,linked,linked,0,
+335,__probestub_xdp_bulk_tx,kernel/bpf,emitted,1,linked,linked,linked,0,
+338,__probestub_xdp_exception,kernel/bpf,emitted,1,linked,linked,linked,0,
+349,__thermal_thresholds_cmp,drivers/thermal,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate12.verifier.gz
+355,__x64_sys_ni_syscall,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+383,acpi_fan_speed_cmp,drivers/acpi,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate16.verifier.gz
+400,acpi_ut_generate_checksum,drivers/acpi/acpica,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate15.verifier.gz
+413,ap_starting,arch/x86/kernel,emitted,0,program_load,kfunc btf_id 41304 is not registered as a KOperation,program_load:koperation_registration,-2,candidate18.verifier.gz
+421,arch_cpu_idle_enter,arch/x86/kernel,emitted,0,program_load,kfunc btf_id 41305 is not registered as a KOperation,program_load:koperation_registration,-2,candidate17.verifier.gz
+440,atkbd_set_force_release,drivers/input/keyboard,emitted,1,linked,linked,linked,0,
+454,bad_file_open,fs,emitted,1,linked,linked,linked,0,
+455,bad_inode_atomic_open,fs,emitted,1,linked,linked,linked,0,
+461,bad_inode_tmpfile,fs,emitted,1,linked,linked,linked,0,
+477,bpf_dynptr_is_rdonly,kernel/bpf,emitted,0,program_load,arg#0 expected pointer to stack or const struct bpf_dynptr,program_load:btf_prototype,-22,candidate27.verifier.gz
+478,bpf_dynptr_size,kernel/bpf,emitted,0,program_load,arg#0 expected pointer to stack or const struct bpf_dynptr,program_load:btf_prototype,-22,candidate28.verifier.gz
+488,bpf_ebpfos_x86_cpuid,kernel/ebpfos,emitted,0,program_load,kfunc btf_id 41200 is not registered as a KOperation,program_load:koperation_registration,-2,candidate30.verifier.gz
+489,bpf_ebpfos_x86_invlpg,kernel/ebpfos,emitted,0,program_load,kfunc btf_id 41227 is not registered as a KOperation,program_load:koperation_registration,-2,candidate29.verifier.gz
+490,bpf_ebpfos_x86_rdseed64,kernel/ebpfos,emitted,0,program_load,kfunc btf_id 41365 is not registered as a KOperation,program_load:koperation_registration,-2,candidate31.verifier.gz
+491,bpf_ebpfos_x86_rdtscp,kernel/ebpfos,emitted,0,program_load,kfunc btf_id 41367 is not registered as a KOperation,program_load:koperation_registration,-2,candidate32.verifier.gz
+492,bpf_ebpfos_x86_reload_cr3,kernel/ebpfos,emitted,0,program_load,kfunc btf_id 41378 is not registered as a KOperation,program_load:koperation_registration,-2,candidate33.verifier.gz
+511,bpf_jit_compile,kernel/bpf,emitted,1,linked,linked,linked,0,
+520,bpf_map_fd_sys_lookup_elem,kernel/bpf,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate34.verifier.gz
+543,bpf_struct_ops_id,kernel/bpf,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate37.verifier.gz
+544,bpf_struct_ops_link_release,kernel/bpf,emitted,1,linked,linked,linked,0,
+553,bpf_vlog_reset,kernel/bpf,emitted,0,program_load,sleepable global function bpf_vlog_reset() called in non-sleepable prog,program_load:program_context,-22,candidate40.verifier.gz
+554,bpffs_obj_open,kernel/bpf,emitted,1,linked,linked,linked,0,
+558,btf_sec_info_cmp,kernel/bpf,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate41.verifier.gz
+582,cmp_subprogs,kernel/bpf,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate44.verifier.gz
+587,component_compare_dev,drivers/base,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate45.verifier.gz
+588,component_compare_of,drivers/base,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate48.verifier.gz
+589,con_close,drivers/tty/vt,emitted,1,linked,linked,linked,0,
+590,con_open,drivers/tty/vt,emitted,1,linked,linked,linked,0,
+592,copy_from_kernel_nofault_allowed,arch/x86/mm,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate51.verifier.gz
+614,cpuidle_setup_broadcast_timer,drivers/cpuidle,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate52.verifier.gz
+622,cr4_update_pce,arch/x86/mm,emitted,0,program_load,kfunc btf_id 41301 is not registered as a KOperation,program_load:koperation_registration,-2,candidate53.verifier.gz
+639,device_match_fwnode,drivers/base,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate54.verifier.gz
+640,device_match_of_node,drivers/base,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate55.verifier.gz
+641,device_match_type,drivers/base,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate56.verifier.gz
+646,devm_irq_desc_release,kernel/irq,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate57.verifier.gz
+648,devm_kmalloc_match,drivers/base,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate58.verifier.gz
+649,devm_memremap_match,kernel,emitted,0,program_load,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate59.verifier.gz
+651,devm_pages_release,drivers/base,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate60.verifier.gz
+653,devm_resource_match,kernel,emitted,0,program_load,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate61.verifier.gz
+663,dmam_pool_match,mm,emitted,0,program_load,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate62.verifier.gz
+713,faux_device_destroy,drivers/base,emitted,1,linked,linked,linked,0,
+724,flush_tlb_one_user,arch/x86/mm,emitted,0,program_load,kfunc btf_id 41227 is not registered as a KOperation,program_load:koperation_registration,-2,candidate63.verifier.gz
+735,free_kernel_image_pages,arch/x86/mm,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate64.verifier.gz
+748,func_ptr_is_kernel_text,kernel,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate65.verifier.gz
+769,get_timespec64,kernel/time,emitted,0,program_load,sleepable global function get_timespec64() called in non-sleepable prog,program_load:program_context,-22,candidate68.verifier.gz
+785,hid_parser_reserved,drivers/hid,emitted,1,linked,linked,linked,0,
+789,hung_up_tty_compat_ioctl,drivers/tty,emitted,1,linked,linked,linked,0,
+790,hung_up_tty_fasync,drivers/tty,emitted,1,linked,linked,linked,0,
+791,hung_up_tty_ioctl,drivers/tty,emitted,1,linked,linked,linked,0,
+792,hung_up_tty_poll,drivers/tty,emitted,1,linked,linked,linked,0,
+825,intel_find_matching_signature,arch/x86/kernel/cpu/microcode,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate79.verifier.gz
+845,invalid_folio_referenced_vma,mm,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate80.verifier.gz
+846,invalid_migration_vma,mm,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate81.verifier.gz
+847,invalid_mkclean_vma,mm,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate84.verifier.gz
+871,is_bound_to_driver,drivers/base,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate82.verifier.gz
+875,is_vmalloc_addr,mm,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate83.verifier.gz
+876,is_vmalloc_or_module_addr,mm,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate85.verifier.gz
+883,kernel_fpu_end,arch/x86/kernel/fpu,emitted,0,program_load,kfunc btf_id 41306 is not registered as a KOperation,program_load:koperation_registration,-2,candidate86.verifier.gz
+890,kfunc_desc_cmp_by_id_off,kernel/bpf,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate89.verifier.gz
+891,kfunc_desc_cmp_by_imm_off,kernel/bpf,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate90.verifier.gz
+897,kmsg_release,fs/proc,emitted,1,linked,linked,linked,0,
+910,kthread_complete_and_exit,kernel,emitted,0,program_load,Attaching fexit/fsession/fmod_ret to __noreturn function 'kthread_complete_and_exit' is rejected.,program_load:attachment,-22,candidate91.verifier.gz
+926,local_touch_nmi,arch/x86/kernel,emitted,0,program_load,kfunc btf_id 41305 is not registered as a KOperation,program_load:koperation_registration,-2,candidate92.verifier.gz
+992,n_null_write,drivers/tty,emitted,1,linked,linked,linked,0,
+1005,no_open,fs,emitted,1,linked,linked,linked,0,
+1011,noop_fsync,fs,emitted,1,linked,linked,linked,0,
+1060,perf_addr_filter_vma_adjust,kernel/events,emitted,1,linked,linked,linked,0,
+1067,perf_sample_event_took,kernel/events,emitted,0,program_load,kfunc btf_id 41301 is not registered as a KOperation,program_load:koperation_registration,-2,candidate103.verifier.gz
+1074,phys_mem_access_prot_allowed,arch/x86/mm/pat,emitted,1,linked,linked,linked,0,
+1087,platform_device_put,drivers/base,emitted,1,linked,linked,linked,0,
+1097,power_supply_match_device_fwnode,drivers/power/supply,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate110.verifier.gz
+1098,power_supply_reg_notifier,drivers/power/supply,emitted,1,linked,linked,linked,0,
+1099,power_supply_unreg_notifier,drivers/power/supply,emitted,1,linked,linked,linked,0,
+1115,prog_fd_array_sys_lookup_elem,kernel/bpf,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate111.verifier.gz
+1131,pty_set_lock,drivers/tty,emitted,0,program_load,sleepable global function pty_set_lock() called in non-sleepable prog,program_load:program_context,-22,candidate114.verifier.gz
+1146,rcu_read_unlock_strict,kernel/rcu,emitted,0,program_load,Attaching tracing programs to function 'rcu_read_unlock_strict' is rejected.,program_load:attachment,-22,candidate113.verifier.gz
+1149,rcu_segcblist_get_seglen,kernel/rcu,emitted,0,program_load,math between mem pointer and register with unbounded min value is not allowed,program_load:offset_bounds,-22,candidate112.verifier.gz
+1153,read_null,drivers/char,emitted,0,cold_link,entry_check,cold_link:entry_check,-91,candidate115.verifier.gz
+1166,register_keyboard_notifier,drivers/tty/vt,emitted,1,linked,linked,linked,0,
+1167,register_vt_notifier,drivers/tty/vt,emitted,1,linked,linked,linked,0,
+1171,remap_pfn_range_complete,mm,emitted,1,linked,linked,linked,0,
+1172,remap_verify_area,fs,emitted,1,linked,linked,linked,0,
+1188,run_ktimerd,kernel,emitted,0,program_load,kfunc btf_id 41305 is not registered as a KOperation,program_load:koperation_registration,-2,candidate125.verifier.gz
+1200,sched_set_normal,kernel/sched,emitted,1,linked,linked,linked,0,
+1201,sched_setattr,kernel/sched,emitted,1,linked,linked,linked,0,
+1202,sched_setattr_nocheck,kernel/sched,emitted,1,linked,linked,linked,0,
+1216,serial_base_ctrl_device_remove,drivers/tty/serial,emitted,1,linked,linked,linked,0,
+1218,serial_match_port,drivers/tty/serial,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate134.verifier.gz
+1252,shmem_match,mm,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate135.verifier.gz
+1285,static_call_site_cmp,kernel,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate136.verifier.gz
+1306,task_work_func_match,kernel,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate137.verifier.gz
+1307,task_work_match,kernel,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate138.verifier.gz
+1400,unregister_keyboard_notifier,drivers/tty/vt,emitted,1,linked,linked,linked,0,
+1401,unregister_vt_notifier,drivers/tty/vt,emitted,1,linked,linked,linked,0,
+1404,unwind_user_next_common,kernel/unwind,emitted,0,program_load,sleepable global function unwind_user_next_common() called in non-sleepable prog,program_load:program_context,-22,candidate143.verifier.gz
+1409,update_spec_ctrl,arch/x86/kernel/cpu,emitted,0,program_load,kfunc btf_id 41301 is not registered as a KOperation,program_load:koperation_registration,-2,candidate144.verifier.gz
+1410,update_spec_ctrl_cond,arch/x86/kernel/cpu,emitted,0,program_load,kfunc btf_id 41301 is not registered as a KOperation,program_load:koperation_registration,-2,candidate146.verifier.gz
+1414,user_termio_to_kernel_termios,drivers/tty,emitted,0,program_load,sleepable global function user_termio_to_kernel_termios() called in non-sleepable prog,program_load:program_context,-22,candidate145.verifier.gz
+1415,utf8_to_utf32,fs/nls,emitted,0,program_load,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",program_load:pointer_provenance,-13,candidate147.verifier.gz
+1416,validate_page_before_insert,mm,emitted,0,program_load,math between mem pointer and register with unbounded min value is not allowed,program_load:offset_bounds,-22,candidate148.verifier.gz
+1419,vga_set_palette,drivers/video/console,emitted,0,program_load,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",program_load:pointer_provenance,-13,candidate149.verifier.gz
+1438,write_full,drivers/char,emitted,0,cold_link,entry_check,cold_link:entry_check,-91,candidate150.verifier.gz
+1439,write_null,drivers/char,emitted,0,cold_link,entry_check,cold_link:entry_check,-91,candidate152.verifier.gz

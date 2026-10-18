@@ -39,6 +39,9 @@ baseline `{"baseline":[{"function":"existing_name"}]}`. Repeated
 `--previous-linked FUNCTIONS.csv` includes earlier batches. The
 [1,453-offer gap](../rt-live/gap-analysis.md) uses this entry point throughout.
 Probe-free batches leave calls and per-call costs unmeasured.
+Reports parse verifier diagnostics for actual admission refusals;later native
+entry/link refusals retain their acknowledged stage,reason and errno. A
+successful candidate verifier log is not a link-failure explanation.
 
 `batch` defaults to the named service. One snapshot performs link-all, unlink,
 and two rollbacks. Multiple `--snapshot` arguments offer new/changed candidates

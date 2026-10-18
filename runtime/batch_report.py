@@ -9,6 +9,15 @@ diag=importlib.util.module_from_spec(spec);spec.loader.exec_module(diag)
 def read(path):
  data=path.read_bytes();return json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
 
+def refusal_detail(stage,reason,logs):
+ # A candidate's successful verifier transcript cannot explain a later L1
+ # link refusal. Keep the stage/errno contract authoritative. Parse verifier
+ # diagnostics only for the actual current-image admission refusal.
+ if stage=='program_load'and reason=='not_verified_current_image'and logs:
+  messages=[diag.verifier_failure(text)[0]for text in logs]
+  return ';'.join(dict.fromkeys(messages)),stage+':'+','.join(sorted({diag.classify(message)for message in messages}))
+ return reason,stage+':'+reason
+
 def report(manifest,prepared,run,out,baseline,previous=()):
  out.mkdir(parents=True,exist_ok=True);source=read(manifest);ready=read(prepared)
  # The collector needs the exact prepared catalog, not inferred admissions.
@@ -47,9 +56,7 @@ def report(manifest,prepared,run,out,baseline,previous=()):
   else:
    stage=o.get('stage','runtime');reason=o.get('reason','no acknowledged binding');category=stage+':'+reason
    log_names=[load_logs[name]]if name in load_logs else[]
-   if log_names:
-    messages=[diag.verifier_failure(logs[p])[0]for p in log_names]
-    reason=';'.join(dict.fromkeys(messages));category=stage+':'+','.join(sorted({diag.classify(message)for message in messages}))
+   reason,category=refusal_detail(stage,reason,[logs[p]for p in log_names])
   data.append(dict(id=item['id'],function=name,module=item.get('module',''),prepared=(r or{}).get('status','not_retained'),linked=int(name in linked),stage=stage,reason=reason,category=category,errno=o.get('errno',''),diagnostics=';'.join(log_names)))
  assert len(data)==len(source) and sum(r['linked']for r in data)==len(functions)
  write(out/'outcomes.csv',data);counts=collections.Counter(r['category']for r in data if not r['linked'])

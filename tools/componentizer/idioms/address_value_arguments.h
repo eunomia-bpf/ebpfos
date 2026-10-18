@@ -594,7 +594,8 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           // Type recovery gives unused formals zero-extent untrusted memory.
           // Dropping this unused capability cannot authorize a memory access.
           eligible &= (unused || read || numeric || code) && kind && value && kind->getString() == "btf_decl_tag" &&
-              value->getString() == "arg:untrusted";
+              (value->getString() == "arg:untrusted" ||
+               (unused && value->getString() == "arg:address"));
         }
       };
       if (read) read = readonlySourcePointee(pointer ? pointer->getBaseType() : nullptr);
