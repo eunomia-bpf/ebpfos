@@ -1,5 +1,5 @@
 callee,measured_roots_refused,owner
-trace_seq_printf,43,P
+trace_seq_printf,44,P
 on_each_cpu_cond_mask,18,P
 irqentry_enter,16,P
 irqentry_exit,16,P
@@ -14,11 +14,11 @@ atomic_notifier_call_chain,10,P
 kstrtobool,10,P
 console_unlock,9,P
 swiotlb_bounce,9,P
+trace_create_file,9,P
 __bpf_dynptr_write,8,P
 bpf_dynptr_slice_rdwr,8,P
 nbcon_get_cpu_emergency_nesting,8,P
 rb_event_length,8,P
-trace_create_file,8,P
 __nbcon_atomic_flush_pending,7,P
 __trace_array_vprintk,7,P
 __wake_up_klogd,7,P
@@ -98,6 +98,7 @@ rcu_segcblist_advance,4,P
 release_pebs_buffer,4,P
 remove_proc_subtree,4,P
 ring_buffer_nest_end,4,P
+simple_strtoull,4,P
 stack_trace_consume_entry,4,P
 task_work_match,4,P
 trigger_data_free,4,P
@@ -201,7 +202,6 @@ ring_buffer_wake_waiters,3,P
 set_user,3,P
 setup_pebs_time,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
-simple_strtoull,3,P
 smp_call_function_many_cond,3,P
 stop_machine_cpuslocked,3,P
 sugov_get_util,3,P
@@ -445,6 +445,7 @@ is_swbp_insn,2,P
 kernel_restart,2,P
 kernelmode_fixup_or_oops,2,P
 kill_proc_info,2,P
+kstrndup,2,P
 ksym_prog_seq_show,2,P
 kthread_cancel_delayed_work_timer,2,P
 kthread_create_worker_on_node,2,P
@@ -559,6 +560,7 @@ trace_vbprintk,2,P
 tracefs_remove,2,P
 tracing_iter_reset,2,P
 tracing_open_generic_tr,2,P
+tracing_reset_all_online_cpus,2,P
 tracing_resize_ring_buffer,2,P
 trigger_create_kthread_locked,2,P
 trigger_data_alloc,2,P
@@ -843,6 +845,7 @@ cpus_share_cache,1,P
 cpus_share_cache_shard,1,P
 cpus_share_numa,1,P
 cpus_share_smt,1,P
+create_dyn_event,1,P
 create_event_toplevel_files,1,P
 create_setup_data_node,1,P
 create_setup_data_nodes,1,P
@@ -912,6 +915,8 @@ down_trylock,1,P
 down_write_trylock,1,P
 drain_dead_softirq_workfn,1,P
 driver_init,1,P
+dyn_event_release,1,P
+dyn_events_release_all,1,P
 e820__range_remove,1,P
 e820__register_nvs_regions,1,P
 e820__update_table_print,1,P
@@ -952,6 +957,7 @@ fgraph_update_pid_func,1,P
 filter_parse_regex,1,P
 find_blobs_in_containers,1,P
 find_event_field,1,P
+find_fetch_type,1,P
 find_first_fitting_seq,1,P
 find_get_task_by_vpid,1,P
 find_irq_entry,1,P
@@ -1061,6 +1067,7 @@ init_arch_pebs_on_cpu,1,P
 init_bsp_APIC,1,P
 init_cea_offsets,1,P
 init_clocksource_sysfs,1,P
+init_dynamic_event,1,P
 init_func_cmd_traceon,1,P
 init_graph_trace,1,P
 init_graph_tracefs,1,P
@@ -1149,7 +1156,6 @@ kernel_add_sysfs_param,1,P
 kernel_halt,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
-kstrndup,1,P
 kstrtoint_from_user,1,P
 kstrtos16,1,P
 kstrtou16,1,P
@@ -1494,6 +1500,7 @@ trace_nop_print,1,P
 trace_output_call,1,P
 trace_page_fault_kernel,1,P
 trace_page_fault_user,1,P
+trace_parse_run_command,1,P
 trace_pid_list_alloc,1,P
 trace_print_graph_duration,1,P
 trace_printk_start_stop_comm,1,P
