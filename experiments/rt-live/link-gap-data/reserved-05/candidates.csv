@@ -1,0 +1,82 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+__bpf_trace_sched_util_est_cfs_tp,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_sched_util_est_se_tp,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_sched_switch,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_sched_update_nr_running_tp,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_signal_generate,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_sched_wake_idle_without_ipi,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_signal_deliver,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_sched_wakeup_template,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_skip_task_reaping,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_softirq,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_suspend_resume,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_start_task_reaping,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_sys_enter,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_swiotlb_bounced,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_sys_exit,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_task_newtask,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_task_prctl_unknown,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_tasklet,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_task_rename,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_thermal_temperature,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_thermal_zone_trip,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_timer_base_idle,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_timer_class,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_timer_expire_entry,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_timer_start,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_tlb_flush,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_vector_activate,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_vector_alloc,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_vector_alloc_managed,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_vector_config,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_vector_mod,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_vector_free_moved,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_vector_reserve,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_vector_setup,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_vector_teardown,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_vm_unmapped_area,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_wake_reaper,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_wakeup_source,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_workqueue_activate_work,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_wbc_class,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_workqueue_execute_end,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_workqueue_execute_start,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_workqueue_queue_work,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_writeback_bdi_register,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_writeback_class,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_writeback_dirty_inode_template,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_writeback_folio_template,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_writeback_inode_template,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_writeback_pages_written,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_writeback_queue_io,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_writeback_sb_inodes_requeue,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_writeback_single_inode_template,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_writeback_work_class,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_writeback_write_inode_template,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_x86_fpu,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_xdp_bulk_tx,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_x86_irq_vector,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_xdp_cpumap_kthread,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_xdp_devmap_xmit,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_xdp_cpumap_enqueue,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_xdp_exception,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_xdp_redirect_template,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_bpf_trace_printk,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_cpu_frequency,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_cpu_frequency_limits,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_cpu_idle,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_cpu_idle_miss,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_dev_pm_qos_add_request,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_dev_pm_qos_remove_request,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_dev_pm_qos_update_request,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_error_report_end,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_guest_halt_poll_ns,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_pm_qos_add_request,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_pm_qos_remove_request,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_pm_qos_update_flags,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_pm_qos_update_request,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_pstate_sample,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__probestub_pm_qos_update_target,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_suspend_resume,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_wakeup_source_activate,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__probestub_wakeup_source_deactivate,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,

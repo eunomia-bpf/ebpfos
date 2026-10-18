@@ -401,3 +401,58 @@ files/66711552 allocated bytes;all86 retained paths remain
 identical and2 ZIPs pass CRC.
 [Cleanup](link-gap-data/batch-06/cleanup.csv),
 [retained inputs](link-gap-data/batch-06/retained.csv).
+
+
+## reserved-05: 18 more scoped links
+
+The cut offers81,retains63 entry/preparation checks
+and0 runtime refusals,and links18 in both switched KVM arms.
+All18 restore;180 matching target-byte checks and errors0. Complete
+BusyBox bodies match native:2 native,15 normal
+(2 after final publication),9 forced. The forced
+143-byte tail receives no complete-body credit.
+[Functions](link-gap-data/reserved-05/functions.csv),
+[outcomes](link-gap-data/reserved-05/link-outcomes.csv),
+[arms](link-gap-data/reserved-05/arms.csv),
+[workload](link-gap-data/reserved-05/workload.csv).
+
+Frozen-stage cumulative union:2912;current named ledger:3,035,
+including concurrent lane additions. This is a distinct scoped cohort;the
+common RT2,518 cohort remains unchanged. Automatic sampling:0 native spans,
+zero compiled spans;all new costs and individual differentials remain unmeasured. Instrumented spans include callees and
+observer work;they do not isolate binding overhead.
+[Headline](link-gap-data/reserved-05/headline-current.csv),
+[cost distributions](link-gap-data/reserved-05/sampled-costs.csv),
+[scalar comparisons](link-gap-data/reserved-05/sampled-differentials.csv).
+Raw: `results/rt-link-gap-20261018-01/reserved-05/`;CRC-checked replay archives
+and accepted canonical triples remain.
+
+After the preceding evidence push,batch-07 retired223 owned expanded
+files/3244032 allocated bytes;all6 retained paths remain
+identical and2 ZIPs pass CRC.
+[Cleanup](link-gap-data/batch-07/cleanup.csv),
+[retained inputs](link-gap-data/batch-07/retained.csv).
+
+After the preceding evidence push,reserved-01 retired7779 owned expanded
+files/102633472 allocated bytes;all456 retained paths remain
+identical and2 ZIPs pass CRC.
+[Cleanup](link-gap-data/reserved-01/cleanup.csv),
+[retained inputs](link-gap-data/reserved-01/retained.csv).
+
+After the preceding evidence push,reserved-03 retired7665 owned expanded
+files/129622016 allocated bytes;all471 retained paths remain
+identical and2 ZIPs pass CRC.
+[Cleanup](link-gap-data/reserved-03/cleanup.csv),
+[retained inputs](link-gap-data/reserved-03/retained.csv).
+
+
+Reserved04 emits zero of128 prepared names: all retain their source/entry
+contract refusals, with no zero-emission guest run.
+[Outcomes](link-gap-data/reserved-04/link-outcomes.csv),
+[replay archives](link-gap-data/reserved-04/archives.csv). Raw:
+`results/rt-link-gap-20261018-01/reserved-04/`.
+
+After the reservation feature evidence was pushed, its image build scratch
+retired1,660 owned files/2,027,606,016 allocated bytes. The replay archive and
+both executable images retain identical SHA256s; archives pass CRC.
+[Image cleanup](link-gap-data/reserved-01/image-cleanup.csv).

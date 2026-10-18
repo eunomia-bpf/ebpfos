@@ -1,0 +1,4 @@
+arm,owned_descendants_reaped,failed_descendants,release_after_ECHILD,scope
+native,0,0,True,controller-owned workload processes only
+compiled,0,0,True,controller-owned workload processes only
+failure,3,3,True,controller-owned workload processes only

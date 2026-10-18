@@ -1,0 +1,19 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+kernel/trace,__probestub_bpf_trace_printk,1,18446744072098939928,18446744072098940104,18446744071582662756,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_cpu_frequency,1,18446744072098944392,18446744072098944660,18446744071582662772,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_cpu_frequency_limits,1,18446744072098943888,18446744072098944468,18446744071582662788,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_cpu_idle,1,18446744072098952592,18446744072098952780,18446744071581458900,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_cpu_idle_miss,1,18446744072098956688,18446744072098956880,18446744071581459476,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_dev_pm_qos_add_request,1,18446744072098941860,18446744072098946396,18446744071582662804,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_dev_pm_qos_remove_request,1,18446744072098964896,18446744072098965152,18446744071582662820,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_dev_pm_qos_update_request,1,18446744072098962528,18446744072098969052,18446744071582662836,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_error_report_end,1,18446744072098964952,18446744072098973140,18446744071582662852,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_guest_halt_poll_ns,1,18446744072098960336,18446744072098977368,18446744071582662868,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_pm_qos_add_request,1,18446744072098974884,18446744072098981332,18446744071582662884,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_pm_qos_remove_request,1,18446744072098981132,18446744072098985636,18446744071582662900,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_pm_qos_update_flags,1,18446744072098985436,18446744072098989644,18446744071582662916,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_pm_qos_update_request,1,18446744072098993556,18446744072098993740,18446744071582662932,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_pm_qos_update_target,1,18446744072098997648,18446744072098997832,18446744071582662948,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_suspend_resume,1,18446744072098984916,18446744072099002008,18446744071582662980,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/trace,__probestub_wakeup_source_activate,1,18446744072099001804,18446744072099006092,18446744071582662996,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,__probestub_wakeup_source_deactivate,1,18446744072099006360,18446744072099006600,18446744071582663012,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
