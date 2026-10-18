@@ -29,3 +29,11 @@ The separate next file-entry step has started but has no new KVM result at
 this publication. Its inputs were captured before their old replay archive
 was retired. One active RT build remains below3GiB. No new whole-image batch
 or timing study runs for cleanup.
+
+
+The containing scoped step subsequently completed and was pushed as
+`eb03e1133`. Its own raw/build retirement also removes the expanded file-level
+inventory cited above;the108-directory committed removed.csv remains the
+retirement receipt. No replay archive replaces the removed raw. Current
+post-deletion coverage is3,384 linked/243 witnessed and0 RT build trees;
+see the [step receipt](../file-entry-20261018-02-data/retirement.csv).

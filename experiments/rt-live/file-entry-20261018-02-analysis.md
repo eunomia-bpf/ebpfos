@@ -87,3 +87,14 @@ This active step retained its exact112 inputs before retirement. Under the
 operator's keep-only-active-inputs instruction,its own build and expanded raw
 will also retire after this analysis and all key tables are pushed. No large
 new replay archive is retained in place of deletion.
+
+
+After `eb03e1133` pushed this complete step,retirement removes23,757 files
+from its sole build and raw directory:489,201,664 summed allocated path bytes,
+not measured net free space. No reader has an open artifact in either root.
+No large replay archive is retained,and the raw path cited above is now
+unavailable. The committed paired/admission/refusal/workload/entry/counter
+extracts remain the execution records. Common coverage readback still has
+exactly3,384 linked names and243 witnesses after deletion. RT build trees:0.
+[Retirement](file-entry-20261018-02-data/retirement.csv),
+[post-deletion readback](file-entry-20261018-02-data/post-retirement.csv).
