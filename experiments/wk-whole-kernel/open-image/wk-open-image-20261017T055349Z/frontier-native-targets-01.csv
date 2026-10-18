@@ -1,7 +1,7 @@
 callee,measured_roots_refused,owner
 verbose,61,P
 trace_seq_printf,46,P
-kernfs_remove_by_name_ns,43,P
+kernfs_remove_by_name_ns,44,P
 bpf_log,33,P
 console_unlock,31,P
 resilient_queued_spin_lock_slowpath,29,P
@@ -11,11 +11,11 @@ smp_call_function_single,28,P
 __btf_verifier_log_type,26,P
 acpi_os_printf,22,P
 atomic_notifier_call_chain,21,P
+kstrtobool,21,P
 logfc,21,P
 acpi_evaluate_integer,20,P
 btf_type_skip_modifiers,20,P
 device_initialize,20,P
-kstrtobool,20,P
 on_each_cpu_cond_mask,20,P
 btf_verifier_log,19,P
 do_getname_kernel,19,P
@@ -64,6 +64,7 @@ bpf_dynptr_slice_rdwr,10,P
 bpf_mark_chain_precision,10,P
 copy_from_kernel_nofault_allowed,10,P
 psmouse_reset,10,P
+sysfs_emit_at,10,P
 trace_create_file,10,P
 __tty_insert_flip_string_flags,9,P
 bpf_get_btf_vmlinux,9,P
@@ -73,8 +74,8 @@ generic_file_llseek_size,9,P
 htab_map_hash,9,P
 lookup_one_common,9,P
 perf_iterate_sb,9,P
+strncasecmp,9,P
 swiotlb_bounce,9,P
-sysfs_emit_at,9,P
 __bitmap_weight,8,P
 __btf_type_int_is_regular,8,P
 __dev_printk,8,P
@@ -114,6 +115,7 @@ bus_find_device,7,P
 check_and_cancel_fields,7,P
 class_register,7,P
 class_unregister,7,P
+cpufreq_cpu_get,7,P
 do_error_trap,7,P
 do_update_region,7,P
 ebpfos_component_gate_exit,7,P
@@ -174,7 +176,6 @@ ring_buffer_record_on,6,P
 set_cursor,6,P
 stack_slot_obj_get_spi,6,P
 strcpy,6,P
-strncasecmp,6,P
 sx_hashfn,6,P
 sysfs_notify,6,P
 task_work_cancel_match,6,P
@@ -240,6 +241,7 @@ remove_proc_subtree,5,P
 seq_print_ip_sym,5,P
 serial_base_port_set_tx,5,P
 set_fs_pwd,5,P
+sscanf,5,P
 strcasecmp,5,P
 synaptics_mode_cmd,5,P
 task_work_match,5,P
@@ -335,6 +337,7 @@ compute_scc_callchain,4,P
 con_release_unimap,4,P
 con_set_default_unimap,4,P
 cpc_read,4,P
+cpufreq_set_policy,4,P
 cpuidle_get_driver,4,P
 d_walk,4,P
 dbg_pnp_show_option,4,P
@@ -408,7 +411,6 @@ sg_miter_stop,4,P
 simple_strtol,4,P
 simple_xattr_rcu_free,4,P
 smp_call_function_many_cond,4,P
-sscanf,4,P
 stack_trace_consume_entry,4,P
 subprog_name,4,P
 subprog_returns_void,4,P
@@ -554,7 +556,7 @@ cpu_has_cpufreq,3,P
 cpu_latency_qos_apply,3,P
 cpudl_clear,3,P
 cpudl_set,3,P
-cpufreq_cpu_get,3,P
+cpufreq_verify_current_freq,3,P
 cpupri_find_fitness,3,P
 crash_nmi_callback,3,P
 csi_J,3,P
@@ -603,6 +605,7 @@ fpu_sync_fpstate,3,P
 free_func_state,3,P
 free_htab_elem,3,P
 free_vmap_area_rb_augment_cb_rotate,3,P
+freq_qos_update_request,3,P
 ftrace_check_record,3,P
 ftrace_ops_assist_func,3,P
 ftrace_set_hash,3,P
@@ -790,6 +793,7 @@ __clockevents_unbind,2,P
 __clockevents_update_freq,2,P
 __component_add,2,P
 __copy_siginfo_from_user,2,P
+__cpufreq_offline,2,P
 __create_dir,2,P
 __device_attach_driver,2,P
 __dma_direct_alloc_pages,2,P
@@ -1095,10 +1099,10 @@ cpu_map_shared_cache,2,P
 cpudl_heapify,2,P
 cpudl_heapify_up,2,P
 cpufreq_notify_transition,2,P
+cpufreq_online,2,P
 cpufreq_policy_refresh,2,P
-cpufreq_set_policy,2,P
+cpufreq_show_cpus,2,P
 cpufreq_update_limits,2,P
-cpufreq_verify_current_freq,2,P
 cpuhp_smt_disable,2,P
 cpuhp_smt_enable,2,P
 cpuidle_pause_and_lock,2,P
@@ -2175,6 +2179,7 @@ acpi_ut_update_interfaces,1,P
 acpi_ut_walk_package_tree,1,P
 acpi_video_bus_device_release,1,P
 add_boot_memory_ranges,1,P
+add_cpu_dev_symlink,1,P
 add_first_hash,1,P
 add_input_randomness,1,P
 add_kfunc_in_insns,1,P
@@ -2639,6 +2644,8 @@ cpufreq_add_device,1,P
 cpufreq_freq_transition_begin,1,P
 cpufreq_freq_transition_end,1,P
 cpufreq_init_governor,1,P
+cpufreq_parse_policy,1,P
+cpufreq_policy_free,1,P
 cpufreq_quick_get,1,P
 cpufreq_register_notifier,1,P
 cpufreq_register_tsc_scaling,1,P
@@ -3013,7 +3020,6 @@ free_resource,1,P
 free_unmap_vmap_area,1,P
 free_vm_stack_cache,1,P
 freeze_super,1,P
-freq_qos_update_request,1,P
 fs_param_is_string,1,P
 ftrace_check_for_weak_functions,1,P
 ftrace_destroy_filter_files,1,P
@@ -3068,6 +3074,7 @@ get_cpu_address_sizes,1,P
 get_data,1,P
 get_data_src,1,P
 get_futex_key,1,P
+get_governor,1,P
 get_mpc_size,1,P
 get_options,1,P
 get_params,1,P
@@ -3657,6 +3664,7 @@ pnpacpi_add_device,1,P
 pnpacpi_init,1,P
 pnpacpi_parse_resource_option_data,1,P
 poison_endbr,1,P
+policy_set_boost,1,P
 pollwake,1,P
 pool_mayday_timeout,1,P
 pop_stack,1,P
@@ -4014,6 +4022,7 @@ srcu_expedite_current_cb,1,P
 srcu_invoke_callbacks,1,P
 srcu_irq_work,1,P
 srcu_notifier_call_chain,1,P
+srcu_notifier_chain_register,1,P
 srcu_notifier_chain_unregister,1,P
 stable_page_flags,1,P
 stack_trace_consume_entry_nosched,1,P
