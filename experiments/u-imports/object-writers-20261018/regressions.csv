@@ -1,0 +1,9 @@
+function,arm,rc,own_body,global_root_verified
+activate_task,frozen verified baseline replay,0,admitted,True
+enqueue_task,frozen verified baseline replay,0,admitted,True
+dequeue_task,frozen verified baseline replay,0,admitted,True
+deactivate_task,frozen verified baseline replay,0,admitted,True
+nr_running,frozen verified baseline replay,0,admitted,True
+do_sched_yield,frozen verified baseline replay,0,admitted,True
+init_rt_rq,frozen verified baseline replay,0,admitted,True
+init_sched_rt_class,frozen verified baseline replay,0,admitted,True

@@ -1,0 +1,11 @@
+# Scheduler object-writer requirements
+
+Regressions first:all8 saved scheduler controls admit in a fresh real KVM replay,including verification of their global roots. These are the exact retained ELF/write-table baselines,not newly compiled candidates. [Receipts](regressions.csv).
+
+The saved WK frontier through published batch275 contains214 compiled scheduler failures. Excluding28 names already present in the last checked committed live ledger leaves186. The three largest saved reasons are:35 trust/ownership verifier stops,16 variable typed-pointer-offset verifier stops,and13 incomplete native-prototype load refusals. [Every original](scheduler-frontier.csv),[normalized counts](scheduler-causes.csv). This is a saved first-stop ranking;later U results already supersede some stops and unvisited obligations remain censored. The independent latest checked coverage before this work is2583 whole image/287 scheduler/153 BusyBox,as a union of scoped cohorts. The scheduler rose from286 through switching_from_fair in the preceding batch.
+
+The largest ownership class still requires source field lifetime,publication and every-writer proofs. Existing input checking does not promote loaded fields. A compiler omission under examination is the input-role walk:LLVM stores count as writes,but the same decoded assembly writes do not. A candidate will share the existing decoded write witness to impose an exact checked nominal object input. It must preserve every call-site check and cannot grant field trust,write authority or CPU/lifetime facts. Candidate validation and scoped comparison are pending;no new product rule is claimed at this checkpoint.
+
+Newly verified0/new links0. Hints added inference0/Linux annotations0/proposals0;read promotions0. PoCs#1/#3 remain unaccepted. No whole-image compilation/admission batch,new verifier/KOperation or raised budget. LLVM18.1.3/BPFv4;the unchanged L1 image retains the approved typed-store/global-input checks and inherited2048-subprogram cap(upstream256),processed-instruction limit1000000. Cleanup:removed0 files;one owned U build remains for this scoped experiment.
+
+Raw: `results/u-object-writers-20261018/`. Exact restored source/compiler identities,archived baseline ELF/write tables,guest results and replay scripts are retained.
