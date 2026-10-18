@@ -1,21 +1,21 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,2512,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1113,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,535,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,510,V
-ownership: # must be referenced or trusted,376,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,186,V
-pointer_provenance: # invalid mem access 'scalar',177,V
+native-boundary: outside original function lacks a checked native binding,2533,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1114,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,537,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,511,V
+ownership: # must be referenced or trusted,377,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,191,V
+pointer_provenance: # invalid mem access 'scalar',179,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",124,V
 other: pointer store: destination is not writable,118,V
 other: # type=scalar expected=fp,115,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),96,V
 unresolved_symbol: unresolved extern or call binding,96,P
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),93,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
-codegen: unsupported argument ABI,74,V
+codegen: unsupported argument ABI,75,V
 memory_bounds: access beyond BTF type bounds,74,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",71,V
-other: # cannot write into rdonly_untrusted_mem,60,V
+other: # cannot write into rdonly_untrusted_mem,62,V
 btf_metadata: pointer store: stored value is not a BTF pointer,43,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",43,V
 ownership: Unreleased reference id=# alloc_insn=#,43,U
@@ -25,10 +25,10 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg1,32,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",31,V
 other: # is ptr_<type> invalid negative access: off=-#,30,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,27,V
+assembly: pointer exchange requires source alignment and typed pointer storage,25,V
 other: pointer store: stored value is untrusted or expired,25,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
-assembly: pointer exchange requires source alignment and typed pointer storage,22,V
-pointer_provenance: # invalid mem access '<symbol>',21,V
+pointer_provenance: # invalid mem access '<symbol>',22,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),18,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,18,SC
@@ -75,6 +75,7 @@ no_diagnostic,3,V
 other: # cannot write into rdonly_mem,3,V
 other: # pointer |= pointer prohibited,3,V
 other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,3,V
+other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
@@ -99,7 +100,6 @@ other: kernel function kstrtoull args## pointer type INT unsigned long long is n
 other: kernel function kvfree args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
-other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,2,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V
 stack: invalid write to stack # off=# size=#,2,U
