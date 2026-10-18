@@ -1,10 +1,10 @@
-**2,368 completed;1,418 compiled.** [All phase classes/owners](frontier-phases.csv).
+**2,432 completed;1,443 compiled.** [All phase classes/owners](frontier-phases.csv).
 
 | Phase | Leading first stop | Functions | Owner |
 |---|---|---:|---|
-| compile | native-boundary: outside original function lacks a checked native binding | 484 | P |
-| compile | native-boundary: source ABI differs from matching-image FUNC_PROTO | 278 | P |
-| compile | kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 155 | U |
+| compile | native-boundary: outside original function lacks a checked native binding | 487 | P |
+| compile | native-boundary: source ABI differs from matching-image FUNC_PROTO | 313 | P |
+| compile | kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 156 | U |
 | compile | assembly: opcode=POP64r; memory instruction requires its lowering: POP64r | 4 | P |
 | compile | assembly: pointer exchange requires source alignment and typed pointer storage | 4 | V |
 | compile | codegen: BPF stack limit exceeded | 4 | U |

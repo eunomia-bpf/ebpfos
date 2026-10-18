@@ -6,10 +6,10 @@ nvidia_force_enable_hpet,11,P
 atomic_notifier_call_chain,7,P
 do_error_trap,7,P
 old_ich_force_enable_hpet,7,P
+on_each_cpu_cond_mask,7,P
 die,6,P
 double_rq_lock,6,P
 intel_get_event_constraints,6,P
-on_each_cpu_cond_mask,6,P
 perf_aux_output_end,6,P
 update_curr_dl,6,P
 __intel_pmu_enable_all,5,P
@@ -185,6 +185,7 @@ x86_pmu_stop,2,P
 x86_reserve_hardware,2,P
 x86_setup_perfctr,2,P
 xfeature_get_offset,2,P
+__bpf_arch_ibpb,1,P
 __checkparam_dl,1,P
 __do_trace_emulate_vsyscall,1,P
 __do_trace_irq_work_entry,1,P
@@ -446,6 +447,8 @@ setup_default_timer_irq,1,P
 setup_new_dl_entity,1,P
 simple_strtoull,1,P
 smp_text_poke_int3_handler,1,P
+spec_ctrl_current,1,P
+speculation_ctrl_update_current,1,P
 start_kernel,1,P
 stop_machine_cpuslocked,1,P
 stop_machine_from_inactive_cpu,1,P
