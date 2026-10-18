@@ -15,6 +15,31 @@
 #include <memory>
 using namespace llvm;
 struct Symbol {GElf_Sym value;GElf_Shdr section;};
+// Keep the two actual emitted contracts beside a refusal. An argument ordinal
+// alone cannot distinguish a stronger object precondition from a representation
+// mismatch; the linking decision itself remains entryTypeRefusal's decision.
+static json::Array contractType(const btf *types,unsigned id) {
+ json::Array chain;
+ for(unsigned depth=0;depth<16;++depth){
+  if(!id){chain.push_back(json::Object{{"id",0},{"kind","void"}});break;}
+  const auto *type=btf__type_by_id(types,id);if(!type)break;
+  json::Object row{{"id",int64_t(id)},{"kind",int(btf_kind(type))},
+    {"name",btf__name_by_offset(types,type->name_off)},
+    {"bytes",int64_t(btf__resolve_size(types,id))}};
+  bool qualifier=btf_is_typedef(type)||btf_is_mod(type)||btf_is_type_tag(type);
+  bool pointer=btf_is_ptr(type);
+  if(btf_is_struct(type)||btf_is_union(type)) {
+   json::Array members;
+   for(unsigned i=0;i<btf_vlen(type);++i){auto &m=btf_members(type)[i];
+    members.push_back(json::Object{{"name",btf__name_by_offset(types,m.name_off)},
+      {"type",int64_t(m.type)},{"bit_offset",int64_t(btf_member_bit_offset(type,i))},
+      {"bit_size",int64_t(btf_member_bitfield_size(type,i))}});}
+   row["members"]=std::move(members);
+  }
+  chain.push_back(std::move(row));if(!qualifier&&!pointer)break;id=type->type;
+ }
+ return chain;
+}
 int main(int argc,char**argv) {
  if(argc!=3 && argc!=4){errs()<<"usage: entry-points VMLINUX ABI_REPORT.json [COMPILED_ELF]\n";return 2;}
  auto buffer=MemoryBuffer::getFile(argv[2]);if(!buffer)return 3;
@@ -100,7 +125,19 @@ int main(int argc,char**argv) {
   if(compiled){
    auto functions=compiled->find(BTF_KIND_FUNC,name);
    auto reason=functions.size()==1?ebpfos::component_link::entryTypeRefusal(image.data,f[0],compiled->data,functions[0]):"function";
-   if(!reason.empty())refuse("emitted_native_contract_"+reason);
+   if(!reason.empty()){
+    refuse("emitted_native_contract_"+reason);
+    if(functions.size()==1){
+     auto *emitted=compiled->type(compiled->type(functions[0])->type);
+     unsigned index=0;StringRef detail=reason;
+     bool argument=detail.consume_front("argument_")&&!detail.getAsInteger(10,index);
+     if(emitted&&btf_is_func_proto(emitted)&&(reason=="result"||
+        (argument&&index<btf_vlen(prototype)&&index<btf_vlen(emitted))))
+      row["contract_difference"]=json::Object{{"position",reason},
+       {"native",contractType(image.data,argument?btf_params(prototype)[index].type:prototype->type)},
+       {"compiled",contractType(compiled->data,argument?btf_params(emitted)[index].type:emitted->type)}};
+    }
+   }
   }
   const auto &sym=symbol->second[0].value;
   row["entry_address"]=int64_t(sym.st_value);
