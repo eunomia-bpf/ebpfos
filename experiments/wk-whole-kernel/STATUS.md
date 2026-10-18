@@ -29,7 +29,7 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 Completed open census: **11,094 compiled /4,362 own /4,294 full loads of20,965**;[all328 batches independently replayed](../../docs/history/wk-runs/wk-open-image-completed-20261018/analysis.md). All-eBPF closure unmeasured.
 
-Open-boundary whole image: **348 own admitted /675 compiled /896 completed of20,965**;20,069 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T032107Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **354 own admitted /691 compiled /960 completed of20,965**;20,005 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T032107Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
