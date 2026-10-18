@@ -224,6 +224,23 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
       frames[inserted.first->second].instructions.push_back(&instruction);
     }
   }
+  // A catalog candidate without one callable image target cannot authorize
+  // replacing an inline instruction graph by a native call. Leave that
+  // graph to the ordinary source lowering, just as unsupported frames below.
+  // Filter before opening retained templates or interpreting their result
+  // ABI: absent _Bool targets otherwise fail the object/register width check
+  // even though no native boundary can be constructed at all.
+  llvm::erase_if(frames,[&](const Frame &frame) {
+    auto name=frame.key.first->getName();
+    auto ids=types.image.find(BTF_KIND_FUNC,list.sources.at(name.str()));
+    if(ids.size()==1) {
+      auto *proto=types.image.type(types.image.type(ids[0])->type);
+      if(proto && btf_is_func_proto(proto))return false;
+    }
+    errs()<<"native inline "<<name<<" in "<<frame.caller->getName()
+          <<": unavailable image boundary keeps original source instructions\n";
+    ++refusals;return true;
+  });
   if(frames.empty())return 0;
   const char *path=std::getenv("EBPFOS_NATIVE_INLINE_IR");
   if(!path)report_fatal_error("native inline frames require EBPFOS_NATIVE_INLINE_IR");

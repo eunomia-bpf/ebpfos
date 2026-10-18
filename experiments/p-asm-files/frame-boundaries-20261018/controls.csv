@@ -1,0 +1,10 @@
+check,result
+old missing boolean target aborts before ordinary source lowering,pass
+absent target keeps its original graph,pass
+LLVM original caller graph is unchanged,pass
+absent boundary needs no irrelevant retained template,pass
+before present exact effect frame still imports,pass
+after present exact effect frame still imports,pass
+present-boundary replacement graph unchanged,pass
+present boundary still requires retained-body evidence,pass
+10002 host-native cases including32bit wrap match,pass
