@@ -27,7 +27,7 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 [Peer disruption](../eval/dup3-switch-disruption/analysis.md):4 KVM boots;32 priced transitions. Activate/restore API1.28–1.48/120–124ms;largest three-peer interval inside requests1.225ms. Controls/tails retained;isolated pause unmeasured;0new links.
 
-[Round delta](../../docs/history/wk-runs/wk-round-20261018T042838Z/analysis.md):**+108linked/+0witnesses** (2,927→3,035). First2,368 matched:compiled1325→1418,own749→819;77gains/7losses. Source/published-interface recipes differ;[all losses/owners](../../docs/history/wk-runs/wk-round-20261018T042838Z/regressions.csv) retained.
+[Round delta](../../docs/history/wk-runs/wk-round-20261018T052733Z/analysis.md):**+2 linked/+0 witnesses** (3,037→3,039). First5,632 matched:compiled3273→3366,own1665→1758;103gains/10losses. [Every loss/owner](../../docs/history/wk-runs/wk-round-20261018T052733Z/regressions.csv);5 recovered in scoped variants.
 
 [NULL regression repair](null-adapter-repair/analysis.md): **3 recovered own/full-load admissions,0 losses**; all four saved candidates tested. All three names already linked:0 new coverage. [Round](../../docs/history/wk-runs/wk-null-repair-round-20261018/analysis.md): **3,035→3,037**,P direct-varargs adds2. [Literal-NULL triage](../../docs/history/wk-runs/wk-literal-null-triage-20261018/analysis.md):42 stops move to binding failures;fixed hint ceiling328→286,0 verdict/PC changes.
 
