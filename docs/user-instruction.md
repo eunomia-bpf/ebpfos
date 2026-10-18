@@ -492,3 +492,12 @@ Coordinator plan:
 - Framework first: one pipeline that every lane uses: compile, verify, link or unlink any named list of functions at a switch point, differential check, measure. The per-experiment runners move onto it. RT owns the link/switch interface, WK the measurement side, and P/U/V the compiler side.
 - The repository layout was organized once already (docs/repo-layout.md, 711 prototypes archived). Product code under experiments/ that duplicates the framework is folded into it.
 - PoC progress lives in one table, docs/acceptance-pocs.md, with one row per acceptance PoC (owner, status, result, landed commit). Each owner updates its own row.
+
+> 我们的 novelty 和特征是啥? 符合吗 — 去做 poc, 和做功能组件, 去修
+
+Coordinator plan:
+- Close the three gaps against the novelty claim, with PoCs time-boxed to 6 hours each:
+  - RT: per-process versions of two different implementations sharing kernel state, with checked compatibility.
+  - WK: the complete agent-evolution loop on hook-free code with a measured application benefit.
+  - P: semantic boundary contracts.
+- Build working functional components, not only individual functions. Each is a complete subsystem path replaced in place as one unit, switched live and differential-checked under a workload: the pipe path, the memory allocation path, and the accounting component.
