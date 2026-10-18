@@ -1,30 +1,30 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1298,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,909,P
+native-boundary: outside original function lacks a checked native binding,1315,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,914,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,371,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,365,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,358,U
 ownership: # must be referenced or trusted,299,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,141,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,144,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",98,V
 other: pointer store: destination is not writable,98,V
 unresolved_symbol: unresolved extern or call binding,88,P
 other: # type=scalar expected=fp,78,V
 pointer_provenance: # invalid mem access 'scalar',72,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,60,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),55,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),56,V
 other: # cannot write into rdonly_untrusted_mem,41,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",33,V
+codegen: unsupported argument ABI,32,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,32,U
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",32,V
+btf_metadata: pointer store: stored value is not a BTF pointer,31,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",31,V
-codegen: unsupported argument ABI,30,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,30,V
-btf_metadata: pointer store: stored value is not a BTF pointer,29,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",28,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",29,V
 memory_bounds: access beyond BTF type bounds,27,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,25,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",24,V
 other: # is ptr_<type> invalid negative access: off=-#,23,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),22,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg0,20,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 other: pointer store: stored value is untrusted or expired,17,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,15,V
@@ -35,9 +35,9 @@ offset_bounds: math between ptr_ pointer and register with unbounded min value i
 ownership: Unreleased reference id=# alloc_insn=#,12,U
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),10,V
 other: arg1 expected pointer to func,9,V
+codegen: BPF stack limit exceeded,7,U
 other: # is not a scalar,7,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,7,V
-codegen: BPF stack limit exceeded,6,U
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,5,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,5,V
@@ -75,6 +75,7 @@ other: # pointer |= pointer prohibited,2,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
 other: arg2 expected pointer to func,2,V
 other: kernel function __ebpfos_native_unit_ae18ef8158aa___do_trace_contention_begin args## point,2,V
+other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function kstrtoint args## pointer type INT int is not supported,2,V
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,2,V
 other: kernel function kvfree args## pointer type UNKNOWN  is not supported,2,V
@@ -106,6 +107,7 @@ memory_bounds: access beyond the end of member wd_cpu (mend:#) in struct clockso
 offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 other: # cannot write into rdonly_mem,1,V
 "other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,V
+other: arg0 expected pointer to func,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 other: cannot access ptr member head with moff # in struct rcu_cblist with off # size #,1,V
 other: cannot access ptr member head with moff # in struct rcu_segcblist with off # size #,1,V
@@ -115,7 +117,6 @@ other: kernel function __get_file_rcu args## pointer type PTR  is not supported,
 other: kernel function _find_next_bit args## pointer type INT unsigned long is not supported,1,V
 other: kernel function bitmap_parselist args## pointer type INT unsigned long is not supported,1,V
 other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsigned int is not sup,1,V
-other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function kstrtoll args## pointer type INT long long is not supported,1,V
 other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,1,V
 other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
