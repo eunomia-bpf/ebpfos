@@ -1,14 +1,14 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,310,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,149,P
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,98,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,73,U
+native-boundary: outside original function lacks a checked native binding,326,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,156,P
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,100,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,86,U
 ownership: # must be referenced or trusted,44,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,25,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,V
 other: pointer store: destination is not writable,23,V
 other: # type=scalar expected=fp,22,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,14,U
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,15,U
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),14,V
 memory_bounds: access beyond BTF type bounds,11,V
 other: # is ptr_<type> invalid negative access: off=-#,11,V
@@ -18,10 +18,10 @@ btf_metadata: pointer store: stored value is not a BTF pointer,8,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",8,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,8,V
 other: pointer store: stored value is untrusted or expired,8,V
+pointer_provenance: # invalid mem access 'scalar',7,V
+unresolved_symbol: unresolved extern or call binding,7,P
+other: # cannot write into rdonly_untrusted_mem,6,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",6,V
-pointer_provenance: # invalid mem access 'scalar',6,V
-unresolved_symbol: unresolved extern or call binding,6,P
-other: # cannot write into rdonly_untrusted_mem,5,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
 assembly: pointer exchange requires source alignment and typed pointer storage,4,V
@@ -33,6 +33,7 @@ codegen: BPF stack limit exceeded,3,U
 other: # is not a scalar,3,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
+assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2,V
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
@@ -45,6 +46,7 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
 assembly: typed CPU/context storage binding required,1,U
 btf_metadata: pointer store: incompatible BTF pointee,1,V
+btf_prototype: arg## scalar exceeds declared maximum #,1,V
 codegen: unsupported argument ABI,1,V
 memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,1,V
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
