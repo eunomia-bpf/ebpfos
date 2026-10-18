@@ -21,27 +21,27 @@ Open-boundary whole image: **2,554 own admitted /5,250 compiled /9,088 completed
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census. Real helpers and checked native calls are retained; no placeholder bodies. P9 caches and the sole frozen e98 census continue; coverage epochs stay twice daily.
 
-Cause snapshot: **8,192 measured** ([all normalized causes](../../docs/history/wk-runs/wk-round-20261018T063718Z/cause-snapshot.csv)).
+Cause snapshot: **9,088 measured** ([all normalized causes](../../docs/history/wk-runs/wk-round-20261018T070229Z/cause-snapshot.csv)).
 
 | Normalized first cause | Functions | Owner |
 |---|---:|---|
-| native-boundary: outside original function lacks a checked native binding | 1766 | P |
-| native-boundary: source ABI differs from matching-image FUNC_PROTO | 1053 | P |
-| kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 459 | U |
-| btf_prototype: native argument pointee must be scalar or a scalar-only struct | 453 | V |
-| ownership: # must be referenced or trusted | 350 | U |
+| native-boundary: outside original function lacks a checked native binding | 2102 | P |
+| native-boundary: source ABI differs from matching-image FUNC_PROTO | 1089 | P |
+| kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 506 | U |
+| btf_prototype: native argument pointee must be scalar or a scalar-only struct | 494 | V |
+| ownership: # must be referenced or trusted | 368 | U |
 
 | Additional visible class | Functions | Owner |
 |---|---:|---|
-| Inline assembly (sum; individual causes in CSV) | 47 | P/U/V |
+| Inline assembly (sum; individual causes in CSV) | 51 | P/U/V |
 | Unimplemented opcode | 0 | U |
 | Dependency not compiled | 0 | P/U/V/SC |
 
-[Live cause ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md); [missing native targets by blocked roots](../../docs/history/wk-runs/wk-round-20261018T063718Z/missing-native-targets.csv). Checked-boundary omissions are not uncompiled-callee evidence.
+[Live cause ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md); [missing native targets by blocked roots](../../docs/history/wk-runs/wk-round-20261018T070229Z/missing-native-targets.csv). Checked-boundary omissions are not uncompiled-callee evidence.
 
 unverified: hint-able 1,130 / not hint-able 1,440 / unknown 126; hint ceiling 1,130 additional (conditional upper bound; later stops censored; 9,088/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
 
-[Latest entry scope](entry-events/analysis.md): **0 new links/0 KVM boots**;all5 saved source admissions refuse preparation (4 missing sites,1 argument contract). Existing NULL projection lacks a declared adapter for the preceding helper failure. Nine cold and9 prior positive tables replay;missing positive receipts still refuse. [Previous entry scope](entry-arrivals/analysis.md) added1 link,0 witnesses. Cost/benefit unmeasured.
+[Matched exit costs](../eval/exit-costs/analysis.md):14,260 checked jobs/4 primary KVM boots,plus2 resource controls. BusyBox **1.010–1.032× loaded-native neighbors;1.266–1.270× native-only**. RSS2.6→26.2MB after cold loading;causality unproved. APIselect/restore10.975/10.720µs,not pause. All12 primary roots admit/release;0new names. No speedup ordefault-native near-zero-cost claim.
 
 Retained strict cuts (different contexts): scheduler **814 compiled/366 own/82 closed**,21 logic gains/1 loss,0 wrapper gains ([kinds](scheduler-bulk-bindings/analysis.md)); [compiled/unlinked causes and owners](scheduler-bulk-bindings/gap/analysis.md). VFS once: **1,518/258/94** ([counts](../../docs/history/wk-runs/wk-vfs-core-once-20261016T063735Z/joined-readback.md)). BusyBox: **931/185/19 of1,012**,goal810 closed;13 newly admitted,2 advanced(kernel-globals),16 regressed;overlapping blockers do_no_restart_syscall975,console/semaphore965 ([cut](../../docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/analysis.md)). Current matched360:4 new,0 regressed,75 stop changes;causal advances unmeasured across recipes.
 
@@ -49,4 +49,4 @@ Usefulness on linked components: [memory-policy loop](../eval/crypto-agent-loop/
 
 Costs/switching: [unchanged global dup3](../eval/dup3-direct-costs/analysis.md)1.022–1.111×native;select/restore API1.223/105.835ms;graphs retained. [Peer disruption](../eval/dup3-switch-disruption/analysis.md):32 transitions,maximum three-peer interval during API1.225ms. Isolated pause/binding cost unmeasured. [Per-process policy](../rt-live/personality-analysis.md):15 exports/two groups;[conflicting policies](../rt-live/policy-conflict/analysis.md)5.58%/6.35% pair benefit. **PoC8 stopped/unaccepted** ([gaps](../eval/agent-evolution/acceptance/analysis.md)).
 
-Disk: [51,437,568 allocated bytes removed](entry-events/retirement.csv) after pushed analysis/CSVs;9 cold tables replay after deletion. [One WK tree785MB;cache190/200GB](entry-events/disk-readback.csv),collector active. Latest two full entry-run raw payloads retained;this zero-guest scope keeps its complete ZIP. Canonical inputs and inherited subprogram cap2048 versus upstream256 unchanged.
+Disk: [33,955,840 allocated bytes removed](../eval/exit-costs/retirement.csv) after pushed analysis/CSVs;21 current/25 older tables replayed,6 actual artifact files reconstruct. [One WK tree842MB;cache190/200GB](../eval/exit-costs/disk-readback.csv),collector active. Latest two full scoped raw payloads retained;older consumed ZIPs kept. Canonical inputs and inherited subprogram cap2048 versus upstream256 unchanged.
