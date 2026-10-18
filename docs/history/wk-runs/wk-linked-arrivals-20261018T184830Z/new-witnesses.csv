@@ -1,0 +1,5 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources
+1452,cache_ap_offline,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,True,U-typed-words-20261018
+2861,cpuhp_kick_ap,kernel,kernel-src/kernel/cpu.c,False,False,False,True,U-typed-words-20261018
+2904,notify_cpu_starting,kernel,kernel-src/kernel/cpu.c,False,False,False,True,U-typed-words-20261018
+2913,set_cpu_online,kernel,kernel-src/kernel/cpu.c,False,False,False,True,U-typed-words-20261018

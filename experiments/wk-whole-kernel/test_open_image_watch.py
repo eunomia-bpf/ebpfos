@@ -5,6 +5,19 @@ from pathlib import Path
 import open_image_watch as watch
 
 class Cadence(unittest.TestCase):
+ def test_only_completed_controller_logs_are_bundled_and_reader_bytes_survive(self):
+  import gzip,json
+  from retention import RawDirectory
+  with tempfile.TemporaryDirectory()as temporary:
+   raw=Path(temporary);source=raw/'compile/7/codegen.gz';source.parent.mkdir(parents=True)
+   diagnostic=gzip.compress(b'{"rc":1}\nerror: actual compiler refusal\n');source.write_bytes(diagnostic)
+   self.assertFalse(watch.bundle_completed_logs(raw));self.assertEqual(source.read_bytes(),diagnostic)
+   result=raw/'result.json.gz';result.write_bytes(gzip.compress(json.dumps(dict(pending=1)).encode()))
+   self.assertFalse(watch.bundle_completed_logs(raw));self.assertTrue(source.is_file())
+   result.write_bytes(gzip.compress(json.dumps(dict(pending=0)).encode()))
+   self.assertTrue(watch.bundle_completed_logs(raw));self.assertFalse(source.exists())
+   with RawDirectory(raw/'compile')as logs:self.assertEqual(logs.read('7/codegen.gz'),diagnostic)
+   self.assertFalse(watch.bundle_completed_logs(raw))
  def test_safe_path_launch_keeps_late_publication_import_available(self):
   import subprocess,sys
   result=subprocess.run([sys.executable,'-P','-c','import runpy; runpy.run_path('+repr(str(Path(watch.__file__).resolve()))+'); import publication'],cwd=watch.ROOT,capture_output=True,text=True)

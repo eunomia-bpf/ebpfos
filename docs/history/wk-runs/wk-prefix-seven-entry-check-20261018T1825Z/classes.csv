@@ -1,0 +1,6 @@
+cause,functions,owner
+native-entry: replacement_result_not_scalar_or_void,3,P/V/RT
+logical_argument_layout,1,P/V/RT
+native-entry: no_entry_trace_site,1,P/V/RT
+opaque_address_access,1,P/V/RT
+source_prototype_layout,1,P/V/RT

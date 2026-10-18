@@ -1,0 +1,13 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources
+10281,bpf_ebpfos_x86_cpuid,kernel-src/kernel/ebpfos,kernel-src/kernel/ebpfos/koperation.c,False,False,False,False,RT-named-instruction-context-20261018-01-data
+10282,bpf_ebpfos_x86_invlpg,kernel-src/kernel/ebpfos,kernel-src/kernel/ebpfos/koperation.c,False,False,False,False,RT-named-instruction-context-20261018-01-data
+10286,bpf_ebpfos_x86_rdseed64,kernel-src/kernel/ebpfos,kernel-src/kernel/ebpfos/koperation.c,False,False,False,False,RT-named-instruction-context-20261018-01-data
+10288,bpf_ebpfos_x86_rdtscp,kernel-src/kernel/ebpfos,kernel-src/kernel/ebpfos/koperation.c,False,False,False,False,RT-named-instruction-context-20261018-01-data
+10293,bpf_ebpfos_x86_reload_cr3,kernel-src/kernel/ebpfos,kernel-src/kernel/ebpfos/koperation.c,False,False,False,False,RT-named-instruction-context-20261018-01-data
+1452,cache_ap_offline,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,True,U-typed-words-20261018
+2861,cpuhp_kick_ap,kernel,kernel-src/kernel/cpu.c,False,False,False,True,U-typed-words-20261018
+2521,flush_tlb_one_user,kernel-src/arch/x86/mm,kernel-src/arch/x86/mm/tlb.c,False,False,True,False,RT-named-instruction-context-20261018-01-data
+1185,is_endbr,kernel-src/arch/x86/kernel,kernel-src/arch/x86/kernel/alternative.c,False,False,False,False,RT-named-instruction-context-20261018-01-data
+2904,notify_cpu_starting,kernel,kernel-src/kernel/cpu.c,False,False,False,True,U-typed-words-20261018
+2913,set_cpu_online,kernel,kernel-src/kernel/cpu.c,False,False,False,True,U-typed-words-20261018
+2914,set_cpu_possible,kernel,kernel-src/kernel/cpu.c,False,False,False,False,U-typed-words-20261018

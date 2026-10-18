@@ -73,6 +73,17 @@ def adopted_alive(record):
     return state!='Z' and str((ROOT/record['raw']).resolve()).encode() in command
 
 
+def bundle_completed_logs(raw):
+    """Compact terminal log files after their sole controller has exited."""
+    raw=Path(raw)
+    result=raw/'result.json.gz'
+    if not result.is_file() or not (raw/'compile').is_dir():return False
+    if json.loads(gzip.decompress(result.read_bytes())).get('pending')!=0:return False
+    from retention import bundle_raw
+    bundle_raw(raw/'compile')
+    return True
+
+
 def supervisor_lease(root):
     """One adopter may own the next epoch; a duplicate exits without waiting."""
     directory=Path(root)/'.build/wk-whole-kernel';directory.mkdir(parents=True,exist_ok=True)
@@ -103,6 +114,7 @@ def main():
         launch=ROOT/record['raw']/'launch.json.gz'
         started=record.get('started_at',launch.stat().st_mtime)
         while adopted_alive(record):time.sleep(30)
+        bundle_completed_logs(ROOT/record['raw'])
         if not a.watch:return 0
         # Recompute the old pin using the current scheduling projection too.
         # A scheduler-key cleanup is not a changed compiler/input recipe.
@@ -162,6 +174,7 @@ The prior closed-callee full batch022937 is superseded, with its partial evidenc
         print(json.dumps(record),flush=True)
         rc=child.wait()
         write_packed(raw/'controller-exit.json.gz',dict(returncode=rc))
+        bundle_completed_logs(raw)
         if rc:
             with analysis.open('a') as s:s.write(f'\nController exited{rc}; exact failure remains in `{build}/controller.log`. No pending body receives a verdict.\n')
             from publication import submit

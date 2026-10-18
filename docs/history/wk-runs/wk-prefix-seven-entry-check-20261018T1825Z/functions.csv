@@ -1,0 +1,8 @@
+function,id,source_own_body_admitted,source_complete_load_admitted,emitted_closure,entry_emitted,stage,cause,new_live_links,compiled_entry_calls
+__trace_event_discard_commit,7167,1,1,unmeasured,0,emit,logical_argument_layout,0,0
+futex_top_waiter,6650,1,1,unmeasured,0,emit,native-entry: replacement_result_not_scalar_or_void,0,0
+is_named_trigger,7881,1,1,unmeasured,0,emit,native-entry: no_entry_trace_site,0,0
+saved_cmdlines_next,7576,1,1,unmeasured,0,emit,native-entry: replacement_result_not_scalar_or_void,0,0
+trace_probe_get_file_link,8212,1,1,unmeasured,0,emit,native-entry: replacement_result_not_scalar_or_void,0,0
+btf_type_name,8775,1,1,unmeasured,0,register-entry,opaque_address_access,0,0
+bpf_find_linfo,8407,1,1,unmeasured,0,register-entry,source_prototype_layout,0,0

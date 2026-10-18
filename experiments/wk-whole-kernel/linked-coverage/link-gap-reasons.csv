@@ -1,5 +1,5 @@
 cause,reason,remaining_unlinked
-entry_check,native-entry: emitted_native_contract_argument_0,215
+entry_check,native-entry: emitted_native_contract_argument_0,214
 missing_native_entry,outside_live_core_text,196
 runtime_refusal,replacement requires a scalar or void result,91
 entry_check,emit: native_register_limit,83
@@ -12,9 +12,9 @@ entry_check,emit: native_omits_used_formal,34
 entry_check,native-entry: emitted_native_contract_result,34
 entry_check,emit: poison_control,30
 entry_check,replacement_result_not_scalar_or_void,29
-runtime_refusal,runtime native kfunc is not registered for this compiled call,23
 entry_check,emit: nonregister_argument,21
 entry_check,native-entry: emitted_native_contract_argument_1,17
+runtime_refusal,runtime native kfunc is not registered for this compiled call,17
 entry_check,native-boundary: -6,16
 entry_check,native-text-variants: 1,15
 runtime_refusal,The sequence of 8193 jumps is too complex.,10
