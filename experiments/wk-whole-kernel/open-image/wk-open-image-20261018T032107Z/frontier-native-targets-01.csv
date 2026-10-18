@@ -93,6 +93,7 @@ apic_soft_disable,3,P
 arch_stack_walk,3,P
 assign_vector_locked,3,P
 clear_irq_vector,3,P
+clockevents_handle_noop,3,P
 copy_uabi_to_xstate,3,P
 cpu_latency_qos_apply,3,P
 cpudl_clear,3,P
@@ -105,6 +106,7 @@ find_lowest_rq,3,P
 fixup_vdso_exception,3,P
 flag_nproc_exceeded,3,P
 fpu_sync_fpstate,3,P
+futex_private_hash_get,3,P
 get_data_src,3,P
 get_push_task,3,P
 get_work_pool,3,P
@@ -150,6 +152,7 @@ sugov_iowait_boost,3,P
 sugov_should_update_freq,3,P
 sysfs_add_file_to_group,3,P
 sysfs_emit_at,3,P
+tick_handle_periodic,3,P
 timerqueue_del,3,P
 vt8237_force_enable_hpet,3,P
 walk_system_ram_range,3,P
@@ -166,6 +169,7 @@ __bts_event_start,2,P
 __change_pid,2,P
 __cleanup_nmi,2,P
 __clockevents_unbind,2,P
+__clockevents_update_freq,2,P
 __copy_siginfo_from_user,2,P
 __devm_add_action,2,P
 __dma_direct_alloc_pages,2,P
@@ -180,6 +184,8 @@ __do_trace_reschedule_exit,2,P
 __e820__mapped_all,2,P
 __find_resource_space,2,P
 __free_percpu_irq,2,P
+__futex_hash,2,P
+__futex_unqueue,2,P
 __get_old_timespec32,2,P
 __hrtimer_get_next_event,2,P
 __init_extra_mapping,2,P
@@ -218,6 +224,7 @@ bts_event_start,2,P
 bts_event_stop,2,P
 bts_update,2,P
 cache_rendezvous_handler,2,P
+calc_global_load,2,P
 calc_wheel_index,2,P
 call_rcu_tasks_generic,2,P
 cea_map_percpu_pages,2,P
@@ -282,6 +289,7 @@ fpstate_reset,2,P
 freq_invariance_enable,2,P
 ftrace_modify_code_direct,2,P
 function_graph_enter_regs,2,P
+futex_pivot_hash,2,P
 get_microcode_blob,2,P
 get_next_freq,2,P
 glc_get_event_constraints,2,P
@@ -390,6 +398,7 @@ task_blocks_on_rt_mutex,2,P
 task_rq_unlock,2,P
 task_set_jobctl_pending,2,P
 tasklet_action_common,2,P
+tick_handle_periodic_broadcast,2,P
 tick_nohz_user_enter_prepare.841,2,P
 topology_register_apic,2,P
 try_one_irq,2,P
@@ -418,7 +427,6 @@ __apic_intr_mode_select,1,P
 __bad_area,1,P
 __bpf_arch_ibpb,1,P
 __checkparam_dl,1,P
-__clockevents_update_freq,1,P
 __control_devkmsg,1,P
 __cpa_addr,1,P
 __cpa_flush_all,1,P
@@ -488,6 +496,7 @@ __down_interruptible,1,P
 __down_killable,1,P
 __early_make_pgtable,1,P
 __emulate_vsyscall,1,P
+__futex_pivot_hash,1,P
 __getparam_dl,1,P
 __intel_pmu_pebs_enable,1,P
 __intel_shared_reg_get_constraints,1,P
@@ -577,7 +586,6 @@ c_start,1,P
 cache_ap_offline,1,P
 cache_ap_online,1,P
 cache_ap_register,1,P
-calc_global_load,1,P
 calc_global_load_tick,1,P
 call_rcu_hurry,1,P
 call_rcu_tasks_generic_timer,1,P
@@ -729,6 +737,7 @@ find_lock_lowest_rq,1,P
 find_microcode_in_initrd,1,P
 find_oprom,1,P
 fixup_ht_bug,1,P
+fixup_user_fault,1,P
 flush_tlb_func,1,P
 force_exit_sig,1,P
 forward_event_to_ibs,1,P
@@ -743,6 +752,9 @@ free_resource,1,P
 free_vm_stack_cache,1,P
 ftrace_check_record,1,P
 ftrace_ops_assist_func,1,P
+futex_init,1,P
+futex_private_hash_put,1,P
+futex_ref_is_dead,1,P
 fwspec_to_domain,1,P
 get_boottime_timespec,1,P
 get_cpu_address_sizes,1,P
@@ -994,6 +1006,7 @@ ptrace_register_breakpoint,1,P
 ptrace_report_syscall_entry,1,P
 ptrace_report_syscall_exit,1,P
 ptrace_triggered,1,P
+put_pi_state,1,P
 pwq_release_workfn,1,P
 pwq_tryinc_nr_active,1,P
 raw_irqentry_exit_cond_resched,1,P
@@ -1126,6 +1139,9 @@ tick_init_sysfs,1,P
 tick_install_replacement,1,P
 tick_nohz_user_enter_prepare,1,P
 tick_nohz_user_enter_prepare.6673,1,P
+tick_resume_broadcast,1,P
+tick_resume_local,1,P
+tick_suspend_broadcast,1,P
 timekeeping_resume,1,P
 timekeeping_suspend,1,P
 timerqueue_add,1,P
