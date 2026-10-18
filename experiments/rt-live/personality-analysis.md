@@ -140,5 +140,8 @@ under `artifacts/__x64_sys_personality/`. The exact source and execution images
 remain in the preceding `rt-cpu-arrivals-20261017-01/execution-image/` and
 `rt-task-sleeping-20261017-01/execution-image/` roots. The executed controller
 SHA256 is024b7fdd38f0f19bea8be479b99bd0aaef76d1634f40ae0359997aba7140e62a.
-Expanded owned build/raw copies will be retired after this analysis and its
-CSV extracts are pushed; replay archives and canonical artifacts remain.
+After evidence commit422ab7aa8 was pushed,404 owned expanded build/raw files
+were removed (13,225,984 allocated bytes). Both replay ZIPs pass CRC; nine
+archive/canonical/image files remain byte-identical. The two RT build roots
+remain. [Cleanup](personality-data/cleanup.csv),
+[retained inputs](personality-data/retained.csv).
