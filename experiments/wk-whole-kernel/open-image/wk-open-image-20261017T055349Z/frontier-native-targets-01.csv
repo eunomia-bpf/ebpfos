@@ -1,7 +1,7 @@
 callee,measured_roots_refused,owner
 verbose,61,P
 trace_seq_printf,46,P
-kernfs_remove_by_name_ns,37,P
+kernfs_remove_by_name_ns,38,P
 bpf_log,33,P
 console_unlock,31,P
 resilient_queued_spin_lock_slowpath,29,P
@@ -35,6 +35,7 @@ perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
 acpi_debug_print,14,P
 acpi_ns_validate_handle,14,P
+bitmap_print_to_buf,14,P
 acpi_handle_printk,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
@@ -138,6 +139,7 @@ __shmem_file_setup,6,P
 alloc_and_copy_ftrace_hash,6,P
 bpf_link_free,6,P
 btf_type_id_resolve,6,P
+class_register,6,P
 console_trylock,6,P
 copy_map_value_locked,6,P
 die,6,P
@@ -192,7 +194,7 @@ bpf_ringbuf_commit,5,P
 bpf_task_work_ctx_put,5,P
 btf_seq_show,5,P
 btf_type_resolve_ptr,5,P
-class_register,5,P
+class_unregister,5,P
 con_free_unimap,5,P
 cppc_set_reg_val,5,P
 cpupri_set,5,P
@@ -278,6 +280,7 @@ acquire_reference_state,4,P
 add_uevent_var,4,P
 apic_update_irq_cfg,4,P
 arch_stack_walk,4,P
+attribute_container_remove_attrs,4,P
 battery_hook_unregister,4,P
 bpf_add_kfunc_desc,4,P
 bpf_async_schedule_op,4,P
@@ -303,7 +306,6 @@ chacha_block_generic,4,P
 check_ids,4,P
 check_mem_access,4,P
 chmod_common,4,P
-class_unregister,4,P
 clear_selection,4,P
 clockevents_config,4,P
 compare_pnp_id,4,P
@@ -327,6 +329,7 @@ free_vm_area,4,P
 ftrace_location,4,P
 ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
+fwnode_property_read_string_array,4,P
 get_acpi_device,4,P
 handle_diacr,4,P
 intel_pmu_disable_bts,4,P
@@ -379,6 +382,7 @@ simple_strtol,4,P
 simple_xattr_rcu_free,4,P
 smp_call_function_many_cond,4,P
 stack_trace_consume_entry,4,P
+strcasecmp,4,P
 subprog_name,4,P
 subprog_returns_void,4,P
 task_seq_get_next,4,P
@@ -462,6 +466,7 @@ add_softcursor,3,P
 alloc_buffer,3,P
 alloc_bulk,3,P
 alloc_empty_file_noaccount,3,P
+anon_transport_dummy_function,3,P
 apic_smt_update,3,P
 apic_soft_disable,3,P
 apply_range_set_cb,3,P
@@ -469,7 +474,6 @@ arena_free_pages,3,P
 assign_vector_locked,3,P
 async_schedule_node_domain,3,P
 attach_type_to_prog_type,3,P
-attribute_container_remove_attrs,3,P
 bit_wait,3,P
 bpf_adj_branches,3,P
 bpf_any_put,3,P
@@ -652,7 +656,6 @@ srcu_barrier,3,P
 sscanf,3,P
 stop_machine_cpuslocked,3,P
 stop_tty,3,P
-strcasecmp,3,P
 strncasecmp,3,P
 sugov_get_util,3,P
 sugov_iowait_apply,3,P
@@ -899,7 +902,6 @@ allocate_cmdlines_buffer,2,P
 allow_direct_reclaim,2,P
 amd_fill_cpuid4_info,2,P
 amd_pmu_check_overflow,2,P
-anon_transport_dummy_function,2,P
 apply_mlockall_flags,2,P
 apply_vma_lock_flags,2,P
 arch_cpu_rescan_dead_smt_siblings,2,P
@@ -910,11 +912,11 @@ arch_vma_name,2,P
 arena_alloc_pages,2,P
 array_map_alloc,2,P
 async_run_entry_fn,2,P
+attribute_container_add_attrs,2,P
 attribute_container_device_trigger,2,P
 bad_area_nosemaphore,2,P
 base_probe,2,P
 bh_worker,2,P
-bitmap_print_to_buf,2,P
 bp_constraints_is_locked,2,P
 bp_constraints_lock,2,P
 bp_constraints_unlock,2,P
@@ -1196,6 +1198,9 @@ futex_ref_is_dead,2,P
 futex_requeue,2,P
 futex_wait,2,P
 futex_wake_mark,2,P
+fwnode_graph_get_next_endpoint,2,P
+fwnode_graph_get_port_parent,2,P
+fwnode_graph_remote_available,2,P
 fwnode_links_purge_consumers,2,P
 generic_fadvise,2,P
 generic_smp_call_function_single_interrupt,2,P
@@ -1300,6 +1305,7 @@ lru_move_tail,2,P
 make_file_dynptr,2,P
 match_device,2,P
 match_records,2,P
+match_string,2,P
 math_error,2,P
 matrix_alloc_area,2,P
 may_mount,2,P
@@ -1530,6 +1536,7 @@ tracing_iter_reset,2,P
 tracing_open_generic_tr,2,P
 tracing_reset_all_online_cpus,2,P
 tracing_resize_ring_buffer,2,P
+transport_remove_classdev,2,P
 trigger_create_kthread_locked,2,P
 trigger_data_alloc,2,P
 trigger_data_free_queued_locked,2,P
@@ -2150,9 +2157,11 @@ assign_cpus_to_groups,1,P
 assign_managed_vector,1,P
 assign_scalar_id_before_mov,1,P
 async_schedule_dev_nocall,1,P
-attribute_container_add_attrs,1,P
 attribute_container_add_device,1,P
+attribute_container_device_trigger_safe,1,P
+attribute_container_register,1,P
 attribute_container_remove_device,1,P
+attribute_container_unregister,1,P
 auxiliary_device_init,1,P
 bad_area_access_error,1,P
 barn_shrink,1,P
@@ -2457,6 +2466,8 @@ core_sys_select,1,P
 cpc_read_ffh,1,P
 cpc_write_ffh,1,P
 cppc_perf_ctrs_in_pcc_cpu,1,P
+cpu_capacity_sysctl_add,1,P
+cpu_capacity_sysctl_remove,1,P
 cpu_detect,1,P
 cpu_detect_cache_sizes,1,P
 cpu_dev_init,1,P
@@ -2874,7 +2885,9 @@ futex_wait_setup,1,P
 futex_wake_op,1,P
 fw_devlink_dev_sync_state,1,P
 fw_devlink_no_driver,1,P
+fwnode_graph_get_remote_port_parent,1,P
 fwnode_irq_get_byname,1,P
+fwnode_property_match_string,1,P
 fwnode_property_read_bool,1,P
 fwspec_to_domain,1,P
 ged_shutdown,1,P
@@ -3868,7 +3881,9 @@ tnt_get_event_constraints,1,P
 tnum_mul,1,P
 tnum_step,1,P
 token_create,1,P
+topology_add_dev,1,P
 topology_get_logical_id,1,P
+topology_remove_dev,1,P
 total_mapping_size,1,P
 tp_perf_event_destroy,1,P
 trace_alloc_tgid_map,1,P
@@ -3923,9 +3938,9 @@ tracing_set_tracer,1,P
 tracing_time_stamp_mode_show,1,P
 tracing_trace_options_show,1,P
 tracing_wait_pipe,1,P
+transport_add_class_device,1,P
 transport_configure,1,P
 transport_destroy_classdev,1,P
-transport_remove_classdev,1,P
 transport_setup_classdev,1,P
 trigger_data_free_init,1,P
 try_to_generate_entropy,1,P

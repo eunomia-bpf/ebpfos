@@ -469,3 +469,36 @@ transport_remove_classdev,18954,"native-boundary: {""native_entries"":#,""native
 transport_destroy_device,18956,native-boundary,native-boundary: outside original function lacks a checked native binding,attribute_container_remove_device;transport_destroy_classdev
 transport_destroy_classdev,18957,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,anon_transport_dummy_function
 transport_configure_device,18958,native-boundary,native-boundary: outside original function lacks a checked native binding,attribute_container_device_trigger;transport_configure
+transport_class_unregister,18960,native-boundary,native-boundary: outside original function lacks a checked native binding,class_unregister
+transport_class_register,18961,native-boundary,native-boundary: outside original function lacks a checked native binding,class_register
+transport_add_device,18962,native-boundary,native-boundary: outside original function lacks a checked native binding,attribute_container_device_trigger_safe;transport_add_class_device;transport_remove_classdev
+transport_add_class_device,18963,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,attribute_container_add_attrs;attribute_container_remove_attrs
+anon_transport_class_unregister,18964,native-boundary,native-boundary: outside original function lacks a checked native binding,attribute_container_unregister
+anon_transport_class_register,18965,native-boundary,native-boundary: outside original function lacks a checked native binding,anon_transport_dummy_function;attribute_container_register
+__initstub__kmod_topology__339_262_register_cpu_capacity_sysctl4,18966,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,cpu_capacity_sysctl_add;cpu_capacity_sysctl_remove
+cpu_capacity_sysctl_remove,18968,native-boundary,native-boundary: outside original function lacks a checked native binding,kernfs_remove_by_name_ns
+__initstub__kmod_topology__336_210_topology_sysfs_init6,18970,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,topology_add_dev;topology_remove_dev
+package_cpus_list_read,18974,native-boundary,native-boundary: outside original function lacks a checked native binding,bitmap_print_to_buf
+package_cpus_read,18975,native-boundary,native-boundary: outside original function lacks a checked native binding,bitmap_print_to_buf
+die_cpus_list_read,18976,native-boundary,native-boundary: outside original function lacks a checked native binding,bitmap_print_to_buf
+die_cpus_read,18977,native-boundary,native-boundary: outside original function lacks a checked native binding,bitmap_print_to_buf
+cluster_cpus_list_read,18978,native-boundary,native-boundary: outside original function lacks a checked native binding,bitmap_print_to_buf
+cluster_cpus_read,18979,native-boundary,native-boundary: outside original function lacks a checked native binding,bitmap_print_to_buf
+core_siblings_list_read,18980,native-boundary,native-boundary: outside original function lacks a checked native binding,bitmap_print_to_buf
+core_siblings_read,18981,native-boundary,native-boundary: outside original function lacks a checked native binding,bitmap_print_to_buf
+thread_siblings_list_read,18982,native-boundary,native-boundary: outside original function lacks a checked native binding,bitmap_print_to_buf
+thread_siblings_read,18983,native-boundary,native-boundary: outside original function lacks a checked native binding,bitmap_print_to_buf
+core_cpus_list_read,18984,native-boundary,native-boundary: outside original function lacks a checked native binding,bitmap_print_to_buf
+core_cpus_read,18985,native-boundary,native-boundary: outside original function lacks a checked native binding,bitmap_print_to_buf
+fwnode_property_read_string,19001,native-boundary,native-boundary: outside original function lacks a checked native binding,fwnode_property_read_string_array
+fwnode_property_match_string,19004,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fwnode_property_read_string_array;match_string
+fwnode_property_match_property_string,19005,native-boundary,native-boundary: outside original function lacks a checked native binding,fwnode_property_read_string_array;match_string
+fwnode_irq_get_byname,19008,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fwnode_property_match_string
+fwnode_graph_get_remote_port_parent,19013,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fwnode_graph_get_port_parent
+fwnode_graph_get_next_endpoint,19018,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fwnode_graph_get_port_parent
+fwnode_graph_get_endpoint_count,19019,native-boundary,native-boundary: outside original function lacks a checked native binding,fwnode_graph_get_next_endpoint;fwnode_graph_remote_available
+fwnode_graph_remote_available,19020,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fwnode_graph_get_remote_port_parent
+fwnode_graph_get_endpoint_by_id,19021,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fwnode_graph_get_next_endpoint;fwnode_graph_remote_available
+fwnode_get_phy_mode,19022,native-boundary,native-boundary: outside original function lacks a checked native binding,fwnode_property_read_string_array;strcasecmp
