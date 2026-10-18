@@ -18,6 +18,7 @@ entry_check,native-boundary: -6,16
 entry_check,native-text-variants: 1,15
 entry_check,emit: nonregister_argument,12
 runtime_refusal,The sequence of 8193 jumps is too complex.,10
+linked,linked,8
 entry_check,emit: physical_result_register,7
 runtime_refusal,R6 min value is outside of the allowed memory range,6
 entry_check,emit: result_register_type,5

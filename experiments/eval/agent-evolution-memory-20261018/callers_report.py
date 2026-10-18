@@ -41,6 +41,9 @@ def main():
  for name,data in [('crypto-cases',cases),('crypto-access',access),('crypto-cleanup',cleanup),('per-subprogram',bodies),('loads',loads),('contexts',contexts)]:table(out,name,data)
  results=dict(KVM_boots=2,application_jobs=len(cases),measured_crypto_pairs=len(cases)*4096,COW_checks=len(cases)*2,expected_protection_faults=len(access),authentication_refusals=len(cases),allocations_freed=len(cleanup),complete_caller_objects=4,linked_names=2,new_linked_names=2,new_witnessed_names=2,compiled_caller_calls=sum(int(r['execution_hits'])for r in functions),entry_byte_checks=metrics['entry_byte_checks'],compiled_direct_targets=metrics['decoded_nonzero_targets'],independently_named_caller_roots=sum(r['function']in ['can_vma_merge_left','can_vma_merge_right']and r['independently_named_own_body']for r in bodies),per_process_deployment=0)
  table(out,'counts',[results])
+ if len(sys.argv)!=4:
+  state['KVM_calls']=results['KVM_boots']
+  (ROOT/'.build/wk-whole-kernel/memory-callers-current.json').write_text(json.dumps(state))
  (raw/'reader-source.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
  (out/'analysis.md').write_text('''# Real caller composition for the memory-policy loop
 

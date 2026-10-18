@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-memory-callers-20261018T224801Z,pushed compressed caller-composition build; original guest outputs retained,87,25837568,"allocated path bytes,not unique storage or net reclamation"

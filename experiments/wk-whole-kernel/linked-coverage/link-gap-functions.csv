@@ -279,8 +279,8 @@ get_xsave_compacted_size,missing_native_entry,native_entry_report,outside_live_c
 arch_set_user_pkey_access,entry_check,preparation,native-text-variants: 1,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 proc_pid_arch_status,entry_check,preparation,native-text-variants: 1,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
 update_regset_xstate_info,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
-cache_disable,linked,KVM_link,linked,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
-cache_enable,linked,KVM_link,linked,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
+cache_disable,linked,KVM_link,linked,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+cache_enable,linked,KVM_link,linked,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
 amd_fill_cpuid4_info,entry_check,preparation,native-boundary: -6,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 cacheinfo_hygon_init_llc_id,entry_check,preparation,native-boundary: -6,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
 init_amd_cacheinfo,entry_check,preparation,native-boundary: -6,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
@@ -651,7 +651,7 @@ t_stop,linked,KVM_link,linked,reserved-03,experiments/rt-live/link-gap-data/rese
 ftrace_init_trace_array,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
 ftrace_destroy_filter_files,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
 ftrace_dyn_arch_init,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
-fpid_stop,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
+fpid_stop,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0
 g_stop,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
 rb_irq_work_queue,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
 ring_buffer_time_stamp,linked,KVM_link,linked,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,1
@@ -770,7 +770,7 @@ event_file_get,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-d
 event_release,entry_check,preparation,native-entry: emitted_native_contract_argument_1,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
 f_stop,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
 trace_event_enable_disable,linked,KVM_link,linked,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,1
-p_stop,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
+p_stop,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0
 t_stop.8192,missing_native_entry,native_entry_report,native_symbol,,raw/native-sites-reserved629.json.gz,native_symbol,,0
 ftrace_event_register,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
 ftrace_event_is_function,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
@@ -1448,13 +1448,13 @@ percpu_ref_noop_confirm_switch,linked,KVM_link,linked,reserved-02,experiments/rt
 __rhltable_init_noprof,entry_check,preparation,emit: poison_control,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
 jhash.16363,missing_native_entry,native_entry_report,native_symbol,,raw/native-sites-reserved629.json.gz,native_symbol,,0
 rhashtable_jhash2,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('rhashtable_jhash2'),reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0
-__do_once_sleepable_start,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
-__do_once_sleepable_done,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
+__do_once_sleepable_start,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+__do_once_sleepable_done,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
 refcount_warn_saturate,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
 refcount_dec_not_one,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
 refcount_dec_if_one,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
-refcount_dec_and_lock_irqsave,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
-refcount_dec_and_lock,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
+refcount_dec_and_lock_irqsave,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0
+refcount_dec_and_lock,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0
 rcuref_put_slowpath,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
 rcuref_get_slowpath,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
 errseq_set,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1

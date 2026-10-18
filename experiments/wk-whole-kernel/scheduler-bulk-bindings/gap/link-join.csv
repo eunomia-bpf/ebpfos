@@ -367,7 +367,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 3837,do_task_dead,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,P / V,False,False
 4235,do_wait_intr,1,rejected,-13,other: pointer store: stored value is untrusted or expired,19,19,U / V,True,True
 4234,do_wait_intr_irq,1,rejected,-13,other: pointer store: stored value is untrusted or expired,19,19,U / V,True,True
-3782,double_rq_lock,1,admitted,0,,,,,True,True
+3782,double_rq_lock,1,admitted,0,,,,,False,False
 3865,dump_cpu_task,1,rejected,-22,ownership: # must be referenced or trusted,38,38,U / V,False,False
 3799,dup_user_cpus_ptr,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U / V,False,False
 3945,effective_cpu_util,1,admitted,0,,,,,True,True
@@ -531,8 +531,8 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4357,put_prev_task_stop,1,rejected,-13,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",15,15,U / V,False,False
 4278,rate_limit_us_show,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,P / V,False,False
 4279,rate_limit_us_store,1,rejected,-13,other: # type=scalar expected=fp,20,20,U / V,False,False
-3780,raw_spin_rq_lock_nested,1,admitted,0,,,,,True,True
-3781,raw_spin_rq_trylock,1,admitted,0,,,,,True,True
+3780,raw_spin_rq_lock_nested,1,admitted,0,,,,,False,False
+3781,raw_spin_rq_trylock,1,admitted,0,,,,,False,False
 3802,relax_compatible_cpus_allowed_ptr,1,rejected,-13,"other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",15,15,U / V,False,False
 3800,release_user_cpus_ptr,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,12,12,U / V,False,False
 3920,remove_entity_load_avg,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",6,6,U / V,False,False
