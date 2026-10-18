@@ -267,6 +267,7 @@ artifacts/entry/artifacts/tp_rcu_cond_sync/component.o,68976,6ec2e8be1da3b80d68b
 artifacts/entry/artifacts/tp_rcu_cond_sync/entry-sites.json,235,5dfc3e3d20e8ab076ebce9f1438598cec6f77d14de89447b51717ee5c94810c8,False
 artifacts/entry/artifacts/tp_rcu_cond_sync/fields.tsv,84,b3a962acd133f62eefe1c5cc7a3e8b55880265feab5cf6cbb98bef70ebdf30c2,False
 artifacts/entry/artifacts/tp_rcu_cond_sync/native-abi.json,351,e376a9490b007a64f39cd4db203768e5bbba4399dbd3aba2d586ca186a65deb8,False
+repository/experiments/wk-whole-kernel/entry-arrivals/archive-readback.csv,45408,1e13b7ad81afd046bedc6184f79a941c8aff7d399e13fb452cadd89f37bbfc96,False
 repository/experiments/wk-whole-kernel/entry-arrivals/blocking-callees.csv,145,2abbee5457c025b01d0932c1144be0fff83be7a3f5426c599253bd8ee986cf7d,False
 repository/experiments/wk-whole-kernel/entry-arrivals/busybox-first-stop-delta.csv,158,bc53e1571fbb691f858216b855d318c90a948e5b3d8ae82a9392be67ee7eaee6,False
 repository/experiments/wk-whole-kernel/entry-arrivals/candidates.csv,1047,5f1f18a013a9ed4f361cd86979ef57d8f311e801b1b70dffe79f46f0b7d6b656,False
@@ -275,10 +276,12 @@ repository/experiments/wk-whole-kernel/entry-arrivals/counts.csv,254,42ae467ae5f
 repository/experiments/wk-whole-kernel/entry-arrivals/entry-offers.csv,2445,57b18d9776f2107196d99b638c2b4df027889e85937ad5e147df88e5a5cd1740,False
 repository/experiments/wk-whole-kernel/entry-arrivals/first-stops.csv,502,d0b1a7636a38bbe34787d63d5f2a1adcf50cc0695c6606dcc3aa1daca5226daa,False
 repository/experiments/wk-whole-kernel/entry-arrivals/headline-delta.csv,160,526421fb545f841a6db7cb1940f40755963cbe4db92bd42cd2fb5c3ff328eaa8,False
+repository/experiments/wk-whole-kernel/entry-arrivals/independent-readback.csv,1736,38464a2eef3121b098e781076934637b27c3101826683156e0622ff1c64f9db8,False
+repository/experiments/wk-whole-kernel/entry-arrivals/materialize-readback.csv,368,bb4687324964b50a961eb79754c662e93f0068b3cbf3ab54bfb0098445efee1e,False
 repository/experiments/wk-whole-kernel/entry-arrivals/materialize.py,1163,bba2e63199798b1dd75e320b50e8ec1dbdc50d50cac0b63fd74f1e0e713d2d84,False
 repository/experiments/wk-whole-kernel/entry-arrivals/older-readback.csv,1746,ed0a4caf8743ab30e48dc7cfcd2da6ed881e3d0d22a0ef203f6185e8be14aff0,False
 repository/experiments/wk-whole-kernel/entry-arrivals/per-function.csv,1136,9d68bbf4c29849074ea874c562e21648c4302c04099ad87b1c1ff5d56beb60a7,False
-repository/experiments/wk-whole-kernel/entry-arrivals/per-subprogram.csv,308,485aaaa66f34d3c94de496b5d9741ef5f0bc95afe5c44bdf04abe049926bf9c7,False
+repository/experiments/wk-whole-kernel/entry-arrivals/per-subprogram.csv,298,663cbb5fe44a3cfe4454cdae614e232b7d519b2f5067d038566e46a3a9423c17,False
 repository/experiments/wk-whole-kernel/entry-arrivals/preparation.csv,379,842f5b795b3e659d4cd0f99fc22e8c16aab3fa338bbe7cb60af0fed88f124467,False
 repository/experiments/wk-whole-kernel/entry-arrivals/report.py,412,33a3cb57d35c9fa6281688678a0081859742588fa14923ffb77ca0a366aaa9c9,False
 repository/experiments/wk-whole-kernel/entry-arrivals/retained-artifacts.csv,235,a8e49e65f51ca6361c5eb0d2da58c13ccf9f213eb1ba29529c30d69519a73c9c,False
@@ -299,7 +302,7 @@ repository/experiments/wk-whole-kernel/ready-entry-round3/per-subprogram.csv,249
 repository/experiments/wk-whole-kernel/ready-entry-round3/preparation.csv,5299,9716d09adb7597c09248c76057204adb642b091d1d390d5e280a9d0768761c21,False
 repository/experiments/wk-whole-kernel/ready-entry-round3/raw-compression.csv,6323,cab171daf5a5f36fb6f2b907e1f7206c79cb8260f079afcfe47981070c0153a6,False
 repository/experiments/wk-whole-kernel/ready-entry-round3/replay-readback.csv,254,c24b2fd7db88c00c0d074f101614a1f2c3f92681593053f193986183e234f86d,False
-repository/experiments/wk-whole-kernel/ready-entry-round3/report.py,10768,1061093174299f52314993156625d4b83cff2fa8ee18a1a657b5728887a5d765,False
+repository/experiments/wk-whole-kernel/ready-entry-round3/report.py,10835,282b547d94b9be14cc36a85eb4daf0dc72dbdbdeff97156961eaef0197fd85f7,False
 repository/experiments/wk-whole-kernel/ready-entry-round3/retained-artifacts.csv,1613,accc3380e2db48c8ed1c67c2c831246c0679d52312fb5417d200189ab7e712b1,False
 repository/experiments/wk-whole-kernel/ready-entry-round3/retirement-readback.csv,988,00ebc482cf17f22c51f21e8aa9bf51e982e0e50be6f399f5998fd006ed801c8e,False
 repository/experiments/wk-whole-kernel/ready-entry-round3/retirement.csv,348,442a529250517fd6e08bc33510dfc90ea7e1cc340ba550d45573c4ddf47d1d0f,False
@@ -308,7 +311,7 @@ repository/experiments/wk-whole-kernel/ready-entry-round3/runtime-loads.csv,2228
 repository/experiments/wk-whole-kernel/ready-entry-round3/runtime-refusals.csv,3240,e23458d2d1213a347cdf1b5959196b5b80980f96ba72703be031042db85d9d54,False
 repository/experiments/wk-whole-kernel/ready-entry-round3/runtime-selection.csv,1215,4065f95f0480a098f973c47a6b0233c676a93f009b56e3eb46002ec50dd35025,False
 repository/experiments/wk-whole-kernel/ready-entry-round3/selection.csv,9575,996e6d3d7ba99f212ed581fb04dcf3de9a53c3aa398dcb563e121ae5175e96cf,False
-repository/experiments/wk-whole-kernel/ready-entry-round3/test_report.py,3558,fba192ebdcc46d4f6bed0ae304ec704733094e0a1c67b266c536f1a3f7333c9f,False
+repository/experiments/wk-whole-kernel/ready-entry-round3/test_report.py,3996,1d1513342e1c18274f5737482fa6588c03a12e26a0a471d55c4d229e78e5dd7a,False
 repository/experiments/wk-whole-kernel/report.py,56381,eb4abaaaa86671551655fc31df35f85caa1ec5386b16b07112ab4f4c6765fc47,False
 repository/experiments/wk-whole-kernel/verifier_diagnostics.py,6869,a9787ad3cbb722f4ebf3c29591fc26cafa3665db9463ae9f0dd409c778c6f96f,False
 repository/experiments/wk-whole-kernel/retention.py,14783,10b04e8aa654e4ea1e12c75df6577f77d7844523996409a1b01481ad573289b5,False

@@ -60,7 +60,7 @@ def report(raw,out):
     record=dict(function=name,arm=arm,copy=copy,source_compiled=1,source_own_admitted=1,entry_own_verdict=stop['own'],complete_entry_load_admitted=accepted,all_eBPF_closure_complete='unestablished',linked=name in linked,cause=stop['cause'],owner=stop['owner'],instruction=stop['instruction'],processed=stop['processed'],limit=stop['limit'],stop_subprogram=stop['stop_subprogram'],source_scope=str(scope/'runtime'/arm),raw=str(scope/'runtime'/arm/(name+'-'+copy+'.verifier.gz')));loads.append(record)
     if arm=='compiled'and copy=='first':
      byname[name]=record
-     subprograms.append(dict(function=name,body=name,verdict=stop['own'],basis='complete real-body load admitted'if accepted else'explicit rejected root check'if stop['own']=='rejected'else'no independent root check before load refusal',instruction=stop['instruction']if stop['own']=='rejected'else''))
+     subprograms.append(dict(function=name,body=name,verdict=stop['own'],basis='complete real-body load admitted'if accepted else'explicit safe-body verifier message'if stop['own']=='admitted'else'explicit rejected root check'if stop['own']=='rejected'else'no independent root check before load refusal',instruction=stop['instruction']if stop['own']=='rejected'else''))
      for _,body in safe:
       if body!=name:subprograms.append(dict(function=name,body=body,verdict='admitted',basis='explicit safe-body verifier message',instruction=''))
      if not accepted:refusals.append(dict(function=name,stage='actual entry load',cause=stop['cause'],owner=stop['owner'],instruction=stop['instruction'],processed=stop['processed'],stop_subprogram=stop['stop_subprogram'],source_scope=str(scope/'runtime'/arm)))

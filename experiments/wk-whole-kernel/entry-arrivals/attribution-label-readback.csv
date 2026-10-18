@@ -1,0 +1,2 @@
+function,verdict_before,verdict_after,basis_before,basis_after,actual_safe_marker,actual_helper_stop_PC,linked_before,linked_after
+uts_proc_notify,admitted,admitted,no independent root check before load refusal,explicit safe-body verifier message,True,33,0,0

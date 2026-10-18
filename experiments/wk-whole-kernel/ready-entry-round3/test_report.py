@@ -30,6 +30,11 @@ class Attribution(unittest.TestCase):
   r,_=m.load_stop('f',"0: (85) call pc+2\narg#1 reference type('UNKNOWN ') size cannot be determined: -22\nCaller passes invalid args into func#1 ('f')\nprocessed 1 insns (limit 1000000)\n",False);self.assertEqual(r['own'],'not checked')
  def test_explicit_root_failure_has_a_body_and_pc(self):
   r,_=m.load_stop('f','Validating f() func#1...\n37: (1f) r2 -= r1\nmath between mem pointer and register with unbounded min value is not allowed\nprocessed 102 insns (limit 1000000)\n',False);self.assertEqual((r['own'],r['instruction']),('rejected','37'))
+ def test_safe_root_survives_real_helper_refusal(self):
+  text="Func#1 ('root') is safe for any args that match its prototype\nValidating helper() func#2...\n33: (85) call pc+0\nPossibly NULL pointer passed to trusted arg4\nprocessed 42 insns (limit 1000000)\n"
+  r,safe=m.load_stop('root',text,False)
+  self.assertEqual((r['own'],r['stop_subprogram'],r['instruction']),('admitted','helper','33'))
+  self.assertEqual(safe,[('1','root')])
  def test_complete_real_load_implies_root_admission(self):
   r,_=m.load_stop('f',"Func#2 ('callee') is safe for any args that match its prototype\nprocessed 9 insns (limit 1000000)\n",True);self.assertEqual(r['own'],'admitted')
 if __name__=='__main__':unittest.main()

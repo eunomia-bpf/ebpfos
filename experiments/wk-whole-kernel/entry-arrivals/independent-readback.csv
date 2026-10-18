@@ -5,7 +5,7 @@ entry source/load diagnostics,classes.csv,226,True,False
 entry source/load diagnostics,first-stops.csv,502,True,False
 entry source/load diagnostics,headline-delta.csv,160,True,False
 entry source/load diagnostics,per-function.csv,1136,True,False
-entry source/load diagnostics,per-subprogram.csv,308,True,False
+entry source/load diagnostics,per-subprogram.csv,298,True,False
 entry source/load diagnostics,runtime-loads.csv,2671,True,False
 entry source/load diagnostics,runtime-refusals.csv,839,True,False
 native switched forced rollback,arms.csv,497,True,False
