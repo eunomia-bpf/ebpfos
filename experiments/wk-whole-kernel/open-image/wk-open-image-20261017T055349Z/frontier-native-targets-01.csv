@@ -2,11 +2,11 @@ callee,measured_roots_refused,owner
 verbose,61,P
 trace_seq_printf,46,P
 bpf_log,33,P
+kernfs_remove_by_name_ns,33,P
 console_unlock,31,P
 resilient_queued_spin_lock_slowpath,29,P
 ebpfos_effect_current,28,P
 kernfs_put,28,P
-kernfs_remove_by_name_ns,28,P
 smp_call_function_single,28,P
 __btf_verifier_log_type,26,P
 acpi_os_printf,22,P
@@ -26,12 +26,12 @@ kstrtobool,17,P
 mas_prev,17,P
 __anon_inode_getfd,16,P
 __bpf_map_area_alloc,16,P
+__flush_work,16,P
 _dev_printk,16,P
 irqentry_enter,16,P
 irqentry_exit,16,P
 perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
-__flush_work,14,P
 acpi_debug_print,14,P
 acpi_ns_validate_handle,14,P
 acpi_handle_printk,13,P
@@ -136,6 +136,7 @@ __shmem_file_setup,6,P
 alloc_and_copy_ftrace_hash,6,P
 bpf_link_free,6,P
 btf_type_id_resolve,6,P
+bus_find_device,6,P
 console_trylock,6,P
 copy_map_value_locked,6,P
 die,6,P
@@ -292,7 +293,6 @@ bpf_token_get_from_fd,4,P
 bpf_tracing_func_proto,4,P
 btf_find_by_name_kind,4,P
 btf_get_by_fd,4,P
-bus_find_device,4,P
 cap_task_fix_setuid,4,P
 chacha_block_generic,4,P
 check_ids,4,P
@@ -330,6 +330,7 @@ kernfs_find_ns,4,P
 kernfs_get_inode,4,P
 kernfs_setattr,4,P
 kmem_cache_destroy,4,P
+kstrndup,4,P
 mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 match_number,4,P
@@ -462,6 +463,7 @@ apic_soft_disable,3,P
 apply_range_set_cb,3,P
 arena_free_pages,3,P
 assign_vector_locked,3,P
+async_schedule_node_domain,3,P
 attach_type_to_prog_type,3,P
 bit_wait,3,P
 bpf_adj_branches,3,P
@@ -487,6 +489,7 @@ bpf_trampoline_update,3,P
 bpf_vlog_reset,3,P
 btf_type_nosize_or_null,3,P
 build_open_flags,3,P
+bus_for_each_dev,3,P
 card_remove,3,P
 card_remove_first,3,P
 check_mem_region_access,3,P
@@ -515,6 +518,7 @@ ct_irq_exit,3,P
 ct_nmi_enter,3,P
 ct_nmi_exit,3,P
 device_for_each_child_reverse,3,P
+device_match_name,3,P
 dname_to_vma_addr,3,P
 do_compute_shiftstate,3,P
 do_faccessat,3,P
@@ -528,6 +532,7 @@ do_syslog,3,P
 do_unblank_screen,3,P
 do_utimes,3,P
 drain_pages_zone,3,P
+driver_allows_async_probing,3,P
 dynptr_type_str,3,P
 ebpfos_admission_burn_locked,3,P
 ebpfos_admission_put,3,P
@@ -574,7 +579,6 @@ kernfs_get_parent,3,P
 kernfs_rename_ns,3,P
 klist_prev,3,P
 ksize,3,P
-kstrndup,3,P
 kvrealloc_node_align_noprof,3,P
 longest_prefix_match,3,P
 lookup_nulls_elem_raw,3,P
@@ -734,6 +738,7 @@ __component_add,2,P
 __copy_siginfo_from_user,2,P
 __cpuhp_remove_state_cpuslocked,2,P
 __create_dir,2,P
+__device_attach_driver,2,P
 __devm_ioremap_resource,2,P
 __dma_direct_alloc_pages,2,P
 __dma_map_sg_attrs,2,P
@@ -970,7 +975,7 @@ bts_buffer_reset,2,P
 bts_update,2,P
 bucket_table_alloc,2,P
 buffer_ref_release,2,P
-bus_for_each_dev,2,P
+bus_for_each_drv,2,P
 cache_mod,2,P
 cache_rendezvous_handler,2,P
 calc_global_load,2,P
@@ -1675,6 +1680,7 @@ __cpuhp_state_remove_instance,1,P
 __d_free,1,P
 __d_free_external,1,P
 __dec_zone_state,1,P
+__device_attach_async_helper,1,P
 __do_trace_alarmtimer_cancel,1,P
 __do_trace_alarmtimer_fired,1,P
 __do_trace_alarmtimer_start,1,P
@@ -1768,6 +1774,7 @@ __do_trace_x86_platform_ipi_entry,1,P
 __do_trace_x86_platform_ipi_exit,1,P
 __down_interruptible,1,P
 __down_killable,1,P
+__driver_attach,1,P
 __early_make_pgtable,1,P
 __early_set_events,1,P
 __emulate_vsyscall,1,P
@@ -2126,7 +2133,6 @@ assign_cpus_to_groups,1,P
 assign_managed_vector,1,P
 assign_scalar_id_before_mov,1,P
 async_schedule_dev_nocall,1,P
-async_schedule_node_domain,1,P
 auxiliary_device_init,1,P
 bad_area_access_error,1,P
 barn_shrink,1,P
@@ -2514,7 +2520,6 @@ device_link_init_status,1,P
 device_link_release_fn,1,P
 device_links_supplier_sync_state_resume,1,P
 device_match_acpi_dev,1,P
-device_match_name,1,P
 device_move_class_links,1,P
 devices_kset_move_after,1,P
 devices_kset_move_before,1,P
