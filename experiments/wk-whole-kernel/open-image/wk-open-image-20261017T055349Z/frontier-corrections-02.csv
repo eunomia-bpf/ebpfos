@@ -951,3 +951,9 @@ rc_get_bit,20477,native-boundary,native-boundary: outside original function lack
 rc_direct_bit,20478,native-boundary,native-boundary: outside original function lacks a checked native binding,rc_do_normalize
 copy_bytes,20479,native-boundary,native-boundary: outside original function lacks a checked native binding,peek_old_byte;write_byte
 decompress_single,20486,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ZSTD_findFrameSizeInfo;ZSTD_initDCtx_internal;handle_zstd_error;zstd_decompress_dctx
+fprop_global_destroy,20499,native-boundary,native-boundary: outside original function lacks a checked native binding,percpu_counter_destroy_many
+fprop_local_destroy_percpu,20502,native-boundary,native-boundary: outside original function lacks a checked native binding,percpu_counter_destroy_many
+__fprop_add_percpu_max,20506,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__fprop_add_percpu
+idr_replace,20507,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,radix_tree_tag_get
+ida_alloc_range,20519,"native-boundary: native inline variable__ffs in ida_alloc_range: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,xas_clear_mark;xas_find_marked;xas_nomem
+__kobject_del,20539,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kernfs_put

@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+20496,swap_ex,1,admitted,0,,,,
+20497,search_extable,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,398,398,U
+20498,fprop_global_init,1,admitted,0,,,,
+20499,fprop_global_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20500,fprop_new_period,1,admitted,0,,,,
+20501,fprop_local_init_percpu,1,admitted,0,,,,
+20502,fprop_local_destroy_percpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20503,__fprop_add_percpu,1,admitted,0,,,,
+20504,fprop_reflect_period_percpu,1,not_checked,-22,other: # type=scalar expected=fp,,6,V
+20505,fprop_fraction_percpu,1,admitted,0,,,,
+20506,__fprop_add_percpu_max,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20507,idr_replace,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20508,idr_remove,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,12,12,V
+20509,idr_get_next_ul,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+20510,idr_get_next,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),20,20,V
+20511,idr_for_each,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+20512,idr_find,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+20513,idr_alloc_u32,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+20514,idr_alloc_cyclic,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+20515,idr_alloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+20516,ida_free,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+20517,ida_find_first_range,1,rejected,-22,ownership: # must be referenced or trusted,23,23,U
+20518,ida_destroy,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,20,20,V
+20519,ida_alloc_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20520,current_is_single_threaded,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,50,50,V
+20521,klist_remove,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+20522,klist_put,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",19,19,V
+20523,klist_dec_and_del,1,rejected,-13,other: pointer store: destination is not writable,25,25,V
+20524,klist_prev,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+20525,klist_node_attached,1,admitted,0,,,,
+20526,klist_next,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+20527,klist_iter_init_node,1,admitted,0,,,,
+20528,klist_iter_init,1,admitted,0,,,,
+20529,klist_iter_exit,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+20530,klist_init,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,12,12,V
+20531,klist_del,1,admitted,0,,,,
+20532,klist_add_tail,1,rejected,-13,btf_metadata: pointer store: incompatible BTF pointee,13,13,V
+20533,klist_add_head,1,rejected,-13,btf_metadata: pointer store: incompatible BTF pointee,13,13,V
+20534,klist_add_behind,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,19,19,V
+20535,klist_add_before,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,19,19,V
+20536,kset_unregister,1,admitted,0,,,,
+20537,kobject_del,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+20538,kobject_put,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+20539,__kobject_del,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20540,kobj_kset_leave,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+20541,kset_register,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20542,kobject_add_internal,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20543,kobject_get,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),23,23,V
+20544,kobject_namespace,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,8,V
+20545,kset_find_obj,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,19,19,V
+20546,kobject_get_unless_zero,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),38,38,V
+20547,kset_create_and_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20548,kobject_set_name,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,48,48,V
+20549,kset_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+20550,kset_get_ownership,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,35,V
+20551,kobj_attr_show,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,6,V
+20552,kobj_attr_store,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+20553,kobject_set_name_vargs,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+20554,kobject_rename,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20555,kobject_get_path,1,rejected,-13,other: # type=scalar expected=fp,34,34,V
+20556,kobject_move,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20557,kobject_init_and_add,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,62,62,V
+20558,kobject_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20559,kobject_add_varg,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P

@@ -5,9 +5,9 @@ smp_call_function_single,47,P
 trace_seq_printf,46,P
 bpf_log,33,P
 console_unlock,31,P
+kernfs_put,29,P
 resilient_queued_spin_lock_slowpath,29,P
 ebpfos_effect_current,28,P
-kernfs_put,28,P
 __btf_verifier_log_type,26,P
 kstrtobool,23,P
 acpi_os_printf,22,P
@@ -127,6 +127,7 @@ lookup_elem_raw,7,P
 lru_add,7,P
 memunmap,7,P
 old_ich_force_enable_hpet,7,P
+percpu_counter_destroy_many,7,P
 perf_output_copy,7,P
 printk_get_console_flush_type,7,P
 reg_type_str,7,P
@@ -237,7 +238,6 @@ mas_next_range,5,P
 mix_pool_bytes,5,P
 nbcon_context_release,5,P
 nbcon_context_try_acquire,5,P
-percpu_counter_destroy_many,5,P
 perf_event_update_time,5,P
 pfn_modify_allowed,5,P
 pm_qos_update_target,5,P
@@ -444,6 +444,7 @@ verifier_remove_insns,4,P
 vmemmap_populate_address,4,P
 wait_on_new_inode,4,P
 walk_res_desc,4,P
+xas_find_marked,4,P
 xas_pause,4,P
 zap_vma_range,4,P
 zone_set_pageset_high_and_batch,4,P
@@ -764,7 +765,8 @@ walk_system_ram_range,3,P
 writeback_single_inode,3,P
 x86_event_sysfs_show,3,P
 x86_perf_event_update,3,P
-xas_find_marked,3,P
+xas_clear_mark,3,P
+xas_nomem,3,P
 xattr_permission,3,P
 xstate_calculate_size,3,P
 FSE_readNCount_bmi2,2,P
@@ -1770,8 +1772,6 @@ workqueue_apply_unbound_cpumask,2,P
 workqueue_softirq_action,2,P
 writeout_period,2,P
 x86_read_arch_cap_msr,2,P
-xas_clear_mark,2,P
-xas_nomem,2,P
 xfeature_get_offset,2,P
 xxh64,2,P
 xz_dec_lzma2_run,2,P
@@ -1962,6 +1962,7 @@ __find_event_file,1,P
 __folio_end_writeback,1,P
 __folio_mark_dirty,1,P
 __folio_start_writeback,1,P
+__fprop_add_percpu,1,P
 __free_by_rcu,1,P
 __free_perf_ctx_data_rcu,1,P
 __free_rcu,1,P
@@ -3877,6 +3878,7 @@ putconsxy,1,P
 pwq_release_workfn,1,P
 pwq_tryinc_nr_active,1,P
 quirk_awe32_add_ports,1,P
+radix_tree_tag_get,1,P
 ramfs_fill_super,1,P
 range_it_insert,1,P
 range_within,1,P
