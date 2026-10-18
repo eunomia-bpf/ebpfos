@@ -1,8 +1,8 @@
 callee,measured_roots_refused,owner
 irqentry_enter,13,P
 irqentry_exit,13,P
+atomic_notifier_call_chain,7,P
 do_error_trap,7,P
-atomic_notifier_call_chain,6,P
 die,6,P
 double_rq_lock,6,P
 intel_get_event_constraints,6,P
@@ -26,6 +26,8 @@ release_pebs_buffer,4,P
 smp_call_function_single,4,P
 x86_add_exclusive,4,P
 __amd_pmu_enable_all,3,P
+__die_body,3,P
+__die_header,3,P
 alloc_pebs_buffer,3,P
 amd_pmu_v2_enable_all,3,P
 cpudl_clear,3,P
@@ -113,6 +115,8 @@ kstrtobool,2,P
 math_error,2,P
 msr_event_update,2,P
 notify_die,2,P
+oops_begin,2,P
+oops_end,2,P
 parse_omr_data_source,2,P
 pebs_update_state,2,P
 perf_allow_kernel,2,P
@@ -153,6 +157,7 @@ __checkparam_dl,1,P
 __do_trace_emulate_vsyscall,1,P
 __do_trace_x86_platform_ipi_entry,1,P
 __do_trace_x86_platform_ipi_exit,1,P
+__e820__range_update,1,P
 __early_make_pgtable,1,P
 __emulate_vsyscall,1,P
 __flush_tlb_all,1,P
@@ -204,6 +209,8 @@ do_initcalls,1,P
 do_int3,1,P
 do_int3_user,1,P
 driver_init,1,P
+e820__range_remove,1,P
+e820__update_table,1,P
 early_fixup_exception,1,P
 early_initrdmem,1,P
 effective_cpu_util,1,P
@@ -268,6 +275,7 @@ intel_pmu_setup_lbr_filter,1,P
 intel_snb_check_microcode,1,P
 intel_start_scheduling,1,P
 intel_stop_scheduling,1,P
+io_check_error,1,P
 irqentry_nmi_enter,1,P
 irqentry_nmi_exit,1,P
 knc_pmu_disable_all,1,P
@@ -279,9 +287,11 @@ msr_event_start,1,P
 msr_init,1,P
 mtl_get_event_constraints,1,P
 native_sched_clock_from_tsc,1,P
+nmi_handle,1,P
 not_visible,1,P
 notify_debug,1,P
 oops_enter,1,P
+pci_serr_error,1,P
 perf_allow_cpu,1,P
 perf_assign_events,1,P
 perf_aux_output_skip,1,P
@@ -323,6 +333,7 @@ reserve_lbr_buffers,1,P
 reserve_perfctr_nmi,1,P
 rt_task_fits_capacity,1,P
 rto_push_irq_work_func,1,P
+run_crash_ipi_callback,1,P
 sched_clock_init_late,1,P
 sched_init_debug,1,P
 sched_init_domains,1,P
@@ -350,6 +361,7 @@ trace_initcall_level_cb,1,P
 trace_initcall_start_cb,1,P
 trace_syscall_enter,1,P
 trace_syscall_exit,1,P
+unknown_nmi_error,1,P
 update_protect_slice,1,P
 update_tfa_sched,1,P
 uprobe_get_trap_addr,1,P
