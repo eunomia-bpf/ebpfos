@@ -1,6 +1,6 @@
 kind,measured,compiled,own_body_admitted,complete_load_admitted
-trace-forwarding wrappers,0,0,0,0
-tracepoint/perf instrumentation,128,108,35,35
+trace-forwarding wrappers,39,39,39,39
+tracepoint/perf instrumentation,145,125,43,43
 boot initstub wrappers,0,0,0,0
-scheduler logic and initialization,0,0,0,0
+scheduler logic and initialization,8,6,4,4
 other image originals,0,0,0,0

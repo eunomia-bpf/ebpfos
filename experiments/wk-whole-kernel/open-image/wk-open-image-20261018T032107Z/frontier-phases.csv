@@ -1,13 +1,15 @@
 phase,cause,functions,owner
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,20,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,22,P
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,assembly: inline asm,0,P/U
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,V
 compiled load,other: # type=scalar expected=fp,16,V
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,7,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,7,V
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,5,V
 compiled load,other: kernel function strlen args## pointer type INT char is not supported,2,V
+compiled load,other: pointer store: stored value is untrusted or expired,1,V
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),1,V
 compiled load,dependency not compiled,0,P/U/V/SC (callees)
 compiled load,assembly: inline asm,0,P/U
 compiled load,codegen: unimplemented opcode,0,U
