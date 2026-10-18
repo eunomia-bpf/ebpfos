@@ -1,0 +1,8 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions
+kernel/trace,bpf_kprobe_multi_link_attach,1,18446744072098940052,18446744072098940120,18446744071582664340,True,False,False,False,2,False,not measured,not measured,,,1
+kernel/bpf,bpf_sock_convert_ctx_access,1,18446744072098940300,18446744072098940512,18446744071582664596,True,False,False,False,2,False,not measured,not measured,,,1
+kernel/bpf,bpf_tcp_sock_convert_ctx_access,1,18446744072098940688,18446744072098940884,18446744071582664644,True,False,False,False,2,False,not measured,not measured,,,1
+kernel/bpf,bpf_xdp_sock_convert_ctx_access,1,18446744072098941068,18446744072098941256,18446744071582664660,True,False,False,False,2,False,not measured,not measured,,,1
+kernel/trace,raw_tp_prog_is_valid_access,1,18446744072098941520,18446744072098941836,18446744071582670084,True,False,False,False,2,False,not measured,not measured,,,1
+kernel/trace,raw_tp_writable_prog_is_valid_access,1,18446744072098942116,18446744072098942524,18446744071582670116,True,False,False,False,2,False,not measured,not measured,,,1
+kernel/trace,tp_prog_is_valid_access,1,18446744072098942812,18446744072098943052,18446744071582672580,True,False,False,False,2,False,not measured,not measured,,,1

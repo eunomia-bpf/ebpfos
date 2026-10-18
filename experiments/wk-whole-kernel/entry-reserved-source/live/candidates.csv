@@ -1,0 +1,17 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+apic_is_x2apic_enabled,arch/x86/kernel/apic/io_apic.c,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41241 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+bpf_kprobe_multi_link_attach,kernel/trace/bpf_trace.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_sock_convert_ctx_access,kernel/bpf/fixups.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_tcp_sock_convert_ctx_access,kernel/bpf/fixups.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_xdp_sock_convert_ctx_access,kernel/bpf/fixups.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+cr4_init,arch/x86/kernel/cpu/common.c,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41180 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+cr4_update_irqsoff,arch/x86/kernel/cpu/common.c,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41180 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+enable_lass,arch/x86/kernel/cpu/common.c,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41180 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+knc_pmu_disable_event,arch/x86/events/intel/knc.c,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41271 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p4_pmu_disable_event,arch/x86/events/intel/p4.c,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41271 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p6_pmu_disable_event,arch/x86/events/intel/p6.c,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41271 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+raw_tp_prog_is_valid_access,kernel/trace/bpf_trace.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+raw_tp_writable_prog_is_valid_access,kernel/trace/bpf_trace.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tp_prog_is_valid_access,kernel/trace/bpf_trace.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_record_cmdline,kernel/trace/trace_sched_switch.c,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41185 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+tsc_restore_sched_clock_state,arch/x86/kernel/tsc.c,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41184 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0

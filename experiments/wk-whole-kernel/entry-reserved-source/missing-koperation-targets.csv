@@ -1,0 +1,6 @@
+actual_target_BTF_id,roots_blocked,root_functions,scope,owner
+41180,3,cr4_init;cr4_update_irqsoff;enable_lass,observed first entry-load refusals; not uncompiled-callee closure,P
+41271,3,knc_pmu_disable_event;p4_pmu_disable_event;p6_pmu_disable_event,observed first entry-load refusals; not uncompiled-callee closure,P
+41241,1,apic_is_x2apic_enabled,observed first entry-load refusals; not uncompiled-callee closure,P
+41185,1,tracing_record_cmdline,observed first entry-load refusals; not uncompiled-callee closure,P
+41184,1,tsc_restore_sched_clock_state,observed first entry-load refusals; not uncompiled-callee closure,P

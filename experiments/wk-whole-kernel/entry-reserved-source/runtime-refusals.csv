@@ -1,0 +1,42 @@
+function,stage,cause,owner,instruction,processed,stop_subprogram,source_scope
+apic_is_x2apic_enabled,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-entry-reserved-source-20261018T081812Z/entry/runtime/compiled
+cr4_init,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-entry-reserved-source-20261018T081812Z/entry/runtime/compiled
+cr4_update_irqsoff,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-entry-reserved-source-20261018T081812Z/entry/runtime/compiled
+enable_lass,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-entry-reserved-source-20261018T081812Z/entry/runtime/compiled
+knc_pmu_disable_event,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-entry-reserved-source-20261018T081812Z/entry/runtime/compiled
+p4_pmu_disable_event,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-entry-reserved-source-20261018T081812Z/entry/runtime/compiled
+p6_pmu_disable_event,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-entry-reserved-source-20261018T081812Z/entry/runtime/compiled
+tracing_record_cmdline,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-entry-reserved-source-20261018T081812Z/entry/runtime/compiled
+tsc_restore_sched_clock_state,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-entry-reserved-source-20261018T081812Z/entry/runtime/compiled
+bpf_map_offload_map_alloc,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+bpf_session_cookie,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+check_null_seg_clears_base,cold preparation,native-boundary: native inline template target differs from source module,P,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+cpu_detect,cold preparation,native-boundary: native inline template target differs from source module,P,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+cpu_detect_cache_sizes,cold preparation,native-boundary: native inline template target differs from source module,P,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+cpu_idle_poll,cold preparation,native_entry: physical_result_register,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+dyn_event_seq_next,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+ftrace_lookup_ip,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+event_release,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+generic_setlease,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+ftrace_rec_iter_record,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+get_cpu_address_sizes,cold preparation,native-boundary: native inline template target differs from source module,P,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+hrtimer_dummy_timeout,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+l_next,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+native_calibrate_tsc,cold preparation,native-boundary: native inline template target differs from source module,P,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+pe_prog_convert_ctx_access,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+perf_trace_buf_update,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+queue_stack_map_lookup_elem,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+rb_wait_once,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+rbm_next,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+rbm_start,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+rcu_momentary_eqs,cold preparation,native_entry: poison_control,U,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+ring_buffer_meta_scratch,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+ringbuf_map_lookup_elem,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+trace_handle_return,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+trace_pid_next,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+tracing_err_log_seq_next,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+tracing_open_generic,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+trie_lookup_elem,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+trigger_next,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+vm_get_page_prot,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare
+wait_pipe_cond,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-entry-reserved-source-20261018T081812Z/entry/prepare

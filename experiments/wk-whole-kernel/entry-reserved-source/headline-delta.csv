@@ -1,0 +1,8 @@
+function,new_vs_captured_union,scheduler,canonical_BusyBox_member,source_run
+bpf_kprobe_multi_link_attach,True,False,False,results/wk-entry-reserved-source-20261018T081812Z/entry
+bpf_sock_convert_ctx_access,True,False,False,results/wk-entry-reserved-source-20261018T081812Z/entry
+bpf_tcp_sock_convert_ctx_access,True,False,False,results/wk-entry-reserved-source-20261018T081812Z/entry
+bpf_xdp_sock_convert_ctx_access,True,False,False,results/wk-entry-reserved-source-20261018T081812Z/entry
+raw_tp_prog_is_valid_access,True,False,False,results/wk-entry-reserved-source-20261018T081812Z/entry
+raw_tp_writable_prog_is_valid_access,True,False,False,results/wk-entry-reserved-source-20261018T081812Z/entry
+tp_prog_is_valid_access,True,False,False,results/wk-entry-reserved-source-20261018T081812Z/entry

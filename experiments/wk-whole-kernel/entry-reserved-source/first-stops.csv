@@ -1,0 +1,42 @@
+function,stage,cause,owner,instruction,diagnostic
+apic_is_x2apic_enabled,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+bpf_map_offload_map_alloc,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+bpf_session_cookie,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+check_null_seg_clears_base,cold preparation,native-boundary: native inline template target differs from source module,P,,"{""host_stop"": ""native inline template target differs from source module""}"
+cpu_detect,cold preparation,native-boundary: native inline template target differs from source module,P,,"{""host_stop"": ""native inline template target differs from source module""}"
+cpu_detect_cache_sizes,cold preparation,native-boundary: native inline template target differs from source module,P,,"{""host_stop"": ""native inline template target differs from source module""}"
+cpu_idle_poll,cold preparation,native_entry: physical_result_register,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""cpu_idle_poll"", ""reason"": ""native_entry_abi"", ""status"": ""physical_result_register""}], ""function"": ""cpu_idle_poll"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+cr4_init,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+cr4_update_irqsoff,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+dyn_event_seq_next,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+enable_lass,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+ftrace_lookup_ip,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+event_release,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+generic_setlease,cold preparation,native_entry: logical_argument_layout,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""generic_setlease"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""generic_setlease"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+ftrace_rec_iter_record,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+get_cpu_address_sizes,cold preparation,native-boundary: native inline template target differs from source module,P,,"{""host_stop"": ""native inline template target differs from source module""}"
+hrtimer_dummy_timeout,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+knc_pmu_disable_event,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+l_next,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+native_calibrate_tsc,cold preparation,native-boundary: native inline template target differs from source module,P,,"{""host_stop"": ""native inline template target differs from source module""}"
+p4_pmu_disable_event,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+p6_pmu_disable_event,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+pe_prog_convert_ctx_access,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""pe_prog_convert_ctx_access"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""pe_prog_convert_ctx_access"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""pe_prog_convert_ctx_access"", ""native_arguments"": 5, ""prototype_layout_index"": 4, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+perf_trace_buf_update,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+queue_stack_map_lookup_elem,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+rb_wait_once,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+rbm_next,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+rbm_start,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+rcu_momentary_eqs,cold preparation,native_entry: poison_control,U,,"{""refused"": [{""dependencies"": [{""callee"": ""rcu_momentary_eqs"", ""function"": ""rcu_momentary_eqs"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""rcu_momentary_eqs"", ""function"": ""rcu_momentary_eqs"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""rcu_momentary_eqs"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+ring_buffer_meta_scratch,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+ringbuf_map_lookup_elem,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+trace_handle_return,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+trace_pid_next,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+tracing_err_log_seq_next,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+tracing_open_generic,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""tracing_open_generic"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""tracing_open_generic"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""tracing_open_generic"", ""native_arguments"": 2, ""prototype_layout_index"": 2, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+tracing_record_cmdline,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+trie_lookup_elem,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+trigger_next,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+tsc_restore_sched_clock_state,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+vm_get_page_prot,cold preparation,native_entry: replacement result ABI is not scalar or void,P/RT,,{}
+wait_pipe_cond,cold preparation,native_entry: argument contract unavailable,P/V,,{}

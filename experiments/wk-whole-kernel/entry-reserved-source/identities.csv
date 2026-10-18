@@ -1,0 +1,5 @@
+role,path,sha256,bytes,read_in_place
+producer BTF,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,77518520,True
+machine image,/workspaces/repository/results/rt-link-gap-20261018-01/reservations-fixed/execution-image/bzImage,27227735e91ad8f9da4fd490649769755394c900913b239cbdfbdaf458a0d49e,3449856,True
+target BTF,/workspaces/repository/results/rt-link-gap-20261018-01/reservations-fixed/execution-image/vmlinux,071417dfa795c5c48f57a792d38ed470207c886d93b47e71107c1e396e9adb12,77476992,True
+actual entry reader,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-entry-reserved-source-20261018T081812Z/entry/tools/entry-points-emitted,0548165c48685473670dd9cbadbcd6d314811be807a72903ff4e12150ffa8196,2047088,False

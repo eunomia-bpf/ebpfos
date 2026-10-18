@@ -1,0 +1,12 @@
+cause,functions,owner
+native_entry: replacement result ABI is not scalar or void,18,P/RT
+koperation_registration: kfunc btf_id # is not registered as a KOperation,9,P
+native-boundary: native inline template target differs from source module,5,P
+native_entry: argument contract unavailable,4,P/V
+native_entry: needs_register_abi_lowering,2,P/RT
+native_entry: logical_argument_layout,1,P/RT
+native_entry: physical_result_register,1,P/RT
+native_entry: poison_control,1,U
+assembly: inline asm,0,P
+codegen: unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC

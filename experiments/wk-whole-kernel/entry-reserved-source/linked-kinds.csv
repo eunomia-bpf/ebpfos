@@ -1,0 +1,8 @@
+function,source_BPF_slots,kind,trace_forwarder,new_linked,execution_witness,per_call_cost
+bpf_kprobe_multi_link_attach,2,two-slot constant return,False,True,unmeasured,unmeasured
+bpf_sock_convert_ctx_access,2,two-slot constant return,False,True,unmeasured,unmeasured
+bpf_tcp_sock_convert_ctx_access,2,two-slot constant return,False,True,unmeasured,unmeasured
+bpf_xdp_sock_convert_ctx_access,2,two-slot constant return,False,True,unmeasured,unmeasured
+raw_tp_prog_is_valid_access,13,access-check logic,False,True,unmeasured,unmeasured
+raw_tp_writable_prog_is_valid_access,21,access-check logic,False,True,unmeasured,unmeasured
+tp_prog_is_valid_access,18,access-check logic,False,True,unmeasured,unmeasured
