@@ -3,6 +3,7 @@ RT-batch-38,RT,results/rt-image-intake-20261017-01/batch-38,experiments/rt-live/
 RT-gap-batch-01,RT,results/rt-link-gap-20261018-01/batch-01,experiments/rt-live/link-gap-data/batch-01/functions.csv,experiments/rt-live/link-gap-analysis.md,5,0,5,0,0,0,0
 RT-gap-batch-02,RT,results/rt-link-gap-20261018-01/batch-02,experiments/rt-live/link-gap-data/batch-02/functions.csv,experiments/rt-live/link-gap-analysis.md,14,0,14,0,0,0,0
 RT-gap-batch-03,RT,results/rt-link-gap-20261018-01/batch-03,experiments/rt-live/link-gap-data/batch-03/functions.csv,experiments/rt-live/link-gap-analysis.md,15,0,15,0,0,0,0
+RT-gap-batch-03-cost,RT,results/rt-link-gap-20261018-01/batch-03-cost,experiments/rt-live/link-gap-data/batch-03-cost/functions.csv,experiments/rt-live/link-gap-analysis.md,15,15,0,0,0,0,0
 RT-gap-batch-04,RT,results/rt-link-gap-20261018-01/batch-04,experiments/rt-live/link-gap-data/batch-04/functions.csv,experiments/rt-live/link-gap-analysis.md,11,0,11,0,0,0,0
 U-field-storage-layout-20261017,U,results/u-field-layout-20261017,experiments/u-imports/field-storage-layout-20261017/live/functions.csv,experiments/u-imports/field-storage-layout-20261017/analysis.md,32,32,0,0,0,0,0
 U-field-writer-spans-20261017,U,results/u-field-writer-spans-20261017/ready-run-receipts,experiments/u-imports/field-writer-spans-20261017/live/compiled-linked.csv,experiments/u-imports/field-writer-spans-20261017/analysis.md,9,0,9,0,0,0,0
