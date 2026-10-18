@@ -1,0 +1,5 @@
+role,child_checks,handover_receipts,exit_lifecycle_receipts,errors
+original,8020,8,32,0
+compiled,8020,8,32,0
+leases,8020,8,32,0
+leases-repeat,8020,8,32,0

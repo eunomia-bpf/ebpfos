@@ -116,3 +116,19 @@ build/guest/code duplicates retire only after this evidence is pushed.
 [Archives](file-handover-data/archives.csv),
 [image](file-handover-data/replay-image.csv),
 [inherited triples](file-handover-data/artifacts.csv).
+
+After execution commit `356ed97e9` pushed, cleanup removed **2,900 owned
+expanded files /49,184,768 allocated bytes summed by path** from this scoped
+build,seven guest outputs and crash disassembly. This is not net filesystem
+reclamation. Three ZIPs pass CRC;all14 retained archive/image/inherited triple
+paths keep identical hashes. Archive readback recovers32,080 passing final
+child checks,32 handovers and128 lifecycle receipts,plus the initial cohort
+with its eight failed child checks intact. The canonical primary reader still
+accepts31 exports,3,516 calls and410 graph checks. One RT input/toolkit root
+remains289 files,190,100,816 logical bytes/191,172,608 allocated path bytes,
+under3GB.
+[Removed](file-handover-data/cleanup.csv),
+[retained](file-handover-data/retained.csv),
+[final readback](file-handover-data/post-retirement-readback.csv),
+[initial failure readback](file-handover-data/initial-post-retirement-readback.csv),
+[remaining tree](file-handover-data/remaining-builds.csv).
