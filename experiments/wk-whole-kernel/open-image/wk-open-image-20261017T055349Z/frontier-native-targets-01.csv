@@ -1,7 +1,7 @@
 callee,measured_roots_refused,owner
 verbose,61,P
 trace_seq_printf,46,P
-kernfs_remove_by_name_ns,36,P
+kernfs_remove_by_name_ns,37,P
 bpf_log,33,P
 console_unlock,31,P
 resilient_queued_spin_lock_slowpath,29,P
@@ -50,6 +50,7 @@ acpi_dev_for_one_check,11,P
 acpi_trip_temp,11,P
 bpf_iter_run_prog,11,P
 bpf_map_init_from_attr,11,P
+devres_remove,11,P
 get_option,11,P
 nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
@@ -64,7 +65,6 @@ __tty_insert_flip_string_flags,9,P
 bpf_get_btf_vmlinux,9,P
 btf_show,9,P
 cppc_get_reg_val,9,P
-devres_remove,9,P
 generic_file_llseek_size,9,P
 htab_map_hash,9,P
 lookup_one_common,9,P
@@ -204,6 +204,7 @@ ftrace_call_replace,5,P
 ftrace_probe_print,5,P
 ftrace_set_regex,5,P
 generic_parse_monolithic,5,P
+group_open_release,5,P
 input_handler_for_each_handle,5,P
 kstrndup,5,P
 lookup_address_in_pgd_attr,5,P
@@ -327,7 +328,6 @@ ftrace_location,4,P
 ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
 get_acpi_device,4,P
-group_open_release,4,P
 handle_diacr,4,P
 intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
@@ -469,6 +469,7 @@ arena_free_pages,3,P
 assign_vector_locked,3,P
 async_schedule_node_domain,3,P
 attach_type_to_prog_type,3,P
+attribute_container_remove_attrs,3,P
 bit_wait,3,P
 bpf_adj_branches,3,P
 bpf_any_put,3,P
@@ -522,6 +523,8 @@ ct_nmi_enter,3,P
 ct_nmi_exit,3,P
 device_for_each_child_reverse,3,P
 device_match_name,3,P
+devm_action_release,3,P
+devm_kmalloc,3,P
 dname_to_vma_addr,3,P
 do_compute_shiftstate,3,P
 do_faccessat,3,P
@@ -534,6 +537,7 @@ do_sys_poll,3,P
 do_syslog,3,P
 do_unblank_screen,3,P
 do_utimes,3,P
+dr_node_release,3,P
 drain_pages_zone,3,P
 driver_allows_async_probing,3,P
 dynptr_type_str,3,P
@@ -549,6 +553,7 @@ filename_linkat,3,P
 filename_mkdirat,3,P
 filename_renameat2,3,P
 filename_rmdir,3,P
+find_dr,3,P
 find_lowest_rq,3,P
 fixup_vdso_exception,3,P
 flag_nproc_exceeded,3,P
@@ -894,6 +899,7 @@ allocate_cmdlines_buffer,2,P
 allow_direct_reclaim,2,P
 amd_fill_cpuid4_info,2,P
 amd_pmu_check_overflow,2,P
+anon_transport_dummy_function,2,P
 apply_mlockall_flags,2,P
 apply_vma_lock_flags,2,P
 arch_cpu_rescan_dead_smt_siblings,2,P
@@ -904,6 +910,7 @@ arch_vma_name,2,P
 arena_alloc_pages,2,P
 array_map_alloc,2,P
 async_run_entry_fn,2,P
+attribute_container_device_trigger,2,P
 bad_area_nosemaphore,2,P
 base_probe,2,P
 bh_worker,2,P
@@ -1052,6 +1059,7 @@ device_link_put_kref,2,P
 device_match_devt,2,P
 devm_ioport_map_release,2,P
 devm_memremap_release,2,P
+devm_pages_release,2,P
 devm_region_release,2,P
 devm_register_sys_off_handler,2,P
 devpts_ptmx_path,2,P
@@ -1094,6 +1102,7 @@ do_sys_settimeofday64,2,P
 do_tkill,2,P
 do_writev,2,P
 down_write_trylock,2,P
+dr_node_free,2,P
 dyn_event_release,2,P
 dyn_events_release_all,2,P
 e820__end_ram_pfn,2,P
@@ -1428,6 +1437,7 @@ release_reference,2,P
 release_reference_nomark,2,P
 release_reference_state,2,P
 release_tty,2,P
+remove_action,2,P
 remove_hash,2,P
 reserve_irq_vector_locked,2,P
 reset_direct,2,P
@@ -2140,6 +2150,9 @@ assign_cpus_to_groups,1,P
 assign_managed_vector,1,P
 assign_scalar_id_before_mov,1,P
 async_schedule_dev_nocall,1,P
+attribute_container_add_attrs,1,P
+attribute_container_add_device,1,P
+attribute_container_remove_device,1,P
 auxiliary_device_init,1,P
 bad_area_access_error,1,P
 barn_shrink,1,P
@@ -2540,6 +2553,7 @@ devices_kset_move_after,1,P
 devices_kset_move_before,1,P
 devkmsg_emit,1,P
 devlink_class_init,1,P
+devm_action_free,1,P
 devm_arch_io_free_memtype_wc_release,1,P
 devm_arch_phys_ac_add_release,1,P
 devm_attr_group_remove,1,P
@@ -2555,7 +2569,10 @@ devm_irq_domain_remove,1,P
 devm_irq_match,1,P
 devm_irq_release,1,P
 devm_kfree_strarray,1,P
+devm_kmalloc_release,1,P
 devm_memremap_match,1,P
+devm_pages_match,1,P
+devm_percpu_release,1,P
 devm_platform_get_and_ioremap_resource,1,P
 devm_platform_profile_release,1,P
 devm_region_match,1,P
@@ -2599,6 +2616,7 @@ dma_pool_create_node,1,P
 dmam_match,1,P
 dmam_pool_match,1,P
 do_SAK_work,1,P
+do_attribute_container_device_trigger_safe,1,P
 do_bpf_send_signal,1,P
 do_check,1,P
 do_check_common,1,P
@@ -2629,7 +2647,6 @@ do_unregister_con_driver,1,P
 do_user_addr_fault,1,P
 dontunmap_complete,1,P
 down_trylock,1,P
-dr_node_release,1,P
 drain_dead_softirq_workfn,1,P
 drain_local_pages,1,P
 drain_mem_cache,1,P
@@ -2761,7 +2778,6 @@ find_active_uprobe_rcu,1,P
 find_blobs_in_containers,1,P
 find_bpffs_btf_enums,1,P
 find_child_checks,1,P
-find_dr,1,P
 find_event_field,1,P
 find_fetch_type,1,P
 find_first_fitting_seq,1,P
@@ -3017,6 +3033,8 @@ intel_pmu_save_and_restart_reload,1,P
 intel_pmu_store_lbr,1,P
 intel_pmu_store_pebs_lbrs,1,P
 intel_set_max_freq_ratio,1,P
+internal_container_klist_get,1,P
+internal_container_klist_put,1,P
 intlog2,1,P
 invalid_folio_referenced_vma,1,P
 invalid_migration_vma,1,P
@@ -3905,6 +3923,10 @@ tracing_set_tracer,1,P
 tracing_time_stamp_mode_show,1,P
 tracing_trace_options_show,1,P
 tracing_wait_pipe,1,P
+transport_configure,1,P
+transport_destroy_classdev,1,P
+transport_remove_classdev,1,P
+transport_setup_classdev,1,P
 trigger_data_free_init,1,P
 try_to_generate_entropy,1,P
 try_to_migrate_one,1,P

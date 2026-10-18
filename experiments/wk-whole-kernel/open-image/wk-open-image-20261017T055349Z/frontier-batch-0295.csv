@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+18896,devres_node_add,1,admitted,0,,,,
+18897,add_dr,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",24,24,V
+18898,devres_get,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18899,devres_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+18900,devres_for_each_res,0,not_compiled,,codegen: unsupported argument ABI,,,V
+18901,devres_find,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18902,devres_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18903,devres_close_group,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18904,devres_add,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+18905,devm_remove_action_nowarn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18906,remove_action,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18907,devm_action_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,5,V
+18908,devm_release_action,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18909,devm_kvasprintf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18910,devm_kmalloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18911,devm_kmalloc_release,1,admitted,0,,,,
+18912,dr_node_free,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+18913,devm_kstrdup_const,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18914,devm_kstrdup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18915,devm_krealloc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18916,devm_kfree,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18917,devm_kmalloc_match,1,admitted,0,,,,
+18918,devm_kmemdup_const,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18919,devm_kmemdup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18920,devm_kasprintf,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",50,50,V
+18921,devm_is_action_added,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18922,devm_get_free_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18923,devm_pages_release,1,admitted,0,,,,
+18924,__devres_alloc_node,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18925,devm_free_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18926,devm_pages_match,1,admitted,0,,,,
+18927,__devm_alloc_percpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18928,devm_percpu_release,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,13,V
+18929,__devm_add_action,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18930,devm_action_free,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+18931,devres_node_init,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,12,12,V
+18932,devres_set_node_dbginfo,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,12,12,V
+18933,devres_node_remove,1,rejected,-22,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,23,23,U
+18934,devres_release_all,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,29,29,V
+18935,attribute_container_unregister,1,rejected,-22,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,32,32,U
+18936,attribute_container_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18937,internal_container_klist_get,1,admitted,0,,,,
+18938,internal_container_klist_put,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+18939,attribute_container_find_class_device,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,24,24,V
+18940,attribute_container_classdev_to_container,1,admitted,0,,,,
+18941,attribute_container_add_device,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18942,attribute_container_release,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,9,9,V
+18943,attribute_container_add_attrs,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,7,7,V
+18944,attribute_container_add_class_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18945,attribute_container_remove_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18946,attribute_container_remove_attrs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18947,attribute_container_device_trigger_safe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18948,do_attribute_container_device_trigger_safe,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,66,66,V
+18949,attribute_container_device_trigger,1,rejected,-13,memory_bounds: access beyond BTF type bounds,31,31,V
+18950,attribute_container_class_device_del,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18951,transport_setup_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18952,transport_setup_classdev,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,6,V
+18953,transport_remove_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18954,transport_remove_classdev,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18955,anon_transport_dummy_function,1,admitted,0,,,,
+18956,transport_destroy_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18957,transport_destroy_classdev,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18958,transport_configure_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18959,transport_configure,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,6,V
