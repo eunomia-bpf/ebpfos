@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+19536,synaptics_pt_activate,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19537,synaptics_detect_pkt_type,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19538,synaptics_report_buttons,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,28,28,V
+19539,synaptics_report_semi_mt_slot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19540,synaptics_send_cmd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19541,synaptics_capability,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19542,synaptics_resolution,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19543,synaptics_init_relative,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19544,synaptics_init_smbus,1,admitted,0,,,,
+19545,synaptics_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19546,focaltech_detect,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19547,focaltech_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19548,focaltech_switch_protocol,1,admitted,0,,,,
+19549,focaltech_process_byte,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19550,focaltech_disconnect,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19551,focaltech_reconnect,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19552,focaltech_reset,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19553,focaltech_set_resolution,1,admitted,0,,,,
+19554,focaltech_set_rate,1,admitted,0,,,,
+19555,focaltech_set_scale,1,admitted,0,,,,
+19556,alps_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19557,alps_register_bare_ps2_mouse,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19558,alps_process_byte,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19559,alps_poll,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19560,alps_disconnect,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19561,alps_reconnect,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19562,alps_identify,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19563,alps_rpt_cmd,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,28,28,V
+19564,alps_set_protocol,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19565,alps_flush_packet,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,9,9,V
+19566,alps_hw_init_v1_v2,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19567,alps_process_packet_v1_v2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19568,alps_set_abs_params_st,1,rejected,-13,other: pointer store: destination is not writable,57,57,V
+19569,alps_hw_init_v3,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19570,alps_process_packet_v3,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19571,alps_set_abs_params_semi_mt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19572,alps_decode_pinnacle,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19573,alps_probe_trackstick_v3_v7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19574,alps_hw_init_rushmore_v3,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19575,alps_decode_rushmore,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19576,alps_hw_init_v4,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19577,alps_process_packet_v4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19578,alps_hw_init_dolphin_v1,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,10,10,V
+19579,alps_process_touchpad_packet_v3_v5,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19580,alps_decode_dolphin,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19581,alps_enter_command_mode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19582,alps_hw_init_v6,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19583,alps_process_packet_v6,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19584,alps_hw_init_v7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19585,alps_process_packet_v7,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19586,alps_decode_packet_v7,1,admitted,0,,,,
+19587,alps_set_abs_params_v7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19588,alps_hw_init_ss4_v2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19589,alps_process_packet_ss4_v2,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19590,alps_decode_ss4_v2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19591,alps_set_abs_params_ss4_v2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19592,alps_get_otp_values_ss4_v2,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,18,18,V
+19593,alps_command_mode_read_reg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19594,alps_command_mode_set_addr,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,24,24,V
+19595,alps_set_abs_params_mt_common,1,rejected,-13,other: pointer store: destination is not writable,57,57,V
+19596,alps_get_pkt_id_ss4_v2,1,admitted,0,,,,
+19597,alps_report_mt_data,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19598,alps_set_slot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19599,alps_command_mode_write_reg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
