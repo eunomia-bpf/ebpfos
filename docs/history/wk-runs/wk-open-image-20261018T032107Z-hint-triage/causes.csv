@@ -1,15 +1,15 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,256,U,256,0
+hint-able,1,ownership: # must be referenced or trusted,263,U,263,0
 hint-able,2,other: pointer store: destination is not writable,94,U,94,0
 hint-able,3,pointer_provenance: # invalid mem access 'scalar',72,U,72,0
 hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,44,V,44,0
 hint-able,5,other: # cannot write into rdonly_untrusted_mem,31,U,31,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,30,U,30,0
-hint-able,7,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",27,V,27,0
-hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",26,V,0,26
-hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",26,U,26,0
-hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,22,U,22,0
-hint-able,11,offset_bounds: value -# makes ptr_ pointer be out of bounds,14,V,14,0
+hint-able,7,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",30,V,30,0
+hint-able,8,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",27,U,27,0
+hint-able,9,"memory_bounds: invalid access to map value, value_size=# off=# size=#",26,V,0,26
+hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,23,U,23,0
+hint-able,11,offset_bounds: value -# makes ptr_ pointer be out of bounds,15,V,15,0
 hint-able,12,pointer_provenance: # invalid mem access '<symbol>',12,V,12,0
 hint-able,13,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,11,V,11,0
 hint-able,14,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V,5,0
@@ -31,12 +31,12 @@ hint-able,29,other: # cannot write into rdonly_mem,1,U,1,0
 hint-able,30,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
 hint-able,31,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V,1,0
 hint-able,32,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],191,P,191,0
+not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],192,P,192,0
 not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],96,P,0,96
 not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],89,P,89,0
 not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",88,U,88,0
 not hint-able,5,pointer_provenance: Possibly NULL pointer passed to trusted arg#,69,P/WK,69,0
-not hint-able,6,unresolved_symbol: unresolved extern or call binding,63,P,0,63
+not hint-able,6,unresolved_symbol: unresolved extern or call binding,64,P,0,64
 not hint-able,7,other: # type=scalar expected=fp,50,P/V,37,13
 not hint-able,8,caller_contract: BTF object/offset requirement not met,38,WK/V,0,38
 not hint-able,9,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],25,P,0,25
@@ -54,16 +54,16 @@ not hint-able,20,other: math between trusted_ptr_ pointer and # is not allowed,4
 not hint-able,21,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),4,V,4,0
 not hint-able,22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),4,V,4,0
 not hint-able,23,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee PTR],3,P,3,0
-not hint-able,24,other: pointer store: immediate is not a nullable null pointer,3,U,3,0
-not hint-able,25,pointer_provenance: # bitwise operator |= on pointer prohibited,3,U,3,0
-not hint-able,26,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),3,V,3,0
-not hint-able,27,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V,3,0
-not hint-able,28,verifier_limit: The sequence of # jumps is too complex.,3,U,3,0
-not hint-able,29,caller_contract: global signature exceeds argument ABI,2,U,0,2
-not hint-able,30,instruction: last insn is not an exit or jmp,2,U,0,2
-not hint-able,31,native_argument: kernel function <symbol> args## pointer type INT char is not supported,2,P,2,0
-not hint-able,32,native_argument: kernel function <symbol> args## pointer type INT int is not supported,2,P,2,0
-not hint-able,33,native_argument: kernel function <symbol> args## pointer type INT unsigned long is not supported,2,P,2,0
+not hint-able,24,native_argument: kernel function <symbol> args## pointer type INT unsigned long is not supported,3,P,3,0
+not hint-able,25,other: pointer store: immediate is not a nullable null pointer,3,U,3,0
+not hint-able,26,pointer_provenance: # bitwise operator |= on pointer prohibited,3,U,3,0
+not hint-able,27,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),3,V,3,0
+not hint-able,28,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V,3,0
+not hint-able,29,verifier_limit: The sequence of # jumps is too complex.,3,U,3,0
+not hint-able,30,caller_contract: global signature exceeds argument ABI,2,U,0,2
+not hint-able,31,instruction: last insn is not an exit or jmp,2,U,0,2
+not hint-able,32,native_argument: kernel function <symbol> args## pointer type INT char is not supported,2,P,2,0
+not hint-able,33,native_argument: kernel function <symbol> args## pointer type INT int is not supported,2,P,2,0
 not hint-able,34,native_argument: kernel function <symbol> args## pointer type INT unsigned long long is not supported,2,P,2,0
 not hint-able,35,other: # pointer |= pointer prohibited,2,U,2,0
 not hint-able,36,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V,2,0
