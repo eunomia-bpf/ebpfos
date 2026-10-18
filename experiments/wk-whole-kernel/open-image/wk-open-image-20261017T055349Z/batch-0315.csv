@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+20176,intel_pstate_sysfs_remove,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20177,show_energy_efficiency,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20178,store_energy_efficiency,0,not_compiled,,native-boundary,,V
+20179,show_min_perf_pct,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20180,store_min_perf_pct,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20181,intel_pstate_update_policies,0,not_compiled,,"native-boundary: native inline variable__ffs in intel_pstate_update_policies: refused frame: non-scalar, co",,V
+20182,update_qos_requests,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20183,show_max_perf_pct,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20184,store_max_perf_pct,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20185,show_turbo_pct,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20186,show_num_pstates,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20187,show_no_turbo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20188,store_no_turbo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20189,turbo_is_disabled,1,admitted,0,,,
+20190,show_status,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20191,store_status,0,not_compiled,,"native-boundary: native inline get_current in store_status: refused frame: non-scalar, computational or mul",,V
+20192,intel_pstate_driver_cleanup,0,not_compiled,,"native-boundary: native inline variable__ffs in intel_pstate_driver_cleanup: refused frame: non-scalar, com",,V
+20193,show_hwp_dynamic_boost,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20194,store_hwp_dynamic_boost,0,not_compiled,,"native-boundary: native inline get_current in store_hwp_dynamic_boost: refused frame: non-scalar, computati",,V
+20195,hybrid_refresh_cpu_capacity_scaling,0,not_compiled,,native-boundary: native inline get_current in hybrid_refresh_cpu_capacity_scaling: refused frame: non-scala,,V
+20196,show_energy_performance_available_preferences.24385,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20197,show_energy_performance_preference.24394,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20198,store_energy_performance_preference.24395,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20199,show_base_frequency,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20200,intel_pstate_no_acpi_pss,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20201,intel_pstate_no_acpi_pcch,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,8,V
+20202,intel_pstate_has_acpi_ppc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,73,V
+20203,notify_hwp_interrupt,1,admitted,0,,,
+20204,cpuidle_unregister_device_no_lock,0,not_compiled,,native-boundary,,V
+20205,cpuidle_disable_device,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20206,cpuidle_unregister_device,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20207,cpuidle_uninstall_idle_handler,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20208,cpuidle_unregister,0,not_compiled,,"native-boundary: native inline variable__ffs in cpuidle_unregister: refused frame: non-scalar, computationa",,V
+20209,cpuidle_resume_and_unlock,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20210,cpuidle_register_device,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20211,cpuidle_enable_device,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20212,cpuidle_register,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20213,cpuidle_pause_and_lock,0,not_compiled,,"native-boundary: native inline get_current in cpuidle_pause_and_lock: refused frame: non-scalar, computatio",,V
+20214,__initstub__kmod_cpuidle__591_831_cpuidle_init1,0,not_compiled,,native-boundary,,V
+20215,cpuidle_disabled,1,admitted,0,,,
+20216,disable_cpuidle,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20217,cpuidle_not_available,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20218,cpuidle_play_dead,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",21,V
+20219,cpuidle_use_deepest_state,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,26,U
+20220,cpuidle_find_deepest_state,1,admitted,0,,,
+20221,cpuidle_enter_state,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20222,tick_broadcast_enter,1,admitted,0,,,
+20223,find_deepest_state,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+20224,trace_cpu_idle.24437,1,admitted,0,,,
+20225,tick_broadcast_exit,1,admitted,0,,,
+20226,trace_cpu_idle_miss,1,admitted,0,,,
+20227,__do_trace_cpu_idle_miss,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,V
+20228,__do_trace_cpu_idle.24438,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,V
+20229,cpuidle_select,1,rejected,-22,ownership: # must be referenced or trusted,27,U
+20230,cpuidle_enter,1,admitted,0,,,
+20231,cpuidle_reflect,1,rejected,-22,ownership: # must be referenced or trusted,27,U
+20232,cpuidle_poll_time,1,admitted,-22,,,
+20233,cpuidle_install_idle_handler,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20234,cpuidle_pause,0,not_compiled,,"native-boundary: native inline get_current in cpuidle_pause: refused frame: non-scalar, computational or mu",,V
+20235,cpuidle_resume,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20236,cpuidle_unregister_driver,0,not_compiled,,"native-boundary: native inline get_current in cpuidle_unregister_driver: refused frame: non-scalar, computa",,V
+20237,cpuidle_get_driver,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),38,V
+20238,cpuidle_setup_broadcast_timer,1,admitted,0,,,
+20239,cpuidle_register_driver,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
