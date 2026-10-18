@@ -119,7 +119,9 @@ def main():
     if m and m[1]in ['NATIVE_ARG','NATIVE_POINTEE_TAG','NATIVE_ENUM_MAX','NATIVE_COUNT_MAX','NATIVE_PROTOTYPE']and args[0]not in wanted:continue
     declared.append(line)
    (b/'native.def').write_text('\n'.join(declared)+'\n')
-   stage='native-boundary';run(d,stage,['opt-18','-load-pass-plugin='+str(a.native_pass),'-passes=ebpfos-native-set,globaldce,verify',b/'image.bc','-o',b/'unit.bc'],dict(env,EBPFOS_NATIVE_SET=str(b/'native.def')))
+   # Entry offers are already compiled units. Keep strict native imports,
+   # without reconstructing source-x86 inline frames after their lowering.
+   stage='native-boundary';run(d,stage,['opt-18','-load-pass-plugin='+str(a.native_pass),'-passes=ebpfos-native-reconcile,globaldce,verify',b/'image.bc','-o',b/'unit.bc'],dict(env,EBPFOS_NATIVE_SET=str(b/'native.def')))
    item=dict(row,ir_sha256=hashlib.sha256((b/'unit.bc').read_bytes()).hexdigest());(b/'manifest.json.gz').write_bytes(gzip.compress(json.dumps([item]).encode()));(b/(str(row['id'])+'.bc')).symlink_to(b/'unit.bc')
    stage='emit';run(d,stage,['python3',Path(__file__).with_name('component.py'),'--manifest',b/'manifest.json.gz','--units',b,'--storage-pass',a.storage_pass,'--publication-pass',a.tools/'publication-current.so','--audit-tool',a.tools/'library-audit-dispatch','--source-authority',b/'source-fields.tsv','--btf',a.image,'--driver',a.tools/'component-driver-current','--elf-plugin',a.tools/'prepare.so','--field-tool',a.tools/'field-tool-published','--c-export',a.tools/'export-abi',*(['--register-entry',a.register_entry]if a.register_entry else[]),*(['--provider-manifest',a.provider_manifest]if a.provider_manifest else[]),*(['--compiled-imports',a.compiled_imports]if a.compiled_imports else[]),*(['--body-only']if a.body_only else[]),'--entry-abi',a.tools/'entry-abi','--entry-sites',a.tools/'entry-points-emitted','--largest-closed','--live-entries-only','--work',b/'component','--out',d/'component'])
    if a.body_only:

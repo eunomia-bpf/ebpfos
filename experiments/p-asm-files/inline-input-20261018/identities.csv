@@ -1,0 +1,10 @@
+path,sha256
+/workspaces/repository/tools/componentizer/btf_type_pass.cpp,ffd7b7b22489e6452e27a8957ad2fb946725f37650b8e6731d4ddd33a9cec497
+/workspaces/repository/tools/componentizer/native_set/test_native_set.py,bd6a4ff4d6953109b816dea06a2ad062368b0253d767d694ca0dd5ded8d429ab
+/workspaces/repository/experiments/rt-live/ondemand_prepare.py,c858011466d06e739fe17f69e8a58c6ce1f6545d5a62c2b10119aef957532e56
+/workspaces/repository/.build/p-native-binding-bulk-20261014/inline-input-20261018/before-compiler-tools/types.so,184bd97adae77e28fd4f8ea72e89edcd4fe0a1e2ec3e6acd4c0eb94905155906
+/workspaces/repository/.build/p-native-binding-bulk-20261014/inline-input-20261018/after-compiler-tools/types.so,87026ea21dfff6db38d6b0bc51532b6f06537f21d912178d618da1d0096551f5
+/workspaces/repository/.build/p-native-binding-bulk-20261014/inline-input-20261018/compiler.def,8f0ca13ae0808a7b7d0fdc85a6d6a8a61a9676303649e220c0adcaf0c2fe2527
+/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-image-fixed/vmlinux,61231c613a6497a7179c20537bf88cf762a3109cffaf059fb08dd6b39da91f4b
+/workspaces/canonical/wk-live-20261017/admission/image/kernel/ebpfos/native_inline.o,2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0

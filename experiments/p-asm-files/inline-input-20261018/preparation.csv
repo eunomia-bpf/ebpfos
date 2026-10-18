@@ -1,0 +1,54 @@
+function,status,reason,native_btf_id
+migrate_enable,emitted,,64146
+migrate_disable,emitted,,64145
+amd_pmu_lbr_enable_all,emitted,,39856
+amd_pmu_lbr_disable_all,emitted,,39855
+check_msr,emitted,,52892
+intel_set_tfa,emitted,,61810
+intel_pmu_enable_bts,emitted,,61670
+intel_pmu_disable_bts,emitted,,61659
+knc_pmu_disable_all,emitted,,62897
+knc_pmu_enable_all,emitted,,62899
+knc_pmu_enable_event,emitted,,62900
+intel_pmu_lbr_disable_all,emitted,,61695
+intel_pmu_arch_lbr_reset,emitted,,61637
+p6_pmu_disable_all,emitted,,65354
+p6_pmu_enable_all,emitted,,65356
+p6_pmu_enable_event,emitted,,65357
+intel_pt_validate_cap,emitted,,61803
+pt_config_stop,emitted,,68908
+disable_TSC,emitted,,55401
+pt_config_start,emitted,,68907
+get_tsc_mode,emitted,,60014
+set_cpuid_faulting,emitted,,71167
+umwait_cpu_offline,emitted,,76222
+fpu__init_cpu_xstate,emitted,,59016
+tsx_clear_cpuid,emitted,,75818
+umwait_update_control_msr,emitted,,76229
+tsx_disable,emitted,,75822
+tsx_enable,emitted,,75823
+early_init_hygon,emitted,,56038
+try_release_thread_stack_to_cache,emitted,,75750
+set_user_sigmask,emitted,,71317
+rcu_all_qs,emitted,,69477
+__bpf_trace_sys_exit,native,native-entry: emitted_native_contract_argument_0,
+kthread_unuse_mm,emitted,,63103
+perf_trace_buf_update,native,native-entry: emitted_native_contract_argument_0,
+__bpf_trace_sys_enter,native,native-entry: emitted_native_contract_argument_0,
+strnlen_user_nofault,emitted,,72573
+__wrmsr_safe_on_cpu,native,native-entry: emitted_native_contract_argument_0,
+msr_set_bit,emitted,,64574
+msr_clear_bit,emitted,,64558
+__device_driver_lock,emitted,,27439
+__device_driver_unlock,emitted,,27440
+thermal_clear_package_intr_status,emitted,,73283
+input_seq_stop,emitted,,61439
+get_therm_status,emitted,,60004
+set_power_ctl_ee_state,emitted,,71271
+atom_get_max_pstate,emitted,,40529
+atom_get_min_pstate,emitted,,40530
+atom_get_turbo_pstate,emitted,,40531
+airmont_get_scaling,emitted,,39590
+atom_get_vid,emitted,,40533
+silvermont_get_scaling,emitted,,71792
+hwp_check_dec,emitted,,60660

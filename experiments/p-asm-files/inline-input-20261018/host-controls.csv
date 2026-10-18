@@ -1,0 +1,5 @@
+check,cases,passed
+existing affected family controls,17,True
+old plugin rejects strengthened existing control,1,True
+actual scoped BPF modules equal strict existing reconcile output,57,True
+entry-only recipe preserves exact ELF and authority,52,True

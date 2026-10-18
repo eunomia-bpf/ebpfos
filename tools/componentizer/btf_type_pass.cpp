@@ -753,11 +753,11 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     unsigned userWrites=ebpfos::native_set::bindUserWriteResults(module,list);
     unsigned stockReads=ebpfos::native_set::importStockHelperReads(module,imagePath,types.image);
     unsigned inlineRefusals=0;
-    // Reconciliation runs after source-x86 lowering. Its remaining debug
-    // frames describe already compiled instructions, not source graphs to
-    // reconstruct from an x86 template. Retry the same strict direct imports
-    // without running the earlier source-frame transformation a second time.
-    unsigned inlineFrames=sourceFrames ?
+    // Reconciliation and retained BPF units run after source-x86 lowering.
+    // Their debug frames describe already compiled instructions, not source
+    // graphs to reconstruct from an x86 template. Keep the same strict direct
+    // imports without repeating the earlier source-frame transformation.
+    unsigned inlineFrames=sourceFrames && !Triple(module.getTargetTriple()).isBPF() ?
         restoreNativeInlineFrames(module,types,list,inlineRefusals) : 0;
     auto &context=module.getContext();DIBuilder debug(module,true);
     auto *file=debug.createFile("matching-image-btf",".");

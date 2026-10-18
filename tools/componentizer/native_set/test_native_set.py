@@ -262,18 +262,22 @@ __attribute__((btf_decl_tag("bpf_kfunc"))) unsigned long native_frame(unsigned l
          'EBPFOS_NATIVE_INLINE_IR':str(work/'reconcile-template.bc')}
     before=run('llvm-dis',work/'reconcile.bc','-o','-').stdout
     assert 'inlinedAt:' in before
-    original=run('opt',plugin,'-passes=ebpfos-native-set,verify',work/'reconcile.bc',
-                 '-disable-output',env=env,good=False)
-    assert 'native inline template target differs from source module' in original.stderr
     without={k:v for k,v in env.items() if k!='EBPFOS_NATIVE_INLINE_IR'}
-    missing=run('opt',plugin,'-passes=ebpfos-native-set,verify',work/'reconcile.bc',
-                '-disable-output',env=without,good=False)
-    assert 'native inline frames require EBPFOS_NATIVE_INLINE_IR' in missing.stderr
     for label,settings in [('retained',env),('absent',without)]:
         result=run('opt',plugin,'-passes=ebpfos-native-reconcile,verify',work/'reconcile.bc',
                    '-o',work/('reconciled-'+label+'.bc'),env=settings)
         assert '"native_inline_frames":0' in result.stdout and '"native_entries":1' in result.stdout
         run('llvm-diff',work/'reconcile.bc',work/('reconciled-'+label+'.bc'),'caller')
+        default=run('opt',plugin,'-passes=ebpfos-native-set,verify',work/'reconcile.bc',
+                    '-o',work/('default-'+label+'.bc'),env=settings)
+        assert '"native_inline_frames":0' in default.stdout and '"native_entries":1' in default.stdout
+        assert (work/('default-'+label+'.bc')).read_bytes()==(work/('reconciled-'+label+'.bc')).read_bytes()
+    # Source-x86 frames still require the real native template. A BPF target
+    # selects the existing late pass; it grants no source reconstruction fact.
+    run('clang','-O1','-g','-emit-llvm','-c',work/'reconcile.c','-o',work/'reconcile-x86.bc')
+    missing=run('opt',plugin,'-passes=ebpfos-native-set,verify',work/'reconcile-x86.bc',
+                '-disable-output',env=without,good=False)
+    assert 'native inline frames require EBPFOS_NATIVE_INLINE_IR' in missing.stderr
     run('opt',plugin,'-passes=ebpfos-native-reconcile,verify',work/'reconciled-absent.bc',
         '-o',work/'reconciled-twice.bc',env=without)
     run('llvm-diff',work/'reconciled-absent.bc',work/'reconciled-twice.bc')
@@ -284,9 +288,10 @@ __attribute__((btf_decl_tag("bpf_kfunc"))) unsigned long native_frame(unsigned l
     (work/'reconcile-bad.c').write_text(source.replace('native_direct(unsigned long)',
                                                      'native_direct(unsigned int)'))
     run('clang','-O1','-g','-target','bpf','-emit-llvm','-c',work/'reconcile-bad.c','-o',work/'reconcile-bad.bc')
-    refused=run('opt',plugin,'-passes=ebpfos-native-reconcile,verify',work/'reconcile-bad.bc',
-                '-disable-output',env=without,good=False)
-    assert 'source ABI differs' in refused.stderr
+    for passes in ['ebpfos-native-set','ebpfos-native-reconcile']:
+        refused=run('opt',plugin,'-passes='+passes+',verify',work/'reconcile-bad.bc',
+                    '-disable-output',env=without,good=False)
+        assert 'source ABI differs' in refused.stderr
     print('native_reconcile_source_target_missing_template_strict_ABI_unchanged_body_bytecode_idempotence PASS')
 
 

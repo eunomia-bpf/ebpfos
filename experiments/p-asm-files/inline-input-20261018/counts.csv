@@ -1,0 +1,17 @@
+metric,value
+class_functions,57
+matched_phase_failures_before,57
+matched_phase_failures_after,0
+advanced,57
+exact_existing_reconcile_bitcode,57
+current_source_objects,54
+current_complete_loads,53
+actual_load_receipts_replayed,54
+entry_prepared,49
+joint_linked,0
+whole_image_new,0
+scheduler_new,0
+compiled_calls,0
+native_only_equal_workload_windows,6
+default_rollback_errors,2
+shared_runner_rc,1
