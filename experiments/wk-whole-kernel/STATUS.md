@@ -39,7 +39,7 @@ Cause snapshot: **8,192 measured** ([all normalized causes](../../docs/history/w
 
 [Live cause ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md); [missing native targets by blocked roots](../../docs/history/wk-runs/wk-round-20261018T063718Z/missing-native-targets.csv). Checked-boundary omissions are not uncompiled-callee evidence.
 
-unverified: hint-able 1,096 / not hint-able 1,403 / unknown 123; hint ceiling 1,096 additional (conditional upper bound; later stops censored; 8,704/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
+unverified: hint-able 1,097 / not hint-able 1,407 / unknown 123; hint ceiling 1,097 additional (conditional upper bound; later stops censored; 8,768/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
 
 [Latest entry scope](entry-events/analysis.md): **0 new links/0 KVM boots**;all5 saved source admissions refuse preparation (4 missing sites,1 argument contract). Existing NULL projection lacks a declared adapter for the preceding helper failure. Nine cold and9 prior positive tables replay;missing positive receipts still refuse. [Previous entry scope](entry-arrivals/analysis.md) added1 link,0 witnesses. Cost/benefit unmeasured.
 
