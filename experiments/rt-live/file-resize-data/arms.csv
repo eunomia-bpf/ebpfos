@@ -1,0 +1,4 @@
+role,errors,groups,derived_exports,loaded_graphs,rounds,observed,immediate,functional_rows,table_rows,lease_rows,clock_before,clock_after
+original,0,2,16,0,64,0,0,3879,6,0,tsc,tsc
+compiled,0,2,16,26,64,1,0,3879,6,78,tsc,tsc
+leases,0,2,16,26,64,0,0,3879,6,78,tsc,tsc

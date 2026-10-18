@@ -1,0 +1,9 @@
+obligation,contract,evidence_and_limit
+representation,"original native BTF prototypes, complete callable checks; file/inode/mm layouts unchanged",52 accepted graph loads;32 bindings per compiled boot
+synchronization_lock_order,native ksys_ftruncate and mmap/pagecache locks; workloads barrier before destructive step,"both groups retain two aliases; native-equal shrink,SIGBUS and regrow checks"
+ownership_lifetimes,shared inode/OFD; private task fd tables; no ownership by policy graph,OFD offset64 remains; readonly and invalid fd refusals;26→16→0 graph IDs
+callbacks,unchanged native file/VMA callbacks; no policy-installed callback,no callback replacement or general callback compatibility proof
+in_flight_calls,synchronous resize completion and peer barrier before transitions,actual compiled pause frames; no arbitrary worker/IRQ propagation claim
+migration,file extent changes; kernel data layout unchanged,no live kernel-layout migration performed
+rollback,code restoration preserves committed file effects; explicit owner snapshot inverse restores tail bytes,native binding leaves zero tail; native pwrite restores snapshot and preserves OFD cursor
+algorithms,existing eager/demand mapping policies over one native allocator; new resize body shared,finite shared-state compatibility; not two replacement stateful allocators or general PoC6 acceptance

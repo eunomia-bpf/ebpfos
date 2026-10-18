@@ -1,0 +1,5 @@
+path,bytes,sha256,members,CRC
+results/rt-truncate-20261018-01/final-inputs.zip,48035231,48633f11b56682a87ed3496da41427076a7c4a611c55974c78faa6e97f71601e,115,passed
+results/rt-truncate-20261018-01/outputs.zip,9287413,5f13dee211c3ba5c479f37d18eed5fe588618e5178602bc71f2e67542c46be1f,592,passed
+results/rt-truncate-20261018-01/final-outputs.zip,8231250,b01812125947592d62b5fb843da34106409b7c0067701d970ce3be5d217086a4,954,passed
+results/rt-truncate-20261018-01/inputs.zip,162094890,df5536b8c5de31b8dbed3396e1249eaf06a6c66bea71e5bccee500a64f38c413,2154,passed

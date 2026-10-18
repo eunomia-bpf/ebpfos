@@ -106,10 +106,11 @@ public:
    if(p.observer){bpf_object__close(p.observer);p.observer=nullptr;}
   }
  }
+ void detach_observers(){for(const auto &p:programs)detach(p.version);}
  void close_producers(){for(int fd:views)if(fd>=0)::close(fd);views.clear();}
  int alive(const rt_task_component_program &p){
   int fd=bpf_prog_get_fd_by_id(p.id);if(fd>=0){::close(fd);return 1;}return errno==ENOENT?0:-errno;
  }
- ~rt_task_component_views(){for(auto &p:programs)detach(p.version);close_producers();if(counts>=0)::close(counts);}
+ ~rt_task_component_views(){detach_observers();close_producers();if(counts>=0)::close(counts);}
 };
 #endif

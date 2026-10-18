@@ -1,0 +1,74 @@
+body,address,bytes,instruction
+jit,0xffffffffa0002548,f30f1efa,endbr64
+jit,0xffffffffa000254c,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+jit,0xffffffffa0002551,0f1f00,nopl   (%rax)
+jit,0xffffffffa0002554,55,push   %rbp
+jit,0xffffffffa0002555,4889e5,"mov    %rsp,%rbp"
+jit,0xffffffffa0002558,f30f1efa,endbr64
+jit,0xffffffffa000255c,4885ff,"test   %rdi,%rdi"
+jit,0xffffffffa000255f,7502,jne    0xffffffffa0002563
+jit,0xffffffffa0002561,0f0b,ud2
+jit,0xffffffffa0002563,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+jit,0xffffffffa000256a,4989fb,"mov    %rdi,%r11"
+jit,0xffffffffa000256d,4981c368000000,"add    $0x68,%r11"
+jit,0xffffffffa0002574,4d29d3,"sub    %r10,%r11"
+jit,0xffffffffa0002577,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+jit,0xffffffffa0002581,4d39d3,"cmp    %r10,%r11"
+jit,0xffffffffa0002584,7704,ja     0xffffffffa000258a
+jit,0xffffffffa0002586,31f6,"xor    %esi,%esi"
+jit,0xffffffffa0002588,eb04,jmp    0xffffffffa000258e
+jit,0xffffffffa000258a,488b7768,"mov    0x68(%rdi),%rsi"
+jit,0xffffffffa000258e,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+jit,0xffffffffa0002595,4989fb,"mov    %rdi,%r11"
+jit,0xffffffffa0002598,4981c370000000,"add    $0x70,%r11"
+jit,0xffffffffa000259f,4d29d3,"sub    %r10,%r11"
+jit,0xffffffffa00025a2,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+jit,0xffffffffa00025ac,4d39d3,"cmp    %r10,%r11"
+jit,0xffffffffa00025af,7704,ja     0xffffffffa00025b5
+jit,0xffffffffa00025b1,31ff,"xor    %edi,%edi"
+jit,0xffffffffa00025b3,eb04,jmp    0xffffffffa00025b9
+jit,0xffffffffa00025b5,488b7f70,"mov    0x70(%rdi),%rdi"
+jit,0xffffffffa00025b9,31d2,"xor    %edx,%edx"
+jit,0xffffffffa00025bb,e8a0633fe1,call   0xffffffff813f8960
+jit,0xffffffffa00025c0,89c7,"mov    %eax,%edi"
+jit,0xffffffffa00025c2,4863c7,"movslq %edi,%rax"
+jit,0xffffffffa00025c5,c9,leave
+jit,0xffffffffa00025c6,c3,ret
+native,0xffffffff81342a60,f30f1efa,endbr64
+native,0xffffffff81342a64,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+native,0xffffffff81342a69,8b4770,"mov    0x70(%rdi),%eax"
+native,0xffffffff81342a6c,488b7768,"mov    0x68(%rdi),%rsi"
+native,0xffffffff81342a70,89c7,"mov    %eax,%edi"
+native,0xffffffff81342a72,31d2,"xor    %edx,%edx"
+native,0xffffffff81342a74,e8e75e0b00,call   ffffffff813f8960 <ksys_ftruncate>
+native,0xffffffff81342a79,4898,cltq
+native,0xffffffff81342a7b,c3,ret
+cold-filter,0xffffffff812076e0,f30f1efa,endbr64
+cold-filter,0xffffffff812076e4,e857b9ffff,call   ffffffff81203040 <__fentry__>
+cold-filter,0xffffffff812076e9,53,push   %rbx
+cold-filter,0xffffffff812076ea,50,push   %rax
+cold-filter,0xffffffff812076eb,4889fb,"mov    %rdi,%rbx"
+cold-filter,0xffffffff812076ee,488d7c2404,"lea    0x4(%rsp),%rdi"
+cold-filter,0xffffffff812076f3,8937,"mov    %esi,(%rdi)"
+cold-filter,0xffffffff812076f5,8b15e1cdc100,"mov    0xc1cde1(%rip),%edx        # ffffffff81e244dc <__BTF_ID__set8__ebpfos_sleepable_delta_ids>"
+cold-filter,0xffffffff812076fb,b908000000,"mov    $0x8,%ecx"
+cold-filter,0xffffffff81207700,48c7c6e444e281,"mov    $0xffffffff81e244e4,%rsi"
+cold-filter,0xffffffff81207707,49c7c050772081,"mov    $0xffffffff81207750,%r8"
+cold-filter,0xffffffff8120770e,e84d480600,call   ffffffff8126bf60 <bsearch>
+cold-filter,0xffffffff81207713,4885c0,"test   %rax,%rax"
+cold-filter,0xffffffff81207716,7425,je     ffffffff8120773d <ebpfos_sleepable_delta_filter+0x5d>
+cold-filter,0xffffffff81207718,b801000000,"mov    $0x1,%eax"
+cold-filter,0xffffffff8120771d,4885db,"test   %rbx,%rbx"
+cold-filter,0xffffffff81207720,741d,je     ffffffff8120773f <ebpfos_sleepable_delta_filter+0x5f>
+cold-filter,0xffffffff81207722,837b041f,"cmpl   $0x1f,0x4(%rbx)"
+cold-filter,0xffffffff81207726,7517,jne    ffffffff8120773f <ebpfos_sleepable_delta_filter+0x5f>
+cold-filter,0xffffffff81207728,488b4b50,"mov    0x50(%rbx),%rcx"
+cold-filter,0xffffffff8120772c,4885c9,"test   %rcx,%rcx"
+cold-filter,0xffffffff8120772f,740e,je     ffffffff8120773f <ebpfos_sleepable_delta_filter+0x5f>
+cold-filter,0xffffffff81207731,0fb681a0000000,"movzbl 0xa0(%rcx),%eax"
+cold-filter,0xffffffff81207738,83f001,"xor    $0x1,%eax"
+cold-filter,0xffffffff8120773b,eb02,jmp    ffffffff8120773f <ebpfos_sleepable_delta_filter+0x5f>
+cold-filter,0xffffffff8120773d,31c0,"xor    %eax,%eax"
+cold-filter,0xffffffff8120773f,4883c408,"add    $0x8,%rsp"
+cold-filter,0xffffffff81207743,5b,pop    %rbx
+cold-filter,0xffffffff81207744,c3,ret

@@ -128,3 +128,16 @@ The [October17 source-summary composition/CSVs](../../experiments/p-asm-files/rc
 
 
 The [October18 caller-scope composition/CSVs](../../experiments/p-asm-files/entry-rcu-composition-20261018/analysis.md) reproduces two false cold refusals:an independently verified global records implicit RCU even when its compiled caller supplies an explicit scope. Record the existing call-site state on every verifier visit,then close duties across unprotected direct calls and all address edges after verification. Stock state equality already distinguishes RCU/lock scopes;no verifier answer changes. Mixed paths,unseen calls and callbacks cannot discharge a duty. This supplies no missing native caller-held lock,IRQ or CPU-lifetime proof;PoC2 remains unaccepted and headline gain0. Final10-case paired controls recover2 cold shapes,while12 scheduler entries retain together. Tracing test-run returned ENOTSUPP;the separate runnable source RCU/reference family supplies the49,152 actual comparisons.
+
+
+## libbpf section defaults are part of the tested context, October18
+
+The [RT file-resize delta controls](../../experiments/rt-live/file-resize-analysis.md)
+initially expect a nominal non-sleepable syscall component to reject,but it
+loads: libbpf's syscall section handler adds BPF_F_SLEEPABLE before submission.
+This is a failed test expectation,not evidence that the kernel accepts an
+unsafe context. A final prepare-load callback records and sets the actual
+flags: ordinary syscall access refuses−13,non-sleepable and non-syscall
+components refuse−22,and the authorized sleepable component returns native
+EBADF. Kernel/verifier semantics are unchanged. The old expectation and raw
+logs remain alongside the four final actual flag/load receipts.

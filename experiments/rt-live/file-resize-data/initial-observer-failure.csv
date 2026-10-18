@@ -1,0 +1,2 @@
+stage,version,slot,function,program_id,expected_live,live,pass
+both-native-tasks-live,7,112,__x64_sys_ftruncate,56,0,1,0

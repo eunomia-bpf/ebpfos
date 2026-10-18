@@ -1,0 +1,4 @@
+role,path,bytes,sha256
+execution vmlinux,results/rt-truncate-20261018-01/execution-image/vmlinux,78194696,b808a4b372248852a71a01580c894495029b189abfea7a3888af7c02b7f1e3a3
+execution bzImage,results/rt-truncate-20261018-01/execution-image/bzImage,3453952,998491f84b6c637c8772adc11ae393e20e76bc4b05396c7c7126371ee8bedc34
+prior task vmlinux,results/rt-task-sleeping-20261017-01/execution-image/vmlinux,78124376,0b77bd998940bfb8c4def76d8b08e734ea70b85f0ba237247f0178693d7a879a

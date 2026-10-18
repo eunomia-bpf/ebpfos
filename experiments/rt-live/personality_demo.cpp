@@ -114,7 +114,7 @@ int main(int argc,char **argv){
  };
  table_check("selected");
  std::ofstream counts("/output/observed.csv");counts<<"pid,slot,calls\n";if(component.counts>=0){struct Key{unsigned pid,slot;}key{},next{};bool initial=true;while(!bpf_map_get_next_key(component.counts,initial?nullptr:&key,&next)){key=next;initial=false;unsigned long long value=0;if(!bpf_map_lookup_elem(component.counts,&key,&value))counts<<key.pid<<','<<key.slot<<','<<value<<'\n';}}counts.flush();
- for(unsigned v=0;v<7;++v)component.detach(v);
+ component.detach_observers();
  std::ofstream leases("/output/leases.csv");leases<<"stage,version,slot,function,program_id,expected_live,live,pass\n";
  auto lease_check=[&](const char *stage,unsigned restored,bool reaped=false){for(auto &p:component.programs){bool wanted=immediate&&!reaped||restored==0||restored==1&&p.version!=0;int live=-1;for(unsigned n=0;n<5000;++n){live=component.alive(p);if(live==int(wanted))break;usleep(1000);}bool ok=live==int(wanted);errors+=!ok;leases<<stage<<','<<p.version<<','<<p.slot<<','<<p.function<<','<<p.id<<','<<wanted<<','<<live<<','<<ok<<'\n';}leases.flush();};
  lease_check("selected-no-parent-producers-or-observers",0);

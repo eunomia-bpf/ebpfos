@@ -1,0 +1,4 @@
+control,flags,load_rc,execute_rc,retval,pass
+ordinary_syscall,16,-13,-1,0,1
+non_sleepable_component,1024,0,0,4294967287,0
+sleepable_component,1040,0,0,4294967287,1
