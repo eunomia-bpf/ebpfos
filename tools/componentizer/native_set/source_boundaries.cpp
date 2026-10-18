@@ -6,6 +6,7 @@
 #include "declarations.h"
 #include "source_scope_calls.h"
 #include "source_declaration_debug.h"
+#include "../btf_image.h"
 #include "llvm/IR/Attributes.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -14,6 +15,7 @@
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/ErrorHandling.h"
 #include <set>
+#include <memory>
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include <cstdlib>
 
@@ -28,11 +30,23 @@ struct NativeSourceBoundaries : PassInfoMixin<NativeSourceBoundaries> {
     if (!path && !roots)
       return declarations?PreservedAnalyses::none():PreservedAnalyses::all();
     std::set<std::string> selected, native;
-    if (path)
+    if (path) {
+      // A census candidate is not necessarily a callable image boundary.
+      // Forcing an absent inline helper out of line manufactures an extern
+      // which ordinary configured C would have inlined. Keep its original
+      // source behavior; any surviving outgoing call is still checked by
+      // NativeSet against the actual image and registration as usual.
+      std::unique_ptr<ebpfos::BTF> image;
+      if (const char *btf = std::getenv("EBPFOS_TYPE_BTF")) {
+        image=std::make_unique<ebpfos::BTF>(btf);
+        if (!image->data)report_fatal_error(Twine(image->error));
+      }
       for (const auto &entry : ebpfos::native_set::read(path).sources) {
+        if (image && image->find(BTF_KIND_FUNC,entry.second).empty())continue;
         selected.insert(entry.first);
         native.insert(entry.first);
       }
+    }
     // Extraction occurs after optimization. Requested private definitions
     // need the same complete source ABI as native boundaries: otherwise
     // inlining or argument specialization can erase the named replacement.

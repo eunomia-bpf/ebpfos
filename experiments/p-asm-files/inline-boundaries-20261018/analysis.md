@@ -1,0 +1,7 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Preserve ordinary inlining for catalog helpers with no image FUNC | Advanced6,admitted0,lost0;linked0 | 10,000 host-native inputs match both frontend arms;36 actual KVM load receipts retain identical verdicts |
+
+All30 configured-C source-recovery roots checked together,including3 scheduler roots. [Outcomes](outcomes.csv),[advanced roots](advanced.csv),[summary](summary.csv). Missing-FUNC first stops8→2;five roots reach current_task storage obligations,one reaches native-inline result checking;the matched baseline already stops at the later trace trampoline binding. Genuine surviving externs still refuse ordinary NativeSet checks. Image-backed boundaries and aliases retain NoInline;explicit requested roots keep their complete source ABI. No verifier/JIT,KOperation,contract relaxation or per-call adapter.
+
+All18 compiled objects and authority files remain byte-identical;5 complete loads in each arm ([parity](parity.csv)). Both preparation arms emit0;the shared run phase skips activation. New/scheduler links0,PoCs2/4 unaccepted. [Nine frontend controls](controls.csv),40 retention controls and3 declaration modes pass. The 10,000-input differential is host diagnostic execution,not a KVM workload claim. Borrowed kernel172a3c69b,LLVM18.1.3,retained componentizer BPF backend;no full-image run or timing study. [Identities](identities.csv). Raw:`results/p-inline-boundaries-20261018/` (compressed);poisoned retained inputs remain blocked.

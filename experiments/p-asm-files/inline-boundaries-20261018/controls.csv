@@ -1,0 +1,10 @@
+check,result
+old frontend manufactures missing inline boundary,pass
+missing native helper retains original inlining,pass
+present image boundary remains out of line,pass
+alias is selected by image target name,pass
+explicit requested absent root retains both source arguments,pass
+image-free legacy controls retain declared boundaries,pass
+invalid image remains a refusal,pass
+a surviving unavailable extern still refuses strict native import,pass
+native and both frontend programs agree on10000 inputs,pass

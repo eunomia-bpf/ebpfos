@@ -11,6 +11,8 @@ cxx=${CXX:-clang++-18};config=${LLVM_CONFIG:-llvm-config-18}
   $("$config" --ldflags --system-libs --libs core) -Wl,-z,defs -o "$build/source-context.so"
 "$cxx" -O1 -shared -fPIC $("$config" --cxxflags) -std=c++17 \
   "$root/tools/componentizer/native_set/source_boundaries.cpp" \
+  -I "$root/kernel/tools/lib" -I "$root/kernel/tools/include" \
+  -l:libbpf.so.1 -lelf -lz \
   $("$config" --ldflags --system-libs --libs core passes) -Wl,-z,defs -o "$build/source-boundaries.so"
 "$cxx" -O1 -shared -fPIC $("$config" --cxxflags) -std=c++17 \
   "$root/tools/componentizer/native_set/source_declarations.cpp" \

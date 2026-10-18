@@ -1,0 +1,5 @@
+check,value,result
+missing-boundary frontend controls,9,pass
+source retention O2/Os LTO and roots/idempotence,40,pass
+source extern declarations O0/O2/Os,3,pass
+original poisoned inputs,not offered;early source-control pass retained,blocked

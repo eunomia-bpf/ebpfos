@@ -1,0 +1,9 @@
+arm,stage,functions
+before,ready,18
+before,native-boundary,8
+before,types,2
+before,kernel-globals,2
+after,ready,18
+after,kernel-globals,7
+after,native-boundary,3
+after,types,2

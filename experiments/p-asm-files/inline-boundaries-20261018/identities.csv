@@ -1,0 +1,6 @@
+role,path,sha256
+before_frontend,/workspaces/repository/.build/p-native-binding-bulk-20261014/inline-boundaries-20261018/before-source-tools/source-boundaries.so,870ff57056fa6d93eac6c53f2aa7046f133789d145c9db3514657ea1a607bd49
+after_frontend,/workspaces/repository/.build/p-native-binding-bulk-20261014/inline-boundaries-20261018/after-source-tools/source-boundaries.so,b63e39f78bb82c5b84c6f000c046029637551497b89145c2ce33942f3042165a
+source_control,/workspaces/repository/.build/p-native-binding-bulk-20261014/inline-boundaries-20261018/compiler-tools/source-control.so,1fd84f5ed263cd2ffa89911b282c74a4cff556cbb363fc105cbef9f3ee8bf1d4
+BTF,/workspaces/repository/.build/p-native-binding-bulk-20261014/unused-tail-20261018/image-build/image/vmlinux,4c14a8a6ee05e6f5b7a9062b8e89f50535146e67d5de7306940c95207a45f57a
+image,/workspaces/repository/.build/p-native-binding-bulk-20261014/unused-tail-20261018/image-build/image/arch/x86/boot/bzImage,f72d2ff6d755694470c0e16c15a0a7ea5dd3eba5fa1dabd903d063249d542f78

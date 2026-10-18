@@ -1,0 +1,31 @@
+function,module,before_stage,after_stage,before_load,after_load,before,after,advanced_past_original_helper,before_prepared,after_prepared
+__d_alloc,fs,types,types,not reached,not reached,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation,False,native,native
+__get_wchan,arch/x86/kernel,native-boundary,kernel-globals,not reached,not reached,LLVM ERROR: native-set get_current: missing or ambiguous matching-image FUNC,LLVM ERROR: live Linux allocation lacks real kernel storage,True,native,native
+__inode_lru_list_add,fs,ready,ready,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'list_lru_add_obj' [112] section: -2,libbpf: failed to find BTF for extern 'list_lru_add_obj' [112] section: -2,False,native,native
+__rhltable_init_noprof,lib,ready,ready,admitted,admitted,,,False,native,native
+__sysvec_reboot,arch/x86/kernel,native-boundary,native-boundary,not reached,not reached,LLVM ERROR: native-set __SCT__apic_call_eoi: missing or ambiguous matching-image FUNC,LLVM ERROR: native-set __SCT__apic_call_eoi: missing or ambiguous matching-image FUNC,False,native,native
+count_shadow_nodes,mm,ready,ready,verifier_failure,verifier_failure,calling kernel function list_lru_count_one is not allowed,calling kernel function list_lru_count_one is not allowed,False,native,native
+d_lru_add,fs,ready,ready,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'list_lru_add_obj' [81] section: -2,libbpf: failed to find BTF for extern 'list_lru_add_obj' [81] section: -2,False,native,native
+d_lru_del,fs,ready,ready,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'list_lru_del_obj' [81] section: -2,libbpf: failed to find BTF for extern 'list_lru_del_obj' [81] section: -2,False,native,native
+fair_server_pick_task,kernel/sched,ready,ready,admitted,admitted,,,False,native,native
+get_locked_pte,mm,ready,ready,verifier_failure,verifier_failure,calling kernel function walk_to_pmd is not allowed,calling kernel function walk_to_pmd is not allowed,False,native,native
+handle_pte_marker,mm,native-boundary,native-boundary,not reached,not reached,LLVM ERROR: native-set __preempt_count_dec_and_test: missing or ambiguous matching-image FUNC,LLVM ERROR: native inline __preempt_count_dec_and_test: unsupported source scalar result,True,native,native
+hrtimers_resume_local,kernel/time,ready,ready,admitted,admitted,,,False,native,native
+iput,fs,types,types,not reached,not reached,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation,False,native,native
+kthread_use_mm,kernel,native-boundary,kernel-globals,not reached,not reached,LLVM ERROR: native-set arch_atomic_inc: missing or ambiguous matching-image FUNC,LLVM ERROR: live Linux allocation lacks real kernel storage,True,native,native
+leave_mm,arch/x86/mm,ready,ready,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'switch_mm' [362] section: -2,libbpf: failed to find BTF for extern 'switch_mm' [362] section: -2,False,native,native
+list_lru_add_obj,mm,ready,ready,admitted,admitted,,,False,native,native
+list_lru_del_obj,mm,ready,ready,admitted,admitted,,,False,native,native
+pagecache_get_page,mm,ready,ready,verifier_failure,verifier_failure,calling kernel function __filemap_get_folio_mpol is not allowed,calling kernel function __filemap_get_folio_mpol is not allowed,False,native,native
+pick_next_task_fair,kernel/sched,kernel-globals,kernel-globals,not reached,not reached,LLVM ERROR: live Linux allocation lacks real kernel storage,LLVM ERROR: live Linux allocation lacks real kernel storage,False,native,native
+proc_alloc_inode,fs/proc,ready,ready,verifier_failure,verifier_failure,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,False,native,native
+rcu_momentary_eqs,kernel/rcu,native-boundary,kernel-globals,not reached,not reached,LLVM ERROR: native-set get_current: missing or ambiguous matching-image FUNC,LLVM ERROR: live Linux allocation lacks real kernel storage,True,native,native
+rcu_softirq_qs,kernel/rcu,native-boundary,kernel-globals,not reached,not reached,LLVM ERROR: native-set get_current: missing or ambiguous matching-image FUNC,LLVM ERROR: live Linux allocation lacks real kernel storage,True,native,native
+rcutree_report_cpu_dead,kernel/rcu,native-boundary,kernel-globals,not reached,not reached,LLVM ERROR: native-set get_current: missing or ambiguous matching-image FUNC,LLVM ERROR: live Linux allocation lacks real kernel storage,True,native,native
+sched_cpu_wait_empty,kernel/sched,native-boundary,native-boundary,not reached,not reached,LLVM ERROR: native-set __SCT__tp_func_sched_set_state_tp: missing or ambiguous matching-image FUNC,LLVM ERROR: native-set __SCT__tp_func_sched_set_state_tp: missing or ambiguous matching-image FUNC,False,native,native
+shmem_alloc_inode,mm,ready,ready,verifier_failure,verifier_failure,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,False,native,native
+smp_stop_nmi_callback,arch/x86/kernel,ready,ready,verifier_failure,verifier_failure,calling kernel function stop_this_cpu is not allowed,calling kernel function stop_this_cpu is not allowed,False,native,native
+switch_mm,arch/x86/mm,ready,ready,verifier_failure,verifier_failure,calling kernel function native_save_fl is not allowed,calling kernel function native_save_fl is not allowed,False,native,native
+tracefs_alloc_inode,fs/tracefs,ready,ready,verifier_failure,verifier_failure,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,False,native,native
+user_page_pipe_buf_try_steal,fs,ready,ready,verifier_failure,verifier_failure,calling kernel function generic_pipe_buf_try_steal is not allowed,calling kernel function generic_pipe_buf_try_steal is not allowed,False,native,native
+workingset_update_node,mm,kernel-globals,kernel-globals,not reached,not reached,LLVM ERROR: live Linux allocation lacks real kernel storage,LLVM ERROR: live Linux allocation lacks real kernel storage,False,native,native

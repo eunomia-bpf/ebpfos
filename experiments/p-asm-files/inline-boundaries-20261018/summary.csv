@@ -1,0 +1,21 @@
+metric,value
+selected,30
+scheduler_selected,3
+initial_missing_matching_image_FUNC,8
+remaining_missing_matching_image_FUNC,2
+advanced_past_original_helper,6
+new_admission_credit,0
+complete_KVM_loads_before,5
+complete_KVM_loads_after,5
+actual_KVM_receipts,36
+unchanged_objects_authority_verdicts,18
+lost,0
+prepared_before,0
+prepared_after,0
+new_links,0
+scheduler_linked_in_place,0
+host_family_inputs,10000
+host_family_comparison,native and both frontend programs equal;host diagnostic
+PoC2,unaccepted
+PoC4,unaccepted
+per_call_cost,not measured
