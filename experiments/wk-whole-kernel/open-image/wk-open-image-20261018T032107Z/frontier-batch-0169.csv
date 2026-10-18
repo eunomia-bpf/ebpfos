@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+10824,ct_idle_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10825,ct_kernel_enter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10826,ct_kernel_enter_state,1,admitted,0,,,,
+10827,ct_idle_enter,1,admitted,0,,,,
+10828,ct_kernel_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10829,ct_kernel_exit_state,1,admitted,0,,,,
+10830,ct_nmi_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10831,ct_nmi_enter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10832,ct_irq_enter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10833,ct_irq_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10834,ct_irq_enter_irqson,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10835,ct_irq_exit_irqson,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10836,memunmap,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+10837,memremap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10838,devm_memunmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10839,devm_memremap_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10840,devm_memremap_match,1,admitted,0,,,,
+10841,devm_memremap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10842,trace_raw_output_mm_filemap_op_page_cache_range,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10843,trace_raw_output_mm_filemap_fault,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10844,trace_raw_output_mm_filemap_op_page_cache,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10845,trace_raw_output_filemap_set_wb_err,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10846,trace_raw_output_file_check_and_advance_wb_err,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10847,trace_event_raw_event_mm_filemap_op_page_cache_range,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,69,69,V
+10848,perf_trace_mm_filemap_op_page_cache_range,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,61,61,V
+10849,trace_event_raw_event_mm_filemap_op_page_cache,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,40,40,V
+10850,perf_trace_mm_filemap_op_page_cache,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,31,31,V
+10851,trace_event_raw_event_mm_filemap_fault,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,65,65,V
+10852,perf_trace_mm_filemap_fault,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,56,56,V
+10853,trace_event_raw_event_filemap_set_wb_err,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,65,65,V
+10854,perf_trace_filemap_set_wb_err,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,57,57,V
+10855,trace_event_raw_event_file_check_and_advance_wb_err,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+10856,perf_trace_file_check_and_advance_wb_err,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,36,36,V
+10857,__traceiter_mm_filemap_map_pages,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,58,58,V
+10858,__probestub_mm_filemap_map_pages,1,admitted,0,,,,
+10859,__traceiter_mm_filemap_get_pages,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,58,58,V
+10860,__probestub_mm_filemap_get_pages,1,admitted,0,,,,
+10861,__traceiter_mm_filemap_fault,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,53,53,V
+10862,__probestub_mm_filemap_fault,1,admitted,0,,,,
+10863,__traceiter_mm_filemap_delete_from_page_cache,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+10864,__probestub_mm_filemap_delete_from_page_cache,1,admitted,0,,,,
+10865,__traceiter_mm_filemap_add_to_page_cache,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+10866,__probestub_mm_filemap_add_to_page_cache,1,admitted,0,,,,
+10867,__traceiter_filemap_set_wb_err,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,53,53,V
+10868,__probestub_filemap_set_wb_err,1,admitted,0,,,,
+10869,__traceiter_file_check_and_advance_wb_err,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,7,V
+10870,__probestub_file_check_and_advance_wb_err,1,admitted,0,,,,
+10871,__bpf_trace_mm_filemap_op_page_cache_range,1,admitted,0,,,,
+10872,__bpf_trace_mm_filemap_fault,1,admitted,0,,,,
+10873,__bpf_trace_mm_filemap_op_page_cache,1,admitted,0,,,,
+10874,__bpf_trace_filemap_set_wb_err,1,admitted,0,,,,
+10875,__bpf_trace_file_check_and_advance_wb_err,1,admitted,0,,,,
+10876,replace_page_cache_folio,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,33,33,U
+10877,read_cache_page_gfp,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,37,37,V
+10878,do_read_cache_page,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,31,V
+10879,do_read_cache_folio,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,31,V
+10880,__filemap_get_folio_mpol,1,rejected,-13,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",57,57,V
+10881,filemap_add_folio,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10882,folio_wait_bit_common,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10883,folio_wake_bit,1,rejected,-22,other: math between trusted_ptr_ pointer and # is not allowed,19,19,V
+10884,filemap_read_folio,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,5,V
+10885,wake_page_function,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,16,16,V
+10886,__filemap_add_folio,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10887,__do_trace_mm_filemap_add_to_page_cache,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
