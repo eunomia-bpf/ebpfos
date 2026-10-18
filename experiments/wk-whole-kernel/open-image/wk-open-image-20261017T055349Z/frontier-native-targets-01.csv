@@ -35,11 +35,11 @@ btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 kstrtobool,13,P
 simple_read_from_buffer,13,P
+__flush_work,12,P
 btf_type_id_size,12,P
 perf_event_ctx_lock_nested,12,P
 xa_load,12,P
 __bpf_dynptr_write,11,P
-__flush_work,11,P
 acpi_dev_for_one_check,11,P
 acpi_trip_temp,11,P
 bpf_iter_run_prog,11,P
@@ -451,6 +451,7 @@ card_remove,3,P
 card_remove_first,3,P
 check_mem_region_access,3,P
 chown_common,3,P
+class_register,3,P
 cleanup_mnt,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
@@ -726,6 +727,7 @@ __task_file_seq_show,2,P
 __task_seq_show,2,P
 __task_vma_seq_show,2,P
 __trace_array_puts,2,P
+__tty_fasync,2,P
 __update_reg32_bounds,2,P
 __update_reg_bounds,2,P
 __uuid_parse,2,P
@@ -900,6 +902,7 @@ calc_wheel_index,2,P
 call_direct_funcs,2,P
 can_vma_merge_left,2,P
 can_vma_merge_right,2,P
+cdev_add,2,P
 cdev_purge,2,P
 cea_map_percpu_pages,2,P
 chacha_permute,2,P
@@ -913,8 +916,9 @@ check_multiple_madt,2,P
 check_one_child,2,P
 check_ram_in_range_map,2,P
 check_timeout,2,P
+check_tty_count,2,P
 chip_data_update,2,P
-class_register,2,P
+class_find_device,2,P
 class_unregister,2,P
 cleanup,2,P
 clear_ftrace_pids,2,P
@@ -1297,6 +1301,7 @@ rcu_tasks_torture_stats_print_generic,2,P
 realloc_array,2,P
 recalc_sigpending_tsk,2,P
 reclaim_list_global,2,P
+redirected_tty_write,2,P
 ref_set_non_owning,2,P
 register_ftrace_function_probe,2,P
 register_ftrace_graph,2,P
@@ -1305,6 +1310,7 @@ release_reference,2,P
 release_reference_nomark,2,P
 release_reference_state,2,P
 release_resource,2,P
+release_tty,2,P
 remove_hash,2,P
 reserve_irq_vector_locked,2,P
 reset_direct,2,P
@@ -1387,6 +1393,13 @@ trigger_data_free_queued_locked,2,P
 try_one_irq,2,P
 try_to_unmap_one,2,P
 tsc_enable_sched_clock,2,P
+tty_driver_lookup_tty,2,P
+tty_flush_works,2,P
+tty_init_dev,2,P
+tty_kopen,2,P
+tty_ldisc_release,2,P
+tty_lookup_driver,2,P
+tty_write,2,P
 uid_hash_find,2,P
 unlock_new_inode,2,P
 unregister_console_locked,2,P
@@ -1520,6 +1533,7 @@ __cpuhp_state_remove_instance,1,P
 __d_free,1,P
 __d_free_external,1,P
 __dec_zone_state,1,P
+__do_SAK,1,P
 __do_trace_alarmtimer_cancel,1,P
 __do_trace_alarmtimer_fired,1,P
 __do_trace_alarmtimer_start,1,P
@@ -1671,6 +1685,7 @@ __sg_page_iter_next,1,P
 __simple_rmdir,1,P
 __splice_from_pipe,1,P
 __start_renaming,1,P
+__start_tty,1,P
 __sys_setfsgid,1,P
 __sys_setfsuid,1,P
 __sys_setgid,1,P
@@ -1685,7 +1700,6 @@ __trace_early_add_event_dirs,1,P
 __trace_eprobe_create,1,P
 __trace_uprobe_create,1,P
 __tracing_open,1,P
-__tty_fasync,1,P
 __up,1,P
 __update_load_avg_cfs_rq,1,P
 __vfs_removexattr_locked,1,P
@@ -2195,7 +2209,7 @@ card_probe,1,P
 card_resume,1,P
 card_suspend,1,P
 cblist_init_generic,1,P
-cdev_add,1,P
+cdev_alloc,1,P
 change_clocksource,1,P
 check_all_holdout_tasks,1,P
 check_and_init_map_value,1,P
@@ -2212,13 +2226,11 @@ check_scalar_ids,1,P
 check_stack_access_within_bounds,1,P
 check_stack_range_initialized,1,P
 check_system_tsc_reliable,1,P
-check_tty_count,1,P
 check_vma_flags,1,P
 check_xstate_against_struct,1,P
 check_xtile_data_against_struct,1,P
 child_wait_callback,1,P
 chrdev_show,1,P
-class_find_device,1,P
 clean_sort_range,1,P
 clear_all_pkt_pointers,1,P
 clear_buffer_attributes,1,P
@@ -2241,6 +2253,7 @@ cond_local_irq_enable,1,P
 cond_tick_broadcast_enter,1,P
 cond_tick_broadcast_exit,1,P
 console_call_setup,1,P
+console_device,1,P
 construct_ioapic_table,1,P
 context_equiv,1,P
 copy_array,1,P
@@ -2333,6 +2346,7 @@ destroy_super_rcu,1,P
 detect_art,1,P
 device_create,1,P
 device_match_acpi_dev,1,P
+device_match_devt,1,P
 devkmsg_emit,1,P
 devm_arch_io_free_memtype_wc_release,1,P
 devm_arch_phys_ac_add_release,1,P
@@ -2382,6 +2396,7 @@ dma_mmap_pages,1,P
 dma_pool_create_node,1,P
 dmam_match,1,P
 dmam_pool_match,1,P
+do_SAK_work,1,P
 do_bpf_send_signal,1,P
 do_check,1,P
 do_check_common,1,P
@@ -2407,6 +2422,7 @@ do_sync_mmap_readahead,1,P
 do_sync_work,1,P
 do_tee,1,P
 do_thaw_all,1,P
+do_tty_hangup,1,P
 do_user_addr_fault,1,P
 dontunmap_complete,1,P
 down_trylock,1,P
@@ -2988,6 +3004,7 @@ mremap_at,1,P
 mremap_to,1,P
 mrrm_init,1,P
 mseal_apply,1,P
+msleep_interruptible,1,P
 msr_event_start,1,P
 msr_init,1,P
 mtl_get_event_constraints,1,P
@@ -3259,7 +3276,6 @@ read_pages,1,P
 reboot_ksysfs_init,1,P
 rebuild_hashes,1,P
 receive_fd,1,P
-redirected_tty_write,1,P
 refcount_dec_and_mutex_lock,1,P
 refcount_inc_not_zero.15179,1,P
 regex_match_end,1,P
@@ -3589,10 +3605,24 @@ trigger_data_free_init,1,P
 try_to_migrate_one,1,P
 try_wait_for_completion,1,P
 tsc_sync_check_timer_fn,1,P
+tty_init_termios,1,P
 tty_ioctl,1,P
+tty_ldisc_get,1,P
 tty_ldisc_hangup,1,P
+tty_ldisc_lock,1,P
+tty_ldisc_reinit,1,P
+tty_ldisc_unlock,1,P
+tty_line_name,1,P
+tty_lock_interruptible,1,P
+tty_open_proc_set_tty,1,P
+tty_read,1,P
+tty_register_device_attr,1,P
+tty_release,1,P
+tty_reopen,1,P
+tty_save_termios,1,P
+tty_set_ldisc,1,P
 tty_signal_session_leader,1,P
-tty_write,1,P
+tty_termios_input_baud_rate,1,P
 uid_cache_init,1,P
 umount_check,1,P
 umwait_cpu_offline,1,P
@@ -3602,6 +3632,7 @@ unknown_nmi_error,1,P
 unmark_stack_slots_iter,1,P
 unpin_folios,1,P
 unpin_user_pages,1,P
+unregister_chrdev_region,1,P
 unregister_wide_hw_breakpoint,1,P
 unsynchronized_tsc,1,P
 unwind_deferred_init,1,P
