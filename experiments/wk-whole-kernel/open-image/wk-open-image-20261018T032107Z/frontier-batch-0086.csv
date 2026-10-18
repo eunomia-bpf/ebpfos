@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+5510,irq_chip_compose_msi_msg,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+5511,irq_chip_pm_get,1,admitted,0,,,,
+5512,irq_chip_pm_put,1,admitted,0,,,,
+5513,noop_ret,1,admitted,0,,,,
+5514,noop,1,admitted,0,,,,
+5515,ack_bad,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5516,devm_request_threaded_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5517,devm_irq_release,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,14,V
+5518,devm_request_any_context_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5519,devm_irq_domain_instantiate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5520,devm_irq_domain_remove,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5521,devm_free_irq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5522,devm_irq_match,1,admitted,0,,,,
+5523,__devm_irq_alloc_descs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5524,devm_irq_desc_release,1,admitted,0,,,,
+5525,machine_kexec_mask_interrupts,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+5526,probe_irq_on,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,4,4,V
+5527,probe_irq_off,1,rejected,-22,ownership: # must be referenced or trusted,70,70,U
+5528,probe_irq_mask,1,rejected,-22,ownership: # must be referenced or trusted,53,53,U
+5529,of_phandle_args_to_fwspec,1,admitted,-22,,,98,
+5530,irqchip_fwnode_get_name,1,admitted,0,,,,
+5531,irqchip_fwnode_get_parent,1,admitted,0,,,,
+5532,irq_set_default_domain,1,admitted,0,,,,
+5533,irq_get_default_domain,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),5,5,V
+5534,irq_find_matching_fwspec,1,rejected,-13,memory_bounds: access beyond BTF type bounds,41,41,V
+5535,irq_domain_xlate_twothreecell,1,rejected,-13,stack: invalid write to stack # off=# size=#,66,66,U
+5536,irq_domain_xlate_twocell,1,rejected,-13,stack: invalid write to stack # off=# size=#,66,66,U
+5537,irq_domain_xlate_onetwocell,1,admitted,0,,,,
+5538,irq_domain_xlate_onecell,1,admitted,0,,,,
+5539,irq_domain_update_bus_token,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5540,irq_domain_translate_twothreecell,1,admitted,0,,,,
+5541,irq_domain_translate_twocell,1,admitted,0,,,,
+5542,irq_domain_translate_onecell,1,admitted,0,,,,
+5543,irq_domain_set_info,0,not_compiled,,codegen: unsupported argument ABI,,,V
+5544,irq_domain_set_hwirq_and_chip,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+5545,irq_domain_reset_irq_data,1,admitted,0,,,,
+5546,irq_domain_remove,1,rejected,-13,other: pointer store: destination is not writable,37,37,V
+5547,irq_domain_free,1,rejected,-13,other: pointer store: destination is not writable,16,16,V
+5548,irq_domain_push_irq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5549,irq_domain_fix_revmap,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+5550,irq_domain_pop_irq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5551,irq_domain_free_irqs_hierarchy,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,8,V
+5552,irq_domain_instantiate,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),8,8,V
+5553,__irq_domain_instantiate,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5554,alloc_name,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5555,irq_domain_associate,1,rejected,-13,other: pointer store: destination is not writable,24,24,V
+5556,irq_domain_associate_locked,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5557,irq_domain_get_irq_data,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+5558,irq_domain_free_irqs_top,1,admitted,-13,,,66,
+5559,irq_domain_free_irqs_common,1,rejected,-22,ownership: # must be referenced or trusted,22,22,U
+5560,irq_domain_free_irqs_parent,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+5561,irq_domain_free_irqs,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+5562,irq_domain_free_irq_data,1,rejected,-22,ownership: # must be referenced or trusted,17,17,U
+5563,irq_domain_free_fwnode,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+5564,irq_domain_disconnect_hierarchy,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+5565,irq_domain_create_simple,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,59,59,V
+5566,irq_domain_create_legacy,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,66,66,V
+5567,irq_domain_associate_many,1,admitted,0,,,,
+5568,irq_domain_alloc_irqs_parent,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+5569,irq_dispose_mapping,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5570,irq_create_of_mapping,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5571,irq_create_fwspec_mapping,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5572,fwspec_to_domain,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),19,19,V
+5573,__irq_resolve_mapping,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",33,33,V
