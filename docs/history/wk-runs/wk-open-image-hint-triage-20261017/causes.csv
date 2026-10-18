@@ -1,21 +1,21 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
 hint-able,1,ownership: # must be referenced or trusted,936,U,936,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',462,U,462,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',463,U,463,0
 hint-able,3,other: pointer store: destination is not writable,236,U,236,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,179,V,179,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",166,V,166,0
-hint-able,6,other: # cannot write into rdonly_untrusted_mem,117,U,117,0
-hint-able,7,btf_metadata: pointer store: stored value is not a BTF pointer,116,U,116,0
+hint-able,6,btf_metadata: pointer store: stored value is not a BTF pointer,122,U,122,0
+hint-able,7,other: # cannot write into rdonly_untrusted_mem,117,U,117,0
 hint-able,8,field_authority: pointer store: field authority missing for func## type=# off=# size=#,114,U,114,0
 hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",100,U,100,0
-hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",84,V,0,84
+hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",85,V,0,85
 hint-able,11,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,U,0,51
 hint-able,12,pointer_provenance: # invalid mem access '<symbol>',48,V,48,0
 hint-able,13,memory_alignment: misaligned access off (#; #)+# size #,31,V,31,0
 hint-able,14,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,24,V,24,0
 hint-able,15,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,22,V,22,0
 hint-able,16,offset_bounds: value -# makes ptr_ pointer be out of bounds,22,V,22,0
-hint-able,17,caller_contract: nonnegative scalar bound missing,18,V,0,18
+hint-able,17,caller_contract: nonnegative scalar bound missing,19,V,0,19
 hint-able,18,offset_bounds: value -# makes mem pointer be out of bounds,16,V,16,0
 hint-able,19,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,15,V,15,0
 hint-able,20,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",13,V,13,0
@@ -43,15 +43,16 @@ hint-able,41,"memory_bounds: invalid access to context, ctx_size=# off=# size=#"
 hint-able,42,offset_bounds: invalid unbounded variable-offset write to stack #,1,V,1,0
 hint-able,43,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V,1,0
 hint-able,44,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],819,P,0,819
+hint-able,45,pointer_provenance: nonzero byte count requires a non-NULL buffer,1,V,1,0
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],822,P,0,822
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],540,P,540,0
 not hint-able,3,caller_contract: BTF object/offset requirement not met,192,WK/V,0,192
-not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",182,U,182,0
+not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",184,U,184,0
 not hint-able,5,other: # type=scalar expected=fp,146,P/V,104,42
 not hint-able,6,memory_bounds: access beyond BTF type bounds,137,U,137,0
-not hint-able,7,unresolved_symbol: unresolved extern or call binding,125,P,0,125
+not hint-able,7,unresolved_symbol: unresolved extern or call binding,126,P,0,126
 not hint-able,8,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],122,P,122,0
-not hint-able,9,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",114,V,0,114
+not hint-able,9,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",116,V,0,116
 not hint-able,10,caller_contract: incompatible user-address representation,113,WK/V,0,113
 not hint-able,11,ownership: Unreleased reference id=# alloc_insn=#,88,U,88,0
 not hint-able,12,btf_prototype: arg## fixed memory cannot erase typed write authority,87,P,2,85
