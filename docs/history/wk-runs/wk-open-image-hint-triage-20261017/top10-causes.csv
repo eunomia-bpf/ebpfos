@@ -1,18 +1,18 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,860,U,860,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',393,U,393,0
-hint-able,3,other: pointer store: destination is not writable,209,U,209,0
+hint-able,1,ownership: # must be referenced or trusted,862,U,862,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',395,U,395,0
+hint-able,3,other: pointer store: destination is not writable,210,U,210,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,157,V,157,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",129,V,129,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,107,U,107,0
 hint-able,7,other: # cannot write into rdonly_untrusted_mem,103,U,103,0
 hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,100,U,100,0
-hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",89,U,89,0
+hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",90,U,90,0
 hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",80,V,0,80
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],755,P,0,755
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],757,P,0,757
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],508,P,508,0
-not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",164,U,164,0
-not hint-able,4,caller_contract: BTF object/offset requirement not met,150,WK/V,0,150
+not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",166,U,166,0
+not hint-able,4,caller_contract: BTF object/offset requirement not met,153,WK/V,0,153
 not hint-able,5,other: # type=scalar expected=fp,126,P/V,85,41
 not hint-able,6,memory_bounds: access beyond BTF type bounds,119,U,119,0
 not hint-able,7,unresolved_symbol: unresolved extern or call binding,118,P,0,118
