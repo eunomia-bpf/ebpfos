@@ -1,0 +1,24 @@
+scope,table,bytes,byte_identical
+paired admission,causes.csv,518,True
+paired admission,context.csv,553,True
+paired admission,counts.csv,569,True
+paired admission,functions.csv,25260,True
+paired admission,pairs.csv,10276,True
+paired admission,subprograms.csv,10588,True
+paired admission,write_readback.csv,403,True
+native compiled forced rollback,arms.csv,497,True
+native compiled forced rollback,candidates.csv,352,True
+native compiled forced rollback,entry-bytes.csv,2115,True
+native compiled forced rollback,functions.csv,507,True
+native compiled forced rollback,journals.csv,1455,True
+native compiled forced rollback,modules.csv,143,True
+native compiled forced rollback,offer-receipts.csv,62,True
+native compiled forced rollback,progress.csv,85,True
+native compiled forced rollback,sampled-attachments.csv,242,True
+native compiled forced rollback,sampled-costs.csv,702,True
+native compiled forced rollback,sampled-differentials.csv,580,True
+native compiled forced rollback,sampled-entry-counts.csv,875,True
+native compiled forced rollback,sampled-exclusions.csv,85,True
+native compiled forced rollback,sampled-misses.csv,97,True
+native compiled forced rollback,workload-retirement.csv,249,True
+native compiled forced rollback,workload.csv,146,True

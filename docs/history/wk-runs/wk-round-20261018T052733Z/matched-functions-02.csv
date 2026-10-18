@@ -1,0 +1,48 @@
+function,id,scheduler,BusyBox,before_compiled,after_compiled,before_own,after_own,before_cause,after_cause,before_own_PC,after_own_PC,before_load_PC,after_load_PC,newly_admitted,regressed
+show_irq_affinity,5591,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+irq_affinity_list_proc_open,5592,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+irq_affinity_list_proc_write,5593,0,0,1,1,not_checked,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),pointer_provenance: # invalid mem access 'scalar',,18,10,18,0,0
+write_irq_affinity,5594,0,0,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,10,10,0,0
+irq_affinity_list_proc_show,5595,0,0,1,1,admitted,admitted,,,,,,,0,0
+irq_affinity_proc_open,5596,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+irq_affinity_proc_write,5597,0,0,1,1,not_checked,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),pointer_provenance: # invalid mem access 'scalar',,18,10,18,0,0
+irq_affinity_proc_show,5598,0,0,1,1,admitted,admitted,,,,,,,0,0
+unregister_irq_proc,5599,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+unregister_handler_proc,5600,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+init_irq_proc,5601,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+default_affinity_open,5602,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+default_affinity_write,5603,0,0,1,1,not_checked,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),other: # type=scalar expected=fp,,25,11,25,0,0
+default_affinity_show,5604,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+show_interrupts,5605,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+irq_fixup_move_pending,5606,0,0,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,27,27,27,27,0,0
+irq_force_complete_move,5607,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,19,19,19,19,0,0
+irq_move_masked_irq,5608,0,0,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,9,9,9,9,0,0
+__irq_move_irq,5609,0,0,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',8,8,8,8,0,0
+irq_can_move_in_process_context,5610,0,0,1,1,admitted,admitted,,,,,,,0,0
+irq_migrate_all_off_this_cpu,5611,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+irq_affinity_online_cpu,5612,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,28,28,28,28,0,0
+irq_create_affinity_masks,5613,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+default_calc_sets,5614,0,0,1,1,admitted,admitted,,,,,,,0,0
+irq_calc_affinity_vectors,5615,0,0,1,1,admitted,admitted,,,,,,,0,0
+trace_raw_output_irq_matrix_cpu,5616,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_irq_matrix_global,5617,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_irq_matrix_global_update,5618,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_event_raw_event_irq_matrix_global_update,5619,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,44,7,44,0,0
+perf_trace_irq_matrix_global_update,5620,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,36,7,36,0,0
+trace_event_raw_event_irq_matrix_global,5621,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,40,4,40,0,0
+perf_trace_irq_matrix_global,5622,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,31,4,31,0,0
+trace_event_raw_event_irq_matrix_cpu,5623,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,51,12,51,0,0
+perf_trace_irq_matrix_cpu,5624,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,43,12,43,0,0
+__traceiter_irq_matrix_reserve_managed,5625,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,42,44,42,0,0
+__probestub_irq_matrix_reserve_managed,5626,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_reserve,5627,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,25,26,25,0,0
+__probestub_irq_matrix_reserve,5628,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_remove_reserved,5629,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,25,26,25,0,0
+__probestub_irq_matrix_remove_reserved,5630,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_remove_managed,5631,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,42,44,42,0,0
+__probestub_irq_matrix_remove_managed,5632,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_online,5633,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,25,26,25,0,0
+__probestub_irq_matrix_online,5634,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_offline,5635,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,25,26,25,0,0
+__probestub_irq_matrix_offline,5636,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_free,5637,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,42,44,42,0,0

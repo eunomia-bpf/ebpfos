@@ -1,0 +1,2 @@
+operation,errno,message,kernel_or_verifier_work,corrected
+hardlink saved compressed controller source into system temporary directory,18,[Errno 18] Invalid cross-device link: 'results/wk-local-atomic-authority-20261018T050307Z/entry/initial-ondemand-switch.cpp.gz' -> '/tmp/wk-hardlink-diagnostic-vhvjb32z/source.gz',False,temporary readback on raw filesystem

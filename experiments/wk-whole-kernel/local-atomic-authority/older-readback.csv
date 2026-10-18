@@ -1,0 +1,19 @@
+scope,table,bytes,byte_identical
+older peer disruption,admission.csv,593,True
+older peer disruption,calls.csv,391504,True
+older peer disruption,checks.csv,51065,True
+older peer disruption,contexts.csv,860,True
+older peer disruption,engagement.csv,104,True
+older peer disruption,entry-bytes.csv,11973,True
+older peer disruption,event-peers.csv,39678,True
+older peer disruption,event-summary.csv,1033,True
+older peer disruption,journal.csv,7121,True
+older peer disruption,largest-gaps.csv,11148,True
+older peer disruption,peer-histogram.csv,17092,True
+older peer disruption,peers.csv,1169,True
+older peer disruption,requests.csv,8105,True
+older peer disruption,result-summary.csv,353,True
+older peer disruption,retained.csv,135,True
+older peer disruption,round-costs.csv,255,True
+older peer disruption,runs.csv,411,True
+older peer disruption,simultaneous-events.csv,12788,True

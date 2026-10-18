@@ -1,0 +1,3 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources,new_linked,new_witness
+565,intel_perf_event_update_pmc,arch/x86/events/intel,kernel-src/arch/x86/events/intel/ds.c,False,False,False,False,WK-local-atomic-authority,1,0
+11697,pcpu_chunk_refresh_hint,mm,kernel-src/mm/percpu.c,False,False,True,False,U-allocator-entry-20261018,1,0
