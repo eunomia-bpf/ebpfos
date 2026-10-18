@@ -63,3 +63,5 @@ workload and actual controllers/managers;`outputs.zip` retains final and failed
 raw receipts,commands and original diagnostic serial. Canonical source images
 remain at`results/rt-cpu-arrivals-20261017-01/execution-image/`.
 Expanded duplicates retire only after this evidence is pushed.
+
+After `7ec811a5d` was pushed,[retirement](tty-data/retirement.csv) removed 501 completed raw/build files/49,012,736 allocated bytes across7 owned paths. Inventory was saved before deletion;no live reader or foreign path was removed. All45 canonical object/authority/IR references and53 retained paths remain hash-identical;both replay ZIPs pass CRC. Raw directory citations above are historical;replay archives,canonical inputs and two RT build roots remain.
