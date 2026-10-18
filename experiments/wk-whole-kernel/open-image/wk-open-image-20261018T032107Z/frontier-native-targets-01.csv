@@ -59,6 +59,7 @@ desc_update_last_finalized,4,P
 device_initialize,4,P
 devres_remove,4,P
 do_trap,4,P
+ftrace_set_regex,4,P
 futex_private_hash_get,4,P
 get_branch_type,4,P
 intel_pmu_disable_bts,4,P
@@ -88,12 +89,15 @@ __timer_delete,3,P
 __wq_cpumask_show,3,P
 _e820__mapped_any,3,P
 acpi_table_print_madt_entry,3,P
+add_ftrace_hash_entry_direct,3,P
+alloc_ftrace_hash,3,P
 alloc_pebs_buffer,3,P
 amd_pmu_v2_enable_all,3,P
 apic_smt_update,3,P
 apic_soft_disable,3,P
 arch_stack_walk,3,P
 assign_vector_locked,3,P
+call_rcu_tasks_generic,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
 copy_uabi_to_xstate,3,P
@@ -109,6 +113,7 @@ find_lowest_rq,3,P
 fixup_vdso_exception,3,P
 flag_nproc_exceeded,3,P
 fpu_sync_fpstate,3,P
+ftrace_set_hash,3,P
 futex_private_hash_put,3,P
 futex_unqueue,3,P
 get_data_src,3,P
@@ -167,6 +172,7 @@ x86_pmu_disable_all,3,P
 x86_pmu_hw_config,3,P
 x86_release_hardware,3,P
 xstate_calculate_size,3,P
+__add_hash_entry,2,P
 __bad_area_nosemaphore,2,P
 __bitmap_andnot,2,P
 __bitmap_weight,2,P
@@ -189,7 +195,10 @@ __do_trace_reschedule_entry,2,P
 __do_trace_reschedule_exit,2,P
 __e820__mapped_all,2,P
 __find_resource_space,2,P
+__free_ftrace_hash_rcu,2,P
 __free_percpu_irq,2,P
+__ftrace_hash_move,2,P
+__ftrace_hash_move_and_update_ops,2,P
 __futex_hash,2,P
 __futex_pivot_hash,2,P
 __futex_wait,2,P
@@ -202,6 +211,7 @@ __intel_pmu_snapshot_branch_stack,2,P
 __kthread_queue_delayed_work,2,P
 __memblock_reserve,2,P
 __migrate_task,2,P
+__modify_ftrace_direct,2,P
 __p4_pmu_enable_event,2,P
 __regset_get,2,P
 __rt_mutex_slowtrylock,2,P
@@ -217,6 +227,7 @@ __x86_pmu_enable_event.422,2,P
 __xstate_dump_leaves,2,P
 _set_pages_array,2,P
 alarmtimer_enqueue,2,P
+alloc_and_copy_ftrace_hash,2,P
 amd_fill_cpuid4_info,2,P
 amd_pmu_lbr_reset,2,P
 amd_pmu_v2_disable_all,2,P
@@ -230,10 +241,10 @@ bts_buffer_reset,2,P
 bts_event_start,2,P
 bts_event_stop,2,P
 bts_update,2,P
+cache_mod,2,P
 cache_rendezvous_handler,2,P
 calc_global_load,2,P
 calc_wheel_index,2,P
-call_rcu_tasks_generic,2,P
 cea_map_percpu_pages,2,P
 change_pid,2,P
 check_kill_permission,2,P
@@ -293,6 +304,7 @@ fini_debug_store_on_cpu,2,P
 flip_smm_bit,2,P
 fpstate_reset,2,P
 freq_invariance_enable,2,P
+ftrace_location_range,2,P
 ftrace_modify_code_direct,2,P
 ftrace_ops_assist_func,2,P
 function_graph_enter_regs,2,P
@@ -397,7 +409,9 @@ release_evntsel_nmi,2,P
 release_perfctr_nmi,2,P
 release_resource,2,P
 remap_pfn_range,2,P
+remove_hash,2,P
 reserve_irq_vector_locked,2,P
+reset_direct,2,P
 resource_is_exclusive,2,P
 rt_mutex_schedule,2,P
 rt_mutex_slowlock_block,2,P
@@ -553,6 +567,8 @@ acpi_locate_initial_tables,1,P
 acpi_nvs_register,1,P
 acpi_processor_ffh_cstate_probe_cpu,1,P
 acpi_reserve_initial_tables,1,P
+add_first_hash,1,P
+add_next_hash,1,P
 add_range_with_merge,1,P
 add_rtc_cmos,1,P
 add_sysfs_param,1,P
@@ -582,6 +598,7 @@ arch_cpu_idle_prepare,1,P
 arch_early_ioapic_init,1,P
 arch_exit_to_user_mode_prepare,1,P
 arch_exit_to_user_mode_prepare.6674,1,P
+arch_ftrace_match_adjust,1,P
 arch_ptrace,1,P
 arch_release_task_struct,1,P
 arch_set_user_pkey_access,1,P
@@ -608,6 +625,7 @@ cache_ap_offline,1,P
 cache_ap_online,1,P
 cache_ap_register,1,P
 calc_global_load_tick,1,P
+call_direct_funcs,1,P
 call_rcu_hurry,1,P
 call_rcu_tasks_generic_timer,1,P
 call_usermodehelper_exec_async,1,P
@@ -771,10 +789,17 @@ fpu__init_system_generic,1,P
 fpu__init_system_xstate,1,P
 free_equiv_cpu_table,1,P
 free_excl_cntrs,1,P
+free_ftrace_mod,1,P
 free_kthread_struct,1,P
 free_resource,1,P
 free_vm_stack_cache,1,P
+ftrace_check_for_weak_functions,1,P
 ftrace_check_record,1,P
+ftrace_hash_move_and_update_subops,1,P
+ftrace_hash_rec_update_modify,1,P
+ftrace_pid_func,1,P
+ftrace_run_modify_code,1,P
+ftrace_update_ops,1,P
 futex_do_wait,1,P
 futex_init,1,P
 futex_lock_pi,1,P
@@ -941,6 +966,7 @@ log_buf_len_update,1,P
 lookup_or_create_module_kobject,1,P
 mask_and_ack_8259A,1,P
 match_id,1,P
+match_records,1,P
 maybe_kfree_parameter,1,P
 memblock_alloc_try_nid,1,P
 memblock_is_region_memory,1,P
@@ -972,6 +998,7 @@ ns_tree_node_add,1,P
 nsproxy_ns_active_put,1,P
 ntp_clear,1,P
 oops_enter,1,P
+ops_equal,1,P
 pagefault_out_of_memory,1,P
 pagerange_is_ram_callback,1,P
 param_attr_show,1,P
@@ -1068,7 +1095,10 @@ rcu_tasks_pregp_step,1,P
 rcu_work_rcufn,1,P
 read_cr0,1,P
 reboot_ksysfs_init,1,P
+rebuild_hashes,1,P
 receive_fd,1,P
+register_ftrace_command,1,P
+register_ftrace_direct_cb,1,P
 register_pidns_sysctls,1,P
 release_ds_buffers,1,P
 release_lbr_buffers,1,P
@@ -1077,7 +1107,6 @@ reserve_ds_buffers,1,P
 reserve_evntsel_nmi,1,P
 reserve_lbr_buffers,1,P
 reserve_perfctr_nmi,1,P
-reset_direct,1,P
 restore_ioapic_entries,1,P
 resume_user_mode_work,1,P
 retrigger_next_event,1,P
