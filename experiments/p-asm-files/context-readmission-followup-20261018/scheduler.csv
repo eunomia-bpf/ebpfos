@@ -1,0 +1,4 @@
+function,compiled,own_body_admitted,complete_object_admitted,own_body_verdict,first_entry_cause,host_stage,host_reason,load_cause,load_instruction,load_message,failed_subprogram,closure_complete,linked
+double_rq_lock,1,1,1,admitted,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,,,,,not established,0
+raw_spin_rq_lock_nested,1,1,1,admitted,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,,,,,not established,0
+raw_spin_rq_trylock,1,0,0,rejected,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,native_call_permission,23,calling kernel function _raw_spin_trylock is not allowed,raw_spin_rq_trylock,not established,0

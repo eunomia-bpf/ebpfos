@@ -1,0 +1,5 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Keep unproved source context transfers refused | 0 new links;46 historical names withheld | Existing two false-transfer controls refuse;fresh WK body replay is admission-only |
+
+Reviewed `results/wk-context-readmission-20261018T230626Z/`, WK's scoped shared-pipeline replay on kernel c1c7a8cd5:46 entry refusals,22 completed objects,12 own-body/11 complete-object admissions,0 published entries. The other24 stop at native task_struct layout. [Three scheduler outcomes](scheduler.csv):double_rq_lock and raw_spin_rq_lock_nested admit their bodies but lack checked lock-transfer implementations;raw_spin_rq_trylock also rejects _raw_spin_trylock permission. These are independent entry and body obligations. No new guest was run for this review, no discarded receipt is restored, and no blanket lost0 claim is made. PoC2 remains unaccepted after its bounded attempt;positive lock/IRQ/RCU/reference composition is not proved. Next work returns to generic entry ABI. Original WK raw remains owned by WK;this review deletes none.
