@@ -119,3 +119,4 @@ RT-personality,RT,results/rt-personality-20261018-01,experiments/rt-live/persona
 RT-unshare,RT,results/rt-unshare-20261018-01,experiments/rt-live/unshare-data/compiled-bindings.csv,experiments/rt-live/unshare-analysis.md,14,14,0,2,1,1,0
 WK-framework-measurement,WK/EV,results/wk-framework-measurement-20261018T095546Z,experiments/eval/framework-measurement/entry-bytes.csv,experiments/eval/framework-measurement/analysis.md,1,1,0,0,0,0,0
 WK-kernel-call-costs,WK/EV,results/wk-kernel-call-costs-20261018T092424Z,experiments/eval/kernel-call-costs/entry-bytes.csv,experiments/eval/kernel-call-costs/analysis.md,1,1,0,0,0,0,0
+WK-wk-current-closures-20261018T2032Z,WK,results/wk-open-image-20261018T152115Z/object-closure/wk-current-closures-20261018T2032Z/entry-offers/live-success,docs/history/wk-runs/wk-current-closures-20261018T2032Z/live/functions.csv,docs/history/wk-runs/wk-current-closures-20261018T2032Z/analysis.md,4,0,4,0,0,0,0

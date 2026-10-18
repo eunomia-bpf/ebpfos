@@ -764,6 +764,13 @@ WK-kernel-call-costs,entry_word_checks,22
 WK-kernel-call-costs,normal_restored,2
 WK-kernel-call-costs,forced_failure_guests,0
 WK-kernel-call-costs,compiled_calls,163840
+WK-wk-current-closures-20261018T2032Z,functions,4
+WK-wk-current-closures-20261018T2032Z,entry_byte_checks,20
+WK-wk-current-closures-20261018T2032Z,decoded_nonzero_targets,8
+WK-wk-current-closures-20261018T2032Z,controller_errors,0
+WK-wk-current-closures-20261018T2032Z,normal_restored,4
+WK-wk-current-closures-20261018T2032Z,named_workload_windows,6
+WK-wk-current-closures-20261018T2032Z,forced_failure_guests,0
 RT-batch-38-terminal,functions,16
 RT-batch-38-terminal,entry_byte_checks,160
 RT-batch-38-terminal,decoded_nonzero_targets,128

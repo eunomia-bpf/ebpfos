@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+14857,kernfs_add_one,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14858,kernfs_link_sibling,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14859,kernfs_activate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14860,kernfs_next_descendant_post,1,admitted,0,,,,
+14861,kernfs_activate_one,1,admitted,0,,,,
+14862,kernfs_active,1,admitted,0,,,,
+14863,kernfs_walk_and_get_ns,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14864,kernfs_root_flags,1,admitted,0,,,,
+14865,kernfs_create_root,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14866,kernfs_destroy_root,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14867,kernfs_remove,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14868,__kernfs_remove,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14869,kernfs_drain,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14870,kernfs_unlink_sibling,1,rejected,-22,ownership: # must be referenced or trusted,49,49,U
+14871,kernfs_root_to_node,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),7,7,V
+14872,kernfs_create_dir_ns,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14873,kernfs_create_empty_dir,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14874,kernfs_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14875,kernfs_break_active_protection,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14876,kernfs_unbreak_active_protection,1,admitted,0,,,,
+14877,kernfs_remove_self,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14878,kernfs_remove_by_name_ns,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14879,kernfs_rename_ns,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+14880,kernfs_dop_revalidate,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',73,73,V
+14881,kernfs_iop_lookup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14882,kernfs_iop_mkdir,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14883,kernfs_iop_rmdir,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14884,kernfs_iop_rename,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14885,kernfs_fop_readdir,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14886,kernfs_dir_fop_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14887,kernfs_dir_pos,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14888,kernfs_notify,1,rejected,-13,other: cannot access ptr member rb_left with moff # in struct rb_node with off # size #,28,28,V
+14889,kernfs_notify_workfn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14890,kernfs_should_drain_open_files,1,admitted,0,,,,
+14891,kernfs_drain_open_files,1,rejected,-22,other: math between trusted_ptr_ pointer and # is not allowed,15,15,V
+14892,kernfs_generic_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+14893,__kernfs_create_file,0,not_compiled,,codegen: unsupported argument ABI,,,V
+14894,kernfs_fop_llseek,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14895,kernfs_fop_read_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14896,kernfs_fop_write_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14897,kernfs_fop_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+14898,kernfs_fop_mmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14899,kernfs_fop_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14900,kernfs_fop_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14901,kernfs_unlink_open_file,1,rejected,-22,other: math between trusted_ptr_ pointer and # is not allowed,21,21,V
+14902,kernfs_seq_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14903,kernfs_seq_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14904,kernfs_seq_next,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14905,kernfs_seq_show,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,3,V
+14906,kernfs_vma_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14907,kernfs_vma_fault,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14908,kernfs_vma_page_mkwrite,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14909,kernfs_vma_access,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14910,kernfs_create_link,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14911,kernfs_iop_get_link,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14912,sysfs_unbreak_active_protection,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14913,sysfs_remove_files,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14914,sysfs_remove_file_self,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14915,sysfs_remove_file_ns,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14916,sysfs_remove_file_from_group,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14917,sysfs_remove_bin_file,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14918,sysfs_notify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14919,sysfs_emit_at,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,38,38,V
+14920,sysfs_emit,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,27,27,V

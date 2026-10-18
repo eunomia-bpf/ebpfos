@@ -102,6 +102,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6927,__ftrace_modify_code,kernel/trace,kernel-src/kernel/trace/ftrace.c,False,False,False,False,RT-gap-reserved-01
 6649,__futex_queue,kernel/futex,kernel-src/kernel/futex/core.c,False,False,False,False,RT-batch-38
 18424,__get_random_u32_below,drivers/char,kernel-src/drivers/char/random.c,False,False,False,False,RT-batch-38
+9738,__get_type_size,whole-image prefix admission gains,kernel-src/kernel/bpf/btf.c,False,False,False,False,WK-wk-current-closures-20261018T2032Z
 13596,__get_unused_fd_flags,fs,kernel-src/fs/file.c,False,True,False,False,RT-batch-38
 15488,__hmac_sha256_init,lib/crypto,kernel-src/lib/crypto/sha256.c,False,False,False,False,RT-batch-38
 6351,__hrtimer_cb_get_time,kernel/time,kernel-src/kernel/time/hrtimer.c,False,False,False,False,RT-batch-38
@@ -1305,9 +1306,11 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 9644,btf_is_kernel,kernel/bpf,kernel-src/kernel/bpf/btf.c,False,False,False,False,RT-batch-38
 9611,btf_is_vmlinux,kernel/bpf,kernel-src/kernel/bpf/btf.c,False,False,False,False,RT-batch-38
 9589,btf_kfunc_kop_desc_cmp,kernel/bpf,kernel-src/kernel/bpf/btf.c,False,False,False,False,RT-batch-38
+9613,btf_named_start_id,whole-image prefix admission gains,kernel-src/kernel/bpf/btf.c,False,False,False,False,WK-wk-current-closures-20261018T2032Z
 9770,btf_obj_id,kernel/bpf,kernel-src/kernel/bpf/btf.c,False,False,False,False,RT-batch-38
 9610,btf_type_is_void,kernel/bpf,kernel-src/kernel/bpf/btf.c,False,False,False,False,RT-batch-38
 9626,btf_type_nosize_or_null,kernel/bpf,kernel-src/kernel/bpf/btf.c,False,False,False,False,RT-batch-38
+9735,btf_types_are_same,whole-image prefix admission gains,kernel-src/kernel/bpf/btf.c,False,False,False,False,WK-wk-current-closures-20261018T2032Z
 495,bts_event_read,arch/x86/events/intel,kernel-src/arch/x86/events/intel/bts.c,False,False,False,False,RT-batch-38
 12790,build_open_flags,fs,kernel-src/fs/open.c,False,True,False,True,RT-gap-reserved-01
 18700,bus_is_registered,drivers/base,kernel-src/drivers/base/bus.c,False,False,False,False,RT-batch-38
@@ -2529,6 +2532,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 10427,perf_event_throttle,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38
 10472,perf_event_unthrottle,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38
 10483,perf_event_update_time,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38
+10631,perf_event_validate_size,whole-image prefix admission gains,kernel-src/kernel/events/core.c,False,False,False,False,WK-wk-current-closures-20261018T2032Z
 218,perf_events_lapic_init,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
 10618,perf_exclude_event,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38
 10632,perf_get_aux_event,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38

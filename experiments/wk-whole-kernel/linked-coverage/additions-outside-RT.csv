@@ -42,6 +42,7 @@ __execute_only_pkey,2635,kernel-src/arch/x86/mm/pkeys.c,False,False,False,other 
 __file_ref_put,13590,kernel-src/fs/file.c,False,True,True,other module,P-binding-next-20261018;P-live-prototype-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 __flush_tlb_all,2525,kernel-src/arch/x86/mm/tlb.c,False,False,False,other module,U-opaque-storage-20261018
 __ftrace_modify_code,6927,kernel-src/kernel/trace/ftrace.c,False,False,False,other module,RT-gap-reserved-01
+__get_type_size,9738,kernel-src/kernel/bpf/btf.c,False,False,False,other module,WK-wk-current-closures-20261018T2032Z
 __inode_add_bytes,13015,kernel-src/fs/stat.c,False,True,False,other module,WK-ready-entry-round4
 __inode_sub_bytes,13014,kernel-src/fs/stat.c,False,True,False,other module,WK-ready-entry-round4
 __intel_pmu_pebs_enable,552,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,U-field-writer-spans-20261017
@@ -303,6 +304,8 @@ bpf_xdp_sock_convert_ctx_access,9489,kernel-src/include/linux/bpf.h,False,False,
 bpffs_obj_open,8846,kernel-src/kernel/bpf/inode.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
 branch_type_fused,236,kernel-src/arch/x86/events/utils.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 bringup_hibernate_cpu,2907,kernel-src/kernel/cpu.c,False,False,False,other module,P-variadic-bulk-20261018
+btf_named_start_id,9613,kernel-src/kernel/bpf/btf.c,False,False,False,other module,WK-wk-current-closures-20261018T2032Z
+btf_types_are_same,9735,kernel-src/kernel/bpf/btf.c,False,False,False,other module,WK-wk-current-closures-20261018T2032Z
 build_open_flags,12790,kernel-src/fs/open.c,False,True,False,other module,RT-gap-reserved-01
 bus_register_notifier,18680,kernel-src/drivers/base/bus.c,False,False,False,other module,RT-gap-batch-02
 bus_unregister_notifier,18676,kernel-src/drivers/base/bus.c,False,False,False,other module,RT-gap-batch-02
@@ -669,6 +672,7 @@ percpu_ref_noop_confirm_switch,15308,kernel-src/lib/percpu-refcount.c,False,Fals
 perf_addr_filter_vma_adjust,10589,kernel-src/kernel/events/core.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 perf_event_aux_pause,10415,kernel-src/kernel/events/core.c,False,False,False,other module,U-field-writer-spans-20261017
 perf_event_set_output,10630,kernel-src/kernel/events/core.c,False,False,False,other module,P-native-conditional-20261017
+perf_event_validate_size,10631,kernel-src/kernel/events/core.c,False,False,False,other module,WK-wk-current-closures-20261018T2032Z
 perf_output_end,10715,kernel-src/kernel/events/ring_buffer.c,False,False,False,other module,P-binding-tail-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 perf_swevent_event,10402,kernel-src/kernel/events/core.c,False,False,False,other module,U-array-access-20261018;U-pointer-observations-20261018;U-scalar-observations-20261018;U-store-widths-20261018;U-typed-words-20261018;U-write-once-fields-20261018;WK-local-atomic-followup
 perf_swevent_overflow,10412,kernel-src/kernel/events/core.c,False,False,False,other module,U-array-access-20261018;U-ownership-class-20261018;U-pointer-observations-20261018;U-scalar-observations-20261018;U-store-widths-20261018;U-typed-words-20261018

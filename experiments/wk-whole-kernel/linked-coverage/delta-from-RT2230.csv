@@ -45,6 +45,7 @@ addition,__flush_tlb_all,False,False,False,U-opaque-storage-20261018,former RT22
 addition,__free_pages,False,False,False,RT-batch-38;WK-ready-entry-round3,former RT2230 headline
 addition,__ftrace_modify_code,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,__futex_queue,False,False,False,RT-batch-38,former RT2230 headline
+addition,__get_type_size,False,False,False,WK-wk-current-closures-20261018T2032Z,former RT2230 headline
 addition,__inode_add_bytes,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,__inode_sub_bytes,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,__intel_pmu_pebs_enable,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
@@ -361,6 +362,8 @@ addition,bpf_xdp_sock_convert_ctx_access,False,False,False,WK-entry-reserved-sou
 addition,bpffs_obj_open,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data,former RT2230 headline
 addition,branch_type_fused,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,bringup_hibernate_cpu,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
+addition,btf_named_start_id,False,False,False,WK-wk-current-closures-20261018T2032Z,former RT2230 headline
+addition,btf_types_are_same,False,False,False,WK-wk-current-closures-20261018T2032Z,former RT2230 headline
 addition,build_open_flags,False,True,False,RT-gap-reserved-01,former RT2230 headline
 addition,bus_register_notifier,False,False,False,RT-gap-batch-02,former RT2230 headline
 addition,bus_unregister_notifier,False,False,False,RT-gap-batch-02,former RT2230 headline
@@ -853,6 +856,7 @@ addition,perf_event_aux_pause,False,False,False,U-field-writer-spans-20261017,fo
 addition,perf_event_set_output,False,False,False,P-native-conditional-20261017,former RT2230 headline
 addition,perf_event_throttle,False,False,False,RT-batch-38,former RT2230 headline
 addition,perf_event_unthrottle,False,False,False,RT-batch-38,former RT2230 headline
+addition,perf_event_validate_size,False,False,False,WK-wk-current-closures-20261018T2032Z,former RT2230 headline
 addition,perf_events_lapic_init,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,perf_get_aux_event,False,False,False,RT-batch-38,former RT2230 headline
 addition,perf_get_hw_event_config,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline

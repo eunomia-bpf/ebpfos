@@ -2,7 +2,7 @@
 
 <!-- WK REAL ENTRY -->
 
-**Whole image: 3,545/20,965 functions linked in place.** ≥270 witnessed at real entry across waves. Cost: PID getter 1.440–1.461× ordinary kernel-call loop; fsync task-view 1.033× syscall window (tmpfs); binding unmeasured. [All scoped costs](linked-coverage/scopes.csv).
+**Whole image: 3,549/20,965 functions linked in place.** ≥270 witnessed at real entry across waves. Cost: PID getter 1.440–1.461× ordinary kernel-call loop; fsync task-view 1.049× syscall window (tmpfs); binding unmeasured. [All scoped costs](linked-coverage/scopes.csv).
 
 [Link-gap intake](../rt-live/link-gap-analysis.md): frozen 1,735 offers: 394 links, 709 entry checks (argument-zero 220), 338 missing native entries, 294 runtime refusals. [Current named join](linked-coverage/link-gap-classes.csv): 596 entry checks (argument-zero 214), 223 runtime refusals; **337 missing-native-entry functions counted separately**. [RT caller evidence](../rt-live/entry-contract-20261018-01-analysis.md): 7 have statically linked direct callers; inlined-body execution remains unestablished. Later links supersede frozen refusals.
 
@@ -14,14 +14,14 @@ Secondary cuts (intersections of the whole-image union):
 | VFS core fs/*.c | 205/1,684 | ≥28 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured |
 | BusyBox paths | 170/1,012 | ≥144 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,518 +1027 distinct scoped lane names;scheduler +27 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,518,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,518 +1031 distinct scoped lane names;scheduler +27 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,518,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
-Open-boundary whole image: **3,574 own admitted /8,196 compiled /14,272 completed of20,965**;6,693 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T152115Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **3,722 own admitted /8,699 compiled /15,168 completed of20,965**;5,797 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T152115Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 Current emitted closure: [10,496-name prefix](../../docs/history/wk-runs/wk-current-closures-20261018T1907Z/analysis.md) establishes1,121 (1,043 exact-receipt reuse/78 fresh audits);4 newly established names/0 losses versus matched older positives. All4 new entry offers refuse native text variants:0 links;source equivalence unproved.
 
-unverified: hint-able 1,966 / not hint-able 2,353 / unknown 303; hint ceiling 1,966 additional (conditional upper bound; later stops censored; 14,272/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T152115Z-hint-triage/analysis.md).
+unverified: hint-able 2,153 / not hint-able 2,478 / unknown 346; hint ceiling 2,153 additional (conditional upper bound; later stops censored; 15,168/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T152115Z-hint-triage/analysis.md).
 
 [P9 matched prefix](../../docs/history/wk-runs/wk-partial-comparison-20261018T1821Z/analysis.md):9,216 common functions;compiled5,297→5,308,own2,575→2,611,complete loads2,547→2,583. **36 gains/0 losses**,99 first-cause changes/71 PC changes. Scheduler gains7 logic/0 trace wrappers. Suffix pending;source/compiler recipes differ,not isolated-rule effects.
 
@@ -50,4 +50,4 @@ Dependency-not-compiled is0 **in this open-boundary recipe**. The current-prefix
 
 **Usefulness/costs:** [fresh six-file-body run](../eval/task-select-timing/analysis.md):4KVM boots/1,152 selected-peer jobs/206,424 compiled calls/0peer hits. Retained-view kernel span280ns median/p95 420ns (8samples),separate clock-pair65ns;API51.306µs. Instrumented cold span,not global pause/binding price. Priced tmpfs fsync1.049×native window;record job1.040×,no speedup. Same CLOCK_MONOTONIC throughout;native shams/tails retained. [Earlier resident proposal](../eval/framework-task-resident-evolution/analysis.md) rejected15.9% slower work;100future jobs stayed native. [Memory](../eval/framework-evolution/analysis.md),[accounting](../eval/accounting-agent-loop/analysis.md),[pipe/exec](../eval/pipe-exec-global/analysis.md) keep their cost/drift/zero-hit limits. **PoC8 closed/unaccepted;0new linked names/keeps from this cost run.**
 
-Disk:63%;cache190/200GB,collector active. [Latest cost retirement](../eval/task-select-timing/retirement.csv):older inactive raw4,280files/45,043,712 allocated file-path bytes after pushed analysis/CSV checks. [Prior retirement](../../docs/history/wk-runs/wk-closure-completion-20261018T1940Z/retirement-readback.csv):9older paths/64,839,680 path bytes. Two owned builds:active census<1GB+29MB cost build;cost build auto-retires after push. Two active full corpora/two latest cost payloads retained;canonical inputs borrowed. One WK publication per30minutes.
+Disk:63%;cache190/200GB,collector active. [Latest cost retirement](../eval/task-select-timing/retirement.csv):older inactive raw4,280files/45,043,712 allocated file-path bytes after pushed analysis/CSV checks. [Prior retirement](../../docs/history/wk-runs/wk-closure-completion-20261018T1940Z/retirement-readback.csv):9older paths/64,839,680 path bytes. Sole owned build:active census<1GB;cost build retired29,884,416 path bytes after push,20tables replayed from compressed inputs. Two active full corpora/two latest cost payloads retained;canonical inputs borrowed. One WK publication per30minutes.
