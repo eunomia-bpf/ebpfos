@@ -1818,7 +1818,12 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     ImageTypes types(path,module.getDataLayout());
     unsigned globalIdentities=ebpfos::native_set::importNativeGlobalIdentities(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);},path);
-    unsigned fieldStoreWidths=objectModel ? ebpfos::preserveTypedScalarStoreWidths(module,types):0;
+    // Width retention applies to real symbol storage as well as source formals.
+    // This layout lookup grants no binding, write authority or pointer fact;
+    // those still pass through the ordinary storage and pre-load checks.
+    auto storeRoots=objectModel ? ebpfos::scalarStoreSymbolRoots(module,types,
+        [&](Type *type,unsigned id){return matchesStorage(types,type,id);}):DenseMap<Value *,unsigned>{};
+    unsigned fieldStoreWidths=objectModel ? ebpfos::preserveTypedScalarStoreWidths(module,types,storeRoots):0;
     if(fieldStoreWidths)outs()<<"{\"preserved_scalar_store_widths\":"<<fieldStoreWidths<<"}\n";
     unsigned globalReads=ebpfos::native_set::importNativeGlobalScalarReads(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);},path);

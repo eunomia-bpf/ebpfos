@@ -414,11 +414,19 @@ an outer scalar write. Any retained native return must name the same record.
 This recovery describes destinations only;
 pointer-field inference keeps that writer's lifetime and nullability unresolved.
 The compiler also retains separate ordinary scalar stores when combining them
-would cross a native BTF field boundary. It preserves their existing widths
-with LLVM volatile stores, without adding accesses, fences, atomicity or pointer
-facts; existing atomic/volatile operations remain intact. Widening the authority
-row alone is insufficient: the stock field-boundary check still rejects the
-coalesced access. The [complete source-write check/CSVs](../../experiments/u-imports/source-write-completion-20261014/analysis.md)
+would cross a native BTF field boundary, for both argument objects and exactly
+matched native symbol storage. It preserves their existing widths with LLVM
+volatile stores, without adding accesses, fences, atomicity or pointer facts;
+existing atomic/volatile operations remain intact. Widening the authority row
+alone is insufficient: the stock field-boundary check still rejects a crossed
+field. For splitting or merging inside an allowed scalar region, the loading
+table may describe another machine width only when every byte is already in
+that function's source write set for that exact native type. Padding, pointer
+slots, unsupported bitfields/unions and coverage gaps remain excluded; ordinary
+writer/nullability tables do not consume these width descriptions. The
+[complete width comparison](../../experiments/u-imports/store-widths-20261018/analysis.md)
+checks100 saved authority failures, advances5/admitted4/lost0 and links one new
+original, without strengthening a field read. The [complete source-write check/CSVs](../../experiments/u-imports/source-write-completion-20261014/analysis.md)
 records the original narrow-store repair and its remaining obligations.
 The [returned-storage check/CSVs](../../experiments/u-imports/source-return-storage-20261014/analysis.md)
 clears one additional write stop in that seven-function group, with zero new

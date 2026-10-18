@@ -1,0 +1,6 @@
+suite,cases,retained,passed
+widths_before,20,4,1
+widths_after,20,10,1
+authority_widths,21,,1
+existing_field_table,44,,1
+existing_scalar_authority,18,,1

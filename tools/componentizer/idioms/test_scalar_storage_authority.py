@@ -68,7 +68,12 @@ for arm in ['first', 'repeat']:
     rows = list(csv.DictReader((out / (arm + '.fields')).open(), delimiter='\t'))
     for name, spans in expected.items():
         actual = {(int(row['offset']), int(row['size'])) for row in rows if row['function'] == name}
-        assert actual == spans, (name, actual, spans)
+        # Machine widths may differ; the original operations and exactly their
+        # source-authorized bytes remain. Pointer slots retain indivisibility.
+        covered=lambda fields:{byte for offset,size in fields for byte in range(offset,offset+size)}
+        assert spans<=actual and covered(actual)==covered(spans),(name,actual,spans)
+        if name=='zero_fields':
+            assert {(offset,size)for offset,size in actual if offset<32 and offset+size>24}=={(24,8)}
     assert {row['function'] for row in rows} <= set(expected)
 assert (out / 'first.fields').read_bytes() == (out / 'repeat.fields').read_bytes()
 assert hashlib.sha256((out / 'source.bc').read_bytes()).hexdigest() == original

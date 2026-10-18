@@ -9,6 +9,7 @@
 #include "locked_bits_footprint.h"
 #include "atomic_memory_footprint.h"
 #include "scalar_write_region.h"
+#include "scalar_store_authority_widths.h"
 #include "bulk_write_region.h"
 #include "bitfield_writes.h"
 #include "pointer_field_postconditions.h"
@@ -1926,8 +1927,11 @@ int main(int argc,char **argv) {
     if (!declarations.empty()) fieldFunctions.insert(function.getName().str());
     for (auto [root,offset,bytes]:declarations)
       table<<function.getName()<<'\t'<<root<<'\t'<<offset<<'\t'<<bytes<<'\n';
-    if (loadTable)for (auto [root,offset,bytes]:loadDeclarations)
-      *loadTable<<function.getName()<<'\t'<<root<<'\t'<<offset<<'\t'<<bytes<<'\n';
+    if (loadTable) {
+      ebpfos::scalarStoreAuthorityWidths(image,loadDeclarations);
+      for (auto [root,offset,bytes]:loadDeclarations)
+        *loadTable<<function.getName()<<'\t'<<root<<'\t'<<offset<<'\t'<<bytes<<'\n';
+    }
   }
   outs()<<"FIELD_WRITE_TABLE functions="<<functions<<" sites="<<sites<<" field_sites="<<fields
         <<" global_sites="<<globals<<" stack_sites="<<stack<<" unresolved="<<unresolved

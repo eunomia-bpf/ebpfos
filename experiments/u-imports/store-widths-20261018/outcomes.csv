@@ -1,0 +1,16 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+4549,task_rq_unlock.4934,,native,0,emit,missing_source_or_native_entry,missing_source_or_native_entry,-2,
+4334,task_rq_unlock,,native,0,emit,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,-2,
+443,__icl_update_topdown_event,,emitted,1,linked,linked,linked,0,
+565,intel_perf_event_update_pmc,,emitted,1,linked,linked,linked,0,
+601,intel_pmu_lbr_init_core,,native,0,emit,native-entry: outside_live_core_text,native-entry: outside_live_core_text,-2,
+1269,detect_art,,native,0,emit,native-entry: outside_live_core_text,native-entry: outside_live_core_text,-2,
+1848,x86_default_set_root_pointer,,emitted,1,linked,linked,linked,0,
+2262,ftrace_call_replace,,native,0,emit,physical_result_register,physical_result_register,-2,
+10410,perf_swevent_event,,emitted,1,linked,linked,linked,0,
+10420,perf_swevent_overflow,,emitted,1,linked,linked,linked,0,
+10689,task_clock_event_update,,emitted,1,linked,linked,linked,0,
+10701,cpu_clock_event_update,,emitted,1,linked,linked,linked,0,
+11707,pcpu_next_md_free_region,,emitted,0,cold_link,entry_check,cold_link:entry_check,-91,candidate15.verifier.gz
+16312,ec_parse_io_ports,,native,0,emit,native-entry: emitted_native_contract_argument_1,native-entry: emitted_native_contract_argument_1,-2,
+17835,tty_encode_baud_rate,,emitted,1,linked,linked,linked,0,

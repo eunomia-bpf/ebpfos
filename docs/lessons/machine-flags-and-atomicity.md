@@ -2,6 +2,17 @@
 
 An instruction can return the expected integer while changing carry, overflow, direction flag or atomicity incorrectly. These effects drive later Linux control flow and memory access.
 
+The [October18 scalar-store comparison](../../experiments/u-imports/store-widths-20261018/analysis.md)
+finds the existing source-width repair applied only to argument objects. Native
+global stores were still merged across BTF fields; redundant-byte removal also
+left missing narrow authority rows. Extend width retention to exact symbol
+layouts, and describe other machine widths only inside the same function/type
+source byte coverage and valid scalar region. Pointer slots and ordinary BTF
+field boundaries remain indivisible. All97 compiled pairs retain equal byte
+coverage;100 roots advance5/admit4/lose0,one new name links. Its0 observed
+calls and2,048 private-record matches do not prove original execution or a
+field lifetime invariant.
+
 The [October 17 qualified retry controls](../../experiments/u-imports/qualified-retries-20261017/analysis.md)
 find eleven incorrect ordinary-memory recoveries through annotated source
 views, explicit debug address spaces and conflicting aliases. A matching

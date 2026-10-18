@@ -1,0 +1,9 @@
+function,version,slot,rc
+__icl_update_topdown_event,1,0,0
+intel_perf_event_update_pmc,1,2,0
+x86_default_set_root_pointer,1,8,0
+perf_swevent_event,1,4,0
+perf_swevent_overflow,1,5,0
+task_clock_event_update,1,6,0
+cpu_clock_event_update,1,1,0
+tty_encode_baud_rate,1,7,0

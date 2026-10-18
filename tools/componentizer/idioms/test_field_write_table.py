@@ -79,11 +79,17 @@ def main():
     loading=list(csv.DictReader((out/'fields-load.tsv').open(),delimiter='\t'))
     assert {r['function'] for r in loading}=={r['function'] for r in table} | {
         'pointer_write','pointer_bits','global_write','global_atomic','dynamic_write','union_write','wide_write'},loading
-    assert [(r['offset'],r['size']) for r in loading if r['function']=='union_write']==[('32','4')]
-    assert [(r['offset'],r['size']) for r in loading if r['function']=='wide_write']==[('8','8')]
+    def same_scalar_bytes(actual,expected):
+        assert set(expected)<=set(actual)
+        covered=lambda spans:{byte for offset,size in spans for byte in range(offset,offset+size)}
+        assert covered(actual)==covered(expected),(actual,expected)
+    def spans(name):
+        return [(int(r['offset']),int(r['size']))for r in loading if r['function']==name]
+    same_scalar_bytes(spans('union_write'),[(32,4)])
+    same_scalar_bytes(spans('wide_write'),[(8,8)])
     for name in ('pointer_write','pointer_bits'):
         assert [(r['offset'],r['size']) for r in loading if r['function']==name]==[('24','8')]
-    assert [(r['offset'],r['size']) for r in loading if r['function']=='dynamic_write']==[('8','4'),('12','4')]
+    same_scalar_bytes(spans('dynamic_write'),[(8,4),(12,4)])
     # Linux can retain its explicit source range test without LLVM's inbounds
     # flag. Authority still covers only valid array elements; no new guard.
     command('plain-geps-dis',['llvm-dis-18',out/'source.bc','-o',out/'plain-geps.ll'])
@@ -165,8 +171,11 @@ void fresh_null(void){fresh_owner.data=0;}
         grants=list(csv.DictReader((out/(label+'-load.tsv')).open(),delimiter='\t'))
         assert bool(grants)==accepted,(label,grants)
         if accepted:
-            assert {(r['function'],r['offset'],r['size']) for r in grants}=={
-                ('fresh_loaded','0','8'),('fresh_null','0','8')},grants
+            assert {r['function']for r in grants}=={'fresh_loaded','fresh_null'},grants
+            same_scalar_bytes([(int(r['offset']),int(r['size']))for r in grants
+                               if r['function']=='fresh_loaded'],[(0,8)])
+            assert [(r['offset'],r['size'])for r in grants
+                    if r['function']=='fresh_null']==[('0','8')]
             facts=list(csv.DictReader((out/(label+'-nullability.tsv')).open(),delimiter='\t'))
             facts=[r for r in facts if r['type']=='owner']
             assert len(facts)==1 and facts[0]['initializers']=='1' and facts[0]['nulls']=='2'
@@ -200,7 +209,8 @@ void fresh_loaded(unsigned long x){fresh_pointer->value=x;}
         grants=list(csv.DictReader((out/(label+'-load.tsv')).open(),delimiter='\t'))
         assert bool(grants)==accepted,(label,grants)
         if accepted:
-            assert [(r['function'],r['offset'],r['size']) for r in grants]==[('fresh_loaded','0','8')],grants
+            assert {r['function']for r in grants}=={'fresh_loaded'},grants
+            same_scalar_bytes([(int(r['offset']),int(r['size']))for r in grants],[(0,8)])
         assert hashlib.sha256((out/(label+'.bc')).read_bytes()).hexdigest()==before
     summary={'controls':44,'field_declarations':len(table),'source_unchanged':True,
              'deterministic':True,'stock_admission_claim':False}
