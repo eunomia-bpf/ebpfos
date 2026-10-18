@@ -1,0 +1,2 @@
+boot,controller_rc,operation,errno,root_loads,checked_jobs,priced,basis
+helper-counted,30,socketpair,not recorded,0,0,False,explicit controller rc30 before bootstrap; cause unclassified

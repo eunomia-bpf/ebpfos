@@ -1,0 +1,25 @@
+boot,phase,version,family,compiled_or_labelled_median_ns,faster_native_neighbor_median_ns,ratio,delta_ns,paired_median_ratio,scope
+forward,1,1,raw_exit,286207.34375,294822.21875,0.9707794241678062,-8614.875,1.0088464566807707,whole matched job against faster native neighbors; not isolated binding
+forward,1,1,raw_exit_group,291894.34375,283045.125,1.0312643390342795,8849.21875,1.0273856209671004,whole matched job against faster native neighbors; not isolated binding
+forward,1,1,BusyBox_sha256sum,1137630.5,1064950.25,1.0682475542871603,72680.25,1.0744792156170626,whole matched job against faster native neighbors; not isolated binding
+forward,3,2,raw_exit,564449.84375,296954.4375,1.9007961238161326,267495.40625,1.9490845966442423,whole matched job against faster native neighbors; not isolated binding
+forward,3,2,raw_exit_group,461272.03125,288510.53125,1.5988048313227734,172761.5,1.654138325305281,whole matched job against faster native neighbors; not isolated binding
+forward,3,2,BusyBox_sha256sum,1888981.5,1168036.25,1.6172284892699178,720945.25,1.6172284892699178,whole matched job against faster native neighbors; not isolated binding
+reverse,1,2,raw_exit,284434.90625,274642.21875,1.0356561622046683,9792.6875,1.0624796492611093,whole matched job against faster native neighbors; not isolated binding
+reverse,1,2,raw_exit_group,297854.5625,274868.5,1.0836256700931537,22986.0625,1.0881445753179992,whole matched job against faster native neighbors; not isolated binding
+reverse,1,2,BusyBox_sha256sum,1089163.75,1078844.75,1.0095648609311025,10319.0,1.0166916764845704,whole matched job against faster native neighbors; not isolated binding
+reverse,3,1,raw_exit,271069.65625,273533.78125,0.9909915148734486,-2464.125,1.002880443883668,whole matched job against faster native neighbors; not isolated binding
+reverse,3,1,raw_exit_group,268009.59375,267291.78125,1.002685501576753,717.8125,0.994676296647181,whole matched job against faster native neighbors; not isolated binding
+reverse,3,1,BusyBox_sha256sum,1062500.75,1084483.625,0.9797296386102649,-21982.875,0.9804791715162511,whole matched job against faster native neighbors; not isolated binding
+helper-forward,1,1,raw_exit,181875.1875,109215.3125,1.6652901808068352,72659.875,1.1907882651528374,whole matched job against faster native neighbors; not isolated binding
+helper-forward,1,1,raw_exit_group,130661.03125,94111.25,1.3883678226566962,36549.78125,1.1332300280780507,whole matched job against faster native neighbors; not isolated binding
+helper-forward,1,1,BusyBox_sha256sum,950472.75,934983.625,1.0165661992208688,15489.125,1.0099585652699328,whole matched job against faster native neighbors; not isolated binding
+helper-forward,3,2,raw_exit,146319.1875,80336.625,1.8213260452502205,65982.5625,1.686824497855337,whole matched job against faster native neighbors; not isolated binding
+helper-forward,3,2,raw_exit_group,54793.9375,74992.125,0.7306625529013879,-20198.1875,0.8751782400129814,whole matched job against faster native neighbors; not isolated binding
+helper-forward,3,2,BusyBox_sha256sum,914248.375,889800.25,1.0274759700281046,24448.125,1.0109812637925912,whole matched job against faster native neighbors; not isolated binding
+helper-reverse,1,2,raw_exit,103763.25,59157.40625,1.7540195991943106,44605.84375,1.400740818898484,whole matched job against faster native neighbors; not isolated binding
+helper-reverse,1,2,raw_exit_group,117557.875,67906.28125,1.7311782185097937,49651.59375,1.23994237035612,whole matched job against faster native neighbors; not isolated binding
+helper-reverse,1,2,BusyBox_sha256sum,868065.375,842342.375,1.0305374640567027,25723.0,1.0264335108410871,whole matched job against faster native neighbors; not isolated binding
+helper-reverse,3,1,raw_exit,58280.5,48684.34375,1.197109697098464,9596.15625,1.1892436222586902,whole matched job against faster native neighbors; not isolated binding
+helper-reverse,3,1,raw_exit_group,77530.875,53907.90625,1.4382097245707812,23622.96875,1.475789771846658,whole matched job against faster native neighbors; not isolated binding
+helper-reverse,3,1,BusyBox_sha256sum,852456.375,842342.375,1.0120069941868945,10114.0,1.0120069941868945,whole matched job against faster native neighbors; not isolated binding

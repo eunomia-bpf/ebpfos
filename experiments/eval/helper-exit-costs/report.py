@@ -20,9 +20,13 @@ def parts(out,name,a):
 
 def report(raw,out,partial=False):
  out.mkdir(parents=True,exist_ok=True);inputs=list(csv.DictReader((HERE/'inputs.csv').open()));image=next(r['sha256']for r in inputs if r['role']=='borrowed_kernel')
+ failed=raw/'kvm/helper-counted'
+ if failed.exists():
+  rc=int(gzip.decompress((failed/'controller.rc.gz').read_bytes()));assert rc==30 and not rows(failed/'jobs.csv.gz')and not(failed/'admission.csv.gz').exists()
+  write(out,'initial-stop',[dict(boot='helper-counted',controller_rc=rc,operation='socketpair',errno='not recorded',root_loads=0,checked_jobs=0,priced=False,basis='explicit controller rc30 before bootstrap; cause unclassified')])
  tables={n:[]for n in ['runs','batches','jobs','requests','calls','released','admission','view-refusals','contexts','round-costs','per-subprogram']};summary=[];completion=[];comparisons=[];shams=[];engagement=[]
- for boot in ['helper-counted','native','forward','reverse','helper-forward','helper-reverse']:
-  arm=boot.removeprefix('helper-')
+ for boot in ['helper-counted-retry','native','forward','reverse','helper-forward','helper-reverse']:
+  arm=boot.removeprefix('helper-').removesuffix('-retry')
   b=raw/'kvm'/boot
   if partial and not(b/'controller.rc.gz').exists():continue
   assert int(gzip.decompress((b/'controller.rc.gz').read_bytes()))==0,arm
@@ -94,8 +98,15 @@ def report(raw,out,partial=False):
     baseline=statistics.median(native_only);idle=statistics.median(inactive);selected=statistics.median(active)
     floors.append(dict(boot=boot,family=family,native_only_guest_median_ns=baseline,loaded_native_median_ns=idle,active_median_ns=selected,loaded_native_over_native_only=idle/baseline,active_over_native_only=selected/baseline,scope='different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead'))
  if floors:write(out,'native-floors',floors)
+ routes=[]
+ for order in ['forward','reverse']:
+  for family in FAMILIES.values():
+   a=next((r for r in floors if r['boot']==order and r['family']==family),None);b=next((r for r in floors if r['boot']=='helper-'+order and r['family']==family),None)
+   if a and b:routes.append(dict(order=order,family=family,in_requester_native_ns=a['loaded_native_median_ns'],helper_native_ns=b['loaded_native_median_ns'],native_ratio=b['loaded_native_median_ns']/a['loaded_native_median_ns'],in_requester_active_ns=a['active_median_ns'],helper_active_ns=b['active_median_ns'],active_ratio=b['active_median_ns']/a['active_median_ns'],scope='matched fixed workloads across independent guests; history and host variation remain; not isolated binding'))
+ if routes:write(out,'route-comparison',routes)
+
  resources=[]
- for boot in ['helper-counted','native','forward','reverse','helper-forward','helper-reverse']:
+ for boot in ['helper-counted-retry','native','forward','reverse','helper-forward','helper-reverse']:
   b=raw/'kvm'/boot
   if not(b/'parent-status.txt.gz').exists():continue
   text=gzip.decompress((b/'parent-status.txt.gz').read_bytes()).decode()
@@ -103,7 +114,10 @@ def report(raw,out,partial=False):
   assert len(metrics)==6
   resources.extend(dict(boot=boot,metric=k,value=v[0],unit=v[1],scope='after setup and before payload or warmup; requester process only')for k,v in metrics.items())
  if resources:write(out,'resource-controls',resources)
- build=json.loads(gzip.decompress((raw/'controller-build.json.gz').read_bytes()));write(out,'host-preparation',[dict(stage='controller build',rc=build['rc'],wall_ns=build['wall_ns'],target_source_compilations=0,object_emissions=0)])
+ builds=[]
+ for name,label in [('failed-socket-controller-build.json.gz','initial socket controller'),('controller-build.json.gz','pidfd controller')]:
+  c=json.loads(gzip.decompress((raw/name).read_bytes()));builds.append(dict(stage=label,rc=c['rc'],wall_ns=c['wall_ns'],target_source_compilations=0,object_emissions=0))
+ write(out,'host-preparation',builds)
  result=dict(successful_primary_KVM_boots=len(tables['runs']),new_linked_names=0,new_witnessed_names=0,recorded_jobs=len(tables['jobs']),total_jobs_including_warmup=len(tables['jobs'])+30*len(tables['runs']),actual_root_loads=len(tables['per-subprogram']),matched_contrasts=len(comparisons),all_eBPF_closure='unestablished')
  write(out,'result-summary',[dict(metric=k,value=v)for k,v in result.items()]);return result
 if __name__=='__main__':

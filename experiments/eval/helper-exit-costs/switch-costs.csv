@@ -1,0 +1,7 @@
+transport,kind,requests,median_ns,min_ns,max_ns,scope
+in_requester,activate,4,11380.0,10690,13410,self task-view select API wall; not isolated kernel pause
+in_requester,restore,4,12845.5,10411,415089,self task-view select API wall; not isolated kernel pause
+in_requester,sham,4,7840.0,3930,479051,self task-view select API wall; not isolated kernel pause
+exec_helper,activate,4,8495.0,7100,136032,self task-view select API wall; not isolated kernel pause
+exec_helper,restore,4,9125.0,7580,33660,self task-view select API wall; not isolated kernel pause
+exec_helper,sham,4,7885.5,7170,9391,self task-view select API wall; not isolated kernel pause

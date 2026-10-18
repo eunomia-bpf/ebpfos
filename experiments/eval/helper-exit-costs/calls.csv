@@ -1,0 +1,5 @@
+boot,version,function,slot,calls
+helper-counted-retry,0,__x64_sys_exit,0,10
+helper-counted-retry,0,__x64_sys_exit_group,1,16
+helper-counted-retry,1,__x64_sys_exit,32,10
+helper-counted-retry,1,__x64_sys_exit_group,33,16

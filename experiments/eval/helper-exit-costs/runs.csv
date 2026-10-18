@@ -1,0 +1,7 @@
+boot,arm,errors,counted,reverse,samples,round_ns,timing_source,clock_before,clock_after,cpu
+helper-counted-retry,counted,0,1,0,2,925186341,CLOCK_MONOTONIC_RAW,tsc,tsc,0
+native,native,0,0,0,13,1039527842,CLOCK_MONOTONIC_RAW,tsc,tsc,0
+forward,forward,0,0,0,13,3395858889,CLOCK_MONOTONIC_RAW,tsc,tsc,0
+reverse,reverse,0,0,1,13,2639370831,CLOCK_MONOTONIC_RAW,tsc,tsc,0
+helper-forward,forward,0,0,0,13,2357629096,CLOCK_MONOTONIC_RAW,tsc,tsc,0
+helper-reverse,reverse,0,0,1,13,1628236743,CLOCK_MONOTONIC_RAW,tsc,tsc,0

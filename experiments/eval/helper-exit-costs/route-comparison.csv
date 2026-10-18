@@ -1,0 +1,7 @@
+order,family,in_requester_native_ns,helper_native_ns,native_ratio,in_requester_active_ns,helper_active_ns,active_ratio,scope
+forward,raw_exit,524135.5625,123387.15625,0.2354107698044244,428599.453125,147500.765625,0.34414594920629016,matched fixed workloads across independent guests; history and host variation remain; not isolated binding
+forward,raw_exit_group,318276.15625,132765.46875,0.4171392237303356,336020.28125,99298.546875,0.29551355205587015,matched fixed workloads across independent guests; history and host variation remain; not isolated binding
+forward,BusyBox_sha256sum,1168036.25,942213.875,0.8066649258531146,1239412.6875,922297.9375,0.7441411136111191,matched fixed workloads across independent guests; history and host variation remain; not isolated binding
+reverse,raw_exit,286253.0625,64254.03125,0.2244658299507276,280069.0625,73834.0625,0.2636280560263596,matched fixed workloads across independent guests; history and host variation remain; not isolated binding
+reverse,raw_exit_group,277897.59375,76144.59375,0.274002350011352,271833.28125,88406.0625,0.32522162883614897,matched fixed workloads across independent guests; history and host variation remain; not isolated binding
+reverse,BusyBox_sha256sum,1089581.25,851703.75,0.7816798884892705,1069645.25,857840.125,0.8019856349570103,matched fixed workloads across independent guests; history and host variation remain; not isolated binding

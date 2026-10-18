@@ -1,0 +1,9 @@
+metric,value
+successful_primary_KVM_boots,6
+new_linked_names,0
+new_witnessed_names,0
+recorded_jobs,23500
+total_jobs_including_warmup,23680
+actual_root_loads,20
+matched_contrasts,24
+all_eBPF_closure,unestablished

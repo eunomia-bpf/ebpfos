@@ -6,43 +6,32 @@
 static uint64_t stamp(){timespec t{};if(clock_gettime(CLOCK_MONOTONIC_RAW,&t))_exit(90);return uint64_t(t.tv_sec)*1000000000+t.tv_nsec;}
 static std::string clock_name(){std::ifstream f("/sys/devices/system/clocksource/clocksource0/current_clocksource");std::string s;f>>s;return s;}
 
-// The helper owns only cold loader/observer state. SCM_RIGHTS supplies real
-// manager and immutable-view descriptors; the requester makes its own select.
-struct BootstrapReceipt { unsigned ids[4]; };
-static int bootstrap_helper(int socket,bool counted){
- Loaded manager=load("/task-manager.o",nullptr,nullptr,"/output/manager");
- if(manager.rc)return 41;
- rt_task_component_views component;
- int rc=component.open(manager,"/task-components.json",counted,true,0,LoadContext::syscall);
- if(rc)return 42;
+// An exec helper retains cold loader state. Pipes rendezvous and Linux
+// pidfd_getfd transfers real immutable-view and manager descriptors.
+struct BootstrapReceipt { unsigned ids[4];int descriptors[5]; };
+static int bootstrap_helper(int ready,int release,bool counted){
+ Loaded manager=load("/task-manager.o",nullptr,nullptr,"/output/manager");if(manager.rc)return 41;
+ rt_task_component_views component;int rc=component.open(manager,"/task-components.json",counted,true,0,LoadContext::syscall);if(rc)return 42;
  if(component.programs.size()!=4||component.views.size()!=2)return 43;
  BootstrapReceipt receipt{};for(unsigned i=0;i<4;++i)receipt.ids[i]=component.programs[i].id;
- int descriptors[5]={bpf_object__find_map_fd_by_name(manager.object,"task_requests"),
-  bpf_program__fd(bpf_object__find_program_by_name(manager.object,"task_control")),
-  component.views[0],component.views[1],component.counts};
- unsigned count=counted?5:4;char control[CMSG_SPACE(sizeof(descriptors))]{};
- iovec io{&receipt,sizeof(receipt)};msghdr message{};message.msg_iov=&io;message.msg_iovlen=1;
- message.msg_control=control;message.msg_controllen=CMSG_SPACE(count*sizeof(int));
- auto *c=CMSG_FIRSTHDR(&message);c->cmsg_level=SOL_SOCKET;c->cmsg_type=SCM_RIGHTS;c->cmsg_len=CMSG_LEN(count*sizeof(int));
- memcpy(CMSG_DATA(c),descriptors,count*sizeof(int));
- if(sendmsg(socket,&message,MSG_NOSIGNAL)!=sizeof(receipt))return 44;
- char done=0;if(recv(socket,&done,1,0)!=1||done!='R')return 45;
- component.detach_observers();component.close_producers();close(manager);::close(socket);return 0;
+ receipt.descriptors[0]=bpf_object__find_map_fd_by_name(manager.object,"task_requests");
+ receipt.descriptors[1]=bpf_program__fd(bpf_object__find_program_by_name(manager.object,"task_control"));
+ receipt.descriptors[2]=component.views[0];receipt.descriptors[3]=component.views[1];receipt.descriptors[4]=component.counts;
+ if(write(ready,&receipt,sizeof(receipt))!=sizeof(receipt))return 44;::close(ready);
+ char done=0;if(read(release,&done,1)!=1||done!='R')return 45;::close(release);
+ component.detach_observers();component.close_producers();close(manager);return 0;
 }
-static int receive_bootstrap(int socket,bool counted,rt_task_component_views &component,int &map,int &program,std::vector<unsigned> &ids){
- BootstrapReceipt receipt{};char control[CMSG_SPACE(5*sizeof(int))]{};
- iovec io{&receipt,sizeof(receipt)};msghdr message{};message.msg_iov=&io;message.msg_iovlen=1;
- message.msg_control=control;message.msg_controllen=sizeof(control);
- if(recvmsg(socket,&message,MSG_CMSG_CLOEXEC)!=sizeof(receipt)||message.msg_flags&(MSG_TRUNC|MSG_CTRUNC))return -EPROTO;
- auto *c=CMSG_FIRSTHDR(&message);unsigned count=counted?5:4;
- if(!c||c->cmsg_level!=SOL_SOCKET||c->cmsg_type!=SCM_RIGHTS||c->cmsg_len!=CMSG_LEN(count*sizeof(int))||CMSG_NXTHDR(&message,c))return -EPROTO;
- int descriptors[5];memcpy(descriptors,CMSG_DATA(c),count*sizeof(int));
- map=descriptors[0];program=descriptors[1];component.views={descriptors[2],descriptors[3]};if(counted)component.counts=descriptors[4];
+static int receive_bootstrap(int ready,pid_t helper,bool counted,rt_task_component_views &component,int &map,int &program,std::vector<unsigned> &ids){
+ BootstrapReceipt receipt{};if(read(ready,&receipt,sizeof(receipt))!=sizeof(receipt))return -EPROTO;::close(ready);
+ int pidfd=syscall(SYS_pidfd_open,helper,0);if(pidfd<0)return -errno;
+ int descriptors[5];unsigned count=counted?5:4;
+ for(unsigned i=0;i<count;++i){descriptors[i]=syscall(SYS_pidfd_getfd,pidfd,receipt.descriptors[i],0);if(descriptors[i]<0){int error=-errno;for(unsigned j=0;j<i;++j)::close(descriptors[j]);::close(pidfd);return error;}}
+ ::close(pidfd);map=descriptors[0];program=descriptors[1];component.views={descriptors[2],descriptors[3]};if(counted)component.counts=descriptors[4];
  for(unsigned i=0;i<4;++i){ids.push_back(receipt.ids[i]);component.programs.push_back({i/2,(i/2)*RT_TASK_EXPORTS+i%2,receipt.ids[i],i%2?"__x64_sys_exit_group":"__x64_sys_exit"});}
  return 0;
 }
 int main(int argc,char **argv){
- if(argc==4&&std::string(argv[1])=="--loader")return bootstrap_helper(atoi(argv[2]),atoi(argv[3]));
+ if(argc==5&&std::string(argv[1])=="--loader")return bootstrap_helper(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]));
  if(argc!=2)return 2;std::string arm=argv[1];bool helper=arm.rfind("helper-",0)==0;if(helper)arm=arm.substr(7);bool native=arm=="native",counted=arm=="counted",reverse=arm=="reverse";
  if(!native&&!counted&&arm!="forward"&&!reverse)return 2;
  cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(0,&cpus);if(sched_setaffinity(0,sizeof(cpus),&cpus))return 3;
@@ -54,10 +43,10 @@ int main(int argc,char **argv){
  calls<<"version,function,slot,calls\n";
  int control_map=-1,control_program=-1,channel=-1;pid_t helper_pid=-1;
  if(helper&&!native){
-  int sockets[2];if(socketpair(AF_UNIX,SOCK_SEQPACKET,0,sockets))return 30;helper_pid=fork();
-  if(helper_pid==0){::close(sockets[0]);std::string descriptor=std::to_string(sockets[1]);execl("/controller","controller","--loader",descriptor.c_str(),counted?"1":"0",(char*)nullptr);_exit(31);}
-  ::close(sockets[1]);if(helper_pid<0)return 32;channel=sockets[0];
-  if(receive_bootstrap(channel,counted,component,control_map,control_program,ids))return 33;
+  int ready[2],release[2];if(pipe(ready)||pipe(release))return 30;helper_pid=fork();
+  if(helper_pid==0){::close(ready[0]);::close(release[1]);std::string to=std::to_string(ready[1]),from=std::to_string(release[0]);execl("/controller","controller","--loader",to.c_str(),from.c_str(),counted?"1":"0",(char*)nullptr);_exit(31);}
+  ::close(ready[1]);::close(release[0]);if(helper_pid<0)return 32;channel=release[1];
+  int rc=receive_bootstrap(ready[0],helper_pid,counted,component,control_map,control_program,ids);if(rc){std::ofstream("/output/transfer-error")<<rc;return 33;}
  }else if(!native){
   manager=load("/task-manager.o",nullptr,nullptr,"/output/manager");if(manager.rc)return 4;
   int rc=component.open(manager,"/task-components.json",counted,true,0,LoadContext::syscall);if(rc){std::ofstream("/output/open-error")<<rc;return 5;}
@@ -96,7 +85,7 @@ int main(int argc,char **argv){
    calls<<p.version<<','<<p.function<<','<<p.slot<<','<<total<<'\n';unsigned want=p.function=="__x64_sys_exit"?10:16;errors+=total!=want;
   }
  }
- calls.flush();if(!native){component.detach_observers();if(component.counts>=0){::close(component.counts);component.counts=-1;}component.close_producers();if(helper){::close(control_map);::close(control_program);char done='R';if(send(channel,&done,1,MSG_NOSIGNAL)!=1)return 34;::close(channel);int status=-1;if(waitpid(helper_pid,&status,0)!=helper_pid||!WIFEXITED(status)||WEXITSTATUS(status))return 35;std::ofstream("/output/helper-release.csv")<<"exited,status\n1,0\n";}else close(manager);}
+ calls.flush();if(!native){component.detach_observers();if(component.counts>=0){::close(component.counts);component.counts=-1;}component.close_producers();if(helper){::close(control_map);::close(control_program);char done='R';if(write(channel,&done,1)!=1)return 34;::close(channel);int status=-1;if(waitpid(helper_pid,&status,0)!=helper_pid||!WIFEXITED(status)||WEXITSTATUS(status))return 35;std::ofstream("/output/helper-release.csv")<<"exited,status\n1,0\n";}else close(manager);}
  std::ofstream released("/output/released.csv");released<<"program_id,live\n";
  for(auto id:ids){int live=-1;for(unsigned n=0;n<5000;++n){int fd=bpf_prog_get_fd_by_id(id);if(fd>=0){::close(fd);live=1;}else live=errno==ENOENT?0:-errno;if(!live)break;usleep(1000);}released<<id<<','<<live<<'\n';errors+=live!=0;}
  munmap(child_mark,4096);std::string last_clock=clock_name();errors+=first_clock.empty()||first_clock!=last_clock;

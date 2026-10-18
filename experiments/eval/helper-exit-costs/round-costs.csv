@@ -1,0 +1,7 @@
+boot,host_guest_wall_ns,guest_round_ns,guest_qualification_ns,scope
+helper-counted-retry,12529497971,925186341,805112260,guest load/round and host launch walls separate; host build excluded
+native,13515771766,1039527842,327477,guest load/round and host launch walls separate; host build excluded
+forward,17059909526,3395858889,821705613,guest load/round and host launch walls separate; host build excluded
+reverse,15561301078,2639370831,750720680,guest load/round and host launch walls separate; host build excluded
+helper-forward,15022451748,2357629096,1071341176,guest load/round and host launch walls separate; host build excluded
+helper-reverse,17002559672,1628236743,649637774,guest load/round and host launch walls separate; host build excluded

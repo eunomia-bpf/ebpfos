@@ -19,6 +19,12 @@ def table(name,a):
 
 def archive(s):
  w=Path(s['build']);raw=Path(s['raw'])
+ # The standalone materializer consumes this CSV; freeze it before archiving.
+ triples=[]
+ for name in ['__x64_sys_exit','__x64_sys_exit_group']:
+  for role,suffix in [('object','component.o'),('fields','fields.tsv'),('IR','component-final.bc')]:
+   p=w/(name+'-'+suffix);data=p.read_bytes();triples.append(dict(function=name,role=role,member='build/'+p.name,bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
+ table('retained-artifacts',triples)
  with zipfile.ZipFile(raw/'replay-inputs.zip','w',zipfile.ZIP_DEFLATED,compresslevel=9)as z:
   for p in sorted(w.rglob('*')):
    if p.is_file()and'guests'not in p.parts and'__pycache__'not in p.parts:z.write(p,'build/'+str(p.relative_to(w)))
@@ -50,15 +56,16 @@ def prepare():
 
 def run(arm):
  s=json.loads(STATE.read_text());w=Path(s['build']);raw=Path(s['raw']);assert not(raw/'kvm'/arm).exists(),'retain actual attempts'
+ guest_arm='helper-counted'if arm=='helper-counted-retry'else arm
  if arm in ['forward','reverse','helper-forward','helper-reverse']:
-  for p in ['helper-counted','native']:assert int(gzip.decompress((raw/'kvm'/p/'controller.rc.gz').read_bytes()))==0
+  for p in ['helper-counted-retry','native']:assert int(gzip.decompress((raw/'kvm'/p/'controller.rc.gz').read_bytes()))==0
  sys.path.insert(0,str(w/'source/experiments/rt-live'));from component_run import guest
  files={n:w/n for n in ['controller','task-manager.o','observer.o','task-components.json','expected-sha256','__x64_sys_exit-component.o','__x64_sys_exit-fields.tsv','__x64_sys_exit_group-component.o','__x64_sys_exit_group-fields.tsv']}
- launch=f'/bin/busybox --install -s /bin\nmkdir -p /tmp\n/controller {arm} > /output/controller.log 2>&1\necho $? > /output/controller.rc\n';pack(raw/(arm+'-launch.sh.gz'),launch.encode());begin=time.monotonic_ns();guest(w/'guests'/arm,raw/'kvm',IMAGE,files,launch,arm,retire_staging=True,timeout_seconds=600)
+ launch=f'/bin/busybox --install -s /bin\nmkdir -p /tmp\n/controller {guest_arm} > /output/controller.log 2>&1\necho $? > /output/controller.rc\n';pack(raw/(arm+'-launch.sh.gz'),launch.encode());begin=time.monotonic_ns();guest(w/'guests'/arm,raw/'kvm',IMAGE,files,launch,arm,retire_staging=True,timeout_seconds=600)
  p=raw/'kvm'/arm/'controller.rc.gz';rc=int(gzip.decompress(p.read_bytes()))if p.exists()else None;pack(raw/(arm+'-attempt.json.gz'),dict(arm=arm,controller_rc=rc,host_guest_wall_ns=time.monotonic_ns()-begin));print(arm,'rc',rc,flush=True)
  if rc!=0:raise SystemExit(1)
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('step',choices=['prepare','helper-counted','native','forward','reverse','helper-forward','helper-reverse','archive']);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('step',choices=['prepare','helper-counted','helper-counted-retry','native','forward','reverse','helper-forward','helper-reverse','archive']);a=p.parse_args()
  if a.step=='prepare':prepare()
  elif a.step=='archive':archive(json.loads(STATE.read_text()))
  else:run(a.step)

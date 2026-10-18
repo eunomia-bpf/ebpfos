@@ -1,0 +1,7 @@
+boot,phase,version,family,compiled_or_labelled_median_ns,faster_native_neighbor_median_ns,ratio,delta_ns,paired_median_ratio,scope
+native,1,0,raw_exit,127427.65625,65777.625,1.9372492735941742,61650.03125,1.0189337645278662,whole matched job against faster native neighbors; not isolated binding
+native,1,0,raw_exit_group,117546.1875,75476.5625,1.5573866059414139,42069.625,1.2704609446736848,whole matched job against faster native neighbors; not isolated binding
+native,1,0,BusyBox_sha256sum,854125.375,848679.0,1.0064174735088296,5446.375,1.0089800661519148,whole matched job against faster native neighbors; not isolated binding
+native,3,0,raw_exit,47606.625,52736.125,0.9027327093145353,-5129.5,0.9988462669216432,whole matched job against faster native neighbors; not isolated binding
+native,3,0,raw_exit_group,74310.3125,50674.5,1.4664241877078215,23635.8125,1.1657116526226474,whole matched job against faster native neighbors; not isolated binding
+native,3,0,BusyBox_sha256sum,865674.375,850116.625,1.0183007243270887,15557.75,1.0032233967061863,whole matched job against faster native neighbors; not isolated binding

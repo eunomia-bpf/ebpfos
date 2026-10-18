@@ -1,0 +1,13 @@
+boot,family,native_only_guest_median_ns,loaded_native_median_ns,active_median_ns,loaded_native_over_native_only,active_over_native_only,scope
+forward,raw_exit,72355.25,524135.5625,428599.453125,7.243918893238569,5.923543255327015,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+forward,raw_exit_group,75476.5625,318276.15625,336020.28125,4.216887278749612,4.45198178242418,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+forward,BusyBox_sha256sum,856464.125,1168036.25,1239412.6875,1.3637888802406055,1.4471273825976074,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+reverse,raw_exit,72355.25,286253.0625,280069.0625,3.956216895111274,3.870749703718804,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+reverse,raw_exit_group,75476.5625,277897.59375,271833.28125,3.6819058068522925,3.6015588448400786,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+reverse,BusyBox_sha256sum,856464.125,1089581.25,1069645.25,1.2721855103971809,1.2489084116628937,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+helper-forward,raw_exit,72355.25,123387.15625,147500.765625,1.7052965230581056,2.038563416269034,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+helper-forward,raw_exit_group,75476.5625,132765.46875,99298.546875,1.7590290860159403,1.3156209502121934,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+helper-forward,BusyBox_sha256sum,856464.125,942213.875,922297.9375,1.10012065595859,1.0768669820233276,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+helper-reverse,raw_exit,72355.25,64254.03125,73834.0625,0.8880355088262427,1.0204382197559956,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+helper-reverse,raw_exit_group,75476.5625,76144.59375,88406.0625,1.0088508435979713,1.1713048338681296,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+helper-reverse,BusyBox_sha256sum,856464.125,851703.75,857840.125,0.9944418279049342,1.001606605530617,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
