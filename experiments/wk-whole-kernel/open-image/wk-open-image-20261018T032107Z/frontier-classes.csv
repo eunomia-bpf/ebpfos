@@ -1,0 +1,10 @@
+cause,functions,owner,verdict_scope
+native-boundary: source ABI differs from matching-image FUNC_PROTO,20,P,"{""not_compiled"": 20}"
+other: # type=scalar expected=fp,16,V,"{""rejected"": 16}"
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,V,"{""rejected"": 12}"
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,7,V,"{""rejected"": 7}"
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,4,V,"{""not_checked"": 4}"
+other: kernel function strlen args## pointer type INT char is not supported,2,V,"{""rejected"": 2}"
+dependency not compiled,0,P/U/V/SC (callees),{}
+assembly: inline asm,0,P/U,{}
+codegen: unimplemented opcode,0,U,{}
