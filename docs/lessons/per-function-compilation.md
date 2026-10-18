@@ -809,3 +809,11 @@ command envelope,keep partial attempts as diagnostics while requiring every
 planned final triplet,and compare the exact canonical original subset;every
 extra row is a native declaration,not a compilation failure or admitted body.
 No compiler/KVM/verdict change follows these reporting corrections.
+
+The same completed readback also checks the archived parser before deleting
+the build:flat Python extraction loses tools/kvm_guest.py at import,while
+preserving the frozen relative layout reproduces all328 batch rows. The
+[retirement readback](../history/wk-runs/wk-open-image-completed-20261018/retirement-readback.csv)
+extends the existing [complete snapshot lesson](frozen-compiler-header-layout.md)
+with this observed reader dependency;the refused import gets no execution
+credit,and the canonical inputs remain borrowed in place.

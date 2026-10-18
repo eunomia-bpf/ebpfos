@@ -1,0 +1,12 @@
+metric,value
+allocated_regular_bytes_removed,3080146944
+archived_reader_batch_csv_identical,True
+compiled_objects_retained,11094
+compiled_units_retained,11094
+compiler_unchanged,True
+executed_tools_replayed,40
+source_files_replayed,1138
+after_allocated_bytes,189999869952
+max_bytes,200000000000
+released_allocated_bytes,227155968
+bounded,True

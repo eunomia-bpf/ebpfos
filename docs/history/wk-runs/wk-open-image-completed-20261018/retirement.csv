@@ -1,0 +1,5 @@
+allocated_regular_bytes,group,regular_files,removed,symlinks
+710606848,completed-build,1238,True,3
+0,published-load-objects,0,True,11094
+1664712704,refused-intermediate-units,5411,True,0
+704827392,refused-intermediate-objects,5411,True,0

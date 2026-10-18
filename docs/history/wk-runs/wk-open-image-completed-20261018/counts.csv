@@ -86,5 +86,5 @@ stock_load_executed,10781,saved P9 accounting; cache complete flag is false in s
 stock_load_reused,313,saved P9 accounting; cache complete flag is false in scoped finally
 native_import_metadata_outside_original_denominator,1266,native declarations only; no compile attempts or admission credit
 cache_elapsed_seconds,77222.61917123199,saved cache clock through terminal publication; not isolated compiler time
-independent_receipt_audit_seconds,50.725159,host replay only; zero compiler/KVM calls
+independent_receipt_audit_seconds,54.074473,host replay only; zero compiler/KVM calls
 own_admitted_complete_load_refused,68,later helper or complete-load refusal
