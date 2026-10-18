@@ -1,0 +1,5 @@
+scope,allocated_regular_bytes,limit_bytes,within_bound
+.build/wk-whole-kernel,779722752,3000000000,True
+.build/wk-busybox-open-scope-20261014,1003520,3000000000,True
+WK build tree count,2,2,True
+WK cache latest completed active-collector inventory,189999972352,200000000000,True

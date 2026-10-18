@@ -1,0 +1,4 @@
+function,kind,bytes,byte_identical,after_retirement,new_KVM_calls
+bpf_iter_task_new,object,276976,True,True,0
+bpf_iter_task_new,fields,113,True,True,0
+bpf_iter_task_new,ir,480764,True,True,0
