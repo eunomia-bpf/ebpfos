@@ -1,6 +1,6 @@
 # What hints can and cannot fix in the open-boundary census
 
-Through published batch **70**: **4,544/20,965 completed;2,601 compiled;1,363 own-body admitted;1,238 compiled without own-body admission**. Every such original is in the numbered [per-function CSVs](functions-01.csv),with exact saved stop,own/load PC,subprogram,stage,classification reason and owning lane. [Snapshot](snapshot.csv),[all updates](rounds.csv). Compiler`e98bb0237fc343adeb66ee1a3af148ac85b7f790`;image/configuration/limits are those of the unchanged active census. No compiler or KVM is run by this report.
+Through published batch **71**: **4,608/20,965 completed;2,665 compiled;1,427 own-body admitted;1,238 compiled without own-body admission**. Every such original is in the numbered [per-function CSVs](functions-01.csv),with exact saved stop,own/load PC,subprogram,stage,classification reason and owning lane. [Snapshot](snapshot.csv),[all updates](rounds.csv). Compiler`e98bb0237fc343adeb66ee1a3af148ac85b7f790`;image/configuration/limits are those of the unchanged active census. No compiler or KVM is run by this report.
 
 | Group | Current first stops | Only this group observed* | Also another group in historical checks* | Owners |
 |---|---:|---:|---:|---|
@@ -56,7 +56,7 @@ Through published batch **70**: **4,544/20,965 completed;2,601 compiled;1,363 ow
 
 ## Ceiling and what remains unknown
 
-**Hint ceiling: at most490 additional own-body admissions among the classified hint-able frontier**,or at most1,853/2,601 own admissions including those already admitted,conditional on every required fact being valid,proved and transported,and no later non-hint-able stop. This is an optimistic conditional ceiling,not an expected gain. It would be incorrect to say all490 would verify. The data provides no positive guaranteed gain:the defensible range is0..490. If every unknown also turns out hint-able,the looser additional ceiling is538. [Ceiling scenarios](ceiling.csv).
+**Hint ceiling: at most490 additional own-body admissions among the classified hint-able frontier**,or at most1,917/2,665 own admissions including those already admitted,conditional on every required fact being valid,proved and transported,and no later non-hint-able stop. This is an optimistic conditional ceiling,not an expected gain. It would be incorrect to say all490 would verify. The data provides no positive guaranteed gain:the defensible range is0..490. If every unknown also turns out hint-able,the looser additional ceiling is538. [Ceiling scenarios](ceiling.csv).
 
 This accounts for sequential masking by leaving downstream outcomes unknown rather than summing past hint gains or declaring exclusive blockers. The saved paired experiments show real NULL→callback ABI,range/code shape→write-authority,andNULL→untrusted/expired transitions,including advances with zero admissions. The “only observed” column is useful for prioritization but is not substituted for the upper bound;old non-hint-able stops may already be fixed in today's different recipe. The remaining experiment is matched staged discharge of actual proved facts and re-verification of each newly exposed stop,without weakening checks or changing budgets.
 
