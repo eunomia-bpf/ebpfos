@@ -18,6 +18,7 @@ __x86_pmu_enable_event,5,P
 avg_vruntime,5,P
 cpupri_set,5,P
 ftrace_call_replace,5,P
+memunmap,5,P
 vruntime_eligible,5,P
 x86_match_cpu,5,P
 x86_perf_event_update,5,P
@@ -30,7 +31,6 @@ do_trap,4,P
 get_branch_type,4,P
 intel_pmu_disable_bts,4,P
 intel_pmu_lbr_reset,4,P
-memunmap,4,P
 perf_aux_output_begin,4,P
 register_syscore,4,P
 release_pebs_buffer,4,P
@@ -148,6 +148,7 @@ find_later_rq,2,P
 find_lock_later_rq,2,P
 fini_debug_store_on_cpu,2,P
 flip_smm_bit,2,P
+flush_tlb_one_user,2,P
 fpstate_reset,2,P
 freq_invariance_enable,2,P
 ftrace_modify_code_direct,2,P
@@ -387,7 +388,6 @@ find_lock_lowest_rq,1,P
 find_microcode_in_initrd,1,P
 find_oprom,1,P
 fixup_ht_bug,1,P
-flush_tlb_one_user,1,P
 force_exit_sig,1,P
 forward_event_to_ibs,1,P
 fpu__exception_code,1,P
@@ -614,6 +614,7 @@ spec_ctrl_current,1,P
 speculation_ctrl_update_current,1,P
 split_mem_range,1,P
 spurious_kernel_fault,1,P
+spurious_kernel_fault_check,1,P
 start_kernel,1,P
 start_sync_check_timer,1,P
 stop_machine_cpuslocked,1,P

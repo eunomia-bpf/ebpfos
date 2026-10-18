@@ -1,14 +1,14 @@
-**3,264 completed;1,825 compiled.** [All phase classes/owners](frontier-phases.csv).
+**3,328 completed;1,862 compiled.** [All phase classes/owners](frontier-phases.csv).
 
 | Phase | Leading first stop | Functions | Owner |
 |---|---|---:|---|
-| compile | native-boundary: outside original function lacks a checked native binding | 645 | P |
-| compile | native-boundary: source ABI differs from matching-image FUNC_PROTO | 517 | P |
-| compile | kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 230 | U |
+| compile | native-boundary: outside original function lacks a checked native binding | 648 | P |
+| compile | native-boundary: source ABI differs from matching-image FUNC_PROTO | 532 | P |
+| compile | kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 239 | U |
 | compile | assembly: opcode=POP64r; memory instruction requires its lowering: POP64r | 12 | P |
 | compile | codegen: unsupported argument ABI | 6 | V |
 | compile | assembly: pointer exchange requires source alignment and typed pointer storage | 4 | V |
-| compiled load | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 174 | V |
+| compiled load | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 176 | V |
 | compiled load | ownership: # must be referenced or trusted | 71 | U |
 | compiled load | unresolved_symbol: unresolved extern or call binding | 48 | P |
 | compiled load | other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #) | 46 | V |
