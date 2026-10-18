@@ -510,15 +510,17 @@ def collect():
             [r['function']for r in ff if r.get('execution_hits','').isdigit()and int(r['execution_hits'])>0])
     # RT source-list runs use the same checked named receipts as other lanes.
     # They add scoped arrivals without replacing the earlier RT cohort.
-    for path in sorted((ROOT/'experiments/rt-live').glob('*-data/live/functions.csv')):
-        analysis=path.parent.parent.with_name(path.parent.parent.name.removesuffix('-data')+'-analysis.md')
+    for path in sorted((ROOT/'experiments/rt-live').glob('*-data/**/live/functions.csv')):
+        data=next(parent for parent in path.parents if parent.parent==ROOT/'experiments/rt-live')
+        analysis=data.with_name(data.name.removesuffix('-data')+'-analysis.md')
+        cohort='-'.join(path.parent.parent.relative_to(data.parent).parts)
         try:
             ff,mm=checked_cohort(path.parent)
             run=raw_reference(analysis.read_text())
             if run is None:raise ValueError('missing raw run citation')
         except (OSError,ValueError,KeyError,AssertionError)as e:
             pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused RT named source cohort',detail=type(e).__name__));continue
-        add('RT-named-'+path.parent.parent.name,'RT',path,analysis,run,ff,mm,named_cohort_observations(path.parent,ff))
+        add('RT-named-'+cohort,'RT',path,analysis,run,ff,mm,named_cohort_observations(path.parent,ff))
     for path in sorted((ROOT/'experiments/u-imports').glob('*/live/functions.csv')):
         try:ff,mm=checked_cohort(path.parent)
         except (OSError,ValueError,KeyError,AssertionError)as e:

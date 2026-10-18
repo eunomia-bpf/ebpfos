@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""__probestub_file_check_and_advance_wb_err"", ""__probestub_xdp_bulk_tx"", ""__probestub_xdp_exception"", ""__x64_sys_ni_syscall""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""__probestub_file_check_and_advance_wb_err"", ""__probestub_xdp_bulk_tx"", ""__probestub_xdp_exception"", ""__x64_sys_ni_syscall""]"
+3,rollback,0,0,False,False,[]

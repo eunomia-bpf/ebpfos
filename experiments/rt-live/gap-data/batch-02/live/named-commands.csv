@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""atkbd_set_force_release"", ""bad_file_open"", ""bad_inode_atomic_open"", ""bad_inode_tmpfile"", ""bpf_jit_compile"", ""bpf_stats_release"", ""bpf_struct_ops_link_release"", ""bpffs_obj_open"", ""con_close"", ""con_open"", ""cpuidle_use_deepest_state"", ""exclusive_event_installable"", ""faux_device_destroy""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""atkbd_set_force_release"", ""bad_file_open"", ""bad_inode_atomic_open"", ""bad_inode_tmpfile"", ""bpf_jit_compile"", ""bpf_stats_release"", ""bpf_struct_ops_link_release"", ""bpffs_obj_open"", ""con_close"", ""con_open"", ""cpuidle_use_deepest_state"", ""exclusive_event_installable"", ""faux_device_destroy""]"
+3,rollback,0,0,False,False,[]

@@ -84,8 +84,14 @@ def collect(run,ready,directory):
    data=read(arm,'workload-'+r['phase']+'.log');workload.append(dict(arm=arm,phase=r['phase'],rc=r['rc'],bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
  write(directory/'named-workload.csv',workload)
  patches=table('compiled','entry-bytes.csv');write(directory/'entry-bytes.csv',patches)
- counts=table('compiled','call-counts.csv');write(directory/'call-counts.csv',counts,['function','version','cpu','calls'])
- attachments=table('compiled','sample-attachments.csv');write(directory/'sample-attachments.csv',attachments,['function','version','slot','rc'])
+ # Probe-free batches intentionally export neither observer table. Keep
+ # their costs/calls unmeasured; a partially exported observer still fails.
+ observed_files=[run/'compiled'/(name+'.gz')for name in ['call-counts.csv','sample-attachments.csv']]
+ if any(path.exists()for path in observed_files):
+  counts=table('compiled','call-counts.csv');attachments=table('compiled','sample-attachments.csv')
+ else:counts=[];attachments=[]
+ write(directory/'call-counts.csv',counts,['function','version','cpu','calls'])
+ write(directory/'sample-attachments.csv',attachments,['function','version','slot','rc'])
  observed={r['function']for r in attachments if r['rc']=='0'};hits=Counter()
  for row in counts:
   assert row['function']in observed and row['version']=='1' and int(row['calls'])>=0

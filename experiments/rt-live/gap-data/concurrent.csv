@@ -1,0 +1,15 @@
+function,committed,sources
+fn_lastcons,True,experiments/p-asm-files/binding-final-20261018/live/functions.csv
+fn_null,True,experiments/p-asm-files/binding-final-20261018/live/functions.csv
+i8042_enable_mux_ports,True,experiments/p-asm-files/binding-final-20261018/live/functions.csv
+i8042_set_mux_mode,True,experiments/p-asm-files/binding-final-20261018/live/functions.csv
+i8042_shutdown,True,experiments/p-asm-files/binding-final-20261018/live/functions.csv
+intel_pstate_verify_cpu_policy,True,experiments/p-asm-files/binding-final-20261018/live/functions.csv
+k_cons,True,experiments/p-asm-files/binding-final-20261018/live/functions.csv
+power_supply_battery_info_get_prop,True,experiments/p-asm-files/binding-final-20261018/live/functions.csv
+putconsxy,True,experiments/p-asm-files/binding-final-20261018/live/functions.csv
+random_write_iter,True,experiments/p-asm-files/binding-final-20261018/live/functions.csv
+serial8250_fifo_wait_for_lsr_thre,True,experiments/p-asm-files/binding-final-20261018/live/functions.csv
+serial_putc,True,experiments/p-asm-files/binding-final-20261018/live/functions.csv
+update_region,True,experiments/p-asm-files/binding-final-20261018/live/functions.csv
+vcs_scr_writew,True,experiments/p-asm-files/binding-final-20261018/live/functions.csv

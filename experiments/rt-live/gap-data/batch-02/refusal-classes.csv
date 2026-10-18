@@ -1,0 +1,24 @@
+category,functions
+native-entry: replacement_result_not_scalar_or_void,57
+native-entry: outside_live_core_text,46
+needs_register_abi_lowering,37
+missing_source_or_native_entry,32
+program_load:btf_prototype,25
+native-entry: no_entry_trace_site,23
+program_load:koperation_registration,20
+runtime_targets_unestablished,19
+native-entry: emitted_native_contract_argument_2,18
+native-entry: emitted_native_contract_argument_1,15
+native-text-variants: 1,15
+logical_argument_layout,15
+native-entry: emitted_native_contract_argument_0,12
+poison_control,9
+native-boundary: -6,8
+nonregister_argument,5
+physical_result_register,5
+logical_result_layout,3
+native-entry: native_symbol,2
+emit: 1,2
+native_omits_used_formal,1
+program_load:program_context,1
+image-link: 7,1

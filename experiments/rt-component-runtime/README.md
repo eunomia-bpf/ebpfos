@@ -29,6 +29,17 @@ python3 tools/rt.py batch --snapshot FUNCTIONS.json --build-inputs INPUTS.json \
   --work .build/RT/batch --out results/RT-batch --retire-staging
 ```
 
+Verified offer lists enter through `python3 tools/rt.py intake --help`; it
+materializes every named source and preserves its writer authority and source
+BTF contract. `compile` prepares those offers; `batch` loads/verifies and
+links every emitted entry. No module/site filter is implicit. Use
+`python3 tools/rt.py report-batch --help` to extract checked named receipts,
+a refusal for every offered name, and the deduplicated headline against a
+baseline `{"baseline":[{"function":"existing_name"}]}`. Repeated
+`--previous-linked FUNCTIONS.csv` includes earlier batches. The
+[1,453-offer gap](../rt-live/gap-analysis.md) uses this entry point throughout.
+Probe-free batches leave calls and per-call costs unmeasured.
+
 `batch` defaults to the named service. One snapshot performs link-all, unlink,
 and two rollbacks. Multiple `--snapshot` arguments offer new/changed candidates
 from each successive snapshot through the same resident service, then unlink,

@@ -1,0 +1,2 @@
+previous_union,new_count,new_names,linked_union,offered,prepared,linked_here,refused,scope
+3326,13,atkbd_set_force_release;bad_file_open;bad_inode_atomic_open;bad_inode_tmpfile;bpf_jit_compile;bpf_stats_release;bpf_struct_ops_link_release;bpffs_obj_open;con_close;con_open;cpuidle_use_deepest_state;exclusive_event_installable;faux_device_destroy,3339,384,59,13,371,checked named-cohort union; not simultaneous whole-image activation

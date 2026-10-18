@@ -428,3 +428,17 @@ The [October18 P final-census binding continuation/CSV](../../experiments/p-asm-
 
 
 The same [P707-caller checkpoint/CSV](../../experiments/p-asm-files/binding-final-20261018/analysis.md) also shows the consequence of cleaning up during extraction:84 produced but unconsumed unit files disappear. Finish the producer and regenerate those84 selected inputs from the unchanged canonical source before aligning all707 and launching either compiler arm. The partial manifest earns no compilation/KVM credit;the original and corrected host diagnostics remain compressed with the paired run.
+
+
+## RT full-gap recurrence (2026-10-18)
+
+The [whole-gap replay](../../experiments/rt-live/gap-analysis.md) freezes4,431
+complete offers:2,978 overlap the3,322 linked union and1,453 do not. Simple
+headline subtraction gives the wrong backlog. All offers prepare,171 emit,
+and42 link at their real entries;233 stronger argument-zero contracts remain
+the leading entry refusal. The native-entry verifier also has a different
+context from the producer's syscall load. Body admission is not an entry
+contract or execution witness. A probe-free successful cohort exports neither
+observer table;the shared reader keeps costs/calls unmeasured and still rejects
+a partial observer export. Candidate diagnostics map through actual catalog
+dispatch and journal records because some terminating logs omit root names.
