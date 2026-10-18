@@ -1,7 +1,7 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,2127,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1094,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,510,U
+compile,native-boundary: outside original function lacks a checked native binding,2170,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1095,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,513,U
 compile,codegen: unsupported argument ABI,59,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,17,V
 compile,codegen: BPF stack limit exceeded,14,U
@@ -24,15 +24,15 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,497,V
-compiled load,ownership: # must be referenced or trusted,369,U
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,499,V
+compiled load,ownership: # must be referenced or trusted,371,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,166,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',163,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',164,V
+compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",118,V
 compiled load,other: pointer store: destination is not writable,118,V
-compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",117,V
 compiled load,other: # type=scalar expected=fp,110,V
 compiled load,unresolved_symbol: unresolved extern or call binding,96,P
-compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),77,V
+compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),78,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
 compiled load,memory_bounds: access beyond BTF type bounds,71,V
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",66,V
@@ -65,6 +65,7 @@ compiled load,btf_prototype: Arg## type STRUCT in <function>() is not supported 
 compiled load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,6,V
 compiled load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 compiled load,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,5,V
+compiled load,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",5,V
 compiled load,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",5,V
 compiled load,other: cannot access ptr member module with moff # in struct (anon) with off # size #,5,V
 compiled load,other: kernel function notifier_chain_register args## pointer type PTR  is not supported,5,V
@@ -74,7 +75,6 @@ compiled load,return_abi: At subprogram exit the register # is not a scalar valu
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),5,V
 compiled load,offset_bounds: value -# makes mem pointer be out of bounds,4,V
 compiled load,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,4,V
-compiled load,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,V
 compiled load,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,4,V
 compiled load,other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,4,V
 compiled load,other: kernel function sized_strscpy args## pointer type INT char is not supported,4,V
