@@ -2,7 +2,7 @@
 
 The complete827-function [strict cut](../analysis.md) records814 compiled/366 own-body admitted/82 closure-complete within its declared native boundary. Compiler`85458724568bcbb21a4d5da5b9098a91accbf564`,image`8d4d72fceb7a7513304ffbf6582bb8781b7c008289518b5f41fd6ae06581dad0`;the [source table](functions.csv) retains actual scoped IDs,causes and PCs. Earlier open-cut verdicts remain in their own directory,unchanged by this join.
 
-**522 compiled functions lack a checked link receipt in the current union:330 own-body refusals/85 not checked/107 own-body admitted.** [Every join](link-join.csv). Links are a union across images and contexts;0 linked scheduler names do not compile in this strict source recipe. Earlier verified bindings are not invalidated by that difference. Latest measured entry refusals retain their source run and may use another image/graph;they identify observed obligations,not an isolated compiler delta or a new same-context result.
+**523 compiled functions lack a checked link receipt in the current union:330 own-body refusals/86 not checked/107 own-body admitted.** [Every join](link-join.csv). Links are a union across images and contexts;0 linked scheduler names do not compile in this strict source recipe. Earlier verified bindings are not invalidated by that difference. Latest measured entry refusals retain their source run and may use another image/graph;they identify observed obligations,not an isolated compiler delta or a new same-context result.
 
 | Normalized compiled-gap cause | Functions | Owner |
 |---|---:|---|

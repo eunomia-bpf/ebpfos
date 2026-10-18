@@ -293,7 +293,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 3992,cpu_idle_poll_ctrl,1,admitted,0,,,,,True,True
 3994,cpu_in_idle,1,admitted,0,,,,,True,True
 4329,cpu_smt_flags,1,admitted,0,,,,,True,True
-3995,cpu_startup_entry,1,not_checked,-2,dependency not compiled,,,P / U / V / SC,True,False
+3995,cpu_startup_entry,1,not_checked,-2,dependency not compiled,,,P / U / V / SC,False,False
 3924,cpu_util,1,admitted,0,,,,,False,False
 3943,cpu_util_cfs,1,admitted,0,,,,,True,True
 3944,cpu_util_cfs_boost,1,admitted,0,,,,,True,True

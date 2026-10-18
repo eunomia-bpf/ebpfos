@@ -182,6 +182,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4342,cpu_attach_domain,1,rejected,-13,memory_bounds: access beyond BTF type bounds,27,27,U / V,,,
 3812,cpu_curr_snapshot,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),56,56,P / V,,,
 3978,cpu_idle_poll,1,admitted,-22,,,86,,native_entry: physical_result_register,P/RT,results/wk-ready-entry-round2-20261017T180225Z/prepare
+3995,cpu_startup_entry,1,not_checked,-2,dependency not compiled,,,P / U / V / SC,,,
 3924,cpu_util,1,admitted,0,,,,,,,
 4047,cpudl_cleanup,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,10,10,U / V,,,
 4042,cpudl_clear,1,rejected,-22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,34,34,U / V,,,

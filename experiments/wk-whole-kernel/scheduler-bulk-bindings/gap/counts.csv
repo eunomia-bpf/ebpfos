@@ -1,11 +1,11 @@
 metric,value
-compiled_unlinked,522
+compiled_unlinked,523
 named_refusals_unlinked,330
-unchecked_unlinked,85
+unchecked_unlinked,86
 admitted_unlinked,107
 RT_scheduler_linked,272
 RT_linked_not_compiled_in_this_context,0
-union_scheduler_linked,292
-union_linked_compiled_this_context,292
+union_scheduler_linked,291
+union_linked_compiled_this_context,291
 union_linked_not_compiled_this_context,0
-cross_lane_linked_compiled,20
+cross_lane_linked_compiled,19
