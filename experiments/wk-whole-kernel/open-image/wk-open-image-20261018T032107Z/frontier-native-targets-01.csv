@@ -2,9 +2,9 @@ callee,measured_roots_refused,owner
 verbose,60,P
 trace_seq_printf,46,P
 on_each_cpu_cond_mask,18,P
+__bpf_prog_get,16,P
 irqentry_enter,16,P
 irqentry_exit,16,P
-__bpf_prog_get,15,P
 __htab_map_lookup_elem,15,P
 bpf_log,15,P
 delta_to_ns_safe,13,P
@@ -19,26 +19,27 @@ __anon_inode_getfd,10,P
 atomic_notifier_call_chain,10,P
 bpf_dynptr_slice_rdwr,10,P
 kstrtobool,10,P
+resilient_queued_spin_lock_slowpath,10,P
 trace_create_file,10,P
+bpf_iter_run_prog,9,P
 bpf_mark_chain_precision,9,P
 console_unlock,9,P
 htab_map_hash,9,P
 swiotlb_bounce,9,P
 __htab_map_lookup_and_delete_batch,8,P
-bpf_iter_run_prog,8,P
+bpf_map_put_with_uref,8,P
 bpf_token_capable,8,P
 copy_from_kernel_nofault_allowed,8,P
 mark_reg_unknown,8,P
 nbcon_get_cpu_emergency_nesting,8,P
 rb_event_length,8,P
-resilient_queued_spin_lock_slowpath,8,P
 tnum_strn,8,P
 __nbcon_atomic_flush_pending,7,P
 __trace_array_vprintk,7,P
 __wake_up_klogd,7,P
 alloc_ftrace_hash,7,P
 bpf_async_cancel_and_free,7,P
-bpf_map_put_with_uref,7,P
+bpf_map_free_internal_structs,7,P
 check_and_cancel_fields,7,P
 do_error_trap,7,P
 get_option,7,P
@@ -65,6 +66,7 @@ task_work_cancel_match,6,P
 trace_ignore_this_task,6,P
 update_cond_flag,6,P
 update_curr_dl,6,P
+__bpf_map_area_alloc,5,P
 __check_reg_arg,5,P
 __flush_tlb_all,5,P
 __futex_unqueue,5,P
@@ -73,8 +75,10 @@ __trace_stack,5,P
 __x86_pmu_enable_event,5,P
 avg_vruntime,5,P
 bpf_async_refcount_put,5,P
+bpf_obj_free_fields,5,P
 bpf_task_work_ctx_put,5,P
 call_rcu_tasks_generic,5,P
+copy_map_value_locked,5,P
 cpupri_set,5,P
 find_event_file,5,P
 flush_tlb_one_user,5,P
@@ -101,7 +105,6 @@ x86_match_cpu,5,P
 x86_perf_event_update,5,P
 __accumulate_pelt_segments,4,P
 __bpf_call_base,4,P
-__bpf_map_area_alloc,4,P
 __bpf_obj_drop_impl,4,P
 __bpf_strnstr,4,P
 __check_ptr_off_reg,4,P
@@ -121,11 +124,10 @@ bpf_get_btf_vmlinux,4,P
 bpf_link_get_from_fd,4,P
 bpf_link_put,4,P
 bpf_lru_push_free,4,P
-bpf_map_free_internal_structs,4,P
+bpf_map_meta_free,4,P
 bpf_mem_alloc,4,P
 bpf_mem_free,4,P
 bpf_mkobj_ops,4,P
-bpf_obj_free_fields,4,P
 bpf_task_work_cancel_and_free,4,P
 bpf_token_get_from_fd,4,P
 bpf_tracing_func_proto,4,P
@@ -133,7 +135,6 @@ btf_type_skip_modifiers,4,P
 cap_task_fix_setuid,4,P
 check_mem_access,4,P
 clockevents_config,4,P
-copy_map_value_locked,4,P
 desc_read,4,P
 desc_update_last_finalized,4,P
 device_initialize,4,P
@@ -148,6 +149,7 @@ mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 nbcon_kthreads_wake,4,P
 perf_aux_output_begin,4,P
+perf_event_read_local,4,P
 print_verifier_state,4,P
 rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
@@ -168,15 +170,18 @@ x86_add_exclusive,4,P
 __add_hash_entry,3,P
 __amd_pmu_enable_all,3,P
 __arg_track_join,3,P
+__bpf_prog_map_compatible,3,P
 __bpf_strncasecmp,3,P
 __copy_xstate_to_uabi_buf,3,P
 __die_body,3,P
 __die_header,3,P
 __e820__range_update,3,P
+__fd_array_map_delete_elem,3,P
 __ftrace_hash_move,3,P
 __graph_entry,3,P
 __kernel_physical_mapping_init,3,P
 __nbcon_atomic_flush_pending_con,3,P
+__pcpu_freelist_pop,3,P
 __raw_xsave_addr,3,P
 __rb_inc_dec_mapped,3,P
 __reset_stat_session,3,P
@@ -198,6 +203,7 @@ assign_vector_locked,3,P
 attach_type_to_prog_type,3,P
 bpf_add_kfunc_desc,3,P
 bpf_any_put,3,P
+bpf_fd_array_map_clear,3,P
 bpf_find_containing_subprog,3,P
 bpf_free_verifier_state,3,P
 bpf_get_inode,3,P
@@ -228,6 +234,7 @@ do_no_restart_syscall,3,P
 dynptr_type_str,3,P
 entity_lag,3,P
 event_trigger_print,3,P
+fd_array_map_free,3,P
 fgraph_retrieve_parent_data,3,P
 find_lowest_rq,3,P
 fixup_vdso_exception,3,P
@@ -260,7 +267,6 @@ microcode_loader_disabled,3,P
 pat_pagerange_is_ram,3,P
 pcpu_copy_value,3,P
 pebs_update_adaptive_cfg,3,P
-perf_event_read_local,3,P
 perf_sched_cb_dec,3,P
 perf_sched_cb_inc,3,P
 pidfd_get_pid,3,P
@@ -322,6 +328,7 @@ __bad_area_nosemaphore,2,P
 __bitmap_andnot,2,P
 __bitmap_weight,2,P
 __bpf_arch_text_poke,2,P
+__bpf_array_map_seq_show,2,P
 __bpf_async_init,2,P
 __bpf_dynptr_read,2,P
 __bpf_get_stack,2,P
@@ -330,7 +337,6 @@ __bpf_link_seq_show,2,P
 __bpf_list_add,2,P
 __bpf_list_del,2,P
 __bpf_map_seq_show,2,P
-__bpf_prog_map_compatible,2,P
 __bpf_prog_seq_show,2,P
 __bpf_strtoull,2,P
 __bts_event_start,2,P
@@ -374,7 +380,7 @@ __migrate_task,2,P
 __modify_ftrace_direct,2,P
 __p4_pmu_enable_event,2,P
 __pause_named_trigger,2,P
-__pcpu_freelist_pop,2,P
+__pcpu_freelist_push,2,P
 __regset_get,2,P
 __remove_instance,2,P
 __rt_mutex_slowtrylock,2,P
@@ -407,6 +413,7 @@ amd_pmu_lbr_reset,2,P
 amd_pmu_v2_disable_all,2,P
 amd_pmu_wait_on_overflow,2,P
 arch_exit_to_user_mode_prepare.842,2,P
+array_map_alloc,2,P
 async_run_entry_fn,2,P
 bad_area_nosemaphore,2,P
 bh_worker,2,P
@@ -427,7 +434,8 @@ bpf_lru_pop_free,2,P
 bpf_map_free_deferred,2,P
 bpf_map_get_curr_or_next,2,P
 bpf_map_get_with_uref,2,P
-bpf_map_meta_free,2,P
+bpf_map_init_from_attr,2,P
+bpf_map_meta_alloc,2,P
 bpf_mem_alloc_destroy,2,P
 bpf_mem_alloc_init,2,P
 bpf_mem_free_rcu,2,P
@@ -640,6 +648,7 @@ pcpu_init_value,2,P
 pebs_update_state,2,P
 percpu_counter_destroy_many,2,P
 perf_allow_kernel,2,P
+perf_event_get,2,P
 perf_ibs_pmu_init,2,P
 perf_pmu_register,2,P
 perf_sample_event_took,2,P
@@ -784,12 +793,14 @@ __apic_intr_mode_select,1,P
 __bad_area,1,P
 __bitmap_clear,1,P
 __bpf_arch_ibpb,1,P
+__bpf_event_entry_free,1,P
 __bpf_map_inc_not_zero,1,P
 __bpf_prog_array_free_sleepable_cb,1,P
 __bpf_prog_enter_sleepable_recur,1,P
 __bpf_prog_exit_sleepable_recur,1,P
 __bpf_prog_ret0_warn,1,P
 __bpf_prog_select_runtime,1,P
+__btf_type_int_is_regular,1,P
 __check_mem_access,1,P
 __checkparam_dl,1,P
 __collect_linked_regs,1,P
@@ -872,7 +883,6 @@ __intel_pmu_pebs_enable,1,P
 __intel_shared_reg_get_constraints,1,P
 __kmalloc_large_noprof,1,P
 __lapic_update_tsc_freq,1,P
-__pcpu_freelist_push,1,P
 __percpu_counter_compare,1,P
 __ptrace_detach,1,P
 __ptrace_link,1,P
@@ -963,6 +973,7 @@ arg_join_imprecise,1,P
 arg_merge_offsets,1,P
 arg_to_dynptr_type,1,P
 arg_track_eq,1,P
+array_map_alloc_check,1,P
 assign_managed_vector,1,P
 assign_scalar_id_before_mov,1,P
 async_schedule_node_domain,1,P
@@ -970,6 +981,7 @@ bad_area_access_error,1,P
 boot_params_ksysfs_init,1,P
 bp_init_aperfmperf,1,P
 bpf_adj_delta_to_imm,1,P
+bpf_arch_poke_desc_update,1,P
 bpf_async_irq_worker,1,P
 bpf_async_process_op,1,P
 bpf_base_func_proto,1,P
@@ -1006,6 +1018,7 @@ bpf_iter_new_fd,1,P
 bpf_jit_alloc_exec,1,P
 bpf_jit_alloc_exec_limit,1,P
 bpf_jit_blind_constants,1,P
+bpf_jit_bypass_spec_v1,1,P
 bpf_jit_inlines_helper_call,1,P
 bpf_jit_supports_far_kfunc_call,1,P
 bpf_link_by_id,1,P
@@ -1020,9 +1033,8 @@ bpf_map_alloc_id,1,P
 bpf_map_do_batch,1,P
 bpf_map_free_rcu_gp,1,P
 bpf_map_get_fd_by_id,1,P
-bpf_map_init_from_attr,1,P
 bpf_map_iter_init,1,P
-bpf_map_meta_alloc,1,P
+bpf_map_meta_equal,1,P
 bpf_map_update_value,1,P
 bpf_mem_alloc_set_dtor,1,P
 bpf_mprog_detach_empty,1,P
@@ -1642,7 +1654,6 @@ perf_assign_events,1,P
 perf_aux_output_skip,1,P
 perf_event_addr_filters_sync,1,P
 perf_event_create_kernel_counter,1,P
-perf_event_get,1,P
 perf_event_print_debug,1,P
 perf_event_set_bpf_prog,1,P
 perf_ftrace_function_call,1,P
@@ -1697,6 +1708,7 @@ probe_sched_wakeup,1,P
 proc_clear_tty,1,P
 process_fetch_insn_bottom,1,P
 process_srcu,1,P
+prog_array_map_clear_deferred,1,P
 prog_assoc_struct_ops,1,P
 prog_stream_read,1,P
 pt_buffer_fini_topa,1,P
@@ -1754,6 +1766,7 @@ release_lbr_buffers,1,P
 release_lock_state,1,P
 release_probe,1,P
 reload_ucode_amd,1,P
+remap_vmalloc_range_partial,1,P
 reserve_ds_buffers,1,P
 reserve_evntsel_nmi,1,P
 reserve_lbr_buffers,1,P
