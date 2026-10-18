@@ -69,12 +69,25 @@ failed offers leave it selected. `bindings` reports session-local candidate
 indices, not a verification credential. Without a catalog, a link uses the
 startup offers and keeps already selected bindings.
 
-Global scope accepts new names from later catalogs. An explicit offer for a
-resident name returns `version_refresh_unsupported` (-95), preserving the old
-binding; global same-name replacement is not implemented by this extension.
-[Catalog refresh evidence](../rt-live/named-refresh-analysis.md) includes the
-refusal and both successful paths. No application effects are inverted by a
-code-only rollback.
+Global scope also replaces resident names from an explicit catalog. Each
+new candidate undergoes the same current-image load and complete L1 entry
+checks. An active journal stages its inactive generation and switches the
+direct target. After unlink, a cold inactive journal binds the requested version
+from native, without briefly activating an old version to prepare it. Logical
+version leases survive reuse of the two physical slots, so deep rollback can
+restage earlier versions. Status `bindings` reports both logical `candidate`
+and diagnostic `physical` slot; those numbers need not agree. This uses the
+existing L1 prepare/switch operations and adds nothing to ordinary calls.
+[Global version evidence](../rt-live/global-refresh-analysis.md) supersedes the
+earlier explicit resident-refresh refusal in the
+[catalog checkpoint](../rt-live/named-refresh-analysis.md). No application
+effects are inverted by a code-only rollback.
+
+For a deliberate negative case, batch commands may declare `expect_errno`
+(default0). The reader requires that exact reply, successful recovery and no
+pending transaction; a refused command cannot report applied changes. History
+is checked by logical bindings, including same-name changes, rather than only
+by active names. Physical slots may differ after restoring an old version.
 
 `link_all` offers the catalog. Requests check the actual current-image verifier
 load, native entry and allowed execution context. Replies give each offered

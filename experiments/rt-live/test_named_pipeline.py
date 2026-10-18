@@ -34,3 +34,25 @@ with tempfile.TemporaryDirectory()as temporary:
   else:raise AssertionError(file)
   path.write_bytes(old)
  print('Protocol/differential controls passed:',checks)
+
+# Same-name updates are transactions even while the active name set is fixed.
+# Physical slots may change when restoring a retained logical version.
+with tempfile.TemporaryDirectory()as temporary:
+ root=Path(temporary);commands=[dict(op='link_all'),dict(op='link',functions=['body']),dict(op='rollback'),dict(op='rollback')]
+ for arm in ['native','compiled']:
+  packed(root/arm/'controller.rc.gz',b'0');count=1 if arm=='native'else 5
+  packed(root/arm/'workload-status.csv.gz',('phase,rc\n'+''.join(f'{i},0\n'for i in range(count))).encode())
+  for i in range(count):packed(root/arm/f'workload-{i}.log.gz',b'equal\n')
+ replies=[]
+ for i,(command,version)in enumerate(zip(commands,[1,2,1,0])):
+  replies.append(dict(op=command['op'],errno=0,recovery_errno=0,recovery_pending=False,active=['body']if version else[],bindings=[dict(function='body',candidate=version,physical=2)]if version else[],functions=[dict(function='body',candidate=version,applied=True,errno=0)]if i<2 else[]))
+ packed(root/'compiled/entry-bytes.csv.gz',b'matched\n1\n')
+ def verify():
+  packed(root/'compiled/command-replies.jsonl.gz',''.join(json.dumps(r)+'\n'for r in replies).encode())
+  with contextlib.redirect_stdout(io.StringIO()):check_named(root,'compiled',commands)
+ verify()
+ replies[2]['bindings'][0]['candidate']=2
+ try:verify()
+ except RuntimeError:pass
+ else:raise AssertionError('wrong restored version accepted')
+ print('Same-name version history controls passed: 2')

@@ -15,150 +15,184 @@ static int rt_link_transition(Loaded &manager,rt_entry_request &r,unsigned from,
  return rc;
 }
 class RtFunctionLinkService {
- struct Member {Candidate source;Loaded manager;rt_entry_request request{};unsigned state=0;};
+ struct Version {Loaded program;Binding binding;};
+ struct Journal {Loaded manager;rt_entry_request request{};Candidate source{};unsigned state=0,slots[2]={0,0};};
+ struct Member {Candidate source{};std::vector<Version> versions;std::vector<std::unique_ptr<Journal>> journals;Journal *current=nullptr;unsigned selected=0;bool published=false;};
  struct Change {std::string name;unsigned before,after;};
- struct Outcome {std::string name,reason,stage;int result=0;};
+ struct Outcome {std::string name,reason,stage;int result=0;unsigned version=0;};
  const llvm::json::Array &catalog;btf *native;std::string manager_path,output;
  std::map<std::string,std::unique_ptr<Member>> members;
  std::vector<std::vector<Change>> history;std::vector<Change> pending;
- std::ofstream journal,patches;RtObserver observer;bool observing=false;
- unsigned serial=0;
+ std::ofstream journal,patches;RtObserver observer;bool observing=false;unsigned serial=0;
  static const char *link_reason(int rc){
   if(rc==-ENOENT)return "missing_native_entry";
   if(rc==-EOPNOTSUPP)return "execution_context";
   if(rc==-EPROTOTYPE||rc==-EINVAL||rc==-ERANGE)return "entry_check";
   return "runtime_refusal";
  }
+ int state(Member &m){
+  auto &j=*m.current;int actual=j.request.state;
+  if(actual<0||actual>2)return -EUCLEAN;
+  if(actual&&(!j.slots[actual-1]||j.slots[actual-1]>m.versions.size()))return -EUCLEAN;
+  j.state=actual;m.selected=actual?j.slots[actual-1]:0;return 0;
+ }
+ int query(Member &m,const std::string &label){
+  auto &j=*m.current;j.request.operation=2;int rc=request(j.manager,j.request,journal,label);return rc?rc:state(m);
+ }
  int inspect(Member &m,const std::string &label){
-  return !m.source.ip||code(m.manager,m.request,journal,patches,m.source,m.state,label)?0:-EIO;
+  auto &j=*m.current;
+  // A cold journal can refer to a site owned by another client. If our
+  // publication refused, that owner's later unlink is legal; its old bytes
+  // are not our native baseline to enforce at shutdown.
+  if(!j.state&&!m.published)return 0;
+  return !j.source.ip||code(j.manager,j.request,journal,patches,j.source,j.state,label)?0:-EIO;
+ }
+ int open_journal(Member &m,unsigned version,std::string &stage){
+  auto &v=m.versions.at(version-1);auto j=std::make_unique<Journal>();j->source=m.source;
+  j->source.first_target=j->source.second_target=v.binding.target;j->source.bindings[0]=j->source.bindings[1]=v.binding;
+  j->slots[0]=j->slots[1]=version;std::string prefix=output+"/journal"+std::to_string(++serial);
+  stage="manager_load";j->manager=load(manager_path.c_str(),nullptr,nullptr,prefix);
+  if(j->manager.rc){int rc=j->manager.rc;close(j->manager);return rc;}
+  auto &r=j->request;r.count=1;r.entries[0]={m.source.entry.native_function,v.binding.id,v.binding.fd,v.binding.fd};
+  stage="cold_link";int rc=request(j->manager,r,journal,"prepare-"+m.source.name+"-v"+std::to_string(version));
+  // Only the initial, unowned entry supplies the baseline. A later cold
+  // journal is prepared while our old compiled version can still be active.
+  if(!rc&&m.journals.empty()&&m.source.ip){stage="entry_readback";r.operation=5;r.probe_address=m.source.ip;
+   rc=request(j->manager,r,journal,"original-"+m.source.name);
+   if(!rc)rc=r.probe_result;
+   if(!rc){m.source.before[0]=r.probe_first;m.source.before[1]=r.probe_second;}}
+  if(rc){r.operation=3;request(j->manager,r,journal,"refused-close-"+m.source.name);close(j->manager);return rc;}
+  j->source.before[0]=m.source.before[0];j->source.before[1]=m.source.before[1];
+  if(!m.current)m.current=j.get();m.journals.push_back(std::move(j));return 0;
  }
  int change(Member &m,unsigned to,const std::string &label){
-  int rc=rt_link_transition(m.manager,m.request,m.state,to,journal,label);
-  if(m.request.state<0||m.request.state>1)return rc?rc:-EUCLEAN;
-  m.state=m.request.state;int checked=inspect(m,label);return rc?rc:checked;
+  if(to>m.versions.size())return -EINVAL;
+  if(to&&m.current->state==0){
+   // No old compiled frame is introduced just to stage from native. Use an
+   // already prepared inactive journal, or construct one for this version.
+   Journal *ready=nullptr;
+   for(auto &j:m.journals)if(!j->state&&(j->slots[0]==to||j->slots[1]==to)){ready=j.get();break;}
+   if(!ready){std::string stage;int rc=open_journal(m,to,stage);if(rc)return rc;ready=m.journals.back().get();}
+   m.current=ready;
+  }
+  auto &j=*m.current;unsigned physical=0;
+  if(to){
+   if(j.state&&j.slots[j.state-1]==to)physical=j.state;
+   else if(j.slots[0]==to)physical=1;
+   else if(j.slots[1]==to)physical=2;
+   else{
+    if(!j.state)return -EUCLEAN;
+    physical=3-j.state;auto &binding=m.versions[to-1].binding;
+    auto &r=j.request;r.operation=6;r.from=j.state;r.count=1;
+    r.entries[0]={m.source.entry.native_function,binding.id,binding.fd,binding.fd};
+    // A failed reply may follow a successful inactive-slot update. Mark the
+    // slot unknown BEFORE dispatch; only a fresh acknowledged prepare makes
+    // it selectable. The active slot and all version leases stay intact.
+    j.slots[physical-1]=0;int rc=request(j.manager,r,journal,label+"-prepare");
+    if(rc)return rc;if(r.state!=int(j.state))return -EUCLEAN;
+    j.slots[physical-1]=to;j.source.bindings[physical-1]=binding;
+    if(physical==1)j.source.first_target=binding.target;else j.source.second_target=binding.target;
+   }
+  }
+  if(!j.state&&physical&&!m.published&&m.source.ip){
+   // A refused first publication may have observed a peer's jump. Refresh
+   // the unowned baseline on a later attempt, after that peer can leave.
+   auto &r=j.request;r.operation=5;r.probe_address=m.source.ip;
+   int rc=request(j.manager,r,journal,label+"-baseline");if(rc||r.probe_result)return rc?rc:r.probe_result;
+   m.source.before[0]=r.probe_first;m.source.before[1]=r.probe_second;
+   for(auto &owned:m.journals){owned->source.before[0]=r.probe_first;owned->source.before[1]=r.probe_second;}
+  }
+  int rc=rt_link_transition(j.manager,j.request,j.state,physical,journal,label);
+  int observed=state(m);if(observed)return rc?rc:observed;
+  if(j.state)m.published=true;
+  int checked=inspect(m,label);return rc?rc:checked;
  }
  int recover(){
   while(!pending.empty()){
    auto &c=pending.back();auto &m=*members.at(c.name);
-   // Read actual state even if the previous transport did not acknowledge it.
-   m.request.operation=2;int rc=request(m.manager,m.request,journal,"recover-state-"+c.name);
-   if(rc||m.request.state<0||m.request.state>1)return rc?rc:-EUCLEAN;
-   m.state=m.request.state;rc=change(m,c.before,"recover-"+c.name);if(rc)return rc;
-   pending.pop_back();
+   int rc=query(m,"recover-state-"+c.name);if(rc)return rc;
+   rc=change(m,c.before,"recover-"+c.name);if(rc)return rc;pending.pop_back();
   }return 0;
  }
  Outcome prepare(const std::string &name,const llvm::json::Array &offers,bool refresh=false){
-  if(members.count(name))return refresh?Outcome{name,"version_refresh_unsupported","catalog",-EOPNOTSUPP}:Outcome{name,"ready","resident",0};
+  auto found=members.find(name);
+  if(found!=members.end()&&!refresh)return {name,"ready","resident",0,found->second->selected?found->second->selected:1};
   int nid=btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC);
   if(nid<=0)return {name,"missing_native_entry","native_entry",-ENOENT};
   const llvm::json::Object *row=nullptr;
-  for(auto &value:offers){auto *candidate=value.getAsObject();if(candidate&&candidate->getString("function")==name){
-   if(row)return {name,"ambiguous_candidate","catalog",-EEXIST};row=candidate;}}
+  for(auto &value:offers)if(auto *r=value.getAsObject())if(r->getString("function")==name){if(row)return {name,"ambiguous_candidate","catalog",-EEXIST};row=r;}
   if(!row||row->getString("status")!="emitted")return {name,"not_verified_current_image","catalog",-ENOENT};
-  auto object=row->getString("object"),table=row->getString("fields");
-  if(!object||!table)return {name,"invalid_candidate","catalog",-EINVAL};
-  auto m=std::make_unique<Member>();auto &c=m->source;c.name=name;c.module=row->getString("module").value_or("").str();
+  auto object=row->getString("object"),table=row->getString("fields");if(!object||!table)return {name,"invalid_candidate","catalog",-EINVAL};
   std::string prefix=output+"/candidate"+std::to_string(++serial);
-  auto candidate=rt_function_candidate(*row,native,LoadContext::native_entry,prefix);c.first=candidate.program;
-  if(candidate.result){int rc=candidate.result;bool failed=c.first.rc;close(c.first);return {name,failed?rt_candidate_load_reason(rc):"missing_compiled_export","program_load",rc};}
-  int id=candidate.compiled_id;
-  c.entry={unsigned(nid),unsigned(id),unsigned(c.first.fd),unsigned(c.first.fd)};
-  c.first_target=candidate.address;c.second_target=c.first_target;
-  c.bindings[0]={unsigned(c.first.fd),unsigned(id),c.first_target,object->str(),table->str(),prefix};
-  if(auto *site=row->getObject("site"))c.ip=site->getInteger("trace_address").value_or(0);
-  m->manager=load(manager_path.c_str(),nullptr,nullptr,prefix+"-manager");
-  if(m->manager.rc){int rc=m->manager.rc;close(m->manager);close(c.first);return {name,"runtime_refusal","manager_load",rc};}
-  auto &r=m->request;r.count=1;r.entries[0]=c.entry;
-  int rc=request(m->manager,r,journal,"prepare-"+name);
-  if(rc){
-   // An open may have executed before a transport failure. Close through the
-   // manager before releasing descriptors; the kernel retains published code.
-   r.operation=3;request(m->manager,r,journal,"refused-close-"+name);
-   close(m->manager);close(c.first);return {name,link_reason(rc),"cold_link",rc};
+  auto candidate=rt_function_candidate(*row,native,LoadContext::native_entry,prefix);
+  if(candidate.result){int rc=candidate.result;bool failed=candidate.program.rc;close(candidate.program);return {name,failed?rt_candidate_load_reason(rc):"missing_compiled_export","program_load",rc};}
+  auto fresh=std::make_unique<Member>();Member &m=found==members.end()?*fresh:*found->second;
+  if(found==members.end()){
+   m.source.name=name;m.source.module=row->getString("module").value_or("").str();m.source.entry.native_function=nid;
+   if(auto *site=row->getObject("site"))m.source.ip=site->getInteger("trace_address").value_or(0);
   }
-  if(c.ip){r.operation=5;r.probe_address=c.ip;rc=request(m->manager,r,journal,"original-"+name);
-   if(!rc&&!r.probe_result){c.before[0]=r.probe_first;c.before[1]=r.probe_second;}else rc=rc?rc:r.probe_result;}
-  if(rc||!c.first_target){r.operation=3;request(m->manager,r,journal,"invalid-close-"+name);close(m->manager);close(c.first);return {name,"entry_check","entry_readback",rc?rc:-ENOENT};}
-  if(observing)observer.attach(c.first.fd,name,1);
-  members.emplace(name,std::move(m));return {name,"ready","current_image_verified",0};
+  unsigned version=m.versions.size()+1;
+  m.versions.push_back({candidate.program,{unsigned(candidate.program.fd),unsigned(candidate.compiled_id),candidate.address,object->str(),table->str(),prefix}});
+  std::string stage;int rc=open_journal(m,version,stage);
+  if(rc){close(m.versions.back().program);m.versions.pop_back();return {name,stage=="cold_link"?link_reason(rc):"runtime_refusal",stage,rc};}
+  if(observing)observer.attach(candidate.program.fd,name,1);
+  if(found==members.end())members.emplace(name,std::move(fresh));
+  return {name,"ready","current_image_verified",0,version};
  }
- llvm::json::Array active()const{
-  llvm::json::Array result;for(auto &[name,m]:members)if(m->state)result.push_back(name);return result;
- }
+ llvm::json::Array active()const{llvm::json::Array result;for(auto &[name,m]:members)if(m->selected)result.push_back(name);return result;}
+ llvm::json::Array bindings()const{llvm::json::Array result;for(auto &[name,m]:members)if(m->selected)result.push_back(llvm::json::Object{{"function",name},{"candidate",m->selected},{"physical",m->current->state}});return result;}
 public:
  RtFunctionLinkService(const llvm::json::Array &rows,btf *types,std::string manager,std::string out):
- catalog(rows),native(types),manager_path(std::move(manager)),output(std::move(out)),
- journal(output+"/link-journal.csv"),patches(output+"/entry-bytes.csv"){
-  journal<<"step,transport_rc,result,active_version,descriptor,recovery\n";
-  patches<<"phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix\n";
+ catalog(rows),native(types),manager_path(std::move(manager)),output(std::move(out)),journal(output+"/link-journal.csv"),patches(output+"/entry-bytes.csv"){
+  journal<<"step,transport_rc,result,active_version,descriptor,recovery\n";patches<<"phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix\n";
  }
- bool observe(){
-  auto *plan=getenv("RT_LINK_COUNT_PLAN"),*object=getenv("RT_LINK_COUNT_OBJECT");
-  if(!plan&&!object)return true;if(!plan||!object)return false;
-  std::ofstream(output+"/sample-attachments.csv")<<"function,version,slot,rc\n";
-  observing=observer.open(plan,object,true,output);return observing;
- }
+ bool observe(){auto *plan=getenv("RT_LINK_COUNT_PLAN"),*object=getenv("RT_LINK_COUNT_OBJECT");if(!plan&&!object)return true;if(!plan||!object)return false;
+  std::ofstream(output+"/sample-attachments.csv")<<"function,version,slot,rc\n";observing=observer.open(plan,object,true,output);return observing;}
  llvm::json::Object execute(const llvm::json::Object &command){
-  auto operation=command.getString("op");std::string op=operation?operation->str():"";
-  llvm::json::Array outcomes;int error=0,recovery=0;bool refused=false;
+  std::string op=command.getString("op").value_or("").str();llvm::json::Array outcomes;int error=0,recovery=0;bool refused=false;
   if(op=="exec"){if(!pending.empty())return llvm::json::Object{{"op",op},{"errno",-EOWNERDEAD},{"reason","recovery_required"}};return rt_link_exec(command,output);}
-  if(op=="status"){
-   for(auto &[name,m]:members){m->request.operation=2;int rc=request(m->manager,m->request,journal,"status-"+name);
-    if(rc||m->request.state<0||m->request.state>1){error=rc?rc:-EUCLEAN;break;}m->state=m->request.state;}
-  }else if(op=="rollback"){
-   bool failed=!pending.empty();if(!failed){if(history.empty())error=-ENOENT;else{
-    for(auto c:history.back())pending.push_back({c.name,c.before,c.after});}}
+  if(op=="status"){for(auto &[name,m]:members){error=query(*m,"status-"+name);if(error)break;}}
+  else if(op=="rollback"){
+   bool failed=!pending.empty();if(!failed){if(history.empty())error=-ENOENT;else pending=history.back();}
    if(!error){error=recover();if(!error&&!failed)history.pop_back();}
   }else if(op=="link"||op=="unlink"||op=="link_all"){
    if(!pending.empty())error=-EOWNERDEAD;
    else{
-    RtCommandCatalog offered(command,catalog);
-    if(offered.error)error=offered.error;
-    if(op=="unlink"&&command.get("catalog"))error=-EINVAL;
+    RtCommandCatalog offered(command,catalog);if(offered.error)error=offered.error;if(op=="unlink"&&command.get("catalog"))error=-EINVAL;
     std::vector<std::string> names;
-    if(op=="link_all"){for(auto &item:*offered.rows)if(auto *r=item.getAsObject())if(auto name=r->getString("function"))names.push_back(name->str());}
-    else if(auto *list=command.getArray("functions")){
-     for(auto &item:*list){auto name=item.getAsString();if(!name){error=-EINVAL;break;}names.push_back(name->str());}
-    }else error=-EINVAL;
+    if(op=="link_all"){for(auto &v:*offered.rows)if(auto *r=v.getAsObject())if(auto name=r->getString("function"))names.push_back(name->str());}
+    else if(auto *list=command.getArray("functions")){for(auto &v:*list){auto name=v.getAsString();if(!name){error=-EINVAL;break;}names.push_back(name->str());}}else error=-EINVAL;
     std::vector<Outcome> results;std::vector<Change> changes;std::set<std::string> seen;
-    // Complete checks for every requested name before any binding changes.
     if(!error)for(auto &name:names){
      if(!seen.insert(name).second){results.push_back({name,"duplicate_request","selection",0});continue;}
      auto found=members.find(name);Outcome result{name,"ready","resident",0};
      if(op!="unlink")result=prepare(name,*offered.rows,offered.supplied());
-     else if(found==members.end()){
-      if(btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC)<=0)result={name,"missing_native_entry","native_entry",-ENOENT};
-      else result={name,"not_owned","selection",0};
-     }
+     else if(found==members.end())result=btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC)<=0?Outcome{name,"missing_native_entry","native_entry",-ENOENT}:Outcome{name,"not_owned","selection",0};
      found=members.find(name);
-     if(result.result){refused=true;}
+     if(result.result)refused=true;
      else if(found!=members.end()){
-      unsigned to=op=="unlink"?0:1;auto &m=*found->second;
-      if(m.state==to)result.reason=to?"already_linked":"already_native";
-      else changes.push_back({name,m.state,to});
+      unsigned to=op=="unlink"?0:result.version;auto &m=*found->second;
+      if(m.selected==to)result.reason=to?"already_linked":"already_native";else changes.push_back({name,m.selected,to});
      }results.push_back(result);
     }
-    if(!error)for(auto &c:changes){
-     pending.push_back(c);error=change(*members.at(c.name),c.after,op+"-"+c.name);
-     if(error){for(auto &r:results)if(r.name==c.name){r.result=error;r.reason="runtime_refusal";r.stage="switch";}recovery=recover();break;}
-    }
+    if(!error)for(auto &c:changes){pending.push_back(c);error=change(*members.at(c.name),c.after,op+"-"+c.name);
+     if(error){for(auto &r:results)if(r.name==c.name){r.result=error;r.reason="runtime_refusal";r.stage="switch";}recovery=recover();break;}}
     if(!error){if(!changes.empty())history.push_back(changes);pending.clear();}
-    for(auto &r:results){bool applied=!error&&r.reason!="duplicate_request"&&std::any_of(changes.begin(),changes.end(),[&](auto &c){return c.name==r.name;});
-     if(r.reason=="ready")r.reason=error?"rolled_back":applied?(op=="unlink"?"unlinked":"linked"):"unchanged";
-     outcomes.push_back(llvm::json::Object{{"function",r.name},{"reason",r.reason},{"stage",r.stage},{"errno",r.result},{"applied",applied}});}
+    for(auto &r:results){auto c=std::find_if(changes.begin(),changes.end(),[&](auto &c){return c.name==r.name;});bool applied=!error&&r.reason!="duplicate_request"&&c!=changes.end();
+     if(r.reason=="ready")r.reason=error?"rolled_back":applied?(op=="unlink"?"unlinked":c->before?"replaced":"linked"):"unchanged";
+     outcomes.push_back(llvm::json::Object{{"function",r.name},{"reason",r.reason},{"stage",r.stage},{"errno",r.result},{"candidate",r.version},{"applied",applied}});}
    }
   }else error=-EINVAL;
   if(error&&outcomes.empty()&&command.get("catalog")&&(op=="link"||op=="link_all"))outcomes=rt_catalog_request_refusals(command,error);
   return llvm::json::Object{{"op",op},{"errno",error},{"recovery_errno",recovery},{"partial",refused&&!error},{"recovery_pending",!pending.empty()},{"recovery_function",pending.empty()?"":pending.back().name},
    {"reason",error?(error==-EOWNERDEAD?"recovery_required":op=="rollback"&&error==-ENOENT?"no_transaction":"runtime_refusal"):refused?"partial":"complete"},
-   {"active",active()},{"functions",std::move(outcomes)}};
+   {"active",active()},{"bindings",bindings()},{"functions",std::move(outcomes)}};
  }
- int finish(){
-  int rc=pending.empty()?0:recover();
+ int finish(){int rc=pending.empty()?0:recover();
   for(auto &[name,m]:members){int error=change(*m,0,"shutdown-"+name);if(error&&!rc)rc=error;
-   if(!error){m->request.operation=3;error=request(m->manager,m->request,journal,"close-"+name);if(error&&!rc)rc=error;}}
-  if(observing)observer.finish();
-  for(auto &[name,m]:members){close(m->manager);close(m->source.first);}return rc;
+   for(auto &j:m->journals){j->request.operation=3;error=request(j->manager,j->request,journal,"close-"+name);if(error&&!rc)rc=error;close(j->manager);}
+   for(auto &v:m->versions)close(v.program);
+  }if(observing)observer.finish();return rc;
  }
 };
 static int rt_function_link_service(const char *catalog,const char *manager,const char *commands,const char *output){

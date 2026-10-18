@@ -1,0 +1,6 @@
+function,calls,median_extra_ns,p99_extra_ns,scope,reason
+__x64_sys_munmap,68,,,aggregate across loaded copies; includes cold-controller calls,counter-only; no timing study
+__x64_sys_pause,13,,,aggregate across loaded copies; includes cold-controller calls,counter-only; no timing study
+__x64_sys_restart_syscall,13,,,aggregate across loaded copies; includes cold-controller calls,counter-only; no timing study
+__x64_sys_sched_get_priority_max,66,,,aggregate across loaded copies; includes cold-controller calls,counter-only; no timing study
+__x64_sys_sched_get_priority_min,78,,,aggregate across loaded copies; includes cold-controller calls,counter-only; no timing study

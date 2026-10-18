@@ -1,0 +1,9 @@
+run,arm,windows,checks,failed
+ordinary-final,native,1,19,0
+ordinary-final,compiled,15,285,0
+observed-final,native,1,19,0
+observed-final,compiled,15,285,0
+conflict-final,native,2,38,0
+conflict-final,compiled,2,38,0
+conflict-clean,native,1,19,0
+conflict-clean,compiled,1,19,0

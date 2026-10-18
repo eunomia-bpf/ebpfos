@@ -1,0 +1,9 @@
+run,step,transport_rc,result,active_version,descriptor,recovery
+ordinary-final,recover-__x64_sys_sched_get_priority_min-prepare,0,0,1,21,0
+ordinary-final,recover-__x64_sys_sched_get_priority_max-prepare,0,0,1,13,0
+ordinary-final,recover-__x64_sys_sched_get_priority_min-prepare,0,0,2,21,0
+ordinary-final,recover-__x64_sys_sched_get_priority_max-prepare,0,0,2,13,0
+observed-final,recover-__x64_sys_sched_get_priority_min-prepare,0,0,1,32,0
+observed-final,recover-__x64_sys_sched_get_priority_max-prepare,0,0,1,18,0
+observed-final,recover-__x64_sys_sched_get_priority_min-prepare,0,0,2,32,0
+observed-final,recover-__x64_sys_sched_get_priority_max-prepare,0,0,2,18,0

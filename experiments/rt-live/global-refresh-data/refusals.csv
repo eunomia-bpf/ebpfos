@@ -1,0 +1,6 @@
+run,index,function,reason,stage,errno
+ordinary-final,8,__x64_sys_sched_get_priority_max,missing_compiled_export,program_load,-91
+ordinary-final,9,__x64_sys_sched_get_priority_max,runtime_refusal,catalog,-2
+observed-final,8,__x64_sys_sched_get_priority_max,missing_compiled_export,program_load,-91
+observed-final,9,__x64_sys_sched_get_priority_max,runtime_refusal,catalog,-2
+conflict-final,2,__x64_sys_munmap,runtime_refusal,switch,-22

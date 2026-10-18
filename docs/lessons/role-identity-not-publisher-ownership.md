@@ -23,3 +23,18 @@ Blind republication is convenient but can drop another owner’s live FDs. Refus
 ## Notice it early
 
 Test two independent publishers using the same role IDs and identical bytes. Follow FD ownership and the publication/drain lifetime rather than label equality.
+
+## Global-entry refresh recurrence (2026-10-18)
+
+RT's [global-refresh run](../../experiments/rt-live/global-refresh-analysis.md)
+prepared an inactive journal for an entry already owned by a second client.
+The first client's publication correctly refused and recovered its changed
+prefix, but its shutdown diagnostic then compared the native entry with the
+second client's old jump after that client legally unlinked. Preparing a
+journal did not confer ownership of those captured bytes. The controller now
+skips this assertion for a never-published journal and recaptures its baseline
+before a later first publication attempt. Separate final KVM pairs check both
+clean shutdown after refusal and successful retry after peer release; the
+initial failed readback remains under `results/rt-global-refresh-20261018-01/`.
+This repairs the diagnostic without adding an identity gate or claiming a
+general concurrent-ownership proof.
