@@ -8,14 +8,14 @@ __ns_tree_gen_id,3927,kernel-src/kernel/nstree.c,False,False,False,other module,
 __remove_shared_vm_struct,12388,kernel-src/mm/vma.c,False,False,True,other module,P-native-conditional-20261017
 __sched_clock_gtod_offset,4866,kernel-src/kernel/sched/clock.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 __vma_link_file,12389,kernel-src/mm/vma.c,False,False,True,other module,P-native-conditional-20261017
-__x64_sys_getegid,3302,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-effects;RT-memory-shared;RT-task-derive;RT-task-sleeping;RT-unshare
-__x64_sys_geteuid,3300,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-effects;RT-memory-shared;RT-task-derive;RT-task-sleeping;RT-unshare
-__x64_sys_getgid,3301,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-effects;RT-memory-shared;RT-task-derive;RT-task-sleeping;RT-unshare
-__x64_sys_getuid,3299,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-effects;RT-memory-shared;RT-task-derive;RT-task-sleeping;RT-unshare
+__x64_sys_getegid,3302,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-effects;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
+__x64_sys_geteuid,3300,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-effects;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
+__x64_sys_getgid,3301,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-effects;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
+__x64_sys_getuid,3299,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-effects;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
 __x64_sys_mmap_pgoff,12093,kernel-src/mm/mmap.c,False,False,False,other module,WK-ready-entry-round2
-__x64_sys_pause,3268,kernel-src/kernel/signal.c,False,False,False,other module,RT-file-effects;RT-memory-shared;RT-task-derive;RT-task-sleeping;RT-unshare
-__x64_sys_restart_syscall,3236,kernel-src/kernel/signal.c,False,False,False,other module,RT-file-effects;RT-memory-shared;RT-task-derive;RT-task-sleeping;RT-unshare
-__x64_sys_time,6222,kernel-src/kernel/time/time.c,False,False,False,other module,RT-file-effects;RT-memory-shared;RT-task-derive;RT-task-sleeping;RT-unshare
+__x64_sys_pause,3268,kernel-src/kernel/signal.c,False,False,False,other module,RT-file-effects;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
+__x64_sys_restart_syscall,3236,kernel-src/kernel/signal.c,False,False,False,other module,RT-file-effects;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
+__x64_sys_time,6222,kernel-src/kernel/time/time.c,False,False,False,other module,RT-file-effects;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
 account_pipe_buffers,13087,kernel-src/fs/pipe.c,False,True,False,other module,WK-ready-entry-round4
 acpi_reconfig_notifier_register,16125,kernel-src/drivers/acpi/scan.c,False,False,False,other module,U-ownership-extension-20261017
 acpi_reconfig_notifier_unregister,16124,kernel-src/drivers/acpi/scan.c,False,False,False,other module,U-ownership-extension-20261017

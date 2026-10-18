@@ -35,6 +35,7 @@ WK-task-agent-profile-size,WK/EV,results/wk-task-agent-profile-size-20261017T152
 WK-task-agent-transport,WK/EV,results/wk-task-agent-transport-20261017T135240Z,experiments/eval/agent-evolution/task-agent-transport/observed-entry.csv,experiments/eval/agent-evolution/task-agent-transport/analysis.md,2,2,0,0,0,1,0
 RT-task-sleeping,RT,results/rt-task-sleeping-20261017-01,experiments/rt-live/task-sleeping-data/explicit-routing.csv,experiments/rt-live/task-sleeping-analysis.md,10,3,7,2,0,1,0
 RT-task-derive,RT,results/rt-task-derive-20261017-01,experiments/rt-live/task-derive-data/derived-bindings.csv,experiments/rt-live/task-derive-analysis.md,11,11,0,2,0,1,0
-RT-memory-shared,RT,results/rt-memory-shared-20261018-01,experiments/rt-live/memory-shared-data/compiled-bindings.csv,experiments/rt-live/memory-shared-analysis.md,12,12,0,2,0,1,0
 RT-file-effects,RT,results/rt-file-effects-20261018-01,experiments/rt-live/file-effects-data/compiled-bindings.csv,experiments/rt-live/file-effects-analysis.md,13,13,0,2,1,1,0
+RT-memory-shared,RT,results/rt-memory-shared-20261018-01,experiments/rt-live/memory-shared-data/compiled-bindings.csv,experiments/rt-live/memory-shared-analysis.md,12,12,0,2,0,1,0
+RT-personality,RT,results/rt-personality-20261018-01,experiments/rt-live/personality-data/compiled-bindings.csv,experiments/rt-live/personality-analysis.md,15,15,0,2,1,1,0
 RT-unshare,RT,results/rt-unshare-20261018-01,experiments/rt-live/unshare-data/compiled-bindings.csv,experiments/rt-live/unshare-analysis.md,14,14,0,2,1,1,0
