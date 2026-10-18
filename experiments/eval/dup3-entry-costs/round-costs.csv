@@ -1,2 +1,5 @@
 boot,host_guest_wall_ns,guest_round_ns,guest_qualification_ns,scope
 task-counted,12496555165,1301810161,1300083326,qualification/round exclude host preparation and VM startup
+native-native,11969660104,361387031,299026,qualification/round exclude host preparation and VM startup
+task-forward,14530351448,2463703824,2043418604,qualification/round exclude host preparation and VM startup
+task-reverse,12986469527,1533335786,1173069358,qualification/round exclude host preparation and VM startup

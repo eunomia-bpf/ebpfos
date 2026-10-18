@@ -1,0 +1,4 @@
+route,kind,requests,median_ns,min_ns,max_ns,scope
+task,activate,4,4545.0,3950,6660,self task-view select API wall; not an isolated kernel pause bound
+task,restore,4,4085.0,3720,130663,self task-view select API wall; not an isolated kernel pause bound
+task,sham,4,3775.0,2610,15401,self task-view select API wall; not an isolated kernel pause bound

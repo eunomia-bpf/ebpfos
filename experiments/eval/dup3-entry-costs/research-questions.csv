@@ -1,0 +1,6 @@
+question,result,limitation
+coverage,6 primary task roots admitted/retired;0 new linked names or witnessed names,native ksys_dup3 boundary retained; all-eBPF closure unmeasured
+overhead,task/native1.038..1.091pipe;1.061..1.731file; both original-copy orders retained,steady dup3 syscall plus loop; binding/body/selector costs not isolated
+switching,self select API median4.545us; restore4.085us; task roots retire,no isolated pause bound; published direct graphs remain after close
+safety,380 primary functional checks;1024 exact timed compiled calls;6 primary IDs absent,bounded inputs; ID absence not physical code release; direct retirement fails
+usefulness,no policy or application trial in this cost study,application benefit remains separate crypto-loop result

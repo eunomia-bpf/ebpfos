@@ -1,0 +1,2 @@
+boot,image_sha256,cpus,memory_MiB,clock_before,clock_after,counter_timings_priced
+direct-counted,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,tsc,tsc,0

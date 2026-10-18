@@ -1,3 +1,7 @@
 boot,version,function,slot,load_rc,compiled_id,native_id,target
 task-counted,0,__x64_sys_dup3,0,0,17,36550,18446744072098939848
 task-counted,1,__x64_sys_dup3,16,0,17,36550,18446744072098940708
+task-forward,0,__x64_sys_dup3,0,0,17,36550,18446744072098939888
+task-forward,1,__x64_sys_dup3,16,0,17,36550,18446744072098940236
+task-reverse,0,__x64_sys_dup3,0,0,17,36550,18446744072098939872
+task-reverse,1,__x64_sys_dup3,16,0,17,36550,18446744072098940248

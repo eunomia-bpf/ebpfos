@@ -30,6 +30,18 @@ def direct_diagnostic(raw,out):
         a=read(b/(version+'.load-attempts.csv.gz'));assert a[-1]['load_rc']=='0'
         for r in read(b/(version+'.exports.csv.gz')):loads.append(dict(version=version,**r,scope='complete diagnostic load admitted; final target IDs still live; no pricing credit'))
     for name,rows in [('checks',checks),('window-counts',windows),('released',live),('entry-bytes',words),('journal',journal),('subprograms',loads)]:write(out,'diagnostic-'+name,rows)
+    assert len({(r['word0'],r['word1']) for r in words if r['version']=='0'})==1
+    for r in words:
+        if r['version']=='0':assert r['target']=='0';continue
+        word=int(r['word0']);assert word&255==0xe9
+        relative=(word>>8)&0xffffffff
+        if relative&(1<<31):relative-=1<<32
+        assert (int(r['trace_address'])+5+relative)&((1<<64)-1)==int(r['target'])
+        assert any(x['function']==r['function'] and x['address']==r['target'] for x in read(b/(r['dump_prefix']+'.exports.csv.gz')))
+    command=json.loads(gzip.decompress((raw/'kvm/direct-counted-command.json.gz').read_bytes()));argv=command['argv']
+    assert '-enable-kvm' in argv and argv[argv.index('-smp')+1]=='4' and argv[argv.index('-m')+1]=='2048' and command['image_sha256']==IMAGE_SHA
+    for phase in ['clock-before','clock-after']:assert gzip.decompress((b/(phase+'.gz')).read_bytes()).strip()==b'tsc'
+    write(out,'diagnostic-context',[dict(boot='direct-counted',image_sha256=IMAGE_SHA,cpus=4,memory_MiB=2048,clock_before='tsc',clock_after='tsc',counter_timings_priced=0)])
     write(out,'diagnostic-summary',[dict(boot='direct-counted',controller_rc=1,functional_checks=95,failed_functional_checks=0,timed_compiled_calls=1024,actual_loads_admitted=2,native_restoration='matched',descriptor_release='success',target_IDs_still_live=2,acceptance='retirement precondition failed; direct pricing cancelled',reason='published global graphs retained for possible in-flight old frames')])
     return 1
 
@@ -63,7 +75,7 @@ def report(raw,out,partial=False):
     for flags in ['0','524288']:
      rr=[r for r in cc if int(r['phase'])==phase and r['family']==family and r['flags']==flags];assert len(rr)==samples and {int(r['repeat'])for r in rr}==set(range(samples))and all(int(r['version'])==order[phase]for r in rr)
      values=[int(r['elapsed_ns'])/units for r in rr];by[phase,family,flags]=values
-     summary.append(dict(boot=label,route=route,phase=phase,version=order[phase],family=family,flags=flags,windows=samples,units_per_window=units,median_ns=statistics.median(values),p95_ns=sorted(values)[math.ceil(.95*samples)-1],min_ns=min(values),max_ns=max(values),scope='full dup3 syscall plus identical user-loop checks; counted is not priced'))
+     summary.append(dict(boot=label,route=route,phase=phase,version=order[phase],family=family,flags=flags,windows=samples,units_per_window=units,median_ns=statistics.median(values),p95_window_mean_ns=sorted(values)[math.ceil(.95*samples)-1],min_ns=min(values),max_ns=max(values),scope='full dup3 syscall plus identical user-loop checks; counted is not priced'))
   assert all(r['pass']=='1'and r['result']==r['expected']for r in local['checks'])and len(local['checks'])==95
   assert len(local['requests'])==6 and all(r['result']=='0'for r in local['requests'])
   assert all(int(r['from'])==(order[int(r['phase'])-1]if 0<int(r['phase'])<5 else 0)and int(r['to'])==(order[int(r['phase'])]if int(r['phase'])<5 else 0)for r in local['requests'])

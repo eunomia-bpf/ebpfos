@@ -1,0 +1,17 @@
+boot,route,version,family,flags,compiled_median_ns,native_neighbor_median_ns,ratio,delta_ns,paired_median_ratio,scope
+task-forward,task,1,file,0,73.07666015625,68.8907470703125,1.0607616155136945,4.1859130859375,1.070798204947789,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-forward,task,1,file,524288,74.159423828125,68.4488525390625,1.0834282983166676,5.7105712890625,1.087086920894827,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-forward,task,1,pipe,0,73.7333984375,69.069091796875,1.0675310260969153,4.664306640625,1.0669629711743982,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-forward,task,1,pipe,524288,73.376953125,69.642822265625,1.053618316114942,3.734130859375,1.0567084446270802,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-forward,task,2,file,0,99.5665283203125,67.5504150390625,1.4739587945201518,32.01611328125,1.432762909198221,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-forward,task,2,file,524288,115.60693359375,66.7923583984375,1.730840718396529,48.8145751953125,1.7149573591612362,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-forward,task,2,pipe,0,74.6953125,68.4622802734375,1.0910433044541876,6.2330322265625,1.101959703296921,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-forward,task,2,pipe,524288,71.632568359375,69.0030517578125,1.0381072508327835,2.6295166015625,1.040630261109178,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-reverse,task,2,file,0,72.7176513671875,68.1875,1.0664366836617782,4.5301513671875,1.0723169538903923,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-reverse,task,2,file,524288,70.8316650390625,65.46044921875,1.0820528408285657,5.3712158203125,1.0697266765003701,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-reverse,task,2,pipe,0,72.3294677734375,66.71533203125,1.0841506078326613,5.6141357421875,1.0705187941074015,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-reverse,task,2,pipe,524288,71.2723388671875,65.48974609375,1.0882976819784824,5.7825927734375,1.0735238662847915,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-reverse,task,1,file,0,71.8729248046875,67.036376953125,1.0721481093010805,4.8365478515625,1.059552272450122,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-reverse,task,1,file,524288,71.9840087890625,65.461669921875,1.0996359988214717,6.5223388671875,1.0706402959802481,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-reverse,task,1,pipe,0,71.688720703125,66.869140625,1.0720748021146713,4.819580078125,1.0580935605919508,same source object; whole syscall+loop; not isolated binding/task-dispatch cost
+task-reverse,task,1,pipe,524288,71.8045654296875,66.166015625,1.0852182158986923,5.6385498046875,1.0745548323273453,same source object; whole syscall+loop; not isolated binding/task-dispatch cost

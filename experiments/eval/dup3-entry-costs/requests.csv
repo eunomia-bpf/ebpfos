@@ -5,3 +5,21 @@ task-counted,2,1,0,1140,0,self task-view select API wall
 task-counted,3,0,2,1000,0,self task-view select API wall
 task-counted,4,2,0,950,0,self task-view select API wall
 task-counted,5,0,0,910,0,self task-view select API wall
+native-native,0,0,0,60,0,native sham clock wall
+native-native,1,0,0,120,0,native sham clock wall
+native-native,2,0,0,40,0,native sham clock wall
+native-native,3,0,0,160,0,native sham clock wall
+native-native,4,0,0,40,0,native sham clock wall
+native-native,5,0,0,40,0,native sham clock wall
+task-forward,0,0,0,2610,0,self task-view select API wall
+task-forward,1,0,1,6660,0,self task-view select API wall
+task-forward,2,1,0,3890,0,self task-view select API wall
+task-forward,3,0,2,4210,0,self task-view select API wall
+task-forward,4,2,0,130663,0,self task-view select API wall
+task-forward,5,0,0,15401,0,self task-view select API wall
+task-reverse,0,0,0,3480,0,self task-view select API wall
+task-reverse,1,0,2,4880,0,self task-view select API wall
+task-reverse,2,2,0,4280,0,self task-view select API wall
+task-reverse,3,0,1,3950,0,self task-view select API wall
+task-reverse,4,1,0,3720,0,self task-view select API wall
+task-reverse,5,0,0,4070,0,self task-view select API wall

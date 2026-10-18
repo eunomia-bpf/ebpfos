@@ -1,3 +1,7 @@
 boot,program_id,live
 task-counted,6,0
 task-counted,10,0
+task-forward,6,0
+task-forward,8,0
+task-reverse,6,0
+task-reverse,8,0

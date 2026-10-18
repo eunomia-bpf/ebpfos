@@ -12,6 +12,22 @@ class LaneUnion(unittest.TestCase):
             self.assertEqual(next(r['execution_hits']for r in functions if r['function']==function),calls)
             self.assertEqual(metrics['timing_samples'],0)
 
+    def test_dup3_cost_keeps_both_copy_orders_and_whole_syscall_scope(self):
+        source=coverage.ROOT/'experiments/eval/dup3-entry-costs'
+        value=coverage.dup3_task_call_cost(source)
+        self.assertIn('dup3 task-view',value)
+        self.assertIn('binding unmeasured',value)
+        for mutation in ['unfinished','missing-reverse']:
+            with self.subTest(mutation=mutation),tempfile.TemporaryDirectory()as temporary:
+                root=Path(temporary)/'data';shutil.copytree(source,root)
+                if mutation=='unfinished':
+                    path=root/'result-summary.csv';data=coverage.rows(path)
+                    next(r for r in data if r['metric']=='successful_primary_KVM_boots')['value']='3'
+                    coverage.write(path,data);self.assertIsNone(coverage.dup3_task_call_cost(root))
+                else:
+                    path=root/'comparisons.csv';coverage.write(path,[r for r in coverage.rows(path)if r['boot']=='task-forward'])
+                    with self.assertRaises(AssertionError):coverage.dup3_task_call_cost(root)
+
     def test_resident_receipts_are_discovered_without_a_family_name_list(self):
         names={name for name,_,_ in coverage.resident_task_sources(coverage.ROOT/'experiments/rt-live')}
         self.assertTrue({'memory-shared','file-effects','unshare','personality'}<=names)

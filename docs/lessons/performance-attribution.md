@@ -595,3 +595,13 @@ edit for every new report title. The [personality readback](../history/wk-runs/w
 retains266 direct task-field calls,0 new linked names and unmeasured timing.
 “Raw output is” and “Raw:” are citation spellings,not different execution
 contracts. All15 host methods pass;no compiler/verifier/runtime rule changes.
+
+The [matched dup3 cost study](../../experiments/eval/dup3-entry-costs/analysis.md)
+keeps all byte-identical loaded copies and both treatment orders:pipe cases
+span1.038–1.091×native,file cases1.061–1.731×. Forward copyB's99.57/115.61ns
+file medians are not dropped even though other cases are close to native.
+The p95 statistic is over8192-call window means,not individual-call tails.
+Exact counter snapshots delimit the measured syscall loops;standalone global
+pricing is cancelled when published roots remain after native restoration
+and descriptor release. Task selection API walls remain separate from an
+isolated pause or binding-cost claim.

@@ -1,2 +1,5 @@
 boot,route,arm,errors,counted,reverse,samples,units,warm,root_instances,round_ns,clock
 task-counted,task,counted,0,1,0,2,64,16,2,1301810161,CLOCK_MONOTONIC_RAW
+native-native,native,native,0,0,0,31,8192,1024,0,361387031,CLOCK_MONOTONIC_RAW
+task-forward,task,forward,0,0,0,31,8192,1024,2,2463703824,CLOCK_MONOTONIC_RAW
+task-reverse,task,reverse,0,0,1,31,8192,1024,2,1533335786,CLOCK_MONOTONIC_RAW
