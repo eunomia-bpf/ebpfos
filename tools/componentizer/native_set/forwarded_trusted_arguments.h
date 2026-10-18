@@ -12,6 +12,32 @@
 #include <set>
 
 namespace ebpfos::native_set {
+// Native arguments have independent contracts. A size/address/reference tag
+// on another formal must not erase this formal's nominal object obligation.
+// Function-wide and unknown annotations remain conservative; each actual
+// native call still checks every original argument contract.
+inline bool nativeParameterHasContracts(ImageTypes &types,unsigned function,
+                                        unsigned prototype,unsigned argument) {
+  auto *native=types.image.type(function),*signature=types.image.type(prototype);
+  if(!native || !btf_is_func(native) || native->type!=prototype ||
+      !signature || !btf_is_func_proto(signature) || argument>=btf_vlen(signature))return true;
+  for(unsigned target:{function,prototype}) {
+    auto found=types.image.storageDeclTags.find(target);
+    if(found==types.image.storageDeclTags.end())continue;
+    for(auto [flag,index,name]:found->second) {
+      if(flag)return true;
+      if(index>=0) {
+        if(unsigned(index)>=btf_vlen(signature) || unsigned(index)==argument)return true;
+        continue;
+      }
+      llvm::StringRef tag(name);
+      if(index!=-1 || (tag!="bpf_kfunc" &&
+          !tag.starts_with("context_acquire:") && !tag.starts_with("context_release:") &&
+          !tag.starts_with("context_try_acquire:")))return true;
+    }
+  }
+  return false;
+}
 // Only an ordinary erased C pointer can acquire a checked consumer's nominal
 // interface without retargeting source field offsets. Qualifiers and source
 // pointer tags keep their separate contracts.
@@ -153,7 +179,6 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
     auto *proto=types.image.type(native->type);
     if(protoId->getZExtValue()!=native->type || !btf_is_func_proto(proto) ||
         btf_vlen(proto)!=function.arg_size())continue;
-    bool signatureTag=types.hasFunctionArgumentContracts(ids[0]);
     for(unsigned i=0;i<btf_vlen(proto);++i) {
       // A size contract describes the immediately preceding buffer, not
       // every pointer in the prototype. Mixed object/packet interfaces still
@@ -180,7 +205,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
             btf_is_restrict(type) || btf_is_typedef(type))raw=type->type;
         else break;
       }
-      if(!signatureTag && !tagged)
+      if(!nativeParameterHasContracts(types,ids[0],native->type,i) && !tagged)
         required[&function][i]=btf_params(proto)[i].type;
     }
   }

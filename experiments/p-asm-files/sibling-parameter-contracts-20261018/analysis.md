@@ -1,0 +1,9 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Compose native argument requirements per parameter | **Advanced4, admitted2, lost0:** `prb_first_valid_seq`, `prb_next_seq` | 35 original IR bodies and25 BPF text sections unchanged;50 actual KVM load receipts |
+
+A scalar bound or nullable/user-address contract on another formal must not erase the kernel-object requirement of this formal. Same-parameter,unknown function-wide,value and malformed tags remain conservative;all original native checks and writer rows retain. No new wrapper,instruction,entry guarantee,verifier change or KOperation.122 source controls pass in each early/late pipeline;27 tag-scope controls pass. [Verdicts](functions.csv),[receipts](receipts.csv),[preservation](preservation.csv),[controls](controls.csv).
+
+All44 direct callers of the four affected WK interfaces are included;35 saved compiled units exist,9 are unavailable. Four units change;two reach later output-argument checks. [Scope](scope.csv),[image interfaces](interfaces.csv),[counts](counts.csv). Kernel/sched has no affected caller. **New linked-in-place0 pending common entry intake;PoC2 remains unaccepted.** Native caller census supplies no authority:19 conservative candidates had no new scheduler admission candidate. No execution/differential runtime or whole-image batch is claimed here.
+
+Raw:`results/p-sibling-parameter-contracts-20261018/`. [Identities](identities.csv):borrowed WK runtime358,L1 Linux7.1.8,LLVM18/BPFv4,frozen WK compiler/codegen/loader plus this ordinary late typing replay and current published-interface measurement driver. Its original inherited limits remain;this is not upstream-stock admission. Canonical IR/BTF/images stay in place;one P build root. No owned pushed scratch was removed in this step;current raw/build retires after evidence push.

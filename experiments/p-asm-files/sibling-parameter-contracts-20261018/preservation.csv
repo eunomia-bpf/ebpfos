@@ -1,0 +1,36 @@
+id,function,normal_IR_equal,BPF_text_equal,field_authority_equal
+2084,apic_send_IPI_allbutself,True,True,True
+2161,update_static_calls,True,not compiled,not compiled
+5188,kmsg_dump_get_line,True,True,True
+5189,kmsg_dump_get_buffer,True,not compiled,not compiled
+5190,find_first_fitting_seq,True,True,True
+5233,__console_rewind_all,True,True,True
+5245,devkmsg_llseek,True,not compiled,not compiled
+5249,devkmsg_open,True,True,True
+5270,nbcon_device_release,True,not compiled,not compiled
+5278,nbcon_seq_force,True,True,True
+5283,nbcon_kthread_func,True,True,True
+5288,__nbcon_atomic_flush_pending,True,not compiled,not compiled
+5306,desc_update_last_finalized,True,True,True
+5313,prb_read_valid,True,True,True
+5314,prb_read_valid_info,True,True,True
+5315,prb_first_valid_seq,True,True,True
+5316,prb_next_seq,True,True,True
+11080,__folio_mark_dirty,True,not compiled,not compiled
+11186,__page_cache_release,True,True,True
+11189,lru_activate,True,True,True
+11192,lru_add,True,True,True
+11200,lru_move_tail,True,True,True
+11201,lru_deactivate_file,True,True,True
+11202,lru_deactivate,True,True,True
+11203,lru_lazyfree,True,True,True
+11336,check_move_unevictable_folios,True,True,True
+11348,isolate_lru_folios,True,not compiled,not compiled
+11350,move_folios_to_lru,True,not compiled,not compiled
+11366,folio_isolate_lru,True,True,True
+12055,mlock_folio_batch,True,True,True
+12450,get_page_from_freelist,True,not compiled,not compiled
+12459,__move_freepages_block,True,True,True
+12465,__free_one_page,True,True,True
+12466,__rmqueue_pcplist,True,True,True
+12526,__isolate_free_page,True,not compiled,not compiled

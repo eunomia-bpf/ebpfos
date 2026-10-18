@@ -57,3 +57,6 @@ changing the storage version; a missing name refuses. Actual runtime metadata,
 allocator layouts and diagnostic hold storage enter the real replacement
 contract. This fixes record multiplicity and closes an observed preparation
 failure without treating incompatible definitions as equivalent.
+
+
+The [October18 native parameter composition/CSVs](../../experiments/p-asm-files/sibling-parameter-contracts-20261018/analysis.md) finds the same scope error within one signature:an annotation on another formal suppressed this formal's checked object requirement. Inspect the actual FUNC and FUNC_PROTO component indices independently. Keep same-argument,unknown function-wide,value and malformed tags conservative;do not erase any native call check. In WK runtime358 the affected native interfaces are the two APIC mask calls,`__mod_zone_page_state` and `_prb_read_valid`. All44 direct callers are included;35 saved units exist. Four ring-buffer forwarders advance,two admit,none lose admission;their source instructions and BPF executable text remain identical. Native caller-held context is still unproved and grants no entry authority.

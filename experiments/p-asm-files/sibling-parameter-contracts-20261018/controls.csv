@@ -1,0 +1,5 @@
+control,mode,checks,passed
+global/source-native BTF contract family,late,122,True
+global/source-native BTF contract family,early and late,122,True
+same/sibling/prototype/function/tag-index/malformed graph isolation,host,27,True
+final method replay equals actual guest-tested IR,all available affected source units,35,True

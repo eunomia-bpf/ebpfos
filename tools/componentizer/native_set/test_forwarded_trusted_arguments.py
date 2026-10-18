@@ -31,6 +31,10 @@ __attribute__((btf_decl_tag("bpf_kfunc"),btf_decl_tag("context_try_acquire:1:loc
 __attribute__((btf_decl_tag("bpf_kfunc"))) long void_input(struct item *p,void *address) { return p->value+(address!=0); }
 __attribute__((btf_decl_tag("bpf_kfunc"))) long user_void_input(struct item *p,void __attribute__((btf_type_tag("user"))) *address) { return p->value+(address!=0); }
 __attribute__((btf_decl_tag("bpf_kfunc"))) long enclosing_consume(struct enclosing *p) { return p->tail; }
+__attribute__((btf_decl_tag("bpf_kfunc"))) long mixed_scalar(struct item *p,long n __attribute__((btf_decl_tag("arg:max:7")))) { return p->value+n; }
+__attribute__((btf_decl_tag("bpf_kfunc"))) long mixed_address(struct item *p,void *address __attribute__((btf_decl_tag("arg:address")))) { return p->value+(address!=0); }
+__attribute__((btf_decl_tag("bpf_kfunc"))) long mixed_same(struct item *p __attribute__((btf_decl_tag("arg:untrusted"))),long n __attribute__((btf_decl_tag("arg:max:7")))) { return p->value+n; }
+__attribute__((btf_decl_tag("bpf_kfunc"),btf_decl_tag("unknown_protocol"))) long mixed_protocol(struct item *p,long n __attribute__((btf_decl_tag("arg:max:7")))) { return p->value+n; }
 long nested_type(struct nested *p) { return p->extra; }
 long displaced_type(struct displaced *p) { return p->prefix; }
 long shifted_type(struct shifted *p) { return p->prefix; }
@@ -68,6 +72,15 @@ extern long try_contextual_consume(struct item *p,long *lock);
 extern long void_input(struct item *p,void *address);
 extern long user_void_input(struct item *p,void __attribute__((btf_type_tag("user"))) *address);
 extern long enclosing_consume(struct enclosing *p);
+extern long mixed_scalar(struct item *p,long n);
+extern long mixed_address(struct item *p,void *address);
+extern long mixed_same(struct item *p,long n);
+extern long mixed_protocol(struct item *p,long n);
+long mixed_scalar_forward(struct item *p,long n) { return mixed_scalar(p,n); }
+long mixed_address_forward(struct item *p,void *address __attribute__((btf_decl_tag("arg:address")))) { return mixed_address(p,address); }
+long mixed_same_forward(struct item *p,long n) { return mixed_same(p,n); }
+long mixed_protocol_forward(struct item *p,long n) { return mixed_protocol(p,n); }
+long mixed_explicit_forward(struct item *p __attribute__((btf_decl_tag("arg:untrusted"))),long n) { return mixed_scalar(p,n); }
 long member_and_enclosing(struct enclosing *p) { return contextual_consume(&p->first)+enclosing_consume(p); }
 long member_only(struct enclosing *p) { return consume(&p->first); }
 long nested_member(struct nested *p) { return consume(&p->first.first); }
@@ -199,6 +212,8 @@ def main():
   (a.out/(name+'.c')).write_text(source);run(name+'-cc',['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',a.out/(name+'.c'),'-o',a.out/(name+'.bc')])
  run('native-object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'native.bc','-o',a.out/'native.o'])
  (a.out/'native.def').write_text('NATIVE_FUNCTION(scalar_consume, scalar_consume, 0)\nNATIVE_FUNCTION(consume, consume, KF_DESTRUCTIVE)\nNATIVE_FUNCTION(probe, probe, 0)\nNATIVE_FUNCTION(optional, optional, 0)\nNATIVE_FUNCTION(contextual_consume, contextual_consume, 0)\nNATIVE_FUNCTION(try_contextual_consume, try_contextual_consume, 0)\nNATIVE_FUNCTION(void_input, void_input, 0)\nNATIVE_FUNCTION(user_void_input, user_void_input, 0)\nNATIVE_FUNCTION(enclosing_consume, enclosing_consume, 0)\nNATIVE_ARG(probe, 0, "arg:untrusted")\n')
+ with (a.out/'native.def').open('a') as stream:
+  stream.write(''.join('NATIVE_FUNCTION('+name+', '+name+', 0)\n' for name in ['mixed_scalar','mixed_address','mixed_same','mixed_protocol']))
  env={**os.environ,'EBPFOS_TYPE_BTF':str((a.out/'native.o').resolve()),'EBPFOS_NATIVE_SET':str((a.out/'native.def').resolve())}
  plugin='-load-pass-plugin='+str(a.plugin.resolve())
  run('imports',['opt-18',plugin,'-passes=ebpfos-closed-image-nonnull,ebpfos-native-set,verify',a.out/'source.bc','-o',a.out/'imports.bc'],env)
@@ -278,6 +293,8 @@ def main():
      'guarded_displaced_wrong_edge','erased_conditional',
      'unguarded_member_read','guarded_user_void_input'}
  positive.update(conditional);negative.difference_update(conditional)
+ positive.update({'mixed_scalar_forward','mixed_address_forward'})
+ negative.update({'mixed_same_forward','mixed_protocol_forward','mixed_explicit_forward'})
  for name in positive|negative:assert ((name,'arg:trusted',0) in tags)==(name in positive),(name,tags)
  for name in {'nonnull_scalar','nonnull_untrusted','nonnull_reload'}:
   assert (name,'arg:nonnull',0) in tags,(name,tags)
@@ -291,6 +308,7 @@ def main():
  nullable.update({'compiled_direct','compiled_member'})
  nullable.update({'guarded_value_escape','guarded_escape','guarded_local_frame'})
  nullable.update(conditional)
+ nullable.update({'mixed_scalar_forward','mixed_address_forward'})
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
  assert ('explicit','arg:untrusted',0) in tags
  # Inferred nominal interfaces remain distinguishable when real providers

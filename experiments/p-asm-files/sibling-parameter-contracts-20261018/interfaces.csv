@@ -1,0 +1,24 @@
+image,argument,function,pointer_bearing,record
+WK runtime358,0,__SCT__apic_call_send_IPI_mask,False,cpumask
+WK runtime358,0,__SCT__apic_call_send_IPI_mask_allbutself,False,cpumask
+WK runtime358,0,__mod_zone_page_state,True,zone
+WK runtime358,0,_prb_read_valid,True,printk_ringbuffer
+P retained8739,0,__SCT__apic_call_send_IPI_mask,False,cpumask
+P retained8739,0,__SCT__apic_call_send_IPI_mask_allbutself,False,cpumask
+P retained8739,1,__ebpfos_native_abi_write_irq_affinity,True,file
+P retained8739,0,__mod_zone_page_state,True,zone
+P retained8739,0,_prb_read_valid,True,printk_ringbuffer
+P retained8739,0,clear_refs_write,True,file
+P retained8739,0,comm_write,True,file
+P retained8739,0,cp_new_stat,False,kstat
+P retained8739,0,default_affinity_write,True,file
+P retained8739,0,event_enable_write,True,file
+P retained8739,0,event_filter_write,True,file
+P retained8739,0,event_trigger_write,True,file
+P retained8739,0,oom_adj_write,True,file
+P retained8739,0,oom_score_adj_write,True,file
+P retained8739,0,proc_ns_readlink,True,dentry
+P retained8739,0,put_timespec64,False,timespec64
+P retained8739,0,subsystem_filter_write,True,file
+P retained8739,0,system_enable_write,True,file
+P retained8739,0,timerslack_ns_write,True,file

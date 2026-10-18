@@ -1,0 +1,15 @@
+role,path,sha256
+tested-source,/workspaces/repository/tools/componentizer/native_set/forwarded_trusted_arguments.h,8fc076940a2b92b55c744fffaa23380e094cd7bd712e37ec2fe98303504db9c6
+tested-source,/workspaces/repository/tools/componentizer/native_set/test_forwarded_trusted_arguments.py,52cb53988ff1757a01b33d9d251c2e13e7486fb3ea872796c161b6d02a639654
+tested-source,/workspaces/repository/tools/componentizer/native_set/test_native_parameter_contracts.cpp,3c680004b9b2c150937dc84edddd2e4fe9bae0985b18049c42245acd253c54ae
+tested-method compiler,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/sibling-parameter-contracts/replay-final,f60ce4ae519093add71cc6e852f0367ed665d22f0c43b59b177983caaa392075
+before-method compiler,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/sibling-parameter-contracts/replay-before,9088e95ac11809b9c9fb3c5686e9444d760a2699240214f8cca3472ddbacfcac
+full typing compiler,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/sibling-parameter-contracts/types-after.so,679fb2e9e935d4843811acfaaeb668d23b4a1c692d4a383746cf717f5c0e580e
+published-interface driver,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/sibling-parameter-contracts/driver-current,c36dfc3fb4931c99630a742f2c0699f8b651f1b34ec8bf747166e8f6fbeb27b0
+image,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+BTF,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+compiler catalog,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562
+frozen scoped control,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/sources/d3897b148618d797a1f1fd06f23584cb01192fb6/experiments/wk-whole-kernel/run.py,f2af6fb8c7f9470824088e554f63a6ad976a93047f5c055a4c9bcb0c871f8909
+codegen,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/bpf-codegen,7af8b7ce51f5a91cb5f31d89004bde200f48cb31810faf56ce8abdeb44882e65
+loader,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+field writer rows,/workspaces/repository/results/wk-open-image-20261017T055349Z/field-authority.tsv.gz,846a31abe408c01c793bc6bbc040d80debf4f68ce700996abdb86603e27b9e5e

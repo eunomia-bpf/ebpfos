@@ -1,0 +1,45 @@
+id,function,saved_unit_available,saved_cause
+2084,apic_send_IPI_allbutself,True,ownership: # must be referenced or trusted
+2161,update_static_calls,True,ownership: # must be referenced or trusted
+5156,console_unlock,False,not in triage
+5161,printk_get_next_message,False,not in triage
+5188,kmsg_dump_get_line,True,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)"
+5189,kmsg_dump_get_buffer,True,not in triage
+5190,find_first_fitting_seq,True,ownership: # must be referenced or trusted
+5214,setup_log_buf,False,not in triage
+5217,do_syslog,False,not in triage
+5218,syslog_print,False,not in triage
+5219,syslog_print_all,False,not in triage
+5233,__console_rewind_all,True,ownership: # must be referenced or trusted
+5245,devkmsg_llseek,True,not in triage
+5248,devkmsg_poll,False,not in triage
+5249,devkmsg_open,True,ownership: # must be referenced or trusted
+5270,nbcon_device_release,True,not in triage
+5278,nbcon_seq_force,True,ownership: # must be referenced or trusted
+5283,nbcon_kthread_func,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN]
+5288,__nbcon_atomic_flush_pending,True,not in triage
+5306,desc_update_last_finalized,True,not in triage
+5313,prb_read_valid,True,ownership: # must be referenced or trusted
+5314,prb_read_valid_info,True,ownership: # must be referenced or trusted
+5315,prb_first_valid_seq,True,ownership: # must be referenced or trusted
+5316,prb_next_seq,True,ownership: # must be referenced or trusted
+11080,__folio_mark_dirty,True,not in triage
+11186,__page_cache_release,True,other: # type=scalar expected=fp
+11189,lru_activate,True,other: pointer store: destination is not writable
+11192,lru_add,True,pointer_provenance: # bitwise operator &= on pointer prohibited
+11200,lru_move_tail,True,other: pointer store: destination is not writable
+11201,lru_deactivate_file,True,other: pointer store: destination is not writable
+11202,lru_deactivate,True,other: pointer store: destination is not writable
+11203,lru_lazyfree,True,pointer_provenance: # bitwise operator &= on pointer prohibited
+11336,check_move_unevictable_folios,True,other: pointer store: destination is not writable
+11348,isolate_lru_folios,True,not in triage
+11350,move_folios_to_lru,True,not in triage
+11366,folio_isolate_lru,True,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+12055,mlock_folio_batch,True,pointer_provenance: # bitwise operator &= on pointer prohibited
+12450,get_page_from_freelist,True,not in triage
+12457,unreserve_highatomic_pageblock,False,not in triage
+12459,__move_freepages_block,True,pointer_provenance: # invalid mem access 'scalar'
+12465,__free_one_page,True,field_authority: pointer store: field authority missing for func## type=# off=# size=#
+12466,__rmqueue_pcplist,True,other: pointer store: destination is not writable
+12468,try_to_claim_block,False,not in triage
+12526,__isolate_free_page,True,not in triage
