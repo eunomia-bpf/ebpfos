@@ -1,10 +1,36 @@
 """Retained recipes keep their ABI and source; new L1 units get distinct Kbuild identities."""
-import importlib.util,tempfile,unittest
+import importlib.util,tempfile,unittest,subprocess
 from pathlib import Path
 spec=importlib.util.spec_from_file_location('image_builder',Path(__file__).with_name('build_image.py'))
 builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
 
 class SupportRecipes(unittest.TestCase):
+ def test_linux_separate_link_input_participates_without_duplication(self):
+  base=Path('/configured')
+  objects=builder.dependency_objects(base,['/configured/a.o'])
+  self.assertEqual(objects,['/configured/a.o','/configured/init/version-timestamp.o'])
+  self.assertEqual(builder.dependency_objects(base,objects),objects)
+ def test_separate_object_replay_refreshes_its_header_layout(self):
+  linker_path=Path(__file__).resolve().parents[2]/'tools/componentizer/native_set/relink_registered_image.py'
+  spec=importlib.util.spec_from_file_location('registered_linker',linker_path)
+  linker=importlib.util.module_from_spec(spec);spec.loader.exec_module(linker)
+  with tempfile.TemporaryDirectory()as directory:
+   root=Path(directory);base=root/'base';old=root/'old';source=root/'frozen'
+   for tree,fields in [(old,'int value;'),(source,'int value; long added;')]:
+    (tree/'include').mkdir(parents=True);(tree/'init').mkdir()
+    (tree/'include/layout.h').write_text('struct shared { '+fields+' };\n')
+    (tree/'init/version-timestamp.c').write_text('#include <layout.h>\nunsigned extent(void){return sizeof(struct shared);}\n')
+   self.recipe(base,'init/version-timestamp',old,'init/version-timestamp.c')
+   (base/'include').mkdir();target=root/'fresh.o'
+   command=builder.support_command(base,source,old,'init/version-timestamp',target)
+   subprocess.run(command,cwd=base,check=True,capture_output=True)
+   ir=subprocess.check_output(['llvm-dis-18',target,'-o','-'],text=True)
+   self.assertIn('ret i32 16',ir)
+   original=base/'init/version-timestamp.o';original.write_bytes(b'old')
+   self.assertEqual(linker.link_object(base,'init/version-timestamp.o',[]),original)
+   self.assertEqual(linker.link_object(base,'init/version-timestamp.o',[str(original)+'='+str(target)]),target)
+   with self.assertRaisesRegex(RuntimeError,'missing replacement'):
+    linker.link_object(base,'init/version-timestamp.o',[str(original)+'='+str(root/'absent.o')])
  def recipe(self,base,stem,source,tail):
   path=base/str(Path(stem).parent)/('.'+Path(stem).name+'.o.cmd');path.parent.mkdir(parents=True,exist_ok=True)
   path.write_text('saved := clang-18 -Wp,-MMD,old.d -mno-red-zone -flto -I./include -I'+str(source/'include')+' -DKBUILD_MODFILE=\'"'+stem+'"\' -DKBUILD_BASENAME=\'"'+Path(stem).name+'"\' -DKBUILD_MODNAME=\'"'+Path(stem).name+'"\' -D__KBUILD_MODNAME='+Path(stem).name+' -c -o '+stem+'.o '+str(source/tail)+'\n')

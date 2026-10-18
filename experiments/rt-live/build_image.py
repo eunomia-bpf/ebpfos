@@ -9,6 +9,12 @@ import argparse,gzip,hashlib,json,shlex,subprocess,tarfile,io,re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
+# Linux links this configured C object outside vmlinux.a. It carries header
+# types too, so the archive's dependency refresh must include it.
+LINK_OBJECTS=('init/version-timestamp.o',)
+
+def dependency_objects(base,members):
+ return list(dict.fromkeys([*members,*(str(base/name) for name in LINK_OBJECTS)]))
 
 def support_command(base,source,original_source,stem,target):
  """Reuse the configured C recipe for a newly landed L1 translation unit."""
@@ -33,6 +39,7 @@ def main():
  for name in ['work','out','base','native-set','pahole']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--needed-native-set',type=Path,help='Select required registrations while retaining their full declaration metadata')
  p.add_argument('--support-unit',action='append',default=[],help='Additional landed L1 C unit,without .c; reuse its saved recipe or the configured native-set recipe')
+ p.add_argument('--kernel-revision',help='Rebuild a recorded committed kernel revision; defaults to HEAD')
  p.add_argument('--jobs',type=int,default=2);p.add_argument('--archive',type=Path);p.add_argument('--tool-source',type=Path);p.add_argument('--resume',action='store_true');a=p.parse_args()
  w=a.work.resolve();o=a.out.resolve();base=a.base.resolve();w.mkdir(exist_ok=a.resume);o.mkdir(parents=True,exist_ok=True)
  archive=a.archive.resolve() if a.archive else base/'vmlinux.a'
@@ -68,7 +75,7 @@ def main():
  if a.resume:
   pin=json.loads(gzip.decompress((o/'source-context.json.gz').read_bytes()))['kernel']
  else:
-  pin=run('kernel-pin',['git','-C',ROOT/'kernel','rev-parse','HEAD']).decode().strip()
+  pin=run('kernel-pin',['git','-C',ROOT/'kernel','rev-parse',(a.kernel_revision or 'HEAD')+'^{commit}']).decode().strip()
   source.mkdir()
   snapshot=run('kernel-source',['git','-C',ROOT/'kernel','archive',pin,'include','arch/x86/include','arch/x86/boot','kernel/bpf','kernel/ebpfos','tools/bpf/resolve_btfids','tools/lib/bpf','tools/include','tools/arch','scripts'])
   with tarfile.open(fileobj=io.BytesIO(snapshot)) as t:t.extractall(source,filter='data')
@@ -90,7 +97,7 @@ def main():
            if (original_source/path.relative_to(source)).is_file() and
            path.read_bytes()!=(original_source/path.relative_to(source)).read_bytes()}
   extra=set()
-  for member in members:
+  for member in dependency_objects(base,members):
    original=Path(member);saved=original.parent/('.'+original.name+'.cmd')
    if not saved.is_file():raise RuntimeError('missing native dependency record: '+str(saved))
    text=saved.read_text();hits=sorted(header for header in changed if header in text)
@@ -112,13 +119,14 @@ def main():
  for stem in sorted(objects):
   suffix=str(base/(stem+'.o'))
   count=sum(s.endswith(suffix)for s in members)
-  if count!=1 and not(count==0 and stem in a.support_unit):raise RuntimeError('archive must contain exactly one '+stem)
+  auxiliary=stem+'.o' in LINK_OBJECTS
+  if count!=1 and not(count==0 and (stem in a.support_unit or auxiliary)):raise RuntimeError('archive must contain exactly one '+stem)
   target=w/'objects'/(stem+'.o');target.parent.mkdir(parents=True,exist_ok=True)
   args=support_command(base,source,original_source,stem,target)
   label=stem.replace('/','-')+'-build';log=o/(label+'.log.gz')
   completed=target.is_file() and log.is_file() and json.loads(gzip.decompress(log.read_bytes()).split(b'\n',1)[0])['rc']==0
   if not a.resume or not completed:builds.append((label,args))
-  if count:replacements.append(suffix+'='+str(target))
+  if count or auxiliary:replacements.append(suffix+'='+str(target))
   else:extras.append(target)
  with ThreadPoolExecutor(max_workers=max(1,a.jobs)) as pool:
   futures=[pool.submit(run,label,args,cwd=base) for label,args in builds]

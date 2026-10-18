@@ -15,6 +15,19 @@ import struct
 import subprocess
 import shutil
 
+LINK_OBJECTS = ("init/version-timestamp.o",)
+
+def link_object(base, name, replacements):
+    """Select a refreshed Linux link input outside the archive, if supplied."""
+    original = str(base / name)
+    selected = [Path(row.split("=", 1)[1]).resolve() for row in replacements
+                if row.split("=", 1)[0] == original]
+    if len(selected) > 1:
+        raise RuntimeError("multiple replacements for link object: " + original)
+    if selected and not selected[0].is_file():
+        raise RuntimeError("missing replacement link object: " + str(selected[0]))
+    return selected[0] if selected else base / name
+
 
 def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_globals=True, storage_btf=None,
                             storage_completer=None, storage_source=None, native_contracts=None):
@@ -239,7 +252,7 @@ def main():
     for name in ("include", ".config", "scripts", "tools"):
         (output / name).symlink_to(base / name, target_is_directory=(base / name).is_dir())
     (output / "init").mkdir()
-    (output / "init/version-timestamp.o").symlink_to(base / "init/version-timestamp.o")
+    (output / "init/version-timestamp.o").symlink_to(link_object(base, "init/version-timestamp.o", args.replacement))
     (output / ".vmlinux.export.o").symlink_to(base / ".vmlinux.export.o")
     (output / "vmlinux.lds").symlink_to(base / "arch/x86/kernel/vmlinux.lds")
     (output / "kernel/ebpfos").mkdir(parents=True)
@@ -325,6 +338,10 @@ def main():
                 members = [str(output / suffix[1:]) if member.endswith(suffix) else member for member in members]
             for replacement in args.replacement:
                 suffix, path = replacement.split("=", 1)
+                if suffix in {str(base / name) for name in LINK_OBJECTS}:
+                    # The selected file is linked separately by Linux, never
+                    # added to the archive or counted twice.
+                    continue
                 suffix = "/" + suffix.lstrip("/")
                 path = Path(path).resolve()
                 if not path.is_file() or sum(member.endswith(suffix) for member in members) != 1:

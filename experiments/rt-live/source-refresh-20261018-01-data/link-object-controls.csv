@@ -1,0 +1,5 @@
+control,result
+separate_link_object_dependency_scan,pass
+real_clang_header_layout_and_replacement,pass
+new_substrate_recipe,pass
+retained_assembly_recipe,pass

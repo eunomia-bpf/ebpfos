@@ -71,3 +71,15 @@ was refused for unavailable mutex_lock. The other three roots still fail the
 current_task initializer obligation. No runtime link or execution is claimed
 from those source-admission diagnostics.
 [Early import controls](source-refresh-20261018-01-data/early-native-controls.csv).
+
+Early native import now emits the required NULL guard. The next KVM verifier
+stop is an ambiguous task_struct:the image contains both178- and176-member
+records of the same size. All96 unreplaced archive objects were inspected;
+none retains that debug type. Linux's separately linked init/version-timestamp.o
+does retain the older type,and the incremental builder had excluded it from
+its dependency scan. The builder now scans and refreshes this real link input
+using its configured recipe;the linker selects that refreshed object outside
+the archive. A recorded committed kernel revision can be replayed without
+changing the shared checkout. Four host recipe/link-input controls pass,
+including a real Clang header-layout replay. KVM validation of the rebuilt
+image remains pending. No name matching,layout or verifier guard is relaxed.
