@@ -1,0 +1,11 @@
+metric,value
+analysis_and_extract_pushed,c9254d65018b7b301ff1641a944f3f2e7b337f66
+removed_paths,11559
+allocated_path_bytes_retired,397656064
+net_freed_bytes,not inferred from shared path allocation
+retained_payload_hashes_checked,257
+complete_admitted_triples_kept,53
+prepared_entry_pairs_kept,49
+retained_receipts,.build/p-native-binding-bulk-20261014/inline-input-20261018/receipts.tar.gz
+archive_sha256,2edc50e98ea87988f159831516cdc682eb9c4f29f01c2e160a1580b1e12dd591
+one_P_build_size,799M

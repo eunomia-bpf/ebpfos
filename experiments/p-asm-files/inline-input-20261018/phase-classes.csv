@@ -2,255 +2,33 @@ phase,cause,owner,functions
 compile,native-boundary: outside original function lacks a checked native binding,P,5483
 compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,2296
 compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,1603
-compile,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,1111
-compile,ownership: # must be referenced or trusted,U,940
-compile,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,458
-compile,pointer_provenance: # invalid mem access 'scalar',V,390
-compile,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,287
-compile,other: pointer store: destination is not writable,V,257
-compile,other: # type=scalar expected=fp,V,224
-compile,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,213
 compile,codegen: unsupported argument ABI,V,201
-compile,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,191
-compile,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,154
-compile,memory_bounds: access beyond BTF type bounds,V,151
-compile,other: # cannot write into rdonly_untrusted_mem,V,133
-compile,btf_metadata: pointer store: stored value is not a BTF pointer,V,132
-compile,unresolved_symbol: unresolved extern or call binding,P,128
-compile,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,107
-compile,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,104
-compile,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,100
-compile,ownership: Unreleased reference id=# alloc_insn=#,U,92
-compile,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,86
-compile,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,81
-compile,other: # is ptr_<type> invalid negative access: off=-#,V,79
 compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,54
-compile,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,51
-compile,pointer_provenance: # invalid mem access '<symbol>',V,50
-compile,verifier_limit: The sequence of # jumps is too complex.,U,45
-compile,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,41
-compile,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,41
-compile,other: pointer store: stored value is untrusted or expired,V,38
-compile,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,38
 compile,codegen: BPF stack limit exceeded,U,36
-compile,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,V,35
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,V,32
-compile,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,31
-compile,return_abi: At subprogram exit the register # is not a scalar value (map_value),V,30
-compile,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,V,30
-compile,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,V,30
-compile,pointer_provenance: # bitwise operator &= on pointer prohibited,V,28
-compile,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),V,26
-compile,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,25
-compile,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,U,24
-compile,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),V,23
-compile,offset_bounds: value -# makes ptr_ pointer be out of bounds,V,23
-compile,other: # is not a scalar,V,22
-compile,pointer_provenance: Possibly NULL pointer passed to trusted arg4,V,20
-compile,memory_alignment: misaligned access off (#; #)+# size #,V,19
-compile,btf_metadata: pointer store: incompatible BTF pointee,V,17
-compile,other: pointer store: immediate is not a nullable null pointer,V,17
-compile,offset_bounds: value -# makes mem pointer be out of bounds,V,17
-compile,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),V,15
-compile,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",V,15
-compile,other: math between trusted_ptr_ pointer and # is not allowed,V,15
-compile,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),V,15
-compile,return_abi: At subprogram exit the register # is not a scalar value (mem),V,15
 compile,native-reconcile: unresolved compiler packet ABI at native boundary,V,14
-compile,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",V,14
-compile,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,13
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,P,13
-compile,call_structure: recursive call,SC,13
-compile,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",V,13
-compile,other: arg1 expected pointer to func,V,12
-compile,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,V,12
-compile,pointer_provenance: Possibly NULL pointer passed to trusted arg3,V,12
-compile,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),V,11
-compile,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",V,11
-compile,other: cannot access ptr member name with moff # in struct bus_type with off # size #,V,11
-compile,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),V,10
-compile,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,V,10
-compile,loop_bound: infinite loop detected at insn #,U,10
-compile,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",V,10
-compile,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,V,10
-compile,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",V,9
 compile,assembly: typed CPU/context storage binding required,U,8
-compile,other: # cannot write into rdonly_mem,V,8
-compile,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,8
-compile,pointer_provenance: # #-bit pointer arithmetic prohibited,V,8
-compile,no_diagnostic,V,7
-compile,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,V,7
 compile,codegen: only small returns supported,V,6
-compile,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,V,6
-compile,btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,V,6
-compile,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,V,5
-compile,other: kernel function kvfree args## pointer type UNKNOWN  is not supported,V,5
-compile,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),V,5
-compile,other: kernel function notifier_chain_register args## pointer type PTR  is not supported,V,5
-compile,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",V,5
-compile,other: kernel function sized_strscpy args## pointer type INT char is not supported,V,5
-compile,other: cannot access ptr member module with moff # in struct (anon) with off # size #,V,5
-compile,pointer_provenance: nonzero byte count requires a non-NULL buffer,V,5
-compile,other: cannot access ptr member d_revalidate with moff # in struct dentry_operations with off # s,V,5
-compile,other: kernel function strlen args## pointer type INT char is not supported,V,4
-compile,other: negative offset trusted_ptr_ ptr # off=-# disallowed,V,4
-compile,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",V,4
-compile,other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,V,4
-compile,verifier_limit: BPF program is too large. Processed # insn,U,4
-compile,pointer_provenance: # invalid mem access 'mem_or_null',V,4
 compile,codegen: unsupported LLVM opcode,U,4
-compile,other: math between mem pointer and # is not allowed,V,4
-compile,other: kernel function path_from_stashed args## pointer type PTR  is not supported,V,4
 compile,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,P,3
-compile,btf_prototype: arg## scalar exceeds declared maximum #,V,3
 compile,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,P,3
-compile,other: # pointer |= pointer prohibited,V,3
-compile,pointer_provenance: # bitwise operator |= on pointer prohibited,V,3
-compile,other: kernel function kstrtouint args## pointer type INT unsigned int is not supported,V,3
-compile,other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,V,3
-compile,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",V,3
-compile,btf_prototype: arg## has invalid combination of tags,V,3
-compile,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,3
-compile,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,U,3
 compile,codegen: unsupported dynamic stack allocation,U,3
-compile,other: kernel function serio_queue_event args## pointer type UNKNOWN  is not supported,V,3
-compile,other: arg2 expected pointer to func,V,2
-compile,other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,V,2
-compile,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,V,2
-compile,offset_bounds: value -# makes trusted_ptr_ pointer be out of bounds,V,2
 compile,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,P,2
 compile,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,P,2
-compile,other: kernel function vfree args## pointer type UNKNOWN  is not supported,V,2
 compile,codegen: aggregate returns are not supported,V,2
-compile,instruction: last insn is not an exit or jmp,U,2
-compile,btf_prototype: Arg## type UNION in <function>() is not supported yet.,V,2
-compile,other: kernel function kstrtoint args## pointer type INT int is not supported,V,2
-compile,other: kernel function __ebpfos_native_unit_ae18ef8158aa___do_trace_contention_begin args## point,V,2
-compile,stack: invalid write to stack # off=# size=#,U,2
 compile,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,P,2
-compile,other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supported,V,2
-compile,other: cannot access ptr member prev with moff # in struct list_head with off # size #,V,2
-compile,other: kernel function bcmp args## pointer type UNKNOWN  is not supported,V,2
-compile,btf_prototype: arg## fixed memory cannot erase typed write authority,V,2
-compile,"lock_state: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",U,2
-compile,other: variable percpu_ptr_ access var_off=(#; #) disallowed,V,2
-compile,other: cannot access ptr member next with moff # in struct callback_head with off # size #,V,2
-compile,other: kernel function full_name_hash args## pointer type UNKNOWN  is not supported,V,2
-compile,other: cannot access ptr member lookup with moff # in struct inode_operations with off # size #,V,2
-compile,other: kernel function simple_release_fs args## pointer type PTR  is not supported,V,2
-compile,memory_bounds: access beyond the end of member owner_id (mend:#) in struct acpi_table_desc with off # siz,V,2
-compile,memory_bounds: access beyond the end of member c_line (mend:#) in struct ktermios with off # size #,V,2
-compile,memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,V,1
-compile,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,V,1
-compile,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,V,1
-compile,pointer_provenance: # tried to subtract pointer from scalar,V,1
-compile,pointer_provenance: # pointer arithmetic with <<= operator prohibited,V,1
-compile,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,U,1
-compile,other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,V,1
 compile,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,V,1
 compile,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,P,1
 compile,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,P,1
 compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",P,1
-compile,other: invalid size of register spill,V,1
-compile,memory_bounds: access beyond the end of member microcode (mend:#) in struct cpuinfo_x86 with off # size #,V,1
 compile,assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,P,1
 compile,assembly: opcode=INT3; memory instruction requires its lowering: INT3,P,1
-compile,other: kernel function _find_next_bit args## pointer type INT unsigned long is not supported,V,1
-compile,other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsigned int is not sup,V,1
-compile,other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,V,1
-compile,other: kernel function __get_file_rcu args## pointer type PTR  is not supported,V,1
-compile,global_linkage: callback function not static,V,1
-compile,memory_bounds: access beyond the end of member flags (mend:#) in struct kthread_worker with off # size #,V,1
-compile,other: variable ? access var_off=(#; #) disallowed,V,1
-compile,lock_state: kernel function __wake_up_common_lock args## pointer type UNKNOWN  is not supported,U,1
-compile,other: kernel function __ebpfos_native_unit_524ff505bb9b___do_trace_contention_begin args## point,V,1
-compile,pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,V,1
-compile,other: kernel function bitmap_parselist args## pointer type INT unsigned long is not supported,V,1
-compile,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",V,1
-compile,lock_state: kernel function rcu_poll_gp_seq_start_unlocked args## pointer type INT unsigned long is no,U,1
-compile,other: cannot access ptr member head with moff # in struct rcu_cblist with off # size #,V,1
-compile,other: cannot access ptr member head with moff # in struct rcu_segcblist with off # size #,V,1
-compile,other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,V,1
-compile,other: kernel function kstrtoll args## pointer type INT long long is not supported,V,1
-compile,memory_bounds: access beyond the end of member wd_cpu (mend:#) in struct clocksource with off # size #,V,1
-compile,other: arg0 expected pointer to func,V,1
-compile,memory_bounds: access beyond the end of member poll_event (mend:#) in struct seq_file with off # size #,V,1
-compile,other: kernel function __ebpfos_checked_destructive_status_p767 args## pointer type UNKNOWN  is n,V,1
-compile,other: kernel function __find_next_entry args## pointer type INT int is not supported,V,1
-compile,other: same insn cannot be used with different pointers,V,1
-compile,other: kernel function trace_seq_puts args## pointer type INT char is not supported,V,1
-compile,other: kernel function strstr args## pointer type INT char is not supported,V,1
-compile,memory_bounds: access beyond the end of member argc (mend:#) in struct trace_probe_log with off # size #,V,1
-compile,other: kernel function bpf_jit_free_exec args## pointer type UNKNOWN  is not supported,V,1
-compile,other: kernel function text_poke_copy args## pointer type UNKNOWN  is not supported,V,1
-compile,other: kernel function bpf_prog_pack_free args## pointer type UNKNOWN  is not supported,V,1
-compile,other: kernel function __do_once_start args## pointer type INT _Bool is not supported,V,1
-compile,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,V,1
-compile,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,U,1
-compile,stack: invalid read from stack # off=# size=#,U,1
-compile,offset_bounds: invalid unbounded variable-offset write to stack #,V,1
-compile,other: cannot access ptr member first with moff # in struct hlist_head with off # size #,V,1
-compile,other: kernel function perf_event_ksymbol args## pointer type INT char is not supported,V,1
-compile,other: kernel function strcmp args## pointer type INT char is not supported,V,1
-compile,memory_bounds: access beyond the end of member t_offs (mend:#) in struct btf_field_desc with off # size #,V,1
 compile,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",P,1
-compile,other: cannot access ptr member heap_default with moff # in struct perf_cpu_context with off # si,V,1
-compile,other: kernel function hrtimer_start_range_ns args## expected pointer to STRUCT hrtimer but # has,V,1
-compile,"component_link: br i1 %#, label %scalar_allowed, label %scalar_outside, !dbg !#",SC,1
-compile,other: kernel function prepare_to_wait args## expected pointer to STRUCT wait_queue_head but # ha,V,1
-compile,lock_state: cannot access ptr member s_qcop with moff # in struct super_block with off # size #,U,1
-compile,other: kernel function __ebpfos_checked_destructive_status_p8350 args## expected pointer to STRUC,V,1
-compile,"memory_bounds: invalid access to context, ctx_size=# off=# size=#",V,1
-compile,other: kernel function _find_next_zero_bit args## pointer type INT unsigned long is not supported,V,1
-compile,other: kernel function __bitmap_set args## pointer type INT unsigned long is not supported,V,1
-compile,other: cannot access ptr member open with moff # in struct vm_operations_struct with off # size #,V,1
 compile,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,P,1
-compile,other: kernel function filp_flush args## pointer type UNKNOWN  is not supported,V,1
-compile,no_diagnostic_store,U,1
-compile,component_link: native_storage_input	#	init_fs	#	#	#,SC,1
-compile,pointer_provenance: # pointer arithmetic with >>= operator prohibited,V,1
-compile,other: kernel function __ebpfos_native_packet_mtree_alloc_cyclic args## pointer type UNKNOWN  is ,V,1
-compile,memory_bounds: access beyond the end of member len (mend:#) in struct prepend_buffer with off # size #,V,1
-compile,other: cannot access ptr member free with moff # in struct fs_context_operations with off # size ,V,1
-compile,other: cannot access ptr member alloc_inode with moff # in struct super_operations with off # siz,V,1
-compile,other: kernel function strnchr args## pointer type INT char is not supported,V,1
-compile,other: cannot access ptr member procname with moff # in struct ctl_table with off # size #,V,1
-compile,other: cannot access ptr member rb_left with moff # in struct rb_node with off # size #,V,1
-compile,memory_bounds: access beyond the end of member gp_offset (mend:#) in struct __va_list_tag with off # size,V,1
-compile,memory_bounds: access beyond the end of member sg_pgoffset (mend:#) in struct sg_page_iter with off # siz,V,1
-compile,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem),V,1
-compile,memory_bounds: access beyond the end of member slot (mend:#) in struct rhashtable_iter with off # size #,V,1
 compile,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,P,1
-compile,memory_bounds: access beyond the end of member crc32 (mend:#) in struct xz_dec_hash with off # size #,V,1
-compile,other: cannot access ptr member owner with moff # in struct consw with off # size #,V,1
-compile,other: variable trusted_ptr_ access var_off=(#; #) disallowed,V,1
-compile,other: cannot access ptr member string_ptr with moff # in struct acpi_resource_source with off # ,V,1
-compile,other: kernel function acpi_os_unmap_memory args## pointer type UNKNOWN  is not supported,V,1
-compile,other: kernel function strncmp args## pointer type INT char is not supported,V,1
-compile,other: kernel function acpi_os_create_semaphore args## pointer type PTR  is not supported,V,1
-compile,other: kernel function acpi_get_handle args## pointer type UNKNOWN  is not supported,V,1
-compile,other: kernel function kill_fasync args## pointer type PTR  is not supported,V,1
-compile,memory_bounds: access beyond the end of member mode (mend:#) in struct vt_mode with off # size #,V,1
-compile,other: cannot access ptr member tx_empty with moff # in struct uart_ops with off # size #,V,1
-compile,other: kernel function serial8250_modem_status args## expected pointer to STRUCT uart_8250_port b,V,1
-compile,other: cannot access ptr member data with moff # in struct component_match_array with off # size ,V,1
-compile,other: kernel function parse_option_str args## pointer type INT char is not supported,V,1
-compile,other: kernel function serio_remove_pending_events args## pointer type UNKNOWN  is not supported,V,1
-compile,other: kernel function free_irq args## pointer type UNKNOWN  is not supported,V,1
-compile,other: kernel function memchr args## pointer type UNKNOWN  is not supported,V,1
-compile,memory_bounds: access beyond the end of member type (mend:#) in struct input_value with off # size #,V,1
-compile,other: kernel function ps2_command args## pointer type INT unsigned char is not supported,V,1
-compile,other: kernel function __ebpfos_checked_destructive_status_p11275 args## pointer type INT unsigne,V,1
-compile,other: cannot access ptr member __value with moff # in struct __btf_global_storage_4031 with off ,V,1
-compile,other: kernel function vsnprintf args## pointer type INT char is not supported,V,1
-compile,other: cannot access ptr member next with moff # in struct list_head with off # size #,V,1
-compile,other: kernel function crng_make_state args## pointer type INT unsigned char is not supported,V,1
-compile,other: math between untrusted_ptr_ pointer and # is not allowed,V,1
 compile,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,P,1
 compile,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,P,1
-compile,inline asm (visible aggregate),P/U/V/SC,76
-compile,unimplemented opcode (visible aggregate),P/U/V/SC,0
-compile,dependency not compiled (visible aggregate),P/U/V/SC,0
 compiled but not linked,runtime: complete object admitted; no checked link receipt,RT,1456
 compiled but not linked,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,1111
 compiled but not linked,ownership: # must be referenced or trusted,U,928
