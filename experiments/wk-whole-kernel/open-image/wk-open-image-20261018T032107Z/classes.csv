@@ -1,16 +1,16 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,2127,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1094,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,510,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,497,V
-ownership: # must be referenced or trusted,369,U
+native-boundary: outside original function lacks a checked native binding,2170,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1095,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,513,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,499,V
+ownership: # must be referenced or trusted,371,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,166,V
-pointer_provenance: # invalid mem access 'scalar',163,V
+pointer_provenance: # invalid mem access 'scalar',164,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",118,V
 other: pointer store: destination is not writable,118,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",117,V
 other: # type=scalar expected=fp,110,V
 unresolved_symbol: unresolved extern or call binding,96,P
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),77,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),78,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
 memory_bounds: access beyond BTF type bounds,71,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",66,V
@@ -48,6 +48,7 @@ btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,6,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,6,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,5,V
+"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",5,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",5,V
 other: cannot access ptr member module with moff # in struct (anon) with off # size #,5,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,5,V
@@ -57,7 +58,6 @@ return_abi: At subprogram exit the register # is not a scalar value (untrusted_p
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),5,V
 offset_bounds: value -# makes mem pointer be out of bounds,4,V
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,4,V
-"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,4,V
 other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,4,V
 other: kernel function sized_strscpy args## pointer type INT char is not supported,4,V
