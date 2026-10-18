@@ -1,9 +1,16 @@
 import unittest
+import tempfile
 from unittest.mock import patch
 from pathlib import Path
 import open_image_watch as watch
 
 class Cadence(unittest.TestCase):
+ def test_duplicate_supervisor_lease_refuses_without_wait_and_releases(self):
+  with tempfile.TemporaryDirectory()as temporary:
+   first=watch.supervisor_lease(Path(temporary));self.assertIsNotNone(first)
+   try:self.assertIsNone(watch.supervisor_lease(Path(temporary)))
+   finally:first.close()
+   replacement=watch.supervisor_lease(Path(temporary));self.assertIsNotNone(replacement);replacement.close()
  def test_reporting_and_tests_do_not_change_compiler_projection(self):
   def row(name,blob):return b'100644 blob '+blob+b'\t'+name.encode()+b'\0'
   compiler=row('tools/componentizer/native_set/native_pointer_contracts.h',b'compiler')

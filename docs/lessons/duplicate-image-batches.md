@@ -55,3 +55,12 @@ omit only known reporting/supervision modules and tests,retain the real native
 storage rule's invalidation,and recompute an adopted old pin under the same
 projection. Eight host methods pass. Only the supervisor is replaced;the
 frozen live compiler/KVM continue and P9 recipes/verifier limits stay unchanged.
+
+The same replacement exposed a startup race in the ad-hoc launcher:reading
+/proc child argv immediately after Popen can precede exec. Retrying after
+that failed assertion left two adopting supervisors,though neither started
+a duplicate compiler. The extra owner was terminated and the supervisor now
+holds one nonblocking exclusive lease. The corrected restart retains the
+Popen handle through readiness and terminates that exact child on failure.
+The [adoption receipt and9 host controls](../history/wk-runs/wk-refresh-reporting-20261018/analysis.md)
+retain the mistake and correction;the original compiler/KVM never stops.

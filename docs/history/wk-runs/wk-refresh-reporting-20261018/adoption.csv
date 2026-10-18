@@ -1,0 +1,2 @@
+old_supervisor,intermediate_supervisor,new_supervisor,extra_supervisor_terminated,adopted_compiler,compiler_alive,exclusive_supervisor_lease,duplicate_compilers_started,new_KVM_guests
+2763246,4012737,4018512,4011979,2569392,1,1,0,0

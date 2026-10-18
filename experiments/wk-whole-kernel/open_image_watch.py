@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Own the sole image-wide open-boundary census and refresh committed rules."""
 import argparse
+import fcntl
 from datetime import datetime,timezone
 import gzip
 import hashlib
@@ -62,6 +63,15 @@ def adopted_alive(record):
     return state!='Z' and str((ROOT/record['raw']).resolve()).encode() in command
 
 
+def supervisor_lease(root):
+    """One adopter may own the next epoch; a duplicate exits without waiting."""
+    directory=Path(root)/'.build/wk-whole-kernel';directory.mkdir(parents=True,exist_ok=True)
+    lease=(directory/'open-image-supervisor.lock').open('a+')
+    try:fcntl.flock(lease,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BlockingIOError:
+        lease.close();return None
+    return lease
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for key in ['kernel-build','native-set','definition-json','inventory-reader','original-inventory']:
@@ -74,6 +84,10 @@ def main():
                    help='adopt the existing census after replacing only its supervisor')
     a=p.parse_args()
     if a.refresh_seconds < 0:p.error('--refresh-seconds must be nonnegative')
+    lease=supervisor_lease(ROOT)
+    if lease is None:
+        print('Another process owns the sole whole-image supervisor; no census launched.',flush=True)
+        return 0
     if a.adopt_current:
         record=json.loads(a.adopt_current.read_text())
         launch=ROOT/record['raw']/'launch.json.gz'
