@@ -2748,3 +2748,5 @@ root's historical date. [Replay archives](image-intake-data/batch-37/input-archi
 retain exact sources,authority,tools,control closure,commands,all output tarballs
 and JIT/native/direct-callee/caller dumps. Expanded owned duplicates retire after
 push;canonical artifacts and the two reusable RT build roots remain.
+
+After `471b86deb` was pushed,[retirement](image-intake-data/batch-37/retirement.csv) removed 42,384 completed raw/build files/266,756,096 allocated bytes across10 owned paths. Inventory was persisted before deletion. Raw directory citations above are now historical;all7,551 current canonical object/authority/final-IR references,prior/current manifests,quarantine,three before/after readbacks,two image pairs and all replay archives remain hash-identical. All21 retained ZIPs passed CRC. [Readback checks](image-intake-data/batch-37/retirement-checks.csv). No live reader or foreign path was removed;two reusable RT roots remain below3GiB.
