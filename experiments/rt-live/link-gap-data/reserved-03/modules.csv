@@ -1,0 +1,9 @@
+module,prior_linked,linked_in_place,newly_linked,retained_first,retained_second,updated,new_timing_samples
+arch/x86/entry,0,1,1,0,0,0,7675
+arch/x86/kernel,0,7,7,0,0,0,12596
+arch/x86/kernel/cpu,0,3,3,0,0,0,0
+drivers/cpuidle,0,2,2,0,0,0,0
+drivers/tty/serial/8250,0,2,2,0,0,0,0
+kernel/bpf,0,6,6,0,0,0,0
+kernel/trace,0,68,68,0,0,0,0
+lib,0,4,4,0,0,0,0

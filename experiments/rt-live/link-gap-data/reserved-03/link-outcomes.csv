@@ -1,0 +1,129 @@
+function,classification,reason
+__bpf_trace_alloc_vmap_area,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""__bpf_trace_alloc_vmap_area"",""reason"":""native_entry_abi"",""status"":""needs_register_abi_lowering""}],""function"":""__bpf_trace_alloc_vmap_area"",""status"":""native_entry_dependency""}],""register_refusals"":[{""function"":""__bpf_trace_alloc_vmap_area"",""native_arguments"":7,""status"":""native_register_limit""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+__bpf_trace_amd_pstate_epp_perf,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""__bpf_trace_amd_pstate_epp_perf"",""reason"":""native_entry_abi"",""status"":""needs_register_abi_lowering""}],""function"":""__bpf_trace_amd_pstate_epp_perf"",""status"":""native_entry_dependency""}],""register_refusals"":[{""function"":""__bpf_trace_amd_pstate_epp_perf"",""native_arguments"":8,""status"":""native_register_limit""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+__bpf_trace_amd_pstate_cppc_req2,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_alarm_class,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_amd_pstate_perf,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""__bpf_trace_amd_pstate_perf"",""reason"":""native_entry_abi"",""status"":""needs_register_abi_lowering""}],""function"":""__bpf_trace_amd_pstate_perf"",""status"":""native_entry_dependency""}],""register_refusals"":[{""function"":""__bpf_trace_amd_pstate_perf"",""native_arguments"":10,""status"":""native_register_limit""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+__bpf_trace_balance_dirty_pages,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""__bpf_trace_balance_dirty_pages"",""reason"":""native_entry_abi"",""status"":""needs_register_abi_lowering""}],""function"":""__bpf_trace_balance_dirty_pages"",""status"":""native_entry_dependency""}],""register_refusals"":[{""function"":""__bpf_trace_balance_dirty_pages"",""native_arguments"":9,""status"":""native_register_limit""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+__bpf_trace_cap_capable,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""__bpf_trace_cap_capable"",""reason"":""native_entry_abi"",""status"":""needs_register_abi_lowering""}],""function"":""__bpf_trace_cap_capable"",""status"":""native_entry_dependency""}],""register_refusals"":[{""function"":""__bpf_trace_cap_capable"",""native_arguments"":6,""status"":""native_register_limit""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+__bpf_trace_bpf_trace_printk,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_bpf_xdp_link_attach_failed,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_bdi_dirty_ratelimit,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_console,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_contention_begin,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_cdev_update,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_contention_end,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_cpu_idle_miss,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_cpu,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_cpu_latency_qos_request,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_cpu_frequency_limits,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_cpuhp_multi_enter,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""__bpf_trace_cpuhp_multi_enter"",""reason"":""native_entry_abi"",""status"":""needs_register_abi_lowering""}],""function"":""__bpf_trace_cpuhp_multi_enter"",""status"":""native_entry_dependency""}],""register_refusals"":[{""function"":""__bpf_trace_cpuhp_multi_enter"",""native_arguments"":6,""status"":""native_register_limit""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+__bpf_trace_cpuhp_enter,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_cpuhp_exit,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_csd_function,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_csd_queue_cpu,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_ctime,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_dev_pm_qos_request,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_ctime_ns_xchg,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_0"",""stage"":""emit""}"
+__bpf_trace_devres,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""__bpf_trace_devres"",""reason"":""native_entry_abi"",""status"":""needs_register_abi_lowering""}],""function"":""__bpf_trace_devres"",""status"":""native_entry_dependency""}],""register_refusals"":[{""function"":""__bpf_trace_devres"",""native_arguments"":6,""status"":""native_register_limit""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+__bpf_trace_dma_alloc_class,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""__bpf_trace_dma_alloc_class"",""reason"":""native_entry_abi"",""status"":""needs_register_abi_lowering""}],""function"":""__bpf_trace_dma_alloc_class"",""status"":""native_entry_dependency""}],""register_refusals"":[{""function"":""__bpf_trace_dma_alloc_class"",""native_arguments"":8,""status"":""native_register_limit""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+__bpf_trace_dma_alloc_sgt,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""__bpf_trace_dma_alloc_sgt"",""reason"":""native_entry_abi"",""status"":""needs_register_abi_lowering""}],""function"":""__bpf_trace_dma_alloc_sgt"",""status"":""native_entry_dependency""}],""register_refusals"":[{""function"":""__bpf_trace_dma_alloc_sgt"",""native_arguments"":7,""status"":""native_register_limit""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+ring_buffer_read_events_cpu,linked,
+ring_buffer_record_disable,linked,
+ring_buffer_record_is_on,linked,
+ring_buffer_record_enable,linked,
+ring_buffer_record_is_on_cpu,linked,
+ring_buffer_record_is_set_on,linked,
+ring_buffer_record_off,linked,
+ring_buffer_record_on,linked,
+ring_buffer_size,linked,
+ring_buffer_set_time_stamp_abs,linked,
+ring_buffer_subbuf_size_get,linked,
+ring_buffer_subbuf_order_get,linked,
+ring_buffer_time_stamp,linked,
+ring_buffer_time_stamp_abs,linked,
+ringbuf_map_delete_elem,linked,
+ringbuf_map_get_next_key,linked,
+ringbuf_map_mem_usage,linked,
+ringbuf_map_update_elem,linked,
+saved_tgids_stop,linked,
+saved_cmdlines_stop,linked,
+sched_clock,linked,
+serial8250_rx_dma,linked,
+serial8250_tx_dma,linked,
+set_named_trigger_data,linked,
+sg_nents_for_dma,runtime_refusal,"{""call_target"":"""",""checked_function"":""sg_nents_for_dma"",""diagnostic"":""The sequence of 8193 jumps is too complex."",""instruction"":""112"",""instruction_limit"":""1000000"",""operation"":""if w9 != w1 goto pc+4"",""processed"":""301364"",""rc"":""-7""}"
+sg_miter_stop,linked,
+srso_alias_return_thunk,linked,
+srso_return_thunk,linked,
+tick_broadcast_enter,linked,
+t_stop,linked,
+tick_broadcast_exit,linked,
+tick_nohz_user_enter_prepare,linked,
+tp_prog_is_valid_access,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""tp_prog_is_valid_access"",""reason"":""native_entry_abi"",""status"":""logical_argument_layout""}],""function"":""tp_prog_is_valid_access"",""status"":""native_entry_dependency""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+trace_clock,linked,
+trace_array_get,linked,
+trace_clock_counter,linked,
+trace_array_put,linked,
+trace_clock_global,linked,
+trace_clock_jiffies,linked,
+trace_clock_in_ns,linked,
+trace_clock_local,linked,
+trace_clock_x86_tsc,linked,
+trace_die_panic_handler,linked,
+trace_event_read_lock,linked,
+trace_event_enable_disable,linked,
+trace_event_read_unlock,linked,
+trace_find_cmdline,linked,
+trace_event_trigger_enable_disable,linked,
+trace_filter_add_remove_task,linked,
+trace_find_filtered_pid,linked,
+trace_find_mark,linked,
+trace_find_tgid,linked,
+trace_ignore_this_task,linked,
+trace_keep_overwrite,linked,
+trace_pid_list_first,linked,
+trace_pid_list_is_set,linked,
+trace_printk_control,linked,
+trace_probe_log_set_index,linked,
+trace_uprobe_is_busy,linked,
+trace_user_fault_get,linked,
+trace_user_fault_put,linked,
+traceoff_count_func,linked,
+traceprobe_finish_parse,linked,
+traceon_count_func,linked,
+traceprobe_get_entry_data_size,linked,
+tracer_tracing_is_on,linked,
+tracing_buffers_may_split,linked,
+tracing_check_open_get_tr,linked,
+tracing_err_log_seq_stop,linked,
+tracing_gen_ctx_irq_test,linked,
+tracing_is_enabled,linked,
+tracing_is_on,linked,
+tracing_open_generic,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""tracing_open_generic"",""reason"":""native_entry_abi"",""status"":""needs_register_abi_lowering""}],""function"":""tracing_open_generic"",""status"":""native_entry_dependency""}],""register_refusals"":[{""function"":""tracing_open_generic"",""native_arguments"":2,""prototype_layout_index"":2,""status"":""source_prototype_layout""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+tracing_record_cmdline,runtime_refusal,"{""call_target"":"""",""checked_function"":"""",""diagnostic"":""kfunc btf_id 41185 is not registered as a KOperation"",""instruction"":"""",""instruction_limit"":""1000000"",""operation"":"""",""processed"":""0"",""rc"":""-2""}"
+tracing_snapshot,linked,
+tracing_resize_ring_buffer,linked,
+tracing_snapshot_alloc,linked,
+tracing_start,linked,
+tracing_start_cmdline_record,linked,
+tracing_start_tgid_record,linked,
+tracing_stop,linked,
+tracing_stop_cmdline_record,linked,
+tracing_stop_tgid_record,linked,
+trie_check_btf,linked,
+tsc_cs_enable,linked,
+trie_mem_usage,linked,
+trigger_stop,linked,
+tsc_restore_sched_clock_state,runtime_refusal,"{""call_target"":"""",""checked_function"":"""",""diagnostic"":""kfunc btf_id 41184 is not registered as a KOperation"",""instruction"":"""",""instruction_limit"":""1000000"",""operation"":"""",""processed"":""0"",""rc"":""-2""}"
+tsc_save_sched_clock_state,linked,
+tsc_resume,linked,
+unregister_trace_event,linked,
+using_native_sched_clock,linked,
+uuid_gen,linked,
+uprobe_multi_link_filter,linked,
+uuid_is_valid,linked,
+x86_sched_itmt_flags,linked,
+x86_read_arch_cap_msr,linked,
+wait_pipe_cond,runtime_refusal,"{""call_target"":""pc+2"",""checked_function"":"""",""diagnostic"":""Caller passes invalid args into func#1 ('wait_pipe_cond')"",""instruction"":""2"",""instruction_limit"":""1000000"",""operation"":""call pc+2"",""processed"":""2"",""rc"":""-22""}"
+xxh64_reset,linked,

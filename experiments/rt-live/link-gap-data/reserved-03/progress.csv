@@ -1,0 +1,7 @@
+arm,wave,new_functions,total_functions,active_waves
+compiled,0,32,32,1
+compiled,1,32,64,2
+compiled,2,29,93,3
+failure,0,32,32,1
+failure,1,32,64,2
+failure,2,29,93,3

@@ -370,3 +370,34 @@ unobserved. The two return-thunk names in this cut are empty LLVM ret-void
 bodies in this source configuration; this does not establish replacement
 of their assembly variants. The complete BusyBox differential covers workload
 output and exit behavior, not every function's state effects.
+
+
+## reserved-03: 93 more scoped links
+
+The cut offers128,retains31 entry/preparation checks
+and4 runtime refusals,and links93 in both switched KVM arms.
+All93 restore;1506 matching target-byte checks and errors0. Complete
+BusyBox bodies match native:2 native,73 normal
+(2 after final publication),77 forced. The forced
+224-byte tail receives no complete-body credit.
+[Functions](link-gap-data/reserved-03/functions.csv),
+[outcomes](link-gap-data/reserved-03/link-outcomes.csv),
+[arms](link-gap-data/reserved-03/arms.csv),
+[workload](link-gap-data/reserved-03/workload.csv).
+
+Frozen-stage cumulative union:2894;current named ledger:2,927,
+including concurrent lane additions. This is a distinct scoped cohort;the
+common RT2,518 cohort remains unchanged. Automatic sampling:0 native spans,
+20271 compiled instrumented spans across2 sampled functions; median/p99 distributions retained. Instrumented spans include callees and
+observer work;they do not isolate binding overhead.
+[Headline](link-gap-data/reserved-03/headline-current.csv),
+[cost distributions](link-gap-data/reserved-03/sampled-costs.csv),
+[scalar comparisons](link-gap-data/reserved-03/sampled-differentials.csv).
+Raw: `results/rt-link-gap-20261018-01/reserved-03/`;CRC-checked replay archives
+and accepted canonical triples remain.
+
+After the preceding evidence push,batch-06 retired5424 owned expanded
+files/66711552 allocated bytes;all86 retained paths remain
+identical and2 ZIPs pass CRC.
+[Cleanup](link-gap-data/batch-06/cleanup.csv),
+[retained inputs](link-gap-data/batch-06/retained.csv).

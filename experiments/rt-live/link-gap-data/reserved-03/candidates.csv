@@ -1,0 +1,129 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+__bpf_trace_alloc_vmap_area,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_amd_pstate_epp_perf,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_amd_pstate_cppc_req2,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_alarm_class,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_amd_pstate_perf,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_balance_dirty_pages,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_cap_capable,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_bpf_trace_printk,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_bpf_xdp_link_attach_failed,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_bdi_dirty_ratelimit,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_console,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_contention_begin,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_cdev_update,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_contention_end,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_cpu_idle_miss,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_cpu,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_cpu_latency_qos_request,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_cpu_frequency_limits,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_cpuhp_multi_enter,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_cpuhp_enter,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_cpuhp_exit,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_csd_function,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_csd_queue_cpu,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_ctime,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_dev_pm_qos_request,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_ctime_ns_xchg,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+__bpf_trace_devres,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_dma_alloc_class,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__bpf_trace_dma_alloc_sgt,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+ring_buffer_read_events_cpu,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ring_buffer_record_disable,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ring_buffer_record_is_on,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ring_buffer_record_enable,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ring_buffer_record_is_on_cpu,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ring_buffer_record_is_set_on,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ring_buffer_record_off,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ring_buffer_record_on,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ring_buffer_size,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ring_buffer_set_time_stamp_abs,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ring_buffer_subbuf_size_get,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ring_buffer_subbuf_order_get,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ring_buffer_time_stamp,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ring_buffer_time_stamp_abs,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ringbuf_map_delete_elem,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ringbuf_map_get_next_key,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ringbuf_map_mem_usage,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ringbuf_map_update_elem,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+saved_tgids_stop,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+saved_cmdlines_stop,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+sched_clock,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+serial8250_rx_dma,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+serial8250_tx_dma,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+set_named_trigger_data,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+sg_nents_for_dma,,True,False,False,False,False,False,False,,,-7,-7,-7,0,,,,"109: (63) *(u32 *)(r2 +24) = r8       ; frame2: R2=fp[0]-72 R8=scalar(id=25640,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) cb | 110: (63) *(u32 *)(r2 +32) = r9       ; frame2: R2=fp[0]-72 R9=scalar(id=25641,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) cb | 111: (61) r1 = *(u32 *)(r10 -8)       ; frame2: R1=scalar(id=25636,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 cb | 112: (5e) if w9 != w1 goto pc+4 | The sequence of 8193 jumps is too complex. | processed 301364 insns (limit 1000000) max_states_per_insn 71 total_states 16959 peak_states 29265 mark_read 0"
+sg_miter_stop,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+srso_alias_return_thunk,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+srso_return_thunk,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tick_broadcast_enter,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+t_stop,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tick_broadcast_exit,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tick_nohz_user_enter_prepare,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tp_prog_is_valid_access,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+trace_clock,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_array_get,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_clock_counter,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_array_put,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_clock_global,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_clock_jiffies,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_clock_in_ns,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_clock_local,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_clock_x86_tsc,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_die_panic_handler,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_event_read_lock,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_event_enable_disable,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_event_read_unlock,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_find_cmdline,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_event_trigger_enable_disable,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_filter_add_remove_task,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_find_filtered_pid,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_find_mark,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_find_tgid,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_ignore_this_task,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_keep_overwrite,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_pid_list_first,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_pid_list_is_set,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_printk_control,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_probe_log_set_index,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_uprobe_is_busy,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_user_fault_get,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trace_user_fault_put,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+traceoff_count_func,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+traceprobe_finish_parse,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+traceon_count_func,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+traceprobe_get_entry_data_size,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracer_tracing_is_on,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_buffers_may_split,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_check_open_get_tr,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_err_log_seq_stop,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_gen_ctx_irq_test,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_is_enabled,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_is_on,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_open_generic,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+tracing_record_cmdline,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41185 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+tracing_snapshot,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_resize_ring_buffer,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_snapshot_alloc,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_start,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_start_cmdline_record,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_start_tgid_record,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_stop,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_stop_cmdline_record,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tracing_stop_tgid_record,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trie_check_btf,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tsc_cs_enable,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trie_mem_usage,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+trigger_stop,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tsc_restore_sched_clock_state,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41184 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+tsc_save_sched_clock_state,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+tsc_resume,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+unregister_trace_event,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+using_native_sched_clock,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+uuid_gen,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+uprobe_multi_link_filter,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+uuid_is_valid,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+x86_sched_itmt_flags,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+x86_read_arch_cap_msr,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+wait_pipe_cond,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,";  @ whole-image-load-test:1 | 0: (18) r1 = 0xffff888000c6e750       ; R1=map_value(ks=4,vs=1) | 2: (85) call pc+2 | arg#0 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('wait_pipe_cond') | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+xxh64_reset,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
