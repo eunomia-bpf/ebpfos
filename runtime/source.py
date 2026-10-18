@@ -72,11 +72,24 @@ def prepare_sources(args,rows):
                 '--native-set',args.native_set,'--select-function',','.join(row['function']for row in selected)])
             with(extracted/'functions-0.tsv').open()as stream:
                 inventory={row['function']:row for row in csv.DictReader(stream,delimiter='\t')}
+            component=None
+            if getattr(args,'component_closure',False):
+                # Standard LLVM extraction retains real direct callees from
+                # this configured TU. No native stub or adapter replaces them.
+                whole=work/'component-source'
+                command_run('prepare-component-source',[args.compiler_tools/'units','--input',unit,
+                    '--out',whole,'--native-set',args.native_set,'--prepare'])
+                component=whole/'linked.bc'
             for row in selected:
                 match=inventory.get(row['function'])
                 if not match or match.get('native_entry')not in ('','0',None):
                     row['source_error']='configured source has no retained definition: '+row['function'];continue
-                row.update(source_c=row['source'],source=str(extracted/(match['id']+'.bc')))
+                target=extracted/(match['id']+'.bc')
+                if component is not None:
+                    command_run('extract-component-'+str(row['id']),['llvm-extract-18','--recursive',
+                        '--func='+row['function'],component,'-o',target])
+                    row['component_closure']=True
+                row.update(source_c=row['source'],source=str(target))
         except (OSError,RuntimeError,ValueError,subprocess.TimeoutExpired)as error:
             for row in selected:row['source_error']=str(error)
         finally:
@@ -268,6 +281,7 @@ def main():
                         help='native source-boundary plugin for configured C manifests')
     parser.add_argument('--native-inline-ir',type=Path,
                         help='real retained inline definitions for both lowering and entry preparation')
+    parser.add_argument('--component-closure',action='store_true',help='retain actual configured-TU direct callees with standard recursive LLVM extraction')
     parser.add_argument('--source-scopes',type=Path,
                         help='explicit source-derived scope contracts; uses sibling source-context.so')
     parser.add_argument('--jobs',type=int,default=2)

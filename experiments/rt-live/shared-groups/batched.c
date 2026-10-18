@@ -4,18 +4,28 @@
 #include <linux/syscalls.h>
 #include <linux/user_namespace.h>
 #include <linux/uaccess.h>
+static noinline gid_t component_convert_gid(struct user_namespace *ns, kgid_t gid)
+{
+ return from_kgid_munged(ns, gid);
+}
 static __always_inline int component_groups_to_user(gid_t __user *list,
                                                     const struct group_info *info)
 {
  struct user_namespace *ns = current_user_ns();
  unsigned int count = info->ngroups;
- for (unsigned int start = 0; start < count; ) {
-  gid_t ids[16];
-  unsigned int n = min_t(unsigned int, count - start, ARRAY_SIZE(ids));
-  for (unsigned int i = 0; i < n; ++i)
-   ids[i] = from_kgid_munged(ns, info->gid[start + i]);
-  if (copy_to_user(list + start, ids, n * sizeof(*ids))) return -EFAULT;
-  start += n;
+ unsigned int batches = count / 16;
+ for (unsigned int batch = 0; batch < batches; ++batch) {
+  unsigned int start = batch * 16;
+  gid_t ids[16] = {};
+  #pragma unroll
+  for (unsigned int i = 0; i < ARRAY_SIZE(ids); ++i)
+   ids[i] = component_convert_gid(ns, info->gid[start + i]);
+  if (copy_to_user(list + start, ids, sizeof(ids))) return -EFAULT;
+ }
+ unsigned int tail = count % 16, start = count - tail;
+ for (unsigned int i = 0; i < tail; ++i) {
+  gid_t gid = component_convert_gid(ns, info->gid[start + i]);
+  if (put_user(gid, list + start + i)) return -EFAULT;
  }
  return 0;
 }

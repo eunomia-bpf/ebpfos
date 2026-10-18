@@ -45,6 +45,22 @@ class SourceNameTests(unittest.TestCase):
                 'ambiguous configured C source recipes', 'no configured C source recipe',
                 'configured C source absent from selected tree'])
 
+    def test_strong_definition_wins_without_falling_back_on_missing_recipe(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);build=root/'build';old=root/'old';selected=root/'selected'
+            for path in [build,old,selected]:path.mkdir()
+            (build/'source').symlink_to(old)
+            for name in ['weak','strong']:
+                (old/(name+'.c')).touch();(selected/(name+'.c')).touch()
+                (build/('.'+name+'.o.cmd')).write_text(f'source_{name}.o := {build}/source/{name}.c\n')
+            output=('weak.o:\nmember W 0 8\nmissing_recipe W 8 8\n'
+                    'strong.o:\nmember T 0 8\n'
+                    'unconfigured.o:\nmissing_recipe T 0 8\n')
+            with patch('runtime.source_names.subprocess.check_output',return_value=output):
+                result=source_manifest(['member','missing_recipe'],build,selected)
+            self.assertEqual(result[0]['source_command'],'.strong.o.cmd')
+            self.assertEqual(result[1]['source_error'],'no configured C source recipe')
+
     def test_empty_list_does_not_start_archive_scan(self):
         with patch('runtime.source_names.subprocess.check_output') as nm:
             with self.assertRaisesRegex(ValueError, 'empty function-name list'):

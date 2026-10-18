@@ -422,3 +422,15 @@ The [October18 retained-scope replay/CSVs](../../experiments/p-asm-files/retaine
 
 The [file/pipe arrivals](../../experiments/rt-live/file-arrivals-analysis.md)
 retain the initial failures and their correction. A vmsplice workload assumed a full257-byte return into a one-page pipe. A later controlled page-crossing run observes128 bytes, drains that completed prefix, then submits129 remaining bytes in both native and compiled KVM. One earlier compiled failure lacked exported checks and remains unattributed; the short-I/O correction is not presented as a proven diagnosis of that failure. The common batch launcher now drains/restores the controller before exporting a failed workload, with a deliberate exit7 KVM control.
+
+
+## RT paired user-write recurrence (2026-10-18)
+
+The [shared group-list PoC](../../experiments/rt-live/distinct-components-20261018-01-analysis.md)
+initially checked only an even256-ID fault prefix. A later odd255-ID protected-page
+boundary revealed that a packed64-bit store faults before Linux's scalar32-bit
+writes would, losing a valid prefix element. Actual KVM catches the byte
+mismatch; pair failure now retries the original two scalar writes in order,
+and both final native/compiled pairs pass both prefix parities. Equal successful
+outputs or equal return errno do not establish equal partial user-memory effects.
+This remains a bounded exclusive-output check, not all concurrent user faults.

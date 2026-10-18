@@ -67,6 +67,24 @@ steps reuse it without reopening the native archive or the name-list file.
 This scans native symbol metadata, then compiles only the named cut. Entry,
 execution-context and current-image verification checks remain unchanged.
 
+For a functional component whose configured C translation unit contains its
+helpers, add `source --component-closure`. The normal source importer prepares
+that real TU, then standard `llvm-extract --recursive` keeps the selected root
+and its actual direct callees. The full resulting graph receives ordinary
+compilation and current-image admission. Helpers are not replaced by successful
+native stubs. Calls outside that TU still require their real registered native
+boundary; indirect target sets and complete unit selection remain obligations.
+The default source mode retains the existing independent original-body scope.
+
+For controlled process inheritance, a `run` plan may set
+`"launch_prefix": ["/fixture", "launch"]`. Both native and compiled launcher
+scripts run through that same argv prefix. This permits a fixture to initialize
+shared state once before the named sessions fork; it does not alter selection
+or the ordinary call path. Optional count observers may export an `object_ids`
+map with `rt_pid_count_key` keys and u64 values. The shared observer reader
+writes `object-identities.csv`, treating the key's `reserved` word as a diagnostic
+tag; identities grant no authority or lifetime capability.
+
 For retained LLVM manifests,
 the [source pipeline](../../runtime/SOURCE.md) compiles, verifies, prepares and
 links through this same named service. If retained prototypes or headers predate

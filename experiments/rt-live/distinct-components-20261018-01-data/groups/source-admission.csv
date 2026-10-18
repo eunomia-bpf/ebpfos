@@ -1,0 +1,4 @@
+version,compiled,admitted,rc,instructions,field_records,source_sha256,reason
+original-resolved-user8,True,True,0,185,0,60470e5131e33cb1a8eaf7544bf1f6f4a6244135ed7d807e3e561535309b8239,
+pairs-fault-user8,True,True,0,292,0,78045c48820cc30ee54d2605d6b197e90c0c0074b1b0d40a01fa6a56859d0123,
+incompatible-user8,True,False,-13,301,1,d1e4221ef8412376d989395135d885162d991cd2fe51d932e9c4da34edba56d7,pointer store: destination is not writable

@@ -1,0 +1,17 @@
+arm,group,phase,samples,median_ns,p95_ns,p99_ns,max_ns
+native,0,compiled,512,4140.0,4150,9281,29760
+native,0,after-refusal,512,4140.0,4150,25551,57371
+native,0,native,512,4140.0,4150,10380,50951
+native,0,restored,512,4140.0,4150,5171,29480
+native,1,compiled,512,4140.0,4150,4560,28760
+native,1,after-refusal,512,4141.0,4151,4410,256516
+native,1,native,512,4140.0,4150,4230,102902
+native,1,restored,512,4140.0,4150,9901,29760
+compiled,0,compiled,512,6030.0,6041,12770,51241
+compiled,0,after-refusal,512,6030.0,6041,9110,269166
+compiled,0,native,512,4140.0,4150,4280,25250
+compiled,0,restored,512,6030.0,6220,25071,178653
+compiled,1,compiled,512,4050.0,4060,4360,95692
+compiled,1,after-refusal,512,4060.0,4061,4091,30430
+compiled,1,native,512,4140.0,4150,11750,52961
+compiled,1,restored,512,4050.0,4060,4080,29170

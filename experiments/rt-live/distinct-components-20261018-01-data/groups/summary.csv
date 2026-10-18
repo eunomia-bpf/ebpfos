@@ -1,0 +1,17 @@
+metric,value
+functions,1
+positive_compiled_calls,3324
+named_commands,18
+workload_differentials,8
+selected_workload_processes,6
+native_workload_processes,2
+forced_failure_guests,0
+final_native_compiled_pairs,2
+output_differentials,16
+differential_failures,0
+worker_checks,352
+overlapping_windows,16
+shared_group_info_objects,1
+per_call_samples,8192
+host_controls,27
+new_linked_names,0

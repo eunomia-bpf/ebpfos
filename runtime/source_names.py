@@ -21,6 +21,7 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18'):
         [str(nm), '--defined-only', '--format=posix', str(build / 'vmlinux.a')],
         text=True)
     owners = defaultdict(set)
+    weak_owners = defaultdict(set)
     member = None
     wanted = set(requested)
     for line in output.splitlines():
@@ -29,7 +30,12 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18'):
             continue
         fields = line.split()
         if member and len(fields) >= 2 and fields[0] in wanted and fields[1] in ('t', 'T', 'w', 'W'):
-            owners[fields[0]].add(member)
+            (weak_owners if fields[1] in ('w', 'W') else owners)[fields[0]].add(member)
+    # Match ordinary ELF resolution: a real definition overrides a weak
+    # fallback, even when the strong definition lacks a usable C recipe.
+    for name in wanted:
+        if not owners[name]:
+            owners[name] = weak_owners[name]
     original = (build / 'source').resolve()
     rows = []
     for ident, name in enumerate(requested, 1):

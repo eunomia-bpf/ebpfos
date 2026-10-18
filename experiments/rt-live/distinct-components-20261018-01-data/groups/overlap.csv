@@ -1,0 +1,17 @@
+run,arm,phase,overlap_ns
+groups-observed-final,native,compiled,2583423
+groups-observed-final,native,after-refusal,2659524
+groups-observed-final,native,native,2592452
+groups-observed-final,native,restored,2700345
+groups-observed-final,compiled,compiled,2535080
+groups-observed-final,compiled,after-refusal,2734583
+groups-observed-final,compiled,native,2437758
+groups-observed-final,compiled,restored,2714123
+groups-cost-final,native,compiled,2486782
+groups-cost-final,native,after-refusal,2661086
+groups-cost-final,native,native,2554893
+groups-cost-final,native,restored,2519003
+groups-cost-final,compiled,compiled,2538955
+groups-cost-final,compiled,after-refusal,2475082
+groups-cost-final,compiled,native,2406062
+groups-cost-final,compiled,restored,2370000

@@ -1,8 +1,8 @@
-# Complete-unit selection and the first pipe/allocation inventory
+# Shared immutable-state versions and complete-unit selection
 
 Raw: `results/rt-distinct-components-20261018-01/`.
 
-The operator starts a fresh compatibility PoC at 2026-10-18 21:18 UTC, with a
+Initial checkpoint (landed87c8ccea6). The operator starts a fresh compatibility PoC at 2026-10-18 21:18 UTC, with a
 six-hour deadline of 2026-10-19 03:18 UTC. Neither that PoC nor either complete
 functional path is accepted by this step. The existing whole-image checked
 union remains **3,568 linked names**; the 28 linked entries here are all repeats.
@@ -114,3 +114,104 @@ build (exact inventory in the previous step's image-build-retirement.csv),
 retaining only the five byte-identical active inputs under
 /workspaces/canonical/rt-single-record-20261018-03/. The two current RT builds
 remain under3GB each and are active inputs to this step.
+
+## Distinct algorithms concurrently reading one real kernel object
+
+Follow-up within the six-hour window: the **bounded read-only group-list case
+passes**. This does not close full acceptance PoC6 or either functional path.
+The shared command compiles the unmodified configured `kernel/groups.c`
+`__x64_sys_getgroups` baseline automatically from a function-name list. The
+alternative gathers two converted GIDs into one64-bit user write with a scalar
+odd tail and scalar fault recovery. Its real private conversion helper is
+retained. Both complete graphs admit and execute at the original syscall entry
+in two process groups on one kernel, not a test entry. The existing L1
+per-task binding mechanism is reused; this step adds no ordinary-call routing
+operations and makes no claim that the remaining existing routing cost is zero.
+
+The common source frontend now offers `--component-closure`: standard recursive
+LLVM extraction retains actual direct callees from the configured source unit,
+then ordinary compilation and verification check the entire resulting graph.
+No native-forwarding stub or bytecode edit is used. Name intake follows ELF
+strong-over-weak resolution, fixing the actual kernel/sys_ni.o weak versus
+kernel/groups.o strong ambiguity without falling back if the strong recipe is
+missing. Twenty-seven relevant host controls pass. Outside-unit dependencies
+and indirect callback closures remain explicit obligations.
+
+The shared launcher initializes one257-ID group list before forking both
+controllers; exec workers form distinct process groups. In
+`results/rt-distinct-components-20261018-01/groups-observed-final/`,18 object
+records from six selected PIDs show **one identical nonzero group_info address**,
+six credential objects and one user namespace. Sixteen measured query windows
+across the two final native/compiled pairs overlap between groups. The removable
+entry observer records **3,324 actual compiled calls** at the selected PIDs;
+no native-phase PID contributes. These counts combine worker and execed BusyBox
+`id -G` calls; they do not independently attribute calls to BusyBox.
+[Objects](distinct-components-20261018-01-data/groups/objects.csv),
+[processes](distinct-components-20261018-01-data/groups/processes.csv),
+[overlap](distinct-components-20261018-01-data/groups/overlap.csv),
+[checked shared reader](distinct-components-20261018-01-data/groups/live/readback.csv).
+
+Compatibility rests on unchanged representation and immutable shared kernel
+state: both good versions have zero native field-write authority records. Normal
+fork/credential references retain the object; synchronous children drain before
+selection changes, both code leases remain resident, and there is no new lock
+order or asynchronous callback. Each session exercises1→1(refusal)→0→1→0.
+The deliberately incompatible count writer fails the **actual current-image
+verifier** with `pointer store: destination is not writable` (one field record).
+Offering that refused candidate returns not_verified_current_image and
+require_all returns−125, preserving the active version. This uses existing
+verification/selection checks, not a new name-specific compatibility gate.
+[Admission](distinct-components-20261018-01-data/groups/source-admission.csv),
+[full command receipts](distinct-components-20261018-01-data/groups/live/named-commands.csv),
+[obligations and limits](shared-groups/README.md).
+
+An extra fault-prefix check found a genuine bug before publication. The first
+paired implementation lost the255th valid ID when a64-bit store crossed a
+protected page, whereas Linux's scalar algorithm copied it. That actual failed
+KVM pair remains `groups-odd-before`, with its failed exec preserved. On pair
+failure the revised implementation retries the two original scalar writes in
+order. The final pairs check both even256-ID and odd255-ID fault prefixes,
+count, invalid/negative/short/larger arrays and every successful returned ID.
+They yield **16 byte-identical output comparisons, zero mismatches and352
+worker checks**, plus all8,192 timed samples validate the full257 IDs.
+[Failed prefix](distinct-components-20261018-01-data/groups/odd-prefix-before.csv),
+[final outputs](distinct-components-20261018-01-data/groups/differentials.csv).
+The historical observed/original and cost pairs precede this extra check and
+have no final acceptance or final timing credit. Earlier stack-batched attempts
+remain genuine bounds/jump/instruction-limit refusals; no budget or stack
+identity guard was waived. [Attempt history](distinct-components-20261018-01-data/groups/attempts.csv).
+
+`groups-cost-final/` repeats the two sessions with the observer and sample plan
+absent. It separately boots native Linux on the same L1-capable7.1.8#6 image;
+native loads no target graphs. CLOCK_MONOTONIC_RAW brackets ordinary getgroups
+syscalls after32 warmups,512 samples per group/phase/arm. Initial native median
+is4,140ns for both groups (p99:9,281/4,560ns). Original compiled scalar is6,030ns
+(p99:12,770ns); paired is4,050ns (p99:4,360ns). Unlinked medians restore to4,140ns
+and restored compiled medians to6,030/4,050ns. These are whole-syscall costs,
+including clocks/preemption; all tails/outliers are retained. The paired median
+is near native in this run, not evidence of universal zero overhead or a
+usefulness win between conflicting applications.
+[All distributions](distinct-components-20261018-01-data/groups/cost-distributions.csv),
+[8,192 samples](distinct-components-20261018-01-data/groups/cost-samples.csv),
+[exact identities](distinct-components-20261018-01-data/groups/identities.csv).
+
+The image adds only three existing low-level native exports to the31-entry
+input: _copy_to_user and the existing32/64-bit put_user primitives. Original
+contracts stay intact, and no kernel source, KOperation, verifier budget or
+semantics changes. The actual compiler/verifier identities and every failed
+attempt remain in raw receipts. This is a bounded differential on one immutable
+shared object with separate user arrays; mutable competing writers, shared user
+arrays, all user-fault interleavings, descriptor transfer, worker/IRQ routing,
+physical code reclamation, layout migration and effect rollback are not proved.
+Code rollback does not invert completed user copies.
+
+Functional paths remain incomplete: the current-task23-root follow-up produces
+18 compilations and two complete admissions, then one missing native entry and
+one real cold execution_context refusal. **Zero additional links** result.
+The all-refused default batch also issues rollback without history and fails
+with−ENOENT; it earns no cohort. Exact prepared/class refusals are retained in
+[functional replay](distinct-components-20261018-01-data/groups/functional-current-task-admission.csv).
+Pipe remains4/46 linked definitions and the three allocation source units24/305;
+no complete-unit success or cost is claimed. getgroups was already linked, so
+this PoC adds **zero linked names**; its new contribution is distinct-algorithm
+shared-object execution and an actual incompatible-candidate refusal.

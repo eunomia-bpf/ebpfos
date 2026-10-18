@@ -8,7 +8,7 @@ class RtObserver {
  struct Watch {bpf_object *object;std::vector<bpf_link *> links;};
  struct Slot {std::string name;unsigned key,version;};
  std::vector<RtSample> plan;std::vector<Watch> watches;std::vector<Slot> slots;
- int samples=-1,starts=-1,records=-1,entryCounts=-1,pidCounts=-1;std::string path,directory="/output";bool countOnly=false;unsigned versionSlots=16;
+ int samples=-1,starts=-1,records=-1,entryCounts=-1,pidCounts=-1,objectIdentities=-1;std::string path,directory="/output";bool countOnly=false;unsigned versionSlots=16;
 public:
  unsigned long long count=0,calls=0;
  bool open(const std::string &file,const std::string &object,bool countsOnly=false,const std::string &out="/output"){
@@ -31,7 +31,8 @@ public:
    unsigned slot=cfg.slot+(version==2?versionSlots:0);auto *obj=bpf_object__open_file(path.c_str(),nullptr);int rc=libbpf_get_error(obj);Watch watch{obj,{}};
    if(!rc){
     if(countOnly){if(entryCounts>=0)rc=bpf_map__reuse_fd(bpf_object__find_map_by_name(obj,"calls"),entryCounts);
-     auto *pid_map=bpf_object__find_map_by_name(obj,"pid_calls");if(!rc&&pid_map&&pidCounts>=0)rc=bpf_map__reuse_fd(pid_map,pidCounts);}
+     auto *pid_map=bpf_object__find_map_by_name(obj,"pid_calls");if(!rc&&pid_map&&pidCounts>=0)rc=bpf_map__reuse_fd(pid_map,pidCounts);
+     auto *objects=bpf_object__find_map_by_name(obj,"object_ids");if(!rc&&objects&&objectIdentities>=0)rc=bpf_map__reuse_fd(objects,objectIdentities);}
     else for(auto pair:{std::make_pair("samples",samples),std::make_pair("starts",starts),std::make_pair("records",records)})if(!rc&&pair.second>=0)rc=bpf_map__reuse_fd(bpf_object__find_map_by_name(obj,pair.first),pair.second);
     rt_observer_config config{slot,cfg.bits,cfg.scalar};bpf_map *map;
     bpf_object__for_each_map(map,obj){size_t size=0;auto *data=bpf_map__initial_value(map,&size);if(!rc&&data&&bpf_map__is_internal(map)&&size==sizeof(config))rc=bpf_map__set_initial_value(map,&config,size);}
@@ -42,7 +43,8 @@ public:
    std::ofstream report(directory+"/sample-attachments.csv",std::ios::app);report<<name<<','<<version<<','<<slot<<','<<rc<<'\n';
    if(rc){for(auto *link:watch.links)bpf_link__destroy(link);if(obj&&!libbpf_get_error(obj))bpf_object__close(obj);continue;}
    if(countOnly){if(entryCounts<0)entryCounts=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"calls")));
-    auto *pid_map=bpf_object__find_map_by_name(obj,"pid_calls");if(pid_map&&pidCounts<0)pidCounts=dup(bpf_map__fd(pid_map));}
+    auto *pid_map=bpf_object__find_map_by_name(obj,"pid_calls");if(pid_map&&pidCounts<0)pidCounts=dup(bpf_map__fd(pid_map));
+    auto *objects=bpf_object__find_map_by_name(obj,"object_ids");if(objects&&objectIdentities<0)objectIdentities=dup(bpf_map__fd(objects));}
    else {
     if(samples<0)samples=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"samples")));
     if(starts<0)starts=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"starts")));
@@ -81,6 +83,17 @@ public:
    while(!bpf_map_get_next_key(pidCounts,first?nullptr:&key,&next)){key=next;first=false;unsigned long long value=0;if(bpf_map_lookup_elem(pidCounts,&key,&value))continue;
     for(auto &slot:slots)if(slot.key==key.slot)pids<<slot.name<<','<<slot.version<<','<<(key.pid_tgid>>32)<<','<<unsigned(key.pid_tgid)<<','<<value<<'\n';
    }::close(pidCounts);
+  }
+  if(objectIdentities>=0){
+   // Optional removable diagnostic: slot/PID/object-tag -> observed identity.
+   // Tags are defined by the observer, not interpreted as runtime authority.
+   std::ofstream objects(directory+"/object-identities.csv");objects<<"function,version,tgid,pid,tag,address\n";
+   rt_pid_count_key key{},next{};bool first=true;
+   while(!bpf_map_get_next_key(objectIdentities,first?nullptr:&key,&next)){
+    key=next;first=false;unsigned long long value=0;
+    if(bpf_map_lookup_elem(objectIdentities,&key,&value))continue;
+    for(auto &slot:slots)if(slot.key==key.slot)objects<<slot.name<<','<<slot.version<<','<<(key.pid_tgid>>32)<<','<<unsigned(key.pid_tgid)<<','<<key.reserved<<','<<value<<'\n';
+   }::close(objectIdentities);
   }
   if(samples>=0){std::vector<rt_cell_samples> values(libbpf_num_possible_cpus());for(auto &slot:slots){if(bpf_map_lookup_elem(samples,&slot.key,values.data()))continue;
    for(unsigned cpu=0;cpu<values.size();++cpu){auto &v=values[cpu];for(unsigned i=0;i<std::max(1u,std::min(v.count,unsigned(RT_CELL_TIMING_SAMPLES)));++i){spans<<slot.name<<','<<slot.version<<','<<cpu<<','<<v.entries<<','<<v.total<<','<<v.omitted<<','<<v.unpaired<<','<<v.migrated<<','<<v.switched<<','<<v.entry_lost<<',';if(v.count){spans<<i<<','<<v.duration[i];++count;}else spans<<',';spans<<'\n';}}}::close(samples);}

@@ -1,0 +1,33 @@
+attempt,selected,compiled,admitted,status,reason
+scalar,1,0,0,native,"Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 0 matching storage layouts
+{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23987,""storage_view"":true,""symbol"":""overflowgid"",""value"":44993,""var"":48747}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/groups/scalar/compile/1/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/groups/scalar/compile/1/kernel-globals.bc
+ #0 0x00007053c622b3bf llvm::sys::Print"
+batched,1,0,0,native,"Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 0 matching storage layouts
+{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23987,""storage_view"":true,""symbol"":""overflowgid"",""value"":44993,""var"":48747}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/groups/batched/compile/1/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/groups/batched/compile/1/kernel-globals.bc
+ #0 0x000072c660d4d3bf llvm::sys::Pri"
+scalar-after,1,0,0,native,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_getgroups.bounded.callback at line 2157669246
+batched-after,1,1,0,native,libbpf: failed to find BTF for extern '_copy_to_user' [24] section: -2
+scalar-image,1,1,1,emitted,
+batched-image,1,1,0,native,"R3 unbounded memory access, use 'var &= const' or 'if (var < const)'"
+batched-fixed-image,1,1,0,native,The sequence of 8193 jumps is too complex.
+batched-closure-image,1,1,0,native,The sequence of 8193 jumps is too complex.
+batched-decomposition-image,1,1,0,native,BPF program is too large. Processed 1000001 insn
+pairs-image,1,1,0,native,The sequence of 8193 jumps is too complex.
+scalar-user8,1,1,1,emitted,
+pairs-user8,1,1,1,emitted,
+original-user8,1,0,0,native,ambiguous configured C source recipes
+original-resolved-user8,1,1,1,emitted,
+pairs-fault-user8,1,1,1,emitted,
+incompatible-user8,1,1,0,native,pointer store: destination is not writable

@@ -150,7 +150,13 @@ def run_plan(arguments):
             for i in pids:lines += [f'wait "$p{i}"; result=$?',f'echo "$result" > /output/session-{i}/rc',f'[ "$result" -eq 0 ] || session_failed=1']
         else:lines += [plan['compiled']]
         lines += ['echo "$session_failed" > /output/launch.rc']if arm=='compiled'and sessions else ['echo $? > /output/launch.rc']
-        return '\n'.join(lines)+'\n'
+        script='\n'.join(lines)+'\n'
+        prefix=plan.get('launch_prefix')
+        if prefix is not None:
+            if not isinstance(prefix,list)or not prefix or not all(isinstance(v,str)for v in prefix):
+                raise ValueError('launch_prefix must be a nonempty argv list')
+            script=shlex.join([*prefix,'/bin/busybox','sh','-c',script])+'\n'
+        return script
     packed(out/'plan.json.gz',json.dumps(plan).encode())
     def run_arm(arm):
         guest(work,out,path(plan['image']),files,launch(arm),arm,memory_mib=plan.get('memory_mib',2048),timeout_seconds=plan.get('timeout_seconds',600),retire_staging=True)

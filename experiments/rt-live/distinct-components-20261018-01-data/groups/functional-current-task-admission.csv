@@ -1,0 +1,34 @@
+function,compiled,complete_admitted,prepared,stage,reason
+perf_trace_rss_stat,False,False,native,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_rss_stat at line 2148255965
+trace_event_raw_event_rss_stat,False,False,native,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_rss_stat at line 2148255965
+__alloc_frozen_pages_noprof,True,False,native,admission,libbpf: failed to find BTF for extern '__next_zones_zonelist' [22] section: -2
+__alloc_pages_direct_reclaim,True,False,native,admission,libbpf: failed to find BTF for extern 'try_to_free_pages' [35] section: -2
+__alloc_pages_may_oom,True,False,native,admission,libbpf: failed to find BTF for extern 'mutex_trylock': -2
+__alloc_pages_slowpath,True,False,native,admission,libbpf: failed to find BTF for extern '__next_zones_zonelist' [31] section: -2
+__gfp_pfmemalloc_flags,True,True,native,emit,emit: 1
+bad_page,False,False,native,kernel-globals,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""bad_page.nr_shown"",""value"":59782,""var"":32818},{""status"":""missing or ambiguous image VAR"",""symbol"":""jiffies""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""bad_page.resume"",""value"":59782,""var"":32820},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""bad_page.nr_unshown"",""value"":59782,""var"":32819},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.22""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59782,""var"":60617},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.23""}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""jiffies""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE s"
+alloc_frozen_pages_nolock_noprof,True,False,native,admission,libbpf: failed to find BTF for extern '__next_zones_zonelist' [18] section: -2
+alloc_pages_bulk_noprof,True,False,native,admission,libbpf: failed to find BTF for extern '__next_zones_zonelist' [55] section: -2
+gfp_pfmemalloc_allowed,True,True,emitted,,
+post_alloc_hook,True,False,native,admission,libbpf: failed to find BTF for extern 'kernel_init_pages' [72] section: -2
+prep_new_page,True,False,native,admission,libbpf: failed to find BTF for extern 'kernel_init_pages' [72] section: -2
+warn_alloc,True,False,native,admission,libbpf: failed to find BTF for extern '___ratelimit' [35] section: -2
+should_reclaim_retry,True,False,native,admission,libbpf: failed to find BTF for extern '__next_zones_zonelist' [33] section: -2
+warn_alloc_show_mem,True,False,native,admission,libbpf: failed to find BTF for extern '__show_mem' [17] section: -2
+__free_slab,True,False,native,admission,libbpf: failed to find BTF for extern 'mod_node_page_state' [101] section: -2
+kmem_cache_alloc_bulk_noprof,True,False,native,admission,libbpf: failed to find BTF for extern '___slab_alloc' [74] section: -2
+alloc_pipe_info,False,False,native,kernel-globals,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""pipe_max_size"",""value"":59781,""var"":50867},{""status"":""typed kernel symbol"",""storage"":23540,""storage_view"":true,""symbol"":""kmalloc_caches"",""value"":8245,""var"":46302},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_soft"",""value"":59782,""var"":50876},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_hard"",""value"":59782,""var"":50875},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str""},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.2""},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key.1""}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"
+slab_alloc_node,True,False,native,admission,libbpf: failed to find BTF for extern 'alloc_from_pcs' [68] section: -2
+anon_pipe_write,False,False,native,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi __alloc_pages_noprof
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in anon_pipe_write: i32 (ptr, ptr) line=286
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":9,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":10,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":3,""koperation_pointer_results"":3,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchange"
+create_pipe_files,True,False,native,admission,libbpf: failed to find BTF for extern 'alloc_inode' [250] section: -2
+wait_for_partner,True,False,native,admission,libbpf: failed to find BTF for extern 'autoremove_wake_function' [83] section: -2
