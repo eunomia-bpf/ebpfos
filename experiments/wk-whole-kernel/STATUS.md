@@ -23,7 +23,7 @@ Per-process:**11-export derived view/two groups** ([RT](../rt-live/task-derive-a
 
 [Accounting preflight](../eval/accounting-agent-loop/analysis.md):2 counted KVM boots/24 jobs;400004 benchmark and604 BusyBox application-window calls. Four real root loads pass,0new names;fixed-rule pricing pending. Global accounting component,not scheduler policy;per-process inner-function routing remains separate.
 
-Open-boundary whole image: **4,128 own admitted /10,360 compiled /19,392 completed of20,965**;1,573 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **4,137 own admitted /10,384 compiled /19,456 completed of20,965**;1,509 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
