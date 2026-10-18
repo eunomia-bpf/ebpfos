@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+19152,devtmpfs_delete_node,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,29,29,V
+19153,devtmpfs_mount,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19154,devtmpfs_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19155,devtmpfs_get_tree,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+19156,devtmpfsd,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+19157,devtmpfs_setup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19158,devtmpfs_work_loop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19159,devtmpfs_init_fs_context,1,admitted,0,,,,
+19160,auxiliary_device_sysfs_irq_remove,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19161,auxiliary_device_sysfs_irq_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19162,dev_add_physical_location,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19163,lid_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19164,dock_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19165,horizontal_position_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19166,vertical_position_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19167,panel_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19168,trace_raw_output_devres,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19169,trace_event_raw_event_devres,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+19170,perf_trace_devres,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+19171,__traceiter_devres_log,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+19172,__probestub_devres_log,1,admitted,0,,,,
+19173,__bpf_trace_devres,1,admitted,0,,,,
+19174,serio_exit,1,rejected,-22,ownership: # must be referenced or trusted,5,5,U
+19175,serio_handle_event,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19176,serio_reconnect_port,1,admitted,0,,,,
+19177,serio_disconnect_port,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,29,29,V
+19178,serio_find_driver,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19179,serio_reconnect_subtree,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+19180,serio_remove_duplicate_events,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+19181,serio_destroy_port,1,rejected,-22,ownership: # must be referenced or trusted,7,7,U
+19182,serio_remove_pending_events,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+19183,serio_bus_match,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19184,serio_uevent,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19185,serio_driver_probe,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+19186,serio_driver_remove,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+19187,serio_shutdown,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+19188,serio_disconnect_driver,1,admitted,0,,,,
+19189,serio_match_port,1,admitted,0,,,,
+19190,bind_mode_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19191,bind_mode_store,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",18,18,V
+19192,description_show.23029,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19193,serio_unregister_port,1,admitted,0,,,,
+19194,serio_unregister_driver,1,rejected,-22,other: kernel function serio_remove_pending_events args## pointer type UNKNOWN  is not supported,24,24,V
+19195,serio_unregister_child_port,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',25,25,V
+19196,serio_rescan,1,rejected,-22,other: kernel function serio_queue_event args## pointer type UNKNOWN  is not supported,9,9,V
+19197,serio_queue_event,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19198,serio_reconnect,1,rejected,-22,other: kernel function serio_queue_event args## pointer type UNKNOWN  is not supported,9,9,V
+19199,serio_open,1,admitted,0,,,,
+19200,serio_interrupt,1,rejected,-22,other: kernel function serio_queue_event args## pointer type UNKNOWN  is not supported,47,47,V
+19201,serio_close,1,admitted,0,,,,
+19202,__serio_register_port,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19203,serio_release_port,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+19204,firmware_id_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19205,serio_show_bind_mode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19206,serio_set_bind_mode,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",21,21,V
+19207,drvctl_store,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19208,serio_show_description,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19209,modalias_show.23042,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19210,extra_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19211,id_show.23049,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19212,proto_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19213,type_show.23052,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19214,__serio_register_driver,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19215,__initstub__kmod_serio__237_1016_serio_init4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

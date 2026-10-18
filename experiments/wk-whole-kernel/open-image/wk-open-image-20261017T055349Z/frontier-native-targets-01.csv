@@ -16,9 +16,9 @@ acpi_evaluate_integer,20,P
 btf_type_skip_modifiers,20,P
 on_each_cpu_cond_mask,20,P
 btf_verifier_log,19,P
+device_initialize,19,P
+do_getname_kernel,19,P
 bpf_verifier_log_write,18,P
-device_initialize,18,P
-do_getname_kernel,18,P
 kernfs_put_active,18,P
 perf_event__output_id_sample,18,P
 perf_output_end,18,P
@@ -36,10 +36,10 @@ __htab_map_lookup_elem,15,P
 acpi_debug_print,14,P
 acpi_ns_validate_handle,14,P
 bitmap_print_to_buf,14,P
+dev_set_name,14,P
 acpi_handle_printk,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
-dev_set_name,13,P
 simple_read_from_buffer,13,P
 btf_type_id_size,12,P
 device_for_each_child,12,P
@@ -136,6 +136,7 @@ __hmac_sha256_preparekey,6,P
 __queue_work,6,P
 __sha256_final,6,P
 __shmem_file_setup,6,P
+add_uevent_var,6,P
 alloc_and_copy_ftrace_hash,6,P
 bpf_link_free,6,P
 btf_type_id_resolve,6,P
@@ -186,7 +187,6 @@ __xas_next,5,P
 _get_random_bytes,5,P
 acpi_dev_pm_explicit_set,5,P
 add_ftrace_hash_entry_direct,5,P
-add_uevent_var,5,P
 advance_transaction,5,P
 avg_vruntime,5,P
 bpf_async_refcount_put,5,P
@@ -2992,6 +2992,8 @@ inflate_fast,1,P
 inherit_event,1,P
 init_bsp_APIC,1,P
 init_cea_offsets,1,P
+init_chdir,1,P
+init_chroot,1,P
 init_clocksource_sysfs,1,P
 init_currently_empty_zone,1,P
 init_devpts_fs,1,P
@@ -3005,6 +3007,7 @@ init_hw_perf_events,1,P
 init_ia32_feat_ctl,1,P
 init_idle,1,P
 init_intel_cacheinfo,1,P
+init_mount,1,P
 init_once.15498,1,P
 init_once.16116,1,P
 init_per_zone_wmark_min,1,P
@@ -3727,6 +3730,9 @@ serial_base_port_device_remove,1,P
 serial_core_ctrl_find,1,P
 serial_match_port,1,P
 serial_putc,1,P
+serio_init,1,P
+serio_match_port,1,P
+serio_release_port,1,P
 set_anon_super_fc,1,P
 set_callee_state,1,P
 set_cpu_online,1,P
