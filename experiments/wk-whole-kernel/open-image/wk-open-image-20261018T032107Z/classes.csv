@@ -1,12 +1,12 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,2483,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1111,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,532,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,507,V
+native-boundary: outside original function lacks a checked native binding,2512,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1113,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,535,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,510,V
 ownership: # must be referenced or trusted,376,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,178,V
-pointer_provenance: # invalid mem access 'scalar',173,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",123,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,186,V
+pointer_provenance: # invalid mem access 'scalar',177,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",124,V
 other: pointer store: destination is not writable,118,V
 other: # type=scalar expected=fp,115,V
 unresolved_symbol: unresolved extern or call binding,96,P
@@ -25,17 +25,17 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg1,32,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",31,V
 other: # is ptr_<type> invalid negative access: off=-#,30,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,27,V
+other: pointer store: stored value is untrusted or expired,25,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
-other: pointer store: stored value is untrusted or expired,24,V
-pointer_provenance: # invalid mem access '<symbol>',20,V
-assembly: pointer exchange requires source alignment and typed pointer storage,18,V
+assembly: pointer exchange requires source alignment and typed pointer storage,22,V
+pointer_provenance: # invalid mem access '<symbol>',21,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),18,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,18,SC
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,16,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
 codegen: BPF stack limit exceeded,15,U
 verifier_limit: The sequence of # jumps is too complex.,15,U
-offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,14,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,13,V
 btf_metadata: pointer store: incompatible BTF pointee,12,V
@@ -114,6 +114,7 @@ btf_prototype: Arg## type UNION in <function>() is not supported yet.,1,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,1,V
 codegen: aggregate returns are not supported,1,V
 global_linkage: callback function not static,1,V
+"lock_state: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",1,U
 lock_state: kernel function __wake_up_common_lock args## pointer type UNKNOWN  is not supported,1,U
 lock_state: kernel function rcu_poll_gp_seq_start_unlocked args## pointer type INT unsigned long is no,1,U
 loop_bound: infinite loop detected at insn #,1,U
