@@ -124,6 +124,7 @@ sugov_get_util,3,P
 sugov_iowait_apply,3,P
 sugov_iowait_boost,3,P
 sugov_should_update_freq,3,P
+sysfs_emit_at,3,P
 task_work_cancel_match,3,P
 vt8237_force_enable_hpet,3,P
 x86_event_sysfs_show,3,P
@@ -402,6 +403,7 @@ __put_task_struct,1,P
 __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
 __setparam_dl,1,P
+__synchronize_irq,1,P
 __sys_setfsgid,1,P
 __sys_setfsuid,1,P
 __sys_setgid,1,P
@@ -538,6 +540,7 @@ dattrs_equal,1,P
 debug_locks_off,1,P
 decode_branch_type,1,P
 delay_loop,1,P
+delayed_free_desc,1,P
 delayed_put_pid,1,P
 delayed_put_task_struct,1,P
 detect_art,1,P
@@ -622,6 +625,7 @@ get_si_code,1,P
 get_topology_cpu_type,1,P
 get_xsave_compacted_size,1,P
 getreg,1,P
+handle_bad_irq,1,P
 handle_bug,1,P
 handle_edge_irq,1,P
 handle_fasteoi_irq,1,P
@@ -711,6 +715,8 @@ irq_matrix_alloc_managed,1,P
 irq_matrix_remove_managed,1,P
 irq_matrix_reserve,1,P
 irq_matrix_reserve_managed,1,P
+irq_redirect_work,1,P
+irq_sysfs_init,1,P
 irqentry_nmi_enter,1,P
 irqentry_nmi_exit,1,P
 is_errata93,1,P
@@ -925,7 +931,6 @@ sys_info_parse_param,1,P
 sys_off_notify,1,P
 syscall_get_nr,1,P
 syscall_user_dispatch,1,P
-sysfs_emit_at,1,P
 takeover_tasklets,1,P
 task_clear_jobctl_trapping,1,P
 task_contending,1,P
