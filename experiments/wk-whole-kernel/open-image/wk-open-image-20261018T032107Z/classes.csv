@@ -1,23 +1,24 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,113,P
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,90,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,62,P
+native-boundary: outside original function lacks a checked native binding,117,P
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,93,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,83,P
 ownership: # must be referenced or trusted,36,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,22,V
 other: pointer store: destination is not writable,21,V
-other: # type=scalar expected=fp,19,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,18,V
+other: # type=scalar expected=fp,20,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,18,U
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",17,V
 other: # is ptr_<type> invalid negative access: off=-#,11,V
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,9,V
 btf_metadata: pointer store: stored value is not a BTF pointer,8,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),8,V
-offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,8,V
 other: pointer store: stored value is untrusted or expired,8,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),8,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,7,U
 memory_bounds: access beyond BTF type bounds,7,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",6,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
 other: arg1 expected pointer to func,4,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",3,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
@@ -30,10 +31,10 @@ pointer_provenance: # invalid mem access 'scalar',2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 btf_metadata: pointer store: incompatible BTF pointee,1,V
+codegen: unsupported argument ABI,1,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,1,U
 memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,1,V
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",1,V
 no_diagnostic,1,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,1,V
