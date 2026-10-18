@@ -253,6 +253,7 @@ ptrace_do_notify,2,P
 ptrace_fill_bp_fields,2,P
 push_dl_tasks,2,P
 push_rt_tasks,2,P
+put_mnt_ns,2,P
 rdmsr_safe_on_cpu,2,P
 recalc_sigpending_tsk,2,P
 release_bts_buffer,2,P
@@ -680,6 +681,7 @@ nmi_cpu_backtrace,1,P
 nmi_handle,1,P
 not_visible,1,P
 notify_debug,1,P
+nsproxy_ns_active_put,1,P
 oops_enter,1,P
 pagefault_out_of_memory,1,P
 pagerange_is_ram_callback,1,P
