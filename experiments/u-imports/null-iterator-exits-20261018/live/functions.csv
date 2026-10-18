@@ -1,0 +1,5 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+kernel/dma,dma_coherent_ok,1,18446744072098944296,18446744072098945828,18446744071583139684,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/dma,dma_direct_get_required_mask,1,18446744072098939792,18446744072098941576,18446744071583139572,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/dma,dma_direct_need_sync,1,18446744072098952024,18446744072098953500,18446744071583142948,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/dma,dma_direct_supported,1,18446744072098948212,18446744072098949736,18446744071583142516,True,False,False,False,2,False,0,not measured,,,1,0,,not measured

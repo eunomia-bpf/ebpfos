@@ -1,0 +1,26 @@
+arm,function,version,samples,native_samples,median_ns,p99_ns,maximum_ns,native_median_ns,median_delta_ns,scope
+native,dma_coherent_ok,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,dma_coherent_ok,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,dma_coherent_ok,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,dma_coherent_ok,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,dma_coherent_ok,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,dma_direct_get_required_mask,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,dma_direct_get_required_mask,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,dma_direct_get_required_mask,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,dma_direct_get_required_mask,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,dma_direct_get_required_mask,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,dma_direct_need_sync,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,dma_direct_need_sync,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,dma_direct_need_sync,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,dma_direct_need_sync,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,dma_direct_need_sync,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,dma_direct_supported,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,dma_direct_supported,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,dma_direct_supported,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,dma_direct_supported,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,dma_direct_supported,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,printk_parse_prefix,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,printk_parse_prefix,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,printk_parse_prefix,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,printk_parse_prefix,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,printk_parse_prefix,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated

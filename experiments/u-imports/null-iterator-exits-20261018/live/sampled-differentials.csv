@@ -1,0 +1,21 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,dma_coherent_ok,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,dma_coherent_ok,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,dma_coherent_ok,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,dma_coherent_ok,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,dma_direct_get_required_mask,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,dma_direct_get_required_mask,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,dma_direct_get_required_mask,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,dma_direct_get_required_mask,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,dma_direct_need_sync,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,dma_direct_need_sync,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,dma_direct_need_sync,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,dma_direct_need_sync,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,dma_direct_supported,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,dma_direct_supported,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,dma_direct_supported,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,dma_direct_supported,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,printk_parse_prefix,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,printk_parse_prefix,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,printk_parse_prefix,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,printk_parse_prefix,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

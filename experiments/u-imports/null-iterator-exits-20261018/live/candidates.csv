@@ -1,0 +1,15 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+x86_vector_msi_compose_msg,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+dequeue_task,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: no_entry_trace_site
+init_sched_rt_class,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: outside_live_core_text
+printk_parse_prefix,,True,False,False,False,False,False,False,,,-7,-7,-7,0,,,,"154: (85) call bpf_iter_num_destroy#41633     ; refs=10,15352,15353 | 155: (bf) r1 = r10                    ; R1=fp0 R10=fp0 refs=10,15352,15353 | 156: (07) r1 += -24                   ; R1=fp-24 refs=10,15352,15353 | 157: (85) call bpf_iter_num_next#41636 | The sequence of 8193 jumps is too complex. | processed 121917 insns (limit 1000000) max_states_per_insn 65 total_states 8224 peak_states 8224 mark_read 0"
+dma_direct_get_required_mask,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+dma_coherent_ok,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+dma_direct_supported,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+dma_direct_need_sync,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__trace_event_discard_commit,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+futex_top_waiter,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: replacement_result_not_scalar_or_void
+saved_cmdlines_next,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: replacement_result_not_scalar_or_void
+is_named_trigger,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: no_entry_trace_site
+bpf_find_linfo,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+trace_probe_get_file_link,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: replacement_result_not_scalar_or_void
