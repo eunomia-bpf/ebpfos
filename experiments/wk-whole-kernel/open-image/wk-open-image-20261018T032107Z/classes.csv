@@ -1,8 +1,8 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1178,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,857,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,335,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,324,V
+native-boundary: outside original function lacks a checked native binding,1183,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,868,P
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,340,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,338,U
 ownership: # must be referenced or trusted,269,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,133,V
 other: pointer store: destination is not writable,95,V
@@ -10,8 +10,8 @@ other: pointer store: destination is not writable,95,V
 unresolved_symbol: unresolved extern or call binding,83,P
 other: # type=scalar expected=fp,74,V
 pointer_provenance: # invalid mem access 'scalar',72,V
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,57,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),51,V
-offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,46,V
 other: # cannot write into rdonly_untrusted_mem,41,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,30,U
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",30,V
