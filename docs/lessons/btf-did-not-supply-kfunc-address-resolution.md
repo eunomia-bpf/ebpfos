@@ -27,3 +27,6 @@ The diagnostic fragment and builder gained the missing KALLSYMS requirement. The
 ## Notice it early
 
 Read the actual resolved configuration and trace a selected call from BTF lookup to registered callable address, keeping missing type, denied registration and missing address as separate diagnostics. A proposed minimal guest control should load a real supported call on the same image; successful BTF dumping or booting is insufficient. This review ran no such control. The builder's existing resolved-config check catches the particular dependency added here. [Whole builder](https://github.com/eunomia-bpf/ebpfos/blob/bac33d725d86d069fc33c5337675967e08f198ff/scripts/build-target-tiny.sh).
+
+
+The [October18 native-binding class/controls](../../experiments/p-asm-files/live-prototype-bulk-20261018/analysis.md) reproduces another distinction:a symbol carrying complete FUNC BTF and unchanged bytes in an executable ELF section was selected even after its ELF kind changed to STT_OBJECT. Require an actual STT_FUNC as well as a live unique symbol and unique original prototype. All22 host controls pass;every4539 real selection row and all3554 generated registrations remain identical,so no image or caller delta is credited to this tightening.

@@ -1,0 +1,4 @@
+control,before,after,claim
+bulk metadata family,21 pass;ELF data type was unchecked,22 pass,host metadata only
+ELF STT_OBJECT with original FUNC BTF and unchanged text bytes,selected:unexpected,refused:missing unique live executable symbol,no callable-code authority from section membership
+real observed missing-target class,4539 rows;3554 additions,byte-identical rows and generated definitions,same already built image and paired caller inputs

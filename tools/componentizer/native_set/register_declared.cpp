@@ -216,6 +216,9 @@ int main(int argc,char **argv) {
   if(*section==object->getBinary()->section_end() || !(*section)->isText() ||
       !object::ELFSymbolRef(symbol).getSize())continue;
   ++allCode[name->str()];
+  auto kind=symbol.getType();
+  if(!kind){consumeError(kind.takeError());continue;}
+  if(*kind!=object::SymbolRef::ST_Function)continue;
   auto area=(*section)->getName();if(!area){consumeError(area.takeError());continue;}
   if(*area!=".init" && !area->starts_with(".init.") &&
       *area!=".exit" && !area->starts_with(".exit."))++liveCode[name->str()];

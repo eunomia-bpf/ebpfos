@@ -1,0 +1,6 @@
+attempt,result,raw
+system pahole feature flag,rc64 before control;version1.25 has no --btf_features;plain -J suffices for these FUNC controls,live-selection-controls.log.gz
+repeat selector exact text assumption,test refused comment-only emitter growth;compare exact NATIVE directives instead,live-selection-controls-final.log.gz
+prepared descriptors from wrong canonical BTF,rc7;actual ID41264 is runtime358 ud2_terminal;older canonical has no matching FUNC,prepared-original-image-control.log.gz
+absent source descriptor table,41 relocation refusals;29 fixed by checked recovery;12 CPU refusals retain,rebindings-initial.json.gz
+text data carrying FUNC BTF,negative control reproduces incorrect eligibility;STT_FUNC requirement now refuses,text-object-negative-before.log.gz

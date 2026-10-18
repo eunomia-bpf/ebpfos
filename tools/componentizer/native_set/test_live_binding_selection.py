@@ -5,6 +5,7 @@ These host metadata controls do not claim caller admission or execution.
 """
 import argparse
 import json
+import struct
 from pathlib import Path
 import subprocess
 import tempfile
@@ -86,6 +87,31 @@ int main(void) {return 0;}
         assert directives((w / 'out.def').read_bytes()) == directives(output)
         assert repeat['failed'] == report['failed']
         print('PASS alias preservation, unchanged physical ABI checks and idempotence')
+        # A FUNC prototype and an executable section do not make an ELF data
+        # symbol callable. Keep its exact bytes/BTF and change only STT_FUNC.
+        data = bytearray(elf.read_bytes())
+        header = struct.unpack_from('<16sHHIQQQIHHHHHH', data)
+        sections = [struct.unpack_from('<IIQQQQIIQQ', data, header[6] + i * header[11])
+                    for i in range(header[12])]
+        changed = 0
+        for section in sections:
+            if section[1] != 2:
+                continue
+            strings = sections[section[6]]
+            names = data[strings[4]:strings[4] + strings[5]]
+            for offset in range(section[4], section[4] + section[5], section[9]):
+                name, info = struct.unpack_from('<IB', data, offset)
+                if names[name:names.index(0, name)] == b'scalar':
+                    data[offset + 4] = (info & 0xf0) | 1  # STT_OBJECT
+                    changed += 1
+        assert changed == 1
+        (w / 'not-function').write_bytes(data)
+        (w / 'base.def').write_text(base)
+        (w / 'targets').write_text('scalar\n')
+        command[-3] = w / 'not-function'
+        row = json.loads(subprocess.check_output(command, text=True))['entries'][0]
+        assert row['status'] == 'failed' and row['reason'] == 'missing unique live executable symbol', row
+        print('PASS text data cannot impersonate an original function')
 
 
 if __name__ == '__main__':
