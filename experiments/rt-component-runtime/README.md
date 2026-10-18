@@ -47,6 +47,27 @@ without reopening compiler inputs;every offered object still gets its live
 current-image load. The final `runtime.linked_here` count comes from checked
 runtime acknowledgements,with per-call costs left unmeasured.
 For a retained original-source list, use `python3 tools/rt.py source --help`;
+the same command also accepts a plain newline-separated name list:
+
+```sh
+python3 tools/rt.py source --functions-file FUNCTIONS.txt --native-build LINUX_BUILD \
+  --source-tree SOURCE_TREE --source-plugin COMPILER/source-boundaries.so \
+  --compiler-tools COMPILER --runtime-tools ENTRY_TOOLS \
+  --btf VMLINUX --image BZIMAGE --native-set DECLARED.def \
+  --runtime-inputs INPUTS.json --scheduler-load APP --through run \
+  --work .build/RT/names --out results/RT-names
+```
+
+The archive symbol owner and saved Kbuild recipe resolve each name's actual
+C translation unit, including header-defined functions. Missing definitions,
+missing recipes, ambiguous owners and unavailable selected sources retain
+per-name intake refusals. Duplicate requested names select one function.
+`named-source-manifest.json.gz` records the resolved list; later `--from-phase`
+steps reuse it without reopening the native archive or the name-list file.
+This scans native symbol metadata, then compiles only the named cut. Entry,
+execution-context and current-image verification checks remain unchanged.
+
+For retained LLVM manifests,
 the [source pipeline](../../runtime/SOURCE.md) compiles, verifies, prepares and
 links through this same named service. If retained prototypes or headers predate
 the execution image, replay the configured unmodified C with `--source-tree`

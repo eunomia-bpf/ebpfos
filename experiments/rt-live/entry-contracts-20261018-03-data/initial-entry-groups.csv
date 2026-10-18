@@ -1,0 +1,23 @@
+reason,functions
+native-entry: emitted_native_contract_argument_0,214
+emit: native_register_limit,50
+native-entry: emitted_native_contract_argument_2,42
+emit: logical_argument_layout,39
+native-entry: emitted_native_contract_result,34
+emit: source_prototype_layout,32
+emit: poison_control,30
+emit: native_omits_used_formal,30
+replacement_result_not_scalar_or_void,29
+emit: nonregister_argument,21
+native-entry: emitted_native_contract_argument_1,17
+native-boundary: -6,16
+native-text-variants: 1,15
+emit: physical_result_register,7
+emit: result_register_type,5
+emit: argument_register_type,4
+emit: logical_result_layout,3
+emit: opaque_address_access,3
+emit: outer emit rc1; inner command rc0; root cause unresolved,2
+emit: no closed roots remain,1
+image-link: 7,1
+emit: instruction bindings refuse,1

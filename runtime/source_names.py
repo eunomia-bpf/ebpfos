@@ -1,0 +1,76 @@
+"""Resolve a named C cut through its retained Linux archive and Kbuild recipes."""
+import shlex
+import subprocess
+from collections import defaultdict
+from pathlib import Path
+
+
+def source_manifest(names, build, source_tree, *, nm='llvm-nm-18'):
+    """Keep an intake refusal for every name lacking one configured definition.
+
+    The native archive identifies the actual TU, including header definitions.
+    Nothing is inferred from a function spelling or a census's source location.
+    Only the resulting selected TUs enter compilation.
+    """
+    build = Path(build).resolve()
+    source_tree = Path(source_tree).resolve()
+    requested = list(dict.fromkeys(names))
+    if not requested:
+        raise ValueError('empty function-name list')
+    output = subprocess.check_output(
+        [str(nm), '--defined-only', '--format=posix', str(build / 'vmlinux.a')],
+        text=True)
+    owners = defaultdict(set)
+    member = None
+    wanted = set(requested)
+    for line in output.splitlines():
+        if line.endswith('.o:'):
+            member = Path(line[:-1])
+            continue
+        fields = line.split()
+        if member and len(fields) >= 2 and fields[0] in wanted and fields[1] in ('t', 'T'):
+            owners[fields[0]].add(member)
+    original = (build / 'source').resolve()
+    rows = []
+    for ident, name in enumerate(requested, 1):
+        recipes = set()
+        for member in owners[name]:
+            if member.is_absolute():
+                try:
+                    member = member.relative_to(build)
+                except ValueError:
+                    continue
+            command = member.with_name('.' + member.name + '.cmd')
+            path = build / command
+            if not path.is_file():
+                continue
+            declaration = next((line.split(':=', 1)[1].strip()
+                for line in path.read_text().splitlines()
+                if line.startswith('source_') and ':=' in line), None)
+            if not declaration:
+                continue
+            arguments = shlex.split(declaration)
+            if len(arguments) != 1:
+                continue
+            old = Path(arguments[0])
+            old = old if old.is_absolute() else build / old
+            try:
+                relative = old.resolve().relative_to(original)
+            except ValueError:
+                continue
+            recipes.add((relative, command))
+        row = dict(id=ident, function=name, source='', module='')
+        if not owners[name]:
+            row['source_error'] = 'no native archive definition'
+        elif not recipes:
+            row['source_error'] = 'no configured C source recipe'
+        elif len(recipes) != 1:
+            row['source_error'] = 'ambiguous configured C source recipes'
+        else:
+            relative, command = next(iter(recipes))
+            row.update(source=str(source_tree / relative), module=str(relative.parent),
+                       source_build=str(build), source_command=str(command))
+            if relative.suffix != '.c' or not Path(row['source']).is_file():
+                row['source_error'] = 'configured C source absent from selected tree'
+        rows.append(row)
+    return rows

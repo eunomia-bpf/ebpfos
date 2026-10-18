@@ -38,6 +38,7 @@ def prepare_sources(args,rows):
     from tools.componentizer.native_set.compile_original_unit import preserve_source
     groups={};scopes=args.source_scopes.resolve()if args.source_scopes else None
     for row in rows:
+        if row.get('source_error'):continue
         if Path(row['source']).suffix!='.c':continue
         if not args.source_plugin:raise ValueError('C sources need --source-plugin')
         build=(args.manifest.parent/row['source_build']).resolve()
@@ -247,7 +248,13 @@ def main():
         'For original .c input, also provide source_build and source_command '
         '(the saved Kbuild .cmd path relative to source_build). Paths are '
         'relative to the manifest; functions sharing a C TU compile once.')
-    for name in ['manifest','compiler-tools','runtime-tools','btf','image','native-set','work','out']:
+    intake=parser.add_mutually_exclusive_group(required=True)
+    intake.add_argument('--manifest',type=Path)
+    intake.add_argument('--functions-file',type=Path,
+                        help='newline-separated names; resolve original C from --native-build')
+    parser.add_argument('--native-build',type=Path,
+                        help='retained configured Linux build with vmlinux.a and Kbuild .cmd recipes')
+    for name in ['compiler-tools','runtime-tools','btf','image','native-set','work','out']:
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--compiler-source',type=Path,default=ROOT/'experiments/wk-whole-kernel')
     parser.add_argument('--runtime-source',type=Path,default=RT)
@@ -277,6 +284,15 @@ def main():
     for directory in [args.work,args.out]:directory.mkdir(parents=True,exist_ok=True)
     phases=['compile','verify','prepare','run'];first=phases.index(args.from_phase);last=phases.index(args.through)
     if first>last:parser.error('--from-phase follows --through')
+    if args.functions_file:
+        args.manifest=args.out/'named-source-manifest.json.gz'
+        if first==0:
+            if not args.native_build or not args.source_tree:
+                parser.error('--functions-file compilation needs --native-build and --source-tree')
+            from runtime.source_names import source_manifest
+            names=[line.strip()for line in args.functions_file.read_text().splitlines()
+                   if line.strip()and not line.lstrip().startswith('#')]
+            packed(args.manifest,source_manifest(names,args.native_build,args.source_tree))
     # Entry preparation and switching consume verified triples. They need no
     # source compiler/catalog setup, which may already have been retired.
     wk=configure(args)if first<=1 else None
