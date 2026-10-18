@@ -1,0 +1,9 @@
+metric,value
+analysis_and_extract_pushed,0acf73a4a3d8ad9b9fbaec260debf6a0b91a0668
+removed_paths,18498
+allocated_path_bytes_retired,400822272
+net_freed_bytes,not inferred from hardlinks
+one_P_build,1.1G
+retained_payload_hashes,57
+archive,.build/p-native-binding-bulk-20261014/source-poison-20261018/receipts.tar.gz
+archive_sha256,61b9953c1c4f4553d38ab35ba2b2de9da5448a5352576b30bd16e2eb8b3c393e

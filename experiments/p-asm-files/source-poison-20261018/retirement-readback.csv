@@ -1,0 +1,10 @@
+check,value
+KVM_load_receipts_replayed,18
+complete_clean_loads,5
+old_poisoned_sources_archived,30
+configured_clean_sources_archived,30
+cache_tests_replayed,83
+retained_payload_hashes,57
+raw_directory_exists,False
+successful_new_links,0
+new_execution,False
