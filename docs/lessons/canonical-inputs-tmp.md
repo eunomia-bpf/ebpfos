@@ -361,3 +361,6 @@ both failed commands,logs and build snapshots as host diagnostics. Neither
 attempt is a verifier rejection or execution result. The ordinary copied recipe
 must be updated together with its referenced assets;retaining the right bytes
 elsewhere does not repair a stale argument.
+
+
+The [October18 native-binding class/recovery extract](../../experiments/p-asm-files/live-prototype-bulk-20261018/analysis.md) loses borrowed WK compiler tools while scoped comparisons still run. Missing-library/input rows are infrastructure failures,not compiler refusals. Recover40 exact tools from executed-tools.tar.gz (all36 recorded compiler hashes match),the232832-byte derived header IR,call-site facts and controller;keep owned tool files alive rather than relying on the retired build path. Retain only592 compiler rows completed before retirement began and rerun the affected remainder. Actual receipt replay then matches all537 KVM verdict triplets;255 VFS callers advance,16 admit and13 pass the common entry framework. No canonical whole-image IR,BTF or image is copied.

@@ -1,0 +1,31 @@
+phase,cause,own_body_verdict,functions
+compiled load,other: # type=scalar expected=fp,rejected,51
+compile,native-boundary: outside original still lacks checked binding,not_compiled,47
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,rejected,45
+compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),not_checked,33
+compiled load,ownership: # must be referenced or trusted,rejected,25
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,not_compiled,24
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,not_checked,15
+compile,source-image-link: CPU descriptor needs symbolic operand,not_compiled,12
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),rejected,10
+compiled load,pointer_provenance: # invalid mem access 'scalar',rejected,9
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),rejected,4
+compiled load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,rejected,3
+compiled load,memory_alignment: misaligned access off (#; #)+# size #,rejected,2
+compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,rejected,2
+compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,rejected,1
+compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,rejected,1
+compiled load,other: pointer store: destination is not writable,rejected,1
+compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",rejected,1
+compiled load,other: kernel function hashlen_string args## pointer type UNKNOWN  is not supported,rejected,1
+compiled load,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,rejected,1
+compiled load,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,rejected,1
+compiled load,other: # is ptr_<type> invalid negative access: off=-#,rejected,1
+compiled load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,rejected,1
+compiled load,other: pointer store: immediate is not a nullable null pointer,rejected,1
+compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",rejected,1
+compiled load,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",not_checked,1
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),rejected,1
+compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",not_checked,1
+compiled load,other: cannot access ptr member lookup with moff # in struct inode_operations with off # size #,rejected,1
+compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",not_checked,1

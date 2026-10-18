@@ -1,0 +1,2 @@
+scope,prior_published,this_source_unique,other_source_net_change,current_snapshot,baseline_commit,source
+whole-image distinct source union,2697,13,199,2909,9f9e02e4c3decb3f416e1fa37978498e8fd45b96,existing linked_coverage.collect;no compiler/KVM calls

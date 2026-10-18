@@ -1,0 +1,339 @@
+id,function,before_compiled,before_own,before_stop,after_compiled,after_own,after_stop,advanced,new_admission,lost_admission,source_IR_equal
+12787,vfs_fallocate,False,not_compiled,"outside originals cannot become BPF support: file_end_write, file_start_write",True,rejected,R4 invalid mem access 'scalar',True,False,False,True
+12792,kernel_file_open,False,not_compiled,outside originals cannot become BPF support: alloc_empty_file_noaccount,True,rejected,pointer store: field authority missing for func#1 type=58433 off=72 size=8,True,False,False,True
+12797,filp_open,False,not_compiled,outside originals cannot become BPF support: do_getname_kernel,False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+12798,file_open_name,False,not_compiled,outside originals cannot become BPF support: build_open_flags,True,rejected,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_),True,False,False,True
+12803,file_open_root,False,not_compiled,outside originals cannot become BPF support: build_open_flags,True,rejected,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_),True,False,False,True
+12805,ksys_truncate,False,not_compiled,outside originals cannot become BPF support: vfs_truncate,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_6b7379735f7472756e63617465'),True,False,False,True
+12806,__x64_sys_truncate,False,not_compiled,outside originals cannot become BPF support: ksys_truncate,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+12808,ksys_ftruncate,False,not_compiled,outside originals cannot become BPF support: do_ftruncate,True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+12809,__x64_sys_ftruncate,False,not_compiled,outside originals cannot become BPF support: ksys_ftruncate,True,admitted,,True,True,False,True
+12810,ksys_fallocate,False,not_compiled,outside originals cannot become BPF support: vfs_fallocate,True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+12811,__x64_sys_fallocate,False,not_compiled,outside originals cannot become BPF support: ksys_fallocate,True,admitted,,True,True,False,True
+12812,__x64_sys_faccessat,False,not_compiled,outside originals cannot become BPF support: do_faccessat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+12814,__x64_sys_faccessat2,False,not_compiled,outside originals cannot become BPF support: do_faccessat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+12815,__x64_sys_access,False,not_compiled,outside originals cannot become BPF support: do_faccessat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+12816,__x64_sys_chdir,False,not_compiled,outside originals cannot become BPF support: set_fs_pwd,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+12817,__x64_sys_fchdir,False,not_compiled,outside originals cannot become BPF support: set_fs_pwd,True,rejected,R7 invalid mem access 'scalar',True,False,False,True
+12818,__x64_sys_chroot,False,not_compiled,outside originals cannot become BPF support: set_fs_root,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+12820,vfs_fchmod,False,not_compiled,outside originals cannot become BPF support: chmod_common,True,rejected,"arg#0 pointer type STRUCT path must point to scalar, or struct with scalar",True,False,False,True
+12821,__x64_sys_fchmod,False,not_compiled,outside originals cannot become BPF support: chmod_common,True,rejected,"arg#0 pointer type STRUCT path must point to scalar, or struct with scalar",True,False,False,True
+12822,__x64_sys_fchmodat2,False,not_compiled,outside originals cannot become BPF support: do_fchmodat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+12823,do_fchmodat,False,not_compiled,outside originals cannot become BPF support: chmod_common,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_646f5f6663686d6f646174'),True,False,False,True
+12824,__x64_sys_fchmodat,False,not_compiled,outside originals cannot become BPF support: do_fchmodat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+12825,__x64_sys_chmod,False,not_compiled,outside originals cannot become BPF support: do_fchmodat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+12827,do_fchownat,False,not_compiled,outside originals cannot become BPF support: chown_common,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_646f5f6663686f776e6174'),True,False,False,True
+12828,__x64_sys_fchownat,False,not_compiled,outside originals cannot become BPF support: do_fchownat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+12829,__x64_sys_chown,False,not_compiled,outside originals cannot become BPF support: do_fchownat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+12830,__x64_sys_lchown,False,not_compiled,outside originals cannot become BPF support: do_fchownat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+12831,vfs_fchown,False,not_compiled,"outside originals cannot become BPF support: chown_common, mnt_drop_write_file, mnt_want_write_file",True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+12832,ksys_fchown,False,not_compiled,outside originals cannot become BPF support: vfs_fchown,True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+12833,__x64_sys_fchown,False,not_compiled,outside originals cannot become BPF support: ksys_fchown,True,admitted,,True,True,False,True
+12838,do_sys_openat2,False,not_compiled,outside originals cannot become BPF support: build_open_flags,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_646f5f7379735f6f70656e617432'),True,False,False,True
+12847,vfs_iter_write,False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,False,False,True
+12850,vfs_iter_read,False,not_compiled,"outside originals cannot become BPF support: do_iter_readv_writev, rw_verify_area",True,rejected,"arg#1 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+12851,vfs_iocb_iter_write,False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,False,False,True
+12852,vfs_iocb_iter_read,False,not_compiled,outside originals cannot become BPF support: rw_verify_area,True,rejected,R1 invalid mem access 'scalar',True,False,False,True
+12857,no_seek_end_llseek_size,False,not_compiled,outside originals cannot become BPF support: generic_file_llseek_size,True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+12859,no_seek_end_llseek,False,not_compiled,outside originals cannot become BPF support: generic_file_llseek_size,True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+12860,kernel_write,False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,False,False,True
+12864,kernel_read,False,not_compiled,outside originals cannot become BPF support: rw_verify_area,True,not_checked,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,False,False,True
+12868,generic_file_llseek,False,not_compiled,outside originals cannot become BPF support: generic_file_llseek_size,True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+12872,fixed_size_llseek,False,not_compiled,outside originals cannot become BPF support: generic_file_llseek_size,True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+12878,__x64_sys_read,False,not_compiled,outside originals cannot become BPF support: ksys_read,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+12880,__x64_sys_write,False,not_compiled,outside originals cannot become BPF support: ksys_write,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+12882,__x64_sys_pread64,False,not_compiled,outside originals cannot become BPF support: ksys_pread64,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+12884,__x64_sys_pwrite64,False,not_compiled,outside originals cannot become BPF support: ksys_pwrite64,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+12885,__x64_sys_readv,False,not_compiled,outside originals cannot become BPF support: do_readv,True,rejected,"arg#1 pointer type STRUCT iovec must point to scalar, or struct with scalar",True,False,False,True
+12886,do_readv,False,not_compiled,outside originals cannot become BPF support: vfs_readv,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_646f5f7265616476'),True,False,False,True
+12889,__x64_sys_writev,False,not_compiled,outside originals cannot become BPF support: do_writev,True,rejected,"arg#1 pointer type STRUCT iovec must point to scalar, or struct with scalar",True,False,False,True
+12890,do_writev,False,not_compiled,outside originals cannot become BPF support: vfs_writev,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_646f5f777269746576'),True,False,False,True
+12892,__x64_sys_preadv,False,not_compiled,outside originals cannot become BPF support: do_preadv,True,rejected,"arg#1 pointer type STRUCT iovec must point to scalar, or struct with scalar",True,False,False,True
+12893,do_preadv,False,not_compiled,outside originals cannot become BPF support: vfs_readv,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_646f5f707265616476'),True,False,False,True
+12894,__x64_sys_preadv2,False,not_compiled,"outside originals cannot become BPF support: do_preadv, do_readv",True,rejected,"arg#1 pointer type STRUCT iovec must point to scalar, or struct with scalar",True,False,False,True
+12895,__x64_sys_pwritev,False,not_compiled,outside originals cannot become BPF support: do_pwritev,True,rejected,"arg#1 pointer type STRUCT iovec must point to scalar, or struct with scalar",True,False,False,True
+12896,do_pwritev,False,not_compiled,outside originals cannot become BPF support: vfs_writev,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_646f5f70777269746576'),True,False,False,True
+12897,__x64_sys_pwritev2,False,not_compiled,"outside originals cannot become BPF support: do_pwritev, do_writev",True,rejected,"arg#1 pointer type STRUCT iovec must point to scalar, or struct with scalar",True,False,False,True
+12903,fput,False,not_compiled,outside originals cannot become BPF support: __file_ref_put,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_66707574'),True,False,False,True
+12913,alloc_file_pseudo_noaccount,False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,False,False,True
+12914,alloc_empty_file_noaccount,False,not_compiled,outside originals cannot become BPF support: init_file,True,rejected,R1 must be referenced or trusted,True,False,False,True
+12920,alloc_empty_backing_file,False,not_compiled,outside originals cannot become BPF support: init_file,True,rejected,R1 must be referenced or trusted,True,False,False,True
+12923,__fput_sync,False,not_compiled,outside originals cannot become BPF support: __file_ref_put,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_5f5f667075745f73796e63'),True,False,False,True
+12925,fput_close_sync,False,not_compiled,outside originals cannot become BPF support: __file_ref_put,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_667075745f636c6f73655f73796e63'),True,False,False,True
+12926,fput_close,False,not_compiled,outside originals cannot become BPF support: __file_ref_put,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_667075745f636c6f7365'),True,False,False,True
+12930,thaw_super,False,not_compiled,outside originals cannot become BPF support: thaw_super_locked,True,not_checked,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,True,False,False,True
+12937,destroy_super_rcu,False,not_compiled,outside originals cannot become BPF support: destroy_super_work,False,not_compiled,outside originals cannot become BPF support: destroy_super_work,False,False,False,True
+12941,sget_fc,False,not_compiled,"outside originals cannot become BPF support: alloc_super, destroy_unused_super, grab_super, logfc",False,not_compiled,LLVM ERROR: native-set alloc_super: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+12943,destroy_unused_super,False,not_compiled,outside originals cannot become BPF support: destroy_super_work,True,rejected,kernel function kfree args#0 pointer type UNKNOWN  is not supported,True,False,False,True
+12948,sget_dev,False,not_compiled,"outside originals cannot become BPF support: sget_fc, super_s_dev_set, super_s_dev_test",False,not_compiled,"outside originals cannot become BPF support: super_s_dev_set, super_s_dev_test",False,False,False,True
+12951,sget,False,not_compiled,"outside originals cannot become BPF support: alloc_super, destroy_unused_super, grab_super",False,not_compiled,LLVM ERROR: native-set alloc_super: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+12959,get_tree_single,False,not_compiled,outside originals cannot become BPF support: test_single_super,False,not_compiled,outside originals cannot become BPF support: test_single_super,False,False,False,True
+12961,vfs_get_super,False,not_compiled,"outside originals cannot become BPF support: set_anon_super_fc, sget_fc",False,not_compiled,outside originals cannot become BPF support: set_anon_super_fc,False,False,False,True
+12963,get_tree_keyed,False,not_compiled,outside originals cannot become BPF support: test_keyed_super,False,not_compiled,outside originals cannot become BPF support: test_keyed_super,False,False,False,True
+12973,iterate_supers,False,not_compiled,outside originals cannot become BPF support: __iterate_supers,True,not_checked,arg#0 reference type('FUNC_PROTO ') size cannot be determined: -22,True,False,False,True
+12977,emergency_remount,False,not_compiled,outside originals cannot become BPF support: do_emergency_remount,False,not_compiled,outside originals cannot become BPF support: do_emergency_remount,False,False,False,True
+12980,emergency_thaw_all,False,not_compiled,outside originals cannot become BPF support: do_thaw_all,False,not_compiled,outside originals cannot become BPF support: do_thaw_all,False,False,False,True
+12982,do_thaw_all_callback,False,not_compiled,outside originals cannot become BPF support: thaw_super_locked,True,rejected,Possibly NULL pointer passed to trusted arg2,True,False,False,True
+12983,filesystems_freeze,False,not_compiled,"outside originals cannot become BPF support: __iterate_supers, filesystems_freeze_callback",False,not_compiled,outside originals cannot become BPF support: filesystems_freeze_callback,False,False,False,True
+12984,filesystems_freeze_callback,False,not_compiled,outside originals cannot become BPF support: freeze_super,True,rejected,"arg#1 pointer type UNKNOWN  must point to scalar, or struct with scalar",True,False,False,True
+12985,filesystems_thaw,False,not_compiled,"outside originals cannot become BPF support: __iterate_supers, filesystems_thaw_callback",False,not_compiled,outside originals cannot become BPF support: filesystems_thaw_callback,False,False,False,True
+12986,filesystems_thaw_callback,False,not_compiled,outside originals cannot become BPF support: thaw_super_locked,True,rejected,"arg#1 pointer type UNKNOWN  must point to scalar, or struct with scalar",True,False,False,True
+12987,unregister_chrdev_region,False,not_compiled,outside originals cannot become BPF support: __unregister_chrdev_region,True,rejected,kernel function kfree args#0 pointer type UNKNOWN  is not supported,True,False,False,True
+12989,register_chrdev_region,False,not_compiled,"outside originals cannot become BPF support: __register_chrdev_region, __unregister_chrdev_region",True,rejected,kernel function kfree args#0 pointer type UNKNOWN  is not supported,True,False,False,True
+12993,cdev_default_release,False,not_compiled,outside originals cannot become BPF support: cdev_purge,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_636465765f64656661756c745f72656c65617365'),True,False,False,True
+12996,cdev_device_add,False,not_compiled,outside originals cannot become BPF support: cdev_add,True,rejected,R1 must be referenced or trusted,True,False,False,True
+13002,cdev_dynamic_release,False,not_compiled,outside originals cannot become BPF support: cdev_purge,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_636465765f64796e616d69635f72656c65617365'),True,False,False,True
+13003,alloc_chrdev_region,False,not_compiled,outside originals cannot become BPF support: __register_chrdev_region,True,admitted,,True,True,False,True
+13004,__unregister_chrdev,False,not_compiled,outside originals cannot become BPF support: __unregister_chrdev_region,True,rejected,R1 must be referenced or trusted,True,False,False,True
+13009,chrdev_init,False,not_compiled,outside originals cannot become BPF support: base_probe,False,not_compiled,outside originals cannot become BPF support: base_probe,False,False,False,True
+13014,fill_mg_cmtime,False,not_compiled,outside originals cannot become BPF support: __do_trace_fill_mg_cmtime,True,admitted,,True,True,False,True
+13029,__x64_sys_stat,False,not_compiled,outside originals cannot become BPF support: cp_old_stat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+13031,__x64_sys_lstat,False,not_compiled,outside originals cannot become BPF support: cp_old_stat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+13032,__x64_sys_fstat,False,not_compiled,outside originals cannot become BPF support: cp_old_stat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+13038,__x64_sys_readlinkat,False,not_compiled,outside originals cannot become BPF support: do_readlinkat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+13040,__x64_sys_readlink,False,not_compiled,outside originals cannot become BPF support: do_readlinkat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+13041,do_statx,False,not_compiled,outside originals cannot become BPF support: cp_statx,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_646f5f7374617478'),True,False,False,True
+13043,do_statx_fd,False,not_compiled,outside originals cannot become BPF support: cp_statx,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_646f5f73746174785f6664'),True,False,False,True
+13044,__x64_sys_statx,False,not_compiled,"outside originals cannot become BPF support: do_statx, do_statx_fd",True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13054,open_exec,False,not_compiled,outside originals cannot become BPF support: do_getname_kernel,False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+13071,kernel_execve,False,not_compiled,"outside originals cannot become BPF support: bprm_stack_limits, do_getname_kernel",False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+13108,fifo_open,False,not_compiled,outside originals cannot become BPF support: wait_for_partner,True,rejected,pointer store: destination is not writable,True,False,False,True
+13110,pipe_fasync,False,not_compiled,"outside originals cannot become BPF support: fasync_helper, fasync_remove_entry",True,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,True,False,False,True
+13117,__x64_sys_pipe2,False,not_compiled,outside originals cannot become BPF support: do_pipe2,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13119,__x64_sys_pipe,False,not_compiled,outside originals cannot become BPF support: do_pipe2,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13125,fifo_pipe_read,False,not_compiled,outside originals cannot become BPF support: anon_pipe_read,True,rejected,R1 must be referenced or trusted,True,False,False,True
+13126,fifo_pipe_write,False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,False,False,True
+13127,pipe_fcntl,False,not_compiled,outside originals cannot become BPF support: pipe_resize_ring,True,rejected,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,True,False,False,True
+13169,vfs_path_lookup,False,not_compiled,outside originals cannot become BPF support: do_getname_kernel,False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+13188,start_renaming_two_dentries,False,not_compiled,"outside originals cannot become BPF support: lock_rename_child, unlock_rename",True,rejected,R2 must be referenced or trusted,True,False,False,True
+13189,lock_rename_child,False,not_compiled,outside originals cannot become BPF support: lock_two_directories,True,rejected,R1 must be referenced or trusted,True,False,False,True
+13192,start_renaming_dentry,False,not_compiled,"outside originals cannot become BPF support: lock_rename_child, lookup_one_common, unlock_rename",True,rejected,R1 must be referenced or trusted,True,False,False,True
+13196,start_renaming,False,not_compiled,"outside originals cannot become BPF support: __start_renaming, lookup_one_common",True,rejected,R1 must be referenced or trusted,True,False,False,True
+13197,__start_renaming,False,not_compiled,"outside originals cannot become BPF support: lock_two_directories, unlock_rename",True,rejected,R1 must be referenced or trusted,True,False,False,True
+13202,start_removing_killable,False,not_compiled,outside originals cannot become BPF support: lookup_one_common,True,rejected,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_),True,False,False,True
+13204,start_removing,False,not_compiled,outside originals cannot become BPF support: lookup_one_common,True,rejected,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_),True,False,False,True
+13207,start_creating_path,False,not_compiled,outside originals cannot become BPF support: do_getname_kernel,False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+13209,start_creating_killable,False,not_compiled,outside originals cannot become BPF support: lookup_one_common,True,rejected,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_),True,False,False,True
+13211,start_creating,False,not_compiled,outside originals cannot become BPF support: lookup_one_common,True,rejected,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_),True,False,False,True
+13212,page_get_link,False,not_compiled,outside originals cannot become BPF support: __page_get_link,True,rejected,R2 must be referenced or trusted,True,False,False,True
+13213,__page_get_link,False,not_compiled,outside originals cannot become BPF support: page_put_link,False,not_compiled,outside originals cannot become BPF support: page_put_link,False,False,False,True
+13217,page_get_link_raw,False,not_compiled,outside originals cannot become BPF support: __page_get_link,True,rejected,R2 must be referenced or trusted,True,False,False,True
+13218,lookup_one_unlocked,False,not_compiled,outside originals cannot become BPF support: lookup_one_common,True,rejected,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_),True,False,False,True
+13219,lookup_one_positive_unlocked,False,not_compiled,outside originals cannot become BPF support: lookup_one_unlocked,True,rejected,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),True,False,False,True
+13220,lookup_one_positive_killable,False,not_compiled,outside originals cannot become BPF support: lookup_one_common,True,rejected,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),True,False,False,True
+13221,lookup_one,False,not_compiled,outside originals cannot become BPF support: lookup_one_common,True,rejected,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_),True,False,False,True
+13223,lookup_noperm_positive_unlocked,False,not_compiled,outside originals cannot become BPF support: lookup_noperm_unlocked,True,rejected,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),True,False,False,True
+13225,kernel_tmpfile_open,False,not_compiled,outside originals cannot become BPF support: alloc_empty_file_noaccount,True,rejected,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),True,False,False,True
+13228,kern_path,False,not_compiled,outside originals cannot become BPF support: do_getname_kernel,False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+13230,getname_kernel,False,not_compiled,outside originals cannot become BPF support: do_getname_kernel,False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+13234,end_renaming,False,not_compiled,outside originals cannot become BPF support: unlock_rename,True,rejected,R1 must be referenced or trusted,True,False,False,True
+13246,putname_to_delayed,False,not_compiled,outside originals cannot become BPF support: do_getname_kernel,False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+13253,start_removing_path,False,not_compiled,outside originals cannot become BPF support: do_getname_kernel,False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+13261,do_file_open_root,False,not_compiled,outside originals cannot become BPF support: do_getname_kernel,False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+13266,__x64_sys_mkdirat,False,not_compiled,outside originals cannot become BPF support: filename_mkdirat,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13267,__x64_sys_mkdir,False,not_compiled,outside originals cannot become BPF support: filename_mkdirat,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13269,__x64_sys_rmdir,False,not_compiled,outside originals cannot become BPF support: filename_rmdir,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13271,__x64_sys_unlinkat,False,not_compiled,outside originals cannot become BPF support: filename_rmdir,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13276,filename_linkat,False,not_compiled,"outside originals cannot become BPF support: may_linkat, vfs_link",True,rejected,"arg#3 pointer type STRUCT path must point to scalar, or struct with scalar",True,False,False,True
+13277,__x64_sys_linkat,False,not_compiled,outside originals cannot become BPF support: filename_linkat,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13278,__x64_sys_link,False,not_compiled,outside originals cannot become BPF support: filename_linkat,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13280,__x64_sys_renameat2,False,not_compiled,outside originals cannot become BPF support: filename_renameat2,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13281,__x64_sys_renameat,False,not_compiled,outside originals cannot become BPF support: filename_renameat2,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13282,__x64_sys_rename,False,not_compiled,outside originals cannot become BPF support: filename_renameat2,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13285,send_sigio,False,not_compiled,outside originals cannot become BPF support: send_sigio_to_task,True,rejected,R1 must be referenced or trusted,True,False,False,True
+13288,fasync_helper,False,not_compiled,"outside originals cannot become BPF support: fasync_insert_entry, fasync_remove_entry",True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+13299,send_sigurg,False,not_compiled,outside originals cannot become BPF support: send_sigurg_to_task,True,rejected,"arg#0 pointer type STRUCT rwlock must point to scalar, or struct with scalar",True,False,False,True
+13307,file_ioctl,False,not_compiled,outside originals cannot become BPF support: ioctl_preallocate,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_66696c655f696f63746c'),True,False,False,True
+13308,ioctl_preallocate,False,not_compiled,outside originals cannot become BPF support: vfs_fallocate,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_696f63746c5f707265616c6c6f63617465'),True,False,False,True
+13311,__x64_sys_old_readdir,False,not_compiled,"outside originals cannot become BPF support: fillonedir, iterate_dir",False,not_compiled,outside originals cannot become BPF support: fillonedir,False,False,False,True
+13313,__x64_sys_getdents,False,not_compiled,"outside originals cannot become BPF support: filldir, iterate_dir",False,not_compiled,outside originals cannot become BPF support: filldir,False,False,False,True
+13315,__x64_sys_getdents64,False,not_compiled,"outside originals cannot become BPF support: filldir64, iterate_dir",False,not_compiled,outside originals cannot become BPF support: filldir64,False,False,False,True
+13317,poll_initwait,False,not_compiled,outside originals cannot become BPF support: __pollwait,False,not_compiled,outside originals cannot become BPF support: __pollwait,False,False,False,True
+13318,__pollwait,False,not_compiled,outside originals cannot become BPF support: pollwake,False,not_compiled,outside originals cannot become BPF support: pollwake,False,False,False,True
+13323,core_sys_select,False,not_compiled,"outside originals cannot become BPF support: do_select, rep_movs_alternative",False,not_compiled,outside originals cannot become BPF support: rep_movs_alternative,False,False,False,True
+13326,__x64_sys_select,False,not_compiled,"outside originals cannot become BPF support: core_sys_select, poll_select_finish, poll_select_set_timeout",True,rejected,R2 type=scalar expected=fp,True,False,False,True
+13329,__x64_sys_poll,False,not_compiled,"outside originals cannot become BPF support: do_restart_poll, do_sys_poll, poll_select_set_timeout",False,not_compiled,outside originals cannot become BPF support: do_restart_poll,False,False,False,True
+13331,do_restart_poll,False,not_compiled,outside originals cannot become BPF support: do_sys_poll,True,rejected,"invalid access to memory, mem_size=0 off=0 size=8",True,False,False,True
+13332,__x64_sys_ppoll,False,not_compiled,"outside originals cannot become BPF support: do_sys_poll, poll_select_finish, poll_select_set_timeout",True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13339,dentry_free,False,not_compiled,"outside originals cannot become BPF support: __d_free, __d_free_external",False,not_compiled,"outside originals cannot become BPF support: __d_free, __d_free_external",False,False,False,True
+13349,shrink_dcache_tree,False,not_compiled,"outside originals cannot become BPF support: d_walk, select_collect, select_collect2, select_collect_umount",False,not_compiled,"outside originals cannot become BPF support: select_collect, select_collect2, select_collect_umount",False,False,False,True
+13350,select_collect_umount,False,not_compiled,outside originals cannot become BPF support: select_collect,True,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,False,False,True
+13357,path_has_submounts,False,not_compiled,"outside originals cannot become BPF support: d_walk, path_check_mount",False,not_compiled,outside originals cannot become BPF support: path_check_mount,False,False,False,True
+13379,d_prune_aliases,False,not_compiled,outside originals cannot become BPF support: d_dispose_if_unused,True,rejected,R1 must be referenced or trusted,True,False,False,True
+13382,d_obtain_root,False,not_compiled,outside originals cannot become BPF support: __d_obtain_alias,True,rejected,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_),True,False,False,True
+13386,d_obtain_alias,False,not_compiled,outside originals cannot become BPF support: __d_obtain_alias,True,rejected,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_),True,False,False,True
+13395,d_invalidate,False,not_compiled,"outside originals cannot become BPF support: d_walk, find_submount",False,not_compiled,outside originals cannot become BPF support: find_submount,False,False,False,True
+13405,d_alloc_name,False,not_compiled,outside originals cannot become BPF support: hashlen_string,True,rejected,kernel function hashlen_string args#0 pointer type UNKNOWN  is not supported,True,False,False,True
+13408,d_add_ci,False,not_compiled,outside originals cannot become BPF support: d_hash_and_lookup,True,rejected,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",True,False,False,True
+13422,do_one_tree,False,not_compiled,"outside originals cannot become BPF support: d_walk, umount_check",False,not_compiled,outside originals cannot become BPF support: umount_check,False,False,False,True
+13429,vfs_caches_init,False,not_compiled,"outside originals cannot become BPF support: base_probe, dcache_init, filename_init, files_init, init_once, mnt_init",False,not_compiled,"outside originals cannot become BPF support: base_probe, dcache_init, filename_init, files_init, init_once, mnt_init",False,False,False,True
+13487,insert_inode_locked,False,not_compiled,"outside originals cannot become BPF support: __wait_on_freeing_inode, wait_on_new_inode",True,rejected,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,True,False,False,True
+13489,insert_inode_locked4,False,not_compiled,outside originals cannot become BPF support: inode_insert5,True,not_checked,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,True,False,False,True
+13491,find_inode,False,not_compiled,outside originals cannot become BPF support: __wait_on_freeing_inode,True,not_checked,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,True,False,False,True
+13508,ilookup,False,not_compiled,"outside originals cannot become BPF support: find_inode_fast, wait_on_new_inode",True,rejected,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,True,False,False,True
+13509,find_inode_fast,False,not_compiled,outside originals cannot become BPF support: __wait_on_freeing_inode,True,rejected,R7 is ptr_hlist_node invalid negative access: off=-136,True,False,False,True
+13511,ilookup5,False,not_compiled,"outside originals cannot become BPF support: ilookup5_nowait, wait_on_new_inode",True,not_checked,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,True,False,False,True
+13514,iget_locked,False,not_compiled,"outside originals cannot become BPF support: find_inode_fast, wait_on_new_inode",True,rejected,math between mem pointer and register with unbounded min value is not allowed,True,False,False,True
+13516,iget5_locked,False,not_compiled,"outside originals cannot become BPF support: ilookup5, inode_insert5",True,not_checked,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,True,False,False,True
+13543,inode_init,False,not_compiled,outside originals cannot become BPF support: init_once,False,not_compiled,outside originals cannot become BPF support: init_once,False,False,False,True
+13576,iget_failed,False,not_compiled,"outside originals cannot become BPF support: make_bad_inode, unlock_new_inode",True,admitted,,True,True,False,True
+13583,expand_files,False,not_compiled,outside originals cannot become BPF support: free_fdtable_rcu,False,not_compiled,outside originals cannot become BPF support: free_fdtable_rcu,False,False,False,True
+13599,__file_ref_put,False,not_compiled,outside originals cannot become BPF support: __file_ref_put_badval,True,admitted,,True,True,False,True
+13616,replace_fd,False,not_compiled,outside originals cannot become BPF support: close_fd,True,rejected,R1 must be referenced or trusted,True,False,False,True
+13618,receive_fd_replace,False,not_compiled,outside originals cannot become BPF support: replace_fd,True,rejected,"arg#1 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+13629,__initstub__kmod_filesystems__427_259_proc_filesystems_init6,False,not_compiled,outside originals cannot become BPF support: filesystems_proc_show,False,not_compiled,outside originals cannot become BPF support: filesystems_proc_show,False,False,False,True
+13646,mount_subtree,False,not_compiled,"outside originals cannot become BPF support: put_mnt_ns, vfs_path_lookup",True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_6d6f756e745f73756274726565'),True,False,False,True
+13653,free_mnt_ns,False,not_compiled,outside originals cannot become BPF support: mnt_ns_release_rcu,False,not_compiled,outside originals cannot become BPF support: mnt_ns_release_rcu,False,False,False,True
+13654,mnt_ns_release_rcu,False,not_compiled,outside originals cannot become BPF support: mnt_ns_release,True,rejected,R1 must be referenced or trusted,True,False,False,True
+13658,mntput_no_expire_slowpath,False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,False,False,True
+13660,__cleanup_mnt,False,not_compiled,outside originals cannot become BPF support: cleanup_mnt,True,rejected,R1 must be referenced or trusted,True,False,False,True
+13661,cleanup_mnt,False,not_compiled,"outside originals cannot become BPF support: delayed_free_vfsmnt, mnt_pin_kill",False,not_compiled,outside originals cannot become BPF support: delayed_free_vfsmnt,False,False,False,True
+13665,delayed_mntput,False,not_compiled,outside originals cannot become BPF support: cleanup_mnt,True,rejected,pointer store: immediate is not a nullable null pointer,True,False,False,True
+13667,mntns_put,False,not_compiled,outside originals cannot become BPF support: put_mnt_ns,True,rejected,R1 must be referenced or trusted,True,False,False,True
+13668,mntns_install,False,not_compiled,"outside originals cannot become BPF support: put_mnt_ns, set_fs_pwd, set_fs_root, vfs_path_lookup",True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_6d6e746e735f696e7374616c6c'),True,False,False,True
+13709,__x64_sys_umount,False,not_compiled,outside originals cannot become BPF support: ksys_umount,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13711,__x64_sys_oldumount,False,not_compiled,outside originals cannot become BPF support: ksys_umount,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13721,__x64_sys_open_tree,False,not_compiled,outside originals cannot become BPF support: vfs_open_tree,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+13722,vfs_open_tree,False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,False,False,True
+13723,open_new_namespace,False,not_compiled,"outside originals cannot become BPF support: lock_mount_exact, open_namespace_file",True,rejected,R1 must be referenced or trusted,True,False,False,True
+13729,finish_automount,False,not_compiled,outside originals cannot become BPF support: lock_mount_exact,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_66696e6973685f6175746f6d6f756e74'),True,False,False,True
+13753,__x64_sys_move_mount,False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,False,False,True
+13760,__x64_sys_mount_setattr,False,not_compiled,"outside originals cannot become BPF support: do_mount_setattr, wants_mount_setattr",False,not_compiled,outside originals cannot become BPF support: do_mount_setattr,False,False,False,True
+13762,do_mount_setattr,False,not_compiled,"outside originals cannot become BPF support: alloc_mnt_idmap, can_change_locked_flags",False,not_compiled,LLVM ERROR: native-set can_change_locked_flags: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+13763,__x64_sys_open_tree_attr,False,not_compiled,"outside originals cannot become BPF support: do_mount_setattr, vfs_open_tree, wants_mount_setattr",False,not_compiled,outside originals cannot become BPF support: do_mount_setattr,False,False,False,True
+13769,statmount_string,False,not_compiled,"outside originals cannot become BPF support: statmount_mnt_idmap, string_unescape",False,not_compiled,outside originals cannot become BPF support: string_unescape,False,False,False,True
+13782,single_open,False,not_compiled,"outside originals cannot become BPF support: single_next, single_start, single_stop",False,not_compiled,"outside originals cannot become BPF support: single_next, single_start, single_stop",False,False,False,True
+13831,__vfs_setxattr_locked,False,not_compiled,"outside originals cannot become BPF support: __vfs_setxattr_noperm, xattr_permission",False,not_compiled,outside originals cannot become BPF support: __vfs_setxattr_noperm,False,False,False,True
+13832,xattr_permission,False,not_compiled,outside originals cannot become BPF support: may_write_xattr,True,rejected,R2 must be referenced or trusted,True,False,False,True
+13837,vfs_removexattr,False,not_compiled,outside originals cannot become BPF support: __vfs_removexattr_locked,True,admitted,,True,True,False,True
+13838,__vfs_removexattr_locked,False,not_compiled,outside originals cannot become BPF support: xattr_permission,True,admitted,,True,True,False,True
+13841,vfs_getxattr,False,not_compiled,outside originals cannot become BPF support: xattr_permission,True,not_checked,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,True,False,False,True
+13847,file_setxattr,False,not_compiled,"outside originals cannot become BPF support: do_setxattr, mnt_drop_write_file, mnt_want_write_file",True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+13849,filename_setxattr,False,not_compiled,outside originals cannot become BPF support: do_setxattr,True,rejected,"arg#3 pointer type STRUCT path must point to scalar, or struct with scalar",True,False,False,True
+13851,path_setxattrat,False,not_compiled,"outside originals cannot become BPF support: file_setxattr, filename_setxattr, setxattr_copy",True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_706174685f73657478617474726174'),True,False,False,True
+13855,file_getxattr,False,not_compiled,outside originals cannot become BPF support: do_getxattr,True,rejected,R1 invalid mem access 'scalar',True,False,False,True
+13857,filename_getxattr,False,not_compiled,outside originals cannot become BPF support: do_getxattr,True,rejected,"arg#3 pointer type STRUCT path must point to scalar, or struct with scalar",True,False,False,True
+13859,path_getxattrat,False,not_compiled,"outside originals cannot become BPF support: do_getxattr, filename_getxattr",True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_706174685f67657478617474726174'),True,False,False,True
+13863,__x64_sys_listxattrat,False,not_compiled,outside originals cannot become BPF support: path_listxattrat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+13864,path_listxattrat,False,not_compiled,outside originals cannot become BPF support: listxattr,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_706174685f6c69737478617474726174'),True,False,False,True
+13866,__x64_sys_listxattr,False,not_compiled,outside originals cannot become BPF support: path_listxattrat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+13867,__x64_sys_llistxattr,False,not_compiled,outside originals cannot become BPF support: path_listxattrat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+13868,__x64_sys_flistxattr,False,not_compiled,outside originals cannot become BPF support: path_listxattrat,True,rejected,Possibly NULL pointer passed to trusted arg1,True,False,False,True
+13869,__x64_sys_removexattrat,False,not_compiled,outside originals cannot become BPF support: path_removexattrat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+13870,path_removexattrat,False,not_compiled,"outside originals cannot become BPF support: mnt_drop_write_file, mnt_want_write_file, removexattr",True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_706174685f72656d6f766578617474726174'),True,False,False,True
+13871,removexattr,False,not_compiled,outside originals cannot become BPF support: vfs_removexattr,True,rejected,"write into map forbidden, value_size=49 off=0 size=1",True,False,False,True
+13872,__x64_sys_removexattr,False,not_compiled,outside originals cannot become BPF support: path_removexattrat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+13873,__x64_sys_lremovexattr,False,not_compiled,outside originals cannot become BPF support: path_removexattrat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+13874,__x64_sys_fremovexattr,False,not_compiled,outside originals cannot become BPF support: path_removexattrat,True,rejected,Possibly NULL pointer passed to trusted arg1,True,False,False,True
+13878,simple_xattr_free_rcu,False,not_compiled,outside originals cannot become BPF support: simple_xattr_rcu_free,False,not_compiled,outside originals cannot become BPF support: simple_xattr_rcu_free,False,False,False,True
+13879,simple_xattr_rcu_free,False,not_compiled,outside originals cannot become BPF support: simple_xattr_free,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_73696d706c655f78617474725f7263755f66726565'),True,False,False,True
+13881,simple_xattr_get,False,not_compiled,outside originals cannot become BPF support: sx_hashfn,True,not_checked,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,True,False,False,True
+13882,simple_xattr_hashfn,False,not_compiled,outside originals cannot become BPF support: sx_hashfn,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13886,simple_xattr_set,False,not_compiled,"outside originals cannot become BPF support: rht_assign_unlock, rht_lock, rht_unlock.14809, simple_xattr_alloc, simple_xattrs_lazy_alloc, sx_hashfn",False,not_compiled,"outside originals cannot become BPF support: rht_assign_unlock, rht_lock, rht_unlock.14809",False,False,False,True
+13888,simple_xattr_obj_hashfn,False,not_compiled,outside originals cannot become BPF support: sx_hashfn,True,rejected,R1 type=scalar expected=fp,True,False,False,True
+13894,simple_xattr_add,False,not_compiled,"outside originals cannot become BPF support: rht_unlock.14809, simple_xattrs_lazy_alloc, sx_hashfn",False,not_compiled,outside originals cannot become BPF support: rht_unlock.14809,False,False,False,True
+13895,simple_xattrs_free,False,not_compiled,"outside originals cannot become BPF support: simple_xattr_rcu_free, sx_hashfn",False,not_compiled,outside originals cannot become BPF support: simple_xattr_rcu_free,False,False,False,True
+13903,simple_transaction_read,False,not_compiled,outside originals cannot become BPF support: simple_read_from_buffer,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_73696d706c655f7472616e73616374696f6e5f72656164'),True,False,False,True
+13910,simple_rmdir,False,not_compiled,outside originals cannot become BPF support: __simple_rmdir,True,admitted,,True,True,False,True
+13916,simple_remove_by_name,False,not_compiled,outside originals cannot become BPF support: lookup_noperm_positive_unlocked,True,not_checked,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,True,False,False,True
+13917,__simple_recursive_removal,False,not_compiled,outside originals cannot become BPF support: find_next_child,True,not_checked,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22,True,False,False,True
+13927,simple_fsync_noflush,False,not_compiled,outside originals cannot become BPF support: writeback_single_inode,True,rejected,R1 invalid mem access 'scalar',True,False,False,True
+13928,simple_fsync,False,not_compiled,outside originals cannot become BPF support: simple_fsync_noflush,True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+13930,dcache_dir_lseek,False,not_compiled,outside originals cannot become BPF support: scan_positives,True,rejected,R2 invalid mem access 'scalar',True,False,False,True
+13932,dcache_readdir,False,not_compiled,outside originals cannot become BPF support: scan_positives,True,rejected,R8 invalid mem access 'scalar',True,False,False,True
+13933,dcache_dir_open,False,not_compiled,outside originals cannot become BPF support: d_alloc_cursor,True,rejected,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",True,False,False,True
+13938,simple_attr_write_signed,False,not_compiled,outside originals cannot become BPF support: simple_attr_write_xsigned,False,not_compiled,LLVM ERROR: native-set simple_attr_write_xsigned: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+13940,simple_attr_write,False,not_compiled,outside originals cannot become BPF support: simple_attr_write_xsigned,False,not_compiled,LLVM ERROR: native-set simple_attr_write_xsigned: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+13954,pseudo_fs_get_tree,False,not_compiled,outside originals cannot become BPF support: pseudo_fs_fill_super,False,not_compiled,outside originals cannot become BPF support: pseudo_fs_fill_super,False,False,False,True
+13957,generic_fh_to_parent,False,not_compiled,outside originals cannot become BPF support: __d_obtain_alias,True,not_checked,arg#4 reference type('FUNC_PROTO ') size cannot be determined: -22,True,False,False,True
+13958,generic_fh_to_dentry,False,not_compiled,outside originals cannot become BPF support: __d_obtain_alias,True,not_checked,arg#4 reference type('FUNC_PROTO ') size cannot be determined: -22,True,False,False,True
+13971,empty_dir_llseek,False,not_compiled,outside originals cannot become BPF support: generic_file_llseek_size,True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+14107,write_inode_now,False,not_compiled,outside originals cannot become BPF support: writeback_single_inode,True,rejected,"arg#1 pointer type STRUCT writeback_control must point to scalar, or struct with scalar",True,False,False,True
+14133,sync_inode_metadata,False,not_compiled,outside originals cannot become BPF support: writeback_single_inode,True,rejected,"arg#1 pointer type STRUCT writeback_control must point to scalar, or struct with scalar",True,False,False,True
+14141,sb_mark_inode_writeback,False,not_compiled,outside originals cannot become BPF support: __do_trace_sb_mark_inode_writeback,True,rejected,R1 must be referenced or trusted,True,False,False,True
+14143,sb_clear_inode_writeback,False,not_compiled,outside originals cannot become BPF support: __do_trace_sb_clear_inode_writeback,True,rejected,R1 must be referenced or trusted,True,False,False,True
+14170,vfs_splice_read,False,not_compiled,outside originals cannot become BPF support: rw_verify_area,True,not_checked,"R3 type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",True,False,False,True
+14188,splice_from_pipe,False,not_compiled,outside originals cannot become BPF support: __splice_from_pipe,True,not_checked,arg#3 reference type('FUNC_PROTO ') size cannot be determined: -22,True,False,False,True
+14192,do_splice,False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,False,False,True
+14201,do_tee,False,not_compiled,"outside originals cannot become BPF support: ipipe_prep, opipe_prep, pipe_double_lock",True,rejected,"arg#0 pointer type STRUCT pipe_inode_info must point to scalar, or struct with scalar",True,False,False,True
+14202,__x64_sys_tee,False,not_compiled,outside originals cannot become BPF support: do_tee,True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+14206,vfs_fsync,False,not_compiled,outside originals cannot become BPF support: vfs_fsync_range,True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+14208,ksys_sync,False,not_compiled,"outside originals cannot become BPF support: __iterate_supers, sync_fs_one_sb, sync_inodes_one_sb, wakeup_flusher_threads",False,not_compiled,"outside originals cannot become BPF support: sync_fs_one_sb, sync_inodes_one_sb",False,False,False,True
+14211,__x64_sys_sync,False,not_compiled,outside originals cannot become BPF support: ksys_sync,True,admitted,,True,True,False,True
+14215,__x64_sys_fsync,False,not_compiled,outside originals cannot become BPF support: do_fsync,True,admitted,,True,True,False,True
+14216,do_fsync,False,not_compiled,outside originals cannot become BPF support: vfs_fsync_range,True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+14217,__x64_sys_fdatasync,False,not_compiled,outside originals cannot become BPF support: do_fsync,True,admitted,,True,True,False,True
+14219,ksys_sync_file_range,False,not_compiled,outside originals cannot become BPF support: sync_file_range,True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+14220,__x64_sys_sync_file_range,False,not_compiled,outside originals cannot become BPF support: ksys_sync_file_range,True,admitted,,True,True,False,True
+14221,__x64_sys_sync_file_range2,False,not_compiled,outside originals cannot become BPF support: ksys_sync_file_range,True,admitted,,True,True,False,True
+14223,do_utimes,False,not_compiled,outside originals cannot become BPF support: vfs_utimes,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_646f5f7574696d6573'),True,False,False,True
+14224,__x64_sys_utimensat,False,not_compiled,outside originals cannot become BPF support: do_utimes,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+14225,__x64_sys_futimesat,False,not_compiled,outside originals cannot become BPF support: do_futimesat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+14226,do_futimesat,False,not_compiled,outside originals cannot become BPF support: do_utimes,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_646f5f667574696d65736174'),True,False,False,True
+14227,__x64_sys_utimes,False,not_compiled,outside originals cannot become BPF support: do_futimesat,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+14228,__x64_sys_utime,False,not_compiled,outside originals cannot become BPF support: do_utimes,True,rejected,R2 type=scalar expected=fp,True,False,False,True
+14250,vfs_statfs,False,not_compiled,outside originals cannot become BPF support: statfs_by_dentry,True,rejected,R1 must be referenced or trusted,True,False,False,True
+14252,vfs_get_fsid,False,not_compiled,outside originals cannot become BPF support: statfs_by_dentry,True,admitted,,True,True,False,True
+14253,user_statfs,False,not_compiled,outside originals cannot become BPF support: vfs_statfs,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_757365725f737461746673'),True,False,False,True
+14254,fd_statfs,False,not_compiled,outside originals cannot become BPF support: vfs_statfs,True,rejected,"arg#0 pointer type STRUCT path must point to scalar, or struct with scalar",True,False,False,True
+14301,generic_parse_monolithic,False,not_compiled,"outside originals cannot become BPF support: vfs_parse_comma_sep, vfs_parse_monolithic_sep",False,not_compiled,outside originals cannot become BPF support: vfs_parse_comma_sep,False,False,False,True
+14312,fs_param_is_uid,False,not_compiled,"outside originals cannot become BPF support: fs_param_is_u32, logfc",False,not_compiled,outside originals cannot become BPF support: logfc,False,False,False,True
+14317,fs_param_is_gid,False,not_compiled,"outside originals cannot become BPF support: fs_param_is_u32, logfc",False,not_compiled,outside originals cannot become BPF support: logfc,False,False,False,True
+14318,fs_param_is_file_or_string,False,not_compiled,"outside originals cannot become BPF support: fs_param_is_string, logfc",False,not_compiled,outside originals cannot become BPF support: logfc,False,False,False,True
+14323,fs_lookup_param,False,not_compiled,"outside originals cannot become BPF support: do_getname_kernel, logfc",False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+14325,__x64_sys_fsopen,False,not_compiled,"outside originals cannot become BPF support: fscontext_alloc_log, fscontext_create_fd, may_mount",True,rejected,At subprogram exit the register R0 is not a scalar value (rdonly_mem_or_null),True,False,False,True
+14330,__x64_sys_fspick,False,not_compiled,"outside originals cannot become BPF support: fscontext_alloc_log, fscontext_create_fd, may_mount",True,rejected,R1 type=scalar expected=fp,True,False,False,True
+14331,__x64_sys_fsconfig,False,not_compiled,outside originals cannot become BPF support: vfs_fsconfig_locked,True,rejected,R1 invalid mem access 'scalar',True,False,False,True
+14332,vfs_fsconfig_locked,False,not_compiled,"outside originals cannot become BPF support: vfs_clean_context, vfs_cmd_create",True,not_checked,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,False,False,True
+14337,init_chdir,False,not_compiled,outside originals cannot become BPF support: set_fs_pwd,True,rejected,"arg#2 pointer type STRUCT path must point to scalar, or struct with scalar",True,False,False,True
+14338,init_chroot,False,not_compiled,outside originals cannot become BPF support: set_fs_root,True,rejected,"arg#2 pointer type STRUCT path must point to scalar, or struct with scalar",True,False,False,True
+14339,init_chown,False,not_compiled,outside originals cannot become BPF support: chown_common,True,rejected,"arg#2 pointer type STRUCT path must point to scalar, or struct with scalar",True,False,False,True
+14340,init_chmod,False,not_compiled,outside originals cannot become BPF support: chmod_common,True,rejected,"arg#2 pointer type STRUCT path must point to scalar, or struct with scalar",True,False,False,True
+14343,init_mknod,False,not_compiled,outside originals cannot become BPF support: do_getname_kernel,False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+14344,init_link,False,not_compiled,"outside originals cannot become BPF support: do_getname_kernel, filename_linkat",False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+14345,init_symlink,False,not_compiled,outside originals cannot become BPF support: do_getname_kernel,False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+14346,init_unlink,False,not_compiled,outside originals cannot become BPF support: do_getname_kernel,False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+14347,init_mkdir,False,not_compiled,"outside originals cannot become BPF support: do_getname_kernel, filename_mkdirat",False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+14348,init_rmdir,False,not_compiled,"outside originals cannot become BPF support: do_getname_kernel, filename_rmdir",False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+14349,init_utimes,False,not_compiled,outside originals cannot become BPF support: vfs_utimes,True,rejected,"arg#2 pointer type STRUCT path must point to scalar, or struct with scalar",True,False,False,True
+14353,kernel_read_file_from_path,False,not_compiled,"outside originals cannot become BPF support: do_getname_kernel, kernel_read_file",False,not_compiled,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+14363,alloc_mnt_idmap,False,not_compiled,outside originals cannot become BPF support: copy_mnt_idmap,True,rejected,R1 must be referenced or trusted,True,False,False,True
+14366,vfs_dedupe_file_range_one,False,not_compiled,"outside originals cannot become BPF support: mnt_drop_write_file, mnt_want_write_file",True,rejected,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",True,False,False,True
+14368,vfs_clone_file_range,False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,False,False,True
+14371,__generic_remap_file_range_prep,False,not_compiled,"outside originals cannot become BPF support: generic_remap_check_len, inode_dio_wait, vfs_dedupe_file_range_compare",False,not_compiled,LLVM ERROR: native-set generic_remap_check_len: source ABI differs from matching-image FUNC_PROTO,True,False,False,True
+14393,pidfs_stash_dentry,False,not_compiled,outside originals cannot become BPF support: pidfs_register_pid,True,rejected,"arg#0 pointer type STRUCT pid must point to scalar, or struct with scalar",True,False,False,True
+14400,pidfs_xattr_set,False,not_compiled,outside originals cannot become BPF support: simple_xattr_rcu_free,False,not_compiled,outside originals cannot become BPF support: simple_xattr_rcu_free,False,False,False,True
+14413,ioctl_setflags,False,not_compiled,"outside originals cannot become BPF support: fileattr_fill_flags, mnt_drop_write_file, mnt_want_write_file, vfs_fileattr_set",True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_696f63746c5f736574666c616773'),True,False,False,True
+14415,ioctl_fssetxattr,False,not_compiled,"outside originals cannot become BPF support: fileattr_fill_xflags, mnt_drop_write_file, mnt_want_write_file, vfs_fileattr_set",True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_696f63746c5f66737365747861747472'),True,False,False,True
+14417,__x64_sys_file_setattr,False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,False,False,True
+14421,__initstub__kmod_fserror__354_194_fserror_init5,False,not_compiled,"outside originals cannot become BPF support: mempool_kfree, mempool_kmalloc",False,not_compiled,"outside originals cannot become BPF support: mempool_kfree, mempool_kmalloc",False,False,False,True
+14425,nullfs_fs_get_tree,False,not_compiled,"outside originals cannot become BPF support: nullfs_fs_fill_super, test_single_super",False,not_compiled,"outside originals cannot become BPF support: nullfs_fs_fill_super, test_single_super",False,False,False,True
+14429,mounts_release,False,not_compiled,outside originals cannot become BPF support: put_mnt_ns,True,rejected,R1 invalid mem access 'scalar',True,False,False,True
+14431,mounts_open_common,False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",False,False,False,True
+14439,anon_inode_make_secure_inode,False,not_compiled,outside originals cannot become BPF support: alloc_anon_inode,True,rejected,cannot access ptr member lookup with moff 0 in struct inode_operations with off 0 size 1,True,False,False,True
+14443,__anon_inode_getfile,False,not_compiled,outside originals cannot become BPF support: alloc_anon_inode,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_5f5f616e6f6e5f696e6f64655f67657466696c65'),True,False,False,True
+14462,load_elf_interp,False,not_compiled,outside originals cannot become BPF support: total_mapping_size,True,not_checked,"invalid access to map value, value_size=1 off=0 size=64",True,False,False,True
