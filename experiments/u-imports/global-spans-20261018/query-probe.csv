@@ -1,0 +1,3 @@
+arm,phase,workload_rc,diagnostic,new_entry_witness,per_call_cost
+native,0,1,adjtimex: Function not implemented,0,unmeasured
+compiled,0,1,adjtimex: Function not implemented,0,unmeasured
