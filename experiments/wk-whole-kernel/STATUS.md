@@ -27,7 +27,7 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 [Peer disruption](../eval/dup3-switch-disruption/analysis.md):4 KVM boots;32 priced transitions. Activate/restore API1.28–1.48/120–124ms;largest three-peer interval inside requests1.225ms. Controls/tails retained;isolated pause unmeasured;0new links.
 
-[Round delta](../../docs/history/wk-runs/wk-round-20261018T061049Z/analysis.md):**+3 linked/+0 witnesses** (3,089→3,092). First7,104 matched:compiled4166→4259,own2063→2163;112gains/12losses. [Every loss/owner](../../docs/history/wk-runs/wk-round-20261018T061049Z/regressions.csv);5 recovered in scoped variants.
+[Round delta](../../docs/history/wk-runs/wk-round-20261018T062515Z/analysis.md):**+6 linked/+10 witnesses** (3,092→3,098). First7,680 matched:compiled4414→4507,own2153→2255;117gains/15losses. [Every loss/owner](../../docs/history/wk-runs/wk-round-20261018T062515Z/regressions.csv);5 recovered in scoped variants.
 
 [Open entry wave](open-entry-wave/analysis.md): **10 new checked links,0 witnesses**;31 source-admitted/22 emitted/12 entry-body admitted/10 complete loads. Three KVM arms,100 entry-byte checks,rollback0errors. Largest gap:7 unregistered KOperation IDs(P);9 preparation/12 entry-load refusals retained. Cost/application benefit unmeasured.
 
