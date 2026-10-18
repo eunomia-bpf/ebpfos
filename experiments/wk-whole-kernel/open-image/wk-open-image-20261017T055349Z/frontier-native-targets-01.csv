@@ -43,6 +43,7 @@ btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 devres_remove,13,P
 simple_read_from_buffer,13,P
+add_uevent_var,12,P
 btf_type_id_size,12,P
 device_for_each_child,12,P
 get_option,12,P
@@ -52,7 +53,6 @@ xa_load,12,P
 __bpf_dynptr_write,11,P
 acpi_dev_for_one_check,11,P
 acpi_trip_temp,11,P
-add_uevent_var,11,P
 bpf_iter_run_prog,11,P
 bpf_map_init_from_attr,11,P
 nvidia_force_enable_hpet,11,P
@@ -658,6 +658,7 @@ kernel_read_file,3,P
 kernfs_get_parent,3,P
 kernfs_rename_ns,3,P
 klist_prev,3,P
+kmem_cache_alloc_from_sheaf_noprof,3,P
 ksize,3,P
 kvrealloc_node_align_noprof,3,P
 last_level_cache_is_valid,3,P
@@ -1407,6 +1408,8 @@ kfifo_copy_from_user,2,P
 kfifo_copy_to_user,2,P
 kfifo_out_copy_r,2,P
 kill_proc_info,2,P
+kmem_cache_free_bulk,2,P
+kmem_cache_return_sheaf,2,P
 kobj_ns_drop,2,P
 kobject_add,2,P
 kpage_read,2,P
@@ -3455,7 +3458,6 @@ kfunc_init,1,P
 kiocb_invalidate_post_direct_write,1,P
 kiocb_write_and_wait,1,P
 kmem_cache_prefill_sheaf,1,P
-kmem_cache_return_sheaf,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 kobj_ns_current_may_mount,1,P
@@ -3607,6 +3609,7 @@ mseal_apply,1,P
 msg_submit,1,P
 msr_event_start,1,P
 msr_init,1,P
+mt_free_walk,1,P
 mtl_get_event_constraints,1,P
 mwait_play_dead,1,P
 n_tty_check_unthrottle,1,P
