@@ -996,3 +996,42 @@ escaped_string,20813,"native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,check_pointer
 uuid_string,20814,native-boundary,native-boundary: outside original function lacks a checked native binding,check_pointer;string_nocheck
 check_pointer,20815,native-boundary,native-boundary: outside original function lacks a checked native binding,string_nocheck
+restricted_pointer,20816,"native-boundary: native inline get_current in restricted_pointer: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,default_pointer;has_ns_capability_noaudit;number;string_nocheck
+netdev_bits,20817,native-boundary,native-boundary: outside original function lacks a checked native binding,check_pointer;special_hex_number;string_nocheck
+fourcc_string,20818,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,check_pointer;special_hex_number;strcpy;string;string_nocheck
+address_val,20819,native-boundary,native-boundary: outside original function lacks a checked native binding,check_pointer;special_hex_number
+dentry_name,20820,"native-boundary: native inline __preempt_count_add in dentry_name: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,check_pointer;widen_string
+time_and_date,20821,native-boundary,native-boundary: outside original function lacks a checked native binding,check_pointer;rtc_str;string_nocheck;time64_str;timespec64_str
+clock,20822,native-boundary,native-boundary: outside original function lacks a checked native binding,string_nocheck
+file_dentry_name,20823,native-boundary,native-boundary: outside original function lacks a checked native binding,check_pointer;dentry_name
+flags_string,20824,native-boundary,native-boundary: outside original function lacks a checked native binding,check_pointer;format_flags;number;string;string_nocheck
+device_node_string,20825,native-boundary,native-boundary: outside original function lacks a checked native binding,string_nocheck
+fwnode_string,20826,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,check_pointer;string;string_nocheck;widen_string
+string_nocheck,20827,native-boundary,native-boundary: outside original function lacks a checked native binding,widen_string
+fwnode_full_name_string,20830,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,string
+format_flags,20831,native-boundary,native-boundary: outside original function lacks a checked native binding,number;string
+rtc_str,20832,native-boundary,native-boundary: outside original function lacks a checked native binding,date_str;time_str
+timespec64_str,20833,native-boundary,native-boundary: outside original function lacks a checked native binding,number;time64_str
+time64_str,20834,native-boundary,native-boundary: outside original function lacks a checked native binding,rtc_str;time64_to_tm
+date_str,20835,native-boundary,native-boundary: outside original function lacks a checked native binding,number
+time_str,20836,native-boundary,native-boundary: outside original function lacks a checked native binding,number
+special_hex_number,20837,native-boundary,native-boundary: outside original function lacks a checked native binding,number
+ip6_addr_string,20838,native-boundary,native-boundary: outside original function lacks a checked native binding,ip6_compressed_string;ip6_string;string_nocheck
+ip4_addr_string_sa,20840,native-boundary,native-boundary: outside original function lacks a checked native binding,ip4_string;number;string_nocheck
+ip6_addr_string_sa,20841,native-boundary,native-boundary: outside original function lacks a checked native binding,ip6_compressed_string;ip6_string;number;string_nocheck
+ip6_compressed_string,20842,native-boundary,native-boundary: outside original function lacks a checked native binding,ip4_string
+ip4_string,20844,native-boundary,native-boundary: outside original function lacks a checked native binding,put_dec_trunc8
+range_string,20846,native-boundary,native-boundary: outside original function lacks a checked native binding,check_pointer;hex_range;string_nocheck
+resource_string,20847,native-boundary,native-boundary: outside original function lacks a checked native binding,check_pointer;hex_range;number;string_nocheck
+hex_range,20848,native-boundary,native-boundary: outside original function lacks a checked native binding,number
+put_dec,20849,native-boundary,native-boundary: outside original function lacks a checked native binding,put_dec_full8;put_dec_trunc8
+simple_strtoul,20857,native-boundary,native-boundary: outside original function lacks a checked native binding,simple_strtoull
+simple_strtol,20859,native-boundary,native-boundary: outside original function lacks a checked native binding,simple_strtoull
+__initstub__kmod_vsprintf__718_784_vsprintf_init_hashval4,20863,native-boundary,native-boundary: outside original function lacks a checked native binding,execute_with_initialized_rng
+num_to_str,20865,native-boundary,native-boundary: outside original function lacks a checked native binding,put_dec
+ptr_to_hashval,20866,native-boundary,native-boundary: outside original function lacks a checked native binding,siphash_1u64
+minmax_running_min,20868,native-boundary,native-boundary: outside original function lacks a checked native binding,minmax_subwin_update
+minmax_running_max,20870,native-boundary,native-boundary: outside original function lacks a checked native binding,minmax_subwin_update
+xas_store,20871,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__bitmap_clear
+xas_load,20873,native-boundary,native-boundary: outside original function lacks a checked native binding,xas_start
+xas_init_marks,20874,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,xas_clear_mark

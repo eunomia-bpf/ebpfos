@@ -25,6 +25,8 @@ mas_prev,18,P
 perf_event__output_id_sample,18,P
 perf_output_end,18,P
 __bpf_prog_get,17,P
+check_pointer,17,P
+string_nocheck,17,P
 __anon_inode_getfd,16,P
 __bpf_map_area_alloc,16,P
 __flush_work,16,P
@@ -32,16 +34,17 @@ _dev_printk,16,P
 irqentry_enter,16,P
 irqentry_exit,16,P
 perf_output_begin,16,P
+simple_strtoull,16,P
 __htab_map_lookup_elem,15,P
 dev_set_name,15,P
 acpi_debug_print,14,P
 acpi_ns_validate_handle,14,P
 bitmap_print_to_buf,14,P
-simple_strtoull,14,P
 acpi_handle_printk,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 devres_remove,13,P
+number,13,P
 simple_read_from_buffer,13,P
 add_uevent_var,12,P
 btf_type_id_size,12,P
@@ -104,6 +107,7 @@ rw_verify_area,8,P
 start_tty,8,P
 tnum_strn,8,P
 __apply_to_page_range,7,P
+__bitmap_clear,7,P
 __nbcon_atomic_flush_pending,7,P
 __trace_array_vprintk,7,P
 bpf_async_cancel_and_free,7,P
@@ -115,7 +119,6 @@ btf_show_start_type,7,P
 btf_type_show,7,P
 bus_find_device,7,P
 check_and_cancel_fields,7,P
-check_pointer,7,P
 class_register,7,P
 class_unregister,7,P
 cppc_set_reg_val,7,P
@@ -136,6 +139,7 @@ reg_type_str,7,P
 send_pcc_cmd,7,P
 set_console,7,P
 sscanf,7,P
+strcpy,7,P
 sysctl_head_finish,7,P
 sysctl_head_grab,7,P
 trace_event_trigger_enable_disable,7,P
@@ -143,7 +147,6 @@ uart_update_mctrl,7,P
 want_pages_array,7,P
 ZSTD_findFrameSizeInfo,6,P
 __anon_inode_getfile,6,P
-__bitmap_clear,6,P
 __bpf_get_stack,6,P
 __d_obtain_alias,6,P
 __hmac_sha256_final,6,P
@@ -184,7 +187,6 @@ register_syscore,6,P
 ring_buffer_record_on,6,P
 set_cursor,6,P
 stack_slot_obj_get_spi,6,P
-strcpy,6,P
 sx_hashfn,6,P
 sysfs_notify,6,P
 task_work_cancel_match,6,P
@@ -254,6 +256,7 @@ serial_base_port_set_tx,5,P
 set_fs_pwd,5,P
 simple_strtol,5,P
 strcasecmp,5,P
+string,5,P
 synaptics_mode_cmd,5,P
 task_work_match,5,P
 trace_function,5,P
@@ -426,7 +429,6 @@ sg_miter_stop,4,P
 simple_xattr_rcu_free,4,P
 smp_call_function_many_cond,4,P
 stack_trace_consume_entry,4,P
-string_nocheck,4,P
 subprog_name,4,P
 subprog_returns_void,4,P
 sysfs_add_file_to_group,4,P
@@ -447,6 +449,7 @@ verifier_remove_insns,4,P
 vmemmap_populate_address,4,P
 wait_on_new_inode,4,P
 walk_res_desc,4,P
+xas_clear_mark,4,P
 xas_find_marked,4,P
 xas_pause,4,P
 zap_vma_range,4,P
@@ -730,6 +733,8 @@ setledstate,3,P
 sg_free_table,3,P
 sget_fc,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
+siphash_1u64,3,P
+special_hex_number,3,P
 srcu_barrier,3,P
 stop_machine_cpuslocked,3,P
 stop_tty,3,P
@@ -768,10 +773,10 @@ vma_interval_tree_augment_rotate,3,P
 vt8237_force_enable_hpet,3,P
 wait_for_lsr,3,P
 walk_system_ram_range,3,P
+widen_string,3,P
 writeback_single_inode,3,P
 x86_event_sysfs_show,3,P
 x86_perf_event_update,3,P
-xas_clear_mark,3,P
 xas_nomem,3,P
 xattr_permission,3,P
 xstate_calculate_size,3,P
@@ -1339,8 +1344,10 @@ handle_edge_irq,2,P
 handle_func_repeats,2,P
 handle_level_irq,2,P
 handle_spurious_interrupt,2,P
+has_ns_capability_noaudit,2,P
 hash,2,P
 hash_cands,2,P
+hex_range,2,P
 hid_disconnect,2,P
 hid_hw_start,2,P
 hid_open_report,2,P
@@ -1386,6 +1393,9 @@ intel_pstate_verify_cpu_policy,2,P
 intel_set_tfa,2,P
 invalid_mkclean_vma,2,P
 invert_screen,2,P
+ip4_string,2,P
+ip6_compressed_string,2,P
+ip6_string,2,P
 ipipe_prep,2,P
 irq_domain_fix_revmap,2,P
 irq_domain_free_irqs,2,P
@@ -1461,6 +1471,7 @@ memblock_isolate_range,2,P
 memblock_merge_regions,2,P
 memcpy_fromio,2,P
 mempool_exit,2,P
+minmax_subwin_update,2,P
 mlock_fixup,2,P
 mmdrop_async_fn,2,P
 mmput_async,2,P
@@ -1478,7 +1489,6 @@ nbcon_context_can_proceed,2,P
 nested_table_alloc,2,P
 notifier_call_chain_robust,2,P
 notify_die,2,P
-number,2,P
 objpool_fini_percpu_slots,2,P
 objpool_free,2,P
 oops_begin,2,P
@@ -1576,6 +1586,8 @@ pty_set_pktmode,2,P
 pty_signal,2,P
 push_dl_tasks,2,P
 push_rt_tasks,2,P
+put_dec,2,P
+put_dec_trunc8,2,P
 put_pi_state,2,P
 put_queue_utf8,2,P
 ramfs_mknod,2,P
@@ -1612,6 +1624,7 @@ ring_buffer_wait,2,P
 rmap_walk_locked,2,P
 rt_mutex_schedule,2,P
 rt_mutex_slowlock_block,2,P
+rtc_str,2,P
 rto_next_cpu,2,P
 save_aux_ptr_type,2,P
 scan_positives,2,P
@@ -1648,7 +1661,6 @@ shrink_node,2,P
 shrink_vma,2,P
 simple_attr_write_xsigned,2,P
 simple_xattrs_lazy_alloc,2,P
-siphash_1u64,2,P
 smp_call_function,2,P
 sparse_index_alloc,2,P
 speculation_ctrl_update_tif,2,P
@@ -1677,6 +1689,7 @@ thermal_zone_device_update,2,P
 thermal_zone_set_trip_temp,2,P
 tick_handle_periodic_broadcast,2,P
 tick_nohz_user_enter_prepare.841,2,P
+time64_str,2,P
 to_utf8,2,P
 topology_register_apic,2,P
 trace_array_create_systems,2,P
@@ -2787,6 +2800,7 @@ d_alloc_cursor,1,P
 d_dispose_if_unused,1,P
 d_hash_and_lookup,1,P
 data_alloc,1,P
+date_str,1,P
 dattrs_equal,1,P
 dbg_pnp_show_resources,1,P
 dcache_init,1,P
@@ -2795,6 +2809,7 @@ debug_locks_off,1,P
 dec_vli,1,P
 decode_branch_type,1,P
 default_affinity_show,1,P
+default_pointer,1,P
 default_serial_dl_read,1,P
 default_serial_dl_write,1,P
 defer_free_barrier,1,P
@@ -2804,6 +2819,7 @@ delayed_free_vfsmnt,1,P
 delayed_put_pid,1,P
 delayed_put_task_struct,1,P
 delete_gpe_attr_array,1,P
+dentry_name,1,P
 destroy_mem_alloc,1,P
 destroy_session,1,P
 destroy_super_rcu,1,P
@@ -3017,6 +3033,7 @@ eventfs_remount_unlock,1,P
 eventfs_set_attrs,1,P
 exclusive_event_init,1,P
 execdomains_proc_show,1,P
+execute_with_initialized_rng,1,P
 existing_page_cb,1,P
 exit_mmap,1,P
 fasync_insert_entry,1,P
@@ -3094,6 +3111,7 @@ follow_pfnmap_end,1,P
 follow_pfnmap_start,1,P
 follow_up,1,P
 force_exit_sig,1,P
+format_flags,1,P
 fprop_new_period,1,P
 fpu__exception_code,1,P
 fpu__init_system_early_generic,1,P
@@ -3203,7 +3221,6 @@ handle_xfd_event,1,P
 handle_zstd_error,1,P
 handler_chain,1,P
 has_ns_capability,1,P
-has_ns_capability_noaudit,1,P
 hash_add,1,P
 hash_pointers_mode_parse,1,P
 hash_sub,1,P
@@ -3888,7 +3905,7 @@ ptrace_triggered,1,P
 pud_set_huge,1,P
 purge_vmap_node,1,P
 push_insn,1,P
-put_dec,1,P
+put_dec_full8,1,P
 putconsxy,1,P
 pwq_release_workfn,1,P
 pwq_tryinc_nr_active,1,P
@@ -4268,10 +4285,13 @@ tick_nohz_user_enter_prepare.6673,1,P
 tick_resume_broadcast,1,P
 tick_resume_local,1,P
 tick_suspend_broadcast,1,P
+time64_to_tm,1,P
+time_str,1,P
 timekeeping_resume,1,P
 timekeeping_suspend,1,P
 timerqueue_add,1,P
 timerslack_ns_show,1,P
+timespec64_str,1,P
 tlb_remove_table_rcu,1,P
 tlb_remove_table_smp_sync,1,P
 tnt_get_event_constraints,1,P
@@ -4528,6 +4548,7 @@ x86_setup_perfctr,1,P
 x86_vector_free_irqs,1,P
 xa_destroy,1,P
 xa_insert,1,P
+xas_start,1,P
 xxh64_digest,1,P
 xxh64_update,1,P
 xz_dec_bcj_run,1,P
