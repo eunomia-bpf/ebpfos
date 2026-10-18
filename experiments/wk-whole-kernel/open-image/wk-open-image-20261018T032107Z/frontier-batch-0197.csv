@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+12617,memblock_mem_limit_remove_map,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12618,memblock_is_reserved,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12619,memblock_is_memory,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12620,memblock_is_map_memory,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12621,memblock_search_pfn_nid,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12622,memblock_is_region_memory,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12623,memblock_is_region_reserved,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12624,memblock_trim_memory,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12625,memblock_set_current_limit,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12626,memblock_get_current_limit,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12627,memblock_dump_all,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12628,__memblock_dump_all,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12629,memblock_dump,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12630,memblock_allow_resize,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12631,reset_all_zones_managed_pages,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12632,memblock_free_all,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12633,free_low_memory_core_early,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12634,memmap_init_reserved_pages,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12635,__free_pages_memory,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12636,memmap_init_reserved_range,1,not_checked,-22,other: # is not a scalar,,6,V
+12637,reserve_mem_release_by_name,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12638,setup_slub_min_order,1,rejected,-22,other: kernel function kstrtouint args## pointer type INT unsigned int is not supported,14,14,V
+12639,setup_slub_max_order,1,rejected,-22,other: kernel function kstrtouint args## pointer type INT unsigned int is not supported,14,14,V
+12640,kvrealloc_node_align_noprof,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12641,krealloc_node_align_noprof,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12642,__kvmalloc_node_noprof,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,216,216,V
+12643,ksize,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12644,kfree,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12645,__do_trace_kfree,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+12646,free_large_kmalloc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12647,slab_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+12648,free_to_pcs,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+12649,free_to_partial_list,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,11,V
+12650,free_slab,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12651,rcu_free_slab,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+12652,__free_slab,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
+12653,__kmalloc_large_node_noprof,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,40,40,V
+12654,__do_trace_kmalloc,0,not_compiled,,native-reconcile: unresolved compiler packet ABI at native boundary,,,V
+12655,slab_alloc_node,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,8,V
+12656,alloc_from_pcs,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,2,V
+12657,___slab_alloc,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,8,V
+12658,new_slab,1,rejected,-13,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",61,61,V
+12659,___kmalloc_large_node,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg3,26,26,V
+12660,__kmalloc_node_track_caller_noprof,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,160,160,V
+12661,kvfree_sensitive,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+12662,kvfree,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+12663,kvfree_atomic,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+12664,kmem_cache_free_bulk,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+12665,build_detached_freelist,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12666,kmem_cache_free,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12667,__do_trace_kmem_cache_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+12668,kmem_cache_charge,1,admitted,0,,,,
+12669,kmem_cache_alloc_noprof,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,27,27,V
+12670,__do_trace_kmem_cache_alloc,0,not_compiled,,native-reconcile: unresolved compiler packet ABI at native boundary,,,V
+12671,kmem_cache_alloc_node_noprof,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,31,31,V
+12672,kmem_cache_alloc_lru_noprof,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,30,30,V
+12673,kmem_cache_alloc_bulk_noprof,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,39,39,V
+12674,__kmem_cache_free_bulk,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+12675,kmalloc_nolock_noprof,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",117,117,V
+12676,kfree_nolock,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12677,defer_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+12678,free_deferred_objects,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12679,__kmalloc_noprof,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,154,154,V
+12680,__kmalloc_node_noprof,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,158,158,V
