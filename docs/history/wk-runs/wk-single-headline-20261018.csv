@@ -1,0 +1,5 @@
+scope,presentation,linked,denominator,witnessed,new_KVM_calls,new_linked_names
+Whole image,primary headline,2626,20965,196,0,0
+Target kernel/sched,secondary intersection,287,827,73,0,0
+VFS core fs/*.c,secondary intersection,172,1684,15,0,0
+BusyBox paths,secondary intersection,153,1012,133,0,0
