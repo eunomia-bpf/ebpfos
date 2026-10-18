@@ -20,10 +20,10 @@ device_initialize,19,P
 do_getname_kernel,19,P
 bpf_verifier_log_write,18,P
 kernfs_put_active,18,P
+kstrtobool,18,P
 perf_event__output_id_sample,18,P
 perf_output_end,18,P
 __bpf_prog_get,17,P
-kstrtobool,17,P
 mas_prev,17,P
 __anon_inode_getfd,16,P
 __bpf_map_area_alloc,16,P
@@ -1234,6 +1234,8 @@ hrtimer_nanosleep,2,P
 htab_elem_free,2,P
 htab_free_elems,2,P
 hw_protection_action_parse,2,P
+i8042_controller_reset,2,P
+i8042_pnp_id_to_string,2,P
 idr_destroy,2,P
 ilookup,2,P
 ilookup5,2,P
@@ -2381,6 +2383,7 @@ bts_event_stop,1,P
 bts_init,1,P
 build_attr,1,P
 bus_rescan_devices_helper,1,P
+bus_unregister_notifier,1,P
 buses_init,1,P
 bvec_npages,1,P
 c_start,1,P
@@ -2978,6 +2981,12 @@ hub6_serial_in,1,P
 hub6_serial_out,1,P
 hw_breakpoint_arch_parse,1,P
 hw_breakpoint_parse,1,P
+i8042_enable_aux_port,1,P
+i8042_flush,1,P
+i8042_free_irqs,1,P
+i8042_init,1,P
+i8042_pnp_exit,1,P
+i8042_pnp_init,1,P
 icl_get_event_constraints,1,P
 idle_cull_fn,1,P
 idle_worker_timeout,1,P
@@ -3733,6 +3742,8 @@ serial_putc,1,P
 serio_init,1,P
 serio_match_port,1,P
 serio_release_port,1,P
+serio_unregister_port,1,P
+serport_init,1,P
 set_anon_super_fc,1,P
 set_callee_state,1,P
 set_cpu_online,1,P
