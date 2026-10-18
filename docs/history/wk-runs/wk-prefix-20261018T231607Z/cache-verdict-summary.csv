@@ -1,0 +1,4 @@
+metric,count,scope
+verdict_reused,10788,actual per-function final epoch records; recompiled recipes and identical loaded-artifact verdicts remain distinct
+compiled,11247,actual per-function final epoch records; recompiled recipes and identical loaded-artifact verdicts remain distinct
+verdict_fresh,457,actual per-function final epoch records; recompiled recipes and identical loaded-artifact verdicts remain distinct

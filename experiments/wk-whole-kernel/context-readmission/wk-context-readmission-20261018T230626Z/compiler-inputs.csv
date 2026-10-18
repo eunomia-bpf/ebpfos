@@ -1,0 +1,8 @@
+input,sha256,bytes,retained_member
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T152115Z/types.so,d365276aac89bb007dc5c7a30d8833b3bc8bde253f8363b7908e41a2805b7708,2406536,borrowed-compiler-tools/types.so
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T152115Z/kernel-globals.so,2e006b1678a1cb889c20576f67940c0077aea7aa796ef4512c2a918ce45fc254,795816,borrowed-compiler-tools/kernel-globals.so
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T152115Z/null-checks.so,99894c29face8e6eaa4c99467f2e337296233be01a11f66f1b4ac964db877145,337144,borrowed-compiler-tools/null-checks.so
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T152115Z/global-bounds.so,57bcef4323a33672ac6b10cf9ad8570e69e55ada53fb46e5ddfdaa929821203a,131552,borrowed-compiler-tools/global-bounds.so
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T152115Z/percpu-bounds.so,4ba7337fa73a182310e2c33c7722840c1b26c54ed767974c248477c80fa581c9,161792,borrowed-compiler-tools/percpu-bounds.so
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T152115Z/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294,3614512,borrowed-compiler-tools/loader
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T152115Z/result-codec,1a0ddf89047813e7cf769be7ed0e79dc48fbd2f83fdcb22e887489c5e83cc7ea,1765816,borrowed-compiler-tools/result-codec

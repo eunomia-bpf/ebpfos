@@ -1,0 +1,47 @@
+root,function,symbol_bytes,global_subprogram,verdict,instruction,message,complete_object_admitted
+_raw_spin_lock_bh,_raw_spin_lock_bh,152,1,rejected,28,calling kernel function queued_spin_lock_slowpath is not allowed,0
+_raw_spin_lock_bh,__wk_load_component,48,1,entry fixture only,,,0
+_raw_spin_trylock,_raw_spin_trylock,184,1,admitted,,,1
+_raw_spin_trylock,__wk_load_component,40,1,entry fixture only,,,1
+_raw_spin_trylock_bh,_raw_spin_trylock_bh,144,1,admitted,,,1
+_raw_spin_trylock_bh,__wk_load_component,40,1,entry fixture only,,,1
+_raw_spin_unlock_bh,_raw_spin_unlock_bh,40,1,admitted,,,1
+_raw_spin_unlock_bh,__wk_load_component,40,1,entry fixture only,,,1
+_raw_write_lock,_raw_write_lock,144,1,rejected,26,calling kernel function queued_write_lock_slowpath is not allowed,0
+_raw_write_lock,__wk_load_component,40,1,entry fixture only,,,0
+_raw_write_lock_bh,_raw_write_lock_bh,144,1,rejected,26,calling kernel function queued_write_lock_slowpath is not allowed,0
+_raw_write_lock_bh,__wk_load_component,40,1,entry fixture only,,,0
+_raw_write_lock_irq,_raw_write_lock_irq,152,1,rejected,27,calling kernel function queued_write_lock_slowpath is not allowed,0
+_raw_write_lock_irq,__wk_load_component,40,1,entry fixture only,,,0
+_raw_write_lock_irqsave,_raw_write_lock_irqsave,184,1,rejected,29,calling kernel function queued_write_lock_slowpath is not allowed,0
+_raw_write_lock_irqsave,__wk_load_component,40,1,entry fixture only,,,0
+_raw_write_lock_nested,_raw_write_lock_nested,144,1,rejected,29,calling kernel function queued_write_lock_slowpath is not allowed,0
+_raw_write_lock_nested,__wk_load_component,64,1,entry fixture only,,,0
+_raw_write_trylock,_raw_write_trylock,192,1,admitted,,,1
+_raw_write_trylock,__wk_load_component,40,1,entry fixture only,,,1
+_raw_write_unlock,_raw_write_unlock,80,1,admitted,,,1
+_raw_write_unlock,__wk_load_component,40,1,entry fixture only,,,1
+_raw_write_unlock_bh,_raw_write_unlock_bh,40,1,admitted,,,1
+_raw_write_unlock_bh,__wk_load_component,40,1,entry fixture only,,,1
+_raw_write_unlock_irq,_raw_write_unlock_irq,88,1,admitted,,,1
+_raw_write_unlock_irq,__wk_load_component,40,1,entry fixture only,,,1
+_raw_write_unlock_irqrestore,_raw_write_unlock_irqrestore,104,1,admitted,,,1
+_raw_write_unlock_irqrestore,__wk_load_component,64,1,entry fixture only,,,1
+double_rq_lock,double_rq_lock,376,1,admitted,,,1
+double_rq_lock,__wk_load_component,96,1,entry fixture only,,,1
+lru_note_cost_unlock_irq,lru_note_cost_unlock_irq,624,1,rejected,27,calling kernel function _raw_spin_unlock_irq is not allowed,0
+lru_note_cost_unlock_irq,__wk_load_component,120,1,entry fixture only,,,0
+r_stop,r_stop,32,1,admitted,,,0
+r_stop,__ebpfos_native_member__raw_read_unlock,16,0,rejected,13,calling kernel function _raw_read_unlock is not allowed,0
+r_stop,__wk_load_component,72,1,entry fixture only,,,0
+raw_spin_rq_lock_nested,raw_spin_rq_lock_nested,144,1,admitted,,,1
+raw_spin_rq_lock_nested,__wk_load_component,80,1,entry fixture only,,,1
+refcount_dec_and_lock,refcount_dec_and_lock,288,1,admitted,,,1
+refcount_dec_and_lock,__wk_load_component,64,1,entry fixture only,,,1
+raw_spin_rq_trylock,raw_spin_rq_trylock,192,1,rejected,23,calling kernel function _raw_spin_trylock is not allowed,0
+raw_spin_rq_trylock,__wk_load_component,56,1,entry fixture only,,,0
+refcount_dec_and_lock_irqsave,refcount_dec_and_lock_irqsave,312,1,rejected,33,calling kernel function _raw_spin_lock_irqsave is not allowed,0
+refcount_dec_and_lock_irqsave,__wk_load_component,80,1,entry fixture only,,,0
+up_write,__wk_native_object_call,72,0,not independently attributed,,,0
+up_write,up_write,200,1,rejected,41,calling kernel function rwsem_wake is not allowed,0
+up_write,__wk_load_component,96,1,entry fixture only,,,0

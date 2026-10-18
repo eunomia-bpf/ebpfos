@@ -1,0 +1,5 @@
+scope,functions,compiled,own,complete,compiled_not_linked,complete_not_linked,retained_linked,linked_but_not_compiled_in_this_recipe
+whole image,20965,11247,4672,4594,8029,1411,3526,308
+kernel/sched,827,646,339,339,376,82,296,26
+VFS fs/*.c,1684,1149,290,287,956,95,206,13
+BusyBox,1012,775,191,189,629,47,160,14

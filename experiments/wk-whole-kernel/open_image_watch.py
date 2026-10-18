@@ -25,7 +25,17 @@ REPORTING_ONLY=frozenset({'experiments/wk-whole-kernel/linked_coverage.py',
     'experiments/wk-whole-kernel/hint_triage.py',
     'experiments/wk-whole-kernel/object_closure.py',
     'experiments/wk-whole-kernel/open_image_frontier.py',
-    'experiments/wk-whole-kernel/open_image_watch.py'})
+    'experiments/wk-whole-kernel/open_image_watch.py',
+    'experiments/wk-whole-kernel/full_comparison.py',
+    'experiments/wk-whole-kernel/full_detail.py',
+    'experiments/wk-whole-kernel/prefix_refresh.py',
+    'experiments/wk-whole-kernel/prefix_report.py',
+    'experiments/wk-whole-kernel/context_readmission.py',
+    'experiments/wk-whole-kernel/context_admit.py',
+    'experiments/wk-whole-kernel/context_report.py',
+    'experiments/wk-whole-kernel/context_finish.py',
+    'experiments/wk-whole-kernel/context_retire.py',
+    'experiments/wk-whole-kernel/retire_open_intermediates.py'})
 
 def compiler_entries(data):
     relevant=[]

@@ -1,0 +1,5 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-task-select-timing-20261018T2008Z/primary/kvm/counted,pushed duplicate normalized KVM exports; original packed outputs retained,770,3158016,"allocated path bytes,not unique storage or net reclamation"
+results/wk-task-select-timing-20261018T2008Z/primary/kvm/native-after,pushed duplicate normalized KVM exports; original packed outputs retained,732,3002368,"allocated path bytes,not unique storage or net reclamation"
+results/wk-task-select-timing-20261018T2008Z/primary/kvm/native-before,pushed duplicate normalized KVM exports; original packed outputs retained,732,3002368,"allocated path bytes,not unique storage or net reclamation"
+results/wk-task-select-timing-20261018T2008Z/primary/kvm/priced,pushed duplicate normalized KVM exports; original packed outputs retained,764,3133440,"allocated path bytes,not unique storage or net reclamation"

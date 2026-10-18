@@ -522,6 +522,24 @@ def named_lane_sources(root):
                        if parent.is_relative_to(experiment)and(parent/'analysis.md').is_file()),experiment/'analysis.md')
         yield name,path,analysis
 
+def context_source_withdrawals():
+    """Withdraw historical receipts identified by the measured context repair.
+
+    A fresh checked cohort can readmit the function; historical counters cannot
+    witness that new implementation.
+    """
+    source=ROOT/'experiments/p-asm-files/context-transfer-20261018/historical-link-impact.csv'
+    result=defaultdict(dict)
+    if not source.is_file():return result
+    for row in rows(source):
+        for cohort in row['prior_evidence'].split(';'):
+            result[cohort][row['function']]=dict(row,source=str(source.relative_to(ROOT)))
+    return result
+
+def retained_context_functions(source,functions,withdrawals):
+    withheld=withdrawals.get(source,{})
+    return [row for row in functions if row['function']not in withheld]
+
 def collect():
     inventory={r['function']:r for r in rows(INVENTORY,'\t')};assert len(inventory)==20965
     cuts=rows(ROOT/'experiments/wk-module-cut/large-members.csv')
@@ -529,12 +547,22 @@ def collect():
     bb={r['function']for r in rows(ROOT/'experiments/m2-busybox-set/canonical-executed.tsv','\t')}
     assert(len(sched),len(vfs),len(bb))==(827,1684,1012)
     evidence=defaultdict(set);modules={};observed=set();sources=[];checks=[];pending=[];snapshot={};normalizations={}
+    context_withdrawals=context_source_withdrawals();withdrawn=[]
     def add(source,lane,path,analysis,run,functions,metrics,observations=()):
+        historical=len(functions);withheld=context_withdrawals.get(source,{})
+        for row in functions:
+            if row['function']in withheld:
+                reason=withheld[row['function']]
+                withdrawn.append(dict(function=row['function'],source_id=source,source_table=str(path.relative_to(ROOT)),
+                    scheduler=reason['scheduler'],BusyBox=reason['BusyBox'],
+                    contracts=reason['contracts'],withdrawal_source=reason['source'],
+                    reason='historical context transfer unproved under repaired rule; fresh body/entry readmission required'))
+        functions=retained_context_functions(source,functions,context_withdrawals)
         names={r['function']for r in functions};assert names<=inventory.keys()
         prior=set(evidence)
         for r in functions:evidence[r['function']].add(source);modules.setdefault(r['function'],r.get('module')or str(Path(inventory[r['function']]['source'].removeprefix('kernel-src/')).parent))
         observed.update(set(observations)&names)
-        sources.append(dict(source_id=source,lane=lane,source_run=run,function_table=str(path.relative_to(ROOT)),analysis=str(analysis.relative_to(ROOT)),linked_functions=len(names),overlap_prior=len(names&prior),added_to_union=len(names-prior),scheduler_functions=len(names&sched),VFS_functions=len(names&vfs),BusyBox_functions=len(names&bb),new_KVM_calls=0))
+        sources.append(dict(source_id=source,lane=lane,source_run=run,function_table=str(path.relative_to(ROOT)),analysis=str(analysis.relative_to(ROOT)),historical_linked_functions=historical,context_receipts_withheld=historical-len(functions),linked_functions=len(names),overlap_prior=len(names&prior),added_to_union=len(names-prior),scheduler_functions=len(names&sched),VFS_functions=len(names&vfs),BusyBox_functions=len(names&bb),new_KVM_calls=0))
         checks.extend(dict(source_id=source,metric=k,value=v)for k,v in metrics.items())
         snapshot[source]=dict(sources=sources[-1],functions=functions,checks=metrics)
     # A partial or failed next batch cannot replace the last complete RT cohort.
@@ -547,6 +575,7 @@ def collect():
     assert accepted is not None
     rt_names={r['function']for r in functions}
     add('RT-'+accepted.name,'RT',accepted/'functions.csv',ROOT/'experiments/rt-live/image-intake-analysis.md','results/rt-image-intake-20261017-01/'+accepted.name,functions,metrics,[r['function']for r in functions if r['execution_hits'].isdigit()and int(r['execution_hits'])>0])
+    rt_names={r['function']for r in snapshot['RT-'+accepted.name]['functions']}
     # Scoped arrival batches add names without replacing RT's common cohort.
     for path in sorted((ROOT/'experiments/rt-live/link-gap-data').glob('*/functions.csv')):
         try:ff,mm=checked_cohort(path.parent)
@@ -653,8 +682,9 @@ def collect():
         add('WK-'+component.parent.name,'WK',component/'functions.csv',analysis,run,ff,mm,[r['function']for r in ff if r['execution_hits'].isdigit()and int(r['execution_hits'])>0])
     # Sampling changes between RT rounds. Earlier checked hits remain witnesses
     # for accepted names, but never resurrect withdrawn native-text variants.
+    withdrawn_names={r['function']for r in withdrawn}
     history,history_checks,history_pending=historical_rt_witnesses(
-        (p.parent for p in (ROOT/'experiments/rt-live/image-intake-data').rglob('functions.csv')),set(evidence),observed)
+        (p.parent for p in (ROOT/'experiments/rt-live/image-intake-data').rglob('functions.csv')),set(evidence)-withdrawn_names,observed)
     observed.update(r['function']for r in history);checks.extend(history_checks);pending.extend(history_pending)
     # Audit all explicit source-entry flags in lane tables. Mere ELF linkage is excluded.
     audit=[]
@@ -669,7 +699,7 @@ def collect():
             nn={r['function']for r in rr if r[flag]in TRUE and r['function']in inventory}
             outside=nn-set(evidence)
             # The real may-sleep refusal withdrew this old unchecked P binding.
-            remaining=outside-{'__x64_sys_sched_rr_get_interval'}
+            remaining=outside-{'__x64_sys_sched_rr_get_interval'}-withdrawn_names
             if remaining:pending.append(dict(source=str(path.relative_to(ROOT)),status='lane entry claim lacks checked cohort; no link or witness credit',detail=';'.join(sorted(remaining))))
             if nn:audit.append(dict(function_table=str(path.relative_to(ROOT)),flag=flag,linked_names=len(nn),already_in_union=len(nn&set(evidence)),withheld_earlier_P_contexts=';'.join(sorted(outside)),unaccounted=';'.join(sorted(remaining))))
     ledger=[]
@@ -683,7 +713,7 @@ def collect():
     old={r['function']for r in rows(ROOT/'experiments/rt-live/image-intake-data/batch-14/functions.csv')}
     headline_delta=[dict(change='addition'if n in evidence else'withdrawal',function=n,scheduler=n in sched,VFS_core=n in vfs,BusyBox=n in bb,source_ids=';'.join(sorted(evidence.get(n,()))),baseline='former RT2230 headline')for n in sorted(set(evidence)^old)]
     withheld=[dict(function='__x64_sys_sched_rr_get_interval',source='experiments/p-asm-files/native-context-contracts-20261017/analysis.md',reason='Earlier P11 binding withdrawn: put_timespec64 may sleep; no current checked native-entry admission'),dict(function='print_dl_rq',source='experiments/p-asm-files/native-entry-context-20261017/analysis.md',reason='Withheld from P9 by stronger RCU contract; existing RT frozen-image evidence remains separately scoped')]
-    return dict(ledger=ledger,sources=sources,checks=checks,scopes=scopes,delta=delta,headline_delta=headline_delta,audit=audit,withheld=withheld,pending=pending,RT=str(accepted.relative_to(ROOT)),snapshot=snapshot,normalizations=normalizations,execution_history=history)
+    return dict(ledger=ledger,sources=sources,checks=checks,scopes=scopes,delta=delta,headline_delta=headline_delta,audit=audit,withheld=withheld,pending=pending,RT=str(accepted.relative_to(ROOT)),snapshot=snapshot,normalizations=normalizations,execution_history=history,context_withdrawals=withdrawn)
 
 SCHEDULER=ROOT/'experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z/scheduler'
 
@@ -809,11 +839,15 @@ def link_gap_summary(ledger):
 
 def render(data):
     OUT.mkdir(exist_ok=True);paths=[]
+    retained={r['function']for r in data['ledger']}
+    unresolved={r['function']for r in data['context_withdrawals']}-retained
+    context_line=('Context tightening: **'+str(len(unresolved))+' historical linked names withheld pending fresh body/entry readmission** '
+        '([source receipts](linked-coverage/context-receipts-withheld.csv));this is an eligibility withdrawal,not '+str(len(unresolved))+' newly observed verifier rejections.\n\n')if unresolved else''
     for cohort,records in data['normalizations'].items():
         folder=OUT/'source-cohorts'/cohort;folder.mkdir(parents=True,exist_ok=True)
         for name,values in records.items():
             p=folder/(name+'.csv');write(p,values);paths.append(p)
-    for name,key in [('functions','ledger'),('sources','sources'),('readback','checks'),('scopes','scopes'),('additions-outside-RT','delta'),('delta-from-RT2230','headline_delta'),('lane-table-audit','audit'),('withheld-contexts','withheld'),('execution-history','execution_history')]:
+    for name,key in [('functions','ledger'),('sources','sources'),('readback','checks'),('scopes','scopes'),('additions-outside-RT','delta'),('delta-from-RT2230','headline_delta'),('lane-table-audit','audit'),('withheld-contexts','withheld'),('execution-history','execution_history'),('context-receipts-withheld','context_withdrawals')]:
         p=OUT/(name+'.csv');write(p,data[key]);paths.append(p)
     total,scheduler,vfs,busybox=data['scopes'];rt=data['sources'][0];added=total['other_lane_unique_additions'];kinds=Counter(r['kind']for r in data['delta']if r['scheduler'])
     logic=kinds['scheduler logic and initialization'];wrappers=kinds['trace-forwarding wrappers']
@@ -845,6 +879,7 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
 
 [Host regression controls](controls.csv) preserve the frozen RT2230/U32/P9 union and canonical scheduler ownership,then refuse duplicate names,partial rollback and a changed decoded target. These perform no KVM execution. The [component controls](component-controls.csv) retain two actual compiled exports/960 calls each,then refuse a substituted native-control PID,a changed count or a missing graph release. Their three host test methods pass;raw:`results/wk-open-image-20261017T055349Z/linked-component-tests.json.gz`. The [scheduler join controls](scheduler-controls.csv) retain the frozen RT-only390/86 versus full-union387/83 gap and restore the former on receipt withdrawal. Its four earlier host test methods pass;raw:`results/wk-open-image-20261017T055349Z/scheduler-link-gap-tests.json.gz`. No compiler/verifier verdict changes.
 '''
+    analysis+='\n\n'+context_line.replace('linked-coverage/context-receipts-withheld.csv','context-receipts-withheld.csv')
     analysis+='''\n\n[RT frozen offer outcomes andcurrent named links](link-gap-classes.csv) retain distinct scopes. The [1,735-name intake](../../rt-live/link-gap-analysis.md) originally linked394,with709 entry checks,338 missing native entries and294 runtime refusals. The [named join](link-gap-functions.csv) removes later checked links from the remaining gap without rewriting the original outcome. [Remaining normalized reasons](link-gap-reasons.csv) rank cause alone;no idiom cross-product is used. Missing-native-entry bodies remain separate. [RT static caller connections](link-gap-caller-coverage.csv) count7 names withlinked direct callers;inlined-body retention andexecution remain unestablished,andthese connections receive no independent link credit. This bookkeeping neither runs KVM norchanges an admission/refusal. Raw:`'''+str(raw.relative_to(ROOT))+'''/link-gap-current-join.json.gz`.
 
 The October18 refresh encountered a checked live CSV before its source analysis existed,stopping all cohort updates. `cohort_run` now records the incomplete analysis as pending while collecting the unrelated completed cohorts. The [regression control](link-gap-refresh-controls.csv) repeats this real collection with that analysis missing andretains the RT cohort. The original traceback andobserved host result are compressed under the current census raw root as `link-gap-missing-analysis-error.txt.gz` and`link-gap-refresh-controls.json.gz`. These are host reporting diagnostics,not a new KVM oradmission result.\n'''
@@ -862,7 +897,7 @@ The October18 refresh encountered a checked live CSV before its source analysis 
     argument_zero=next((r['remaining_unlinked']for r in link_gap['reasons']if r['reason']=='native-entry: emitted_native_contract_argument_0'),0)
     callers=link_gap['caller_coverage'][0]['with_static_linked_direct_caller']
     gap_line=f"[Link-gap intake](../rt-live/link-gap-analysis.md): frozen 1,735 offers: 394 links, 709 entry checks (argument-zero 220), 338 missing native entries, 294 runtime refusals. [Current named join](linked-coverage/link-gap-classes.csv): {gap['entry_check']['remaining_unlinked']} entry checks (argument-zero {argument_zero}), {gap['runtime_refusal']['remaining_unlinked']} runtime refusals; **{gap['missing_native_entry']['remaining_unlinked']} missing-native-entry functions counted separately**. [RT caller evidence](../rt-live/entry-contract-20261018-01-analysis.md): {callers} have statically linked direct callers; inlined-body execution remains unestablished. Later links supersede frozen refusals.\n\n"
-    table=table.replace('\n\nSecondary cuts', '\n\n'+gap_line+'Secondary cuts',1)
+    table=table.replace('\n\nSecondary cuts', '\n\n'+gap_line+context_line+'Secondary cuts',1)
     for r in data['scopes']:
         if r['scope']=='Whole image':continue
         representative_cost=r['per_call_cost_against_native'].split('; ')[0]

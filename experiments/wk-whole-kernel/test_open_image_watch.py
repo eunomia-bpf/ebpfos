@@ -46,6 +46,9 @@ class Cadence(unittest.TestCase):
            row('experiments/wk-whole-kernel/report.py',b'cause-normalizer')+
            row('experiments/wk-whole-kernel/checkpoint_delta.py',b'receipt-comparison')+
            row('experiments/wk-whole-kernel/object_closure.py',b'closure-reader')+
+           row('experiments/wk-whole-kernel/full_detail.py',b'completed-data-reader')+
+           row('experiments/wk-whole-kernel/context_readmission.py',b'scoped-shared-pipeline-caller')+
+           row('experiments/wk-whole-kernel/retire_open_intermediates.py',b'published-data-cleanup')+
            row('experiments/wk-whole-kernel/test_linked_coverage.py',b'test'))
   self.assertEqual(watch.compiler_entries(compiler+reports),watch.compiler_entries(compiler))
   self.assertNotEqual(watch.compiler_entries(compiler),watch.compiler_entries(row('tools/componentizer/native_set/native_pointer_contracts.h',b'changed')))

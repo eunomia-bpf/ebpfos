@@ -1,0 +1,3 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-open-image-20261018T032107Z/units,completed superseded census intermediate; compressed verdict/closure receipts retained,16670,3530153984,"allocated path bytes,not unique storage or net reclamation"
+results/wk-open-image-20261018T032107Z/objects,completed superseded census intermediate; compressed verdict/closure receipts retained,16670,1384169472,"allocated path bytes,not unique storage or net reclamation"

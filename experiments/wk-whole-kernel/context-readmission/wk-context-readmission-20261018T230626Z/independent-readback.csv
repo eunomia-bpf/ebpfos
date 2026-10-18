@@ -1,0 +1,7 @@
+table,bytes,byte_identical,compiler_calls,KVM_calls
+body-classes.csv,97,True,0,0
+counts.csv,310,True,0,0
+entry-classes.csv,521,True,0,0
+functions.csv,7830,True,0,0
+native-callee-blockers.csv,636,True,0,0
+per-subprogram.csv,3715,True,0,0

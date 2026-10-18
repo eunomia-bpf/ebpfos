@@ -42,3 +42,10 @@ The [memory caller composition](../../experiments/eval/agent-evolution-memory-20
 then adds two actual newly linked callers rather than ending at the one-function
 policy pilot. A new real-cohort regression test also corrupts an entry target
 and confirms that recursive discovery does not relax receipt checking.
+
+P's October18 context tightening requires withdrawal of79 historical source receipts across46 names. The [WK replay](../../experiments/wk-whole-kernel/context-readmission/wk-context-readmission-20261018T230626Z/analysis.md) finds22 context-entry refusals and24 earlier layout refusals. A separate real KVM body check admits12 own bodies/11 complete objects butcannot re-add an entry. The collector removes the identified old source receipts rather than permanently blacklisting function names;new checked cohorts may readmit them. Historical counters forwithdrawn implementations do not witness fresh ones. Keep source/entry policy changes separate from same-image compiler/body deltas.
+
+The [completed current entry-gap join](../../docs/history/wk-runs/wk-prefix-20261018T231607Z/analysis.md) also finds308 historical linked names absent from the current compiled set. Subtracting the union count from current compilations would undercount the actual gap by308. Join names first andretain both recipe scopes;the resulting8,029-name gap isnot a same-artifact link-refusal diagnosis.
+ The same readmission reader consumes a host-preparation CSV andderives six body/entry tables;copying the input into a replay directory isnot an independent reproduction. Its extract now excludes that input from the output-readback count.
+
+New completed-epoch readers and scoped shared-pipeline callers also live below the WK directory. The supervisor's broad Python projection would mistake their reporting/retirement edits for a whole-image compiler change. Exclude these orchestration-only paths from the compiler key,while actual shared compiler edits still change it. The extended12-control supervisor suite passes,including the real native-storage-rule key change and completed-report controls. No compilation or KVM result is added.

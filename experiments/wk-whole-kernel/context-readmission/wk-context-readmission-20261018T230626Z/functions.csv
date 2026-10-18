@@ -1,0 +1,47 @@
+function,compiled,own_body_admitted,complete_object_admitted,own_body_verdict,first_entry_cause,host_stage,host_reason,load_cause,load_instruction,load_message,failed_subprogram,closure_complete,linked
+__do_once_sleepable_done,0,0,0,not compiled for KVM,storage: no equal task_struct layout,image-link,image-link: 7,,,,,not established,0
+__do_once_sleepable_start,0,0,0,not compiled for KVM,storage: no equal task_struct layout,image-link,image-link: 7,,,,,not established,0
+_raw_spin_lock,0,0,0,not compiled for KVM,storage: no equal task_struct layout,source-fields,source-fields: 6,,,,,not established,0
+_raw_spin_lock_irq,0,0,0,not compiled for KVM,storage: no equal task_struct layout,source-fields,source-fields: 6,,,,,not established,0
+_raw_spin_lock_irqsave,0,0,0,not compiled for KVM,storage: no equal task_struct layout,source-fields,source-fields: 6,,,,,not established,0
+_raw_spin_lock_bh,1,0,0,rejected,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,native_call_permission,28,calling kernel function queued_spin_lock_slowpath is not allowed,_raw_spin_lock_bh,not established,0
+_raw_spin_trylock,1,1,1,admitted,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,,,,,not established,0
+_raw_spin_unlock,0,0,0,not compiled for KVM,storage: no equal task_struct layout,source-fields,source-fields: 6,,,,,not established,0
+_raw_spin_trylock_bh,1,1,1,admitted,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,,,,,not established,0
+_raw_spin_unlock_irq,0,0,0,not compiled for KVM,storage: no equal task_struct layout,source-fields,source-fields: 6,,,,,not established,0
+_raw_spin_unlock_irqrestore,0,0,0,not compiled for KVM,storage: no equal task_struct layout,source-fields,source-fields: 6,,,,,not established,0
+_raw_spin_unlock_bh,1,1,1,admitted,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,,,,,not established,0
+_raw_write_lock,1,0,0,rejected,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,native_call_permission,26,calling kernel function queued_write_lock_slowpath is not allowed,_raw_write_lock,not established,0
+_raw_write_lock_bh,1,0,0,rejected,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,native_call_permission,26,calling kernel function queued_write_lock_slowpath is not allowed,_raw_write_lock_bh,not established,0
+_raw_write_lock_irq,1,0,0,rejected,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,native_call_permission,27,calling kernel function queued_write_lock_slowpath is not allowed,_raw_write_lock_irq,not established,0
+_raw_write_lock_irqsave,1,0,0,rejected,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,native_call_permission,29,calling kernel function queued_write_lock_slowpath is not allowed,_raw_write_lock_irqsave,not established,0
+_raw_write_lock_nested,1,0,0,rejected,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,native_call_permission,29,calling kernel function queued_write_lock_slowpath is not allowed,_raw_write_lock_nested,not established,0
+_raw_write_trylock,1,1,1,admitted,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,,,,,not established,0
+_raw_write_unlock,1,1,1,admitted,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,,,,,not established,0
+_raw_write_unlock_bh,1,1,1,admitted,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,,,,,not established,0
+_raw_write_unlock_irq,1,1,1,admitted,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,,,,,not established,0
+atomic_dec_and_mutex_lock,0,0,0,not compiled for KVM,storage: no equal task_struct layout,image-link,image-link: 7,,,,,not established,0
+_raw_write_unlock_irqrestore,1,1,1,admitted,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,,,,,not established,0
+cache_disable,0,0,0,not compiled for KVM,storage: no equal task_struct layout,image-link,image-link: 7,,,,,not established,0
+cache_enable,0,0,0,not compiled for KVM,storage: no equal task_struct layout,image-link,image-link: 7,,,,,not established,0
+console_list_lock,0,0,0,not compiled for KVM,storage: no equal task_struct layout,image-link,image-link: 7,,,,,not established,0
+console_list_unlock,0,0,0,not compiled for KVM,storage: no equal task_struct layout,image-link,image-link: 7,,,,,not established,0
+console_srcu_read_lock,0,0,0,not compiled for KVM,storage: no equal task_struct layout,image-link,image-link: 7,,,,,not established,0
+down_write,0,0,0,not compiled for KVM,storage: no equal task_struct layout,image-link,image-link: 7,,,,,not established,0
+down_write_killable,0,0,0,not compiled for KVM,storage: no equal task_struct layout,image-link,image-link: 7,,,,,not established,0
+down_write_trylock,0,0,0,not compiled for KVM,storage: no equal task_struct layout,image-link,image-link: 7,,,,,not established,0
+fpid_stop,0,0,0,not compiled for KVM,storage: no equal task_struct layout,image-link,image-link: 7,,,,,not established,0
+futex_cleanup_begin,0,0,0,not compiled for KVM,storage: no equal task_struct layout,source-fields,source-fields: 6,,,,,not established,0
+double_rq_lock,1,1,1,admitted,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,,,,,not established,0
+mutex_lock,0,0,0,not compiled for KVM,storage: no equal task_struct layout,source-fields,source-fields: 6,,,,,not established,0
+mutex_lock_interruptible,0,0,0,not compiled for KVM,storage: no equal task_struct layout,image-link,image-link: 7,,,,,not established,0
+mutex_lock_io,0,0,0,not compiled for KVM,storage: no equal task_struct layout,source-fields,source-fields: 6,,,,,not established,0
+mutex_unlock,0,0,0,not compiled for KVM,storage: no equal task_struct layout,source-fields,source-fields: 6,,,,,not established,0
+lru_note_cost_unlock_irq,1,0,0,rejected,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,native_call_permission,27,calling kernel function _raw_spin_unlock_irq is not allowed,lru_note_cost_unlock_irq,not established,0
+p_stop,0,0,0,not compiled for KVM,storage: no equal task_struct layout,image-link,image-link: 7,,,,,not established,0
+r_stop,1,1,0,admitted,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,native_call_permission,13,calling kernel function _raw_read_unlock is not allowed,__ebpfos_native_member__raw_read_unlock,not established,0
+raw_spin_rq_lock_nested,1,1,1,admitted,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,,,,,not established,0
+refcount_dec_and_lock,1,1,1,admitted,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,,,,,not established,0
+raw_spin_rq_trylock,1,0,0,rejected,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,native_call_permission,23,calling kernel function _raw_spin_trylock is not allowed,raw_spin_rq_trylock,not established,0
+refcount_dec_and_lock_irqsave,1,0,0,rejected,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,native_call_permission,33,calling kernel function _raw_spin_lock_irqsave is not allowed,refcount_dec_and_lock_irqsave,not established,0
+up_write,1,0,0,rejected,entry: unproved context transfer,emit,native-entry: emitted_native_contract_context_contract,native_call_permission,41,calling kernel function rwsem_wake is not allowed,up_write,not established,0

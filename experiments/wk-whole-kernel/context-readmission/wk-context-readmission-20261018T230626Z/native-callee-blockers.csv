@@ -1,0 +1,8 @@
+callee,functions_blocked,scope
+queued_write_lock_slowpath,5,actual native-call permission first stops; later stops censored
+queued_spin_lock_slowpath,1,actual native-call permission first stops; later stops censored
+_raw_spin_unlock_irq,1,actual native-call permission first stops; later stops censored
+_raw_read_unlock,1,actual native-call permission first stops; later stops censored
+_raw_spin_trylock,1,actual native-call permission first stops; later stops censored
+_raw_spin_lock_irqsave,1,actual native-call permission first stops; later stops censored
+rwsem_wake,1,actual native-call permission first stops; later stops censored

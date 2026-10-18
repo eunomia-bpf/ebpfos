@@ -5,6 +5,18 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_context_repair_withdraws_historical_receipts_without_a_name_blacklist(self):
+        withdrawals=coverage.context_source_withdrawals()
+        affected={name for values in withdrawals.values()for name in values}
+        self.assertEqual(len(affected),46)
+        functions,_=coverage.checked_cohort(coverage.ROOT/'experiments/rt-live/image-intake-data/batch-38')
+        old={r['function']for r in functions}
+        kept=coverage.retained_context_functions('RT-batch-38',functions,withdrawals)
+        self.assertNotIn('_raw_spin_lock',{r['function']for r in kept})
+        self.assertEqual(old-{r['function']for r in kept},old&withdrawals['RT-batch-38'].keys())
+        # A genuinely new checked source is eligible for ordinary readmission.
+        self.assertEqual(coverage.retained_context_functions('fresh-checked-cohort',functions,withdrawals),functions)
+
     def test_nested_named_lane_receipts_add_actual_links_and_keep_byte_checks(self):
         root=coverage.ROOT/'experiments/u-imports'
         expected=root/'union-pointer-writers-20261018/live/live/functions.csv'

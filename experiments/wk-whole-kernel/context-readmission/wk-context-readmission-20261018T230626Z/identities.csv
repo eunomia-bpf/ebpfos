@@ -1,0 +1,16 @@
+role,path,sha256,bytes
+target-image,/workspaces/repository/.build/p-context-transfer-image-20261018/image/arch/x86/boot/bzImage,68bcde363c4b5fa73d6c14d51fc7b6bc7dd0ebb4d17cae3289d344ec6c3215ac,3032064
+target-BTF,/workspaces/repository/.build/p-context-transfer-image-20261018/image/vmlinux,81c6b47740f4271496b53a6d9da461f01212ac330cae85eb28c5a8d67fd5043b,71399904
+compiled-imports,/workspaces/repository/.build/wk-whole-kernel/wk-context-readmission-20261018T230626Z/runtime-tools/compiled-imports,d57bcefe1326a1e8dd09dff2cce2a2f66f871c50d50bdf327a66e006f9158e9d,222568
+component-driver-current,/workspaces/repository/.build/wk-whole-kernel/wk-context-readmission-20261018T230626Z/runtime-tools/component-driver-current,bcf7b5280f30ca4257bad52c5000d230eb2d4b61cfb9608cede545a9d4d0f55b,2220688
+constant-text-variants,/workspaces/repository/.build/wk-whole-kernel/wk-context-readmission-20261018T230626Z/runtime-tools/constant-text-variants,39192d7d043f02a53c48b6fffd70f1bc6b8dfd8401c532d6dc1c8d4e8ff2be3a,53056
+entry-abi,/workspaces/repository/.build/wk-whole-kernel/wk-context-readmission-20261018T230626Z/runtime-tools/entry-abi,03994f534fb6a45921b53a4645860803160c7c71dbb70017f3adf8829fcdc0ca,2088664
+entry-points-emitted,/workspaces/repository/.build/wk-whole-kernel/wk-context-readmission-20261018T230626Z/runtime-tools/entry-points-emitted,ecb45d244648b6a6f278d0e090fe05678d3d9fb498bbf8a4a5c552e0bfe103b9,118264
+export-abi,/workspaces/repository/.build/wk-whole-kernel/wk-context-readmission-20261018T230626Z/runtime-tools/export-abi,9453bcf5d071e3cc9253c649a4930c5342f87d1e6ce081f49dc130e16ef959c0,60904
+field-relocate-allocated,/workspaces/repository/.build/wk-whole-kernel/wk-context-readmission-20261018T230626Z/runtime-tools/field-relocate-allocated,98a2294e4d57a975b96ac42e5eaedbe047930bf66c491a37beccb7b4801eaf9d,67664
+field-tool-published,/workspaces/repository/.build/wk-whole-kernel/wk-context-readmission-20261018T230626Z/runtime-tools/field-tool-published,68193fadcc3a1293a894e2e6e543e0cf65ea47561edb2df585806428134bbc14,2462656
+image-link-allocated,/workspaces/repository/.build/wk-whole-kernel/wk-context-readmission-20261018T230626Z/runtime-tools/image-link-allocated,d337622cd409718ec0e4a49be43a1eb9ddca105a800f3c57d536bd458d8c1936,178288
+library-audit-dispatch,/workspaces/repository/.build/wk-whole-kernel/wk-context-readmission-20261018T230626Z/runtime-tools/library-audit-dispatch,effd61fc57280865b674adfb7a9923c7aa7b4fff96bc125edf7228d271dd28b7,262552
+prepare.so,/workspaces/repository/.build/wk-whole-kernel/wk-context-readmission-20261018T230626Z/runtime-tools/prepare.so,0971ef004fa07d31af1233aa13fa3bd759e8eefbdd8958060f287ac43b3ca6af,349896
+publication-current.so,/workspaces/repository/.build/wk-whole-kernel/wk-context-readmission-20261018T230626Z/runtime-tools/publication-current.so,c92612c7626aba0168fc2aa4d3ad483adcb5670857cc8e0d197c6fa1eb2a6c34,2392120
+register-entry-tested,/workspaces/repository/.build/wk-whole-kernel/wk-context-readmission-20261018T230626Z/runtime-tools/register-entry-tested,e4bd7bde72dfbf0533495e40b7803dc08f74e7e65c6eb2cf8b6306bab4abd70f,348888
