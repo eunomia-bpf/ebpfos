@@ -126,3 +126,13 @@ cohort remains2,518 (scheduler272, canonical BusyBox149). No whole-image guest o
 batch ran in this step. Replay uses the frozen `recipes/rt-memory-build.py` and
 `recipes/rt-memory-kvm.py` from inputs.zip with paths adjusted to the extracted
 closure and retained image; final controller roles are original/compiled/leases.
+
+## Pushed evidence and cleanup
+
+After evidence commit `63516cff2` reached origin/main, retired491 owned
+expanded build/raw files (13,058,048 allocated bytes). Four replay
+ZIPs pass CRC; all11 retained archive/canonical/image files remain byte-identical.
+Both RT build roots remain and no third was created. The deletion inventory and
+receipt remain under the raw run's `cleanup/`.
+[Removed roots](memory-shared-data/cleanup.csv),
+[Retained inputs](memory-shared-data/retained.csv).
