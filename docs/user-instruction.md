@@ -485,3 +485,10 @@ Coordinator:
 > 我们现在能自由选择链接什么函数吗
 
 Coordinator: not yet as a simple operation. Linking is driven by WK's verified lists, in batches, through per-experiment runners. RT now builds one interface: give any list of function names, then link or unlink them at the next switch point. The interface checks each function (verified on the current image, has a native entry, not excluded by context) and reports a reason for every refusal. Per-process selection follows on the same interface.
+
+> 我觉得应该先整理仓库, 先把整个框架做好? poc 进度咋样了
+
+Coordinator plan:
+- Framework first: one pipeline that every lane uses: compile, verify, link or unlink any named list of functions at a switch point, differential check, measure. The per-experiment runners move onto it. RT owns the link/switch interface, WK the measurement side, and P/U/V the compiler side.
+- The repository layout was organized once already (docs/repo-layout.md, 711 prototypes archived). Product code under experiments/ that duplicates the framework is folded into it.
+- PoC progress lives in one table, docs/acceptance-pocs.md, with one row per acceptance PoC (owner, status, result, landed commit). Each owner updates its own row.
