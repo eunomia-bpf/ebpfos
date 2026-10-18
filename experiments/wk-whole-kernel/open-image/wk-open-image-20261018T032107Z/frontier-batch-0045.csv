@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+2058,__do_trace_error_apic_exit,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2059,fred_sysvec_error_interrupt,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2060,disconnect_bsp_APIC,1,admitted,0,,,,
+2061,__irq_msi_compose_msg,1,admitted,0,,,,
+2062,x86_msi_msg_get_destid,1,admitted,0,,,,
+2063,apic_is_clustered_box,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2064,apic_default_calc_apicid,1,admitted,0,,,,
+2065,apic_flat_calc_apicid,1,admitted,0,,,,
+2066,default_cpu_present_to_apicid,1,admitted,0,,,,
+2067,default_init_apic_ldr,1,admitted,0,,,,
+2068,noop_apic_eoi,1,admitted,0,,,,
+2069,noop_apic_write,1,admitted,0,,,,
+2070,noop_apic_read,1,admitted,0,,,,
+2071,noop_send_IPI,1,admitted,0,,,,
+2072,noop_send_IPI_mask,1,admitted,0,,,,
+2073,noop_send_IPI_mask_allbutself,1,admitted,0,,,,
+2074,noop_send_IPI_allbutself,1,admitted,0,,,,
+2075,noop_send_IPI_all,1,admitted,0,,,,
+2076,noop_send_IPI_self,1,admitted,0,,,,
+2077,noop_apic_icr_read,1,admitted,0,,,,
+2078,noop_apic_icr_write,1,admitted,0,,,,
+2079,noop_get_apic_id,1,admitted,0,,,,
+2080,noop_wakeup_secondary_cpu,1,admitted,0,,,,
+2081,apic_ipi_shorthand,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2082,__initstub__kmod_ipi__202_30_print_ipi_mode7,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2083,apic_smt_update,1,admitted,0,,,,
+2084,apic_send_IPI_allbutself,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+2085,native_smp_send_reschedule,1,admitted,0,,,,
+2086,native_send_call_func_single_ipi,1,admitted,0,,,,
+2087,native_send_call_func_ipi,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,32,V
+2088,apic_send_nmi_to_offline_cpu,1,admitted,0,,,,
+2089,apic_mem_wait_icr_idle_timeout,1,admitted,0,,,,
+2090,apic_mem_wait_icr_idle,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',7,7,V
+2091,__default_send_IPI_dest_field,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',22,22,V
+2092,default_send_IPI_single_phys,1,admitted,0,,,,
+2093,default_send_IPI_mask_sequence_phys,1,admitted,0,,,,
+2094,default_send_IPI_mask_allbutself_phys,1,rejected,-13,btf_prototype: arg## scalar exceeds declared maximum #,81,81,V
+2095,default_send_IPI_single,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+2096,default_send_IPI_allbutself,1,admitted,0,,,,
+2097,__default_send_IPI_shortcut,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',22,22,V
+2098,default_send_IPI_all,1,admitted,0,,,,
+2099,default_send_IPI_self,1,admitted,0,,,,
+2100,setup_show_lapic,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2101,irqd_cfg,1,admitted,0,,,,
+2102,__initstub__kmod_vector__612_1387_print_ICs7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2103,print_ICs,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2104,print_PIC,1,admitted,0,,,,
+2105,print_local_APICs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2106,print_local_APIC,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2107,print_APIC_field,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2108,lock_vector_lock,1,admitted,0,,,,
+2109,unlock_vector_lock,1,admitted,0,,,,
+2110,init_irq_alloc_info,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',7,7,V
+2111,copy_irq_alloc_info,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',8,8,V
+2112,irq_cfg,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
+2113,x86_fwspec_is_ioapic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2114,x86_fwspec_is_hpet,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2115,arch_probe_nr_irqs,1,admitted,0,,,,
+2116,lapic_assign_legacy_vector,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
+2117,lapic_update_legacy_vectors,1,admitted,-22,,,70,
+2118,lapic_assign_system_vectors,1,rejected,-22,other: kernel function _find_next_bit args## pointer type INT unsigned long is not supported,7,7,V
+2119,arch_early_irq_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2120,x86_vector_select,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2121,x86_vector_alloc_irqs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
