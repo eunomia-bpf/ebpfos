@@ -108,3 +108,20 @@ component/field triples also remain under this run's `artifacts/` with their
 sleepable context. Expanded build/raw duplicates retire after evidence push.
 [Archives](file-sleepable-data/archives.csv),
 [accepted triples](file-sleepable-data/artifacts.csv).
+
+The component retains explicit representation,synchronization/lock-order,
+ownership/lifetime,callback,in-flight and migration/rollback obligations.
+Their checked scope and remaining algorithm-compatibility limit are in
+[compatibility.csv](file-sleepable-data/compatibility.csv).
+
+After execution commit `9a86ab25b` was pushed, cleanup removed **2,287 owned
+files /99,098,624 allocated bytes summed by path** from the scoped build and
+expanded final/incomplete guest outputs and disassembly. This is not net
+filesystem reclamation. Three ZIPs pass CRC;all20 retained archive,image and
+canonical-triple paths keep identical hashes. Archive readback recovers all
+20,034 passing final child checks. One RT input/toolkit root remains289 files,
+190,100,816 logical bytes/191,172,608 allocated path bytes,under3GB.
+[Removed](file-sleepable-data/cleanup.csv),
+[retained](file-sleepable-data/retained.csv),
+[readback](file-sleepable-data/post-retirement-readback.csv),
+[remaining tree](file-sleepable-data/remaining-builds.csv).

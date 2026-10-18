@@ -1,0 +1,8 @@
+obligation,contract,checked_evidence_and_limit
+representation,same kernel layouts;original BTF prototypes and field authority;no state translation,37 target loads pass;36 graphs bind;57 prior execution inputs identical
+synchronization_lock_order,original Linux credential/group/signal/file locking retained;users quiesce aliased-file inverse,6650 native-equal observations per compiled boot;peer barriers and existing append/EFBIG checks pass;not all interleavings
+ownership_lifetimes,native task credentials/group references;caller-owned OFD/snapshot and immutable task views,360 graph checks;all36 survive pending restoration;36→26→0;source-fd reuse and fork-journal refusal pass
+callbacks,existing cold merge callback and caller-provided inverse contracts;all source updates processed or refused,12 compiled merge negatives;completed inverse is skipped during lost-acknowledgement recovery
+in_flight_calls,self-selection only at native bpf syscall boundary;no remote stack rewrite,two compiled sigsuspend stacks plus pause/native-recovery stacks per compiled boot;supervisor waits before signalling
+migration_rollback,unchanged layouts;existing byte/length inverse with stable completed prefix,metadata/sparse/PTE/arbitrary kernel layout and death recovery excluded;all recorded partial/refusal/retry checks pass
+algorithm_compatibility,existing eager/demand mmap policies;original native allocator/file/credential/signal logic shared,finite observed compatibility controls only;no independent stateful algorithm pair or generalPoC5/6 acceptance
