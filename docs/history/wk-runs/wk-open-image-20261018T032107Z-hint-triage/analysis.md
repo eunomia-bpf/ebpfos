@@ -1,45 +1,45 @@
 # What hints can and cannot fix in the open-boundary census
 
-Through published batch **121**: **7,808/20,965 completed;4,568 compiled;2,264 own-body admitted;2,304 compiled without own-body admission**. Every such original is in the numbered [per-function CSVs](functions-01.csv),with exact saved stop,own/load PC,subprogram,stage,classification reason and owning lane. [Snapshot](snapshot.csv),[all updates](rounds.csv). Compiler`e98bb0237fc343adeb66ee1a3af148ac85b7f790`;image/configuration/limits are those of the unchanged active census. No compiler or KVM is run by this report.
+Through published batch **122**: **7,872/20,965 completed;4,616 compiled;2,276 own-body admitted;2,340 compiled without own-body admission**. Every such original is in the numbered [per-function CSVs](functions-01.csv),with exact saved stop,own/load PC,subprogram,stage,classification reason and owning lane. [Snapshot](snapshot.csv),[all updates](rounds.csv). Compiler`e98bb0237fc343adeb66ee1a3af148ac85b7f790`;image/configuration/limits are those of the unchanged active census. No compiler or KVM is run by this report.
 
 | Group | Current first stops | Only this group observed* | Also another group in historical checks* | Owners |
 |---|---:|---:|---:|---|
-| hint-able | 959 | 956 | 3 | U:721;V:238 |
-| not hint-able | 1,236 | 1,231 | 5 | P:663;P/V:90;P/WK:70;SC:15;U:255;V:97;WK/V:46 |
+| hint-able | 973 | 970 | 3 | U:731;V:242 |
+| not hint-able | 1,258 | 1,253 | 5 | P:674;P/V:91;P/WK:72;SC:15;U:262;V:97;WK/V:47 |
 | unknown | 109 | 108 | 1 | U:32;V:77 |
 
 *“Only observed” is a statement about saved evidence,not proof that this is the function's sole remaining blocker. All functions stop at a first failing obligation;unvisited instructions and unexamined bodies remain censored. Proven exclusive-blocker counts are **unmeasured for all three groups**,not zero. Historical checks use separate compiler/image/entry recipes;they identify observed masking and mixed obligations,not a causal change in the current program. The longitudinal supplement is limited to committed`experiments/proto/archive/typed-memory/*/changed-bodies.csv`tables;it is not an exhaustive search of all past experiments. Every current unverified census function is classified regardless of historical coverage. [Group counts](groups.csv),[lane totals](lanes.csv),[historical changed-stop chains](historical-stop-chains-01.csv),[counted transitions](masking-summary.csv). This selected historical population cannot supply an unbiased success-rate multiplier. [Semantic normalization readback](../wk-open-image-hint-triage-20261017/semantic-normalization-readback.csv) checks the same4676 batch221 originals:316 labels and0 owners change after removing incidental symbol/type-driven lock categories,with0 group or verdict changes. [Every correction](../wk-open-image-hint-triage-20261017/semantic-normalization.csv);the earlier source/tables remain compressed.
 
-[Actual argument/caller triage](producer-triage.csv) inspects304 saved STRUCT-pointee, generic caller or possibly-NULL stops. 113 receive a proved actual frame pointer at a native call and move unknown→not hint-able(P):local pointer-bearing record transport needs ABI/code shape work. 70 have an executed immediate-zero argument at the failing native call and move hint-able→not hint-able(P/WK):a non-NULL hint would be false;repair the checked boundary composition. Generic caller refusals additionally retain their immediately preceding executed-call explanation. Address-space/object representation and argument ABI failures stay separate from conditional range/permission facts;ambiguous type candidates remain unknown. No load-driver PC becomes an own-body PC. `expected=fp` means frame pointer(P/V),while `expected pointer to func` remains callback linkage(SC). This changes0 compilation,verdict,PC or link flags. Topological listings,prototype preambles and stale argument states supply no evidence. [Earlier same-batch readback](../wk-open-image-hint-triage-20261017/producer-triage-readback.csv) retains the initial99 corrections;the [caller/frame readback](../wk-entry-contract-triage-20261018/analysis.md) records the next complete saved-log analysis.
+[Actual argument/caller triage](producer-triage.csv) inspects307 saved STRUCT-pointee, generic caller or possibly-NULL stops. 113 receive a proved actual frame pointer at a native call and move unknown→not hint-able(P):local pointer-bearing record transport needs ABI/code shape work. 72 have an executed immediate-zero argument at the failing native call and move hint-able→not hint-able(P/WK):a non-NULL hint would be false;repair the checked boundary composition. Generic caller refusals additionally retain their immediately preceding executed-call explanation. Address-space/object representation and argument ABI failures stay separate from conditional range/permission facts;ambiguous type candidates remain unknown. No load-driver PC becomes an own-body PC. `expected=fp` means frame pointer(P/V),while `expected pointer to func` remains callback linkage(SC). This changes0 compilation,verdict,PC or link flags. Topological listings,prototype preambles and stale argument states supply no evidence. [Earlier same-batch readback](../wk-open-image-hint-triage-20261017/producer-triage-readback.csv) retains the initial99 corrections;the [caller/frame readback](../wk-entry-contract-triage-20261018/analysis.md) records the next complete saved-log analysis.
 
 ## hint-able: top ten normalized stops
 
 | Cause | Functions | Owner | Own rejected /not checked |
 |---|---:|---|---|
-| ownership: # must be referenced or trusted | 339 | U | 339/0 |
+| ownership: # must be referenced or trusted | 347 | U | 347/0 |
 | other: pointer store: destination is not writable | 114 | U | 114/0 |
-| pointer_provenance: # invalid mem access 'scalar' | 97 | U | 97/0 |
+| pointer_provenance: # invalid mem access 'scalar' | 98 | U | 98/0 |
 | offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al | 60 | V | 60/0 |
 | other: # cannot write into rdonly_untrusted_mem | 54 | U | 54/0 |
-| memory_bounds: invalid access to memory, mem_size=# off=# size=# | 45 | V | 45/0 |
+| memory_bounds: invalid access to memory, mem_size=# off=# size=# | 47 | V | 47/0 |
 | btf_metadata: pointer store: stored value is not a BTF pointer | 36 | U | 36/0 |
+| memory_write_authority: write into map forbidden, value_size=# off=# size=# | 36 | U | 36/0 |
 | field_authority: pointer store: field authority missing for func## type=# off=# size=# | 35 | U | 35/0 |
-| memory_write_authority: write into map forbidden, value_size=# off=# size=# | 35 | U | 35/0 |
-| memory_bounds: invalid access to map value, value_size=# off=# size=# | 34 | V | 0/34 |
+| memory_bounds: invalid access to map value, value_size=# off=# size=# | 35 | V | 0/35 |
 
 ## not hint-able: top ten normalized stops
 
 | Cause | Functions | Owner | Own rejected /not checked |
 |---|---:|---|---|
-| btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN] | 244 | P | 244/0 |
-| btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN] | 114 | P | 0/114 |
+| btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN] | 245 | P | 245/0 |
+| btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN] | 117 | P | 0/117 |
 | typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #) | 114 | U | 114/0 |
 | btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT] | 113 | P | 113/0 |
 | unresolved_symbol: unresolved extern or call binding | 94 | P | 0/94 |
-| other: # type=scalar expected=fp | 90 | P/V | 74/16 |
-| pointer_provenance: Possibly NULL pointer passed to trusted arg# | 70 | P/WK | 70/0 |
-| memory_bounds: access beyond BTF type bounds | 54 | U | 54/0 |
-| caller_contract: BTF object/offset requirement not met | 45 | WK/V | 0/45 |
+| other: # type=scalar expected=fp | 91 | P/V | 75/16 |
+| pointer_provenance: Possibly NULL pointer passed to trusted arg# | 72 | P/WK | 72/0 |
+| memory_bounds: access beyond BTF type bounds | 57 | U | 57/0 |
+| caller_contract: BTF object/offset requirement not met | 46 | WK/V | 0/46 |
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO] | 34 | P | 0/34 |
 
 ## unknown: top ten normalized stops
@@ -58,12 +58,12 @@ Through published batch **121**: **7,808/20,965 completed;4,568 compiled;2,264 o
 
 ## Ceiling and what remains unknown
 
-**Hint ceiling: at most959 additional own-body admissions among the classified hint-able frontier**,or at most3,223/4,568 own admissions including those already admitted,conditional on every required fact being valid,proved and transported,and no later non-hint-able stop. This is an optimistic conditional ceiling,not an expected gain. It would be incorrect to say all959 would verify. The data provides no positive guaranteed gain:the defensible range is0..959. If every unknown also turns out hint-able,the looser additional ceiling is1,068. [Ceiling scenarios](ceiling.csv).
+**Hint ceiling: at most973 additional own-body admissions among the classified hint-able frontier**,or at most3,249/4,616 own admissions including those already admitted,conditional on every required fact being valid,proved and transported,and no later non-hint-able stop. This is an optimistic conditional ceiling,not an expected gain. It would be incorrect to say all973 would verify. The data provides no positive guaranteed gain:the defensible range is0..973. If every unknown also turns out hint-able,the looser additional ceiling is1,082. [Ceiling scenarios](ceiling.csv).
 
 This accounts for sequential masking by leaving downstream outcomes unknown rather than summing past hint gains or declaring exclusive blockers. The saved paired experiments show real NULL→callback ABI,range/code shape→write-authority,andNULL→untrusted/expired transitions,including advances with zero admissions. The “only observed” column is useful for prioritization but is not substituted for the upper bound;old non-hint-able stops may already be fixed in today's different recipe. The remaining experiment is matched staged discharge of actual proved facts and re-verification of each newly exposed stop,without weakening checks or changing budgets.
 
 Hint-able means the *check asks for a fact*:valid non-NULL phase,bounds/extent/alignment,live trusted typed value,or legitimate write ownership. It does not mean the fact is true or that an unchecked annotation is allowed. All initialization,writers,aliases,publication,bulk effects and lifetime must justify it;intentional NULL,expired values and genuinely read-only storage still refuse. Symbolic/negative BTF offsets,partial pointer-member operations,opaque/prototype/callback ABIs and missing native bindings require representation,dispatch,contract or code-shape work and are not counted as mere bounds/type hints. A STRUCT scalar-pointee error remains unknown until its actual producer distinguishes typed incoming objects from stack/transport obligations. Untrusted-or-expired and incompatible-pointee stops likewise retain triage.
 
-There are also **19 own-admitted originals whose complete load refuses elsewhere**,retained separately in [own-admitted/load-refused CSVs](own-admitted-load-refused-01.csv). They are not relabeled as failed own bodies or dropped from the full-load accounting. The headline denominator is compiled minus own-body admitted;complete-load and all-eBPF closure remain separate. Neither this ceiling nor native-set satisfaction establishes a replaceable closure or a new linked function.
+There are also **20 own-admitted originals whose complete load refuses elsewhere**,retained separately in [own-admitted/load-refused CSVs](own-admitted-load-refused-01.csv). They are not relabeled as failed own bodies or dropped from the full-load accounting. The headline denominator is compiled minus own-body admitted;complete-load and all-eBPF closure remain separate. Neither this ceiling nor native-set satisfaction establishes a replaceable closure or a new linked function.
 
 Raw source:`results/wk-open-image-20261018T032107Z/batches/NNNN/per-function.jsonl.gz`,with the published named-body audits and saved KVM triplets. Compressed projections are under`results/wk-open-image-20261018T032107Z/hint-triage/`;canonical IR/BTF/images are neither copied nor modified. Numbered data CSVs remain≤1MB. The watcher includes each newly published batch and publishes explicit paths;this is receipt analysis,not another coverage epoch. The [initial independent data readback](../wk-open-image-hint-triage-20261017/initial-readback.csv) checks all4,635 originals through batch220 against their exact saved stop and own PC;four host test methods protect opaque ABI versus hint facts,normalization,unchecked-body PCs,relative paths and the separate full-load-only cohort. Raw host controls/readback remain under`hint-triage/`. The first CLI reader stopped before publication on relative-versus-absolute path spelling;`hint-triage-initial-path-error.txt.gz` retains that host refusal. Normalizing the reader input changes0 verdicts.
