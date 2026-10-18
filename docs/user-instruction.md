@@ -480,4 +480,4 @@ Coordinator:
 
 2026-10-18 coordinator (disk87%):
 
-> .build/p-native-binding-bulk-20261014 has grown to10.4GB. Commit what you have,then cut it down to the objects your active run reads;rebuildable intermediates go. Keep future builds under3GB by deleting intermediates after each phase. Then continue.
+> .build/p-native-binding-bulk-20261014 has grown to 10.4 GB. Commit what you have, then cut it down to the objects your active run reads; rebuildable intermediates go. Keep future builds under 3 GB by deleting intermediates after each phase. Then continue.

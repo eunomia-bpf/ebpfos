@@ -1,0 +1,2 @@
+raw_path,evidence_commit,removed_files,removed_links,removed_allocated_path_bytes,removed_logical_path_bytes,active_refusal_witnesses_retained,new_compile_calls,new_KVM_calls,remaining_build_allocated_bytes
+results/p-variadic-bulk-20261018,bbd08bb8fe7eb24812d88d75f45341775233e8de,23668,1,262471680,175825027,13,0,0,104427520

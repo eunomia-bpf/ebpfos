@@ -1,0 +1,3 @@
+function,btf_id,btf_name,standalone_program_type,native_entry_program_type,standalone_complete_load,native_entry_load_rc,filter_compares_prog_type,filter_disassembly_address,diagnostic,new_execution
+check_hw_exists,41362,bpf_ebpfos_kop_rdmsr,SYSCALL,TRACING,True,-2,31,0xffffffff81537b83,kfunc BTF ID is rejected by the existing syscall-only provider filter,False
+x86_pmu_amd_ibs_starting_cpu,41363,bpf_ebpfos_kop_rdmsr_unchecked,SYSCALL,TRACING,True,-2,31,0xffffffff81537b83,kfunc BTF ID is rejected by the existing syscall-only provider filter,False
