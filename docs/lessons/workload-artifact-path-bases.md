@@ -27,3 +27,6 @@ Exercise the child’s actual working directory and prefix, and preserve its exe
 ## Related lessons
 
 [workload oracle boundaries](workload-oracle-boundaries.md), [test snapshot runtime fixtures](test-snapshot-runtime-fixtures.md).
+
+
+The [October18 open-image phase report](../../experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z/frontier-phases.md) recurred at report formatting: a repository-relative raw path reached `relative_to` unchanged after the saved receipts had been parsed. Normalize the input in `render`;24 host reporting controls pass, and the same published first stops partition into9,772 compiler and6,637 compiled-load failures. The retained initial exception is a reporting failure,not a compiler or KVM result.

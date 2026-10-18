@@ -29,7 +29,35 @@ def parts(out,prefix,fields,records):
     return sorted(out.glob(prefix+'-[0-9][0-9].csv'))
 
 
+def phase_classes(rows):
+    """Partition measured first stops before ranking compiler and load causes.
+
+    An open/binding failure of a compiled object is still a load stop, not
+    failed code generation or a verifier rejection of its original body.
+    """
+    result=[]
+    for phase,selected in [
+        ('compile',[r for r in rows if not r['compiled']]),
+        ('compiled load',[r for r in rows if r['compiled'] and not r.get('admitted')]),
+    ]:
+        groups=class_rows(selected)
+        if sum(g['functions'] for g in groups)!=len(selected):
+            raise ValueError('first-stop phase partition differs: '+phase)
+        result.extend(dict(phase=phase,**g)for g in groups)
+    return result
+
+
+def phase_table(groups,limit=6):
+    text='| Phase | Leading first stop | Functions | Owner |\n|---|---|---:|---|\n'
+    for phase in ['compile','compiled load']:
+        for row in [r for r in groups if r['phase']==phase and r['functions']][:limit]:
+            label=row['cause'].replace('|','\\|')
+            text+=f"| {phase} | {label} | {row['functions']:,} | {row['owner']} |\n"
+    return text
+
+
 def render(raw):
+    raw=raw.resolve()
     published=read(raw/'stream-publication.json.gz')
     number=published['batch']
     out=ROOT/'experiments/wk-whole-kernel/open-image'/raw.name
@@ -75,6 +103,16 @@ def render(raw):
             for r in rows if not r.get('admitted') and cause(r)==group['cause'])),sort_keys=True)
     table=out/'frontier-classes.csv'
     table.write_bytes(csv_bytes(['cause','functions','owner','verdict_scope'],groups));paths.append(table)
+    phases=phase_classes(rows)
+    table=out/'frontier-phases.csv'
+    table.write_bytes(csv_bytes(['phase','cause','functions','owner'],phases));paths.append(table)
+    summary=out/'frontier-phases.md'
+    summary.write_text(f"**{counts['completed']:,} completed;{counts['compiled']:,} compiled.** "
+        "[All phase classes/owners](frontier-phases.csv).\n\n"+phase_table(phases)+
+        f"\nRaw:`{raw.relative_to(ROOT)}/batches/NNNN/per-function.jsonl.gz`;"
+        "same published first stops,0 compiler/0 KVM calls. Compiled load includes "
+        "unchecked open/argument failures;it is not a claim that every original body was verified.\n")
+    paths.append(summary)
     targets=defaultdict(set)
     for row in rows:
         for callee in row.get('native_boundary_unavailable',[]):targets[callee].add(row['function'])
@@ -117,6 +155,7 @@ def render(raw):
 
 **{counts['completed']:,} measured /{counts['compiled']:,} compiled /{counts['own_body_admitted']:,} own-body admitted /{counts['complete_load_admitted']:,} complete loads admitted;{counts['pending']:,} pending of20,965.**
 [Counts](frontier-counts.csv), [cause-only ranking and owners](frontier-classes.csv).
+[Compiler and compiled-load classes/owners](frontier-phases.md) partition the same measured failures;load includes unchecked open/argument failures,not only verifier rejections.
 [Scheduler logic, trace-forwarding, generated tracing and initstub counts](frontier-kinds.csv)
 are measured membership counts, not gains attributable to a compiler rule; originals outside the scheduler stay separate.
 [Module and canonical BusyBox coverage](frontier-scopes.csv) keeps measured and pending functions distinct.
