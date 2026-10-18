@@ -203,6 +203,12 @@ P-cold-entry-selection-20261017,decoded_nonzero_targets,72
 P-cold-entry-selection-20261017,controller_errors,0
 P-cold-entry-selection-20261017,normal_restored,12
 P-cold-entry-selection-20261017,failure_restored,12
+P-direct-varargs-20261018,functions,3
+P-direct-varargs-20261018,entry_byte_checks,30
+P-direct-varargs-20261018,decoded_nonzero_targets,24
+P-direct-varargs-20261018,controller_errors,0
+P-direct-varargs-20261018,normal_restored,3
+P-direct-varargs-20261018,failure_restored,3
 P-live-prototype-bulk-20261018,functions,13
 P-live-prototype-bulk-20261018,entry_byte_checks,130
 P-live-prototype-bulk-20261018,decoded_nonzero_targets,104

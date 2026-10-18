@@ -243,6 +243,7 @@ addition,do_sched_yield,True,False,False,RT-batch-38;U-mixed-storage-calls-20261
 addition,down_write_trylock,False,False,False,RT-batch-38,former RT2230 headline
 addition,drivers_autoprobe_store,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost,former RT2230 headline
 addition,dummy_cmp,False,False,False,RT-gap-reserved-01,former RT2230 headline
+addition,dup_mm_exe_file,False,False,True,P-direct-varargs-20261018,former RT2230 headline
 addition,dyn_event_create,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,dyn_event_register,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,dyn_event_seq_stop,False,False,False,RT-gap-reserved-01,former RT2230 headline
@@ -466,6 +467,7 @@ addition,node_dirty_ok,False,False,False,RT-batch-38,former RT2230 headline
 addition,noop_dirty_folio,False,False,False,RT-batch-38,former RT2230 headline
 addition,nop_trace_init,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,nop_trace_reset,False,False,False,RT-gap-reserved-02,former RT2230 headline
+addition,note_interrupt,False,False,True,P-direct-varargs-20261018,former RT2230 headline
 addition,notify_hwp_interrupt,False,False,False,RT-gap-batch-04,former RT2230 headline
 addition,ns2usecs,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,ns_match,False,True,False,WK-ready-entry-round4,former RT2230 headline

@@ -154,6 +154,7 @@ dmi_setup,1028,kernel-src/include/linux/dmi.h,False,False,False,other module,RT-
 do_proc_uint_conv_pipe_maxsz,13083,kernel-src/fs/pipe.c,False,True,False,other module,WK-ready-entry-round7
 drivers_autoprobe_store,18662,kernel-src/drivers/base/bus.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
 dummy_cmp,7490,kernel-src/kernel/trace/trace_stat.c,False,False,False,other module,RT-gap-reserved-01
+dup_mm_exe_file,2725,kernel-src/kernel/fork.c,False,False,True,other module,P-direct-varargs-20261018
 dyn_event_create,8154,kernel-src/kernel/trace/trace_dynevent.c,False,False,False,other module,RT-gap-reserved-01
 dyn_event_register,8153,kernel-src/kernel/trace/trace_dynevent.c,False,False,False,other module,RT-gap-reserved-01
 dyn_event_seq_stop,8145,kernel-src/kernel/trace/trace_dynevent.c,False,False,False,other module,RT-gap-reserved-01
@@ -293,6 +294,7 @@ native_write_cr0,1489,kernel-src/arch/x86/kernel/cpu/common.c,False,False,False,
 native_write_cr4,1493,kernel-src/arch/x86/kernel/cpu/common.c,False,False,False,other module,RT-gap-reserved-02
 nop_trace_init,7611,kernel-src/kernel/trace/trace_nop.c,False,False,False,other module,RT-gap-reserved-02
 nop_trace_reset,7612,kernel-src/kernel/trace/trace_nop.c,False,False,False,other module,RT-gap-reserved-02
+note_interrupt,5435,kernel-src/kernel/irq/spurious.c,False,False,True,other module,P-direct-varargs-20261018
 notify_hwp_interrupt,20187,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-gap-batch-04
 ns2usecs,7343,kernel-src/kernel/trace/trace.c,False,False,False,other module,RT-gap-reserved-02
 ns_match,14266,kernel-src/fs/nsfs.c,False,True,False,other module,WK-ready-entry-round4

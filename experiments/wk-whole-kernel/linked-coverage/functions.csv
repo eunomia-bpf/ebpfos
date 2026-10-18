@@ -882,7 +882,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 18849,arch_register_cpu,drivers/base,kernel-src/drivers/base/cpu.c,False,False,False,False,RT-gap-batch-01
 1281,arch_remove_reservations,arch/x86/kernel,kernel-src/arch/x86/kernel/resource.c,False,False,False,False,RT-batch-38
 1638,arch_scale_cpu_capacity,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/aperfmperf.c,False,False,False,False,RT-gap-batch-01
-1653,arch_scale_freq_tick,arch/x86,kernel-src/arch/x86/kernel/cpu/aperfmperf.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+1653,arch_scale_freq_tick,arch/x86,kernel-src/arch/x86/kernel/cpu/aperfmperf.c,False,False,True,True,P-direct-varargs-20261018;RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 1637,arch_set_max_freq_ratio,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/aperfmperf.c,False,False,False,False,RT-batch-38
 3327,arch_set_shadow_stack_status,kernel,kernel-src/kernel/sys.c,False,False,False,False,RT-batch-38
 1298,arch_setup_new_exec,arch/x86/kernel,kernel-src/arch/x86/kernel/process.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
@@ -1432,6 +1432,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 15852,dummycon_putcs,drivers/video/console,kernel-src/drivers/video/console/dummycon.c,False,False,False,False,RT-batch-38
 15854,dummycon_scroll,drivers/video/console,kernel-src/drivers/video/console/dummycon.c,False,False,False,False,RT-batch-38
 15855,dummycon_switch,drivers/video/console,kernel-src/drivers/video/console/dummycon.c,False,False,False,False,RT-batch-38
+2725,dup_mm_exe_file,kernel,kernel-src/kernel/fork.c,False,False,True,True,P-direct-varargs-20261018
 8154,dyn_event_create,kernel/trace,kernel-src/kernel/trace/trace_dynevent.c,False,False,False,False,RT-gap-reserved-01
 8153,dyn_event_register,kernel/trace,kernel-src/kernel/trace/trace_dynevent.c,False,False,False,False,RT-gap-reserved-01
 8145,dyn_event_seq_stop,kernel/trace,kernel-src/kernel/trace/trace_dynevent.c,False,False,False,False,RT-gap-reserved-01
@@ -2085,6 +2086,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 7611,nop_trace_init,kernel/trace,kernel-src/kernel/trace/trace_nop.c,False,False,False,False,RT-gap-reserved-02
 7612,nop_trace_reset,kernel/trace,kernel-src/kernel/trace/trace_nop.c,False,False,False,False,RT-gap-reserved-02
 232,not_visible,arch/x86/events,kernel-src/arch/x86/events/probe.c,False,False,False,False,RT-batch-38
+5435,note_interrupt,kernel/irq,kernel-src/kernel/irq/spurious.c,False,False,True,False,P-direct-varargs-20261018
 20187,notify_hwp_interrupt,drivers/cpufreq,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,False,RT-gap-batch-04
 9464,notsupp_get_next_key,kernel/bpf,kernel-src/kernel/bpf/bpf_task_storage.c,False,False,False,False,RT-batch-38
 4409,nr_context_switches,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
