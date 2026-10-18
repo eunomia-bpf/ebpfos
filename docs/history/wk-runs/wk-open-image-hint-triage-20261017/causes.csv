@@ -1,22 +1,22 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,930,U,930,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',447,U,447,0
-hint-able,3,other: pointer store: destination is not writable,232,U,232,0
-hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,172,V,172,0
+hint-able,1,ownership: # must be referenced or trusted,932,U,932,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',451,U,451,0
+hint-able,3,other: pointer store: destination is not writable,233,U,233,0
+hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,173,V,173,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",146,V,146,0
 hint-able,6,other: # cannot write into rdonly_untrusted_mem,112,U,112,0
-hint-able,7,field_authority: pointer store: field authority missing for func## type=# off=# size=#,111,U,111,0
-hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,110,U,110,0
+hint-able,7,btf_metadata: pointer store: stored value is not a BTF pointer,111,U,111,0
+hint-able,8,field_authority: pointer store: field authority missing for func## type=# off=# size=#,111,U,111,0
 hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",98,U,98,0
-hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",83,V,0,83
+hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",84,V,0,84
 hint-able,11,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,U,0,51
 hint-able,12,pointer_provenance: # invalid mem access '<symbol>',44,V,44,0
 hint-able,13,memory_alignment: misaligned access off (#; #)+# size #,31,V,31,0
 hint-able,14,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,23,V,23,0
 hint-able,15,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,22,V,22,0
 hint-able,16,offset_bounds: value -# makes ptr_ pointer be out of bounds,22,V,22,0
-hint-able,17,caller_contract: nonnegative scalar bound missing,15,V,0,15
-hint-able,18,offset_bounds: value -# makes mem pointer be out of bounds,15,V,15,0
+hint-able,17,offset_bounds: value -# makes mem pointer be out of bounds,16,V,16,0
+hint-able,18,caller_contract: nonnegative scalar bound missing,15,V,0,15
 hint-able,19,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,14,V,14,0
 hint-able,20,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",13,V,13,0
 hint-able,21,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size #,12,V,12,0
@@ -43,19 +43,19 @@ hint-able,41,offset_bounds: invalid unbounded variable-offset write to stack #,1
 hint-able,42,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V,1,0
 hint-able,43,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
 hint-able,44,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],791,P,0,791
-not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],537,P,537,0
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],802,P,0,802
+not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],540,P,540,0
 not hint-able,3,caller_contract: BTF object/offset requirement not met,192,WK/V,0,192
 not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",179,U,179,0
 not hint-able,5,other: # type=scalar expected=fp,145,P/V,103,42
-not hint-able,6,memory_bounds: access beyond BTF type bounds,135,U,135,0
+not hint-able,6,memory_bounds: access beyond BTF type bounds,136,U,136,0
 not hint-able,7,unresolved_symbol: unresolved extern or call binding,123,P,0,123
 not hint-able,8,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],114,P,114,0
 not hint-able,9,caller_contract: incompatible user-address representation,113,WK/V,0,113
-not hint-able,10,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",105,V,0,105
+not hint-able,10,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",110,V,0,110
 not hint-able,11,btf_prototype: arg## fixed memory cannot erase typed write authority,87,P,2,85
 not hint-able,12,ownership: Unreleased reference id=# alloc_insn=#,81,U,81,0
-not hint-able,13,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,77,P,77,0
+not hint-able,13,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,78,P,78,0
 not hint-able,14,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,67,U,67,0
 not hint-able,15,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],55,P,0,55
 not hint-able,16,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee PTR],43,P,43,0
