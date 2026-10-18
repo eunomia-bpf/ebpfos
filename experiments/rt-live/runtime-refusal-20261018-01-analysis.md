@@ -129,8 +129,11 @@ removed. Keep82,273,261 bytes in69 files under
 31-entry native definition,small compiler metadata and61 original source units
 for the next scoped repair. There is no raw replay archive. Compact receipt
 readback after retirement still validates26 entries,130 byte checks and exact
-rollback;the common union reader still reports3,446/261. These post-retirement
-checks are host readback,not new execution.
+rollback. The common union reader now reports3,447/261:concurrent U commit
+`52ee14519` contributes one additional accepted name after this lane's3,446
+batch readback. RT's two repairs contribute28 links and one witnessed name;the
+concurrent addition is not credited to RT. These post-retirement checks are
+host readback,not new execution.
 [Retirement](runtime-refusal-20261018-01-data/fixed/retirement.csv),
 [retained inputs](runtime-refusal-20261018-01-data/fixed/retained-inputs.csv),
 [active references](runtime-refusal-20261018-01-data/fixed/active-inputs-retained.csv),
