@@ -1,0 +1,8 @@
+check,value
+retained source definitions compared per arm,124
+changed caller objects,106
+source definition differences,0
+parameter roles,3
+host parameter body comparisons,6
+initial helper arity build failures,1
+KVM boots at preparation,0

@@ -29,7 +29,7 @@ Start with these 28 lessons for the current work. The grouped catalog below is a
 - [Performance attribution](lessons/performance-attribution.md) — Measurement: compiler output, verifier work and workload timing support different claims.
 - [Timing across loaded copies](lessons/px2-resident-jit-timing-spread.md) — Measurement: narrow within-copy spreads can miss rankings that reverse between identical loaded copies.
 - [Durable canonical inputs](lessons/canonical-inputs-tmp.md) — Infrastructure: losing exact IR and traces prevents comparable reruns.
-- [Complete compiler snapshots](lessons/frozen-compiler-header-layout.md) — Infrastructure: capture relative dependencies and directory layout without mixing archived and live headers.
+- [Complete compiler snapshots](lessons/frozen-compiler-header-layout.md) — Infrastructure: capture relative dependencies and directory layout without mixing archived and live headers. [Fresh caller-build recurrence](../experiments/wk-whole-kernel/caller-input-replay/analysis.md) retains a stale helper-arity refusal and the checked image argument repair.
 - [Shared disk pressure](lessons/disk-pressure.md) — Infrastructure: reuse canonical inputs and compress raw outputs, retaining evidence until analysis and CSV are pushed.
 - [Workspace OOM scope](lessons/workspace-group-oom.md) — Infrastructure: distinguish process loss and group kills from compiler or verifier rejection.
 

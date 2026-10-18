@@ -187,6 +187,34 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
       }
     }
   }
+  // Already-emitted global contracts are input to this caller, independently
+  // of whether every retained verifier type advertises inference support.
+  // A user address is scalar bits, never the address of diagnostic map memory.
+  // Respect only the existing exact parameter annotation; infer no new tag or
+  // body capability here. Legacy/ambiguous images still check the same callee.
+  auto publishedAddress=[&](DILocalVariable *variable) {
+    if(!variable || variable->getScope()!=root->getSubprogram() ||
+        !variable->getArg() || variable->getArg()>root->arg_size() ||
+        variable->getAnnotations().empty())return;
+    auto *argument=root->getArg(variable->getArg()-1);
+    if(!argument->getType()->isPointerTy() || argument->getType()->getPointerAddressSpace() ||
+        argument->hasByValAttr() || argument->hasStructRetAttr() ||
+        argument->hasInAllocaAttr() || argument->hasPreallocatedAttr())return;
+    for(Metadata *metadata:variable->getAnnotations()->operands()) {
+      auto *tuple=dyn_cast_or_null<MDTuple>(metadata);
+      auto *kind=tuple && tuple->getNumOperands()==2 ? dyn_cast<MDString>(tuple->getOperand(0)) : nullptr;
+      auto *value=tuple && tuple->getNumOperands()==2 ? dyn_cast<MDString>(tuple->getOperand(1)) : nullptr;
+      if(kind && kind->getString()=="btf_decl_tag" && value && value->getString()=="arg:address")
+        addressInputs.insert(argument);
+    }
+  };
+  if(auto *scope=root->getSubprogram())
+    for(DINode *node:scope->getRetainedNodes())
+      if(auto *variable=dyn_cast<DILocalVariable>(node))publishedAddress(variable);
+  for(Instruction &instruction:instructions(root)) {
+    if(auto *debug=dyn_cast<DbgVariableIntrinsic>(&instruction))publishedAddress(debug->getVariable());
+    for(DPValue &debug:instruction.getDbgValueRange())publishedAddress(debug.getVariable());
+  }
   // A byte map cannot meet a native enclosing-object contract. Use only
   // stock typed producers whose pointee matches the validated source view.
   // These are measurement inputs, not casts or facts added to Linux bodies.
@@ -303,7 +331,7 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
         // Predict only the nominal writer's optional contract, using the same
         // source-effect classifier as type lowering. The later emitted BTF
         // interface and every actual caller still undergo normal checking.
-        if(observed && hasPointers && ebpfos::writesThroughObject(argument) &&
+        if(observed && hasPointers && ebpfos::writesThroughObject(argument,image.image) &&
             !ebpfos::provenNonnullObjectInput(argument))nullable=true;
       }
       if(!observed)return std::nullopt;
