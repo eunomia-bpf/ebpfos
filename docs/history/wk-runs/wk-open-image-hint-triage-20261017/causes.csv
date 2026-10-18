@@ -1,14 +1,14 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,808,U,808,0
+hint-able,1,ownership: # must be referenced or trusted,817,U,817,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',388,U,388,0
 hint-able,3,other: pointer store: destination is not writable,196,U,196,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,152,V,152,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",127,V,127,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",128,V,128,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,106,U,106,0
 hint-able,7,btf_metadata: pointer store: stored value is not a BTF pointer,98,U,98,0
 hint-able,8,other: # cannot write into rdonly_untrusted_mem,98,U,98,0
 hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",84,U,84,0
-hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",79,V,0,79
+hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",80,V,0,80
 hint-able,11,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,U,0,51
 hint-able,12,pointer_provenance: # invalid mem access '<symbol>',42,V,42,0
 hint-able,13,memory_alignment: misaligned access off (#; #)+# size #,28,V,28,0
@@ -45,10 +45,10 @@ hint-able,43,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, 
 hint-able,44,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
 not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],741,P,0,741
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],507,P,507,0
-not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",161,U,161,0
+not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",162,U,162,0
 not hint-able,4,other: # type=scalar expected=fp,122,P/V,82,40
 not hint-able,5,unresolved_symbol: unresolved extern or call binding,118,P,0,118
-not hint-able,6,caller_contract: BTF object/offset requirement not met,109,WK/V,0,109
+not hint-able,6,caller_contract: BTF object/offset requirement not met,111,WK/V,0,111
 not hint-able,7,caller_contract: incompatible user-address representation,108,WK/V,0,108
 not hint-able,8,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],104,P,104,0
 not hint-able,9,memory_bounds: access beyond BTF type bounds,104,U,104,0
@@ -59,11 +59,11 @@ not hint-able,13,native_argument: kernel function <symbol> args## pointer type U
 not hint-able,14,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],54,P,0,54
 not hint-able,15,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,54,U,54,0
 not hint-able,16,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee PTR],38,P,38,0
-not hint-able,17,verifier_limit: The sequence of # jumps is too complex.,32,U,32,0
+not hint-able,17,verifier_limit: The sequence of # jumps is too complex.,33,U,33,0
 not hint-able,18,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),31,V,31,0
-not hint-able,19,return_abi: At subprogram exit the register # is not a scalar value (ptr_),26,V,26,0
-not hint-able,20,return_abi: At subprogram exit the register # is not a scalar value (map_value),25,V,25,0
-not hint-able,21,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,24,U,24,0
+not hint-able,19,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,27,U,27,0
+not hint-able,20,return_abi: At subprogram exit the register # is not a scalar value (ptr_),26,V,26,0
+not hint-able,21,return_abi: At subprogram exit the register # is not a scalar value (map_value),25,V,25,0
 not hint-able,22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FWD],17,P,0,17
 not hint-able,23,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,17,P,17,0
 not hint-able,24,pointer_provenance: # bitwise operator &= on pointer prohibited,17,U,17,0
