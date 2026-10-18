@@ -1,0 +1,16 @@
+metric,value
+unverified,6732
+exact_row_set_unchanged,True
+literal_null_stops_reclassified,142
+all_producers_replayed,142
+hint_able_before,2882
+hint_able_after,2740
+not_hint_able_before,3474
+not_hint_able_after,3616
+unknown_before,376
+unknown_after,376
+conditional_additional_hint_ceiling_before,2882
+conditional_additional_hint_ceiling_after,2740
+verdict_changes,0
+PC_changes,0
+new_KVM_calls,0

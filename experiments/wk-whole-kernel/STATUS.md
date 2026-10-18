@@ -31,7 +31,7 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 [NULL regression repair](null-adapter-repair/analysis.md): **3 recovered own/full-load admissions,0 losses**; all four saved candidates tested. All three names already linked:0 new coverage. [Round](../../docs/history/wk-runs/wk-null-repair-round-20261018/analysis.md): **3,035→3,037**,P direct-varargs adds2. [Literal-NULL triage](../../docs/history/wk-runs/wk-literal-null-triage-20261018/analysis.md):42 stops move to binding failures;fixed hint ceiling328→286,0 verdict/PC changes.
 
-Completed **prediction-interface** census: **11,094 compiled /4,362 own /4,294 full loads of20,965**;[328 batches replayed](../../docs/history/wk-runs/wk-open-image-completed-20261018/analysis.md). Refreshed published-interface counts below;all-eBPF closure unmeasured.
+Completed **prediction-interface** census: **11,094 compiled /4,362 own /4,294 full loads of20,965**;[328 batches replayed](../../docs/history/wk-runs/wk-open-image-completed-20261018/analysis.md). Historical [hint ceiling](../../docs/history/wk-runs/wk-open-image-hint-triage-20261017/analysis.md):2,740 additional,conditional (142 literal-NULL corrections). Refreshed source-interface counts below;all-eBPF closure unmeasured.
 
 Open-boundary whole image: **1,268 own admitted /2,301 compiled /4,032 completed of20,965**;16,933 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T032107Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
