@@ -1,0 +1,2 @@
+function,field,source_btf_id,target_btf_id,offset,bytes,write_authority,value
+__x64_sys_personality,task_struct.personality,72935,73145,1024,4,declared before verification,unsigned32 from native syscall argument

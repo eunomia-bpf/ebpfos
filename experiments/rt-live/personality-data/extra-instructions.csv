@@ -1,0 +1,7 @@
+category,net_instructions,source
+entry and frame,4,extra NOP; RBP push and move; second ENDBR
+callee-saved register,2,RBX push and pop
+NULL contract,3,test; conditional branch; UD2
+guarded register read,9,ten-instruction guarded 64-bit pt_regs read versus one native 32-bit load
+return conversion,1,move saved scalar into return register
+frame release,1,leave

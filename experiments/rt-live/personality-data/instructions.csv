@@ -1,0 +1,48 @@
+body,address,bytes,instruction
+compiled-personality,0,f3 0f 1e fa,endbr64
+compiled-personality,4,0f 1f 44 00 00,"nopl   0x0(%rax,%rax,1)"
+compiled-personality,9,0f 1f 00,nopl   (%rax)
+compiled-personality,c,55,push   %rbp
+compiled-personality,d,48 89 e5,"mov    %rsp,%rbp"
+compiled-personality,10,f3 0f 1e fa,endbr64
+compiled-personality,14,53,push   %rbx
+compiled-personality,15,48 85 ff,"test   %rdi,%rdi"
+compiled-personality,18,75 02,jne    0x1c
+compiled-personality,1a,0f 0b,ud2
+compiled-personality,1c,49 c7 c2 00 00 60 ff,"mov    $0xffffffffff600000,%r10"
+compiled-personality,23,49 89 fb,"mov    %rdi,%r11"
+compiled-personality,26,49 81 c3 70 00 00 00,"add    $0x70,%r11"
+compiled-personality,2d,4d 29 d3,"sub    %r10,%r11"
+compiled-personality,30,49 ba 00 00 a0 00 00 80 00 00,"movabs $0x800000a00000,%r10"
+compiled-personality,3a,4d 39 d3,"cmp    %r10,%r11"
+compiled-personality,3d,77 04,ja     0x43
+compiled-personality,3f,31 db,"xor    %ebx,%ebx"
+compiled-personality,41,eb 04,jmp    0x47
+compiled-personality,43,48 8b 5f 70,"mov    0x70(%rdi),%rbx"
+compiled-personality,47,65 48 8b 04 25 20 e0 1d 82,"mov    %gs:0xffffffff821de020,%rax"
+compiled-personality,50,8b b8 00 04 00 00,"mov    0x400(%rax),%edi"
+compiled-personality,56,83 fb ff,"cmp    $0xffffffff,%ebx"
+compiled-personality,59,74 06,je     0x61
+compiled-personality,5b,89 98 00 04 00 00,"mov    %ebx,0x400(%rax)"
+compiled-personality,61,48 89 f8,"mov    %rdi,%rax"
+compiled-personality,64,5b,pop    %rbx
+compiled-personality,65,c9,leave
+compiled-personality,66,c3,ret
+native-personality-allocated,ffffffff81344d50,f3 0f 1e fa,endbr64
+native-personality-allocated,ffffffff81344d54,0f 1f 44 00 00,"nopl	(%rax,%rax)"
+native-personality-allocated,ffffffff81344d59,8b 4f 70,"movl	0x70(%rdi), %ecx"
+native-personality-allocated,ffffffff81344d5c,65 48 8b 14 25 20 e0 1d 82,"movq	%gs:-0x7de21fe0, %rdx"
+native-personality-allocated,ffffffff81344d65,8b 82 00 04 00 00,"movl	0x400(%rdx), %eax"
+native-personality-allocated,ffffffff81344d6b,83 f9 ff,"cmpl	$-0x1, %ecx"
+native-personality-allocated,ffffffff81344d6e,74 06,je	0xffffffff81344d76 <__x64_sys_personality+0x26>
+native-personality-allocated,ffffffff81344d70,89 8a 00 04 00 00,"movl	%ecx, 0x400(%rdx)"
+native-personality-allocated,ffffffff81344d76,c3,retq
+native-personality-allocated,ffffffff81344d77,cc,int3
+native-personality-allocated,ffffffff81344d78,cc,int3
+native-personality-allocated,ffffffff81344d79,cc,int3
+native-personality-allocated,ffffffff81344d7a,cc,int3
+native-personality-allocated,ffffffff81344d7b,cc,int3
+native-personality-allocated,ffffffff81344d7c,cc,int3
+native-personality-allocated,ffffffff81344d7d,cc,int3
+native-personality-allocated,ffffffff81344d7e,cc,int3
+native-personality-allocated,ffffffff81344d7f,cc,int3
