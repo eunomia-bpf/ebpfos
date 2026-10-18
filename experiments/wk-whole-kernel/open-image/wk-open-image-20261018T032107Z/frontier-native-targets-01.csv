@@ -75,6 +75,7 @@ x86_event_sysfs_show,3,P
 x86_pmu_disable_all,3,P
 x86_pmu_hw_config,3,P
 x86_release_hardware,3,P
+xstate_calculate_size,3,P
 __bts_event_start,2,P
 __e820__mapped_all,2,P
 __intel_pmu_pebs_disable,2,P
@@ -88,6 +89,7 @@ __wait_on_bit,2,P
 __x86_pmu_enable_event.422,2,P
 __xstate_dump_leaves,2,P
 _e820__mapped_any,2,P
+amd_fill_cpuid4_info,2,P
 amd_pmu_lbr_reset,2,P
 amd_pmu_v2_disable_all,2,P
 amd_pmu_wait_on_overflow,2,P
@@ -96,6 +98,7 @@ bts_buffer_reset,2,P
 bts_event_start,2,P
 bts_event_stop,2,P
 bts_update,2,P
+cache_rendezvous_handler,2,P
 cmt_get_event_constraints,2,P
 collect_events,2,P
 cpudl_heapify,2,P
@@ -110,6 +113,7 @@ ds_clear_cea,2,P
 ds_update_cea,2,P
 e820__end_ram_pfn,2,P
 e820__update_table,2,P
+enable_step,2,P
 enqueue_pushable_task,2,P
 fair_server_pick_task,2,P
 find_get_task,2,P
@@ -154,8 +158,10 @@ pt_config_buffer,2,P
 pt_event_stop,2,P
 pt_handle_status,2,P
 pt_topa_entry_for_page,2,P
+ptrace_fill_bp_fields,2,P
 push_dl_tasks,2,P
 push_rt_tasks,2,P
+register_syscore,2,P
 release_bts_buffer,2,P
 release_evntsel_nmi,2,P
 release_perfctr_nmi,2,P
@@ -179,7 +185,6 @@ x86_pmu_stop,2,P
 x86_reserve_hardware,2,P
 x86_setup_perfctr,2,P
 xfeature_get_offset,2,P
-xstate_calculate_size,2,P
 __checkparam_dl,1,P
 __do_trace_emulate_vsyscall,1,P
 __do_trace_irq_work_entry,1,P
@@ -200,6 +205,8 @@ __update_load_avg_cfs_rq,1,P
 __wait_on_bit_lock,1,P
 __x64_sys_getcpu,1,P
 __x64_sys_gettimeofday,1,P
+__xfd_enable_feature,1,P
+access_process_vm,1,P
 account_guest_time,1,P
 account_system_time,1,P
 acpi_nvs_register,1,P
@@ -213,6 +220,7 @@ amd_pmu_lbr_read,1,P
 apic_needs_pit,1,P
 append_e820_table,1,P
 apply_alternatives,1,P
+arch_bp_generic_fields,1,P
 arch_cpu_idle_prepare,1,P
 arch_exit_to_user_mode_prepare,1,P
 boot_params_ksysfs_init,1,P
@@ -224,6 +232,9 @@ bts_event_destroy,1,P
 bts_event_init,1,P
 bts_event_read,1,P
 bts_init,1,P
+cache_ap_offline,1,P
+cache_ap_online,1,P
+cache_ap_register,1,P
 calc_global_load_tick,1,P
 check_msr,1,P
 check_system_tsc_reliable,1,P
@@ -280,7 +291,9 @@ get_params,1,P
 get_setup_data_paddr,1,P
 get_setup_data_total_num,1,P
 get_si_code,1,P
+get_topology_cpu_type,1,P
 get_xsave_compacted_size,1,P
+getreg,1,P
 handle_bug,1,P
 handle_invalid_op,1,P
 handle_xfd_event,1,P
@@ -345,6 +358,7 @@ lnl_latency_data,1,P
 mask_and_ack_8259A,1,P
 match_id,1,P
 memblock_free,1,P
+modify_user_hw_breakpoint,1,P
 msr_event_start,1,P
 msr_init,1,P
 mtl_get_event_constraints,1,P
@@ -356,13 +370,16 @@ not_visible,1,P
 notify_debug,1,P
 oops_enter,1,P
 paranoid_xstate_size_valid,1,P
+parse_legacy,1,P
 parse_memmap_one,1,P
+pat_bp_init,1,P
 pci_iommu_init,1,P
 pci_serr_error,1,P
 perf_allow_cpu,1,P
 perf_assign_events,1,P
 perf_aux_output_skip,1,P
 perf_event_addr_filters_sync,1,P
+perf_event_create_kernel_counter,1,P
 perf_event_print_debug,1,P
 perf_ibs_event_update,1,P
 perf_ibs_handle_irq,1,P
@@ -391,10 +408,11 @@ pt_cap_show,1,P
 pt_event_destroy,1,P
 pt_event_start,1,P
 pt_init,1,P
+ptrace_register_breakpoint,1,P
 ptrace_report_syscall_entry,1,P
 ptrace_report_syscall_exit,1,P
+ptrace_triggered,1,P
 read_cr0,1,P
-register_syscore,1,P
 release_ds_buffers,1,P
 release_lbr_buffers,1,P
 reserve_ds_buffers,1,P
@@ -421,6 +439,8 @@ setup_new_dl_entity,1,P
 simple_strtoull,1,P
 smp_text_poke_int3_handler,1,P
 start_kernel,1,P
+stop_machine_cpuslocked,1,P
+stop_machine_from_inactive_cpu,1,P
 stpcpy,1,P
 sugov_kthread_stop,1,P
 sugov_update_single_freq,1,P
@@ -432,6 +452,7 @@ tell_cpu_to_push,1,P
 text_poke_memset,1,P
 tick_nohz_user_enter_prepare,1,P
 tnt_get_event_constraints,1,P
+topology_get_logical_id,1,P
 trace_initcall_finish_cb,1,P
 trace_initcall_level_cb,1,P
 trace_initcall_start_cb,1,P
