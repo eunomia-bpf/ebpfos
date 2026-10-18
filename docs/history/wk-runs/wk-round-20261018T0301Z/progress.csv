@@ -1,3 +1,4 @@
 source_commit,scope,own_body_admitted,compiled,completed,total,pending,hintable,not_hintable,unknown,conditional_hint_ceiling,linked,witnessed
 43dd41807,round baseline,4273,10733,20416,20965,549,2765,3332,363,2765,2626,199
 c81adab8a,through batch323,4327,10964,20736,20965,229,2847,3415,375,2847,2633,201
+46cab49f1b89a5d216941332b5359a3c348faae3,through batch324 and later checked arrivals,4335,11005,20800,20965,165,2860,3434,376,2860,2662,201
