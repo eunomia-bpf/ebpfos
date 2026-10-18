@@ -1,0 +1,4 @@
+scope,new_linked_names,functions
+whole image,10,acpi_unmap_cpu;ntp_adjtimex;ntp_clear;release_evntsel_nmi;release_perfctr_nmi;reserve_evntsel_nmi;reserve_perfctr_nmi;tick_check_replacement;topology_hotunplug_apic;update_cache_mode_entry
+kernel/sched,0,
+BusyBox canonical 1012,0,

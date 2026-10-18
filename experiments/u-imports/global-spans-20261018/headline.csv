@@ -1,0 +1,2 @@
+previous_union,new_count,new_names,linked_union,offered,prepared,linked_here,refused,scope
+3478,10,acpi_unmap_cpu;ntp_adjtimex;ntp_clear;release_evntsel_nmi;release_perfctr_nmi;reserve_evntsel_nmi;reserve_perfctr_nmi;tick_check_replacement;topology_hotunplug_apic;update_cache_mode_entry,3488,38,27,25,13,checked named-cohort union; not simultaneous whole-image activation

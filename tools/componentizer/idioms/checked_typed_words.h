@@ -10,28 +10,35 @@
 #include "llvm/IR/ValueHandle.h"
 #include "llvm/Support/KnownBits.h"
 #include "llvm/Support/JSON.h"
+#include <optional>
 #include "llvm/Transforms/Utils/Local.h"
 
 namespace ebpfos {
-// The complete symbol allocation supplies the eight-byte extent. A pointee
+// The complete symbol allocation supplies the extent. A pointee
 // description cannot prove an allocation size: formal/loaded pointers may
 // address arrays and must remain outside this rule. No trust or write grant.
-inline bool completeScalarWord(llvm::Value *value,const BTF &image,
+inline std::optional<uint64_t> completeScalarAllocation(llvm::Value *value,const BTF &image,
                                const llvm::DataLayout &layout) {
   using namespace llvm;
-  if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace())return false;
+  if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace())return {};
   if(auto *global=dyn_cast<GlobalVariable>(value)) {
+    // Offset-table reads remain part of the existing CPU-instance producer.
+    // Its template/selection contract must see that original expression.
     if(global->getSection()!=".ksyms" || global->isThreadLocal() ||
-        !global->getValueType()->isSized() ||
-        layout.getTypeAllocSize(global->getValueType())!=TypeSize::getFixed(8))return false;
+        global->getName()=="__per_cpu_offset" ||
+        !global->getValueType()->isSized())return {};
+    auto bytes=layout.getTypeAllocSize(global->getValueType());
+    if(bytes.isScalable() || !bytes.getFixedValue())return {};
     auto roots=image.storageVariables(global->getName());
-    if(roots.size()!=1)return false;
+    if(roots.size()!=1)return {};
     auto *variable=image.type(roots.front());
     unsigned root=variable && btf_is_var(variable) ? variable->type:0;
     std::set<unsigned> active;
-    return root && btf__resolve_size(image.data,root)==8 && image.scalarStorage(root,active);
+    auto native=root ? btf__resolve_size(image.data,root) : -1;
+    if(native>0 && uint64_t(native)==bytes.getFixedValue() && image.scalarStorage(root,active))
+      return bytes.getFixedValue();
   }
-  return false;
+  return {};
 
 }
 
@@ -43,7 +50,7 @@ inline unsigned lowerCheckedTypedWords(llvm::Module &module,const BTF &image,
       layout.isNonIntegralAddressSpace(0))return 0;
   struct Term {WeakTrackingVH index;APInt scale;};
   struct Plan {Instruction *access;WeakTrackingVH base;unsigned operand,bytes;
-    SmallVector<Term,4> terms;APInt constant;};
+    SmallVector<Term,4> terms;APInt constant;uint64_t extent;};
   SmallVector<Plan,16> plans;
   for(auto &function:module)for(auto &instruction:instructions(function)) {
     Value *address=nullptr;Type *type=nullptr;unsigned operand=0;
@@ -57,7 +64,8 @@ inline unsigned lowerCheckedTypedWords(llvm::Module &module,const BTF &image,
     if(bits!=8 && bits!=16 && bits!=32 && bits!=64)continue;
     Value *base=address;MapVector<Value *,APInt> terms;APInt constant(64,0);bool valid=true;
     unsigned depth=0;
-    while(!completeScalarWord(base,image,layout)) {
+    auto extent=completeScalarAllocation(base,image,layout);
+    while(!extent) {
       auto *gep=dyn_cast<GEPOperator>(base);
       if(!gep || gep->getPointerAddressSpace() || ++depth>32) {valid=false;break;}
       MapVector<Value *,APInt> part;APInt offset(64,0);
@@ -69,16 +77,18 @@ inline unsigned lowerCheckedTypedWords(llvm::Module &module,const BTF &image,
       }
       if(!valid)break;
       base=gep->getPointerOperand();
+      extent=completeScalarAllocation(base,image,layout);
     }
-    if(!valid || terms.empty())continue;
+    if(!valid || terms.empty() || !extent || *extent<bits/8)continue;
     SmallVector<Term,4> tracked;
     for(auto &[index,scale]:terms)tracked.push_back({index,scale});
-    plans.push_back({&instruction,base,operand,bits/8,std::move(tracked),constant});
+    plans.push_back({&instruction,base,operand,bits/8,std::move(tracked),constant,*extent});
   }
   if(plans.empty())return 0;
   unsigned trap=component_link::terminalTrapDescriptor(module,image);
   // Without the existing terminal instruction, keep the original rejection.
   if(!trap)return 0;
+  unsigned lowered=0;
   for(auto &plan:plans) {
     auto *access=plan.access;auto *function=access->getFunction();
     IRBuilder<> builder(access);builder.SetCurrentDebugLocation(access->getDebugLoc());
@@ -87,17 +97,84 @@ inline unsigned lowerCheckedTypedWords(llvm::Module &module,const BTF &image,
       offset=builder.CreateAdd(offset,builder.CreateMul(builder.CreateSExtOrTrunc(index,builder.getInt64Ty()),
           ConstantInt::get(module.getContext(),scale)),"typed.word.offset");
     KnownBits known=computeKnownBits(offset,layout,0,nullptr,access);
-    bool allInside=known.getMaxValue().ule(APInt(64,8-plan.bytes));
+    bool allInside=known.getMaxValue().ule(APInt(64,plan.extent-plan.bytes));
+    // A non-power-of-two record stride has more structure than known bits.
+    // When its original index cannot wrap, retain both the source range and
+    // the exact stride residue. Otherwise impossible addresses would become
+    // apparent writers of unrelated fields during the later write census.
+    MapVector<Value *,APInt> affineTerms;APInt affineConstant=plan.constant;
+    unsigned work=64;
+    auto collect=[&](auto &&self,Value *value,APInt factor,unsigned depth)->void {
+      if(factor.isZero())return;
+      if(auto *constant=dyn_cast<ConstantInt>(value)) {
+        affineConstant+=constant->getValue().sextOrTrunc(64)*factor;return;
+      }
+      if(depth<32 && work && value->getType()->isIntegerTy(64)) {
+        --work;
+        if(auto *operation=dyn_cast<BinaryOperator>(value)) {
+          unsigned opcode=operation->getOpcode();
+          if(opcode==Instruction::Add || opcode==Instruction::Sub) {
+            self(self,operation->getOperand(0),factor,depth+1);
+            self(self,operation->getOperand(1),opcode==Instruction::Sub ? -factor:factor,depth+1);return;
+          }
+          if(opcode==Instruction::Mul)
+            for(unsigned side=0;side<2;++side)
+              if(auto *constant=dyn_cast<ConstantInt>(operation->getOperand(side))) {
+                self(self,operation->getOperand(1-side),factor*constant->getValue(),depth+1);return;
+              }
+          if(opcode==Instruction::Shl)
+            if(auto *shift=dyn_cast<ConstantInt>(operation->getOperand(1));shift && shift->getZExtValue()<64) {
+              self(self,operation->getOperand(0),factor.shl(shift->getZExtValue()),depth+1);return;
+            }
+        }
+      }
+      auto [found,inserted]=affineTerms.try_emplace(value,APInt(64,0));found->second+=factor;
+    };
+    for(auto &[index,scale]:plan.terms)collect(collect,index,scale,0);
+    for(auto iterator=affineTerms.begin();iterator!=affineTerms.end();)
+      if(iterator->second.isZero())iterator=affineTerms.erase(iterator);else ++iterator;
+    bool affine=affineTerms.empty();int64_t low=affineConstant.getSExtValue(),high=low;uint64_t stride=0;
+    if(affineTerms.size()==1) {
+      auto &[index,scale]=affineTerms.front();
+      // Sign extension preserves the narrower signed range even when its
+      // unknown sign leaves every high bit individually unknown.
+      Value *rangeIndex=index;
+      while(auto *extension=dyn_cast<SExtInst>(rangeIndex))rangeIndex=extension->getOperand(0);
+      auto bits=computeKnownBits(rangeIndex,layout,0,nullptr,access);
+      int64_t first,last;
+      if(!__builtin_mul_overflow(bits.getSignedMinValue().getSExtValue(),scale.getSExtValue(),&first) &&
+          !__builtin_mul_overflow(bits.getSignedMaxValue().getSExtValue(),scale.getSExtValue(),&last)) {
+        if(first>last)std::swap(first,last);
+        affine=!__builtin_add_overflow(first,affineConstant.getSExtValue(),&low) &&
+            !__builtin_add_overflow(last,affineConstant.getSExtValue(),&high);
+        stride=scale.abs().getZExtValue();
+      }
+    }
+    allInside|=affine && low>=0 && uint64_t(high)<=plan.extent-plan.bytes;
+    SmallVector<uint64_t,16> choices;
+    for(uint64_t byte=0;byte<=plan.extent-plan.bytes;++byte) {
+      APInt candidate(64,byte);
+      if((candidate&known.Zero)!=0 || (~candidate&known.One)!=0)continue;
+      if(affine) {
+        if(low>int64_t(byte) || high<int64_t(byte))continue;
+        APInt delta=APInt(128,byte)-affineConstant.sext(128);
+        if(stride ? !delta.srem(APInt(128,stride)).isZero() : !delta.isZero())continue;
+      }
+      choices.push_back(byte);
+    }
+    // Retain the existing rejection when no valid source address is possible.
+    if(choices.empty()) {
+      if(auto *instruction=dyn_cast<Instruction>(offset))RecursivelyDeleteTriviallyDeadInstructions(instruction);
+      continue;
+    }
     auto *before=access->getParent();auto *after=before->splitBasicBlock(access,"typed.word.result");
     before->getTerminator()->eraseFromParent();
     auto *failure=BasicBlock::Create(module.getContext(),"typed.word.outside",function,after);
-    builder.SetInsertPoint(before);auto *dispatch=builder.CreateSwitch(offset,failure,9-plan.bytes);
+    builder.SetInsertPoint(before);auto *dispatch=builder.CreateSwitch(offset,failure);
     auto *result=access->getType()->isVoidTy()?nullptr:
-        PHINode::Create(access->getType(),9-plan.bytes,"typed.word.value",access);
+        PHINode::Create(access->getType(),0,"typed.word.value",access);
     unsigned arms=0;
-    for(unsigned byte=0;byte<=8-plan.bytes;++byte) {
-      APInt candidate(64,byte);
-      if((candidate&known.Zero)!=0 || (~candidate&known.One)!=0)continue;
+    for(uint64_t byte:choices) {
       auto *arm=BasicBlock::Create(module.getContext(),"typed.word.cell",function,after);
       dispatch->addCase(builder.getInt64(byte),arm);builder.SetInsertPoint(arm);
       auto *copy=access->clone();copy->setOperand(plan.operand,
@@ -111,9 +188,10 @@ inline unsigned lowerCheckedTypedWords(llvm::Module &module,const BTF &image,
     if(result)access->replaceAllUsesWith(result);access->eraseFromParent();
     if(auto *instruction=dyn_cast<Instruction>(old))RecursivelyDeleteTriviallyDeadInstructions(instruction);
     changed.insert(function);records.push_back(json::Object{{"function",function->getName()},
-        {"typed_word_bytes",8},{"access_bytes",int64_t(plan.bytes)},{"constant_arms",int64_t(arms)},
+        {"typed_word_bytes",int64_t(plan.extent)},{"access_bytes",int64_t(plan.bytes)},{"constant_arms",int64_t(arms)},
         {"failure",allInside?"proven allocation bound":"existing terminal instruction"}});
+    ++lowered;
   }
-  return plans.size();
+  return lowered;
 }
 } // namespace ebpfos

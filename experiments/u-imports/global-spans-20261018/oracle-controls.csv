@@ -1,0 +1,3 @@
+arm,cpuid_instructions,source
+hoisted source reconstruction,2,host disassembly; failed KVM outputs retained separately
+corrected observed source,4,host disassembly; failed KVM outputs retained separately

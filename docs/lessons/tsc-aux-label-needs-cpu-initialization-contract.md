@@ -82,3 +82,5 @@ decoding source, all CPU/context checks and absent migration/hotplug/NMI tests.
 [Per-CPU instance arrays and section bases](percpu-instance-arrays.md),
 [FS-base scalars and pointer authority](fsbase-width-and-canonicality-do-not-grant-pointer-authority.md),
 [WRMSR value widths](wrmsr-parent-bits-and-msr-bits-have-different-contracts.md).
+
+The [October18 real-global comparison/CSVs](../../experiments/u-imports/global-spans-20261018/analysis.md) catches a separate CPU-observation trap in its native oracle:Clang reuses a nonvolatile CPUID intrinsic after affinity changes. The first KVM pair returns zero for every native CPU label while the compiled kernel table supplies distinct APIC IDs. Explicit volatile observations preserve each post-affinity read;all2,048 final records match. A labeled source reconstruction has two CPUID instructions (capability plus one value);the corrected client has four fresh values. Affinity calls alone do not force a compiler to reevaluate a pure instruction intrinsic. This is oracle/compiler evidence,not a new CPU-bound or pointer capability.

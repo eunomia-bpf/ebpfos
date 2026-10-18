@@ -1,0 +1,121 @@
+id,function,group,before_compiled,after_compiled,before_admitted,after_admitted,advanced,lost,before_stage,after_stage,before_pc,after_pc,before_stop,after_stop
+4334,task_rq_unlock,regression/hub control,1,1,1,1,0,0,ready,ready,,,,
+4399,__sched_fork,regression/hub control,1,1,0,0,0,0,ready,ready,,,R1 is not a scalar,R1 is not a scalar
+4389,sched_ttwu_pending,offset/bounds,1,1,0,0,0,0,ready,ready,64,64,R9 is ptr_llist_node invalid negative access: off=-4,R9 is ptr_llist_node invalid negative access: off=-4
+4344,__migrate_task,offset/bounds,1,1,0,0,0,0,ready,ready,,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+4438,set_rq_online,offset/bounds,0,0,0,0,0,0,types,types,,,"20
+unresolved indirect call in set_rq_online: void (ptr) line=8520
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","20
+unresolved indirect call in set_rq_online: void (ptr) line=8520
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+4439,set_rq_offline,offset/bounds,0,0,0,0,0,0,types,types,,,"3
+unresolved indirect call in set_rq_offline: void (ptr) line=8533
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","3
+unresolved indirect call in set_rq_offline: void (ptr) line=8533
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+4434,show_state_filter,offset/bounds,1,1,0,0,0,0,ready,ready,28,28,access beyond struct list_head at off 584 size 8,access beyond struct list_head at off 584 size 8
+4440,sched_cpu_activate,offset/bounds,1,1,0,0,0,0,ready,ready,85,85,Possibly NULL pointer passed to trusted arg1,Possibly NULL pointer passed to trusted arg1
+4473,select_task_rq_fair,offset/bounds,0,0,0,0,0,0,kernel-globals,kernel-globals,,,"e-tools/kernel-globals.so+0x307ea)
+#10 0x000073b99c9e0261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005a8721c9da1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005a8721caa411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000073b99b6471ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000073b99b64728b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005a8721c97705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","r-tools/kernel-globals.so+0x307ea)
+#10 0x000072553114d261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000590e2e15ba1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000590e2e168411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000072552fdb41ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000072552fdb428b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000590e2e155705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+4442,sched_cpu_deactivate,offset/bounds,1,1,0,0,0,0,ready,ready,147,147,Possibly NULL pointer passed to trusted arg1,Possibly NULL pointer passed to trusted arg1
+4496,update_load_avg,offset/bounds,0,0,0,0,0,0,types,types,,," indirect call in update_load_avg: void (ptr, i64, i32) line=3504
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":7,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":10,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"," indirect call in update_load_avg: void (ptr, i64, i32) line=3504
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":7,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":10,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+4497,attach_entity_load_avg,offset/bounds,0,0,0,0,0,0,types,types,,,"id (ptr, i64, i32) line=3504
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""preserved_scalar_store_widths"":2}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":32,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":20,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","id (ptr, i64, i32) line=3504
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""preserved_scalar_store_widths"":2}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":32,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":20,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+4501,detach_entity_load_avg,offset/bounds,0,0,0,0,0,0,types,types,,,"t call in detach_entity_load_avg: void (ptr, i64, i32) line=3504
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":23,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":16,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","t call in detach_entity_load_avg: void (ptr, i64, i32) line=3504
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":23,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":16,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+4498,set_task_max_allowed_capacity,offset/bounds,1,1,0,0,0,0,ready,ready,36,36,access beyond struct list_head at off 40 size 8,access beyond struct list_head at off 40 size 8
+4504,remove_entity_load_avg,offset/bounds,1,1,0,0,0,0,ready,ready,9,9,R6 is ptr_sched_entity invalid negative access: off=-108,R6 is ptr_sched_entity invalid negative access: off=-108
+4549,task_rq_unlock.4934,regression/hub control,1,1,1,1,0,0,ready,ready,,,,
+4516,active_load_balance_cpu_stop,offset/bounds,1,1,0,0,0,0,ready,ready,117,117,access beyond struct sched_domain at off 168 size 1,access beyond struct sched_domain at off 168 size 1
+4619,dequeue_pushable_task,offset/bounds,1,1,0,0,0,0,ready,ready,25,25,R1 is ptr_list_head invalid negative access: off=-836,R1 is ptr_list_head invalid negative access: off=-836
+4645,pick_task_dl,offset/bounds,0,0,0,0,0,0,types,types,,,"unresolved indirect call in pick_task_dl: ptr (ptr, ptr) line=2618
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","unresolved indirect call in pick_task_dl: ptr (ptr, ptr) line=2618
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+4620,enqueue_pushable_task,offset/bounds,1,1,0,0,0,0,ready,ready,64,64,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)","R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+4643,wakeup_preempt_dl,offset/bounds,1,1,0,0,0,0,ready,ready,95,95,"R2 is ptr_task_struct invalid variable offset: off=808, var_off=(0x0; 0x1ffffff8)","R2 is ptr_task_struct invalid variable offset: off=808, var_off=(0x0; 0x1ffffff8)"
+4682,task_contending,offset/bounds,0,0,0,0,0,0,types,types,,,"indirect call in task_contending: void (ptr, i64, i32) line=3504
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":13,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":20,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","indirect call in task_contending: void (ptr, i64, i32) line=3504
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":13,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":20,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+4665,start_dl_timer,offset/bounds,1,1,0,0,0,0,ready,ready,13,13,R6 is ptr_sched_dl_entity invalid negative access: off=-412,R6 is ptr_sched_dl_entity invalid negative access: off=-412
+4678,enqueue_pushable_dl_task,offset/bounds,1,1,0,0,0,0,ready,ready,92,92,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)","R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+4714,inactive_task_timer,offset/bounds,0,0,0,0,0,0,types,types,,,"rect call in inactive_task_timer: void (ptr, i64, i32) line=3504
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":11,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":44,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","rect call in inactive_task_timer: void (ptr, i64, i32) line=3504
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":11,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":44,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+4684,setup_new_dl_entity,offset/bounds,1,1,0,0,0,0,ready,ready,14,14,R6 is ptr_sched_dl_entity invalid negative access: off=-412,R6 is ptr_sched_dl_entity invalid negative access: off=-412
+4772,wake_bit_function,offset/bounds,1,1,0,0,0,0,ready,ready,15,15,R6 is ptr_wait_queue_entry invalid negative access: off=-24,R6 is ptr_wait_queue_entry invalid negative access: off=-24
+4691,thread_group_cputime,regression/hub control,1,1,0,0,0,0,ready,ready,171,171,R1 type=scalar expected=fp,R1 type=scalar expected=fp
+4788,swake_up_locked,offset/bounds,1,1,0,0,0,0,ready,ready,17,17,R6 is ptr_list_head invalid negative access: off=-8,R6 is ptr_list_head invalid negative access: off=-8
+4812,housekeeping_test_cpu,offset/bounds,1,1,0,0,0,0,ready,ready,55,55,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)","R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+4809,var_wake_function,offset/bounds,1,1,0,0,0,0,ready,ready,15,15,R6 is ptr_wait_queue_entry invalid negative access: off=-24,R6 is ptr_wait_queue_entry invalid negative access: off=-24
+4854,sugov_should_update_freq,offset/bounds,1,1,0,0,0,0,ready,ready,25,25,"R1 is ptr_cpufreq_policy invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)","R1 is ptr_cpufreq_policy invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+4879,dirty_sched_domain_sysctl,offset/bounds,1,1,0,0,0,0,ready,ready,23,23,"R3 is ptr___btf_global_storage_1651 invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)","R3 is ptr___btf_global_storage_1651 invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+4900,cpupri_set,offset/bounds,1,1,0,0,0,0,ready,ready,71,71,"R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)","R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+4929,destroy_sched_domains_rcu,offset/bounds,1,1,0,0,0,0,ready,ready,10,10,R1 is ptr_callback_head invalid negative access: off=-136,R1 is ptr_callback_head invalid negative access: off=-136
+4905,rq_attach_root,offset/bounds,1,1,0,0,0,0,ready,ready,54,54,"R2 is ptr_root_domain invalid variable offset: off=32, var_off=(0x0; 0x1ffffff8)","R2 is ptr_root_domain invalid variable offset: off=32, var_off=(0x0; 0x1ffffff8)"

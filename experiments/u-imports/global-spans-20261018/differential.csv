@@ -1,0 +1,2 @@
+records,record_bytes,native_sha256,compiled_sha256,differences,processed_instructions,scope
+2048,96,e55822b67c423caaf0f7421379039b32d8bef7a74a07de49b99986cc562488a6,e55822b67c423caaf0f7421379039b32d8bef7a74a07de49b99986cc562488a6,0,389,actual cpuid_to_apicid kernel-global reads versus per-CPU native CPUID observations; not original Linux entry execution
