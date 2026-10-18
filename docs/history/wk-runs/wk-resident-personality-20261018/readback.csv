@@ -1,0 +1,8 @@
+metric,value
+linked_exports,15
+explicit_compiled_calls,929
+compiled_graph_checks,150
+primary_guests,3
+diagnostic_guests,0
+timing_samples,0
+native_control_rows_are_not_equivalence_proof,True

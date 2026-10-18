@@ -6,11 +6,15 @@ import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
     def test_shared_task_views_keep_real_calls_and_unmeasured_cost(self):
-        for name,count,function,calls in [('memory-shared',12,'__x64_sys_mseal',258),('file-effects',13,'__x64_sys_dup3',133),('unshare',14,'__x64_sys_unshare',3)]:
+        for name,count,function,calls in [('memory-shared',12,'__x64_sys_mseal',258),('file-effects',13,'__x64_sys_dup3',133),('unshare',14,'__x64_sys_unshare',3),('personality',15,'__x64_sys_personality',266)]:
             functions,metrics=coverage.checked_resident_task_views(coverage.ROOT/'experiments/rt-live'/(name+'-data'))
             self.assertEqual(len(functions),count)
             self.assertEqual(next(r['execution_hits']for r in functions if r['function']==function),calls)
             self.assertEqual(metrics['timing_samples'],0)
+
+    def test_resident_receipts_are_discovered_without_a_family_name_list(self):
+        names={name for name,_,_ in coverage.resident_task_sources(coverage.ROOT/'experiments/rt-live')}
+        self.assertTrue({'memory-shared','file-effects','unshare','personality'}<=names)
 
     def test_early_observer_diagnostic_cannot_add_witnesses(self):
         with tempfile.TemporaryDirectory()as temporary:

@@ -587,3 +587,11 @@ tables exit;the deferred/probe-free arms independently retire all24 graphs.
 Use only the corresponding primary compiled counters for the one-name witness
 union. The [source/readback and inflated-diagnostic control](../history/wk-runs/wk-resident-unshare-20261018/analysis.md)
 recover three real unshare calls without another linked name or cost claim.
+
+WK's15-export reconciliation found the next complete resident-view receipt
+outside the previous family-name list. Discover a complete known table schema,
+then validate its actual bindings/counters/retirement;do not require a code
+edit for every new report title. The [personality readback](../history/wk-runs/wk-resident-personality-20261018/analysis.md)
+retains266 direct task-field calls,0 new linked names and unmeasured timing.
+“Raw output is” and “Raw:” are citation spellings,not different execution
+contracts. All15 host methods pass;no compiler/verifier/runtime rule changes.

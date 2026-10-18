@@ -367,6 +367,19 @@ def checked_resident_task_views(path):
             assert set(counts)<={r['slot']for r in admissions}
     return [dict(function=n,execution_hits=hits[n])for n in sorted(names)],dict(linked_exports=len(names),explicit_compiled_calls=sum(hits.values()),compiled_graph_checks=checks,primary_guests=3,diagnostic_guests=int('immediate'in arms),timing_samples=0,native_control_rows_are_not_equivalence_proof=True)
 
+def resident_task_sources(root):
+    """Discover this receipt schema by its complete table family,not export names."""
+    required=['arms.csv','compiled-admission.csv','leases-admission.csv',
+              'compiled-bindings.csv','leases-bindings.csv','compiled-functional.csv',
+              'leases-functional.csv','compiled-leases.csv','leases-leases.csv',
+              'compiled-observed.csv']
+    for entry in sorted(root.glob('*-data/per-call.csv')):
+        component=entry.parent
+        if not all((component/name).exists()for name in required):continue
+        name=component.name.removesuffix('-data')
+        analysis=root/(name+'-analysis.md')
+        if analysis.exists():yield name,component,analysis
+
 def collect():
     inventory={r['function']:r for r in rows(INVENTORY,'\t')};assert len(inventory)==20965
     cuts=rows(ROOT/'experiments/wk-module-cut/large-members.csv')
@@ -446,12 +459,9 @@ def collect():
     if(derived/'derived-bindings.csv').exists():
         ff,mm=checked_derived_task_component(derived)
         add('RT-task-derive','RT',derived/'derived-bindings.csv',ROOT/'experiments/rt-live/task-derive-analysis.md','results/rt-task-derive-20261017-01',ff,mm,[r['function']for r in ff])
-    for name in ['memory-shared','file-effects','unshare']:
-        component=ROOT/'experiments/rt-live'/(name+'-data')
-        if not(component/'per-call.csv').exists():continue
+    for name,component,analysis in resident_task_sources(ROOT/'experiments/rt-live'):
         ff,mm=checked_resident_task_views(component)
-        analysis=ROOT/'experiments/rt-live'/(name+'-analysis.md')
-        run=re.search(r'Raw(?: evidence)?:\s*`([^`]+)`',analysis.read_text());assert run,analysis
+        run=re.search(r'Raw(?: evidence)?(?: output is|:)[ \n]*`([^`]+)`',analysis.read_text());assert run,analysis
         add('RT-'+name,'RT',component/'compiled-bindings.csv',analysis,run[1].rstrip('/'),ff,mm,[r['function']for r in ff if r['execution_hits']>0])
     # Sampling changes between RT rounds. Earlier checked hits remain witnesses
     # for accepted names, but never resurrect withdrawn native-text variants.
