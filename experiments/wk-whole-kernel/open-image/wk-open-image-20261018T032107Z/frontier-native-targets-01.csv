@@ -74,6 +74,7 @@ intel_pmu_save_and_restart_reload,3,P
 intel_set_tfa,3,P
 kstrtobool,3,P
 microcode_loader_disabled,3,P
+pat_pagerange_is_ram,3,P
 pebs_update_adaptive_cfg,3,P
 perf_sched_cb_dec,3,P
 perf_sched_cb_inc,3,P
@@ -97,6 +98,7 @@ x86_release_hardware,3,P
 xstate_calculate_size,3,P
 __bad_area_nosemaphore,2,P
 __bitmap_weight,2,P
+__bpf_arch_text_poke,2,P
 __bts_event_start,2,P
 __do_trace_reschedule_entry,2,P
 __do_trace_reschedule_exit,2,P
@@ -145,6 +147,7 @@ ds_clear_cea,2,P
 ds_update_cea,2,P
 e820__end_ram_pfn,2,P
 e820__update_table,2,P
+emit_insn_suffix_SIB,2,P
 enable_step,2,P
 enqueue_pushable_task,2,P
 fair_server_pick_task,2,P
@@ -307,10 +310,12 @@ arch_bp_generic_fields,1,P
 arch_cpu_idle_prepare,1,P
 arch_early_ioapic_init,1,P
 arch_exit_to_user_mode_prepare,1,P
+arch_set_user_pkey_access,1,P
 assign_managed_vector,1,P
 bad_area_access_error,1,P
 boot_params_ksysfs_init,1,P
 bp_init_aperfmperf,1,P
+bpf_prog_pack_alloc,1,P
 bts_buffer_free_aux,1,P
 bts_buffer_setup_aux,1,P
 bts_event_add,1,P
@@ -384,6 +389,10 @@ early_iounmap,1,P
 early_memremap,1,P
 early_parse_cmdline,1,P
 effective_cpu_util,1,P
+emit_ldx,1,P
+emit_mov_imm32,1,P
+emit_mov_imm64,1,P
+emit_stx,1,P
 emulate_vsyscall_pf,1,P
 enable_IO_APIC,1,P
 enqueue_pushable_dl_task,1,P
@@ -538,7 +547,6 @@ paranoid_xstate_size_valid,1,P
 parse_legacy,1,P
 parse_memmap_one,1,P
 pat_bp_init,1,P
-pat_pagerange_is_ram,1,P
 pci_iommu_alloc,1,P
 pci_iommu_init,1,P
 pci_serr_error,1,P

@@ -1,11 +1,11 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,672,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,540,P
+compile,native-boundary: outside original function lacks a checked native binding,684,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,555,P
 compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,259,U
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,12,P
-compile,codegen: unsupported argument ABI,6,V
+compile,codegen: unsupported argument ABI,9,V
+compile,codegen: BPF stack limit exceeded,5,U
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,4,V
-compile,codegen: BPF stack limit exceeded,4,U
 compile,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 compile,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 compile,assembly: typed CPU/context storage binding required,3,U
@@ -21,23 +21,23 @@ compile,codegen: aggregate returns are not supported,1,V
 compile,codegen: only small returns supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,178,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,179,V
 compiled load,ownership: # must be referenced or trusted,73,U
 compiled load,unresolved_symbol: unresolved extern or call binding,48,P
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,47,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",47,V
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,44,V
 compiled load,other: # type=scalar expected=fp,28,V
 compiled load,other: pointer store: destination is not writable,26,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',26,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,24,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,23,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',22,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,21,U
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",20,V
 compiled load,memory_bounds: access beyond BTF type bounds,17,V
+compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",17,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),17,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,16,V
 compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),15,V
-compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",14,V
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,13,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,13,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,12,V
@@ -87,6 +87,7 @@ compiled load,other: kernel function kstrtoull args## pointer type INT unsigned 
 compiled load,other: kernel function kvfree args## pointer type UNKNOWN  is not supported,1,V
 compiled load,other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
 compiled load,other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,1,V
+compiled load,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,V
 compiled load,other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
 compiled load,other: pointer store: immediate is not a nullable null pointer,1,V
 compiled load,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",1,V
