@@ -1,0 +1,23 @@
+frozen_reason_class,still_unlinked,context
+native-entry: emitted_native_contract_argument_0,214,original offer context; not a new current-image failure
+emit: native_register_limit,50,original offer context; not a new current-image failure
+native-entry: emitted_native_contract_argument_2,42,original offer context; not a new current-image failure
+emit: logical_argument_layout,39,original offer context; not a new current-image failure
+native-entry: emitted_native_contract_result,34,original offer context; not a new current-image failure
+emit: source_prototype_layout,32,original offer context; not a new current-image failure
+emit: poison_control,30,original offer context; not a new current-image failure
+emit: native_omits_used_formal,30,original offer context; not a new current-image failure
+replacement_result_not_scalar_or_void,29,original offer context; not a new current-image failure
+emit: nonregister_argument,21,original offer context; not a new current-image failure
+native-entry: emitted_native_contract_argument_1,17,original offer context; not a new current-image failure
+native-boundary: -6,16,original offer context; not a new current-image failure
+native-text-variants: 1,15,original offer context; not a new current-image failure
+emit: physical_result_register,7,original offer context; not a new current-image failure
+emit: result_register_type,5,original offer context; not a new current-image failure
+emit: argument_register_type,4,original offer context; not a new current-image failure
+emit: logical_result_layout,3,original offer context; not a new current-image failure
+emit: opaque_address_access,3,original offer context; not a new current-image failure
+emit: outer emit rc1; inner command rc0; root cause unresolved,2,original offer context; not a new current-image failure
+emit: no closed roots remain,1,original offer context; not a new current-image failure
+image-link: 7,1,original offer context; not a new current-image failure
+emit: instruction bindings refuse,1,original offer context; not a new current-image failure

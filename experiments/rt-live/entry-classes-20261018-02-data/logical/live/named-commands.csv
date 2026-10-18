@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""assign_scalar_id_before_mov"", ""attach_type_to_prog_type"", ""bpf_link_inc"", ""bpf_token_allow_prog_type"", ""check_css_task_iter_allowlist"", ""mem_lseek"", ""nonseekable_open"", ""null_lseek"", ""pipe_clear_nowait"", ""stream_open"", ""tty_hung_up_p""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""assign_scalar_id_before_mov"", ""attach_type_to_prog_type"", ""bpf_link_inc"", ""bpf_token_allow_prog_type"", ""check_css_task_iter_allowlist"", ""mem_lseek"", ""nonseekable_open"", ""null_lseek"", ""pipe_clear_nowait"", ""stream_open"", ""tty_hung_up_p""]"
+3,rollback,0,0,False,False,[]

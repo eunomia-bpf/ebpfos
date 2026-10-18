@@ -1,0 +1,12 @@
+group,functions
+unregistered_native_callee,19
+backend_aggregate_return,5
+invalid_memory_access,4
+percpu_initializer_obligation,3
+pointer_store_field_authority,2
+missing_source_or_native_entry,1
+cold_link:execution_context,1
+logical_argument_layout,1
+pointer_or_nonscalar_result,1
+source_snapshot_missing_header,1
+unresolved_indirect_call,1

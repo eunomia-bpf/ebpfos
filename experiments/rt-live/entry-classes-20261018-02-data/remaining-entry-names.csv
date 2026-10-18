@@ -1,0 +1,597 @@
+function,frozen_reason,latest_attempt_stage,latest_attempt_reason,attempt_context
+__probestub_sched_compute_energy_tp,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_sched_wakeup_template,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_wake_idle_without_ipi,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_process_template,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_util_est_se_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_util_est_cfs_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_update_nr_running_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_switch,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_stat_runtime,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_set_need_resched_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_process_wait,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_process_fork,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_process_exit,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_process_exec,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_prepare_exec,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_pi_setprio,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_overutilized_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_migrate_task,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_kthread_work_queue_work,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_kthread_work_execute_start,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_kthread_work_execute_end,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_kthread_stop_ret,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_kthread_stop,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_exit_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_entry_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_dl_update_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_dl_throttle_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_dl_server_stop_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_dl_server_start_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_dl_replenish_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_cpu_capacity_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sched_compute_energy_tp,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_pelt_se_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_pelt_rt_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_pelt_irq_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_pelt_hw_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_pelt_dl_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_pelt_cfs_tp,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_ipi_send_cpumask,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_ipi_send_cpu,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+sched_cpu_wait_empty,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+pick_next_task_fair,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+min_vruntime_cb_rotate,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+select_idle_core,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+fair_server_pick_task,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+idle_inject_timer_fn,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+cpu_idle_poll,emit: physical_result_register,preparation,emit: physical_result_register,original offer context; not rerun
+get_avenrun,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_initcall_start,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_initcall_level,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_initcall_finish,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+fixup_vdso_exception,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_emulate_vsyscall,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+emulate_vsyscall_gp,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun
+cmask_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+inv_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+edge_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+umask_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+event_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+cnt_ctl_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+swfilt_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+rand_en_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+pc_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+acr_mask_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+metrics_clear_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+eq_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+snoop_rsp_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+frontend_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+ldlat_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+offcore_rsp_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+in_tx_cp_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+in_tx_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+any_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+release_lbr_buffers,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun
+reserve_lbr_buffers,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun
+ht_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+escr_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+cccr_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+psb_period_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+cyc_thresh_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+mtc_period_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+branch_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+ptw_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+noretcomp_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+tsc_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+mtc_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+fup_on_ptw_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+notnt_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+pwr_evt_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+cyc_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+pt_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+handle_xfd_event,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun
+__bpf_trace_x86_irq_vector,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_vector_mod,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_vector_teardown,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_vector_setup,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_vector_reserve,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_vector_free_moved,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_vector_activate,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_vector_config,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_vector_alloc_managed,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_vector_alloc,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_nmi_handler,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+native_calibrate_tsc,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+update_persistent_clock64,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+__get_wchan,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+__bpf_trace_x86_fpu,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+xfeature_size,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+arch_set_user_pkey_access,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun
+proc_pid_arch_status,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun
+amd_fill_cpuid4_info,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+cacheinfo_hygon_init_llc_id,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+init_amd_cacheinfo,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+init_hygon_cacheinfo,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+init_scattered_cpuid_features,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+cpu_detect_cache_sizes,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+cpu_detect,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+get_cpu_address_sizes,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+check_null_seg_clears_base,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+update_gds_msr,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+ap_init_aperfmperf,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun
+intel_unlock_cpuid_leafs,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+cpu_detect_tlb_amd,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+amd_get_dr_addr_mask,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun
+cpu_detect_tlb_hygon,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+intel_get_platform_id,native-boundary: -6,preparation,native-boundary: -6,original offer context; not rerun
+find_equiv_id,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+acpi_processor_init_invariance_cppc,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun
+smp_stop_nmi_callback,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+__sysvec_reboot,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+ioapic_read_entry,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+io_apic_level_ack_pending,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+unwind_get_return_address_ptr,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+__bpf_trace_tlb_flush,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+ident_pmd_init,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+__bpf_trace_exceptions,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+spurious_kernel_fault_check,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+task_size_64bit,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun
+ptep_set_access_flags,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+__native_set_fixmap,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+native_set_fixmap,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+p4d_set_huge,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+pud_set_huge,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+pmd_set_huge,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+pte_mkwrite,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+pmd_mkwrite,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+arch_check_zapped_pte,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+arch_check_zapped_pmd,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+arch_check_zapped_pud,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+leave_mm,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+mm_free_global_asid,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun
+switch_mm,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+get_cpu_entry_area,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+cea_set_pte,emit: argument_register_type,preparation,emit: argument_register_type,original offer context; not rerun
+vm_get_page_prot,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+cpu_cache_invalidate_memregion,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun
+cpu_cache_has_invalidate_memregion,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun
+pgprot_writethrough,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+pgprot_writecombine,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+pat_get_cache_mode,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+pagerange_is_ram_callback,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+phys_mem_access_prot,emit: logical_argument_layout,source-intake,/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/mm/pat/memtype.c:62:10: fatal error: '../mm_internal.h' file not found,current-source replay on ab1a7a3dd
+ex_handler_bpf,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+__bpf_trace_task_rename,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_task_prctl_unknown,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_task_newtask,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_cpuhp_multi_enter,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_cpuhp_exit,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_cpuhp_enter,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_tasklet,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_softirq,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_irq_handler_exit,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_irq_handler_entry,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__region_intersects,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+proc_uint_conv,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+proc_int_conv,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__probestub_signal_generate,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_signal_generate,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_signal_deliver,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__set_task_blocked,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+next_signal,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+arch_vma_name,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+__bpf_trace_workqueue_queue_work,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_workqueue_execute_start,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_workqueue_execute_end,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_workqueue_activate_work,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+devm_workqueue_release,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+pid_nr_ns,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+kthread_use_mm,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+kthread_probe_data,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+__bpf_trace_notifier_info,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+devm_unregister_sys_off_handler,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+is_rlimit_overlimit,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+in_group_p,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+in_egroup_p,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+groups_search,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+__bpf_trace_contention_end,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_contention_begin,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_console,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+irq_domain_xlate_onetwocell,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+irq_domain_xlate_onecell,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_irq_matrix_cpu,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_irq_matrix_global,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_irq_matrix_global_update,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_rcu_utilization,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_rcu_stall_warning,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+rcu_momentary_eqs,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+rcu_softirq_qs,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+rcutree_report_cpu_dead,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+__bpf_trace_dma_unmap_sg,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_dma_unmap,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_dma_sync_single,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_dma_sync_sg,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_dma_map_sg_err,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_dma_map_sg,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_dma_map,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_dma_free_sgt,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_dma_free_class,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_dma_alloc_class,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_dma_alloc_sgt,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+dma_vmap_noncontiguous,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+dma_pgprot,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+__bpf_trace_swiotlb_bounced,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sys_exit,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_sys_enter,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+timespec64_add_safe,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+ns_to_timespec64,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+ns_to_kernel_old_timeval,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+mktime64,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_timer_start,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_timer_class,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_timer_expire_entry,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_timer_base_idle,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_itimer_state,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_itimer_expire,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_hrtimer_start,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_hrtimer_setup,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_hrtimer_rearm,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_hrtimer_class,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_hrtimer_expire_entry,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+hrtimer_dummy_timeout,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+hrtimers_resume_local,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+__bpf_trace_alarm_class,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+tick_get_wakeup_device,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+__bpf_trace_csd_queue_cpu,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_csd_function,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+ftrace_lookup_ip,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+arch_ftrace_match_adjust,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+ftrace_rec_iter_record,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+rbm_start,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+rbm_next,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+ring_buffer_meta_scratch,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+trace_handle_return,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+tracing_err_log_seq_next,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+l_next,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+tracing_open_generic,emit: source_prototype_layout,admission,pointer store: stored value is not a BTF pointer,current-source replay on ab1a7a3dd
+stat_seq_next,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+trace_pid_next,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+event_release,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+perf_trace_buf_update,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+select_comparison_fn,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+trigger_next,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+bpf_session_cookie,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+__bpf_trace_bpf_trace_printk,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+pe_prog_convert_ctx_access,emit: source_prototype_layout,emit,native-entry: no_entry_trace_site,current-source replay on ab1a7a3dd
+__bpf_trace_error_report_template,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__probestub_pstate_sample,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_wakeup_source,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_suspend_resume,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_pstate_sample,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_pm_qos_update,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_cpu_latency_qos_request,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_guest_halt_poll_ns,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_dev_pm_qos_request,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_cpu_idle_miss,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_cpu,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_cpu_frequency_limits,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+dyn_event_seq_next,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+__probestub_xdp_redirect_err,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__probestub_xdp_redirect,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__probestub_xdp_devmap_xmit,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_xdp_redirect_template,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_xdp_exception,emit: source_prototype_layout,admission,libbpf: failed to find BTF for extern 'bpf_trace_run3' [454] section: -2,current-source replay on ab1a7a3dd
+__bpf_trace_xdp_devmap_xmit,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_xdp_cpumap_kthread,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_xdp_cpumap_enqueue,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_xdp_bulk_tx,emit: source_prototype_layout,admission,libbpf: failed to find BTF for extern 'bpf_trace_run4' [426] section: -2,current-source replay on ab1a7a3dd
+__bpf_trace_mem_disconnect,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mem_connect,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_bpf_xdp_link_attach_failed,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+bpf_adj_delta_to_imm,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+bpf_jit_binary_pack_hdr,emit: source_prototype_layout,emit,native-entry: replacement_result_not_scalar_or_void,current-source replay on ab1a7a3dd
+bpf_jit_get_prog_name,emit: source_prototype_layout,emit,native-entry: replacement_result_not_scalar_or_void,current-source replay on ab1a7a3dd
+bpf_prog_find_from_stack,emit: logical_result_layout,preparation,emit: logical_result_layout,original offer context; not rerun
+bpf_prog_load_check_attach,emit: source_prototype_layout,emit,emit: 1,current-source replay on ab1a7a3dd
+bpf_prog_mark_insn_arrays_ready,emit: source_prototype_layout,admission,libbpf: failed to find BTF for extern 'bpf_insn_array_ready' [109] section: -2,current-source replay on ab1a7a3dd
+bpf_map_offload_map_alloc,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+bpf_link_init_sleepable,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+bpf_explored_state,emit: source_prototype_layout,emit,native-entry: replacement_result_not_scalar_or_void,current-source replay on ab1a7a3dd
+bpf_mark_reg_unknown_imprecise,emit: logical_argument_layout,admission,R1 invalid mem access 'trusted_ptr_or_null_',current-source replay on ab1a7a3dd
+bpf_mark_reg_not_init,emit: source_prototype_layout,admission,R2 invalid mem access 'trusted_ptr_or_null_',current-source replay on ab1a7a3dd
+bpf_find_containing_subprog,emit: source_prototype_layout,emit,native-entry: replacement_result_not_scalar_or_void,current-source replay on ab1a7a3dd
+bpf_allow_tail_call_in_subprogs,emit: source_prototype_layout,admission,libbpf: failed to find BTF for extern 'bpf_jit_supports_subprog_tailcalls' [9] section: -2,current-source replay on ab1a7a3dd
+map_set_for_each_callback_args,emit: source_prototype_layout,admission,libbpf: failed to find BTF for extern 'tnum_const' [165] section: -2,current-source replay on ab1a7a3dd
+bpf_verifier_inlines_helper_call,emit: source_prototype_layout,admission,libbpf: failed to find BTF for extern 'bpf_jit_supports_percpu_insn' [12] section: -2,current-source replay on ab1a7a3dd
+init_func_state,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'tnum_const' [165] section: -2,current-source replay on ab1a7a3dd
+coerce_reg_to_size_sx,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'tnum_const' [43] section: -2,current-source replay on ab1a7a3dd
+coerce_subreg_to_size_sx,emit: logical_argument_layout,codegen,only small returns supported,current-source replay on ab1a7a3dd
+zext_32_to_64,emit: logical_argument_layout,codegen,only small returns supported,current-source replay on ab1a7a3dd
+atomic_ptr_type_ok,emit: source_prototype_layout,admission,libbpf: failed to find BTF for extern 'bpf_jit_supports_insn' [24] section: -2,current-source replay on ab1a7a3dd
+regs_refine_cond_op,emit: logical_argument_layout,codegen,only small returns supported,current-source replay on ab1a7a3dd
+linked_regs_pack,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+mark_ptr_not_null_reg,emit: logical_argument_layout,admission,R1 invalid mem access 'scalar',current-source replay on ab1a7a3dd
+__mark_reg_unknown,emit: logical_argument_layout,admission,R2 invalid mem access 'trusted_ptr_or_null_',current-source replay on ab1a7a3dd
+mark_reg_invalid,emit: logical_argument_layout,admission,R2 invalid mem access 'trusted_ptr_or_null_',current-source replay on ab1a7a3dd
+set_timer_callback_state,emit: source_prototype_layout,admission,libbpf: failed to find BTF for extern 'tnum_const' [165] section: -2,current-source replay on ab1a7a3dd
+set_loop_callback_state,emit: source_prototype_layout,admission,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,current-source replay on ab1a7a3dd
+set_user_ringbuf_callback_state,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'tnum_const' [166] section: -2,current-source replay on ab1a7a3dd
+set_task_work_schedule_callback_state,emit: source_prototype_layout,admission,libbpf: failed to find BTF for extern 'tnum_const' [165] section: -2,current-source replay on ab1a7a3dd
+set_callee_state,emit: logical_argument_layout,admission,pointer store: field authority missing for func#1 type=33677 off=120 size=1,current-source replay on ab1a7a3dd
+__reg_deduce_bounds,emit: logical_argument_layout,codegen,only small returns supported,current-source replay on ab1a7a3dd
+__update_reg32_bounds,emit: logical_argument_layout,codegen,only small returns supported,current-source replay on ab1a7a3dd
+bpf_task_release_dtor,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+tnum_const,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_range,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_lshift,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_rshift,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_arshift,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_add,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_sub,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_neg,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_and,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_or,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_xor,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_mul,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_union,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_intersect,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_cast,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_subreg,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_clear_subreg,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_with_subreg,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_const_subreg,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_bswap16,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_bswap32,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+tnum_bswap64,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+arg_join_imprecise,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+bpf_iter_get_info,emit: logical_result_layout,preparation,emit: logical_result_layout,original offer context; not rerun
+bpf_array_get_next_key,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+fd_array_map_lookup_elem,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+trie_lookup_elem,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+bloom_map_lookup_elem,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+queue_stack_map_lookup_elem,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+ringbuf_map_lookup_elem,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+bpf_insn_array_release,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+bpf_jit_get_kop_payload,emit: source_prototype_layout,source-intake,/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/kernel/bpf/fixups.c:1223:10: fatal error: 'native_rcu_requirements.h' file not found,current-source replay on ab1a7a3dd
+bpf_prog_get_target_btf,emit: source_prototype_layout,emit,native-entry: replacement_result_not_scalar_or_void,current-source replay on ab1a7a3dd
+btf_try_get_module,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+arena_map_lookup_elem,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+__range_it_augment_rotate,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+stack_map_lookup_elem,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+bpf_prog_get_assoc_struct_ops,emit: source_prototype_layout,emit,native-entry: replacement_result_not_scalar_or_void,current-source replay on ab1a7a3dd
+bpf_struct_ops_map_get_next_key,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+bpf_struct_ops_map_lookup_elem,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+bpf_cpumask_clear_cpu,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+bpf_cpumask_set_cpu,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+ebpfos_binding_prog,emit: source_prototype_layout,emit,native-entry: replacement_result_not_scalar_or_void,current-source replay on ab1a7a3dd
+bpf_ebpfos_kop_current_task,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+bpf_ebpfos_kop_ptr_tag_parts,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+static_call_site_swap,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+ref_ctr_offset_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+retprobe_show,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+perf_mux_hrtimer_restart,emit: physical_result_register,preparation,emit: physical_result_register,original offer context; not rerun
+perf_mux_hrtimer_restart_ipi,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+perf_get_event,emit: source_prototype_layout,emit,native-entry: replacement_result_not_scalar_or_void,current-source replay on ab1a7a3dd
+__bpf_trace_mm_filemap_op_page_cache_range,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_filemap_fault,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_filemap_op_page_cache,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_filemap_set_wb_err,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_file_check_and_advance_wb_err,emit: source_prototype_layout,admission,libbpf: failed to find BTF for extern 'bpf_trace_run2' [105] section: -2,current-source replay on ab1a7a3dd
+mempool_free_pages,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_wake_reaper,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_start_task_reaping,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_skip_task_reaping,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_reclaim_retry_zone,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_oom_score_adj_update,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mark_victim,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_finish_task_reaping,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+pagecache_get_page,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+__bpf_trace_page_cache_ra_op,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_page_cache_ra_unbounded,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_page_cache_ra_order,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_lru_insertion,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_lru_activate,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_vmscan_write_folio,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_vmscan_wakeup_kswapd,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_vmscan_throttled,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_vmscan_reclaim_pages,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_vmscan_direct_reclaim_end_template,emit: opaque_address_access,preparation,emit: opaque_address_access,original offer context; not rerun
+__bpf_trace_mm_vmscan_node_reclaim_begin,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_vmscan_lru_shrink_inactive,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_mm_vmscan_lru_shrink_active,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_mm_vmscan_lru_isolate,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_mm_vmscan_kswapd_wake,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_vmscan_kswapd_sleep,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_vmscan_kswapd_reclaim_fail,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_vmscan_kswapd_clear_hopeless,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_vmscan_direct_reclaim_begin_template,emit: opaque_address_access,preparation,emit: opaque_address_access,original offer context; not rerun
+shmem_writeout,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'folio_mark_dirty' [122] section: -2,current-source replay on ab1a7a3dd
+shmem_file_open,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'generic_file_open' [732] section: -2,current-source replay on ab1a7a3dd
+generic_setlease,emit: logical_argument_layout,emit,missing_source_or_native_entry,current-source replay on ab1a7a3dd
+shmem_create,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'shmem_mknod' [146] section: -2,current-source replay on ab1a7a3dd
+shmem_alloc_inode,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+shmem_get_parent,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+folio_pte_batch,emit: argument_register_type,preparation,emit: argument_register_type,original offer context; not rerun
+next_online_pgdat,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+frag_next,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+__bpf_trace_percpu_destroy_chunk,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_percpu_create_chunk,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_percpu_alloc_percpu_fail,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_rss_stat,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_setup_per_zone_wmarks,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_setup_per_zone_lowmem_reserve,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_page_pcpu_drain,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_page_free_batched,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_page_free,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_page,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_page_alloc_extfrag,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_mm_page_alloc,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_calculate_totalreserve_pages,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_kmem_cache_free,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_kmem_cache_alloc,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_kmalloc,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_kfree,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+kmem_buckets_create,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+vma_interval_tree_augment_rotate,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+vma_interval_tree_subtree_search,emit: no closed roots remain,preparation,emit: no closed roots remain,original offer context; not rerun
+list_lru_del_obj,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+list_lru_add_obj,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+count_shadow_nodes,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+workingset_update_node,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+__bpf_trace_mmap_lock,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mmap_lock_acquire_returned,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+get_locked_pte,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+remap_pfn_range,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+handle_pte_marker,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+numa_migrate_check,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_vm_unmapped_area,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_exit_mmap,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+mprotect_folio_pte_batch,emit: argument_register_type,preparation,emit: argument_register_type,original offer context; not rerun
+__bpf_trace_migration_pte,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_migrate_pages_start,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_mm_migrate_pages,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_purge_vmap_area_lazy,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_free_vmap_area_noflush,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_alloc_vmap_area,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__zone_watermark_ok,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+early_memremap_pgprot_adjust,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+memfd_get_seals,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'shmem_mapping' [116] section: -2,current-source replay on ab1a7a3dd
+memfd_check_seals_mmap,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'shmem_mapping' [119] section: -2,current-source replay on ab1a7a3dd
+do_truncate,emit: source_prototype_layout,admission,libbpf: failed to find BTF for extern 'dentry_needs_remove_privs' [153] section: -2,current-source replay on ab1a7a3dd
+finish_no_open,emit: logical_argument_layout,admission,pointer store: field authority missing for func#2 type=41915 off=72 size=8,current-source replay on ab1a7a3dd
+generic_llseek_cookie,emit: logical_argument_layout,cold_link,execution_context,current-source replay on ab1a7a3dd
+backing_file_user_path,emit: source_prototype_layout,admission,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),current-source replay on ab1a7a3dd
+exact_lock,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+base_probe,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+count_strings_kernel,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+get_pipe_info,emit: source_prototype_layout,emit,native-entry: replacement_result_not_scalar_or_void,current-source replay on ab1a7a3dd
+__check_sticky,emit: logical_argument_layout,kernel-globals,Per-CPU initializer violates field obligation: current_task,current-source replay on ab1a7a3dd
+generic_permission,emit: logical_argument_layout,kernel-globals,Per-CPU initializer violates field obligation: current_task,current-source replay on ab1a7a3dd
+vfs_symlink,emit: logical_argument_layout,types,"unresolved indirect call in vfs_symlink: i32 (ptr, ptr, ptr, ptr) line=5657",current-source replay on ab1a7a3dd
+may_create_dentry,emit: logical_argument_layout,kernel-globals,Per-CPU initializer violates field obligation: current_task,current-source replay on ab1a7a3dd
+lookup_one_common,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'lookup_noperm_common' [87] section: -2,current-source replay on ab1a7a3dd
+d_lru_del,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+d_lru_add,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+__d_alloc,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+__bpf_trace_ctime,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_fill_mg_cmtime,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_ctime_ns_xchg,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+inode_set_ctime_to_ts,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+mode_strip_sgid,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,current-source replay on ab1a7a3dd
+iput,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+__inode_lru_list_add,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+in_group_or_capable,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [109] section: -2,current-source replay on ab1a7a3dd
+setattr_should_drop_sgid,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,current-source replay on ab1a7a3dd
+bad_inode_lookup,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+bad_inode_get_link,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+bad_inode_get_acl,emit: logical_result_layout,preparation,emit: logical_result_layout,original offer context; not rerun
+bad_inode_mkdir,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+bad_inode_rename2,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__file_ref_put_badval,emit: physical_result_register,preparation,emit: physical_result_register,original offer context; not rerun
+single_start,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+single_next,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+simple_write_begin,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+simple_transaction_release,emit: source_prototype_layout,admission,libbpf: failed to find BTF for extern 'free_pages' [74] section: -2,current-source replay on ab1a7a3dd
+simple_setattr,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'setattr_prepare' [109] section: -2,current-source replay on ab1a7a3dd
+simple_open,emit: source_prototype_layout,admission,pointer store: stored value is not a BTF pointer,current-source replay on ab1a7a3dd
+simple_inode_init_ts,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+generic_encode_ino32_fh,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+empty_dir_lookup,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+offset_dir_llseek,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'vfs_setpos' [134] section: -2,current-source replay on ab1a7a3dd
+__bpf_trace_writeback_work_class,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_writeback_write_inode_template,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_writeback_class,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_writeback_single_inode_template,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_writeback_sb_inodes_requeue,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_writeback_queue_io,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_writeback_pages_written,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_writeback_dirty_inode_template,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_writeback_inode_template,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_writeback_folio_template,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_writeback_bdi_register,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_wbc_class,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_global_dirty_state,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_bdi_dirty_ratelimit,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_balance_dirty_pages,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+user_page_pipe_buf_try_steal,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+vfsgid_in_group_p,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+make_vfsuid,emit: result_register_type,preparation,emit: result_register_type,original offer context; not rerun
+make_vfsgid,emit: result_register_type,preparation,emit: result_register_type,original offer context; not rerun
+from_vfsuid,emit: result_register_type,preparation,emit: result_register_type,original offer context; not rerun
+from_vfsgid,emit: result_register_type,preparation,emit: result_register_type,original offer context; not rerun
+pidfd_pid,emit: source_prototype_layout,emit,native-entry: replacement_result_not_scalar_or_void,current-source replay on ab1a7a3dd
+pidfs_put_data,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+maximum_alignment,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+show_map,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+pagemap_open,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'proc_mem_open' [405] section: -2,current-source replay on ab1a7a3dd
+proc_alloc_inode,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+tgid_pidfd_to_pid,emit: source_prototype_layout,emit,native-entry: replacement_result_not_scalar_or_void,current-source replay on ab1a7a3dd
+mem_open,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'proc_mem_open' [411] section: -2,current-source replay on ab1a7a3dd
+auxv_open,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'proc_mem_open' [411] section: -2,current-source replay on ab1a7a3dd
+environ_open,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'proc_mem_open' [411] section: -2,current-source replay on ab1a7a3dd
+proc_set_user,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+kernfs_root,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+set_tracefs_inode_owner,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+tracefs_alloc_inode,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+tracefs_drop_inode,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_cap_capable,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+lockref_put_return,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__rhltable_init_noprof,emit: poison_control,preparation,emit: poison_control,original offer context; not rerun
+__genradix_ptr,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+_parse_integer_fixup_radix,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+reciprocal_value_adv,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+reciprocal_value,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+ioport_map,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+devm_of_iomap,replacement_result_not_scalar_or_void,native_entry_report,replacement_result_not_scalar_or_void,original offer context; not rerun
+zstd_reset_dstream,emit: logical_argument_layout,admission,libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2,current-source replay on ab1a7a3dd
+ZSTD_createDCtx,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+ZSTD_createDStream,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+ZSTD_dParam_getBounds,emit: native_omits_used_formal,preparation,emit: native_omits_used_formal,original offer context; not rerun
+__wrmsr_safe_on_cpu,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_msr_trace_class,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_pcie_ltssm_state_transition,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_pcie_link_event,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_pci_hp_event,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+vgacon_build_attr,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+acpi_map_vaddr_lookup,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+acpi_get_first_physical_node,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+acpi_check_serial_bus_slave,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+map_lsapic_id,emit: result_register_type,preparation,emit: result_register_type,original offer context; not rerun
+param_get_event_clearing,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+ec_parse_io_ports,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+acpi_platform_resource_count,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+param_get_trace_state,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+acpi_ns_get_max_depth,native-entry: emitted_native_contract_argument_2,preparation,native-entry: emitted_native_contract_argument_2,original offer context; not rerun
+thermal_get_trend,emit: opaque_address_access,preparation,emit: opaque_address_access,original offer context; not rerun
+pnp_eisa_id_to_string,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+pnpacpi_count_resources,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+tty_devnode,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+tty_port_link_wq,emit: logical_argument_layout,emit,logical_argument_layout,current-source replay on ab1a7a3dd
+n_null_read,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+pts_unix98_lookup,emit: source_prototype_layout,admission,libbpf: failed to find BTF for extern 'mutex_lock': -2,current-source replay on ab1a7a3dd
+ptm_unix98_lookup,emit: logical_argument_layout,emit,native-entry: replacement_result_not_scalar_or_void,current-source replay on ab1a7a3dd
+getconsxy,native-entry: emitted_native_contract_argument_1,preparation,native-entry: emitted_native_contract_argument_1,original offer context; not rerun
+serial8250_suspend,emit: argument_register_type,preparation,emit: argument_register_type,original offer context; not rerun
+mem_devnode,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+fast_mix,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+device_pm_move_to_tail,image-link: 7,preparation,image-link: 7,original offer context; not rerun
+internal_container_klist_get,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+cache_get_priv_group,native-entry: emitted_native_contract_result,preparation,native-entry: emitted_native_contract_result,original offer context; not rerun
+__bpf_trace_devres,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+serio_match_port,emit: outer emit rc1; inner command rc0; root cause unresolved,preparation,emit: outer emit rc1; inner command rc0; root cause unresolved,original offer context; not rerun
+atkbd_reset_state,emit: physical_result_register,preparation,emit: physical_result_register,original offer context; not rerun
+atkbd_set_leds,emit: physical_result_register,preparation,emit: physical_result_register,original offer context; not rerun
+trackpoint_sync,emit: physical_result_register,preparation,emit: physical_result_register,original offer context; not rerun
+trackpoint_update_bit,emit: physical_result_register,preparation,emit: physical_result_register,original offer context; not rerun
+rtc_tm_to_ktime,emit: nonregister_argument,preparation,emit: nonregister_argument,original offer context; not rerun
+__bpf_trace_thermal_zone_trip,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_thermal_temperature,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+__bpf_trace_cdev_update,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+cpufreq_table_index_unsorted,emit: instruction bindings refuse,preparation,emit: instruction bindings refuse,original offer context; not rerun
+cpufreq_frequency_table_get_index,emit: outer emit rc1; inner command rc0; root cause unresolved,preparation,emit: outer emit rc1; inner command rc0; root cause unresolved,original offer context; not rerun
+floor_freq_visibility,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun
+__bpf_trace_amd_pstate_perf,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_amd_pstate_epp_perf,emit: native_register_limit,preparation,emit: native_register_limit,original offer context; not rerun
+__bpf_trace_amd_pstate_cppc_req2,native-entry: emitted_native_contract_argument_0,preparation,native-entry: emitted_native_contract_argument_0,original offer context; not rerun
+intel_pstate_disable_hwp_interrupt,native-text-variants: 1,preparation,native-text-variants: 1,original offer context; not rerun

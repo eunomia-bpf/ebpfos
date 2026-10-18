@@ -1,0 +1,40 @@
+function,stage,group,reason
+generic_setlease,emit,missing_source_or_native_entry,missing_source_or_native_entry
+generic_llseek_cookie,cold_link,cold_link:execution_context,execution_context
+tty_port_link_wq,emit,logical_argument_layout,logical_argument_layout
+ptm_unix98_lookup,emit,pointer_or_nonscalar_result,native-entry: replacement_result_not_scalar_or_void
+phys_mem_access_prot,source-intake,source_snapshot_missing_header,/workspaces/repository/.build/rt-entry-classes-20261018-02/kernel-source/arch/x86/mm/pat/memtype.c:62:10: fatal error: '../mm_internal.h' file not found
+bpf_mark_reg_unknown_imprecise,admission,invalid_memory_access,R1 invalid mem access 'trusted_ptr_or_null_'
+init_func_state,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'tnum_const' [165] section: -2
+coerce_reg_to_size_sx,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'tnum_const' [43] section: -2
+coerce_subreg_to_size_sx,codegen,backend_aggregate_return,only small returns supported
+zext_32_to_64,codegen,backend_aggregate_return,only small returns supported
+regs_refine_cond_op,codegen,backend_aggregate_return,only small returns supported
+mark_ptr_not_null_reg,admission,invalid_memory_access,R1 invalid mem access 'scalar'
+__mark_reg_unknown,admission,invalid_memory_access,R2 invalid mem access 'trusted_ptr_or_null_'
+mark_reg_invalid,admission,invalid_memory_access,R2 invalid mem access 'trusted_ptr_or_null_'
+set_user_ringbuf_callback_state,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'tnum_const' [166] section: -2
+set_callee_state,admission,pointer_store_field_authority,pointer store: field authority missing for func#1 type=33677 off=120 size=1
+__reg_deduce_bounds,codegen,backend_aggregate_return,only small returns supported
+__update_reg32_bounds,codegen,backend_aggregate_return,only small returns supported
+shmem_writeout,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'folio_mark_dirty' [122] section: -2
+shmem_file_open,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'generic_file_open' [732] section: -2
+memfd_get_seals,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'shmem_mapping' [116] section: -2
+shmem_create,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'shmem_mknod' [146] section: -2
+memfd_check_seals_mmap,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'shmem_mapping' [119] section: -2
+finish_no_open,admission,pointer_store_field_authority,pointer store: field authority missing for func#2 type=41915 off=72 size=8
+__check_sticky,kernel-globals,percpu_initializer_obligation,Per-CPU initializer violates field obligation: current_task
+generic_permission,kernel-globals,percpu_initializer_obligation,Per-CPU initializer violates field obligation: current_task
+may_create_dentry,kernel-globals,percpu_initializer_obligation,Per-CPU initializer violates field obligation: current_task
+vfs_symlink,types,unresolved_indirect_call,"unresolved indirect call in vfs_symlink: i32 (ptr, ptr, ptr, ptr) line=5657"
+lookup_one_common,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'lookup_noperm_common' [87] section: -2
+mode_strip_sgid,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2
+in_group_or_capable,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [109] section: -2
+setattr_should_drop_sgid,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2
+offset_dir_llseek,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'vfs_setpos' [134] section: -2
+simple_setattr,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'setattr_prepare' [109] section: -2
+pagemap_open,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'proc_mem_open' [405] section: -2
+mem_open,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'proc_mem_open' [411] section: -2
+auxv_open,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'proc_mem_open' [411] section: -2
+environ_open,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'proc_mem_open' [411] section: -2
+zstd_reset_dstream,admission,unregistered_native_callee,libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2

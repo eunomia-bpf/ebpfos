@@ -48,7 +48,11 @@ current-image load. The final `runtime.linked_here` count comes from checked
 runtime acknowledgements,with per-call costs left unmeasured.
 For a retained original-source list, use `python3 tools/rt.py source --help`;
 the [source pipeline](../../runtime/SOURCE.md) compiles, verifies, prepares and
-links through this same named service. Retained bitcode with image-local
+links through this same named service. If retained prototypes or headers predate
+the execution image, replay the configured unmodified C with `--source-tree`
+rather than bypassing the entry layout checks. The [complete layout refusal
+classes](../rt-live/entry-classes-20261018-02-analysis.md) use this same command
+and report every name, including earlier compiler/admission stops. Retained bitcode with image-local
 bindings takes `--source-btf ORIGINAL_VMLINUX` alongside the execution
 `--btf VMLINUX`, so the existing typed image linker resolves them before
 lowering. The [file/pipe cohort](../rt-live/file-arrivals-analysis.md) exercises

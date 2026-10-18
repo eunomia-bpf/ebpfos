@@ -1,0 +1,2 @@
+previous_union,new_count,new_names,linked_union,offered,prepared,linked_here,refused,scope
+3501,11,assign_scalar_id_before_mov;attach_type_to_prog_type;bpf_link_inc;bpf_token_allow_prog_type;check_css_task_iter_allowlist;mem_lseek;nonseekable_open;null_lseek;pipe_clear_nowait;stream_open;tty_hung_up_p,3512,50,12,11,39,checked named-cohort union; not simultaneous whole-image activation

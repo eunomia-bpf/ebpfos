@@ -1,0 +1,12 @@
+function,calls
+attach_type_to_prog_type,0
+bpf_link_inc,0
+assign_scalar_id_before_mov,0
+check_css_task_iter_allowlist,0
+bpf_token_allow_prog_type,0
+stream_open,0
+nonseekable_open,0
+pipe_clear_nowait,0
+mem_lseek,0
+tty_hung_up_p,0
+null_lseek,0
