@@ -362,3 +362,22 @@ device_add_attrs,18554,"native-boundary: {""native_entries"":#,""native_bodies""
 device_link_add,18565,"native-boundary: native inline get_current in device_link_add: refused frame: non-scalar, computational or ",native-boundary: outside original function lacks a checked native binding,dev_set_name;device_initialize;device_link_init_status
 device_is_dependent,18567,native-boundary,native-boundary: outside original function lacks a checked native binding,device_for_each_child
 device_reorder_to_tail,18569,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,device_for_each_child
+device_move,18578,"native-boundary: native inline arch_atomic_fetch_add in device_move: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,device_move_class_links;devices_kset_move_after;devices_kset_move_before;kobject_move
+device_move_class_links,18579,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kernfs_remove_by_name_ns
+device_link_remove,18591,"native-boundary: native inline get_current in device_link_remove: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,device_link_put_kref
+device_link_del,18593,"native-boundary: native inline get_current in device_link_del: refused frame: non-scalar, computational or ",native-boundary: outside original function lacks a checked native binding,device_link_put_kref
+device_for_each_child_reverse_from,18594,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,klist_prev
+device_for_each_child_reverse,18595,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,klist_prev
+device_destroy,18597,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,class_find_device;device_match_devt
+_dev_warn,18608,native-boundary,native-boundary: outside original function lacks a checked native binding,__dev_printk
+_dev_printk,18611,native-boundary,native-boundary: outside original function lacks a checked native binding,__dev_printk
+_dev_notice,18612,native-boundary,native-boundary: outside original function lacks a checked native binding,__dev_printk
+_dev_info,18613,native-boundary,native-boundary: outside original function lacks a checked native binding,__dev_printk
+_dev_emerg,18614,native-boundary,native-boundary: outside original function lacks a checked native binding,__dev_printk
+_dev_crit,18615,native-boundary,native-boundary: outside original function lacks a checked native binding,__dev_printk
+_dev_alert,18616,native-boundary,native-boundary: outside original function lacks a checked native binding,__dev_printk
+__root_device_register,18617,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,dev_set_name;device_initialize;root_device_release
+__initstub__kmod_core__558_1293_sync_state_resume_initcall7,18619,native-boundary,native-boundary: outside original function lacks a checked native binding,device_links_supplier_sync_state_resume
+__initstub__kmod_core__548_729_devlink_class_init2,18623,native-boundary,native-boundary: outside original function lacks a checked native binding,devlink_class_init
+devlink_class_init,18624,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,class_interface_register;class_register;class_unregister
+fwnode_links_purge,18629,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fwnode_links_purge_consumers

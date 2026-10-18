@@ -8,7 +8,7 @@ ebpfos_effect_current,28,P
 kernfs_put,28,P
 smp_call_function_single,28,P
 __btf_verifier_log_type,26,P
-kernfs_remove_by_name_ns,25,P
+kernfs_remove_by_name_ns,26,P
 acpi_os_printf,22,P
 atomic_notifier_call_chain,21,P
 logfc,21,P
@@ -39,7 +39,9 @@ btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 simple_read_from_buffer,13,P
 btf_type_id_size,12,P
+dev_set_name,12,P
 device_for_each_child,12,P
+device_initialize,12,P
 perf_event_ctx_lock_nested,12,P
 simple_strtoull,12,P
 xa_load,12,P
@@ -48,8 +50,6 @@ acpi_dev_for_one_check,11,P
 acpi_trip_temp,11,P
 bpf_iter_run_prog,11,P
 bpf_map_init_from_attr,11,P
-dev_set_name,11,P
-device_initialize,11,P
 get_option,11,P
 nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
@@ -71,6 +71,7 @@ perf_iterate_sb,9,P
 swiotlb_bounce,9,P
 __bitmap_weight,8,P
 __btf_type_int_is_regular,8,P
+__dev_printk,8,P
 __get_pfnblock_flags_mask,8,P
 __htab_map_lookup_and_delete_batch,8,P
 __vunmap_range_noflush,8,P
@@ -296,6 +297,7 @@ chacha_block_generic,4,P
 check_ids,4,P
 check_mem_access,4,P
 chmod_common,4,P
+class_register,4,P
 clear_selection,4,P
 clockevents_config,4,P
 compare_pnp_id,4,P
@@ -489,7 +491,8 @@ card_remove,3,P
 card_remove_first,3,P
 check_mem_region_access,3,P
 chown_common,3,P
-class_register,3,P
+class_find_device,3,P
+class_unregister,3,P
 cleanup_mnt,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
@@ -988,8 +991,6 @@ check_ram_in_range_map,2,P
 check_timeout,2,P
 check_tty_count,2,P
 chip_data_update,2,P
-class_find_device,2,P
-class_unregister,2,P
 cleanup,2,P
 clear_buffer_attributes,2,P
 clear_ftrace_pids,2,P
@@ -1036,6 +1037,8 @@ destroy_super_work,2,P
 destroy_unused_super,2,P
 determine_cpu_tsc_frequencies,2,P
 device_create,2,P
+device_link_put_kref,2,P
+device_match_devt,2,P
 devm_ioport_map_release,2,P
 devm_memremap_release,2,P
 devm_region_release,2,P
@@ -1173,6 +1176,7 @@ futex_ref_is_dead,2,P
 futex_requeue,2,P
 futex_wait,2,P
 futex_wake_mark,2,P
+fwnode_links_purge_consumers,2,P
 generic_fadvise,2,P
 generic_smp_call_function_single_interrupt,2,P
 get_active_temp,2,P
@@ -1246,6 +1250,7 @@ kfifo_copy_from_user,2,P
 kfifo_copy_to_user,2,P
 kfifo_out_copy_r,2,P
 kill_proc_info,2,P
+klist_prev,2,P
 kobj_ns_drop,2,P
 kobject_add,2,P
 kpage_read,2,P
@@ -1666,7 +1671,6 @@ __cpuhp_state_remove_instance,1,P
 __d_free,1,P
 __d_free_external,1,P
 __dec_zone_state,1,P
-__dev_printk,1,P
 __do_trace_alarmtimer_cancel,1,P
 __do_trace_alarmtimer_fired,1,P
 __do_trace_alarmtimer_start,1,P
@@ -2375,6 +2379,7 @@ check_xtile_data_against_struct,1,P
 child_wait_callback,1,P
 chr_dev_init,1,P
 chrdev_show,1,P
+class_interface_register,1,P
 clean_sort_range,1,P
 clear_all_pkt_pointers,1,P
 clear_caller_saved_regs,1,P
@@ -2504,9 +2509,13 @@ device_check_offline,1,P
 device_find_child,1,P
 device_link_init_status,1,P
 device_link_release_fn,1,P
+device_links_supplier_sync_state_resume,1,P
 device_match_acpi_dev,1,P
-device_match_devt,1,P
+device_move_class_links,1,P
+devices_kset_move_after,1,P
+devices_kset_move_before,1,P
 devkmsg_emit,1,P
+devlink_class_init,1,P
 devm_arch_io_free_memtype_wc_release,1,P
 devm_arch_phys_ac_add_release,1,P
 devm_attr_group_remove,1,P
@@ -2816,7 +2825,6 @@ futex_wait_requeue_pi,1,P
 futex_wait_restart,1,P
 futex_wait_setup,1,P
 futex_wake_op,1,P
-fwnode_links_purge_consumers,1,P
 fwnode_property_read_bool,1,P
 fwspec_to_domain,1,P
 ged_shutdown,1,P
@@ -3074,6 +3082,7 @@ knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 kobj_ns_current_may_mount,1,P
 kobj_ns_grab_current,1,P
+kobject_move,1,P
 kobject_rename,1,P
 kstrtoint_from_user,1,P
 kstrtos8,1,P
@@ -3556,6 +3565,7 @@ ring_buffer_subbuf_order_set,1,P
 ring_buffer_unmap,1,P
 romchecksum,1,P
 romsignature,1,P
+root_device_release,1,P
 rotate_ctx,1,P
 rt_mutex_futex_unlock,1,P
 rt_mutex_handle_deadlock,1,P
