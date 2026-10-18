@@ -89,7 +89,14 @@ starting a separate guest per function. Unobserved individual function
 differentials remain unmeasured.
 Reports parse verifier diagnostics for actual admission refusals;later native
 entry/link refusals retain their acknowledged stage,reason and errno. A
-successful candidate verifier log is not a link-failure explanation.
+successful candidate verifier log is not a link-failure explanation. Source
+admission and replacement admission can use different program contexts; every
+replacement is reloaded in its actual context. A KOperation registration error
+can mean that an existing descriptor is excluded in that context. Resolve its
+BTF ID against the execution image before calling it a missing instruction.
+Cold ABI diagnostics retain native/compiled type chains. Fixed byte views accept
+only bounded scalar-only native storage; opaque pointers do not establish a
+stronger typed-pointer contract.
 
 `batch` defaults to the named service. One snapshot performs link-all, unlink,
 and two rollbacks. Multiple `--snapshot` arguments offer new/changed candidates

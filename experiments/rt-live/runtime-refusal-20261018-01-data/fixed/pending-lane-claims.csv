@@ -1,0 +1,3 @@
+source,status,detail
+experiments/u-imports/store-widths-20261018/live/functions.csv,lane entry claim lacks checked cohort; no link or witness credit,x86_default_set_root_pointer
+experiments/u-imports/store-widths-20261018/outcomes.csv,lane entry claim lacks checked cohort; no link or witness credit,x86_default_set_root_pointer

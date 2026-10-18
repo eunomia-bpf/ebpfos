@@ -1,0 +1,4 @@
+category,functions,scope
+native_void_to_stronger_pointer,192,same214 admitted objects;209 still refused
+fixed_array_incompatible_or_too_large,10,same214 admitted objects;209 still refused
+compiled_void_pointer_erasure,7,same214 admitted objects;209 still refused

@@ -157,3 +157,22 @@ the final cohort. None is a compiler/verifier failure or a passing applet claim.
 
 
 The [October18 source-scope intake comparison/CSVs](../../experiments/p-asm-files/scope-intake-20261018/analysis.md) withdraws automatic profile discovery after5 complete-load losses across33 real scheduler bodies. Stock scope substitution alone does not model native preemption transfers;do not add guessed cleanup or native caller floors. A required argument check can move before exact stock no-argument openers only across pure instructions in the same straight-line block. Opaque calls,memory and CFG edges stop motion;loaded pointers remain checked at use. The matched guard change advances2/admit1/lost0,links1 scheduler body with0 new names;66 actual verdicts replay. Default5 admissions/11 object bytes retain. Record explicit source profiles,resolve their paths before changing compiler cwd,and distinguish this source cut from WK optimized IR.
+
+
+## Source admission and replacement registration are separate (2026-10-18)
+
+The [RT instruction-context replay](../../experiments/rt-live/runtime-refusal-20261018-01-analysis.md)
+retains49 successful source admissions whose replacement loads reject an existing
+KOperation ID. Resolving the actual image IDs separates28 MSR operations,15
+per-CPU operations and six core instructions:the first filter is syscall-only,
+the per-CPU filters also permit raw tracepoints,and some core sets have no
+replacement registration. An error saying not registered can therefore describe
+an execution-domain restriction rather than an absent descriptor.
+
+A checked replacement-domain extension for existing descriptor/proof-service
+members subsequently links26 functions together,with native-equal bounded
+workloads and exact rollback. Sampled entries record zero calls,so this is
+linking evidence,not new witnessed execution or a timing result. The verifier
+and cold closure checks remain unchanged;the91 historical pointer-result
+refusals and remaining per-CPU/core restrictions are not bypassed. Source
+admission in a different program context cannot replace the live load check.

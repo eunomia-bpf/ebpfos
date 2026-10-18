@@ -85,3 +85,10 @@ compiler/runtime tools,the frozen shared framework and native-unit metadata
 remain for the next scoped runtime repair;the small source-union input remains
 until its caller-connection extract is pushed. Two RT build roots remain,each
 under3GB. [Retirement](entry-contract-20261018-01-data/retirement.csv).
+
+The209 residual ABI refusals on the matched214-object host comparison separate
+into192 native void pointers requiring stronger compiled pointer contracts
+(including183 trace callbacks),ten incompatible/oversized fixed views,and seven
+compiled void-pointer erasures. These remain refusals rather than widening
+entry contracts from register width alone.
+[Residual classes](entry-contract-20261018-01-data/residual-abi-classes.csv).

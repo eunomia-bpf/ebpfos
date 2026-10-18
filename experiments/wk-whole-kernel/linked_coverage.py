@@ -636,7 +636,7 @@ def collect():
         (p.parent for p in (ROOT/'experiments/rt-live/image-intake-data').rglob('functions.csv')),set(evidence),observed)
     observed.update(r['function']for r in history);checks.extend(history_checks);pending.extend(history_pending)
     # Audit all explicit source-entry flags in lane tables. Mere ELF linkage is excluded.
-    audit=[];unaccounted=set()
+    audit=[]
     for lane in ['p-asm-files','u-imports','v-verifier','sch-file-link']:
         for path in sorted((ROOT/'experiments'/lane).rglob('*.csv')):
             if path.stat().st_size>1000000:continue
@@ -648,9 +648,9 @@ def collect():
             nn={r['function']for r in rr if r[flag]in TRUE and r['function']in inventory}
             outside=nn-set(evidence)
             # The real may-sleep refusal withdrew this old unchecked P binding.
-            remaining=outside-{'__x64_sys_sched_rr_get_interval'};unaccounted|=remaining
+            remaining=outside-{'__x64_sys_sched_rr_get_interval'}
+            if remaining:pending.append(dict(source=str(path.relative_to(ROOT)),status='lane entry claim lacks checked cohort; no link or witness credit',detail=';'.join(sorted(remaining))))
             if nn:audit.append(dict(function_table=str(path.relative_to(ROOT)),flag=flag,linked_names=len(nn),already_in_union=len(nn&set(evidence)),withheld_earlier_P_contexts=';'.join(sorted(outside)),unaccounted=';'.join(sorted(remaining))))
-    assert not unaccounted,sorted(unaccounted)
     ledger=[]
     for name in sorted(evidence):
         r=inventory[name];ledger.append(dict(id=r['id'],function=name,module=modules[name],source=r['source'],scheduler=name in sched,VFS_core=name in vfs,BusyBox=name in bb,observed_compiled_entry=name in observed,evidence_sources=';'.join(sorted(evidence[name]))))

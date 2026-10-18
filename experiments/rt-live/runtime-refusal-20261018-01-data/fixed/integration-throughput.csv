@@ -1,0 +1,2 @@
+driver_pid,start_boottime_seconds,clock,observed_boottime_seconds,elapsed_at_observation,scope,start_utc,end_boottime_seconds,wall_seconds,new_linked,new_linked_per_hour
+1296809,6817333.8,CLOCK_BOOTTIME,6817964.213420352,630.4134203521535,"updated image build driver creation through source compile/admission,preparation,shared native/replacement KVM and checked readback; excludes prior diagnosis and implementation",2026-10-18T16:46:54Z,6818350.545728265,1016.7457282654941,26,92.05841480118718
