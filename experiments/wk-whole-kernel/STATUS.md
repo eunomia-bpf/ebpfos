@@ -25,7 +25,7 @@ Earlier [pipe/exec trials](../eval/pipe-exec-global/analysis.md):exec0.981×/1.0
 
 [Memory per-process specialization](../eval/mmap-offset-specialization/analysis.md):4 KVM boots/600 SQLite jobs,100642 compiled calls,zero peer/native hits. SQLite1.1% faster forward/1.7%slower reverse;**no repeatable gain**. Common static-alloca repair passes11 host tests;all6 graphs retire,0new names.
 
-Open-boundary whole image: **4,253 own admitted /10,669 compiled /20,224 completed of20,965**;741 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **4,263 own admitted /10,698 compiled /20,288 completed of20,965**;677 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 

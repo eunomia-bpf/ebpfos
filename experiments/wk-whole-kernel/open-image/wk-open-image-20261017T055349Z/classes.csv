@@ -1,13 +1,13 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,2212,P
-native-boundary,2201,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1847,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,2232,P
+native-boundary,2207,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1852,V
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1756,U
-ownership: # must be referenced or trusted,913,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,893,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,856,V
+ownership: # must be referenced or trusted,920,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,895,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,857,V
 pointer_provenance: # invalid mem access 'scalar',439,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),353,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),358,V
 other: pointer store: destination is not writable,228,V
 codegen: unsupported argument ABI,183,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",176,V
@@ -15,8 +15,8 @@ codegen: unsupported argument ABI,183,V
 other: # type=scalar expected=fp,142,V
 memory_bounds: access beyond BTF type bounds,135,V
 unresolved_symbol: unresolved extern or call binding,123,P
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,111,U
 other: # cannot write into rdonly_untrusted_mem,111,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,110,U
 btf_metadata: pointer store: stored value is not a BTF pointer,107,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",101,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",96,V
@@ -30,7 +30,7 @@ types: LLVM ERROR: unresolved indirect call target set before BPF code generatio
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,47,V
 pointer_provenance: # invalid mem access '<symbol>',43,V
 verifier_limit: The sequence of # jumps is too complex.,38,U
-other: kernel function kfree args## pointer type UNKNOWN  is not supported,36,V
+other: kernel function kfree args## pointer type UNKNOWN  is not supported,37,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),35,V
 "native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",32,V
@@ -42,9 +42,9 @@ assembly: pointer exchange requires source alignment and typed pointer storage,3
 return_abi: At subprogram exit the register # is not a scalar value (map_value),28,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),27,V
 lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,24,U
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,22,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,22,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,21,V
-offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,21,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,20,U
 other: # is not a scalar,20,V
 pointer_provenance: # bitwise operator &= on pointer prohibited,17,V
@@ -52,10 +52,10 @@ btf_metadata: pointer store: incompatible BTF pointee,16,V
 other: pointer store: immediate is not a nullable null pointer,16,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),16,V
 offset_bounds: value -# makes mem pointer be out of bounds,15,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),15,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),15,V
 native-reconcile: unresolved compiler packet ABI at native boundary,14,V
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,14,V
-return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),14,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 call_structure: recursive call,13,SC
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",13,V
@@ -753,6 +753,7 @@ native-boundary: native inline get_current in attribute_container_device_trigger
 "native-boundary: native inline get_current in cpufreq_unregister_notifier: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline get_current in cpuidle_pause: refused frame: non-scalar, computational or mu",1,V
 "native-boundary: native inline get_current in cpuidle_pause_and_lock: refused frame: non-scalar, computatio",1,V
+"native-boundary: native inline get_current in cpuidle_register_governor: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline get_current in cpuidle_unregister_driver: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline get_current in cpumask_store: refused frame: non-scalar, computational or mu",1,V
 "native-boundary: native inline get_current in create_dyn_event: refused frame: non-scalar, computational or",1,V
@@ -993,6 +994,7 @@ native-boundary: native inline get_current in hybrid_refresh_cpu_capacity_scalin
 "native-boundary: native inline get_current in pnp_disable_dev: refused frame: non-scalar, computational or ",1,V
 "native-boundary: native inline get_current in pnp_register_card_driver: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline get_current in pnp_register_protocol: refused frame: non-scalar, computation",1,V
+"native-boundary: native inline get_current in poll_idle: refused frame: non-scalar, computational or multi-",1,V
 "native-boundary: native inline get_current in poll_initwait: refused frame: non-scalar, computational or mu",1,V
 native-boundary: native inline get_current in power_supply_deferred_register_work: refused frame: non-scala,1,V
 "native-boundary: native inline get_current in prepare_ftrace_return: refused frame: non-scalar, computation",1,V
@@ -1055,6 +1057,7 @@ native-boundary: native inline get_current in power_supply_deferred_register_wor
 "native-boundary: native inline get_current in setup_per_zone_wmarks: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in shmem_falloc_wait: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in shmem_inode_acct_blocks: refused frame: non-scalar, computati",1,V
+"native-boundary: native inline get_current in show_available_governors: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline get_current in srcu_barrier: refused frame: non-scalar, computational or mul",1,V
 "native-boundary: native inline get_current in srcu_expedite_current: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in stack_trace_save: refused frame: non-scalar, computational or",1,U
@@ -1063,6 +1066,7 @@ native-boundary: native inline get_current in power_supply_deferred_register_wor
 "native-boundary: native inline get_current in stack_trace_save_user: refused frame: non-scalar, computation",1,U
 "native-boundary: native inline get_current in states_show: refused frame: non-scalar, computational or mult",1,V
 "native-boundary: native inline get_current in step_wise_manage: refused frame: non-scalar, computational or",1,V
+"native-boundary: native inline get_current in store_current_governor: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline get_current in store_hwp_dynamic_boost: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline get_current in store_status: refused frame: non-scalar, computational or mul",1,V
 "native-boundary: native inline get_current in strncpy_from_kernel_nofault: refused frame: non-scalar, compu",1,V
