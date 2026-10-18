@@ -1,0 +1,4 @@
+phase,preceding_rows,references,result,receipt
+baseline-pre-run,2484,7452,SHA256 matches prior pushed Batch35 goldens,results/rt-image-intake-20261017-01/batch-36/baseline-pre-run.json.gz
+post-normal-reference-check,2484,7452,SHA256 matches prior pushed Batch35 goldens,results/rt-image-intake-20261017-01/batch-36/post-normal-reference-check.json.gz
+post-final-reference-check,2484,7452,SHA256 matches prior pushed Batch35 goldens,results/rt-image-intake-20261017-01/batch-36/post-final-reference-check.json.gz

@@ -1,0 +1,5 @@
+scope,prior,current,gain,active_together
+common all entries,2484,2494,10,True
+common outside kernel/ebpfos,2439,2449,10,True
+common L1 kernel/ebpfos,45,45,0,True
+historical named union,2576,2586,10,False

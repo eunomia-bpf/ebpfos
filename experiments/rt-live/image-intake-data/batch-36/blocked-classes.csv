@@ -1,0 +1,5 @@
+function,stage,failure_class,owner,reason
+acpi_ac_exit,host preparation,outside_live_core_text,P/RT,native-entry: outside_live_core_text
+acpi_button_exit,host preparation,outside_live_core_text,P/RT,native-entry: outside_live_core_text
+acpi_container_init,host preparation,outside_live_core_text,P/RT,native-entry: outside_live_core_text
+acpi_fan_driver_exit,host preparation,outside_live_core_text,P/RT,native-entry: outside_live_core_text

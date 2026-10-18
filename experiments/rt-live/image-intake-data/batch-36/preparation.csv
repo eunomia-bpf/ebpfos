@@ -1,0 +1,15 @@
+function,module,status,stage,reason,diagnostic
+acpi_ac_exit,drivers/acpi,native,emit,native-entry: outside_live_core_text,{}
+acpi_button_exit,drivers/acpi,native,emit,native-entry: outside_live_core_text,{}
+acpi_container_init,drivers/acpi,native,emit,native-entry: outside_live_core_text,{}
+acpi_fan_driver_exit,drivers/acpi,native,emit,native-entry: outside_live_core_text,{}
+acpi_hw_read_multiple,drivers/acpi/acpica,emitted,,,{}
+acpi_hw_write_multiple,drivers/acpi/acpica,emitted,,,{}
+acpi_processor_get_bios_limit,drivers/acpi,emitted,,,{}
+acpi_processor_throttling_init,drivers/acpi,emitted,,,{}
+acpi_scan_add_handler,drivers/acpi,emitted,,,{}
+acpi_scan_hotplug_enabled,drivers/acpi,emitted,,,{}
+acpi_scan_lock_acquire,drivers/acpi,emitted,,,{}
+acpi_scan_lock_release,drivers/acpi,emitted,,,{}
+acpi_unlock_hp_context,drivers/acpi,emitted,,,{}
+phys_package_first_cpu,drivers/acpi,emitted,,,{}

@@ -2574,3 +2574,90 @@ completed duplicates retire only after this evidence is pushed;canonical
 artifacts and two reusable RT build roots stay.
 
 After `58cd5cebc` was pushed,[retirement](image-intake-data/batch-35/retirement.csv) removed 41,637 completed raw/build files/251,547,648 allocated bytes across10 owned paths. Inventory was persisted before deletion. Raw directory citations above are now historical;all7,452 current canonical object/authority/final-IR references,prior/current manifests,quarantine,three before/after readbacks,two image pairs and all replay archives remain hash-identical. All21 retained ZIPs passed CRC. [Readback checks](image-intake-data/batch-35/retirement-checks.csv). No live reader or foreign path was removed;two reusable RT roots remain below3GiB.
+
+### Batch36: apply the next bounded arrival cut after closing unsupported transport
+
+**2,494 jointly linked entries (+10); 2,449 outside project
+`kernel/ebpfos`, L1 45; scheduler 272, canonical BusyBox 149/1,012.**
+A maximum 16-offer preparation freezes 14 fresh completed WK offers and emits 10.
+Four init/exit-text entries refuse `outside_live_core_text` and are left unbound.
+The earlier read-only diagnosis saw 11 fresh names;three arrived before the
+preparation snapshot was frozen. There are no fresh scheduler or canonical
+BusyBox names in this snapshot. All 2,484 preceding residents are preserved;
+10 new originals link at their own real Linux entries with the existing
+on-demand framework. Newly emitted but unlinked: 0,with actual load/cold
+refusals retained in the arm tables. No function-specific adapter or new rule
+is introduced. [Functions](image-intake-data/batch-36/functions.csv),
+[selection](image-intake-data/batch-36/selection.csv),
+[preparation](image-intake-data/batch-36/preparation.csv),
+[host refusal classes](image-intake-data/batch-36/blocked-classes.csv).
+
+Separate native,normal and forced-rollback KVM boots return 0/errors 0.
+Both switched arms activate and restore 2,494 entries through
+21/21 quiescent journals. All 185,764
+entry-byte checks match their actual resolved targets. Native has no replacement
+targets. Native/normal/forced complete 2/345/348 BusyBox blocks,with every complete body native-equal and 384 checked successful
+scheduler yields per block. The final normal cohort has
+2 complete blocks. Partial tails
+(0 normal/139
+forced bytes) are excluded. Observed ECHILD precedes binding restoration and
+program release for the controller-owned workload in every arm. This is a
+separate native boot of the same L1-enabled image,not a separately built stock
+kernel. [Arms](image-intake-data/batch-36/arms.csv),
+[workload](image-intake-data/batch-36/workload.csv),
+[yields](image-intake-data/batch-36/workload-yields.csv),
+[drain](image-intake-data/batch-36/workload-retirement.csv),
+[journals](image-intake-data/batch-36/journals-parts.csv),
+[entry bytes](image-intake-data/batch-36/entry-byte-parts.csv),
+[images](image-intake-data/batch-36/images.csv).
+
+New roots record 0 actual compiled calls across 0 of 10 arrivals
+in the normal guest,which runs BusyBox and CPU-hotplug control. Counts do not
+attribute a call to BusyBox alone. 10 new roots receive linked-only
+credit. Per-function semantic differentials and median/tail costs remain
+unknown;whole-workload equality is narrower evidence. No new timing study ran.
+All 50 removable observer attachments succeed;all reported
+recursion misses are 0. Static JIT/native/caller machine-code comparisons are
+retained without a latency claim.
+[Calls](image-intake-data/batch-36/observed-arrivals.csv),
+[cost cells](image-intake-data/batch-36/sampled-costs.csv),
+[differential cells](image-intake-data/batch-36/sampled-differentials.csv),
+[static counts](image-intake-data/batch-36/code-counts.csv).
+
+All 7,452 preceding canonical object/authority/final-IR references match pushed
+Batch35 goldens before any Batch36 boot,after normal and after forced rollback.
+The three receipts remain separate. Exact compiler binaries match the preceding
+replay;kernel,verifier,JIT,budgets,KOperations and ordinary call paths are
+unchanged. Frozen prior named union 2,576 plus this cut becomes
+2,586 (+10);this combines separately checked cohorts,
+is distinct from 2,494 jointly active here,and excludes concurrent publications
+after selection. [Readbacks](image-intake-data/batch-36/baseline-readback.csv),
+[scope counts](image-intake-data/batch-36/coverage-scopes.csv),
+[compiler references](image-intake-data/batch-36/compiler-source-reference.csv).
+
+The attempted queued task-view transfer was [closed unaccepted](policy-conflict/queue-attempt-analysis.md)
+and pushed as `8d410ab3d` before this runtime result. Native setup stopped before
+child launch or policy selection;an independent same-image KVM probe recorded
+socketpair−1/ENOSYS38 on the retained NET-disabled image. No compiled guest or
+SCM_RIGHTS graph lifetime is claimed. Its source was restored to the preceding
+pushed runtime,and exact failed source/binary/raw remain archived. Repeating
+already accepted pipe/pidfd/shared-file-table alternatives would not fill that
+queued-message gap. Work moved directly to this independent 14-offer application;
+no operator or lane was awaited.
+
+Per-process usefulness2 remains 5.58%/6.35% over the best tested global policy.
+The [close-recovery fix](policy-conflict/close-analysis.md) remains 384 checks,
+24 probe-free leases and 14 required peer overlaps,with no new hot instructions.
+Both retain their own bounded compatibility contracts and existing task-table
+load/indirect dispatch. General PoCs #5/#6 remain unaccepted;queued two-layout
+state/effect inverse closure,two stateful implementations and worker/IRQ/common
+writer obligations are still open. No acceptance criterion or closed timebox is
+reset. This gain belongs to previously verified arrivals,not an accepted new
+compatibility rule. No whole-image compiler/admission batch ran.
+
+Raw:`results/rt-image-intake-20261017-01/batch-36/` and sibling
+`open-next40-prepare/`. [Replay archives](image-intake-data/batch-36/input-archives.csv)
+retain exact selected source,authority,tools,controller closure,commands,all
+three output tarballs and machine-code dumps. Completed expanded duplicates
+retire after evidence publication;canonical artifacts and two reusable RT roots
+stay.

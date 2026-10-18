@@ -1,0 +1,4 @@
+arm,complete_blocks,checked_yields_per_block,checked_zero_returns
+native,2,384,768
+compiled,345,384,132480
+failure,348,384,133632

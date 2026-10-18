@@ -1,0 +1,10 @@
+function,caller,address,bytes,instruction
+acpi_hw_read_multiple,acpi_hw_register_read,0xffffffff812ee7c2,e8c9020000,call   ffffffff812eea90 <acpi_hw_read_multiple>
+acpi_hw_read_multiple,acpi_hw_register_read,0xffffffff812ee856,e835020000,call   ffffffff812eea90 <acpi_hw_read_multiple>
+acpi_hw_read_multiple,acpi_hw_register_write,0xffffffff812ee929,e862010000,call   ffffffff812eea90 <acpi_hw_read_multiple>
+acpi_hw_write_multiple,acpi_hw_register_write,0xffffffff812eea02,e849000000,call   ffffffff812eea50 <acpi_hw_write_multiple>
+acpi_scan_hotplug_enabled,enabled_store,0xffffffff815026bf,e82ca7ffff,call   ffffffff814fcdf0 <acpi_scan_hotplug_enabled>
+phys_package_first_cpu,processor_get_cur_state,0xffffffff81515324,e8a7230800,call   ffffffff815976d0 <phys_package_first_cpu>
+phys_package_first_cpu,cpufreq_set_cur_state,0xffffffff815975a2,e829010000,call   ffffffff815976d0 <phys_package_first_cpu>
+phys_package_first_cpu,cpufreq_set_cur_state,0xffffffff8159764b,e880000000,call   ffffffff815976d0 <phys_package_first_cpu>
+acpi_processor_throttling_init,acpi_processor_driver_init,0xffffffff8211b15f,e8dcad3fff,call   ffffffff81515f40 <acpi_processor_throttling_init>

@@ -1,0 +1,11 @@
+function,module,normal_compiled_calls,per_call_cost,differential
+acpi_hw_read_multiple,drivers/acpi/acpica,0,not measured,not measured
+acpi_hw_write_multiple,drivers/acpi/acpica,0,not measured,not measured
+acpi_processor_get_bios_limit,drivers/acpi,0,not measured,not measured
+acpi_processor_throttling_init,drivers/acpi,0,not measured,not measured
+acpi_scan_add_handler,drivers/acpi,0,not measured,not measured
+acpi_scan_hotplug_enabled,drivers/acpi,0,not measured,not measured
+acpi_scan_lock_acquire,drivers/acpi,0,not measured,not measured
+acpi_scan_lock_release,drivers/acpi,0,not measured,not measured
+acpi_unlock_hp_context,drivers/acpi,0,not measured,not measured
+phys_package_first_cpu,drivers/acpi,0,not measured,not measured
