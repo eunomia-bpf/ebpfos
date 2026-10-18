@@ -7,3 +7,5 @@ Raw: `results/p-entry-writer-20261018/`. [Scope](scope.csv):the10 residual fixed
 [Five later stops](advanced-stops.csv) include scheduler min_vruntime_cb_rotate:24-byte rb_node,+32-byte access. The other stops similarly require enclosing-object extents;native prototype layout supplies none. [Entry outcomes](entry-outcomes.csv),[live receipts](live/functions.csv),[summary](summary.csv),[identities](identities.csv).
 
 35 host controls pass. All18 [installed instruction sections](entry-bytecode.csv) match;17 authority files match. The field analyzer newly describes [three unchanged tty stores](newly-described-writes.csv) at actual ktermios fields;no row is removed. The failed LLVM string-attribute build is retained separately. Whole-image/scheduler linked delta0;per-call cost unmeasured. PoCs2/4 remain unaccepted.
+
+After `dbc445589` pushed analysis/CSVs,[retirement](retirement.csv) removes raw/completed intermediates;one P build841M. [Readback](retirement-readback.csv) checks both live sessions and33 prepared-payload hashes;prepared is not admitted. No new execution.
