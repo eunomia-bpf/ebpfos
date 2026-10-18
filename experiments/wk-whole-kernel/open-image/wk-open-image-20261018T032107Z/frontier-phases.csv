@@ -1,12 +1,12 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,2031,P
+compile,native-boundary: outside original function lacks a checked native binding,2070,P
 compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1083,P
 compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,501,U
-compile,codegen: unsupported argument ABI,57,V
+compile,codegen: unsupported argument ABI,59,V
+compile,assembly: pointer exchange requires source alignment and typed pointer storage,17,V
 compile,codegen: BPF stack limit exceeded,14,U
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
-compile,assembly: pointer exchange requires source alignment and typed pointer storage,13,V
-compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,11,SC
+compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,12,SC
 compile,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 compile,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 compile,assembly: typed CPU/context storage binding required,3,U
@@ -25,33 +25,33 @@ compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
 compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,491,V
-compiled load,ownership: # must be referenced or trusted,367,U
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,160,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',144,V
+compiled load,ownership: # must be referenced or trusted,368,U
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,162,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',145,V
 compiled load,other: pointer store: destination is not writable,118,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",116,V
 compiled load,other: # type=scalar expected=fp,108,V
 compiled load,unresolved_symbol: unresolved extern or call binding,96,P
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
-compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),72,V
-compiled load,memory_bounds: access beyond BTF type bounds,68,V
+compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),73,V
+compiled load,memory_bounds: access beyond BTF type bounds,69,V
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",65,V
-compiled load,other: # cannot write into rdonly_untrusted_mem,56,V
+compiled load,other: # cannot write into rdonly_untrusted_mem,57,V
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,40,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",39,V
 compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,37,U
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,32,V
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",30,V
-compiled load,other: # is ptr_<type> invalid negative access: off=-#,28,V
+compiled load,other: # is ptr_<type> invalid negative access: off=-#,29,V
 compiled load,ownership: Unreleased reference id=# alloc_insn=#,26,U
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,26,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
 compiled load,other: pointer store: stored value is untrusted or expired,23,V
+compiled load,pointer_provenance: # invalid mem access '<symbol>',18,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
-compiled load,pointer_provenance: # invalid mem access '<symbol>',17,V
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),17,V
 compiled load,offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
-compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),16,V
 compiled load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,13,V
 compiled load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,13,V
 compiled load,other: # is not a scalar,12,V

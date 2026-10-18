@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+8904,bpf_rbtree_left,1,admitted,0,,,,
+8905,bpf_rbtree_remove,1,rejected,-22,ownership: # must be referenced or trusted,48,48,U
+8906,bpf_rbtree_right,1,admitted,0,,,,
+8907,bpf_rbtree_root,1,admitted,0,,,,
+8908,bpf_rcu_read_lock,1,admitted,0,,,,
+8909,bpf_rcu_read_unlock,1,admitted,0,,,,
+8910,bpf_rdonly_cast,1,admitted,0,,,,
+8911,bpf_refcount_acquire,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+8912,bpf_refcount_acquire_impl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8913,bpf_strcasecmp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8914,bpf_strcasestr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8915,bpf_strchr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8916,bpf_strchrnul,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8917,bpf_strcmp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8918,bpf_strcspn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8919,bpf_strlen,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8920,bpf_strncasecmp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8921,bpf_strncasestr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8922,bpf_strnchr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8923,bpf_strnlen,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8924,bpf_strnstr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8925,bpf_strrchr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8926,bpf_strspn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8927,bpf_strstr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8928,bpf_task_acquire,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),35,35,V
+8929,bpf_task_from_pid,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8930,bpf_task_from_vpid,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8931,bpf_task_release,1,admitted,0,,,,
+8932,bpf_task_release_dtor,1,admitted,0,,,,
+8933,bpf_task_work_schedule_resume,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8934,bpf_task_work_schedule_signal,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8935,bpf_throw,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+8936,bpf_timer_cancel_async,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8937,bpf_wq_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8938,bpf_wq_set_callback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8939,bpf_wq_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8940,bpf_async_refcount_put,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8941,bpf_async_schedule_op,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8942,worker_for_call_rcu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8943,bpf_async_cb_rcu_tasks_trace_free,1,rejected,-13,memory_bounds: access beyond BTF type bounds,9,9,V
+8944,bpf_async_update_prog_callback,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+8945,__bpf_async_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8946,bpf_timer_cb,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+8947,bpf_wq_work,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,24,24,V
+8948,bpf_async_irq_worker,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+8949,bpf_async_cancel_and_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8950,bpf_async_process_op,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8951,bpf_task_work_schedule,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8952,bpf_task_work_ctx_put,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8953,bpf_task_work_cancel_and_free,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+8954,bpf_task_work_callback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8955,bpf_task_work_irq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8956,bpf_task_work_ctx_reset,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8957,bpf_task_work_cancel,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8958,bpf_task_work_cancel_scheduled,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8959,bpf_task_work_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8960,__bpf_strnstr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8961,__bpf_strncasecmp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8962,__bpf_obj_drop_impl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8963,__bpf_list_add,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+8964,__bpf_list_del,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',29,29,V
+8965,bpf_file_fetch_bytes,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+8966,__bpf_dynptr_write,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,150,150,V
+8967,make_file_dynptr,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',15,15,V
