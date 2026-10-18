@@ -1,0 +1,4 @@
+path,files,logical_bytes,allocated_path_bytes,pushed_commit,archive,status
+.build/rt-file-abi-20261018-01,1879,115759540,120836096,0efcd68b51a3066bf9dc1a3d8720ce5967f4ff1f,inputs.zip,removed after evidence push and full archive readback
+results/rt-file-abi-20261018-01/configured,880,7356859,10641408,0efcd68b51a3066bf9dc1a3d8720ce5967f4ff1f,outputs.zip,removed after evidence push and full archive readback
+results/rt-file-abi-20261018-01/copy,91,89653,430080,0efcd68b51a3066bf9dc1a3d8720ce5967f4ff1f,outputs.zip,removed after evidence push and full archive readback

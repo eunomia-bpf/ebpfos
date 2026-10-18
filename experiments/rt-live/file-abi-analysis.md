@@ -60,3 +60,10 @@ rollback, different compatible per-process algorithms and PoCs5/6 remain
 unaccepted. Their closed timebox is not reopened. The coordinator's next
 priority supersedes further six-entry runs: process the entire admitted but
 unlinked gap in large framework batches and classify every refusal.
+
+
+After `0efcd68b5` pushed the evidence, retirement removes the one old build
+and two expanded raw trees:2,850 files/131,907,584 summed allocated path bytes
+(not measured net freed space). Both archives retain unchanged hashes and
+reproduce all evidence tables;all5 KVM serial streams remain readable. Only
+the new whole-gap build remains. [Retirement](file-abi-data/retirement.csv).
