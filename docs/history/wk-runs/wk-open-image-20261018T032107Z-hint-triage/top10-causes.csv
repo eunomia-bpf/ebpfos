@@ -18,7 +18,7 @@ not hint-able,6,unresolved_symbol: unresolved extern or call binding,96,P,0,96
 not hint-able,7,memory_bounds: access beyond BTF type bounds,75,U,75,0
 not hint-able,8,pointer_provenance: Possibly NULL pointer passed to trusted arg#,75,P/WK,75,0
 not hint-able,9,caller_contract: BTF object/offset requirement not met,68,WK/V,0,68
-not hint-able,10,ownership: Unreleased reference id=# alloc_insn=#,44,U,44,0
+not hint-able,10,ownership: Unreleased reference id=# alloc_insn=#,45,U,45,0
 unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],64,V,64,0
 unknown,2,other: pointer store: stored value is untrusted or expired,25,U,25,0
 unknown,3,caller_contract: ambiguous BTF type candidates,16,V,0,16
