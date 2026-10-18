@@ -1,9 +1,9 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,872,U,872,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',419,U,419,0
+hint-able,1,ownership: # must be referenced or trusted,876,U,876,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',420,U,420,0
 hint-able,3,other: pointer store: destination is not writable,210,U,210,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,159,V,159,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",130,V,130,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",133,V,133,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,107,U,107,0
 hint-able,7,other: # cannot write into rdonly_untrusted_mem,103,U,103,0
 hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,102,U,102,0
@@ -43,24 +43,24 @@ hint-able,41,offset_bounds: math between fp pointer and register with unbounded 
 hint-able,42,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V,1,0
 hint-able,43,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
 hint-able,44,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],760,P,0,760
-not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],513,P,513,0
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],761,P,0,761
+not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],514,P,514,0
 not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",168,U,168,0
-not hint-able,4,caller_contract: BTF object/offset requirement not met,160,WK/V,0,160
-not hint-able,5,other: # type=scalar expected=fp,126,P/V,85,41
-not hint-able,6,memory_bounds: access beyond BTF type bounds,121,U,121,0
+not hint-able,4,caller_contract: BTF object/offset requirement not met,167,WK/V,0,167
+not hint-able,5,other: # type=scalar expected=fp,127,P/V,86,41
+not hint-able,6,memory_bounds: access beyond BTF type bounds,122,U,122,0
 not hint-able,7,unresolved_symbol: unresolved extern or call binding,118,P,0,118
 not hint-able,8,caller_contract: incompatible user-address representation,111,WK/V,0,111
 not hint-able,9,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],108,P,108,0
-not hint-able,10,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",99,V,0,99
+not hint-able,10,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",100,V,0,100
 not hint-able,11,btf_prototype: arg## fixed memory cannot erase typed write authority,86,P,2,84
 not hint-able,12,ownership: Unreleased reference id=# alloc_insn=#,72,U,72,0
 not hint-able,13,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,70,P,70,0
 not hint-able,14,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,59,U,59,0
 not hint-able,15,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],54,P,0,54
-not hint-able,16,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee PTR],42,P,42,0
+not hint-able,16,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee PTR],43,P,43,0
 not hint-able,17,verifier_limit: The sequence of # jumps is too complex.,36,U,36,0
-not hint-able,18,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),33,V,33,0
+not hint-able,18,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),34,V,34,0
 not hint-able,19,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,30,U,30,0
 not hint-able,20,return_abi: At subprogram exit the register # is not a scalar value (map_value),26,V,26,0
 not hint-able,21,return_abi: At subprogram exit the register # is not a scalar value (ptr_),26,V,26,0
