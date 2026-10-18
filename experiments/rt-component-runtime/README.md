@@ -36,8 +36,17 @@ python3 tools/rt.py image --base RETAINED_LINUX_BUILD --native-set CURRENT.def \
   --work BUILD/image --out RESULTS/image --jobs 4
 ```
 
-`--import-refusals` is repeatable. Only actual missing-extern load diagnostics
-request additions; all existing declarations and the selected declaration's
+`--import-refusals` is repeatable. Actual missing-extern load diagnostics
+request additions. Also pass repeatable `--import-objects RESULTS/source/verified.json.gz`
+to inspect all undefined function imports in the compiled ELF objects: libbpf
+reports only the first missing extern, while later imports need the same image
+rebuild. This option considers only existing catalogued functions, excludes
+already declared imports and retains the actual `llvm-nm` outputs. An unreadable
+compiled object fails preparation instead of reporting an empty import set.
+Names marked as members of a source `--component-closure` cut remain
+`component_body_required`; their missing compiled bodies cannot become native
+forwarders through this selector.
+All existing declarations and the selected declaration's
 argument/context metadata remain. `imports/refusals.csv` reports missing or
 ambiguous checked declarations, unavailable native providers and already
 declared imports. No prototype or provider is invented. The selected list is

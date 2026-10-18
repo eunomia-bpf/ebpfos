@@ -1,0 +1,6 @@
+kind,value
+revision,7637663b8766cbddd2a4b41daadfec527aea396e
+kernel,ed435a7497c9a44a104982efd46bea465cac135b
+image,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/image-imports45
+start,2026-10-18T23:21:04.617603+00:00
+scope,"same 65 names; committed compiler snapshot, existing runtime preparation tools"

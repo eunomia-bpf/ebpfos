@@ -1,6 +1,7 @@
 """Observed missing imports may select checked declarations, never invent them."""
-import unittest
-from runtime.imports import select_imports
+import gzip,json,subprocess,tempfile,unittest
+from pathlib import Path
+from runtime.imports import compiled_imports,select_imports
 class Imports(unittest.TestCase):
  def failures(self,*names):return [[dict(function='caller',reason="libbpf: failed to find BTF for extern '"+name+"' [8] section: -2")for name in names]]
  def test_whole_contract_is_retained_with_existing_provider(self):
@@ -18,4 +19,31 @@ class Imports(unittest.TestCase):
   failures=self.failures('selected','selected');failures[0]+=[dict(function='other',reason='R1 invalid mem access'),dict(function='other',reason='missing_native_entry')]
   result,rows=select_imports('','NATIVE_FUNCTION(selected, selected, 0)\nNATIVE_FUNCTION(other, other, 0)\n',failures,{'selected','other'})
   self.assertEqual(len(rows),1);self.assertEqual(rows[0]['affected'],1);self.assertNotIn('other',result)
+ def test_compiled_elf_exposes_import_after_first_load_error(self):
+  with tempfile.TemporaryDirectory()as directory:
+   out=Path(directory);source=out/'caller.c';obj=out/'caller.o'
+   source.write_text('extern void first(void), later(void), present(void), unknown(void); extern unsigned data; unsigned caller(void) { first(); later(); present(); unknown(); return data; }')
+   subprocess.run(['clang-18','-O2','-c',str(source),'-o',str(obj)],check=True,capture_output=True)
+   receipt=out/'verified.json';receipt.write_text(json.dumps([dict(function='caller',ready=True,object=str(obj)),dict(function='failed',ready=False,object='absent',component_closure=True)]))
+   base='NATIVE_FUNCTION(present, present, KF_SLEEPABLE)\n'
+   catalog='NATIVE_FUNCTION(first, first, 0)\nNATIVE_FUNCTION(later, later, KF_SLEEPABLE)\nNATIVE_ARG(later, 0, "arg:readonly")\nNATIVE_FUNCTION(present, present, 0)\n'
+   imports,members=compiled_imports([receipt],base,catalog,out)
+   self.assertEqual(imports,{'first':{'caller'},'later':{'caller'}})
+   self.assertEqual(members,{'failed'})
+   result,rows=select_imports(base,catalog,self.failures('first'),{'first','later','present'},imports)
+   self.assertEqual({v['function']for v in rows},{'first','later'})
+   self.assertIn('NATIVE_ARG(later, 0, "arg:readonly")',result)
+   self.assertIn('NATIVE_FUNCTION(present, present, KF_SLEEPABLE)',result)
+   self.assertNotIn('unknown',result);self.assertNotIn('data',result)
+ def test_unreadable_compiled_object_is_build_failure(self):
+  with tempfile.TemporaryDirectory()as directory:
+   out=Path(directory);receipt=out/'verified.json';receipt.write_text(json.dumps([dict(function='caller',ready=True,object=str(out/'absent.o'))]))
+   with self.assertRaises(subprocess.CalledProcessError):compiled_imports([receipt],'','NATIVE_FUNCTION(call, call, 0)\n',out)
+   rows=json.loads(gzip.decompress((out/'object-imports.json.gz').read_bytes()))
+   self.assertNotEqual(rows[0]['rc'],0)
+ def test_component_member_cannot_become_native_forwarding(self):
+  catalog='NATIVE_FUNCTION(internal, internal, KF_SLEEPABLE)\nNATIVE_FUNCTION(outside, outside, 0)\n'
+  result,rows=select_imports('',catalog,self.failures('internal'),{'internal','outside'},dict(outside={'caller'},internal={'caller'}),{'internal','caller'})
+  self.assertNotIn('NATIVE_FUNCTION(internal',result);self.assertIn('NATIVE_FUNCTION(outside',result)
+  self.assertEqual({r['function']:r['status']for r in rows},{'internal':'component_body_required','outside':'selected'})
 if __name__=='__main__':unittest.main()

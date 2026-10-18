@@ -1,4 +1,4 @@
-"""Select existing checked native declarations for actual scoped load refusals.
+"""Select checked native declarations from scoped objects and load refusals.
 
 This is build-input selection only. Ordinary compilation, stock verification,
 current-image prototype matching and runtime context checks still decide admission.
@@ -13,9 +13,10 @@ def records(text):
   match=re.fullmatch(r'\s*(NATIVE_\w+)\((.*)\)\s*',line)
   if match:yield line,match[1],[v.strip().strip('"')for v in match[2].split(',')]
 
-def select_imports(base,catalog,failures,defined):
+def select_imports(base,catalog,failures,defined,object_imports=None,component_members=()):
  """Keep full metadata and refuse missing/ambiguous declarations or providers."""
  wanted=defaultdict(set)
+ for name,roots in (object_imports or {}).items():wanted[name].update(roots)
  for rows in failures:
   for row in rows:
    for match in re.finditer(r"failed to find BTF for extern '([^']+)'",row.get('reason','')):
@@ -26,7 +27,8 @@ def select_imports(base,catalog,failures,defined):
  selected={};report=[]
  for name,roots in sorted(wanted.items()):
   declarations=entries[name];row=dict(function=name,roots=';'.join(sorted(roots)),affected=len(roots),status='',entry='',flags='')
-  if name in already:row['status']='already_declared'
+  if name in component_members:row['status']='component_body_required'
+  elif name in already:row['status']='already_declared'
   elif len(declarations)!=1:row['status']='missing_checked_declaration'if not declarations else'ambiguous_checked_declaration'
   else:
    _,_,parts=declarations[0];row.update(entry=parts[1],flags=parts[-1]);row['status']='selected'if parts[1]in defined else'checked_provider_not_in_current_image'
@@ -41,7 +43,35 @@ def select_imports(base,catalog,failures,defined):
   elif parts[0]in set(selected)|set(selected.values()):additions.append(line)
  return base.rstrip()+'\n\n'+'\n'.join(additions)+'\n',report
 
-def prepare_imports(base,catalog,receipts,image,out):
+def compiled_imports(receipts,base,catalog,out):
+ """Read every catalogued function import from real compiled ELF objects.
+
+ libbpf stops at the first unresolved extern; later imports in the same ELF
+ must not require another image rebuild to become visible. Data symbols and
+ names without checked declarations do not become invented function imports.
+ """
+ known={p[0]for _,k,p in records(catalog)if k in REGISTRATIONS}
+ already={p[0]for _,k,p in records(base)if k in REGISTRATIONS}
+ wanted=defaultdict(set);commands=[];members=set()
+ for path in receipts:
+  path=Path(path);data=path.read_bytes();rows=json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
+  if not isinstance(rows,list):raise ValueError('compiled import inputs must be source-result lists')
+  members.update(row['function']for row in rows if row.get('component_closure'))
+  for row in rows:
+   if not row.get('ready'):continue
+   obj=Path(row['object'])
+   argv=['llvm-nm-18','--undefined-only','--format=posix',str(obj)]
+   result=subprocess.run(argv,capture_output=True,text=True)
+   commands.append(dict(function=row['function'],argv=argv,rc=result.returncode,stdout=result.stdout,stderr=result.stderr))
+   (out/'object-imports.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()))
+   result.check_returncode()
+   for line in result.stdout.splitlines():
+    fields=line.split()
+    if len(fields)>=2 and fields[1]=='U'and fields[0]in known-already:
+     wanted[fields[0]].add(row['function'])
+ return wanted,members
+
+def prepare_imports(base,catalog,receipts,image,out,objects=()):
  base,catalog,image,out=map(Path,[base,catalog,image,out]);out.mkdir(parents=True,exist_ok=True)
  failures=[]
  for path in receipts:
@@ -50,10 +80,12 @@ def prepare_imports(base,catalog,receipts,image,out):
   failures.append(rows)
  nm=subprocess.check_output(['llvm-nm-18','--defined-only','--format=posix',str(image)],text=True)
  defined={v.split()[0]for v in nm.splitlines()if len(v.split())>=2}
- text,report=select_imports(base.read_text(),catalog.read_text(),failures,defined)
+ base_text,catalog_text=base.read_text(),catalog.read_text()
+ imports,members=compiled_imports(objects,base_text,catalog_text,out)if objects else (None,set())
+ text,report=select_imports(base_text,catalog_text,failures,defined,imports,members)
  target=out/'native-set.def';target.write_text(text)
  with(out/'refusals.csv').open('w')as stream:
   fields=['function','roots','affected','status','entry','flags'];writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(report)
  # Preserve the selected input text and the actual source of every request.
- (out/'inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(base=str(base),catalog=str(catalog),image=str(image),receipts=list(map(str,receipts)),selected=sum(r['status']=='selected'for r in report))).encode()))
+ (out/'inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(base=str(base),catalog=str(catalog),image=str(image),receipts=list(map(str,receipts)),objects=list(map(str,objects)),selected=sum(r['status']=='selected'for r in report))).encode()))
  return target

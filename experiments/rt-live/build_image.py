@@ -39,7 +39,8 @@ def main():
  for name in ['work','out','base','native-set','pahole']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--needed-native-set',type=Path,help='Select required registrations while retaining their full declaration metadata')
  p.add_argument('--import-refusals',type=Path,action='append',default=[],help='Prepared-function receipts whose missing native imports form the scoped registration cut')
- p.add_argument('--native-catalog',type=Path,help='Existing checked declarations for --import-refusals; all metadata is retained')
+ p.add_argument('--import-objects',type=Path,action='append',default=[],help='Source-result receipts; select all catalogued imports in their compiled ELF objects, not just the first missing extern')
+ p.add_argument('--native-catalog',type=Path,help='Existing checked declarations for scoped import selection; all metadata is retained')
  p.add_argument('--import-image',type=Path,help='Current native image providing the existing checked callees')
  p.add_argument('--image-output',type=Path,help='Fresh destination for the linked image; permits resuming native objects while retaining the current image')
  p.add_argument('--support-unit',action='append',default=[],help='Additional landed L1 C unit,without .c; reuse its saved recipe or the configured native-set recipe')
@@ -51,11 +52,11 @@ def main():
  missing=[s for s in members if not Path(s).is_file()]
  if missing:raise RuntimeError('retained archive has missing objects: '+str(missing[:8]))
  native=a.native_set.resolve()
- if a.import_refusals:
-  if not a.native_catalog or not a.import_image:p.error('--import-refusals requires --native-catalog and --import-image')
+ if a.import_refusals or a.import_objects:
+  if not a.native_catalog or not a.import_image:p.error('--import-refusals/--import-objects requires --native-catalog and --import-image')
   from runtime.imports import prepare_imports
-  native=prepare_imports(native,a.native_catalog,a.import_refusals,a.import_image,o/'imports')
- elif a.native_catalog or a.import_image:p.error('--native-catalog and --import-image require --import-refusals')
+  native=prepare_imports(native,a.native_catalog,a.import_refusals,a.import_image,o/'imports',a.import_objects)
+ elif a.native_catalog or a.import_image:p.error('--native-catalog and --import-image require --import-refusals or --import-objects')
  if a.needed_native_set:
   def records(text):
    for line in text.splitlines():
