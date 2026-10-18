@@ -1,0 +1,4 @@
+role,phase,kind,result,expected,pass
+native,busybox,exit,32512,0,0
+compiled,contention-prefix-rollback,command-result,-22,-16,0
+compiled,busybox,exit,32512,0,0

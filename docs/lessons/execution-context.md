@@ -144,3 +144,13 @@ logs remain alongside the four final actual flag/load receipts.
 
 
 The [October18 whole binding-class replay/CSVs](../../experiments/p-asm-files/binding-class-20261018/analysis.md) finds that retaining195 old context requirements is insufficient after adding native interfaces: `wait_for_common_io` reaches `might_sleep()`, but its ABI export has a different debug name. Compose the complete registration catalog with explicit compiler source mappings, seed existing requirements, and close positive sleepability over source aliases and native calls. Retain source RCU obligations without blindly propagating across locally protected scopes; retain release only on the same target. Add4204 stock checks to the actual image, withdraw51 provisional bindings, and publish only143 jointly linked functions. All295 body admissions retain;332 affected real KVM load triplets replay and50 host source-effect controls pass. Native code/BTF stay identical. These additional requirements do not prove native caller-held lock, IRQ, RCU or per-CPU entry floors; PoCs2/4 remain unaccepted.
+
+
+The [RT named-link launch correction](../../experiments/rt-live/link-interface-analysis.md)
+retains separate setup failures:system() cannot start without /bin/sh;the old
+batch marker protocol cannot complete without /tmp. Later,chrt is absent from
+the installed BusyBox and a semicolon-separated shell masks its failed command.
+Final launch installs BusyBox links and creates /tmp;the final workload uses
+supported applets with sh -ec and is rerun against native. Initial failures,
+incomplete serial logs and the uncredited provisional workload remain outside
+the final cohort. None is a compiler/verifier failure or a passing applet claim.

@@ -1,0 +1,7 @@
+obligation,contract,evidence_and_limit
+representation,same current-image native prototypes/field contracts and unchanged Linux data layouts,"all stock loads and L1 callable checks remain;five actual original wrappers,not migrated layouts"
+synchronization_lock_order,existing Linux synchronized text patches followed by stop-machine visibility point per journal,named multi-function commands are not atomic cutovers;existing batch five-member journal is one publication point
+ownership_lifetimes,one resident session owns its journals;other session conflict refuses;published graphs retained for old frames,real contender publishes min then max refuses EINVAL;reverse min;original max remains;no physical retirement claim
+callbacks,unchanged source/body/kfunc contracts;no per-function runtime adapters,driver uses real syscall callers and existing BusyBox;not arbitrary callback compatibility or two evolved algorithms
+in_flight_calls,kernel retains old graphs;quiescence outside ordinary call path,real pause blocked at compiled entry and interrupted;after rollback native frame;not proof every suspended old frame drained
+migration_rollback,command journal reverses code transitions and retries actual-state recovery;effects untouched,"link/unlink/rollback and prefix reversal pass;no durable process-death recovery,layout/effect migration or new generalPoC acceptance"

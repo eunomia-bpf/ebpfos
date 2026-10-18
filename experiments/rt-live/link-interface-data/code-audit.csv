@@ -1,0 +1,2 @@
+function,jit_bytes,call_instructions,scope
+__x64_sys_getegid,138,0,no reachable helper call visible in this body;actual -95 context obligation unidentified

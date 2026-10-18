@@ -1,0 +1,6 @@
+function,actual_compiled_calls,median_ns,tail_ns,cost_status,entry_shape
+__x64_sys_munmap,3,,,unmeasured;no timing study,existing direct entry jump;no invocation gate
+__x64_sys_pause,1,,,unmeasured;no timing study,existing direct entry jump;no invocation gate
+__x64_sys_restart_syscall,1,,,unmeasured;no timing study,existing direct entry jump;no invocation gate
+__x64_sys_sched_get_priority_max,24,,,unmeasured;no timing study,existing direct entry jump;no invocation gate
+__x64_sys_sched_get_priority_min,16,,,unmeasured;no timing study,existing direct entry jump;no invocation gate

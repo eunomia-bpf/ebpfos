@@ -167,3 +167,15 @@ retain their inherited CLOEXEC pin until exec/exit;there is no ownership
 transfer,live-record migration or process-death inverse. All aliases/writers
 still need quiescence and completed inverse prefixes must remain stable.
 Raw:`results/rt-file-snapshot-fork-20261018-01/`.
+
+
+The [named-link interface/CSVs](../../experiments/rt-live/link-interface-analysis.md)
+reproduces a real publication conflict after a successful prefix:the second
+client links priority-min,then priority-max returns EINVAL because a different
+session owns it. Query actual state,reverse the min prefix,and preserve the
+original owner. EINVAL here is a runtime refusal,not a cold prototype refusal;
+report stage and raw errno together. Named per-function journals permit subset
+unlink/rollback but have multiple visibility points,not one atomic cutover.
+Code rollback does not undo completed source-call effects;published graphs
+remain retained for suspended calls. All five final scoped KVM arms pass.
+Raw:`results/rt-link-interface-20261018-01/`.

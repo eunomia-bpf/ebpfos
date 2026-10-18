@@ -2457,3 +2457,75 @@ The [native-import loading and cleanup step](native-entry/random-analysis.md), w
 The [original signal compatibility hook](native-entry/sigabi-analysis.md), with [reproduction](native-entry/sigabi-README.md), brings real replacement to fifteen entries in six groups. The retained image uses Linux's weak empty hook; the new scope is a void-return entry inside the caller's signal lock. Separate KVM passes 352 current checks, including eight held switches and 32 exact signal-action/mask/restoration cases; a fresh preceding native-import/five-group pair passes 709. All five other journals and source modules stay intact. An unavailable promoted scheduler interface and a libc restorer-flag observation error remain raw; no kernel/compiler rule, native-set registration, KOperation or whole-image batch is added.
 
 The [original tracefs callback](native-entry/tracefs-analysis.md), with [reproduction](native-entry/tracefs-README.md), brings replacement to sixteen Linux entries in seven groups. First-build separate native/compiled KVM passes 422 current checks and a fresh preceding six-group pair passes 352. Both versions handle ordinary and eventfs lookup contexts; eight held callbacks retain whole-call versions, 32 path/file results and all eight callback result/count prefixes match native, and an open file keeps its identity and value. The independent inverse stops both retired versions and preserves six journals. No new compiler/kernel rule, native-set registration, KOperation or whole-image batch; live all-user layout migration remains open.
+
+
+## Named-function link/unlink command
+
+The existing on-demand controller now exposes a resident JSON-lines interface.
+Use the same generated ready catalog as the batch linker: one row per function,
+with `function`, `module`, `status: "emitted"`, `object` and `fields`. Paths refer
+to files inside the running kernel's environment. This catalog locates candidates;
+its status is not permission to run them. Every newly requested candidate is
+loaded through the actual verifier on that running image, then the L1 linker
+checks its native entry, prototype, storage contract and execution context.
+No per-function adapter or command configuration is needed.
+
+Build the controller and compiled manager through the existing builder:
+
+```sh
+python3 experiments/rt-live/entry_build.py --independent \
+  --sites ready.json --sdk SDK --libbpf LIBBPF_A \
+  --authority FIELD_AUTHORITY_O --authority-load FIELD_AUTHORITY_LOAD_O \
+  --work BUILD --out BUILD_RECEIPTS
+mkdir -p /output
+BUILD/controller ready.json BUILD/function_entries.bpf.o commands - /output
+```
+
+Send one JSON object per line on standard input, or replace `-` with a command
+file/FIFO. Read one JSON response per command on standard output. For example:
+
+```json
+{"op":"link","functions":["__x64_sys_munmap","__x64_sys_pause"]}
+{"op":"status"}
+{"op":"unlink","functions":["__x64_sys_pause"]}
+{"op":"rollback"}
+{"op":"link_all"}
+```
+
+`link_all` is the batch form of the same named interface; it offers every catalog
+name to the same checks. Use the same `link`, `unlink`, `status` and
+`rollback` commands from agent controllers. The older snapshot batch publisher uses the
+same executable, authority loader, compiled manager, L1 binding primitives and
+cold transition helper. [Scoped KVM evidence](../rt-live/link-interface-analysis.md)
+also checks that older batch route. Per-process selection remains a later
+extension of this command interface; existing task-view experiments are not
+silently converted into global linking.
+
+Each response reports every requested name's `reason`, `stage`, negative
+`errno` and `applied` flag, plus this session's `active` names. Refusal classes
+include `not_verified_current_image`, `missing_native_entry`, `entry_check`,
+`execution_context` and `runtime_refusal`; the stage and raw errno remain visible.
+Unknown catalog entries and unverified functions remain unchanged. Duplicate
+requests are idempotent and reported separately. Unlinking an entry this session
+does not own reports `not_owned`, without claiming another owner's binding is
+native. Preflight checks all names before changes; eligible names may proceed
+when other names refuse (`partial: true`).
+
+A command is applied at the resident loop's next switch point. Independent
+per-function journals allow arbitrary subsets to unlink. Each transition uses
+Linux's synchronized entry patching and following stop-machine visibility point;
+a multi-name command has multiple such points and is **not an atomic cutover**.
+If a transition fails, its actual state is queried and the changed prefix is
+reversed. `rollback` reverses the last successful state-changing command,
+including an unlink, or retries pending recovery. `recovery_pending` and
+`recovery_function` identify incomplete recovery; further changes refuse until
+recovery completes. It restores code bindings, not effects of completed calls.
+Existing Linux state layouts stay in place and published graphs remain retained
+for suspended calls; stopping CPUs alone does not prove physical retirement.
+
+Keep the controller alive while its bindings are wanted. EOF restores this
+session's bindings and closes cold journals; a command file therefore describes
+a complete bounded session. A pipe/FIFO or interactive standard input supports
+ongoing decisions and intervening application work. This interface adds nothing
+to ordinary calls beyond the existing direct entry jump. Whole-body speed and
+per-call median/tail costs remain unmeasured in this step.

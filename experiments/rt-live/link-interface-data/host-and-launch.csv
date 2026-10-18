@@ -1,0 +1,7 @@
+case,result,scope
+initial-native,1 failed check,missing /bin/sh;not final oracle
+initial-compiled,2 failed checks,missing /bin/sh and incorrect expected collision errno;actual kernel EINVAL preserved
+initial-batch-native,incomplete,missing /tmp;owned QEMU stopped;no execution verdict
+initial-batch-compiled,incomplete,missing /tmp;owned QEMU stopped;no execution verdict
+pre-workload-fix,uncredited BusyBox claim,chrt absent;last-command shell success masked it;final sh -ec uses supported applets
+final,all five arms pass,same final workload/native oracle;no missing applet masked

@@ -143,7 +143,9 @@ static bool exists(const std::string &path){return !path.empty()&&!access(path.c
 static void marker(const char *path,unsigned value){
  std::string temporary=std::string(path)+".tmp";{std::ofstream out(temporary);out<<value<<'\n';}rename(temporary.c_str(),path);
 }
+#include "function_link_service.h"
 int main(int argc,char **argv){
+ if(argc>=5&&!strcmp(argv[3],"commands"))return rt_function_link_service(argv[1],argv[2],argv[4],argc>5?argv[5]:"/output");
  if(argc<4)return 2;bool native=!strcmp(argv[3],"native"),failure=!strcmp(argv[3],"failure"),count_only=false;
  unsigned batch=RT_ENTRY_CAPACITY;std::string complete,sample_plan,sample_object;
  for(int i=4;i<argc;++i){std::string arg=argv[i];
@@ -207,7 +209,7 @@ int main(int argc,char **argv){
    c.before[0]=r.probe_first;c.before[1]=r.probe_second;
   }
   r.operation=1;r.from=0;r.to=1;
-  int rc=errors?-1:request(wave->manager,r,journal,label+"-publish");
+  int rc=errors?-1:rt_link_transition(wave->manager,r,0,1,journal,label+"-publish");
   if(rc){++errors;r.operation=4;request(wave->manager,r,journal,label+"-activation-rollback");}
   else{wave->version=1;inspect(*wave,label+"-first");for(auto index:wave->members){ready[index].linked=true;ready[index].wave=ordinal;}}
   waves.push_back(std::move(wave));inspect_old(label+"-all-active");
@@ -247,7 +249,7 @@ int main(int argc,char **argv){
     for(unsigned i=0;i<next.size();++i){auto &c=ready[wave.members[i]];c.bindings[to-1]=next[i];
      if(to==1)c.first_target=next[i].target;else c.second_target=next[i].target;
     }
-    r.operation=1;r.from=from;r.to=to;switched=request(wave.manager,r,journal,label+"-switch");
+    r.operation=1;r.from=from;r.to=to;switched=rt_link_transition(wave.manager,r,from,to,journal,label+"-switch");
     if(r.state==1||r.state==2)wave.version=r.state;else ++errors;
     if(switched)++errors;else updates_applied+=changes.size();
     inspect_old(label+"-all-active");
@@ -382,7 +384,7 @@ int main(int argc,char **argv){
  if(!native&&!errors){for(unsigned i=0;i<waves.size();++i){auto &w=*waves[i];
    if(w.rebound){w.request.operation=2;errors+=request(w.manager,w.request,journal,"wave"+std::to_string(i)+"-final-state")!=0;continue;}
    w.request.operation=1;w.request.from=w.version;w.request.to=2;
-   if(request(w.manager,w.request,journal,"wave"+std::to_string(i)+"-update")){++errors;break;}w.version=2;inspect(w,"wave"+std::to_string(i)+"-second");}
+   if(rt_link_transition(w.manager,w.request,w.version,2,journal,"wave"+std::to_string(i)+"-update")){++errors;break;}w.version=2;inspect(w,"wave"+std::to_string(i)+"-second");}
   inspect_old("all-updated");
  }
  std::ofstream selected("/output/selected.csv");selected<<"module,function,object,fields,active_generation,dump_prefix\n";
