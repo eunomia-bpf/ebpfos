@@ -20,6 +20,15 @@ def write_serial_artifact(stream,payload,*,binary=False):
     stream.flush()
 
 
+def isolated_launch(script,status='/output/launch.rc'):
+    """Keep a command's exit/errexit/exec out of PID1, then export its failure."""
+    target=shlex.quote(str(status))
+    return '(\n'+script+'\n)\nrt_launch_result=$?\n'+f'''if [ "$rt_launch_result" -ne 0 ] || [ ! -f {target} ]; then
+ /bin/busybox echo "$rt_launch_result" > {target}
+fi
+'''
+
+
 def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),timeout_seconds=1800,retire_staging=False,on_serial=None):
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace']:(fs/name).mkdir()
@@ -44,7 +53,7 @@ done
 /bin/busybox cat /sys/devices/system/clocksource/clocksource0/current_clocksource > /output/clock-before
 current=$(/bin/busybox cat /output/clock-before)
 if [ "$current" = tsc ]; then
-'''+launch+'''
+'''+isolated_launch(launch)+'''
 else
  /bin/busybox echo "controller skipped: clocksource $current" > /output/clock-not-ready
 fi
