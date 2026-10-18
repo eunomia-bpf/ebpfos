@@ -1,7 +1,7 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,2958,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1210,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,738,U
+compile,native-boundary: outside original function lacks a checked native binding,2977,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1226,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,748,U
 compile,codegen: unsupported argument ABI,94,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,27,V
 compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,23,SC
@@ -26,24 +26,24 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,643,V
-compiled load,ownership: # must be referenced or trusted,453,U
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,646,V
+compiled load,ownership: # must be referenced or trusted,455,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,229,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',212,V
-compiled load,other: pointer store: destination is not writable,138,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',213,V
+compiled load,other: pointer store: destination is not writable,139,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",132,V
 compiled load,other: # type=scalar expected=fp,123,V
 compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),110,V
 compiled load,unresolved_symbol: unresolved extern or call binding,110,P
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,109,V
-compiled load,memory_bounds: access beyond BTF type bounds,85,V
+compiled load,memory_bounds: access beyond BTF type bounds,86,V
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",75,V
-compiled load,other: # cannot write into rdonly_untrusted_mem,66,V
+compiled load,other: # cannot write into rdonly_untrusted_mem,67,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",52,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,49,U
 compiled load,ownership: Unreleased reference id=# alloc_insn=#,47,U
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,46,V
-compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",45,V
+compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",46,V
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",38,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,37,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,36,V
@@ -52,8 +52,8 @@ compiled load,return_abi: At subprogram exit the register # is not a scalar valu
 compiled load,other: pointer store: stored value is untrusted or expired,25,V
 compiled load,pointer_provenance: # invalid mem access '<symbol>',24,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),22,V
+compiled load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,20,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,20,V
-compiled load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,19,V
 compiled load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,18,V
 compiled load,offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
 compiled load,verifier_limit: The sequence of # jumps is too complex.,15,U
@@ -65,8 +65,8 @@ compiled load,pointer_provenance: # bitwise operator &= on pointer prohibited,11
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,11,V
 compiled load,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",10,V
 compiled load,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",10,V
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (map_value),10,V
 compiled load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,9,V
-compiled load,return_abi: At subprogram exit the register # is not a scalar value (map_value),9,V
 compiled load,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),8,V
 compiled load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,7,V
@@ -136,6 +136,7 @@ compiled load,memory_bounds: access beyond the end of member poll_event (mend:#)
 compiled load,memory_bounds: access beyond the end of member t_offs (mend:#) in struct btf_field_desc with off # size #,1,V
 compiled load,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 compiled load,memory_bounds: access beyond the end of member wd_cpu (mend:#) in struct clocksource with off # size #,1,V
+compiled load,"memory_bounds: invalid access to context, ctx_size=# off=# size=#",1,V
 compiled load,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",1,V
 compiled load,offset_bounds: invalid unbounded variable-offset write to stack #,1,V
 compiled load,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V

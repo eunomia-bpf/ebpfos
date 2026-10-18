@@ -23,6 +23,7 @@ btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 _dev_printk,12,P
 btf_type_id_size,12,P
+kstrtobool,12,P
 perf_event_ctx_lock_nested,12,P
 __bpf_dynptr_write,11,P
 bpf_iter_run_prog,11,P
@@ -36,7 +37,6 @@ atomic_notifier_call_chain,10,P
 bpf_dynptr_slice_rdwr,10,P
 bpf_mark_chain_precision,10,P
 copy_from_kernel_nofault_allowed,10,P
-kstrtobool,10,P
 trace_create_file,10,P
 xa_load,10,P
 bpf_get_btf_vmlinux,9,P
@@ -109,6 +109,7 @@ unit_alloc,6,P
 update_cond_flag,6,P
 update_curr_dl,6,P
 __apply_to_page_range,5,P
+__bdi_set_max_ratio,5,P
 __check_reg_arg,5,P
 __flush_tlb_all,5,P
 __futex_unqueue,5,P
@@ -140,6 +141,7 @@ kill_pid_info_type,5,P
 lookup_address_in_pgd_attr,5,P
 nbcon_context_release,5,P
 nbcon_context_try_acquire,5,P
+percpu_counter_destroy_many,5,P
 perf_event_update_time,5,P
 pm_qos_update_target,5,P
 push_stack,5,P
@@ -147,6 +149,7 @@ reg_bounds_sync,5,P
 reg_btf_record,5,P
 register_btf_kfunc_id_set,5,P
 seq_print_ip_sym,5,P
+simple_strtoull,5,P
 task_work_match,5,P
 trace_function,5,P
 trace_pid_list_free,5,P
@@ -238,7 +241,6 @@ release_pebs_buffer,4,P
 remove_proc_subtree,4,P
 ring_buffer_nest_end,4,P
 scc_visit_lookup,4,P
-simple_strtoull,4,P
 stack_trace_consume_entry,4,P
 subprog_name,4,P
 subprog_returns_void,4,P
@@ -253,7 +255,6 @@ x86_add_exclusive,4,P
 __add_hash_entry,3,P
 __amd_pmu_enable_all,3,P
 __arg_track_join,3,P
-__bdi_set_max_ratio,3,P
 __bpf_core_types_match,3,P
 __bpf_prog_map_compatible,3,P
 __bpf_ringbuf_reserve,3,P
@@ -377,7 +378,6 @@ page_cache_ra_order,3,P
 pat_pagerange_is_ram,3,P
 pcpu_copy_value,3,P
 pebs_update_adaptive_cfg,3,P
-percpu_counter_destroy_many,3,P
 perf_allow_kernel,3,P
 perf_event_create_kernel_counter,3,P
 perf_event_read,3,P
@@ -1023,6 +1023,7 @@ zap_vma_range,2,P
 zext_32_to_64,2,P
 MP_lintsrc_info,1,P
 MP_processor_info,1,P
+__absent_pages_in_range,1,P
 __acct_reclaim_writeback,1,P
 __add_preferred_console,1,P
 __apic_intr_mode_select,1,P
@@ -1158,6 +1159,7 @@ __folio_end_writeback,1,P
 __folio_mark_dirty,1,P
 __folio_start_writeback,1,P
 __free_by_rcu,1,P
+__free_pages_core,1,P
 __free_perf_ctx_data_rcu,1,P
 __free_rcu,1,P
 __generic_file_write_iter,1,P
@@ -1296,6 +1298,8 @@ assign_managed_vector,1,P
 assign_scalar_id_before_mov,1,P
 async_schedule_node_domain,1,P
 bad_area_access_error,1,P
+bdi_set_max_bytes,1,P
+bdi_set_min_bytes,1,P
 bdi_set_strict_limit,1,P
 boot_params_ksysfs_init,1,P
 bp_init_aperfmperf,1,P
@@ -1532,6 +1536,7 @@ check_system_tsc_reliable,1,P
 check_xstate_against_struct,1,P
 check_xtile_data_against_struct,1,P
 child_wait_callback,1,P
+class_register,1,P
 clean_sort_range,1,P
 clear_all_pkt_pointers,1,P
 clear_caller_saved_regs,1,P
@@ -1792,6 +1797,7 @@ fpu__init_system_generic,1,P
 fpu__init_system_xstate,1,P
 frag_show_print,1,P
 freader_cleanup,1,P
+free_area_init,1,P
 free_cpc_rcu,1,P
 free_ctx,1,P
 free_epc_rcu,1,P
@@ -1908,6 +1914,7 @@ init_arch_pebs_on_cpu,1,P
 init_bsp_APIC,1,P
 init_cea_offsets,1,P
 init_clocksource_sysfs,1,P
+init_currently_empty_zone,1,P
 init_dynamic_event,1,P
 init_func_cmd_traceon,1,P
 init_graph_trace,1,P
@@ -1932,6 +1939,7 @@ init_stat,1,P
 init_timer_cpus,1,P
 init_trace_printk_function_export,1,P
 init_tsc_clocksource,1,P
+init_unavailable_range,1,P
 init_unlink,1,P
 init_uprobe_trace,1,P
 init_vdso_image,1,P
@@ -2080,12 +2088,18 @@ may_update_sockmap,1,P
 maybe_fork_scalars,1,P
 maybe_kfree_parameter,1,P
 maybe_widen_reg,1,P
+mem_init_print_info,1,P
+memblock_alloc_exact_nid_raw,1,P
 memblock_alloc_try_nid,1,P
+memblock_alloc_try_nid_raw,1,P
+memblock_discard,1,P
 memblock_is_region_memory,1,P
 memcmp,1,P
+memmap_init_range,1,P
 mempool_free_bulk,1,P
 microcode_bsp_resume,1,P
 microcode_init,1,P
+mm_compute_batch_init,1,P
 mm_free_global_asid,1,P
 mmap_action_prepare,1,P
 mmap_init,1,P
@@ -2191,6 +2205,7 @@ perf_swevent_hrtimer,1,P
 perf_try_init_event,1,P
 perf_unwind_deferred_callback,1,P
 perf_uprobe_destroy,1,P
+pgdat_init_internals,1,P
 pgtable_bad,1,P
 pi_state_update_owner,1,P
 pick_earliest_pushable_dl_task,1,P
@@ -2593,6 +2608,8 @@ wake_oom_reaper,1,P
 wake_page_function,1,P
 wake_up_all_idle_cpus,1,P
 wake_up_if_idle,1,P
+wb_update_bandwidth_workfn,1,P
+wb_workfn,1,P
 work_for_cpu_fn,1,P
 work_on_cpu_key,1,P
 worker_for_call_rcu,1,P
@@ -2626,4 +2643,6 @@ zhaoxin_pmu_disable_all,1,P
 zhaoxin_pmu_disable_fixed,1,P
 zhaoxin_pmu_enable_all,1,P
 zhaoxin_pmu_enable_fixed,1,P
+zone_absent_pages_in_node,1,P
+zone_spanned_pages_in_node,1,P
 zoneinfo_show_print,1,P
