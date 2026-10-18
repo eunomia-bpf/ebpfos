@@ -1,0 +1,16 @@
+metric,value
+new original admissions,0
+newly linked functions,0
+new annotations,0
+existing annotation total,1
+trusted field read promotions,0
+withdrawn synthetic field candidates,3
+withdrawn synthetic global-cell candidates,3
+retained KVM original admissions,8
+native compiled record comparisons,2048
+comparison differences,0
+native replacement changes,1024
+compiled fixture processed instructions,193
+processed instruction limit,1000000
+KVM boots including failed and transport attempts,6
+whole image compilation batches,0

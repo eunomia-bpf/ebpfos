@@ -4,6 +4,13 @@ An otherwise complete guest run can emit a structured record split by asynchrono
 
 ## What happened
 
+U's [October18 alias-writer differential](../../experiments/u-imports/writer-aliases-20261018/analysis.md)
+has a zero-error native summary but a shutdown notice splits case 2031 of its
+serial comparison export. The host refuses the comparison. A fresh native
+guest adds a flush interval before shutdown and supplies all 2,048 intact
+records, matching the already completed compiled guest. Both raw streams stay
+retained; the damaged stream is not filtered into execution evidence.
+
 The [October 11 WK two-root KVM checkpoint/CSV](../history/wk-runs/wk-20261011T210138Z-ready-kvm.md)
 finds a host extraction variant: `uname` follows terminal reset/control bytes,
 so a line-start `Linux` query raises `StopIteration` after both real global

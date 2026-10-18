@@ -66,7 +66,10 @@ proven in general**.
 Every pointer field has one image-wide nullability fact shared by its readers
 and writers. Non-null requires every writer to store a verified non-null
 pointee. Initializers, partial/bulk/assembly writes and unresolved aliases must
-be included; an unverified writer makes the field nullable. NULL or maybe-NULL
+be included; an unverified writer makes the field nullable. A replaceable alias
+stays an unresolved writer even when its current local body is available;
+the compiler checks the binding before following it. [Alias controls](../../experiments/u-imports/writer-aliases-20261018/analysis.md).
+NULL or maybe-NULL
 cannot enter a published non-null field. A nullable reload stays maybe-NULL.
 A dominating source check can discharge the NULL obligation; otherwise V's
 existing checked-failure pass emits an explicit check at the required use.

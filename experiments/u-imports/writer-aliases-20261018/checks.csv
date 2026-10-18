@@ -1,0 +1,6 @@
+check,cases,failures
+source call classifier,18,0
+global cells and inferred arguments,81,0
+pointer field facts,55,0
+existing hints,11,0
+alias field obligations,9,0

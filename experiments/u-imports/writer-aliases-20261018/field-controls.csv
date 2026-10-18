@@ -1,0 +1,10 @@
+case,before_candidate,after_candidate,unknown_writers,effective_nullable,read_promotions,unchanged_tables
+fixed,1,1,0,1,0,4
+fixed-memory-none,1,1,0,1,0,4
+fixed-memory-read,1,1,0,1,0,4
+weak,1,0,1,1,0,4
+weak-memory-none,1,0,1,1,0,4
+weak-memory-read,1,0,1,1,0,4
+weak_odr,1,1,0,1,0,4
+weak_odr-memory-none,1,1,0,1,0,4
+weak_odr-memory-read,1,1,0,1,0,4

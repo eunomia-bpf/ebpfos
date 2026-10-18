@@ -65,6 +65,12 @@ int main() {
   {"indirect_readnone","ptr @first","call void %function(ptr @first) memory(none)",false,"unresolved_writer"},
   {"known_intrinsic","ptr @first","%n=call i64 @llvm.ctpop.i64(i64 %count)",true,"all_stored_object_addresses_nonzero"},
   {"defined_callee","ptr @first","call void @write_other()",true,"all_stored_object_addresses_nonzero"},
+  {"fixed_alias","ptr @first","call void @fixed_alias()",true,"all_stored_object_addresses_nonzero"},
+  {"fixed_alias_chain","ptr @first","call void @fixed_chain()",true,"all_stored_object_addresses_nonzero"},
+  {"weak_odr_alias","ptr @first","call void @weak_odr_alias()",true,"all_stored_object_addresses_nonzero"},
+  {"weak_alias","ptr @first","call void @weak_alias()",false,"unresolved_writer"},
+  {"weak_alias_memory_none","ptr @first","call void @weak_alias() memory(none)",false,"unresolved_writer"},
+  {"weak_alias_memory_read","ptr @first","call void @weak_alias() memory(read)",false,"unresolved_writer"},
   {"empty_barrier","ptr @first","call void asm sideeffect \"\",\"~{memory}\"()",true,"all_stored_object_addresses_nonzero"},
   {"empty_operand_escape","ptr @first","call void asm sideeffect \"\",\"r\"(ptr @cell)",false,"escaped_or_nonordinary_access"},
   {"machine_without_clobber","ptr @first","call void asm sideeffect \"nop\",\"\"() memory(none)",false,"open_machine_effect"},
@@ -96,6 +102,10 @@ int main() {
   source+=test.moduleAssembly;source+="\ndeclare void @opaque(ptr) memory(none)\ndeclare void @observe(ptr) memory(read)\n"
    "declare void @llvm.memset.p0.i64(ptr,i8,i64,i1)\ndeclare i64 @llvm.ctpop.i64(i64)\n"
    "define internal void @write_other(){store i64 7,ptr @second\nret void}\n"
+   "@fixed_alias=alias void(),ptr @write_other\n"
+   "@fixed_chain=alias void(),ptr @fixed_alias\n"
+   "@weak_odr_alias=weak_odr alias void(),ptr @write_other\n"
+   "@weak_alias=weak alias void(),ptr @write_other\n"
    "define void @probe(ptr %argument,ptr %function,i1 %condition,i64 %count){\n";
   source+=test.body;source+="\n%read=load ptr,ptr @cell\nret void\n}\n";
   LLVMContext context;SMDiagnostic diagnostic;auto module=parseAssemblyString(source,diagnostic,context);

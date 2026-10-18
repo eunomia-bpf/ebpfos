@@ -1,5 +1,14 @@
 # Repeated narrow contracts signaled a memory-model gap
 
+The [October18 alias-writer correction](../../experiments/u-imports/writer-aliases-20261018/analysis.md)
+finds that stripping aliases before checking their linkage hides a weak binding's
+replacement point. Three field and three global-cell controls wrongly close
+under the earlier classifier. Check the actual binding before using its local
+body to account for writers; optimization memory attributes cannot close it.
+Separate native/compiled KVM records match 2,048 cases, including 1,024 affected
+by actual linker replacement. This corrects proof accounting, with no field
+read promotion or claimed whole-image admission gain.
+
 The [corrected scheduler callback replay](../../experiments/u-imports/scheduler-callback-regressions-20261017/analysis.md) confirms that making an address-taken BPF function static removes a linkage stop but does not make its address a native callback value. Nine complete scheduler graphs still reject that code-pointer store. Check native code identity, prototype and lifetime before storing into native callback fields; a field-write grant cannot turn PTR_TO_FUNC into a typed data pointer. The final manifest-aware linker now has fresh KVM evidence; the earlier ELF mismatch is confined to BTF records after restoring the type image, without assuming those records are equivalent.
 
 The [capture-source write comparison](../../experiments/u-imports/source-access-authority-20261017/analysis.md) recovers46 exact worker-owned declarations from complete source aggregate GEPs,advancing13 of77 bodies with no admission or loss. Their captured pointers still need the verifier's actual write/lifetime proof. Keep this source-layout fallback out of all-writer inference; a declared field is not a live linked-node capability. The final control also withdraws an unbound global declaration: aggregate spelling cannot replace a symbol's allocation/mutability binding. No unsafe kernel admission is inferred from that metadata counterexample.

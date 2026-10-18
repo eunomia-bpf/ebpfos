@@ -1,0 +1,13 @@
+artifact,path,sha256,bytes
+source IR,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,140173176
+admission vmlinux,/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,77205144
+admission boot,/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced,3437568
+baseline field tool,/workspaces/repository/.build/u-writer-completeness-20261018/field-before,8be622a3aee9ba3268baa336409bc9d24f5669ea01395bebea2b92dfeaf5d741,2871000
+candidate field tool,/workspaces/repository/.build/u-writer-completeness-20261018/field-after,f1fb14ab2374edb102ead863959ac51f02d3c46c00224eeaeba2cbf73f456f44,2871000
+source memory classifier,/workspaces/repository/.build/u-writer-completeness-20261018/source-memory-after,212718097304027bb7d74977b5a4b693e363f8cdf242611d40e7306b94b559ee,139112
+retained original loader,/workspaces/repository/.build/u-writer-completeness-20261018/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294,3614512
+private record BPF object,/workspaces/repository/.build/u-writer-completeness-20261018/differential/program.o,b09015843ee635d197b1a89be990ea5b75004f29b1a9018f38781bf8c639ab74,11816
+native selected oracle,/workspaces/repository/.build/u-writer-completeness-20261018/differential/native-selected,d7717224ed531f8e6c0e0c2c6ec2da7049d1e41da306e5aa4d2e90fd5ccfb74a,43464
+native local control,/workspaces/repository/.build/u-writer-completeness-20261018/differential/native-local,867be2abf36ee1331a27f55a3196450de064370f02c443b3cd7eef36e2f27377,42744
+private record BPF runner,/workspaces/repository/.build/u-writer-completeness-20261018/differential/bpf-runner,cf65eba0360fdeca0fcfe0e919066d70af3d97309c184fe0016424ddb6346294,3789264
+fresh libbpf,/workspaces/repository/.build/u-writer-completeness-20261018/libbpf/libbpf.a,82ce3bf197c9b62335437c0166662c3205e32462b3e9820bd59f21812195d674,3742214

@@ -41,6 +41,14 @@ errno as the intended source-loop rejection.
 
 ## Root cause
 
+U's [October18 alias-writer fixture](../../experiments/u-imports/writer-aliases-20261018/analysis.md)
+repeats the socket-filter trap: two load attempts return EINVAL before
+verification on the unchanged NET-disabled image, including a freshly built
+libbpf retry. The configured ordinary syscall entry admits at 193 processed
+instructions and executes 2,048 matching private records. Rebuilding libbpf
+alone does not repair a program type omitted by the image configuration.
+Both failed raw attempts remain; no configuration or verifier budget changes.
+
 The October 11 [complete GCD steps](../../experiments/proto/archive/loops/gcd-compiled-steps/README.md)
 repeat both configured-interface failures. Raw
 `results/proto-gcd-compiled-steps-20261011/attempt-1/` and `attempt-2/`

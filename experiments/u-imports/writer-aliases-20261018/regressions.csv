@@ -1,0 +1,9 @@
+function,index,verdict,rc,global_root_verified,basis
+activate_task,1,admitted,0,True,retained original ELF and authority; fresh matching-image KVM
+deactivate_task,2,admitted,0,True,retained original ELF and authority; fresh matching-image KVM
+dequeue_task,3,admitted,0,True,retained original ELF and authority; fresh matching-image KVM
+enqueue_task,4,admitted,0,True,retained original ELF and authority; fresh matching-image KVM
+nr_running,5,admitted,0,True,retained original ELF and authority; fresh matching-image KVM
+do_sched_yield,6,admitted,0,True,retained original ELF and authority; fresh matching-image KVM
+init_rt_rq,7,admitted,0,True,retained original ELF and authority; fresh matching-image KVM
+init_sched_rt_class,8,admitted,0,True,retained original ELF and authority; fresh matching-image KVM
