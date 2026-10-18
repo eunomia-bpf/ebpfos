@@ -1,17 +1,17 @@
 cause,functions,owner
-native-boundary,2071,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1945,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1725,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1699,V
-ownership: # must be referenced or trusted,876,U
+native-boundary,2074,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1971,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1726,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1701,V
+ownership: # must be referenced or trusted,882,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,862,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,832,V
-pointer_provenance: # invalid mem access 'scalar',420,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),334,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,834,V
+pointer_provenance: # invalid mem access 'scalar',421,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),338,V
 other: pointer store: destination is not writable,210,V
 codegen: unsupported argument ABI,181,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",167,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",133,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",135,V
 other: # type=scalar expected=fp,127,V
 memory_bounds: access beyond BTF type bounds,122,V
 unresolved_symbol: unresolved extern or call binding,118,P
@@ -23,10 +23,10 @@ btf_metadata: pointer store: stored value is not a BTF pointer,102,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,86,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",80,V
 ownership: Unreleased reference id=# alloc_insn=#,72,U
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,60,V
 other: # is ptr_<type> invalid negative access: off=-#,59,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg1,58,V
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,52,SC
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,V
-types: LLVM ERROR: unresolved indirect call target set before BPF code generation,51,SC
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,46,V
 pointer_provenance: # invalid mem access '<symbol>',43,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,36,V
@@ -110,6 +110,7 @@ other: # pointer |= pointer prohibited,3,V
 other: kernel function kstrtouint args## pointer type INT unsigned int is not supported,3,V
 other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,3,V
 other: kernel function path_from_stashed args## pointer type PTR  is not supported,3,V
+other: kernel function serio_queue_event args## pointer type UNKNOWN  is not supported,3,V
 other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,3,V
 pointer_provenance: # #-bit pointer arithmetic prohibited,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
@@ -744,6 +745,7 @@ native-boundary: native inline get_current in attribute_container_device_trigger
 "native-boundary: native inline get_current in device_links_driver_bound: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline get_current in device_offline: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in devkmsg_write: refused frame: non-scalar, computational or mu",1,V
+"native-boundary: native inline get_current in devtmpfs_work_loop: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline get_current in dma_pool_alloc: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in do_brk_flags: refused frame: non-scalar, computational or mul",1,V
 "native-boundary: native inline get_current in do_file_open_root: refused frame: non-scalar, computational o",1,V
@@ -1276,6 +1278,7 @@ other: kernel function parse_option_str args## pointer type INT char is not supp
 other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function perf_event_ksymbol args## pointer type INT char is not supported,1,V
 other: kernel function prepare_to_wait args## expected pointer to STRUCT wait_queue_head but # ha,1,V
+other: kernel function serio_remove_pending_events args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function strcmp args## pointer type INT char is not supported,1,V
 other: kernel function strnchr args## pointer type INT char is not supported,1,V
 other: kernel function strncmp args## pointer type INT char is not supported,1,V
