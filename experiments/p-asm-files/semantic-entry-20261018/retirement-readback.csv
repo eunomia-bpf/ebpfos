@@ -1,0 +1,8 @@
+check,value
+final_source_KVM_receipts,22
+final_cold_cases,18
+unaccepted_false_transfer_cases,2
+existing_joint_links,33
+rollback_counts,33->0->33->0
+raw_directory_exists,False
+new_execution,False

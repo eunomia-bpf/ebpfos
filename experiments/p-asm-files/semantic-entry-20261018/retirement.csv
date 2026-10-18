@@ -1,0 +1,9 @@
+metric,value
+evidence_pushed,bbc808feb245b039e2da49a08db24942d66448be
+retired_paths,32991
+allocated_path_bytes,1560207360
+net_freed_bytes,not inferred from hardlinks
+one_P_build,1.4G
+archive,.build/p-native-binding-bulk-20261014/semantic-entry-20261018/receipts.tar.gz
+archive_sha256,49cce257b4577c5c21b1f6f5424a5be9b2c302f62cce1e52ebdbbffcaf403217
+retained_final_image_and_tool_hashes,5
