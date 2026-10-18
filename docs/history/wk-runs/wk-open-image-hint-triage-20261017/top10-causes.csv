@@ -1,25 +1,25 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,896,U,896,0
+hint-able,1,ownership: # must be referenced or trusted,898,U,898,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',429,U,429,0
-hint-able,3,other: pointer store: destination is not writable,219,U,219,0
-hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,161,V,161,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",136,V,136,0
+hint-able,3,other: pointer store: destination is not writable,221,U,221,0
+hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,163,V,163,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",138,V,138,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,108,U,108,0
 hint-able,7,other: # cannot write into rdonly_untrusted_mem,108,U,108,0
-hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,104,U,104,0
+hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,106,U,106,0
 hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",93,U,93,0
 hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",81,V,0,81
 not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],765,P,0,765
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],516,P,516,0
-not hint-able,3,caller_contract: BTF object/offset requirement not met,174,WK/V,0,174
+not hint-able,3,caller_contract: BTF object/offset requirement not met,175,WK/V,0,175
 not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",174,U,174,0
-not hint-able,5,other: # type=scalar expected=fp,135,P/V,94,41
+not hint-able,5,other: # type=scalar expected=fp,139,P/V,98,41
 not hint-able,6,memory_bounds: access beyond BTF type bounds,124,U,124,0
 not hint-able,7,unresolved_symbol: unresolved extern or call binding,118,P,0,118
 not hint-able,8,caller_contract: incompatible user-address representation,113,WK/V,0,113
 not hint-able,9,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],108,P,108,0
 not hint-able,10,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",100,V,0,100
-unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],196,V,196,0
+unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],199,V,199,0
 unknown,2,other: pointer store: stored value is untrusted or expired,31,U,31,0
 unknown,3,native_argument: kernel function <symbol> args## expected pointer to STRUCT raw_spinlock but # has a pointe,27,V,27,0
 unknown,4,other: # is not a scalar,20,V,8,12
