@@ -45,3 +45,13 @@ script text that contains the selector. No watcher or guest was targeted.
 ## Unstarted scoped backlog, October 14
 
 The [22-plan consolidation/CSVs](../history/wk-runs/wk-busybox-queue-consolidation-20261014.md) finds that serial scheduling can still defer the useful latest-code measurement behind many obsolete intermediate combinations. None of these 22 plans executed. Their waiting processes are retired while exact plans remain marked superseded; one latest committed compiler/image waits for the active cohort's audited push and retirement. The initial CLI control reproduces an ignored superseded state; nine queue controls, the complete 33-test suite and all 22 actual plan replays pass after the launcher recognizes it. Both active batches keep their pins. The eventual delta is explicitly combined; no isolated intermediate experiment or new admission is invented.
+
+2026-10-18 scheduling recurrence:the whole-image supervisor's compiler key
+included receipt reporters and Python tests. Two actual ledger-only commits
+changed that key even though source lowering/load inputs did not change.
+After the12-hour cadence window,this could schedule redundant inventory work.
+The [observed comparison and repair](../history/wk-runs/wk-refresh-reporting-20261018/analysis.md)
+omit only known reporting/supervision modules and tests,retain the real native
+storage rule's invalidation,and recompute an adopted old pin under the same
+projection. Eight host methods pass. Only the supervisor is replaced;the
+frozen live compiler/KVM continue and P9 recipes/verifier limits stay unchanged.

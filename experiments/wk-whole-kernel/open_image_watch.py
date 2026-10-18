@@ -15,17 +15,28 @@ ROOT=Path(__file__).resolve().parents[2]
 def write_packed(path,value):
     path.write_bytes(gzip.compress(json.dumps(value,sort_keys=True).encode(),mtime=0))
 
+# These receipt/scheduling modules do not lower source,prepare load objects or
+# execute verification. Their edits must not create another compiler epoch.
+REPORTING_ONLY=frozenset({'experiments/wk-whole-kernel/linked_coverage.py',
+    'experiments/wk-whole-kernel/hint_triage.py',
+    'experiments/wk-whole-kernel/open_image_frontier.py',
+    'experiments/wk-whole-kernel/open_image_watch.py'})
+
+def compiler_entries(data):
+    relevant=[]
+    for row in data.split(b'\0'):
+        if not row:continue
+        name=row.split(b'\t',1)[1].decode();path=Path(name)
+        if name in REPORTING_ONLY or (path.suffix=='.py'and path.name.startswith('test_')):continue
+        if path.suffix in {'.c','.cc','.cpp','.h','.inc','.def','.py'} or name.endswith('canonical-catalog.csv'):
+            relevant.append(row)
+    return relevant
+
 def compiler_key(revision):
     data=subprocess.check_output(['git','ls-tree','-rz',revision,'--','tools/componentizer',
         'tools/ownership','experiments/wk-whole-kernel','experiments/wk-busybox-open/scoped.py',
         'experiments/p-asm-files','tools/kvm_guest.py'],cwd=ROOT)
-    relevant=[]
-    for row in data.split(b'\0'):
-        if not row:continue
-        name=row.split(b'\t',1)[1].decode()
-        if Path(name).suffix in {'.c','.cc','.cpp','.h','.inc','.def','.py'} or name.endswith('canonical-catalog.csv'):
-            relevant.append(row)
-    return hashlib.sha256(b'\0'.join(relevant)).hexdigest()
+    return hashlib.sha256(b'\0'.join(compiler_entries(data))).hexdigest()
 
 def refresh_ready(started, now, interval, previous_key, current_key):
     return now >= started + interval and current_key != previous_key
@@ -69,7 +80,9 @@ def main():
         started=record.get('started_at',launch.stat().st_mtime)
         while adopted_alive(record):time.sleep(30)
         if not a.watch:return 0
-        wait_for_refresh(record['revision'],record['compiler_key'],started,a.refresh_seconds)
+        # Recompute the old pin using the current scheduling projection too.
+        # A scheduler-key cleanup is not a changed compiler/input recipe.
+        wait_for_refresh(record['revision'],compiler_key(record['revision']),started,a.refresh_seconds)
     while True:
         revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
         key=compiler_key(revision)

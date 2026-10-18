@@ -4,6 +4,21 @@ from pathlib import Path
 import open_image_watch as watch
 
 class Cadence(unittest.TestCase):
+ def test_reporting_and_tests_do_not_change_compiler_projection(self):
+  def row(name,blob):return b'100644 blob '+blob+b'\t'+name.encode()+b'\0'
+  compiler=row('tools/componentizer/native_set/native_pointer_contracts.h',b'compiler')
+  reports=row('experiments/wk-whole-kernel/linked_coverage.py',b'report')+row('experiments/wk-whole-kernel/test_linked_coverage.py',b'test')
+  self.assertEqual(watch.compiler_entries(compiler+reports),watch.compiler_entries(compiler))
+  self.assertNotEqual(watch.compiler_entries(compiler),watch.compiler_entries(row('tools/componentizer/native_set/native_pointer_contracts.h',b'changed')))
+ def test_actual_receipt_commits_do_not_schedule_a_compiler_epoch(self):
+  for revision in ['d67df550d','70d259d82']:
+   import subprocess
+   parent=subprocess.check_output(['git','rev-parse',revision+'^'],cwd=watch.ROOT,text=True).strip()
+   self.assertEqual(watch.compiler_key(parent),watch.compiler_key(revision))
+ def test_actual_native_storage_rule_still_changes_compiler_key(self):
+  import subprocess
+  revision='6650a97c0';parent=subprocess.check_output(['git','rev-parse',revision+'^'],cwd=watch.ROOT,text=True).strip()
+  self.assertNotEqual(watch.compiler_key(parent),watch.compiler_key(revision))
  def test_changed_compiler_waits_twelve_hours(self):
   self.assertFalse(watch.refresh_ready(100,43299,43200,'old','new'))
   self.assertTrue(watch.refresh_ready(100,43300,43200,'old','new'))

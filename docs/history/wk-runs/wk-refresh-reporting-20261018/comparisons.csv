@@ -1,0 +1,4 @@
+revision,parent,change_kind,old_epoch_key_changed,new_epoch_key_changed,new_compiler_calls,new_KVM_calls,canonical_inputs_copied
+d67df550d,0188c00d2064d766f8bfa314ca9004ca114879cc,receipt reporting/tests only,1,0,0,0,0
+70d259d82,fb084141c55e5ba9fe064b46fe8e177b5d5e14b1,receipt reporting/tests only,1,0,0,0,0
+6650a97c0,7c0781596b3aca9073dfa5839dcf0cccad4958c5,actual native storage compiler rule,1,1,0,0,0
