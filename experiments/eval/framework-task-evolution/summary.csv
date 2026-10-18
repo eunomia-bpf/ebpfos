@@ -1,0 +1,17 @@
+metric,value
+boots,4
+jobs,1200
+commands,52
+keeps,0
+new_linked_names,0
+total_workload_jobs,2400
+SQLite_jobs,1600
+mmap_pair_windows,800
+mmap_munmap_pairs,8000000
+offset_controls,14400
+counted_compiled_entries,401880
+selected_compiled_jobs,80
+unselected_peer_compiled_entries,0
+root_instances_loaded,20
+root_own_body_admissions,20
+new_witnessed_names,0

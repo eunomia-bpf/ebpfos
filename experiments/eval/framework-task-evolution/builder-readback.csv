@@ -1,0 +1,2 @@
+role,actual_executed_sha256,new_builder_output_identical,new_KVM_calls
+shared observer builder,181ff07396d076656928285d82473065ccaa553a3dca8378f7153c675cf98f3b,True,0

@@ -102,7 +102,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 13596,__get_unused_fd_flags,fs,kernel-src/fs/file.c,False,True,False,False,RT-batch-38
 15488,__hmac_sha256_init,lib/crypto,kernel-src/lib/crypto/sha256.c,False,False,False,False,RT-batch-38
 6351,__hrtimer_cb_get_time,kernel/time,kernel-src/kernel/time/hrtimer.c,False,False,False,False,RT-batch-38
-443,__icl_update_topdown_event,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-38;U-opaque-storage-20261018
+443,__icl_update_topdown_event,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-38;U-opaque-storage-20261018;U-write-once-fields-20261018
 11534,__inc_node_page_state,mm,kernel-src/mm/vmstat.c,False,False,False,False,RT-batch-38
 17807,__init_ldsem,drivers/tty,kernel-src/drivers/tty/tty_ldsem.c,False,False,False,False,RT-batch-38
 5015,__init_rwsem,kernel/locking,kernel-src/kernel/locking/rwsem.c,False,False,False,False,RT-batch-38
@@ -122,7 +122,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 15286,__kfifo_out_linear_r,lib,kernel-src/lib/kfifo.c,False,False,False,False,RT-gap-reserved-01
 15281,__kfifo_skip_r,lib,kernel-src/lib/kfifo.c,False,False,False,False,RT-gap-reserved-01
 12696,__kmem_cache_empty,mm,kernel-src/mm/slub.c,False,False,False,False,RT-batch-38
-3657,__kthread_bind_mask,kernel,kernel-src/kernel/kthread.c,False,False,False,True,RT-batch-38;U-entry-storage-20261018;U-nominal-read-inputs-20261018;U-opaque-storage-20261018
+3657,__kthread_bind_mask,kernel,kernel-src/kernel/kthread.c,False,False,False,True,RT-batch-38;U-entry-storage-20261018;U-nominal-read-inputs-20261018;U-opaque-storage-20261018;U-write-once-fields-20261018
 3670,__kthread_parkme,kernel,kernel-src/kernel/kthread.c,False,False,False,False,RT-batch-38
 2000,__lapic_update_tsc_freq,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,False,P-binding-class-20261018
 2992,__local_bh_enable_ip,kernel,kernel-src/kernel/softirq.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
@@ -757,8 +757,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 16212,acpi_graph_ignore_port,drivers/acpi,kernel-src/drivers/acpi/mipi-disco-img.c,False,False,False,False,RT-batch-38
 16758,acpi_hw_get_access_bit_width,drivers/acpi/acpica,kernel-src/drivers/acpi/acpica/hwregs.c,False,False,False,False,RT-batch-38
 16744,acpi_hw_get_gpe_register_bit,drivers/acpi/acpica,kernel-src/drivers/acpi/acpica/hwgpe.c,False,False,False,False,RT-batch-38
-16764,acpi_hw_read_multiple,drivers/acpi/acpica,kernel-src/drivers/acpi/acpica/hwregs.c,False,False,False,False,RT-batch-38
-16763,acpi_hw_write_multiple,drivers/acpi/acpica,kernel-src/drivers/acpi/acpica/hwregs.c,False,False,False,False,RT-batch-38
+16764,acpi_hw_read_multiple,drivers/acpi/acpica,kernel-src/drivers/acpi/acpica/hwregs.c,False,False,False,False,RT-batch-38;U-write-once-fields-20261018
+16763,acpi_hw_write_multiple,drivers/acpi/acpica,kernel-src/drivers/acpi/acpica/hwregs.c,False,False,False,False,RT-batch-38;U-write-once-fields-20261018
 16773,acpi_hw_write_port,drivers/acpi/acpica,kernel-src/drivers/acpi/acpica/hwvalid.c,False,False,False,False,RT-batch-38
 1808,acpi_ioapic_registered,arch/x86/kernel/acpi,kernel-src/arch/x86/kernel/acpi/boot.c,False,False,False,False,RT-batch-38
 16190,acpi_iommu_fwspec_init,drivers/acpi,kernel-src/drivers/acpi/scan.c,False,False,False,False,RT-batch-38
@@ -907,7 +907,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2078,apic_smt_update,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/ipi.c,False,False,False,False,RT-batch-38
 2022,apic_soft_disable,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,False,P-binding-class-20261018
 1188,apply_fineibt,arch/x86/kernel,kernel-src/arch/x86/kernel/alternative.c,False,False,False,False,RT-batch-38
-3514,apply_workqueue_attrs,kernel,kernel-src/kernel/workqueue.c,False,False,False,False,RT-batch-38;U-entry-storage-20261018;U-nominal-read-inputs-20261018;U-opaque-storage-20261018
+3514,apply_workqueue_attrs,kernel,kernel-src/kernel/workqueue.c,False,False,False,False,RT-batch-38;U-entry-storage-20261018;U-nominal-read-inputs-20261018;U-opaque-storage-20261018;U-write-once-fields-20261018
 16169,arch_acpi_add_auto_dep,drivers/acpi,kernel-src/drivers/acpi/scan.c,False,False,False,False,RT-batch-38
 1316,arch_align_stack,arch/x86/kernel,kernel-src/arch/x86/kernel/process.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 2330,arch_asym_cpu_priority,arch/x86/kernel,kernel-src/arch/x86/kernel/itmt.c,False,False,False,False,RT-batch-38
@@ -1333,7 +1333,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 10692,cpu_clock_event_read,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,P-binding-tail-20261018
 10690,cpu_clock_event_start,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,P-binding-tail-20261018
 10691,cpu_clock_event_stop,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,P-binding-tail-20261018
-10693,cpu_clock_event_update,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38;U-opaque-storage-20261018
+10693,cpu_clock_event_update,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38;U-opaque-storage-20261018;U-write-once-fields-20261018
 4909,cpu_cluster_flags,kernel/sched,kernel-src/kernel/sched/topology.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4911,cpu_core_flags,kernel/sched,kernel-src/kernel/sched/topology.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 2902,cpu_device_down,kernel,kernel-src/kernel/cpu.c,False,False,False,False,RT-batch-38
@@ -1917,7 +1917,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 363,intel_pebs_aliases_ivb,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,U-field-writer-spans-20261017
 368,intel_pebs_aliases_skl,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,U-field-writer-spans-20261017
 362,intel_pebs_aliases_snb,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,U-field-writer-spans-20261017
-565,intel_perf_event_update_pmc,arch/x86/events/intel,kernel-src/arch/x86/events/intel/ds.c,False,False,False,False,WK-local-atomic-authority
+565,intel_perf_event_update_pmc,arch/x86/events/intel,kernel-src/arch/x86/events/intel/ds.c,False,False,False,False,U-write-once-fields-20261018;WK-local-atomic-authority
 394,intel_pmu_assign_event,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,P-binding-class-20261018
 479,intel_pmu_aux_output_match,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
 386,intel_pmu_check_counters_mask,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-38
@@ -2359,7 +2359,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 230,perf_get_hw_event_config,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
 229,perf_get_x86_pmu_capability,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
 309,perf_ibs_check_period,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-38
-311,perf_ibs_event_update,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-38;U-opaque-storage-20261018
+311,perf_ibs_event_update,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-38;U-opaque-storage-20261018;U-write-once-fields-20261018
 308,perf_ibs_read,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-38
 312,perf_ibs_set_period,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-38
 10592,perf_instruction_pointer,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38
@@ -2377,7 +2377,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2325,perf_reg_validate,arch/x86/kernel,kernel-src/arch/x86/kernel/perf_regs.c,False,False,False,False,RT-batch-38
 2324,perf_reg_value,arch/x86/kernel,kernel-src/arch/x86/kernel/perf_regs.c,False,False,False,False,RT-batch-38
 10452,perf_sched_delayed,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38;WK-callee-closure;WK-image-registration
-10402,perf_swevent_event,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,WK-local-atomic-followup
+10402,perf_swevent_event,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,U-write-once-fields-20261018;WK-local-atomic-followup
 10409,perf_swevent_read,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38
 10413,perf_swevent_set_period,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38
 10407,perf_swevent_start,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38
@@ -2884,7 +2884,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6932,t_stop,kernel/trace,kernel-src/kernel/trace/ftrace.c,False,False,False,False,RT-gap-reserved-03
 4431,task_can_attach,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 10675,task_clock_event_init,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,P-binding-tail-20261018
-10681,task_clock_event_update,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38;U-opaque-storage-20261018
+10681,task_clock_event_update,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38;U-opaque-storage-20261018;U-write-once-fields-20261018
 4536,task_cputime_adjusted,kernel/sched,kernel-src/kernel/sched/cputime.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4373,task_curr,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;WK-EV364
 4474,task_dead_fair,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
@@ -2994,7 +2994,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 7520,trace_printk_control,kernel/trace,kernel-src/kernel/trace/trace_printk.c,False,False,False,False,RT-gap-reserved-03
 8178,trace_probe_log_set_index,kernel/trace,kernel-src/kernel/trace/trace_probe.c,False,False,False,False,RT-gap-reserved-03
 6167,trace_syscall_enter,kernel/entry,kernel-src/kernel/entry/syscall-common.c,False,False,False,False,P-binding-class-20261018
-6169,trace_syscall_exit,kernel/entry,kernel-src/kernel/entry/syscall-common.c,False,False,False,False,RT-batch-38;U-entry-storage-20261018;U-opaque-storage-20261018
+6169,trace_syscall_exit,kernel/entry,kernel-src/kernel/entry/syscall-common.c,False,False,False,False,RT-batch-38;U-entry-storage-20261018;U-opaque-storage-20261018;U-write-once-fields-20261018
 8220,trace_uprobe_is_busy,kernel/trace,kernel-src/kernel/trace/trace_uprobe.c,False,False,False,False,RT-gap-reserved-03
 7391,trace_user_fault_get,kernel/trace,kernel-src/kernel/trace/trace.c,False,False,False,False,RT-gap-reserved-03
 7392,trace_user_fault_put,kernel/trace,kernel-src/kernel/trace/trace.c,False,False,False,False,RT-gap-reserved-03

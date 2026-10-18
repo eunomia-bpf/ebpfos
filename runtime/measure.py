@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,gzip,hashlib,json,shlex,sys,time,zipfile
 from runtime.measurement import report
-from runtime.measurement_build import build_measurement
+from runtime.measurement_build import build_measurement,build_count_observer
 ROOT=Path(__file__).resolve().parents[1]
 ARMS=['native-before','counted','priced','native-after']
 
@@ -48,15 +48,22 @@ def run_plan(plan,base,work,out,arm=None,*,execution_directory='kvm'):
             (out/(selected+'-host.json.gz')).write_bytes(gzip.compress(json.dumps(dict(elapsed_ns=time.clock_gettime_ns(clockid)-begin,clock=clock)).encode(),mtime=0))
         rc=int(gzip.decompress((kvm/selected/'controller.rc.gz').read_bytes()))
         if rc:raise RuntimeError('named measurement failed: '+selected+' rc='+str(rc))
+        if selected=='counted'and measurement.get('scope')=='task':
+            from runtime.measurement import checked_task_measurement_boot
+            receipt=checked_task_measurement_boot(kvm/selected,measurement)
+            (out/'counted-task-preflight.json.gz').write_bytes(gzip.compress(json.dumps(receipt).encode(),mtime=0))
         print(selected+' passed',flush=True)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='stage',required=True)
-    b=sub.add_parser('build');b.add_argument('--work',type=Path,required=True);b.add_argument('--out',type=Path,required=True)
+    b=sub.add_parser('build');b.add_argument('--work',type=Path,required=True);b.add_argument('--out',type=Path,required=True);b.add_argument('--observer-sdk',type=Path)
     run=sub.add_parser('run');run.add_argument('--plan',type=Path,required=True);run.add_argument('--work',type=Path,required=True);run.add_argument('--out',type=Path,required=True);run.add_argument('--arm',choices=ARMS)
     read=sub.add_parser('report');read.add_argument('--raw',type=Path,required=True);read.add_argument('--out',type=Path,required=True)
     a=p.parse_args()
-    if a.stage=='build':print(build_measurement(a.work,a.out));return
+    if a.stage=='build':
+        print(build_measurement(a.work,a.out))
+        if a.observer_sdk:print(build_count_observer(a.work,a.out,a.observer_sdk))
+        return
     if a.stage=='report':print(json.dumps(report(a.raw.resolve(),a.out.resolve())));return
     run_plan(json.loads(a.plan.read_text()),a.plan.resolve().parent,a.work,a.out,a.arm)
 if __name__=='__main__':main()

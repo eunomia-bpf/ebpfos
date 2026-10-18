@@ -12,7 +12,9 @@ def table(out,name,data,fields=None):
 def report(raw,out):
  out.mkdir(parents=True,exist_ok=True)
  with zipfile.ZipFile(raw/'consumed-inputs.zip')as z:plan=json.loads(z.read('build/plan.json'))
- if 'phases'in plan:return report_versions(raw,out,plan)
+ if 'phases'in plan or plan.get('scope')=='task':
+  plan.setdefault('phases',[{'name':'native'},{'name':'compiled','catalog':'initial'},{'name':'native'}])
+  return report_versions(raw,out,plan)
  clock=plan.get('clock','CLOCK_MONOTONIC_RAW')
  jobs=[];commands=[];summaries=[];phases=[];contrasts=[];command_groups=[]
  for b in sorted((raw/'kvm').iterdir()):
@@ -58,7 +60,7 @@ def report(raw,out):
 
 def report_versions(raw,out,plan):
  """Keep candidate selection, measured benefit and charged loop cost separate."""
- clock=plan.get('clock','CLOCK_MONOTONIC_RAW');jobs=[];commands=[];runs=[];groups=[];contrasts=[];decisions=[]
+ clock=plan.get('clock','CLOCK_MONOTONIC_RAW');task=plan.get('scope')=='task';jobs=[];commands=[];runs=[];groups=[];contrasts=[];decisions=[];engagement=[];peers=[]
  from math import isclose
  for boot in sorted((raw/'kvm').iterdir()):
   if not boot.is_dir():continue
@@ -113,20 +115,69 @@ def report_versions(raw,out,plan):
   if not native:
    cc=rows(boot/'command-times.csv.gz');replies=[json.loads(l)for l in gzip.decompress((boot/'command-replies.jsonl.gz').read_bytes()).decode().splitlines()]
    assert len(cc)==len(replies)==2*sum('catalog'in p for p in plan['phases'])+plan['rounds']*len(plan['phases'])+(2 if evolution else 0)
+   last=set()
    for c,r in zip(cc,replies):
     assert c['clock']==clock and c['errno']=='0'and c['partial']=='0'and c['recovery_pending']=='0'and c['active_matches']=='1'
     assert r['errno']==0 and not r['partial']and not r['recovery_pending']
     assert set(r['active'])==(set(plan['functions'])if c['operation']=='link'else set())
     assert int(c['end_ns'])-int(c['begin_ns'])==int(c['elapsed_ns'])>0
-    commands.append(dict(arm=boot.name,kind='verify_materialize_link'if c['operation']=='link'else'restore_or_native_noop',**c))
-   words=rows(boot/'server/entry-bytes.csv.gz');assert words and all(r['matched']=='1'for r in words)
+    kind='verify_materialize_link'if c['operation']=='link'else('restore'if last else'native_noop')if task else'restore_or_native_noop'
+    commands.append(dict(arm=boot.name,kind=kind,**c));last=set(r['active'])
+   if task:
+    journal=rows(boot/'server/task-journal.csv.gz');assert journal and all(int(r['result'])>=0 for r in journal)
+    selects=[r for r in journal if r['step']=='select'];assert selects and selects[-1]['exports']=='0'and all(r['pending']=='0'for r in selects)
+   else:
+    words=rows(boot/'server/entry-bytes.csv.gz');assert words and all(r['matched']=='1'for r in words)
+  if task:
+   stats=checked_task_measurement_boot(boot,plan)
+   engagement.extend(dict(arm=boot.name,**r)for r in stats['engagement'])
+   peers.extend(dict(arm=boot.name,**r)for r in stats['peers'])
  costs=[]
  for arm in sorted({r['arm']for r in commands}):
   for kind in sorted({r['kind']for r in commands if r['arm']==arm}):
    values=[int(r['elapsed_ns'])for r in commands if r['arm']==arm and r['kind']==kind]
    costs.append(dict(arm=arm,kind=kind,requests=len(values),median_ns=statistics.median(values),min_ns=min(values),max_ns=max(values),scope='actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause'))
- for name,data in [('measurement-jobs',jobs),('measurement-commands',commands),('measurement-runs',runs),('measurement-phases',groups),('measurement-contrasts',contrasts),('measurement-command-costs',costs),('measurement-decisions',decisions)]:table(out,name,data)
+ for name,data in [('measurement-jobs',jobs),('measurement-commands',commands),('measurement-runs',runs),('measurement-phases',groups),('measurement-contrasts',contrasts),('measurement-command-costs',costs),('measurement-decisions',decisions),('measurement-task-engagement',engagement),('measurement-peers',peers)]:table(out,name,data)
  return dict(boots=len(runs),jobs=len(jobs),commands=len(commands),keeps=sum(r['keep']=='1'for r in decisions),new_linked_names=0)
+
+def checked_task_measurement_boot(boot,plan):
+ """Join real service descendants and unselected peer PIDs to removable counts."""
+ jobs=rows(boot/'measurement-jobs.csv.gz');clock=plan.get('clock','CLOCK_MONOTONIC_RAW')
+ native=rows(boot/'measurement-summary.csv.gz')[0]['native']=='1';counted=boot.name=='counted'
+ pids=[int(r['pid'])for r in jobs];assert len(set(pids))==len(pids)and all(p>0 for p in pids)
+ assert all(r['scope']=='task'for r in jobs)
+ if not native:
+  replies=[json.loads(line)for line in gzip.decompress((boot/'workload-replies.jsonl.gz').read_bytes()).decode().splitlines()]
+  assert len(replies)==len(jobs)
+  for job,reply in zip(jobs,replies):assert reply['op']=='exec'and reply['errno']==0 and reply['pid']==int(job['pid'])and reply['wait_status']==0 and reply['children_drained']
+ counts={};names=set(plan['functions'])
+ if counted:
+  from collections import Counter
+  aggregate=Counter();by_pid=Counter();seen=set()
+  for r in rows(boot/'server/call-counts.csv.gz'):aggregate[r['function'],r['version']]+=int(r['calls'])
+  assert all(r['rc']=='0'for r in rows(boot/'server/sample-attachments.csv.gz'))
+  assert all(r['recursion_misses']=='0'for r in rows(boot/'server/sample-misses.csv.gz'))
+  for r in rows(boot/'server/call-counts-pid.csv.gz'):
+   assert r['function']in names and r['version']=='1'and int(r['tgid'])>0 and int(r['pid'])>0 and int(r['calls'])>=0
+   key=(r['function'],int(r['pid']));assert key not in seen;seen.add(key)
+   group=(r['function'],int(r['tgid']));counts[group]=counts.get(group,0)+int(r['calls']);by_pid[r['function'],r['version']]+=int(r['calls'])
+  assert aggregate==by_pid and sum(aggregate.values())>0
+ engagement=[];peers=[]
+ for job in jobs:
+  peer=None
+  if plan.get('native_peer'):
+   pp=rows(boot/('job-'+job['job']+'-peer-receipt.csv.gz'));assert len(pp)==1;peer=pp[0]
+   assert int(peer['pid'])>0 and int(peer['pid'])not in pids and peer['exit_status']=='0'and peer['clock']==clock
+   assert int(peer['end_ns'])-int(peer['begin_ns'])==int(peer['elapsed_ns'])>0
+   peers.append(dict(job=job['job'],**peer))
+  for function in sorted(names):
+   hits=counts.get((function,int(job['pid'])),0)if counted else''
+   peer_hits=counts.get((function,int(peer['pid'])),0)if counted and peer else''
+   if counted:
+    if job['linked']=='0':assert hits==0
+    if peer:assert peer_hits==0
+   engagement.append(dict(job=job['job'],round=job['round'],variant=job['variant'],workload=job['workload'],linked=job['linked'],function=function,pid=job['pid'],compiled_entries=hits,peer_pid=peer['pid']if peer else'',peer_compiled_entries=peer_hits,scope='counted process-group/TGID membership; probe-free rows have no counters'))
+ return dict(engagement=engagement,peers=peers)
 
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path);p.add_argument('--out',type=Path,required=True);a=p.parse_args();print(json.dumps(report(a.raw,a.out)))

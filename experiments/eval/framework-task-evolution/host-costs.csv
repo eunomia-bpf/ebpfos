@@ -1,0 +1,15 @@
+stage,elapsed_ns,clock,scope
+counted-host.json.gz,26185960026,CLOCK_MONOTONIC_RAW,complete observed guest launch/export wall
+native-after-host.json.gz,25166787186,CLOCK_MONOTONIC_RAW,complete observed guest launch/export wall
+native-before-host.json.gz,26148839946,CLOCK_MONOTONIC_RAW,complete observed guest launch/export wall
+priced-host.json.gz,25140356506,CLOCK_MONOTONIC_RAW,complete observed guest launch/export wall
+measurement-build.log.gz,3412231590,CLOCK_MONOTONIC_RAW,"actual command wall,including initial header refusal"
+named-runtime-build.log.gz,7781562458,CLOCK_MONOTONIC_RAW,"actual command wall,including initial header refusal"
+pid-observer-build.log.gz,49637380,CLOCK_MONOTONIC_RAW,"actual command wall,including initial header refusal"
+proposal-emit.log.gz,33856760,CLOCK_MONOTONIC_RAW,"actual command wall,including initial header refusal"
+proposal-opt.log.gz,35337960,CLOCK_MONOTONIC_RAW,"actual command wall,including initial header refusal"
+propose.log.gz,21291040,CLOCK_MONOTONIC_RAW,"actual command wall,including initial header refusal"
+source-relocate.log.gz,218826520,CLOCK_MONOTONIC_RAW,"actual command wall,including initial header refusal"
+specializer-build.log.gz,7169956669,CLOCK_MONOTONIC_RAW,"actual command wall,including initial header refusal"
+workload-build-header.log.gz,177973400,CLOCK_MONOTONIC_RAW,"actual command wall,including initial header refusal"
+workload-build.log.gz,92662360,CLOCK_MONOTONIC_RAW,"actual command wall,including initial header refusal"

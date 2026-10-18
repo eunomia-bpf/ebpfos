@@ -1,0 +1,64 @@
+{
+  "scope": "task",
+  "native_peer": true,
+  "functions": [
+    "__x64_sys_mmap"
+  ],
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "rounds": 4,
+  "samples": 4,
+  "warmups": 1,
+  "reverse_rounds": true,
+  "phases": [
+    {
+      "name": "native"
+    },
+    {
+      "name": "original",
+      "catalog": "/catalog-v0.json"
+    },
+    {
+      "name": "native"
+    },
+    {
+      "name": "proposal",
+      "catalog": "/catalog-v1.json"
+    },
+    {
+      "name": "native"
+    }
+  ],
+  "workloads": [
+    {
+      "name": "sqlite",
+      "argv": [
+        "/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/",
+        "/workload",
+        "sqlite",
+        "@OUTPUT@"
+      ]
+    },
+    {
+      "name": "pairs",
+      "argv": [
+        "/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/",
+        "/workload",
+        "pairs",
+        "@OUTPUT@"
+      ]
+    }
+  ],
+  "evolution": {
+    "proposal": "proposal",
+    "reference": "original",
+    "workload": "sqlite",
+    "future_jobs": 100,
+    "minimum_gain": 0.05,
+    "minimum_win_fraction": 0.75,
+    "known_cost_file": "/known-cost.ns"
+  }
+}

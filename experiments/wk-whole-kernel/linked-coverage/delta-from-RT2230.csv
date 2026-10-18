@@ -148,8 +148,8 @@ addition,account_pipe_buffers,False,True,False,WK-ready-entry-round4,former RT22
 addition,acpi_bus_unregister_driver,False,False,False,RT-batch-38,former RT2230 headline
 addition,acpi_cpc_valid,False,False,False,RT-batch-38,former RT2230 headline
 addition,acpi_ec_start,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
-addition,acpi_hw_read_multiple,False,False,False,RT-batch-38,former RT2230 headline
-addition,acpi_hw_write_multiple,False,False,False,RT-batch-38,former RT2230 headline
+addition,acpi_hw_read_multiple,False,False,False,RT-batch-38;U-write-once-fields-20261018,former RT2230 headline
+addition,acpi_hw_write_multiple,False,False,False,RT-batch-38;U-write-once-fields-20261018,former RT2230 headline
 addition,acpi_is_pnp_device,False,False,False,RT-batch-38,former RT2230 headline
 addition,acpi_lock_hp_context,False,False,False,RT-batch-38,former RT2230 headline
 addition,acpi_map_cpuid,False,False,False,RT-batch-38,former RT2230 headline
@@ -514,7 +514,7 @@ addition,intel_pebs_aliases_core2,False,False,False,U-field-writer-spans-2026101
 addition,intel_pebs_aliases_ivb,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
 addition,intel_pebs_aliases_skl,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
 addition,intel_pebs_aliases_snb,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
-addition,intel_perf_event_update_pmc,False,False,False,WK-local-atomic-authority,former RT2230 headline
+addition,intel_perf_event_update_pmc,False,False,False,U-write-once-fields-20261018;WK-local-atomic-authority,former RT2230 headline
 addition,intel_pmu_assign_event,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,intel_pmu_aux_output_match,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,intel_pmu_check_period,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
@@ -683,7 +683,7 @@ addition,perf_get_hw_event_config,False,False,False,RT-batch-38;U-field-storage-
 addition,perf_get_x86_pmu_capability,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,perf_output_end,False,False,False,P-binding-tail-20261018,former RT2230 headline
 addition,perf_sched_delayed,False,False,False,RT-batch-38;WK-callee-closure;WK-image-registration,former RT2230 headline
-addition,perf_swevent_event,False,False,False,WK-local-atomic-followup,former RT2230 headline
+addition,perf_swevent_event,False,False,False,U-write-once-fields-20261018;WK-local-atomic-followup,former RT2230 headline
 addition,pfnmap_untrack,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,phys_package_first_cpu,False,False,False,RT-batch-38,former RT2230 headline
 addition,pid_update_inode,False,False,False,RT-batch-38;WK-ready-entry-round4,former RT2230 headline
@@ -940,7 +940,7 @@ addition,trace_pid_list_is_set,False,False,False,RT-gap-reserved-03,former RT223
 addition,trace_printk_control,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,trace_probe_log_set_index,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,trace_syscall_enter,False,False,False,P-binding-class-20261018,former RT2230 headline
-addition,trace_syscall_exit,False,False,False,RT-batch-38;U-entry-storage-20261018;U-opaque-storage-20261018,former RT2230 headline
+addition,trace_syscall_exit,False,False,False,RT-batch-38;U-entry-storage-20261018;U-opaque-storage-20261018;U-write-once-fields-20261018,former RT2230 headline
 addition,trace_uprobe_is_busy,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,trace_user_fault_get,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,trace_user_fault_put,False,False,False,RT-gap-reserved-03,former RT2230 headline

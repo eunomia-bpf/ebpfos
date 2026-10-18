@@ -83,3 +83,5 @@ image,IR or BTF is copied. [Independent replay](independent-readback.csv) reprod
 all21 primary tables with0 compiler/KVM calls. [Retirement plan](retirement-plan.csv)
 keeps this build and the older kernel-call raw intact until analysis/key CSVs
 are pushed. The active census and retained canonical images stay in place.
+
+After pushed analysis/key CSV readback,[retirement](retirement.csv) removes55,119,872 allocated regular-file bytes of this owned build andolder kernel-call raw payload. All primary tables replay after deletion. Latest two full scoped payloads areframework measurement/framework evolution;older scoped raw isZIP-only. Active census andcanonical inputs areuntouched.

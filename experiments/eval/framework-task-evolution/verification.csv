@@ -1,0 +1,6 @@
+control,methods,result,new_KVM_calls
+run-plan andglobal candidate/decision checks,11,passed,0
+task PID membership/isolation checks,6,passed,0
+previous global-variant reader primary tables,7,byte-identical,0
+shared observer builder against executed object,1,byte-identical object,0
+independent archived primary table replay,24,byte-identical,0

@@ -656,3 +656,26 @@ Legacy cohorts without this count validation stay unmeasured. The22-method
 ledger controls include an invented17-hit refusal and legacy exclusion.
 The source remains `results/u-storage-types-20261018/`,not a new WK guest or
 new cost sample;the round's compressed readback lives under the active census.
+
+The [shared task measurement/CSVs](../../experiments/eval/framework-task-evolution/analysis.md)
+turn aggregate engagement into a process-scoped check. The named service forks
+selected jobs through its existing exec operation;the measurement client forks
+an unselected peer. A removable PID map shares aggregate counters across loaded
+copies,joins threads by TGID,andmustsum to the existing aggregate. All401,880
+compiled mmap calls join80 selected jobs;native phases andpeers have0. Whole-job
+counts include23 startup/validation calls around each10,000-pair timer,so do not
+relabel them timed-only counts. Six new reader controls include wrong exec PIDs,
+peer-thread hits,native hits,dropped counts andthread aggregation;a transport
+control ensures refusal happens before pricing. The probe-free SQLite result
+is2.0% slower internally/4.1% slower over complete exec/RPC walls andthe proposal
+rejects. Global task-independent PID counters alone could not establish this
+per-process result. Raw:`results/wk-framework-task-evolution-20261018T105901Z/`.
+
+Its first workload build lacks the retained sqlite3.h. No setup clock origin was
+persisted before that refusal;after the repair,it is impossible to recover the
+full preparation wall from file timestamps. The resume therefore sums actual
+recorded command durations,including the refusal,andlabels19.0s a lower bound
+that excludes unrecorded intake/repair gaps. It doesnot recompile completed OS
+units or invent a total. Future preparation persists its origin before work and
+refuses resume after input consumption. The actual first refusal,header-only
+repair,command clocks andcharged decision remain in that run andits cost CSV.

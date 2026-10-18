@@ -11,6 +11,7 @@ struct rt_cell_samples {
 };
 /* Scalar/void observations are classified from LLVM effects and native BTF. */
 struct rt_observer_config { __u32 which, result_bits, scalar_differential; };
+struct rt_pid_count_key { __u64 pid_tgid; __u32 slot,reserved; };
 struct rt_record_key { __u32 slot,cpu,index; };
 struct rt_scalar_event {
  __u32 slot,cpu;__u64 arguments[5],result,duration;__u32 arguments_count,result_status,argument_status,reserved;

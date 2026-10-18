@@ -152,3 +152,35 @@ retains the original/proposed memory bodies and an unchanged real library client
 This global experiment adds no independently admitted original, new linked name,
 or per-process compatibility result. Functional workload checks and native-entry
 byte decoding accompany the generic measurement tables.
+
+Set workload-plan `"scope":"task"` to measure the existing caller-task service.
+The client sends workloads through its public `exec` operation,so the service's
+forked children inherit the selected immutable view. It never selects a view in
+the measurement client itself. `"native_peer":true` concurrently launches the
+same argv from that unselected client on CPU1;selected jobs stay on CPU0. The
+native-only boots fork both groups without a service. Adjacent native phases
+in a resident boot use the same exec/RPC/drain transport as compiled phases.
+Outer RPC walls and application-owned inner timers remain different metrics.
+
+Task job receipts record the actual exec PID;the service acknowledges successful
+exit and descendant draining. The removable common entry observer optionally
+exports `call-counts-pid.csv` as well as its legacy aggregate counts. Its PID
+map shares counters across loaded copies,with atomic increments across CPUs.
+The reader sums threads by TGID,requires agreement with aggregate counts,and
+checks that native-phase jobs and unselected peers have no compiled hits. The
+counted-arm check runs before pricing. Native and priced arms attach no observer.
+Old observer objects without the PID map retain aggregate-only behavior;they
+cannot establish this task-isolation measurement.
+
+Build that observer through the shared builder,or include it with the client:
+
+```sh
+python3 tools/rt.py measure build --work BUILD --out RECEIPTS --observer-sdk SDK/kernel-source
+```
+
+Task cost tables separate actual restoration from native noops;all include
+complete API/IPC/journal walls. Each supplied catalog still triggers real
+verification/materialization. [Task-scoped application trial](../experiments/eval/framework-task-evolution/analysis.md)
+retains one generated guarded mmap proposal,SQLite jobs,a co-running native peer,
+actual PID membership and rejection-controlled future work. It adds no original
+linked name or general shared-state compatibility result.

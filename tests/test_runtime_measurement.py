@@ -32,6 +32,11 @@ class Measurement(unittest.TestCase):
   with patch('runtime.pipeline.guest',side_effect=fail),self.assertRaisesRegex(RuntimeError,'counted rc=4'):
    run_plan(self.plan,self.root,self.root/'work',self.root/'raw')
   self.assertEqual([name for name,_ in self.launches],['native-before','counted'])
+ def test_task_pid_refusal_stops_before_pricing(self):
+  path=self.root/'plan.json';plan=json.loads(path.read_text());plan['scope']='task';path.write_text(json.dumps(plan));self.launches=[]
+  with patch('runtime.pipeline.guest',side_effect=self.guest),patch('runtime.measurement.checked_task_measurement_boot',side_effect=RuntimeError('native peer has compiled calls')),self.assertRaisesRegex(RuntimeError,'native peer'):
+   run_plan(self.plan,self.root,self.root/'work',self.root/'raw')
+  self.assertEqual([name for name,_ in self.launches],['native-before','counted'])
  def test_changed_inputs_refused_before_next_guest(self):
   self.launches=[]
   with patch('runtime.pipeline.guest',side_effect=self.guest):run_plan(self.plan,self.root,self.root/'work',self.root/'raw','native-before')

@@ -30,15 +30,15 @@ static std::string json(const llvm::json::Value &v){std::string s;llvm::raw_stri
 static llvm::json::Value read_json(const char *path){auto b=llvm::MemoryBuffer::getFile(path);if(!b)exit(2);auto v=llvm::json::parse((*b)->getBuffer());if(!v)exit(2);return std::move(*v);}
 
 struct Session {
- FILE *input=nullptr,*output=nullptr;pid_t pid=-1;std::ofstream commands,replies;unsigned serial=0;
- void start(char **argv){
+ FILE *input=nullptr,*output=nullptr;pid_t pid=-1;std::ofstream commands,replies,work_replies;unsigned serial=0;
+ void start(char **argv,bool task=false){
   std::string directory=std::string(argv[4])+"/server";if(mkdir(directory.c_str(),0700))exit(3);
   int in[2],out[2];if(pipe2(in,O_CLOEXEC)||pipe2(out,O_CLOEXEC))exit(3);
   pid=fork();if(!pid){dup2(in[0],0);dup2(out[1],1);for(int fd:{in[0],in[1],out[0],out[1]})close(fd);
-   execl(argv[1],argv[1],argv[2],argv[3],"commands","-",directory.c_str(),nullptr);_exit(127);}
+   execl(argv[1],argv[1],argv[2],argv[3],"commands","-",directory.c_str(),task?"task":"global",nullptr);_exit(127);}
   if(pid<0)exit(3);close(in[0]);close(out[1]);input=fdopen(in[1],"w");output=fdopen(out[0],"r");
   commands.open(std::string(argv[4])+"/command-times.csv");commands<<"command,operation,begin_ns,end_ns,elapsed_ns,errno,partial,recovery_pending,active_matches,clock\n";
-  replies.open(std::string(argv[4])+"/command-replies.jsonl");
+  replies.open(std::string(argv[4])+"/command-replies.jsonl");work_replies.open(std::string(argv[4])+"/workload-replies.jsonl");
  }
  bool command(const std::string &op,const std::vector<std::string>&names,bool linked,const std::string &catalog=""){
   llvm::json::Array functions;for(auto &n:names)functions.push_back(n);
@@ -54,6 +54,15 @@ struct Session {
   commands<<serial++<<','<<op<<','<<begin<<','<<end<<','<<end-begin<<','<<rc<<','<<partial<<','<<pending<<','<<matches<<','<<timing_name<<'\n';commands.flush();
   return !rc&&!partial&&!pending&&matches;
  }
+ int execute(const std::vector<std::string>&args,const std::string &prefix,pid_t &child){
+  llvm::json::Array arguments;for(auto &arg:args)arguments.push_back(arg);
+  auto line=json(llvm::json::Object{{"op","exec"},{"argv",std::move(arguments)},{"stdout",prefix+".log"}});
+  if(fputs((line+"\n").c_str(),input)<0||fflush(input))return 255;
+  char *buffer=nullptr;size_t size=0;if(getline(&buffer,&size,output)<=0){free(buffer);return 255;}
+  work_replies<<buffer;work_replies.flush();auto value=llvm::json::parse(buffer);free(buffer);auto *r=value?value->getAsObject():nullptr;
+  if(!r||r->getInteger("errno").value_or(-1)||!r->getBoolean("children_drained").value_or(false)||r->getInteger("wait_status").value_or(-1))return 255;
+  child=r->getInteger("pid").value_or(-1);return child>0?0:255;
+ }
  int finish(){if(!input)return 0;fclose(input);input=nullptr;fclose(output);output=nullptr;return waited(pid);}
  ~Session(){finish();}
 };
@@ -65,6 +74,7 @@ int main(int argc,char **argv){
  // CONTROLLER CATALOG MANAGER OUTPUT native|resident PLAN
  if(argc!=7)return 2;bool native=!strcmp(argv[5],"native");if(!native&&strcmp(argv[5],"resident"))return 2;
  auto value=read_json(argv[6]);auto *plan=value.getAsObject();if(!plan)return 2;
+ auto scope=plan->getString("scope").value_or("global");bool task=scope=="task";if(!task&&scope!="global")return 2;
  auto clock=plan->getString("clock").value_or("CLOCK_MONOTONIC_RAW");
  if(clock=="CLOCK_MONOTONIC"){timing_clock=CLOCK_MONOTONIC;timing_name="CLOCK_MONOTONIC";}else if(clock!="CLOCK_MONOTONIC_RAW")return 2;
  auto *selection=plan->getArray("functions"),*workloads=plan->getArray("workloads");if(!selection||!workloads||workloads->empty())return 2;
@@ -85,9 +95,9 @@ int main(int argc,char **argv){
  if(evolution&&!extended)return 2;
  uint64_t known_cost=0;
  if(evolution){auto file=evolution->getString("known_cost_file");if(!file)return 2;std::ifstream in(file->str());if(!(in>>known_cost))return 2;}
- std::ofstream jobs(std::string(argv[4])+"/measurement-jobs.csv");jobs<<"job,round,phase,linked,workload,warmup,begin_ns,end_ns,elapsed_ns,exit_status,clock"<<(extended?",variant":"")<<'\n';
+ std::ofstream jobs(std::string(argv[4])+"/measurement-jobs.csv");jobs<<"job,round,phase,linked,workload,warmup,begin_ns,end_ns,elapsed_ns,exit_status,clock"<<((extended||task)?",variant":"")<<(task?",pid,scope":"")<<'\n';
  auto begin=now();
- Session server;if(!native){server.start(argv);
+ Session server;if(!native){server.start(argv,task);
   // Preflight every real offered body. A later catalog offer is another actual
   // verification/materialization, not a warm selection of a cached candidate.
   if(extended){for(auto &phase:phases)if(!phase.catalog.empty())if(!server.command("link",names,true,phase.catalog)||!server.command("unlink",names,false))return 4;}
@@ -102,10 +112,26 @@ int main(int argc,char **argv){
    unsigned job=serial++;std::string prefix=std::string(argv[4])+"/job-"+std::to_string(job);std::vector<std::string> strings;
    for(auto &arg:*args){auto s=arg.getAsString();if(!s)return false;strings.push_back(s->str()=="@OUTPUT@"?prefix:s->str());}
    std::vector<char*> command;for(auto &s:strings)command.push_back(s.data());command.push_back(nullptr);
-   auto start=now();pid_t child=fork();
-   if(!child){int fd=open((prefix+".log").c_str(),O_WRONLY|O_CREAT|O_TRUNC,0600);if(fd<0||dup2(fd,1)<0||dup2(fd,2)<0)_exit(126);close(fd);execv(command[0],command.data());_exit(127);}
-   int rc=child<0?255:waited(child);auto end=now();
-   jobs<<job<<','<<round<<','<<phase<<','<<linked<<','<<label->str()<<','<<(sample<warmups)<<','<<start<<','<<end<<','<<end-start<<','<<rc<<','<<timing_name;if(extended)jobs<<','<<variant;jobs<<'\n';jobs.flush();
+   // The unselected sibling is forked by this client, which never selects a
+   // task view. The service alone forks selected descendants through exec.
+   pid_t peer=-1;
+   if(task&&plan->getBoolean("native_peer").value_or(false)){
+    peer=fork();if(!peer){cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(1,&affinity);if(sched_setaffinity(0,sizeof(affinity),&affinity))_exit(125);
+     auto peer_prefix=prefix+"-peer";std::vector<std::string> pp=strings;for(auto &arg:pp)if(arg==prefix)arg=peer_prefix;
+     std::vector<char*> aa;for(auto &arg:pp)aa.push_back(arg.data());aa.push_back(nullptr);
+     auto start=now();pid_t p=fork();if(!p){int fd=open((peer_prefix+".log").c_str(),O_WRONLY|O_CREAT|O_TRUNC,0600);if(fd<0||dup2(fd,1)<0||dup2(fd,2)<0)_exit(126);close(fd);execv(aa[0],aa.data());_exit(127);}
+     int rc=p<0?255:waited(p);auto end=now();std::ofstream(peer_prefix+"-receipt.csv")<<"pid,begin_ns,end_ns,elapsed_ns,exit_status,clock\n"<<p<<','<<start<<','<<end<<','<<end-start<<','<<rc<<','<<timing_name<<'\n';_exit(rc);
+    }if(peer<0)return false;
+   }
+   auto start=now();pid_t child=-1;int rc=0;
+   if(task&&!native)rc=server.execute(strings,prefix,child);
+   else{child=fork();
+    if(!child){int fd=open((prefix+".log").c_str(),O_WRONLY|O_CREAT|O_TRUNC,0600);if(fd<0||dup2(fd,1)<0||dup2(fd,2)<0)_exit(126);close(fd);execv(command[0],command.data());_exit(127);}
+    rc=child<0?255:waited(child);
+   }
+   auto end=now();int peer_rc=peer<0?0:waited(peer);
+   jobs<<job<<','<<round<<','<<phase<<','<<linked<<','<<label->str()<<','<<(sample<warmups)<<','<<start<<','<<end<<','<<end-start<<','<<rc<<','<<timing_name;if(extended||task)jobs<<','<<variant;if(task)jobs<<','<<child<<",task";jobs<<'\n';jobs.flush();
+   if(peer_rc)return false;
    if(rc)return false;
    if(retain&&sample>=warmups)times[std::to_string(round)+":"+label->str()][variant].push_back(end-start);
   }return true;

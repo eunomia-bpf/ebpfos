@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+18576,dev_attr_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18577,dev_attr_store,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+18578,device_move,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18579,device_move_class_links,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18580,devices_kset_move_after,1,rejected,-22,ownership: # must be referenced or trusted,17,17,U
+18581,devices_kset_move_before,1,rejected,-22,ownership: # must be referenced or trusted,17,17,U
+18582,device_match_type,1,admitted,0,,,,
+18583,device_match_of_node,1,admitted,0,,,,
+18584,device_match_name,1,rejected,-13,other: # type=scalar expected=fp,39,39,V
+18585,device_match_fwnode,1,admitted,0,,,,
+18586,device_match_devt,1,admitted,0,,,,
+18587,device_match_any,1,admitted,0,,,,
+18588,device_match_acpi_handle,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18589,device_match_acpi_dev,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18590,device_link_wait_removal,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
+18591,device_link_remove,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18592,device_link_put_kref,1,admitted,0,,,,
+18593,device_link_del,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18594,device_for_each_child_reverse_from,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18595,device_for_each_child_reverse,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18596,device_find_child,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+18597,device_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18598,device_create_with_groups,0,not_compiled,,codegen: unsupported argument ABI,,,V
+18599,device_create_groups_vargs,0,not_compiled,,codegen: unsupported argument ABI,,,V
+18600,device_create_release,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,7,7,V
+18601,device_create_file,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+18602,device_create_bin_file,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,4,V
+18603,device_create,0,not_compiled,,codegen: unsupported argument ABI,,,V
+18604,device_add_of_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18605,device_add_groups,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,12,V
+18606,dev_warn_probe,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,52,52,V
+18607,__dev_probe_failed,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18608,_dev_warn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18609,dev_err_probe,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,52,52,V
+18610,dev_driver_string,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),49,49,V
+18611,_dev_printk,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18612,_dev_notice,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18613,_dev_info,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18614,_dev_emerg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18615,_dev_crit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18616,_dev_alert,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18617,__root_device_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18618,root_device_release,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,7,7,V
+18619,__initstub__kmod_core__558_1293_sync_state_resume_initcall7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18620,device_links_supplier_sync_state_resume,1,rejected,-22,ownership: # must be referenced or trusted,50,50,U
+18621,__device_links_queue_sync_state,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,60,60,U
+18622,device_links_flush_sync_list,1,rejected,-13,other: pointer store: destination is not writable,18,18,V
+18623,__initstub__kmod_core__548_729_devlink_class_init2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18624,devlink_class_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18625,devlink_add_symlinks,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18626,devlink_remove_symlinks,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18627,fwnode_link_add,1,admitted,0,,,,
+18628,__fwnode_link_add,1,rejected,-13,memory_bounds: access beyond BTF type bounds,21,21,V
+18629,fwnode_links_purge,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18630,fwnode_links_purge_suppliers,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,31,31,V
+18631,fw_devlink_refresh_fwnode,1,rejected,-13,other: pointer store: destination is not writable,15,15,V
+18632,fw_devlink_pickup_dangling_consumers,1,rejected,-22,ownership: # must be referenced or trusted,27,27,U
+18633,__fw_devlink_pickup_dangling_consumers,1,not_checked,-22,call_structure: recursive call,,,SC
+18634,device_links_read_lock,1,admitted,0,,,,
+18635,device_links_read_unlock,1,rejected,-22,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,18,18,V
+18636,device_links_read_lock_held,1,admitted,0,,,,
+18637,device_link_flag_is_sync_state_only,1,admitted,0,,,,
+18638,device_pm_move_to_tail,1,admitted,0,,,,
+18639,device_links_check_suppliers,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P

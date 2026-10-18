@@ -108,6 +108,13 @@ U-opaque-storage-20261018,controller_errors,0
 U-opaque-storage-20261018,normal_restored,13
 U-opaque-storage-20261018,named_workload_windows,6
 U-opaque-storage-20261018,forced_failure_guests,0
+U-write-once-fields-20261018,functions,11
+U-write-once-fields-20261018,entry_byte_checks,55
+U-write-once-fields-20261018,decoded_nonzero_targets,22
+U-write-once-fields-20261018,controller_errors,0
+U-write-once-fields-20261018,normal_restored,11
+U-write-once-fields-20261018,named_workload_windows,6
+U-write-once-fields-20261018,forced_failure_guests,0
 U-field-writer-spans-20261017,functions,9
 U-field-writer-spans-20261017,entry_byte_checks,90
 U-field-writer-spans-20261017,decoded_nonzero_targets,72

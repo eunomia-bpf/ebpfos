@@ -70,6 +70,7 @@ experiments/u-imports/sized-object-contracts-20261017/live/failure-linked.csv,li
 experiments/u-imports/storage-application-20261017/live/compiled-linked.csv,linked,1,1,,
 experiments/u-imports/storage-application-20261017/live/failure-linked.csv,linked,1,1,,
 experiments/u-imports/storage-application-20261017/live-checked/functions.csv,linked,1,1,,
+experiments/u-imports/write-once-fields-20261018/live/functions.csv,linked,11,11,,
 experiments/sch-file-link/admitted-intake-20261016/arrivals.csv,linked_in_place,1,1,,
 experiments/sch-file-link/admitted-intake-20261016/functions.csv,linked_in_place,237,237,,
 experiments/sch-file-link/body-providers-20261016/arrivals.csv,linked_in_place,1,1,,

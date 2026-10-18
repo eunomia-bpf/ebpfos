@@ -1,0 +1,4 @@
+scope,previously_measured,first_measurements,first_compiled,first_own_admissions,common_new_admissions,common_regressions,common_first_stop_changes
+whole image,17280,1536,702,269,0,0,0
+kernel/sched,827,0,0,0,0,0,0
+BusyBox,951,39,28,6,0,0,0
