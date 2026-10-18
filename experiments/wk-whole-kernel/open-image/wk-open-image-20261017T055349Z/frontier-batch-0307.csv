@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+19664,power_supply_vbat2ri,1,admitted,0,,,,
+19665,power_supply_unregister_extension,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19666,power_supply_update_sysfs_and_hwmon,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19667,power_supply_changed,1,rejected,-22,ownership: # must be referenced or trusted,23,23,U
+19668,power_supply_unregister,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19669,power_supply_unreg_notifier,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+19670,power_supply_temp2resist_simple,1,admitted,0,,,,
+19671,power_supply_set_property_direct,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,15,V
+19672,power_supply_set_property,1,rejected,-13,memory_bounds: access beyond BTF type bounds,30,30,V
+19673,power_supply_register_extension,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19674,power_supply_has_property,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19675,power_supply_battery_info_has_prop,1,admitted,0,,,,
+19676,power_supply_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19677,__power_supply_register,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19678,power_supply_dev_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+19679,power_supply_changed_work,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19680,power_supply_deferred_register_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19681,power_supply_get_battery_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19682,psy_register_thermal,0,not_compiled,,codegen: unsupported argument ABI,,,V
+19683,power_supply_read_temp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19684,__power_supply_get_property,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19685,power_supply_battery_info_get_prop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19686,power_supply_put_battery_info,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19687,__power_supply_changed_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19688,psy_for_each_psy_cb,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,4,V
+19689,__power_supply_is_supplied_by,1,rejected,-13,other: # type=scalar expected=fp,133,133,V
+19690,power_supply_reg_notifier,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+19691,power_supply_put,1,admitted,0,,,,
+19692,power_supply_powers,1,rejected,-22,ownership: # must be referenced or trusted,16,16,U
+19693,power_supply_ocv2cap_simple,1,admitted,0,,,,
+19694,power_supply_is_system_supplied,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19695,__power_supply_is_system_supplied,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',12,12,V
+19696,power_supply_get_property_from_supplier,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19697,__power_supply_get_supplier_property,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19698,power_supply_get_property_direct,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19699,power_supply_get_property,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19700,power_supply_get_maintenance_charging_setting,1,admitted,0,,,,
+19701,power_supply_get_drvdata,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),7,7,V
+19702,power_supply_get_by_reference,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19703,power_supply_match_device_fwnode,1,admitted,0,,,,
+19704,power_supply_get_by_name,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19705,power_supply_match_device_by_name,1,rejected,-13,other: # type=scalar expected=fp,37,37,V
+19706,power_supply_for_each_psy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19707,power_supply_find_ocv2cap_table,1,admitted,0,,,,
+19708,power_supply_external_power_changed,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,10,V
+19709,power_supply_battery_bti_in_range,1,admitted,0,,,,
+19710,power_supply_batinfo_ocv2cap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19711,power_supply_am_i_supplied,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19712,__power_supply_am_i_supplied,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19713,devm_power_supply_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19714,devm_power_supply_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19715,devm_power_supply_get_by_reference,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19716,devm_power_supply_put,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,18,18,V
+19717,__initstub__kmod_power_supply__233_1785_power_supply_class_init4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19718,power_supply_ext_has_property,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,185,185,U
+19719,power_supply_property_is_writeable,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,17,V
+19720,power_supply_charge_types_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19721,power_supply_show_enum_with_available,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19722,power_supply_charge_types_parse,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19723,power_supply_match_string,1,rejected,-13,other: # type=scalar expected=fp,25,25,V
+19724,power_supply_charge_behaviour_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19725,power_supply_charge_behaviour_parse,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",26,26,V
+19726,power_supply_init_attrs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19727,power_supply_show_property,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

@@ -1,7 +1,7 @@
 callee,measured_roots_refused,owner
 verbose,61,P
 trace_seq_printf,46,P
-kernfs_remove_by_name_ns,40,P
+kernfs_remove_by_name_ns,41,P
 bpf_log,33,P
 console_unlock,31,P
 resilient_queued_spin_lock_slowpath,29,P
@@ -111,6 +111,7 @@ btf_show_start_type,7,P
 btf_type_show,7,P
 bus_find_device,7,P
 check_and_cancel_fields,7,P
+class_register,7,P
 class_unregister,7,P
 do_error_trap,7,P
 do_update_region,7,P
@@ -147,7 +148,7 @@ atkbd_attr_set_helper,6,P
 atkbd_set_device_attrs,6,P
 bpf_link_free,6,P
 btf_type_id_resolve,6,P
-class_register,6,P
+class_for_each_device,6,P
 console_trylock,6,P
 copy_map_value_locked,6,P
 die,6,P
@@ -206,6 +207,7 @@ bpf_ringbuf_commit,5,P
 bpf_task_work_ctx_put,5,P
 btf_seq_show,5,P
 btf_type_resolve_ptr,5,P
+class_find_device,5,P
 con_free_unimap,5,P
 cppc_set_reg_val,5,P
 cpupri_set,5,P
@@ -271,6 +273,7 @@ __htab_map_lookup_and_delete_elem,4,P
 __intel_pmu_enable_all,4,P
 __iterate_supers,4,P
 __pcpu_freelist_pop,4,P
+__power_supply_get_property,4,P
 __range_it_augment_rotate,4,P
 __text_poke,4,P
 __ww_mutex_check_waiters,4,P
@@ -374,9 +377,11 @@ perf_swevent_start_hrtimer,4,P
 pgdat_balanced,4,P
 pnp_build_option,4,P
 pnp_register_mem_resource,4,P
+power_supply_changed,4,P
 proc_clear_tty,4,P
 ps2_sliced_command,4,P
 psmouse_report_standard_motion,4,P
+psy_for_each_psy_cb,4,P
 puts_queue,4,P
 ramfs_get_inode,4,P
 range_tree_clear,4,P
@@ -443,6 +448,7 @@ __kernfs_remove,3,P
 __nbcon_atomic_flush_pending_con,3,P
 __pcpu_freelist_push,3,P
 __pnp_bus_suspend,3,P
+__power_supply_is_supplied_by,3,P
 __purge_vmap_area_lazy,3,P
 __raw_xsave_addr,3,P
 __rb_inc_dec_mapped,3,P
@@ -522,7 +528,6 @@ card_remove,3,P
 card_remove_first,3,P
 check_mem_region_access,3,P
 chown_common,3,P
-class_find_device,3,P
 cleanup_mnt,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
@@ -637,6 +642,8 @@ perf_output_sample,3,P
 perf_pmu_register,3,P
 pnp_free_resources,3,P
 poll_select_set_timeout,3,P
+power_supply_battery_info_has_prop,3,P
+power_supply_unregister,3,P
 print_graph_duration,3,P
 print_graph_irq,3,P
 printk_get_console_flush_type.5635,3,P
@@ -821,6 +828,7 @@ __percpu_counter_compare,2,P
 __percpu_ref_switch_mode,2,P
 __perf_event_disable,2,P
 __perf_event_read_cpu,2,P
+__power_supply_register,2,P
 __proc_set_tty,2,P
 __queue_map_get,2,P
 __rcu_free_sheaf_prepare,2,P
@@ -1049,7 +1057,6 @@ check_ram_in_range_map,2,P
 check_timeout,2,P
 check_tty_count,2,P
 chip_data_update,2,P
-class_for_each_device,2,P
 cleanup,2,P
 clear_buffer_attributes,2,P
 clear_ftrace_pids,2,P
@@ -1248,6 +1255,7 @@ fwnode_graph_get_next_endpoint,2,P
 fwnode_graph_get_port_parent,2,P
 fwnode_graph_remote_available,2,P
 fwnode_links_purge_consumers,2,P
+fwnode_property_get_reference_args,2,P
 fwnode_property_match_string,2,P
 generic_fadvise,2,P
 generic_smp_call_function_single_interrupt,2,P
@@ -1438,8 +1446,7 @@ poke_blanked_console,2,P
 poll_select_finish,2,P
 populate_extra_pmd,2,P
 post_copy_siginfo_from_user,2,P
-power_supply_changed,2,P
-power_supply_unregister,2,P
+power_supply_show_enum_with_available,2,P
 prb_commit,2,P
 prb_next_seq,2,P
 prb_reserve,2,P
@@ -1566,6 +1573,7 @@ task_set_jobctl_pending,2,P
 task_storage_delete,2,P
 task_vma_seq_get_next,2,P
 tasklet_action_common,2,P
+thermal_zone_device_unregister,2,P
 tick_handle_periodic_broadcast,2,P
 tick_nohz_user_enter_prepare.841,2,P
 to_utf8,2,P
@@ -1896,6 +1904,9 @@ __perf_pmu_remove,1,P
 __platform_get_irq_byname,1,P
 __platform_match,1,P
 __pollwait,1,P
+__power_supply_am_i_supplied,1,P
+__power_supply_get_supplier_property,1,P
+__power_supply_is_system_supplied,1,P
 __ptrace_detach,1,P
 __ptrace_link,1,P
 __put_task_struct,1,P
@@ -2693,6 +2704,7 @@ devm_irq_desc_release,1,P
 devm_irq_domain_remove,1,P
 devm_irq_match,1,P
 devm_irq_release,1,P
+devm_kfree,1,P
 devm_kfree_strarray,1,P
 devm_kmalloc_release,1,P
 devm_memremap_match,1,P
@@ -2700,6 +2712,8 @@ devm_pages_match,1,P
 devm_percpu_release,1,P
 devm_platform_get_and_ioremap_resource,1,P
 devm_platform_profile_release,1,P
+devm_power_supply_put,1,P
+devm_power_supply_release,1,P
 devm_region_match,1,P
 devm_resource_match,1,P
 devm_resource_release,1,P
@@ -3006,7 +3020,6 @@ fwnode_get_phy_mode,1,P
 fwnode_graph_get_remote_port_parent,1,P
 fwnode_irq_get_byname,1,P
 fwnode_name_eq,1,P
-fwnode_property_get_reference_args,1,P
 fwspec_to_domain,1,P
 ged_shutdown,1,P
 generic_file_direct_write,1,P
@@ -3612,7 +3625,17 @@ pool_mayday_timeout,1,P
 pop_stack,1,P
 populate_cand_cache,1,P
 populate_rootfs,1,P
+power_supply_battery_info_get_prop,1,P
+power_supply_format_property,1,P
+power_supply_get_by_reference,1,P
+power_supply_has_property,1,P
+power_supply_init_attrs,1,P
 power_supply_is_system_supplied,1,P
+power_supply_match_device_by_name,1,P
+power_supply_match_device_fwnode,1,P
+power_supply_match_string,1,P
+power_supply_ocv2cap_simple,1,P
+power_supply_update_sysfs_and_hwmon,1,P
 prb_first_seq,1,P
 prb_reserve_in_last,1,P
 prealloc_elems_and_freelist,1,P
@@ -4020,7 +4043,6 @@ text_poke_memset,1,P
 thermal_cooling_device_unregister,1,P
 thermal_cooling_device_update,1,P
 thermal_zone_device_set_mode,1,P
-thermal_zone_device_unregister,1,P
 thermal_zone_device_update,1,P
 thermal_zone_for_each_trip,1,P
 thermal_zone_set_trip_temp,1,P
