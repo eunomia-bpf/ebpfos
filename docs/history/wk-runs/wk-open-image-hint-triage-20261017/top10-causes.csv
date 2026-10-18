@@ -1,6 +1,6 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
 hint-able,1,ownership: # must be referenced or trusted,906,U,906,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',435,U,435,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',436,U,436,0
 hint-able,3,other: pointer store: destination is not writable,224,U,224,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,169,V,169,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",139,V,139,0
@@ -9,12 +9,12 @@ hint-able,7,field_authority: pointer store: field authority missing for func## t
 hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,107,U,107,0
 hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",96,U,96,0
 hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",82,V,0,82
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],772,P,0,772
-not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],521,P,521,0
-not hint-able,3,caller_contract: BTF object/offset requirement not met,177,WK/V,0,177
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],777,P,0,777
+not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],522,P,522,0
+not hint-able,3,caller_contract: BTF object/offset requirement not met,178,WK/V,0,178
 not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",174,U,174,0
 not hint-able,5,other: # type=scalar expected=fp,142,P/V,101,41
-not hint-able,6,memory_bounds: access beyond BTF type bounds,125,U,125,0
+not hint-able,6,memory_bounds: access beyond BTF type bounds,133,U,133,0
 not hint-able,7,unresolved_symbol: unresolved extern or call binding,118,P,0,118
 not hint-able,8,caller_contract: incompatible user-address representation,113,WK/V,0,113
 not hint-able,9,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],108,P,108,0
