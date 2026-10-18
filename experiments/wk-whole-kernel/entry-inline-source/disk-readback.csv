@@ -1,0 +1,4 @@
+path,allocated_regular_bytes,limit_bytes
+.build/wk-whole-kernel,832262144,3000000000
+.build/wk-busybox-open-scope-20261014,1003520,3000000000
+results/wk-cache,189969321984,200000000000

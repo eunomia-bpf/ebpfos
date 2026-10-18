@@ -1,0 +1,3 @@
+scope,source_compiled,source_own_admitted,entry_emitted,entry_own_admitted,complete_entry_loads,linked,witnessed,all_eBPF_closure,new_KVM_boots
+initial input repair,2,2,0,0,0,0,0,unestablished,0
+fresh frontier,4,4,3,3,3,3,0,unestablished,3

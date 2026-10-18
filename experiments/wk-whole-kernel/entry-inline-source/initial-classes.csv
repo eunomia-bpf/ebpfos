@@ -1,0 +1,5 @@
+cause,functions,owner,stage
+native_entry: inline source template target/layout mismatch,2,WK/P,initial preparation
+assembly: inline asm,0,P,initial preparation
+codegen: unimplemented opcode,0,U,initial preparation
+dependency not compiled,0,P/U/V/SC,initial preparation
