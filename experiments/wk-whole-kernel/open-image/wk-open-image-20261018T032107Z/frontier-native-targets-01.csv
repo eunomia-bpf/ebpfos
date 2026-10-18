@@ -4,8 +4,8 @@ irqentry_exit,16,P
 on_each_cpu_cond_mask,14,P
 _dev_printk,12,P
 nvidia_force_enable_hpet,11,P
-atomic_notifier_call_chain,8,P
-kstrtobool,8,P
+atomic_notifier_call_chain,10,P
+kstrtobool,9,P
 do_error_trap,7,P
 old_ich_force_enable_hpet,7,P
 smp_call_function_single,7,P
@@ -24,6 +24,7 @@ cpupri_set,5,P
 flush_tlb_one_user,5,P
 ftrace_call_replace,5,P
 get_option,5,P
+kill_pid_info_type,5,P
 lookup_address_in_pgd_attr,5,P
 memunmap,5,P
 vruntime_eligible,5,P
@@ -39,7 +40,6 @@ do_trap,4,P
 get_branch_type,4,P
 intel_pmu_disable_bts,4,P
 intel_pmu_lbr_reset,4,P
-kill_pid_info_type,4,P
 perf_aux_output_begin,4,P
 register_syscore,4,P
 release_pebs_buffer,4,P
@@ -130,6 +130,7 @@ __kthread_queue_delayed_work,2,P
 __memblock_reserve,2,P
 __migrate_task,2,P
 __p4_pmu_enable_event,2,P
+__regset_get,2,P
 __sched_setaffinity,2,P
 __set_cyc2ns_scale,2,P
 __setup_APIC_LVTT,2,P
@@ -143,6 +144,7 @@ amd_pmu_lbr_reset,2,P
 amd_pmu_v2_disable_all,2,P
 amd_pmu_wait_on_overflow,2,P
 arch_exit_to_user_mode_prepare.842,2,P
+async_run_entry_fn,2,P
 bad_area_nosemaphore,2,P
 bh_worker,2,P
 bit_wait,2,P
@@ -201,6 +203,7 @@ handle_level_irq,2,P
 handle_spurious_interrupt,2,P
 hpet_enable,2,P
 hw_perf_lbr_event_destroy,2,P
+hw_protection_action_parse,2,P
 init_debug_store_on_cpu,2,P
 insn_rip_relative,2,P
 intel_collect_cpu_info,2,P
@@ -215,6 +218,7 @@ intel_pmu_store_pebs_lbrs,2,P
 irqchip_fwnode_get_name,2,P
 is_prefetch,2,P
 is_swbp_insn,2,P
+kernel_restart,2,P
 kernelmode_fixup_or_oops,2,P
 kill_proc_info,2,P
 kthread_cancel_delayed_work_timer,2,P
@@ -281,6 +285,7 @@ tick_nohz_user_enter_prepare.841,2,P
 topology_register_apic,2,P
 tsc_enable_sched_clock,2,P
 uid_hash_find,2,P
+unregister_sysctl_table,2,P
 update_spec_ctrl_cond,2,P
 user_single_step_report,2,P
 uts_proc_notify,2,P
@@ -392,6 +397,7 @@ arch_release_task_struct,1,P
 arch_set_user_pkey_access,1,P
 arch_task_cache_init,1,P
 assign_managed_vector,1,P
+async_schedule_node_domain,1,P
 bad_area_access_error,1,P
 boot_params_ksysfs_init,1,P
 bp_init_aperfmperf,1,P
@@ -563,7 +569,6 @@ hpet_disable,1,P
 hpet_late_init,1,P
 hsw_hw_config,1,P
 hw_perf_event_destroy,1,P
-hw_protection_action_parse,1,P
 icl_get_event_constraints,1,P
 idle_cull_fn,1,P
 idle_worker_timeout,1,P
@@ -642,6 +647,7 @@ irqentry_nmi_exit,1,P
 is_errata93,1,P
 jhash,1,P
 kernel_add_sysfs_param,1,P
+kernel_halt,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 kstrtos16,1,P
@@ -654,6 +660,7 @@ kvrealloc_node_align_noprof,1,P
 l1d_flush_force_sigbus,1,P
 lapic_next_deadline,1,P
 lapic_update_legacy_vectors,1,P
+legacy_pm_power_off,1,P
 lnl_latency_data,1,P
 load_builtin_intel_microcode,1,P
 load_ucode_amd_bsp,1,P
@@ -795,6 +802,7 @@ set_cyc2ns_scale,1,P
 set_fs_pwd,1,P
 set_fs_root,1,P
 set_is_seen,1,P
+set_is_seen.4661,1,P
 set_max_threads,1,P
 set_memory_uc,1,P
 set_one_prio,1,P
@@ -804,6 +812,7 @@ setup_IO_APIC,1,P
 setup_cpu_entry_area,1,P
 setup_default_timer_irq,1,P
 setup_new_dl_entity,1,P
+setup_userns_sysctls,1,P
 should_flush_tlb,1,P
 sigaction_compat_abi,1,P
 sighand_ctor,1,P
@@ -859,7 +868,6 @@ umwait_cpu_offline,1,P
 umwait_cpu_online,1,P
 umwait_init,1,P
 unknown_nmi_error,1,P
-unregister_sysctl_table,1,P
 unsynchronized_tsc,1,P
 update_mp_table,1,P
 update_protect_slice,1,P
@@ -868,6 +876,7 @@ uprobe_clear_state,1,P
 uprobe_get_trap_addr,1,P
 uprobe_pre_sstep_notifier,1,P
 uprobes_init,1,P
+user_namespace_sysctl_init,1,P
 verify_equivalence_table,1,P
 verify_patch,1,P
 version_sysfs_builtin,1,P
