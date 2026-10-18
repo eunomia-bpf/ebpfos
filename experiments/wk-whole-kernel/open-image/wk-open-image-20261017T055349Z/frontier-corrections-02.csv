@@ -134,3 +134,34 @@ kbd_bh,17929,"native-boundary: {""native_entries"":#,""native_bodies"":#,""nativ
 put_queue,17930,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__tty_insert_flip_string_flags
 k_unicode,17932,native-boundary,native-boundary: outside original function lacks a checked native binding,handle_diacr;put_queue_utf8
 k_self,17933,native-boundary,native-boundary: outside original function lacks a checked native binding,k_unicode
+k_pad,17936,native-boundary,native-boundary: outside original function lacks a checked native binding,k_cur;k_fn;put_queue;puts_queue
+k_dead,17937,native-boundary,native-boundary: outside original function lacks a checked native binding,handle_diacr
+k_cons,17938,native-boundary,native-boundary: outside original function lacks a checked native binding,set_console
+k_cur,17939,native-boundary,native-boundary: outside original function lacks a checked native binding,puts_queue
+k_shift,17940,native-boundary,native-boundary: outside original function lacks a checked native binding,put_queue;to_utf8
+k_meta,17941,native-boundary,native-boundary: outside original function lacks a checked native binding,put_queue
+k_dead2,17946,native-boundary,native-boundary: outside original function lacks a checked native binding,handle_diacr
+k_csi,17948,native-boundary,native-boundary: outside original function lacks a checked native binding,puts_queue
+puts_queue,17949,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__tty_insert_flip_string_flags
+k_brlcommit,17950,native-boundary,native-boundary: outside original function lacks a checked native binding,handle_diacr;k_unicode
+put_queue_utf8,17952,native-boundary,native-boundary: outside original function lacks a checked native binding,put_queue;to_utf8
+to_utf8,17953,native-boundary,native-boundary: outside original function lacks a checked native binding,put_queue
+fn_null,17954,native-boundary,native-boundary: outside original function lacks a checked native binding,do_compute_shiftstate
+fn_enter,17955,native-boundary,native-boundary: outside original function lacks a checked native binding,put_queue;put_queue_utf8
+fn_send_intr,17959,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__tty_insert_flip_string_flags
+fn_lastcons,17960,native-boundary,native-boundary: outside original function lacks a checked native binding,set_console
+fn_num,17962,native-boundary,native-boundary: outside original function lacks a checked native binding,puts_queue
+fn_hold,17963,native-boundary,native-boundary: outside original function lacks a checked native binding,start_tty;stop_tty
+fn_boot_it,17966,native-boundary,native-boundary: outside original function lacks a checked native binding,ctrl_alt_del
+fn_dec_console,17970,native-boundary,native-boundary: outside original function lacks a checked native binding,set_console
+fn_inc_console,17971,native-boundary,native-boundary: outside original function lacks a checked native binding,set_console
+fn_spawn_con,17972,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kill_pid_info_type
+kd_nosound,17974,native-boundary,native-boundary: outside original function lacks a checked native binding,input_handler_for_each_handle;kd_sound_helper
+kbd_rate,17975,native-boundary,native-boundary: outside original function lacks a checked native binding,input_handler_for_each_handle;kbd_rate_helper
+kbd_rate_helper,17976,native-boundary,native-boundary: outside original function lacks a checked native binding,input_inject_event
+vt_set_leds_compute_shiftstate,17977,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_compute_shiftstate
+vt_set_led_state,17979,native-boundary,native-boundary: outside original function lacks a checked native binding,setledstate
+kbd_init,17982,"native-boundary: native inline arch_atomic_dec in kbd_init: refused frame: non-scalar, computational or mul",native-boundary: outside original function lacks a checked native binding,input_register_handler
+vt_do_kdskbmode,17984,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_compute_shiftstate
+vt_do_kbkeycode_ioctl,17986,"native-boundary: native inline __preempt_count_add in vt_do_kbkeycode_ioctl: refused frame: non-scalar, com",native-boundary: outside original function lacks a checked native binding,getkeycode_helper;input_handler_for_each_handle;input_set_keycode
+vt_do_kdskled,17991,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,setledstate

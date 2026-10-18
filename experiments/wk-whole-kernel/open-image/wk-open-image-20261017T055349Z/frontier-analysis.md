@@ -1,6 +1,6 @@
 # Published own-body first stops
 
-**17,920 measured /9,629 compiled /3,925 own-body admitted /3,861 complete loads admitted;3,045 pending of20,965.**
+**17,984 measured /9,654 compiled /3,930 own-body admitted /3,866 complete loads admitted;2,981 pending of20,965.**
 [Counts](frontier-counts.csv), [cause-only ranking and owners](frontier-classes.csv).
 [Scheduler logic, trace-forwarding, generated tracing and initstub counts](frontier-kinds.csv)
 are measured membership counts, not gains attributable to a compiler rule; originals outside the scheduler stay separate.
@@ -11,14 +11,14 @@ The real-callee closed cuts remain separate. No placeholder body or verifier-bud
 
 The frozen census reporter misses the newer outside-original scope-guard spelling.
 Its earlier successful import pass's empty output, JSON progress or nonterminal inline warnings
-replaced 4496 actual post-lowering boundary refusals. The saved structured list of
+replaced 4527 actual post-lowering boundary refusals. The saved structured list of
 outside original BPF bodies restores the actual cause; [every correction](frontier-corrections-01.csv), continued in numbered parts.
 [Missing checked native targets](frontier-native-targets-01.csv) ranks these observed refusals by
 measured roots, not predicted admission gains or a claim that the native callee itself failed compilation.
 Dependency-not-compiled, inline assembly and unimplemented opcode remain explicit, including zero rows.
 
 Every `frontier-batch-NNNN.csv` retains the original named body instruction separately from
-`load_instruction`. 1449 unchecked bodies have a real load/driver stop position;
+`load_instruction`. 1450 unchecked bodies have a real load/driver stop position;
 those positions are not instructions verified in that body's own code.
 All compiled/admitted/whole-load flags are identical to the immutable published batch receipts.
 The original `batch-NNNN.csv` and frozen compiler/load artifacts are not rewritten.

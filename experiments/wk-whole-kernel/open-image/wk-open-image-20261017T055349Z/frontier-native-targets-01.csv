@@ -81,6 +81,7 @@ device_for_each_child,8,P
 device_initialize,8,P
 devres_remove,8,P
 env_stack_push,8,P
+kill_pid_info_type,8,P
 mark_reg_unknown,8,P
 nbcon_get_cpu_emergency_nesting,8,P
 perf_event_pid,8,P
@@ -90,6 +91,7 @@ rb_event_length,8,P
 rcu_barrier,8,P
 rw_verify_area,8,P
 simple_strtoull,8,P
+start_tty,8,P
 tnum_strn,8,P
 __apply_to_page_range,7,P
 __nbcon_atomic_flush_pending,7,P
@@ -105,7 +107,6 @@ check_and_cancel_fields,7,P
 do_error_trap,7,P
 ebpfos_component_gate_exit,7,P
 env_type_is_resolve_sink,7,P
-kill_pid_info_type,7,P
 lookup_elem_raw,7,P
 lru_add,7,P
 memunmap,7,P
@@ -114,7 +115,6 @@ perf_output_copy,7,P
 printk_get_console_flush_type,7,P
 reg_type_str,7,P
 send_pcc_cmd,7,P
-start_tty,7,P
 sysctl_head_finish,7,P
 sysctl_head_grab,7,P
 trace_event_trigger_enable_disable,7,P
@@ -144,8 +144,10 @@ pat_pagerange_is_ram,6,P
 perf_aux_output_end,6,P
 pidfd_get_pid,6,P
 print_verifier_state,6,P
+put_queue,6,P
 register_syscore,6,P
 ring_buffer_record_on,6,P
+set_console,6,P
 stack_slot_obj_get_spi,6,P
 sx_hashfn,6,P
 task_work_cancel_match,6,P
@@ -185,6 +187,7 @@ ftrace_call_replace,5,P
 ftrace_probe_print,5,P
 ftrace_set_regex,5,P
 generic_parse_monolithic,5,P
+input_handler_for_each_handle,5,P
 lookup_address_in_pgd_attr,5,P
 mas_next_range,5,P
 nbcon_context_release,5,P
@@ -237,6 +240,7 @@ __iterate_supers,4,P
 __pcpu_freelist_pop,4,P
 __range_it_augment_rotate,4,P
 __text_poke,4,P
+__tty_insert_flip_string_flags,4,P
 __ww_mutex_check_waiters,4,P
 _parse_integer,4,P
 _perf_event_disable,4,P
@@ -300,6 +304,7 @@ ftrace_location,4,P
 ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
 get_acpi_device,4,P
+handle_diacr,4,P
 intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
 kernfs_find_ns,4,P
@@ -328,6 +333,7 @@ pgdat_balanced,4,P
 pnp_build_option,4,P
 pnp_register_mem_resource,4,P
 proc_clear_tty,4,P
+puts_queue,4,P
 ramfs_get_inode,4,P
 range_tree_clear,4,P
 range_tree_set,4,P
@@ -482,6 +488,7 @@ ct_nmi_enter,3,P
 ct_nmi_exit,3,P
 device_for_each_child_reverse,3,P
 dname_to_vma_addr,3,P
+do_compute_shiftstate,3,P
 do_faccessat,3,P
 do_fchmodat,3,P
 do_fchownat,3,P
@@ -527,6 +534,7 @@ get_work_pool,3,P
 hrtimer_update_next_event,3,P
 htab_map_update_elem_in_place,3,P
 init_dl_rq_bw_ratio,3,P
+input_inject_event,3,P
 intel_pmu_hw_config,3,P
 internal_add_timer,3,P
 invalidate_inode_pages2_range,3,P
@@ -593,6 +601,7 @@ show_rcu_tasks_generic_gp_kthread,3,P
 srcu_barrier,3,P
 sscanf,3,P
 stop_machine_cpuslocked,3,P
+stop_tty,3,P
 strcasecmp,3,P
 strncasecmp,3,P
 sugov_get_util,3,P
@@ -749,7 +758,6 @@ __task_seq_show,2,P
 __task_vma_seq_show,2,P
 __trace_array_puts,2,P
 __tty_fasync,2,P
-__tty_insert_flip_string_flags,2,P
 __tty_perform_flush,2,P
 __update_reg32_bounds,2,P
 __update_reg_bounds,2,P
@@ -1150,8 +1158,6 @@ init_once,2,P
 init_refill_work,2,P
 init_tracer_tracefs,2,P
 inode_insert5,2,P
-input_handler_for_each_handle,2,P
-input_inject_event,2,P
 input_unregister_handle,2,P
 insert_page,2,P
 insert_page_into_pte_locked,2,P
@@ -1175,8 +1181,10 @@ is_prefetch,2,P
 is_range_tree_set,2,P
 is_valid_gup_args,2,P
 iter_type_str,2,P
+k_unicode,2,P
 kallsyms_show_value,2,P
 kbd_update_leds_helper,2,P
+kd_sound_helper,2,P
 kernel_restart,2,P
 kernelmode_fixup_or_oops,2,P
 kernfs_drain,2,P
@@ -1330,6 +1338,7 @@ pty_signal,2,P
 push_dl_tasks,2,P
 push_rt_tasks,2,P
 put_pi_state,2,P
+put_queue_utf8,2,P
 ramfs_mknod,2,P
 range_tree_destroy,2,P
 rcu_is_cpu_rrupt_from_idle,2,P
@@ -1367,10 +1376,10 @@ scan_positives,2,P
 select_collect,2,P
 select_fallback_rq,2,P
 seq_put_hex_ll,2,P
-set_console,2,P
 set_cpus_allowed_common,2,P
 set_tracefs_inode_owner,2,P
 set_tracer_flag,2,P
+setledstate,2,P
 sg_alloc_table,2,P
 sg_kmalloc,2,P
 sg_miter_get_next_page,2,P
@@ -1388,7 +1397,6 @@ sparse_index_alloc,2,P
 speculation_ctrl_update_tif,2,P
 stack_map_get_build_id_offset,2,P
 statfs_by_dentry,2,P
-stop_tty,2,P
 swevent_hlist_put_cpu,2,P
 swiotlb_init_remap,2,P
 swiotlb_map,2,P
@@ -1405,6 +1413,7 @@ task_vma_seq_get_next,2,P
 tasklet_action_common,2,P
 tick_handle_periodic_broadcast,2,P
 tick_nohz_user_enter_prepare.841,2,P
+to_utf8,2,P
 topology_register_apic,2,P
 trace_array_create_systems,2,P
 trace_buffer_lock_reserve,2,P
@@ -2377,6 +2386,7 @@ create_setup_data_node,1,P
 create_setup_data_nodes,1,P
 create_trace_instances,1,P
 ct_kernel_enter,1,P
+ctrl_alt_del,1,P
 ctx_event_to_rotate,1,P
 cyc2ns_init_boot_cpu,1,P
 cyc2ns_init_secondary_cpus,1,P
@@ -2734,13 +2744,13 @@ get_total_entries,1,P
 get_user_pages_fast,1,P
 get_vm_area,1,P
 get_xsave_compacted_size,1,P
+getkeycode_helper,1,P
 getname_maybe_null,1,P
 getreg,1,P
 graph_trace_init,1,P
 graph_trace_reset,1,P
 group_cpus_evenly,1,P
 handle_bug,1,P
-handle_diacr,1,P
 handle_fasteoi_irq,1,P
 handle_invalid_op,1,P
 handle_pte_marker,1,P
@@ -2833,6 +2843,8 @@ inode_set_ctime_deleg,1,P
 input_close_device,1,P
 input_open_device,1,P
 input_register_handle,1,P
+input_register_handler,1,P
+input_set_keycode,1,P
 insert_resource,1,P
 insert_stat,1,P
 insn_has_def32,1,P
@@ -2915,11 +2927,12 @@ jhash.14808,1,P
 jhash.16363,1,P
 jhash.9748,1,P
 jhash.9831,1,P
-k_unicode,1,P
+k_cur,1,P
+k_fn,1,P
 kallsyms_callback,1,P
 kallsyms_on_each_symbol,1,P
 kasprintf_strarray,1,P
-kd_sound_helper,1,P
+kbd_rate_helper,1,P
 kernel_add_sysfs_param,1,P
 kernel_halt,1,P
 kernel_termios_to_user_termio,1,P
@@ -3317,7 +3330,6 @@ ptrace_triggered,1,P
 pud_set_huge,1,P
 purge_vmap_node,1,P
 push_insn,1,P
-put_queue_utf8,1,P
 putconsxy,1,P
 pwq_release_workfn,1,P
 pwq_tryinc_nr_active,1,P
