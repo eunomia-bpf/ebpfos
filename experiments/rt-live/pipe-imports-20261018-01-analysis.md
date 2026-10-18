@@ -161,3 +161,14 @@ source/PoC scratch. No active descriptor references those directories. The
 final image-imports45,source tools and current pipe/allocation products stay;
 two active RT build roots are each below3GB. These are logical path bytes,
 not an inferred physical-disk saving. [Exact inventory](pipe-imports-20261018-01-data/fifo/build-retirement.csv).
+
+
+Compiler scope clarification: these before/after source replays use the preceding
+frozen3ec4cbcff toolchain,source-control0acf73a4a and the two current-task-read
+producer plugins updated by87c8ccea6. They do not claim to use every later U/V/P
+compiler change. Both sides of the import-class comparison use that same source
+compiler;the changed native registrations and image bindings are explicit.
+The60 refusal classes therefore describe this65-name snapshot,not the latest
+whole-image census. [Compiler/verifier identity](pipe-imports-20261018-01-data/compiler-identity.csv).
+Before investing in another native image,the next source-class replay should
+refresh that compiler on the same scoped names and retained45-declaration image.

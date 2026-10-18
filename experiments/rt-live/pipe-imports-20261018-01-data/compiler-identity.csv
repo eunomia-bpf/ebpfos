@@ -1,0 +1,6 @@
+kind,value
+Clang/LLVM,18.1.3
+source_compiler_base,frozen3ec4cbcff;not all-lane latest HEAD
+source_control_pass,0acf73a4a
+current_task_read_producer,two producer plugins updated by87c8ccea6
+L1_kernel_and_verifier,ed435a7497c9a44a104982efd46bea465cac135b;existing generic verifier extensions and unchanged budgets
