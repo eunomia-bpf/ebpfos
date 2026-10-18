@@ -122,9 +122,12 @@ pull_dl_task,3,P
 pull_rt_task,3,P
 put_mnt_ns,3,P
 rcu_barrier,3,P
+rcu_barrier_entrain,3,P
+rcu_gpnum_ovf,3,P
 rcu_segcblist_entrain,3,P
 remove_waiter,3,P
 requeue_task_rt,3,P
+ring_buffer_record_off,3,P
 set_user,3,P
 setup_pebs_time,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
@@ -317,7 +320,7 @@ ptrace_do_notify,2,P
 ptrace_fill_bp_fields,2,P
 push_dl_tasks,2,P
 push_rt_tasks,2,P
-rcu_barrier_entrain,2,P
+rcu_is_cpu_rrupt_from_idle,2,P
 rcu_spawn_tasks_kthread_generic,2,P
 rcu_tasks_pertask,2,P
 rcu_tasks_torture_stats_print_generic,2,P
@@ -815,6 +818,7 @@ nmi_cpu_backtrace,1,P
 nmi_handle,1,P
 not_visible,1,P
 notify_debug,1,P
+nr_context_switches,1,P
 ns_tree_from_type,1,P
 ns_tree_node_add,1,P
 nsproxy_ns_active_put,1,P
@@ -900,8 +904,7 @@ rcu_free_wq,1,P
 rcu_gp_cleanup,1,P
 rcu_gp_fqs_loop,1,P
 rcu_gp_init,1,P
-rcu_gpnum_ovf,1,P
-rcu_is_cpu_rrupt_from_idle,1,P
+rcu_iw_handler,1,P
 rcu_spawn_gp_kthread,1,P
 rcu_spawn_tasks_kthread,1,P
 rcu_sync_dtor,1,P
@@ -924,7 +927,6 @@ reserve_evntsel_nmi,1,P
 reserve_lbr_buffers,1,P
 reserve_perfctr_nmi,1,P
 restore_ioapic_entries,1,P
-ring_buffer_record_off,1,P
 romchecksum,1,P
 romsignature,1,P
 rt_mutex_handle_deadlock,1,P
@@ -993,6 +995,7 @@ start_sync_check_timer,1,P
 stop_machine_cpuslocked,1,P
 stop_machine_from_inactive_cpu,1,P
 stpcpy,1,P
+strict_work_handler,1,P
 subsys_virtual_register,1,P
 sugov_kthread_stop,1,P
 sugov_update_single_freq,1,P
