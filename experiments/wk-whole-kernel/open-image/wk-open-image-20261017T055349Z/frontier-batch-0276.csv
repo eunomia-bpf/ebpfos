@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+17680,tty_send_xchar,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17681,tty_default_fops,1,rejected,-13,pointer_provenance: # invalid mem access 'mem_or_null',7,7,V
+17682,console_sysfs_notify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17683,tty_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17684,show_cons_active,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17685,n_tty_inherit_ops,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',8,8,V
+17686,n_tty_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17687,n_tty_close,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17688,n_tty_flush_buffer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17689,n_tty_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17690,n_tty_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17691,n_tty_ioctl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17692,n_tty_set_termios,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17693,n_tty_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+17694,n_tty_receive_buf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17695,n_tty_write_wakeup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,17,17,V
+17696,n_tty_receive_buf2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17697,n_tty_lookahead_flow_ctrl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17698,n_tty_receive_char_flow_ctrl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17699,process_echoes,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,16,16,V
+17700,__process_echoes,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,313,313,V
+17701,do_output_char,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,120,120,V
+17702,n_tty_receive_buf_common,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17703,n_tty_receive_char_flagged,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17704,n_tty_receive_buf_closing,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17705,n_tty_receive_buf_standard,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17706,n_tty_kick_worker,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,12,12,V
+17707,n_tty_receive_char,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17708,n_tty_receive_signal_char,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17709,echo_char,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,45,45,V
+17710,commit_echoes,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,18,18,V
+17711,n_tty_receive_handle_newline,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,22,22,V
+17712,isig,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17713,__isig,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,23,V
+17714,n_tty_packet_mode_flush,1,rejected,-22,ownership: # must be referenced or trusted,36,36,U
+17715,canon_copy_from_read_buf,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",37,37,V
+17716,copy_from_read_buf,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',44,44,V
+17717,n_tty_check_unthrottle,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17718,n_tty_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17719,tty_write_room,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,8,V
+17720,tty_wait_until_sent,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,V
+17721,tty_unthrottle,1,admitted,0,,,,
+17722,tty_termios_hw_change,1,admitted,0,,,,
+17723,tty_termios_copy_hw,1,admitted,0,,,,
+17724,tty_set_termios,1,rejected,-13,memory_bounds: access beyond the end of member c_line (mend:#) in struct ktermios with off # size #,19,19,V
+17725,tty_perform_flush,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17726,__tty_perform_flush,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17727,tty_mode_ioctl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17728,set_termios,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17729,kernel_termios_to_user_termios_1,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17730,kernel_termios_to_user_termios,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17731,kernel_termios_to_user_termio,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17732,user_termios_to_kernel_termios_1,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,4,V
+17733,tty_change_softcar,1,rejected,-13,memory_bounds: access beyond the end of member c_line (mend:#) in struct ktermios with off # size #,21,21,V
+17734,user_termio_to_kernel_termios,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,4,V
+17735,user_termios_to_kernel_termios,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,4,V
+17736,tty_get_frame_size,1,admitted,0,,,,
+17737,tty_get_char_size,1,admitted,0,,,,
+17738,tty_driver_flush_buffer,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,8,V
+17739,tty_chars_in_buffer,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,8,V
+17740,n_tty_ioctl_helper,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17741,tty_throttle_safe,1,admitted,0,,,,
+17742,tty_unthrottle_safe,1,admitted,0,,,,
+17743,tty_unregister_ldisc,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,15,15,V

@@ -30,12 +30,12 @@ perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
 acpi_debug_print,14,P
 acpi_ns_validate_handle,14,P
+__flush_work,13,P
 acpi_handle_printk,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 kstrtobool,13,P
 simple_read_from_buffer,13,P
-__flush_work,12,P
 btf_type_id_size,12,P
 perf_event_ctx_lock_nested,12,P
 xa_load,12,P
@@ -113,6 +113,7 @@ perf_output_copy,7,P
 printk_get_console_flush_type,7,P
 reg_type_str,7,P
 send_pcc_cmd,7,P
+start_tty,7,P
 sysctl_head_finish,7,P
 sysctl_head_grab,7,P
 trace_event_trigger_enable_disable,7,P
@@ -201,6 +202,7 @@ seq_print_ip_sym,5,P
 set_fs_pwd,5,P
 strcpy,5,P
 sysfs_emit_at,5,P
+sysfs_notify,5,P
 task_work_match,5,P
 trace_function,5,P
 trace_pid_list_free,5,P
@@ -306,6 +308,7 @@ mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 match_number,4,P
 memcmp,4,P
+n_tty_kick_worker,4,P
 nbcon_kthreads_wake,4,P
 path_getxattrat,4,P
 path_listxattrat,4,P
@@ -327,6 +330,7 @@ range_tree_clear,4,P
 range_tree_set,4,P
 rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
+redirected_tty_write,4,P
 remap_pfn_range,4,P
 remap_vmalloc_range_partial,4,P
 ring_buffer_nest_end,4,P
@@ -341,7 +345,6 @@ smp_call_function_many_cond,4,P
 stack_trace_consume_entry,4,P
 subprog_name,4,P
 subprog_returns_void,4,P
-sysfs_notify,4,P
 task_seq_get_next,4,P
 timestamp_truncate,4,P
 trigger_data_free,4,P
@@ -455,6 +458,7 @@ class_register,3,P
 cleanup_mnt,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
+commit_echoes,3,P
 copy_from_user_nofault,3,P
 copy_uabi_to_xstate,3,P
 cp_old_stat,3,P
@@ -486,6 +490,7 @@ dynptr_type_str,3,P
 ebpfos_admission_burn_locked,3,P
 ebpfos_admission_put,3,P
 ebpfos_effect_object_put,3,P
+echo_char,3,P
 entity_lag,3,P
 event_trigger_print,3,P
 fasync_helper,3,P
@@ -534,6 +539,8 @@ mas_prev_range,3,P
 memblock_free,3,P
 mempool_alloc_from_pool,3,P
 microcode_loader_disabled,3,P
+n_tty_packet_mode_flush,3,P
+n_tty_receive_char_flow_ctrl,3,P
 page_cache_ra_order,3,P
 page_vma_mkclean_one,3,P
 pcpu_copy_value,3,P
@@ -723,11 +730,13 @@ __set_tracer_option,2,P
 __setup_APIC_LVTT,2,P
 __stack_map_get,2,P
 __start,2,P
+__start_tty,2,P
 __task_file_seq_show,2,P
 __task_seq_show,2,P
 __task_vma_seq_show,2,P
 __trace_array_puts,2,P
 __tty_fasync,2,P
+__tty_perform_flush,2,P
 __update_reg32_bounds,2,P
 __update_reg_bounds,2,P
 __uuid_parse,2,P
@@ -1206,6 +1215,8 @@ mp_map_gsi_to_irq,2,P
 mpparse_get_smp_config,2,P
 msr_event_update,2,P
 multi_cpu_stop,2,P
+n_tty_receive_buf_common,2,P
+n_tty_receive_char_flagged,2,P
 nbcon_context_can_proceed,2,P
 nested_table_alloc,2,P
 notifier_call_chain_robust,2,P
@@ -1301,7 +1312,6 @@ rcu_tasks_torture_stats_print_generic,2,P
 realloc_array,2,P
 recalc_sigpending_tsk,2,P
 reclaim_list_global,2,P
-redirected_tty_write,2,P
 ref_set_non_owning,2,P
 register_ftrace_function_probe,2,P
 register_ftrace_graph,2,P
@@ -1350,6 +1360,7 @@ sparse_index_alloc,2,P
 speculation_ctrl_update_tif,2,P
 stack_map_get_build_id_offset,2,P
 statfs_by_dentry,2,P
+stop_tty,2,P
 swevent_hlist_put_cpu,2,P
 swiotlb_init_remap,2,P
 swiotlb_map,2,P
@@ -1399,6 +1410,9 @@ tty_init_dev,2,P
 tty_kopen,2,P
 tty_ldisc_release,2,P
 tty_lookup_driver,2,P
+tty_termios_input_baud_rate,2,P
+tty_unthrottle,2,P
+tty_unthrottle_safe,2,P
 tty_write,2,P
 uid_hash_find,2,P
 unlock_new_inode,2,P
@@ -1415,6 +1429,7 @@ uprobe_prog_run,2,P
 user_buffer_init,2,P
 user_buffer_put,2,P
 user_single_step_report,2,P
+user_termios_to_kernel_termios_1,2,P
 uts_proc_notify,2,P
 validate_page_before_insert,2,P
 verbose_invalid_scalar,2,P
@@ -1648,6 +1663,7 @@ __hrtimer_get_remaining,1,P
 __hw_protection_trigger,1,P
 __inc_zone_state,1,P
 __is_kernel_percpu_address,1,P
+__isig,1,P
 __kmem_cache_release,1,P
 __kmem_cache_shutdown,1,P
 __lapic_update_tsc_freq,1,P
@@ -1685,7 +1701,6 @@ __sg_page_iter_next,1,P
 __simple_rmdir,1,P
 __splice_from_pipe,1,P
 __start_renaming,1,P
-__start_tty,1,P
 __sys_setfsgid,1,P
 __sys_setfsuid,1,P
 __sys_setgid,1,P
@@ -2201,6 +2216,7 @@ call_usermodehelper_exec_async,1,P
 call_usermodehelper_exec_work,1,P
 can_change_locked_flags,1,P
 can_nice,1,P
+canon_copy_from_read_buf,1,P
 cap_capset,1,P
 cap_ptrace_traceme,1,P
 cap_settime,1,P
@@ -2260,6 +2276,7 @@ copy_array,1,P
 copy_bootdata,1,P
 copy_compat_iovec_from_user,1,P
 copy_from_bpfptr.9709,1,P
+copy_from_read_buf,1,P
 copy_iovec_from_user,1,P
 copy_map_value,1,P
 copy_mnt_idmap,1,P
@@ -2837,6 +2854,7 @@ is_flex_arr,1,P
 is_live_before,1,P
 is_ptr_cast_function,1,P
 is_trap_insn,1,P
+isig,1,P
 ispnpidacpi,1,P
 iter_folioq_get_pages,1,P
 iter_xarray_get_pages,1,P
@@ -2850,6 +2868,9 @@ kallsyms_on_each_symbol,1,P
 kasprintf_strarray,1,P
 kernel_add_sysfs_param,1,P
 kernel_halt,1,P
+kernel_termios_to_user_termio,1,P
+kernel_termios_to_user_termios,1,P
+kernel_termios_to_user_termios_1,1,P
 kernfs_create_empty_dir,1,P
 kernfs_create_root,1,P
 kernfs_destroy_root,1,P
@@ -3009,6 +3030,14 @@ msr_event_start,1,P
 msr_init,1,P
 mtl_get_event_constraints,1,P
 mwait_play_dead,1,P
+n_tty_check_unthrottle,1,P
+n_tty_ioctl_helper,1,P
+n_tty_receive_buf_closing,1,P
+n_tty_receive_buf_standard,1,P
+n_tty_receive_char,1,P
+n_tty_receive_handle_newline,1,P
+n_tty_receive_signal_char,1,P
+n_tty_set_termios,1,P
 native_calibrate_cpu,1,P
 native_calibrate_cpu_early,1,P
 native_kick_ap,1,P
@@ -3296,6 +3325,7 @@ release_one_tty,1,P
 release_probe,1,P
 reload_ucode_amd,1,P
 remove_one,1,P
+remove_wait_queue,1,P
 removexattr,1,P
 replace_fd,1,P
 reserve_bp_slot,1,P
@@ -3398,6 +3428,7 @@ set_memory_uc,1,P
 set_one_prio,1,P
 set_pgdat_percpu_threshold,1,P
 set_preempt_buddy,1,P
+set_termios,1,P
 setup_APIC_eilvt,1,P
 setup_IO_APIC,1,P
 setup_cpu_entry_area,1,P
@@ -3605,8 +3636,10 @@ trigger_data_free_init,1,P
 try_to_migrate_one,1,P
 try_wait_for_completion,1,P
 tsc_sync_check_timer_fn,1,P
+tty_change_softcar,1,P
 tty_init_termios,1,P
 tty_ioctl,1,P
+tty_ldisc_deref,1,P
 tty_ldisc_get,1,P
 tty_ldisc_hangup,1,P
 tty_ldisc_lock,1,P
@@ -3614,15 +3647,20 @@ tty_ldisc_reinit,1,P
 tty_ldisc_unlock,1,P
 tty_line_name,1,P
 tty_lock_interruptible,1,P
+tty_mode_ioctl,1,P
 tty_open_proc_set_tty,1,P
 tty_read,1,P
 tty_register_device_attr,1,P
+tty_register_ldisc,1,P
 tty_release,1,P
 tty_reopen,1,P
 tty_save_termios,1,P
+tty_send_xchar,1,P
 tty_set_ldisc,1,P
+tty_set_termios,1,P
 tty_signal_session_leader,1,P
-tty_termios_input_baud_rate,1,P
+tty_throttle_safe,1,P
+tty_write_unlock,1,P
 uid_cache_init,1,P
 umount_check,1,P
 umwait_cpu_offline,1,P
@@ -3656,6 +3694,8 @@ uretprobe_dispatcher,1,P
 user_namespace_sysctl_init,1,P
 user_shm_lock,1,P
 user_shm_unlock,1,P
+user_termio_to_kernel_termios,1,P
+user_termios_to_kernel_termios,1,P
 utf32_to_utf8,1,P
 utf8_to_utf32,1,P
 vbin_printf,1,P
