@@ -1,30 +1,30 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1056,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,775,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,328,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,276,V
-ownership: # must be referenced or trusted,237,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,119,V
-other: pointer store: destination is not writable,89,V
+native-boundary: outside original function lacks a checked native binding,1063,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,789,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,329,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,286,V
+ownership: # must be referenced or trusted,241,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,120,V
+other: pointer store: destination is not writable,91,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",87,V
-pointer_provenance: # invalid mem access 'scalar',68,V
+pointer_provenance: # invalid mem access 'scalar',71,V
 unresolved_symbol: unresolved extern or call binding,57,P
-other: # type=scalar expected=fp,49,V
+other: # type=scalar expected=fp,50,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),39,V
-offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,36,V
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,39,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,29,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,29,V
 other: # cannot write into rdonly_untrusted_mem,28,V
 codegen: unsupported argument ABI,27,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",27,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",26,V
-memory_bounds: access beyond BTF type bounds,23,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",23,V
+memory_bounds: access beyond BTF type bounds,24,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",24,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",21,V
 btf_metadata: pointer store: stored value is not a BTF pointer,20,V
 other: # is ptr_<type> invalid negative access: off=-#,20,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",20,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,20,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),20,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg0,19,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 other: pointer store: stored value is untrusted or expired,15,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,14,V
@@ -47,6 +47,7 @@ offset_bounds: math between percpu_ptr_ pointer and register with unbounded min 
 other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,4,V
 other: math between trusted_ptr_ pointer and # is not allowed,4,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),4,V
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4,SC
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 assembly: typed CPU/context storage binding required,3,U
@@ -56,7 +57,6 @@ pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
-types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3,SC
 verifier_limit: The sequence of # jumps is too complex.,3,U
 assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
