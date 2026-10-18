@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+19024,fwnode_get_nth_parent,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',42,42,V
+19025,fwnode_get_next_child_node,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,15,V
+19026,fwnode_get_next_available_child_node,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+19027,fwnode_get_named_child_node_count,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19028,fwnode_get_named_child_node,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,13,V
+19029,fwnode_get_name,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,11,V
+19030,fwnode_get_child_node_count,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,8,8,V
+19031,fwnode_find_reference,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19032,fwnode_device_is_available,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',12,12,V
+19033,fwnode_count_parents,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,11,V
+19034,fwnode_connection_find_matches,0,not_compiled,,codegen: unsupported argument ABI,,,V
+19035,fwnode_graph_devcon_matches,0,not_compiled,,codegen: unsupported argument ABI,,,V
+19036,fwnode_devcon_matches,0,not_compiled,,codegen: unsupported argument ABI,,,V
+19037,fwnode_connection_find_match,0,not_compiled,,codegen: unsupported argument ABI,,,V
+19038,device_property_read_u8_array,1,rejected,-22,ownership: # must be referenced or trusted,23,23,U
+19039,device_property_read_u64_array,1,rejected,-22,ownership: # must be referenced or trusted,23,23,U
+19040,device_property_read_u32_array,1,rejected,-22,ownership: # must be referenced or trusted,23,23,U
+19041,device_property_read_u16_array,1,rejected,-22,ownership: # must be referenced or trusted,23,23,U
+19042,device_property_read_string_array,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19043,device_property_read_string,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19044,device_property_read_bool,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19045,device_property_present,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+19046,device_property_match_string,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19047,device_get_phy_mode,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19048,device_get_next_child_node,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+19049,device_get_named_child_node,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',12,12,V
+19050,device_get_match_data,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,11,V
+19051,device_get_dma_attr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,10,V
+19052,device_dma_supported,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,10,V
+19053,__dev_fwnode_const,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),7,7,V
+19054,__dev_fwnode,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),7,7,V
+19055,fwnode_get_name_prefix,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,11,V
+19056,__initstub__kmod_cacheinfo__188_1048_cacheinfo_sysfs_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19057,cacheinfo_cpu_online,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19058,cacheinfo_cpu_pre_down,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19059,cpu_map_shared_cache,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19060,cpu_cache_sysfs_exit,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",48,48,V
+19061,free_cache_attributes,1,rejected,-13,memory_bounds: access beyond BTF type bounds,50,50,V
+19062,update_per_cpu_data_slice_size,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19063,last_level_cache_is_valid,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",18,18,V
+19064,detect_cache_attributes,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19065,cache_get_priv_group,1,admitted,0,,,,
+19066,cache_default_attrs_is_visible,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+19067,physical_line_partition_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19068,write_policy_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19069,allocation_policy_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19070,size_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19071,number_of_sets_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19072,ways_of_associativity_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19073,coherency_line_size_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19074,shared_cpu_list_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19075,shared_cpu_map_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19076,level_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19077,type_show.22872,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19078,id_show.22877,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19079,cache_setup_acpi,1,admitted,0,,,,
+19080,get_cpu_cacheinfo,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),6,6,V
+19081,last_level_cache_is_shared,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19082,init_of_cache_level,1,admitted,0,,,,
+19083,early_cache_level,1,admitted,0,,,,
+19084,fetch_cache_info,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19085,to_software_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19086,software_node_get,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19087,software_node_put,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P

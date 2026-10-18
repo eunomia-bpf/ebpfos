@@ -145,6 +145,7 @@ copy_map_value_locked,6,P
 die,6,P
 double_rq_lock,6,P
 ebpfos_component_gate_enter,6,P
+fwnode_property_read_string_array,6,P
 gotoxy,6,P
 hide_cursor,6,P
 intel_get_event_constraints,6,P
@@ -329,7 +330,6 @@ free_vm_area,4,P
 ftrace_location,4,P
 ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
-fwnode_property_read_string_array,4,P
 get_acpi_device,4,P
 handle_diacr,4,P
 intel_pmu_disable_bts,4,P
@@ -592,6 +592,7 @@ kernfs_rename_ns,3,P
 klist_prev,3,P
 ksize,3,P
 kvrealloc_node_align_noprof,3,P
+last_level_cache_is_valid,3,P
 longest_prefix_match,3,P
 lookup_nulls_elem_raw,3,P
 mark_wakeup_next_waiter,3,P
@@ -1032,6 +1033,8 @@ copy_to_user_nofault,2,P
 cp_in_range16,2,P
 cp_in_range32,2,P
 cp_statx,2,P
+cpu_cache_sysfs_exit,2,P
+cpu_map_shared_cache,2,P
 cpudl_heapify,2,P
 cpudl_heapify_up,2,P
 cpufreq_update_limits,2,P
@@ -1163,6 +1166,7 @@ force_page_cache_ra,2,P
 fpstate_reset,2,P
 free_aggregate_device,2,P
 free_all,2,P
+free_cache_attributes,2,P
 free_filter_list_tasks,2,P
 free_mem_alloc_no_barrier,2,P
 free_trace_iter_content,2,P
@@ -1202,6 +1206,8 @@ fwnode_graph_get_next_endpoint,2,P
 fwnode_graph_get_port_parent,2,P
 fwnode_graph_remote_available,2,P
 fwnode_links_purge_consumers,2,P
+fwnode_property_match_string,2,P
+fwnode_property_read_bool,2,P
 generic_fadvise,2,P
 generic_smp_call_function_single_interrupt,2,P
 get_active_temp,2,P
@@ -1574,6 +1580,7 @@ unregister_ftrace_command,2,P
 unregister_ftrace_graph,2,P
 unregister_sysctl_table,2,P
 update_iter,2,P
+update_per_cpu_data_slice_size,2,P
 update_spec_ctrl_cond,2,P
 update_traceon_count,2,P
 update_trip_devices,2,P
@@ -2376,6 +2383,9 @@ c_start,1,P
 cache_ap_offline,1,P
 cache_ap_online,1,P
 cache_ap_register,1,P
+cache_get_priv_group,1,P
+cacheinfo_cpu_online,1,P
+cacheinfo_cpu_pre_down,1,P
 calc_global_load_tick,1,P
 calculate_min_free_kbytes,1,P
 calculate_normal_threshold,1,P
@@ -2471,6 +2481,7 @@ cpu_capacity_sysctl_remove,1,P
 cpu_detect,1,P
 cpu_detect_cache_sizes,1,P
 cpu_dev_init,1,P
+cpu_device_create,1,P
 cpu_device_release,1,P
 cpu_init_topology,1,P
 cpu_latency_qos_add_request,1,P
@@ -2550,6 +2561,7 @@ destroy_mem_alloc,1,P
 destroy_session,1,P
 destroy_super_rcu,1,P
 detect_art,1,P
+detect_cache_attributes,1,P
 device_check_offline,1,P
 device_create_release.22633,1,P
 device_find_child,1,P
@@ -2667,6 +2679,7 @@ dyn_event_register,1,P
 e820__range_remove,1,P
 e820__register_nvs_regions,1,P
 e820__update_table_print,1,P
+early_cache_level,1,P
 early_fixup_exception,1,P
 early_init_intel,1,P
 early_initrdmem,1,P
@@ -2885,10 +2898,11 @@ futex_wait_setup,1,P
 futex_wake_op,1,P
 fw_devlink_dev_sync_state,1,P
 fw_devlink_no_driver,1,P
+fwnode_get_phy_mode,1,P
 fwnode_graph_get_remote_port_parent,1,P
 fwnode_irq_get_byname,1,P
-fwnode_property_match_string,1,P
-fwnode_property_read_bool,1,P
+fwnode_name_eq,1,P
+fwnode_property_get_reference_args,1,P
 fwspec_to_domain,1,P
 ged_shutdown,1,P
 generic_file_direct_write,1,P
@@ -3729,6 +3743,7 @@ setup_cpu_entry_area,1,P
 setup_default_timer_irq,1,P
 setup_func_entry,1,P
 setup_new_dl_entity,1,P
+setup_pcp_cacheinfo,1,P
 setup_pebs_time,1,P
 setup_sgl_buf,1,P
 setup_userns_sysctls,1,P

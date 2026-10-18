@@ -502,3 +502,18 @@ fwnode_graph_get_endpoint_count,19019,native-boundary,native-boundary: outside o
 fwnode_graph_remote_available,19020,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fwnode_graph_get_remote_port_parent
 fwnode_graph_get_endpoint_by_id,19021,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fwnode_graph_get_next_endpoint;fwnode_graph_remote_available
 fwnode_get_phy_mode,19022,native-boundary,native-boundary: outside original function lacks a checked native binding,fwnode_property_read_string_array;strcasecmp
+fwnode_get_named_child_node_count,19027,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fwnode_name_eq
+fwnode_find_reference,19031,native-boundary,native-boundary: outside original function lacks a checked native binding,fwnode_property_get_reference_args
+device_property_read_string_array,19042,native-boundary,native-boundary: outside original function lacks a checked native binding,fwnode_property_read_string_array
+device_property_read_string,19043,native-boundary,native-boundary: outside original function lacks a checked native binding,fwnode_property_read_string_array
+device_property_read_bool,19044,native-boundary,native-boundary: outside original function lacks a checked native binding,fwnode_property_read_bool
+device_property_match_string,19046,native-boundary,native-boundary: outside original function lacks a checked native binding,fwnode_property_match_string
+device_get_phy_mode,19047,native-boundary,native-boundary: outside original function lacks a checked native binding,fwnode_get_phy_mode
+__initstub__kmod_cacheinfo__188_1048_cacheinfo_sysfs_init6,19056,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,cacheinfo_cpu_online;cacheinfo_cpu_pre_down
+cacheinfo_cpu_online,19057,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cache_get_priv_group;cpu_cache_sysfs_exit;cpu_device_create;cpu_map_shared_cache;detect_cache_attributes;free_cache_attributes;update_per_cpu_data_slice_size
+cacheinfo_cpu_pre_down,19058,native-boundary,native-boundary: outside original function lacks a checked native binding,cpu_cache_sysfs_exit;cpu_map_shared_cache;free_cache_attributes;update_per_cpu_data_slice_size
+cpu_map_shared_cache,19059,"native-boundary: native inline __arch_hweight64 in cpu_map_shared_cache: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,last_level_cache_is_valid
+update_per_cpu_data_slice_size,19062,"native-boundary: native inline variable__ffs in update_per_cpu_data_slice_size: refused frame: non-scalar, ",native-boundary: outside original function lacks a checked native binding,last_level_cache_is_valid;setup_pcp_cacheinfo
+last_level_cache_is_shared,19081,native-boundary,native-boundary: outside original function lacks a checked native binding,last_level_cache_is_valid
+fetch_cache_info,19084,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,early_cache_level
