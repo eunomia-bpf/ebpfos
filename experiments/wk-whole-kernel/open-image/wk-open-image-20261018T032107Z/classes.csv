@@ -1,21 +1,21 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1995,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1081,P
+native-boundary: outside original function lacks a checked native binding,2031,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1083,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,501,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,489,V
-ownership: # must be referenced or trusted,365,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,159,V
-pointer_provenance: # invalid mem access 'scalar',143,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,491,V
+ownership: # must be referenced or trusted,367,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,160,V
+pointer_provenance: # invalid mem access 'scalar',144,V
 other: pointer store: destination is not writable,118,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",116,V
-other: # type=scalar expected=fp,107,V
+other: # type=scalar expected=fp,108,V
 unresolved_symbol: unresolved extern or call binding,96,P
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),72,V
 memory_bounds: access beyond BTF type bounds,68,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",65,V
 codegen: unsupported argument ABI,57,V
-other: # cannot write into rdonly_untrusted_mem,55,V
+other: # cannot write into rdonly_untrusted_mem,56,V
 btf_metadata: pointer store: stored value is not a BTF pointer,40,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",39,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,V
@@ -39,7 +39,7 @@ other: kernel function kfree args## pointer type UNKNOWN  is not supported,13,V
 other: # is not a scalar,12,V
 verifier_limit: The sequence of # jumps is too complex.,12,U
 other: arg1 expected pointer to func,11,V
-types: LLVM ERROR: unresolved indirect call target set before BPF code generation,10,SC
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,11,SC
 btf_metadata: pointer store: incompatible BTF pointee,9,V
 other: pointer store: immediate is not a nullable null pointer,7,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,6,V
@@ -67,6 +67,7 @@ return_abi: At subprogram exit the register # is not a scalar value (rdonly_untr
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 assembly: typed CPU/context storage binding required,3,U
+btf_prototype: arg## has invalid combination of tags,3,V
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
 no_diagnostic,3,V
 other: # cannot write into rdonly_mem,3,V
