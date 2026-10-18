@@ -1,0 +1,1179 @@
+id,function,before_compiled,after_compiled,advanced,after_cause
+20,loglevel,False,True,True,compiled
+118,do_syscall_64,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+121,ptrace_report_syscall_exit,False,True,True,compiled
+124,vdso_setup,False,True,True,compiled
+142,emulate_vsyscall_pf,False,True,True,compiled
+144,__emulate_vsyscall,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+171,perf_event_nmi_handler,False,True,True,compiled
+174,x86_pmu_event_init,False,False,True,native-boundary: outside original still lacks checked binding
+175,x86_pmu_event_mapped,False,False,True,native-boundary: outside original still lacks checked binding
+176,x86_pmu_event_unmapped,False,False,True,native-boundary: outside original still lacks checked binding
+177,x86_pmu_add,False,True,True,compiled
+193,hw_perf_event_destroy,False,True,True,compiled
+194,allocate_fake_cpuc,False,True,True,compiled
+199,set_attr_rdpmc,False,False,True,native-boundary: outside original still lacks checked binding
+200,hw_perf_lbr_event_destroy,False,True,True,compiled
+205,x86_pmu_hw_config,False,False,True,native-boundary: outside original still lacks checked binding
+208,x86_pmu_enable_all,False,True,True,compiled
+214,x86_pmu_enable_event,False,True,True,compiled
+219,events_ht_sysfs_show,False,True,True,compiled
+231,perf_msr_probe,False,False,True,native-boundary: outside original still lacks checked binding
+233,branch_type,False,True,True,compiled
+234,get_branch_type,False,True,True,compiled
+236,branch_type_fused,False,True,True,compiled
+241,amd_pmu_v2_enable_all,False,True,True,compiled
+242,amd_pmu_v2_disable_all,False,True,True,compiled
+262,amd_pmu_disable_all,False,True,True,compiled
+263,amd_pmu_enable_all,False,True,True,compiled
+264,amd_pmu_enable_event,False,True,True,compiled
+268,amd_pmu_hw_config,False,False,True,native-boundary: outside original still lacks checked binding
+273,amd_event_sysfs_show,False,True,True,compiled
+282,__amd_pmu_enable_all,False,True,True,compiled
+283,amd_pmu_enable_virt,False,False,True,native-boundary: outside original still lacks checked binding
+284,amd_pmu_disable_virt,False,False,True,native-boundary: outside original still lacks checked binding
+285,amd_pmu_lbr_read,False,True,True,compiled
+288,amd_pmu_lbr_add,False,False,True,native-boundary: outside original still lacks checked binding
+290,amd_pmu_lbr_sched_task,False,True,True,compiled
+299,x86_pmu_amd_ibs_dying_cpu,False,True,True,compiled
+303,perf_ibs_init,False,True,True,compiled
+304,perf_ibs_add,False,True,True,compiled
+305,perf_ibs_del,False,True,True,compiled
+306,perf_ibs_start,False,True,True,compiled
+307,perf_ibs_stop,False,True,True,compiled
+314,perf_ibs_nmi_handler,False,True,True,compiled
+317,perf_ibs_pmu_init,False,True,True,compiled
+332,msr_event_add,False,True,True,compiled
+333,msr_event_del,False,True,True,compiled
+335,msr_event_stop,False,True,True,compiled
+343,intel_pmu_topdown_event_update,False,True,True,compiled
+347,intel_pmu_late_setup,False,True,True,compiled
+350,intel_event_sysfs_show,False,True,True,compiled
+352,intel_cpuc_finish,False,True,True,compiled
+354,intel_pmu_nhm_enable_all,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+357,glp_get_event_constraints,False,True,True,compiled
+358,tnt_get_event_constraints,False,True,True,compiled
+360,cmt_get_event_constraints,False,True,True,compiled
+361,intel_pmu_enable_acr,False,True,True,compiled
+364,hsw_hw_config,False,True,True,compiled
+365,hsw_get_event_constraints,False,True,True,compiled
+369,tfa_get_event_constraints,False,True,True,compiled
+370,intel_tfa_pmu_enable_all,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+371,intel_tfa_commit_scheduling,False,True,True,compiled
+372,icl_get_event_constraints,False,True,True,compiled
+375,glc_get_event_constraints,False,True,True,compiled
+377,adl_get_event_constraints,False,True,True,compiled
+378,adl_hw_config,False,True,True,compiled
+380,mtl_get_event_constraints,False,True,True,compiled
+381,arl_h_get_event_constraints,False,True,True,compiled
+382,arl_h_hw_config,False,True,True,compiled
+385,intel_pmu_enable_event_ext,False,True,True,compiled
+389,intel_pmu_disable_all,False,True,True,compiled
+390,intel_pmu_snapshot_arch_branch_stack,False,True,True,compiled
+391,intel_pmu_snapshot_branch_stack,False,True,True,compiled
+394,intel_pmu_assign_event,False,True,True,compiled
+395,__intel_pmu_snapshot_branch_stack,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+396,__intel_pmu_enable_all,False,False,True,native-boundary: outside original still lacks checked binding
+407,set_sysctl_tfa,False,False,True,native-boundary: outside original still lacks checked binding
+408,update_tfa_sched,False,True,True,compiled
+410,freeze_on_smi_store,False,False,True,native-boundary: outside original still lacks checked binding
+430,intel_pmu_hw_config,False,False,True,native-boundary: outside original still lacks checked binding
+448,intel_pebs_isolation_quirk,False,False,True,native-boundary: outside original still lacks checked binding
+449,intel_check_pebs_isolation,False,True,True,compiled
+462,intel_pmu_enable_all,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+465,intel_pmu_add_event,False,True,True,compiled
+466,intel_pmu_del_event,False,True,True,compiled
+467,intel_pmu_read_event,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+468,intel_pmu_set_period,False,True,True,compiled
+469,intel_pmu_update,False,True,True,compiled
+472,intel_pmu_cpu_prepare,False,False,True,native-boundary: outside original still lacks checked binding
+473,intel_pmu_cpu_starting,False,False,True,native-boundary: outside original still lacks checked binding
+474,intel_pmu_cpu_dying,False,False,True,native-boundary: outside original still lacks checked binding
+475,intel_pmu_cpu_dead,False,False,True,native-boundary: outside original still lacks checked binding
+476,intel_pmu_sched_task,False,True,True,compiled
+484,core_pmu_enable_event,False,True,True,compiled
+486,core_pmu_hw_config,False,True,True,compiled
+489,bts_init,False,False,True,native-boundary: outside original still lacks checked binding
+490,bts_event_init,False,False,True,native-boundary: outside original still lacks checked binding
+491,bts_event_add,False,True,True,compiled
+492,bts_event_del,False,True,True,compiled
+493,bts_event_start,False,True,True,compiled
+494,bts_event_stop,False,True,True,compiled
+499,bts_buffer_reset,False,True,True,compiled
+500,__bts_event_start,False,True,True,compiled
+501,bts_event_destroy,False,True,True,compiled
+502,intel_bts_enable_local,False,True,True,compiled
+503,intel_bts_disable_local,False,True,True,compiled
+504,intel_bts_interrupt,False,True,True,compiled
+516,arl_h_latency_data,False,True,True,compiled
+517,pnc_latency_data,False,True,True,compiled
+519,nvl_latency_data,False,True,True,compiled
+520,init_debug_store_on_cpu,False,True,True,compiled
+521,fini_debug_store_on_cpu,False,True,True,compiled
+532,fini_arch_pebs_on_cpu,False,True,True,compiled
+535,intel_pmu_drain_bts_buffer,False,True,True,compiled
+540,intel_get_arch_pebs_data_config,False,True,True,compiled
+542,intel_pmu_pebs_add,False,True,True,compiled
+543,pebs_update_state,False,False,True,native-boundary: outside original still lacks checked binding
+545,intel_pmu_pebs_del,False,True,True,compiled
+554,intel_pmu_drain_pebs_core,False,False,True,native-boundary: outside original still lacks checked binding
+555,intel_pmu_drain_pebs_nhm,False,False,True,native-boundary: outside original still lacks checked binding
+557,intel_pmu_pebs_event_update_no_drain,False,True,True,compiled
+558,setup_pebs_adaptive_sample_data,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+559,setup_arch_pebs_sample_data,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+560,setup_pebs_fixed_sample_data,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+563,setup_pebs_time,False,True,True,compiled
+564,__setup_pebs_counter_group,False,True,True,compiled
+568,knc_pmu_handle_irq,False,True,True,compiled
+597,intel_pmu_lbr_filter,False,True,True,compiled
+599,intel_pmu_store_pebs_lbrs,False,False,True,native-boundary: outside original still lacks checked binding
+617,intel_pmu_arch_lbr_read,False,True,True,compiled
+620,p4_pmu_handle_irq,False,True,True,compiled
+622,p4_pmu_enable_all,False,True,True,compiled
+623,p4_pmu_enable_event,False,True,True,compiled
+626,p4_hw_config,False,True,True,compiled
+648,pt_pmu_hw_init,False,False,True,native-boundary: outside original still lacks checked binding
+650,pt_event_add,False,True,True,compiled
+651,pt_event_del,False,True,True,compiled
+652,pt_event_start,False,True,True,compiled
+653,pt_event_stop,False,True,True,compiled
+654,pt_event_snapshot_aux,False,True,True,compiled
+657,pt_buffer_free_aux,False,True,True,compiled
+668,pt_buffer_reset_offsets,False,True,True,compiled
+669,pt_buffer_reset_markers,False,True,True,compiled
+691,intel_pt_interrupt,False,True,True,compiled
+693,cpu_emergency_stop_pt,False,True,True,compiled
+697,zhaoxin_pmu_handle_irq,False,False,True,native-boundary: outside original still lacks checked binding
+704,zhaoxin_event_sysfs_show,False,True,True,compiled
+713,load_trampoline_pgtable,False,True,True,compiled
+749,strict_sas_size,False,True,True,compiled
+761,exc_divide_error,False,False,True,native-boundary: outside original still lacks checked binding
+762,do_error_trap,False,False,True,native-boundary: outside original still lacks checked binding
+763,do_trap,False,False,True,native-boundary: outside original still lacks checked binding
+767,exc_invalid_op,False,False,True,native-boundary: outside original still lacks checked binding
+773,exc_alignment_check,False,False,True,native-boundary: outside original still lacks checked binding
+777,exc_bounds,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+783,gp_try_fixup_and_notify,False,True,True,compiled
+785,exc_int3,False,False,True,native-boundary: outside original still lacks checked binding
+786,do_int3_user,False,False,True,native-boundary: outside original still lacks checked binding
+789,do_int3,False,True,True,compiled
+798,notify_debug,False,True,True,compiled
+800,exc_debug_user,False,False,True,native-boundary: outside original still lacks checked binding
+803,exc_coprocessor_error,False,False,True,native-boundary: outside original still lacks checked binding
+804,math_error,False,True,True,compiled
+805,exc_simd_coprocessor_error,False,False,True,native-boundary: outside original still lacks checked binding
+807,exc_device_not_available,False,False,True,native-boundary: outside original still lacks checked binding
+921,__initstub__kmod_irq__698_74_trace_init_perf_perm_irq_work_exitearly,False,False,False,native-boundary: outside original still lacks checked binding
+931,__sysvec_x86_platform_ipi,False,True,True,compiled
+943,get_stack_info_noinstr,False,True,True,compiled
+964,oops_begin,False,True,True,compiled
+966,__die,False,True,True,compiled
+968,__die_body,False,True,True,compiled
+970,die,False,True,True,compiled
+971,die_addr,False,True,True,compiled
+984,default_do_nmi,False,True,True,compiled
+1036,init_8259A,False,False,True,native-boundary: outside original still lacks checked binding
+1039,make_8259A_irq,False,False,True,native-boundary: outside original still lacks checked binding
+1048,__initstub__kmod_i8259__319_455_i8259A_init_ops6,False,True,True,compiled
+1053,init_ISA_irqs,False,False,True,native-boundary: outside original still lacks checked binding
+1057,__sysvec_irq_work,False,True,True,compiled
+1064,find_oprom,False,True,True,compiled
+1066,pci_biosrom_size,False,True,True,compiled
+1077,get_setup_data_total_num,False,True,True,compiled
+1079,setup_data_data_read,False,True,True,compiled
+1080,get_setup_data_paddr,False,True,True,compiled
+1082,get_setup_data_size,False,True,True,compiled
+1096,e820__mapped_any,False,True,True,compiled
+1099,e820__register_nvs_regions,False,True,True,compiled
+1100,e820__mapped_raw_any,False,True,True,compiled
+1101,e820__mapped_all,False,True,True,compiled
+1103,e820__get_entry_type,False,True,True,compiled
+1133,__UNIQUE_ID_vt8237_force_enable_hpet_375,False,True,True,compiled
+1135,__UNIQUE_ID_vt8237_force_enable_hpet_373,False,True,True,compiled
+1136,__UNIQUE_ID_vt8237_force_enable_hpet_371,False,True,True,compiled
+1137,__UNIQUE_ID_old_ich_force_enable_hpet_user_365,False,True,True,compiled
+1139,__UNIQUE_ID_old_ich_force_enable_hpet_user_363,False,True,True,compiled
+1140,__UNIQUE_ID_old_ich_force_enable_hpet_user_361,False,True,True,compiled
+1141,__UNIQUE_ID_old_ich_force_enable_hpet_user_359,False,True,True,compiled
+1142,__UNIQUE_ID_old_ich_force_enable_hpet_user_357,False,True,True,compiled
+1143,__UNIQUE_ID_old_ich_force_enable_hpet_369,False,True,True,compiled
+1144,__UNIQUE_ID_old_ich_force_enable_hpet_367,False,True,True,compiled
+1145,__UNIQUE_ID_nvidia_force_enable_hpet_399,False,True,True,compiled
+1147,__UNIQUE_ID_nvidia_force_enable_hpet_397,False,True,True,compiled
+1148,__UNIQUE_ID_nvidia_force_enable_hpet_395,False,True,True,compiled
+1149,__UNIQUE_ID_nvidia_force_enable_hpet_393,False,True,True,compiled
+1150,__UNIQUE_ID_nvidia_force_enable_hpet_391,False,True,True,compiled
+1151,__UNIQUE_ID_nvidia_force_enable_hpet_389,False,True,True,compiled
+1152,__UNIQUE_ID_nvidia_force_enable_hpet_387,False,True,True,compiled
+1153,__UNIQUE_ID_nvidia_force_enable_hpet_385,False,True,True,compiled
+1154,__UNIQUE_ID_nvidia_force_enable_hpet_383,False,True,True,compiled
+1155,__UNIQUE_ID_nvidia_force_enable_hpet_381,False,True,True,compiled
+1156,__UNIQUE_ID_nvidia_force_enable_hpet_379,False,True,True,compiled
+1178,__apply_relocation,False,True,True,compiled
+1204,text_poke,False,True,True,compiled
+1205,text_poke_kgdb,False,True,True,compiled
+1206,text_poke_copy_locked,False,True,True,compiled
+1208,text_poke_set,False,False,True,native-boundary: outside original still lacks checked binding
+1209,smp_text_poke_sync_each_cpu,False,False,True,native-boundary: outside original still lacks checked binding
+1242,set_cyc2ns_scale,False,True,True,compiled
+1245,cpufreq_register_tsc_scaling,False,True,True,compiled
+1246,time_cpufreq_notifier,False,True,True,compiled
+1262,tsc_enable_sched_clock,False,False,True,native-boundary: outside original still lacks checked binding
+1263,cyc2ns_init_boot_cpu,False,True,True,compiled
+1265,tsc_init,False,False,True,native-boundary: outside original still lacks checked binding
+1266,native_calibrate_cpu,False,True,True,compiled
+1295,ptrace_report_syscall_exit.1307,False,True,True,compiled
+1300,set_tsc_mode,False,True,True,compiled
+1303,speculation_ctrl_update,False,True,True,compiled
+1307,speculation_ctrl_update_current,False,True,True,compiled
+1309,__switch_to_xtra,False,True,True,compiled
+1353,fpu_sync_fpstate,False,True,True,compiled
+1358,fpu_clone,False,True,True,compiled
+1367,fpu_flush_thread,False,True,True,compiled
+1369,fpregs_lock_and_load,False,True,True,compiled
+1374,xfpregs_get,False,False,True,native-boundary: outside original still lacks checked binding
+1376,xstateregs_get,False,False,True,native-boundary: outside original still lacks checked binding
+1377,xstateregs_set,False,True,True,compiled
+1390,init_xstate_size,False,False,True,native-boundary: outside original still lacks checked binding
+1397,xstate_calculate_size,False,True,True,compiled
+1398,paranoid_xstate_size_valid,False,False,True,native-boundary: outside original still lacks checked binding
+1404,get_xsave_addr,False,True,True,compiled
+1405,__raw_xsave_addr,False,True,True,compiled
+1408,__copy_xstate_to_uabi_buf,False,True,True,compiled
+1410,copy_uabi_from_kernel_to_xstate,False,True,True,compiled
+1411,copy_uabi_to_xstate,False,True,True,compiled
+1412,copy_sigframe_from_user_to_xstate,False,True,True,compiled
+1418,xfd_enable_feature,False,True,True,compiled
+1420,fpu_xstate_prctl,False,True,True,compiled
+1429,ptrace_set_debugreg,False,True,True,compiled
+1430,genregs_get,False,True,True,compiled
+1434,ptrace_register_breakpoint,False,False,True,native-boundary: outside original still lacks checked binding
+1435,ptrace_fill_bp_fields,False,True,True,compiled
+1443,user_enable_single_step,False,True,True,compiled
+1444,enable_step,False,True,True,compiled
+1445,user_enable_block_step,False,True,True,compiled
+1447,__initstub__kmod_i8237__162_80_i8237A_init_ops6,False,True,True,compiled
+1453,cache_ap_register,False,False,True,native-boundary: outside original still lacks checked binding
+1454,cache_ap_online,False,False,True,native-boundary: outside original still lacks checked binding
+1460,cacheinfo_amd_init_llc_id,False,True,True,compiled
+1467,populate_cache_leaves,False,True,True,compiled
+1472,cache_aps_init,False,False,True,native-boundary: outside original still lacks checked binding
+1476,get_topology_cpu_type_name,False,True,True,compiled
+1478,parse_topology,False,True,True,compiled
+1479,topo_set_ids,False,True,True,compiled
+1507,default_init,False,True,True,compiled
+1509,get_cpu_cap,False,True,True,compiled
+1514,early_identify_cpu,False,False,True,native-boundary: outside original still lacks checked binding
+1530,arch_smt_update,False,True,True,compiled
+1534,x86_match_min_microcode_rev,False,True,True,compiled
+1563,bpf_arch_ibpb,False,False,True,native-boundary: outside original still lacks checked binding
+1565,arch_prctl_spec_ctrl_set,False,True,True,compiled
+1571,update_stibp_msr,False,True,True,compiled
+1645,bp_init_freq_invariance,False,False,True,native-boundary: outside original still lacks checked binding
+1653,freq_invariance_set_perf_ratio,False,True,True,compiled
+1658,arch_freq_get_on_cpu,False,True,True,compiled
+1666,umwait_init,False,False,True,native-boundary: outside original still lacks checked binding
+1667,umwait_cpu_online,False,True,True,compiled
+1670,max_time_store,False,False,True,native-boundary: outside original still lacks checked binding
+1673,enable_c02_store,False,False,True,native-boundary: outside original still lacks checked binding
+1674,umwait_syscore_resume,False,True,True,compiled
+1676,topology_get_logical_id,False,True,True,compiled
+1682,topology_unit_count,False,True,True,compiled
+1691,c_next,False,True,True,compiled
+1698,init_intel,False,True,True,compiled
+1702,tsx_init,False,True,True,compiled
+1722,amd_check_microcode,False,False,True,native-boundary: outside original still lacks checked binding
+1723,zenbleed_check_cpu,False,True,True,compiled
+1739,microcode_bsp_syscore_resume,False,True,True,compiled
+1740,microcode_bsp_resume,False,True,True,compiled
+1747,intel_collect_cpu_info,False,True,True,compiled
+1750,save_builtin_microcode,False,False,True,native-boundary: outside original still lacks checked binding
+1751,get_microcode_blob,False,False,True,native-boundary: outside original still lacks checked binding
+1754,scan_microcode,False,True,True,compiled
+1760,staging_available,False,True,True,compiled
+1764,collect_cpu_info,False,True,True,compiled
+1766,exit_amd_microcode,False,True,True,compiled
+1767,cleanup,False,True,True,compiled
+1770,save_microcode_in_initrd,False,False,True,native-boundary: outside original still lacks checked binding
+1772,scan_containers,False,True,True,compiled
+1788,finalize_late_load_amd,False,True,True,compiled
+1829,acpi_register_gsi_ioapic,False,True,True,compiled
+1830,acpi_unregister_gsi_ioapic,False,True,True,compiled
+1835,acpi_parse_nmi_src,False,True,True,compiled
+1838,acpi_parse_sapic,False,False,True,native-boundary: outside original still lacks checked binding
+1840,acpi_parse_lapic,False,False,True,native-boundary: outside original still lacks checked binding
+1850,amd_get_highest_perf,False,True,True,compiled
+1852,amd_detect_prefcore,False,True,True,compiled
+1855,cpc_read_ffh,False,True,True,compiled
+1856,cpc_write_ffh,False,False,True,native-boundary: outside original still lacks checked binding
+1868,acpi_processor_ffh_play_dead,False,True,True,compiled
+1869,acpi_processor_ffh_cstate_probe,False,True,True,compiled
+1877,native_machine_shutdown,False,True,True,compiled
+1887,nmi_shootdown_cpus,False,False,True,native-boundary: outside original still lacks checked binding
+1889,run_crash_ipi_callback,False,True,True,compiled
+1890,nmi_panic_self_stop,False,True,True,compiled
+1894,arch_cpu_rescan_dead_smt_siblings,False,True,True,compiled
+1898,sysvec_reschedule_ipi,False,False,True,native-boundary: outside original still lacks checked binding
+1899,trace_reschedule_entry,False,True,True,compiled
+1900,trace_reschedule_exit,False,True,True,compiled
+1903,fred_sysvec_reschedule_ipi,False,True,True,compiled
+1905,__sysvec_call_function,False,True,True,compiled
+1914,cpu_init_udelay,False,True,True,compiled
+1917,set_cpu_sibling_map,False,True,True,compiled
+1922,start_secondary,False,True,True,compiled
+1923,arch_cpuhp_cleanup_kick_cpu,False,False,True,native-boundary: outside original still lacks checked binding
+1945,native_cpu_disable,False,True,True,compiled
+1952,start_sync_check_timer,False,False,True,native-boundary: outside original still lacks checked binding
+2000,__initstub__kmod_apic__613_2679_lapic_insert_resource7,False,True,True,compiled
+2004,lapic_update_tsc_freq,False,False,True,native-boundary: outside original still lacks checked binding
+2005,__lapic_update_tsc_freq,False,True,True,compiled
+2008,setup_APIC_timer,False,False,True,native-boundary: outside original still lacks checked binding
+2017,lapic_timer_set_periodic,False,True,True,compiled
+2018,lapic_timer_set_oneshot,False,True,True,compiled
+2027,apic_soft_disable,False,True,True,compiled
+2028,disable_local_APIC,False,True,True,compiled
+2029,lapic_shutdown,False,True,True,compiled
+2033,init_bsp_APIC,False,True,True,compiled
+2048,__spurious_interrupt,False,True,True,compiled
+2053,__sysvec_spurious_apic_interrupt,False,True,True,compiled
+2081,apic_ipi_shorthand,False,True,True,compiled
+2105,print_local_APICs,False,False,True,native-boundary: outside original still lacks checked binding
+2113,x86_fwspec_is_ioapic,False,True,True,compiled
+2114,x86_fwspec_is_hpet,False,True,True,compiled
+2120,x86_vector_select,False,True,True,compiled
+2121,x86_vector_alloc_irqs,False,True,True,compiled
+2122,x86_vector_free_irqs,False,True,True,compiled
+2124,x86_vector_deactivate,False,True,True,compiled
+2126,clear_irq_vector,False,True,True,compiled
+2127,reserve_irq_vector_locked,False,True,True,compiled
+2128,apic_update_irq_cfg,False,True,True,compiled
+2134,assign_irq_vector_any_locked,False,True,True,compiled
+2135,assign_managed_vector,False,True,True,compiled
+2137,chip_data_update,False,True,True,compiled
+2139,assign_vector_locked,False,True,True,compiled
+2145,apic_set_affinity,False,True,True,compiled
+2165,nmi_cpu_backtrace_handler,False,True,True,compiled
+2171,__initstub__kmod_io_apic__392_2342_ioapic_init_ops6,False,True,True,compiled
+2172,ioapic_suspend,False,True,True,compiled
+2173,ioapic_resume,False,True,True,compiled
+2185,mp_register_handler,False,False,True,native-boundary: outside original still lacks checked binding
+2204,mp_map_gsi_to_irq,False,True,True,compiled
+2206,mp_unmap_irq,False,True,True,compiled
+2248,mp_irqdomain_free,False,True,True,compiled
+2261,ftrace_make_nop,False,True,True,compiled
+2266,ftrace_make_call,False,True,True,compiled
+2268,ftrace_update_ftrace_func,False,True,True,compiled
+2269,ftrace_replace_code,False,True,True,compiled
+2272,arch_ftrace_update_trampoline,False,False,True,native-boundary: outside original still lacks checked binding
+2275,prepare_ftrace_return,False,True,True,compiled
+2276,ftrace_graph_func,False,True,True,compiled
+2288,hpet_legacy_clockevent_register,False,False,True,native-boundary: outside original still lacks checked binding
+2311,verify_insn,False,True,True,compiled
+2312,arch_uprobe_optimize,False,True,True,compiled
+2313,arch_uprobe_analyze_insn,False,True,True,compiled
+2324,arch_uprobe_exception_notify,False,True,True,compiled
+2360,init_memory_mapping,False,False,True,native-boundary: outside original still lacks checked binding
+2361,split_mem_range,False,False,True,native-boundary: outside original still lacks checked binding
+2370,devmem_is_allowed,False,True,True,compiled
+2388,__set_pte_vaddr,False,True,True,compiled
+2405,phys_pte_init,False,True,True,compiled
+2429,exc_page_fault,False,False,True,native-boundary: outside original still lacks checked binding
+2430,trace_page_fault_user,False,True,True,compiled
+2431,trace_page_fault_kernel,False,True,True,compiled
+2432,do_kern_addr_fault,False,True,True,compiled
+2433,do_user_addr_fault,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+2437,bad_area_nosemaphore,False,True,True,compiled
+2439,kernelmode_fixup_or_oops,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+2440,do_sigbus,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+2442,__bad_area,False,True,True,compiled
+2446,spurious_kernel_fault,False,True,True,compiled
+2464,unxlate_dev_mem_ptr,False,True,True,compiled
+2468,__early_set_fixmap,False,True,True,compiled
+2514,l1d_flush_evaluate,False,False,True,native-boundary: outside original still lacks checked binding
+2524,flush_tlb_multi,False,False,True,native-boundary: outside original still lacks checked binding
+2530,do_flush_tlb_all,False,True,True,compiled
+2533,do_kernel_range_flush,False,True,True,compiled
+2535,flush_tlb_one_kernel,False,True,True,compiled
+2550,slow_virt_to_phys,False,True,True,compiled
+2554,change_page_attr_set_clr,False,False,True,native-boundary: outside original still lacks checked binding
+2556,cpa_flush_all,False,False,True,native-boundary: outside original still lacks checked binding
+2557,__cpa_flush_tlb,False,True,True,compiled
+2560,__cpa_flush_all,False,True,True,compiled
+2570,set_pages_uc,False,True,True,compiled
+2572,set_pages_array_wc,False,True,True,compiled
+2575,set_pages_array_uc,False,True,True,compiled
+2581,lookup_address,False,True,True,compiled
+2589,lookup_address_in_pgd,False,True,True,compiled
+2605,set_memory_enc_stop_conversion,False,True,True,compiled
+2613,kernel_page_present,False,True,True,compiled
+2614,kernel_map_pages_in_pgd,False,True,True,compiled
+2615,kernel_unmap_pages_in_pgd,False,True,True,compiled
+2627,pat_pfn_immune_to_uc_mtrr,False,True,True,compiled
+2628,pat_pagerange_is_ram,False,False,True,native-boundary: outside original still lacks checked binding
+2637,pfnmap_track,False,True,True,compiled
+2638,pfnmap_untrack,False,True,True,compiled
+2641,__execute_only_pkey,False,True,True,compiled
+2644,bpf_arch_text_poke,False,True,True,compiled
+2647,arch_alloc_bpf_trampoline,False,True,True,compiled
+2654,emit_store_stack_imm64,False,True,True,compiled
+2655,save_args,False,True,True,compiled
+2656,emit_mov_imm64,False,True,True,compiled
+2659,restore_regs,False,True,True,compiled
+2687,bpf_arch_poke_desc_update,False,True,True,compiled
+2714,mmput_async,False,False,True,native-boundary: outside original still lacks checked binding
+2716,__mmput,False,True,True,compiled
+2720,free_task,False,True,True,compiled
+2721,__put_task_struct_rcu_cb,False,True,True,compiled
+2722,__put_task_struct,False,False,True,native-boundary: outside original still lacks checked binding
+2728,put_task_stack,False,False,True,native-boundary: outside original still lacks checked binding
+2734,fork_init,False,False,True,native-boundary: outside original still lacks checked binding
+2739,mm_init,False,True,True,compiled
+2749,pidfd_prepare,False,True,True,compiled
+2757,ptrace_init_task,False,True,True,compiled
+2760,free_signal_struct,False,False,True,native-boundary: outside original still lacks checked binding
+2776,proc_caches_init,False,False,True,native-boundary: outside original still lacks checked binding
+2782,__initstub__kmod_exec_domain__425_35_proc_execdomains_init6,False,False,True,native-boundary: outside original still lacks checked binding
+2785,setup_panic_sys_info,False,True,True,compiled
+2805,__initstub__kmod_panic__366_249_kernel_panic_sysfs_init7,False,True,True,compiled
+2816,oops_enter,False,True,True,compiled
+2837,parallel_bringup_parse_param,False,True,True,compiled
+2842,remove_cpu,False,True,True,compiled
+2850,add_cpu,False,True,True,compiled
+2870,target_store,False,True,True,compiled
+2873,_cpu_down,False,True,True,compiled
+2875,_cpu_up,False,True,True,compiled
+2880,control_store,False,True,True,compiled
+2885,__cpuhp_state_add_instance,False,True,True,compiled
+2891,__cpuhp_remove_state,False,True,True,compiled
+2906,cpuhp_report_idle_dead,False,False,True,native-boundary: outside original still lacks checked binding
+2930,put_task_struct_rcu_user,False,False,True,native-boundary: outside original still lacks checked binding
+2934,__initstub__kmod_exit__717_124_kernel_exit_sysfs_init7,False,True,True,compiled
+2948,kernel_waitid_prepare,False,True,True,compiled
+2950,do_wait,False,False,True,native-boundary: outside original still lacks checked binding
+2952,child_wait_callback,False,True,True,compiled
+2987,tasklet_unlock_wait,False,False,True,native-boundary: outside original still lacks checked binding
+3003,spawn_ksoftirqd,False,False,True,native-boundary: outside original still lacks checked binding
+3004,takeover_tasklets,False,True,True,compiled
+3011,irq_enter,False,True,True,compiled
+3013,irq_exit,False,True,True,compiled
+3018,softirq_init,False,False,False,native-boundary: outside original still lacks checked binding
+3019,tasklet_action,False,True,True,compiled
+3020,tasklet_hi_action,False,True,True,compiled
+3021,tasklet_action_common,False,True,True,compiled
+3026,reserve_setup,False,True,True,compiled
+3043,insert_resource,False,True,True,compiled
+3044,find_resource_space,False,True,True,compiled
+3047,devm_resource_release,False,True,True,compiled
+3048,devm_release_resource,False,False,True,native-boundary: outside original still lacks checked binding
+3050,allocate_resource,False,True,True,compiled
+3064,__devm_request_region,False,False,True,native-boundary: outside original still lacks checked binding
+3066,__devm_release_region,False,False,True,native-boundary: outside original still lacks checked binding
+3068,release_child_resources,False,True,True,compiled
+3072,walk_system_ram_res_rev,False,True,True,compiled
+3076,insert_resource_conflict,False,True,True,compiled
+3078,__reserve_region_with_split,False,True,True,compiled
+3083,iomem_is_exclusive,False,True,True,compiled
+3118,has_capability_noaudit,False,True,True,compiled
+3126,__x64_sys_capset,False,True,True,compiled
+3131,__ptrace_unlink,False,True,True,compiled
+3135,exit_ptrace,False,True,True,compiled
+3138,ptrace_writedata,False,True,True,compiled
+3140,generic_ptrace_peekdata,False,True,True,compiled
+3143,generic_ptrace_pokedata,False,True,True,compiled
+3144,__x64_sys_ptrace,False,False,True,native-boundary: outside original still lacks checked binding
+3162,setup_print_fatal_signals,False,True,True,compiled
+3169,recalc_sigpending,False,True,True,compiled
+3175,send_signal_locked,False,True,True,compiled
+3188,kill_pid,False,True,True,compiled
+3190,group_send_sig_info,False,True,True,compiled
+3206,task_join_group_stop,False,True,True,compiled
+3212,kill_pid_info,False,True,True,compiled
+3229,ptrace_notify,False,True,True,compiled
+3230,ptrace_do_notify,False,True,True,compiled
+3231,ptrace_stop,False,True,True,compiled
+3236,do_signal_stop,False,True,True,compiled
+3237,do_jobctl_trap,False,True,True,compiled
+3239,ptrace_signal,False,True,True,compiled
+3253,__x64_sys_kill,False,True,True,compiled
+3254,kill_proc_info,False,True,True,compiled
+3255,__x64_sys_pidfd_send_signal,False,True,True,compiled
+3256,do_pidfd_send_signal,False,True,True,compiled
+3257,__x64_sys_tgkill,False,True,True,compiled
+3258,do_tkill,False,True,True,compiled
+3259,do_send_specific,False,True,True,compiled
+3260,__x64_sys_tkill,False,True,True,compiled
+3261,__x64_sys_rt_sigqueueinfo,False,True,True,compiled
+3263,__x64_sys_rt_tgsigqueueinfo,False,True,True,compiled
+3265,do_sigaction,False,True,True,compiled
+3279,__x64_sys_setpriority,False,False,True,native-boundary: outside original still lacks checked binding
+3280,set_one_prio,False,True,True,compiled
+3283,__x64_sys_setregid,False,True,True,compiled
+3285,__x64_sys_setgid,False,True,True,compiled
+3286,__sys_setreuid,False,True,True,compiled
+3289,__x64_sys_setreuid,False,True,True,compiled
+3290,__sys_setuid,False,True,True,compiled
+3291,__x64_sys_setuid,False,True,True,compiled
+3292,__sys_setresuid,False,True,True,compiled
+3293,__x64_sys_setresuid,False,True,True,compiled
+3296,__x64_sys_setresgid,False,True,True,compiled
+3298,__sys_setfsuid,False,True,True,compiled
+3299,__x64_sys_setfsuid,False,True,True,compiled
+3301,__x64_sys_setfsgid,False,True,True,compiled
+3310,__x64_sys_setpgid,False,True,True,compiled
+3311,__x64_sys_getpgid,False,True,True,compiled
+3313,__x64_sys_getpgrp,False,True,True,compiled
+3315,ksys_setsid,False,True,True,compiled
+3316,__x64_sys_setsid,False,True,True,compiled
+3321,__x64_sys_sethostname,False,True,True,compiled
+3323,__x64_sys_setdomainname,False,True,True,compiled
+3350,call_usermodehelper_setup,False,False,True,native-boundary: outside original still lacks checked binding
+3351,call_usermodehelper_exec_work,False,False,True,native-boundary: outside original still lacks checked binding
+3386,alloc_unbound_pwq,False,True,True,compiled
+3390,init_worker_pool,False,False,True,native-boundary: outside original still lacks checked binding
+3392,put_unbound_pool,False,False,True,native-boundary: outside original still lacks checked binding
+3393,init_pwq,False,False,False,native-boundary: outside original still lacks checked binding
+3394,pwq_release_workfn,False,False,True,native-boundary: outside original still lacks checked binding
+3396,pwq_activate_first_inactive,False,True,True,compiled
+3400,__pwq_activate_work,False,True,True,compiled
+3405,__cancel_work_sync,False,True,True,compiled
+3408,__flush_work,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+3410,work_grab_pending,False,True,True,compiled
+3421,assign_work,False,False,True,native-boundary: outside original still lacks checked binding
+3430,queue_work_on,False,True,True,compiled
+3441,work_on_cpu_key,False,False,True,native-boundary: outside original still lacks checked binding
+3443,work_busy,False,True,True,compiled
+3445,queue_work_node,False,True,True,compiled
+3446,queue_rcu_work,False,False,True,native-boundary: outside original still lacks checked binding
+3447,rcu_work_rcufn,False,True,True,compiled
+3449,__queue_delayed_work,False,True,True,compiled
+3451,flush_work,False,True,True,compiled
+3452,flush_rcu_work,False,True,True,compiled
+3453,flush_delayed_work,False,True,True,compiled
+3463,devm_alloc_workqueue_noprof,False,False,True,native-boundary: outside original still lacks checked binding
+3475,workqueue_sysfs_register,False,False,True,native-boundary: outside original still lacks checked binding
+3494,delayed_work_timer_fn,False,True,True,compiled
+3502,__initstub__kmod_workqueue__615_7555_wq_sysfs_init1,False,True,True,compiled
+3507,cpumask_store,False,True,True,compiled
+3513,workqueue_softirq_action,False,True,True,compiled
+3515,workqueue_softirq_dead,False,False,True,native-boundary: outside original still lacks checked binding
+3516,drain_dead_softirq_workfn,False,True,True,compiled
+3517,schedule_on_each_cpu,False,True,True,compiled
+3530,workqueue_unbound_housekeeping_update,False,True,True,compiled
+3538,workqueue_init_topology,False,False,True,native-boundary: outside original still lacks checked binding
+3559,__initstub__kmod_pid__670_877_pid_namespace_sysctl_init4,False,True,True,compiled
+3560,register_pidns_sysctls,False,False,True,native-boundary: outside original still lacks checked binding
+3566,free_pid,False,False,True,native-boundary: outside original still lacks checked binding
+3572,detach_pid,False,True,True,compiled
+3574,change_pid,False,True,True,compiled
+3581,pidfd_get_task,False,True,True,compiled
+3583,unregister_pidns_sysctls,False,True,True,compiled
+3585,__x64_sys_pidfd_getfd,False,True,True,compiled
+3589,task_work_cancel_func,False,False,True,native-boundary: outside original still lacks checked binding
+3591,task_work_cancel,False,False,True,native-boundary: outside original still lacks checked binding
+3599,kernel_text_address,False,True,True,compiled
+3601,param_set_ushort,False,True,True,compiled
+3606,param_set_short,False,True,True,compiled
+3608,param_set_invbool,False,True,True,compiled
+3615,param_set_bool_enable_only,False,True,True,compiled
+3616,param_set_bool,False,True,True,compiled
+3617,param_set_bint,False,True,True,compiled
+3629,param_free_charp,False,True,True,compiled
+3643,add_sysfs_param,False,False,True,native-boundary: outside original still lacks checked binding
+3673,kthread_queue_delayed_work,False,True,True,compiled
+3678,kthread_mod_delayed_work,False,True,True,compiled
+3682,kthread_flush_worker,False,False,True,native-boundary: outside original still lacks checked binding
+3684,kthread_flush_work,False,False,True,native-boundary: outside original still lacks checked binding
+3695,__kthread_cancel_work_sync,False,True,True,compiled
+3701,__initstub__kmod_kthread__604_956_kthreads_initearly,False,False,True,native-boundary: outside original still lacks checked binding
+3714,kthreadd,False,False,True,native-boundary: outside original still lacks checked binding
+3908,deactivate_nsproxy,False,True,True,compiled
+3910,create_new_namespaces,False,True,True,compiled
+3918,__x64_sys_setns,False,True,True,compiled
+3926,__ns_tree_add_raw,False,True,True,compiled
+3930,ns_tree_lookup_rcu,False,True,True,compiled
+3967,raw_notifier_call_chain_robust,False,True,True,compiled
+3974,blocking_notifier_call_chain_robust,False,True,True,compiled
+3979,notify_die,False,True,True,compiled
+4006,hw_protection_setup,False,True,True,compiled
+4012,register_sys_off_handler,False,False,True,native-boundary: outside original still lacks checked binding
+4016,register_platform_power_off,False,False,True,native-boundary: outside original still lacks checked binding
+4031,devm_register_sys_off_handler,False,False,True,native-boundary: outside original still lacks checked binding
+4033,devm_register_restart_handler,False,True,True,compiled
+4034,devm_register_reboot_notifier,False,False,True,native-boundary: outside original still lacks checked binding
+4036,devm_register_power_off_handler,False,True,True,compiled
+4044,force_store,False,True,True,compiled
+4048,hw_protection_store,False,True,True,compiled
+4051,do_kernel_restart,False,True,True,compiled
+4052,do_kernel_power_off,False,False,True,native-boundary: outside original still lacks checked binding
+4054,__x64_sys_reboot,False,True,True,compiled
+4055,ctrl_alt_del,False,True,True,compiled
+4056,deferred_cad,False,True,True,compiled
+4057,current_is_async,False,False,False,native-boundary: outside original still lacks checked binding
+4065,__async_schedule_node_domain,False,False,True,native-boundary: outside original still lacks checked binding
+4066,async_schedule_node,False,True,True,compiled
+4087,user_namespace_sysctl_init,False,True,True,compiled
+4092,retire_userns_sysctls,False,True,True,compiled
+4104,regset_get_alloc,False,True,True,compiled
+4106,regset_get,False,True,True,compiled
+4110,set_current_groups,False,True,True,compiled
+4313,select_task_rq,False,True,True,compiled
+4330,__set_cpus_allowed_ptr_locked,False,True,True,compiled
+4332,migration_cpu_stop,False,True,True,compiled
+4336,__schedule,False,True,True,compiled
+4347,preempt_schedule,False,True,True,compiled
+4386,relax_compatible_cpus_allowed_ptr,False,True,True,compiled
+4408,__balance_push_cpu_stop,False,True,True,compiled
+4420,sched_tick,False,True,True,compiled
+4436,cpuset_cpumask_can_shrink,False,True,True,compiled
+4448,sched_init,False,False,True,native-boundary: outside original still lacks checked binding
+4456,entity_eligible,False,True,True,compiled
+4464,enqueue_task_fair,False,True,True,compiled
+4466,yield_task_fair,False,True,True,compiled
+4467,yield_to_task_fair,False,True,True,compiled
+4468,wakeup_preempt_fair,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+4475,set_cpus_allowed_fair,False,True,True,compiled
+4485,reweight_task_fair,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+4490,update_deadline,False,True,True,compiled
+4500,update_cfs_rq_load_avg,False,True,True,compiled
+4503,dequeue_entities,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+4513,can_migrate_task,False,True,True,compiled
+4518,pick_next_entity,False,True,True,compiled
+4522,requeue_delayed_entity,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+4523,place_entity,False,True,True,compiled
+4531,fair_server_init,False,False,True,native-boundary: outside original still lacks checked binding
+4539,yield_to,False,True,True,compiled
+4540,yield,False,True,True,compiled
+4546,__sched_setscheduler,False,True,True,compiled
+4557,play_idle_precise,False,True,True,compiled
+4560,default_idle_call,False,True,True,compiled
+4573,sched_dl_do_global,False,True,True,compiled
+4579,cpu_startup_entry,False,True,True,compiled
+4585,rto_push_irq_work_func,False,True,True,compiled
+4586,push_rt_task,False,True,True,compiled
+4589,find_lowest_rq,False,False,True,native-boundary: outside original still lacks checked binding
+4591,find_lock_lowest_rq,False,True,True,compiled
+4593,enqueue_task_rt,False,True,True,compiled
+4594,dequeue_task_rt,False,True,True,compiled
+4595,yield_task_rt,False,True,True,compiled
+4596,wakeup_preempt_rt,False,True,True,compiled
+4597,balance_rt,False,True,True,compiled
+4599,put_prev_task_rt,False,True,True,compiled
+4600,set_next_task_rt,False,False,True,native-boundary: outside original still lacks checked binding
+4601,select_task_rq_rt,False,True,True,compiled
+4603,rq_online_rt,False,True,True,compiled
+4605,task_tick_rt,False,True,True,compiled
+4606,switched_from_rt,False,False,False,native-boundary: outside original still lacks checked binding
+4607,switched_to_rt,False,False,True,native-boundary: outside original still lacks checked binding
+4608,prio_changed_rt,False,False,True,native-boundary: outside original still lacks checked binding
+4611,pull_rt_task,False,True,True,compiled
+4612,tell_cpu_to_push,False,True,True,compiled
+4621,dequeue_rt_stack,False,True,True,compiled
+4626,cpudl_clear,False,True,True,compiled
+4627,cpudl_heapify,False,True,True,compiled
+4629,cpudl_set,False,True,True,compiled
+4641,dequeue_task_dl,False,True,True,compiled
+4642,yield_task_dl,False,True,True,compiled
+4644,balance_dl,False,True,True,compiled
+4646,put_prev_task_dl,False,True,True,compiled
+4647,set_next_task_dl,False,False,True,native-boundary: outside original still lacks checked binding
+4648,select_task_rq_dl,False,True,True,compiled
+4651,set_cpus_allowed_dl,False,True,True,compiled
+4652,rq_online_dl,False,True,True,compiled
+4653,rq_offline_dl,False,True,True,compiled
+4654,find_lock_later_rq,False,True,True,compiled
+4655,task_tick_dl,False,True,True,compiled
+4657,switched_from_dl,False,False,True,native-boundary: outside original still lacks checked binding
+4658,switched_to_dl,False,False,True,native-boundary: outside original still lacks checked binding
+4659,get_prio_dl,False,True,True,compiled
+4660,prio_changed_dl,False,False,True,native-boundary: outside original still lacks checked binding
+4667,dequeue_dl_entity,False,True,True,compiled
+4672,pull_dl_task,False,True,True,compiled
+4675,push_dl_task,False,True,True,compiled
+4677,find_later_rq,False,True,True,compiled
+4681,enqueue_dl_entity,False,False,True,native-boundary: outside original still lacks checked binding
+4688,account_system_time,False,True,True,compiled
+4692,account_process_tick,False,True,True,compiled
+4697,init_dl_rq,False,True,True,compiled
+4710,dl_clear_root_domain_cpu,False,True,True,compiled
+4711,__getparam_dl,False,True,True,compiled
+4713,dl_task_timer,False,True,True,compiled
+4715,dl_task_offline_migration,False,True,True,compiled
+4732,__x64_sys_sched_setscheduler,False,True,True,compiled
+4735,__x64_sys_sched_setparam,False,True,True,compiled
+4736,__x64_sys_sched_setattr,False,True,True,compiled
+4737,get_params,False,True,True,compiled
+4742,__sched_setaffinity,False,True,True,compiled
+4743,sched_setaffinity,False,True,True,compiled
+4744,__x64_sys_sched_setaffinity,False,True,True,compiled
+4747,__x64_sys_sched_yield,False,True,True,compiled
+4780,wait_for_completion_io_timeout,False,True,True,compiled
+4782,wait_for_completion_io,False,True,True,compiled
+4800,out_of_line_wait_on_bit_timeout,False,True,True,compiled
+4803,out_of_line_wait_on_bit_lock,False,True,True,compiled
+4804,__wait_on_bit_lock,False,True,True,compiled
+4805,out_of_line_wait_on_bit,False,True,True,compiled
+4846,sugov_exit,False,True,True,compiled
+4850,sugov_update_single_freq,False,True,True,compiled
+4851,sugov_update_shared,False,True,True,compiled
+4852,sugov_update_single_perf,False,True,True,compiled
+4856,sugov_get_util,False,True,True,compiled
+4898,cpupri_find,False,True,True,compiled
+4910,init_rootdomain,False,False,True,native-boundary: outside original still lacks checked binding
+4931,partition_sched_domains,False,True,True,compiled
+4963,ww_mutex_trylock,False,True,True,compiled
+4965,__ww_mutex_check_waiters,False,False,True,native-boundary: outside original still lacks checked binding
+4968,ww_mutex_lock_interruptible,False,True,True,compiled
+4970,__ww_mutex_lock,False,False,True,native-boundary: outside original still lacks checked binding
+4975,ww_mutex_lock,False,True,True,compiled
+4979,__mutex_lock,False,True,True,compiled
+4989,up,False,True,True,compiled
+4997,down_killable,False,True,True,compiled
+4999,down_interruptible,False,True,True,compiled
+5006,rwsem_mark_wake,False,True,True,compiled
+5011,rwsem_down_write_slowpath,False,False,True,native-boundary: outside original still lacks checked binding
+5024,percpu_free_rwsem,False,True,True,compiled
+5027,percpu_rwsem_wait,False,False,True,native-boundary: outside original still lacks checked binding
+5070,rt_mutex_slowunlock,False,True,True,compiled
+5073,rt_mutex_slowtrylock,False,True,True,compiled
+5074,__rt_mutex_slowtrylock,False,True,True,compiled
+5077,rt_mutex_slowlock,False,False,True,native-boundary: outside original still lacks checked binding
+5080,rt_mutex_slowlock_block,False,True,True,compiled
+5082,rt_mutex_handle_deadlock,False,True,True,compiled
+5091,rt_mutex_futex_trylock,False,True,True,compiled
+5092,__rt_mutex_futex_trylock,False,True,True,compiled
+5093,__rt_mutex_futex_unlock,False,True,True,compiled
+5094,rt_mutex_futex_unlock,False,True,True,compiled
+5098,__rt_mutex_start_proxy_lock,False,False,True,native-boundary: outside original still lacks checked binding
+5099,rt_mutex_start_proxy_lock,False,True,True,compiled
+5101,rt_mutex_cleanup_proxy_lock,False,True,True,compiled
+5107,freq_qos_update_request,False,True,True,compiled
+5108,pm_qos_update_target,False,True,True,compiled
+5110,freq_qos_remove_request,False,True,True,compiled
+5112,freq_qos_add_request,False,True,True,compiled
+5114,cpu_latency_qos_update_request,False,True,True,compiled
+5116,cpu_latency_qos_apply,False,True,True,compiled
+5118,cpu_latency_qos_remove_request,False,True,True,compiled
+5120,cpu_latency_qos_add_request,False,True,True,compiled
+5124,cpu_latency_qos_read,False,True,True,compiled
+5125,cpu_latency_qos_write,False,True,True,compiled
+5126,cpu_latency_qos_open,False,True,True,compiled
+5127,cpu_latency_qos_release,False,True,True,compiled
+5129,pm_qos_update_flags,False,True,True,compiled
+5134,freq_qos_apply,False,True,True,compiled
+5153,printk_get_console_flush_type,False,True,True,compiled
+5154,vprintk_store,False,False,True,native-boundary: outside original still lacks checked binding
+5158,wake_up_klogd_work_func,False,True,True,compiled
+5169,__down_trylock_console_sem,False,True,True,compiled
+5170,printk_sprint,False,True,True,compiled
+5173,unregister_console,False,True,True,compiled
+5175,__pr_flush,False,False,False,source-image-link: unresolved descriptor or CPU coordinate
+5176,printk_kthreads_check_locked,False,True,True,compiled
+5179,console_call_setup,False,True,True,compiled
+5180,try_enable_preferred_console,False,True,True,compiled
+5185,kmsg_dump_rewind,False,True,True,compiled
+5189,kmsg_dump_get_buffer,False,True,True,compiled
+5196,console_resume,False,True,True,compiled
+5206,console_cpu_notify,False,True,True,compiled
+5208,printk_set_kthreads_ready,False,True,True,compiled
+5209,printk_kthreads_shutdown,False,True,True,compiled
+5210,devkmsg_sysctl_set_loglvl,False,True,True,compiled
+5216,add_to_rb,False,True,True,compiled
+5220,__x64_sys_syslog,False,True,True,compiled
+5222,printk_legacy_allow_panic_sync,False,True,True,compiled
+5223,defer_console_output,False,True,True,compiled
+5224,wake_up_klogd,False,True,True,compiled
+5228,console_resume_all,False,True,True,compiled
+5234,console_device,False,False,False,source-image-link: unresolved descriptor or CPU coordinate
+5239,printk_trigger_flush,False,True,True,compiled
+5243,console_try_replay_all,False,True,True,compiled
+5245,devkmsg_llseek,False,True,True,compiled
+5247,devkmsg_write,False,False,True,native-boundary: outside original still lacks checked binding
+5261,nbcon_reacquire_nobuf,False,True,True,compiled
+5262,nbcon_context_try_acquire,False,True,True,compiled
+5265,__nbcon_context_update_unsafe,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+5266,nbcon_context_can_proceed,False,True,True,compiled
+5269,nbcon_device_try_acquire,False,True,True,compiled
+5270,nbcon_device_release,False,False,False,source-image-link: unresolved descriptor or CPU coordinate
+5271,printk_get_console_flush_type.5635,False,True,True,compiled
+5272,__nbcon_atomic_flush_pending_con,False,True,True,compiled
+5273,nbcon_get_default_prio,False,True,True,compiled
+5276,nbcon_can_proceed,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+5284,nbcon_emit_one,False,True,True,compiled
+5286,nbcon_legacy_emit_next_record,False,True,True,compiled
+5287,nbcon_atomic_flush_pending,False,True,True,compiled
+5288,__nbcon_atomic_flush_pending,False,False,False,source-image-link: unresolved descriptor or CPU coordinate
+5289,nbcon_atomic_flush_unsafe,False,True,True,compiled
+5290,nbcon_cpu_emergency_enter,False,True,True,compiled
+5291,nbcon_cpu_emergency_exit,False,False,True,native-boundary: outside original still lacks checked binding
+5295,nbcon_kdb_try_acquire,False,True,True,compiled
+5296,nbcon_kdb_release,False,True,True,compiled
+5299,data_alloc,False,True,True,compiled
+5301,data_push_tail,False,True,True,compiled
+5303,prb_commit,False,True,True,compiled
+5305,desc_make_final,False,True,True,compiled
+5307,_prb_read_valid,False,True,True,compiled
+5308,desc_read_finalized_seq,False,True,True,compiled
+5309,prb_first_seq,False,True,True,compiled
+5310,prb_next_reserve_seq,False,True,True,compiled
+5311,prb_reserve,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+5312,prb_final_commit,False,True,True,compiled
+5325,free_desc,False,False,True,native-boundary: outside original still lacks checked binding
+5333,alloc_desc,False,False,True,native-boundary: outside original still lacks checked binding
+5370,synchronize_irq,False,True,True,compiled
+5388,request_percpu_irq_affinity,False,True,True,compiled
+5395,irq_set_irq_wake,False,True,True,compiled
+5409,free_percpu_irq,False,True,True,compiled
+5410,__free_percpu_irq,False,True,True,compiled
+5411,free_irq,False,True,True,compiled
+5417,disable_irq,False,True,True,compiled
+5429,free_nmi,False,True,True,compiled
+5430,__cleanup_nmi,False,True,True,compiled
+5431,request_nmi,False,True,True,compiled
+5432,enable_percpu_nmi,False,True,True,compiled
+5433,disable_percpu_nmi,False,True,True,compiled
+5434,free_percpu_nmi,False,True,True,compiled
+5435,request_percpu_nmi,False,True,True,compiled
+5443,misrouted_irq,False,True,True,compiled
+5444,poll_spurious_irqs,False,True,True,compiled
+5456,__irq_do_set_handler,False,False,True,native-boundary: outside original still lacks checked binding
+5486,irq_can_handle_pm,False,False,True,native-boundary: outside original still lacks checked binding
+5496,irq_set_msi_desc,False,True,True,compiled
+5519,devm_irq_domain_instantiate,False,False,True,native-boundary: outside original still lacks checked binding
+5520,devm_irq_domain_remove,False,True,True,compiled
+5521,devm_free_irq,False,False,True,native-boundary: outside original still lacks checked binding
+5523,__devm_irq_alloc_descs,False,False,True,native-boundary: outside original still lacks checked binding
+5548,irq_domain_push_irq,False,True,True,compiled
+5550,irq_domain_pop_irq,False,True,True,compiled
+5569,irq_dispose_mapping,False,True,True,compiled
+5570,irq_create_of_mapping,False,True,True,compiled
+5577,irq_create_mapping_affinity,False,True,True,compiled
+5580,irq_populate_fwspec_info,False,True,True,compiled
+5592,irq_affinity_list_proc_open,False,False,True,native-boundary: outside original still lacks checked binding
+5596,irq_affinity_proc_open,False,False,True,native-boundary: outside original still lacks checked binding
+5600,unregister_handler_proc,False,True,True,compiled
+5602,default_affinity_open,False,False,True,native-boundary: outside original still lacks checked binding
+5613,irq_create_affinity_masks,False,True,True,compiled
+5657,irq_matrix_reserve_managed,False,True,True,compiled
+5660,irq_matrix_remove_managed,False,True,True,compiled
+5662,irq_matrix_alloc_managed,False,True,True,compiled
+5668,irq_matrix_remove_reserved,False,True,True,compiled
+5670,irq_matrix_alloc,False,True,True,compiled
+5694,rcu_tasks_invoke_cbs,False,True,True,compiled
+5696,call_rcu_tasks,False,True,True,compiled
+5699,show_rcu_tasks_rude_gp_kthread,False,True,True,compiled
+5701,rcu_tasks_rude_wait_gp,False,False,True,native-boundary: outside original still lacks checked binding
+5702,call_rcu_tasks_rude,False,True,True,compiled
+5704,show_rcu_tasks_classic_gp_kthread,False,True,True,compiled
+5706,rcu_tasks_torture_stats_print,False,True,True,compiled
+5708,rcu_tasks_rude_torture_stats_print,False,True,True,compiled
+5715,rcu_barrier_tasks,False,False,True,native-boundary: outside original still lacks checked binding
+5726,rcu_spawn_tasks_kthread,False,False,False,native-boundary: outside original still lacks checked binding
+5728,rcu_tasks_kthread,False,False,True,native-boundary: outside original still lacks checked binding
+5731,rcu_tasks_pertask,False,True,True,compiled
+5732,rcu_tasks_postscan,False,True,True,compiled
+5743,show_rcu_tasks_gp_kthreads,False,True,True,compiled
+5744,tasks_cblist_init_generic,False,True,True,compiled
+5752,rcu_sync_exit,False,False,True,native-boundary: outside original still lacks checked binding
+5753,rcu_sync_dtor,False,True,True,compiled
+5757,srcu_gp_start_if_needed,False,False,False,source-image-link: unresolved descriptor or CPU coordinate
+5763,init_srcu_struct_fields,False,False,True,native-boundary: outside original still lacks checked binding
+5766,srcu_invoke_callbacks,False,True,True,compiled
+5776,srcu_expedite_current,False,False,True,native-boundary: outside original still lacks checked binding
+5779,srcu_barrier,False,False,False,source-image-link: unresolved descriptor or CPU coordinate
+5780,srcu_barrier_one_cpu,False,False,True,native-boundary: outside original still lacks checked binding
+5799,param_set_do_rcu_barrier,False,True,True,compiled
+5801,rcu_barrier,False,False,True,native-boundary: outside original still lacks checked binding
+5802,rcu_barrier_entrain,False,False,True,native-boundary: outside original still lacks checked binding
+5803,rcu_barrier_handler,False,True,True,compiled
+5806,synchronize_rcu_expedited,False,False,True,native-boundary: outside original still lacks checked binding
+5809,synchronize_rcu_normal,False,False,True,native-boundary: outside original still lacks checked binding
+5812,sync_rcu_exp_select_node_cpus,False,False,True,native-boundary: outside original still lacks checked binding
+5817,rcu_exp_handler,False,True,True,compiled
+5828,rcu_accelerate_cbs_unlocked,False,True,True,compiled
+5830,rcu_accelerate_cbs,False,True,True,compiled
+5831,__note_gp_changes,False,True,True,compiled
+5832,rcu_advance_cbs,False,True,True,compiled
+5836,start_poll_synchronize_rcu_expedited_full,False,True,True,compiled
+5875,__initstub__kmod_tree__726_70_kernel_rcu_stall_sysfs_init7,False,True,True,compiled
+5880,rcu_gp_kthread,False,True,True,compiled
+5894,rcu_watching_snap_save,False,True,True,compiled
+5900,rcu_sched_clock_irq,False,True,True,compiled
+5901,rcu_stall_kick_kthreads,False,True,True,compiled
+5909,rcutree_prepare_cpu,False,False,True,native-boundary: outside original still lacks checked binding
+5913,rcutree_report_cpu_starting,False,True,True,compiled
+5915,rcutree_migrate_callbacks,False,True,True,compiled
+5919,rcu_scheduler_starting,False,True,True,compiled
+5928,rcu_boot_init_percpu_data,False,False,False,native-boundary: outside original still lacks checked binding
+6035,dmam_free_coherent,False,False,True,native-boundary: outside original still lacks checked binding
+6036,dmam_release,False,True,True,compiled
+6038,dma_free_attrs,False,False,True,native-boundary: outside original still lacks checked binding
+6040,dmam_alloc_attrs,False,False,True,native-boundary: outside original still lacks checked binding
+6045,dma_unmap_sg_attrs,False,True,True,compiled
+6047,dma_unmap_resource,False,True,True,compiled
+6048,dma_unmap_phys,False,False,True,native-boundary: outside original still lacks checked binding
+6050,dma_unmap_page_attrs,False,True,True,compiled
+6051,dma_set_mask,False,True,True,compiled
+6052,dma_set_coherent_mask,False,True,True,compiled
+6054,dma_opt_mapping_size,False,True,True,compiled
+6057,dma_mmap_noncontiguous,False,True,True,compiled
+6059,dma_max_mapping_size,False,True,True,compiled
+6060,dma_map_sgtable,False,True,True,compiled
+6061,__dma_map_sg_attrs,False,False,True,native-boundary: outside original still lacks checked binding
+6064,dma_map_sg_attrs,False,True,True,compiled
+6065,dma_map_resource,False,True,True,compiled
+6066,dma_map_phys,False,False,True,native-boundary: outside original still lacks checked binding
+6068,dma_map_page_attrs,False,True,True,compiled
+6070,dma_get_required_mask,False,True,True,compiled
+6074,dma_free_noncontiguous,False,True,True,compiled
+6079,dma_alloc_noncontiguous,False,False,True,native-boundary: outside original still lacks checked binding
+6082,dma_addressing_limited,False,False,True,native-boundary: outside original still lacks checked binding
+6083,__dma_sync_single_for_device,False,True,True,compiled
+6085,__dma_sync_single_for_cpu,False,True,True,compiled
+6087,__dma_sync_sg_for_device,False,True,True,compiled
+6089,__dma_sync_sg_for_cpu,False,True,True,compiled
+6091,__dma_need_sync,False,True,True,compiled
+6095,dma_direct_alloc,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+6096,__dma_direct_alloc_pages,False,True,True,compiled
+6098,dma_direct_alloc_pages,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+6100,dma_direct_sync_sg_for_device,False,True,True,compiled
+6101,dma_direct_sync_sg_for_cpu,False,True,True,compiled
+6102,dma_direct_unmap_sg,False,False,True,native-boundary: outside original still lacks checked binding
+6103,dma_direct_map_sg,False,True,True,compiled
+6104,dma_direct_get_sgtable,False,True,True,compiled
+6108,dma_direct_all_ram_mapped,False,False,True,native-boundary: outside original still lacks checked binding
+6110,dma_direct_max_mapping_size,False,True,True,compiled
+6118,setup_io_tlb_npages,False,True,True,compiled
+6135,__swiotlb_tbl_unmap_single,False,True,True,compiled
+6136,__swiotlb_sync_single_for_device,False,True,True,compiled
+6137,__swiotlb_sync_single_for_cpu,False,True,True,compiled
+6138,swiotlb_map,False,False,True,native-boundary: outside original still lacks checked binding
+6150,irqentry_enter,False,True,True,compiled
+6152,irqentry_exit,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+6156,irqentry_exit_to_kernel_mode_preempt,False,True,True,compiled
+6157,irqentry_nmi_enter,False,True,True,compiled
+6158,irqentry_nmi_exit,False,True,True,compiled
+6173,trace_syscall_enter,False,True,True,compiled
+6186,unwind_deferred_task_exit,False,False,True,native-boundary: outside original still lacks checked binding
+6193,unwind_task_free,False,False,True,native-boundary: outside original still lacks checked binding
+6195,stack_trace_save_tsk,False,False,True,native-boundary: outside original still lacks checked binding
+6197,stack_trace_save,False,False,True,native-boundary: outside original still lacks checked binding
+6201,stack_trace_save_regs,False,False,True,native-boundary: outside original still lacks checked binding
+6202,stack_trace_save_user,False,False,True,native-boundary: outside original still lacks checked binding
+6221,get_old_timespec32,False,True,True,compiled
+6223,get_old_itimerspec32,False,True,True,compiled
+6224,get_itimerspec64,False,True,True,compiled
+6229,__x64_sys_stime,False,True,True,compiled
+6232,__x64_sys_settimeofday,False,True,True,compiled
+6312,timer_shutdown,False,True,True,compiled
+6315,__mod_timer,False,True,True,compiled
+6318,internal_add_timer,False,True,True,compiled
+6324,timer_delete,False,True,True,compiled
+6331,add_timer_on,False,True,True,compiled
+6339,timers_dead_cpu,False,True,True,compiled
+6350,__remove_hrtimer,False,True,True,compiled
+6352,hrtimer_update_next_event,False,True,True,compiled
+6353,__hrtimer_get_next_event,False,True,True,compiled
+6355,retrigger_next_event,False,True,True,compiled
+6356,hrtimer_start_range_ns,False,True,True,compiled
+6364,hrtimer_setup_sleeper_on_stack,False,False,True,native-boundary: outside original still lacks checked binding
+6367,__hrtimer_setup,False,False,False,native-boundary: outside original still lacks checked binding
+6382,hrtimer_nanosleep,False,False,True,native-boundary: outside original still lacks checked binding
+6384,hrtimer_nanosleep_restart,False,True,True,compiled
+6385,__x64_sys_nanosleep,False,False,True,native-boundary: outside original still lacks checked binding
+6388,hrtimers_cpu_dying,False,False,True,native-boundary: outside original still lacks checked binding
+6389,hrtimers_init,False,False,False,native-boundary: outside original still lacks checked binding
+6390,hrtimer_run_softirq,False,True,True,compiled
+6409,ktime_get_with_offset,False,True,True,compiled
+6411,ktime_get_ts64,False,True,True,compiled
+6413,ktime_get_mono_fast_ns,False,True,True,compiled
+6415,ktime_get_snapshot,False,True,True,compiled
+6418,ktime_get_real_ts64,False,True,True,compiled
+6420,ktime_get_real_fast_ns,False,True,True,compiled
+6421,ktime_get_raw_ts64,False,True,True,compiled
+6422,ktime_get_raw_fast_ns,False,True,True,compiled
+6423,ktime_get_raw,False,True,True,compiled
+6427,ktime_get_clock_ts64,False,True,True,compiled
+6429,ktime_get,False,True,True,compiled
+6431,get_device_system_crosststamp,False,True,True,compiled
+6432,adjust_historical_crosststamp,False,True,True,compiled
+6437,timekeeping_update_from_shadow,False,True,True,compiled
+6438,__initstub__kmod_timekeeping__393_2245_timekeeping_init_ops6,False,True,True,compiled
+6439,timekeeping_syscore_suspend,False,True,True,compiled
+6440,timekeeping_syscore_resume,False,True,True,compiled
+6450,timekeeping_notify,False,False,True,native-boundary: outside original still lacks checked binding
+6460,ktime_get_real_ts64_mg,False,True,True,compiled
+6461,do_timer,False,True,True,compiled
+6462,ktime_get_update_offsets_now,False,True,True,compiled
+6473,ntp_init,False,False,True,native-boundary: outside original still lacks checked binding
+6477,clocksource_unregister,False,True,True,compiled
+6492,init_clocksource_sysfs,False,True,True,compiled
+6494,unbind_clocksource_store,False,True,True,compiled
+6503,clocksource_stop_suspend_timing,False,True,True,compiled
+6522,timer_list_start,False,True,True,compiled
+6524,timer_list_next,False,True,True,compiled
+6545,alarm_try_to_cancel,False,True,True,compiled
+6547,alarm_start_relative,False,True,True,compiled
+6548,alarm_start,False,True,True,compiled
+6549,alarmtimer_enqueue,False,True,True,compiled
+6551,alarm_restart,False,True,True,compiled
+6552,alarm_init,False,False,True,native-boundary: outside original still lacks checked binding
+6553,alarmtimer_fired,False,True,True,compiled
+6555,alarm_forward_now,False,True,True,compiled
+6558,alarm_cancel,False,True,True,compiled
+6560,alarmtimer_init,False,False,True,native-boundary: outside original still lacks checked binding
+6566,__x64_sys_clock_settime,False,True,True,compiled
+6569,__x64_sys_clock_nanosleep,False,False,True,native-boundary: outside original still lacks checked binding
+6570,clockevents_unbind_device,False,False,True,native-boundary: outside original still lacks checked binding
+6571,__clockevents_unbind,False,True,True,compiled
+6573,clockevents_config_and_register,False,True,True,compiled
+6578,tick_init_sysfs,False,False,True,native-boundary: outside original still lacks checked binding
+6579,tick_broadcast_init_sysfs,False,True,True,compiled
+6580,unbind_device_store,False,False,True,native-boundary: outside original still lacks checked binding
+6587,__clockevents_update_freq,False,True,True,compiled
+6588,clockevents_update_freq,False,True,True,compiled
+6598,tick_periodic,False,True,True,compiled
+6599,tick_setup_periodic,False,False,True,native-boundary: outside original still lacks checked binding
+6601,tick_setup_device,False,False,True,native-boundary: outside original still lacks checked binding
+6606,tick_shutdown,False,False,True,native-boundary: outside original still lacks checked binding
+6609,tick_suspend,False,True,True,compiled
+6610,tick_resume,False,True,True,compiled
+6616,tick_install_broadcast_device,False,False,True,native-boundary: outside original still lacks checked binding
+6618,tick_broadcast_update_freq,False,True,True,compiled
+6619,tick_device_uses_broadcast,False,False,True,native-boundary: outside original still lacks checked binding
+6623,tick_set_periodic_handler,False,False,False,native-boundary: outside original still lacks checked binding
+6638,futex_hash_get,False,True,True,compiled
+6640,futex_hash_put,False,True,True,compiled
+6641,futex_private_hash,False,True,True,compiled
+6642,futex_pivot_hash,False,True,True,compiled
+6643,__futex_pivot_hash,False,True,True,compiled
+6646,futex_hash,False,True,True,compiled
+6649,fault_in_user_writeable,False,True,True,compiled
+6656,futex_unqueue,False,True,True,compiled
+6658,futex_unqueue_pi,False,True,True,compiled
+6664,exit_pi_state_list,False,True,True,compiled
+6669,futex_hash_allocate_default,False,True,True,compiled
+6670,futex_hash_allocate,False,False,False,source-image-link: unresolved descriptor or CPU coordinate
+6671,futex_pivot_pending,False,True,True,compiled
+6672,futex_ref_rcu,False,False,False,source-image-link: unresolved descriptor or CPU coordinate
+6673,futex_hash_prctl,False,True,True,compiled
+6676,do_futex,False,False,True,native-boundary: outside original still lacks checked binding
+6679,__x64_sys_futex_waitv,False,False,True,native-boundary: outside original still lacks checked binding
+6682,__x64_sys_futex_wait,False,True,True,compiled
+6683,__x64_sys_futex_requeue,False,False,True,native-boundary: outside original still lacks checked binding
+6686,put_pi_state,False,True,True,compiled
+6696,requeue_pi_wake_futex,False,True,True,compiled
+6698,__futex_wake_mark,False,True,True,compiled
+6699,futex_wake_mark,False,True,True,compiled
+6700,futex_wake,False,True,True,compiled
+6703,futex_unqueue_multiple,False,True,True,compiled
+6705,futex_wait_multiple,False,True,True,compiled
+6707,__futex_wait,False,False,True,native-boundary: outside original still lacks checked binding
+6708,futex_wait,False,False,True,native-boundary: outside original still lacks checked binding
+6709,futex_wait_restart,False,False,True,native-boundary: outside original still lacks checked binding
+6726,nrcpus,False,True,True,compiled
+6728,maxcpus,False,True,True,compiled
+6731,wake_up_all_idle_cpus,False,True,True,compiled
+6732,smp_call_on_cpu,False,False,True,native-boundary: outside original still lacks checked binding
+6740,__do_trace_ipi_send_cpu.7212,False,False,False,native-boundary: outside original still lacks checked binding
+6743,smp_call_function_many,False,True,True,compiled
+6746,__do_trace_ipi_send_cpumask,False,False,False,native-boundary: outside original still lacks checked binding
+6747,smp_call_function_any,False,True,True,compiled
+6748,smp_call_function,False,True,True,compiled
+6749,on_each_cpu_cond_mask,False,True,True,compiled
+6750,kick_all_cpus_sync,False,False,True,native-boundary: outside original still lacks checked binding
+6770,s_start,False,True,True,compiled
+6772,s_next,False,True,True,compiled
+6777,bpf_iter_ksym_seq_stop,False,True,True,compiled
+6778,bpf_iter_ksym_seq_show,False,True,True,compiled
+6779,ksym_prog_seq_show,False,True,True,compiled
+6791,stop_machine,False,True,True,compiled
+6794,multi_cpu_stop,False,True,True,compiled
+6795,queue_stop_cpus_work,False,False,True,native-boundary: outside original still lacks checked binding
+6803,cpu_stop_create,False,True,True,compiled
+6807,stop_two_cpus,False,False,True,native-boundary: outside original still lacks checked binding
+6849,update_ftrace_function,False,False,False,native-boundary: outside original still lacks checked binding
+6851,unregister_ftrace_direct,False,True,True,compiled
+6859,__register_ftrace_function,False,False,True,native-boundary: outside original still lacks checked binding
+6863,register_ftrace_direct,False,False,True,native-boundary: outside original still lacks checked binding
+6866,add_ftrace_hash_entry_direct,False,True,True,compiled
+6870,modify_ftrace_direct_nolock,False,True,True,compiled
+6872,modify_ftrace_direct,False,True,True,compiled
+6873,ftrace_set_notrace,False,True,True,compiled
+6874,ftrace_set_regex,False,False,True,native-boundary: outside original still lacks checked binding
+6876,cache_mod,False,True,True,compiled
+6880,ftrace_location,False,True,True,compiled
+6881,ftrace_hash_move_and_update_ops,False,True,True,compiled
+6882,ftrace_hash_move_and_update_subops,False,False,True,native-boundary: outside original still lacks checked binding
+6883,__ftrace_hash_move_and_update_ops,False,False,True,native-boundary: outside original still lacks checked binding
+6884,__ftrace_hash_move,False,True,True,compiled
+6888,rebuild_hashes,False,True,True,compiled
+6889,ftrace_update_ops,False,True,True,compiled
+6891,add_first_hash,False,True,True,compiled
+6892,add_next_hash,False,True,True,compiled
+6895,enter_record,False,True,True,compiled
+6897,ftrace_match,False,True,True,compiled
+6899,ftrace_set_global_notrace,False,True,True,compiled
+6900,ftrace_set_global_filter,False,True,True,compiled
+6903,ftrace_set_filter,False,True,True,compiled
+6909,ftrace_mod_callback,False,True,True,compiled
+6918,ftrace_text_reserved,False,True,True,compiled
+6925,ftrace_update_record,False,True,True,compiled
+6926,ftrace_test_record,False,True,True,compiled
+6945,t_mod_start,False,True,True,compiled
+6947,allocate_ftrace_func_mapper,False,True,True,compiled
+6949,ftrace_func_mapper_add_ip,False,True,True,compiled
+6952,register_ftrace_function_probe,False,False,True,native-boundary: outside original still lacks checked binding
+6956,clear_ftrace_function_probes,False,True,True,compiled
+6958,ftrace_filter_write,False,True,True,compiled
+6961,ftrace_notrace_write,False,True,True,compiled
+6962,update_ftrace_direct_add,False,False,True,native-boundary: outside original still lacks checked binding
+6963,hash_add,False,True,True,compiled
+6964,update_ftrace_direct_del,False,False,True,native-boundary: outside original still lacks checked binding
+6965,hash_sub,False,True,True,compiled
+6967,ftrace_set_early_filter,False,True,True,compiled
+6969,ftrace_regex_release,False,False,True,native-boundary: outside original still lacks checked binding
+6970,ftrace_create_filter_files,False,True,True,compiled
+6971,ftrace_notrace_open,False,True,True,compiled
+6972,ftrace_filter_open,False,True,True,compiled
+6987,ftrace_ops_get_func,False,False,False,native-boundary: outside original still lacks checked binding
+6988,ftrace_pid_follow_fork,False,False,True,native-boundary: outside original still lacks checked binding
+6991,ftrace_clear_pids,False,True,True,compiled
+6992,clear_ftrace_pids,False,False,True,native-boundary: outside original still lacks checked binding
+6993,ftrace_filter_pid_sched_switch_probe,False,True,True,compiled
+6994,ftrace_init_tracefs,False,True,True,compiled
+6995,ftrace_no_pid_write,False,True,True,compiled
+6996,ftrace_no_pid_open,False,True,True,compiled
+6998,pid_open,False,True,True,compiled
+6999,ftrace_update_pid_func,False,False,True,native-boundary: outside original still lacks checked binding
+7000,fnpid_start,False,True,True,compiled
+7004,fpid_start,False,True,True,compiled
+7006,pid_write,False,False,True,native-boundary: outside original still lacks checked binding
+7007,ignore_task_cpu,False,True,True,compiled
+7008,ftrace_pid_write,False,True,True,compiled
+7009,ftrace_pid_open,False,True,True,compiled
+7011,ftrace_init_dyn_tracefs,False,True,True,compiled
+7012,ftrace_graph_write,False,True,True,compiled
+7014,ftrace_graph_release,False,True,True,compiled
+7015,__ftrace_graph_open,False,True,True,compiled
+7016,g_start,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+7018,g_next,False,False,True,native-boundary: source ABI differs from matching-image FUNC_PROTO
+7027,ftrace_lookup_symbols,False,False,True,native-boundary: outside original still lacks checked binding
+7028,kallsyms_callback,False,True,True,compiled
+7066,ring_buffer_read_page,False,True,True,compiled
+7069,rb_advance_reader,False,True,True,compiled
+7084,rb_iter_head_event,False,True,True,compiled
+7089,ring_buffer_free,False,True,True,compiled
+7091,ring_buffer_event_length,False,True,True,compiled
+7098,ring_buffer_discard_commit,False,True,True,compiled
+7108,rb_flush_buffer_cb,False,True,True,compiled
+7110,rb_validate_buffer,False,True,True,compiled
+7116,ring_buffer_wait,False,True,True,compiled
+7118,rb_watermark_hit,False,True,True,compiled
+7138,ring_buffer_map,False,True,True,compiled
+7141,ring_buffer_map_dup,False,True,True,compiled
+7142,ring_buffer_unmap,False,True,True,compiled
+7144,trace_rb_cpu_prepare,False,False,True,native-boundary: outside original still lacks checked binding
+7161,tracing_on,False,True,True,compiled
+7162,tracing_off,False,True,True,compiled
+7168,ftrace_exports,False,True,True,compiled
+7170,__ftrace_trace_stack,False,False,True,native-boundary: outside original still lacks checked binding
