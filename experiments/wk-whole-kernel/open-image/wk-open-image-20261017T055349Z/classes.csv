@@ -1,31 +1,31 @@
 cause,functions,owner
-native-boundary,2079,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1999,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1727,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1717,V
-ownership: # must be referenced or trusted,893,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,867,V
+native-boundary,2083,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,2020,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1728,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1721,V
+ownership: # must be referenced or trusted,895,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,870,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,836,V
-pointer_provenance: # invalid mem access 'scalar',427,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),339,V
+pointer_provenance: # invalid mem access 'scalar',428,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),342,V
 other: pointer store: destination is not writable,218,V
 codegen: unsupported argument ABI,181,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",170,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",171,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",136,V
 other: # type=scalar expected=fp,132,V
 memory_bounds: access beyond BTF type bounds,122,V
 unresolved_symbol: unresolved extern or call binding,118,P
+other: # cannot write into rdonly_untrusted_mem,108,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,107,U
-other: # cannot write into rdonly_untrusted_mem,105,V
 btf_metadata: pointer store: stored value is not a BTF pointer,104,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",100,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",92,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",93,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,86,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",81,V
 ownership: Unreleased reference id=# alloc_insn=#,72,U
-other: # is ptr_<type> invalid negative access: off=-#,60,V
+other: # is ptr_<type> invalid negative access: off=-#,61,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,60,V
-types: LLVM ERROR: unresolved indirect call target set before BPF code generation,52,SC
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,53,SC
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,46,V
 pointer_provenance: # invalid mem access '<symbol>',43,V
@@ -62,6 +62,7 @@ other: math between trusted_ptr_ pointer and # is not allowed,13,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",13,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,13,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,11,V
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,11,V
 other: arg1 expected pointer to func,11,V
 other: cannot access ptr member name with moff # in struct bus_type with off # size #,11,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,11,V
@@ -70,15 +71,15 @@ return_abi: At subprogram exit the register # is not a scalar value (untrusted_p
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,10,V
 "native-boundary: {""native_scalar_results"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",10,V
+other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,10,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),10,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),10,V
-offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,9,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",9,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",9,V
+"offset_bounds: # unbounded memory access, make sure to bounds check any such access",8,V
 assembly: typed CPU/context storage binding required,7,U
 loop_bound: infinite loop detected at insn #,7,U
 no_diagnostic,7,V
-"offset_bounds: # unbounded memory access, make sure to bounds check any such access",7,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,7,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),7,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",6,V
@@ -107,7 +108,6 @@ lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT r
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V
 other: # pointer |= pointer prohibited,3,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",3,V
-other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,3,V
 other: kernel function kstrtouint args## pointer type INT unsigned int is not supported,3,V
 other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,3,V
 other: kernel function path_from_stashed args## pointer type PTR  is not supported,3,V
@@ -854,6 +854,7 @@ native-boundary: native inline get_current in function_stack_no_repeats_trace_ca
 "native-boundary: native inline get_current in hw_protection_store: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in ignore_task_cpu.#: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in ignore_task_cpu: refused frame: non-scalar, computational or ",1,V
+"native-boundary: native inline get_current in inhibited_store: refused frame: non-scalar, computational or ",1,V
 "native-boundary: native inline get_current in init_chdir: refused frame: non-scalar, computational or multi",1,V
 "native-boundary: native inline get_current in init_chroot: refused frame: non-scalar, computational or mult",1,V
 "native-boundary: native inline get_current in input_close_device: refused frame: non-scalar, computational ",1,V

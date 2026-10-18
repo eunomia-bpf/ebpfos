@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+19344,input_dev_show_cap_led,1,rejected,-22,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,20,V
+19345,input_dev_show_cap_msc,1,rejected,-22,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,20,V
+19346,input_dev_show_cap_abs,1,rejected,-22,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,20,V
+19347,input_dev_show_cap_rel,1,rejected,-22,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,20,V
+19348,input_dev_show_cap_key,1,rejected,-22,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,20,V
+19349,input_dev_show_cap_ev,1,rejected,-22,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,20,V
+19350,input_dev_show_id_version,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19351,input_dev_show_id_product,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19352,input_dev_show_id_vendor,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19353,input_dev_show_id_bustype,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19354,inhibited_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19355,inhibited_store,0,not_compiled,,"native-boundary: native inline get_current in inhibited_store: refused frame: non-scalar, computational or ",,V
+19356,input_dev_show_properties,1,rejected,-22,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,20,V
+19357,input_dev_show_modalias,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19358,input_dev_show_uniq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19359,input_dev_show_phys,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19360,input_dev_show_name,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19361,devm_input_allocate_device,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19362,__initstub__kmod_input_core__484_2769_input_init4,0,not_compiled,,native-boundary,,V
+19363,input_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19364,input_proc_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",8,V
+19365,input_proc_handlers_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+19366,input_handlers_seq_start,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,56,V
+19367,input_seq_stop,1,admitted,0,,,
+19368,input_handlers_seq_next,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,25,V
+19369,input_handlers_seq_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19370,input_proc_devices_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+19371,input_proc_devices_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,SC
+19372,input_devices_seq_start,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,45,V
+19373,input_devices_seq_next,1,admitted,0,,,
+19374,input_devices_seq_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19375,input_seq_print_bitmap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19376,input_ff_effect_from_user,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+19377,input_event_to_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+19378,input_event_from_user,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+19379,input_bits_to_string,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19380,input_mt_sync_frame,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19381,__input_mt_drop_unused,0,not_compiled,,native-boundary,,V
+19382,input_mt_report_pointer_emulation,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19383,input_mt_report_finger_count,1,admitted,0,,,
+19384,input_mt_report_slot_state,1,rejected,-22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,19,V
+19385,input_mt_init_slots,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',91,V
+19386,input_mt_get_slot_by_key,1,rejected,-22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,89,V
+19387,input_mt_drop_unused,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19388,input_mt_destroy_slots,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,V
+19389,input_mt_assign_slots,0,not_compiled,,native-boundary,,V
+19390,adjust_dual,1,rejected,-13,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",269,V
+19391,input_mt_release_slots,0,not_compiled,,native-boundary,,V
+19392,input_setup_polling,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19393,input_dev_poller_work,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+19394,input_dev_poller_queue_work,1,rejected,-22,ownership: # must be referenced or trusted,53,U
+19395,input_set_poll_interval,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19396,input_set_min_poll_interval,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19397,input_set_max_poll_interval,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19398,input_get_poll_interval,1,admitted,0,,,
+19399,input_dev_poller_finalize,1,admitted,0,,,
+19400,input_dev_poller_start,1,rejected,-22,ownership: # must be referenced or trusted,18,U
+19401,input_dev_poller_stop,1,admitted,0,,,
+19402,input_poller_attrs_visible,1,admitted,0,,,
+19403,input_dev_get_poll_min,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19404,input_dev_get_poll_max,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19405,input_dev_get_poll_interval,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19406,input_dev_set_poll_interval,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,16,V
+19407,input_ff_upload,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",90,V
