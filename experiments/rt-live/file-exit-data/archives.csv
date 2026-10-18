@@ -1,0 +1,4 @@
+path,bytes,sha256,members,CRC
+results/rt-file-exit-20261018-01/inputs.zip,11962566,845befa89dedc0c5eaeba6b846fbb13461423b8301b4f4e5429c2a70e5e2cbe6,1597,passed
+results/rt-file-exit-20261018-01/outputs.zip,612969,fca38d10449302fbc42847c2e5646ce39deb415bd6063650189f1599253cfd76,706,passed
+results/rt-file-exit-20261018-01/pre-barrier-control/inputs.zip,3102464,888dba612dc5ec970994a25cc78862483a08b04c465007fb40c37661218a014c,3,passed

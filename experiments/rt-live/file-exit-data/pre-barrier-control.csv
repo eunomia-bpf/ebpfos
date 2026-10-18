@@ -1,0 +1,4 @@
+artifact,rows,scope
+summary.csv,1,unpaired positive diagnostic before explicit pre-snapshot shared-write barrier;not a primary differential cohort
+group0.checks.csv,3601,unpaired positive diagnostic before explicit pre-snapshot shared-write barrier;not a primary differential cohort
+group1.checks.csv,3461,unpaired positive diagnostic before explicit pre-snapshot shared-write barrier;not a primary differential cohort

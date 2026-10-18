@@ -1,0 +1,5 @@
+function,body,instructions,bytes,scope
+__x64_sys_exit,jit,25,89,static root disassembly; excludes callee execution; not latency
+__x64_sys_exit,native,6,23,static root disassembly; excludes callee execution; not latency
+__x64_sys_exit_group,jit,25,88,static root disassembly; excludes callee execution; not latency
+__x64_sys_exit_group,native,6,23,static root disassembly; excludes callee execution; not latency

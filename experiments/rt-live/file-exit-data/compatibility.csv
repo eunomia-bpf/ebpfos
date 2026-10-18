@@ -1,0 +1,8 @@
+obligation,contract,checked_evidence_and_limit
+representation,unchanged task/file/mm layouts and original BTF syscall prototypes,39 root loads;38 graphs bind;67 preceding execution inputs byte-identical
+synchronization_lock_order,Linux exit/credential/file locking and signal rules unchanged,32 multithreaded child cases per final boot;all child writes quiesce before either full-file snapshot
+ownership_lifetimes,"immutable view has one lease per task,fork/clone copies it,final task release drops it",16 raw thread exits preserve sibling;16 group exits reap blocked helper;380 graph checks end38→28→0
+callbacks,noreturn source logic keeps native do_exit/do_group_exit;no new callback adapter,all32 explicit child PIDs have one compiled exit_group call;16 raw thread exits witnessed
+in_flight_calls,task lease spans selected pause and noreturn entry;no per-call lease bookkeeping added,16 helper threads observed blocked in compiled pause before group exit in each compiled boot
+migration_rollback,same layouts;existing caller-quiesced byte/length inverse and code rollback,shared file effects persist after child exit and match native;EFBIG/O_APPEND/ack retries still pass;no process-death inverse
+algorithm_scope,existing eager/demand mmap versions;original native exit/allocator/file logic shared,bounded lifecycle/compatibility controls;not independent replacement stateful algorithms or generalPoC5/6 acceptance

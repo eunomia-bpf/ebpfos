@@ -1,0 +1,11 @@
+role,program,processed,limit,load_rc
+compiled,blocked-manager.verifier.gz,56389,1000000,0
+compiled,manager-g0.verifier.gz,56389,1000000,0
+compiled,manager-g1.verifier.gz,56389,1000000,0
+compiled,manager.verifier.gz,56389,1000000,0
+compiled,write-only-manager.verifier.gz,56389,1000000,0
+leases,blocked-manager.verifier.gz,56389,1000000,0
+leases,manager-g0.verifier.gz,56389,1000000,0
+leases,manager-g1.verifier.gz,56389,1000000,0
+leases,manager.verifier.gz,56389,1000000,0
+leases,write-only-manager.verifier.gz,56389,1000000,0

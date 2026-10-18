@@ -1,0 +1,63 @@
+function,body,address,bytes,instruction
+__x64_sys_exit,jit,0xffffffffa000198c,f30f1efa,endbr64
+__x64_sys_exit,jit,0xffffffffa0001990,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+__x64_sys_exit,jit,0xffffffffa0001995,0f1f00,nopl   (%rax)
+__x64_sys_exit,jit,0xffffffffa0001998,55,push   %rbp
+__x64_sys_exit,jit,0xffffffffa0001999,4889e5,"mov    %rsp,%rbp"
+__x64_sys_exit,jit,0xffffffffa000199c,f30f1efa,endbr64
+__x64_sys_exit,jit,0xffffffffa00019a0,4885ff,"test   %rdi,%rdi"
+__x64_sys_exit,jit,0xffffffffa00019a3,7502,jne    0xffffffffa00019a7
+__x64_sys_exit,jit,0xffffffffa00019a5,0f0b,ud2
+__x64_sys_exit,jit,0xffffffffa00019a7,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+__x64_sys_exit,jit,0xffffffffa00019ae,4989fb,"mov    %rdi,%r11"
+__x64_sys_exit,jit,0xffffffffa00019b1,4981c370000000,"add    $0x70,%r11"
+__x64_sys_exit,jit,0xffffffffa00019b8,4d29d3,"sub    %r10,%r11"
+__x64_sys_exit,jit,0xffffffffa00019bb,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+__x64_sys_exit,jit,0xffffffffa00019c5,4d39d3,"cmp    %r10,%r11"
+__x64_sys_exit,jit,0xffffffffa00019c8,7704,ja     0xffffffffa00019ce
+__x64_sys_exit,jit,0xffffffffa00019ca,31ff,"xor    %edi,%edi"
+__x64_sys_exit,jit,0xffffffffa00019cc,eb04,jmp    0xffffffffa00019d2
+__x64_sys_exit,jit,0xffffffffa00019ce,488b7f70,"mov    0x70(%rdi),%rdi"
+__x64_sys_exit,jit,0xffffffffa00019d2,c1e708,"shl    $0x8,%edi"
+__x64_sys_exit,jit,0xffffffffa00019d5,4881e700ff0000,"and    $0xff00,%rdi"
+__x64_sys_exit,jit,0xffffffffa00019dc,e84fa731e1,call   0xffffffff8131c130
+__x64_sys_exit,jit,0xffffffffa00019e1,31c0,"xor    %eax,%eax"
+__x64_sys_exit,jit,0xffffffffa00019e3,c9,leave
+__x64_sys_exit,jit,0xffffffffa00019e4,c3,ret
+__x64_sys_exit,native,0xffffffff81341e00,f30f1efa,endbr64
+__x64_sys_exit,native,0xffffffff81341e04,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+__x64_sys_exit,native,0xffffffff81341e09,8b4770,"mov    0x70(%rdi),%eax"
+__x64_sys_exit,native,0xffffffff81341e0c,c1e008,"shl    $0x8,%eax"
+__x64_sys_exit,native,0xffffffff81341e0f,0fb7f8,"movzwl %ax,%edi"
+__x64_sys_exit,native,0xffffffff81341e12,e819a3fdff,call   ffffffff8131c130 <do_exit>
+__x64_sys_exit_group,jit,0xffffffffa0001a88,f30f1efa,endbr64
+__x64_sys_exit_group,jit,0xffffffffa0001a8c,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+__x64_sys_exit_group,jit,0xffffffffa0001a91,0f1f00,nopl   (%rax)
+__x64_sys_exit_group,jit,0xffffffffa0001a94,55,push   %rbp
+__x64_sys_exit_group,jit,0xffffffffa0001a95,4889e5,"mov    %rsp,%rbp"
+__x64_sys_exit_group,jit,0xffffffffa0001a98,f30f1efa,endbr64
+__x64_sys_exit_group,jit,0xffffffffa0001a9c,4885ff,"test   %rdi,%rdi"
+__x64_sys_exit_group,jit,0xffffffffa0001a9f,7502,jne    0xffffffffa0001aa3
+__x64_sys_exit_group,jit,0xffffffffa0001aa1,0f0b,ud2
+__x64_sys_exit_group,jit,0xffffffffa0001aa3,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+__x64_sys_exit_group,jit,0xffffffffa0001aaa,4989fb,"mov    %rdi,%r11"
+__x64_sys_exit_group,jit,0xffffffffa0001aad,4981c370000000,"add    $0x70,%r11"
+__x64_sys_exit_group,jit,0xffffffffa0001ab4,4d29d3,"sub    %r10,%r11"
+__x64_sys_exit_group,jit,0xffffffffa0001ab7,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+__x64_sys_exit_group,jit,0xffffffffa0001ac1,4d39d3,"cmp    %r10,%r11"
+__x64_sys_exit_group,jit,0xffffffffa0001ac4,7704,ja     0xffffffffa0001aca
+__x64_sys_exit_group,jit,0xffffffffa0001ac6,31ff,"xor    %edi,%edi"
+__x64_sys_exit_group,jit,0xffffffffa0001ac8,eb04,jmp    0xffffffffa0001ace
+__x64_sys_exit_group,jit,0xffffffffa0001aca,488b7f70,"mov    0x70(%rdi),%rdi"
+__x64_sys_exit_group,jit,0xffffffffa0001ace,c1e708,"shl    $0x8,%edi"
+__x64_sys_exit_group,jit,0xffffffffa0001ad1,81e700ff0000,"and    $0xff00,%edi"
+__x64_sys_exit_group,jit,0xffffffffa0001ad7,e8d48f3ee1,call   0xffffffff813eaab0
+__x64_sys_exit_group,jit,0xffffffffa0001adc,31c0,"xor    %eax,%eax"
+__x64_sys_exit_group,jit,0xffffffffa0001ade,c9,leave
+__x64_sys_exit_group,jit,0xffffffffa0001adf,c3,ret
+__x64_sys_exit_group,native,0xffffffff81348080,f30f1efa,endbr64
+__x64_sys_exit_group,native,0xffffffff81348084,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+__x64_sys_exit_group,native,0xffffffff81348089,8b4770,"mov    0x70(%rdi),%eax"
+__x64_sys_exit_group,native,0xffffffff8134808c,c1e008,"shl    $0x8,%eax"
+__x64_sys_exit_group,native,0xffffffff8134808f,0fb7f8,"movzwl %ax,%edi"
+__x64_sys_exit_group,native,0xffffffff81348092,e8192a0a00,call   ffffffff813eaab0 <do_group_exit>

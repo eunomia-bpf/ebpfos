@@ -10,9 +10,10 @@
 #include <sys/utsname.h>
 #include <sys/resource.h>
 #include <linux/falloc.h>
+#include <pthread.h>
 struct SplitShared {
  std::atomic<unsigned> start{0},selected[2]{{0},{0}},sources_closed{0},split{0},resize_ready[2]{{0},{0}},shrunk{0},fault_checked[2]{{0},{0}},grown{0};
- std::atomic<unsigned> selection_stage{0},suspend_ready[2]{{0},{0}};
+ std::atomic<unsigned> selection_stage{0},suspend_ready[2]{{0},{0}},exits_done[2]{{0},{0}};
  std::atomic<unsigned> append_requested{0},append_set{0},append_repair{0},append_cleared{0};
  std::atomic<unsigned> written[2]{{0},{0}},checked[2]{{0},{0}},cursor{0};
  std::atomic<unsigned> done[2]{{0},{0}},restored[2]{{0},{0}},finish[2]{{0},{0}},errors[2]{{0},{0}};
@@ -37,11 +38,25 @@ static constexpr unsigned long uname26=0x20000;
 static long policy_query(){return syscall(SYS_personality,0xffffffffUL);}
 static int policy_uname(unsigned long policy){struct utsname u{};return !syscall(SYS_uname,&u)&&((strncmp(u.release,"2.6.",4)==0)==bool(policy&uname26));}
 template<class Predicate> static bool split_await(Predicate predicate){for(unsigned n=0;!predicate();++n){if(n==100000)return false;usleep(100);}return true;}
+// A process-shared receipt survives either thread-only or group exit. This
+// records real lifecycle results;it is not an inverse or process-death journal.
+struct ExitReceipt {
+ std::atomic<unsigned> ready{0},thread_exited{0};
+ int kind,backing;off_t offset;pid_t tid=0;
+ long identity=-1,byte=-1;int joined=0,main_survived=0,asleep=0,bpf_stack=0;
+};
+static void *split_exit_thread(void *argument){
+ auto &r=*(ExitReceipt*)argument;r.tid=syscall(SYS_gettid);r.identity=syscall(SYS_getuid);
+ unsigned char byte=0;r.byte=pread(r.backing,&byte,1,r.offset)==1?byte:-1;
+ r.ready.store(1);
+ if(!r.kind){r.thread_exited.store(1);syscall(SYS_exit,41);_exit(124);}
+ for(;;)syscall(SYS_pause);
+}
 static int split_busybox(unsigned group,Loaded &manager){
  pid_t p=fork();if(!p){close(manager);std::string name="/output/group"+std::to_string(group)+".busybox.log";int fd=open(name.c_str(),O_CREAT|O_TRUNC|O_WRONLY,0600);if(fd<0||dup2(fd,1)<0)_exit(40);::close(fd);
   setenv("RT_GROUP",std::to_string(group).c_str(),1);
   execl("/bin/busybox","busybox","sh","-c","set -e; receipts=/output/busybox-callers-g$RT_GROUP.csv; echo applet,pid > \"$receipts\"; record() { app=$1; shift; /bin/busybox \"$app\" \"$@\" & p=$!; echo \"$app,$p\" >> \"$receipts\"; wait \"$p\"; }; d=/tmp/split-$$; mkdir -p \"$d\"; i=0; while [ \"$i\" -lt 8 ]; do echo split-table > \"$d/a\"; record fallocate -l 16384 \"$d/a\"; cp \"$d/a\" \"$d/b\"; record sync \"$d/a\"; record sync -d \"$d/b\"; cmp \"$d/a\" \"$d/b\"; rm \"$d/b\"; i=$((i+1)); done; rm \"$d/a\"; rmdir \"$d\"; echo busybox-ok",nullptr);_exit(41);
- }int status=0;return p>0&&waitpid(p,&status,0)==p&&WIFEXITED(status)&&!WEXITSTATUS(status)?0:1;
+ }std::ofstream("/output/busybox-shell-g"+std::to_string(group)+".csv")<<"group,pid\n"<<group<<','<<p<<'\n';int status=0;return p>0&&waitpid(p,&status,0)==p&&WIFEXITED(status)&&!WEXITSTATUS(status)?0:1;
 }
 static int split_child(unsigned g,int command,int backing,int original,int target,int *derived,
  SplitShared *s,bool compiled,rt_task_component_views &component,Loaded &parent){
@@ -115,6 +130,37 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
  errno=0;check(split_rounds,"arrival-getresuid-invalid",syscall(SYS_getresuid,(void*)1,(void*)1,(void*)1)==-1&&errno==EFAULT,1);
  errno=0;check(split_rounds,"arrival-getresgid-invalid",syscall(SYS_getresgid,(void*)1,(void*)1,(void*)1)==-1&&errno==EFAULT,1);
  errno=0;check(split_rounds,"arrival-getgroups-negative",syscall(SYS_getgroups,-1,nullptr)==-1&&errno==EINVAL,1);
+ // Exercise both noreturn contracts on a real multithreaded child. Raw
+ // exit kills only the helper thread;exit_group kills a blocked helper too.
+ std::ofstream exits("/output/exit-callers-g"+std::to_string(g)+".csv");
+ exits<<"group,kind,iteration,pid,tid,expected_status,status,joined,main_survived,thread_asleep,bpf_stack,identity,byte,pass\n";
+ for(unsigned kind=0;kind<2;++kind)for(unsigned i=0;i<8;++i){
+  auto *r=new(mmap(nullptr,sizeof(ExitReceipt),PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0))ExitReceipt{};
+  r->kind=kind;r->backing=backing;r->offset=1024+g*64+kind*16+i;unsigned char value=80+g*32+kind*8+i;
+  check(split_rounds,"exit-shared-byte-set",pwrite(backing,&value,1,r->offset),1);
+  int expected_status=17+g+kind;pid_t child=fork();
+  if(!child){pthread_t thread;if(pthread_create(&thread,nullptr,split_exit_thread,r))_exit(120);
+   if(!split_await([&]{return r->ready.load();}))_exit(121);
+   if(!kind){r->joined=pthread_join(thread,nullptr)==0;r->main_survived=1;_exit(expected_status);}
+   std::string stat,call,stack;r->asleep=sleeping(r->tid,stat,call,stack);r->bpf_stack=stack.find("bpf_prog_")!=std::string::npos;
+   syscall(SYS_exit_group,expected_status);_exit(122);
+  }
+  int status=0;bool reaped=child>0&&waitpid(child,&status,0)==child;
+  check(split_rounds,"exit-child-reaped",reaped,1);check(split_rounds,"exit-status",reaped&&WIFEXITED(status)?WEXITSTATUS(status):-1,expected_status);
+  check(split_rounds,"exit-thread-observed",r->ready.load()&&r->tid>0,1);
+  check(split_rounds,"exit-thread-identity",r->identity,0);check(split_rounds,"exit-thread-shared-byte",r->byte,value);
+  check(split_rounds,"exit-contract",kind?r->asleep:r->joined&&r->main_survived&&r->thread_exited.load(),1);
+  check(split_rounds,"exit-blocked-frame",kind?r->bpf_stack==int(compiled):1,1);
+  struct stat vanished{};check(split_rounds,"exit-thread-gone",stat(("/proc/"+std::to_string(r->tid)).c_str(),&vanished)==-1&&errno==ENOENT,1);
+  unsigned char after=0;check(split_rounds,"exit-effect-read",pread(backing,&after,1,r->offset),1);check(split_rounds,"exit-effect-persists",after,value);
+  check(split_rounds,"exit-keeps-shared-offset",lseek(backing,0,SEEK_CUR),split_rounds);
+  bool ok=reaped&&WIFEXITED(status)&&WEXITSTATUS(status)==expected_status&&r->ready.load()&&r->identity==0&&r->byte==value&&(kind?r->asleep:r->joined&&r->main_survived)&&(!kind||r->bpf_stack==int(compiled));
+  exits<<g<<','<<(kind?"exit_group":"exit")<<','<<i<<','<<child<<','<<r->tid<<','<<expected_status<<','<<(reaped&&WIFEXITED(status)?WEXITSTATUS(status):-1)<<','<<r->joined<<','<<r->main_survived<<','<<r->asleep<<','<<r->bpf_stack<<','<<r->identity<<','<<r->byte<<','<<ok<<'\n';exits.flush();
+  munmap(r,sizeof(ExitReceipt));
+ }
+ // Every child write must finish before either process captures a full-file
+ // snapshot. Quiescing only the later inverse would leave unequal snapshots.
+ s->exits_done[g].store(1);if(!split_await([&]{return s->exits_done[1-g].load();}))return 59;
  // Both address spaces keep two aliases while either version resizes the
  // same inode. Workload barriers quiesce accesses during the destructive step.
  auto *resize_a=(unsigned char*)mmap(nullptr,split_bytes,PROT_READ|PROT_WRITE,MAP_SHARED,backing,0);
@@ -284,7 +330,7 @@ int main(int argc,char **argv){
  if(argc!=2)return 2;bool compiled=strcmp(argv[1],"original")!=0,immediate=!strcmp(argv[1],"immediate"),observed=!strcmp(argv[1],"compiled")||immediate;int errors=0;
  Loaded manager{};rt_task_component_views component;int derived[2]={-1,-1};unsigned exports=0;
  if(compiled){manager=load("/task-manager.o",nullptr,nullptr,"/output/manager");if(manager.rc)return 3;
-  int rc=component.open_eligible_range(manager,"/task-components.json",8,11,LoadContext::syscall);if(rc){std::ofstream("/output/intake-error")<<rc;return 4;}
+  int rc=component.open_eligible_range(manager,"/task-components.json",8,13,LoadContext::syscall);if(rc){std::ofstream("/output/intake-error")<<rc;return 4;}
   rc=component.open_range(manager,"/task-components.json",0,8,immediate,true,0,LoadContext::syscall);if(rc){std::ofstream("/output/open-error")<<rc;return 4;}
   std::vector<rt_task_graph_export> base[2],updates;for(auto &p:component.programs){rt_task_graph_export e{p.id,p.native_id,p.compiled_id};if(p.version<2)base[p.version].push_back(e);else updates.push_back(e);}
   if(base[0].size()!=10||base[1].size()!=10||updates.empty())return 5;

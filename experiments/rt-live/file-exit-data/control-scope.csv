@@ -1,0 +1,26 @@
+kind,scope
+append-refusal-blocks-commit,controller receipt; no native equivalence credit
+append-refusal-retains-trial,controller receipt; no native equivalence credit
+effect-owner-initialize,controller receipt; no native equivalence credit
+effect-previous-native,controller receipt; no native equivalence credit
+failed-inverse-refuses-commit,controller receipt; no native equivalence credit
+failed-inverse-retains-trial,controller receipt; no native equivalence credit
+fork-journal-refused,controller receipt; no native equivalence credit
+inverse-journal-disarmed,controller receipt; no native equivalence credit
+owner-initialize,controller receipt; no native equivalence credit
+owner-select,controller receipt; no native equivalence credit
+restore-native,controller receipt; no native equivalence credit
+select-derived,controller receipt; no native equivalence credit
+selection-freeze-request,controller receipt; no native equivalence credit
+selection-inverse-once,controller receipt; no native equivalence credit
+selection-lost-reply-commit-refused,controller receipt; no native equivalence credit
+selection-lost-reply-journal,controller receipt; no native equivalence credit
+selection-no-second-inverse,controller receipt; no native equivalence credit
+selection-pending-close-refused,controller receipt; no native equivalence credit
+selection-pending-commit-refused,controller receipt; no native equivalence credit
+selection-pending-journal,controller receipt; no native equivalence credit
+selection-pre-dispatch-refused,controller receipt; no native equivalence credit
+selection-reply-lost,controller receipt; no native equivalence credit
+selection-retry-inverse-total,controller receipt; no native equivalence credit
+selection-retry-no-inverse,controller receipt; no native equivalence credit
+exit-blocked-frame,expected native/compiled frame distinction;32 common controller receipts excluded

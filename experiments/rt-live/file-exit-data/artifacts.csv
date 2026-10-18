@@ -1,0 +1,7 @@
+path,bytes,sha256,context
+results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit/component-final.bc,15144,ec93f78611b2f4ac2cd9651a619d76e911cff4088a0a215a197e4f6c55c417a6,sleepable syscall component;noreturn;not global tracing replacement
+results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit/component.o,9616,0891461b90c7f0150483bd73c0db1480077d4f9a9f600c09c93ab753947be50f,sleepable syscall component;noreturn;not global tracing replacement
+results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit/fields.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,sleepable syscall component;noreturn;not global tracing replacement
+results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit_group/component-final.bc,15188,d46db21e9efb851b51482cac4cc655144953fe92b6561a0047876bcffdc9e11a,sleepable syscall component;noreturn;not global tracing replacement
+results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit_group/component.o,9560,0f46412402b7287d5b655056f05bdee8b0b091cfcb95077dfcf67aee34aaf862,sleepable syscall component;noreturn;not global tracing replacement
+results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit_group/fields.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,sleepable syscall component;noreturn;not global tracing replacement
