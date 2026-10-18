@@ -1,0 +1,3 @@
+path,allocated_regular_bytes,reason
+.build/wk-accounting-agent-current,35364864,full result/CSV pushed; final compressed build-byte replay passed
+results/wk-entry-abi-refresh-20261018T005052Z,169734144,older analysis/CSV pushed; all16 small tables reproduced; compressed replay CRC passed
