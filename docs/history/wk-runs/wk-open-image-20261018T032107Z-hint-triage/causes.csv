@@ -1,7 +1,8 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
 hint-able,1,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,7,V,7,0
-not hint-able,1,other: # type=scalar expected=fp,16,P/V,16,0
-not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],8,P,8,0
-not hint-able,3,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],4,P,0,4
-not hint-able,4,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],4,P,4,0
+not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],35,P,35,0
+not hint-able,2,other: # type=scalar expected=fp,16,P/V,16,0
+not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],8,P,8,0
+not hint-able,4,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],4,P,0,4
 not hint-able,5,native_argument: kernel function <symbol> args## pointer type INT char is not supported,2,P,2,0
+not hint-able,6,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],1,P,0,1
