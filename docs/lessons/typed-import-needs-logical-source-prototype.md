@@ -216,3 +216,8 @@ The [October17 complete-interface recovery/CSVs](../../experiments/p-asm-files/p
 
 
 The [October17 promoted-field composition/CSVs](../../experiments/p-asm-files/promoted-fields-20261017/analysis.md) finds a checked C body export with a renamed debug scope,while its complete logical prototype and configured file/line remain equal. The explicit registration can compose that identity;equal register widths or a generated-name prefix alone cannot. The name repair alone still projects only1/208 actual mismatches;exact nested source-record matching is also needed. Final three interfaces clear all five caller ABI stops,with0 admissions. Their caller observations remain in place instead of reconstructing a pointer and reloading its fields.
+
+
+## Erased and promoted native formals remain distinct, October 18
+
+[P/SC’s next binding-class scope/CSV](../../experiments/p-asm-files/binding-next-20261018/prototype-refusals.csv) retains three actual prepared-image declarations: __bpf_prog_get drops a bool, perf_event_ctx_lock_nested drops its nesting integer, and add_tracer_options promotes one tracers pointer into two field pointers. Their saved logical source signatures differ from physical registers; debug undef is not a constant or original enclosing address. Existing strict native imports continue to refuse all three. No native scalar, pointer, ownership or context contract is manufactured from a matching register width.

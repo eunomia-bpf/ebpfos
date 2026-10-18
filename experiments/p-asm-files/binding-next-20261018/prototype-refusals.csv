@@ -1,0 +1,4 @@
+function,physical,original,reason
+__bpf_prog_get,"(u32, pointer)","(u32, enum bpf_prog_type *, bool)",third logical formal removed; no retained constant mapping
+perf_event_ctx_lock_nested,(pointer),"(struct perf_event *, int)",second logical formal removed; no retained constant mapping
+add_tracer_options,"(pointer, pointer, pointer)","(struct trace_array *, struct tracers *)",logical record argument promoted into two loaded pointer fields; original pointer mapping absent

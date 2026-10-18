@@ -888,3 +888,6 @@ comparison. There is no crash call stack or established cause: a stack-cache
 interaction is a hypothesis, not a causal fix inferred from passing reruns.
 The canonical reader covers only its three primary arms; separate diagnostic
 and repeat tables account for the other four real boots.
+
+
+The October18 [P binding-class continuation](../../experiments/p-asm-files/binding-next-20261018/analysis.md) initially reused an orchestration literal naming the previous retired tools directory. Its FileNotFoundError occurs before compilation; the retained initial-orchestration log records it. Retargeting the explicit run root and checking the new scope/identities avoids treating an old baseline as the current cut. The canonical inputs are borrowed unchanged; this failed host launch receives no execution or admission credit.

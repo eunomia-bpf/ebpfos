@@ -1,0 +1,12 @@
+metric,value
+wk_completed,14272
+wk_compiled,8182
+last_source_batch,0222
+previous_touched_excluded,2479
+observed_missing_boundary_roots,1032
+touched,450
+touched_scheduler,0
+untouched_refusals,582
+selected_targets,350
+relocated,441
+relocation_refused,9
