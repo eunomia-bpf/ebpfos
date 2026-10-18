@@ -1,0 +1,4 @@
+kind,requests,median_ns,min_ns,max_ns,scope
+activate,4,10975.0,10061,12170,self task-view select API wall; not isolated kernel pause
+restore,4,10720.0,9721,209355,self task-view select API wall; not isolated kernel pause
+sham,4,7515.5,5180,13601,self task-view select API wall; not isolated kernel pause

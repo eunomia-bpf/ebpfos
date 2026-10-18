@@ -1,0 +1,5 @@
+boot,host_guest_wall_ns,guest_round_ns,guest_qualification_ns,scope
+counted,12983938110,744571144,615118714,guest load/round and host launch walls separate; host build excluded
+native,13509569592,1369424529,282106,guest load/round and host launch walls separate; host build excluded
+forward,15555310952,2601390882,532588974,guest load/round and host launch walls separate; host build excluded
+reverse,15507444577,2709873980,709061592,guest load/round and host launch walls separate; host build excluded

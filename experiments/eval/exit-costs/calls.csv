@@ -1,0 +1,5 @@
+boot,version,function,slot,calls
+counted,0,__x64_sys_exit,0,10
+counted,0,__x64_sys_exit_group,1,16
+counted,1,__x64_sys_exit,32,10
+counted,1,__x64_sys_exit_group,33,16

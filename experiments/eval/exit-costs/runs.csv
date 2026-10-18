@@ -1,0 +1,5 @@
+boot,arm,errors,counted,reverse,samples,round_ns,timing_source,clock_before,clock_after,cpu
+counted,counted,0,1,0,2,744571144,CLOCK_MONOTONIC_RAW,tsc,tsc,0
+native,native,0,0,0,13,1369424529,CLOCK_MONOTONIC_RAW,tsc,tsc,0
+forward,forward,0,0,0,13,2601390882,CLOCK_MONOTONIC_RAW,tsc,tsc,0
+reverse,reverse,0,0,1,13,2709873980,CLOCK_MONOTONIC_RAW,tsc,tsc,0

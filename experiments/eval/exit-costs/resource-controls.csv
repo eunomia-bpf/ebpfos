@@ -1,0 +1,13 @@
+boot,metric,value,unit,scope
+resource-native,FDSize,64,count,after native-only setup or actual cold loading; before any payload/warmup/priced job; diagnostic only
+resource-native,VmSize,4776,kB,after native-only setup or actual cold loading; before any payload/warmup/priced job; diagnostic only
+resource-native,VmRSS,2588,kB,after native-only setup or actual cold loading; before any payload/warmup/priced job; diagnostic only
+resource-native,VmData,188,kB,after native-only setup or actual cold loading; before any payload/warmup/priced job; diagnostic only
+resource-native,VmPTE,48,kB,after native-only setup or actual cold loading; before any payload/warmup/priced job; diagnostic only
+resource-native,Threads,1,count,after native-only setup or actual cold loading; before any payload/warmup/priced job; diagnostic only
+resource-loaded,FDSize,64,count,after native-only setup or actual cold loading; before any payload/warmup/priced job; diagnostic only
+resource-loaded,VmSize,27960,kB,after native-only setup or actual cold loading; before any payload/warmup/priced job; diagnostic only
+resource-loaded,VmRSS,26236,kB,after native-only setup or actual cold loading; before any payload/warmup/priced job; diagnostic only
+resource-loaded,VmData,23372,kB,after native-only setup or actual cold loading; before any payload/warmup/priced job; diagnostic only
+resource-loaded,VmPTE,88,kB,after native-only setup or actual cold loading; before any payload/warmup/priced job; diagnostic only
+resource-loaded,Threads,1,count,after native-only setup or actual cold loading; before any payload/warmup/priced job; diagnostic only

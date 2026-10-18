@@ -1,0 +1,7 @@
+boot,version,exports,invalid_index,result
+counted,0,2,1,-91
+counted,1,2,1,-91
+forward,0,2,1,-91
+forward,1,2,1,-91
+reverse,0,2,1,-91
+reverse,1,2,1,-91

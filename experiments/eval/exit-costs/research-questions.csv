@@ -1,0 +1,6 @@
+question,result,remaining
+coverage,two already-linked original syscall bodies; zero new names or witnesses,whole-image compiled closure unmeasured
+overhead,12 matched unchanged-code contrasts; native-only floors also retained,cold loader residency and cross-guest history confound absolute comparison; no isolated binding cost
+switching,4 activate/4 restore API walls; original and second copy selected,API duration is not a machine-wide pause bound
+safety,14260 exact-status/digest jobs; 12 primary root instances admit and release; six type-refusal controls,bounded checks; native imports and global lifetime/locking closure remain
+usefulness and agent evolution,unchanged-code cost extension; no new proposal or speedup credited,PoC8 remains stopped/unaccepted; no demonstrated end-to-end profit

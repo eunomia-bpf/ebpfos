@@ -1,0 +1,5 @@
+boot,image_sha256,cpus,memory_MiB,clock,clock_before,clock_after,cpu,instruction_budget,inherited_subprogram_cap,upstream_subprogram_cap
+counted,3d95e1249585bbca18e57c969cce8fa9687302404af4ab69c64b2ad4f2d15f2b,4,2048,CLOCK_MONOTONIC_RAW,tsc,tsc,0,1000000,2048,256
+native,3d95e1249585bbca18e57c969cce8fa9687302404af4ab69c64b2ad4f2d15f2b,4,2048,CLOCK_MONOTONIC_RAW,tsc,tsc,0,1000000,2048,256
+forward,3d95e1249585bbca18e57c969cce8fa9687302404af4ab69c64b2ad4f2d15f2b,4,2048,CLOCK_MONOTONIC_RAW,tsc,tsc,0,1000000,2048,256
+reverse,3d95e1249585bbca18e57c969cce8fa9687302404af4ab69c64b2ad4f2d15f2b,4,2048,CLOCK_MONOTONIC_RAW,tsc,tsc,0,1000000,2048,256

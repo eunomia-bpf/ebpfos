@@ -1,0 +1,25 @@
+boot,phase,from,to,elapsed_ns,result,scope
+counted,0,0,0,4890,0,self task-view select API wall
+counted,1,0,1,9470,0,self task-view select API wall
+counted,2,1,0,9090,0,self task-view select API wall
+counted,3,0,2,9321,0,self task-view select API wall
+counted,4,2,0,9020,0,self task-view select API wall
+counted,5,0,0,9270,0,self task-view select API wall
+native,0,0,0,60,0,native sham clock wall
+native,1,0,0,80,0,native sham clock wall
+native,2,0,0,170,0,native sham clock wall
+native,3,0,0,120,0,native sham clock wall
+native,4,0,0,40,0,native sham clock wall
+native,5,0,0,30,0,native sham clock wall
+forward,0,0,0,5180,0,self task-view select API wall
+forward,1,0,1,11330,0,self task-view select API wall
+forward,2,1,0,10780,0,self task-view select API wall
+forward,3,0,2,10061,0,self task-view select API wall
+forward,4,2,0,9721,0,self task-view select API wall
+forward,5,0,0,9581,0,self task-view select API wall
+reverse,0,0,0,5450,0,self task-view select API wall
+reverse,1,0,2,12170,0,self task-view select API wall
+reverse,2,2,0,209355,0,self task-view select API wall
+reverse,3,0,1,10620,0,self task-view select API wall
+reverse,4,1,0,10660,0,self task-view select API wall
+reverse,5,0,0,13601,0,self task-view select API wall

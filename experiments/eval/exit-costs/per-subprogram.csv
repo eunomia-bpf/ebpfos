@@ -1,0 +1,13 @@
+boot,version,function,compiled,own_body_admitted,complete_load_admitted,processed_insns,limit,basis,all_eBPF_closure
+counted,0,__x64_sys_exit,1,1,1,12,1000000,successful actual root/helper load,unestablished
+counted,0,__x64_sys_exit_group,1,1,1,12,1000000,successful actual root/helper load,unestablished
+counted,1,__x64_sys_exit,1,1,1,12,1000000,successful actual root/helper load,unestablished
+counted,1,__x64_sys_exit_group,1,1,1,12,1000000,successful actual root/helper load,unestablished
+forward,0,__x64_sys_exit,1,1,1,12,1000000,successful actual root/helper load,unestablished
+forward,0,__x64_sys_exit_group,1,1,1,12,1000000,successful actual root/helper load,unestablished
+forward,1,__x64_sys_exit,1,1,1,12,1000000,successful actual root/helper load,unestablished
+forward,1,__x64_sys_exit_group,1,1,1,12,1000000,successful actual root/helper load,unestablished
+reverse,0,__x64_sys_exit,1,1,1,12,1000000,successful actual root/helper load,unestablished
+reverse,0,__x64_sys_exit_group,1,1,1,12,1000000,successful actual root/helper load,unestablished
+reverse,1,__x64_sys_exit,1,1,1,12,1000000,successful actual root/helper load,unestablished
+reverse,1,__x64_sys_exit_group,1,1,1,12,1000000,successful actual root/helper load,unestablished

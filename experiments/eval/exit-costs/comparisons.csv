@@ -1,0 +1,13 @@
+boot,phase,version,family,compiled_or_labelled_median_ns,faster_native_neighbor_median_ns,ratio,delta_ns,paired_median_ratio,scope
+forward,1,1,raw_exit,279715.8125,273281.90625,1.0235431109885271,6433.90625,1.038862042407279,whole matched job against faster native neighbors; not isolated binding
+forward,1,1,raw_exit_group,281408.65625,274200.375,1.026288371232169,7208.28125,1.0329318563030674,whole matched job against faster native neighbors; not isolated binding
+forward,1,1,BusyBox_sha256sum,1089260.125,1078719.875,1.009771072401906,10540.25,1.008472797811215,whole matched job against faster native neighbors; not isolated binding
+forward,3,2,raw_exit,292461.09375,269252.125,1.086197903730565,23208.96875,1.0735901719475556,whole matched job against faster native neighbors; not isolated binding
+forward,3,2,raw_exit_group,271685.625,267041.15625,1.0173923331340429,4644.46875,1.0207933782059697,whole matched job against faster native neighbors; not isolated binding
+forward,3,2,BusyBox_sha256sum,1106210.5,1088237.625,1.0165155794902792,17972.875,1.0149255665910115,whole matched job against faster native neighbors; not isolated binding
+reverse,1,2,raw_exit,320309.8125,275561.28125,1.1623904891391559,44748.53125,1.1730128337836023,whole matched job against faster native neighbors; not isolated binding
+reverse,1,2,raw_exit_group,284323.65625,270731.1875,1.0502065125023692,13592.46875,1.0344247429158615,whole matched job against faster native neighbors; not isolated binding
+reverse,1,2,BusyBox_sha256sum,1097297.5,1076860.75,1.018978080499266,20436.75,1.0290708729280265,whole matched job against faster native neighbors; not isolated binding
+reverse,3,1,raw_exit,271380.25,275561.28125,0.9848272179929124,-4181.03125,0.9724101750960341,whole matched job against faster native neighbors; not isolated binding
+reverse,3,1,raw_exit_group,279112.625,270777.40625,1.030782548904041,8335.21875,1.0240935773858262,whole matched job against faster native neighbors; not isolated binding
+reverse,3,1,BusyBox_sha256sum,1103142.625,1068591.75,1.0323330916601219,34550.875,1.042108549515044,whole matched job against faster native neighbors; not isolated binding

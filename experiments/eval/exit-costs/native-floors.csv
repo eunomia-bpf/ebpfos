@@ -1,0 +1,7 @@
+boot,family,native_only_guest_median_ns,loaded_native_median_ns,active_median_ns,loaded_native_over_native_only,active_over_native_only,scope
+forward,raw_exit,100905.96875,276667.0,285001.6875,2.741829878126015,2.824428436003693,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+forward,raw_exit_group,81082.0625,274701.3125,280971.296875,3.387941845953906,3.4652707172440267,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+forward,BusyBox_sha256sum,866160.125,1088992.625,1096285.875,1.2572647869237803,1.2656849967550745,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+reverse,raw_exit,100905.96875,297509.90625,287767.640625,2.9483875922850205,2.8518396303984743,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+reverse,raw_exit_group,81082.0625,290604.75,279851.546875,3.5840818676757267,3.451460634403571,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
+reverse,BusyBox_sha256sum,866160.125,1090796.125,1100366.3125,1.2593469654355192,1.2703959472851512,"different guest histories and loader residency; descriptive full-job comparison, not causal binding overhead"
