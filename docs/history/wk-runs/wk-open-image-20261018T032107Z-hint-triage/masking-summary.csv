@@ -5,4 +5,4 @@ hint-able,not hint-able,2,2,0,"Historical paired recipes; selected population,no
 hint-able,unknown,1,1,0,"Historical paired recipes; selected population,not a predictive admission rate"
 not hint-able,admitted,14,14,0,"Historical paired recipes; selected population,not a predictive admission rate"
 not hint-able,hint-able,10,10,0,"Historical paired recipes; selected population,not a predictive admission rate"
-not hint-able,not hint-able,31,31,0,"Historical paired recipes; selected population,not a predictive admission rate"
+not hint-able,not hint-able,31,31,2,"Historical paired recipes; selected population,not a predictive admission rate"
