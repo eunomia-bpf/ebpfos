@@ -1,0 +1,10 @@
+kind,path,sha256
+base-native-set,/workspaces/repository/results/rt-pipe-imports-20261018-01/native-set-before.def,b617897360dd21f80a9b1908e0b18091843f7a05eee16ab80c64e784e812eea3
+selected-native-set,/workspaces/repository/results/rt-pipe-imports-20261018-01/image/imports/native-set.def,30b520c4f911e13315c4eb12a0c577021a1895ec205f0f8f91fe32917bd20af3
+checked-catalog,/workspaces/repository/results/rt-pipe-imports-20261018-01/catalog.def,9bdcc8f5b207f961998c6d1f145fe0ccb4d5b1bb54ec9b5d897434cb85cb07de
+background-script,/workspaces/repository/experiments/rt-live/pipe-imports/continuous.sh,ab7a16230366dec886641db53ab64f0baaa6d3a8a39fe86092be98007c11af39
+image,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/image-imports45/arch/x86/boot/bzImage,4b071791831e546f166a926181e4ac036c365230c3871721b7bbe78983429b41
+vmlinux,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/image-imports45/vmlinux,7492a07113798a637298eb1e229e8094540c06c3bb38138702128cd830bcec49
+framework-source,/workspaces/repository/runtime/imports.py,dd8aef0d4d46d9eb017d002b79169787cda1ac753b81aa9905f3bf54ee3b96ca
+framework-source,/workspaces/repository/runtime/batch.py,cd43bf1f5340cfddca256bdeb18c9b50d97e6c15ba36c34b72da893652b0eaaa
+framework-source,/workspaces/repository/experiments/rt-live/build_image.py,90de93667758def76c279bbb48df2abbdc5c08a29c389bd359a18b1aafa266f4

@@ -38,6 +38,10 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ['work','out','base','native-set','pahole']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--needed-native-set',type=Path,help='Select required registrations while retaining their full declaration metadata')
+ p.add_argument('--import-refusals',type=Path,action='append',default=[],help='Prepared-function receipts whose missing native imports form the scoped registration cut')
+ p.add_argument('--native-catalog',type=Path,help='Existing checked declarations for --import-refusals; all metadata is retained')
+ p.add_argument('--import-image',type=Path,help='Current native image providing the existing checked callees')
+ p.add_argument('--image-output',type=Path,help='Fresh destination for the linked image; permits resuming native objects while retaining the current image')
  p.add_argument('--support-unit',action='append',default=[],help='Additional landed L1 C unit,without .c; reuse its saved recipe or the configured native-set recipe')
  p.add_argument('--kernel-revision',help='Rebuild a recorded committed kernel revision; defaults to HEAD')
  p.add_argument('--jobs',type=int,default=2);p.add_argument('--archive',type=Path);p.add_argument('--tool-source',type=Path);p.add_argument('--resume',action='store_true');a=p.parse_args()
@@ -47,6 +51,11 @@ def main():
  missing=[s for s in members if not Path(s).is_file()]
  if missing:raise RuntimeError('retained archive has missing objects: '+str(missing[:8]))
  native=a.native_set.resolve()
+ if a.import_refusals:
+  if not a.native_catalog or not a.import_image:p.error('--import-refusals requires --native-catalog and --import-image')
+  from runtime.imports import prepare_imports
+  native=prepare_imports(native,a.native_catalog,a.import_refusals,a.import_image,o/'imports')
+ elif a.native_catalog or a.import_image:p.error('--native-catalog and --import-image require --import-refusals')
  if a.needed_native_set:
   def records(text):
    for line in text.splitlines():
@@ -147,11 +156,12 @@ def main():
               for path in tool_root.rglob('*') if path.is_file()}
  record=dict(kernel=pin,parent=parent,tools=tool_hashes,base=str(base),archive=str(archive),native_set=str(native),declarations=str(a.native_set.resolve()),replacements=replacements,extra_objects=list(map(str,extras)),canonical_inputs_copied=False)
  (o/'source-context.json.gz').write_bytes(gzip.compress(json.dumps(record,indent=2).encode()))
- args=['python3',helper/'relink_registered_image.py','--base',base,'--source',source,'--archive',archive,'--initcall-archive',archive,'--native-set',native,'--typed-globals','--output',w/'image','--raw',o/'image','--pahole',a.pahole.resolve()]
+ image_output=a.image_output.resolve() if a.image_output else w/'image'
+ args=['python3',helper/'relink_registered_image.py','--base',base,'--source',source,'--archive',archive,'--initcall-archive',archive,'--native-set',native,'--typed-globals','--output',image_output,'--raw',o/'image','--pahole',a.pahole.resolve()]
  for replacement in replacements:args+=['--replacement',replacement]
  for extra in extras:args+=['--extra-object',extra]
  run('relink',args,cwd=ROOT)
- image=w/'image/arch/x86/boot/bzImage'
+ image=image_output/'arch/x86/boot/bzImage'
  (o/'ready.json.gz').write_bytes(gzip.compress(json.dumps(dict(image=str(image),sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode()))
  (o/'build_image.py.gz').write_bytes(gzip.compress(script_source))
  print('L1 image ready; no eBPF image batch',flush=True)

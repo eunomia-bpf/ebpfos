@@ -1,0 +1,19 @@
+metric,value
+selected_declarations,11
+missing_checked_declarations,6
+absent_checked_providers,2
+complete_admissions_gained,4
+source_compile_losses,0
+cohort_source_names,65
+prepared,7
+linked_together,5
+new_whole_image_names,0
+whole_image_union,3568
+witnessed_entries,271
+entry_byte_checks,25
+foreground_native_equal_windows,6
+background_native_iterations,353
+background_compiled_iterations,3088
+compiled_pipe_unlock_calls,72
+compiled_background_CPU1_pipe_unlock_calls,0
+per_call_cost,unmeasured; count observer attached

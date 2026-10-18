@@ -1,0 +1,20 @@
+function,roots,affected,status,entry,flags
+___ratelimit,warn_alloc,1,selected,___ratelimit,KF_DESTRUCTIVE
+___slab_alloc,kmem_cache_alloc_bulk_noprof,1,checked_provider_not_in_current_image,__ebpfos_native_abi____slab_alloc,KF_DESTRUCTIVE | KF_RET_NULL | KF_SLEEPABLE
+__folio_lock,generic_pipe_buf_try_steal,1,missing_checked_declaration,,
+__folio_put,anon_pipe_buf_release;anon_pipe_put_page;generic_pipe_buf_release,3,selected,__folio_put,KF_DESTRUCTIVE | KF_SLEEPABLE
+__kmalloc_noprof,pipe_resize_ring,1,selected,__kmalloc_noprof,KF_DESTRUCTIVE | KF_RET_NULL | KF_SLEEPABLE
+__next_zones_zonelist,__alloc_frozen_pages_noprof;__alloc_pages_slowpath;alloc_frozen_pages_nolock_noprof;alloc_pages_bulk_noprof;should_reclaim_retry,5,missing_checked_declaration,,
+__show_mem,warn_alloc_show_mem,1,selected,__show_mem,KF_DESTRUCTIVE
+alloc_from_pcs,slab_alloc_node,1,checked_provider_not_in_current_image,__ebpfos_native_abi_alloc_from_pcs,KF_DESTRUCTIVE | KF_RET_NULL
+alloc_inode,create_pipe_files,1,selected,alloc_inode,KF_DESTRUCTIVE | KF_RET_NULL | KF_SLEEPABLE
+autoremove_wake_function,wait_for_partner,1,missing_checked_declaration,,
+capable,pipe_is_unprivileged_user,1,missing_checked_declaration,,
+init_pseudo,pipefs_init_fs_context,1,selected,init_pseudo,KF_DESTRUCTIVE | KF_RET_NULL | KF_SLEEPABLE
+kernel_init_pages,post_alloc_hook;prep_new_page,2,selected,kernel_init_pages,KF_DESTRUCTIVE
+mod_node_page_state,__free_slab,1,selected,mod_node_page_state,KF_DESTRUCTIVE
+mutex_lock,pipe_double_lock;pipe_fasync;pipe_fcntl;pipe_ioctl;pipe_lock,5,selected,mutex_lock,KF_DESTRUCTIVE | KF_SLEEPABLE
+mutex_trylock,__alloc_pages_may_oom,1,selected,mutex_trylock,KF_DESTRUCTIVE
+mutex_unlock,pipe_unlock;pipe_wait_readable;pipe_wait_writable,3,selected,mutex_unlock,KF_DESTRUCTIVE
+round_pipe_size_ul,u2k_pipe_maxsz,1,missing_checked_declaration,,
+try_to_free_pages,__alloc_pages_direct_reclaim,1,missing_checked_declaration,,

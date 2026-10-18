@@ -1,0 +1,3 @@
+scope,functions,compile_before,compile_after,complete_before,complete_after,entry_before,entry_after
+pipe,46,25,25,6,8,4,6
+allocation,23,18,18,2,4,1,1

@@ -47,9 +47,11 @@ def build_runtime(snapshots, inputs, work, out):
         inputs={name:str(path)for name,path in arguments.items()})).encode())
  return runtime/'controller',runtime/'function_entries.bpf.o'
 
-def named_launch(commands, observed=False):
+def named_launch(commands, observed=False, background=False):
  """Drive the public resident interface; publication stays in RT's service."""
  launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\n'
+ if background:
+  launch+='/bin/busybox taskset -c 1 /bin/busybox sh /background-workload > /output/background.log 2>&1 &\nrt_background_pid=$!\n'
  launch+='run_workload() { RT_CPU_HOTPLUG=1 /bin/busybox taskset -c 0 /workload > /output/workload-$1.log 2>&1; rc=$?; echo "$1,$rc" >> /output/workload-status.csv; return "$rc"; }\n'
  launch+='echo phase,rc > /output/workload-status.csv\nrun_workload 0; initial=$?\n'
  if commands:
@@ -59,13 +61,16 @@ def named_launch(commands, observed=False):
   launch+='while IFS= read -r command; do\n printf "%s\\n" "$command" >&3\n IFS= read -r reply <&4 || break\n printf "%s\\n" "$reply" >> /output/command-replies.jsonl\n phase=$((phase + 1))\n run_workload "$phase" || break\ndone < /commands.jsonl\n'
   launch+='exec 3>&-\nwait "$server"\necho $? > /output/controller.rc\nexec 4>&-\nelse\necho 0 > /output/controller.rc\nfi\n'
  else:launch+='echo 0 > /output/controller.rc\n'
+ if background:
+  launch+='/bin/busybox touch /tmp/rt-background-stop\nwait "$rt_background_pid"\necho $? > /output/background.rc\n'
  return launch
 
-def check_named(out, arm, commands):
+def check_named(out, arm, commands, background=False):
  """Check protocol, rollback and workload evidence without granting admission."""
  directory=out/arm
  def read(name):return gzip.decompress((directory/(name+'.gz')).read_bytes())
  if int(read('controller.rc')):raise RuntimeError(arm+' named controller failed')
+ if background and int(read('background.rc')):raise RuntimeError(arm+' continuous workload failed')
  statuses=list(csv.DictReader(read('workload-status.csv').decode().splitlines()))
  if len(statuses)!=len(commands)+1 or any(int(row['rc'])for row in statuses):
   raise RuntimeError(arm+' named workload failed or incomplete')
@@ -81,6 +86,7 @@ def check_named(out, arm, commands):
   if (applied and not patches)or any(row['matched']!='1'for row in patches):raise RuntimeError('named entry-byte check failed')
  summary=dict(arm=arm,commands=len(replies),workloads=len(statuses),differential=True,
               active=[reply['active']for reply in replies],new_admissions='not inferred from interface replay')
+ if background:summary['background_workload']=True;summary['background_rc']=int(read('background.rc'))
  packed(directory/'named-summary.json.gz',json.dumps(summary).encode())
  print(json.dumps(summary),flush=True)
 
@@ -105,10 +111,12 @@ def main():
  p.add_argument('--retire-staging',action='store_true',help='remove duplicate guest staging after each fully exported and checked arm')
  p.add_argument('--arm',choices=['native','compiled','failure'],action='append')
  p.add_argument('--workload',type=Path,default=RT/'workload.sh')
+ p.add_argument('--background-workload',type=Path,help='Named mode: continuous shell workload on CPU1; finish when /tmp/rt-background-stop appears')
  p.add_argument('--workload-file',type=Path,action='append',default=[],help='additional application file,installed under its basename')
  a=p.parse_args()
  if a.batch_size<=0:p.error('--batch-size must be positive')
  if a.commands and a.interface!='named':p.error('--commands requires --interface named')
+ if a.background_workload and a.interface!='named':p.error('--background-workload requires --interface named')
  if a.interface=='named':
   if a.arm and a.arm!=['native','compiled']:p.error('named differential replay requires native then compiled arms')
   if a.sample_size and not a.count_only:p.error('named observations currently support --count-only')
@@ -133,6 +141,7 @@ def main():
  if a.build_inputs:
   a.controller,a.manager=build_runtime(raw_snapshots,a.build_inputs.resolve(),w,o)
  files={'controller':a.controller.resolve(),'manager.o':a.manager.resolve(),'scheduler-load':a.scheduler_load.resolve(),'workload':a.workload.resolve()}
+ if a.background_workload:files['background-workload']=a.background_workload.resolve()
  for path in a.workload_file:
   if path.name in files:raise ValueError('workload file would replace runtime input: '+path.name)
   files[path.name]=path.resolve()
@@ -207,7 +216,7 @@ def main():
   packed(o/'named-commands.jsonl.gz',command_file.read_bytes())
   def run_arm(arm):
    selected=commands if arm=='compiled'else[]
-   launch=named_launch(bool(selected),a.sample_size>0)
+   launch=named_launch(bool(selected),a.sample_size>0,bool(a.background_workload))
    packed(o/(arm+'-launch.sh.gz'),launch.encode())
    try:
     guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm,memory_mib=a.guest_memory_mib,retire_staging=a.retire_staging)
@@ -216,7 +225,7 @@ def main():
     packed(o/(arm+'-fault-feedback.json.gz'),json.dumps(feedback).encode())
     raise
   run_guests(['native','compiled'],run_arm,jobs=a.guest_jobs,receipt=o/'guest-throughput.json.gz')
-  for arm in ['native','compiled']:check_named(o,arm,commands if arm=='compiled'else[])
+  for arm in ['native','compiled']:check_named(o,arm,commands if arm=='compiled'else[],bool(a.background_workload))
   return
  for arm in a.arm or ['native','compiled','failure']:
   launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\ncp /snapshot0.json /tmp/functions.json\n'

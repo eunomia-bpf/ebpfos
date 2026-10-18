@@ -25,6 +25,30 @@ changing the checkout. The optional import subset keeps the selected declaration
 This command does not compile or admit a whole-image eBPF batch. Feed the output
 image and BTF to `source`, then use `run` for named link/unlink/rollback requests.
 
+For a missing-import refusal class, the same image command can select the
+existing checked declarations automatically from prepared-function receipts:
+
+```sh
+python3 tools/rt.py image --base RETAINED_LINUX_BUILD --native-set CURRENT.def \
+  --native-catalog CHECKED_CATALOG.def --import-image CURRENT_VMLINUX \
+  --import-refusals RESULTS/source/prepared.json.gz --pahole PAHOLE_1_31 \
+  --support-unit kernel/ebpfos/task_views \
+  --work BUILD/image --out RESULTS/image --jobs 4
+```
+
+`--import-refusals` is repeatable. Only actual missing-extern load diagnostics
+request additions; all existing declarations and the selected declaration's
+argument/context metadata remain. `imports/refusals.csv` reports missing or
+ambiguous checked declarations, unavailable native providers and already
+declared imports. No prototype or provider is invented. The selected list is
+`imports/native-set.def`; use it when rerunning the scoped source cut. Each
+compiled candidate still receives ordinary current-image verification and the
+named linker's entry/context checks.
+When resuming native objects while the previous image is still an active input,
+set `--resume --image-output BUILD/image-next`. The destination must be fresh;
+the builder preserves the old image and reports the new boot-image path in
+`ready.json.gz`.
+
 After a caller-task plan finishes, extract the same named receipt format used
 by the batch coverage reader:
 
@@ -138,6 +162,14 @@ Every object's live admission,entry/context checks and rollback checks remain;
 the common whole-workload differential runs at each switch point rather than
 starting a separate guest per function. Unobserved individual function
 differentials remain unmeasured.
+For traffic that continues during the switch itself, add
+`batch --background-workload SCRIPT.sh`. The same shell workload starts on CPU1
+in each separate native/compiled guest before the foreground sequence. It must
+finish when `/tmp/rt-background-stop` appears; the launcher waits for it and
+requires its exported `background.rc` to be zero before accepting the run.
+Its own output remains in `background.log` alongside any application check
+tables. This adds no ordinary-call routing operation. The foreground native
+comparisons, per-entry quiescence and rollback checks still run normally.
 Reports parse verifier diagnostics for actual admission refusals;later native
 entry/link refusals retain their acknowledged stage,reason and errno. A
 successful candidate verifier log is not a link-failure explanation. Source
