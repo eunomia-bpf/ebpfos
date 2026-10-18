@@ -1,10 +1,10 @@
 callee,measured_roots_refused,owner
+trace_seq_printf,35,P
 on_each_cpu_cond_mask,17,P
 irqentry_enter,16,P
 irqentry_exit,16,P
 delta_to_ns_safe,13,P
 smp_call_function_single,13,P
-trace_seq_printf,13,P
 _dev_printk,12,P
 nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
@@ -48,6 +48,7 @@ memunmap,5,P
 nbcon_context_release,5,P
 nbcon_context_try_acquire,5,P
 pm_qos_update_target,5,P
+seq_print_ip_sym,5,P
 simple_read_from_buffer,5,P
 task_work_cancel_match,5,P
 trace_create_file,5,P
@@ -424,6 +425,7 @@ post_copy_siginfo_from_user,2,P
 prb_commit,2,P
 prb_next_seq,2,P
 prb_reserve,2,P
+print_fn_trace,2,P
 pt_buffer_reset_markers,2,P
 pt_buffer_reset_offsets,2,P
 pt_config_buffer,2,P
@@ -477,10 +479,14 @@ tick_handle_periodic_broadcast,2,P
 tick_nohz_user_enter_prepare.841,2,P
 topology_register_apic,2,P
 trace_array_create_systems,2,P
+trace_ctxwake_hex,2,P
+trace_ctxwake_print,2,P
+trace_ctxwake_raw,2,P
 trace_ignore_this_task,2,P
 trace_pid_list_free,2,P
 trace_pid_start,2,P
 trace_poll,2,P
+tracefs_remove,2,P
 tracing_iter_reset,2,P
 tracing_resize_ring_buffer,2,P
 try_one_irq,2,P
@@ -595,6 +601,7 @@ __ptrace_link,1,P
 __put_task_struct,1,P
 __rb_map_vma,1,P
 __release_child_resources,1,P
+__reset_stat_session,1,P
 __rt_mutex_start_proxy_lock,1,P
 __setparam_dl,1,P
 __sys_setfsgid,1,P
@@ -1231,6 +1238,9 @@ sched_init_granularity,1,P
 sched_set_stop_task,1,P
 sched_setaffinity,1,P
 send_sigtrap,1,P
+seq_buf_hex_dump,1,P
+seq_buf_path,1,P
+seq_buf_to_user,1,P
 set_cpu_online,1,P
 set_cyc2ns_scale,1,P
 set_fs_pwd,1,P
@@ -1334,12 +1344,13 @@ trace_reschedule_exit,1,P
 trace_seq_bitmask,1,P
 trace_seq_bitmask_list,1,P
 trace_seq_hex_dump,1,P
+trace_seq_path,1,P
+trace_seq_print_sym,1,P
 trace_seq_to_user,1,P
 trace_set_options,1,P
 trace_syscall_enter,1,P
 trace_syscall_exit,1,P
 trace_user_fault_read,1,P
-tracefs_remove,1,P
 tracer_init_tracefs,1,P
 tracing_clock_show,1,P
 tracing_nsecs_read,1,P
