@@ -249,6 +249,7 @@ addition,perf_sched_delayed,False,False,False,RT-batch-36;WK-callee-closure;WK-i
 addition,phys_package_first_cpu,False,False,False,RT-batch-36,former RT2230 headline
 addition,pid_update_inode,False,False,False,RT-batch-36;WK-ready-entry-round4,former RT2230 headline
 addition,pidfs_prepare_pid,False,True,False,RT-batch-36;WK-ready-entry-round4,former RT2230 headline
+addition,pipe_double_lock,False,True,False,U-object-writers-20261018,former RT2230 headline
 addition,poll_select_set_timeout,False,True,False,RT-batch-36,former RT2230 headline
 addition,poll_state_synchronize_rcu,False,False,False,RT-batch-36,former RT2230 headline
 addition,poll_state_synchronize_rcu_full,False,False,False,RT-batch-36,former RT2230 headline

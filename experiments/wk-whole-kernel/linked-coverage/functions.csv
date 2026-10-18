@@ -1957,6 +1957,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 14395,pidfs_export_permission,fs,kernel-src/fs/pidfs.c,False,True,False,False,RT-batch-36
 14366,pidfs_prepare_pid,fs,kernel-src/fs/pidfs.c,False,True,False,False,RT-batch-36;WK-ready-entry-round4
 14387,pidfs_setattr,fs,kernel-src/fs/pidfs.c,False,True,False,False,RT-batch-36
+13086,pipe_double_lock,fs,kernel-src/fs/pipe.c,False,True,False,False,U-object-writers-20261018
 18390,pipe_to_null,drivers/char,kernel-src/drivers/char/mem.c,False,False,False,False,RT-batch-36
 20277,pit_next_event,drivers/clocksource,kernel-src/drivers/clocksource/i8253.c,False,False,False,False,RT-batch-36
 20276,pit_set_oneshot,drivers/clocksource,kernel-src/drivers/clocksource/i8253.c,False,False,False,False,RT-batch-36

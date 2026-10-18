@@ -35,6 +35,12 @@ U-object-layout-application-20261017,decoded_nonzero_targets,56
 U-object-layout-application-20261017,normal_restored,7
 U-object-layout-application-20261017,failure_restored,7
 U-object-layout-application-20261017,positive_compiled_calls,16
+U-object-writers-20261018,functions,1
+U-object-writers-20261018,entry_byte_checks,10
+U-object-writers-20261018,decoded_nonzero_targets,8
+U-object-writers-20261018,normal_restored,1
+U-object-writers-20261018,failure_restored,1
+U-object-writers-20261018,positive_compiled_calls,0
 U-ownership-class-20261017,functions,4
 U-ownership-class-20261017,entry_byte_checks,40
 U-ownership-class-20261017,decoded_nonzero_targets,32
