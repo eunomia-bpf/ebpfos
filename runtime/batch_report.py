@@ -1,5 +1,5 @@
 """Extract every named-batch outcome with the common cohort and WK diagnostics."""
-import argparse,collections,csv,gzip,importlib.util,json
+import argparse,collections,csv,gzip,importlib.util,json,re
 from pathlib import Path
 from runtime.named_cohort import collect,rows,write
 ROOT=Path(__file__).resolve().parents[1]
@@ -17,6 +17,14 @@ def refusal_detail(stage,reason,logs):
   messages=[diag.verifier_failure(text)[0]for text in logs]
   return ';'.join(dict.fromkeys(messages)),stage+':'+','.join(sorted({diag.classify(message)for message in messages}))
  return reason,stage+':'+reason
+
+def source_refusal_category(stage,reason):
+ """Group observed source stops without using per-name IDs or crash frames."""
+ if re.search(r"failed to find BTF for extern '[^']+'",reason):return 'source:missing_native_import'
+ if stage=='kernel-globals'and 'unbound_kernel_storage'in reason:return 'source:unbound_native_storage'
+ if stage=='types'and 'unresolved indirect call'in reason:return 'source:indirect_target_set'
+ if stage in ['admission','prepare']:return 'source:'+diag.classify(reason)
+ return 'source:'+stage
 
 def throughput(report,offered,prepared,linked,new):
  """Separate repeated activation rate from unique headline growth."""
@@ -62,7 +70,7 @@ def report(manifest,prepared,run,out,baseline,previous=()):
    if detail:
     dependencies=detail[0].get('dependencies',[])
     reason=';'.join(dict.fromkeys(d.get('status','')for d in dependencies))or detail[0]['status']
-   category=reason;log_names=[]
+   category=source_refusal_category(stage,reason);log_names=[]
   else:
    stage=o.get('stage','runtime');reason=o.get('reason','no acknowledged binding');category=stage+':'+reason
    log_names=[load_logs[name]]if name in load_logs else[]

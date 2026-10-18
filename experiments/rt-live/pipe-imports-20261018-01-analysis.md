@@ -106,3 +106,49 @@ The distinct-algorithm immutable shared-object result remains191e9edee. Mutable
 shared-state writer compatibility, worker/IRQ routing, descriptor transfer,
 layout migration, joint effect rollback and complete functional paths remain
 open. None is inferred from this source-identical helper-class replay.
+
+## FIFO follow-up: compiled calls on the continuous-workload CPU
+
+After967baa09d is pushed, the background fixture opens a named FIFO with an
+ordinary BusyBox reader and writer on CPU1. Each iteration drains its child,
+checks the payload digest and records its observed command phase. The same
+source selection, objects, fields,45-declaration image and common batch interface
+are retained. `run-fifo/` is a separate matched KVM pair; the anonymous-pipe
+pair above remains `run/` and is not overwritten.
+
+**1,442 actual compiled pipe_unlock calls** now comprise72 on CPU0 and1,370 on
+CPU1. PID and per-CPU totals agree; this is a real Linux-caller witness at the
+selected entry. No exact per-PID workload assignment is inferred from the CPU
+counter. The five bindings again finish5→0→5→0 with25 entry-byte checks and all
+native prefixes restored, while continuous traffic observes every completed
+command phase0…4. Native274 and compiled2,369 FIFO payload checks all pass,
+as do the six byte-identical foreground windows. This is a bounded same-source
+helper switch under ongoing traffic, not complete-path equivalence, deliberately
+held in-flight frame coverage, migration or effect rollback.
+[CPU counts](pipe-imports-20261018-01-data/fifo/call-counts-cpu.csv),
+[PID counts](pipe-imports-20261018-01-data/fifo/call-counts-pid.csv),
+[background phases](pipe-imports-20261018-01-data/fifo/background-phases.csv),
+[all checks](pipe-imports-20261018-01-data/fifo/background-checks.csv),
+[bindings](pipe-imports-20261018-01-data/fifo/live/readback.csv).
+
+The common report now groups earlier source refusals by observed cause instead
+of splitting one cause by function names, BTF IDs and LLVM crash addresses.
+Every original diagnostic remains in outcomes.csv. Leading current classes
+among60 refusals:20 missing native imports,12 unbound native storage identities,
+8 unresolved indirect target sets,5 pointer provenance and5 entry emission.
+Runtime program-context and cold execution-context refusals remain distinct
+from successful candidate verifier logs. Three new class controls join the
+existing report controls; all34 relevant host controls pass.
+[All classes](pipe-imports-20261018-01-data/fifo/refusal-classes.csv),
+[all detailed outcomes](pipe-imports-20261018-01-data/fifo/outcomes.csv).
+
+The shared import selector has also materialized the next existing-declaration
+cut from the new actual failures:5 selectable exports,8 absent checked
+declarations and2 unavailable adapters. This is planning only; those5 additions
+have not been built, admitted or linked by this step.
+[Next class](pipe-imports-20261018-01-data/fifo/next-imports.csv).
+
+The FIFO guest pair takes22.9124s, about786 repeated activations/hour and0 new
+linked names/hour; native compilation/preparation are excluded. Counters are
+attached, so per-call median/tail remain unmeasured. The whole-image union stays
+3,568/271 and neither full functional unit is accepted.

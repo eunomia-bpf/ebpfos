@@ -1,0 +1,14 @@
+category,functions
+source:missing_native_import,20
+source:unbound_native_storage,12
+source:indirect_target_set,8
+source:pointer_provenance,5
+source:emit,5
+source:codegen,2
+source:assembly-requirements,2
+source:ownership,1
+source:btf_prototype,1
+program_load:program_context,1
+source:elf_section,1
+source:other,1
+cold_link:execution_context,1

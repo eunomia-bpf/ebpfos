@@ -1,0 +1,2 @@
+file,sha256,scope
+/workspaces/repository/experiments/rt-live/pipe-imports/continuous.sh,669a8333211bda6062fe620c43ab44660a4b975903315f030fda519d83f70ca0,ordinary BusyBox FIFO workload; no custom entry caller

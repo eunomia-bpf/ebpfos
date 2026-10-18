@@ -1,8 +1,17 @@
 """Successful admission logs must not replace a real later-stage refusal."""
 import unittest
-from runtime.batch_report import refusal_detail,throughput
+from runtime.batch_report import refusal_detail,throughput,source_refusal_category
 
 class BatchReportTests(unittest.TestCase):
+ def test_missing_imports_group_across_names_and_native_btf_ids(self):
+  for name,index in [('alpha',7),('beta',601)]:
+   self.assertEqual(source_refusal_category('admission',f"libbpf: failed to find BTF for extern '{name}' [{index}] section: -2"),'source:missing_native_import')
+ def test_storage_and_callback_crash_frames_do_not_split_a_class(self):
+  for frame in ['0x1234','0x5555']:
+   self.assertEqual(source_refusal_category('kernel-globals','{"unbound_kernel_storage":[]}\nLLVM ERROR\n'+frame),'source:unbound_native_storage')
+   self.assertEqual(source_refusal_category('types','unresolved indirect call in function\n'+frame),'source:indirect_target_set')
+ def test_early_type_stop_is_not_reclassified_as_a_verifier_failure(self):
+  self.assertEqual(source_refusal_category('types','pointer_result_abi\nactual type failure'),'source:types')
  def test_cold_abi_refusal_retains_its_actual_reason(self):
   log='Func#1 (\'write_null\') is safe for any args that match its prototype\nprocessed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n'
   self.assertEqual(refusal_detail('cold_link','entry_check',[log]),('entry_check','cold_link:entry_check'))
