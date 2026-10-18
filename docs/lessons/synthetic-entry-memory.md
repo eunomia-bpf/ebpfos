@@ -657,8 +657,8 @@ when a typed read interface has no bounded-memory role. One diagnostic caller
 then changes from a private object to permitted NULL; that is an interface
 check, not an execution witness. Four invalid callers reject. The common
 native-entry run independently binds both originals and observes six compiled
-kthread-binding calls, while the other original remains unobserved. Two
-separate-native affinity guests match2,048 records; that representative query
+kthread-binding calls, while the other original remains unobserved. Separate
+native and compiled affinity guests match2,048 records; that representative query
 is not a differential of either recovered original. No new field invariant or
 native entry-context proof follows from these input requirements.
 

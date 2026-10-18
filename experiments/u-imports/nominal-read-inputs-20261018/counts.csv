@@ -35,3 +35,7 @@ saved_new_admissions,0
 saved_losses,0
 current_new_admissions,0
 current_losses,0
+test_only_declaration_tags_added,4
+inferred_input_contracts,2
+owned_logical_bytes_retired,1508375625
+owned_build_trees_remaining,0
