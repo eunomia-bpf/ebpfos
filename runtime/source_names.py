@@ -28,7 +28,7 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18'):
             member = Path(line[:-1])
             continue
         fields = line.split()
-        if member and len(fields) >= 2 and fields[0] in wanted and fields[1] in ('t', 'T'):
+        if member and len(fields) >= 2 and fields[0] in wanted and fields[1] in ('t', 'T', 'w', 'W'):
             owners[fields[0]].add(member)
     original = (build / 'source').resolve()
     rows = []

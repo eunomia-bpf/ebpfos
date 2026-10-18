@@ -33,6 +33,30 @@ inline bool scalarRecordWordType(const btf_type *type) {
     ((btf_is_int(type) && btf_int_bits(type)==64 && !btf_int_offset(type) &&
       !(btf_int_encoding(type)&BTF_INT_BOOL)) || btf_is_enum64(type));
 }
+// A one-field INTEGER wrapper has the same indexed x86 register as its
+// 32/64-bit scalar. It contributes neither an address nor an object extent.
+// Reject padding, qualifiers, pointer fields and every record/field contract.
+inline unsigned singleScalarRecordBits(const btf *types,unsigned id,unsigned depth=0) {
+  if(depth>16 || scalarRecordTypeTags(types,id))return 0;
+  auto *record=scalarRecordType(types,id);
+  if(!record || !btf_is_struct(record) || (record->size!=4 && record->size!=8) ||
+      btf_vlen(record)!=1 || btf_member_bit_offset(record,0) ||
+      btf_member_bitfield_size(record,0))return 0;
+  unsigned field=btf_members(record)[0].type;
+  if(scalarRecordTypeTags(types,field))return 0;
+  auto *leaf=scalarRecordType(types,field);
+  if(!leaf || leaf->size!=record->size)return 0;
+  if(btf_is_struct(leaf))return singleScalarRecordBits(types,field,depth+1);
+  return btf_is_int(leaf) && btf_int_bits(leaf)==leaf->size*8 &&
+      !btf_int_offset(leaf) && !(btf_int_encoding(leaf)&BTF_INT_BOOL) ? leaf->size*8:0;
+}
+inline bool singleScalarRecordInput(const btf *native,unsigned id,const btf *compiled,unsigned actual) {
+  unsigned bits=singleScalarRecordBits(native,id);
+  if(!bits || scalarRecordTypeTags(compiled,actual))return false;
+  auto *type=scalarRecordType(compiled,actual);
+  return type && btf_is_int(type) && type->size*8==bits && btf_int_bits(type)==bits &&
+      !btf_int_offset(type) && !(btf_int_encoding(type)&BTF_INT_BOOL);
+}
 // x86-64 INTEGER records with one or two complete words already occupy the
 // same argument registers as their scalar transport. No pointer fields,
 // padding, floating classes, stack arguments or additional contracts enter.

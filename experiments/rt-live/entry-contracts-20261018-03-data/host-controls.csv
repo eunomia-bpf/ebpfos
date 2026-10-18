@@ -1,0 +1,5 @@
+control,checks,result,scope
+single-scalar wrapper ABI,36,pass,host + actual kernel helper parity
+existing scalar-record ABI,32,pass,host + actual kernel helper parity; unchanged IR
+source and name intake,15,pass,host diagnostics
+configured function_entries,1,pass,configured native C compilation

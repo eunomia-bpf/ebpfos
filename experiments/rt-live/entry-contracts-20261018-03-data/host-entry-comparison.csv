@@ -1,0 +1,22 @@
+function,before,after,after_reason
+pud_set_huge,native,emitted,
+p4d_set_huge,native,emitted,
+ptep_set_access_flags,native,emitted,
+pmd_set_huge,native,emitted,
+pmd_mkwrite,native,native,nonregister_argument
+pte_mkwrite,native,native,nonregister_argument
+arch_check_zapped_pte,native,emitted,
+arch_check_zapped_pmd,native,emitted,
+arch_check_zapped_pud,native,emitted,
+groups_search,native,emitted,
+dma_pgprot,native,native,nonregister_argument
+proc_set_user,native,emitted,
+__native_set_fixmap,native,native,libbpf: failed to find BTF for extern 'set_pte_vaddr' [7] section: -2
+native_set_fixmap,native,native,libbpf: failed to find BTF for extern 'set_pte_vaddr' [12] section: -2
+pgprot_writethrough,native,native,libbpf: failed to find BTF for extern 'cachemode2protval' [7] section: -2
+in_egroup_p,native,native,current_task initializer field obligation
+in_group_p,native,native,current_task initializer field obligation
+pgprot_writecombine,native,native,libbpf: failed to find BTF for extern 'cachemode2protval' [7] section: -2
+remap_pfn_range,native,native,libbpf: failed to find BTF for extern 'do_remap_pfn_range' [69] section: -2
+vfsgid_in_group_p,native,native,libbpf: failed to find BTF for extern 'in_group_p' [8] section: -2
+rtc_tm_to_ktime,native,native,unsupported signed division in rtc_tm_to_ktime

@@ -100,7 +100,12 @@ int main(int argc,char **argv) {
      } else if(btf_is_int(native) || btf_is_enum(native) || btf_is_enum64(native)) {
       bool boolean=btf_is_int(native)&&(btf_int_encoding(native)&BTF_INT_BOOL)&&physical->isIntegerTy(1);
       if(!physical->isIntegerTy() || (!boolean && physical->getIntegerBitWidth()!=native->size*8))reason="scalar_register_width";
-     } else reason="nonregister_argument";
+     } else {
+      unsigned bits=ebpfos::component_link::singleScalarRecordBits(types.image.data,nativeId);
+      // The full original logical layout was checked above. A single field
+      // consumes exactly this argument register; no fragment is reordered.
+      if(!bits || !physical->isIntegerTy(bits))reason="nonregister_argument";
+     }
      if(argument.hasByValAttr()||argument.hasStructRetAttr()||argument.hasInAllocaAttr()||argument.hasPreallocatedAttr())reason="aggregate_argument";
     }
     row["unused_object_address_formals"]=int(unread);

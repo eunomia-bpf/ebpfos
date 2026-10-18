@@ -18,13 +18,14 @@ class SourceNameTests(unittest.TestCase):
             (selected / 'sub/owner.c').write_text('/* selected source */')
             (build / 'sub/.owner.o.cmd').write_text(
                 f'source_sub/owner.o := {build}/source/sub/owner.c\n')
-            output = 'sub/owner.o:\nfrom_header t 0 8\nhelper t 8 8\n'
+            output = 'sub/owner.o:\nfrom_header t 0 8\nhelper t 8 8\nweak_root W 16 8\n'
             with patch('runtime.source_names.subprocess.check_output', return_value=output) as nm:
-                rows = source_manifest(['from_header', 'missing', 'from_header'], build, selected)
-            self.assertEqual(len(rows), 2)
+                rows = source_manifest(['from_header', 'missing', 'from_header', 'weak_root'], build, selected)
+            self.assertEqual(len(rows), 3)
             self.assertEqual(rows[0]['source'], str(selected / 'sub/owner.c'))
             self.assertEqual(rows[0]['source_command'], 'sub/.owner.o.cmd')
             self.assertEqual(rows[1]['source_error'], 'no native archive definition')
+            self.assertNotIn('source_error', rows[2])
             self.assertEqual(nm.call_args.args[0][-1], str(build / 'vmlinux.a'))
 
     def test_ambiguous_missing_recipe_and_missing_selected_source_stay_refused(self):

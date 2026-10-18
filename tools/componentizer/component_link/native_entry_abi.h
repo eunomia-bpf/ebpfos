@@ -5,6 +5,7 @@
 // a pointer's representation after the source register audit. The kernel still
 // checks each actual loaded global before any entry can be published.
 #include <bpf/btf.h>
+#include <cstdint>
 #include <cstring>
 #include <string>
 #include "native_scalar_record_abi.h"
@@ -109,6 +110,7 @@ inline bool entryScalarSpan(const btf *native,unsigned object,const btf *compile
 inline bool entryRegisterType(const btf *native, unsigned a,
                               const btf *compiled, unsigned b, bool input) {
   if (!a || !b) return a == b;
+  if (input && singleScalarRecordInput(native,a,compiled,b)) return true;
   const auto *x = entryUnqualified(native, a), *y = entryUnqualified(compiled, b);
   if (!x || !y) return false;
   if (btf_is_ptr(x)) {

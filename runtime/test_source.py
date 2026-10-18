@@ -9,6 +9,24 @@ from unittest.mock import patch
 from runtime import source
 
 class SourcePipelineTests(unittest.TestCase):
+    def test_named_entry_resume_does_not_reopen_retired_name_or_native_inputs(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);out=root/'out'
+            row=dict(id=1,function='member',source='retired.c',ready=True,
+                     verdict=dict(admitted=True,load_verification='admitted'))
+            for name,data in [('named-source-manifest',[row]),('verified',[row]),('prepared',[])]:
+                source.packed(out/(name+'.json.gz'),data)
+            argv=['source','--functions-file',str(root/'retired-names.txt'),
+                  '--work',str(root/'work'),'--out',str(out),
+                  '--compiler-tools',str(root/'retired-tools'),'--runtime-tools',str(root/'tools'),
+                  '--btf',str(root/'vmlinux'),'--image',str(root/'bzImage'),
+                  '--native-set',str(root/'native.def'),'--from-phase','run','--through','run']
+            with patch('sys.argv',argv),\
+                 patch.object(source,'configure',side_effect=AssertionError('retired compiler reopened')),\
+                 patch('runtime.source_names.source_manifest',side_effect=AssertionError('archive reopened')):
+                source.main()
+            self.assertTrue((out/'runtime-skipped.json.gz').exists())
+
     def test_entry_phases_resume_without_retired_compile_inputs(self):
         for phase in ['prepare','run']:
             with self.subTest(phase=phase),tempfile.TemporaryDirectory()as temporary:
