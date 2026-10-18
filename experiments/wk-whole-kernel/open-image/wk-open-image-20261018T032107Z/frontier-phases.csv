@@ -1,7 +1,7 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,555,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,402,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,181,U
+compile,native-boundary: outside original function lacks a checked native binding,565,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,429,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,188,U
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,8,P
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,4,V
 compile,codegen: BPF stack limit exceeded,4,U
@@ -24,7 +24,7 @@ compile,codegen: unimplemented opcode,0,U
 compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,161,V
 compiled load,ownership: # must be referenced or trusted,56,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,39,V
-compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",38,V
+compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",39,V
 compiled load,unresolved_symbol: unresolved extern or call binding,30,P
 compiled load,other: # type=scalar expected=fp,27,V
 compiled load,other: pointer store: destination is not writable,24,V
@@ -37,13 +37,13 @@ compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>')
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",12,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,12,V
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,11,V
-compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,10,V
+compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,11,V
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",9,V
 compiled load,other: pointer store: stored value is untrusted or expired,9,V
 compiled load,pointer_provenance: # invalid mem access 'scalar',9,V
+compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",8,V
 compiled load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,8,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,8,V
-compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",6,V
 compiled load,other: # is not a scalar,6,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,5,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
@@ -52,6 +52,7 @@ compiled load,ownership: Unreleased reference id=# alloc_insn=#,4,U
 compiled load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,3,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,3,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
+compiled load,verifier_limit: The sequence of # jumps is too complex.,3,U
 compiled load,btf_metadata: pointer store: incompatible BTF pointee,2,V
 compiled load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2,V
 compiled load,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
@@ -63,7 +64,6 @@ compiled load,other: kernel function vfree args## pointer type UNKNOWN  is not s
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (map_value),2,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
-compiled load,verifier_limit: The sequence of # jumps is too complex.,2,U
 compiled load,btf_prototype: arg## scalar exceeds declared maximum #,1,V
 compiled load,call_structure: recursive call,1,SC
 compiled load,instruction: last insn is not an exit or jmp,1,U

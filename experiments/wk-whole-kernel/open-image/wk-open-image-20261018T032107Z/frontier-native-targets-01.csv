@@ -90,6 +90,7 @@ __do_trace_reschedule_exit,2,P
 __e820__mapped_all,2,P
 __intel_pmu_pebs_disable,2,P
 __intel_pmu_snapshot_branch_stack,2,P
+__memblock_reserve,2,P
 __migrate_task,2,P
 __p4_pmu_enable_event,2,P
 __sched_setaffinity,2,P
@@ -154,6 +155,7 @@ intel_pmu_store_pebs_lbrs,2,P
 math_error,2,P
 memblock_free,2,P
 mp_map_gsi_to_irq,2,P
+mpparse_get_smp_config,2,P
 msr_event_update,2,P
 notify_die,2,P
 oops_begin,2,P
@@ -202,6 +204,8 @@ x86_read_arch_cap_msr,2,P
 x86_reserve_hardware,2,P
 x86_setup_perfctr,2,P
 xfeature_get_offset,2,P
+MP_lintsrc_info,1,P
+MP_processor_info,1,P
 __bpf_arch_ibpb,1,P
 __checkparam_dl,1,P
 __do_trace_call_function_entry,1,P
@@ -219,7 +223,6 @@ __flush_tlb_all,1,P
 __getparam_dl,1,P
 __intel_pmu_pebs_enable,1,P
 __intel_shared_reg_get_constraints,1,P
-__memblock_reserve,1,P
 __setparam_dl,1,P
 __update_load_avg_cfs_rq,1,P
 __wait_on_bit_lock,1,P
@@ -246,6 +249,7 @@ amd_pmu_lbr_read,1,P
 apic_needs_pit,1,P
 apic_send_IPI_allbutself,1,P
 apic_smt_update,1,P
+apic_soft_disable,1,P
 append_e820_table,1,P
 apply_alternatives,1,P
 arch_bp_generic_fields,1,P
@@ -278,6 +282,7 @@ cond_local_irq_disable,1,P
 cond_local_irq_enable,1,P
 cond_tick_broadcast_enter,1,P
 cond_tick_broadcast_exit,1,P
+construct_ioapic_table,1,P
 copy_bootdata,1,P
 cppc_get_reg_val,1,P
 cpu_detect,1,P
@@ -335,6 +340,7 @@ fpu__init_system_xstate,1,P
 free_equiv_cpu_table,1,P
 free_excl_cntrs,1,P
 get_cpu_address_sizes,1,P
+get_mpc_size,1,P
 get_params,1,P
 get_setup_data_paddr,1,P
 get_setup_data_total_num,1,P
@@ -465,6 +471,7 @@ pit_hpet_ptimer_calibrate_cpu,1,P
 pit_timer_init,1,P
 pnc_latency_data,1,P
 poison_endbr,1,P
+populate_extra_pmd,1,P
 populate_rootfs,1,P
 preempt_schedule_common,1,P
 prepare_to_wait_exclusive,1,P
@@ -510,10 +517,12 @@ setup_APIC_eilvt,1,P
 setup_default_timer_irq,1,P
 setup_new_dl_entity,1,P
 simple_strtoull,1,P
+smp_scan_config,1,P
 smp_text_poke_int3_handler,1,P
 spec_ctrl_current,1,P
 speculation_ctrl_update_current,1,P
 start_kernel,1,P
+start_sync_check_timer,1,P
 stop_machine_cpuslocked,1,P
 stop_machine_from_inactive_cpu,1,P
 stpcpy,1,P
@@ -535,11 +544,13 @@ trace_reschedule_entry,1,P
 trace_reschedule_exit,1,P
 trace_syscall_enter,1,P
 trace_syscall_exit,1,P
+tsc_sync_check_timer_fn,1,P
 umwait_cpu_offline,1,P
 umwait_cpu_online,1,P
 umwait_init,1,P
 unknown_nmi_error,1,P
 unsynchronized_tsc,1,P
+update_mp_table,1,P
 update_protect_slice,1,P
 update_tfa_sched,1,P
 uprobe_get_trap_addr,1,P
