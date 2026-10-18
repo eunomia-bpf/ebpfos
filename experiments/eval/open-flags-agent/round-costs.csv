@@ -1,0 +1,5 @@
+arm,host_guest_wall_ns,guest_round_ns,guest_qualification_ns,scope
+open-native,13154701354,678828525,768757,qualification excludes fixture setup and host compilation; round excludes fixture setup
+open-forward,13502733015,1124965556,381943560,qualification excludes fixture setup and host compilation; round excludes fixture setup
+open-reverse,13008957879,1297893625,633469268,qualification excludes fixture setup and host compilation; round excludes fixture setup
+open-counted,11989578780,776125933,706844401,qualification excludes fixture setup and host compilation; round excludes fixture setup

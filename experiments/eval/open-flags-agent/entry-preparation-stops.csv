@@ -1,0 +1,5 @@
+attempt,prepared,refused,cause,KVM_calls
+initial-runtime358-entry-site,0,1,no_entry_trace_site,0
+reserved-old-site-stop,0,1,no_entry_trace_site,0
+initial-image-fresh-site-readback,0,1,no_entry_trace_site,0
+entry-site,1,0,,0

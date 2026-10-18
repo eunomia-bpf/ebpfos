@@ -1,0 +1,5 @@
+arm,target,version,syscall_ns,native_neighbor_ns,ratio,delta_ns,compiled_entry_observed,scope
+open-forward,open,1,482.132568359375,474.009765625,1.0171363615761477,8.122802734375,1,complete open+close pair; not binding-only
+open-forward,open,2,479.55908203125,470.318359375,1.0196478033911538,9.24072265625,1,complete open+close pair; not binding-only
+open-reverse,open,1,472.656982421875,468.902099609375,1.008007818296459,3.7548828125,1,complete open+close pair; not binding-only
+open-reverse,open,2,465.608642578125,469.744140625,0.9911962753992574,-4.135498046875,1,complete open+close pair; not binding-only

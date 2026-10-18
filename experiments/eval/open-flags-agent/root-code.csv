@@ -1,0 +1,3 @@
+version,function,BPF_encoded_bytes,BPF_encoded_slots,JIT_bytes,raw_exports
+original,build_open_flags,936,117,688,/workspaces/repository/results/wk-open-flags-agent-20261018T074124Z/kvm/open-forward/original.exports.csv.gz
+proposed,build_open_flags,1272,159,994,/workspaces/repository/results/wk-open-flags-agent-20261018T074124Z/kvm/open-forward/proposed.exports.csv.gz

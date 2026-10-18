@@ -1,0 +1,11 @@
+arm,phase,active_version,repeat,original_calls,proposed_calls
+open-counted,0,0,0,0,0
+open-counted,0,0,1,0,0
+open-counted,1,1,0,85,0
+open-counted,1,1,1,85,0
+open-counted,2,0,0,0,0
+open-counted,2,0,1,0,0
+open-counted,3,2,0,0,85
+open-counted,3,2,1,0,85
+open-counted,4,0,0,0,0
+open-counted,4,0,1,0,0

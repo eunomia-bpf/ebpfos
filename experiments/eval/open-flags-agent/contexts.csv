@@ -1,0 +1,5 @@
+arm,image_sha256,cpus,memory_MiB,actual_clock_before,actual_clock_after,pricing_clock,scope
+open-native,27227735e91ad8f9da4fd490649769755394c900913b239cbdfbdaf458a0d49e,4,2048,tsc,tsc,CLOCK_MONOTONIC_RAW,global; native-entry task image; inherited 2048 subprogram cap
+open-forward,27227735e91ad8f9da4fd490649769755394c900913b239cbdfbdaf458a0d49e,4,2048,tsc,tsc,CLOCK_MONOTONIC_RAW,global; native-entry task image; inherited 2048 subprogram cap
+open-reverse,27227735e91ad8f9da4fd490649769755394c900913b239cbdfbdaf458a0d49e,4,2048,tsc,tsc,CLOCK_MONOTONIC_RAW,global; native-entry task image; inherited 2048 subprogram cap
+open-counted,27227735e91ad8f9da4fd490649769755394c900913b239cbdfbdaf458a0d49e,4,2048,tsc,tsc,CLOCK_MONOTONIC_RAW,global; native-entry task image; inherited 2048 subprogram cap

@@ -1,0 +1,21 @@
+arm,target,phase,version,jobs,median_ns,min_ns,max_ns,scope
+open-native,open,0,0,12,4096687.5,1499622,14107111,full BusyBox application wall; counted is never priced
+open-native,open,1,0,12,1779653.0,1507242,4682030,full BusyBox application wall; counted is never priced
+open-native,open,2,0,12,2172536.5,1813408,3551795,full BusyBox application wall; counted is never priced
+open-native,open,3,0,12,2127190.5,1636515,3001764,full BusyBox application wall; counted is never priced
+open-native,open,4,0,12,1891425.0,1590944,7849647,full BusyBox application wall; counted is never priced
+open-forward,open,0,0,12,3764446.0,2164579,19738750,full BusyBox application wall; counted is never priced
+open-forward,open,1,1,12,2262766.0,1930224,5616018,full BusyBox application wall; counted is never priced
+open-forward,open,2,0,12,1967189.5,1814702,3688055,full BusyBox application wall; counted is never priced
+open-forward,open,3,2,12,2152663.5,1905164,2669181,full BusyBox application wall; counted is never priced
+open-forward,open,4,0,12,2036036.0,1883393,7811478,full BusyBox application wall; counted is never priced
+open-reverse,open,0,0,12,2463650.0,1869431,7705321,full BusyBox application wall; counted is never priced
+open-reverse,open,1,2,12,2442359.0,1861991,5512123,full BusyBox application wall; counted is never priced
+open-reverse,open,2,0,12,1905107.5,1798810,27193965,full BusyBox application wall; counted is never priced
+open-reverse,open,3,1,12,1850411.0,1802770,3912427,full BusyBox application wall; counted is never priced
+open-reverse,open,4,0,12,1863152.0,1803871,3489518,full BusyBox application wall; counted is never priced
+open-counted,open,0,0,2,5698336.5,2455004,8941669,full BusyBox application wall; counted is never priced
+open-counted,open,1,1,2,4344741.5,2739251,5950232,full BusyBox application wall; counted is never priced
+open-counted,open,2,0,2,7493816.5,1944673,13042960,full BusyBox application wall; counted is never priced
+open-counted,open,3,2,2,6382487.0,2337472,10427502,full BusyBox application wall; counted is never priced
+open-counted,open,4,0,2,3742438.0,2943005,4541871,full BusyBox application wall; counted is never priced

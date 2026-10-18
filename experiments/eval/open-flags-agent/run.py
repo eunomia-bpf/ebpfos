@@ -83,7 +83,7 @@ def run(arm):
  s=json.loads(STATE.read_text());raw=Path(s['raw']);w=Path(s['build']);label='open-'+arm;assert not(raw/'kvm'/label).exists(),'retain actual attempt'
  if arm in ['forward','reverse']:
   b=raw/'kvm/open-counted';assert int(gzip.decompress((b/'controller.rc.gz').read_bytes()))==0
-  a=list(csv.DictReader(gzip.decompress((b/'application-counts.csv.gz').read_bytes()).decode().splitlines()))
+  a=list(csv.DictReader(gzip.decompress((b/'timed-application-counts.csv.gz').read_bytes()).decode().splitlines()))
   for version,key in [(1,'original_calls'),(2,'proposed_calls')]:assert all(int(r[key])>0 for r in a if int(r['active_version'])==version)
  sys.path.insert(0,str(w/'source/experiments/rt-live'));from component_run import guest
  files={n:w/n for n in ['controller','manager.o','observer.o','v0.o','v1.o','fields.tsv','site.json','sample-plan.json']}

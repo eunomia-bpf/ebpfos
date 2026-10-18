@@ -1,0 +1,9 @@
+arm,function,version,cpu,calls
+open-counted,build_open_flags,1,0,303
+open-counted,build_open_flags,1,1,0
+open-counted,build_open_flags,1,2,0
+open-counted,build_open_flags,1,3,0
+open-counted,build_open_flags,2,0,303
+open-counted,build_open_flags,2,1,0
+open-counted,build_open_flags,2,2,0
+open-counted,build_open_flags,2,3,0

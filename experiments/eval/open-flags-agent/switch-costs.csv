@@ -1,0 +1,4 @@
+kind,requests,median_ns,min_ns,max_ns,scope
+activate,4,2892310.5,1374621,11745267,global API plus journal receipt; not isolated kernel patch pause
+restore,4,4950867.0,1196136,8737129,global API plus journal receipt; not isolated kernel patch pause
+sham,6,2100.0,1770,2701,global API plus journal receipt; not isolated kernel patch pause

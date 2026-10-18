@@ -1,0 +1,21 @@
+arm,target,phase,version,windows,units_per_window,median_ns,p95_ns,scope
+open-native,open,0,0,21,4096,466.865478515625,533.788330078125,complete read-only open+close pair; not isolated helper or binding
+open-native,open,1,0,21,4096,469.677978515625,513.817138671875,complete read-only open+close pair; not isolated helper or binding
+open-native,open,2,0,21,4096,487.229736328125,602.158935546875,complete read-only open+close pair; not isolated helper or binding
+open-native,open,3,0,21,4096,730.8359375,766.962158203125,complete read-only open+close pair; not isolated helper or binding
+open-native,open,4,0,21,4096,491.519287109375,637.022705078125,complete read-only open+close pair; not isolated helper or binding
+open-forward,open,0,0,21,4096,474.009765625,503.168212890625,complete read-only open+close pair; not isolated helper or binding
+open-forward,open,1,1,21,4096,482.132568359375,511.4228515625,complete read-only open+close pair; not isolated helper or binding
+open-forward,open,2,0,21,4096,475.714111328125,1169.384765625,complete read-only open+close pair; not isolated helper or binding
+open-forward,open,3,2,21,4096,479.55908203125,540.544677734375,complete read-only open+close pair; not isolated helper or binding
+open-forward,open,4,0,21,4096,470.318359375,525.304931640625,complete read-only open+close pair; not isolated helper or binding
+open-reverse,open,0,0,21,4096,474.217041015625,488.5947265625,complete read-only open+close pair; not isolated helper or binding
+open-reverse,open,1,2,21,4096,465.608642578125,528.8056640625,complete read-only open+close pair; not isolated helper or binding
+open-reverse,open,2,0,21,4096,469.744140625,505.25537109375,complete read-only open+close pair; not isolated helper or binding
+open-reverse,open,3,1,21,4096,472.656982421875,506.83740234375,complete read-only open+close pair; not isolated helper or binding
+open-reverse,open,4,0,21,4096,468.902099609375,535.715087890625,complete read-only open+close pair; not isolated helper or binding
+open-counted,open,0,0,2,64,469.46875,497.671875,complete read-only open+close pair; not isolated helper or binding
+open-counted,open,1,1,2,64,508.90625,545.0,complete read-only open+close pair; not isolated helper or binding
+open-counted,open,2,0,2,64,447.125,448.453125,complete read-only open+close pair; not isolated helper or binding
+open-counted,open,3,2,2,64,491.7265625,523.609375,complete read-only open+close pair; not isolated helper or binding
+open-counted,open,4,0,2,64,477.4296875,509.703125,complete read-only open+close pair; not isolated helper or binding

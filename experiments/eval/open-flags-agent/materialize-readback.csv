@@ -1,0 +1,6 @@
+role,bytes,byte_identical,new_KVM_or_compiler_calls
+original_IR,16120,True,0
+original_object,10912,True,0
+proposal_IR,17676,True,0
+proposal_object,12360,True,0
+fields,165,True,0

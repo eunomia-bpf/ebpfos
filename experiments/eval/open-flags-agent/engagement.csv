@@ -1,0 +1,3 @@
+target,function,version,active_application_windows,positive_application_windows,application_window_calls,total_counted_calls,timed_application_calls,positive_timed_windows,application_engaged,scope
+open,build_open_flags,1,2,2,170,303,138,2,1,separate counted guest; outer includes validation; timed snapshots exclude validation; global scope
+open,build_open_flags,2,2,2,170,303,138,2,1,separate counted guest; outer includes validation; timed snapshots exclude validation; global scope

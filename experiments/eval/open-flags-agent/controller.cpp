@@ -18,12 +18,25 @@ static bool extracted(const std::string &directory){
 }
 // Both processes are the installed unmodified BusyBox tar. The launcher sets
 // the declared pipe size and validates every extracted file outside pricing.
+#ifdef WK_APPLICATION_COUNTS
+static RtObserver *timed_observer=nullptr;
+static std::ofstream *timed_counts=nullptr;
+static unsigned timed_version=0;
+#endif
 static int tar_job(unsigned job,uint64_t &elapsed){
  std::string directory="/tmp/out"+std::to_string(job);if(mkdir(directory.c_str(),0700))return 10;
+#ifdef WK_APPLICATION_COUNTS
+ unsigned long long before[2]{},after[2]{};
+ if(!timed_observer||!timed_observer->count_snapshot(1,before[0])||!timed_observer->count_snapshot(2,before[1]))return 40;
+#endif
  auto begin=ns();int pipes[2];if(pipe(pipes)||fcntl(pipes[0],F_SETPIPE_SZ,65536)!=65536)return 11;
  pid_t producer=fork();if(!producer){if(dup2(pipes[1],1)<0)_exit(12);::close(pipes[0]);::close(pipes[1]);execl("/bin/busybox","busybox","tar","-cf","-","-C","/tmp/input",".",nullptr);_exit(13);}
  pid_t consumer=fork();if(!consumer){if(dup2(pipes[0],0)<0)_exit(14);::close(pipes[0]);::close(pipes[1]);execl("/bin/busybox","busybox","tar","-xf","-","-C",directory.c_str(),nullptr);_exit(15);}
  ::close(pipes[0]);::close(pipes[1]);int a=waited(producer),b=waited(consumer);elapsed=ns()-begin;
+#ifdef WK_APPLICATION_COUNTS
+ if(!timed_observer->count_snapshot(1,after[0])||!timed_observer->count_snapshot(2,after[1])||after[0]<before[0]||after[1]<before[1])return 41;
+ *timed_counts<<job<<','<<timed_version<<','<<after[0]-before[0]<<','<<after[1]-before[1]<<'\n';timed_counts->flush();
+#endif
  return a||b||!extracted(directory)?16:0;
 }
 static int exec_job(uint64_t &elapsed){
@@ -60,12 +73,16 @@ int main(int argc,char **argv){
  }
  auto qualified=ns();std::ofstream("/output/qualification.csv")<<"elapsed_ns\n"<<qualified-round_begin<<'\n';
 #ifdef WK_APPLICATION_COUNTS
+ std::ofstream timed("/output/timed-application-counts.csv");timed<<"job,active_version,original_calls,proposed_calls\n";timed_observer=&observer;timed_counts=&timed;
  std::ofstream application_counts("/output/application-counts.csv");application_counts<<"phase,active_version,repeat,original_calls,proposed_calls\n";
 #endif
  auto select=[&](unsigned phase,unsigned desired){
   if(native)desired=0;
   if(!native&&!code(manager,r,journal,patches,c,active,"before-"+std::to_string(phase)))return false;
   r.operation=1;r.from=active;r.to=desired;auto begin=ns();int rc=native?0:request(manager,r,journal,"select-"+std::to_string(phase));auto end=ns();requests<<phase<<','<<active<<','<<desired<<','<<end-begin<<','<<rc<<",global API plus journal receipt wall\n";requests.flush();if(rc)return false;active=desired;
+#ifdef WK_APPLICATION_COUNTS
+  timed_version=active;
+#endif
   return native||code(manager,r,journal,patches,c,active,"after-"+std::to_string(phase));
  };
  std::vector<uint64_t> times[5];unsigned sequence=0;int fds[2];if(pipe(fds))return 22;

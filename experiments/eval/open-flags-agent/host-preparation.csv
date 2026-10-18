@@ -1,30 +1,34 @@
 attempt,rc,wall_ns,scope
-compiler-controls.json.gz,0,1718848639,host preparation only; all attempts paid; no KVM outcome
-compose.json.gz,0,18743568,host preparation only; all attempts paid; no KVM outcome
-controller-build.json.gz,0,4875300582,host preparation only; all attempts paid; no KVM outcome
-counted-controller-build.json.gz,0,4775992266,host preparation only; all attempts paid; no KVM outcome
-emit-0.json.gz,0,26643400,host preparation only; all attempts paid; no KVM outcome
-emit-1.json.gz,0,30801996,host preparation only; all attempts paid; no KVM outcome
-entry-abi-0.json.gz,0,71934807,host preparation only; all attempts paid; no KVM outcome
-entry-abi-1.json.gz,0,67429733,host preparation only; all attempts paid; no KVM outcome
-entry-site-build.json.gz,0,3559314938,host preparation only; all attempts paid; no KVM outcome
-entry-site.json.gz,0,187279442,host preparation only; all attempts paid; no KVM outcome
-fields.json.gz,0,140676037,host preparation only; all attempts paid; no KVM outcome
-image-link.json.gz,0,143708070,host preparation only; all attempts paid; no KVM outcome
-initial-entry-site-build.json.gz,1,1843227605,host preparation only; all attempts paid; no KVM outcome
-initial-runtime358-compose.json.gz,0,18791448,host preparation only; all attempts paid; no KVM outcome
-initial-runtime358-emit-0.json.gz,0,33302038,host preparation only; all attempts paid; no KVM outcome
-initial-runtime358-emit-1.json.gz,0,33131135,host preparation only; all attempts paid; no KVM outcome
-initial-runtime358-entry-abi-0.json.gz,0,68276870,host preparation only; all attempts paid; no KVM outcome
-initial-runtime358-entry-abi-1.json.gz,0,70015366,host preparation only; all attempts paid; no KVM outcome
-initial-runtime358-entry-site.json.gz,0,102387455,host preparation only; all attempts paid; no KVM outcome
-initial-runtime358-fields.json.gz,0,137134692,host preparation only; all attempts paid; no KVM outcome
-initial-runtime358-image-link.json.gz,0,174140676,host preparation only; all attempts paid; no KVM outcome
-initial-runtime358-opt-0.json.gz,0,35267279,host preparation only; all attempts paid; no KVM outcome
-initial-runtime358-opt-1.json.gz,0,30406278,host preparation only; all attempts paid; no KVM outcome
-manager-build.json.gz,0,58454597,host preparation only; all attempts paid; no KVM outcome
-observer-build.json.gz,0,45537910,host preparation only; all attempts paid; no KVM outcome
-opt-0.json.gz,0,27120960,host preparation only; all attempts paid; no KVM outcome
-opt-1.json.gz,0,36263339,host preparation only; all attempts paid; no KVM outcome
-reserved-old-site-stop.json.gz,0,128482375,host preparation only; all attempts paid; no KVM outcome
-specializer-build.json.gz,0,6779368245,host preparation only; all attempts paid; no KVM outcome
+compiler-controls.json.gz,0,1718848639,host preparation/diagnostic; all attempts paid; not guest qualification
+compose.json.gz,0,18743568,host preparation/diagnostic; all attempts paid; not guest qualification
+controller-build.json.gz,0,4875300582,host preparation/diagnostic; all attempts paid; not guest qualification
+counted-controller-build.json.gz,0,5252029463,host preparation/diagnostic; all attempts paid; not guest qualification
+emit-0.json.gz,0,26643400,host preparation/diagnostic; all attempts paid; not guest qualification
+emit-1.json.gz,0,30801996,host preparation/diagnostic; all attempts paid; not guest qualification
+entry-abi-0.json.gz,0,71934807,host preparation/diagnostic; all attempts paid; not guest qualification
+entry-abi-1.json.gz,0,67429733,host preparation/diagnostic; all attempts paid; not guest qualification
+entry-site-build.json.gz,0,3559314938,host preparation/diagnostic; all attempts paid; not guest qualification
+entry-site.json.gz,0,187279442,host preparation/diagnostic; all attempts paid; not guest qualification
+fields.json.gz,0,140676037,host preparation/diagnostic; all attempts paid; not guest qualification
+image-link.json.gz,0,143708070,host preparation/diagnostic; all attempts paid; not guest qualification
+initial-counted-controller-build.json.gz,0,4775992266,host preparation/diagnostic; all attempts paid; not guest qualification
+initial-entry-site-build.json.gz,1,1843227605,host preparation/diagnostic; all attempts paid; not guest qualification
+initial-image-fresh-site-readback.json.gz,0,,host preparation/diagnostic; all attempts paid; not guest qualification
+initial-reader-stop.json.gz,1,,host preparation/diagnostic; all attempts paid; not guest qualification
+initial-runtime358-compose.json.gz,0,18791448,host preparation/diagnostic; all attempts paid; not guest qualification
+initial-runtime358-emit-0.json.gz,0,33302038,host preparation/diagnostic; all attempts paid; not guest qualification
+initial-runtime358-emit-1.json.gz,0,33131135,host preparation/diagnostic; all attempts paid; not guest qualification
+initial-runtime358-entry-abi-0.json.gz,0,68276870,host preparation/diagnostic; all attempts paid; not guest qualification
+initial-runtime358-entry-abi-1.json.gz,0,70015366,host preparation/diagnostic; all attempts paid; not guest qualification
+initial-runtime358-entry-site.json.gz,0,102387455,host preparation/diagnostic; all attempts paid; not guest qualification
+initial-runtime358-fields.json.gz,0,137134692,host preparation/diagnostic; all attempts paid; not guest qualification
+initial-runtime358-image-link.json.gz,0,174140676,host preparation/diagnostic; all attempts paid; not guest qualification
+initial-runtime358-opt-0.json.gz,0,35267279,host preparation/diagnostic; all attempts paid; not guest qualification
+initial-runtime358-opt-1.json.gz,0,30406278,host preparation/diagnostic; all attempts paid; not guest qualification
+manager-build.json.gz,0,58454597,host preparation/diagnostic; all attempts paid; not guest qualification
+native-caller.json.gz,0,81589588,host preparation/diagnostic; all attempts paid; not guest qualification
+observer-build.json.gz,0,45537910,host preparation/diagnostic; all attempts paid; not guest qualification
+opt-0.json.gz,0,27120960,host preparation/diagnostic; all attempts paid; not guest qualification
+opt-1.json.gz,0,36263339,host preparation/diagnostic; all attempts paid; not guest qualification
+reserved-old-site-stop.json.gz,0,128482375,host preparation/diagnostic; all attempts paid; not guest qualification
+specializer-build.json.gz,0,6779368245,host preparation/diagnostic; all attempts paid; not guest qualification

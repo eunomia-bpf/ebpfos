@@ -7,3 +7,4 @@ original,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-open-flags-agen
 proposal,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-open-flags-agent-20261018T074124Z/v1.o,a8e3460a69ce8153f0aeaf0825fa3dc168ab55291064f227a6d6466a470d160f,12360
 compiler,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-open-flags-agent-20261018T074124Z/specialize,b83ef9c115b7842eb5c25bab6c5eea12278785ac22a9bb93f62dddf413dc01f9,75648
 entry_site_reader,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-open-flags-agent-20261018T074124Z/entry-points,0548165c48685473670dd9cbadbcd6d314811be807a72903ff4e12150ffa8196,2047088
+counted_controller,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-open-flags-agent-20261018T074124Z/controller-counted,40a1235e61b1a93bd0b462a02448190b813545fac34a10760209d9d334bb4a83,6977848

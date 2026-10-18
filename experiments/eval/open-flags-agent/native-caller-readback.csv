@@ -1,0 +1,2 @@
+caller,target,out_of_line_call,scope
+do_sys_openat2,build_open_flags,True,actual trial image disassembly; not execution or branch-eligibility proof

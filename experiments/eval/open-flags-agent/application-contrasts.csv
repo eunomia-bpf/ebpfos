@@ -1,0 +1,5 @@
+arm,target,version,application_median_ns,native_neighbors_median_ns,ratio_to_native_neighbors,paired_median_gain,ratio_to_unchanged,wins_against_faster_native_and_unchanged,kept,scope
+open-forward,open,1,2262766.0,1967189.5,1.150253191164349,-0.13972275156774538,1.0,,,global whole application; separate counted copy engaged
+open-forward,open,2,2152663.5,1913543.0,1.1249621774896097,-0.1371822698421825,0.9513416323207967,1,0,global whole application; separate counted copy engaged
+open-reverse,open,1,1850411.0,1840971.0,1.005127728790948,-0.02199458391351261,1.0,,,global whole application; separate counted copy engaged
+open-reverse,open,2,2442359.0,1895022.5,1.2888284967592734,-0.25832042339497996,1.3199008220335915,1,0,global whole application; separate counted copy engaged

@@ -1,0 +1,13 @@
+arm,version,function,compiled,own_body_admitted,complete_load_admitted,processed_insns,limit,attribution,all_eBPF_closure
+open-forward,original,__wk_load_component,1,1,1,375,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+open-forward,original,build_open_flags,1,1,1,375,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+open-forward,proposed,__wk_load_component,1,1,1,422,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+open-forward,proposed,build_open_flags,1,1,1,422,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+open-reverse,original,__wk_load_component,1,1,1,375,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+open-reverse,original,build_open_flags,1,1,1,375,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+open-reverse,proposed,__wk_load_component,1,1,1,422,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+open-reverse,proposed,build_open_flags,1,1,1,422,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+open-counted,original,__wk_load_component,1,1,1,375,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+open-counted,original,build_open_flags,1,1,1,375,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+open-counted,proposed,__wk_load_component,1,1,1,422,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+open-counted,proposed,build_open_flags,1,1,1,422,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries

@@ -1,0 +1,5 @@
+arm,errors,native,counted,reverse,samples,future_jobs,keep,round_ns,clock
+open-native,0,1,0,0,12,100,0,678828525,CLOCK_MONOTONIC_RAW
+open-forward,0,0,0,0,12,100,0,1124965556,CLOCK_MONOTONIC_RAW
+open-reverse,0,0,0,1,12,100,0,1297893625,CLOCK_MONOTONIC_RAW
+open-counted,0,0,1,0,2,2,0,776125933,CLOCK_MONOTONIC_RAW
