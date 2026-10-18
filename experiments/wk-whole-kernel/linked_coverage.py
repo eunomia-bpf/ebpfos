@@ -513,6 +513,15 @@ def resident_task_sources(root):
         analysis=root/(name+'-analysis.md')
         if analysis.exists():yield name,component,analysis
 
+def named_lane_sources(root):
+    """Find checked receipt directories below a lane's experiment, at any depth."""
+    for path in sorted(root.glob('*/**/live/functions.csv')):
+        experiment=next(parent for parent in path.parents if parent.parent==root)
+        name='-'.join(path.parent.parent.relative_to(root).parts)
+        analysis=next((parent/'analysis.md'for parent in path.parents
+                       if parent.is_relative_to(experiment)and(parent/'analysis.md').is_file()),experiment/'analysis.md')
+        yield name,path,analysis
+
 def collect():
     inventory={r['function']:r for r in rows(INVENTORY,'\t')};assert len(inventory)==20965
     cuts=rows(ROOT/'experiments/wk-module-cut/large-members.csv')
@@ -559,13 +568,13 @@ def collect():
         except (OSError,ValueError,KeyError,AssertionError)as e:
             pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused RT named source cohort',detail=type(e).__name__));continue
         add('RT-named-'+cohort,'RT',path,analysis,run,ff,mm,named_cohort_observations(path.parent,ff))
-    for path in sorted((ROOT/'experiments/u-imports').glob('*/live/functions.csv')):
+    for name,path,analysis in named_lane_sources(ROOT/'experiments/u-imports'):
         try:ff,mm=checked_cohort(path.parent)
         except (OSError,ValueError,KeyError,AssertionError)as e:
             pending.append(dict(source=str(path.relative_to(ROOT)),status='not a complete checked real-entry cohort',detail=type(e).__name__));continue
-        parent=path.parent.parent;analysis=parent/'analysis.md';run=cohort_run(analysis,path,pending)
+        run=cohort_run(analysis,path,pending)
         if run is None:continue
-        add('U-'+parent.name,'U',path,analysis,run,ff,mm,named_cohort_observations(path.parent,ff))
+        add('U-'+name,'U',path,analysis,run,ff,mm,named_cohort_observations(path.parent,ff))
     for path in sorted((ROOT/'experiments/u-imports').glob('*/live/summaries.csv')):
         if(path.parent/'functions.csv').exists():continue
         parent=path.parent.parent;analysis=parent/'analysis.md';run=cohort_run(analysis,path,pending)
@@ -575,15 +584,14 @@ def collect():
         normalizations[parent.name]=records
         add('U-'+parent.name,'U',path.parent/'compiled-linked.csv',analysis,records['source'][0]['source_run'],ff,mm,[r['function']for r in ff if r['execution_hits']>0])
     # Scoped applications use the same checked runtime receipts in every lane.
-    for lane,prefix in [('wk-whole-kernel','WK'),('p-asm-files','P')]:
-        for path in sorted((ROOT/'experiments'/lane).glob('*/live/functions.csv')):
+    for lane,prefix in [('wk-whole-kernel','WK'),('p-asm-files','P'),('eval','WK-EV')]:
+        for name,path,analysis in named_lane_sources(ROOT/'experiments'/lane):
             try:ff,mm=checked_cohort(path.parent)
             except (OSError,ValueError,KeyError,AssertionError)as e:
                 pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused '+prefix+' runtime cohort',detail=type(e).__name__));continue
-            parent=path.parent.parent;analysis=parent/'analysis.md'
             run=cohort_run(analysis,path,pending)
             if run is None:continue
-            add(prefix+'-'+parent.name,prefix,path,analysis,run,ff,mm,
+            add(prefix+'-'+name,prefix,path,analysis,run,ff,mm,
                 [r['function']for r in ff if r.get('execution_hits','').isdigit()and int(r['execution_hits'])>0])
     # Latest P catalog contract family supersedes its earlier 11/10-entry sets.
     p=ROOT/'experiments/p-asm-files/boundary-contract-composition-20261017';pp=rows(p/'scheduler-links.csv');assert all(r['linked_together']=='1'and r['individually_observed']=='0'for r in pp)

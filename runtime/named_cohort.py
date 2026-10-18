@@ -118,6 +118,10 @@ def checked_session_tables(directory):
  assert len(actual)==len(expected)and{int(r['command'])for r in actual}==expected
  assert all(r['rc']=='0'and r['bytes']==native[0]['bytes']and r['sha256']==native[0]['sha256']for r in actual)
  patches=rows(directory/'entry-bytes.csv');direct=set();restored=set()
+ loaded=rows(directory/'loaded-targets.csv')if(directory/'loaded-targets.csv').exists()else None
+ if loaded is not None:
+  assert all(r['function']in names and r['load_rc']=='0'and int(r['program_fd'])>0 and int(r['jit_bytes'])>0 for r in loaded)
+  assert len({(r['function'],r['dump_prefix'])for r in loaded})==len(loaded)
  for r in patches:
   assert r['matched']in TRUE
   if r['function']not in names:continue
@@ -125,7 +129,11 @@ def checked_session_tables(directory):
   if target:
    word=int(r['word0']).to_bytes(8,'little');offset=int.from_bytes(word[1:5],'little',signed=True)
    assert word[0]==0xe9 and int(r['trace_address'])+5+offset==target
-   assert str(target)==next(f['first_target']for f in functions if f['function']==r['function'])
+   if loaded is None:
+    assert str(target)==next(f['first_target']for f in functions if f['function']==r['function'])
+   else:
+    matches=[v for v in loaded if v['function']==r['function']and v['dump_prefix']==r['dump_prefix']]
+    assert len(matches)==1 and matches[0]['target']==str(target)
    direct.add(r['function'])
   else:restored.add(r['function'])
  assert direct==restored==names
@@ -136,6 +144,7 @@ def checked_session_tables(directory):
  for f in functions:
   name=f['function'];assert f['execution_hits']==(str(counts[name])if name in observed else'not measured')
   writes=[r for r in patches if r['function']==name];assert writes[-1]['target']=='0'
+  assert f['first_target']==next(r['target']for r in writes if int(r['target']))
   assert len({(r['word0'],r['word1'])for r in writes if r['target']=='0'})==1
   assert any(o.get('applied')and o['errno']==0 and o['function']==name and o['stage']=='current_image_verified'for r in replies for o in r.get('functions',[]))
  return functions,dict(functions=len(names),entry_byte_checks=len(patches),decoded_nonzero_targets=sum(int(r['target'])>0 for r in patches),controller_errors=0,normal_restored=len(names),named_workload_windows=len(workload),forced_failure_guests=0)
@@ -169,6 +178,22 @@ def collect_session(run,ready,directory):
   first=next(r for r in patches if r['function']==name and int(r['target']))
   functions.append(dict(function=name,module=catalog[name]['module'],linked=1,first_target=first['target'],trace_address=first['trace_address'],jit_version=1,execution_hits=hits[name]if name in observed else'not measured',per_function_differential='not measured',per_call_median_ns='',per_call_tail_ns=''))
  write(directory/'functions.csv',functions)
+ # A new catalog offer can load another copy of the same function. Bind
+ # its entry readback to that copy's actual successful loader/export record;
+ # the first copy's address cannot describe subsequent publications.
+ targets={name:{r['target']for r in patches if r['function']==name and int(r['target'])}for name in largest}
+ if any(len(values)>1 for values in targets.values()):
+  loaded=[]
+  for name,prefix in sorted({(r['function'],r['dump_prefix'])for r in patches if r['function']in largest and int(r['target'])}):
+   stem=Path(prefix).name
+   exports=list(csv.DictReader(io.StringIO(read(base/(stem+'.exports.csv.gz')).decode())))
+   attempts=list(csv.DictReader(io.StringIO(read(base/(stem+'.load-attempts.csv.gz')).decode())))
+   export=[r for r in exports if r['function']==name];assert len(export)==1
+   attempt=attempts[-1];assert attempt['load_rc']=='0'
+   loaded.append(dict(function=name,dump_prefix=prefix,target=export[0]['address'],
+                      btf_id=export[0]['btf_id'],jit_bytes=export[0]['jit_bytes'],
+                      load_rc=attempt['load_rc'],program_fd=attempt['program_fd']))
+  write(directory/'loaded-targets.csv',loaded)
  checked=checked_session_tables(directory);write(directory/'readback.csv',[dict(metric=k,value=v)for k,v in checked[1].items()])
  return checked
 

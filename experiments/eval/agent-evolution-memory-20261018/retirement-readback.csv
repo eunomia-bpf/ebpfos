@@ -1,0 +1,2 @@
+normalized_guest_directories_removed,original_guest_output_archives,primary_tables_replayed_after_removal,owned_build_absent,pushed_analyses_and_CSVs_checked,compiler_calls,KVM_calls
+10,10,56,True,87,0,0

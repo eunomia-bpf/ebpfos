@@ -30,3 +30,15 @@ At review, ask whether the image table is running, which largest cluster changed
 
 
 The [October17 PoC8 route review](../../experiments/eval/agent-evolution/acceptance/route-review.csv) stops additional native-profile variants:matched costs and counterexamples were measured,but unresolved native closure/binding/pause scopes and0 new linked names leave acceptance open. Instead,WK selects11 actual scheduler logic admissions with earlier emitted preparation and no checked link receipt;fresh ordinary runtime preparation emits8 and refuses3. [Named candidates/preparation](../../experiments/wk-whole-kernel/ready-scheduler/analysis.md) keep this application tied to the measured compiled/unlinked gap. Preparation is not a new admission,link or execution;the following runtime must supply the actual headline delta. Raw:`results/wk-ready-scheduler-20261017T153719Z/`.
+
+On October18, U's pushed pointer-union run had27 checked bindings, two new names
+and16 actual `put_pipe_info` calls, but WK's headline stayed3,568 because discovery
+only searched one directory depth. The actual receipts lived under
+`union-pointer-writers-20261018/live/live/`. Discovery now walks nested named
+cohorts, locates their analysis and applies the unchanged full entry/load/restore
+reader before deduplicating names. The [source cohort](../../experiments/u-imports/union-pointer-writers-20261018/analysis.md)
+adds exactly two names; it is not a new KVM run or simultaneous residency.
+The [memory caller composition](../../experiments/eval/agent-evolution-memory-20261018/callers/analysis.md)
+then adds two actual newly linked callers rather than ending at the one-function
+policy pilot. A new real-cohort regression test also corrupts an entry target
+and confirms that recursive discovery does not relax receipt checking.

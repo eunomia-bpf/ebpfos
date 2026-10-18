@@ -1,0 +1,5 @@
+function,dump_prefix,target,btf_id,jit_bytes,load_rc,program_fd
+can_vma_merge_left,/output/session-0/candidate1,18446744072098939300,22,430,0,9
+can_vma_merge_left,/output/session-0/candidate5,18446744072098945776,22,430,0,40
+can_vma_merge_right,/output/session-0/candidate3,18446744072098942364,22,566,0,26
+can_vma_merge_right,/output/session-0/candidate7,18446744072098949876,22,566,0,55

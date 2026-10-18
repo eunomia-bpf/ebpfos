@@ -5,6 +5,25 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_nested_named_lane_receipts_add_actual_links_and_keep_byte_checks(self):
+        root=coverage.ROOT/'experiments/u-imports'
+        expected=root/'union-pointer-writers-20261018/live/live/functions.csv'
+        sources=list(coverage.named_lane_sources(root))
+        matches=[r for r in sources if r[1]==expected]
+        self.assertEqual(len(matches),1)
+        self.assertEqual(matches[0][2],root/'union-pointer-writers-20261018/analysis.md')
+        functions,metrics=coverage.checked_cohort(expected.parent)
+        self.assertEqual(metrics['functions'],27)
+        self.assertTrue({'__ns_common_init','put_pipe_info'}<={r['function']for r in functions})
+        self.assertEqual(sum(int(r['execution_hits'])for r in functions if r['function']=='put_pipe_info'),16)
+        with tempfile.TemporaryDirectory()as d:
+            target=Path(d)/'live';shutil.copytree(expected.parent,target)
+            rows=coverage.rows(target/'entry-bytes.csv')
+            row=next(r for r in rows if int(r['target']))
+            row['target']=str(int(row['target'])+1)
+            coverage.write(target/'entry-bytes.csv',rows)
+            with self.assertRaises(AssertionError):coverage.checked_cohort(target)
+
     def test_new_live_csv_before_analysis_does_not_stop_other_cohort_refreshes(self):
         analysis=coverage.ROOT/'experiments/u-imports/write-once-proof-20261018/analysis.md'
         read=Path.read_text

@@ -1,0 +1,7 @@
+round,arm,future_jobs,selection,jobs_while_linked,median_job_ns,p95_job_ns,total_job_ns,min_timed_vmas,max_timed_vmas,functional_passes,clock,scope
+round1,native-before,5000,native,0,17399920.0,20904518,91384140096,31,31,5000,CLOCK_MONOTONIC_RAW,separate observer-free boots; complete application jobs; no per-call counter
+round1,priced,5000,native,0,17555045.0,22947220,93122138888,31,31,5000,CLOCK_MONOTONIC_RAW,separate observer-free boots; complete application jobs; no per-call counter
+round1,native-after,5000,native,0,17627252.5,22151275,92326136806,31,31,5000,CLOCK_MONOTONIC_RAW,separate observer-free boots; complete application jobs; no per-call counter
+round2,native-before,5000,native,0,17440972.5,21467898,91748444131,31,31,5000,CLOCK_MONOTONIC_RAW,separate observer-free boots; complete application jobs; no per-call counter
+round2,priced,5000,proposal,5000,11137698.0,13281450,57666900852,33,33,5000,CLOCK_MONOTONIC_RAW,separate observer-free boots; complete application jobs; no per-call counter
+round2,native-after,5000,native,0,17413495.5,20141150,90419296967,31,31,5000,CLOCK_MONOTONIC_RAW,separate observer-free boots; complete application jobs; no per-call counter

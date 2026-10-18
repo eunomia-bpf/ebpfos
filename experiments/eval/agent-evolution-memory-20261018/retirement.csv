@@ -1,0 +1,12 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-agent-evolution-memory-20261018T212833Z/kvm/counted,duplicate normalized guest export;original packed output and serial retained,21125,86634496,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-evolution-memory-20261018T212833Z/kvm/native-after,duplicate normalized guest export;original packed output and serial retained,21053,86339584,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-evolution-memory-20261018T212833Z/kvm/native-before,duplicate normalized guest export;original packed output and serial retained,21053,86339584,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-evolution-memory-20261018T212833Z/kvm/priced,duplicate normalized guest export;original packed output and serial retained,21119,86609920,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-evolution-memory-20261018T212833Z/resource-control/pair/compiled,duplicate normalized guest export;original packed output and serial retained,47,196608,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-evolution-memory-20261018T212833Z/resource-control/pair/native,duplicate normalized guest export;original packed output and serial retained,10,45056,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-evolution-memory-20261018T212833Z/round2/kvm/counted,duplicate normalized guest export;original packed output and serial retained,21125,86634496,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-evolution-memory-20261018T212833Z/round2/kvm/native-after,duplicate normalized guest export;original packed output and serial retained,21053,86339584,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-evolution-memory-20261018T212833Z/round2/kvm/native-before,duplicate normalized guest export;original packed output and serial retained,21053,86339584,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-evolution-memory-20261018T212833Z/round2/kvm/priced,duplicate normalized guest export;original packed output and serial retained,21125,86634496,"allocated path bytes,not unique storage or net reclamation"
+.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z,pushed archived owned study build,189,30048256,"allocated path bytes,not unique storage or net reclamation"

@@ -1,0 +1,5 @@
+function,version,slot,rc
+can_vma_merge_left,1,0,0
+can_vma_merge_right,1,1,0
+can_vma_merge_left,1,0,0
+can_vma_merge_right,1,1,0

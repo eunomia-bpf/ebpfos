@@ -1,0 +1,3 @@
+check,tests,status
+shared named cohort including four loaded-copy negative controls,4,pass
+whole-image linked union including nested real U cohort and corrupt-entry control,26,pass

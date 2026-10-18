@@ -1,0 +1,7 @@
+arm,variant,mode,pid,allocations_freed,remaining_user_page_vmas,final_locked_kb,base_vmas,final_vmas,counter,data_ok,unlock_zeroed
+native,native,explicit-unlock,62,1,0,0,29,29,4608,1,1
+compiled,native,explicit-unlock,62,1,0,0,29,29,4608,1,1
+compiled,original,explicit-unlock,68,1,0,0,29,29,4608,1,1
+compiled,native,explicit-unlock,74,1,0,0,29,29,4608,1,1
+compiled,policy64,explicit-unlock,80,1,0,0,29,29,4608,1,1
+compiled,native,explicit-unlock,86,1,0,0,29,29,4608,1,1

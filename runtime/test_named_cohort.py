@@ -4,6 +4,21 @@ from pathlib import Path
 from runtime.named_cohort import checked_tables,rows,write
 SOURCE=Path(__file__).resolve().parents[1]/'experiments/p-asm-files/binding-next-20261018/live'
 class NamedCohort(unittest.TestCase):
+ def test_multiple_loaded_copies_require_actual_export_and_load_receipts(self):
+  source=SOURCE.parents[2]/'eval/agent-evolution-memory-20261018/callers/live'
+  functions,metrics=checked_tables(source)
+  self.assertEqual(len(functions),2)
+  self.assertEqual(metrics['decoded_nonzero_targets'],4)
+  self.assertEqual(len(rows(source/'loaded-targets.csv')),4)
+  changes=[lambda data:data.pop(),
+           lambda data:data[0].update(target=str(int(data[0]['target'])+1)),
+           lambda data:data[0].update(load_rc='-22'),
+           lambda data:data[0].update(function='wrong_export')]
+  for change in changes:
+   with tempfile.TemporaryDirectory()as temporary:
+    out=Path(temporary)/'data';shutil.copytree(source,out)
+    data=rows(out/'loaded-targets.csv');change(data);write(out/'loaded-targets.csv',data)
+    with self.assertRaises(AssertionError):checked_tables(out)
  def test_current_catalog_fields_survive_extraction(self):
   source=SOURCE.parent.parent/'source-prototypes-20261018/live'
   functions,metrics=checked_tables(source)

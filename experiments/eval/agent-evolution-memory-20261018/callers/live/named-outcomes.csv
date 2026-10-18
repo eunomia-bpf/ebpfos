@@ -1,0 +1,11 @@
+command,applied,candidate,errno,function,reason,stage
+1,False,0,0,can_vma_merge_left,not_owned,selection
+1,False,0,0,can_vma_merge_right,not_owned,selection
+3,True,1,0,can_vma_merge_left,linked,current_image_verified
+3,True,1,0,can_vma_merge_right,linked,current_image_verified
+5,True,0,0,can_vma_merge_left,unlinked,resident
+5,True,0,0,can_vma_merge_right,unlinked,resident
+7,True,2,0,can_vma_merge_left,linked,current_image_verified
+7,True,2,0,can_vma_merge_right,linked,current_image_verified
+9,True,0,0,can_vma_merge_left,unlinked,resident
+9,True,0,0,can_vma_merge_right,unlinked,resident

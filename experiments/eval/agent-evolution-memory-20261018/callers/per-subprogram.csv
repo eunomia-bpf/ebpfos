@@ -1,0 +1,45 @@
+copy,function,btf_id,jit_bytes,complete_object_loaded,independently_named_own_body,universal_verdict,closure_complete
+candidate1,__wk_load_component,59,39,1,0,not independently attributed,not established
+candidate1,can_vma_merge_left,22,430,1,0,not independently attributed,not established
+candidate1,__ebpfos_read_64_a8.ebpfos.unit0,25,65,1,0,not independently attributed,not established
+candidate1,is_mergeable_anon_vma,47,506,1,0,not independently attributed,not established
+candidate1,__ebpfos_read_64_a8.ebpfos.unit1,49,65,1,0,not independently attributed,not established
+candidate1,__ebpfos_read_64_a64.ebpfos.unit1,52,65,1,0,not independently attributed,not established
+candidate1,__ebpfos_read_64_a8_volatile.ebpfos.unit1,55,65,1,0,not independently attributed,not established
+candidate1,__ebpfos_read_64_a16.ebpfos.unit0,28,65,1,0,not independently attributed,not established
+candidate1,__ebpfos_read_64_a64.ebpfos.unit0,31,65,1,1,admitted,not established
+candidate3,__wk_load_component,59,54,1,0,not independently attributed,not established
+candidate3,can_vma_merge_right,22,566,1,0,not independently attributed,not established
+candidate3,__ebpfos_read_64_a8.ebpfos.unit0,25,65,1,0,not independently attributed,not established
+candidate3,__ebpfos_read_64_a64.ebpfos.unit0,28,65,1,0,not independently attributed,not established
+candidate3,is_mergeable_anon_vma,47,506,1,0,not independently attributed,not established
+candidate3,__ebpfos_read_64_a8.ebpfos.unit1,49,65,1,0,not independently attributed,not established
+candidate3,__ebpfos_read_64_a64.ebpfos.unit1,52,65,1,0,not independently attributed,not established
+candidate3,__ebpfos_read_64_a8_volatile.ebpfos.unit1,55,65,1,0,not independently attributed,not established
+candidate3,__ebpfos_read_64_a16.ebpfos.unit0,31,65,1,1,admitted,not established
+candidate5,__wk_load_component,93,39,1,0,not independently attributed,not established
+candidate5,can_vma_merge_left,22,430,1,0,not independently attributed,not established
+candidate5,__ebpfos_read_64_a8.ebpfos.unit0,25,65,1,0,not independently attributed,not established
+candidate5,is_mergeable_anon_vma,47,593,1,0,not independently attributed,not established
+candidate5,__ebpfos_read_64_a8.ebpfos.unit1,49,65,1,0,not independently attributed,not established
+candidate5,__ebpfos_read_64_a64.ebpfos.unit1,52,65,1,0,not independently attributed,not established
+candidate5,ev_merge_budget_ok,79,195,1,0,not independently attributed,not established
+candidate5,__ebpfos_read_64_a8.2.ebpfos.unit1,84,65,1,0,not independently attributed,not established
+candidate5,__ebpfos_read_32_a8_volatile.ebpfos.unit1,87,64,1,0,not independently attributed,not established
+candidate5,__ebpfos_read_32_a8.ebpfos.unit1,90,64,1,0,not independently attributed,not established
+candidate5,__ebpfos_read_64_a8_volatile.ebpfos.unit1,81,65,1,0,not independently attributed,not established
+candidate5,__ebpfos_read_64_a16.ebpfos.unit0,28,65,1,0,not independently attributed,not established
+candidate5,__ebpfos_read_64_a64.ebpfos.unit0,31,65,1,1,admitted,not established
+candidate7,__wk_load_component,93,54,1,0,not independently attributed,not established
+candidate7,can_vma_merge_right,22,566,1,0,not independently attributed,not established
+candidate7,__ebpfos_read_64_a8.ebpfos.unit0,25,65,1,0,not independently attributed,not established
+candidate7,__ebpfos_read_64_a64.ebpfos.unit0,28,65,1,0,not independently attributed,not established
+candidate7,is_mergeable_anon_vma,47,593,1,0,not independently attributed,not established
+candidate7,__ebpfos_read_64_a8.ebpfos.unit1,49,65,1,0,not independently attributed,not established
+candidate7,__ebpfos_read_64_a64.ebpfos.unit1,52,65,1,0,not independently attributed,not established
+candidate7,ev_merge_budget_ok,79,195,1,0,not independently attributed,not established
+candidate7,__ebpfos_read_64_a8.2.ebpfos.unit1,84,65,1,0,not independently attributed,not established
+candidate7,__ebpfos_read_32_a8_volatile.ebpfos.unit1,87,64,1,0,not independently attributed,not established
+candidate7,__ebpfos_read_32_a8.ebpfos.unit1,90,64,1,0,not independently attributed,not established
+candidate7,__ebpfos_read_64_a8_volatile.ebpfos.unit1,81,65,1,0,not independently attributed,not established
+candidate7,__ebpfos_read_64_a16.ebpfos.unit0,31,65,1,1,admitted,not established

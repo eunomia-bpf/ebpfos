@@ -1,0 +1,5 @@
+variant,function,status,stage,reason,diagnostic,own_body_admission,closure_complete,linked,source
+original,can_vma_merge_left,emitted,emitted,,{},not measured,not established,0,original retained source with actual compiled provider
+original,can_vma_merge_right,emitted,emitted,,{},not measured,not established,0,original retained source with actual compiled provider
+policy64,can_vma_merge_left,emitted,emitted,,{},not measured,not established,0,original retained source with actual compiled provider
+policy64,can_vma_merge_right,emitted,emitted,,{},not measured,not established,0,original retained source with actual compiled provider

@@ -848,3 +848,17 @@ The [independent WK current-cohort readback/CSVs](../history/wk-runs/wk-runtime-
 The [agent calibration-reuse order control](../../experiments/eval/agent-evolution/task-agent-reuse-order/analysis.md) changes consumption order0→1→2 versus2→1→0 in two new KVM boots using one identical controller/calibration and the same graph load order. Both refuse the first cold task and keep two warm ones. Copy indices0 and2 reverse their keep decisions and observed episode-benefit signs;these are fresh instances/addresses across boots,so this associates the outcome with position without proving a placement or warmup cause. Complete first episodes lose1.029/0.941s against the faster native neighbor,while four warm episodes save1.105–1.568s. Per-boot signed totals remain+1.384/+1.747s after those cold losses and one final teardown charge;prior calibration creation remains excluded. A positive old-copy timing cannot be treated as a stable per-symbol property or bypass fresh admission/local checking. All1,062 checks and12 graph releases pass across20,131,200 allocation units;all signed short/native tails remain in the CSVs. Raw:`results/wk-task-agent-reuse-order-20261017T105750Z/`.
 
 The [loaded-scalar specialization study/CSV](../../experiments/eval/loaded-scalar-specialization/analysis.md) compares a real syscall's11-instruction general policy0 path with a5-instruction guarded path(whole bodies18/20),with matched inputs and CLOCK_MONOTONIC. Forward whole-syscall medians52.921/54.075ns favor unchanged;reverse88.411/53.013ns favor specialization,but that guest's native windows range51.898–147.341ns. Unchanged/native ratios span0.988–1.704×,so neither the smaller hot path nor the faster reverse copy establishes a causal near-zero/negative overhead or reproducible native-relative application gain. The separate counted guest confirms1,001,828 compiled entries with0 peer/native-phase hits;timing noise must not erase execution evidence or promote it into speedup. Raw:`results/wk-loaded-scalar-20261017T225617Z/`;all failed calibration and native brackets remain in the extracts.
+
+## Named sessions can publish more than one actual loaded copy
+
+The [October18 VMA caller composition](../../experiments/eval/agent-evolution-memory-20261018/callers/analysis.md)
+loads original and cap64 provider versions of the same two callers. The shared
+session reader initially refuses: it compares every E9 destination with the
+first loaded address. The saved failure is
+`results/wk-agent-evolution-memory-20261018T212833Z/caller-composition/initial-reader-single-target-refusal.txt.gz`.
+The four successful loader receipts and actual function export tables establish
+four distinct destinations. The shared reader now compares each publication
+with its own successful load and exported address; a function name alone cannot
+identify a loaded copy. Missing copy records, changed targets and failed loads
+are negative controls. This repairs evidence attribution, adds no call-path
+operation and supplies no timing or cross-copy performance claim.
