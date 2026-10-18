@@ -1,6 +1,10 @@
 group,lane,functions
-hint-able,V,7
-not hint-able,P,59
+hint-able,U,5
+hint-able,V,9
+not hint-able,P,70
 not hint-able,P/V,16
-not hint-able,V,1
-unknown,U,1
+not hint-able,SC,1
+not hint-able,U,1
+not hint-able,V,4
+unknown,U,3
+unknown,V,1
