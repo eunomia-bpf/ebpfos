@@ -486,3 +486,4 @@ synchronous_wake_function,11416,178,unknown,unknown,"arg#0 pointer type STRUCT t
 shmem_unlink,11424,178,unknown,unknown,"arg#0 pointer type STRUCT super_block must point to scalar, or struct with scalar",,,,,,,results/wk-open-image-20261018T032107Z/batches/0178/kvm/0.tar.gz::./11424.verifier
 shmem_mknod,11428,178,hint-able,hint-able,Possibly NULL pointer passed to trusted arg0,,,,,,,results/wk-open-image-20261018T032107Z/batches/0178/kvm/0.tar.gz::./11428.verifier
 shmem_tmpfile,11431,178,hint-able,hint-able,Possibly NULL pointer passed to trusted arg0,,,,,,,results/wk-open-image-20261018T032107Z/batches/0178/kvm/0.tar.gz::./11431.verifier
+vm_mmap,11476,179,unknown,unknown,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",,,,,,,results/wk-open-image-20261018T032107Z/batches/0179/kvm/cached.tar.gz::11476.verifier
