@@ -32,6 +32,7 @@ amd_pmu_check_overflow,4,P
 apic_update_irq_cfg,4,P
 do_trap,4,P
 get_branch_type,4,P
+get_option,4,P
 intel_pmu_disable_bts,4,P
 intel_pmu_lbr_reset,4,P
 kstrtobool,4,P
@@ -40,6 +41,7 @@ register_syscore,4,P
 release_pebs_buffer,4,P
 umwait_update_control_msr,4,P
 unlock_device_hotplug,4,P
+walk_res_desc,4,P
 x86_add_exclusive,4,P
 __amd_pmu_enable_all,3,P
 __copy_xstate_to_uabi_buf,3,P
@@ -67,7 +69,6 @@ find_lowest_rq,3,P
 fixup_vdso_exception,3,P
 fpu_sync_fpstate,3,P
 get_data_src,3,P
-get_option,3,P
 get_push_task,3,P
 init_dl_rq_bw_ratio,3,P
 intel_cpuc_finish,3,P
@@ -105,7 +106,9 @@ __bts_event_start,2,P
 __do_trace_reschedule_entry,2,P
 __do_trace_reschedule_exit,2,P
 __e820__mapped_all,2,P
+__find_resource_space,2,P
 __init_extra_mapping,2,P
+__insert_resource,2,P
 __intel_pmu_pebs_disable,2,P
 __intel_pmu_snapshot_branch_stack,2,P
 __memblock_reserve,2,P
@@ -144,6 +147,8 @@ cpuhp_smt_enable,2,P
 dequeue_pushable_task,2,P
 dequeue_rt_stack,2,P
 determine_cpu_tsc_frequencies,2,P
+devm_region_release,2,P
+devres_remove,2,P
 do_idle,2,P
 do_sched_setscheduler,2,P
 do_sched_yield,2,P
@@ -221,6 +226,7 @@ rdmsr_safe_on_cpu,2,P
 release_bts_buffer,2,P
 release_evntsel_nmi,2,P
 release_perfctr_nmi,2,P
+release_resource,2,P
 reserve_irq_vector_locked,2,P
 rto_next_cpu,2,P
 select_fallback_rq,2,P
@@ -231,6 +237,7 @@ simple_strtol,2,P
 speculation_ctrl_update_tif,2,P
 sysfs_add_file_to_group,2,P
 task_rq_unlock,2,P
+tasklet_action_common,2,P
 tick_nohz_user_enter_prepare.841,2,P
 topology_register_apic,2,P
 tsc_enable_sched_clock,2,P
@@ -239,6 +246,7 @@ user_single_step_report,2,P
 wait_for_common_io,2,P
 wakeup_preempt_dl,2,P
 warn_bad_vsyscall,2,P
+workqueue_softirq_action,2,P
 x86_perf_event_set_period,2,P
 x86_pmu_stop,2,P
 x86_read_arch_cap_msr,2,P
@@ -264,6 +272,8 @@ __do_trace_irq_work_entry,1,P
 __do_trace_irq_work_exit,1,P
 __do_trace_page_fault_kernel,1,P
 __do_trace_page_fault_user,1,P
+__do_trace_tasklet_entry,1,P
+__do_trace_tasklet_exit,1,P
 __do_trace_vector_alloc,1,P
 __do_trace_vector_alloc_managed,1,P
 __do_trace_vector_clear,1,P
@@ -286,6 +296,7 @@ __intel_shared_reg_get_constraints,1,P
 __lapic_update_tsc_freq,1,P
 __ptrace_link,1,P
 __put_task_struct,1,P
+__release_child_resources,1,P
 __setparam_dl,1,P
 __update_load_avg_cfs_rq,1,P
 __wait_on_bit_lock,1,P
@@ -389,6 +400,9 @@ decode_branch_type,1,P
 delay_loop,1,P
 delayed_put_task_struct,1,P
 detect_art,1,P
+devm_region_match,1,P
+devm_resource_match,1,P
+devm_resource_release,1,P
 disable_8259A_irq,1,P
 disable_TSC,1,P
 dl_clear_root_domain,1,P
@@ -441,6 +455,7 @@ fpu__init_system_xstate,1,P
 free_equiv_cpu_table,1,P
 free_excl_cntrs,1,P
 free_kthread_struct,1,P
+free_resource,1,P
 free_vm_stack_cache,1,P
 ftrace_check_record,1,P
 ftrace_ops_assist_func,1,P
@@ -525,6 +540,8 @@ intel_snb_check_microcode,1,P
 intel_start_scheduling,1,P
 intel_stop_scheduling,1,P
 io_check_error,1,P
+iomem_init_inode,1,P
+ioresources_init,1,P
 irq_alloc_matrix,1,P
 irq_domain_free_irqs,1,P
 irq_domain_free_irqs_top,1,P
@@ -540,6 +557,7 @@ is_errata93,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 ksysfs_init,1,P
+kvrealloc_node_align_noprof,1,P
 l1d_flush_force_sigbus,1,P
 lapic_next_deadline,1,P
 lapic_update_legacy_vectors,1,P
