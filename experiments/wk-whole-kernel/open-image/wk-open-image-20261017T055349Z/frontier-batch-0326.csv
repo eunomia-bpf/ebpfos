@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+20880,xas_pause,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,10,10,V
+20881,xas_nomem,1,rejected,-13,other: pointer store: destination is not writable,16,16,V
+20882,xas_get_mark,1,admitted,0,,,,
+20883,xas_find_marked,1,rejected,-22,other: math between untrusted_ptr_ pointer and # is not allowed,20,20,V
+20884,xas_find_conflict,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20885,xas_find,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,14,14,V
+20886,xas_destroy,1,rejected,-13,other: pointer store: destination is not writable,11,11,V
+20887,xas_create_range,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,21,21,V
+20888,xa_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20889,__xa_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20890,__xas_nomem,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,5,V
+20891,xa_set_mark,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20892,__xa_set_mark,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,V
+20893,xa_load,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,37,V
+20894,xa_get_mark,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20895,xa_find_after,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20896,xa_find,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20897,xa_extract,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20898,xa_erase,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),42,42,V
+20899,__xa_erase,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,28,28,V
+20900,xa_destroy,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+20901,xa_delete_node,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,V
+20902,xa_clear_mark,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20903,__xa_clear_mark,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20904,__xas_prev,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,9,9,V
+20905,__xas_next,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,9,9,V
+20906,__xa_insert,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20907,__xa_cmpxchg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20908,__xa_alloc_cyclic,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,29,V
+20909,__xa_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20910,cmdline_find_option_bool,1,admitted,0,,,,
+20911,cmdline_find_option,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",181,181,V
+20912,copy_mc_to_kernel,1,not_checked,-22,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,,,V
+20913,enable_copy_mc_fragile,1,admitted,0,,,,
+20914,copy_mc_to_user,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+20915,x86_stepping,1,admitted,0,,,,
+20916,x86_model,1,admitted,0,,,,
+20917,x86_family,1,admitted,0,,,,
+20918,ip_compute_csum,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20919,csum_partial,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+20920,csum_partial_copy_nocheck,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+20922,csum_and_copy_from_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+20923,csum_and_copy_to_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+20924,__udelay,1,admitted,0,,,,
+20925,__const_udelay,1,admitted,0,,,,
+20926,delay_halt,1,admitted,0,,,,
+20927,delay_loop,1,admitted,0,,,,
+20928,delay_tsc,1,admitted,0,,,,
+20929,delay_halt_mwaitx,0,not_compiled,,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,,,P
+20930,delay_halt_tpause,0,not_compiled,,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,,,P
+20931,__ndelay,1,admitted,0,,,,
+20932,__delay,1,admitted,0,,,,
+20933,use_tsc_delay,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20934,use_tpause_delay,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,6,6,V
+20935,use_mwaitx_delay,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20936,read_current_timer,1,admitted,0,,,,
+20937,inat_get_opcode_attribute,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",10,10,V
+20938,inat_get_last_prefix_id,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",10,10,V
+20939,inat_get_escape_attribute,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+20940,inat_get_group_attribute,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",69,69,V
+20941,inat_get_avx_attribute,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+20942,inat_get_xop_attribute,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+20943,insn_has_rep_prefix,1,admitted,0,,,,
+20944,pt_regs_offset,1,admitted,0,,,,
