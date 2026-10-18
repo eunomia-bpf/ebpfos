@@ -39,7 +39,7 @@ Cause snapshot: **7,744 measured** ([all normalized causes](../../docs/history/w
 
 [Live cause ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md); [missing native targets by blocked roots](../../docs/history/wk-runs/wk-round-20261018T062515Z/missing-native-targets.csv). Checked-boundary omissions are not uncompiled-callee evidence.
 
-unverified: hint-able 1,016 / not hint-able 1,309 / unknown 109; hint ceiling 1,016 additional (conditional upper bound; later stops censored; 8,128/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
+unverified: hint-able 1,025 / not hint-able 1,317 / unknown 109; hint ceiling 1,025 additional (conditional upper bound; later stops censored; 8,192/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
 
 [New entry scope](entry-arrivals/analysis.md): **+1 linked,0 witnesses**;6 source admissions/2 emitted/2 own-body admissions/1 complete entry load. Three KVM arms,10 entry-byte checks,0 controller errors. Four missing entry sites;one real helper rejects trusted NULL arg4 at PC33. Cost/benefit unmeasured;26 tables replay after retirement.
 
