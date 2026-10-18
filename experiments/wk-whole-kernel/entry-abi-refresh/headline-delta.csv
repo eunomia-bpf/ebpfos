@@ -1,0 +1,6 @@
+function,new_vs_captured_union,canonical_BusyBox_member,module,source_run
+bpf_dummy_read,True,False,kernel/bpf,results/wk-entry-abi-refresh-20261018T005052Z
+bpf_dummy_write,True,False,kernel/bpf,results/wk-entry-abi-refresh-20261018T005052Z
+default_read_file,True,False,fs/tracefs,results/wk-entry-abi-refresh-20261018T005052Z
+default_write_file,True,False,fs/tracefs,results/wk-entry-abi-refresh-20261018T005052Z
+generic_read_dir,True,False,fs,results/wk-entry-abi-refresh-20261018T005052Z

@@ -1,0 +1,6 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+bpf_dummy_write,kernel/bpf/syscall.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_dummy_read,kernel/bpf/syscall.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+default_write_file,fs/tracefs/inode.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+default_read_file,fs/tracefs/inode.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+generic_read_dir,fs/libfs.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,

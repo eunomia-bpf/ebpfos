@@ -1,0 +1,9 @@
+function,real_callee_edges,source_own_admitted,source_complete_load_admitted,closure_complete,scope
+bpf_dummy_read,0,True,True,True,callee-free unchanged original body; no whole-image closure claim
+bpf_dummy_write,0,True,True,True,callee-free unchanged original body; no whole-image closure claim
+default_read_file,0,True,True,True,callee-free unchanged original body; no whole-image closure claim
+default_write_file,0,True,True,True,callee-free unchanged original body; no whole-image closure claim
+generic_read_dir,0,True,True,True,callee-free unchanged original body; no whole-image closure claim
+tracing_err_log_write,0,True,True,True,callee-free unchanged original body; no whole-image closure claim
+tracing_free_buffer_write,0,True,True,True,callee-free unchanged original body; no whole-image closure claim
+tracing_write_stub,0,True,True,True,callee-free unchanged original body; no whole-image closure claim

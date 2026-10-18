@@ -1,0 +1,4 @@
+module,prior_linked,linked_in_place,newly_linked,retained_first,retained_second,updated,new_timing_samples
+fs,0,1,1,0,0,0,0
+fs/tracefs,0,2,2,0,0,0,0
+kernel/bpf,0,2,2,0,0,0,0

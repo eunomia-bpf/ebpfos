@@ -121,5 +121,7 @@ image variant. It keeps kind,name,qualifiers,tags and the no-use proof;it grants
 no pointer capability. Used words and physical pointers keep the selected
 prototype's full check. Thirty-four paired controls reject altered layout,
 qualifier,width,address-space and executable uses. All eight pre-audit units
-remain byte-identical;five entries emit and three reach missing sites. Actual
-KVM admission,linking and execution remain separate results in that analysis.
+remain byte-identical;five entries emit and three reach missing sites. The3 real KVM arms subsequently link/restore5 entries with50 matching entry
+words and0 errors;the3 missing sites remain native. No new sampled call or
+application benefit is established. Actual admission,binding and execution
+retain separate tables in that analysis.

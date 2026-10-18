@@ -1,0 +1,17 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,generic_read_dir,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,generic_read_dir,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,generic_read_dir,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,generic_read_dir,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,default_read_file,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,default_read_file,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,default_read_file,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,default_read_file,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,bpf_dummy_read,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,bpf_dummy_read,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,bpf_dummy_read,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,bpf_dummy_read,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,default_write_file,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,default_write_file,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,default_write_file,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,default_write_file,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

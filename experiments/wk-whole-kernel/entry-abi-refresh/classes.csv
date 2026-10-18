@@ -1,0 +1,5 @@
+cause,functions,owner
+native entry: no entry trace site,3,RT
+inline assembly,0,P
+unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC
