@@ -1,0 +1,5 @@
+scope,prior_singleton_closures,additional_real_callee_closures,combined_closed_originals
+whole image,1472,9,1481
+kernel/sched,73,0,73
+VFS fs/*.c,91,2,93
+BusyBox,9,0,9

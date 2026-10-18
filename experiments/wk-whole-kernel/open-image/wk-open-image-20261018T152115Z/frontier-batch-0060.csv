@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+3019,tasklet_action,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3020,tasklet_hi_action,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3021,tasklet_action_common,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3022,__do_trace_tasklet_entry,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+3023,__do_trace_tasklet_exit,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+3024,raise_ktimers_thread,1,admitted,0,,,,
+3025,strict_iomem,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+3026,reserve_setup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3027,request_resource,1,admitted,0,,,,
+3028,__request_resource,1,rejected,-13,other: pointer store: stored value is untrusted or expired,28,28,V
+3029,walk_soft_reserve_res,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3030,walk_res_desc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+3031,find_next_res,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',45,45,V
+3032,walk_iomem_res_desc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3033,resource_list_free,1,rejected,-13,other: pointer store: destination is not writable,21,21,V
+3034,resource_list_create_entry,1,rejected,-13,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",14,14,V
+3035,remove_resource,1,rejected,-13,other: pointer store: destination is not writable,32,32,V
+3036,release_resource,1,rejected,-13,other: pointer store: destination is not writable,33,33,V
+3037,region_intersects_soft_reserve,1,rejected,-22,ownership: # must be referenced or trusted,22,22,U
+3038,__region_intersects,1,admitted,0,,,,
+3039,region_intersects,1,rejected,-22,ownership: # must be referenced or trusted,30,30,U
+3040,page_is_ram,1,rejected,-22,ownership: # must be referenced or trusted,27,27,U
+3041,insert_resource_expand_to_fit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3042,__insert_resource,1,rejected,-13,other: pointer store: stored value is untrusted or expired,53,53,V
+3043,insert_resource,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3044,find_resource_space,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3045,__find_resource_space,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',37,37,V
+3046,devm_request_resource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3047,devm_resource_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3048,devm_release_resource,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3049,devm_resource_match,1,admitted,0,,,,
+3050,allocate_resource,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3051,adjust_resource,1,admitted,0,,,,
+3052,__request_region,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3053,free_resource,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+3054,__release_region,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3055,__initstub__kmod_resource__451_2204_iomem_init_inode5,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3056,iomem_init_inode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3057,iomem_fs_init_fs_context,1,admitted,0,,,,
+3058,__initstub__kmod_resource__413_167_ioresources_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3059,ioresources_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",14,14,V
+3060,r_start,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',9,9,V
+3061,r_stop,1,admitted,0,,,,
+3062,r_next,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),116,116,V
+3063,r_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3064,__devm_request_region,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3065,devm_region_release,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+3066,__devm_release_region,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3067,devm_region_match,1,admitted,0,,,,
+3068,release_child_resources,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3069,__release_child_resources,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3070,request_resource_conflict,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),23,23,V
+3071,walk_system_ram_res,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3072,walk_system_ram_res_rev,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3073,walk_mem_res,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3074,walk_system_ram_range,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+3075,lookup_resource,1,admitted,0,,,,
+3076,insert_resource_conflict,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3077,reserve_region_with_split,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3078,__reserve_region_with_split,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3079,resource_alignment,1,admitted,0,,,,
+3080,iomem_get_mapping,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),8,8,V
+3081,iomem_map_sanity_check,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3082,resource_is_exclusive,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U

@@ -249,6 +249,7 @@ cache_disable,1455,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,
 cache_enable,1456,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,other module,RT-gap-batch-02
 call_depth_return_thunk,1610,kernel-src/arch/x86/include/asm/nospec-branch.h,False,False,False,other module,RT-gap-reserved-01
 cdev_put,12998,kernel-src/fs/char_dev.c,False,True,False,other module,WK-ready-entry-round4
+chacha_permute,15454,kernel-src/lib/crypto/chacha-block-generic.c,False,False,True,other module,RT-named-entry-contract-20261018-01-data
 clockevents_config_and_register,6567,kernel-src/kernel/time/clockevents.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 clockevents_tick_resume,6578,kernel-src/kernel/time/clockevents.c,False,False,False,other module,WK-entry-inline-source
 clockevents_update_freq,6582,kernel-src/kernel/time/clockevents.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -836,6 +837,7 @@ trigger_stop,7909,kernel-src/kernel/trace/trace_events_trigger.c,False,False,Fal
 tsc_cs_enable,1228,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-03
 tsc_resume,1229,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-03
 tsc_save_sched_clock_state,1255,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-03
+tty_termios_encode_baud_rate,17817,kernel-src/drivers/tty/tty_baudrate.c,False,False,False,other module,RT-named-entry-contract-20261018-01-data
 uart_add_one_port,18234,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,other module,RT-gap-batch-06
 uart_change_port,18174,kernel-src/drivers/tty/serial/serial_core.c,False,False,False,other module,RT-gap-batch-06
 uart_read_and_validate_port_properties,18233,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,other module,RT-gap-batch-06

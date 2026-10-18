@@ -1,0 +1,8 @@
+previous_cause,functions,interpretation
+ownership: # must be referenced or trusted,5,"first cause changed,not an ordered/causal advancement proof"
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,3,"first cause changed,not an ordered/causal advancement proof"
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",3,"first cause changed,not an ordered/causal advancement proof"
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,3,"first cause changed,not an ordered/causal advancement proof"
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,37,"first cause changed,not an ordered/causal advancement proof"
+ownership: Unreleased reference id=# alloc_insn=#,5,"first cause changed,not an ordered/causal advancement proof"
+native-boundary: source ABI differs from matching-image FUNC_PROTO,3,"first cause changed,not an ordered/causal advancement proof"

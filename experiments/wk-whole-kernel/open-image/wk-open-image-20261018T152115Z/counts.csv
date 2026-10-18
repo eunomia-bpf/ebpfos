@@ -1,9 +1,9 @@
 metric,value
 total,20965
-completed,2944
-pending,18021
-compiled,1667
-own_body_admitted,1003
-complete_load_admitted,998
+completed,5120
+pending,15845
+compiled,3062
+own_body_admitted,1674
+complete_load_admitted,1661
 entries_executed,0
 closed_compiled_image,not measured in open-boundary mode

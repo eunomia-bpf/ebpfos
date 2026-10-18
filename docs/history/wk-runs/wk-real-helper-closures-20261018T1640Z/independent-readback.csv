@@ -1,0 +1,10 @@
+function,closed_bodies,real_helpers,result,new_compiler_calls,new_KVM_calls
+knc_pmu_event_map,2,1,"full LLVM extents,call targets,data reach andpositive global verdicts agree",0,0
+p6_pmu_event_map,2,1,"full LLVM extents,call targets,data reach andpositive global verdicts agree",0,0
+siginfo_layout,3,2,"full LLVM extents,call targets,data reach andpositive global verdicts agree",0,0
+ftrace_check_record,2,1,"full LLVM extents,call targets,data reach andpositive global verdicts agree",0,0
+trace_find_mark,2,1,"full LLVM extents,call targets,data reach andpositive global verdicts agree",0,0
+fileattr_fill_xflags,2,1,"full LLVM extents,call targets,data reach andpositive global verdicts agree",0,0
+fileattr_fill_flags,2,1,"full LLVM extents,call targets,data reach andpositive global verdicts agree",0,0
+HUF_selectDecoder,5,4,"full LLVM extents,call targets,data reach andpositive global verdicts agree",0,0
+rtc_month_days,2,1,"full LLVM extents,call targets,data reach andpositive global verdicts agree",0,0

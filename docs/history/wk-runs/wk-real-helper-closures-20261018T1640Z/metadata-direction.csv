@@ -1,0 +1,10 @@
+function,allocated_unwind_metadata_to_code_relocations,root_reachable_allocated_data_sections,interpretation
+knc_pmu_event_map,3,0,reverse unwind references do not establish code-to-data reach
+p6_pmu_event_map,3,0,reverse unwind references do not establish code-to-data reach
+siginfo_layout,4,0,reverse unwind references do not establish code-to-data reach
+ftrace_check_record,3,0,reverse unwind references do not establish code-to-data reach
+trace_find_mark,3,0,reverse unwind references do not establish code-to-data reach
+fileattr_fill_xflags,3,0,reverse unwind references do not establish code-to-data reach
+fileattr_fill_flags,3,0,reverse unwind references do not establish code-to-data reach
+HUF_selectDecoder,6,0,reverse unwind references do not establish code-to-data reach
+rtc_month_days,3,0,reverse unwind references do not establish code-to-data reach

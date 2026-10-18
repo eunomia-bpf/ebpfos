@@ -5,6 +5,18 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_new_live_csv_before_analysis_does_not_stop_other_cohort_refreshes(self):
+        analysis=coverage.ROOT/'experiments/u-imports/write-once-proof-20261018/analysis.md'
+        read=Path.read_text
+        def missing(path,*args,**kwargs):
+            if path==analysis:raise FileNotFoundError(path)
+            return read(path,*args,**kwargs)
+        with patch.object(Path,'read_text',missing):result=coverage.collect()
+        names={r['function']for r in result['ledger']}
+        self.assertTrue(any(r['status']=='checked cohort awaiting source analysis'and 'write-once-proof'in r['source']for r in result['pending']))
+        self.assertTrue(any(r['source_id'].startswith('RT-')for r in result['sources']))
+        self.assertGreaterEqual(len(names),2518)
+
     def test_successful_file_cost_requires_all_selected_bodies_and_probe_free_price(self):
         source=coverage.ROOT/'experiments/eval/task-file-success-costs'
         value=coverage.successful_file_task_cost(source)

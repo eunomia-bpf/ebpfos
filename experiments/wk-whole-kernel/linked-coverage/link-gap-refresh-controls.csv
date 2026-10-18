@@ -1,0 +1,2 @@
+check,host_tests,result,new_compiler_calls,new_KVM_calls
+new live CSV before analysis; unrelated RT collection retained,1,pass,0,0

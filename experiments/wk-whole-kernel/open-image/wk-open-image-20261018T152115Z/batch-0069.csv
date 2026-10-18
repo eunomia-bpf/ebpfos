@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+3595,search_kernel_exception_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+3596,search_exception_tables,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+3597,core_kernel_text,1,admitted,0,,,,
+3598,__kernel_text_address,1,admitted,0,,,,
+3599,kernel_text_address,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3600,func_ptr_is_kernel_text,1,admitted,0,,,,
+3601,param_set_ushort,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3602,param_set_ulong,1,rejected,-13,other: # type=scalar expected=fp,12,12,V
+3603,param_set_ullong,1,rejected,-13,other: # type=scalar expected=fp,12,12,V
+3604,param_set_uint_minmax,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,31,31,V
+3605,param_set_uint,1,rejected,-13,other: # type=scalar expected=fp,12,12,V
+3606,param_set_short,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3607,param_set_long,1,rejected,-13,other: # type=scalar expected=fp,12,12,V
+3608,param_set_invbool,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3609,param_set_int,1,rejected,-13,other: # type=scalar expected=fp,12,12,V
+3610,param_set_hexint,1,rejected,-13,other: # type=scalar expected=fp,12,12,V
+3611,param_set_copystring,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3612,param_set_charp,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3613,maybe_kfree_parameter,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+3614,param_set_byte,1,rejected,-13,other: # type=scalar expected=fp,12,12,V
+3615,param_set_bool_enable_only,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3616,param_set_bool,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3617,param_set_bint,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3618,param_get_ushort,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3619,param_get_ulong,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3620,param_get_ullong,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3621,param_get_uint,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3622,param_get_string,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3623,param_get_short,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3624,param_get_long,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3625,param_get_invbool,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3626,param_get_int,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3627,param_get_hexint,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3628,param_get_charp,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3629,param_free_charp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3630,param_get_byte,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3631,param_get_bool,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3632,param_array_set,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3633,param_array_get,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',18,18,V
+3634,param_array_free,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,11,V
+3635,kernel_param_unlock,1,admitted,0,,,,
+3636,kernel_param_lock,1,admitted,0,,,,
+3637,__initstub__kmod_params__461_976_param_sysfs_builtin_init7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3638,param_sysfs_builtin_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3639,version_sysfs_builtin,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+3640,param_sysfs_builtin,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3641,kernel_add_sysfs_param,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3642,lookup_or_create_module_kobject,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3643,add_sysfs_param,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3644,param_attr_show,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",13,13,V
+3645,param_attr_store,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",17,17,V
+3646,param_check_unsafe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3647,module_kobj_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+3648,module_attr_show,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,6,V
+3649,module_attr_store,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+3650,__initstub__kmod_params__459_960_param_sysfs_init4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3651,param_sysfs_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3652,uevent_filter,1,admitted,0,,,,
+3653,parameqn,1,admitted,0,,,,
+3654,parameq,1,rejected,-13,other: # type=scalar expected=fp,72,72,V
+3655,parse_args,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3656,__modver_version_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3657,kthread_worker_fn,1,rejected,-13,other: pointer store: destination is not writable,69,69,V
+3658,__do_trace_sched_kthread_work_execute_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V

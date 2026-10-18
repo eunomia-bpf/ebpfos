@@ -442,3 +442,8 @@ contract or execution witness. A probe-free successful cohort exports neither
 observer table;the shared reader keeps costs/calls unmeasured and still rejects
 a partial observer export. Candidate diagnostics map through actual catalog
 dispatch and journal records because some terminating logs omit root names.
+
+
+The [October18 link-gap refresh/CSVs](../../experiments/wk-whole-kernel/linked-coverage/analysis.md) encountered U's checked live functions CSV before its analysis was written. Reading that analysis outside the per-cohort incomplete-input handler stopped the entire ledger refresh. Keep the new cohort pending andcontinue checking the other cohorts;do not infer a source run oraward links without the cited analysis. The actual collection regression hides that analysis andretains the completed RT cohort. One host control passes;the original FileNotFoundError andresult are compressed under `results/wk-open-image-20261018T152115Z/link-gap-*`. No new KVM,compile oradmission credit. The same refresh joins RT's frozen709/338/294 refusal groups to the current named union;later links supersede frozen refusals without rewriting those historical outcomes.
+
+The [same-round six-entry check](../history/wk-runs/wk-prefix-six-entry-check-20261018T1633Z/analysis.md) retains four constant_source_has_unresolved_native_text_variants refusals,one missing entry trace site andone logical argument layout. Positive source-body verification does not justify ignoring native CPU alternatives. All18 named-prefix admission gains add0new links:10 already linked,8 retain actual entry refusals. The native text-variant checks stay enabled;no extra guest is run for zero emitted entries.

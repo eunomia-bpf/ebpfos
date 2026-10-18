@@ -1,0 +1,7 @@
+check,result,cases,new_original_compiles,new_KVM_calls
+all nine actual root/helper closures,pass,9,0,0
+missing-real-callee,refused as required; actual-capsule mutation only,1,0,0
+missing-global-body-verdict,refused as required; actual-capsule mutation only,1,0,0
+rejected-complete-load,refused as required; actual-capsule mutation only,1,0,0
+retained-source-data-callback,refused as required; actual-capsule mutation only,1,0,0
+changed-helper-byte-extent,refused as required; actual-capsule mutation only,1,0,0

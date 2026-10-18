@@ -31,6 +31,15 @@ def raw_reference(text):
     match=re.search(r'\bRaw(?: [^:\n`]*)?(?::| is)\s*`([^`]+)`',text)
     return match[1].rstrip('/')if match else None
 
+def cohort_run(analysis,path,pending):
+    try:run=raw_reference(analysis.read_text())
+    except OSError as error:
+        pending.append(dict(source=str(path.relative_to(ROOT)),status='checked cohort awaiting source analysis',detail=type(error).__name__))
+        return None
+    if run is None:
+        pending.append(dict(source=str(path.relative_to(ROOT)),status='checked cohort awaiting cited source run',detail='analysis has no Raw reference'))
+    return run
+
 def write(path,data):
     stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=list(dict.fromkeys(k for r in data for k in r)),lineterminator='\n');writer.writeheader();writer.writerows(data)
     body=stream.getvalue().encode();assert len(body)<=1000000,path
@@ -552,15 +561,13 @@ def collect():
         try:ff,mm=checked_cohort(path.parent)
         except (OSError,ValueError,KeyError,AssertionError)as e:
             pending.append(dict(source=str(path.relative_to(ROOT)),status='not a complete checked real-entry cohort',detail=type(e).__name__));continue
-        parent=path.parent.parent;analysis=parent/'analysis.md';body=analysis.read_text();run=raw_reference(body)
-        if run is None:
-            pending.append(dict(source=str(path.relative_to(ROOT)),status='checked cohort awaiting cited source run',detail='analysis has no Raw reference'));continue
+        parent=path.parent.parent;analysis=parent/'analysis.md';run=cohort_run(analysis,path,pending)
+        if run is None:continue
         add('U-'+parent.name,'U',path,analysis,run,ff,mm,named_cohort_observations(path.parent,ff))
     for path in sorted((ROOT/'experiments/u-imports').glob('*/live/summaries.csv')):
         if(path.parent/'functions.csv').exists():continue
-        parent=path.parent.parent;analysis=parent/'analysis.md';run=raw_reference(analysis.read_text())
-        if run is None:
-            pending.append(dict(source=str(path.relative_to(ROOT)),status='checked cohort awaiting cited source run',detail='analysis has no Raw reference'));continue
+        parent=path.parent.parent;analysis=parent/'analysis.md';run=cohort_run(analysis,path,pending)
+        if run is None:continue
         normal=OUT/'source-cohorts'/parent.name
         ff,mm,records=checked_split_cohort(path.parent,ROOT/run,normal)
         normalizations[parent.name]=records
@@ -572,9 +579,8 @@ def collect():
             except (OSError,ValueError,KeyError,AssertionError)as e:
                 pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused '+prefix+' runtime cohort',detail=type(e).__name__));continue
             parent=path.parent.parent;analysis=parent/'analysis.md'
-            run=raw_reference(analysis.read_text())
-            if run is None:
-                pending.append(dict(source=str(path.relative_to(ROOT)),status='checked cohort awaiting cited source run',detail='analysis has no Raw reference'));continue
+            run=cohort_run(analysis,path,pending)
+            if run is None:continue
             add(prefix+'-'+parent.name,prefix,path,analysis,run,ff,mm,
                 [r['function']for r in ff if r.get('execution_hits','').isdigit()and int(r['execution_hits'])>0])
     # Latest P catalog contract family supersedes its earlier 11/10-entry sets.
@@ -765,6 +771,20 @@ The complete827-function [strict cut](../analysis.md) records{context['compiled'
     return paths,counts
 
 
+def link_gap_summary(ledger):
+    """Keep RT's frozen offer outcomes separate from later named links."""
+    source=ROOT/'experiments/rt-live/link-gap-data/summary'
+    backlog=rows(source/'backlog.csv');linked={r['function']for r in ledger}
+    joined=[dict(**r,currently_linked=int(r['function']in linked))for r in backlog]
+    classes=[]
+    for cause in sorted({r['classification']for r in joined},key=lambda c:(-sum(r['classification']==c for r in joined),c)):
+        members=[r for r in joined if r['classification']==cause]
+        classes.append(dict(cause=cause,frozen_functions=len(members),currently_linked=sum(r['currently_linked']for r in members),remaining_unlinked=sum(not r['currently_linked']for r in members)))
+    reasons=Counter((r['classification'],r['reason_class'])for r in joined if not r['currently_linked'])
+    details=[dict(cause=c,reason=reason,remaining_unlinked=count)for(c,reason),count in sorted(reasons.items(),key=lambda p:(-p[1],p[0]))]
+    return dict(functions=joined,classes=classes,reasons=details)
+
+
 def render(data):
     OUT.mkdir(exist_ok=True);paths=[]
     for cohort,records in data['normalizations'].items():
@@ -777,6 +797,10 @@ def render(data):
     logic=kinds['scheduler logic and initialization'];wrappers=kinds['trace-forwarding wrappers']
     raw=raw_directory()
     gap_paths,gap_counts=render_scheduler_gap(data,raw);paths.extend(gap_paths)
+    link_gap=link_gap_summary(data['ledger'])
+    for name,key in [('link-gap-functions','functions'),('link-gap-classes','classes'),('link-gap-reasons','reasons')]:
+        p=OUT/(name+'.csv');write(p,link_gap[key]);paths.append(p)
+    (raw/'link-gap-current-join.json.gz').write_bytes(gzip.compress(json.dumps(link_gap,sort_keys=True).encode(),mtime=0))
     analysis=f'''# One canonical count across checked lane cohorts
 
 **{total['linked_in_place']:,}/20,965 distinct functions linked in place in scoped real KVM runs**;{scheduler['linked_in_place']}/827 scheduler,{vfs['linked_in_place']}/1,684 VFS core and{busybox['linked_in_place']}/1,012 BusyBox-path members. The [canonical ledger](functions.csv) joins the named [module cuts](../../wk-module-cut/large-members.csv) and BusyBox trace,not function spelling or a producer's module label. Every name carries its [source run](sources.csv). This is a union across recorded images/contexts,not evidence that this union was active together in one kernel. The largest retained common cohort is RT's{rt['linked_functions']:,};scoped lane cohorts remain separate. No new KVM,compiler,admission or switching experiment ran for this reconciliation.
@@ -799,6 +823,9 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
 
 [Host regression controls](controls.csv) preserve the frozen RT2230/U32/P9 union and canonical scheduler ownership,then refuse duplicate names,partial rollback and a changed decoded target. These perform no KVM execution. The [component controls](component-controls.csv) retain two actual compiled exports/960 calls each,then refuse a substituted native-control PID,a changed count or a missing graph release. Their three host test methods pass;raw:`results/wk-open-image-20261017T055349Z/linked-component-tests.json.gz`. The [scheduler join controls](scheduler-controls.csv) retain the frozen RT-only390/86 versus full-union387/83 gap and restore the former on receipt withdrawal. Its four earlier host test methods pass;raw:`results/wk-open-image-20261017T055349Z/scheduler-link-gap-tests.json.gz`. No compiler/verifier verdict changes.
 '''
+    analysis+='''\n\n[RT frozen offer outcomes andcurrent named links](link-gap-classes.csv) retain distinct scopes. The [1,735-name intake](../../rt-live/link-gap-analysis.md) originally linked394,with709 entry checks,338 missing native entries and294 runtime refusals. The [named join](link-gap-functions.csv) removes later checked links from the remaining gap without rewriting the original outcome. [Remaining normalized reasons](link-gap-reasons.csv) rank cause alone;no idiom cross-product is used. Missing-native-entry bodies remain a separate caller-only category:source/inlined caller coverage andindividual execution are unmeasured here,andthey receive no independent link credit. This bookkeeping neither runs KVM norchanges an admission/refusal. Raw:`'''+str(raw.relative_to(ROOT))+'''/link-gap-current-join.json.gz`.
+
+The October18 refresh encountered a checked live CSV before its source analysis existed,stopping all cohort updates. `cohort_run` now records the incomplete analysis as pending while collecting the unrelated completed cohorts. The [regression control](link-gap-refresh-controls.csv) repeats this real collection with that analysis missing andretains the RT cohort. The original traceback andobserved host result are compressed under the current census raw root as `link-gap-missing-analysis-error.txt.gz` and`link-gap-refresh-controls.json.gz`. These are host reporting diagnostics,not a new KVM oradmission result.\n'''
     p=OUT/'analysis.md'
     if not p.exists()or p.read_text()!=analysis:p.write_text(analysis)
     paths.append(p)
@@ -809,6 +836,10 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
     representative=[v for v in total_scope['per_call_cost_against_native'].split('; ')if v.startswith(('PID getter ','fsync task-view '))]
     cost='; '.join(representative)+'; binding unmeasured'if representative else total_scope['per_call_cost_against_native']
     table=marker+f'\n\n**Whole image: {total_scope["linked_in_place"]:,}/{total_scope["denominator"]:,} functions linked in place.** ≥{total_scope["observed_compiled_entries"]} witnessed at real entry across waves. Cost: {cost}. [All scoped costs](linked-coverage/scopes.csv).\n\nSecondary cuts (intersections of the whole-image union):\n\n| Scope | Linked in place | Running at real entry | Per-call cost against native |\n|---|---:|---|---|\n'
+    gap={r['cause']:r for r in link_gap['classes']}
+    argument_zero=next((r['remaining_unlinked']for r in link_gap['reasons']if r['reason']=='native-entry: emitted_native_contract_argument_0'),0)
+    gap_line=f"[Link-gap intake](../rt-live/link-gap-analysis.md): frozen 1,735 offers: 394 links, 709 entry checks (argument-zero 220), 338 missing native entries, 294 runtime refusals. [Current named join](linked-coverage/link-gap-classes.csv): {gap['entry_check']['remaining_unlinked']} entry checks (argument-zero {argument_zero}), {gap['runtime_refusal']['remaining_unlinked']} runtime refusals; **{gap['missing_native_entry']['remaining_unlinked']} missing-native-entry functions counted separately**; caller coverage unmeasured. Later links supersede their frozen refusals.\n\n"
+    table=table.replace('\n\nSecondary cuts', '\n\n'+gap_line+'Secondary cuts',1)
     for r in data['scopes']:
         if r['scope']=='Whole image':continue
         representative_cost=r['per_call_cost_against_native'].split('; ')[0]

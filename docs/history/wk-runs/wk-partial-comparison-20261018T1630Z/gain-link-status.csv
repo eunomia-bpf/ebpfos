@@ -1,0 +1,19 @@
+function,BusyBox,already_linked,entry_action
+task_rq_unlock,0,0,previous two-entry refusal
+cpu_util_cfs,0,1,existing checked link
+cpu_util_cfs_boost,0,1,existing checked link
+sched_cpu_util,0,1,existing checked link
+task_rq_unlock.4934,0,0,previous two-entry refusal
+finish_wait,1,1,existing checked link
+finish_swait,1,1,existing checked link
+perf_ibs_event_update,0,1,existing checked link
+__icl_update_topdown_event,0,1,existing checked link
+intel_perf_event_update_pmc,0,1,existing checked link
+intel_pmu_arch_lbr_xsaves,0,0,constant_source_has_unresolved_native_text_variants
+intel_pmu_arch_lbr_xrstors,0,0,constant_source_has_unresolved_native_text_variants
+load_gs_index,0,0,native-entry: no_entry_trace_site
+fpu_idle_fpregs,0,0,constant_source_has_unresolved_native_text_variants
+arch_scale_freq_tick,1,1,existing checked link
+x86_vector_msi_compose_msg,0,0,ABI preflight refusal; not emitted
+choose_new_asid,1,0,constant_source_has_unresolved_native_text_variants
+__flush_tlb_all,0,1,existing checked link

@@ -71,6 +71,13 @@ RT-gap-reserved-05,decoded_nonzero_targets,144
 RT-gap-reserved-05,controller_errors,0
 RT-gap-reserved-05,normal_restored,18
 RT-gap-reserved-05,failure_restored,18
+RT-named-entry-contract-20261018-01-data,functions,2
+RT-named-entry-contract-20261018-01-data,entry_byte_checks,10
+RT-named-entry-contract-20261018-01-data,decoded_nonzero_targets,4
+RT-named-entry-contract-20261018-01-data,controller_errors,0
+RT-named-entry-contract-20261018-01-data,normal_restored,2
+RT-named-entry-contract-20261018-01-data,named_workload_windows,6
+RT-named-entry-contract-20261018-01-data,forced_failure_guests,0
 RT-named-file-abi-data,functions,6
 RT-named-file-abi-data,entry_byte_checks,30
 RT-named-file-abi-data,decoded_nonzero_targets,12
@@ -446,6 +453,13 @@ P-native-conditional-20261017,decoded_nonzero_targets,24
 P-native-conditional-20261017,controller_errors,0
 P-native-conditional-20261017,normal_restored,4
 P-native-conditional-20261017,failure_restored,4
+P-scope-intake-20261018,functions,1
+P-scope-intake-20261018,entry_byte_checks,5
+P-scope-intake-20261018,decoded_nonzero_targets,2
+P-scope-intake-20261018,controller_errors,0
+P-scope-intake-20261018,normal_restored,1
+P-scope-intake-20261018,named_workload_windows,6
+P-scope-intake-20261018,forced_failure_guests,0
 P-sibling-parameter-contracts-20261018,functions,2
 P-sibling-parameter-contracts-20261018,entry_byte_checks,20
 P-sibling-parameter-contracts-20261018,decoded_nonzero_targets,16

@@ -1,0 +1,10 @@
+function,id,compiled,own_body_admitted,closure_complete,real_helper_bodies,status
+knc_pmu_event_map,573,1,1,1,1,real global callees closed in the exact admitted object
+p6_pmu_event_map,639,1,1,1,1,real global callees closed in the exact admitted object
+siginfo_layout,3176,1,1,1,2,real global callees closed in the exact admitted object
+ftrace_check_record,6848,1,1,1,1,real global callees closed in the exact admitted object
+trace_find_mark,7436,1,1,1,1,real global callees closed in the exact admitted object
+fileattr_fill_xflags,14409,1,1,1,1,real global callees closed in the exact admitted object
+fileattr_fill_flags,14410,1,1,1,1,real global callees closed in the exact admitted object
+HUF_selectDecoder,15607,1,1,1,4,real global callees closed in the exact admitted object
+rtc_month_days,19656,1,1,1,1,real global callees closed in the exact admitted object

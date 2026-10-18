@@ -1,0 +1,13 @@
+previous_cause,current_cause,functions,interpretation
+ownership: # must be referenced or trusted,admitted,2,first-stop change only; ordered advancement unproved across changed recipes
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,2,first-stop change only; ordered advancement unproved across changed recipes
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2,first-stop change only; ordered advancement unproved across changed recipes
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,first-stop change only; ordered advancement unproved across changed recipes
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,first-stop change only; ordered advancement unproved across changed recipes
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,first-stop change only; ordered advancement unproved across changed recipes
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,first-stop change only; ordered advancement unproved across changed recipes
+native-boundary: source ABI differs from matching-image FUNC_PROTO,admitted,1,first-stop change only; ordered advancement unproved across changed recipes
+native-boundary: source ABI differs from matching-image FUNC_PROTO,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1,first-stop change only; ordered advancement unproved across changed recipes
+native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: outside original function lacks a checked native binding,1,first-stop change only; ordered advancement unproved across changed recipes
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,admitted,1,first-stop change only; ordered advancement unproved across changed recipes
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,assembly: typed CPU/context storage binding required,1,first-stop change only; ordered advancement unproved across changed recipes
