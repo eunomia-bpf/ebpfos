@@ -408,3 +408,6 @@ original unit/object bytes but a different prepared load object and untrusted
 global arguments. Retain this real load-preparation refusal and its owning
 trust class rather than assigning a fabricated compiler failure to success
 or treating original-object equality as equality of the verified input.
+
+
+The [October18 P bulk-binding diagnostic readback/CSV](../../experiments/p-asm-files/binding-latest-20261018/analysis.md) corrects2 of20 compiler stops whose first line reports an optional get_current inline-frame refusal. That warning continues the existing lowering;the subsequent LLVM ERROR names the actual source-prototype mismatch. Group all20 by their fatal diagnostic,not the first stderr line. All787 advances,113 complete admissions and22 linked names are unchanged. The actual archived verdict diagnostics supply the readback;no compiler or KVM reruns for this correction.

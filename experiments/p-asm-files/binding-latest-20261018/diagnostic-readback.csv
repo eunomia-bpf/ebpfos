@@ -1,0 +1,21 @@
+function,first_line,fatal,changed
+fs_lookup_param,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,False
+init_mknod,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,False
+init_link,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,False
+init_symlink,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,False
+init_unlink,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,False
+init_mkdir,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,False
+init_rmdir,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,False
+kernel_read_file_from_path,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set do_getname_kernel: source ABI differs from matching-image FUNC_PROTO,False
+__generic_remap_file_range_prep,LLVM ERROR: native-set generic_remap_check_len: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set generic_remap_check_len: source ABI differs from matching-image FUNC_PROTO,False
+proc_reconfigure,LLVM ERROR: native-set proc_apply_options: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set proc_apply_options: source ABI differs from matching-image FUNC_PROTO,False
+vgacon_scroll,LLVM ERROR: native-set vga_set_mem_top: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set vga_set_mem_top: source ABI differs from matching-image FUNC_PROTO,False
+vgacon_font_set,LLVM ERROR: native-set vgacon_adjust_height: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set vgacon_adjust_height: source ABI differs from matching-image FUNC_PROTO,False
+acpi_lid_notify,LLVM ERROR: native-set acpi_lid_update_state: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set acpi_lid_update_state: source ABI differs from matching-image FUNC_PROTO,False
+acpi_lid_input_open,LLVM ERROR: native-set acpi_lid_update_state: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set acpi_lid_update_state: source ABI differs from matching-image FUNC_PROTO,False
+acpi_idle_enter,LLVM ERROR: native-set acpi_idle_enter_bm: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set acpi_idle_enter_bm: source ABI differs from matching-image FUNC_PROTO,False
+acpi_idle_enter_s2idle,LLVM ERROR: native-set acpi_idle_enter_bm: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set acpi_idle_enter_bm: source ABI differs from matching-image FUNC_PROTO,False
+acpi_thermal_unregister_thermal_zone,LLVM ERROR: native-set acpi_thermal_zone_sysfs_remove: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set acpi_thermal_zone_sysfs_remove: source ABI differs from matching-image FUNC_PROTO,False
+tty_release_struct,"native inline get_current in tty_release_struct: refused frame: non-scalar, computational or multi-block boundary uses existing lowering",LLVM ERROR: native-set release_tty: source ABI differs from matching-image FUNC_PROTO,True
+tty_kclose,"native inline get_current in tty_kclose: refused frame: non-scalar, computational or multi-block boundary uses existing lowering",LLVM ERROR: native-set release_tty: source ABI differs from matching-image FUNC_PROTO,True
+tty_set_ldisc,LLVM ERROR: native-set tty_ldisc_restore: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set tty_ldisc_restore: source ABI differs from matching-image FUNC_PROTO,False

@@ -769,7 +769,7 @@ id,function,before_load_object,after_load_object,before_admitted,after_admitted,
 17601,__tty_hangup,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
 17606,tty_kref_put,True,True,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
 17620,tty_flush_works,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
-17619,tty_release_struct,True,False,False,False,unresolved_symbol,native-boundary,True,"native inline get_current in tty_release_struct: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+17619,tty_release_struct,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set release_tty: source ABI differs from matching-image FUNC_PROTO
 17621,release_tty,True,True,False,False,unresolved_symbol,load_entry,True,"invalid access to map value, value_size=1 off=0 size=616"
 17626,tty_unregister_driver,True,True,False,False,unresolved_symbol,other,True,pointer store: destination is not writable
 17627,tty_standard_install,True,True,False,False,unresolved_symbol,other,True,R1 cannot write into rdonly_untrusted_mem
@@ -790,7 +790,7 @@ id,function,before_load_object,after_load_object,before_admitted,after_admitted,
 17658,tty_kopen_exclusive,True,True,False,False,unresolved_symbol,return_abi,True,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_)
 17657,tty_kopen,True,True,False,False,unresolved_symbol,pointer_provenance,True,Possibly NULL pointer passed to trusted arg1
 17667,start_tty,True,True,False,True,unresolved_symbol,admitted,True,
-17659,tty_kclose,True,False,False,False,unresolved_symbol,native-boundary,True,"native inline get_current in tty_kclose: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+17659,tty_kclose,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set release_tty: source ABI differs from matching-image FUNC_PROTO
 17671,__initstub__kmod_tty_io__468_3551_tty_class_init2,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
 17682,console_sysfs_notify,True,True,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
 17680,tty_send_xchar,True,True,False,False,unresolved_symbol,btf_prototype,True,"arg#4 pointer type UNKNOWN  must point to scalar, or struct with scalar"
