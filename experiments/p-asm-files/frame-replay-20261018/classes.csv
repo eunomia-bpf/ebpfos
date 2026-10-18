@@ -1,0 +1,15 @@
+arm,first_remaining_class,count
+before,compile:kernel-globals,7
+before,compile:native-boundary,3
+before,compile:types,2
+before,load:load_entry,3
+before,load:native_call_permission,6
+before,load:unresolved_symbol,4
+before,prepare:poison_control,5
+after,compile:kernel-globals,7
+after,compile:native-boundary,2
+after,compile:types,2
+after,load:load_entry,3
+after,load:native_call_permission,7
+after,load:unresolved_symbol,4
+after,prepare:poison_control,5

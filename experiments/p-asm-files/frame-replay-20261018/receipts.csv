@@ -1,0 +1,38 @@
+arm,function,rc,guest_stage,own_body,class_,stop,stock_attempted,poison_refused_in_preparation,raw
+before,__inode_lru_list_add,-2,open,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'list_lru_add_obj' [111] section: -2,False,False,results/p-frame-replay-20261018/before/verified.json.gz
+before,__rhltable_init_noprof,0,load,admitted,,,True,True,results/p-frame-replay-20261018/before/verified.json.gz
+before,count_shadow_nodes,-13,load,rejected,native_call_permission,calling kernel function list_lru_count_one is not allowed,True,False,results/p-frame-replay-20261018/before/verified.json.gz
+before,d_lru_add,-2,open,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'list_lru_add_obj' [80] section: -2,False,False,results/p-frame-replay-20261018/before/verified.json.gz
+before,d_lru_del,-2,open,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'list_lru_del_obj' [80] section: -2,False,False,results/p-frame-replay-20261018/before/verified.json.gz
+before,fair_server_pick_task,0,load,admitted,,,True,True,results/p-frame-replay-20261018/before/verified.json.gz
+before,get_locked_pte,-3,load,not_checked,load_entry,Caller passes invalid args into func#2 ('__wk_btf_6765745f6c6f636b65645f707465'),True,False,results/p-frame-replay-20261018/before/verified.json.gz
+before,hrtimers_resume_local,0,load,admitted,,,True,True,results/p-frame-replay-20261018/before/verified.json.gz
+before,list_lru_add_obj,0,load,admitted,,,True,True,results/p-frame-replay-20261018/before/verified.json.gz
+before,leave_mm,-2,open,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'switch_mm' [362] section: -2,False,False,results/p-frame-replay-20261018/before/verified.json.gz
+before,list_lru_del_obj,0,load,admitted,,,True,True,results/p-frame-replay-20261018/before/verified.json.gz
+before,pagecache_get_page,-3,load,not_checked,load_entry,Caller passes invalid args into func#2 ('__wk_btf_7061676563616368655f6765745f70616765'),True,False,results/p-frame-replay-20261018/before/verified.json.gz
+before,proc_alloc_inode,-13,load,rejected,native_call_permission,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,True,False,results/p-frame-replay-20261018/before/verified.json.gz
+before,smp_stop_nmi_callback,-13,load,rejected,native_call_permission,calling kernel function stop_this_cpu is not allowed,True,False,results/p-frame-replay-20261018/before/verified.json.gz
+before,shmem_alloc_inode,-13,load,rejected,native_call_permission,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,True,False,results/p-frame-replay-20261018/before/verified.json.gz
+before,switch_mm,-3,load,not_checked,load_entry,Caller passes invalid args into func#2 ('__wk_btf_7377697463685f6d6d'),True,False,results/p-frame-replay-20261018/before/verified.json.gz
+before,tracefs_alloc_inode,-13,load,rejected,native_call_permission,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,True,False,results/p-frame-replay-20261018/before/verified.json.gz
+before,user_page_pipe_buf_try_steal,-13,load,rejected,native_call_permission,calling kernel function generic_pipe_buf_try_steal is not allowed,True,False,results/p-frame-replay-20261018/before/verified.json.gz
+after,__inode_lru_list_add,-2,open,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'list_lru_add_obj' [111] section: -2,False,False,results/p-frame-replay-20261018/after/verified.json.gz
+after,__rhltable_init_noprof,0,load,admitted,,,True,True,results/p-frame-replay-20261018/after/verified.json.gz
+after,count_shadow_nodes,-13,load,rejected,native_call_permission,calling kernel function list_lru_count_one is not allowed,True,False,results/p-frame-replay-20261018/after/verified.json.gz
+after,d_lru_add,-2,open,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'list_lru_add_obj' [80] section: -2,False,False,results/p-frame-replay-20261018/after/verified.json.gz
+after,d_lru_del,-2,open,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'list_lru_del_obj' [80] section: -2,False,False,results/p-frame-replay-20261018/after/verified.json.gz
+after,fair_server_pick_task,0,load,admitted,,,True,True,results/p-frame-replay-20261018/after/verified.json.gz
+after,get_locked_pte,-3,load,not_checked,load_entry,Caller passes invalid args into func#2 ('__wk_btf_6765745f6c6f636b65645f707465'),True,False,results/p-frame-replay-20261018/after/verified.json.gz
+after,handle_pte_marker,-13,load,rejected,native_call_permission,calling kernel function pte_offset_map_lock is not allowed,True,False,results/p-frame-replay-20261018/after/verified.json.gz
+after,hrtimers_resume_local,0,load,admitted,,,True,True,results/p-frame-replay-20261018/after/verified.json.gz
+after,leave_mm,-2,open,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'switch_mm' [362] section: -2,False,False,results/p-frame-replay-20261018/after/verified.json.gz
+after,list_lru_add_obj,0,load,admitted,,,True,True,results/p-frame-replay-20261018/after/verified.json.gz
+after,list_lru_del_obj,0,load,admitted,,,True,True,results/p-frame-replay-20261018/after/verified.json.gz
+after,pagecache_get_page,-3,load,not_checked,load_entry,Caller passes invalid args into func#2 ('__wk_btf_7061676563616368655f6765745f70616765'),True,False,results/p-frame-replay-20261018/after/verified.json.gz
+after,proc_alloc_inode,-13,load,rejected,native_call_permission,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,True,False,results/p-frame-replay-20261018/after/verified.json.gz
+after,smp_stop_nmi_callback,-13,load,rejected,native_call_permission,calling kernel function stop_this_cpu is not allowed,True,False,results/p-frame-replay-20261018/after/verified.json.gz
+after,shmem_alloc_inode,-13,load,rejected,native_call_permission,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,True,False,results/p-frame-replay-20261018/after/verified.json.gz
+after,switch_mm,-3,load,not_checked,load_entry,Caller passes invalid args into func#2 ('__wk_btf_7377697463685f6d6d'),True,False,results/p-frame-replay-20261018/after/verified.json.gz
+after,tracefs_alloc_inode,-13,load,rejected,native_call_permission,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,True,False,results/p-frame-replay-20261018/after/verified.json.gz
+after,user_page_pipe_buf_try_steal,-13,load,rejected,native_call_permission,calling kernel function generic_pipe_buf_try_steal is not allowed,True,False,results/p-frame-replay-20261018/after/verified.json.gz

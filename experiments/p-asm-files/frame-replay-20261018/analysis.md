@@ -1,0 +1,9 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Unavailable native-inline frames retain original source instructions (`d33a0de74`) | Advanced1,admitted0,lost0;linked0 | All30 real-source roots;18 existing object/authority/verdict triples unchanged;10,002 host-native inputs match |
+
+Shared `rt.py source` compile→KVM verify→prepare→run on all30 configured roots (3 scheduler). Compilation18→19: `handle_pte_marker` passes the absent `__preempt_count_dec_and_test` frame and reaches the later `pte_offset_map_lock` native-permission refusal. [Outcomes](outcomes.csv),[classes](classes.csv),[summary](summary.csv). No full-image batch or timing study.
+
+All30 arms use identical extracted source IR;only `types.so` differs. [18 unchanged triples](parity.csv),[identities](identities.csv). Both arms use L1 `3787b8681234e28dd222b9a57631d40416258824`,LLVM18.1.3,the frozen shared framework and31 actual native registrations (catalog11731 is not the provided binding count). The37 guest loader receipts include8 unresolved externs;stock verification is attempted29 times. Five load successes per arm are **ineligible**: shared closure preparation rejects all five for `poison_control` / undefined executable operands. No emitted entries;shared run records no-entry skips. New/scheduler/whole-image links0;cost and workload execution unmeasured. [Receipts](receipts.csv).
+
+The [nine host controls](controls.csv) and10,002 native/retained-source comparisons were executed for `d33a0de74`;they are diagnostics,not a KVM function differential. Available boundaries still require original ABI/template evidence. PoCs2/4 remain unaccepted;[PoC2 failed its matching false-effect negative](../semantic-entry-20261018/analysis.md). Raw:`results/p-frame-replay-20261018/` (compressed),retained until this analysis/CSVs are pushed.
