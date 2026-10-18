@@ -1338,6 +1338,7 @@ get_bits,2,P
 get_callchain_buffers,2,P
 get_microcode_blob,2,P
 get_next_freq,2,P
+get_segment_selector,2,P
 get_total_entries_cpu,2,P
 get_trace_buf,2,P
 glc_get_event_constraints,2,P
@@ -3195,12 +3196,16 @@ get_cmdline,1,P
 get_cpu_address_sizes,1,P
 get_data,1,P
 get_data_src,1,P
+get_eff_addr_modrm,1,P
+get_eff_addr_reg,1,P
+get_eff_addr_sib,1,P
 get_futex_key,1,P
 get_governor,1,P
 get_mpc_size,1,P
 get_next_block,1,P
 get_options,1,P
 get_params,1,P
+get_reg_offset,1,P
 get_setup_data_paddr,1,P
 get_setup_data_total_num,1,P
 get_si_code,1,P
@@ -3293,6 +3298,7 @@ ignore_task_cpu,1,P
 ignore_task_cpu.8189,1,P
 ilookup5_nowait,1,P
 in_task_stack,1,P
+inat_get_group_attribute,1,P
 index_update,1,P
 inflate_fast,1,P
 inherit_event,1,P
@@ -3359,6 +3365,7 @@ input_set_keycode,1,P
 insert_char,1,P
 insert_resource,1,P
 insert_stat,1,P
+insn_get_code_seg_params,1,P
 insn_has_def32,1,P
 intel_cpuc_finish,1,P
 intel_cpuc_prepare,1,P
@@ -3444,6 +3451,7 @@ is_errata93,1,P
 is_flex_arr,1,P
 is_live_before,1,P
 is_ptr_cast_function,1,P
+is_string_insn,1,P
 is_trap_insn,1,P
 isig,1,P
 ispnpidacpi,1,P
