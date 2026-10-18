@@ -27,7 +27,7 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 [Peer disruption](../eval/dup3-switch-disruption/analysis.md):4 KVM boots;32 priced transitions. Activate/restore API1.28–1.48/120–124ms;largest three-peer interval inside requests1.225ms. Controls/tails retained;isolated pause unmeasured;0new links.
 
-[Round delta](../../docs/history/wk-runs/wk-round-20261018T052733Z/analysis.md):**+2 linked/+0 witnesses** (3,037→3,039). First5,632 matched:compiled3273→3366,own1665→1758;103gains/10losses. [Every loss/owner](../../docs/history/wk-runs/wk-round-20261018T052733Z/regressions.csv);5 recovered in scoped variants.
+[Round delta](../../docs/history/wk-runs/wk-round-20261018T054700Z/analysis.md):**+50 linked/+2 witnesses** (3,039→3,089). First6,528 matched:compiled3871→3964,own1958→2052;106gains/12losses. [Every loss/owner](../../docs/history/wk-runs/wk-round-20261018T054700Z/regressions.csv);5 recovered in scoped variants.
 
 [Local atomic authority](local-atomic-authority/analysis.md): **3 own/full-load gains,0 losses;1 new checked PMU link,0 witnesses**. Same bytecode;5 source-derived write rows;3 fresh loads/55P9 reuses. All26 authority failures tested;23 remain. Entry retry passes native/compiled/rollback;initial incomplete attempt uncredited;cost unmeasured. Earlier [NULL repair](null-adapter-repair/analysis.md) recovers3 already-linked names.
 
