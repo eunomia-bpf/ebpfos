@@ -50,13 +50,13 @@ def named_launch(commands, observed=False):
  """Drive the public resident interface; publication stays in RT's service."""
  launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\n'
  launch+='run_workload() { RT_CPU_HOTPLUG=1 /bin/busybox taskset -c 0 /workload > /output/workload-$1.log 2>&1; rc=$?; echo "$1,$rc" >> /output/workload-status.csv; return "$rc"; }\n'
- launch+='echo phase,rc > /output/workload-status.csv\nrun_workload 0 || exit 1\n'
+ launch+='echo phase,rc > /output/workload-status.csv\nrun_workload 0; initial=$?\n'
  if commands:
-  launch+='mkfifo /tmp/requests /tmp/replies\nexec 3<> /tmp/requests 4<> /tmp/replies\n'
+  launch+='if [ "$initial" -eq 0 ]; then\nmkfifo /tmp/requests /tmp/replies\nexec 3<> /tmp/requests 4<> /tmp/replies\n'
   environment='RT_LINK_COUNT_PLAN=/sample-plan.json RT_LINK_COUNT_OBJECT=/sample-observer.o 'if observed else''
   launch+=environment+'/bin/busybox taskset -c 0 /controller /snapshot0.json /manager.o commands - /output < /tmp/requests > /tmp/replies 2> /output/controller.log 3>&- 4>&- &\nserver=$!\nphase=0\n'
-  launch+='while IFS= read -r command; do\n printf "%s\\n" "$command" >&3\n IFS= read -r reply <&4 || exit 2\n printf "%s\\n" "$reply" >> /output/command-replies.jsonl\n phase=$((phase + 1))\n run_workload "$phase" || exit 3\ndone < /commands.jsonl\n'
-  launch+='exec 3>&-\nwait "$server"\necho $? > /output/controller.rc\nexec 4>&-\n'
+  launch+='while IFS= read -r command; do\n printf "%s\\n" "$command" >&3\n IFS= read -r reply <&4 || break\n printf "%s\\n" "$reply" >> /output/command-replies.jsonl\n phase=$((phase + 1))\n run_workload "$phase" || break\ndone < /commands.jsonl\n'
+  launch+='exec 3>&-\nwait "$server"\necho $? > /output/controller.rc\nexec 4>&-\nelse\necho 0 > /output/controller.rc\nfi\n'
  else:launch+='echo 0 > /output/controller.rc\n'
  return launch
 

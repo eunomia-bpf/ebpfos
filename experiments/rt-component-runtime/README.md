@@ -7,6 +7,13 @@ python3 tools/rt.py run --plan PLAN.json --work .build/RT/step --out results/RT-
 ```
 
 This is the common entry point for global batches and caller-task versions.
+For a retained original-source list, use `python3 tools/rt.py source --help`;
+the [source pipeline](../../runtime/SOURCE.md) compiles, verifies, prepares and
+links through this same named service. Retained bitcode with image-local
+bindings takes `--source-btf ORIGINAL_VMLINUX` alongside the execution
+`--btf VMLINUX`, so the existing typed image linker resolves them before
+lowering. The [file/pipe cohort](../rt-live/file-arrivals-analysis.md) exercises
+this path and retains every admission and entry refusal.
 The command compiles no function-specific adapter in Python: `compile` (alias
 `prepare`) delegates to the existing `ondemand_prepare.py` compiler for an
 explicit retained-source manifest; `build` delegates to `entry_build.py`;

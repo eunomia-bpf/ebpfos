@@ -416,3 +416,9 @@ The October17 [compiler RCU cleanup/CSVs](../../experiments/u-imports/rcu-termin
 
 
 The [October18 retained-scope replay/CSVs](../../experiments/p-asm-files/retained-rcu-20261018/analysis.md) extends the same cleanup to already-lowered units whose old function marker lacks per-call identities. Recover an identity only from matching native acquire/release witnesses,adjacent stock calls,the same lock object and a complete agreeing CFG;the function marker alone grants nothing. All20 saved P stops give17 advances/6 recipe admissions,0 new linked names;3 graphs still refuse. Preserve the declaration’s checked native-call witness on a new stock unlock:without it,the dependency reader reports outside BPF support in17 units even though the call ABI is unchanged. All4105 saved admissions yield one changed body,which retains fresh paired KVM admission.42 actual verifier receipts and20480 KVM userspace mock-primitive state pairs retain the execution scope. Native lock cleanup and full mixed-context acceptance remain open.
+
+
+## RT source-list recurrence (2026-10-18)
+
+The [file/pipe arrivals](../../experiments/rt-live/file-arrivals-analysis.md)
+retain the initial failures and their correction. A vmsplice workload assumed a full257-byte return into a one-page pipe. A later controlled page-crossing run observes128 bytes, drains that completed prefix, then submits129 remaining bytes in both native and compiled KVM. One earlier compiled failure lacked exported checks and remains unattributed; the short-I/O correction is not presented as a proven diagnosis of that failure. The common batch launcher now drains/restores the controller before exporting a failed workload, with a deliberate exit7 KVM control.

@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""folio_mark_dirty_lock"", ""pipe_lock"", ""pipe_unlock""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""folio_mark_dirty_lock"", ""pipe_lock"", ""pipe_unlock""]"
+3,rollback,0,0,False,False,[]

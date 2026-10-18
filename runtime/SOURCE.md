@@ -16,6 +16,13 @@ The JSON or gzipped JSON manifest is a list of records:
 Paths are relative to the manifest. Only these selected units are staged;
 canonical whole-image IR, BTF and kernel images are borrowed in place.
 
+Retained bitcode containing image-local instruction bindings also takes
+`--source-btf ORIGINAL_VMLINUX`. The common typed image linker aligns those
+bindings before lowering can replace the module's binding table. The source
+and target prototypes must agree; no KOperation or verifier rule is added.
+Configured C units already use the current image and skip this retained-IR
+alignment. [Scoped file/pipe evidence](../experiments/rt-live/file-arrivals-analysis.md).
+
 ```sh
 python3 tools/rt.py source \
   --manifest selection.json.gz \

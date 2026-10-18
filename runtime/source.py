@@ -91,6 +91,23 @@ def compile_one(wk,args,row):
     data=Path(row['source']).read_bytes()
     source.write_bytes(gzip.decompress(data)if row['source'].endswith('.gz')else data)
     result=dict(row,source=str(source),source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),ready=False)
+    def command(label,argv):
+        argv=list(map(str,argv));p=subprocess.run(argv,capture_output=True,
+            env=dict(os.environ,EBPFOS_TYPE_BTF=str(args.btf.resolve())))
+        packed(logs/(label+'.json.gz'),dict(argv=argv,rc=p.returncode,
+            stdout=p.stdout.decode(errors='replace'),stderr=p.stderr.decode(errors='replace')))
+        if p.returncode:
+            result.update(stage=label,diagnostic=(p.stdout+p.stderr).decode(errors='replace'));return False
+        return True
+    # Retained IR may already contain image-local inline instruction IDs.
+    # Relocate them while their source binding table still names those IDs,
+    # before compiler passes populate the current image's binding table.
+    source_btf=getattr(args,'source_btf',None)
+    if source_btf and not row.get('source_c'):
+        aligned=work/'source-image.bc'
+        if not command('source-image',[args.runtime_tools/'image-link-allocated',source,
+                                       source_btf,args.btf,aligned]):return result
+        source=aligned
     previous=None
     def completed(stage,output):
         nonlocal previous
@@ -194,6 +211,7 @@ def main():
     for name in ['native-units','callsite-types','runtime-inputs','scheduler-load','commands','runtime-out','workload']:
         parser.add_argument('--'+name,type=Path)
     parser.add_argument('--workload-file',type=Path,action='append',default=[])
+    parser.add_argument('--source-btf',type=Path,help='BTF for image-local bindings already retained in bitcode; relocate before lowering')
     parser.add_argument('--source-plugin',type=Path,
                         help='native source-boundary plugin for configured C manifests')
     parser.add_argument('--source-scopes',type=Path,

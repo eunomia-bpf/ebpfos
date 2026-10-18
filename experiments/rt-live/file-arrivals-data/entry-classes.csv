@@ -1,0 +1,7 @@
+category,reason,functions
+entry_check,native-entry: emitted_native_contract_argument_0,1
+entry_check,native-entry: replacement_result_not_scalar_or_void,3
+entry_check,logical_argument_layout,5
+entry_check,needs_register_abi_lowering,4
+runtime_refusal,runtime_targets_unestablished,1
+entry_check,native_omits_used_formal,2

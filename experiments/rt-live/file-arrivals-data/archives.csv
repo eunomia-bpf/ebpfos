@@ -1,0 +1,3 @@
+archive,files,logical_bytes,archive_bytes,sha256,crc
+results/rt-file-arrivals-20261018-01/inputs.zip,2486,311846495,150189132,a5fbaa46725043d9ed55198e3ac62dfa9ac37dd01c445cd7523edda1777dff8a,all members passed
+results/rt-file-arrivals-20261018-01/outputs.zip,1766,4724068,4808661,a0db9f1c0e3ec611cf66958dd4c2a8956643c80d90db0e78306ce69cf08f41b5,all members passed

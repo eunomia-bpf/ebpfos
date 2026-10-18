@@ -33,3 +33,9 @@ The recorded wrong-image inputs were refused at both historical consumers. The o
 For an entry-selection failure, distinguish a missing symbol alias, incompatible ABI profiles and a wrong originating closure. A proposed missing-identity control should fail before packing; a present alias with incompatible profiles still needs the later check. The historical diagnostic uses one ambiguity label for different causes, so inspect the actual selection inputs rather than interpreting that label as a verifier rejection. This audit ran neither control. [Source ordering](https://github.com/eunomia-bpf/ebpfos/commit/a2004ff92058bf9d11f6d06a78c58b2264f256a8).
 
 Compare the compiled unit's actual originating input with the contract and address/layout information used at binding. A useful proposed control gives two different images an overlapping entry name; it must still expose the mismatch. Check missing source fields separately, and distinguish the retained host diagnostic from a loaded or executed kernel. This lane ran no such control. [Historical mismatch and limited fixtures](https://github.com/eunomia-bpf/ebpfos/commit/08c95cfa4036a19a2cb1f332c33c1f75fdee8ddd).
+
+
+## RT source-list recurrence (2026-10-18)
+
+The [file/pipe arrivals](../../experiments/rt-live/file-arrivals-analysis.md)
+retain the initial failures and their correction. Retained inline KOperation IDs referred to a source image; populating the current binding table before relocating the old uses made19 complete loads stop before verification. The common source front end now invokes the existing typed image linker with the actual source BTF before lowering. All19 loads admit afterward;16 later entry checks still refuse. Numeric equality of an ID across images did not preserve its operation identity. No instruction semantics or verifier checks were relaxed.
