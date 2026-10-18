@@ -11,7 +11,7 @@ def write(out,name,rows):
   w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
  assert p.stat().st_size<=1000000,p
 def close(a,b):return math.isclose(float(a),float(b),rel_tol=0.00001,abs_tol=0.000001)
-def report(raw,out,partial=False):
+def report(raw,out,partial=False,decision_cost_key="qualification_ns"):
  allrows={n:[]for n in ['runs','decisions','requests','checks','jobs','calls','entry-bytes','journal','application-counts','call-counts','sample-misses','sample-attachments']}
  summaries=[];contrasts=[];costs=[];loads=[];contexts=[];rounds=[];counts=[]
  for target,function in [('unlocked','is_mergeable_anon_vma'),('locked','is_mergeable_anon_vma')]:
@@ -53,7 +53,7 @@ def report(raw,out,partial=False):
    byphase=[[int(r['elapsed_ns'])for r in local['jobs']if int(r['phase'])==p]for p in range(5)]
    gains=[1-a/min(b,c,d)for a,b,c,d in zip(byphase[pp],byphase[pp-1],byphase[pp+1],byphase[op])]
    wins=sum(x>=.05 for x in gains);median=statistics.median(gains);credit=max(0,median)*sorted(byphase[pp-1])[samples//2]*future
-   d=local['decisions'][0];q=int(d['qualification_ns']);keep=arm in ['forward','reverse']and wins*4>=samples*3 and median>=.05 and credit>q
+   d=local['decisions'][0];q=int(d['qualification_ns']);charged=int(d[decision_cost_key]);keep=arm in ['forward','reverse']and wins*4>=samples*3 and median>=.05 and credit>charged
    assert int(d['wins'])==wins and close(d['median_gain'],median)and close(d['projected_credit_ns'],credit)
    assert int(d['keep'])==keep and int(s['keep'])==keep
    remaining=[r for r in local['jobs']if r['phase']=='5'];assert len(remaining)==future and all(r['confirmed']=='1'and int(r['version'])==(2 if keep else 0)for r in remaining)
