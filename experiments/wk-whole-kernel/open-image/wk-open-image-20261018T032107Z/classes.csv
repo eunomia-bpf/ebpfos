@@ -1,16 +1,16 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,3141,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1302,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,788,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,753,V
-ownership: # must be referenced or trusted,487,U
+native-boundary: outside original function lacks a checked native binding,3160,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1310,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,792,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,756,V
+ownership: # must be referenced or trusted,488,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,276,V
-pointer_provenance: # invalid mem access 'scalar',224,V
+pointer_provenance: # invalid mem access 'scalar',229,V
 other: pointer store: destination is not writable,148,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",138,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",141,V
 other: # type=scalar expected=fp,131,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,126,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),117,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),119,V
 unresolved_symbol: unresolved extern or call binding,113,P
 codegen: unsupported argument ABI,97,V
 memory_bounds: access beyond BTF type bounds,89,V
@@ -19,7 +19,7 @@ other: # cannot write into rdonly_untrusted_mem,67,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",59,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,58,U
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",58,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",49,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",50,V
 ownership: Unreleased reference id=# alloc_insn=#,49,U
 btf_metadata: pointer store: stored value is not a BTF pointer,47,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,41,V
@@ -29,15 +29,15 @@ return_abi: At subprogram exit the register # is not a scalar value (ptr_),29,V
 assembly: pointer exchange requires source alignment and typed pointer storage,28,V
 pointer_provenance: # invalid mem access '<symbol>',26,V
 other: pointer store: stored value is untrusted or expired,25,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),24,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,24,SC
 codegen: BPF stack limit exceeded,23,U
-return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),23,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,20,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,20,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,19,V
 pointer_provenance: # bitwise operator &= on pointer prohibited,17,V
+offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,16,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
-offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,15,V
 verifier_limit: The sequence of # jumps is too complex.,15,U
 other: # is not a scalar,14,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
@@ -59,13 +59,13 @@ btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,7,V
 other: pointer store: immediate is not a nullable null pointer,7,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,7,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),7,V
+other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,6,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),6,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),6,V
 assembly: typed CPU/context storage binding required,5,U
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,5,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",5,V
 other: cannot access ptr member module with moff # in struct (anon) with off # size #,5,V
-other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,5,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,5,V
 other: math between trusted_ptr_ pointer and # is not allowed,5,V
 "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",5,V
@@ -90,6 +90,7 @@ other: # pointer |= pointer prohibited,3,V
 other: kernel function kvfree args## pointer type UNKNOWN  is not supported,3,V
 other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,3,V
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,3,V
+pointer_provenance: # #-bit pointer arithmetic prohibited,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",3,V
 assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P
@@ -177,7 +178,6 @@ other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supp
 other: kernel function trace_seq_puts args## pointer type INT char is not supported,1,V
 other: same insn cannot be used with different pointers,1,V
 other: variable ? access var_off=(#; #) disallowed,1,V
-pointer_provenance: # #-bit pointer arithmetic prohibited,1,V
 pointer_provenance: # invalid mem access 'mem_or_null',1,V
 "pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
