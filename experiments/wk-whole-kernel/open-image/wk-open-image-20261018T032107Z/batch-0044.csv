@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+1994,parse_lapic_timer_c2_ok,1,admitted,0,,,,
+1995,parse_lapic,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",8,8,V
+1996,parse_disable_apic_timer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1997,apic_set_verbosity,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1998,apic_set_extnmi,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1999,setup_APIC_eilvt,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2000,__initstub__kmod_apic__613_2679_lapic_insert_resource7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2001,native_apic_icr_write,1,admitted,0,,,,
+2002,native_apic_icr_read,1,admitted,0,,,,
+2003,lapic_get_maxlvt,1,admitted,0,,,,
+2004,lapic_update_tsc_freq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2005,__lapic_update_tsc_freq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2006,apic_needs_pit,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2007,setup_boot_APIC_clock,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2008,setup_APIC_timer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2009,calibrate_APIC_clock,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2010,lapic_init_clockevent,1,admitted,0,,,,
+2011,__setup_APIC_LVTT,1,admitted,0,,,,
+2012,lapic_cal_handler,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2013,calibrate_by_pmtimer,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2014,lapic_timer_shutdown,1,admitted,0,,,,
+2015,lapic_next_deadline,1,admitted,0,,,,
+2016,lapic_next_event,1,admitted,0,,,,
+2017,lapic_timer_set_periodic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2018,lapic_timer_set_oneshot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2019,lapic_timer_broadcast,1,admitted,0,,,,
+2020,setup_secondary_APIC_clock,1,admitted,0,,,,
+2021,sysvec_apic_timer_interrupt,0,not_compiled,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,,P
+2022,__sysvec_apic_timer_interrupt,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2023,__do_trace_local_timer_entry,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2024,__do_trace_local_timer_exit,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2025,fred_sysvec_apic_timer_interrupt,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2026,clear_local_APIC,1,admitted,0,,,,
+2027,apic_soft_disable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2028,disable_local_APIC,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2029,lapic_shutdown,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2030,sync_Arb_IDs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2031,apic_intr_mode_select,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2032,__apic_intr_mode_select,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2033,init_bsp_APIC,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2034,apic_intr_mode_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2035,apic_bsp_setup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2036,setup_local_APIC,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2037,end_local_APIC_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2038,apic_ap_setup,1,admitted,0,,,,
+2039,check_x2apic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2040,enable_IR_x2apic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2041,init_apic_mappings,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2042,apic_validate_deadline_timer,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2043,detect_init_APIC,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2044,apic_set_fixmap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2045,apic_read_boot_cpu_id,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2046,register_lapic_address,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2047,spurious_interrupt,0,not_compiled,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,,P
+2048,__spurious_interrupt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2049,handle_spurious_interrupt,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2050,__do_trace_spurious_apic_entry,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2051,__do_trace_spurious_apic_exit,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2052,sysvec_spurious_apic_interrupt,0,not_compiled,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,,P
+2053,__sysvec_spurious_apic_interrupt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2054,fred_sysvec_spurious_apic_interrupt,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2055,sysvec_error_interrupt,0,not_compiled,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,,P
+2056,__sysvec_error_interrupt,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2057,__do_trace_error_apic_entry,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
