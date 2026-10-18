@@ -1,0 +1,12 @@
+metric,value
+evidence_pushed,dd705b97d74aa81e3cc90b11ff55f2ed5460e3f3
+removed_paths,1919
+allocated_path_bytes,111542272
+net_freed_bytes,not inferred from hardlinks
+retained_archive,.build/p-native-binding-bulk-20261014/frame-replay-20261018/receipts.tar.gz
+archive_sha256,46b6fbeee78ec78e4394066ad03473f62f5f306ba4abc3d05945016ec60f9697
+source_ir_readback,60
+object_authority_readback,74
+guest_loader_receipts_readback,37
+preparation_refusals_readback,60
+shared_no_entry_skips_readback,2
