@@ -1,18 +1,18 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,2926,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1193,P
+native-boundary: outside original function lacks a checked native binding,2940,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1195,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,734,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,628,V
-ownership: # must be referenced or trusted,431,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,226,V
-pointer_provenance: # invalid mem access 'scalar',208,V
-other: pointer store: destination is not writable,136,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,635,V
+ownership: # must be referenced or trusted,446,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,227,V
+pointer_provenance: # invalid mem access 'scalar',212,V
+other: pointer store: destination is not writable,138,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",130,V
-other: # type=scalar expected=fp,121,V
+other: # type=scalar expected=fp,122,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),110,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,109,V
 unresolved_symbol: unresolved extern or call binding,108,P
-codegen: unsupported argument ABI,93,V
+codegen: unsupported argument ABI,94,V
 memory_bounds: access beyond BTF type bounds,85,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",72,V
 other: # cannot write into rdonly_untrusted_mem,66,V
@@ -22,16 +22,16 @@ ownership: Unreleased reference id=# alloc_insn=#,46,U
 btf_metadata: pointer store: stored value is not a BTF pointer,45,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",42,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",38,V
-other: # is ptr_<type> invalid negative access: off=-#,36,V
+other: # is ptr_<type> invalid negative access: off=-#,37,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,36,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,36,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg0,34,V
 assembly: pointer exchange requires source alignment and typed pointer storage,27,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),26,V
 other: pointer store: stored value is untrusted or expired,25,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,23,SC
+codegen: BPF stack limit exceeded,22,U
 pointer_provenance: # invalid mem access '<symbol>',22,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),22,V
-codegen: BPF stack limit exceeded,21,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,20,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,18,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,18,V
@@ -47,9 +47,9 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg4,11,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,9,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),9,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),8,V
 native-reconcile: unresolved compiler packet ABI at native boundary,7,V
 other: pointer store: immediate is not a nullable null pointer,7,V
-return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),7,V
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,6,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,6,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",6,V
@@ -120,6 +120,7 @@ codegen: aggregate returns are not supported,1,V
 "component_link: br i1 %#, label %scalar_allowed, label %scalar_outside, !dbg !#",1,SC
 global_linkage: callback function not static,1,V
 "lock_state: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",1,U
+lock_state: cannot access ptr member s_qcop with moff # in struct super_block with off # size #,1,U
 lock_state: kernel function __wake_up_common_lock args## pointer type UNKNOWN  is not supported,1,U
 lock_state: kernel function rcu_poll_gp_seq_start_unlocked args## pointer type INT unsigned long is no,1,U
 loop_bound: infinite loop detected at insn #,1,U
