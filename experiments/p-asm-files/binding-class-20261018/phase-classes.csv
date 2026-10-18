@@ -1,0 +1,42 @@
+phase,cause,functions,scope
+compile,native-boundary: outside original function lacks a checked native binding,1417,WK completed batches through 0111
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,946,WK completed batches through 0111
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,408,WK completed batches through 0111
+compile,codegen: unsupported argument ABI,33,WK completed batches through 0111
+compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,WK completed batches through 0111
+compile,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,11,WK completed batches through 0111
+compile,codegen: BPF stack limit exceeded,10,WK completed batches through 0111
+compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,6,WK completed batches through 0111
+compile,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,WK completed batches through 0111
+compile,assembly: typed CPU/context storage binding required,3,WK completed batches through 0111
+compile,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,WK completed batches through 0111
+compile,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,WK completed batches through 0111
+compile,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,WK completed batches through 0111
+compile,codegen: only small returns supported,2,WK completed batches through 0111
+compile,native-reconcile: unresolved compiler packet ABI at native boundary,2,WK completed batches through 0111
+compile,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,2,WK completed batches through 0111
+compile,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,WK completed batches through 0111
+compile,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,WK completed batches through 0111
+compile,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,WK completed batches through 0111
+compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,WK completed batches through 0111
+compile,codegen: aggregate returns are not supported,1,WK completed batches through 0111
+compile,assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,WK completed batches through 0111
+compile,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,WK completed batches through 0111
+compiled load,btf_prototype,590,WK completed batches through 0111
+compiled load,other,508,WK completed batches through 0111
+compiled load,ownership,333,WK completed batches through 0111
+compiled load,pointer_provenance,182,WK completed batches through 0111
+compiled load,memory_bounds,119,WK completed batches through 0111
+compiled load,offset_bounds,110,WK completed batches through 0111
+compiled load,unresolved_symbol,89,WK completed batches through 0111
+compiled load,return_abi,63,WK completed batches through 0111
+compiled load,btf_metadata,37,WK completed batches through 0111
+compiled load,field_authority,34,WK completed batches through 0111
+compiled load,memory_write_authority,31,WK completed batches through 0111
+compiled load,verifier_limit,6,WK completed batches through 0111
+compiled load,no_diagnostic,3,WK completed batches through 0111
+compiled load,stack,3,WK completed batches through 0111
+compiled load,call_structure,2,WK completed batches through 0111
+compiled load,instruction,2,WK completed batches through 0111
+compiled load,lock_state,2,WK completed batches through 0111
+compiled load,global_linkage,1,WK completed batches through 0111

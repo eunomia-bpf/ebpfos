@@ -1,0 +1,1418 @@
+id,function,source_batch,source,touched,missing_targets,newly_bound_targets,relocation_rc
+20,loglevel,0013,kernel-src/init/main.c,True,get_option,get_option,0
+41,initcall_debug_enable,0013,kernel-src/init/main.c,False,trace_initcall_finish_cb;trace_initcall_level_cb;trace_initcall_start_cb,,not run
+49,do_basic_setup,0013,kernel-src/init/main.c,False,do_initcalls;driver_init;ksysfs_init,,not run
+55,do_one_initcall,0013,kernel-src/init/main.c,False,initcall_blacklisted,,not run
+85,early_initrd,0014,kernel-src/init/do_mounts_initrd.c,False,early_initrdmem,,not run
+90,__initstub__kmod_initramfs__455_784_populate_rootfsrootfs,0014,kernel-src/init/initramfs.c,False,populate_rootfs,,not run
+107,clean_path,0014,kernel-src/init/initramfs.c,False,init_rmdir;init_stat;init_unlink,,not run
+118,do_syscall_64,0014,kernel-src/arch/x86/entry/syscall_64.c,True,arch_exit_to_user_mode_prepare;ptrace_report_syscall_entry;ptrace_report_syscall_exit;syscall_get_nr;syscall_user_dispatch;tick_nohz_user_enter_prepare;trace_syscall_enter;trace_syscall_exit;x64_sys_call,ptrace_report_syscall_entry;ptrace_report_syscall_exit;syscall_get_nr;syscall_user_dispatch;tick_nohz_user_enter_prepare;trace_syscall_enter;trace_syscall_exit;x64_sys_call,0
+121,ptrace_report_syscall_exit,0014,kernel-src/include/linux/ptrace.h,True,user_single_step_report,user_single_step_report,0
+124,vdso_setup,0014,kernel-src/arch/x86/entry/vdso/vma.c,True,simple_strtoull,simple_strtoull,0
+125,init_vdso_image,0014,kernel-src/arch/x86/entry/vdso/vma.c,False,apply_alternatives,,not run
+134,__initstub__kmod_vdso64_image__119_569_init_vdso64_image4,0015,arch/x86/entry/vdso/vdso64/vdso64-image.c,False,init_vdso_image,,not run
+142,emulate_vsyscall_pf,0015,kernel-src/arch/x86/entry/vsyscall/vsyscall_64.c,True,__emulate_vsyscall;warn_bad_vsyscall,__emulate_vsyscall;warn_bad_vsyscall,0
+144,__emulate_vsyscall,0015,kernel-src/arch/x86/entry/vsyscall/vsyscall_64.c,True,__do_trace_emulate_vsyscall;__x64_sys_getcpu;__x64_sys_gettimeofday;force_exit_sig;warn_bad_vsyscall;write_ok_or_segv,__do_trace_emulate_vsyscall;__x64_sys_getcpu;__x64_sys_gettimeofday;force_exit_sig;warn_bad_vsyscall;write_ok_or_segv,0
+157,__initstub__kmod_core__493_2280_init_hw_perf_eventsearly,0015,kernel-src/arch/x86/events/core.c,False,init_hw_perf_events,,not run
+171,perf_event_nmi_handler,0015,kernel-src/arch/x86/events/core.c,True,perf_sample_event_took,perf_sample_event_took,0
+172,x86_pmu_enable,0015,kernel-src/arch/x86/events/core.c,False,x86_pmu_start;x86_pmu_stop,,not run
+174,x86_pmu_event_init,0015,kernel-src/arch/x86/events/core.c,True,allocate_fake_cpuc;collect_events;hw_perf_event_destroy;intel_cpuc_finish;x86_reserve_hardware,collect_events;intel_cpuc_finish,0
+175,x86_pmu_event_mapped,0015,kernel-src/arch/x86/events/core.c,True,cr4_update_pce;on_each_cpu_cond_mask,cr4_update_pce;on_each_cpu_cond_mask,0
+176,x86_pmu_event_unmapped,0015,kernel-src/arch/x86/events/core.c,True,cr4_update_pce;on_each_cpu_cond_mask,cr4_update_pce;on_each_cpu_cond_mask,0
+177,x86_pmu_add,0015,kernel-src/arch/x86/events/core.c,True,collect_events,collect_events,0
+178,x86_pmu_del,0015,kernel-src/arch/x86/events/core.c,False,x86_pmu_stop,,not run
+190,collect_events,0015,kernel-src/arch/x86/events/core.c,False,collect_event,,not run
+192,x86_reserve_hardware,0015,kernel-src/arch/x86/events/core.c,False,release_evntsel_nmi;release_perfctr_nmi;reserve_ds_buffers;reserve_evntsel_nmi;reserve_lbr_buffers;reserve_perfctr_nmi,,not run
+193,hw_perf_event_destroy,0015,kernel-src/arch/x86/events/core.c,True,x86_release_hardware,x86_release_hardware,0
+194,allocate_fake_cpuc,0015,kernel-src/arch/x86/events/core.c,True,intel_cpuc_finish;intel_cpuc_prepare,intel_cpuc_finish;intel_cpuc_prepare,0
+195,x86_release_hardware,0015,kernel-src/arch/x86/events/core.c,False,release_ds_buffers;release_evntsel_nmi;release_lbr_buffers;release_perfctr_nmi,,not run
+199,set_attr_rdpmc,0016,kernel-src/arch/x86/events/core.c,True,cr4_update_pce;on_each_cpu_cond_mask,cr4_update_pce;on_each_cpu_cond_mask,0
+200,hw_perf_lbr_event_destroy,0016,kernel-src/arch/x86/events/core.c,True,x86_release_hardware,x86_release_hardware,0
+203,x86_setup_perfctr,0016,kernel-src/arch/x86/events/core.c,False,x86_pmu_extra_regs,,not run
+205,x86_pmu_hw_config,0016,kernel-src/arch/x86/events/core.c,True,x86_pmu_max_precise;x86_setup_perfctr,x86_setup_perfctr,0
+208,x86_pmu_enable_all,0016,kernel-src/arch/x86/events/core.c,True,__x86_pmu_enable_event,__x86_pmu_enable_event,0
+212,x86_schedule_events,0016,kernel-src/arch/x86/events/core.c,False,perf_assign_events,,not run
+214,x86_pmu_enable_event,0016,kernel-src/arch/x86/events/core.c,True,__x86_pmu_enable_event,__x86_pmu_enable_event,0
+219,events_ht_sysfs_show,0016,kernel-src/arch/x86/events/core.c,True,stpcpy,stpcpy,0
+231,perf_msr_probe,0016,kernel-src/arch/x86/events/probe.c,True,not_visible,not_visible,0
+233,branch_type,0016,kernel-src/arch/x86/events/utils.c,True,get_branch_type,get_branch_type,0
+234,get_branch_type,0016,kernel-src/arch/x86/events/utils.c,True,decode_branch_type,decode_branch_type,0
+236,branch_type_fused,0016,kernel-src/arch/x86/events/utils.c,True,get_branch_type,get_branch_type,0
+241,amd_pmu_v2_enable_all,0016,kernel-src/arch/x86/events/amd/core.c,True,amd_pmu_lbr_enable_all,amd_pmu_lbr_enable_all,0
+242,amd_pmu_v2_disable_all,0016,kernel-src/arch/x86/events/amd/core.c,True,amd_pmu_check_overflow;amd_pmu_lbr_disable_all,amd_pmu_check_overflow;amd_pmu_lbr_disable_all,0
+249,amd_pmu_v2_snapshot_branch_stack,0016,kernel-src/arch/x86/events/amd/core.c,False,amd_pmu_lbr_read;amd_pmu_v2_enable_all,,not run
+259,amd_pmu_check_overflow,0016,kernel-src/arch/x86/events/amd/core.c,False,amd_pmu_wait_on_overflow,,not run
+262,amd_pmu_disable_all,0017,kernel-src/arch/x86/events/amd/core.c,True,amd_pmu_check_overflow;x86_pmu_disable_all,amd_pmu_check_overflow;x86_pmu_disable_all,0
+263,amd_pmu_enable_all,0017,kernel-src/arch/x86/events/amd/core.c,True,__amd_pmu_enable_all,__amd_pmu_enable_all,0
+264,amd_pmu_enable_event,0017,kernel-src/arch/x86/events/amd/core.c,True,__x86_pmu_enable_event,__x86_pmu_enable_event,0
+265,amd_pmu_disable_event,0017,kernel-src/arch/x86/events/amd/core.c,False,amd_pmu_wait_on_overflow,,not run
+268,amd_pmu_hw_config,0017,kernel-src/arch/x86/events/amd/core.c,True,forward_event_to_ibs;x86_pmu_hw_config,x86_pmu_hw_config,0
+273,amd_event_sysfs_show,0017,kernel-src/arch/x86/events/amd/core.c,True,x86_event_sysfs_show,x86_event_sysfs_show,0
+282,__amd_pmu_enable_all,0017,kernel-src/arch/x86/events/amd/core.c,True,__x86_pmu_enable_event,__x86_pmu_enable_event,0
+283,amd_pmu_enable_virt,0017,kernel-src/arch/x86/events/amd/core.c,True,__amd_pmu_enable_all;amd_pmu_check_overflow;amd_pmu_v2_disable_all;amd_pmu_v2_enable_all;x86_pmu_disable_all,__amd_pmu_enable_all;amd_pmu_check_overflow;x86_pmu_disable_all,0
+284,amd_pmu_disable_virt,0017,kernel-src/arch/x86/events/amd/core.c,True,__amd_pmu_enable_all;amd_pmu_check_overflow;amd_pmu_v2_disable_all;amd_pmu_v2_enable_all;x86_pmu_disable_all,__amd_pmu_enable_all;amd_pmu_check_overflow;x86_pmu_disable_all,0
+285,amd_pmu_lbr_read,0017,kernel-src/arch/x86/events/amd/lbr.c,True,get_branch_type,get_branch_type,0
+288,amd_pmu_lbr_add,0017,kernel-src/arch/x86/events/amd/lbr.c,True,amd_pmu_lbr_reset;perf_sched_cb_inc,amd_pmu_lbr_reset,0
+289,amd_pmu_lbr_del,0017,kernel-src/arch/x86/events/amd/lbr.c,False,perf_sched_cb_dec,,not run
+290,amd_pmu_lbr_sched_task,0017,kernel-src/arch/x86/events/amd/lbr.c,True,amd_pmu_lbr_reset,amd_pmu_lbr_reset,0
+295,__initstub__kmod_ibs__450_2018_amd_ibs_init6,0017,kernel-src/arch/x86/events/amd/ibs.c,False,amd_ibs_init,,not run
+299,x86_pmu_amd_ibs_dying_cpu,0017,kernel-src/arch/x86/events/amd/ibs.c,True,setup_APIC_eilvt,setup_APIC_eilvt,0
+301,perf_ibs_fetch_init,0017,kernel-src/arch/x86/events/amd/ibs.c,False,perf_ibs_pmu_init,,not run
+302,perf_ibs_op_init,0017,kernel-src/arch/x86/events/amd/ibs.c,False,perf_ibs_pmu_init,,not run
+303,perf_ibs_init,0017,kernel-src/arch/x86/events/amd/ibs.c,True,perf_allow_kernel,perf_allow_kernel,0
+304,perf_ibs_add,0017,kernel-src/arch/x86/events/amd/ibs.c,True,perf_ibs_start,perf_ibs_start,0
+305,perf_ibs_del,0017,kernel-src/arch/x86/events/amd/ibs.c,True,perf_ibs_stop,perf_ibs_stop,0
+306,perf_ibs_start,0017,kernel-src/arch/x86/events/amd/ibs.c,True,perf_ibs_set_period,perf_ibs_set_period,0
+307,perf_ibs_stop,0017,kernel-src/arch/x86/events/amd/ibs.c,True,perf_ibs_event_update,perf_ibs_event_update,0
+314,perf_ibs_nmi_handler,0017,kernel-src/arch/x86/events/amd/ibs.c,True,perf_ibs_handle_irq;perf_sample_event_took,perf_ibs_handle_irq;perf_sample_event_took,0
+317,perf_ibs_pmu_init,0017,kernel-src/arch/x86/events/amd/ibs.c,True,perf_pmu_register,perf_pmu_register,0
+329,__initstub__kmod_msr__421_243_msr_init6,0018,kernel-src/arch/x86/events/msr.c,False,msr_init,,not run
+332,msr_event_add,0018,kernel-src/arch/x86/events/msr.c,True,msr_event_start,msr_event_start,0
+333,msr_event_del,0018,kernel-src/arch/x86/events/msr.c,True,msr_event_update,msr_event_update,0
+335,msr_event_stop,0018,kernel-src/arch/x86/events/msr.c,True,msr_event_update,msr_event_update,0
+343,intel_pmu_topdown_event_update,0018,kernel-src/arch/x86/events/intel/../perf_event.h,True,x86_perf_event_update,x86_perf_event_update,0
+344,__initstub__kmod_core__521_8606_fixup_ht_bug4,0018,kernel-src/arch/x86/events/intel/core.c,False,fixup_ht_bug,,not run
+347,intel_pmu_late_setup,0018,kernel-src/arch/x86/events/intel/core.c,True,intel_pmu_pebs_late_setup,intel_pmu_pebs_late_setup,0
+350,intel_event_sysfs_show,0018,kernel-src/arch/x86/events/intel/core.c,True,x86_event_sysfs_show,x86_event_sysfs_show,0
+352,intel_cpuc_finish,0018,kernel-src/arch/x86/events/intel/core.c,True,free_excl_cntrs,free_excl_cntrs,0
+354,intel_pmu_nhm_enable_all,0018,kernel-src/arch/x86/events/intel/core.c,True,__intel_pmu_enable_all;__x86_pmu_enable_event.422,__intel_pmu_enable_all,0
+357,glp_get_event_constraints,0018,kernel-src/arch/x86/events/intel/core.c,True,intel_get_event_constraints,intel_get_event_constraints,0
+358,tnt_get_event_constraints,0018,kernel-src/arch/x86/events/intel/core.c,True,intel_get_event_constraints,intel_get_event_constraints,0
+360,cmt_get_event_constraints,0018,kernel-src/arch/x86/events/intel/core.c,True,intel_get_event_constraints,intel_get_event_constraints,0
+361,intel_pmu_enable_acr,0018,kernel-src/arch/x86/events/intel/core.c,True,intel_pmu_config_acr,intel_pmu_config_acr,0
+364,hsw_hw_config,0018,kernel-src/arch/x86/events/intel/core.c,True,intel_pmu_hw_config,intel_pmu_hw_config,0
+365,hsw_get_event_constraints,0018,kernel-src/arch/x86/events/intel/core.c,True,intel_get_event_constraints,intel_get_event_constraints,0
+369,tfa_get_event_constraints,0018,kernel-src/arch/x86/events/intel/core.c,True,intel_get_event_constraints,intel_get_event_constraints,0
+370,intel_tfa_pmu_enable_all,0018,kernel-src/arch/x86/events/intel/core.c,True,__intel_pmu_enable_all;intel_set_tfa,__intel_pmu_enable_all;intel_set_tfa,0
+371,intel_tfa_commit_scheduling,0018,kernel-src/arch/x86/events/intel/core.c,True,intel_set_tfa,intel_set_tfa,0
+372,icl_get_event_constraints,0018,kernel-src/arch/x86/events/intel/core.c,True,intel_get_event_constraints,intel_get_event_constraints,0
+375,glc_get_event_constraints,0018,kernel-src/arch/x86/events/intel/core.c,True,icl_get_event_constraints,icl_get_event_constraints,0
+377,adl_get_event_constraints,0018,kernel-src/arch/x86/events/intel/core.c,True,glc_get_event_constraints;tnt_get_event_constraints,glc_get_event_constraints;tnt_get_event_constraints,0
+378,adl_hw_config,0018,kernel-src/arch/x86/events/intel/core.c,True,hsw_hw_config;intel_pmu_hw_config,hsw_hw_config;intel_pmu_hw_config,0
+380,mtl_get_event_constraints,0018,kernel-src/arch/x86/events/intel/core.c,True,cmt_get_event_constraints;glc_get_event_constraints,cmt_get_event_constraints;glc_get_event_constraints,0
+381,arl_h_get_event_constraints,0018,kernel-src/arch/x86/events/intel/core.c,True,cmt_get_event_constraints;mtl_get_event_constraints,cmt_get_event_constraints;mtl_get_event_constraints,0
+382,arl_h_hw_config,0018,kernel-src/arch/x86/events/intel/core.c,True,adl_hw_config;intel_pmu_hw_config,adl_hw_config;intel_pmu_hw_config,0
+385,intel_pmu_enable_event_ext,0018,kernel-src/arch/x86/events/intel/core.c,True,pebs_update_adaptive_cfg,pebs_update_adaptive_cfg,0
+387,intel_pmu_check_event_constraints_all,0018,kernel-src/arch/x86/events/intel/core.c,False,intel_pmu_check_dyn_constr,,not run
+389,intel_pmu_disable_all,0019,kernel-src/arch/x86/events/intel/core.c,True,intel_pmu_disable_bts;intel_pmu_lbr_disable_all,intel_pmu_disable_bts;intel_pmu_lbr_disable_all,0
+390,intel_pmu_snapshot_arch_branch_stack,0019,kernel-src/arch/x86/events/intel/core.c,True,__intel_pmu_snapshot_branch_stack,__intel_pmu_snapshot_branch_stack,0
+391,intel_pmu_snapshot_branch_stack,0019,kernel-src/arch/x86/events/intel/core.c,True,__intel_pmu_snapshot_branch_stack,__intel_pmu_snapshot_branch_stack,0
+392,intel_pmu_check_extra_regs,0019,kernel-src/arch/x86/events/intel/core.c,False,check_msr,,not run
+394,intel_pmu_assign_event,0019,kernel-src/arch/x86/events/intel/core.c,True,perf_report_aux_output_id,perf_report_aux_output_id,0
+395,__intel_pmu_snapshot_branch_stack,0019,kernel-src/arch/x86/events/intel/core.c,True,__intel_pmu_enable_all;intel_pmu_lbr_read,__intel_pmu_enable_all,0
+396,__intel_pmu_enable_all,0019,kernel-src/arch/x86/events/intel/core.c,True,intel_pmu_enable_bts;intel_pmu_lbr_enable_all,intel_pmu_enable_bts,0
+407,set_sysctl_tfa,0019,kernel-src/arch/x86/events/intel/core.c,True,kstrtobool;on_each_cpu_cond_mask;update_tfa_sched,kstrtobool;on_each_cpu_cond_mask;update_tfa_sched,0
+408,update_tfa_sched,0019,kernel-src/arch/x86/events/intel/core.c,True,perf_pmu_resched,perf_pmu_resched,0
+410,freeze_on_smi_store,0019,kernel-src/arch/x86/events/intel/core.c,True,flip_smm_bit;on_each_cpu_cond_mask,on_each_cpu_cond_mask,0
+430,intel_pmu_hw_config,0019,kernel-src/arch/x86/events/intel/core.c,True,hw_perf_lbr_event_destroy;intel_pmu_bts_config;intel_pmu_has_pebs_counter_group;intel_pmu_is_acr_group;intel_pmu_large_pebs_flags;intel_pmu_set_acr_caused_constr;intel_pmu_setup_lbr_filter;perf_allow_cpu;x86_add_exclusive;x86_pmu_hw_config,intel_pmu_bts_config;x86_pmu_hw_config,0
+431,intel_pmu_bts_config,0019,kernel-src/arch/x86/events/intel/core.c,False,hw_perf_lbr_event_destroy;x86_add_exclusive,,not run
+445,intel_get_event_constraints,0019,kernel-src/arch/x86/events/intel/core.c,False,__intel_shared_reg_get_constraints;intel_pebs_constraints;x86_get_event_constraints,,not run
+448,intel_pebs_isolation_quirk,0019,kernel-src/arch/x86/events/intel/core.c,True,intel_check_pebs_isolation;x86_match_cpu,x86_match_cpu,0
+449,intel_check_pebs_isolation,0019,kernel-src/arch/x86/events/intel/core.c,True,x86_match_cpu,x86_match_cpu,0
+450,intel_ht_bug,0019,kernel-src/arch/x86/events/intel/core.c,False,intel_commit_scheduling;intel_start_scheduling;intel_stop_scheduling,,not run
+454,intel_sandybridge_quirk,0020,kernel-src/arch/x86/events/intel/core.c,False,intel_snb_check_microcode,,not run
+462,intel_pmu_enable_all,0020,kernel-src/arch/x86/events/intel/core.c,True,__intel_pmu_enable_all,__intel_pmu_enable_all,0
+465,intel_pmu_add_event,0020,kernel-src/arch/x86/events/intel/core.c,True,intel_pmu_lbr_add;intel_pmu_pebs_add,intel_pmu_lbr_add;intel_pmu_pebs_add,0
+466,intel_pmu_del_event,0020,kernel-src/arch/x86/events/intel/core.c,True,intel_pmu_lbr_del;intel_pmu_pebs_del,intel_pmu_lbr_del;intel_pmu_pebs_del,0
+467,intel_pmu_read_event,0020,kernel-src/arch/x86/events/intel/core.c,True,__intel_pmu_enable_all;intel_pmu_disable_bts;intel_pmu_lbr_disable_all;x86_perf_event_update,__intel_pmu_enable_all;intel_pmu_disable_bts;intel_pmu_lbr_disable_all;x86_perf_event_update,0
+468,intel_pmu_set_period,0020,kernel-src/arch/x86/events/intel/core.c,True,x86_perf_event_set_period,x86_perf_event_set_period,0
+469,intel_pmu_update,0020,kernel-src/arch/x86/events/intel/core.c,True,x86_perf_event_update,x86_perf_event_update,0
+472,intel_pmu_cpu_prepare,0020,kernel-src/arch/x86/events/intel/core.c,True,alloc_pebs_buffer;intel_cpuc_prepare,intel_cpuc_prepare,0
+473,intel_pmu_cpu_starting,0020,kernel-src/arch/x86/events/intel/core.c,True,flip_smm_bit;init_arch_pebs_on_cpu;init_debug_store_on_cpu;init_hybrid_pmu;intel_pmu_lbr_reset;intel_set_tfa,intel_set_tfa,0
+474,intel_pmu_cpu_dying,0020,kernel-src/arch/x86/events/intel/core.c,True,fini_debug_store_on_cpu;smp_call_function_single,smp_call_function_single,0
+475,intel_pmu_cpu_dead,0020,kernel-src/arch/x86/events/intel/core.c,True,intel_cpuc_finish;release_pebs_buffer,intel_cpuc_finish,0
+476,intel_pmu_sched_task,0020,kernel-src/arch/x86/events/intel/core.c,True,intel_pmu_lbr_sched_task;intel_pmu_pebs_sched_task,intel_pmu_lbr_sched_task;intel_pmu_pebs_sched_task,0
+483,core_pmu_enable_all,0020,kernel-src/arch/x86/events/intel/core.c,False,__x86_pmu_enable_event.422,,not run
+484,core_pmu_enable_event,0020,kernel-src/arch/x86/events/intel/core.c,True,__x86_pmu_enable_event,__x86_pmu_enable_event,0
+486,core_pmu_hw_config,0020,kernel-src/arch/x86/events/intel/core.c,True,intel_pmu_bts_config;x86_pmu_hw_config,intel_pmu_bts_config;x86_pmu_hw_config,0
+488,__initstub__kmod_bts__425_646_bts_initearly,0020,kernel-src/arch/x86/events/intel/bts.c,False,bts_init,,not run
+489,bts_init,0020,kernel-src/arch/x86/events/intel/bts.c,True,bts_buffer_free_aux;bts_buffer_setup_aux;bts_event_add;bts_event_del;bts_event_init;bts_event_read;bts_event_start;bts_event_stop;perf_pmu_register,bts_event_start;bts_event_stop;perf_pmu_register,0
+490,bts_event_init,0020,kernel-src/arch/x86/events/intel/bts.c,True,bts_event_destroy;perf_allow_kernel;x86_add_exclusive;x86_reserve_hardware,perf_allow_kernel,0
+491,bts_event_add,0020,kernel-src/arch/x86/events/intel/bts.c,True,bts_event_start,bts_event_start,0
+492,bts_event_del,0020,kernel-src/arch/x86/events/intel/bts.c,True,bts_event_stop,bts_event_stop,0
+493,bts_event_start,0020,kernel-src/arch/x86/events/intel/bts.c,True,__bts_event_start;bts_buffer_reset;perf_aux_output_begin;perf_aux_output_end,__bts_event_start;bts_buffer_reset;perf_aux_output_begin;perf_aux_output_end,0
+494,bts_event_stop,0020,kernel-src/arch/x86/events/intel/bts.c,True,bts_update;intel_pmu_disable_bts;perf_aux_output_end,bts_update;intel_pmu_disable_bts;perf_aux_output_end,0
+499,bts_buffer_reset,0020,kernel-src/arch/x86/events/intel/bts.c,True,perf_aux_output_skip,perf_aux_output_skip,0
+500,__bts_event_start,0020,kernel-src/arch/x86/events/intel/bts.c,True,intel_pmu_enable_bts,intel_pmu_enable_bts,0
+501,bts_event_destroy,0020,kernel-src/arch/x86/events/intel/bts.c,True,x86_release_hardware,x86_release_hardware,0
+502,intel_bts_enable_local,0020,kernel-src/arch/x86/events/intel/bts.c,True,__bts_event_start,__bts_event_start,0
+503,intel_bts_disable_local,0020,kernel-src/arch/x86/events/intel/bts.c,True,intel_pmu_disable_bts,intel_pmu_disable_bts,0
+504,intel_bts_interrupt,0020,kernel-src/arch/x86/events/intel/bts.c,True,bts_buffer_reset;bts_update;perf_aux_output_begin;perf_aux_output_end,bts_buffer_reset;bts_update;perf_aux_output_begin;perf_aux_output_end,0
+516,arl_h_latency_data,0020,kernel-src/arch/x86/events/intel/ds.c,True,cmt_latency_data;lnl_latency_data,cmt_latency_data;lnl_latency_data,0
+517,pnc_latency_data,0021,kernel-src/arch/x86/events/intel/ds.c,True,parse_omr_data_source,parse_omr_data_source,0
+519,nvl_latency_data,0021,kernel-src/arch/x86/events/intel/ds.c,True,parse_omr_data_source;pnc_latency_data,parse_omr_data_source;pnc_latency_data,0
+520,init_debug_store_on_cpu,0021,kernel-src/arch/x86/events/intel/ds.c,True,smp_call_function_single,smp_call_function_single,0
+521,fini_debug_store_on_cpu,0021,kernel-src/arch/x86/events/intel/ds.c,True,smp_call_function_single,smp_call_function_single,0
+522,release_ds_buffers,0021,kernel-src/arch/x86/events/intel/ds.c,False,fini_debug_store_on_cpu;release_bts_buffer;release_pebs_buffer,,not run
+523,release_pebs_buffer,0021,kernel-src/arch/x86/events/intel/ds.c,False,ds_clear_cea,,not run
+524,release_bts_buffer,0021,kernel-src/arch/x86/events/intel/ds.c,False,ds_clear_cea,,not run
+526,reserve_ds_buffers,0021,kernel-src/arch/x86/events/intel/ds.c,False,alloc_pebs_buffer;ds_update_cea;init_debug_store_on_cpu;release_bts_buffer;release_pebs_buffer,,not run
+528,alloc_pebs_buffer,0021,kernel-src/arch/x86/events/intel/ds.c,False,ds_update_cea,,not run
+529,alloc_arch_pebs_buf_on_cpu,0021,kernel-src/arch/x86/events/intel/ds.c,False,alloc_pebs_buffer,,not run
+530,release_arch_pebs_buf_on_cpu,0021,kernel-src/arch/x86/events/intel/ds.c,False,release_pebs_buffer,,not run
+532,fini_arch_pebs_on_cpu,0021,kernel-src/arch/x86/events/intel/ds.c,True,smp_call_function_single,smp_call_function_single,0
+535,intel_pmu_drain_bts_buffer,0021,kernel-src/arch/x86/events/intel/ds.c,True,perf_output_begin;perf_output_end;perf_output_sample,perf_output_begin;perf_output_end;perf_output_sample,0
+540,intel_get_arch_pebs_data_config,0021,kernel-src/arch/x86/events/intel/ds.c,True,pebs_update_adaptive_cfg,pebs_update_adaptive_cfg,0
+542,intel_pmu_pebs_add,0021,kernel-src/arch/x86/events/intel/ds.c,True,pebs_update_state,pebs_update_state,0
+543,pebs_update_state,0021,kernel-src/arch/x86/events/intel/ds.c,True,pebs_update_adaptive_cfg;perf_sched_cb_dec;perf_sched_cb_inc,pebs_update_adaptive_cfg,0
+545,intel_pmu_pebs_del,0021,kernel-src/arch/x86/events/intel/ds.c,True,pebs_update_state,pebs_update_state,0
+546,intel_pmu_pebs_disable,0021,kernel-src/arch/x86/events/intel/ds.c,False,__intel_pmu_pebs_disable,,not run
+550,intel_pebs_init,0021,kernel-src/arch/x86/events/intel/ds.c,False,__intel_pmu_pebs_disable;__intel_pmu_pebs_enable;intel_ds_pebs_init;intel_pmu_drain_arch_pebs,,not run
+554,intel_pmu_drain_pebs_core,0021,kernel-src/arch/x86/events/intel/ds.c,True,intel_pmu_save_and_restart;intel_pmu_save_and_restart_reload;perf_event_output;setup_pebs_fixed_sample_data,intel_pmu_save_and_restart;intel_pmu_save_and_restart_reload;perf_event_output,0
+555,intel_pmu_drain_pebs_nhm,0021,kernel-src/arch/x86/events/intel/ds.c,True,intel_pmu_pebs_event_update_no_drain;intel_pmu_save_and_restart;intel_pmu_save_and_restart_reload;perf_event_output;perf_log_lost_samples;setup_pebs_fixed_sample_data,intel_pmu_save_and_restart;intel_pmu_save_and_restart_reload;perf_event_output,0
+557,intel_pmu_pebs_event_update_no_drain,0021,kernel-src/arch/x86/events/intel/ds.c,True,intel_pmu_save_and_restart_reload,intel_pmu_save_and_restart_reload,0
+558,setup_pebs_adaptive_sample_data,0021,kernel-src/arch/x86/events/intel/ds.c,True,__setup_pebs_counter_group;get_data_src;intel_pmu_lbr_save_brstack;intel_pmu_store_pebs_lbrs;setup_pebs_time,__setup_pebs_counter_group;get_data_src;intel_pmu_lbr_save_brstack;intel_pmu_store_pebs_lbrs;setup_pebs_time,0
+559,setup_arch_pebs_sample_data,0021,kernel-src/arch/x86/events/intel/ds.c,True,__setup_pebs_counter_group;get_data_src;intel_pmu_lbr_save_brstack;intel_pmu_store_pebs_lbrs;setup_pebs_time,__setup_pebs_counter_group;get_data_src;intel_pmu_lbr_save_brstack;intel_pmu_store_pebs_lbrs;setup_pebs_time,0
+560,setup_pebs_fixed_sample_data,0021,kernel-src/arch/x86/events/intel/ds.c,True,get_data_src;setup_pebs_time,get_data_src;setup_pebs_time,0
+563,setup_pebs_time,0021,kernel-src/arch/x86/events/intel/ds.c,True,native_sched_clock_from_tsc,native_sched_clock_from_tsc,0
+564,__setup_pebs_counter_group,0021,kernel-src/arch/x86/events/intel/ds.c,True,intel_perf_event_update_pmc,intel_perf_event_update_pmc,0
+568,knc_pmu_handle_irq,0021,kernel-src/arch/x86/events/intel/knc.c,True,intel_pmu_save_and_restart;knc_pmu_disable_all;knc_pmu_enable_all;perf_event_print_debug,intel_pmu_save_and_restart;knc_pmu_disable_all;knc_pmu_enable_all;perf_event_print_debug,0
+585,intel_pmu_lbr_sched_task,0022,kernel-src/arch/x86/events/intel/lbr.c,False,intel_pmu_lbr_reset,,not run
+587,intel_pmu_lbr_add,0022,kernel-src/arch/x86/events/intel/lbr.c,False,intel_pmu_lbr_reset;perf_sched_cb_inc,,not run
+590,intel_pmu_lbr_del,0022,kernel-src/arch/x86/events/intel/lbr.c,False,intel_pmu_lbr_reset;perf_sched_cb_dec,,not run
+596,intel_pmu_lbr_read,0022,kernel-src/arch/x86/events/intel/lbr.c,False,intel_pmu_lbr_filter,,not run
+597,intel_pmu_lbr_filter,0022,kernel-src/arch/x86/events/intel/lbr.c,True,get_branch_type,get_branch_type,0
+599,intel_pmu_store_pebs_lbrs,0022,kernel-src/arch/x86/events/intel/lbr.c,True,intel_pmu_lbr_filter;intel_pmu_store_lbr,intel_pmu_store_lbr,0
+616,intel_pmu_arch_lbr_restore,0022,kernel-src/arch/x86/events/intel/lbr.c,False,intel_pmu_arch_lbr_reset,,not run
+617,intel_pmu_arch_lbr_read,0022,kernel-src/arch/x86/events/intel/lbr.c,True,intel_pmu_store_lbr,intel_pmu_store_lbr,0
+620,p4_pmu_handle_irq,0022,kernel-src/arch/x86/events/intel/p4.c,True,x86_perf_event_update,x86_perf_event_update,0
+622,p4_pmu_enable_all,0022,kernel-src/arch/x86/events/intel/p4.c,True,__p4_pmu_enable_event,__p4_pmu_enable_event,0
+623,p4_pmu_enable_event,0022,kernel-src/arch/x86/events/intel/p4.c,True,__p4_pmu_enable_event,__p4_pmu_enable_event,0
+626,p4_hw_config,0022,kernel-src/arch/x86/events/intel/p4.c,True,x86_setup_perfctr,x86_setup_perfctr,0
+646,__initstub__kmod_pt__457_1893_pt_init3,0023,kernel-src/arch/x86/events/intel/pt.c,False,pt_init,,not run
+648,pt_pmu_hw_init,0023,kernel-src/arch/x86/events/intel/pt.c,True,pt_cap_show,pt_cap_show,0
+649,pt_event_init,0023,kernel-src/arch/x86/events/intel/pt.c,False,pt_event_destroy;x86_add_exclusive,,not run
+650,pt_event_add,0023,kernel-src/arch/x86/events/intel/pt.c,True,pt_event_start,pt_event_start,0
+651,pt_event_del,0023,kernel-src/arch/x86/events/intel/pt.c,True,pt_event_stop,pt_event_stop,0
+652,pt_event_start,0023,kernel-src/arch/x86/events/intel/pt.c,True,perf_aux_output_begin;perf_aux_output_end;perf_event_addr_filters_sync;pt_buffer_reset_markers;pt_buffer_reset_offsets;pt_config_buffer;pt_config_start,perf_aux_output_begin;perf_aux_output_end;perf_event_addr_filters_sync;pt_buffer_reset_markers;pt_buffer_reset_offsets;pt_config_buffer;pt_config_start,0
+653,pt_event_stop,0023,kernel-src/arch/x86/events/intel/pt.c,True,perf_aux_output_end;pt_config_stop;pt_handle_status;pt_read_offset;pt_update_head,perf_aux_output_end;pt_config_stop;pt_handle_status;pt_read_offset;pt_update_head,0
+654,pt_event_snapshot_aux,0023,kernel-src/arch/x86/events/intel/pt.c,True,perf_output_copy_aux;pt_config_start;pt_config_stop;pt_read_offset;pt_update_head,perf_output_copy_aux;pt_config_start;pt_config_stop;pt_read_offset;pt_update_head,0
+657,pt_buffer_free_aux,0023,kernel-src/arch/x86/events/intel/pt.c,True,pt_buffer_fini_topa,pt_buffer_fini_topa,0
+668,pt_buffer_reset_offsets,0023,kernel-src/arch/x86/events/intel/pt.c,True,pt_topa_entry_for_page,pt_topa_entry_for_page,0
+669,pt_buffer_reset_markers,0023,kernel-src/arch/x86/events/intel/pt.c,True,pt_topa_entry_for_page,pt_topa_entry_for_page,0
+691,intel_pt_interrupt,0023,kernel-src/arch/x86/events/intel/pt.c,True,perf_aux_output_begin;perf_aux_output_end;pt_buffer_reset_markers;pt_buffer_reset_offsets;pt_config_buffer;pt_config_start;pt_config_stop;pt_handle_status;pt_read_offset;pt_update_head,perf_aux_output_begin;perf_aux_output_end;pt_buffer_reset_markers;pt_buffer_reset_offsets;pt_config_buffer;pt_config_start;pt_config_stop;pt_handle_status;pt_read_offset;pt_update_head,0
+693,cpu_emergency_stop_pt,0023,kernel-src/arch/x86/events/intel/pt.c,True,pt_event_stop,pt_event_stop,0
+697,zhaoxin_pmu_handle_irq,0023,kernel-src/arch/x86/events/zhaoxin/core.c,True,x86_perf_event_set_period;x86_perf_event_update;zhaoxin_pmu_disable_all;zhaoxin_pmu_enable_all,x86_perf_event_set_period;x86_perf_event_update,0
+700,zhaoxin_pmu_enable_event,0023,kernel-src/arch/x86/events/zhaoxin/core.c,False,zhaoxin_pmu_enable_fixed,,not run
+701,zhaoxin_pmu_disable_event,0023,kernel-src/arch/x86/events/zhaoxin/core.c,False,zhaoxin_pmu_disable_fixed,,not run
+704,zhaoxin_event_sysfs_show,0023,kernel-src/arch/x86/events/zhaoxin/core.c,True,x86_event_sysfs_show,x86_event_sysfs_show,0
+713,load_trampoline_pgtable,0024,kernel-src/arch/x86/realmode/init.c,True,__flush_tlb_all,__flush_tlb_all,0
+719,do_early_exception,0024,kernel-src/arch/x86/kernel/head64.c,False,__early_make_pgtable;early_fixup_exception,,not run
+725,x86_64_start_reservations,0024,kernel-src/arch/x86/kernel/head64.c,False,copy_bootdata;start_kernel;x86_early_init_platform_quirks,,not run
+727,reserve_bios_regions,0024,kernel-src/arch/x86/kernel/ebda.c,False,__memblock_reserve,,not run
+749,strict_sas_size,0024,kernel-src/arch/x86/kernel/signal.c,True,kstrtobool,kstrtobool,0
+750,__initstub__kmod_signal__431_228_init_sigframe_sizeearly,0024,kernel-src/arch/x86/kernel/signal.c,False,init_sigframe_size,,not run
+761,exc_divide_error,0024,kernel-src/arch/x86/kernel/traps.c,True,do_error_trap;irqentry_enter;irqentry_exit;uprobe_get_trap_addr,uprobe_get_trap_addr,0
+762,do_error_trap,0024,kernel-src/arch/x86/kernel/traps.c,True,atomic_notifier_call_chain;do_trap,atomic_notifier_call_chain,0
+763,do_trap,0024,kernel-src/arch/x86/kernel/traps.c,True,die;fixup_vdso_exception;show_signal,die;fixup_vdso_exception,0
+765,exc_overflow,0024,kernel-src/arch/x86/kernel/traps.c,False,do_error_trap;irqentry_enter;irqentry_exit,,not run
+767,exc_invalid_op,0024,kernel-src/arch/x86/kernel/traps.c,True,handle_bug;handle_invalid_op;irqentry_enter;irqentry_exit,handle_bug;handle_invalid_op,0
+768,handle_invalid_op,0024,kernel-src/arch/x86/kernel/traps.c,False,do_error_trap,,not run
+769,exc_coproc_segment_overrun,0024,kernel-src/arch/x86/kernel/traps.c,False,do_error_trap;irqentry_enter;irqentry_exit,,not run
+770,exc_invalid_tss,0024,kernel-src/arch/x86/kernel/traps.c,False,do_error_trap;irqentry_enter;irqentry_exit,,not run
+771,exc_segment_not_present,0024,kernel-src/arch/x86/kernel/traps.c,False,do_error_trap;irqentry_enter;irqentry_exit,,not run
+772,exc_stack_segment,0024,kernel-src/arch/x86/kernel/traps.c,False,do_error_trap;irqentry_enter;irqentry_exit,,not run
+773,exc_alignment_check,0025,kernel-src/arch/x86/kernel/traps.c,True,die;do_trap;irqentry_enter;irqentry_exit;notify_die,die,0
+777,exc_bounds,0025,kernel-src/arch/x86/kernel/traps.c,True,cond_local_irq_disable;cond_local_irq_enable;die;do_trap;irqentry_enter;irqentry_exit;notify_die,cond_local_irq_disable;cond_local_irq_enable;die,0
+782,gp_user_force_sig_segv,0025,kernel-src/arch/x86/kernel/traps.c,False,show_signal,,not run
+783,gp_try_fixup_and_notify,0025,kernel-src/arch/x86/kernel/traps.c,True,atomic_notifier_call_chain,atomic_notifier_call_chain,0
+785,exc_int3,0025,kernel-src/arch/x86/kernel/traps.c,True,arch_exit_to_user_mode_prepare.842;die;do_int3;do_int3_user;irqentry_nmi_enter;irqentry_nmi_exit;smp_text_poke_int3_handler;tick_nohz_user_enter_prepare.841,die;do_int3;do_int3_user;smp_text_poke_int3_handler,0
+786,do_int3_user,0025,kernel-src/arch/x86/kernel/traps.c,True,atomic_notifier_call_chain;do_trap,atomic_notifier_call_chain,0
+789,do_int3,0025,kernel-src/arch/x86/kernel/traps.c,True,atomic_notifier_call_chain,atomic_notifier_call_chain,0
+798,notify_debug,0025,kernel-src/arch/x86/kernel/traps.c,True,atomic_notifier_call_chain,atomic_notifier_call_chain,0
+800,exc_debug_user,0025,kernel-src/arch/x86/kernel/traps.c,True,arch_exit_to_user_mode_prepare.842;clear_ti_thread_flag;get_si_code;notify_debug;send_sigtrap;tick_nohz_user_enter_prepare.841,clear_ti_thread_flag;get_si_code;notify_debug;send_sigtrap,0
+803,exc_coprocessor_error,0025,kernel-src/arch/x86/kernel/traps.c,True,irqentry_enter;irqentry_exit;math_error,math_error,0
+804,math_error,0025,kernel-src/arch/x86/kernel/traps.c,True,atomic_notifier_call_chain;die;fixup_vdso_exception;fpu__exception_code;fpu_sync_fpstate,atomic_notifier_call_chain;die;fixup_vdso_exception;fpu__exception_code;fpu_sync_fpstate,0
+805,exc_simd_coprocessor_error,0025,kernel-src/arch/x86/kernel/traps.c,True,irqentry_enter;irqentry_exit;math_error,math_error,0
+806,exc_spurious_interrupt_bug,0025,kernel-src/arch/x86/kernel/traps.c,False,irqentry_enter;irqentry_exit,,not run
+807,exc_device_not_available,0025,kernel-src/arch/x86/kernel/traps.c,True,die;handle_xfd_event;irqentry_enter;irqentry_exit;read_cr0;write_cr0,die;handle_xfd_event;read_cr0;write_cr0,0
+921,__initstub__kmod_irq__698_74_trace_init_perf_perm_irq_work_exitearly,0027,kernel-src/arch/x86/include/asm/trace/irq_vectors.h,True,perf_perm_irq_work_exit,perf_perm_irq_work_exit,0
+931,__sysvec_x86_platform_ipi,0027,kernel-src/arch/x86/kernel/irq.c,True,__do_trace_x86_platform_ipi_entry;__do_trace_x86_platform_ipi_exit,__do_trace_x86_platform_ipi_entry;__do_trace_x86_platform_ipi_exit,0
+943,get_stack_info_noinstr,0027,kernel-src/arch/x86/kernel/dumpstack_64.c,True,in_task_stack,in_task_stack,0
+946,hpet_time_init,0027,kernel-src/arch/x86/kernel/time.c,False,hpet_enable;pit_timer_init;setup_default_timer_irq,,not run
+964,oops_begin,0027,kernel-src/arch/x86/kernel/dumpstack.c,True,oops_enter,oops_enter,0
+966,__die,0028,kernel-src/arch/x86/kernel/dumpstack.c,True,__die_body;__die_header,__die_body;__die_header,0
+968,__die_body,0028,kernel-src/arch/x86/kernel/dumpstack.c,True,atomic_notifier_call_chain,atomic_notifier_call_chain,0
+970,die,0028,kernel-src/arch/x86/kernel/dumpstack.c,True,__die_body;__die_header;oops_begin;oops_end,__die_body;__die_header;oops_begin;oops_end,0
+971,die_addr,0028,kernel-src/arch/x86/kernel/dumpstack.c,True,__die_body;__die_header;oops_begin;oops_end,__die_body;__die_header;oops_begin;oops_end,0
+984,default_do_nmi,0028,kernel-src/arch/x86/kernel/nmi.c,True,io_check_error;nmi_handle;pci_serr_error;run_crash_ipi_callback;unknown_nmi_error,io_check_error;nmi_handle;pci_serr_error;run_crash_ipi_callback;unknown_nmi_error,0
+1005,trim_bios_range,0028,kernel-src/arch/x86/kernel/setup.c,False,__e820__range_update;e820__range_remove;e820__update_table,,not run
+1036,init_8259A,0029,kernel-src/arch/x86/kernel/i8259.c,True,disable_8259A_irq;mask_and_ack_8259A,disable_8259A_irq;mask_and_ack_8259A,0
+1039,make_8259A_irq,0029,kernel-src/arch/x86/kernel/i8259.c,True,handle_level_irq,handle_level_irq,0
+1048,__initstub__kmod_i8259__319_455_i8259A_init_ops6,0029,kernel-src/arch/x86/kernel/i8259.c,True,register_syscore,register_syscore,0
+1053,init_ISA_irqs,0029,kernel-src/arch/x86/kernel/irqinit.c,True,handle_level_irq;init_bsp_APIC,handle_level_irq,0
+1057,__sysvec_irq_work,0029,kernel-src/arch/x86/kernel/irq_work.c,True,__do_trace_irq_work_entry;__do_trace_irq_work_exit,__do_trace_irq_work_entry;__do_trace_irq_work_exit,0
+1064,find_oprom,0029,kernel-src/arch/x86/kernel/probe_roms.c,True,match_id,match_id,0
+1066,pci_biosrom_size,0029,kernel-src/arch/x86/kernel/probe_roms.c,True,find_oprom,find_oprom,0
+1067,probe_roms,0029,kernel-src/arch/x86/kernel/probe_roms.c,False,romchecksum;romsignature,,not run
+1074,__initstub__kmod_ksysfs__325_401_boot_params_ksysfs_init3,0029,kernel-src/arch/x86/kernel/ksysfs.c,False,boot_params_ksysfs_init,,not run
+1075,boot_params_ksysfs_init,0029,kernel-src/arch/x86/kernel/ksysfs.c,False,create_setup_data_nodes,,not run
+1076,create_setup_data_nodes,0029,kernel-src/arch/x86/kernel/ksysfs.c,False,create_setup_data_node;get_setup_data_total_num,,not run
+1077,get_setup_data_total_num,0029,kernel-src/arch/x86/kernel/ksysfs.c,True,memunmap,memunmap,0
+1079,setup_data_data_read,0029,kernel-src/arch/x86/kernel/ksysfs.c,True,get_setup_data_paddr;memunmap,get_setup_data_paddr;memunmap,0
+1080,get_setup_data_paddr,0029,kernel-src/arch/x86/kernel/ksysfs.c,True,memunmap,memunmap,0
+1082,get_setup_data_size,0029,kernel-src/arch/x86/kernel/ksysfs.c,True,memunmap,memunmap,0
+1085,__initstub__kmod_bootflag__317_89_sbf_init3,0029,kernel-src/arch/x86/kernel/bootflag.c,False,sbf_init,,not run
+1093,parse_memmap_opt,0029,kernel-src/arch/x86/kernel/e820.c,False,parse_memmap_one,,not run
+1096,e820__mapped_any,0030,kernel-src/arch/x86/kernel/e820.c,True,_e820__mapped_any,_e820__mapped_any,0
+1098,__initstub__kmod_e820__435_822_e820__register_nvs_regions1,0030,kernel-src/arch/x86/kernel/e820.c,False,e820__register_nvs_regions,,not run
+1099,e820__register_nvs_regions,0030,kernel-src/arch/x86/kernel/e820.c,True,acpi_nvs_register,acpi_nvs_register,0
+1100,e820__mapped_raw_any,0030,kernel-src/arch/x86/kernel/e820.c,True,_e820__mapped_any,_e820__mapped_any,0
+1101,e820__mapped_all,0030,kernel-src/arch/x86/kernel/e820.c,True,__e820__mapped_all,__e820__mapped_all,0
+1103,e820__get_entry_type,0030,kernel-src/arch/x86/kernel/e820.c,True,__e820__mapped_all,__e820__mapped_all,0
+1104,e820__range_add,0030,kernel-src/arch/x86/kernel/e820.c,False,__e820__range_add,,not run
+1107,e820__range_update,0030,kernel-src/arch/x86/kernel/e820.c,False,__e820__range_update,,not run
+1108,e820__range_update_table,0030,kernel-src/arch/x86/kernel/e820.c,False,__e820__range_update,,not run
+1115,append_e820_table,0030,kernel-src/arch/x86/kernel/e820.c,False,__e820__range_add,,not run
+1118,e820__end_of_ram_pfn,0030,kernel-src/arch/x86/kernel/e820.c,False,e820__end_ram_pfn,,not run
+1120,e820__end_of_low_ram_pfn,0030,kernel-src/arch/x86/kernel/e820.c,False,e820__end_ram_pfn,,not run
+1126,e820__memory_setup_default,0030,kernel-src/arch/x86/kernel/e820.c,False,__e820__range_add;append_e820_table;e820__update_table,,not run
+1130,__initstub__kmod_pci_dma__350_189_pci_iommu_initrootfs,0030,kernel-src/arch/x86/kernel/pci-dma.c,False,pci_iommu_init,,not run
+1132,pci_iommu_alloc,0030,kernel-src/arch/x86/kernel/pci-dma.c,False,swiotlb_init_remap,,not run
+1133,__UNIQUE_ID_vt8237_force_enable_hpet_375,0030,kernel-src/arch/x86/kernel/quirks.c,True,vt8237_force_enable_hpet,vt8237_force_enable_hpet,0
+1135,__UNIQUE_ID_vt8237_force_enable_hpet_373,0030,kernel-src/arch/x86/kernel/quirks.c,True,vt8237_force_enable_hpet,vt8237_force_enable_hpet,0
+1136,__UNIQUE_ID_vt8237_force_enable_hpet_371,0030,kernel-src/arch/x86/kernel/quirks.c,True,vt8237_force_enable_hpet,vt8237_force_enable_hpet,0
+1137,__UNIQUE_ID_old_ich_force_enable_hpet_user_365,0030,kernel-src/arch/x86/kernel/quirks.c,True,old_ich_force_enable_hpet,old_ich_force_enable_hpet,0
+1138,old_ich_force_enable_hpet,0030,kernel-src/arch/x86/kernel/quirks.c,False,_dev_printk,,not run
+1139,__UNIQUE_ID_old_ich_force_enable_hpet_user_363,0030,kernel-src/arch/x86/kernel/quirks.c,True,old_ich_force_enable_hpet,old_ich_force_enable_hpet,0
+1140,__UNIQUE_ID_old_ich_force_enable_hpet_user_361,0030,kernel-src/arch/x86/kernel/quirks.c,True,old_ich_force_enable_hpet,old_ich_force_enable_hpet,0
+1141,__UNIQUE_ID_old_ich_force_enable_hpet_user_359,0030,kernel-src/arch/x86/kernel/quirks.c,True,old_ich_force_enable_hpet,old_ich_force_enable_hpet,0
+1142,__UNIQUE_ID_old_ich_force_enable_hpet_user_357,0030,kernel-src/arch/x86/kernel/quirks.c,True,old_ich_force_enable_hpet,old_ich_force_enable_hpet,0
+1143,__UNIQUE_ID_old_ich_force_enable_hpet_369,0030,kernel-src/arch/x86/kernel/quirks.c,True,old_ich_force_enable_hpet,old_ich_force_enable_hpet,0
+1144,__UNIQUE_ID_old_ich_force_enable_hpet_367,0030,kernel-src/arch/x86/kernel/quirks.c,True,old_ich_force_enable_hpet,old_ich_force_enable_hpet,0
+1145,__UNIQUE_ID_nvidia_force_enable_hpet_399,0030,kernel-src/arch/x86/kernel/quirks.c,True,nvidia_force_enable_hpet,nvidia_force_enable_hpet,0
+1147,__UNIQUE_ID_nvidia_force_enable_hpet_397,0030,kernel-src/arch/x86/kernel/quirks.c,True,nvidia_force_enable_hpet,nvidia_force_enable_hpet,0
+1148,__UNIQUE_ID_nvidia_force_enable_hpet_395,0030,kernel-src/arch/x86/kernel/quirks.c,True,nvidia_force_enable_hpet,nvidia_force_enable_hpet,0
+1149,__UNIQUE_ID_nvidia_force_enable_hpet_393,0030,kernel-src/arch/x86/kernel/quirks.c,True,nvidia_force_enable_hpet,nvidia_force_enable_hpet,0
+1150,__UNIQUE_ID_nvidia_force_enable_hpet_391,0030,kernel-src/arch/x86/kernel/quirks.c,True,nvidia_force_enable_hpet,nvidia_force_enable_hpet,0
+1151,__UNIQUE_ID_nvidia_force_enable_hpet_389,0030,kernel-src/arch/x86/kernel/quirks.c,True,nvidia_force_enable_hpet,nvidia_force_enable_hpet,0
+1152,__UNIQUE_ID_nvidia_force_enable_hpet_387,0030,kernel-src/arch/x86/kernel/quirks.c,True,nvidia_force_enable_hpet,nvidia_force_enable_hpet,0
+1153,__UNIQUE_ID_nvidia_force_enable_hpet_385,0030,kernel-src/arch/x86/kernel/quirks.c,True,nvidia_force_enable_hpet,nvidia_force_enable_hpet,0
+1154,__UNIQUE_ID_nvidia_force_enable_hpet_383,0030,kernel-src/arch/x86/kernel/quirks.c,True,nvidia_force_enable_hpet,nvidia_force_enable_hpet,0
+1155,__UNIQUE_ID_nvidia_force_enable_hpet_381,0030,kernel-src/arch/x86/kernel/quirks.c,True,nvidia_force_enable_hpet,nvidia_force_enable_hpet,0
+1156,__UNIQUE_ID_nvidia_force_enable_hpet_379,0030,kernel-src/arch/x86/kernel/quirks.c,True,nvidia_force_enable_hpet,nvidia_force_enable_hpet,0
+1157,__UNIQUE_ID_ich_force_enable_hpet_355,0030,kernel-src/arch/x86/kernel/quirks.c,False,_dev_printk,,not run
+1158,__UNIQUE_ID_ich_force_enable_hpet_353,0031,kernel-src/arch/x86/kernel/quirks.c,False,_dev_printk,,not run
+1159,__UNIQUE_ID_ich_force_enable_hpet_351,0031,kernel-src/arch/x86/kernel/quirks.c,False,_dev_printk,,not run
+1160,__UNIQUE_ID_ich_force_enable_hpet_349,0031,kernel-src/arch/x86/kernel/quirks.c,False,_dev_printk,,not run
+1161,__UNIQUE_ID_ich_force_enable_hpet_347,0031,kernel-src/arch/x86/kernel/quirks.c,False,_dev_printk,,not run
+1162,__UNIQUE_ID_ich_force_enable_hpet_345,0031,kernel-src/arch/x86/kernel/quirks.c,False,_dev_printk,,not run
+1163,__UNIQUE_ID_ich_force_enable_hpet_343,0031,kernel-src/arch/x86/kernel/quirks.c,False,_dev_printk,,not run
+1164,__UNIQUE_ID_ich_force_enable_hpet_341,0031,kernel-src/arch/x86/kernel/quirks.c,False,_dev_printk,,not run
+1165,__UNIQUE_ID_ich_force_enable_hpet_339,0031,kernel-src/arch/x86/kernel/quirks.c,False,_dev_printk,,not run
+1166,__UNIQUE_ID_ich_force_enable_hpet_337,0031,kernel-src/arch/x86/kernel/quirks.c,False,_dev_printk,,not run
+1168,__UNIQUE_ID_e6xx_force_enable_hpet_401,0031,kernel-src/arch/x86/kernel/quirks.c,False,_dev_printk,,not run
+1178,__apply_relocation,0031,kernel-src/arch/x86/kernel/alternative.c,True,insn_rip_relative,insn_rip_relative,0
+1187,apply_seal_endbr,0031,kernel-src/arch/x86/kernel/alternative.c,False,poison_endbr,,not run
+1204,text_poke,0031,kernel-src/arch/x86/kernel/alternative.c,True,__text_poke,__text_poke,0
+1205,text_poke_kgdb,0031,kernel-src/arch/x86/kernel/alternative.c,True,__text_poke,__text_poke,0
+1206,text_poke_copy_locked,0031,kernel-src/arch/x86/kernel/alternative.c,True,__text_poke,__text_poke,0
+1208,text_poke_set,0031,kernel-src/arch/x86/kernel/alternative.c,True,__text_poke;text_poke_memset,__text_poke;text_poke_memset,0
+1209,smp_text_poke_sync_each_cpu,0031,kernel-src/arch/x86/kernel/alternative.c,True,do_sync_core;on_each_cpu_cond_mask,do_sync_core;on_each_cpu_cond_mask,0
+1215,pit_timer_init,0031,kernel-src/arch/x86/kernel/i8253.c,False,apic_needs_pit;clockevent_i8253_init,,not run
+1238,__initstub__kmod_tsc__396_1453_init_tsc_clocksource6,0032,kernel-src/arch/x86/kernel/tsc.c,False,init_tsc_clocksource,,not run
+1242,set_cyc2ns_scale,0032,kernel-src/arch/x86/kernel/tsc.c,True,__set_cyc2ns_scale,__set_cyc2ns_scale,0
+1244,__initstub__kmod_tsc__393_1071_cpufreq_register_tsc_scaling1,0032,kernel-src/arch/x86/kernel/tsc.c,False,cpufreq_register_tsc_scaling,,not run
+1245,cpufreq_register_tsc_scaling,0032,kernel-src/arch/x86/kernel/tsc.c,True,cpufreq_register_notifier,cpufreq_register_notifier,0
+1246,time_cpufreq_notifier,0032,kernel-src/arch/x86/kernel/tsc.c,True,set_cyc2ns_scale,set_cyc2ns_scale,0
+1260,tsc_early_init,0032,kernel-src/arch/x86/kernel/tsc.c,False,determine_cpu_tsc_frequencies;tsc_enable_sched_clock,,not run
+1262,tsc_enable_sched_clock,0032,kernel-src/arch/x86/kernel/tsc.c,True,cyc2ns_init_boot_cpu;delay_loop,delay_loop,0
+1263,cyc2ns_init_boot_cpu,0032,kernel-src/arch/x86/kernel/tsc.c,True,__set_cyc2ns_scale,__set_cyc2ns_scale,0
+1265,tsc_init,0032,kernel-src/arch/x86/kernel/tsc.c,True,check_system_tsc_reliable;cyc2ns_init_secondary_cpus;detect_art;determine_cpu_tsc_frequencies;native_calibrate_cpu;native_calibrate_cpu_early;tsc_enable_sched_clock;unsynchronized_tsc,native_calibrate_cpu;native_calibrate_cpu_early;unsynchronized_tsc,0
+1266,native_calibrate_cpu,0032,kernel-src/arch/x86/kernel/tsc.c,True,pit_hpet_ptimer_calibrate_cpu,pit_hpet_ptimer_calibrate_cpu,0
+1277,__initstub__kmod_rtc__323_147_add_rtc_cmos6,0032,kernel-src/arch/x86/kernel/rtc.c,False,add_rtc_cmos,,not run
+1295,ptrace_report_syscall_exit.1307,0033,kernel-src/include/linux/ptrace.h,True,user_single_step_report,user_single_step_report,0
+1300,set_tsc_mode,0033,kernel-src/arch/x86/kernel/process.c,True,disable_TSC,disable_TSC,0
+1303,speculation_ctrl_update,0033,kernel-src/arch/x86/kernel/process.c,True,update_spec_ctrl_cond,update_spec_ctrl_cond,0
+1307,speculation_ctrl_update_current,0033,kernel-src/arch/x86/kernel/process.c,True,speculation_ctrl_update_tif,speculation_ctrl_update_tif,0
+1309,__switch_to_xtra,0033,kernel-src/arch/x86/kernel/process.c,True,speculation_ctrl_update_tif;update_spec_ctrl_cond,speculation_ctrl_update_tif;update_spec_ctrl_cond,0
+1325,fpu__init_system,0033,kernel-src/arch/x86/kernel/fpu/init.c,False,fpu__init_system_early_generic;fpu__init_system_generic;fpu__init_system_xstate,,not run
+1353,fpu_sync_fpstate,0034,kernel-src/arch/x86/kernel/fpu/core.c,True,__do_trace_x86_fpu_after_save;__do_trace_x86_fpu_before_save,__do_trace_x86_fpu_after_save;__do_trace_x86_fpu_before_save,0
+1358,fpu_clone,0034,kernel-src/arch/x86/kernel/fpu/core.c,True,fpstate_reset,fpstate_reset,0
+1367,fpu_flush_thread,0034,kernel-src/arch/x86/kernel/fpu/core.c,True,fpstate_reset,fpstate_reset,0
+1369,fpregs_lock_and_load,0034,kernel-src/arch/x86/kernel/fpu/core.c,True,irq_fpu_usable,irq_fpu_usable,0
+1374,xfpregs_get,0034,kernel-src/arch/x86/kernel/fpu/regset.c,True,__copy_xstate_to_uabi_buf;fpu_sync_fpstate,fpu_sync_fpstate,0
+1376,xstateregs_get,0034,kernel-src/arch/x86/kernel/fpu/regset.c,True,__copy_xstate_to_uabi_buf;fpu_sync_fpstate,fpu_sync_fpstate,0
+1377,xstateregs_set,0034,kernel-src/arch/x86/kernel/fpu/regset.c,True,copy_uabi_to_xstate,copy_uabi_to_xstate,0
+1390,init_xstate_size,0034,kernel-src/arch/x86/kernel/fpu/xstate.c,True,get_xsave_compacted_size;paranoid_xstate_size_valid;xstate_calculate_size,xstate_calculate_size,0
+1397,xstate_calculate_size,0034,kernel-src/arch/x86/kernel/fpu/xstate.c,True,xfeature_get_offset,xfeature_get_offset,0
+1398,paranoid_xstate_size_valid,0034,kernel-src/arch/x86/kernel/fpu/xstate.c,True,__xstate_dump_leaves;check_xstate_against_struct;xstate_calculate_size,xstate_calculate_size,0
+1399,check_xstate_against_struct,0034,kernel-src/arch/x86/kernel/fpu/xstate.c,False,__xstate_dump_leaves;check_xtile_data_against_struct,,not run
+1404,get_xsave_addr,0034,kernel-src/arch/x86/kernel/fpu/xstate.c,True,__raw_xsave_addr,__raw_xsave_addr,0
+1405,__raw_xsave_addr,0034,kernel-src/arch/x86/kernel/fpu/xstate.c,True,xfeature_get_offset,xfeature_get_offset,0
+1408,__copy_xstate_to_uabi_buf,0034,kernel-src/arch/x86/kernel/fpu/xstate.c,True,__raw_xsave_addr,__raw_xsave_addr,0
+1409,copy_xstate_to_uabi_buf,0034,kernel-src/arch/x86/kernel/fpu/xstate.c,False,__copy_xstate_to_uabi_buf,,not run
+1410,copy_uabi_from_kernel_to_xstate,0034,kernel-src/arch/x86/kernel/fpu/xstate.c,True,copy_uabi_to_xstate,copy_uabi_to_xstate,0
+1411,copy_uabi_to_xstate,0034,kernel-src/arch/x86/kernel/fpu/xstate.c,True,__raw_xsave_addr,__raw_xsave_addr,0
+1412,copy_sigframe_from_user_to_xstate,0034,kernel-src/arch/x86/kernel/fpu/xstate.c,True,copy_uabi_to_xstate,copy_uabi_to_xstate,0
+1418,xfd_enable_feature,0035,kernel-src/arch/x86/kernel/fpu/xstate.c,True,__xfd_enable_feature,__xfd_enable_feature,0
+1420,fpu_xstate_prctl,0035,kernel-src/arch/x86/kernel/fpu/xstate.c,True,xstate_calculate_size,xstate_calculate_size,0
+1429,ptrace_set_debugreg,0035,kernel-src/arch/x86/kernel/ptrace.c,True,modify_user_hw_breakpoint;ptrace_fill_bp_fields;ptrace_register_breakpoint,modify_user_hw_breakpoint;ptrace_fill_bp_fields;ptrace_register_breakpoint,0
+1430,genregs_get,0035,kernel-src/arch/x86/kernel/ptrace.c,True,getreg,getreg,0
+1434,ptrace_register_breakpoint,0035,kernel-src/arch/x86/kernel/ptrace.c,True,perf_event_create_kernel_counter;ptrace_fill_bp_fields;ptrace_triggered,perf_event_create_kernel_counter;ptrace_fill_bp_fields;ptrace_triggered,0
+1435,ptrace_fill_bp_fields,0035,kernel-src/arch/x86/kernel/ptrace.c,True,arch_bp_generic_fields,arch_bp_generic_fields,0
+1443,user_enable_single_step,0035,kernel-src/arch/x86/kernel/step.c,True,enable_step,enable_step,0
+1444,enable_step,0035,kernel-src/arch/x86/kernel/step.c,True,access_process_vm,access_process_vm,0
+1445,user_enable_block_step,0035,kernel-src/arch/x86/kernel/step.c,True,enable_step,enable_step,0
+1447,__initstub__kmod_i8237__162_80_i8237A_init_ops6,0035,kernel-src/arch/x86/kernel/i8237.c,True,register_syscore,register_syscore,0
+1452,__initstub__kmod_cacheinfo__337_820_cache_ap_registerearly,0035,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,cache_ap_register,,not run
+1453,cache_ap_register,0035,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,True,cache_ap_offline;cache_ap_online,cache_ap_offline;cache_ap_online,0
+1454,cache_ap_online,0035,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,True,cache_rendezvous_handler;stop_machine_from_inactive_cpu,cache_rendezvous_handler;stop_machine_from_inactive_cpu,0
+1460,cacheinfo_amd_init_llc_id,0035,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,True,amd_fill_cpuid4_info,amd_fill_cpuid4_info,0
+1467,populate_cache_leaves,0035,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,True,amd_fill_cpuid4_info,amd_fill_cpuid4_info,0
+1470,cache_bp_init,0035,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,pat_bp_init,,not run
+1472,cache_aps_init,0035,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,True,cache_rendezvous_handler;stop_machine_cpuslocked,cache_rendezvous_handler;stop_machine_cpuslocked,0
+1476,get_topology_cpu_type_name,0035,kernel-src/arch/x86/kernel/cpu/topology_common.c,True,get_topology_cpu_type,get_topology_cpu_type,0
+1478,parse_topology,0035,kernel-src/arch/x86/kernel/cpu/topology_common.c,True,parse_legacy,parse_legacy,0
+1479,topo_set_ids,0035,kernel-src/arch/x86/kernel/cpu/topology_common.c,True,topology_get_logical_id,topology_get_logical_id,0
+1507,default_init,0036,kernel-src/arch/x86/kernel/cpu/common.c,True,cpu_detect_cache_sizes,cpu_detect_cache_sizes,0
+1509,get_cpu_cap,0036,kernel-src/arch/x86/kernel/cpu/common.c,True,init_scattered_cpuid_features,init_scattered_cpuid_features,0
+1514,early_identify_cpu,0036,kernel-src/arch/x86/kernel/cpu/common.c,True,cpu_detect;cpu_init_topology;cpu_parse_early_param;cpu_set_bug_bits;get_cpu_address_sizes,cpu_detect;get_cpu_address_sizes,0
+1530,arch_smt_update,0036,kernel-src/arch/x86/kernel/cpu/common.c,True,apic_smt_update,apic_smt_update,0
+1534,x86_match_min_microcode_rev,0036,kernel-src/arch/x86/kernel/cpu/match.c,True,x86_match_cpu,x86_match_cpu,0
+1563,bpf_arch_ibpb,0037,kernel-src/arch/x86/kernel/cpu/bugs.c,True,__bpf_arch_ibpb;on_each_cpu_cond_mask,__bpf_arch_ibpb;on_each_cpu_cond_mask,0
+1565,arch_prctl_spec_ctrl_set,0037,kernel-src/arch/x86/kernel/cpu/bugs.c,True,speculation_ctrl_update_current,speculation_ctrl_update_current,0
+1571,update_stibp_msr,0037,kernel-src/arch/x86/kernel/cpu/bugs.c,True,spec_ctrl_current,spec_ctrl_current,0
+1642,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,0038,kernel-src/arch/x86/kernel/cpu/aperfmperf.c,False,bp_init_aperfmperf,,not run
+1645,bp_init_freq_invariance,0038,kernel-src/arch/x86/kernel/cpu/aperfmperf.c,True,freq_invariance_enable;intel_set_max_freq_ratio,freq_invariance_enable,0
+1653,freq_invariance_set_perf_ratio,0038,kernel-src/arch/x86/kernel/cpu/aperfmperf.c,True,freq_invariance_enable,freq_invariance_enable,0
+1658,arch_freq_get_on_cpu,0038,kernel-src/arch/x86/kernel/cpu/aperfmperf.c,True,cpufreq_quick_get,cpufreq_quick_get,0
+1665,__initstub__kmod_umwait__425_246_umwait_init6,0038,kernel-src/arch/x86/kernel/cpu/umwait.c,False,umwait_init,,not run
+1666,umwait_init,0038,kernel-src/arch/x86/kernel/cpu/umwait.c,True,register_syscore;umwait_cpu_offline;umwait_cpu_online,register_syscore;umwait_cpu_offline;umwait_cpu_online,0
+1667,umwait_cpu_online,0038,kernel-src/arch/x86/kernel/cpu/umwait.c,True,umwait_update_control_msr,umwait_update_control_msr,0
+1670,max_time_store,0038,kernel-src/arch/x86/kernel/cpu/umwait.c,True,on_each_cpu_cond_mask;umwait_update_control_msr,on_each_cpu_cond_mask;umwait_update_control_msr,0
+1673,enable_c02_store,0039,kernel-src/arch/x86/kernel/cpu/umwait.c,True,kstrtobool;on_each_cpu_cond_mask;umwait_update_control_msr,kstrtobool;on_each_cpu_cond_mask;umwait_update_control_msr,0
+1674,umwait_syscore_resume,0039,kernel-src/arch/x86/kernel/cpu/umwait.c,True,umwait_update_control_msr,umwait_update_control_msr,0
+1676,topology_get_logical_id,0039,kernel-src/arch/x86/kernel/cpu/topology.c,True,__bitmap_weight,__bitmap_weight,0
+1682,topology_unit_count,0039,kernel-src/arch/x86/kernel/cpu/topology.c,True,__bitmap_weight,__bitmap_weight,0
+1691,c_next,0039,kernel-src/arch/x86/kernel/cpu/proc.c,True,c_start,c_start,0
+1698,init_intel,0039,kernel-src/arch/x86/kernel/cpu/intel.c,True,early_init_intel;init_ia32_feat_ctl;init_intel_cacheinfo;intel_init_thermal;x86_match_cpu,early_init_intel;init_ia32_feat_ctl;init_intel_cacheinfo;intel_init_thermal;x86_match_cpu,0
+1702,tsx_init,0039,kernel-src/arch/x86/kernel/cpu/tsx.c,True,x86_read_arch_cap_msr,x86_read_arch_cap_msr,0
+1717,__initstub__kmod_amd__389_1391_print_s5_reset_status_mmio7,0039,kernel-src/arch/x86/kernel/cpu/amd.c,False,print_s5_reset_status_mmio,,not run
+1722,amd_check_microcode,0039,kernel-src/arch/x86/kernel/cpu/amd.c,True,on_each_cpu_cond_mask;zenbleed_check_cpu,on_each_cpu_cond_mask;zenbleed_check_cpu,0
+1723,zenbleed_check_cpu,0039,kernel-src/arch/x86/kernel/cpu/amd.c,True,zen2_zenbleed_check,zen2_zenbleed_check,0
+1732,__initstub__kmod_microcode__356_932_microcode_init7,0039,kernel-src/arch/x86/kernel/cpu/microcode/core.c,False,microcode_init,,not run
+1739,microcode_bsp_syscore_resume,0040,kernel-src/arch/x86/kernel/cpu/microcode/core.c,True,microcode_bsp_resume,microcode_bsp_resume,0
+1740,microcode_bsp_resume,0040,kernel-src/arch/x86/kernel/cpu/microcode/core.c,True,reload_ucode_amd,reload_ucode_amd,0
+1741,load_ucode_bsp,0040,kernel-src/arch/x86/kernel/cpu/microcode/core.c,False,early_parse_cmdline;load_ucode_amd_bsp;load_ucode_intel_bsp;microcode_loader_disabled,,not run
+1747,intel_collect_cpu_info,0040,kernel-src/arch/x86/kernel/cpu/microcode/intel.c,True,intel_get_platform_id,intel_get_platform_id,0
+1749,__initstub__kmod_microcode__342_779_save_builtin_microcodeearly,0040,kernel-src/arch/x86/kernel/cpu/microcode/intel.c,False,save_builtin_microcode,,not run
+1750,save_builtin_microcode,0040,kernel-src/arch/x86/kernel/cpu/microcode/intel.c,True,get_microcode_blob;microcode_loader_disabled;save_microcode_patch,save_microcode_patch,0
+1751,get_microcode_blob,0040,kernel-src/arch/x86/kernel/cpu/microcode/intel.c,True,find_microcode_in_initrd;intel_collect_cpu_info;load_builtin_intel_microcode;scan_microcode,intel_collect_cpu_info,0
+1754,scan_microcode,0040,kernel-src/arch/x86/kernel/cpu/microcode/intel.c,True,intel_find_matching_signature;intel_microcode_sanity_check,intel_find_matching_signature;intel_microcode_sanity_check,0
+1755,load_ucode_intel_bsp,0040,kernel-src/arch/x86/kernel/cpu/microcode/intel.c,False,get_microcode_blob,,not run
+1760,staging_available,0040,kernel-src/arch/x86/kernel/cpu/microcode/intel.c,True,x86_read_arch_cap_msr,x86_read_arch_cap_msr,0
+1764,collect_cpu_info,0040,kernel-src/arch/x86/kernel/cpu/microcode/intel.c,True,intel_collect_cpu_info,intel_collect_cpu_info,0
+1766,exit_amd_microcode,0040,kernel-src/arch/x86/kernel/cpu/microcode/amd.c,True,cleanup,cleanup,0
+1767,cleanup,0040,kernel-src/arch/x86/kernel/cpu/microcode/amd.c,True,free_equiv_cpu_table,free_equiv_cpu_table,0
+1769,__initstub__kmod_microcode__428_1221_save_microcode_in_initrdearly,0040,kernel-src/arch/x86/kernel/cpu/microcode/amd.c,False,save_microcode_in_initrd,,not run
+1770,save_microcode_in_initrd,0040,kernel-src/arch/x86/kernel/cpu/microcode/amd.c,True,_load_microcode_amd;find_blobs_in_containers;microcode_loader_disabled;scan_containers,scan_containers,0
+1772,scan_containers,0040,kernel-src/arch/x86/kernel/cpu/microcode/amd.c,True,verify_equivalence_table;verify_patch,verify_equivalence_table;verify_patch,0
+1788,finalize_late_load_amd,0040,kernel-src/arch/x86/kernel/cpu/microcode/amd.c,True,cleanup,cleanup,0
+1809,__acpi_map_table,0041,kernel-src/arch/x86/kernel/acpi/boot.c,False,early_memremap,,not run
+1810,__acpi_unmap_table,0041,kernel-src/arch/x86/kernel/acpi/boot.c,False,early_iounmap,,not run
+1815,acpi_boot_table_init,0041,kernel-src/arch/x86/kernel/acpi/boot.c,False,acpi_locate_initial_tables;acpi_reserve_initial_tables,,not run
+1829,acpi_register_gsi_ioapic,0041,kernel-src/arch/x86/kernel/acpi/boot.c,True,mp_map_gsi_to_irq,mp_map_gsi_to_irq,0
+1830,acpi_unregister_gsi_ioapic,0041,kernel-src/arch/x86/kernel/acpi/boot.c,True,mp_map_gsi_to_irq;mp_unmap_irq,mp_map_gsi_to_irq;mp_unmap_irq,0
+1835,acpi_parse_nmi_src,0041,kernel-src/arch/x86/kernel/acpi/boot.c,True,acpi_table_print_madt_entry,acpi_table_print_madt_entry,0
+1838,acpi_parse_sapic,0041,kernel-src/arch/x86/kernel/acpi/boot.c,True,acpi_table_print_madt_entry;topology_register_apic,acpi_table_print_madt_entry,0
+1840,acpi_parse_lapic,0041,kernel-src/arch/x86/kernel/acpi/boot.c,True,acpi_table_print_madt_entry;topology_register_apic,acpi_table_print_madt_entry,0
+1847,arch_reserve_mem_area,0041,kernel-src/arch/x86/kernel/acpi/boot.c,False,__e820__range_add;e820__update_table_print,,not run
+1850,amd_get_highest_perf,0041,kernel-src/arch/x86/kernel/acpi/cppc.c,True,cppc_get_reg_val,cppc_get_reg_val,0
+1852,amd_detect_prefcore,0041,kernel-src/arch/x86/kernel/acpi/cppc.c,True,amd_get_highest_perf,amd_get_highest_perf,0
+1855,cpc_read_ffh,0041,kernel-src/arch/x86/kernel/acpi/cppc.c,True,rdmsr_safe_on_cpu,rdmsr_safe_on_cpu,0
+1856,cpc_write_ffh,0041,kernel-src/arch/x86/kernel/acpi/cppc.c,True,__wrmsr_safe_on_cpu;rdmsr_safe_on_cpu;smp_call_function_single,__wrmsr_safe_on_cpu;rdmsr_safe_on_cpu;smp_call_function_single,0
+1864,alloc_pgt_page,0041,kernel-src/arch/x86/kernel/acpi/madt_wakeup.c,False,memblock_alloc_try_nid,,not run
+1865,free_pgt_page,0041,kernel-src/arch/x86/kernel/acpi/madt_wakeup.c,False,memblock_free,,not run
+1868,acpi_processor_ffh_play_dead,0042,kernel-src/arch/x86/kernel/acpi/cstate.c,True,mwait_play_dead,mwait_play_dead,0
+1869,acpi_processor_ffh_cstate_probe,0042,kernel-src/arch/x86/kernel/acpi/cstate.c,True,acpi_processor_ffh_cstate_probe_cpu;work_on_cpu_key,acpi_processor_ffh_cstate_probe_cpu;work_on_cpu_key,0
+1872,__initstub__kmod_cstate__223_249_ffh_cstate_init3,0042,kernel-src/arch/x86/kernel/acpi/cstate.c,False,ffh_cstate_init,,not run
+1877,native_machine_shutdown,0042,kernel-src/arch/x86/kernel/reboot.c,True,hpet_disable,hpet_disable,0
+1887,nmi_shootdown_cpus,0042,kernel-src/arch/x86/kernel/reboot.c,True,apic_send_IPI_allbutself;crash_nmi_callback,apic_send_IPI_allbutself;crash_nmi_callback,0
+1889,run_crash_ipi_callback,0042,kernel-src/arch/x86/kernel/reboot.c,True,crash_nmi_callback,crash_nmi_callback,0
+1890,nmi_panic_self_stop,0042,kernel-src/arch/x86/kernel/reboot.c,True,crash_nmi_callback,crash_nmi_callback,0
+1894,arch_cpu_rescan_dead_smt_siblings,0042,kernel-src/arch/x86/kernel/smp.c,True,cpuhp_smt_disable;cpuhp_smt_enable,cpuhp_smt_disable;cpuhp_smt_enable,0
+1898,sysvec_reschedule_ipi,0042,kernel-src/arch/x86/kernel/smp.c,True,irqentry_enter;irqentry_exit;trace_reschedule_entry;trace_reschedule_exit,trace_reschedule_entry;trace_reschedule_exit,0
+1899,trace_reschedule_entry,0042,kernel-src/arch/x86/include/asm/trace/irq_vectors.h,True,__do_trace_reschedule_entry,__do_trace_reschedule_entry,0
+1900,trace_reschedule_exit,0042,kernel-src/arch/x86/include/asm/trace/irq_vectors.h,True,__do_trace_reschedule_exit,__do_trace_reschedule_exit,0
+1903,fred_sysvec_reschedule_ipi,0042,kernel-src/arch/x86/kernel/smp.c,True,__do_trace_reschedule_entry;__do_trace_reschedule_exit,__do_trace_reschedule_entry;__do_trace_reschedule_exit,0
+1905,__sysvec_call_function,0042,kernel-src/arch/x86/kernel/smp.c,True,__do_trace_call_function_entry;__do_trace_call_function_exit,__do_trace_call_function_entry;__do_trace_call_function_exit,0
+1914,cpu_init_udelay,0042,kernel-src/arch/x86/kernel/smpboot.c,True,get_option,get_option,0
+1917,set_cpu_sibling_map,0042,kernel-src/arch/x86/kernel/smpboot.c,True,x86_match_cpu,x86_match_cpu,0
+1922,start_secondary,0042,kernel-src/arch/x86/kernel/smpboot.c,True,set_cpu_online,set_cpu_online,0
+1923,arch_cpuhp_cleanup_kick_cpu,0042,kernel-src/arch/x86/kernel/smpboot.c,True,native_kick_ap,native_kick_ap,0
+1945,native_cpu_disable,0043,kernel-src/arch/x86/kernel/smpboot.c,True,apic_soft_disable,apic_soft_disable,0
+1951,__initstub__kmod_tsc_sync__257_121_start_sync_check_timer7,0043,kernel-src/arch/x86/kernel/tsc_sync.c,False,start_sync_check_timer,,not run
+1952,start_sync_check_timer,0043,kernel-src/arch/x86/kernel/tsc_sync.c,True,tsc_sync_check_timer_fn,tsc_sync_check_timer_fn,0
+1961,pcpu_populate_pte,0043,kernel-src/arch/x86/kernel/setup_percpu.c,False,populate_extra_pmd,,not run
+1966,__initstub__kmod_mpparse__354_943_update_mp_table7,0043,kernel-src/arch/x86/kernel/mpparse.c,False,update_mp_table,,not run
+1975,mpparse_parse_early_smp_config,0043,kernel-src/arch/x86/kernel/mpparse.c,False,mpparse_get_smp_config,,not run
+1977,construct_default_ISA_mptable,0043,kernel-src/arch/x86/kernel/mpparse.c,False,MP_lintsrc_info;MP_processor_info;construct_ioapic_table,,not run
+1986,mpparse_parse_smp_config,0043,kernel-src/arch/x86/kernel/mpparse.c,False,mpparse_get_smp_config,,not run
+1987,mpparse_find_mptable,0043,kernel-src/arch/x86/kernel/mpparse.c,False,smp_scan_config,,not run
+1989,smp_reserve_memory,0043,kernel-src/arch/x86/kernel/mpparse.c,False,__memblock_reserve;get_mpc_size,,not run
+2000,__initstub__kmod_apic__613_2679_lapic_insert_resource7,0044,kernel-src/arch/x86/kernel/apic/apic.c,True,insert_resource,insert_resource,0
+2004,lapic_update_tsc_freq,0044,kernel-src/arch/x86/kernel/apic/apic.c,True,__lapic_update_tsc_freq;on_each_cpu_cond_mask,__lapic_update_tsc_freq;on_each_cpu_cond_mask,0
+2005,__lapic_update_tsc_freq,0044,kernel-src/arch/x86/kernel/apic/apic.c,True,clockevents_update_freq,clockevents_update_freq,0
+2008,setup_APIC_timer,0044,kernel-src/arch/x86/kernel/apic/apic.c,True,clockevents_config;lapic_next_deadline,clockevents_config;lapic_next_deadline,0
+2017,lapic_timer_set_periodic,0044,kernel-src/arch/x86/kernel/apic/apic.c,True,__setup_APIC_LVTT,__setup_APIC_LVTT,0
+2018,lapic_timer_set_oneshot,0044,kernel-src/arch/x86/kernel/apic/apic.c,True,__setup_APIC_LVTT,__setup_APIC_LVTT,0
+2027,apic_soft_disable,0044,kernel-src/arch/x86/kernel/apic/apic.c,True,clear_local_APIC,clear_local_APIC,0
+2028,disable_local_APIC,0044,kernel-src/arch/x86/kernel/apic/apic.c,True,apic_soft_disable,apic_soft_disable,0
+2029,lapic_shutdown,0044,kernel-src/arch/x86/kernel/apic/apic.c,True,apic_soft_disable,apic_soft_disable,0
+2031,apic_intr_mode_select,0044,kernel-src/arch/x86/kernel/apic/apic.c,False,__apic_intr_mode_select,,not run
+2033,init_bsp_APIC,0044,kernel-src/arch/x86/kernel/apic/apic.c,True,clear_local_APIC,clear_local_APIC,0
+2035,apic_bsp_setup,0044,kernel-src/arch/x86/kernel/apic/apic.c,False,enable_IO_APIC;lapic_update_legacy_vectors;setup_IO_APIC,,not run
+2046,register_lapic_address,0044,kernel-src/arch/x86/kernel/apic/apic.c,False,apic_set_fixmap,,not run
+2048,__spurious_interrupt,0044,kernel-src/arch/x86/kernel/apic/apic.c,True,handle_spurious_interrupt,handle_spurious_interrupt,0
+2053,__sysvec_spurious_apic_interrupt,0044,kernel-src/arch/x86/kernel/apic/apic.c,True,handle_spurious_interrupt,handle_spurious_interrupt,0
+2081,apic_ipi_shorthand,0045,kernel-src/arch/x86/kernel/apic/ipi.c,True,get_option,get_option,0
+2102,__initstub__kmod_vector__612_1387_print_ICs7,0045,kernel-src/arch/x86/kernel/apic/vector.c,False,print_ICs,,not run
+2105,print_local_APICs,0045,kernel-src/arch/x86/kernel/apic/vector.c,True,print_local_APIC;smp_call_function_single,smp_call_function_single,0
+2113,x86_fwspec_is_ioapic,0045,kernel-src/arch/x86/kernel/apic/vector.c,True,irqchip_fwnode_get_name;simple_strtol,irqchip_fwnode_get_name;simple_strtol,0
+2114,x86_fwspec_is_hpet,0045,kernel-src/arch/x86/kernel/apic/vector.c,True,irqchip_fwnode_get_name;simple_strtol,irqchip_fwnode_get_name;simple_strtol,0
+2119,arch_early_irq_init,0045,kernel-src/arch/x86/kernel/apic/vector.c,False,arch_early_ioapic_init;irq_alloc_matrix,,not run
+2120,x86_vector_select,0045,kernel-src/arch/x86/kernel/apic/vector.c,True,x86_fwspec_is_hpet;x86_fwspec_is_ioapic,x86_fwspec_is_hpet;x86_fwspec_is_ioapic,0
+2121,x86_vector_alloc_irqs,0045,kernel-src/arch/x86/kernel/apic/vector.c,True,__do_trace_vector_reserve_managed;__do_trace_vector_setup;apic_update_irq_cfg;assign_vector_locked;clear_irq_vector;irq_matrix_reserve_managed;reserve_irq_vector_locked;x86_vector_free_irqs,__do_trace_vector_reserve_managed;__do_trace_vector_setup;apic_update_irq_cfg;assign_vector_locked;clear_irq_vector;irq_matrix_reserve_managed;reserve_irq_vector_locked;x86_vector_free_irqs,0
+2122,x86_vector_free_irqs,0046,kernel-src/arch/x86/kernel/apic/vector.c,True,__do_trace_irq_matrix_remove_reserved;__do_trace_vector_teardown;clear_irq_vector;irq_matrix_remove_managed,__do_trace_irq_matrix_remove_reserved;__do_trace_vector_teardown;clear_irq_vector;irq_matrix_remove_managed,0
+2124,x86_vector_deactivate,0046,kernel-src/arch/x86/kernel/apic/vector.c,True,__do_trace_vector_deactivate;apic_update_irq_cfg;clear_irq_vector;reserve_irq_vector_locked,__do_trace_vector_deactivate;apic_update_irq_cfg;clear_irq_vector;reserve_irq_vector_locked,0
+2126,clear_irq_vector,0046,kernel-src/arch/x86/kernel/apic/vector.c,True,__do_trace_vector_clear,__do_trace_vector_clear,0
+2127,reserve_irq_vector_locked,0046,kernel-src/arch/x86/kernel/apic/vector.c,True,__do_trace_vector_reserve;apic_update_irq_cfg;irq_matrix_reserve,__do_trace_vector_reserve;apic_update_irq_cfg;irq_matrix_reserve,0
+2128,apic_update_irq_cfg,0046,kernel-src/arch/x86/kernel/apic/vector.c,True,__do_trace_vector_config,__do_trace_vector_config,0
+2134,assign_irq_vector_any_locked,0046,kernel-src/arch/x86/kernel/apic/vector.c,True,assign_vector_locked,assign_vector_locked,0
+2135,assign_managed_vector,0046,kernel-src/arch/x86/kernel/apic/vector.c,True,__do_trace_vector_alloc_managed;chip_data_update;irq_matrix_alloc_managed,__do_trace_vector_alloc_managed;chip_data_update;irq_matrix_alloc_managed,0
+2137,chip_data_update,0046,kernel-src/arch/x86/kernel/apic/vector.c,True,__do_trace_vector_update;apic_update_irq_cfg,__do_trace_vector_update;apic_update_irq_cfg,0
+2139,assign_vector_locked,0046,kernel-src/arch/x86/kernel/apic/vector.c,True,__do_trace_vector_alloc;chip_data_update;irq_matrix_alloc,__do_trace_vector_alloc;chip_data_update;irq_matrix_alloc,0
+2145,apic_set_affinity,0046,kernel-src/arch/x86/kernel/apic/vector.c,True,assign_managed_vector;assign_vector_locked,assign_managed_vector;assign_vector_locked,0
+2165,nmi_cpu_backtrace_handler,0046,kernel-src/arch/x86/kernel/apic/hw_nmi.c,True,nmi_cpu_backtrace,nmi_cpu_backtrace,0
+2171,__initstub__kmod_io_apic__392_2342_ioapic_init_ops6,0046,kernel-src/arch/x86/kernel/apic/io_apic.c,True,register_syscore,register_syscore,0
+2172,ioapic_suspend,0046,kernel-src/arch/x86/kernel/apic/io_apic.c,True,save_ioapic_entries,save_ioapic_entries,0
+2173,ioapic_resume,0046,kernel-src/arch/x86/kernel/apic/io_apic.c,True,restore_ioapic_entries,restore_ioapic_entries,0
+2185,mp_register_handler,0046,kernel-src/arch/x86/kernel/apic/io_apic.c,True,handle_edge_irq;handle_fasteoi_irq,handle_edge_irq;handle_fasteoi_irq,0
+2204,mp_map_gsi_to_irq,0047,kernel-src/arch/x86/kernel/apic/io_apic.c,True,find_irq_entry,find_irq_entry,0
+2206,mp_unmap_irq,0047,kernel-src/arch/x86/kernel/apic/io_apic.c,True,irq_domain_free_irqs,irq_domain_free_irqs,0
+2248,mp_irqdomain_free,0047,kernel-src/arch/x86/kernel/apic/io_apic.c,True,irq_domain_free_irqs_top,irq_domain_free_irqs_top,0
+2261,ftrace_make_nop,0048,kernel-src/arch/x86/kernel/ftrace.c,True,ftrace_call_replace;ftrace_modify_code_direct,ftrace_call_replace;ftrace_modify_code_direct,0
+2266,ftrace_make_call,0048,kernel-src/arch/x86/kernel/ftrace.c,True,ftrace_call_replace;ftrace_modify_code_direct,ftrace_call_replace;ftrace_modify_code_direct,0
+2268,ftrace_update_ftrace_func,0048,kernel-src/arch/x86/kernel/ftrace.c,True,ftrace_call_replace,ftrace_call_replace,0
+2269,ftrace_replace_code,0048,kernel-src/arch/x86/kernel/ftrace.c,True,ftrace_call_replace;ftrace_check_record,ftrace_call_replace;ftrace_check_record,0
+2272,arch_ftrace_update_trampoline,0048,kernel-src/arch/x86/kernel/ftrace.c,True,ftrace_call_replace;ftrace_ops_assist_func,ftrace_call_replace;ftrace_ops_assist_func,0
+2275,prepare_ftrace_return,0048,kernel-src/arch/x86/kernel/ftrace.c,True,function_graph_enter_regs,function_graph_enter_regs,0
+2276,ftrace_graph_func,0048,kernel-src/arch/x86/kernel/ftrace.c,True,function_graph_enter_regs,function_graph_enter_regs,0
+2281,__initstub__kmod_hpet__303_1156_hpet_late_init5,0048,kernel-src/arch/x86/kernel/hpet.c,False,hpet_late_init,,not run
+2282,hpet_late_init,0048,kernel-src/arch/x86/kernel/hpet.c,False,hpet_enable,,not run
+2288,hpet_legacy_clockevent_register,0048,kernel-src/arch/x86/kernel/hpet.c,True,clockevents_config;hpet_clkevt_legacy_resume;hpet_clkevt_set_next_event;hpet_clkevt_set_state_oneshot;hpet_clkevt_set_state_periodic;hpet_clkevt_set_state_shutdown,clockevents_config;hpet_clkevt_legacy_resume;hpet_clkevt_set_next_event;hpet_clkevt_set_state_oneshot;hpet_clkevt_set_state_periodic;hpet_clkevt_set_state_shutdown,0
+2311,verify_insn,0048,kernel-src/arch/x86/kernel/uprobes.c,True,is_swbp_insn,is_swbp_insn,0
+2312,arch_uprobe_optimize,0048,kernel-src/arch/x86/kernel/uprobes.c,True,is_swbp_insn,is_swbp_insn,0
+2313,arch_uprobe_analyze_insn,0048,kernel-src/arch/x86/kernel/uprobes.c,True,insn_rip_relative,insn_rip_relative,0
+2324,arch_uprobe_exception_notify,0049,kernel-src/arch/x86/kernel/uprobes.c,True,uprobe_pre_sstep_notifier,uprobe_pre_sstep_notifier,0
+2343,exc_control_protection,0049,kernel-src/arch/x86/kernel/cet.c,False,irqentry_enter;irqentry_exit,,not run
+2360,init_memory_mapping,0049,kernel-src/arch/x86/mm/init.c,True,__kernel_physical_mapping_init;add_range_with_merge;clean_sort_range;split_mem_range,add_range_with_merge;clean_sort_range,0
+2361,split_mem_range,0049,kernel-src/arch/x86/mm/init.c,True,adjust_range_page_size_mask;save_mr,adjust_range_page_size_mask,0
+2363,adjust_range_page_size_mask,0049,kernel-src/arch/x86/mm/init.c,False,memblock_is_region_memory,,not run
+2366,memory_map_bottom_up,0049,kernel-src/arch/x86/mm/init.c,False,init_range_memory_mapping,,not run
+2370,devmem_is_allowed,0049,kernel-src/arch/x86/mm/init.c,True,resource_is_exclusive,resource_is_exclusive,0
+2388,__set_pte_vaddr,0050,kernel-src/arch/x86/mm/init_64.c,True,flush_tlb_one_user,flush_tlb_one_user,0
+2395,populate_extra_pte,0050,kernel-src/arch/x86/mm/init_64.c,False,populate_extra_pmd,,not run
+2396,init_extra_mapping_wb,0050,kernel-src/arch/x86/mm/init_64.c,False,__init_extra_mapping,,not run
+2398,init_extra_mapping_uc,0050,kernel-src/arch/x86/mm/init_64.c,False,__init_extra_mapping,,not run
+2400,kernel_physical_mapping_init,0050,kernel-src/arch/x86/mm/init_64.c,False,__kernel_physical_mapping_init,,not run
+2405,phys_pte_init,0050,kernel-src/arch/x86/mm/init_64.c,True,_e820__mapped_any,_e820__mapped_any,0
+2406,kernel_physical_mapping_change,0050,kernel-src/arch/x86/mm/init_64.c,False,__kernel_physical_mapping_init,,not run
+2409,arch_mm_preinit,0050,kernel-src/arch/x86/mm/init_64.c,False,pci_iommu_alloc,,not run
+2418,vmemmap_populate,0050,kernel-src/arch/x86/mm/init_64.c,False,vmemmap_populate_address;vmemmap_populate_hugepages,,not run
+2429,exc_page_fault,0050,kernel-src/arch/x86/mm/fault.c,True,do_kern_addr_fault;do_user_addr_fault;fault_in_kernel_space;irqentry_enter;irqentry_exit;trace_page_fault_kernel;trace_page_fault_user,do_kern_addr_fault;do_user_addr_fault;fault_in_kernel_space;trace_page_fault_kernel;trace_page_fault_user,0
+2430,trace_page_fault_user,0050,kernel-src/include/trace/events/exceptions.h,True,__do_trace_page_fault_user,__do_trace_page_fault_user,0
+2431,trace_page_fault_kernel,0050,kernel-src/include/trace/events/exceptions.h,True,__do_trace_page_fault_kernel,__do_trace_page_fault_kernel,0
+2432,do_kern_addr_fault,0050,kernel-src/arch/x86/mm/fault.c,True,bad_area_nosemaphore;spurious_kernel_fault,bad_area_nosemaphore;spurious_kernel_fault,0
+2433,do_user_addr_fault,0050,kernel-src/arch/x86/mm/fault.c,True,bad_area_access_error;bad_area_nosemaphore;do_sigbus;emulate_vsyscall_pf;is_errata93;kernelmode_fixup_or_oops;lock_mm_and_find_vma;lock_vma_under_rcu;page_fault_oops;pagefault_out_of_memory;pgtable_bad,bad_area_access_error;bad_area_nosemaphore;do_sigbus;emulate_vsyscall_pf;is_errata93;lock_mm_and_find_vma;lock_vma_under_rcu;page_fault_oops;pagefault_out_of_memory;pgtable_bad,0
+2437,bad_area_nosemaphore,0050,kernel-src/arch/x86/mm/fault.c,True,__bad_area_nosemaphore,__bad_area_nosemaphore,0
+2438,bad_area_access_error,0050,kernel-src/arch/x86/mm/fault.c,False,__bad_area,,not run
+2439,kernelmode_fixup_or_oops,0050,kernel-src/arch/x86/mm/fault.c,True,is_prefetch;page_fault_oops,is_prefetch;page_fault_oops,0
+2440,do_sigbus,0050,kernel-src/arch/x86/mm/fault.c,True,fixup_vdso_exception;is_prefetch;kernelmode_fixup_or_oops,fixup_vdso_exception;is_prefetch,0
+2442,__bad_area,0050,kernel-src/arch/x86/mm/fault.c,True,__bad_area_nosemaphore,__bad_area_nosemaphore,0
+2446,spurious_kernel_fault,0051,kernel-src/arch/x86/mm/fault.c,True,spurious_kernel_fault_check,spurious_kernel_fault_check,0
+2464,unxlate_dev_mem_ptr,0051,kernel-src/arch/x86/mm/ioremap.c,True,memunmap,memunmap,0
+2468,__early_set_fixmap,0051,kernel-src/arch/x86/mm/ioremap.c,True,flush_tlb_one_user,flush_tlb_one_user,0
+2514,l1d_flush_evaluate,0052,kernel-src/arch/x86/mm/tlb.c,True,l1d_flush_force_sigbus,l1d_flush_force_sigbus,0
+2524,flush_tlb_multi,0052,kernel-src/arch/x86/mm/tlb.c,True,flush_tlb_func;on_each_cpu_cond_mask;should_flush_tlb,flush_tlb_func;on_each_cpu_cond_mask;should_flush_tlb,0
+2530,do_flush_tlb_all,0052,kernel-src/arch/x86/mm/tlb.c,True,__flush_tlb_all,__flush_tlb_all,0
+2533,do_kernel_range_flush,0052,kernel-src/arch/x86/mm/tlb.c,True,flush_tlb_one_user,flush_tlb_one_user,0
+2535,flush_tlb_one_kernel,0052,kernel-src/arch/x86/mm/tlb.c,True,flush_tlb_one_user,flush_tlb_one_user,0
+2541,setup_cpu_entry_areas,0052,kernel-src/arch/x86/mm/cpu_entry_area.c,False,init_cea_offsets;setup_cpu_entry_area,,not run
+2545,percpu_setup_exception_stacks,0052,kernel-src/arch/x86/mm/cpu_entry_area.c,False,cea_map_percpu_pages,,not run
+2546,percpu_setup_debug_store,0052,kernel-src/arch/x86/mm/cpu_entry_area.c,False,cea_map_percpu_pages,,not run
+2550,slow_virt_to_phys,0052,kernel-src/arch/x86/mm/pat/set_memory.c,True,lookup_address_in_pgd_attr,lookup_address_in_pgd_attr,0
+2554,change_page_attr_set_clr,0052,kernel-src/arch/x86/mm/pat/set_memory.c,True,__cpa_flush_tlb;lookup_address_in_pgd_attr;on_each_cpu_cond_mask,__cpa_flush_tlb;lookup_address_in_pgd_attr;on_each_cpu_cond_mask,0
+2556,cpa_flush_all,0052,kernel-src/arch/x86/mm/pat/set_memory.c,True,__cpa_flush_all;on_each_cpu_cond_mask,__cpa_flush_all;on_each_cpu_cond_mask,0
+2557,__cpa_flush_tlb,0052,kernel-src/arch/x86/mm/pat/set_memory.c,True,__cpa_addr;flush_tlb_one_user,__cpa_addr;flush_tlb_one_user,0
+2560,__cpa_flush_all,0052,kernel-src/arch/x86/mm/pat/set_memory.c,True,__flush_tlb_all,__flush_tlb_all,0
+2570,set_pages_uc,0052,kernel-src/arch/x86/mm/pat/set_memory.c,True,set_memory_uc,set_memory_uc,0
+2572,set_pages_array_wc,0053,kernel-src/arch/x86/mm/pat/set_memory.c,True,_set_pages_array,_set_pages_array,0
+2575,set_pages_array_uc,0053,kernel-src/arch/x86/mm/pat/set_memory.c,True,_set_pages_array,_set_pages_array,0
+2581,lookup_address,0053,kernel-src/arch/x86/mm/pat/set_memory.c,True,lookup_address_in_pgd_attr,lookup_address_in_pgd_attr,0
+2589,lookup_address_in_pgd,0053,kernel-src/arch/x86/mm/pat/set_memory.c,True,lookup_address_in_pgd_attr,lookup_address_in_pgd_attr,0
+2605,set_memory_enc_stop_conversion,0053,kernel-src/arch/x86/mm/pat/set_memory.c,True,down_write_trylock,down_write_trylock,0
+2613,kernel_page_present,0053,kernel-src/arch/x86/mm/pat/set_memory.c,True,lookup_address_in_pgd_attr,lookup_address_in_pgd_attr,0
+2614,kernel_map_pages_in_pgd,0053,kernel-src/arch/x86/mm/pat/set_memory.c,True,__flush_tlb_all,__flush_tlb_all,0
+2615,kernel_unmap_pages_in_pgd,0053,kernel-src/arch/x86/mm/pat/set_memory.c,True,__flush_tlb_all,__flush_tlb_all,0
+2627,pat_pfn_immune_to_uc_mtrr,0053,kernel-src/arch/x86/mm/pat/memtype.c,True,pat_pagerange_is_ram,pat_pagerange_is_ram,0
+2628,pat_pagerange_is_ram,0053,kernel-src/arch/x86/mm/pat/memtype.c,True,pagerange_is_ram_callback;walk_system_ram_range,pagerange_is_ram_callback;walk_system_ram_range,0
+2637,pfnmap_track,0054,kernel-src/arch/x86/mm/pat/memtype.c,True,pat_pagerange_is_ram,pat_pagerange_is_ram,0
+2638,pfnmap_untrack,0054,kernel-src/arch/x86/mm/pat/memtype.c,True,pat_pagerange_is_ram,pat_pagerange_is_ram,0
+2641,__execute_only_pkey,0054,kernel-src/arch/x86/mm/pkeys.c,True,arch_set_user_pkey_access,arch_set_user_pkey_access,0
+2644,bpf_arch_text_poke,0054,kernel-src/arch/x86/net/bpf_jit_comp.c,True,__bpf_arch_text_poke,__bpf_arch_text_poke,0
+2647,arch_alloc_bpf_trampoline,0054,kernel-src/arch/x86/net/bpf_jit_comp.c,True,bpf_prog_pack_alloc,bpf_prog_pack_alloc,0
+2654,emit_store_stack_imm64,0054,kernel-src/arch/x86/net/bpf_jit_comp.c,True,emit_mov_imm64,emit_mov_imm64,0
+2655,save_args,0054,kernel-src/arch/x86/net/bpf_jit_comp.c,True,emit_stx,emit_stx,0
+2656,emit_mov_imm64,0054,kernel-src/arch/x86/net/bpf_jit_comp.c,True,emit_mov_imm32,emit_mov_imm32,0
+2659,restore_regs,0054,kernel-src/arch/x86/net/bpf_jit_comp.c,True,emit_ldx,emit_ldx,0
+2676,emit_ldx_index,0054,kernel-src/arch/x86/net/bpf_jit_comp.c,False,emit_insn_suffix_SIB,,not run
+2677,emit_stx_index,0054,kernel-src/arch/x86/net/bpf_jit_comp.c,False,emit_insn_suffix_SIB,,not run
+2687,bpf_arch_poke_desc_update,0054,kernel-src/arch/x86/net/bpf_jit_comp.c,True,__bpf_arch_text_poke,__bpf_arch_text_poke,0
+2714,mmput_async,0055,kernel-src/kernel/fork.c,True,mmput_async_fn,mmput_async_fn,0
+2716,__mmput,0055,kernel-src/kernel/fork.c,True,exit_mmap;uprobe_clear_state,exit_mmap;uprobe_clear_state,0
+2720,free_task,0055,kernel-src/kernel/fork.c,True,arch_release_task_struct;bpf_task_storage_free;free_kthread_struct,arch_release_task_struct;bpf_task_storage_free;free_kthread_struct,0
+2721,__put_task_struct_rcu_cb,0055,kernel-src/kernel/fork.c,True,__put_task_struct,__put_task_struct,0
+2722,__put_task_struct,0055,kernel-src/kernel/fork.c,True,mmdrop_async_fn;task_work_cancel_match;task_work_match,mmdrop_async_fn;task_work_cancel_match;task_work_match,0
+2728,put_task_stack,0055,kernel-src/kernel/fork.c,True,thread_stack_free_rcu,thread_stack_free_rcu,0
+2734,fork_init,0055,kernel-src/kernel/fork.c,True,arch_task_cache_init;free_vm_stack_cache;set_max_threads;uprobes_init,free_vm_stack_cache,0
+2739,mm_init,0055,kernel-src/kernel/fork.c,True,mm_free_global_asid,mm_free_global_asid,0
+2749,pidfd_prepare,0055,kernel-src/kernel/fork.c,True,pidfs_alloc_file,pidfs_alloc_file,0
+2757,ptrace_init_task,0055,kernel-src/include/linux/ptrace.h,True,__ptrace_link,__ptrace_link,0
+2760,free_signal_struct,0055,kernel-src/kernel/fork.c,True,mmdrop_async_fn,mmdrop_async_fn,0
+2776,proc_caches_init,0056,kernel-src/kernel/fork.c,True,mmap_init;sighand_ctor,sighand_ctor,0
+2782,__initstub__kmod_exec_domain__425_35_proc_execdomains_init6,0056,kernel-src/kernel/exec_domain.c,True,execdomains_proc_show,execdomains_proc_show,0
+2785,setup_panic_sys_info,0056,kernel-src/kernel/panic.c,True,sys_info_parse_param,sys_info_parse_param,0
+2803,__initstub__kmod_panic__378_898_alloc_taint_buf2,0056,kernel-src/kernel/panic.c,False,alloc_taint_buf,,not run
+2805,__initstub__kmod_panic__366_249_kernel_panic_sysfs_init7,0056,kernel-src/kernel/panic.c,True,sysfs_add_file_to_group,sysfs_add_file_to_group,0
+2816,oops_enter,0056,kernel-src/kernel/panic.c,True,debug_locks_off;do_oops_enter_exit;nbcon_get_cpu_emergency_nesting;ring_buffer_record_off,debug_locks_off;do_oops_enter_exit;nbcon_get_cpu_emergency_nesting;ring_buffer_record_off,0
+2837,parallel_bringup_parse_param,0057,kernel-src/kernel/cpu.c,True,kstrtobool,kstrtobool,0
+2842,remove_cpu,0057,kernel-src/kernel/cpu.c,True,lock_device_hotplug;unlock_device_hotplug,lock_device_hotplug;unlock_device_hotplug,0
+2850,add_cpu,0057,kernel-src/kernel/cpu.c,True,lock_device_hotplug;unlock_device_hotplug,lock_device_hotplug;unlock_device_hotplug,0
+2851,__initstub__kmod_cpu__632_3046_cpuhp_sysfs_init6,0057,kernel-src/kernel/cpu.c,False,cpuhp_sysfs_init,,not run
+2852,cpuhp_sysfs_init,0057,kernel-src/kernel/cpu.c,False,cpu_smt_sysfs_init,,not run
+2870,target_store,0057,kernel-src/kernel/cpu.c,True,unlock_device_hotplug,unlock_device_hotplug,0
+2873,_cpu_down,0057,kernel-src/kernel/cpu.c,True,apic_smt_update,apic_smt_update,0
+2875,_cpu_up,0057,kernel-src/kernel/cpu.c,True,apic_smt_update,apic_smt_update,0
+2877,states_show,0057,kernel-src/kernel/cpu.c,False,sysfs_emit_at,,not run
+2880,control_store,0057,kernel-src/kernel/cpu.c,True,cpuhp_smt_disable;cpuhp_smt_enable;unlock_device_hotplug,cpuhp_smt_disable;cpuhp_smt_enable;unlock_device_hotplug,0
+2885,__cpuhp_state_add_instance,0057,kernel-src/kernel/cpu.c,True,__cpuhp_state_add_instance_cpuslocked,__cpuhp_state_add_instance_cpuslocked,0
+2891,__cpuhp_remove_state,0058,kernel-src/kernel/cpu.c,True,__cpuhp_remove_state_cpuslocked,__cpuhp_remove_state_cpuslocked,0
+2901,cpuhp_threads_init,0058,kernel-src/kernel/cpu.c,False,cpuhp_init_state,,not run
+2906,cpuhp_report_idle_dead,0058,kernel-src/kernel/cpu.c,True,cpuhp_complete_idle_dead;smp_call_function_single,cpuhp_complete_idle_dead;smp_call_function_single,0
+2914,bringup_nonboot_cpus,0058,kernel-src/kernel/cpu.c,False,cpuhp_bringup_cpus_parallel;cpuhp_bringup_mask,,not run
+2930,put_task_struct_rcu_user,0058,kernel-src/kernel/exit.c,True,delayed_put_task_struct,delayed_put_task_struct,0
+2934,__initstub__kmod_exit__717_124_kernel_exit_sysfs_init7,0058,kernel-src/kernel/exit.c,True,sysfs_add_file_to_group,sysfs_add_file_to_group,0
+2948,kernel_waitid_prepare,0058,kernel-src/kernel/exit.c,True,pidfd_get_pid,pidfd_get_pid,0
+2950,do_wait,0058,kernel-src/kernel/exit.c,True,child_wait_callback,child_wait_callback,0
+2952,child_wait_callback,0058,kernel-src/kernel/exit.c,True,pid_child_should_wake,pid_child_should_wake,0
+2987,tasklet_unlock_wait,0059,kernel-src/kernel/softirq.c,True,bit_wait;out_of_line_wait_on_bit,bit_wait;out_of_line_wait_on_bit,0
+3002,__initstub__kmod_softirq__502_1176_spawn_ksoftirqdearly,0059,kernel-src/kernel/softirq.c,False,spawn_ksoftirqd,,not run
+3003,spawn_ksoftirqd,0059,kernel-src/kernel/softirq.c,True,takeover_tasklets,takeover_tasklets,0
+3004,takeover_tasklets,0059,kernel-src/kernel/softirq.c,True,workqueue_softirq_dead,workqueue_softirq_dead,0
+3011,irq_enter,0059,kernel-src/kernel/softirq.c,True,ct_irq_enter,ct_irq_enter,0
+3013,irq_exit,0059,kernel-src/kernel/softirq.c,True,ct_irq_exit,ct_irq_exit,0
+3018,softirq_init,0059,kernel-src/kernel/softirq.c,True,tasklet_action;tasklet_hi_action,tasklet_action;tasklet_hi_action,0
+3019,tasklet_action,0060,kernel-src/kernel/softirq.c,True,tasklet_action_common;workqueue_softirq_action,tasklet_action_common;workqueue_softirq_action,0
+3020,tasklet_hi_action,0060,kernel-src/kernel/softirq.c,True,tasklet_action_common;workqueue_softirq_action,tasklet_action_common;workqueue_softirq_action,0
+3021,tasklet_action_common,0060,kernel-src/kernel/softirq.c,True,__do_trace_tasklet_entry;__do_trace_tasklet_exit,__do_trace_tasklet_entry;__do_trace_tasklet_exit,0
+3026,reserve_setup,0060,kernel-src/kernel/resource.c,True,get_option,get_option,0
+3029,walk_soft_reserve_res,0060,kernel-src/kernel/resource.c,False,walk_res_desc,,not run
+3032,walk_iomem_res_desc,0060,kernel-src/kernel/resource.c,False,walk_res_desc,,not run
+3043,insert_resource,0060,kernel-src/kernel/resource.c,True,__insert_resource,__insert_resource,0
+3044,find_resource_space,0060,kernel-src/kernel/resource.c,True,__find_resource_space,__find_resource_space,0
+3047,devm_resource_release,0060,kernel-src/kernel/resource.c,True,release_resource,release_resource,0
+3048,devm_release_resource,0060,kernel-src/kernel/resource.c,True,devm_resource_match;devm_resource_release;devres_remove;release_resource,devm_resource_match;devm_resource_release;devres_remove;release_resource,0
+3050,allocate_resource,0060,kernel-src/kernel/resource.c,True,__find_resource_space,__find_resource_space,0
+3055,__initstub__kmod_resource__451_2204_iomem_init_inode5,0060,kernel-src/kernel/resource.c,False,iomem_init_inode,,not run
+3058,__initstub__kmod_resource__413_167_ioresources_init6,0060,kernel-src/kernel/resource.c,False,ioresources_init,,not run
+3064,__devm_request_region,0060,kernel-src/kernel/resource.c,True,devm_region_release,devm_region_release,0
+3066,__devm_release_region,0060,kernel-src/kernel/resource.c,True,devm_region_match;devm_region_release;devres_remove,devm_region_match;devm_region_release;devres_remove,0
+3068,release_child_resources,0060,kernel-src/kernel/resource.c,True,__release_child_resources,__release_child_resources,0
+3071,walk_system_ram_res,0060,kernel-src/kernel/resource.c,False,walk_res_desc,,not run
+3072,walk_system_ram_res_rev,0060,kernel-src/kernel/resource.c,True,kvrealloc_node_align_noprof,kvrealloc_node_align_noprof,0
+3073,walk_mem_res,0060,kernel-src/kernel/resource.c,False,walk_res_desc,,not run
+3076,insert_resource_conflict,0060,kernel-src/kernel/resource.c,True,__insert_resource,__insert_resource,0
+3078,__reserve_region_with_split,0060,kernel-src/kernel/resource.c,True,free_resource,free_resource,0
+3083,iomem_is_exclusive,0061,kernel-src/kernel/resource.c,True,resource_is_exclusive,resource_is_exclusive,0
+3118,has_capability_noaudit,0061,kernel-src/kernel/capability.c,True,has_ns_capability_noaudit,has_ns_capability_noaudit,0
+3126,__x64_sys_capset,0061,kernel-src/kernel/capability.c,True,cap_capset;cap_validate_magic,cap_capset;cap_validate_magic,0
+3131,__ptrace_unlink,0061,kernel-src/kernel/ptrace.c,True,task_clear_jobctl_trapping,task_clear_jobctl_trapping,0
+3135,exit_ptrace,0061,kernel-src/kernel/ptrace.c,True,__ptrace_detach,__ptrace_detach,0
+3138,ptrace_writedata,0061,kernel-src/kernel/ptrace.c,True,ptrace_access_vm,ptrace_access_vm,0
+3140,generic_ptrace_peekdata,0061,kernel-src/kernel/ptrace.c,True,ptrace_access_vm,ptrace_access_vm,0
+3143,generic_ptrace_pokedata,0061,kernel-src/kernel/ptrace.c,True,ptrace_access_vm,ptrace_access_vm,0
+3144,__x64_sys_ptrace,0061,kernel-src/kernel/ptrace.c,True,arch_ptrace;bit_wait;cap_ptrace_traceme;find_get_task_by_vpid;out_of_line_wait_on_bit;ptrace_link,arch_ptrace;bit_wait;cap_ptrace_traceme;find_get_task_by_vpid;out_of_line_wait_on_bit;ptrace_link,0
+3147,__initstub__kmod_user__350_261_uid_cache_init4,0062,kernel-src/kernel/user.c,False,uid_cache_init,,not run
+3149,find_user,0062,kernel-src/kernel/user.c,False,uid_hash_find,,not run
+3151,alloc_uid,0062,kernel-src/kernel/user.c,False,uid_hash_find,,not run
+3162,setup_print_fatal_signals,0062,kernel-src/kernel/signal.c,True,get_option,get_option,0
+3169,recalc_sigpending,0062,kernel-src/kernel/signal.c,True,recalc_sigpending_tsk,recalc_sigpending_tsk,0
+3175,send_signal_locked,0062,kernel-src/kernel/signal.c,True,siginfo_layout,siginfo_layout,0
+3188,kill_pid,0062,kernel-src/kernel/signal.c,True,kill_pid_info_type,kill_pid_info_type,0
+3190,group_send_sig_info,0062,kernel-src/kernel/signal.c,True,check_kill_permission,check_kill_permission,0
+3201,__initstub__kmod_signal__538_5014_init_signal_sysctlsearly,0062,kernel-src/kernel/signal.c,False,init_signal_sysctls,,not run
+3206,task_join_group_stop,0062,kernel-src/kernel/signal.c,True,task_set_jobctl_pending,task_set_jobctl_pending,0
+3212,kill_pid_info,0063,kernel-src/kernel/signal.c,True,kill_pid_info_type,kill_pid_info_type,0
+3229,ptrace_notify,0063,kernel-src/kernel/signal.c,True,ptrace_do_notify,ptrace_do_notify,0
+3230,ptrace_do_notify,0063,kernel-src/kernel/signal.c,True,ptrace_stop,ptrace_stop,0
+3231,ptrace_stop,0063,kernel-src/kernel/signal.c,True,recalc_sigpending_tsk,recalc_sigpending_tsk,0
+3236,do_signal_stop,0063,kernel-src/kernel/signal.c,True,task_set_jobctl_pending,task_set_jobctl_pending,0
+3237,do_jobctl_trap,0063,kernel-src/kernel/signal.c,True,ptrace_do_notify;ptrace_stop,ptrace_do_notify;ptrace_stop,0
+3239,ptrace_signal,0063,kernel-src/kernel/signal.c,True,ptrace_stop,ptrace_stop,0
+3250,copy_siginfo_from_user,0063,kernel-src/kernel/signal.c,False,post_copy_siginfo_from_user,,not run
+3253,__x64_sys_kill,0063,kernel-src/kernel/signal.c,True,kill_proc_info,kill_proc_info,0
+3254,kill_proc_info,0063,kernel-src/kernel/signal.c,True,kill_pid_info_type,kill_pid_info_type,0
+3255,__x64_sys_pidfd_send_signal,0063,kernel-src/kernel/signal.c,True,do_pidfd_send_signal,do_pidfd_send_signal,0
+3256,do_pidfd_send_signal,0063,kernel-src/kernel/signal.c,True,copy_siginfo_from_user;kill_pid_info_type,copy_siginfo_from_user;kill_pid_info_type,0
+3257,__x64_sys_tgkill,0063,kernel-src/kernel/signal.c,True,do_tkill,do_tkill,0
+3258,do_tkill,0063,kernel-src/kernel/signal.c,True,do_send_specific,do_send_specific,0
+3259,do_send_specific,0063,kernel-src/kernel/signal.c,True,check_kill_permission,check_kill_permission,0
+3260,__x64_sys_tkill,0063,kernel-src/kernel/signal.c,True,do_tkill,do_tkill,0
+3261,__x64_sys_rt_sigqueueinfo,0063,kernel-src/kernel/signal.c,True,__copy_siginfo_from_user;kill_proc_info,__copy_siginfo_from_user;kill_proc_info,0
+3262,__copy_siginfo_from_user,0063,kernel-src/kernel/signal.c,False,post_copy_siginfo_from_user,,not run
+3263,__x64_sys_rt_tgsigqueueinfo,0063,kernel-src/kernel/signal.c,True,__copy_siginfo_from_user;do_send_specific,__copy_siginfo_from_user;do_send_specific,0
+3265,do_sigaction,0063,kernel-src/kernel/signal.c,True,sigaction_compat_abi,sigaction_compat_abi,0
+3279,__x64_sys_setpriority,0064,kernel-src/kernel/sys.c,True,find_user;set_one_prio,set_one_prio,0
+3280,set_one_prio,0064,kernel-src/kernel/sys.c,True,can_nice,can_nice,0
+3281,__x64_sys_getpriority,0064,kernel-src/kernel/sys.c,False,find_user,,not run
+3283,__x64_sys_setregid,0064,kernel-src/kernel/sys.c,True,__sys_setregid,__sys_setregid,0
+3285,__x64_sys_setgid,0064,kernel-src/kernel/sys.c,True,__sys_setgid,__sys_setgid,0
+3286,__sys_setreuid,0064,kernel-src/kernel/sys.c,True,cap_task_fix_setuid;flag_nproc_exceeded;set_user,cap_task_fix_setuid;flag_nproc_exceeded;set_user,0
+3287,set_user,0064,kernel-src/kernel/sys.c,False,alloc_uid,,not run
+3289,__x64_sys_setreuid,0064,kernel-src/kernel/sys.c,True,__sys_setreuid,__sys_setreuid,0
+3290,__sys_setuid,0064,kernel-src/kernel/sys.c,True,cap_task_fix_setuid;flag_nproc_exceeded;set_user,cap_task_fix_setuid;flag_nproc_exceeded;set_user,0
+3291,__x64_sys_setuid,0064,kernel-src/kernel/sys.c,True,__sys_setuid,__sys_setuid,0
+3292,__sys_setresuid,0064,kernel-src/kernel/sys.c,True,cap_task_fix_setuid;flag_nproc_exceeded;set_user,cap_task_fix_setuid;flag_nproc_exceeded;set_user,0
+3293,__x64_sys_setresuid,0064,kernel-src/kernel/sys.c,True,__sys_setresuid,__sys_setresuid,0
+3296,__x64_sys_setresgid,0064,kernel-src/kernel/sys.c,True,__sys_setresgid,__sys_setresgid,0
+3298,__sys_setfsuid,0064,kernel-src/kernel/sys.c,True,cap_task_fix_setuid,cap_task_fix_setuid,0
+3299,__x64_sys_setfsuid,0064,kernel-src/kernel/sys.c,True,__sys_setfsuid,__sys_setfsuid,0
+3301,__x64_sys_setfsgid,0064,kernel-src/kernel/sys.c,True,__sys_setfsgid,__sys_setfsgid,0
+3310,__x64_sys_setpgid,0064,kernel-src/kernel/sys.c,True,change_pid,change_pid,0
+3311,__x64_sys_getpgid,0064,kernel-src/kernel/sys.c,True,do_getpgid,do_getpgid,0
+3313,__x64_sys_getpgrp,0064,kernel-src/kernel/sys.c,True,do_getpgid,do_getpgid,0
+3315,ksys_setsid,0064,kernel-src/kernel/sys.c,True,change_pid;proc_clear_tty,change_pid;proc_clear_tty,0
+3316,__x64_sys_setsid,0064,kernel-src/kernel/sys.c,True,ksys_setsid,ksys_setsid,0
+3321,__x64_sys_sethostname,0064,kernel-src/kernel/sys.c,True,uts_proc_notify,uts_proc_notify,0
+3323,__x64_sys_setdomainname,0064,kernel-src/kernel/sys.c,True,uts_proc_notify,uts_proc_notify,0
+3350,call_usermodehelper_setup,0065,kernel-src/kernel/umh.c,True,call_usermodehelper_exec_work,call_usermodehelper_exec_work,0
+3351,call_usermodehelper_exec_work,0065,kernel-src/kernel/umh.c,True,call_usermodehelper_exec_async,call_usermodehelper_exec_async,0
+3386,alloc_unbound_pwq,0065,kernel-src/kernel/workqueue.c,True,jhash;wqattrs_equal,jhash;wqattrs_equal,0
+3390,init_worker_pool,0065,kernel-src/kernel/workqueue.c,True,idle_cull_fn;idle_worker_timeout;pool_mayday_timeout,idle_cull_fn;idle_worker_timeout;pool_mayday_timeout,0
+3392,put_unbound_pool,0065,kernel-src/kernel/workqueue.c,True,rcu_free_pool,rcu_free_pool,0
+3393,init_pwq,0065,kernel-src/kernel/workqueue.c,True,mayday_cursor_func;pwq_release_workfn,mayday_cursor_func;pwq_release_workfn,0
+3394,pwq_release_workfn,0065,kernel-src/kernel/workqueue.c,True,rcu_free_wq,rcu_free_wq,0
+3396,pwq_activate_first_inactive,0065,kernel-src/kernel/workqueue.c,True,pwq_tryinc_nr_active,pwq_tryinc_nr_active,0
+3400,__pwq_activate_work,0065,kernel-src/kernel/workqueue.c,True,__do_trace_workqueue_activate_work,__do_trace_workqueue_activate_work,0
+3405,__cancel_work_sync,0066,kernel-src/kernel/workqueue.c,True,__flush_work,__flush_work,0
+3408,__flush_work,0066,kernel-src/kernel/workqueue.c,True,check_flush_dependency;get_work_pool;try_wait_for_completion;wq_barrier_func,check_flush_dependency;get_work_pool;try_wait_for_completion;wq_barrier_func,0
+3410,work_grab_pending,0066,kernel-src/kernel/workqueue.c,True,__timer_delete;get_work_pool,__timer_delete;get_work_pool,0
+3421,assign_work,0066,kernel-src/kernel/workqueue.c,True,mayday_cursor_func,mayday_cursor_func,0
+3430,queue_work_on,0066,kernel-src/kernel/workqueue.c,True,__queue_work,__queue_work,0
+3441,work_on_cpu_key,0066,kernel-src/kernel/workqueue.c,True,__flush_work;work_for_cpu_fn,__flush_work;work_for_cpu_fn,0
+3443,work_busy,0066,kernel-src/kernel/workqueue.c,True,get_work_pool,get_work_pool,0
+3445,queue_work_node,0066,kernel-src/kernel/workqueue.c,True,__queue_work,__queue_work,0
+3446,queue_rcu_work,0066,kernel-src/kernel/workqueue.c,True,rcu_work_rcufn,rcu_work_rcufn,0
+3447,rcu_work_rcufn,0066,kernel-src/kernel/workqueue.c,True,__queue_work,__queue_work,0
+3449,__queue_delayed_work,0066,kernel-src/kernel/workqueue.c,True,__queue_work,__queue_work,0
+3451,flush_work,0066,kernel-src/kernel/workqueue.c,True,__flush_work,__flush_work,0
+3452,flush_rcu_work,0066,kernel-src/kernel/workqueue.c,True,__flush_work;rcu_barrier,__flush_work;rcu_barrier,0
+3453,flush_delayed_work,0066,kernel-src/kernel/workqueue.c,True,__flush_work;__queue_work,__flush_work;__queue_work,0
+3463,devm_alloc_workqueue_noprof,0066,kernel-src/kernel/workqueue.c,True,__devm_add_action;devm_workqueue_release,__devm_add_action;devm_workqueue_release,0
+3475,workqueue_sysfs_register,0067,kernel-src/kernel/workqueue.c,True,dev_set_name;device_initialize;wq_device_release,device_initialize;wq_device_release,0
+3494,delayed_work_timer_fn,0067,kernel-src/kernel/workqueue.c,True,__queue_work,__queue_work,0
+3502,__initstub__kmod_workqueue__615_7555_wq_sysfs_init1,0067,kernel-src/kernel/workqueue.c,True,subsys_virtual_register,subsys_virtual_register,0
+3503,cpumask_isolated_show,0067,kernel-src/kernel/workqueue.c,False,__wq_cpumask_show,,not run
+3505,cpumask_requested_show,0067,kernel-src/kernel/workqueue.c,False,__wq_cpumask_show,,not run
+3506,cpumask_show,0067,kernel-src/kernel/workqueue.c,False,__wq_cpumask_show,,not run
+3507,cpumask_store,0067,kernel-src/kernel/workqueue.c,True,workqueue_apply_unbound_cpumask,workqueue_apply_unbound_cpumask,0
+3513,workqueue_softirq_action,0067,kernel-src/kernel/workqueue.c,True,bh_worker,bh_worker,0
+3515,workqueue_softirq_dead,0067,kernel-src/kernel/workqueue.c,True,drain_dead_softirq_workfn,drain_dead_softirq_workfn,0
+3516,drain_dead_softirq_workfn,0067,kernel-src/kernel/workqueue.c,True,bh_worker,bh_worker,0
+3517,schedule_on_each_cpu,0067,kernel-src/kernel/workqueue.c,True,__flush_work,__flush_work,0
+3530,workqueue_unbound_housekeeping_update,0067,kernel-src/kernel/workqueue.c,True,workqueue_apply_unbound_cpumask,workqueue_apply_unbound_cpumask,0
+3536,workqueue_init,0068,kernel-src/kernel/workqueue.c,False,wq_cpu_intensive_thresh_init,,not run
+3537,wq_cpu_intensive_thresh_init,0068,kernel-src/kernel/workqueue.c,False,kthread_create_worker_on_node,,not run
+3538,workqueue_init_topology,0068,kernel-src/kernel/workqueue.c,True,cpus_dont_share;cpus_share_cache;cpus_share_cache_shard;cpus_share_numa;cpus_share_smt;init_pod_type;precompute_cache_shard_ids,cpus_share_cache,0
+3559,__initstub__kmod_pid__670_877_pid_namespace_sysctl_init4,0068,kernel-src/kernel/pid.c,True,register_pidns_sysctls,register_pidns_sysctls,0
+3560,register_pidns_sysctls,0068,kernel-src/kernel/pid.c,True,set_is_seen,set_is_seen,0
+3565,pid_table_root_permissions,0068,kernel-src/kernel/pid.c,False,in_egroup_p,,not run
+3566,free_pid,0068,kernel-src/kernel/pid.c,True,delayed_put_pid,delayed_put_pid,0
+3572,detach_pid,0068,kernel-src/kernel/pid.c,True,__change_pid,__change_pid,0
+3574,change_pid,0068,kernel-src/kernel/pid.c,True,__change_pid,__change_pid,0
+3581,pidfd_get_task,0068,kernel-src/kernel/pid.c,True,pidfd_get_pid,pidfd_get_pid,0
+3583,unregister_pidns_sysctls,0068,kernel-src/kernel/pid.c,True,unregister_sysctl_table,unregister_sysctl_table,0
+3585,__x64_sys_pidfd_getfd,0068,kernel-src/kernel/pid.c,True,receive_fd,receive_fd,0
+3589,task_work_cancel_func,0068,kernel-src/kernel/task_work.c,True,task_work_cancel_match;task_work_func_match,task_work_cancel_match;task_work_func_match,0
+3591,task_work_cancel,0068,kernel-src/kernel/task_work.c,True,task_work_cancel_match;task_work_match,task_work_cancel_match;task_work_match,0
+3599,kernel_text_address,0069,kernel-src/kernel/extable.c,True,ct_nmi_enter;ct_nmi_exit,ct_nmi_enter;ct_nmi_exit,0
+3601,param_set_ushort,0069,kernel-src/kernel/params.c,True,kstrtou16,kstrtou16,0
+3606,param_set_short,0069,kernel-src/kernel/params.c,True,kstrtos16,kstrtos16,0
+3608,param_set_invbool,0069,kernel-src/kernel/params.c,True,kstrtobool,kstrtobool,0
+3615,param_set_bool_enable_only,0069,kernel-src/kernel/params.c,True,kstrtobool,kstrtobool,0
+3616,param_set_bool,0069,kernel-src/kernel/params.c,True,kstrtobool,kstrtobool,0
+3617,param_set_bint,0069,kernel-src/kernel/params.c,True,kstrtobool,kstrtobool,0
+3629,param_free_charp,0069,kernel-src/kernel/params.c,True,maybe_kfree_parameter,maybe_kfree_parameter,0
+3637,__initstub__kmod_params__461_976_param_sysfs_builtin_init7,0069,kernel-src/kernel/params.c,False,param_sysfs_builtin_init,,not run
+3638,param_sysfs_builtin_init,0069,kernel-src/kernel/params.c,False,param_sysfs_builtin;version_sysfs_builtin,,not run
+3640,param_sysfs_builtin,0069,kernel-src/kernel/params.c,False,kernel_add_sysfs_param,,not run
+3641,kernel_add_sysfs_param,0069,kernel-src/kernel/params.c,False,add_sysfs_param;lookup_or_create_module_kobject,,not run
+3643,add_sysfs_param,0069,kernel-src/kernel/params.c,True,param_attr_show;param_attr_store,param_attr_show;param_attr_store,0
+3650,__initstub__kmod_params__459_960_param_sysfs_init4,0069,kernel-src/kernel/params.c,False,param_sysfs_init,,not run
+3673,kthread_queue_delayed_work,0070,kernel-src/kernel/kthread.c,True,__kthread_queue_delayed_work,__kthread_queue_delayed_work,0
+3678,kthread_mod_delayed_work,0070,kernel-src/kernel/kthread.c,True,__kthread_queue_delayed_work;kthread_cancel_delayed_work_timer,__kthread_queue_delayed_work;kthread_cancel_delayed_work_timer,0
+3682,kthread_flush_worker,0070,kernel-src/kernel/kthread.c,True,kthread_flush_work_fn,kthread_flush_work_fn,0
+3684,kthread_flush_work,0070,kernel-src/kernel/kthread.c,True,kthread_flush_work_fn,kthread_flush_work_fn,0
+3690,kthread_create_worker_on_cpu,0070,kernel-src/kernel/kthread.c,False,kthread_create_worker_on_node,,not run
+3695,__kthread_cancel_work_sync,0070,kernel-src/kernel/kthread.c,True,kthread_cancel_delayed_work_timer,kthread_cancel_delayed_work_timer,0
+3701,__initstub__kmod_kthread__604_956_kthreads_initearly,0070,kernel-src/kernel/kthread.c,True,kthreads_online_cpu,kthreads_online_cpu,0
+3714,kthreadd,0070,kernel-src/kernel/kthread.c,True,kthread,kthread,0
+3908,deactivate_nsproxy,0073,kernel-src/kernel/nsproxy.c,True,nsproxy_ns_active_put;put_mnt_ns,nsproxy_ns_active_put;put_mnt_ns,0
+3910,create_new_namespaces,0073,kernel-src/kernel/nsproxy.c,True,put_mnt_ns,put_mnt_ns,0
+3918,__x64_sys_setns,0074,kernel-src/kernel/nsproxy.c,True,put_mnt_ns;set_fs_pwd;set_fs_root,put_mnt_ns;set_fs_pwd;set_fs_root,0
+3926,__ns_tree_add_raw,0074,kernel-src/kernel/nstree.c,True,ns_tree_node_add,ns_tree_node_add,0
+3930,ns_tree_lookup_rcu,0074,kernel-src/kernel/nstree.c,True,ns_tree_from_type,ns_tree_from_type,0
+3967,raw_notifier_call_chain_robust,0074,kernel-src/kernel/notifier.c,True,notifier_call_chain_robust,notifier_call_chain_robust,0
+3974,blocking_notifier_call_chain_robust,0074,kernel-src/kernel/notifier.c,True,notifier_call_chain_robust,notifier_call_chain_robust,0
+3979,notify_die,0075,kernel-src/kernel/notifier.c,True,atomic_notifier_call_chain,atomic_notifier_call_chain,0
+4006,hw_protection_setup,0075,kernel-src/kernel/reboot.c,True,hw_protection_action_parse,hw_protection_action_parse,0
+4012,register_sys_off_handler,0075,kernel-src/kernel/reboot.c,True,sys_off_notify,sys_off_notify,0
+4016,register_platform_power_off,0075,kernel-src/kernel/reboot.c,True,platform_power_off_notify,platform_power_off_notify,0
+4031,devm_register_sys_off_handler,0075,kernel-src/kernel/reboot.c,True,__devm_add_action;devm_unregister_sys_off_handler,__devm_add_action;devm_unregister_sys_off_handler,0
+4033,devm_register_restart_handler,0075,kernel-src/kernel/reboot.c,True,devm_register_sys_off_handler,devm_register_sys_off_handler,0
+4034,devm_register_reboot_notifier,0075,kernel-src/kernel/reboot.c,True,devm_unregister_reboot_notifier,devm_unregister_reboot_notifier,0
+4036,devm_register_power_off_handler,0075,kernel-src/kernel/reboot.c,True,devm_register_sys_off_handler,devm_register_sys_off_handler,0
+4037,__initstub__kmod_reboot__471_1417_reboot_ksysfs_init7,0075,kernel-src/kernel/reboot.c,False,reboot_ksysfs_init,,not run
+4044,force_store,0076,kernel-src/kernel/reboot.c,True,kstrtobool,kstrtobool,0
+4048,hw_protection_store,0076,kernel-src/kernel/reboot.c,True,hw_protection_action_parse,hw_protection_action_parse,0
+4051,do_kernel_restart,0076,kernel-src/kernel/reboot.c,True,atomic_notifier_call_chain,atomic_notifier_call_chain,0
+4052,do_kernel_power_off,0076,kernel-src/kernel/reboot.c,True,atomic_notifier_call_chain;legacy_pm_power_off,atomic_notifier_call_chain;legacy_pm_power_off,0
+4054,__x64_sys_reboot,0076,kernel-src/kernel/reboot.c,True,kernel_halt;kernel_restart,kernel_halt;kernel_restart,0
+4055,ctrl_alt_del,0076,kernel-src/kernel/reboot.c,True,kill_pid_info_type,kill_pid_info_type,0
+4056,deferred_cad,0076,kernel-src/kernel/reboot.c,True,kernel_restart,kernel_restart,0
+4057,current_is_async,0076,kernel-src/kernel/async.c,True,async_run_entry_fn,async_run_entry_fn,0
+4065,__async_schedule_node_domain,0076,kernel-src/kernel/async.c,True,async_run_entry_fn,async_run_entry_fn,0
+4066,async_schedule_node,0076,kernel-src/kernel/async.c,True,async_schedule_node_domain,async_schedule_node_domain,0
+4086,__initstub__kmod_ucount__186_362_user_namespace_sysctl_init4,0076,kernel-src/kernel/ucount.c,False,user_namespace_sysctl_init,,not run
+4087,user_namespace_sysctl_init,0076,kernel-src/kernel/ucount.c,True,setup_userns_sysctls,setup_userns_sysctls,0
+4088,setup_userns_sysctls,0076,kernel-src/kernel/ucount.c,False,set_is_seen.4661,,not run
+4092,retire_userns_sysctls,0076,kernel-src/kernel/ucount.c,True,unregister_sysctl_table,unregister_sysctl_table,0
+4104,regset_get_alloc,0076,kernel-src/kernel/regset.c,True,__regset_get,__regset_get,0
+4106,regset_get,0076,kernel-src/kernel/regset.c,True,__regset_get,__regset_get,0
+4110,set_current_groups,0077,kernel-src/kernel/groups.c,True,set_groups,set_groups,0
+4313,select_task_rq,0003,kernel-src/kernel/sched/core.c,True,select_fallback_rq,select_fallback_rq,0
+4330,__set_cpus_allowed_ptr_locked,0003,kernel-src/kernel/sched/core.c,True,task_rq_unlock,task_rq_unlock,0
+4332,migration_cpu_stop,0003,kernel-src/kernel/sched/core.c,True,__migrate_task,__migrate_task,0
+4336,__schedule,0003,kernel-src/kernel/sched/core.c,True,pick_next_task_fair;task_rq_unlock,pick_next_task_fair;task_rq_unlock,0
+4347,preempt_schedule,0003,kernel-src/kernel/sched/core.c,True,preempt_schedule_common,preempt_schedule_common,0
+4386,relax_compatible_cpus_allowed_ptr,0004,kernel-src/kernel/sched/core.c,True,__sched_setaffinity,__sched_setaffinity,0
+4408,__balance_push_cpu_stop,0004,kernel-src/kernel/sched/core.c,True,__migrate_task;select_fallback_rq,__migrate_task;select_fallback_rq,0
+4420,sched_tick,0004,kernel-src/kernel/sched/core.c,True,calc_global_load_tick,calc_global_load_tick,0
+4436,cpuset_cpumask_can_shrink,0004,kernel-src/kernel/sched/core.c,True,dl_cpuset_cpumask_can_shrink,dl_cpuset_cpumask_can_shrink,0
+4446,sched_init_smp,0005,kernel-src/kernel/sched/core.c,False,init_sched_dl_class;init_sched_rt_class;sched_init_domains;sched_init_granularity,,not run
+4448,sched_init,0005,kernel-src/kernel/sched/core.c,True,fair_server_pick_task;init_dl_rq_bw_ratio;init_idle;init_rt_rq;init_sched_fair_class,fair_server_pick_task;init_dl_rq_bw_ratio;init_rt_rq,0
+4456,entity_eligible,0005,kernel-src/kernel/sched/fair.c,True,vruntime_eligible,vruntime_eligible,0
+4464,enqueue_task_fair,0005,kernel-src/kernel/sched/fair.c,True,place_entity,place_entity,0
+4466,yield_task_fair,0005,kernel-src/kernel/sched/fair.c,True,vruntime_eligible,vruntime_eligible,0
+4467,yield_to_task_fair,0005,kernel-src/kernel/sched/fair.c,True,yield_task_fair,yield_task_fair,0
+4468,wakeup_preempt_fair,0005,kernel-src/kernel/sched/fair.c,True,set_preempt_buddy;update_protect_slice,set_preempt_buddy;update_protect_slice,0
+4475,set_cpus_allowed_fair,0005,kernel-src/kernel/sched/fair.c,True,set_cpus_allowed_common,set_cpus_allowed_common,0
+4485,reweight_task_fair,0005,kernel-src/kernel/sched/fair.c,True,avg_vruntime;entity_lag,avg_vruntime;entity_lag,0
+4490,update_deadline,0005,kernel-src/kernel/sched/fair.c,True,avg_vruntime,avg_vruntime,0
+4500,update_cfs_rq_load_avg,0005,kernel-src/kernel/sched/fair.c,True,__update_load_avg_cfs_rq,__update_load_avg_cfs_rq,0
+4503,dequeue_entities,0005,kernel-src/kernel/sched/fair.c,True,avg_vruntime;entity_lag;vruntime_eligible,avg_vruntime;entity_lag;vruntime_eligible,0
+4513,can_migrate_task,0006,kernel-src/kernel/sched/fair.c,True,vruntime_eligible,vruntime_eligible,0
+4518,pick_next_entity,0006,kernel-src/kernel/sched/fair.c,True,vruntime_eligible,vruntime_eligible,0
+4522,requeue_delayed_entity,0006,kernel-src/kernel/sched/fair.c,True,avg_vruntime;entity_lag;place_entity,avg_vruntime;entity_lag;place_entity,0
+4523,place_entity,0006,kernel-src/kernel/sched/fair.c,True,avg_vruntime,avg_vruntime,0
+4531,fair_server_init,0006,kernel-src/kernel/sched/fair.c,True,fair_server_pick_task,fair_server_pick_task,0
+4539,yield_to,0006,kernel-src/kernel/sched/syscalls.c,True,double_rq_lock,double_rq_lock,0
+4540,yield,0006,kernel-src/kernel/sched/syscalls.c,True,do_sched_yield,do_sched_yield,0
+4546,__sched_setscheduler,0006,kernel-src/kernel/sched/syscalls.c,True,__checkparam_dl;__setparam_dl,__checkparam_dl;__setparam_dl,0
+4557,play_idle_precise,0006,kernel-src/kernel/sched/idle.c,True,do_idle,do_idle,0
+4560,default_idle_call,0006,kernel-src/kernel/sched/idle.c,True,cond_tick_broadcast_enter;cond_tick_broadcast_exit,cond_tick_broadcast_enter;cond_tick_broadcast_exit,0
+4573,sched_dl_do_global,0007,kernel-src/kernel/sched/deadline.c,True,init_dl_rq_bw_ratio,init_dl_rq_bw_ratio,0
+4579,cpu_startup_entry,0007,kernel-src/kernel/sched/idle.c,True,arch_cpu_idle_prepare;do_idle,arch_cpu_idle_prepare;do_idle,0
+4585,rto_push_irq_work_func,0007,kernel-src/kernel/sched/rt.c,True,rto_next_cpu,rto_next_cpu,0
+4586,push_rt_task,0007,kernel-src/kernel/sched/rt.c,True,find_lock_lowest_rq;find_lowest_rq;get_push_task;pick_next_pushable_task,find_lock_lowest_rq;find_lowest_rq;get_push_task;pick_next_pushable_task,0
+4589,find_lowest_rq,0007,kernel-src/kernel/sched/rt.c,True,cpupri_find_fitness;rt_task_fits_capacity,cpupri_find_fitness;rt_task_fits_capacity,0
+4591,find_lock_lowest_rq,0007,kernel-src/kernel/sched/rt.c,True,double_rq_lock;find_lowest_rq;pick_next_pushable_task,double_rq_lock;find_lowest_rq;pick_next_pushable_task,0
+4593,enqueue_task_rt,0007,kernel-src/kernel/sched/rt.c,True,cpupri_set;dequeue_rt_stack;enqueue_pushable_task,cpupri_set;dequeue_rt_stack;enqueue_pushable_task,0
+4594,dequeue_task_rt,0007,kernel-src/kernel/sched/rt.c,True,dequeue_pushable_task;dequeue_rt_stack,dequeue_pushable_task;dequeue_rt_stack,0
+4595,yield_task_rt,0007,kernel-src/kernel/sched/rt.c,True,requeue_task_rt,requeue_task_rt,0
+4596,wakeup_preempt_rt,0007,kernel-src/kernel/sched/rt.c,True,cpupri_find_fitness;requeue_task_rt,cpupri_find_fitness;requeue_task_rt,0
+4597,balance_rt,0007,kernel-src/kernel/sched/rt.c,True,pull_rt_task,pull_rt_task,0
+4599,put_prev_task_rt,0007,kernel-src/kernel/sched/rt.c,True,enqueue_pushable_task,enqueue_pushable_task,0
+4600,set_next_task_rt,0007,kernel-src/kernel/sched/rt.c,True,dequeue_pushable_task;push_rt_tasks,dequeue_pushable_task;push_rt_tasks,0
+4601,select_task_rq_rt,0007,kernel-src/kernel/sched/rt.c,True,find_lowest_rq,find_lowest_rq,0
+4603,rq_online_rt,0007,kernel-src/kernel/sched/rt.c,True,cpupri_set,cpupri_set,0
+4605,task_tick_rt,0007,kernel-src/kernel/sched/rt.c,True,requeue_task_rt,requeue_task_rt,0
+4606,switched_from_rt,0007,kernel-src/kernel/sched/rt.c,True,pull_rt_task,pull_rt_task,0
+4607,switched_to_rt,0007,kernel-src/kernel/sched/rt.c,True,push_rt_tasks,push_rt_tasks,0
+4608,prio_changed_rt,0007,kernel-src/kernel/sched/rt.c,True,pull_rt_task,pull_rt_task,0
+4611,pull_rt_task,0007,kernel-src/kernel/sched/rt.c,True,double_rq_lock;get_push_task;tell_cpu_to_push,double_rq_lock;get_push_task;tell_cpu_to_push,0
+4612,tell_cpu_to_push,0007,kernel-src/kernel/sched/rt.c,True,rto_next_cpu,rto_next_cpu,0
+4614,update_rt_rq_load_avg,0007,kernel-src/kernel/sched/pelt.c,False,__accumulate_pelt_segments,,not run
+4621,dequeue_rt_stack,0007,kernel-src/kernel/sched/rt.c,True,cpupri_set,cpupri_set,0
+4626,cpudl_clear,0007,kernel-src/kernel/sched/cpudeadline.c,True,cpudl_heapify,cpudl_heapify,0
+4627,cpudl_heapify,0007,kernel-src/kernel/sched/cpudeadline.c,True,cpudl_heapify_up,cpudl_heapify_up,0
+4629,cpudl_set,0007,kernel-src/kernel/sched/cpudeadline.c,True,cpudl_heapify;cpudl_heapify_up,cpudl_heapify;cpudl_heapify_up,0
+4634,__update_load_avg_se,0008,kernel-src/kernel/sched/pelt.c,False,__accumulate_pelt_segments,,not run
+4635,__update_load_avg_cfs_rq,0008,kernel-src/kernel/sched/pelt.c,False,__accumulate_pelt_segments,,not run
+4637,update_dl_rq_load_avg,0008,kernel-src/kernel/sched/pelt.c,False,__accumulate_pelt_segments,,not run
+4641,dequeue_task_dl,0008,kernel-src/kernel/sched/deadline.c,True,update_curr_dl,update_curr_dl,0
+4642,yield_task_dl,0008,kernel-src/kernel/sched/deadline.c,True,update_curr_dl,update_curr_dl,0
+4644,balance_dl,0008,kernel-src/kernel/sched/deadline.c,True,pull_dl_task,pull_dl_task,0
+4646,put_prev_task_dl,0008,kernel-src/kernel/sched/deadline.c,True,enqueue_pushable_dl_task;update_curr_dl,enqueue_pushable_dl_task;update_curr_dl,0
+4647,set_next_task_dl,0008,kernel-src/kernel/sched/deadline.c,True,push_dl_tasks,push_dl_tasks,0
+4648,select_task_rq_dl,0008,kernel-src/kernel/sched/deadline.c,True,find_later_rq,find_later_rq,0
+4651,set_cpus_allowed_dl,0008,kernel-src/kernel/sched/deadline.c,True,set_cpus_allowed_common,set_cpus_allowed_common,0
+4652,rq_online_dl,0008,kernel-src/kernel/sched/deadline.c,True,cpudl_clear;cpudl_set,cpudl_clear;cpudl_set,0
+4653,rq_offline_dl,0008,kernel-src/kernel/sched/deadline.c,True,cpudl_clear,cpudl_clear,0
+4654,find_lock_later_rq,0008,kernel-src/kernel/sched/deadline.c,True,double_rq_lock;find_later_rq;pick_next_pushable_dl_task,double_rq_lock;find_later_rq;pick_next_pushable_dl_task,0
+4655,task_tick_dl,0008,kernel-src/kernel/sched/deadline.c,True,update_curr_dl,update_curr_dl,0
+4657,switched_from_dl,0008,kernel-src/kernel/sched/deadline.c,True,pull_dl_task,pull_dl_task,0
+4658,switched_to_dl,0008,kernel-src/kernel/sched/deadline.c,True,push_dl_tasks;wakeup_preempt_dl,push_dl_tasks;wakeup_preempt_dl,0
+4659,get_prio_dl,0008,kernel-src/kernel/sched/deadline.c,True,update_curr_dl,update_curr_dl,0
+4660,prio_changed_dl,0008,kernel-src/kernel/sched/deadline.c,True,pull_dl_task,pull_dl_task,0
+4667,dequeue_dl_entity,0008,kernel-src/kernel/sched/deadline.c,True,cpudl_clear;cpudl_set;cpupri_set,cpudl_clear;cpudl_set;cpupri_set,0
+4672,pull_dl_task,0008,kernel-src/kernel/sched/deadline.c,True,double_rq_lock;get_push_task;pick_earliest_pushable_dl_task,double_rq_lock;get_push_task;pick_earliest_pushable_dl_task,0
+4675,push_dl_task,0008,kernel-src/kernel/sched/deadline.c,True,find_lock_later_rq;pick_next_pushable_dl_task,find_lock_later_rq;pick_next_pushable_dl_task,0
+4677,find_later_rq,0008,kernel-src/kernel/sched/deadline.c,True,cpudl_find,cpudl_find,0
+4681,enqueue_dl_entity,0008,kernel-src/kernel/sched/deadline.c,True,cpudl_set;cpupri_set;setup_new_dl_entity;task_contending,cpudl_set;cpupri_set;task_contending,0
+4688,account_system_time,0008,kernel-src/kernel/sched/cputime.c,True,account_guest_time,account_guest_time,0
+4692,account_process_tick,0008,kernel-src/kernel/sched/cputime.c,True,account_system_time,account_system_time,0
+4697,init_dl_rq,0009,kernel-src/kernel/sched/deadline.c,True,init_dl_rq_bw_ratio,init_dl_rq_bw_ratio,0
+4710,dl_clear_root_domain_cpu,0009,kernel-src/kernel/sched/deadline.c,True,dl_clear_root_domain,dl_clear_root_domain,0
+4711,__getparam_dl,0009,kernel-src/kernel/sched/deadline.c,True,update_curr_dl,update_curr_dl,0
+4713,dl_task_timer,0009,kernel-src/kernel/sched/deadline.c,True,wakeup_preempt_dl,wakeup_preempt_dl,0
+4715,dl_task_offline_migration,0009,kernel-src/kernel/sched/deadline.c,True,double_rq_lock;find_lock_later_rq,double_rq_lock;find_lock_later_rq,0
+4732,__x64_sys_sched_setscheduler,0009,kernel-src/kernel/sched/syscalls.c,True,do_sched_setscheduler,do_sched_setscheduler,0
+4735,__x64_sys_sched_setparam,0009,kernel-src/kernel/sched/syscalls.c,True,do_sched_setscheduler,do_sched_setscheduler,0
+4736,__x64_sys_sched_setattr,0009,kernel-src/kernel/sched/syscalls.c,True,find_get_task;get_params,find_get_task;get_params,0
+4737,get_params,0009,kernel-src/kernel/sched/syscalls.c,True,__getparam_dl,__getparam_dl,0
+4742,__sched_setaffinity,0009,kernel-src/kernel/sched/syscalls.c,True,dl_task_check_affinity,dl_task_check_affinity,0
+4743,sched_setaffinity,0009,kernel-src/kernel/sched/syscalls.c,True,__sched_setaffinity;find_get_task,__sched_setaffinity;find_get_task,0
+4744,__x64_sys_sched_setaffinity,0009,kernel-src/kernel/sched/syscalls.c,True,sched_setaffinity,sched_setaffinity,0
+4747,__x64_sys_sched_yield,0009,kernel-src/kernel/sched/syscalls.c,True,do_sched_yield,do_sched_yield,0
+4763,housekeeping_nohz_full_setup,0010,kernel-src/kernel/sched/isolation.c,False,housekeeping_setup,,not run
+4780,wait_for_completion_io_timeout,0010,kernel-src/kernel/sched/completion.c,True,wait_for_common_io,wait_for_common_io,0
+4782,wait_for_completion_io,0010,kernel-src/kernel/sched/completion.c,True,wait_for_common_io,wait_for_common_io,0
+4800,out_of_line_wait_on_bit_timeout,0010,kernel-src/kernel/sched/wait_bit.c,True,__wait_on_bit,__wait_on_bit,0
+4803,out_of_line_wait_on_bit_lock,0010,kernel-src/kernel/sched/wait_bit.c,True,__wait_on_bit_lock,__wait_on_bit_lock,0
+4804,__wait_on_bit_lock,0010,kernel-src/kernel/sched/wait_bit.c,True,prepare_to_wait_exclusive,prepare_to_wait_exclusive,0
+4805,out_of_line_wait_on_bit,0010,kernel-src/kernel/sched/wait_bit.c,True,__wait_on_bit,__wait_on_bit,0
+4841,__initstub__kmod_build_utility__844_641_sched_init_debug7,0011,kernel-src/kernel/sched/debug.c,False,sched_init_debug,,not run
+4846,sugov_exit,0011,kernel-src/kernel/sched/cpufreq_schedutil.c,True,sugov_kthread_stop,sugov_kthread_stop,0
+4850,sugov_update_single_freq,0011,kernel-src/kernel/sched/cpufreq_schedutil.c,True,get_next_freq;sugov_get_util;sugov_iowait_apply;sugov_iowait_boost;sugov_should_update_freq,get_next_freq;sugov_get_util;sugov_iowait_apply;sugov_iowait_boost;sugov_should_update_freq,0
+4851,sugov_update_shared,0011,kernel-src/kernel/sched/cpufreq_schedutil.c,True,get_next_freq;sugov_get_util;sugov_iowait_apply;sugov_iowait_boost;sugov_should_update_freq,get_next_freq;sugov_get_util;sugov_iowait_apply;sugov_iowait_boost;sugov_should_update_freq,0
+4852,sugov_update_single_perf,0011,kernel-src/kernel/sched/cpufreq_schedutil.c,True,sugov_get_util;sugov_iowait_apply;sugov_iowait_boost;sugov_should_update_freq;sugov_update_single_freq,sugov_get_util;sugov_iowait_apply;sugov_iowait_boost;sugov_should_update_freq;sugov_update_single_freq,0
+4856,sugov_get_util,0011,kernel-src/kernel/sched/cpufreq_schedutil.c,True,effective_cpu_util,effective_cpu_util,0
+4864,__initstub__kmod_build_utility__808_247_sched_clock_init_late7,0011,kernel-src/kernel/sched/clock.c,False,sched_clock_init_late,,not run
+4898,cpupri_find,0012,kernel-src/kernel/sched/cpupri.c,True,cpupri_find_fitness,cpupri_find_fitness,0
+4910,init_rootdomain,0012,kernel-src/kernel/sched/topology.c,True,rto_push_irq_work_func,rto_push_irq_work_func,0
+4931,partition_sched_domains,0012,kernel-src/kernel/sched/topology.c,True,dattrs_equal,dattrs_equal,0
+4934,housekeeping_init,0012,kernel-src/kernel/sched/isolation.c,False,memblock_free,,not run
+4963,ww_mutex_trylock,0077,kernel-src/kernel/locking/mutex.c,True,__ww_mutex_check_waiters,__ww_mutex_check_waiters,0
+4965,__ww_mutex_check_waiters,0077,kernel-src/kernel/locking/ww_mutex.h,True,__ww_mutex_die;__ww_mutex_wound,__ww_mutex_wound,0
+4968,ww_mutex_lock_interruptible,0077,kernel-src/kernel/locking/mutex.c,True,__ww_mutex_check_waiters;__ww_mutex_lock_interruptible_slowpath,__ww_mutex_check_waiters;__ww_mutex_lock_interruptible_slowpath,0
+4969,__ww_mutex_lock_interruptible_slowpath,0077,kernel-src/kernel/locking/mutex.c,False,__ww_mutex_lock,,not run
+4970,__ww_mutex_lock,0077,kernel-src/kernel/locking/mutex.c,True,__do_trace_contention_begin;__do_trace_contention_end;__ww_mutex_check_waiters;__ww_mutex_die;__ww_mutex_wound,__do_trace_contention_begin;__do_trace_contention_end;__ww_mutex_check_waiters;__ww_mutex_wound,0
+4975,ww_mutex_lock,0077,kernel-src/kernel/locking/mutex.c,True,__ww_mutex_check_waiters;__ww_mutex_lock_slowpath,__ww_mutex_check_waiters;__ww_mutex_lock_slowpath,0
+4976,__ww_mutex_lock_slowpath,0077,kernel-src/kernel/locking/mutex.c,False,__ww_mutex_lock,,not run
+4979,__mutex_lock,0077,kernel-src/kernel/locking/mutex.c,True,__do_trace_contention_begin;__do_trace_contention_end,__do_trace_contention_begin;__do_trace_contention_end,0
+4989,up,0077,kernel-src/kernel/locking/semaphore.c,True,__up,__up,0
+4997,down_killable,0077,kernel-src/kernel/locking/semaphore.c,True,__down_killable,__down_killable,0
+4999,down_interruptible,0078,kernel-src/kernel/locking/semaphore.c,True,__down_interruptible,__down_interruptible,0
+5006,rwsem_mark_wake,0078,kernel-src/kernel/locking/rwsem.c,True,wake_q_add_safe,wake_q_add_safe,0
+5011,rwsem_down_write_slowpath,0078,kernel-src/kernel/locking/rwsem.c,True,__do_trace_contention_begin.5440;__do_trace_contention_end.5441;rwsem_spin_on_owner,rwsem_spin_on_owner,0
+5018,rwsem_down_read_slowpath,0078,kernel-src/kernel/locking/rwsem.c,False,__do_trace_contention_begin.5440;__do_trace_contention_end.5441,,not run
+5024,percpu_free_rwsem,0078,kernel-src/kernel/locking/percpu-rwsem.c,True,rcu_sync_dtor,rcu_sync_dtor,0
+5027,percpu_rwsem_wait,0078,kernel-src/kernel/locking/percpu-rwsem.c,True,percpu_rwsem_wake_function,percpu_rwsem_wake_function,0
+5066,queued_spin_lock_slowpath,0079,kernel-src/kernel/locking/qspinlock.c,False,__do_trace_contention_begin.5500;__do_trace_contention_end.5501,,not run
+5070,rt_mutex_slowunlock,0079,kernel-src/kernel/locking/rtmutex.c,True,mark_wakeup_next_waiter,mark_wakeup_next_waiter,0
+5073,rt_mutex_slowtrylock,0079,kernel-src/kernel/locking/rtmutex.c,True,__rt_mutex_slowtrylock,__rt_mutex_slowtrylock,0
+5074,__rt_mutex_slowtrylock,0079,kernel-src/kernel/locking/rtmutex.c,True,try_to_take_rt_mutex,try_to_take_rt_mutex,0
+5077,rt_mutex_slowlock,0079,kernel-src/kernel/locking/rtmutex.c,True,__do_trace_contention_begin.5507;__do_trace_contention_end.5508;remove_waiter;rt_mutex_handle_deadlock;rt_mutex_slowlock_block;task_blocks_on_rt_mutex;try_to_take_rt_mutex,remove_waiter;try_to_take_rt_mutex,0
+5080,rt_mutex_slowlock_block,0079,kernel-src/kernel/locking/rtmutex.c,True,rt_mutex_schedule;try_to_take_rt_mutex,rt_mutex_schedule;try_to_take_rt_mutex,0
+5082,rt_mutex_handle_deadlock,0079,kernel-src/kernel/locking/rtmutex.c,True,rt_mutex_schedule,rt_mutex_schedule,0
+5091,rt_mutex_futex_trylock,0079,kernel-src/kernel/locking/rtmutex_api.c,True,rt_mutex_slowtrylock,rt_mutex_slowtrylock,0
+5092,__rt_mutex_futex_trylock,0079,kernel-src/kernel/locking/rtmutex_api.c,True,__rt_mutex_slowtrylock,__rt_mutex_slowtrylock,0
+5093,__rt_mutex_futex_unlock,0079,kernel-src/kernel/locking/rtmutex_api.c,True,mark_wakeup_next_waiter,mark_wakeup_next_waiter,0
+5094,rt_mutex_futex_unlock,0079,kernel-src/kernel/locking/rtmutex_api.c,True,mark_wakeup_next_waiter;rt_mutex_postunlock,mark_wakeup_next_waiter;rt_mutex_postunlock,0
+5098,__rt_mutex_start_proxy_lock,0079,kernel-src/kernel/locking/rtmutex_api.c,True,task_blocks_on_rt_mutex;try_to_take_rt_mutex,try_to_take_rt_mutex,0
+5099,rt_mutex_start_proxy_lock,0079,kernel-src/kernel/locking/rtmutex_api.c,True,__rt_mutex_start_proxy_lock;remove_waiter,__rt_mutex_start_proxy_lock;remove_waiter,0
+5100,rt_mutex_wait_proxy_lock,0079,kernel-src/kernel/locking/rtmutex_api.c,False,rt_mutex_slowlock_block,,not run
+5101,rt_mutex_cleanup_proxy_lock,0079,kernel-src/kernel/locking/rtmutex_api.c,True,remove_waiter;try_to_take_rt_mutex,remove_waiter;try_to_take_rt_mutex,0
+5107,freq_qos_update_request,0079,kernel-src/kernel/power/qos.c,True,pm_qos_update_target,pm_qos_update_target,0
+5108,pm_qos_update_target,0079,kernel-src/kernel/power/qos.c,True,__do_trace_pm_qos_update_target,__do_trace_pm_qos_update_target,0
+5110,freq_qos_remove_request,0079,kernel-src/kernel/power/qos.c,True,pm_qos_update_target,pm_qos_update_target,0
+5112,freq_qos_add_request,0079,kernel-src/kernel/power/qos.c,True,pm_qos_update_target,pm_qos_update_target,0
+5114,cpu_latency_qos_update_request,0079,kernel-src/kernel/power/qos.c,True,__do_trace_pm_qos_update_request;cpu_latency_qos_apply,__do_trace_pm_qos_update_request;cpu_latency_qos_apply,0
+5116,cpu_latency_qos_apply,0079,kernel-src/kernel/power/qos.c,True,pm_qos_update_target;wake_up_all_idle_cpus,pm_qos_update_target;wake_up_all_idle_cpus,0
+5118,cpu_latency_qos_remove_request,0079,kernel-src/kernel/power/qos.c,True,__do_trace_pm_qos_remove_request;cpu_latency_qos_apply,__do_trace_pm_qos_remove_request;cpu_latency_qos_apply,0
+5120,cpu_latency_qos_add_request,0079,kernel-src/kernel/power/qos.c,True,__do_trace_pm_qos_add_request;cpu_latency_qos_apply,__do_trace_pm_qos_add_request;cpu_latency_qos_apply,0
+5122,__initstub__kmod_qos__547_540_cpu_latency_qos_init7,0079,kernel-src/kernel/power/qos.c,False,cpu_latency_qos_init,,not run
+5124,cpu_latency_qos_read,0079,kernel-src/kernel/power/qos.c,True,simple_read_from_buffer,simple_read_from_buffer,0
+5125,cpu_latency_qos_write,0079,kernel-src/kernel/power/qos.c,True,cpu_latency_qos_update_request;kstrtoint_from_user,cpu_latency_qos_update_request;kstrtoint_from_user,0
+5126,cpu_latency_qos_open,0080,kernel-src/kernel/power/qos.c,True,cpu_latency_qos_add_request,cpu_latency_qos_add_request,0
+5127,cpu_latency_qos_release,0080,kernel-src/kernel/power/qos.c,True,cpu_latency_qos_remove_request,cpu_latency_qos_remove_request,0
+5129,pm_qos_update_flags,0080,kernel-src/kernel/power/qos.c,True,__do_trace_pm_qos_update_flags,__do_trace_pm_qos_update_flags,0
+5134,freq_qos_apply,0080,kernel-src/kernel/power/qos.c,True,pm_qos_update_target,pm_qos_update_target,0
+5140,log_buf_len_setup,0080,kernel-src/kernel/printk/printk.c,False,log_buf_len_update,,not run
+5153,printk_get_console_flush_type,0080,kernel-src/kernel/printk/internal.h,True,nbcon_get_cpu_emergency_nesting,nbcon_get_cpu_emergency_nesting,0
+5154,vprintk_store,0080,kernel-src/kernel/printk/printk.c,True,desc_update_last_finalized;prb_commit;prb_reserve;prb_reserve_in_last;printk_sprint,desc_update_last_finalized;prb_commit;prb_reserve;prb_reserve_in_last,0
+5158,wake_up_klogd_work_func,0080,kernel-src/kernel/printk/printk.c,True,console_trylock;console_unlock,console_trylock;console_unlock,0
+5169,__down_trylock_console_sem,0080,kernel-src/kernel/printk/printk.c,True,down_trylock,down_trylock,0
+5170,printk_sprint,0080,kernel-src/kernel/printk/printk.c,True,__do_trace_console,__do_trace_console,0
+5173,unregister_console,0080,kernel-src/kernel/printk/printk.c,True,unregister_console_locked,unregister_console_locked,0
+5175,__pr_flush,0080,kernel-src/kernel/printk/printk.c,True,__nbcon_atomic_flush_pending;console_unlock;prb_next_reserve_seq;printk_get_console_flush_type,__nbcon_atomic_flush_pending;console_unlock;prb_next_reserve_seq;printk_get_console_flush_type,7
+5176,printk_kthreads_check_locked,0080,kernel-src/kernel/printk/printk.c,True,nbcon_kthread_create;unregister_console_locked,nbcon_kthread_create;unregister_console_locked,0
+5179,console_call_setup,0080,kernel-src/kernel/printk/printk.c,True,console_unlock,console_unlock,0
+5180,try_enable_preferred_console,0080,kernel-src/kernel/printk/printk.c,True,console_call_setup,console_call_setup,0
+5185,kmsg_dump_rewind,0080,kernel-src/kernel/printk/printk.c,True,prb_next_seq,prb_next_seq,0
+5189,kmsg_dump_get_buffer,0080,kernel-src/kernel/printk/printk.c,True,find_first_fitting_seq,find_first_fitting_seq,0
+5196,console_resume,0081,kernel-src/kernel/printk/printk.c,True,__wake_up_klogd;printk_get_console_flush_type,__wake_up_klogd;printk_get_console_flush_type,0
+5204,__initstub__kmod_printk__520_4465_printk_late_init7,0081,kernel-src/kernel/printk/printk.c,False,printk_late_init,,not run
+5206,console_cpu_notify,0081,kernel-src/kernel/printk/printk.c,True,__nbcon_atomic_flush_pending;console_trylock;console_unlock;prb_next_reserve_seq;printk_get_console_flush_type,__nbcon_atomic_flush_pending;console_trylock;console_unlock;prb_next_reserve_seq;printk_get_console_flush_type,0
+5207,__initstub__kmod_printk__514_3858_printk_set_kthreads_readyearly,0081,kernel-src/kernel/printk/printk.c,False,printk_set_kthreads_ready,,not run
+5208,printk_set_kthreads_ready,0081,kernel-src/kernel/printk/printk.c,True,printk_kthreads_check_locked;register_syscore,printk_kthreads_check_locked;register_syscore,0
+5209,printk_kthreads_shutdown,0081,kernel-src/kernel/printk/printk.c,True,__nbcon_atomic_flush_pending;prb_next_reserve_seq,__nbcon_atomic_flush_pending;prb_next_reserve_seq,0
+5210,devkmsg_sysctl_set_loglvl,0081,kernel-src/kernel/printk/printk.c,True,__control_devkmsg,__control_devkmsg,0
+5216,add_to_rb,0081,kernel-src/kernel/printk/printk.c,True,desc_update_last_finalized;prb_reserve,desc_update_last_finalized;prb_reserve,0
+5220,__x64_sys_syslog,0081,kernel-src/kernel/printk/printk.c,True,do_syslog,do_syslog,0
+5222,printk_legacy_allow_panic_sync,0081,kernel-src/kernel/printk/printk.c,True,console_trylock;console_unlock;printk_get_console_flush_type,console_trylock;console_unlock;printk_get_console_flush_type,0
+5223,defer_console_output,0081,kernel-src/kernel/printk/printk.c,True,__wake_up_klogd,__wake_up_klogd,0
+5224,wake_up_klogd,0081,kernel-src/kernel/printk/printk.c,True,__wake_up_klogd,__wake_up_klogd,0
+5225,add_preferred_console,0081,kernel-src/kernel/printk/printk.c,False,__add_preferred_console,,not run
+5228,console_resume_all,0081,kernel-src/kernel/printk/printk.c,True,__wake_up_klogd;nbcon_kthreads_wake;printk_get_console_flush_type,__wake_up_klogd;nbcon_kthreads_wake;printk_get_console_flush_type,0
+5234,console_device,0081,kernel-src/kernel/printk/printk.c,True,console_unlock,console_unlock,7
+5239,printk_trigger_flush,0081,kernel-src/kernel/printk/printk.c,True,__nbcon_atomic_flush_pending;__wake_up_klogd;console_trylock;console_unlock;nbcon_kthreads_wake;prb_next_reserve_seq;printk_get_console_flush_type,__nbcon_atomic_flush_pending;__wake_up_klogd;console_trylock;console_unlock;nbcon_kthreads_wake;prb_next_reserve_seq;printk_get_console_flush_type,0
+5243,console_try_replay_all,0081,kernel-src/kernel/printk/printk.c,True,__nbcon_atomic_flush_pending;__wake_up_klogd;console_trylock;console_unlock;nbcon_kthreads_wake;prb_next_reserve_seq;printk_get_console_flush_type,__nbcon_atomic_flush_pending;__wake_up_klogd;console_trylock;console_unlock;nbcon_kthreads_wake;prb_next_reserve_seq;printk_get_console_flush_type,0
+5245,devkmsg_llseek,0081,kernel-src/kernel/printk/printk.c,True,prb_next_seq,prb_next_seq,0
+5247,devkmsg_write,0081,kernel-src/kernel/printk/printk.c,True,devkmsg_emit;simple_strtoull,simple_strtoull,0
+5261,nbcon_reacquire_nobuf,0082,kernel-src/kernel/printk/nbcon.c,True,nbcon_context_try_acquire,nbcon_context_try_acquire,0
+5262,nbcon_context_try_acquire,0082,kernel-src/kernel/printk/nbcon.c,True,nbcon_context_try_acquire_requested,nbcon_context_try_acquire_requested,0
+5265,__nbcon_context_update_unsafe,0082,kernel-src/kernel/printk/nbcon.c,True,nbcon_context_can_proceed,nbcon_context_can_proceed,0
+5266,nbcon_context_can_proceed,0082,kernel-src/kernel/printk/nbcon.c,True,nbcon_context_release,nbcon_context_release,0
+5269,nbcon_device_try_acquire,0082,kernel-src/kernel/printk/nbcon.c,True,nbcon_context_try_acquire,nbcon_context_try_acquire,0
+5270,nbcon_device_release,0082,kernel-src/kernel/printk/nbcon.c,True,__nbcon_atomic_flush_pending_con;__wake_up_klogd;console_trylock;console_unlock;nbcon_context_release;prb_next_reserve_seq;printk_get_console_flush_type.5635,__nbcon_atomic_flush_pending_con;__wake_up_klogd;console_trylock;console_unlock;nbcon_context_release;prb_next_reserve_seq,7
+5271,printk_get_console_flush_type.5635,0082,kernel-src/kernel/printk/internal.h,True,nbcon_get_cpu_emergency_nesting,nbcon_get_cpu_emergency_nesting,0
+5272,__nbcon_atomic_flush_pending_con,0082,kernel-src/kernel/printk/nbcon.c,True,nbcon_context_release;nbcon_context_try_acquire;nbcon_get_cpu_emergency_nesting,nbcon_context_release;nbcon_context_try_acquire;nbcon_get_cpu_emergency_nesting,0
+5273,nbcon_get_default_prio,0082,kernel-src/kernel/printk/nbcon.c,True,nbcon_get_cpu_emergency_nesting,nbcon_get_cpu_emergency_nesting,0
+5276,nbcon_can_proceed,0082,kernel-src/kernel/printk/nbcon.c,True,nbcon_context_can_proceed,nbcon_context_can_proceed,0
+5284,nbcon_emit_one,0082,kernel-src/kernel/printk/nbcon.c,True,nbcon_context_release;nbcon_context_try_acquire,nbcon_context_release;nbcon_context_try_acquire,0
+5286,nbcon_legacy_emit_next_record,0082,kernel-src/kernel/printk/nbcon.c,True,nbcon_get_cpu_emergency_nesting,nbcon_get_cpu_emergency_nesting,0
+5287,nbcon_atomic_flush_pending,0082,kernel-src/kernel/printk/nbcon.c,True,__nbcon_atomic_flush_pending;prb_next_reserve_seq,__nbcon_atomic_flush_pending;prb_next_reserve_seq,0
+5288,__nbcon_atomic_flush_pending,0082,kernel-src/kernel/printk/nbcon.c,True,__nbcon_atomic_flush_pending_con;prb_next_reserve_seq;printk_get_console_flush_type.5635,__nbcon_atomic_flush_pending_con;prb_next_reserve_seq,7
+5289,nbcon_atomic_flush_unsafe,0082,kernel-src/kernel/printk/nbcon.c,True,__nbcon_atomic_flush_pending;prb_next_reserve_seq,__nbcon_atomic_flush_pending;prb_next_reserve_seq,0
+5290,nbcon_cpu_emergency_enter,0082,kernel-src/kernel/printk/nbcon.c,True,nbcon_get_cpu_emergency_nesting,nbcon_get_cpu_emergency_nesting,0
+5291,nbcon_cpu_emergency_exit,0082,kernel-src/kernel/printk/nbcon.c,True,nbcon_get_cpu_emergency_nesting;nbcon_kthreads_wake;printk_get_console_flush_type.5635,nbcon_get_cpu_emergency_nesting;nbcon_kthreads_wake,0
+5295,nbcon_kdb_try_acquire,0082,kernel-src/kernel/printk/nbcon.c,True,nbcon_context_try_acquire,nbcon_context_try_acquire,0
+5296,nbcon_kdb_release,0082,kernel-src/kernel/printk/nbcon.c,True,__nbcon_atomic_flush_pending_con;nbcon_context_release;prb_next_reserve_seq,__nbcon_atomic_flush_pending_con;nbcon_context_release;prb_next_reserve_seq,0
+5299,data_alloc,0082,kernel-src/kernel/printk/printk_ringbuffer.c,True,data_push_tail,data_push_tail,0
+5301,data_push_tail,0082,kernel-src/kernel/printk/printk_ringbuffer.c,True,desc_read,desc_read,0
+5303,prb_commit,0082,kernel-src/kernel/printk/printk_ringbuffer.c,True,desc_make_final,desc_make_final,0
+5305,desc_make_final,0082,kernel-src/kernel/printk/printk_ringbuffer.c,True,desc_update_last_finalized,desc_update_last_finalized,0
+5307,_prb_read_valid,0082,kernel-src/kernel/printk/printk_ringbuffer.c,True,desc_read_finalized_seq;get_data;prb_first_seq;prb_next_reserve_seq,desc_read_finalized_seq;get_data;prb_first_seq;prb_next_reserve_seq,0
+5308,desc_read_finalized_seq,0082,kernel-src/kernel/printk/printk_ringbuffer.c,True,desc_read,desc_read,0
+5309,prb_first_seq,0082,kernel-src/kernel/printk/printk_ringbuffer.c,True,desc_read,desc_read,0
+5310,prb_next_reserve_seq,0082,kernel-src/kernel/printk/printk_ringbuffer.c,True,desc_read_finalized_seq,desc_read_finalized_seq,0
+5311,prb_reserve,0082,kernel-src/kernel/printk/printk_ringbuffer.c,True,data_alloc;data_push_tail;desc_make_final;desc_read;prb_commit;space_used,data_alloc;data_push_tail;desc_make_final;desc_read;prb_commit;space_used,0
+5312,prb_final_commit,0082,kernel-src/kernel/printk/printk_ringbuffer.c,True,desc_update_last_finalized,desc_update_last_finalized,0
+5325,free_desc,0083,kernel-src/kernel/irq/irqdesc.c,True,delayed_free_desc,delayed_free_desc,0
+5333,alloc_desc,0083,kernel-src/kernel/irq/irqdesc.c,True,handle_bad_irq;irq_redirect_work,handle_bad_irq;irq_redirect_work,0
+5337,actions_show,0083,kernel-src/kernel/irq/irqdesc.c,False,sysfs_emit_at,,not run
+5343,per_cpu_count_show,0083,kernel-src/kernel/irq/irqdesc.c,False,sysfs_emit_at,,not run
+5344,__initstub__kmod_irqdesc__312_402_irq_sysfs_init2,0083,kernel-src/kernel/irq/irqdesc.c,False,irq_sysfs_init,,not run
+5370,synchronize_irq,0083,kernel-src/kernel/irq/manage.c,True,__synchronize_irq,__synchronize_irq,0
+5388,request_percpu_irq_affinity,0084,kernel-src/kernel/irq/manage.c,True,create_percpu_irqaction,create_percpu_irqaction,0
+5395,irq_set_irq_wake,0084,kernel-src/kernel/irq/manage.c,True,set_irq_wake_real,set_irq_wake_real,0
+5409,free_percpu_irq,0084,kernel-src/kernel/irq/manage.c,True,__free_percpu_irq,__free_percpu_irq,0
+5410,__free_percpu_irq,0084,kernel-src/kernel/irq/manage.c,True,remove_proc_subtree,remove_proc_subtree,0
+5411,free_irq,0084,kernel-src/kernel/irq/manage.c,True,__synchronize_irq;remove_proc_subtree,__synchronize_irq;remove_proc_subtree,0
+5417,disable_irq,0084,kernel-src/kernel/irq/manage.c,True,__synchronize_irq,__synchronize_irq,0
+5429,free_nmi,0084,kernel-src/kernel/irq/manage.c,True,__cleanup_nmi,__cleanup_nmi,0
+5430,__cleanup_nmi,0084,kernel-src/kernel/irq/manage.c,True,remove_proc_subtree,remove_proc_subtree,0
+5431,request_nmi,0084,kernel-src/kernel/irq/manage.c,True,__cleanup_nmi,__cleanup_nmi,0
+5432,enable_percpu_nmi,0084,kernel-src/kernel/irq/manage.c,True,enable_percpu_irq,enable_percpu_irq,0
+5433,disable_percpu_nmi,0084,kernel-src/kernel/irq/manage.c,True,disable_percpu_irq,disable_percpu_irq,0
+5434,free_percpu_nmi,0084,kernel-src/kernel/irq/manage.c,True,__free_percpu_irq,__free_percpu_irq,0
+5435,request_percpu_nmi,0084,kernel-src/kernel/irq/manage.c,True,create_percpu_irqaction,create_percpu_irqaction,0
+5443,misrouted_irq,0084,kernel-src/kernel/irq/spurious.c,True,try_one_irq,try_one_irq,0
+5444,poll_spurious_irqs,0084,kernel-src/kernel/irq/spurious.c,True,try_one_irq,try_one_irq,0
+5456,__irq_do_set_handler,0085,kernel-src/kernel/irq/chip.c,True,handle_bad_irq,handle_bad_irq,0
+5486,irq_can_handle_pm,0085,kernel-src/kernel/irq/chip.c,True,handle_edge_irq,handle_edge_irq,0
+5491,handle_fasteoi_nmi,0085,kernel-src/kernel/irq/chip.c,False,__do_trace_irq_handler_entry.5838;__do_trace_irq_handler_exit.5839,,not run
+5496,irq_set_msi_desc,0085,kernel-src/kernel/irq/chip.c,True,irq_set_msi_desc_off,irq_set_msi_desc_off,0
+5519,devm_irq_domain_instantiate,0086,kernel-src/kernel/irq/devres.c,True,devm_irq_domain_remove,devm_irq_domain_remove,0
+5520,devm_irq_domain_remove,0086,kernel-src/kernel/irq/devres.c,True,irq_domain_remove,irq_domain_remove,0
+5521,devm_free_irq,0086,kernel-src/kernel/irq/devres.c,True,devm_irq_match;devm_irq_release;devres_remove,devm_irq_match;devm_irq_release;devres_remove,0
+5523,__devm_irq_alloc_descs,0086,kernel-src/kernel/irq/devres.c,True,devm_irq_desc_release,devm_irq_desc_release,0
+5548,irq_domain_push_irq,0086,kernel-src/kernel/irq/irqdomain.c,True,irq_domain_fix_revmap,irq_domain_fix_revmap,0
+5550,irq_domain_pop_irq,0086,kernel-src/kernel/irq/irqdomain.c,True,irq_domain_fix_revmap,irq_domain_fix_revmap,0
+5569,irq_dispose_mapping,0086,kernel-src/kernel/irq/irqdomain.c,True,irq_domain_free_irqs,irq_domain_free_irqs,0
+5570,irq_create_of_mapping,0086,kernel-src/kernel/irq/irqdomain.c,True,irq_create_fwspec_mapping,irq_create_fwspec_mapping,0
+5577,irq_create_mapping_affinity,0087,kernel-src/kernel/irq/irqdomain.c,True,irq_create_mapping_affinity_locked,irq_create_mapping_affinity_locked,0
+5580,irq_populate_fwspec_info,0087,kernel-src/kernel/irq/irqdomain.c,True,fwspec_to_domain,fwspec_to_domain,0
+5592,irq_affinity_list_proc_open,0087,kernel-src/kernel/irq/proc.c,True,irq_affinity_list_proc_show,irq_affinity_list_proc_show,0
+5596,irq_affinity_proc_open,0087,kernel-src/kernel/irq/proc.c,True,irq_affinity_proc_show,irq_affinity_proc_show,0
+5600,unregister_handler_proc,0087,kernel-src/kernel/irq/proc.c,True,remove_proc_subtree,remove_proc_subtree,0
+5602,default_affinity_open,0087,kernel-src/kernel/irq/proc.c,True,default_affinity_show,default_affinity_show,0
+5613,irq_create_affinity_masks,0087,kernel-src/kernel/irq/affinity.c,True,group_cpus_evenly,group_cpus_evenly,0
+5657,irq_matrix_reserve_managed,0088,kernel-src/kernel/irq/matrix.c,True,__do_trace_irq_matrix_reserve_managed;irq_matrix_remove_managed;matrix_alloc_area,__do_trace_irq_matrix_reserve_managed;irq_matrix_remove_managed;matrix_alloc_area,0
+5660,irq_matrix_remove_managed,0088,kernel-src/kernel/irq/matrix.c,True,__bitmap_andnot;__do_trace_irq_matrix_remove_managed,__bitmap_andnot;__do_trace_irq_matrix_remove_managed,0
+5662,irq_matrix_alloc_managed,0088,kernel-src/kernel/irq/matrix.c,True,__bitmap_andnot;__do_trace_irq_matrix_alloc_managed,__bitmap_andnot;__do_trace_irq_matrix_alloc_managed,0
+5668,irq_matrix_remove_reserved,0088,kernel-src/kernel/irq/matrix.c,True,__do_trace_irq_matrix_remove_reserved,__do_trace_irq_matrix_remove_reserved,0
+5670,irq_matrix_alloc,0088,kernel-src/kernel/irq/matrix.c,True,__do_trace_irq_matrix_alloc;matrix_alloc_area,__do_trace_irq_matrix_alloc;matrix_alloc_area,0
+5694,rcu_tasks_invoke_cbs,0088,kernel-src/kernel/rcu/tasks.h,True,rcu_segcblist_accelerate;rcu_segcblist_advance,rcu_segcblist_accelerate;rcu_segcblist_advance,0
+5696,call_rcu_tasks,0088,kernel-src/kernel/rcu/tasks.h,True,call_rcu_tasks_generic,call_rcu_tasks_generic,0
+5699,show_rcu_tasks_rude_gp_kthread,0088,kernel-src/kernel/rcu/tasks.h,True,show_rcu_tasks_generic_gp_kthread,show_rcu_tasks_generic_gp_kthread,0
+5701,rcu_tasks_rude_wait_gp,0088,kernel-src/kernel/rcu/tasks.h,True,rcu_tasks_be_rude,rcu_tasks_be_rude,0
+5702,call_rcu_tasks_rude,0089,kernel-src/kernel/rcu/tasks.h,True,call_rcu_tasks_generic,call_rcu_tasks_generic,0
+5704,show_rcu_tasks_classic_gp_kthread,0089,kernel-src/kernel/rcu/tasks.h,True,show_rcu_tasks_generic_gp_kthread,show_rcu_tasks_generic_gp_kthread,0
+5706,rcu_tasks_torture_stats_print,0089,kernel-src/kernel/rcu/tasks.h,True,rcu_tasks_torture_stats_print_generic,rcu_tasks_torture_stats_print_generic,0
+5708,rcu_tasks_rude_torture_stats_print,0089,kernel-src/kernel/rcu/tasks.h,True,rcu_tasks_torture_stats_print_generic,rcu_tasks_torture_stats_print_generic,0
+5715,rcu_barrier_tasks,0089,kernel-src/kernel/rcu/tasks.h,True,rcu_barrier_tasks_generic_cb;rcu_segcblist_entrain,rcu_barrier_tasks_generic_cb;rcu_segcblist_entrain,0
+5725,__initstub__kmod_update__574_1591_rcu_init_tasks_generic1,0089,kernel-src/kernel/rcu/tasks.h,False,rcu_spawn_tasks_kthread;rcu_spawn_tasks_kthread_generic,,not run
+5726,rcu_spawn_tasks_kthread,0089,kernel-src/kernel/rcu/tasks.h,True,check_all_holdout_tasks;rcu_spawn_tasks_kthread_generic;rcu_tasks_pertask;rcu_tasks_postgp;rcu_tasks_postscan;rcu_tasks_pregp_step,check_all_holdout_tasks;rcu_tasks_pertask;rcu_tasks_postgp;rcu_tasks_postscan;rcu_tasks_pregp_step,0
+5728,rcu_tasks_kthread,0089,kernel-src/kernel/rcu/tasks.h,True,call_rcu_tasks_generic_timer;housekeeping_affine,call_rcu_tasks_generic_timer;housekeeping_affine,0
+5731,rcu_tasks_pertask,0089,kernel-src/kernel/rcu/tasks.h,True,rcu_tasks_is_holdout,rcu_tasks_is_holdout,0
+5732,rcu_tasks_postscan,0089,kernel-src/kernel/rcu/tasks.h,True,rcu_tasks_pertask,rcu_tasks_pertask,0
+5743,show_rcu_tasks_gp_kthreads,0089,kernel-src/kernel/rcu/tasks.h,True,show_rcu_tasks_generic_gp_kthread,show_rcu_tasks_generic_gp_kthread,0
+5744,tasks_cblist_init_generic,0089,kernel-src/kernel/rcu/tasks.h,True,cblist_init_generic,cblist_init_generic,0
+5752,rcu_sync_exit,0089,kernel-src/kernel/rcu/sync.c,True,rcu_sync_func,rcu_sync_func,0
+5753,rcu_sync_dtor,0089,kernel-src/kernel/rcu/sync.c,True,rcu_barrier,rcu_barrier,0
+5757,srcu_gp_start_if_needed,0089,kernel-src/kernel/rcu/srcutree.c,True,rcu_segcblist_accelerate;rcu_segcblist_advance,rcu_segcblist_accelerate;rcu_segcblist_advance,7
+5763,init_srcu_struct_fields,0089,kernel-src/kernel/rcu/srcutree.c,True,process_srcu;srcu_delay_timer;srcu_invoke_callbacks;srcu_irq_work,process_srcu;srcu_delay_timer;srcu_invoke_callbacks;srcu_irq_work,0
+5766,srcu_invoke_callbacks,0090,kernel-src/kernel/rcu/srcutree.c,True,rcu_segcblist_advance,rcu_segcblist_advance,0
+5776,srcu_expedite_current,0090,kernel-src/kernel/rcu/srcutree.c,True,srcu_expedite_current_cb,srcu_expedite_current_cb,0
+5779,srcu_barrier,0090,kernel-src/kernel/rcu/srcutree.c,True,srcu_barrier_one_cpu,srcu_barrier_one_cpu,7
+5780,srcu_barrier_one_cpu,0090,kernel-src/kernel/rcu/srcutree.c,True,rcu_segcblist_entrain;srcu_barrier_cb,rcu_segcblist_entrain;srcu_barrier_cb,0
+5793,__initstub__kmod_srcutree__416_2097_srcu_bootup_announceearly,0090,kernel-src/kernel/rcu/srcutree.c,False,srcu_bootup_announce,,not run
+5799,param_set_do_rcu_barrier,0090,kernel-src/kernel/rcu/tree.c,True,kstrtobool;rcu_barrier,kstrtobool;rcu_barrier,0
+5801,rcu_barrier,0090,kernel-src/kernel/rcu/tree.c,True,rcu_barrier_entrain;rcu_barrier_handler;smp_call_function_single,rcu_barrier_entrain;rcu_barrier_handler;smp_call_function_single,0
+5802,rcu_barrier_entrain,0090,kernel-src/kernel/rcu/tree.c,True,rcu_barrier_callback;rcu_segcblist_entrain,rcu_barrier_callback;rcu_segcblist_entrain,0
+5803,rcu_barrier_handler,0090,kernel-src/kernel/rcu/tree.c,True,rcu_barrier_entrain,rcu_barrier_entrain,0
+5806,synchronize_rcu_expedited,0090,kernel-src/kernel/rcu/tree_exp.h,True,wait_rcu_exp_gp,wait_rcu_exp_gp,0
+5809,synchronize_rcu_normal,0090,kernel-src/kernel/rcu/tree.c,True,call_rcu_hurry,call_rcu_hurry,0
+5812,sync_rcu_exp_select_node_cpus,0090,kernel-src/kernel/rcu/tree_exp.h,True,rcu_exp_handler;smp_call_function_single,rcu_exp_handler;smp_call_function_single,0
+5817,rcu_exp_handler,0090,kernel-src/kernel/rcu/tree_exp.h,True,rcu_is_cpu_rrupt_from_idle,rcu_is_cpu_rrupt_from_idle,0
+5828,rcu_accelerate_cbs_unlocked,0090,kernel-src/kernel/rcu/tree.c,True,rcu_segcblist_accelerate,rcu_segcblist_accelerate,0
+5830,rcu_accelerate_cbs,0091,kernel-src/kernel/rcu/tree.c,True,rcu_segcblist_accelerate,rcu_segcblist_accelerate,0
+5831,__note_gp_changes,0091,kernel-src/kernel/rcu/tree.c,True,rcu_gpnum_ovf,rcu_gpnum_ovf,0
+5832,rcu_advance_cbs,0091,kernel-src/kernel/rcu/tree.c,True,rcu_segcblist_advance,rcu_segcblist_advance,0
+5836,start_poll_synchronize_rcu_expedited_full,0091,kernel-src/kernel/rcu/tree_exp.h,True,start_poll_synchronize_rcu_expedited,start_poll_synchronize_rcu_expedited,0
+5875,__initstub__kmod_tree__726_70_kernel_rcu_stall_sysfs_init7,0091,kernel-src/kernel/rcu/tree_stall.h,True,sysfs_add_file_to_group,sysfs_add_file_to_group,0
+5878,__initstub__kmod_tree__719_4615_rcu_spawn_gp_kthreadearly,0091,kernel-src/kernel/rcu/tree.c,False,rcu_spawn_gp_kthread,,not run
+5880,rcu_gp_kthread,0091,kernel-src/kernel/rcu/tree.c,True,rcu_gp_cleanup;rcu_gp_fqs_loop;rcu_gp_init,rcu_gp_cleanup;rcu_gp_fqs_loop;rcu_gp_init,0
+5894,rcu_watching_snap_save,0092,kernel-src/kernel/rcu/tree.c,True,rcu_gpnum_ovf,rcu_gpnum_ovf,0
+5900,rcu_sched_clock_irq,0092,kernel-src/kernel/rcu/tree.c,True,rcu_is_cpu_rrupt_from_idle;ring_buffer_record_off,rcu_is_cpu_rrupt_from_idle;ring_buffer_record_off,0
+5901,rcu_stall_kick_kthreads,0092,kernel-src/kernel/rcu/tree_stall.h,True,ring_buffer_record_off,ring_buffer_record_off,0
+5909,rcutree_prepare_cpu,0092,kernel-src/kernel/rcu/tree.c,True,rcu_iw_handler,rcu_iw_handler,0
+5913,rcutree_report_cpu_starting,0092,kernel-src/kernel/rcu/tree.c,True,rcu_gpnum_ovf,rcu_gpnum_ovf,0
+5915,rcutree_migrate_callbacks,0092,kernel-src/kernel/rcu/tree.c,True,rcu_barrier_entrain,rcu_barrier_entrain,0
+5919,rcu_scheduler_starting,0092,kernel-src/kernel/rcu/tree.c,True,nr_context_switches,nr_context_switches,0
+5928,rcu_boot_init_percpu_data,0092,kernel-src/kernel/rcu/tree.c,True,strict_work_handler,strict_work_handler,0
+6035,dmam_free_coherent,0094,kernel-src/kernel/dma/mapping.c,True,devres_remove;dma_free_attrs;dmam_match;dmam_release,devres_remove;dma_free_attrs;dmam_match;dmam_release,0
+6036,dmam_release,0094,kernel-src/kernel/dma/mapping.c,True,dma_free_attrs,dma_free_attrs,0
+6038,dma_free_attrs,0094,kernel-src/kernel/dma/mapping.c,True,__do_trace_dma_free;dma_direct_free,dma_direct_free,0
+6040,dmam_alloc_attrs,0094,kernel-src/kernel/dma/mapping.c,True,dma_alloc_attrs;dmam_release,dma_alloc_attrs;dmam_release,0
+6045,dma_unmap_sg_attrs,0094,kernel-src/kernel/dma/mapping.c,True,__do_trace_dma_unmap_sg;dma_direct_unmap_sg,__do_trace_dma_unmap_sg;dma_direct_unmap_sg,0
+6047,dma_unmap_resource,0094,kernel-src/kernel/dma/mapping.c,True,dma_unmap_phys,dma_unmap_phys,0
+6048,dma_unmap_phys,0094,kernel-src/kernel/dma/mapping.c,True,__do_trace_dma_unmap_phys;__swiotlb_tbl_unmap_single;swiotlb_bounce,__do_trace_dma_unmap_phys;swiotlb_bounce,0
+6050,dma_unmap_page_attrs,0094,kernel-src/kernel/dma/mapping.c,True,dma_unmap_phys,dma_unmap_phys,0
+6051,dma_set_mask,0094,kernel-src/kernel/dma/mapping.c,True,dma_direct_supported,dma_direct_supported,0
+6052,dma_set_coherent_mask,0094,kernel-src/kernel/dma/mapping.c,True,dma_direct_supported,dma_direct_supported,0
+6054,dma_opt_mapping_size,0094,kernel-src/kernel/dma/mapping.c,True,dma_direct_max_mapping_size,dma_direct_max_mapping_size,0
+6056,dma_mmap_pages,0094,kernel-src/kernel/dma/mapping.c,False,remap_pfn_range,,not run
+6057,dma_mmap_noncontiguous,0094,kernel-src/kernel/dma/mapping.c,True,dma_mmap_pages,dma_mmap_pages,0
+6058,dma_mmap_attrs,0094,kernel-src/kernel/dma/mapping.c,False,dma_direct_mmap,,not run
+6059,dma_max_mapping_size,0094,kernel-src/kernel/dma/mapping.c,True,dma_direct_max_mapping_size,dma_direct_max_mapping_size,0
+6060,dma_map_sgtable,0094,kernel-src/kernel/dma/mapping.c,True,__dma_map_sg_attrs,__dma_map_sg_attrs,0
+6061,__dma_map_sg_attrs,0094,kernel-src/kernel/dma/mapping.c,True,__do_trace_dma_map_sg;__do_trace_dma_map_sg_err;dma_direct_map_sg,dma_direct_map_sg,0
+6064,dma_map_sg_attrs,0094,kernel-src/kernel/dma/mapping.c,True,__dma_map_sg_attrs,__dma_map_sg_attrs,0
+6065,dma_map_resource,0094,kernel-src/kernel/dma/mapping.c,True,dma_map_phys,dma_map_phys,0
+6066,dma_map_phys,0094,kernel-src/kernel/dma/mapping.c,True,__do_trace_dma_map_phys;swiotlb_map,swiotlb_map,0
+6068,dma_map_page_attrs,0094,kernel-src/kernel/dma/mapping.c,True,dma_map_phys,dma_map_phys,0
+6069,dma_get_sgtable_attrs,0094,kernel-src/kernel/dma/mapping.c,False,dma_direct_get_sgtable,,not run
+6070,dma_get_required_mask,0094,kernel-src/kernel/dma/mapping.c,True,dma_direct_get_required_mask,dma_direct_get_required_mask,0
+6072,dma_free_pages,0094,kernel-src/kernel/dma/mapping.c,False,__do_trace_dma_free_pages,,not run
+6074,dma_free_noncontiguous,0094,kernel-src/kernel/dma/mapping.c,True,__do_trace_dma_free_sgt;sg_free_table,__do_trace_dma_free_sgt;sg_free_table,0
+6079,dma_alloc_noncontiguous,0094,kernel-src/kernel/dma/mapping.c,True,__do_trace_dma_alloc_sgt;__do_trace_dma_alloc_sgt_err;dma_direct_alloc_pages;sg_alloc_table;sg_free_table,dma_direct_alloc_pages;sg_alloc_table;sg_free_table,0
+6082,dma_addressing_limited,0094,kernel-src/kernel/dma/mapping.c,True,check_ram_in_range_map;dma_direct_get_required_mask;walk_system_ram_range,check_ram_in_range_map;dma_direct_get_required_mask;walk_system_ram_range,0
+6083,__dma_sync_single_for_device,0094,kernel-src/kernel/dma/mapping.c,True,__do_trace_dma_sync_single_for_device;swiotlb_bounce,__do_trace_dma_sync_single_for_device;swiotlb_bounce,0
+6085,__dma_sync_single_for_cpu,0094,kernel-src/kernel/dma/mapping.c,True,__do_trace_dma_sync_single_for_cpu;swiotlb_bounce,__do_trace_dma_sync_single_for_cpu;swiotlb_bounce,0
+6087,__dma_sync_sg_for_device,0095,kernel-src/kernel/dma/mapping.c,True,__do_trace_dma_sync_sg_for_device;dma_direct_sync_sg_for_device,__do_trace_dma_sync_sg_for_device;dma_direct_sync_sg_for_device,0
+6089,__dma_sync_sg_for_cpu,0095,kernel-src/kernel/dma/mapping.c,True,__do_trace_dma_sync_sg_for_cpu;dma_direct_sync_sg_for_cpu,__do_trace_dma_sync_sg_for_cpu;dma_direct_sync_sg_for_cpu,0
+6091,__dma_need_sync,0095,kernel-src/kernel/dma/mapping.c,True,dma_direct_need_sync,dma_direct_need_sync,0
+6095,dma_direct_alloc,0095,kernel-src/kernel/dma/direct.c,True,__dma_direct_alloc_pages,__dma_direct_alloc_pages,0
+6096,__dma_direct_alloc_pages,0095,kernel-src/kernel/dma/direct.c,True,dma_coherent_ok,dma_coherent_ok,0
+6098,dma_direct_alloc_pages,0095,kernel-src/kernel/dma/direct.c,True,__dma_direct_alloc_pages,__dma_direct_alloc_pages,0
+6100,dma_direct_sync_sg_for_device,0095,kernel-src/kernel/dma/direct.c,True,swiotlb_bounce,swiotlb_bounce,0
+6101,dma_direct_sync_sg_for_cpu,0095,kernel-src/kernel/dma/direct.c,True,swiotlb_bounce,swiotlb_bounce,0
+6102,dma_direct_unmap_sg,0095,kernel-src/kernel/dma/direct.c,True,__swiotlb_tbl_unmap_single;swiotlb_bounce,swiotlb_bounce,0
+6103,dma_direct_map_sg,0095,kernel-src/kernel/dma/direct.c,True,dma_direct_unmap_sg;swiotlb_map,dma_direct_unmap_sg;swiotlb_map,0
+6104,dma_direct_get_sgtable,0095,kernel-src/kernel/dma/direct.c,True,sg_alloc_table,sg_alloc_table,0
+6106,dma_direct_mmap,0095,kernel-src/kernel/dma/direct.c,False,remap_pfn_range,,not run
+6108,dma_direct_all_ram_mapped,0095,kernel-src/kernel/dma/direct.c,True,check_ram_in_range_map;walk_system_ram_range,check_ram_in_range_map;walk_system_ram_range,0
+6110,dma_direct_max_mapping_size,0095,kernel-src/kernel/dma/direct.c,True,dma_addressing_limited,dma_addressing_limited,0
+6118,setup_io_tlb_npages,0095,kernel-src/kernel/dma/swiotlb.c,True,simple_strtoull;swiotlb_adjust_nareas,simple_strtoull;swiotlb_adjust_nareas,0
+6129,swiotlb_init,0095,kernel-src/kernel/dma/swiotlb.c,False,swiotlb_init_remap,,not run
+6135,__swiotlb_tbl_unmap_single,0095,kernel-src/kernel/dma/swiotlb.c,True,swiotlb_bounce,swiotlb_bounce,0
+6136,__swiotlb_sync_single_for_device,0095,kernel-src/kernel/dma/swiotlb.c,True,swiotlb_bounce,swiotlb_bounce,0
+6137,__swiotlb_sync_single_for_cpu,0095,kernel-src/kernel/dma/swiotlb.c,True,swiotlb_bounce,swiotlb_bounce,0
+6138,swiotlb_map,0095,kernel-src/kernel/dma/swiotlb.c,True,__do_trace_swiotlb_bounced;__swiotlb_tbl_unmap_single;swiotlb_tbl_map_single,__do_trace_swiotlb_bounced,0
+6150,irqentry_enter,0096,kernel-src/kernel/entry/common.c,True,ct_irq_enter,ct_irq_enter,0
+6152,irqentry_exit,0096,kernel-src/kernel/entry/common.c,True,arch_exit_to_user_mode_prepare.6674;ct_irq_exit;irqentry_exit_to_kernel_mode_preempt;resume_user_mode_work;tick_nohz_user_enter_prepare.6673,ct_irq_exit;resume_user_mode_work,0
+6156,irqentry_exit_to_kernel_mode_preempt,0096,kernel-src/include/linux/irq-entry-common.h,True,raw_irqentry_exit_cond_resched,raw_irqentry_exit_cond_resched,0
+6157,irqentry_nmi_enter,0096,kernel-src/kernel/entry/common.c,True,ct_nmi_enter,ct_nmi_enter,0
+6158,irqentry_nmi_exit,0096,kernel-src/kernel/entry/common.c,True,ct_nmi_exit,ct_nmi_exit,0
+6173,trace_syscall_enter,0096,kernel-src/kernel/entry/syscall-common.c,True,__do_trace_sys_enter,__do_trace_sys_enter,0
+6186,unwind_deferred_task_exit,0096,kernel-src/kernel/unwind/deferred.c,True,task_work_cancel_match;task_work_match,task_work_cancel_match;task_work_match,0
+6193,unwind_task_free,0096,kernel-src/kernel/unwind/deferred.c,True,task_work_cancel_match;task_work_match,task_work_cancel_match;task_work_match,0
+6195,stack_trace_save_tsk,0096,kernel-src/kernel/stacktrace.c,True,arch_stack_walk;stack_trace_consume_entry_nosched,arch_stack_walk;stack_trace_consume_entry_nosched,0
+6197,stack_trace_save,0096,kernel-src/kernel/stacktrace.c,True,arch_stack_walk;stack_trace_consume_entry,arch_stack_walk;stack_trace_consume_entry,0
+6201,stack_trace_save_regs,0096,kernel-src/kernel/stacktrace.c,True,arch_stack_walk;stack_trace_consume_entry,arch_stack_walk;stack_trace_consume_entry,0
+6202,stack_trace_save_user,0096,kernel-src/kernel/stacktrace.c,True,arch_stack_walk_user;stack_trace_consume_entry,arch_stack_walk_user;stack_trace_consume_entry,0
+6221,get_old_timespec32,0097,kernel-src/kernel/time/time.c,True,__get_old_timespec32,__get_old_timespec32,0
+6223,get_old_itimerspec32,0097,kernel-src/kernel/time/time.c,True,__get_old_timespec32,__get_old_timespec32,0
+6224,get_itimerspec64,0097,kernel-src/kernel/time/time.c,True,get_timespec64,get_timespec64,0
+6229,__x64_sys_stime,0097,kernel-src/kernel/time/time.c,True,cap_settime;do_settimeofday64,cap_settime;do_settimeofday64,0
+6232,__x64_sys_settimeofday,0097,kernel-src/kernel/time/time.c,True,do_sys_settimeofday64,do_sys_settimeofday64,0
+6312,timer_shutdown,0098,kernel-src/kernel/time/timer.c,True,__timer_delete,__timer_delete,0
+6315,__mod_timer,0098,kernel-src/kernel/time/timer.c,True,calc_wheel_index;internal_add_timer,calc_wheel_index;internal_add_timer,0
+6318,internal_add_timer,0098,kernel-src/kernel/time/timer.c,True,calc_wheel_index,calc_wheel_index,0
+6324,timer_delete,0098,kernel-src/kernel/time/timer.c,True,__timer_delete,__timer_delete,0
+6331,add_timer_on,0098,kernel-src/kernel/time/timer.c,True,internal_add_timer,internal_add_timer,0
+6339,timers_dead_cpu,0098,kernel-src/kernel/time/timer.c,True,internal_add_timer,internal_add_timer,0
+6340,timers_init,0098,kernel-src/kernel/time/timer.c,False,init_timer_cpus,,not run
+6350,__remove_hrtimer,0099,kernel-src/kernel/time/hrtimer.c,True,hrtimer_update_next_event,hrtimer_update_next_event,0
+6352,hrtimer_update_next_event,0099,kernel-src/kernel/time/hrtimer.c,True,__hrtimer_get_next_event,__hrtimer_get_next_event,0
+6353,__hrtimer_get_next_event,0099,kernel-src/kernel/time/hrtimer.c,True,hrtimer_bases_first,hrtimer_bases_first,0
+6355,retrigger_next_event,0099,kernel-src/kernel/time/hrtimer.c,True,hrtimer_update_next_event,hrtimer_update_next_event,0
+6356,hrtimer_start_range_ns,0099,kernel-src/kernel/time/hrtimer.c,True,hrtimer_update_next_event,hrtimer_update_next_event,0
+6364,hrtimer_setup_sleeper_on_stack,0099,kernel-src/kernel/time/hrtimer.c,True,hrtimer_wakeup,hrtimer_wakeup,0
+6367,__hrtimer_setup,0099,kernel-src/kernel/time/hrtimer.c,True,hrtimer_dummy_timeout,hrtimer_dummy_timeout,0
+6382,hrtimer_nanosleep,0099,kernel-src/kernel/time/hrtimer.c,True,do_nanosleep;hrtimer_nanosleep_restart,do_nanosleep;hrtimer_nanosleep_restart,0
+6384,hrtimer_nanosleep_restart,0099,kernel-src/kernel/time/hrtimer.c,True,do_nanosleep,do_nanosleep,0
+6385,__x64_sys_nanosleep,0099,kernel-src/kernel/time/hrtimer.c,True,do_no_restart_syscall;hrtimer_nanosleep,do_no_restart_syscall;hrtimer_nanosleep,0
+6388,hrtimers_cpu_dying,0099,kernel-src/kernel/time/hrtimer.c,True,retrigger_next_event;smp_call_function_single,retrigger_next_event;smp_call_function_single,0
+6389,hrtimers_init,0099,kernel-src/kernel/time/hrtimer.c,True,hrtimer_run_softirq,hrtimer_run_softirq,0
+6390,hrtimer_run_softirq,0099,kernel-src/kernel/time/hrtimer.c,True,__hrtimer_get_next_event,__hrtimer_get_next_event,0
+6409,ktime_get_with_offset,0100,kernel-src/kernel/time/timekeeping.c,True,delta_to_ns_safe,delta_to_ns_safe,0
+6411,ktime_get_ts64,0100,kernel-src/kernel/time/timekeeping.c,True,delta_to_ns_safe,delta_to_ns_safe,0
+6413,ktime_get_mono_fast_ns,0100,kernel-src/kernel/time/timekeeping.c,True,delta_to_ns_safe,delta_to_ns_safe,0
+6415,ktime_get_snapshot,0100,kernel-src/kernel/time/timekeeping.c,True,delta_to_ns_safe,delta_to_ns_safe,0
+6418,ktime_get_real_ts64,0100,kernel-src/kernel/time/timekeeping.c,True,delta_to_ns_safe,delta_to_ns_safe,0
+6420,ktime_get_real_fast_ns,0100,kernel-src/kernel/time/timekeeping.c,True,delta_to_ns_safe,delta_to_ns_safe,0
+6421,ktime_get_raw_ts64,0100,kernel-src/kernel/time/timekeeping.c,True,delta_to_ns_safe,delta_to_ns_safe,0
+6422,ktime_get_raw_fast_ns,0100,kernel-src/kernel/time/timekeeping.c,True,delta_to_ns_safe,delta_to_ns_safe,0
+6423,ktime_get_raw,0100,kernel-src/kernel/time/timekeeping.c,True,delta_to_ns_safe,delta_to_ns_safe,0
+6427,ktime_get_clock_ts64,0100,kernel-src/kernel/time/timekeeping.c,True,ktime_get_raw_ts64,ktime_get_raw_ts64,0
+6429,ktime_get,0100,kernel-src/kernel/time/timekeeping.c,True,delta_to_ns_safe,delta_to_ns_safe,0
+6431,get_device_system_crosststamp,0100,kernel-src/kernel/time/timekeeping.c,True,adjust_historical_crosststamp;delta_to_ns_safe,adjust_historical_crosststamp;delta_to_ns_safe,0
+6432,adjust_historical_crosststamp,0100,kernel-src/kernel/time/timekeeping.c,True,scale64_check_overflow,scale64_check_overflow,0
+6437,timekeeping_update_from_shadow,0100,kernel-src/kernel/time/timekeeping.c,True,ntp_clear,ntp_clear,0
+6438,__initstub__kmod_timekeeping__393_2245_timekeeping_init_ops6,0100,kernel-src/kernel/time/timekeeping.c,True,register_syscore,register_syscore,0
+6439,timekeeping_syscore_suspend,0100,kernel-src/kernel/time/timekeeping.c,True,timekeeping_suspend,timekeeping_suspend,0
+6440,timekeeping_syscore_resume,0100,kernel-src/kernel/time/timekeeping.c,True,timekeeping_resume,timekeeping_resume,0
+6448,timekeeping_warp_clock,0100,kernel-src/kernel/time/timekeeping.c,False,__timekeeping_inject_offset,,not run
+6450,timekeeping_notify,0100,kernel-src/kernel/time/timekeeping.c,True,change_clocksource;stop_machine_cpuslocked,change_clocksource;stop_machine_cpuslocked,0
+6460,ktime_get_real_ts64_mg,0100,kernel-src/kernel/time/timekeeping.c,True,delta_to_ns_safe,delta_to_ns_safe,0
+6461,do_timer,0100,kernel-src/kernel/time/timekeeping.c,True,calc_global_load,calc_global_load,0
+6462,ktime_get_update_offsets_now,0100,kernel-src/kernel/time/timekeeping.c,True,delta_to_ns_safe,delta_to_ns_safe,0
+6473,ntp_init,0101,kernel-src/kernel/time/ntp.c,True,sync_timer_callback,sync_timer_callback,0
+6477,clocksource_unregister,0101,kernel-src/kernel/time/clocksource.c,True,clocksource_unbind,clocksource_unbind,0
+6491,__initstub__kmod_clocksource__221_1562_init_clocksource_sysfs6,0101,kernel-src/kernel/time/clocksource.c,False,init_clocksource_sysfs,,not run
+6492,init_clocksource_sysfs,0101,kernel-src/kernel/time/clocksource.c,True,device_initialize,device_initialize,0
+6494,unbind_clocksource_store,0101,kernel-src/kernel/time/clocksource.c,True,clocksource_unbind,clocksource_unbind,0
+6497,__initstub__kmod_clocksource__210_1201_clocksource_done_booting5,0101,kernel-src/kernel/time/clocksource.c,False,clocksource_done_booting,,not run
+6503,clocksource_stop_suspend_timing,0101,kernel-src/kernel/time/clocksource.c,True,cycles_to_nsec_safe,cycles_to_nsec_safe,0
+6522,timer_list_start,0101,kernel-src/kernel/time/timer_list.c,True,move_iter,move_iter,0
+6524,timer_list_next,0101,kernel-src/kernel/time/timer_list.c,True,move_iter,move_iter,0
+6545,alarm_try_to_cancel,0102,kernel-src/kernel/time/alarmtimer.c,True,__do_trace_alarmtimer_cancel;timerqueue_del,__do_trace_alarmtimer_cancel;timerqueue_del,0
+6547,alarm_start_relative,0102,kernel-src/kernel/time/alarmtimer.c,True,alarm_start,alarm_start,0
+6548,alarm_start,0102,kernel-src/kernel/time/alarmtimer.c,True,__do_trace_alarmtimer_start;alarmtimer_enqueue,__do_trace_alarmtimer_start;alarmtimer_enqueue,0
+6549,alarmtimer_enqueue,0102,kernel-src/kernel/time/alarmtimer.c,True,timerqueue_add;timerqueue_del,timerqueue_add;timerqueue_del,0
+6551,alarm_restart,0102,kernel-src/kernel/time/alarmtimer.c,True,alarmtimer_enqueue,alarmtimer_enqueue,0
+6552,alarm_init,0102,kernel-src/kernel/time/alarmtimer.c,True,alarmtimer_fired,alarmtimer_fired,0
+6553,alarmtimer_fired,0102,kernel-src/kernel/time/alarmtimer.c,True,__do_trace_alarmtimer_fired;timerqueue_del,__do_trace_alarmtimer_fired;timerqueue_del,0
+6555,alarm_forward_now,0102,kernel-src/kernel/time/alarmtimer.c,True,alarm_forward,alarm_forward,0
+6558,alarm_cancel,0102,kernel-src/kernel/time/alarmtimer.c,True,alarm_try_to_cancel,alarm_try_to_cancel,0
+6559,__initstub__kmod_alarmtimer__468_895_alarmtimer_init6,0102,kernel-src/kernel/time/alarmtimer.c,False,alarmtimer_init,,not run
+6560,alarmtimer_init,0102,kernel-src/kernel/time/alarmtimer.c,True,get_boottime_timespec;ktime_get_boottime;ktime_get_real;ktime_get_real_ts64,get_boottime_timespec;ktime_get_boottime;ktime_get_real;ktime_get_real_ts64,0
+6566,__x64_sys_clock_settime,0102,kernel-src/kernel/time/posix-stubs.c,True,do_sys_settimeofday64,do_sys_settimeofday64,0
+6569,__x64_sys_clock_nanosleep,0102,kernel-src/kernel/time/posix-stubs.c,True,do_no_restart_syscall;hrtimer_nanosleep,do_no_restart_syscall;hrtimer_nanosleep,0
+6570,clockevents_unbind_device,0102,kernel-src/kernel/time/clockevents.c,True,__clockevents_unbind;smp_call_function_single,__clockevents_unbind;smp_call_function_single,0
+6571,__clockevents_unbind,0102,kernel-src/kernel/time/clockevents.c,True,tick_install_replacement,tick_install_replacement,0
+6573,clockevents_config_and_register,0102,kernel-src/kernel/time/clockevents.c,True,clockevents_config,clockevents_config,0
+6576,__initstub__kmod_clockevents__196_827_clockevents_init_sysfs6,0102,kernel-src/kernel/time/clockevents.c,False,clockevents_init_sysfs,,not run
+6577,clockevents_init_sysfs,0102,kernel-src/kernel/time/clockevents.c,False,tick_init_sysfs,,not run
+6578,tick_init_sysfs,0102,kernel-src/kernel/time/clockevents.c,True,device_initialize;tick_broadcast_init_sysfs,device_initialize,0
+6579,tick_broadcast_init_sysfs,0102,kernel-src/kernel/time/clockevents.c,True,device_initialize,device_initialize,0
+6580,unbind_device_store,0102,kernel-src/kernel/time/clockevents.c,True,__clockevents_unbind;smp_call_function_single,__clockevents_unbind;smp_call_function_single,0
+6587,__clockevents_update_freq,0102,kernel-src/kernel/time/clockevents.c,True,clockevents_config,clockevents_config,0
+6588,clockevents_update_freq,0102,kernel-src/kernel/time/clockevents.c,True,__clockevents_update_freq;tick_broadcast_update_freq,__clockevents_update_freq;tick_broadcast_update_freq,0
+6598,tick_periodic,0103,kernel-src/kernel/time/tick-common.c,True,calc_global_load,calc_global_load,0
+6599,tick_setup_periodic,0103,kernel-src/kernel/time/tick-common.c,True,tick_handle_periodic;tick_handle_periodic_broadcast,tick_handle_periodic;tick_handle_periodic_broadcast,0
+6601,tick_setup_device,0103,kernel-src/kernel/time/tick-common.c,True,clockevents_handle_noop,clockevents_handle_noop,0
+6606,tick_shutdown,0103,kernel-src/kernel/time/tick-common.c,True,clockevents_handle_noop,clockevents_handle_noop,0
+6609,tick_suspend,0103,kernel-src/kernel/time/tick-common.c,True,tick_suspend_broadcast,tick_suspend_broadcast,0
+6610,tick_resume,0103,kernel-src/kernel/time/tick-common.c,True,tick_resume_broadcast;tick_resume_local,tick_resume_broadcast;tick_resume_local,0
+6616,tick_install_broadcast_device,0103,kernel-src/kernel/time/tick-broadcast.c,True,clockevents_handle_noop,clockevents_handle_noop,0
+6618,tick_broadcast_update_freq,0103,kernel-src/kernel/time/tick-broadcast.c,True,__clockevents_update_freq,__clockevents_update_freq,0
+6619,tick_device_uses_broadcast,0103,kernel-src/kernel/time/tick-broadcast.c,True,tick_handle_periodic,tick_handle_periodic,0
+6623,tick_set_periodic_handler,0103,kernel-src/kernel/time/tick-broadcast.c,True,tick_handle_periodic;tick_handle_periodic_broadcast,tick_handle_periodic;tick_handle_periodic_broadcast,0
+6635,__initstub__kmod_core__465_2015_futex_init1,0103,kernel-src/kernel/futex/core.c,False,futex_init,,not run
+6638,futex_hash_get,0103,kernel-src/kernel/futex/core.c,True,futex_private_hash_get,futex_private_hash_get,0
+6640,futex_hash_put,0103,kernel-src/kernel/futex/core.c,True,futex_private_hash_put,futex_private_hash_put,0
+6641,futex_private_hash,0103,kernel-src/kernel/futex/core.c,True,futex_pivot_hash;futex_private_hash_get,futex_pivot_hash;futex_private_hash_get,0
+6642,futex_pivot_hash,0103,kernel-src/kernel/futex/core.c,True,__futex_pivot_hash,__futex_pivot_hash,0
+6643,__futex_pivot_hash,0103,kernel-src/kernel/futex/core.c,True,__futex_hash;futex_ref_is_dead,__futex_hash;futex_ref_is_dead,0
+6646,futex_hash,0103,kernel-src/kernel/futex/core.c,True,__futex_hash;futex_pivot_hash;futex_private_hash_get,__futex_hash;futex_pivot_hash;futex_private_hash_get,0
+6649,fault_in_user_writeable,0103,kernel-src/kernel/futex/core.c,True,fixup_user_fault,fixup_user_fault,0
+6656,futex_unqueue,0103,kernel-src/kernel/futex/core.c,True,__futex_unqueue,__futex_unqueue,0
+6658,futex_unqueue_pi,0103,kernel-src/kernel/futex/core.c,True,__futex_unqueue;put_pi_state,__futex_unqueue;put_pi_state,0
+6664,exit_pi_state_list,0104,kernel-src/kernel/futex/core.c,True,futex_hash;futex_private_hash;futex_private_hash_put;put_pi_state;rt_mutex_futex_unlock,futex_hash;futex_private_hash;futex_private_hash_put;put_pi_state;rt_mutex_futex_unlock,0
+6669,futex_hash_allocate_default,0104,kernel-src/kernel/futex/core.c,True,futex_hash_allocate,futex_hash_allocate,0
+6670,futex_hash_allocate,0104,kernel-src/kernel/futex/core.c,True,__futex_pivot_hash;futex_pivot_pending;futex_ref_rcu,__futex_pivot_hash;futex_pivot_pending;futex_ref_rcu,7
+6671,futex_pivot_pending,0104,kernel-src/kernel/futex/core.c,True,futex_ref_is_dead,futex_ref_is_dead,0
+6672,futex_ref_rcu,0104,kernel-src/kernel/futex/core.c,True,mmput_async,mmput_async,7
+6673,futex_hash_prctl,0104,kernel-src/kernel/futex/core.c,True,futex_hash_allocate,futex_hash_allocate,0
+6676,do_futex,0104,kernel-src/kernel/futex/syscalls.c,True,futex_lock_pi;futex_requeue;futex_unlock_pi;futex_wait;futex_wait_requeue_pi;futex_wake_op,futex_lock_pi;futex_unlock_pi;futex_wait,0
+6677,__x64_sys_futex,0104,kernel-src/kernel/futex/syscalls.c,False,do_futex,,not run
+6679,__x64_sys_futex_waitv,0104,kernel-src/kernel/futex/syscalls.c,True,futex2_setup_timeout;futex_parse_waitv;futex_wait_multiple;futex_wake_mark,futex2_setup_timeout;futex_parse_waitv;futex_wait_multiple;futex_wake_mark,0
+6682,__x64_sys_futex_wait,0104,kernel-src/kernel/futex/syscalls.c,True,__futex_wait;futex2_setup_timeout,__futex_wait;futex2_setup_timeout,0
+6683,__x64_sys_futex_requeue,0104,kernel-src/kernel/futex/syscalls.c,True,futex_parse_waitv;futex_requeue;futex_wake_mark,futex_parse_waitv;futex_wake_mark,0
+6686,put_pi_state,0104,kernel-src/kernel/futex/pi.c,True,pi_state_update_owner,pi_state_update_owner,0
+6696,requeue_pi_wake_futex,0104,kernel-src/kernel/futex/requeue.c,True,__futex_unqueue;futex_private_hash_get,__futex_unqueue;futex_private_hash_get,0
+6698,__futex_wake_mark,0104,kernel-src/kernel/futex/waitwake.c,True,__futex_unqueue,__futex_unqueue,0
+6699,futex_wake_mark,0104,kernel-src/kernel/futex/waitwake.c,True,__futex_unqueue;wake_q_add_safe,__futex_unqueue;wake_q_add_safe,0
+6700,futex_wake,0104,kernel-src/kernel/futex/waitwake.c,True,futex_hash;futex_private_hash_put;get_futex_key,futex_hash;futex_private_hash_put;get_futex_key,0
+6703,futex_unqueue_multiple,0104,kernel-src/kernel/futex/waitwake.c,True,futex_unqueue,futex_unqueue,0
+6705,futex_wait_multiple,0104,kernel-src/kernel/futex/waitwake.c,True,futex_unqueue;futex_wait_multiple_setup,futex_unqueue;futex_wait_multiple_setup,0
+6707,__futex_wait,0104,kernel-src/kernel/futex/waitwake.c,True,futex_do_wait;futex_unqueue;futex_wait_setup,futex_do_wait;futex_unqueue,0
+6708,futex_wait,0104,kernel-src/kernel/futex/waitwake.c,True,__futex_wait;futex_setup_timer;futex_wait_restart,__futex_wait;futex_setup_timer;futex_wait_restart,0
+6709,futex_wait_restart,0104,kernel-src/kernel/futex/waitwake.c,True,do_no_restart_syscall;futex_wait,do_no_restart_syscall;futex_wait,0
+6726,nrcpus,0105,kernel-src/kernel/smp.c,True,get_option,get_option,0
+6728,maxcpus,0105,kernel-src/kernel/smp.c,True,get_option,get_option,0
+6731,wake_up_all_idle_cpus,0105,kernel-src/kernel/smp.c,True,wake_up_if_idle,wake_up_if_idle,0
+6732,smp_call_on_cpu,0105,kernel-src/kernel/smp.c,True,smp_call_on_cpu_callback,smp_call_on_cpu_callback,0
+6738,__smp_call_single_queue,0105,kernel-src/kernel/smp.c,False,__do_trace_ipi_send_cpu.7212,,not run
+6740,__do_trace_ipi_send_cpu.7212,0105,kernel-src/include/trace/events/ipi.h,True,generic_smp_call_function_single_interrupt,generic_smp_call_function_single_interrupt,0
+6743,smp_call_function_many,0105,kernel-src/kernel/smp.c,True,smp_call_function_many_cond,smp_call_function_many_cond,0
+6746,__do_trace_ipi_send_cpumask,0105,kernel-src/include/trace/events/ipi.h,True,generic_smp_call_function_single_interrupt,generic_smp_call_function_single_interrupt,0
+6747,smp_call_function_any,0105,kernel-src/kernel/smp.c,True,smp_call_function_single,smp_call_function_single,0
+6748,smp_call_function,0105,kernel-src/kernel/smp.c,True,smp_call_function_many_cond,smp_call_function_many_cond,0
+6749,on_each_cpu_cond_mask,0105,kernel-src/kernel/smp.c,True,smp_call_function_many_cond,smp_call_function_many_cond,0
+6750,kick_all_cpus_sync,0105,kernel-src/kernel/smp.c,True,do_nothing;smp_call_function,do_nothing;smp_call_function,0
+6770,s_start,0105,kernel-src/kernel/kallsyms.c,True,update_iter,update_iter,0
+6772,s_next,0105,kernel-src/kernel/kallsyms.c,True,update_iter,update_iter,0
+6777,bpf_iter_ksym_seq_stop,0105,kernel-src/kernel/kallsyms.c,True,ksym_prog_seq_show,ksym_prog_seq_show,0
+6778,bpf_iter_ksym_seq_show,0105,kernel-src/kernel/kallsyms.c,True,ksym_prog_seq_show,ksym_prog_seq_show,0
+6779,ksym_prog_seq_show,0105,kernel-src/kernel/kallsyms.c,True,bpf_iter_run_prog,bpf_iter_run_prog,0
+6791,stop_machine,0106,kernel-src/kernel/stop_machine.c,True,stop_machine_cpuslocked,stop_machine_cpuslocked,0
+6794,multi_cpu_stop,0106,kernel-src/kernel/stop_machine.c,True,stop_machine_yield,stop_machine_yield,0
+6795,queue_stop_cpus_work,0106,kernel-src/kernel/stop_machine.c,True,multi_cpu_stop,multi_cpu_stop,0
+6799,__initstub__kmod_stop_machine__341_585_cpu_stop_initearly,0106,kernel-src/kernel/stop_machine.c,False,cpu_stop_init,,not run
+6803,cpu_stop_create,0106,kernel-src/kernel/stop_machine.c,True,sched_set_stop_task,sched_set_stop_task,0
+6807,stop_two_cpus,0106,kernel-src/kernel/stop_machine.c,True,multi_cpu_stop,multi_cpu_stop,0
+6849,update_ftrace_function,0106,kernel-src/kernel/trace/ftrace.c,True,ftrace_ops_assist_func,ftrace_ops_assist_func,0
+6851,unregister_ftrace_direct,0106,kernel-src/kernel/trace/ftrace.c,True,reset_direct,reset_direct,0
+6859,__register_ftrace_function,0107,kernel-src/kernel/trace/ftrace.c,True,ftrace_pid_func,ftrace_pid_func,0
+6863,register_ftrace_direct,0107,kernel-src/kernel/trace/ftrace.c,True,add_ftrace_hash_entry_direct;alloc_ftrace_hash;call_direct_funcs;call_rcu_tasks_generic;register_ftrace_direct_cb;reset_direct,add_ftrace_hash_entry_direct;alloc_ftrace_hash;call_direct_funcs;call_rcu_tasks_generic;register_ftrace_direct_cb;reset_direct,0
+6866,add_ftrace_hash_entry_direct,0107,kernel-src/kernel/trace/ftrace.c,True,__add_hash_entry,__add_hash_entry,0
+6870,modify_ftrace_direct_nolock,0107,kernel-src/kernel/trace/ftrace.c,True,__modify_ftrace_direct,__modify_ftrace_direct,0
+6872,modify_ftrace_direct,0107,kernel-src/kernel/trace/ftrace.c,True,__modify_ftrace_direct,__modify_ftrace_direct,0
+6873,ftrace_set_notrace,0107,kernel-src/kernel/trace/ftrace.c,True,ftrace_set_regex,ftrace_set_regex,0
+6874,ftrace_set_regex,0107,kernel-src/kernel/trace/ftrace.c,True,cache_mod;ftrace_set_hash,cache_mod,0
+6876,cache_mod,0107,kernel-src/kernel/trace/ftrace.c,True,free_ftrace_mod,free_ftrace_mod,0
+6880,ftrace_location,0107,kernel-src/kernel/trace/ftrace.c,True,ftrace_location_range,ftrace_location_range,0
+6881,ftrace_hash_move_and_update_ops,0107,kernel-src/kernel/trace/ftrace.c,True,__ftrace_hash_move_and_update_ops;ftrace_hash_move_and_update_subops,__ftrace_hash_move_and_update_ops;ftrace_hash_move_and_update_subops,0
+6882,ftrace_hash_move_and_update_subops,0107,kernel-src/kernel/trace/ftrace.c,True,__free_ftrace_hash_rcu;__ftrace_hash_move;ftrace_update_ops;rebuild_hashes,__free_ftrace_hash_rcu;__ftrace_hash_move;ftrace_update_ops;rebuild_hashes,0
+6883,__ftrace_hash_move_and_update_ops,0107,kernel-src/kernel/trace/ftrace.c,True,__free_ftrace_hash_rcu;__ftrace_hash_move;ftrace_hash_rec_update_modify;ftrace_run_modify_code,__free_ftrace_hash_rcu;__ftrace_hash_move;ftrace_hash_rec_update_modify,0
+6884,__ftrace_hash_move,0107,kernel-src/kernel/trace/ftrace.c,True,__add_hash_entry;alloc_ftrace_hash,__add_hash_entry;alloc_ftrace_hash,0
+6888,rebuild_hashes,0107,kernel-src/kernel/trace/ftrace.c,True,add_first_hash;add_next_hash,add_first_hash;add_next_hash,0
+6889,ftrace_update_ops,0107,kernel-src/kernel/trace/ftrace.c,True,__ftrace_hash_move_and_update_ops;ops_equal,__ftrace_hash_move_and_update_ops;ops_equal,0
+6891,add_first_hash,0107,kernel-src/kernel/trace/ftrace.c,True,alloc_and_copy_ftrace_hash;remove_hash,alloc_and_copy_ftrace_hash;remove_hash,0
+6892,add_next_hash,0107,kernel-src/kernel/trace/ftrace.c,True,add_ftrace_hash_entry_direct;alloc_and_copy_ftrace_hash;alloc_ftrace_hash;remove_hash,add_ftrace_hash_entry_direct;alloc_and_copy_ftrace_hash;alloc_ftrace_hash;remove_hash,0
+6895,enter_record,0107,kernel-src/kernel/trace/ftrace.c,True,add_ftrace_hash_entry_direct,add_ftrace_hash_entry_direct,0
+6897,ftrace_match,0107,kernel-src/kernel/trace/ftrace.c,True,arch_ftrace_match_adjust,arch_ftrace_match_adjust,0
+6899,ftrace_set_global_notrace,0107,kernel-src/kernel/trace/ftrace.c,True,ftrace_set_regex,ftrace_set_regex,0
+6900,ftrace_set_global_filter,0107,kernel-src/kernel/trace/ftrace.c,True,ftrace_set_regex,ftrace_set_regex,0
+6901,ftrace_set_filter_ips,0107,kernel-src/kernel/trace/ftrace.c,False,ftrace_set_hash,,not run
+6902,ftrace_set_filter_ip,0107,kernel-src/kernel/trace/ftrace.c,False,ftrace_set_hash,,not run
+6903,ftrace_set_filter,0107,kernel-src/kernel/trace/ftrace.c,True,ftrace_set_regex,ftrace_set_regex,0
+6907,__initstub__kmod_libftrace__723_5248_ftrace_mod_cmd_init1,0107,kernel-src/kernel/trace/ftrace.c,False,register_ftrace_command,,not run
+6909,ftrace_mod_callback,0107,kernel-src/kernel/trace/ftrace.c,True,cache_mod;match_records,cache_mod;match_records,0
+6910,__initstub__kmod_libftrace__709_4397_ftrace_check_for_weak_functions4,0107,kernel-src/kernel/trace/ftrace.c,False,ftrace_check_for_weak_functions,,not run
+6918,ftrace_text_reserved,0107,kernel-src/kernel/trace/ftrace.c,True,ftrace_location_range,ftrace_location_range,0
+6925,ftrace_update_record,0108,kernel-src/kernel/trace/ftrace.c,True,ftrace_check_record,ftrace_check_record,0
+6926,ftrace_test_record,0108,kernel-src/kernel/trace/ftrace.c,True,ftrace_check_record,ftrace_check_record,0
+6945,t_mod_start,0108,kernel-src/kernel/trace/ftrace.c,True,t_probe_next,t_probe_next,0
+6947,allocate_ftrace_func_mapper,0108,kernel-src/kernel/trace/ftrace.c,True,alloc_ftrace_hash,alloc_ftrace_hash,0
+6949,ftrace_func_mapper_add_ip,0108,kernel-src/kernel/trace/ftrace.c,True,__add_hash_entry,__add_hash_entry,0
+6952,register_ftrace_function_probe,0108,kernel-src/kernel/trace/ftrace.c,True,alloc_and_copy_ftrace_hash;ftrace_hash_move_and_update_ops;function_trace_probe_call;match_records;release_probe,alloc_and_copy_ftrace_hash;ftrace_hash_move_and_update_ops;function_trace_probe_call;match_records;release_probe,0
+6956,clear_ftrace_function_probes,0108,kernel-src/kernel/trace/ftrace.c,True,unregister_ftrace_function_probe_func,unregister_ftrace_function_probe_func,0
+6958,ftrace_filter_write,0108,kernel-src/kernel/trace/ftrace.c,True,ftrace_regex_write,ftrace_regex_write,0
+6961,ftrace_notrace_write,0108,kernel-src/kernel/trace/ftrace.c,True,ftrace_regex_write,ftrace_regex_write,0
+6962,update_ftrace_direct_add,0108,kernel-src/kernel/trace/ftrace.c,True,call_direct_funcs;call_rcu_tasks_generic;ftrace_update_ops;hash_add;register_ftrace_direct_cb,call_direct_funcs;call_rcu_tasks_generic;ftrace_update_ops;hash_add;register_ftrace_direct_cb,0
+6963,hash_add,0108,kernel-src/kernel/trace/ftrace.c,True,add_ftrace_hash_entry_direct;alloc_and_copy_ftrace_hash,add_ftrace_hash_entry_direct;alloc_and_copy_ftrace_hash,0
+6964,update_ftrace_direct_del,0108,kernel-src/kernel/trace/ftrace.c,True,call_rcu_tasks_generic;ftrace_update_ops;hash_sub;register_ftrace_direct_cb,call_rcu_tasks_generic;ftrace_update_ops;hash_sub;register_ftrace_direct_cb,0
+6965,hash_sub,0108,kernel-src/kernel/trace/ftrace.c,True,alloc_and_copy_ftrace_hash,alloc_and_copy_ftrace_hash,0
+6967,ftrace_set_early_filter,0108,kernel-src/kernel/trace/ftrace.c,True,ftrace_set_regex,ftrace_set_regex,0
+6969,ftrace_regex_release,0108,kernel-src/kernel/trace/ftrace.c,True,ftrace_hash_move_and_update_ops;ftrace_process_regex,ftrace_hash_move_and_update_ops,0
+6970,ftrace_create_filter_files,0108,kernel-src/kernel/trace/ftrace.c,True,trace_create_file,trace_create_file,0
+6971,ftrace_notrace_open,0108,kernel-src/kernel/trace/ftrace.c,True,ftrace_regex_open,ftrace_regex_open,0
+6972,ftrace_filter_open,0108,kernel-src/kernel/trace/ftrace.c,True,ftrace_regex_open,ftrace_regex_open,0
+6987,ftrace_ops_get_func,0109,kernel-src/kernel/trace/ftrace.c,True,ftrace_ops_assist_func,ftrace_ops_assist_func,0
+6988,ftrace_pid_follow_fork,0109,kernel-src/kernel/trace/ftrace.c,True,ftrace_pid_follow_sched_process_exit;ftrace_pid_follow_sched_process_fork,ftrace_pid_follow_sched_process_exit;ftrace_pid_follow_sched_process_fork,0
+6991,ftrace_clear_pids,0109,kernel-src/kernel/trace/ftrace.c,True,clear_ftrace_pids,clear_ftrace_pids,0
+6992,clear_ftrace_pids,0109,kernel-src/kernel/trace/ftrace.c,True,ftrace_filter_pid_sched_switch_probe;trace_pid_list_free,ftrace_filter_pid_sched_switch_probe;trace_pid_list_free,0
+6993,ftrace_filter_pid_sched_switch_probe,0109,kernel-src/kernel/trace/ftrace.c,True,trace_ignore_this_task,trace_ignore_this_task,0
+6994,ftrace_init_tracefs,0109,kernel-src/kernel/trace/ftrace.c,True,trace_create_file,trace_create_file,0
+6995,ftrace_no_pid_write,0109,kernel-src/kernel/trace/ftrace.c,True,pid_write,pid_write,0
+6996,ftrace_no_pid_open,0109,kernel-src/kernel/trace/ftrace.c,True,pid_open,pid_open,0
+6998,pid_open,0109,kernel-src/kernel/trace/ftrace.c,True,clear_ftrace_pids;ftrace_update_pid_func,clear_ftrace_pids;ftrace_update_pid_func,0
+6999,ftrace_update_pid_func,0109,kernel-src/kernel/trace/ftrace.c,True,fgraph_update_pid_func;ftrace_pid_func,fgraph_update_pid_func;ftrace_pid_func,0
+7000,fnpid_start,0109,kernel-src/kernel/trace/ftrace.c,True,trace_pid_start,trace_pid_start,0
+7004,fpid_start,0109,kernel-src/kernel/trace/ftrace.c,True,trace_pid_start,trace_pid_start,0
+7006,pid_write,0109,kernel-src/kernel/trace/ftrace.c,True,ftrace_filter_pid_sched_switch_probe;ftrace_update_pid_func;ignore_task_cpu;on_each_cpu_cond_mask;trace_pid_list_free;trace_pid_write,ftrace_filter_pid_sched_switch_probe;ftrace_update_pid_func;ignore_task_cpu;on_each_cpu_cond_mask;trace_pid_list_free;trace_pid_write,0
+7007,ignore_task_cpu,0109,kernel-src/kernel/trace/ftrace.c,True,trace_ignore_this_task,trace_ignore_this_task,0
+7008,ftrace_pid_write,0109,kernel-src/kernel/trace/ftrace.c,True,pid_write,pid_write,0
+7009,ftrace_pid_open,0109,kernel-src/kernel/trace/ftrace.c,True,pid_open,pid_open,0
+7010,ftrace_init_tracefs_toplevel,0109,kernel-src/kernel/trace/ftrace.c,False,ftrace_init_dyn_tracefs,,not run
+7011,ftrace_init_dyn_tracefs,0109,kernel-src/kernel/trace/ftrace.c,True,trace_create_file,trace_create_file,0
+7012,ftrace_graph_write,0109,kernel-src/kernel/trace/ftrace.c,True,ftrace_graph_set_hash;trace_get_user,ftrace_graph_set_hash;trace_get_user,0
+7014,ftrace_graph_release,0109,kernel-src/kernel/trace/ftrace.c,True,__ftrace_hash_move;ftrace_graph_set_hash,__ftrace_hash_move;ftrace_graph_set_hash,0
+7015,__ftrace_graph_open,0109,kernel-src/kernel/trace/ftrace.c,True,alloc_and_copy_ftrace_hash;alloc_ftrace_hash,alloc_and_copy_ftrace_hash;alloc_ftrace_hash,0
+7016,g_start,0109,kernel-src/kernel/trace/ftrace.c,True,__g_next,__g_next,0
+7018,g_next,0109,kernel-src/kernel/trace/ftrace.c,True,__g_next,__g_next,0
+7027,ftrace_lookup_symbols,0109,kernel-src/kernel/trace/ftrace.c,True,ftrace_location;kallsyms_callback;kallsyms_on_each_symbol,ftrace_location;kallsyms_callback;kallsyms_on_each_symbol,0
+7028,kallsyms_callback,0109,kernel-src/kernel/trace/ftrace.c,True,ftrace_location,ftrace_location,0
+7066,ring_buffer_read_page,0110,kernel-src/kernel/trace/ring_buffer.c,True,rb_event_length,rb_event_length,0
+7069,rb_advance_reader,0110,kernel-src/kernel/trace/ring_buffer.c,True,rb_event_length,rb_event_length,0
+7084,rb_iter_head_event,0110,kernel-src/kernel/trace/ring_buffer.c,True,rb_event_length,rb_event_length,0
+7089,ring_buffer_free,0110,kernel-src/kernel/trace/ring_buffer.c,True,__cpuhp_state_remove_instance;rb_free_cpu_buffer,__cpuhp_state_remove_instance;rb_free_cpu_buffer,0
+7091,ring_buffer_event_length,0110,kernel-src/kernel/trace/ring_buffer.c,True,rb_event_length,rb_event_length,0
+7098,ring_buffer_discard_commit,0110,kernel-src/kernel/trace/ring_buffer.c,True,rb_event_length,rb_event_length,0
+7104,__ring_buffer_alloc,0110,kernel-src/kernel/trace/ring_buffer.c,False,alloc_buffer,,not run
+7108,rb_flush_buffer_cb,0110,kernel-src/kernel/trace/ring_buffer.c,True,ring_buffer_record_off,ring_buffer_record_off,0
+7110,rb_validate_buffer,0110,kernel-src/kernel/trace/ring_buffer.c,True,rb_event_length,rb_event_length,0
+7111,ring_buffer_print_entry_header,0111,kernel-src/kernel/trace/ring_buffer.c,False,trace_seq_printf,,not run
+7112,ring_buffer_print_page_header,0111,kernel-src/kernel/trace/ring_buffer.c,False,trace_seq_printf,,not run
+7116,ring_buffer_wait,0111,kernel-src/kernel/trace/ring_buffer.c,True,rb_watermark_hit,rb_watermark_hit,0
+7118,rb_watermark_hit,0111,kernel-src/kernel/trace/ring_buffer.c,True,ring_buffer_empty,ring_buffer_empty,0
+7125,__ring_buffer_alloc_range,0111,kernel-src/kernel/trace/ring_buffer.c,False,alloc_buffer,,not run
+7126,__ring_buffer_alloc_remote,0111,kernel-src/kernel/trace/ring_buffer.c,False,alloc_buffer,,not run
+7138,ring_buffer_map,0111,kernel-src/kernel/trace/ring_buffer.c,True,__rb_inc_dec_mapped;__rb_map_vma,__rb_inc_dec_mapped;__rb_map_vma,0
+7141,ring_buffer_map_dup,0111,kernel-src/kernel/trace/ring_buffer.c,True,__rb_inc_dec_mapped,__rb_inc_dec_mapped,0
+7142,ring_buffer_unmap,0111,kernel-src/kernel/trace/ring_buffer.c,True,__rb_inc_dec_mapped,__rb_inc_dec_mapped,0
+7144,trace_rb_cpu_prepare,0111,kernel-src/kernel/trace/ring_buffer.c,True,on_each_cpu_cond_mask;rb_allocate_cpu_buffer;rb_cpu_sync,on_each_cpu_cond_mask;rb_allocate_cpu_buffer;rb_cpu_sync,0
+7161,tracing_on,0111,kernel-src/kernel/trace/trace.c,True,ring_buffer_record_on,ring_buffer_record_on,0
+7162,tracing_off,0111,kernel-src/kernel/trace/trace.c,True,ring_buffer_record_off,ring_buffer_record_off,0
+7168,ftrace_exports,0111,kernel-src/kernel/trace/trace.c,True,rb_event_length,rb_event_length,0
+7170,__ftrace_trace_stack,0111,kernel-src/kernel/trace/trace.c,True,arch_stack_walk;stack_trace_consume_entry,arch_stack_walk;stack_trace_consume_entry,0
