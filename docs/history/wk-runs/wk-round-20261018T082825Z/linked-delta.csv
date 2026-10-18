@@ -1,0 +1,8 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources,new_linked,withdrawn,new_witness,reason
+8035,bpf_kprobe_multi_link_attach,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,WK-entry-reserved-source,1,0,0,checked source run
+9490,bpf_sock_convert_ctx_access,kernel/bpf,kernel-src/include/linux/bpf.h,False,False,False,False,WK-entry-reserved-source,1,0,0,checked source run
+9488,bpf_tcp_sock_convert_ctx_access,kernel/bpf,kernel-src/include/linux/bpf.h,False,False,False,False,WK-entry-reserved-source,1,0,0,checked source run
+9489,bpf_xdp_sock_convert_ctx_access,kernel/bpf,kernel-src/include/linux/bpf.h,False,False,False,False,WK-entry-reserved-source,1,0,0,checked source run
+8051,raw_tp_prog_is_valid_access,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,WK-entry-reserved-source,1,0,0,checked source run
+8053,raw_tp_writable_prog_is_valid_access,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,WK-entry-reserved-source,1,0,0,checked source run
+8050,tp_prog_is_valid_access,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,WK-entry-reserved-source,1,0,0,checked source run
