@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+7303,get_total_entries_cpu,1,admitted,0,,,,
+7304,tracing_trace_options_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7305,tracing_trace_options_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7306,tracing_trace_options_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7307,trace_set_options,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7308,tracing_cpumask_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7309,tracing_cpumask_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7310,tracing_set_cpumask,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,142,142,V
+7311,tracing_set_trace_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7312,tracing_set_trace_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7313,tracing_set_tracer,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7314,show_traces_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,15,V
+7315,t_start.7627,1,rejected,-22,loop_bound: infinite loop detected at insn #,121,121,U
+7316,t_stop.7628,1,admitted,0,,,,
+7317,t_next.7629,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,151,151,U
+7318,t_show.7630,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",68,68,V
+7319,trace_array_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7320,__remove_instance,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7321,mod_addr_comp,1,admitted,0,,,,
+7322,register_ftrace_export,1,rejected,-13,other: pointer store: stored value is untrusted or expired,98,98,V
+7323,ftrace_dump,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7324,ftrace_dump_one,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7325,trace_array_find,1,rejected,-13,memory_bounds: access beyond BTF type bounds,13,13,V
+7326,trace_init_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7327,trace_printk_seq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7328,__initstub__kmod_trace__605_10017_late_trace_init7s,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7329,late_trace_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7330,tracing_set_default_clock,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7331,__initstub__kmod_trace__601_9253_tracer_init_tracefs5,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7332,tracer_init_tracefs,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7333,tracer_init_tracefs_work_func,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7334,create_trace_instances,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7335,update_tracer_options,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7336,instance_mkdir,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7337,instance_rmdir,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7338,tracing_read_dyn_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7339,tracing_readme_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7340,tracing_thresh_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7341,tracing_thresh_write,1,rejected,-13,other: # type=scalar expected=fp,38,38,V
+7342,tracing_nsecs_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7343,__initstub__kmod_trace__599_9083_trace_eval_sync7s,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7344,__initstub__kmod_trace__597_9073_trace_eval_init4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7345,trace_eval_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7346,eval_map_work_func,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7347,__initstub__kmod_trace__451_175_init_trace_sysctls4,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+7348,tracepoint_printk_sysctl,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7349,ftrace_dump_on_oops_enabled,1,admitted,0,,,,
+7350,ns2usecs,1,admitted,0,,,,
+7351,trace_set_ring_buffer_expanded,1,rejected,-22,other: same insn cannot be used with different pointers,9,9,V
+7352,tracing_check_open_get_tr,1,admitted,0,,,,
+7353,ftrace_now,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+7354,tracing_is_enabled,1,admitted,0,,,,
+7355,tracer_tracing_on,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7356,tracer_tracing_off,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7357,tracer_tracing_disable,1,rejected,-13,other: pointer store: destination is not writable,13,13,V
+7358,tracer_tracing_enable,1,rejected,-13,other: pointer store: destination is not writable,13,13,V
+7359,disable_trace_on_warning,0,not_compiled,,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,,,P
+7360,tracer_tracing_is_on,1,admitted,0,,,,
+7361,nsecs_to_usecs,1,admitted,0,,,,
+7362,trace_clock_in_ns,1,admitted,0,,,,
+7363,trace_parser_get_init,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',8,8,V
+7364,trace_parser_put,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+7365,trace_get_user,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,212,212,V
+7366,register_tracer,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P

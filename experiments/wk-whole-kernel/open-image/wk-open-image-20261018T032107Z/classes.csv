@@ -1,38 +1,38 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1473,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,964,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,412,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,394,V
-ownership: # must be referenced or trusted,323,U
+native-boundary: outside original function lacks a checked native binding,1491,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,979,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,416,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,396,V
+ownership: # must be referenced or trusted,324,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,146,V
-other: pointer store: destination is not writable,112,V
+other: pointer store: destination is not writable,114,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",110,V
 unresolved_symbol: unresolved extern or call binding,90,P
 pointer_provenance: # invalid mem access 'scalar',85,V
-other: # type=scalar expected=fp,82,V
+other: # type=scalar expected=fp,83,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,60,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),58,V
-other: # cannot write into rdonly_untrusted_mem,42,V
-memory_bounds: access beyond BTF type bounds,40,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",38,V
+other: # cannot write into rdonly_untrusted_mem,43,V
+memory_bounds: access beyond BTF type bounds,41,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",39,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,34,U
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",34,V
 btf_metadata: pointer store: stored value is not a BTF pointer,33,V
 codegen: unsupported argument ABI,33,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",31,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",32,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,30,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",29,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,25,V
 other: # is ptr_<type> invalid negative access: off=-#,23,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),23,V
-other: pointer store: stored value is untrusted or expired,20,V
+other: pointer store: stored value is untrusted or expired,21,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,15,V
-pointer_provenance: # invalid mem access '<symbol>',14,V
+pointer_provenance: # invalid mem access '<symbol>',15,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 assembly: pointer exchange requires source alignment and typed pointer storage,13,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,13,V
-ownership: Unreleased reference id=# alloc_insn=#,12,U
+ownership: Unreleased reference id=# alloc_insn=#,13,U
 codegen: BPF stack limit exceeded,11,U
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),11,V
 other: # is not a scalar,9,V
@@ -64,6 +64,7 @@ other: kernel function free_percpu args## pointer type UNKNOWN  is not supported
 other: pointer store: immediate is not a nullable null pointer,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
+assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P
 assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 call_structure: recursive call,2,SC
@@ -92,7 +93,6 @@ stack: invalid write to stack # off=# size=#,2,U
 assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P
 assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,P
 assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P
-assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,1,P
 assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V
 assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,P
 "assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
@@ -102,6 +102,8 @@ codegen: aggregate returns are not supported,1,V
 global_linkage: callback function not static,1,V
 lock_state: kernel function __wake_up_common_lock args## pointer type UNKNOWN  is not supported,1,U
 lock_state: kernel function rcu_poll_gp_seq_start_unlocked args## pointer type INT unsigned long is no,1,U
+loop_bound: infinite loop detected at insn #,1,U
+memory_alignment: misaligned access off (#; #)+# size #,1,V
 memory_bounds: access beyond the end of member flags (mend:#) in struct kthread_worker with off # size #,1,V
 memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,1,V
 memory_bounds: access beyond the end of member microcode (mend:#) in struct cpuinfo_x86 with off # size #,1,V
@@ -132,6 +134,7 @@ other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supp
 other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,1,V
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
+other: same insn cannot be used with different pointers,1,V
 other: variable ? access var_off=(#; #) disallowed,1,V
 pointer_provenance: # bitwise operator &= on pointer prohibited,1,V
 "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1,V
