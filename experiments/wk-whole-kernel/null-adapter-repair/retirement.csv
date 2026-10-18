@@ -1,0 +1,17 @@
+scope,path,regular_files,allocated_bytes_removed,compressed_inputs_retained,canonical_files_removed
+pushed scoped build,.build/wk-null-adapter-repair-current,1047,38744064,results/wk-null-adapter-repair-20261018T043943Z/replay-inputs.zip,0
+archived load/intermediate inputs,results/wk-null-adapter-repair-20261018T043943Z/derived,35,6000640,results/wk-null-adapter-repair-20261018T043943Z/replay-inputs.zip,0
+archived load/intermediate inputs,results/wk-null-adapter-repair-20261018T043943Z/load-objects,14,1396736,results/wk-null-adapter-repair-20261018T043943Z/replay-inputs.zip,0
+older pushed scoped raw payload,results/wk-published-contract-replay-20261018T035329Z/field-authority.tsv.gz,1,2670592,results/wk-published-contract-replay-20261018T035329Z/replay-inputs.zip,0
+older pushed scoped raw payload,results/wk-published-contract-replay-20261018T035329Z/independent-table-replay.log.gz,1,4096,results/wk-published-contract-replay-20261018T035329Z/replay-inputs.zip,0
+older pushed scoped raw payload,results/wk-published-contract-replay-20261018T035329Z/post-retirement-table-replay.log.gz,1,4096,results/wk-published-contract-replay-20261018T035329Z/replay-inputs.zip,0
+older pushed scoped raw payload,results/wk-published-contract-replay-20261018T035329Z/per-function.jsonl.gz,1,4096,results/wk-published-contract-replay-20261018T035329Z/replay-inputs.zip,0
+older pushed scoped raw payload,results/wk-published-contract-replay-20261018T035329Z/cache-metrics.json.gz,1,4096,results/wk-published-contract-replay-20261018T035329Z/replay-inputs.zip,0
+older pushed scoped raw payload,results/wk-published-contract-replay-20261018T035329Z/host,56,2187264,results/wk-published-contract-replay-20261018T035329Z/replay-inputs.zip,0
+older pushed scoped raw payload,results/wk-published-contract-replay-20261018T035329Z/verdict-cache-inputs.json.gz,1,4096,results/wk-published-contract-replay-20261018T035329Z/replay-inputs.zip,0
+older pushed scoped raw payload,results/wk-published-contract-replay-20261018T035329Z/kvm,3,114688,results/wk-published-contract-replay-20261018T035329Z/replay-inputs.zip,0
+older pushed scoped raw payload,results/wk-published-contract-replay-20261018T035329Z/retired-artifact-replay.log.gz,1,4096,results/wk-published-contract-replay-20261018T035329Z/replay-inputs.zip,0
+older pushed scoped raw payload,results/wk-published-contract-replay-20261018T035329Z/link,16,65536,results/wk-published-contract-replay-20261018T035329Z/replay-inputs.zip,0
+older pushed scoped raw payload,results/wk-published-contract-replay-20261018T035329Z/older-task-dup3-table-replay.log.gz,1,4096,results/wk-published-contract-replay-20261018T035329Z/replay-inputs.zip,0
+older pushed scoped raw payload,results/wk-published-contract-replay-20261018T035329Z/retirement-plan.json.gz,1,4096,results/wk-published-contract-replay-20261018T035329Z/replay-inputs.zip,0
+older pushed scoped raw payload,results/wk-published-contract-replay-20261018T035329Z/retirement-result.json.gz,1,4096,results/wk-published-contract-replay-20261018T035329Z/replay-inputs.zip,0
