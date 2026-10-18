@@ -1,7 +1,7 @@
 cause,functions,owner
 native-boundary: outside original function lacks a checked native binding,2639,P
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1119,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,633,U
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,697,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,516,V
 ownership: # must be referenced or trusted,382,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,196,V
