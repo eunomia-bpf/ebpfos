@@ -136,3 +136,14 @@ llc emits the admitted object. All23 preceding target objects and authority
 remain exact. [Unchanged inputs](unshare-data/unchanged-inputs.csv).
 Inputs/outputs are archived before expanded duplicate retirement; retained
 execution/source images stay under the task-sleeping/cpu-arrivals run directories.
+
+## Pushed evidence and duplicate retirement
+
+After `943d03dea` reached origin/main, retired523 owned expanded
+build/raw files (13,230,080 allocated bytes). Both replay ZIPs pass
+CRC and all nine retained archive/canonical/image files stay byte-identical.
+Expanded KVM/code citations above are historical; their complete contents remain
+in outputs.zip. Two RT build roots remain. The inventory, plan and receipt are
+retained under the raw run's `cleanup/`.
+[Removed roots](unshare-data/cleanup.csv),
+[Retained artifacts](unshare-data/retained.csv).
