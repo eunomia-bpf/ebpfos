@@ -35,13 +35,27 @@ atomic_dec_and_mutex_lock,4981,kernel-src/kernel/locking/mutex.c,False,False,Fal
 bad_inode_readlink,13549,kernel-src/fs/bad_inode.c,False,True,False,other module,WK-caller-input-replay
 bpf_dummy_read,8447,kernel-src/kernel/bpf/syscall.c,False,False,False,other module,WK-entry-abi-refresh
 bpf_dummy_write,8448,kernel-src/kernel/bpf/syscall.c,False,False,False,other module,WK-entry-abi-refresh
+bus_register_notifier,18680,kernel-src/drivers/base/bus.c,False,False,False,other module,RT-gap-batch-02
+bus_unregister_notifier,18676,kernel-src/drivers/base/bus.c,False,False,False,other module,RT-gap-batch-02
+cache_disable,1455,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,other module,RT-gap-batch-02
+cache_enable,1456,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,other module,RT-gap-batch-02
 cdev_put,12998,kernel-src/fs/char_dev.c,False,True,False,other module,WK-ready-entry-round4
+component_master_is_bound,18459,kernel-src/drivers/base/component.c,False,False,False,other module,RT-gap-batch-02
 cond_tick_broadcast_enter,4560,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 cond_tick_broadcast_exit,4561,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
+core_get_val,20141,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-gap-batch-02
+cpufreq_disable_fast_switch,19962,kernel-src/drivers/cpufreq/cpufreq.c,False,False,False,other module,RT-gap-batch-02
+cpufreq_driver_resolve_freq,19960,kernel-src/drivers/cpufreq/cpufreq.c,False,False,False,other module,RT-gap-batch-02
+cpufreq_driver_target,19959,kernel-src/drivers/cpufreq/cpufreq.c,False,False,False,other module,RT-gap-batch-02
+cpufreq_generic_init,19956,kernel-src/drivers/cpufreq/cpufreq.c,False,False,False,other module,RT-gap-batch-02
+cpufreq_gov_performance_limits,19989,kernel-src/drivers/cpufreq/cpufreq_performance.c,False,False,False,other module,RT-gap-batch-02
 cpuset_cpumask_can_shrink,4430,kernel-src/kernel/sched/core.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 default_read_file,15016,kernel-src/fs/tracefs/inode.c,False,False,False,other module,WK-entry-abi-refresh
 default_write_file,15017,kernel-src/fs/tracefs/inode.c,False,False,False,other module,WK-entry-abi-refresh
 dequeue_task_dl,4635,kernel-src/kernel/sched/deadline.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
+device_links_read_lock,18618,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-02
+device_links_supplier_sync_state_pause,18624,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-02
+device_set_node,18523,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-02
 do_proc_uint_conv_pipe_maxsz,13083,kernel-src/fs/pipe.c,False,True,False,other module,WK-ready-entry-round7
 fileattr_fill_flags,14401,kernel-src/fs/file_attr.c,False,True,False,other module,WK-ready-entry-round4
 fileattr_fill_xflags,14400,kernel-src/fs/file_attr.c,False,True,False,other module,WK-ready-entry-round4

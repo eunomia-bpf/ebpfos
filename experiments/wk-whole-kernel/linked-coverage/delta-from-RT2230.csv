@@ -93,6 +93,10 @@ addition,bpf_get_current_pid_tgid,False,False,False,RT-batch-38,former RT2230 he
 addition,bpf_map_put_with_uref,False,False,False,RT-batch-38,former RT2230 headline
 addition,bpf_map_sum_elem_count,False,False,False,RT-batch-38,former RT2230 headline
 addition,bpf_user_rnd_u32,False,False,False,RT-batch-38,former RT2230 headline
+addition,bus_register_notifier,False,False,False,RT-gap-batch-02,former RT2230 headline
+addition,bus_unregister_notifier,False,False,False,RT-gap-batch-02,former RT2230 headline
+addition,cache_disable,False,False,False,RT-gap-batch-02,former RT2230 headline
+addition,cache_enable,False,False,False,RT-gap-batch-02,former RT2230 headline
 addition,can_request_irq,False,False,False,RT-batch-38,former RT2230 headline
 addition,cap_task_fix_setuid,False,False,False,RT-batch-38,former RT2230 headline
 addition,cdev_put,False,True,False,WK-ready-entry-round4,former RT2230 headline
@@ -102,6 +106,7 @@ addition,clockevents_program_event,False,False,True,RT-batch-38,former RT2230 he
 addition,clockevents_shutdown,False,False,False,RT-batch-38,former RT2230 headline
 addition,clockevents_switch_state,False,False,False,RT-batch-38,former RT2230 headline
 addition,clocksource_watchdog_kthread,False,False,False,RT-batch-38,former RT2230 headline
+addition,component_master_is_bound,False,False,False,RT-gap-batch-02,former RT2230 headline
 addition,cond_synchronize_rcu,False,False,False,RT-batch-38,former RT2230 headline
 addition,cond_synchronize_rcu_expedited,False,False,False,RT-batch-38,former RT2230 headline
 addition,cond_synchronize_rcu_expedited_full,False,False,False,RT-batch-38,former RT2230 headline
@@ -113,10 +118,16 @@ addition,console_list_unlock,False,False,False,RT-batch-38,former RT2230 headlin
 addition,console_srcu_read_lock,False,False,False,RT-batch-38,former RT2230 headline
 addition,console_suspend,False,False,False,RT-batch-38,former RT2230 headline
 addition,context_equiv,False,False,False,RT-batch-38,former RT2230 headline
+addition,core_get_val,False,False,False,RT-gap-batch-02,former RT2230 headline
 addition,cppc_allow_fast_switch,False,False,False,RT-batch-38,former RT2230 headline
 addition,cppc_perf_ctrs_in_pcc_cpu,False,False,False,RT-batch-38,former RT2230 headline
 addition,cpu_stop_park,False,False,False,RT-batch-38,former RT2230 headline
 addition,cpu_stop_should_run,False,False,False,RT-batch-38,former RT2230 headline
+addition,cpufreq_disable_fast_switch,False,False,False,RT-gap-batch-02,former RT2230 headline
+addition,cpufreq_driver_resolve_freq,False,False,False,RT-gap-batch-02,former RT2230 headline
+addition,cpufreq_driver_target,False,False,False,RT-gap-batch-02,former RT2230 headline
+addition,cpufreq_generic_init,False,False,False,RT-gap-batch-02,former RT2230 headline
+addition,cpufreq_gov_performance_limits,False,False,False,RT-gap-batch-02,former RT2230 headline
 addition,cpus_peek_for_pending_ipi,False,False,False,RT-batch-38,former RT2230 headline
 addition,cpuset_cpumask_can_shrink,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
 addition,create_init_stack_vma,False,False,True,RT-batch-38,former RT2230 headline
@@ -127,6 +138,9 @@ addition,default_write_file,False,False,False,WK-entry-abi-refresh,former RT2230
 addition,defer_free_barrier,False,False,False,RT-batch-38;WK-ready-entry-round3,former RT2230 headline
 addition,dequeue_task_dl,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
 addition,dev_is_pnp,False,False,False,RT-batch-38,former RT2230 headline
+addition,device_links_read_lock,False,False,False,RT-gap-batch-02,former RT2230 headline
+addition,device_links_supplier_sync_state_pause,False,False,False,RT-gap-batch-02,former RT2230 headline
+addition,device_set_node,False,False,False,RT-gap-batch-02,former RT2230 headline
 addition,devpts_new_index,False,False,False,RT-batch-38;WK-ready-entry-round5,former RT2230 headline
 addition,dma_direct_free_pages,False,False,False,RT-batch-38,former RT2230 headline
 addition,do_proc_uint_conv_pipe_maxsz,False,True,False,WK-ready-entry-round7,former RT2230 headline
