@@ -182,7 +182,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4342,cpu_attach_domain,1,rejected,-13,memory_bounds: access beyond BTF type bounds,27,27,U / V,,,
 3812,cpu_curr_snapshot,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),56,56,P / V,,,
 3978,cpu_idle_poll,1,admitted,-22,,,86,,native_entry: physical_result_register,P/RT,results/wk-ready-entry-round2-20261017T180225Z/prepare
-3995,cpu_startup_entry,1,not_checked,-2,dependency not compiled,,,P / U / V / SC,,,
 3924,cpu_util,1,admitted,0,,,,,,,
 4047,cpudl_cleanup,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,10,10,U / V,,,
 4042,cpudl_clear,1,rejected,-22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,34,34,U / V,,,
@@ -251,7 +250,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4338,free_sched_domains,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,P / V,,,
 4303,get_avenrun,1,admitted,0,,,,,native_entry: argument contract unavailable,P/V,results/wk-ready-entry-round2-20261017T180225Z/prepare
 4273,get_next_freq,1,rejected,-22,ownership: # must be referenced or trusted,37,37,U / V,,,
-4153,get_params,1,admitted,-22,,,55,,entry_context: bare native entry closure unsupported,P/RT,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-6
 4075,get_prio_dl,1,admitted,-13,,,18,,entry_context: bare native entry closure unsupported,P/RT,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-7
 4006,get_push_task,1,rejected,-13,other: pointer store: destination is not writable,20,20,U / V,,,
 4232,housekeeping_affine,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,32,U / V,,,
@@ -329,7 +327,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4091,push_dl_task,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,4,U / V,,,
 4002,push_rt_task,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,352,352,U / V,,,
 3756,put_prev_set_next_task,1,rejected,-13,other: pointer store: stored value is untrusted or expired,21,21,U / V,,,
-4062,put_prev_task_dl,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,10,U / V,,,
 3887,put_prev_task_fair,1,rejected,-22,ownership: # must be referenced or trusted,63,63,U / V,,,
 4015,put_prev_task_rt,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,15,U / V,,,
 4357,put_prev_task_stop,1,rejected,-13,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",15,15,U / V,,,

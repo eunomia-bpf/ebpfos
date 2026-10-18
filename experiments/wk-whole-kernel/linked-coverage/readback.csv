@@ -239,6 +239,12 @@ WK-ready-scheduler,decoded_nonzero_targets,8
 WK-ready-scheduler,controller_errors,0
 WK-ready-scheduler,normal_restored,1
 WK-ready-scheduler,failure_restored,1
+P-binding-class-20261018,functions,194
+P-binding-class-20261018,entry_byte_checks,1940
+P-binding-class-20261018,decoded_nonzero_targets,1552
+P-binding-class-20261018,controller_errors,0
+P-binding-class-20261018,normal_restored,194
+P-binding-class-20261018,failure_restored,194
 P-cold-entry-selection-20261017,functions,12
 P-cold-entry-selection-20261017,entry_byte_checks,192
 P-cold-entry-selection-20261017,decoded_nonzero_targets,72

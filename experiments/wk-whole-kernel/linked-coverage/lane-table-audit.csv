@@ -1,4 +1,6 @@
 function_table,flag,linked_names,already_in_union,withheld_earlier_P_contexts,unaccounted
+experiments/p-asm-files/binding-class-20261018/live/candidates.csv,linked,194,194,,
+experiments/p-asm-files/binding-class-20261018/live/functions.csv,linked,194,194,,
 experiments/p-asm-files/boundary-contract-composition-20261017/scheduler-links.csv,linked_together,9,9,,
 experiments/p-asm-files/cold-entry-selection-20261017/live/functions.csv,linked,12,12,,
 experiments/p-asm-files/configured-source-scopes-20261017/scheduler-links.csv,linked_together,9,9,,

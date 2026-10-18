@@ -293,7 +293,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 3992,cpu_idle_poll_ctrl,1,admitted,0,,,,,True,True
 3994,cpu_in_idle,1,admitted,0,,,,,True,True
 4329,cpu_smt_flags,1,admitted,0,,,,,True,True
-3995,cpu_startup_entry,1,not_checked,-2,dependency not compiled,,,P / U / V / SC,False,False
+3995,cpu_startup_entry,1,not_checked,-2,dependency not compiled,,,P / U / V / SC,True,False
 3924,cpu_util,1,admitted,0,,,,,False,False
 3943,cpu_util_cfs,1,admitted,0,,,,,True,True
 3944,cpu_util_cfs_boost,1,admitted,0,,,,,True,True
@@ -399,7 +399,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4338,free_sched_domains,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,P / V,False,False
 4303,get_avenrun,1,admitted,0,,,,,False,False
 4273,get_next_freq,1,rejected,-22,ownership: # must be referenced or trusted,37,37,U / V,False,False
-4153,get_params,1,admitted,-22,,,55,,False,False
+4153,get_params,1,admitted,-22,,,55,,True,False
 4075,get_prio_dl,1,admitted,-13,,,18,,False,False
 4006,get_push_task,1,rejected,-13,other: pointer store: destination is not writable,20,20,U / V,False,False
 3902,get_rr_interval_fair,1,admitted,0,,,,,True,True
@@ -524,7 +524,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4002,push_rt_task,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,352,352,U / V,False,False
 4031,push_rt_tasks,1,admitted,-13,,,361,,True,True
 3756,put_prev_set_next_task,1,rejected,-13,other: pointer store: stored value is untrusted or expired,21,21,U / V,False,False
-4062,put_prev_task_dl,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,10,U / V,False,False
+4062,put_prev_task_dl,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,10,U / V,True,False
 3887,put_prev_task_fair,1,rejected,-22,ownership: # must be referenced or trusted,63,63,U / V,False,False
 4170,put_prev_task_idle,1,rejected,-13,other: pointer store: destination is not writable,24,24,U / V,True,True
 4015,put_prev_task_rt,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,15,U / V,False,False
