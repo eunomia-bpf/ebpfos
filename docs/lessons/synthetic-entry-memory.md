@@ -59,6 +59,18 @@ allocation cannot repair that real-object obligation. Compressed raw:
 
 The source body and its input authority are separate parts of the checked program. A fake entry can hide source-valid memory facts or supply private storage that the real caller does not use. An outer allocation also cannot establish the authority of a loaded nested pointer.
 
+The [October18 published-interface replay/CSVs](../../experiments/wk-whole-kernel/published-contract-replay/analysis.md)
+keeps each final source body unchanged across two modes of the same driver.
+Prediction replaces task_rq_unlock's two published untrusted inputs with
+trusted/nullable tags and admits; preserving its source interface rejects
+the native unlock's trust obligation. All other seven pairs have identical
+objects/verdicts. One KVM guest supplies12 new loads and4 exact cached
+receipts; all16 triplets independently replay. A diagnostic caller may
+describe inputs, but must not strengthen an already-published global
+precondition and then report that altered interface as original admission.
+Keep the historical prediction census scoped and the existing preservation
+repair enabled; this example does not quantify all affected historical bodies.
+
 ## Options and trade-offs
 
 The [October 14 counted-byte diagnostic/CSV](../../experiments/v-verifier/COUNTED-BYTE-WRITER-STOP-20261014.md)

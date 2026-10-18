@@ -1,0 +1,15 @@
+arm,metric,value
+prediction,prepared,8
+prediction,own_body_admitted,8
+prediction,full_load_admitted,8
+prediction,all_ebpf_closure,unmeasured
+published,prepared,8
+published,own_body_admitted,7
+published,full_load_admitted,7
+published,all_ebpf_closure,unmeasured
+both,stock_load_executed,12
+both,stock_load_reused,4
+both,elapsed_cache_scope_seconds,28.382977105677128
+both,new_guest_boots,1
+both,source_body_diffs_pass,16
+both,independent_receipts_replayed,16

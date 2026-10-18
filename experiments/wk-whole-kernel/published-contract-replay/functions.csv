@@ -1,0 +1,17 @@
+load_id,function,arm,compiled,own_body_verdict,full_load_admitted,all_ebpf_closure,own_pc,own_message,load_pc,receipt_archive,verdict_cached,interfaces_match_source
+0,activate_task,prediction,True,admitted,True,unmeasured,,,,0.tar.gz,False,True
+1,activate_task,published,True,admitted,True,unmeasured,,,,0.tar.gz,False,True
+2,task_rq_unlock,prediction,True,admitted,True,unmeasured,,,,0.tar.gz,False,False
+3,task_rq_unlock,published,True,rejected,False,unmeasured,21,R1 must be referenced or trusted,21,0.tar.gz,False,True
+4,enqueue_task,prediction,True,admitted,True,unmeasured,,,,0.tar.gz,False,True
+5,enqueue_task,published,True,admitted,True,unmeasured,,,,0.tar.gz,False,True
+6,dequeue_task,prediction,True,admitted,True,unmeasured,,,,0.tar.gz,False,True
+7,dequeue_task,published,True,admitted,True,unmeasured,,,,0.tar.gz,False,True
+8,deactivate_task,prediction,True,admitted,True,unmeasured,,,,0.tar.gz,False,True
+9,deactivate_task,published,True,admitted,True,unmeasured,,,,0.tar.gz,False,True
+10,switching_from_fair,prediction,True,admitted,True,unmeasured,,,,0.tar.gz,False,True
+11,switching_from_fair,published,True,admitted,True,unmeasured,,,,0.tar.gz,False,True
+12,__cond_resched_lock,prediction,True,admitted,True,unmeasured,,,,cached.tar.gz,True,True
+13,__cond_resched_lock,published,True,admitted,True,unmeasured,,,,cached.tar.gz,True,True
+14,nr_running,prediction,True,admitted,True,unmeasured,,,,cached.tar.gz,True,True
+15,nr_running,published,True,admitted,True,unmeasured,,,,cached.tar.gz,True,True

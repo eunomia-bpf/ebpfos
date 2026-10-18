@@ -67,6 +67,7 @@ The same runtime358 image,4 CPUs/4GiB and unchanged limits are used. No canonica
         unit=folder/'source.bc';unit.write_bytes(gzip.decompress((CURRENT/'units'/f'{index}.bc.gz').read_bytes()))
         pack(raw/'derived'/f'{index}-source.bc.gz',unit.read_bytes())
         source_object=folder/'source.o';source_object.write_bytes(gzip.decompress((CURRENT/'objects'/f'{index}.o.gz').read_bytes()))
+        pack(raw/'derived'/f'{index}-source.o.gz',source_object.read_bytes())
         original=BTF(source_object);source_graphs=original.functions();original.close()
         text=command(raw,f'host/{index}-disassemble',['llvm-dis-18',unit,'-o','-']).decode()
         definitions=re.findall(r'^define .*?@([^ (]+)\(',text,re.M)
@@ -88,7 +89,7 @@ The same runtime358 image,4 CPUs/4GiB and unchanged limits are used. No canonica
         for name in ['driver','bpf-codegen','loader','result-codec']:z.write(BUILD/name,'tools/'+name)
         for p in HERE.glob('*.py'):z.write(p,'readers/'+p.name)
         z.write(HERE.parent/'caller-input-replay/contract_readback.py','readers/contract_readback.py')
-    (raw/'field-authority.tsv.gz').symlink_to(CURRENT/'field-authority.tsv.gz')
+    (raw/'field-authority.tsv.gz').write_bytes((CURRENT/'field-authority.tsv.gz').read_bytes())
     state['phase']='16 object preparations complete; original bodies unchanged; KVM pending';STATE.write_text(json.dumps(state))
     print(json.dumps(state),flush=True)
 

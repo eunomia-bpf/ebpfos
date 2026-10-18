@@ -1,0 +1,17 @@
+load_id,arm,function,raw_function,subprogram,verdict,message,instruction
+0,prediction,activate_task,__wk_btf_61637469766174655f7461736b,1,admitted,,
+1,published,activate_task,__wk_btf_61637469766174655f7461736b,1,admitted,,
+2,prediction,task_rq_unlock,__wk_btf_7461736b5f72715f756e6c6f636b,1,admitted,,
+3,published,task_rq_unlock,__wk_btf_7461736b5f72715f756e6c6f636b,1,rejected,R1 must be referenced or trusted,21
+4,prediction,enqueue_task,__wk_btf_656e71756575655f7461736b,1,admitted,,
+5,published,enqueue_task,__wk_btf_656e71756575655f7461736b,1,admitted,,
+6,prediction,dequeue_task,__wk_btf_646571756575655f7461736b,1,admitted,,
+7,published,dequeue_task,__wk_btf_646571756575655f7461736b,1,admitted,,
+8,prediction,deactivate_task,__wk_btf_646561637469766174655f7461736b,1,admitted,,
+9,published,deactivate_task,__wk_btf_646561637469766174655f7461736b,1,admitted,,
+10,prediction,switching_from_fair,__wk_btf_737769746368696e675f66726f6d5f66616972,1,admitted,,
+11,published,switching_from_fair,__wk_btf_737769746368696e675f66726f6d5f66616972,1,admitted,,
+12,prediction,__cond_resched_lock,__wk_btf_5f5f636f6e645f726573636865645f6c6f636b,1,admitted,,
+13,published,__cond_resched_lock,__wk_btf_5f5f636f6e645f726573636865645f6c6f636b,1,admitted,,
+14,prediction,nr_running,__wk_btf_6e725f72756e6e696e67,1,admitted,,
+15,published,nr_running,__wk_btf_6e725f72756e6e696e67,1,admitted,,
