@@ -1,0 +1,8 @@
+scope,checks,result
+old first-pass counterexample,7,pass
+revised inference and idempotence,7,pass
+existing frozen-source contract controls,130,pass
+current-source inference and idempotence,7,pass
+current-source contract controls,130,pass
+launch isolation host controls,6,pass
+paired before objects and authority,10,pass

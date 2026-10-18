@@ -1,0 +1,5 @@
+function,instruction,globals,saved_own,saved_stop,new_rule_needed,read_promotion
+pat_get_cache_mode,27,.str.13.3228;.str.14.3223;.str.15.3224;.str.16.3225;.str.17.3226;.str.18.3227,admitted,,False,0
+btf_show_name,403,.str.141.10685;.str.142.10686;.str.144.10688;.str.42.25288,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,False,0
+resource_string,98,default_dec_spec;resource_string.bus_spec;resource_string.io_spec;resource_string.mem_spec,not_compiled,native-boundary: outside original function lacks a checked native binding,False,0
+resource_string,108,default_dec_spec;resource_string.bus_spec;resource_string.io_spec;resource_string.mem_spec,not_compiled,native-boundary: outside original function lacks a checked native binding,False,0

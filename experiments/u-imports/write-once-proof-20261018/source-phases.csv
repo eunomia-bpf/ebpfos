@@ -1,0 +1,4 @@
+global_name,section,constant,local,direct_reads,direct_source_writes,source_init_text_writes,address_terminals,analysis_limit,closed_read_fact,read_promotion
+__use_tsc,.data..ro_after_init,False,True,5,1,1,0,False,False,0
+__futex_data,.data..read_mostly,False,True,3,3,3,0,False,False,0
+cpu_number,.data..percpu..hot..cpu_number,False,False,0,1,1,799,False,False,0

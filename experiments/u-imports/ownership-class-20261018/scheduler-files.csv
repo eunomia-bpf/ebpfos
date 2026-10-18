@@ -1,0 +1,12 @@
+source,selected,before_complete,after_complete,new_links
+kernel-src/kernel/sched/core.c,4,0,0,0
+kernel-src/kernel/sched/cpufreq_schedutil.c,2,0,0,0
+kernel-src/kernel/sched/cputime.c,1,0,0,0
+kernel-src/kernel/sched/deadline.c,12,0,0,0
+kernel-src/kernel/sched/fair.c,7,0,0,0
+kernel-src/kernel/sched/isolation.c,1,0,0,0
+kernel-src/kernel/sched/rt.c,1,0,0,0
+kernel-src/kernel/sched/sched.h,2,2,2,0
+kernel-src/kernel/sched/stop_task.c,1,0,0,0
+kernel-src/kernel/sched/syscalls.c,2,0,0,0
+kernel-src/kernel/sched/topology.c,1,0,0,0

@@ -1,0 +1,4 @@
+scope,denominator,before,added,after,baseline_commit
+whole image,20965,3378,1,3379,0786321b6d2df775e8372ccca6a53dc5bcba2bc4
+kernel/sched,827,299,0,299,0786321b6d2df775e8372ccca6a53dc5bcba2bc4
+BusyBox,1012,165,0,165,0786321b6d2df775e8372ccca6a53dc5bcba2bc4

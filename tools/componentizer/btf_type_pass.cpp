@@ -2738,18 +2738,24 @@ struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if(!path)report_fatal_error("native object arguments require EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());
-    DIBuilder debug(module,true);
-    auto *file=debug.createFile("matching-image-object-arguments","/");
-    DebugTypes descriptions(types,debug,file,true);
-    unsigned count=ebpfos::native_set::describeForwardedTrustedArguments(module,types,
-        [&](unsigned id)->DIType * {
-          auto *type=descriptions.get(id);
-          return descriptions.supported ? type : nullptr;
-        });
-    debug.finalize();
-    // Establish nominal input obligations before read outlining or callback
-    // storage can erase the source pointer loads that require them.
-    count+=typedObjectParameters(module,types);
+    // Nominal read descriptions can expose a native consumer's stronger
+    // requirement. Settle both analyses before outlining or callback capture
+    // hides the caller's original uses. Each change only adds a caller
+    // obligation; the ordinary verifier still checks every actual argument.
+    unsigned count=0,changed;
+    do {
+      DIBuilder debug(module,true);
+      auto *file=debug.createFile("matching-image-object-arguments","/");
+      DebugTypes descriptions(types,debug,file,true);
+      changed=ebpfos::native_set::describeForwardedTrustedArguments(module,types,
+          [&](unsigned id)->DIType * {
+            auto *type=descriptions.get(id);
+            return descriptions.supported ? type : nullptr;
+          });
+      debug.finalize();
+      changed+=typedObjectParameters(module,types);
+      count+=changed;
+    } while(changed);
     if(verifyModule(module,&errs()))report_fatal_error("invalid native object arguments");
     outs()<<json::Value(json::Object{{"native_object_arguments",count},{"restored_native_calls",restored}})<<'\n';
     // Nullable forwarding may also preserve a pointer selection as control

@@ -1,0 +1,9 @@
+function,status,reason
+task_rq_unlock.4934,native,emit: 1
+task_rq_unlock,native,native-entry: no_entry_trace_site
+__trace_event_discard_commit,native,emit: 1
+atomic_dec_and_raw_lock,native,native-entry: no_entry_trace_site
+perf_swevent_overflow,emitted,
+atomic_dec_and_lock,native,native-entry: no_entry_trace_site
+_atomic_dec_and_raw_lock_irqsave,native,native-entry: no_entry_trace_site
+_atomic_dec_and_lock_irqsave,native,native-entry: no_entry_trace_site

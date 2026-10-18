@@ -1,0 +1,8 @@
+cause,functions
+ownership: # must be referenced or trusted,915
+admitted,8
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,1
+other: # type=scalar expected=fp,1
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",1
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,1
+other: # cannot write into rdonly_untrusted_mem,1

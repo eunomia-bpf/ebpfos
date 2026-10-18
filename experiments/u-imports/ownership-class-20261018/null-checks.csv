@@ -1,0 +1,6 @@
+function,before_checks,after_checks,new_checks,per_call_cost
+perf_swevent_overflow,0,0,0,unmeasured
+perf_swevent_overflow.bounded.step,3,3,0,unmeasured
+perf_swevent_overflow.bounded.callback,3,3,0,unmeasured
+perf_swevent_overflow.bounded.group1,1,1,0,unmeasured
+perf_swevent_overflow.bounded.group2,1,1,0,unmeasured
