@@ -1,40 +1,40 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1714,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1034,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,433,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,424,V
-ownership: # must be referenced or trusted,347,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,151,V
+native-boundary: outside original function lacks a checked native binding,1737,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1036,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,437,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,426,V
+ownership: # must be referenced or trusted,349,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,152,V
+pointer_provenance: # invalid mem access 'scalar',115,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",114,V
 other: pointer store: destination is not writable,114,V
-pointer_provenance: # invalid mem access 'scalar',102,V
-unresolved_symbol: unresolved extern or call binding,94,P
-other: # type=scalar expected=fp,91,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),60,V
+unresolved_symbol: unresolved extern or call binding,95,P
+other: # type=scalar expected=fp,94,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),61,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,60,V
 memory_bounds: access beyond BTF type bounds,59,V
 other: # cannot write into rdonly_untrusted_mem,54,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",47,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",49,V
 codegen: unsupported argument ABI,39,V
 btf_metadata: pointer store: stored value is not a BTF pointer,37,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,36,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",36,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,35,U
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",35,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,31,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",29,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,26,V
 other: # is ptr_<type> invalid negative access: off=-#,25,V
-return_abi: At subprogram exit the register # is not a scalar value (ptr_),24,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
 other: pointer store: stored value is untrusted or expired,23,V
 ownership: Unreleased reference id=# alloc_insn=#,18,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
 pointer_provenance: # invalid mem access '<symbol>',15,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),14,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 assembly: pointer exchange requires source alignment and typed pointer storage,13,V
 codegen: BPF stack limit exceeded,13,U
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,13,V
-return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),12,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,11,V
 verifier_limit: The sequence of # jumps is too complex.,11,U
 other: # is not a scalar,10,V
@@ -116,6 +116,7 @@ memory_bounds: access beyond the end of member microcode (mend:#) in struct cpui
 memory_bounds: access beyond the end of member poll_event (mend:#) in struct seq_file with off # size #,1,V
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 memory_bounds: access beyond the end of member wd_cpu (mend:#) in struct clocksource with off # size #,1,V
+"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",1,V
 offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 "other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,V
 other: arg0 expected pointer to func,1,V
