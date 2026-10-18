@@ -96,6 +96,7 @@ ptrace_access_vm,3,P
 ptrace_stop,3,P
 pull_dl_task,3,P
 pull_rt_task,3,P
+put_mnt_ns,3,P
 requeue_task_rt,3,P
 set_user,3,P
 setup_pebs_time,3,P
@@ -225,6 +226,7 @@ mmdrop_async_fn,2,P
 mp_map_gsi_to_irq,2,P
 mpparse_get_smp_config,2,P
 msr_event_update,2,P
+notifier_call_chain_robust,2,P
 notify_die,2,P
 oops_begin,2,P
 oops_end,2,P
@@ -253,7 +255,6 @@ ptrace_do_notify,2,P
 ptrace_fill_bp_fields,2,P
 push_dl_tasks,2,P
 push_rt_tasks,2,P
-put_mnt_ns,2,P
 rdmsr_safe_on_cpu,2,P
 recalc_sigpending_tsk,2,P
 release_bts_buffer,2,P
@@ -681,6 +682,8 @@ nmi_cpu_backtrace,1,P
 nmi_handle,1,P
 not_visible,1,P
 notify_debug,1,P
+ns_tree_from_type,1,P
+ns_tree_node_add,1,P
 nsproxy_ns_active_put,1,P
 oops_enter,1,P
 pagefault_out_of_memory,1,P
@@ -783,6 +786,8 @@ sched_setaffinity,1,P
 send_sigtrap,1,P
 set_cpu_online,1,P
 set_cyc2ns_scale,1,P
+set_fs_pwd,1,P
+set_fs_root,1,P
 set_is_seen,1,P
 set_max_threads,1,P
 set_memory_uc,1,P
