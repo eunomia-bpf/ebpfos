@@ -1,0 +1,7 @@
+id,function,instructions,batch,section,source,BusyBox,source_unit_sha256,complete_source_load_admitted,prior_materialized_entry_attempt
+6814,uts_proc_notify,26,106,.text,kernel-src/kernel/utsname_sysctl.c,False,fbd82d39c7eb980fb6ba241a4c4c7fd59e0080e487aa85a14d4b541894baf4ab,True,False
+6817,tp_rcu_cond_sync,61,106,.text,kernel-src/kernel/tracepoint.c,False,52d8ece117e2e780164f30bf66b0a0d2a1a7c10d564e493aadbc8ee2029f938b,True,False
+6850,ftrace_ops_assist_func,79,106,.text,kernel-src/kernel/trace/ftrace.c,False,102653b6b7702172eb6bac32e7625833a32134e98829fc0a98a87cc3cd0239da,True,False
+7191,__set_tracer_option,51,112,.text,kernel-src/kernel/trace/trace.c,False,03c5aa28a0fc72fd4f74f39b73df17fc0d8c4796a3fbfcbd51021de641e32e0f,True,False
+7287,close_pipe_on_cpu,14,113,.text,kernel-src/kernel/trace/trace.c,False,e20482a0725ef51a4507974124403273213aafdbd7175c2c9c32564a168b903b,True,False
+7406,trace_init_global_iter,7,115,.text,kernel-src/kernel/trace/trace.c,False,839dacc1d00175609d818117ed2b7d6b9a0a10441ba500ce59f4d3e6c8b63de6,True,False
