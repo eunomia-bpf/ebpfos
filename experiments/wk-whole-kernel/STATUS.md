@@ -29,6 +29,8 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 [Round delta](../../docs/history/wk-runs/wk-round-20261018T042838Z/analysis.md):**+108linked/+0witnesses** (2,927→3,035). First2,368 matched:compiled1325→1418,own749→819;77gains/7losses. Source/published-interface recipes differ;[all losses/owners](../../docs/history/wk-runs/wk-round-20261018T042838Z/regressions.csv) retained.
 
+[NULL regression repair](null-adapter-repair/analysis.md): **3 recovered own/full-load admissions,0 losses**; all four saved candidates tested. All three names already linked:0 new coverage. [Round](../../docs/history/wk-runs/wk-null-repair-round-20261018/analysis.md): **3,035→3,037**,P direct-varargs adds2. [Literal-NULL triage](../../docs/history/wk-runs/wk-literal-null-triage-20261018/analysis.md):42 stops move to binding failures;fixed hint ceiling328→286,0 verdict/PC changes.
+
 Completed **prediction-interface** census: **11,094 compiled /4,362 own /4,294 full loads of20,965**;[328 batches replayed](../../docs/history/wk-runs/wk-open-image-completed-20261018/analysis.md). Refreshed published-interface counts below;all-eBPF closure unmeasured.
 
 Open-boundary whole image: **1,183 own admitted /2,093 compiled /3,712 completed of20,965**;17,253 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T032107Z/analysis.md). Checked native callees;compiled closure/entry execution separate.

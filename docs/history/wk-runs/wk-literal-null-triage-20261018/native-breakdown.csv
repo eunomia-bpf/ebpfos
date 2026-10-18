@@ -1,0 +1,14 @@
+native_call,functions
+call __ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,21
+call __SCT__x86_pmu_drain_pebs,4
+call do_clear_cpu_cap,4
+call cpu_util,3
+call show_trace_log_lvl,2
+call __do_trace_ipi_send_cpu,1
+call __task_pid_nr_ns,1
+call __wake_up_common_lock,1
+call __wake_up_common,1
+call __show_mem,1
+call __show_trace_log_lvl,1
+call __ebpfos_checked_destructive_status_p4087,1
+call __alloc_frozen_pages_noprof,1

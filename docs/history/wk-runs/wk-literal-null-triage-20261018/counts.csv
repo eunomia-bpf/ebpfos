@@ -1,0 +1,16 @@
+metric,value
+through_batch,53
+measured,3456
+compiled,1938
+unverified,814
+saved_stops_reclassified,42
+hint_able_before,328
+hint_able_after,286
+not_hint_able_before,458
+not_hint_able_after,500
+unknown,28
+conditional_additional_ceiling_before,328
+conditional_additional_ceiling_after,286
+verdict_changes,0
+PC_changes,0
+new_KVM_calls,0

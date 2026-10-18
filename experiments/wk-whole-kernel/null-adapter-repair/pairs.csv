@@ -1,0 +1,8 @@
+function,before,after,newly_admitted,regressed,before_pc,after_pc,before_cause,after_cause,before_stop,after_stop,same_prepared_object,projected_calls
+sched_balance_rq,not_checked,not_checked,False,False,,,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False,2
+cpu_util_cfs,rejected,admitted,True,False,8,,pointer_provenance: Possibly NULL pointer passed to trusted arg1,,Possibly NULL pointer passed to trusted arg1,,False,1
+cpu_util_cfs_boost,rejected,admitted,True,False,8,,pointer_provenance: Possibly NULL pointer passed to trusted arg1,,Possibly NULL pointer passed to trusted arg1,,False,1
+sched_cpu_util,rejected,admitted,True,False,9,,pointer_provenance: Possibly NULL pointer passed to trusted arg1,,Possibly NULL pointer passed to trusted arg1,,False,1
+task_rq_unlock,rejected,rejected,False,False,20,20,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,R1 must be referenced or trusted,R1 must be referenced or trusted,True,0
+task_rq_unlock.4934,rejected,rejected,False,False,20,20,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,R1 must be referenced or trusted,R1 must be referenced or trusted,True,0
+nr_running,admitted,admitted,False,False,,,,,,,True,0

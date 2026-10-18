@@ -1,0 +1,3 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources
+2725,dup_mm_exe_file,kernel,kernel-src/kernel/fork.c,False,False,True,True,P-direct-varargs-20261018
+5435,note_interrupt,kernel/irq,kernel-src/kernel/irq/spurious.c,False,False,True,False,P-direct-varargs-20261018

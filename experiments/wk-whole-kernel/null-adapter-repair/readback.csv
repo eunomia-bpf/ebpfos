@@ -1,0 +1,8 @@
+table,bytes,byte_identical,replayed_triplets
+causes.csv,549,True,14
+context.csv,632,True,14
+counts.csv,529,True,14
+functions.csv,3230,True,14
+interfaces.csv,346327,True,14
+pairs.csv,1440,True,14
+subprograms.csv,1460,True,14

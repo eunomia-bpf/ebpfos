@@ -1,0 +1,13 @@
+load_id,root_function,arm,function,raw_function,subprogram,verdict,message,instruction
+2,cpu_util_cfs,before,cpu_util_cfs,__wk_btf_6370755f7574696c5f636673,1,rejected,Possibly NULL pointer passed to trusted arg1,8
+3,cpu_util_cfs,after,cpu_util_cfs,__wk_btf_6370755f7574696c5f636673,1,admitted,,
+4,cpu_util_cfs_boost,before,cpu_util_cfs_boost,__wk_btf_6370755f7574696c5f6366735f626f6f7374,1,rejected,Possibly NULL pointer passed to trusted arg1,8
+5,cpu_util_cfs_boost,after,cpu_util_cfs_boost,__wk_btf_6370755f7574696c5f6366735f626f6f7374,1,admitted,,
+6,sched_cpu_util,before,sched_cpu_util,__wk_btf_73636865645f6370755f7574696c,1,rejected,Possibly NULL pointer passed to trusted arg1,9
+7,sched_cpu_util,after,sched_cpu_util,__wk_btf_73636865645f6370755f7574696c,1,admitted,,
+8,task_rq_unlock,before,task_rq_unlock,__wk_btf_7461736b5f72715f756e6c6f636b,1,rejected,R1 must be referenced or trusted,20
+9,task_rq_unlock,after,task_rq_unlock,__wk_btf_7461736b5f72715f756e6c6f636b,1,rejected,R1 must be referenced or trusted,20
+10,task_rq_unlock.4934,before,task_rq_unlock.4934,__wk_btf_7461736b5f72715f756e6c6f636b2e34393334,1,rejected,R1 must be referenced or trusted,20
+11,task_rq_unlock.4934,after,task_rq_unlock.4934,__wk_btf_7461736b5f72715f756e6c6f636b2e34393334,1,rejected,R1 must be referenced or trusted,20
+12,nr_running,before,nr_running,__wk_btf_6e725f72756e6e696e67,1,admitted,,
+13,nr_running,after,nr_running,__wk_btf_6e725f72756e6e696e67,1,admitted,,

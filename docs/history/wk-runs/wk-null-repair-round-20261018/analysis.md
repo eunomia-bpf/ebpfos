@@ -1,0 +1,7 @@
+# Current whole-image union after the NULL regression repair
+
+**3,037 functions linked in place,up2 from3,035;215 witnessed at real entry across checked waves.** Both new names,`dup_mm_exe_file` and `note_interrupt`,come from P's checked direct-varargs run. This is the single named union,not a concurrent common-image cohort. Secondary module/BusyBox intersections remain in [STATUS](../../../../experiments/wk-whole-kernel/STATUS.md). [New names and exact source](new-linked.csv),[headline](headline.csv).
+
+The [paired NULL-adapter regression repair](../../../../experiments/wk-whole-kernel/null-adapter-repair/analysis.md) recovers3 original own-body/full-load admissions with0losses. Allthree names already have checked P-boundary-composition/RT-batch38/WK-EV364 link receipts;they add0duplicate links or witnesses. [Recovered originals](recovered.csv). No new link/runtime is claimed by this ledger readback. The automatic union reader retains each checked source run and activation/restoration evidence in its [analysis](../../../../experiments/wk-whole-kernel/linked-coverage/analysis.md).
+
+The full census stays running on its pinned published-interface recipe,using P9;the scoped repair does not alter already published e98bb batch results or start a duplicate full epoch. It will be included by the existing minimum12-hour compiler refresh. PoC8 remains closed/unaccepted;the earlier4-boot peer-disruption cost study measures API windows and observed peer gaps,not an isolated switching pause or application speedup.
