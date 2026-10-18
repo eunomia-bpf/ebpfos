@@ -1,0 +1,4 @@
+suite,cases,result,execution_credit
+"extern declarations O0/O2/Os;types,tags,volatile,asm names,unknown annotation,identical instructions and relocations",3,pass,0
+existing source retention O2/Os and LTO,40,pass,0
+configured source tree plus shared source/handoff,11,pass,0

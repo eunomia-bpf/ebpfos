@@ -22,3 +22,24 @@ replacement attach check and global-function exit checker both require scalar
 returns. No pointer is hidden in an integer and no verifier rule changes.
 The183 stronger trace-callback argument contracts also stay checked;an erased
 void-pointer prototype does not establish the required payload lifetime.
+
+The first fresh-C attempt compiles0/5:the supplied historical per-function
+native catalog selects boundaries wider than the current31-entry image. Replay
+with that image's actual declared set instead reaches storage binding for all
+five,but still compiles0. These attempts have no KVM or link credit. The latter
+exposes missing source declarations:Clang emits extern LLVM globals without
+DIGlobalVariable metadata. The binder correctly refuses to invent a C object
+contract from physical bits.
+[Attempts](source-refresh-20261018-01-data/initial-attempts.csv).
+
+A companion Clang frontend pass now retains actual file-scope extern object
+types in temporary declaration records. The existing LLVM source pass attaches
+those source types,qualifiers,BTF declaration tags and assembler linkage names
+to the extern declaration and removes the temporary records before lowering.
+It allocates no replacement object and supplies no field permission or native
+call contract. Unknown variable annotations remain unsupported;defined globals
+keep their original metadata. Real frontend controls at O0/O2/Os preserve
+identical native instructions/relocations and retain the tags;40 existing source
+retention controls and11 pipeline/tree controls pass. The next five-root KVM
+replay remains pending.
+[Declaration controls](source-refresh-20261018-01-data/declaration-host-controls.csv).

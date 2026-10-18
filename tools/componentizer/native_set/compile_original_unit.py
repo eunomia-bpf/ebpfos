@@ -48,6 +48,10 @@ def preserve_source(build, command, output, plugin, run, *, source=None,
         argv[-1] = str(source.resolve())
     argv += ["-fno-lto", "-emit-llvm", "-fno-eliminate-unused-debug-types",
              "-fpass-plugin=" + str(plugin.resolve())]
+    if source_root is not None:
+        declarations = plugin.with_name("source-declarations.so")
+        argv += ["-Xclang", "-load", "-Xclang", str(declarations.resolve()),
+                 "-Xclang", "-add-plugin", "-Xclang", "ebpfos-source-declarations"]
     if context_plugin:
         argv += ["-Xclang", "-load", "-Xclang", str(context_plugin.resolve()),
                  "-Xclang", "-add-plugin", "-Xclang", "ebpfos-source-context-effects"]

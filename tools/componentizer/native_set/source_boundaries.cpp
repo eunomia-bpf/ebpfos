@@ -5,6 +5,7 @@
 // matching image FUNC_PROTO, contracts and outgoing calls before importing it.
 #include "declarations.h"
 #include "source_scope_calls.h"
+#include "source_declaration_debug.h"
 #include "llvm/IR/Attributes.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -21,10 +22,11 @@ using namespace llvm;
 namespace {
 struct NativeSourceBoundaries : PassInfoMixin<NativeSourceBoundaries> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    unsigned declarations=ebpfos::native_set::sourceDeclarationDebug(module);
     const char *path = std::getenv("EBPFOS_NATIVE_SET");
     const char *roots = std::getenv("EBPFOS_SOURCE_ROOTS");
     if (!path && !roots)
-      return PreservedAnalyses::all();
+      return declarations?PreservedAnalyses::none():PreservedAnalyses::all();
     std::set<std::string> selected, native;
     if (path)
       for (const auto &entry : ebpfos::native_set::read(path).sources) {
@@ -72,7 +74,7 @@ struct NativeSourceBoundaries : PassInfoMixin<NativeSourceBoundaries> {
       }
       retained += changed;
     }
-    if (!retained && !scopes)
+    if (!retained && !scopes && !declarations)
       return PreservedAnalyses::all();
     errs() << "ebpfos-native-source: retained " << retained
            << " original definitions\n";

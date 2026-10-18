@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Real frontend controls: extern declaration evidence adds no executable code."""
+import argparse
+import os
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--tools', type=Path, required=True)
+    args = parser.parse_args()
+    tools = args.tools.resolve()
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        source = root / 'source.c'
+        source.write_text('''
+struct object { unsigned long count; void *cookie; };
+extern struct object record;
+extern volatile unsigned counter;
+extern unsigned tagged __attribute__((btf_decl_tag("keep_obligation")));
+extern unsigned alias __asm__("native_alias");
+extern unsigned unknown __attribute__((annotate("unsupported")));
+unsigned defined = 9;
+unsigned long f(void) { return record.count + counter + tagged + alias + unknown + defined; }
+''')
+        roots = root / 'roots'
+        roots.write_text('f\n')
+        env = dict(os.environ, EBPFOS_SOURCE_ROOTS=str(roots))
+        env.pop('EBPFOS_NATIVE_SET', None)
+        for optimize in ['-O0', '-O2', '-Os']:
+            base = ['clang-18', '-g', '-fno-eliminate-unused-debug-types', optimize,
+                    '-S', '-emit-llvm', str(source), '-o', '-']
+            original = subprocess.check_output(base, env=env, text=True)
+            refreshed = subprocess.check_output(base + [
+                '-Xclang', '-load', '-Xclang', str(tools / 'source-declarations.so'),
+                '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-declarations',
+                '-fpass-plugin=' + str(tools / 'source-boundaries.so')], env=env, text=True)
+            for name in ['record', 'counter', 'tagged', 'native_alias']:
+                line = next(x for x in refreshed.splitlines() if x.startswith('@' + name + ' ='))
+                assert '!dbg ' in line, (optimize, name)
+            assert 'keep_obligation' in refreshed
+            assert 'DW_TAG_volatile_type' in refreshed
+            assert 'DIGlobalVariable(name: "alias", linkageName: "native_alias"' in refreshed
+            unknown = next(x for x in refreshed.splitlines() if x.startswith('@unknown ='))
+            assert '!dbg ' not in unknown
+            assert not any(x.startswith('@__ebpfos_source_decl_') for x in refreshed.splitlines())
+            def body(text):
+                value = re.search(r'define [^\n]*@f\([^\n]*\) [^\n]*\{(.*?)^}', text, re.S | re.M)[1]
+                return re.sub(r', ![a-z_]+ !\d+', '', value)
+            assert body(original) == body(refreshed), optimize
+            machine = []
+            for index, text in enumerate([original, refreshed]):
+                obj = root / (str(index) + '.o')
+                subprocess.run(['clang-18', '-c', '-x', 'ir', '-', '-o', str(obj)],
+                               input=text, text=True, capture_output=True, check=True)
+                dump = subprocess.check_output(['llvm-objdump-18', '-dr', str(obj)], text=True)
+                machine.append(dump.split('Disassembly of section .text:', 1)[1])
+            assert machine[0] == machine[1], optimize
+            subprocess.run(['opt-18', '-passes=verify', '-disable-output'],
+                           input=refreshed, text=True, capture_output=True, check=True)
+            print(optimize + ',declaration_types_tags_and_unchanged_body,pass')
+
+
+if __name__ == '__main__':
+    main()

@@ -92,3 +92,10 @@ paths,forced headers and prefix maps move with that tree;generated configuration
 headers remain in the saved build. This prevents a fresh C file from silently
 using stale source headers. Retained bitcode keeps its strict image/layout
 checks;this option does not make an old layout acceptable.
+
+A source-tree refresh uses the sibling `source-declarations.so` built by
+`tools/componentizer/native_set/build-native-contexts.sh`. It retains extern
+objects' actual C declaration types and tags,which Clang otherwise omits from
+LLVM debug metadata. The LLVM source pass removes its temporary records before
+lowering;ordinary native allocation,layout,field and call checks still apply.
+No object is allocated from a declaration.
