@@ -1,24 +1,24 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,626,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,503,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,217,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,171,V
+native-boundary: outside original function lacks a checked native binding,645,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,517,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,230,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,174,V
 ownership: # must be referenced or trusted,71,U
 unresolved_symbol: unresolved extern or call binding,48,P
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",46,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,41,V
 other: # type=scalar expected=fp,27,V
 other: pointer store: destination is not writable,26,V
-offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,22,V
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,23,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,21,U
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",18,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",20,V
 memory_bounds: access beyond BTF type bounds,17,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),17,V
 other: # cannot write into rdonly_untrusted_mem,16,V
+pointer_provenance: # invalid mem access 'scalar',16,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),15,V
-pointer_provenance: # invalid mem access 'scalar',15,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",14,V
 btf_metadata: pointer store: stored value is not a BTF pointer,13,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",13,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,12,P
 other: # is ptr_<type> invalid negative access: off=-#,12,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,11,V
@@ -73,6 +73,7 @@ memory_bounds: access beyond the end of member util_est (mend:#) in struct sched
 no_diagnostic,1,V
 offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 other: # cannot write into rdonly_mem,1,V
+"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",1,V
 other: # pointer |= pointer prohibited,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 other: invalid size of register spill,1,V
