@@ -1,0 +1,12 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+drivers/tty/vt,k_lock,1,18446744072098939916,18446744072098940308,18446744071584267044,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/base,lock_device_hotplug,1,18446744072098942184,18446744072098944660,18446744071584348948,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/base,lock_device_hotplug_sysfs,1,18446744072098948980,18446744072098949324,18446744071582004868,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel/apic,lock_vector_lock,1,18446744072098949716,18446744072098949908,18446744071581020116,True,False,False,False,2,False,2,not measured,1070.0,1210,1,0,2,instrumented unpaired body/callee span; binding overhead not isolated
+arch/x86/kernel,mask_8259A,1,18446744072098946392,18446744072098953768,18446744071581369188,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel,mask_8259A_irq,1,18446744072098954152,18446744072098954664,18446744071581369028,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/char,misc_minor_alloc,1,18446744072098955340,18446744072098955676,18446744071584645264,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/char,misc_seq_stop,1,18446744072098959884,18446744072098960208,18446744071584337492,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel/apic,mp_irqdomain_activate,1,18446744072098960396,18446744072098960656,18446744071582231492,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/cpufreq,notify_hwp_interrupt,1,18446744072098960848,18446744072098960976,18446744071584505588,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/base,platform_dev_attrs_visible,1,18446744072098964616,18446744072098965256,18446744071582312708,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
