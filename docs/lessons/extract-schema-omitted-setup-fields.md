@@ -50,3 +50,6 @@ Feed a real setup record and a real case record through the same writer before p
 ## Related lessons
 
 [Missing printk suffixes](printk-record-limit-truncates-case-fields.md), [explicit table schemas](headerless-result-tables.md), [obsolete macro bodies](macro-edit-retained-obsolete-body.md), [serial interleaving](interleaved-serial-records.md).
+
+
+The [October18 scheduler source-intake/CSVs](../../experiments/p-asm-files/source-prototypes-20261018/analysis.md) completes native/compiled named-service guests,but the common CSV collector rejects RT catalog outcomes containing the new `candidate` field. Retain the union of actual fields after the standard columns and replay the same receipts;do not discard the field or rerun guests to repair a writer. The pre-fix host replay retains the ValueError,the corrected tables retain candidate incarnations,and the real five-entry cohort round-trips them in the regression test. All25 byte checks and six equal workload windows survive;zero attached-counter hits still gives no individual execution claim.

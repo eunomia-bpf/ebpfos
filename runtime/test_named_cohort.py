@@ -4,6 +4,16 @@ from pathlib import Path
 from runtime.named_cohort import checked_tables,rows,write
 SOURCE=Path(__file__).resolve().parents[1]/'experiments/p-asm-files/binding-next-20261018/live'
 class NamedCohort(unittest.TestCase):
+ def test_current_catalog_fields_survive_extraction(self):
+  source=SOURCE.parent.parent/'source-prototypes-20261018/live'
+  functions,metrics=checked_tables(source)
+  self.assertEqual(metrics['normal_restored'],len(functions))
+  data=rows(source/'named-outcomes.csv')
+  self.assertIn('candidate',data[0])
+  with tempfile.TemporaryDirectory()as temporary:
+   path=Path(temporary)/'outcomes.csv'
+   write(path,data,['command','function','reason','stage','errno','applied'])
+   self.assertEqual(rows(path),data)
  def test_real_shared_session(self):
   functions,metrics=checked_tables(SOURCE)
   self.assertGreater(len(functions),0)

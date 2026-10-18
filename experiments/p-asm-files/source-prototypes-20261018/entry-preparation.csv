@@ -1,0 +1,9 @@
+function,status,stage,reason,diagnostic
+sched_set_fifo,emitted,,,{}
+sched_set_fifo_low,emitted,,,{}
+sched_setscheduler,emitted,,,{}
+sched_setscheduler_nocheck,emitted,,,{}
+__mutex_lock_killable_slowpath,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""__mutex_lock_killable_slowpath"", ""function"": ""__mutex_lock_killable_slowpath"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__mutex_lock_killable_slowpath"", ""function"": ""__mutex_lock_killable_slowpath"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""__mutex_lock_killable_slowpath"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+sched_set_fifo_secondary,emitted,,,{}
+__mutex_lock_slowpath,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""__mutex_lock_slowpath"", ""function"": ""__mutex_lock_slowpath"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__mutex_lock_slowpath"", ""function"": ""__mutex_lock_slowpath"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""__mutex_lock_slowpath"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+__mutex_lock_interruptible_slowpath,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""__mutex_lock_interruptible_slowpath"", ""function"": ""__mutex_lock_interruptible_slowpath"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__mutex_lock_interruptible_slowpath"", ""function"": ""__mutex_lock_interruptible_slowpath"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""__mutex_lock_interruptible_slowpath"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"

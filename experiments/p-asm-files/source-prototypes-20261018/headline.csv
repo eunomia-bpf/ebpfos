@@ -1,0 +1,6 @@
+function,new_against_committed_ledger,scheduler,observed_calls
+sched_set_fifo,True,True,0
+sched_set_fifo_low,True,True,0
+sched_set_fifo_secondary,True,True,0
+sched_setscheduler,True,True,0
+sched_setscheduler_nocheck,True,True,0

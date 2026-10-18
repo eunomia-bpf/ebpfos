@@ -1,0 +1,4 @@
+control,result,scope
+source-retention,pass,host diagnostic
+named-receipts,pass,host diagnostic
+actual GCC Kbuild command refused before launch,configured source intake requires a Kbuild Clang command,host diagnostic

@@ -10,8 +10,12 @@ def rows(path):
 
 def write(path,data,columns=None):
  data=list(data);path.parent.mkdir(parents=True,exist_ok=True)
+ columns=list(columns or data[0])
+ # Named catalogs add outcome details (for example candidate incarnation).
+ # Preserve those receipts instead of dropping them or losing the whole run.
+ columns+=sorted({key for row in data for key in row}-set(columns))
  with path.open('w')as stream:
-  writer=csv.DictWriter(stream,fieldnames=columns or list(data[0]),lineterminator='\n');writer.writeheader();writer.writerows(data)
+  writer=csv.DictWriter(stream,fieldnames=columns,lineterminator='\n');writer.writeheader();writer.writerows(data)
  if path.stat().st_size>1_000_000:raise ValueError('split the complete named evidence table: '+str(path))
 
 def checked_tables(directory):

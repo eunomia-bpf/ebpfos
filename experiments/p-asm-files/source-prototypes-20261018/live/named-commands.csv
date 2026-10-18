@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""sched_set_fifo"", ""sched_set_fifo_low"", ""sched_set_fifo_secondary"", ""sched_setscheduler"", ""sched_setscheduler_nocheck""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""sched_set_fifo"", ""sched_set_fifo_low"", ""sched_set_fifo_secondary"", ""sched_setscheduler"", ""sched_setscheduler_nocheck""]"
+3,rollback,0,0,False,False,[]

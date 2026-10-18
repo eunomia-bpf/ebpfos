@@ -1,0 +1,83 @@
+id,function,target,advanced,ready,stage,load_class,own_body_verdict,complete_admitted,diagnostic
+1063,pci_map_biosrom,__ioremap_caller,True,True,ready,unresolved_symbol,not_checked,False,
+1718,print_s5_reset_status_mmio,__ioremap_caller,True,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+1763,stage_microcode,__ioremap_caller,True,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+2174,restore_ioapic_entries,ioapic_write_entry,False,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set ioapic_write_entry: source ABI differs from matching-image FUNC_PROTO
+2175,ioapic_write_entry,__ioapic_write_entry,False,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set __ioapic_write_entry: source ABI differs from matching-image FUNC_PROTO
+2177,save_ioapic_entries,ioapic_read_entry,False,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set ioapic_read_entry: source ABI differs from matching-image FUNC_PROTO
+2199,__eoi_ioapic_pin,__ioapic_write_entry,False,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set __ioapic_write_entry: source ABI differs from matching-image FUNC_PROTO
+2201,mask_ioapic_entries,ioapic_write_entry,False,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set ioapic_write_entry: source ABI differs from matching-image FUNC_PROTO
+2216,ioapic_configure_entry,__ioapic_write_entry,False,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set __ioapic_write_entry: source ABI differs from matching-image FUNC_PROTO
+2224,native_restore_boot_irq_mode,ioapic_write_entry,False,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set ioapic_write_entry: source ABI differs from matching-image FUNC_PROTO
+2233,unlock_ExtINT_logic,ioapic_read_entry,False,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set ioapic_read_entry: source ABI differs from matching-image FUNC_PROTO
+2283,hpet_enable,__ioremap_caller,True,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+2451,ioremap_wt,__ioremap_caller,True,True,ready,btf_prototype,rejected,False,
+2455,ioremap_wc,__ioremap_caller,True,True,ready,btf_prototype,rejected,False,
+2456,ioremap_uc,__ioremap_caller,True,True,ready,btf_prototype,rejected,False,
+2457,ioremap_prot,__ioremap_caller,True,True,ready,unresolved_symbol,not_checked,False,
+2458,ioremap_encrypted,__ioremap_caller,True,True,ready,btf_prototype,rejected,False,
+2459,ioremap_cache,__ioremap_caller,True,True,ready,btf_prototype,rejected,False,
+2460,ioremap,__ioremap_caller,True,True,ready,btf_prototype,rejected,False,
+2462,arch_memremap_wb,__ioremap_caller,True,True,ready,btf_prototype,rejected,False,
+2725,sysctl_max_threads,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+3007,ktimerd_setup,_sched_setscheduler,True,True,ready,unresolved_symbol,not_checked,False,
+3097,proc_dointvec_minmax,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+3101,proc_dointvec,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+3102,proc_dobool,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+3110,proc_dointvec_conv,do_proc_dointvec,False,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set do_proc_dointvec: source ABI differs from matching-image FUNC_PROTO
+3111,proc_do_static_key,do_proc_dointvec,True,True,ready,unresolved_symbol,not_checked,False,
+3562,proc_do_cad_pid,do_proc_dointvec,True,False,kernel-globals,,not_compiled,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+3716,kthread,_sched_setscheduler,True,False,kernel-globals,,not_compiled,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+4141,perf_trace_sched_wakeup_template,perf_trace_run_bpf_submit,False,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set perf_trace_run_bpf_submit: source ABI differs from matching-image FUNC_PROTO
+4387,sched_set_stop_task,_sched_setscheduler,True,False,kernel-globals,,not_compiled,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+4554,sched_set_fifo_low,_sched_setscheduler,True,True,ready,,admitted,True,
+4556,sched_set_fifo,_sched_setscheduler,True,True,ready,,admitted,True,
+4570,sched_rt_handler,do_proc_dointvec,True,True,ready,unresolved_symbol,not_checked,False,
+4571,sched_rr_handler,do_proc_dointvec,True,True,ready,unresolved_symbol,not_checked,False,
+4728,sched_setscheduler,_sched_setscheduler,True,True,ready,,admitted,True,
+4730,sched_setscheduler_nocheck,_sched_setscheduler,True,True,ready,,admitted,True,
+4731,sched_set_fifo_secondary,_sched_setscheduler,True,True,ready,,admitted,True,
+4733,do_sched_setscheduler,_sched_setscheduler,True,True,ready,program_context,rejected,False,
+4978,__mutex_lock_killable_slowpath,__mutex_lock,True,True,ready,,admitted,True,
+4981,__mutex_lock_slowpath,__mutex_lock,True,True,ready,,admitted,True,
+4983,__mutex_lock_interruptible_slowpath,__mutex_lock,True,True,ready,,admitted,True,
+5320,proc_dointvec_minmax_sysadmin,do_proc_dointvec,True,True,ready,unresolved_symbol,not_checked,False,
+5383,irq_thread,_sched_setscheduler,True,False,kernel-globals,,not_compiled,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+5879,rcu_spawn_gp_kthread,_sched_setscheduler,True,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set kthread_create_on_node: source ABI differs from matching-image FUNC_PROTO
+6434,do_settimeofday64,timekeeping_forward_now,True,True,ready,unresolved_symbol,not_checked,False,
+6443,timekeeping_suspend,timekeeping_forward_now,True,False,kernel-globals,,not_compiled,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+6449,__timekeeping_inject_offset,timekeeping_forward_now,True,True,ready,unresolved_symbol,not_checked,False,
+6451,change_clocksource,timekeeping_forward_now,True,False,types,,not_compiled,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+6457,update_wall_time,__timekeeping_advance,True,True,ready,unresolved_symbol,not_checked,False,
+6463,do_adjtimex,__timekeeping_advance,True,True,ready,unresolved_symbol,not_checked,False,
+6510,proc_dointvec_userhz_jiffies,do_proc_dointvec,True,False,codegen,,not_compiled,False,"source/kernel/time/jiffies.c:257:9: in function proc_dointvec_userhz_jiffies i32 (ptr, i32, ptr, ptr, ptr): 0x5cf667099e60: i64 = GlobalAddress<ptr @proc_dointvec_conv> 0, source/kernel/time/jiffies.c:257:9 too many arguments"
+6512,proc_dointvec_ms_jiffies,do_proc_dointvec,True,False,codegen,,not_compiled,False,"source/kernel/time/jiffies.c:280:9: in function proc_dointvec_ms_jiffies i32 (ptr, i32, ptr, ptr, ptr): 0x5a768a9f9d10: i64 = GlobalAddress<ptr @proc_dointvec_conv> 0, source/kernel/time/jiffies.c:280:9 too many arguments"
+6514,proc_dointvec_jiffies,do_proc_dointvec,True,False,codegen,,not_compiled,False,"source/kernel/time/jiffies.c:234:9: in function proc_dointvec_jiffies i32 (ptr, i32, ptr, ptr, ptr): 0x598c9d724260: i64 = GlobalAddress<ptr @proc_dointvec_conv> 0, source/kernel/time/jiffies.c:234:9 too many arguments"
+6519,proc_dointvec_ms_jiffies_minmax,do_proc_dointvec,True,False,codegen,,not_compiled,False,"source/kernel/time/jiffies.c:288:9: in function proc_dointvec_ms_jiffies_minmax i32 (ptr, i32, ptr, ptr, ptr): 0x57a894c710c0: i64 = GlobalAddress<ptr @proc_dointvec_conv> 0, source/kernel/time/jiffies.c:288:9 too many arguments"
+6744,smp_call_function_many_cond,__do_trace_ipi_send_cpumask,True,False,kernel-globals,,not_compiled,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+6906,ftrace_enable_sysctl,do_proc_dointvec,True,False,kernel-globals,,not_compiled,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+7348,tracepoint_printk_sysctl,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+8548,bpf_unpriv_handler,do_proc_dointvec,True,True,ready,unresolved_symbol,not_checked,False,
+8549,bpf_stats_handler,do_proc_dointvec,True,False,kernel-globals,,not_compiled,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+10408,perf_tp_event,__perf_tp_event_target_task,True,False,kernel-globals,,not_compiled,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+10487,visit_groups_merge,perf_event_groups_first,True,False,kernel-globals,,not_compiled,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+10519,__perf_pmu_remove,perf_event_groups_first,True,True,ready,load_entry,not_checked,False,
+10568,perf_event_max_sample_rate_handler,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+10731,perf_event_max_stack_handler,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+10837,memremap,__ioremap_caller,True,True,ready,unresolved_symbol,not_checked,False,
+11118,dirty_background_ratio_handler,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+11120,dirty_ratio_handler,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+11122,dirty_writeback_centisecs_handler,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+11352,shrink_folio_list,__remove_mapping,True,False,kernel-globals,,not_compiled,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+11364,remove_mapping,__remove_mapping,True,True,ready,pointer_provenance,rejected,False,
+11507,overcommit_policy_handler,do_proc_dointvec,True,True,ready,unresolved_symbol,not_checked,False,
+11508,overcommit_ratio_handler,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+12144,tlb_flush_mmu,release_pages,False,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set release_pages: source ABI differs from matching-image FUNC_PROTO
+12162,move_page_tables,can_align_down,False,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set can_align_down: source ABI differs from matching-image FUNC_PROTO
+12543,min_free_kbytes_sysctl_handler,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+12544,watermark_scale_factor_sysctl_handler,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+12545,percpu_pagelist_high_fraction_sysctl_handler,do_proc_dointvec,True,True,ready,unresolved_symbol,not_checked,False,
+12546,lowmem_reserve_ratio_sysctl_handler,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+13069,proc_dointvec_minmax_coredump,do_proc_dointvec,True,True,ready,load_entry,not_checked,False,
+14137,dirtytime_interval_handler,do_proc_dointvec,True,False,kernel-globals,,not_compiled,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+14172,copy_splice_read,release_pages,False,False,native-boundary,,not_compiled,False,LLVM ERROR: native-set release_pages: source ABI differs from matching-image FUNC_PROTO

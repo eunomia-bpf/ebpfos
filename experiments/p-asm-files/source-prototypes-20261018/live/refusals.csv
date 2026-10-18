@@ -1,0 +1,4 @@
+function,reason,stage,errno,applied,candidate
+__mutex_lock_killable_slowpath,not_verified_current_image,catalog,-2,False,0
+__mutex_lock_slowpath,not_verified_current_image,catalog,-2,False,0
+__mutex_lock_interruptible_slowpath,not_verified_current_image,catalog,-2,False,0

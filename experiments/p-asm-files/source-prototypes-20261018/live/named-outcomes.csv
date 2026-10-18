@@ -1,0 +1,14 @@
+command,function,reason,stage,errno,applied,candidate
+0,sched_set_fifo,linked,current_image_verified,0,True,1
+0,sched_set_fifo_low,linked,current_image_verified,0,True,1
+0,sched_setscheduler,linked,current_image_verified,0,True,1
+0,sched_setscheduler_nocheck,linked,current_image_verified,0,True,1
+0,__mutex_lock_killable_slowpath,not_verified_current_image,catalog,-2,False,0
+0,sched_set_fifo_secondary,linked,current_image_verified,0,True,1
+0,__mutex_lock_slowpath,not_verified_current_image,catalog,-2,False,0
+0,__mutex_lock_interruptible_slowpath,not_verified_current_image,catalog,-2,False,0
+1,sched_set_fifo,unlinked,resident,0,True,0
+1,sched_set_fifo_low,unlinked,resident,0,True,0
+1,sched_set_fifo_secondary,unlinked,resident,0,True,0
+1,sched_setscheduler,unlinked,resident,0,True,0
+1,sched_setscheduler_nocheck,unlinked,resident,0,True,0

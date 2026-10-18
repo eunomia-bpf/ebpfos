@@ -4,7 +4,7 @@
 All transformations, admission, entry preparation and switching use the existing
 compiler/runtime tools. This orchestrator never extracts a whole-image batch.
 """
-import argparse,gzip,hashlib,importlib.util,json,os,shutil,subprocess,sys
+import argparse,csv,gzip,hashlib,importlib.util,json,os,shutil,subprocess,sys
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -17,6 +17,56 @@ def packed(path,value):
 def read(path):
     data=path.read_bytes()
     return json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
+
+def prepare_sources(args,rows):
+    """Compile each configured C TU once, then extract only the named roots.
+
+    Saved optimized bitcode cannot recover an erased argument. The existing
+    source plugin retains declared native ABIs before optimization; subsequent
+    per-root compilation still checks every import against the image BTF.
+    Bitcode manifests keep their existing behavior.
+    """
+    from tools.componentizer.native_set.compile_original_unit import preserve_source
+    groups={}
+    for row in rows:
+        if Path(row['source']).suffix!='.c':continue
+        if not args.source_plugin:raise ValueError('C sources need --source-plugin')
+        build=(args.manifest.parent/row['source_build']).resolve()
+        command=Path(row['source_command'])
+        groups.setdefault((build,command,Path(row['source'])),[]).append(row)
+    for index,((build,command,source),selected)in enumerate(groups.items()):
+        work=args.work/'frontend'/str(index);logs=args.out/'frontend'/str(index)
+        work.mkdir(parents=True,exist_ok=True);logs.mkdir(parents=True,exist_ok=True)
+        environment=dict(os.environ,EBPFOS_NATIVE_SET=str(args.native_set),EBPFOS_TYPE_BTF=str(args.btf))
+        environment.pop('EBPFOS_STOCK_SOURCE_SCOPES',None)
+        if args.source_scopes:environment['EBPFOS_STOCK_SOURCE_SCOPES']=str(args.source_scopes)
+        def command_run(label,argv):
+            argv=list(map(str,argv));p=subprocess.run(argv,cwd=build,env=environment,capture_output=True,
+                                                    timeout=180)
+            packed(logs/(label+'.json.gz'),dict(argv=argv,rc=p.returncode,
+                stdout=p.stdout.decode(errors='replace'),stderr=p.stderr.decode(errors='replace')))
+            if p.returncode:raise RuntimeError((p.stdout+p.stderr).decode(errors='replace'))
+        try:
+            unit=work/'source.bc'
+            preserve_source(build,command,unit,args.source_plugin,command_run,source=source,
+                context_plugin=args.source_plugin.with_name('source-context.so')if args.source_scopes else None)
+            (logs/'source.bc.gz').write_bytes(gzip.compress(unit.read_bytes()))
+            extracted=work/'units'
+            command_run('extract-named-sources',[args.compiler_tools/'units','--input',unit,'--out',extracted,
+                '--native-set',args.native_set,'--select-function',','.join(row['function']for row in selected)])
+            with(extracted/'functions-0.tsv').open()as stream:
+                inventory={row['function']:row for row in csv.DictReader(stream,delimiter='\t')}
+            for row in selected:
+                match=inventory.get(row['function'])
+                if not match or match.get('native_entry')not in ('','0',None):
+                    row['source_error']='configured source has no retained definition: '+row['function'];continue
+                row.update(source_c=row['source'],source=str(extracted/(match['id']+'.bc')))
+        except (OSError,RuntimeError,ValueError,subprocess.TimeoutExpired)as error:
+            for row in selected:row['source_error']=str(error)
+        finally:
+            # The full TU is rebuildable and can dwarf its selected roots.
+            (work/'source.bc').unlink(missing_ok=True)
+    return rows
 
 def configure(args):
     directory=args.compiler_source.resolve();sys.path.insert(0,str(directory))
@@ -35,6 +85,8 @@ def configure(args):
 def compile_one(wk,args,row):
     ident=str(row['id']);work=args.work/'compile'/ident;logs=args.out/'compile'/ident
     work.mkdir(parents=True,exist_ok=True);logs.mkdir(parents=True,exist_ok=True)
+    if row.get('source_error'):
+        return dict(row,ready=False,stage='source-intake',diagnostic=row['source_error'])
     source=args.work/'units'/(ident+'.bc');source.parent.mkdir(parents=True,exist_ok=True)
     data=Path(row['source']).read_bytes()
     source.write_bytes(gzip.decompress(data)if row['source'].endswith('.gz')else data)
@@ -130,13 +182,21 @@ def prepare(args,rows):
     return read(args.out/'entry/functions.json.gz')
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description=__doc__,epilog=
+        'Manifest rows contain id, function and source (bitcode or .bc.gz). '
+        'For original .c input, also provide source_build and source_command '
+        '(the saved Kbuild .cmd path relative to source_build). Paths are '
+        'relative to the manifest; functions sharing a C TU compile once.')
     for name in ['manifest','compiler-tools','runtime-tools','btf','image','native-set','work','out']:
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--compiler-source',type=Path,default=ROOT/'experiments/wk-whole-kernel')
     parser.add_argument('--runtime-source',type=Path,default=RT)
     for name in ['native-units','callsite-types','runtime-inputs','scheduler-load','commands','runtime-out']:
         parser.add_argument('--'+name,type=Path)
+    parser.add_argument('--source-plugin',type=Path,
+                        help='native source-boundary plugin for configured C manifests')
+    parser.add_argument('--source-scopes',type=Path,
+                        help='source-derived scope contracts; uses sibling source-context.so')
     parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--memory-mib',type=int,default=4096)
     parser.add_argument('--bpf-cpu',default='v4')
@@ -155,6 +215,8 @@ def main():
     if wk.NATIVE_UNITS:wk.NATIVE_UNITS.names={int(r['id']):r['function']for r in rows}
     packed(args.out/'selection.json.gz',rows)
     if first==0:
+        rows=prepare_sources(args,rows)
+        packed(args.out/'source-selection.json.gz',rows)
         completed=[]
         with ThreadPoolExecutor(max_workers=args.jobs)as pool:
             futures=[pool.submit(compile_one,wk,args,row)for row in rows]

@@ -17,8 +17,31 @@ import subprocess
 def configured_command(build, command):
     saved = (build / command).read_text().splitlines()[0]
     argv = shlex.split(saved.split(":=", 1)[1].replace("$(pound)", "#"))
-    return [argument for argument in argv
+    argv = [argument for argument in argv
             if not argument.startswith(("-Wp,-MMD,", "-Wp,-MD,", "-Wp,-MT,"))]
+    if not argv or not Path(argv[0]).name.startswith("clang"):
+        raise ValueError("configured source intake requires a Kbuild Clang command")
+    return argv
+
+
+def preserve_source(build, command, output, plugin, run, *, source=None,
+                    context_plugin=None):
+    """Keep declared native boundaries before IPO; do not import the whole TU.
+
+    Callers can extract a named root and use the common compiler afterwards.
+    Importing this entire TU first could remove that root or reject an unrelated
+    definition before the selected function reaches the compiler.
+    """
+    argv = configured_command(build, command)
+    argv[argv.index("-o") + 1] = str(output.resolve())
+    if source:
+        argv[-1] = str(source.resolve())
+    argv += ["-fno-lto", "-emit-llvm", "-fno-eliminate-unused-debug-types",
+             "-fpass-plugin=" + str(plugin.resolve())]
+    if context_plugin:
+        argv += ["-Xclang", "-load", "-Xclang", str(context_plugin.resolve()),
+                 "-Xclang", "-add-plugin", "-Xclang", "ebpfos-source-context-effects"]
+    run("preserve-source-calls", argv)
 
 
 def main():
@@ -56,17 +79,10 @@ def main():
         if result.stdout:
             print(result.stdout.decode(errors="replace"), end="", flush=True)
 
-    command = configured_command(build, args.command)
-    command[command.index("-o") + 1] = str(output / "source.bc")
-    if args.source:
-        command[-1] = str(args.source.resolve())
-    command += ["-fno-lto", "-emit-llvm", "-fno-eliminate-unused-debug-types",
-                "-fpass-plugin=" + str(args.source_plugin.resolve())]
-    if scopes.is_file():
-        context_plugin = args.source_plugin.resolve().with_name("source-context.so")
-        command += ["-Xclang", "-load", "-Xclang", str(context_plugin), "-Xclang", "-add-plugin",
-                    "-Xclang", "ebpfos-source-context-effects"]
-    run("preserve-source-calls", command)
+    preserve_source(build, args.command, output / "source.bc", args.source_plugin,
+                    run, source=args.source,
+                    context_plugin=args.source_plugin.resolve().with_name("source-context.so")
+                    if scopes.is_file() else None)
     run("import-source-calls", [
         "opt-18", "-load-pass-plugin=" + str(args.native_plugin.resolve()),
         "-passes=ebpfos-native-global-declarations,ebpfos-native-set,default<O2>,ebpfos-native-set,verify",
