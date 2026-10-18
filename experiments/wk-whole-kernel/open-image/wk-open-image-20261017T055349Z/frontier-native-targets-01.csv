@@ -14,9 +14,9 @@ atomic_notifier_call_chain,21,P
 logfc,21,P
 acpi_evaluate_integer,20,P
 btf_type_skip_modifiers,20,P
+device_initialize,20,P
 on_each_cpu_cond_mask,20,P
 btf_verifier_log,19,P
-device_initialize,19,P
 do_getname_kernel,19,P
 bpf_verifier_log_write,18,P
 kernfs_put_active,18,P
@@ -33,13 +33,14 @@ irqentry_enter,16,P
 irqentry_exit,16,P
 perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
+dev_set_name,15,P
 acpi_debug_print,14,P
 acpi_ns_validate_handle,14,P
 bitmap_print_to_buf,14,P
-dev_set_name,14,P
 acpi_handle_printk,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
+devres_remove,13,P
 simple_read_from_buffer,13,P
 btf_type_id_size,12,P
 device_for_each_child,12,P
@@ -51,7 +52,6 @@ acpi_dev_for_one_check,11,P
 acpi_trip_temp,11,P
 bpf_iter_run_prog,11,P
 bpf_map_init_from_attr,11,P
-devres_remove,11,P
 get_option,11,P
 nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
@@ -78,6 +78,7 @@ __get_pfnblock_flags_mask,8,P
 __htab_map_lookup_and_delete_batch,8,P
 __vunmap_range_noflush,8,P
 __wake_up_klogd,8,P
+add_uevent_var,8,P
 alloc_ftrace_hash,8,P
 bpf_map_put_with_uref,8,P
 bpf_obj_free_fields,8,P
@@ -136,11 +137,11 @@ __hmac_sha256_preparekey,6,P
 __queue_work,6,P
 __sha256_final,6,P
 __shmem_file_setup,6,P
-add_uevent_var,6,P
 alloc_and_copy_ftrace_hash,6,P
 bpf_link_free,6,P
 btf_type_id_resolve,6,P
 class_register,6,P
+class_unregister,6,P
 console_trylock,6,P
 copy_map_value_locked,6,P
 die,6,P
@@ -197,7 +198,6 @@ bpf_ringbuf_commit,5,P
 bpf_task_work_ctx_put,5,P
 btf_seq_show,5,P
 btf_type_resolve_ptr,5,P
-class_unregister,5,P
 con_free_unimap,5,P
 cppc_set_reg_val,5,P
 cpupri_set,5,P
@@ -263,6 +263,7 @@ __iterate_supers,4,P
 __pcpu_freelist_pop,4,P
 __range_it_augment_rotate,4,P
 __text_poke,4,P
+__timer_delete,4,P
 __ww_mutex_check_waiters,4,P
 _credit_init_bits,4,P
 _parse_integer,4,P
@@ -332,6 +333,7 @@ ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
 get_acpi_device,4,P
 handle_diacr,4,P
+input_handle_event,4,P
 intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
 kernfs_find_ns,4,P
@@ -433,7 +435,6 @@ __reset_stat_session,3,P
 __swiotlb_tbl_unmap_single,3,P
 __synchronize_irq,3,P
 __sys_bpf,3,P
-__timer_delete,3,P
 __trace_graph_return,3,P
 __tty_buffer_request_room,3,P
 __unregister_chrdev_region,3,P
@@ -780,6 +781,7 @@ __get_old_timespec32,2,P
 __hrtimer_get_next_event,2,P
 __htab_lru_percpu_map_update_elem,2,P
 __init_extra_mapping,2,P
+__input_release_device,2,P
 __insert_resource,2,P
 __intel_pmu_snapshot_branch_stack,2,P
 __kernfs_fh_to_dentry,2,P
@@ -1064,6 +1066,7 @@ determine_cpu_tsc_frequencies,2,P
 device_create,2,P
 device_link_put_kref,2,P
 device_match_devt,2,P
+devm_input_device_match,2,P
 devm_ioport_map_release,2,P
 devm_memremap_release,2,P
 devm_pages_release,2,P
@@ -1578,6 +1581,7 @@ uart_port_shutdown,2,P
 uart_send_xchar,2,P
 uid_hash_find,2,P
 unlock_new_inode,2,P
+unregister_chrdev_region,2,P
 unregister_console,2,P
 unregister_console_locked,2,P
 unregister_event_command,2,P
@@ -2093,6 +2097,7 @@ acpi_ut_walk_package_tree,1,P
 acpi_video_bus_device_release,1,P
 add_boot_memory_ranges,1,P
 add_first_hash,1,P
+add_input_randomness,1,P
 add_kfunc_in_insns,1,P
 add_next_hash,1,P
 add_page_to_zone_llist,1,P
@@ -2591,6 +2596,8 @@ devm_battery_hook_unregister,1,P
 devm_bitmap_alloc,1,P
 devm_bitmap_free,1,P
 devm_component_match_release,1,P
+devm_input_device_release,1,P
+devm_input_device_unregister,1,P
 devm_ioport_map_match,1,P
 devm_ioremap_match,1,P
 devm_ioremap_release,1,P
@@ -3046,7 +3053,12 @@ inode_dio_wait,1,P
 inode_init_early,1,P
 inode_set_ctime_deleg,1,P
 input_close_device,1,P
+input_handle_abs_event,1,P
+input_handle_events_default,1,P
+input_handle_events_filter,1,P
+input_handle_events_null,1,P
 input_open_device,1,P
+input_proc_exit,1,P
 input_register_handle,1,P
 input_register_handler,1,P
 input_set_keycode,1,P
@@ -4044,7 +4056,6 @@ unknown_nmi_error,1,P
 unmark_stack_slots_iter,1,P
 unpin_folios,1,P
 unpin_user_pages,1,P
-unregister_chrdev_region,1,P
 unregister_wide_hw_breakpoint,1,P
 unsynchronized_tsc,1,P
 unwind_deferred_init,1,P
