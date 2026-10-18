@@ -1,0 +1,3 @@
+path,regular_files,allocated_file_bytes,archive_CRC,analysis_and_data_pushed,action
+.build/wk-dup3-cost-current,1300,24449024,pass,origin/main includes89b25acca plus mmap result commits,removed after pushed analysis/CSV and archive/table readback
+results/wk-mmap-offset-20261018T015049Z,783,13209600,pass,origin/main includes89b25acca plus mmap result commits,removed after pushed analysis/CSV and archive/table readback
