@@ -1,0 +1,9 @@
+id,function,rc,own_body_verdict,global_root_verified
+4316,activate_task,0,admitted,True
+4378,deactivate_task,0,admitted,True
+4377,dequeue_task,0,admitted,True
+4376,enqueue_task,0,admitted,True
+4413,nr_running,0,admitted,True
+4541,do_sched_yield,0,admitted,True
+4581,init_rt_rq,0,admitted,True
+4623,init_sched_rt_class,0,admitted,True
