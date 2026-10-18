@@ -29,6 +29,7 @@ WK-callee-closure,WK,results/wk-callee-closure-20261017T162604Z,experiments/wk-w
 WK-caller-input-replay,WK,results/wk-caller-inputs-20261018T001502Z,experiments/wk-whole-kernel/caller-input-replay/live/functions.csv,experiments/wk-whole-kernel/caller-input-replay/analysis.md,3,0,3,0,1,0,0
 WK-entry-abi-refresh,WK,results/wk-entry-abi-refresh-20261018T005052Z,experiments/wk-whole-kernel/entry-abi-refresh/live/functions.csv,experiments/wk-whole-kernel/entry-abi-refresh/analysis.md,5,0,5,0,1,0,0
 WK-entry-arrivals,WK,results/wk-entry-arrivals-20261018T062053Z/entry,experiments/wk-whole-kernel/entry-arrivals/live/functions.csv,experiments/wk-whole-kernel/entry-arrivals/analysis.md,1,0,1,0,0,0,0
+WK-entry-fresh-sites,WK,results/wk-entry-fresh-sites-20261018T072741Z,experiments/wk-whole-kernel/entry-fresh-sites/live/functions.csv,experiments/wk-whole-kernel/entry-fresh-sites/analysis.md,1,0,1,0,0,0,0
 WK-entry-inline-source,WK,results/wk-entry-inline-source-20261018T055951Z/frontier,experiments/wk-whole-kernel/entry-inline-source/live/functions.csv,experiments/wk-whole-kernel/entry-inline-source/analysis.md,3,0,3,0,0,0,0
 WK-image-registration,WK,results/wk-image-registration-20261017T170822Z,experiments/wk-whole-kernel/image-registration/live/functions.csv,experiments/wk-whole-kernel/image-registration/analysis.md,1,1,0,0,0,0,0
 WK-local-atomic-authority,WK,results/wk-local-atomic-authority-20261018T050307Z/entry,experiments/wk-whole-kernel/local-atomic-authority/live/functions.csv,experiments/wk-whole-kernel/local-atomic-authority/analysis.md,1,0,1,0,0,0,0

@@ -1125,6 +1125,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 9107,bpf_iter_num_destroy,kernel/bpf,kernel-src/kernel/bpf/bpf_iter.c,False,False,False,False,RT-batch-38
 9108,bpf_iter_num_new,kernel/bpf,kernel-src/kernel/bpf/bpf_iter.c,False,False,False,False,RT-batch-38
 9146,bpf_iter_task_destroy,kernel/bpf,kernel-src/kernel/bpf/task_iter.c,False,False,False,False,RT-batch-38
+9147,bpf_iter_task_new,kernel/bpf,kernel-src/kernel/bpf/task_iter.c,False,False,False,False,WK-entry-fresh-sites
 8982,bpf_jiffies64,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,False,RT-batch-38
 8334,bpf_jit_alloc_exec_limit,kernel/bpf,kernel-src/kernel/bpf/core.c,False,False,False,False,RT-batch-38
 8393,bpf_jit_bypass_spec_v1,kernel/bpf,kernel-src/kernel/bpf/core.c,False,False,False,False,RT-batch-38

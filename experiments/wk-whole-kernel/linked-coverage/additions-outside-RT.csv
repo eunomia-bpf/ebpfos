@@ -186,6 +186,7 @@ bpf_get_func_ip_tracing,8001,kernel-src/kernel/trace/bpf_trace.c,False,False,Fal
 bpf_get_func_ip_uprobe_multi,8005,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,RT-gap-reserved-01
 bpf_iter_ksym_seq_show,6772,kernel-src/kernel/kallsyms.c,False,False,False,other module,P-binding-class-20261018
 bpf_iter_map_show_fdinfo,9137,kernel-src/kernel/bpf/map_iter.c,False,False,False,other module,P-variadic-bulk-20261018
+bpf_iter_task_new,9147,kernel-src/kernel/bpf/task_iter.c,False,False,False,other module,WK-entry-fresh-sites
 bpf_map_offload_map_free,8524,kernel-src/include/linux/bpf.h,False,False,False,other module,RT-gap-reserved-01
 bpf_map_offload_map_mem_usage,8526,kernel-src/include/linux/bpf.h,False,False,False,other module,RT-gap-reserved-01
 bpf_put_raw_tracepoint,8031,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,RT-gap-reserved-01

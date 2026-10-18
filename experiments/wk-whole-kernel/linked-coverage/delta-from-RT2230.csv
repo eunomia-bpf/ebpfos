@@ -241,6 +241,7 @@ addition,bpf_get_func_ip_tracing,False,False,False,RT-gap-reserved-01,former RT2
 addition,bpf_get_func_ip_uprobe_multi,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_iter_ksym_seq_show,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,bpf_iter_map_show_fdinfo,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
+addition,bpf_iter_task_new,False,False,False,WK-entry-fresh-sites,former RT2230 headline
 addition,bpf_map_offload_map_free,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_map_offload_map_mem_usage,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_map_put_with_uref,False,False,False,RT-batch-38,former RT2230 headline

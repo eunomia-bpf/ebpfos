@@ -179,6 +179,12 @@ WK-entry-arrivals,decoded_nonzero_targets,8
 WK-entry-arrivals,controller_errors,0
 WK-entry-arrivals,normal_restored,1
 WK-entry-arrivals,failure_restored,1
+WK-entry-fresh-sites,functions,1
+WK-entry-fresh-sites,entry_byte_checks,10
+WK-entry-fresh-sites,decoded_nonzero_targets,8
+WK-entry-fresh-sites,controller_errors,0
+WK-entry-fresh-sites,normal_restored,1
+WK-entry-fresh-sites,failure_restored,1
 WK-entry-inline-source,functions,3
 WK-entry-inline-source,entry_byte_checks,30
 WK-entry-inline-source,decoded_nonzero_targets,24
