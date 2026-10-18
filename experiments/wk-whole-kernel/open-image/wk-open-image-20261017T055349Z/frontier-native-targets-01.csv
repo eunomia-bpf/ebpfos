@@ -13,6 +13,7 @@ atomic_notifier_call_chain,21,P
 logfc,21,P
 acpi_evaluate_integer,20,P
 btf_type_skip_modifiers,20,P
+kernfs_remove_by_name_ns,20,P
 on_each_cpu_cond_mask,20,P
 btf_verifier_log,19,P
 bpf_verifier_log_write,18,P
@@ -21,19 +22,18 @@ kernfs_put_active,18,P
 perf_event__output_id_sample,18,P
 perf_output_end,18,P
 __bpf_prog_get,17,P
-kernfs_remove_by_name_ns,17,P
 mas_prev,17,P
 __anon_inode_getfd,16,P
 __bpf_map_area_alloc,16,P
 _dev_printk,16,P
 irqentry_enter,16,P
 irqentry_exit,16,P
+kstrtobool,16,P
 perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
 __flush_work,14,P
 acpi_debug_print,14,P
 acpi_ns_validate_handle,14,P
-kstrtobool,14,P
 acpi_handle_printk,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
@@ -56,6 +56,7 @@ __folio_batch_add_and_move,10,P
 bpf_dynptr_slice_rdwr,10,P
 bpf_mark_chain_precision,10,P
 copy_from_kernel_nofault_allowed,10,P
+device_for_each_child,10,P
 trace_create_file,10,P
 __tty_insert_flip_string_flags,9,P
 bpf_get_btf_vmlinux,9,P
@@ -80,7 +81,6 @@ bpf_obj_free_fields,8,P
 bpf_token_capable,8,P
 btf_name_valid_identifier,8,P
 call_rcu_tasks_generic,8,P
-device_for_each_child,8,P
 devres_remove,8,P
 env_stack_push,8,P
 kill_pid_info_type,8,P
@@ -192,6 +192,7 @@ con_free_unimap,5,P
 cppc_set_reg_val,5,P
 cpupri_set,5,P
 ebpfos_fops_route_invoke,5,P
+fasync_helper,5,P
 find_event_file,5,P
 flush_tlb_one_user,5,P
 ftrace_call_replace,5,P
@@ -201,6 +202,7 @@ generic_parse_monolithic,5,P
 input_handler_for_each_handle,5,P
 lookup_address_in_pgd_attr,5,P
 mas_next_range,5,P
+mix_pool_bytes,5,P
 nbcon_context_release,5,P
 nbcon_context_try_acquire,5,P
 percpu_counter_destroy_many,5,P
@@ -290,6 +292,7 @@ bpf_tracing_func_proto,4,P
 btf_find_by_name_kind,4,P
 btf_get_by_fd,4,P
 cap_task_fix_setuid,4,P
+chacha_block_generic,4,P
 check_ids,4,P
 check_mem_access,4,P
 chmod_common,4,P
@@ -310,7 +313,6 @@ early_iounmap,4,P
 ebpfos_binding_put,4,P
 ebpfos_component_typed_enter_inner,4,P
 event_function_call,4,P
-fasync_helper,4,P
 find_vma_prev,4,P
 folio_lock_anon_vma_read,4,P
 free_vm_area,4,P
@@ -329,7 +331,6 @@ mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 match_number,4,P
 memcmp,4,P
-mix_pool_bytes,4,P
 n_tty_kick_worker,4,P
 nbcon_kthreads_wake,4,P
 path_getxattrat,4,P
@@ -486,7 +487,6 @@ build_open_flags,3,P
 bus_find_device,3,P
 card_remove,3,P
 card_remove_first,3,P
-chacha_block_generic,3,P
 check_mem_region_access,3,P
 chown_common,3,P
 class_register,3,P
@@ -726,6 +726,7 @@ __check_buffer_access,2,P
 __cleanup_nmi,2,P
 __clockevents_unbind,2,P
 __clockevents_update_freq,2,P
+__component_add,2,P
 __copy_siginfo_from_user,2,P
 __cpuhp_remove_state_cpuslocked,2,P
 __create_dir,2,P
@@ -998,6 +999,7 @@ close_fd,2,P
 close_pipe_on_cpu,2,P
 cmt_get_event_constraints,2,P
 complete_change_console,2,P
+component_match_realloc,2,P
 con_allocate_new,2,P
 con_do_clear_unimap,2,P
 con_insert_unipair,2,P
@@ -1039,6 +1041,7 @@ devm_memremap_release,2,P
 devm_region_release,2,P
 devm_register_sys_off_handler,2,P
 devpts_ptmx_path,2,P
+devres_release_group,2,P
 disasm_kfunc_name,2,P
 dma_alloc_attrs,2,P
 dma_direct_get_required_mask,2,P
@@ -1133,6 +1136,7 @@ folio_mkclean,2,P
 folio_putback_lru,2,P
 force_page_cache_ra,2,P
 fpstate_reset,2,P
+free_aggregate_device,2,P
 free_all,2,P
 free_filter_list_tasks,2,P
 free_mem_alloc_no_barrier,2,P
@@ -1462,6 +1466,7 @@ swiotlb_init_remap,2,P
 swiotlb_map,2,P
 sysctl_follow_link,2,P
 sysctl_perm,2,P
+take_down_aggregate_device,2,P
 task_blocks_on_rt_mutex,2,P
 task_bp_pinned,2,P
 task_file_seq_get_next,2,P
@@ -1499,6 +1504,7 @@ trigger_create_kthread_locked,2,P
 trigger_data_alloc,2,P
 trigger_data_free_queued_locked,2,P
 try_one_irq,2,P
+try_to_bring_up_aggregate_device,2,P
 try_to_unmap_one,2,P
 tsc_enable_sched_clock,2,P
 tty_buffer_flush,2,P
@@ -2382,6 +2388,7 @@ coerce_reg_to_size,1,P
 collect_events,1,P
 comm_show,1,P
 complement_pos,1,P
+component_unbind,1,P
 compound_section_tail_page,1,P
 compute_batch_value,1,P
 con_flush_chars,1,P
@@ -2491,7 +2498,9 @@ destroy_mem_alloc,1,P
 destroy_session,1,P
 destroy_super_rcu,1,P
 detect_art,1,P
+device_check_offline,1,P
 device_find_child,1,P
+device_link_release_fn,1,P
 device_match_acpi_dev,1,P
 device_match_devt,1,P
 devkmsg_emit,1,P
@@ -2500,6 +2509,7 @@ devm_arch_phys_ac_add_release,1,P
 devm_battery_hook_unregister,1,P
 devm_bitmap_alloc,1,P
 devm_bitmap_free,1,P
+devm_component_match_release,1,P
 devm_ioport_map_match,1,P
 devm_ioremap_match,1,P
 devm_ioremap_release,1,P
@@ -3174,6 +3184,7 @@ mempool_kfree,1,P
 mempool_kmalloc,1,P
 microcode_bsp_resume,1,P
 microcode_init,1,P
+misc_init,1,P
 mlock_drain_remote,1,P
 mm_compute_batch_init,1,P
 mm_drop_all_locks,1,P
@@ -4009,6 +4020,7 @@ wq_device_release,1,P
 wqattrs_equal,1,P
 write_cr0,1,P
 write_ok_or_segv,1,P
+write_pool_user,1,P
 write_raw_marker_to_buffer,1,P
 x64_sys_call,1,P
 x86_early_init_platform_quirks,1,P

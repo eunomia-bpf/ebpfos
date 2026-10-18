@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+18448,get_random_bytes_user,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18449,random_read_iter,1,admitted,0,,,,
+18450,random_write_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18451,random_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+18452,random_ioctl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18453,random_fasync,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18454,write_pool_user,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18455,urandom_read_iter,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18456,misc_register,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18457,misc_minor_alloc,1,admitted,0,,,,
+18458,misc_devnode,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,10,V
+18459,misc_deregister,1,rejected,-13,other: pointer store: destination is not writable,26,26,V
+18460,__initstub__kmod_misc__319_319_misc_init4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18461,misc_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18462,misc_open,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,58,58,V
+18463,misc_seq_start,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),42,42,V
+18464,misc_seq_stop,1,admitted,0,,,,
+18465,misc_seq_next,1,admitted,0,,,,
+18466,misc_seq_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18467,component_unbind_all,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18468,component_unbind,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18469,component_release_of,1,admitted,0,,,,
+18470,component_match_add_typed,0,not_compiled,,codegen: unsupported argument ABI,,,V
+18471,__component_match_add,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18472,devm_component_match_release,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',20,20,V
+18473,component_match_realloc,1,rejected,-13,other: cannot access ptr member data with moff # in struct component_match_array with off # size ,110,110,V
+18474,component_match_add_release,0,not_compiled,,codegen: unsupported argument ABI,,,V
+18475,component_master_is_bound,1,admitted,0,,,,
+18476,component_master_del,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18477,take_down_aggregate_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18478,free_aggregate_device,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+18479,component_master_add_with_match,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18480,try_to_bring_up_aggregate_device,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18481,component_del,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18482,component_compare_of,1,admitted,0,,,,
+18483,component_compare_dev_name,1,rejected,-13,other: # type=scalar expected=fp,39,39,V
+18484,component_compare_dev,1,admitted,0,,,,
+18485,component_bind_all,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18486,component_add_typed,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18487,__component_add,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18488,component_add,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18489,fw_devlink_sync_state_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18490,fw_devlink_strict_setup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18491,fw_devlink_setup,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",10,10,V
+18492,set_secondary_fwnode,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,7,7,V
+18493,set_primary_fwnode,1,rejected,-13,other: pointer store: stored value is untrusted or expired,15,15,V
+18494,root_device_unregister,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18495,device_del,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18496,device_remove_class_symlinks,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18497,device_remove_attrs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18498,__device_link_del,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+18499,cleanup_glue_dir,1,rejected,-22,ownership: # must be referenced or trusted,16,16,U
+18500,devlink_dev_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18501,device_link_release_fn,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+18502,sync_state_only_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18503,runtime_pm_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18504,auto_remove_on_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18505,status_show.22297,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18506,online_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18507,online_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18508,lock_device_hotplug_sysfs,1,admitted,0,,,,
+18509,device_online,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,45,45,V
+18510,device_offline,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18511,device_check_offline,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
