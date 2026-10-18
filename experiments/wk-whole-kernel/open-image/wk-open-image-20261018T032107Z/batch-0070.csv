@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+3659,__do_trace_sched_kthread_work_execute_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+3660,kthread_use_mm,1,admitted,0,,,,
+3661,kthread_unuse_mm,1,admitted,0,,,,
+3662,kthread_unpark,1,rejected,-22,ownership: # must be referenced or trusted,30,30,U
+3663,__kthread_bind_mask,1,rejected,-22,ownership: # must be referenced or trusted,31,31,U
+3664,kthread_stop_put,1,rejected,-22,other: arg1 expected pointer to func,28,28,V
+3665,kthread_stop,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,30,30,V
+3666,__do_trace_sched_kthread_stop,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+3667,__do_trace_sched_kthread_stop_ret,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+3668,kthread_should_stop,1,admitted,0,,,,
+3669,kthread_should_park,1,admitted,0,,,,
+3670,kthread_queue_work,1,admitted,0,,,,
+3671,kthread_insert_work,1,rejected,-13,other: pointer store: stored value is untrusted or expired,30,30,V
+3672,__do_trace_sched_kthread_work_queue_work,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,48,48,V
+3673,kthread_queue_delayed_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3674,__kthread_queue_delayed_work,1,rejected,-13,other: pointer store: destination is not writable,21,21,V
+3675,kthread_parkme,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,9,9,V
+3676,__kthread_parkme,1,admitted,0,,,,
+3677,kthread_park,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,22,22,V
+3678,kthread_mod_delayed_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3679,kthread_cancel_delayed_work_timer,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,4,V
+3680,kthread_func,1,admitted,0,,,,
+3681,kthread_freezable_should_stop,1,admitted,0,,,,
+3682,kthread_flush_worker,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3683,kthread_flush_work_fn,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+3684,kthread_flush_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3685,kthread_destroy_worker,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+3686,kthread_delayed_work_timer_fn,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,9,9,V
+3687,kthread_data,1,admitted,0,,,,
+3688,kthread_create_worker_on_node,1,rejected,-22,ownership: # must be referenced or trusted,49,49,U
+3689,__kthread_create_on_node,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+3690,kthread_create_worker_on_cpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3691,kthread_create_on_node,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+3692,kthread_create_on_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3693,kthread_complete_and_exit,1,admitted,0,,,,
+3694,kthread_cancel_work_sync,1,admitted,0,,,,
+3695,__kthread_cancel_work_sync,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3696,kthread_cancel_delayed_work_sync,1,admitted,0,,,,
+3697,kthread_bind,1,rejected,-22,ownership: # must be referenced or trusted,22,22,U
+3698,kthread_affine_preferred,1,rejected,-22,ownership: # must be referenced or trusted,28,28,U
+3699,kthread_fetch_affinity,1,admitted,0,,,,
+3700,__kthread_init_worker,1,rejected,-13,memory_bounds: access beyond the end of member flags (mend:#) in struct kthread_worker with off # size #,26,26,V
+3701,__initstub__kmod_kthread__604_956_kthreads_initearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3702,kthreads_online_cpu,1,admitted,0,,,,
+3703,kthreads_update_affinity,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,34,34,V
+3704,get_kthread_comm,1,admitted,-13,,,75,
+3705,set_kthread_struct,1,rejected,-22,ownership: # must be referenced or trusted,17,17,U
+3706,tsk_fork_get_node,1,admitted,0,,,,
+3707,free_kthread_struct,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,13,V
+3708,kthread_should_stop_or_park,1,admitted,0,,,,
+3709,kthread_probe_data,1,admitted,0,,,,
+3710,kthread_do_exit,1,rejected,-13,other: pointer store: destination is not writable,33,33,V
+3711,kthread_bind_mask,1,admitted,0,,,,
+3712,kthread_set_per_cpu,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,16,16,V
+3713,kthread_is_per_cpu,1,admitted,0,,,,
+3714,kthreadd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3715,kthread_affine_node,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,36,36,V
+3716,kthread,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3717,kthreads_update_housekeeping,1,admitted,0,,,,
+3718,sys_ni_syscall,1,admitted,0,,,,
+3719,__x64_sys_io_setup,1,admitted,0,,,,
+3720,__x64_sys_io_destroy,1,admitted,0,,,,
+3721,__x64_sys_io_submit,1,admitted,0,,,,
+3722,__x64_sys_io_cancel,1,admitted,0,,,,
