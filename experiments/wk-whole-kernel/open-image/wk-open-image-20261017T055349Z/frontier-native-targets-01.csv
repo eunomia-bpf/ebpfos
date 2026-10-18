@@ -18,9 +18,9 @@ device_initialize,20,P
 on_each_cpu_cond_mask,20,P
 btf_verifier_log,19,P
 do_getname_kernel,19,P
+kstrtobool,19,P
 bpf_verifier_log_write,18,P
 kernfs_put_active,18,P
-kstrtobool,18,P
 perf_event__output_id_sample,18,P
 perf_output_end,18,P
 __bpf_prog_get,17,P
@@ -150,6 +150,7 @@ ebpfos_component_gate_enter,6,P
 fwnode_property_read_string_array,6,P
 gotoxy,6,P
 hide_cursor,6,P
+input_handle_event,6,P
 intel_get_event_constraints,6,P
 irq_fpu_usable,6,P
 mnt_drop_write_file,6,P
@@ -333,7 +334,6 @@ ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
 get_acpi_device,4,P
 handle_diacr,4,P
-input_handle_event,4,P
 intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
 kernfs_find_ns,4,P
@@ -423,6 +423,7 @@ __find_nth_bit,3,P
 __ftrace_hash_move,3,P
 __get_random_u32_below,3,P
 __graph_entry,3,P
+__input_mt_drop_unused,3,P
 __kernel_physical_mapping_init,3,P
 __kernfs_remove,3,P
 __nbcon_atomic_flush_pending_con,3,P
@@ -1067,6 +1068,7 @@ device_create,2,P
 device_link_put_kref,2,P
 device_match_devt,2,P
 devm_input_device_match,2,P
+devm_input_device_release,2,P
 devm_ioport_map_release,2,P
 devm_memremap_release,2,P
 devm_pages_release,2,P
@@ -2107,6 +2109,7 @@ add_scc_backedge,1,P
 add_subprog,1,P
 add_sysfs_param,1,P
 add_tracer,1,P
+adjust_dual,1,P
 adjust_historical_crosststamp,1,P
 adjust_jmp_off,1,P
 adjust_ptr_min_max_vals,1,P
@@ -2596,7 +2599,6 @@ devm_battery_hook_unregister,1,P
 devm_bitmap_alloc,1,P
 devm_bitmap_free,1,P
 devm_component_match_release,1,P
-devm_input_device_release,1,P
 devm_input_device_unregister,1,P
 devm_ioport_map_match,1,P
 devm_ioremap_match,1,P
@@ -3057,6 +3059,9 @@ input_handle_abs_event,1,P
 input_handle_events_default,1,P
 input_handle_events_filter,1,P
 input_handle_events_null,1,P
+input_init,1,P
+input_mt_report_finger_count,1,P
+input_mt_report_pointer_emulation,1,P
 input_open_device,1,P
 input_proc_exit,1,P
 input_register_handle,1,P
