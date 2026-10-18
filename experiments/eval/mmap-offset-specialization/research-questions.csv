@@ -1,0 +1,6 @@
+question,result,evidence,open
+coverage,already-linked memory wrapper; new names0,per-subprogram.csv; canonical WK ledger,whole compiled closure and arbitrary task-component coverage
+ordinary cost,mmap+munmap pair ratios reverse across two orderings; native sham variation retained,comparisons.csv;native-shams.csv;unchanged-overhead.csv,isolated binding/task-dispatch cost and repeatable improvement
+switching,actual selected-worker view selection/restoration complete,requests.csv;selection-costs.csv,global pause and concurrent all-task progress bound
+safety,two source versions verify;240 offset controls;zero peer/native hits;all6 graph instances retire,per-subprogram.csv;checks.csv;execution-join.csv;released.csv,closed native memory boundaries and arbitrary mixed-version shared-state proof
+usefulness,unmodified SQLite engine1.1% faster forward/1.7%slower reverse;no repeatable gain,comparisons.csv;jobs.csv,profitable process-specific change;this measurement is not an online keep/reject loop

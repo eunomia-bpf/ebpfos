@@ -1,0 +1,3 @@
+metric,all_actual_native,labeled_proposal_ns,labeled_original_ns,native_before_ns,native_after_ns,sham_over_labeled_original,sham_over_faster_neighbor
+mapping pair,True,4145.7414,3664.2355,3822.3721,3373.5409,1.131406919669874,1.2288991071665976
+application,True,16964470.4,17100629.6,17487934.4,17581782.6,0.9920377668433914,0.9700671338291388

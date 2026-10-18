@@ -1,5 +1,7 @@
 arm,version,function,program_id,live
 forward,0,__x64_sys_mmap,6,0
 forward,1,__x64_sys_mmap,8,0
+reverse,0,__x64_sys_mmap,6,0
+reverse,1,__x64_sys_mmap,8,0
 counted,0,__x64_sys_mmap,6,0
 counted,1,__x64_sys_mmap,10,0

@@ -15,15 +15,15 @@ Secondary cuts (intersections of the whole-image union):
 [One named union](linked-coverage/analysis.md):RT2,518 +108 distinct scoped lane names;scheduler +15 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,518,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
-Per-process:**11-export derived view/two groups** ([RT](../rt-live/task-derive-analysis.md));earlier agent loops:2 memory exports,separate cohort. **PoC8 stopped/unaccepted** ([gaps](../eval/agent-evolution/acceptance/analysis.md)).
+Per-process:[11-export/two-group derived view](../rt-live/task-derive-analysis.md);memory specialization below. **PoC8 stopped/unaccepted** ([gaps](../eval/agent-evolution/acceptance/analysis.md)).
 
-[Memory application loop](../eval/sqlite-agent-loop/analysis.md):scan batches6.7–7.7% faster;lookup22.9–25×slower. **4/4 priced trials reject**:qualification exceeds projected credit;256 remaining batches native. One component;per-process3–4 target goal open. RT's separate [conflicting SQLite policies](../rt-live/policy-conflict/analysis.md)beat a finite global catalogue5.58%/6.35%.
+Earlier [SQLite agent loop](../eval/sqlite-agent-loop/analysis.md):scan6.7–7.7% faster,lookup22.9–25×slower;4 priced rejections after qualification. RT's separate [conflicting policies](../rt-live/policy-conflict/analysis.md):5.58%/6.35% pair benefit.
 
-[New pipe/exec application trials](../eval/pipe-exec-global/analysis.md):**8 KVM boots/984 checked jobs;4/4 priced decisions reject**. Exec actually enters404 times in counted app windows;proposed/native0.981×/1.004×,no repeatable5% gain. Unchanged prctl1.018–1.039×native;global activation/restoration medians1.404/31.088ms,not a pause bound. Pipe target is inlined into its caller:zero compiled hits,timings are controls. New names/witnesses0;global scope,per-process pipe/exec binding remains ENOENT. Binding-only cost/global pause remain unmeasured.
+Earlier [pipe/exec trials](../eval/pipe-exec-global/analysis.md):exec0.981×/1.004×native;4 priced rejections. Pipe has zero compiled hits:caller inlines it. Inner per-process publication remains ENOENT.
 
-[Accounting application loop](../eval/accounting-agent-loop/analysis.md):8 KVM boots/984 jobs;benchmark27.8–36.1% faster than unchanged compiled code,**1.1–2.5% slower than native**;BusyBox no repeatable gain. **4/4 decisions reject**;600 future jobs native.400608 counted app calls,0new names. getrusage unchanged2.014–2.055×native;proposal1.011–1.068×. Global accounting component;per-process inner routing remains ENOENT.
+[Accounting agent loop](../eval/accounting-agent-loop/analysis.md):benchmark27.8–36.1% faster than unchanged compiled code,**1.1–2.5% slower than native**;BusyBox no gain.4/4 rejections,600 future jobs native;400608 counted application calls,0new names.
 
-[Memory specialization preflight](../eval/mmap-offset-specialization/analysis.md):guarded zero-offset mmap now emits after a common static-alloca fix. One counted KVM:150 SQLite jobs,100642 compiled calls,zero peer/native-phase hits;both graphs retire. Actual per-process pricing pending;0new names.
+[Memory per-process specialization](../eval/mmap-offset-specialization/analysis.md):4 KVM boots/600 SQLite jobs,100642 compiled calls,zero peer/native hits. SQLite1.1% faster forward/1.7%slower reverse;**no repeatable gain**. Common static-alloca repair passes11 host tests;all6 graphs retire,0new names.
 
 Open-boundary whole image: **4,175 own admitted /10,483 compiled /19,712 completed of20,965**;1,253 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 

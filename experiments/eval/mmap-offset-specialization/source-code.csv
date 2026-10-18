@@ -1,0 +1,3 @@
+version,function,object_symbol_bytes,encoded_BPF_slots,scope
+0,__x64_sys_mmap,168,21,emitted ELF root; not measured JIT path cost
+1,__x64_sys_mmap,240,30,emitted ELF root; not measured JIT path cost

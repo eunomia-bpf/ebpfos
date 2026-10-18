@@ -1,0 +1,27 @@
+check,path,passed,bytes
+original derived unit unchanged through compiler repair,matched-v0.bc,True,18004
+original derived unit unchanged through compiler repair,v0.o,True,10904
+same controller/application bytes across counter and pricing arms,controller,True,6972128
+same controller/application bytes across counter and pricing arms,applications,True,17488
+independent primary CSV replay,admission.csv,True,420
+independent primary CSV replay,calls.csv,True,8171
+independent primary CSV replay,checks.csv,True,7888
+independent primary CSV replay,comparisons.csv,True,633
+independent primary CSV replay,contexts.csv,True,909
+independent primary CSV replay,execution-join.csv,True,1413
+independent primary CSV replay,execution-summary.csv,True,243
+independent primary CSV replay,jobs.csv,True,3971
+independent primary CSV replay,native-shams.csv,True,345
+independent primary CSV replay,observed.csv,True,583
+independent primary CSV replay,open.csv,True,82
+independent primary CSV replay,per-subprogram.csv,True,866
+independent primary CSV replay,pricing.csv,True,3711
+independent primary CSV replay,released.csv,True,212
+independent primary CSV replay,requests.csv,True,1012
+independent primary CSV replay,result-summary.csv,True,441
+independent primary CSV replay,round-costs.csv,True,124
+independent primary CSV replay,runs.csv,True,194
+independent primary CSV replay,selection-costs.csv,True,311
+independent primary CSV replay,source-code.csv,True,199
+independent primary CSV replay,unchanged-overhead.csv,True,596
+all final archived build bytes match and CRC passes,replay-inputs.zip,True,9817072

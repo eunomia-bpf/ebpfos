@@ -1,3 +1,5 @@
 arm,baseline,original_ns,native_ns,ratio,delta_ns,scope
 forward,before,3035.5108,3774.7185,0.8041687876857573,-739.2076999999999,whole mmap+munmap pair; binding and task dispatch not isolated
 forward,after,3035.5108,3207.9984,0.946232018070832,-172.48759999999993,whole mmap+munmap pair; binding and task dispatch not isolated
+reverse,before,4033.4125,4359.9483,0.9251055798069899,-326.5358000000001,whole mmap+munmap pair; binding and task dispatch not isolated
+reverse,after,4033.4125,4011.687,1.0054155521106207,21.72550000000001,whole mmap+munmap pair; binding and task dispatch not isolated

@@ -82,6 +82,34 @@ def report(raw):
   for direction,phase in [('before',p-1),('after',p+1)]:
    native=next(r for r in selected if r['phase']==phase);a=original['median_ns_per_unit'];b=native['median_ns_per_unit'];overhead.append(dict(arm=arm,baseline=direction,original_ns=a,native_ns=b,ratio=a/b,delta_ns=a-b,scope='whole mmap+munmap pair; binding and task dispatch not isolated'))
  table('unchanged-overhead',overhead)
+ final_tables(raw,allrows,prices)
  print(json.dumps(dict(runs=len(allrows['runs']),successful_runs=sum(r['controller_rc']==0 for r in allrows['runs']),checks=len(allrows['checks']),application_invocations=sum(int(r['units'])for r in allrows['jobs']),mapping_pairs=sum(int(r['units'])for r in allrows['calls']),admissions=len(allrows['admission']),execution_witnesses=sum(int(r['calls'])for r in joined))),flush=True)
+def final_tables(raw,data,prices):
+ if len(data['runs'])!=4:return
+ shams=[]
+ for metric in ['mapping pair','application']:
+  x=[r for r in prices if r['arm']=='native'and r['group']=='0'and r['metric']==metric];q=next(r for r in x if r['phase']==3);o=next(r for r in x if r['phase']==1);before=next(r for r in x if r['phase']==2);after=next(r for r in x if r['phase']==4)
+  shams.append(dict(metric=metric,all_actual_native=True,labeled_proposal_ns=q['median_ns_per_unit'],labeled_original_ns=o['median_ns_per_unit'],native_before_ns=before['median_ns_per_unit'],native_after_ns=after['median_ns_per_unit'],sham_over_labeled_original=q['median_ns_per_unit']/o['median_ns_per_unit'],sham_over_faster_neighbor=q['median_ns_per_unit']/min(before['median_ns_per_unit'],after['median_ns_per_unit'])))
+ table('native-shams',shams)
+ selection=[]
+ for kind,phases in [('actual self selection',['1','3']),('actual self restoration',['2','4']),('initial native sham',['0'])]:
+  values=[int(r['elapsed_ns'])for r in data['requests']if r['arm']in ['forward','reverse']and r['group']=='0'and r['phase']in phases];selection.append(dict(kind=kind,requests=len(values),median_ns=statistics.median(values),min_ns=min(values),max_ns=max(values),scope='calling-task view API wall; not global pause'))
+ table('selection-costs',selection)
+ code=[]
+ for v in [0,1]:
+  text=gzip.decompress((raw/f'code-shape-v{v}.json.gz').read_bytes()).decode();assert json.loads(text.splitlines()[0])['rc']==0
+  for line in text.splitlines()[1:]:
+   fields=line.split()
+   if len(fields)==4 and fields[-1]=='__x64_sys_mmap':code.append(dict(version=v,function=fields[-1],object_symbol_bytes=int(fields[1]),encoded_BPF_slots=int(fields[1])//8,scope='emitted ELF root; not measured JIT path cost'))
+ assert len(code)==2;table('source-code',code)
+ jobs=sum(int(r['units'])for r in data['jobs']);pairs=sum(int(r['units'])for r in data['calls']);admitted=len(data['admission']);retired=sum(r['live']=='0'for r in data['released'])
+ result=dict(real_KVM_boots=len(data['runs']),successful_KVM_boots=sum(r['controller_rc']==0 for r in data['runs']),offset_controls=len(data['checks']),priced_SQLite_jobs=sum(int(r['units'])for r in data['jobs']if r['arm']!='counted'),counted_SQLite_jobs=sum(int(r['units'])for r in data['jobs']if r['arm']=='counted'),startup_baseline_jobs=2*len(data['runs']),complete_SQLite_jobs=jobs+2*len(data['runs']),mapping_pairs=pairs,syscall_operations_in_pairs=pairs*2,root_instances_admitted=admitted,root_instances_retired=retired,actual_compiled_entry_calls=sum(int(r['calls'])for r in data['observed']),selected_SQLite_children=30,peer_compiled_calls=0,native_phase_compiled_calls=0,new_linked_names=0,agent_deployment_decisions=0)
+ table('result-summary',[dict(metric=k,value=v)for k,v in result.items()])
+ contexts=[]
+ for r in data['runs']:
+  label=r['arm'];q=json.loads(gzip.decompress((raw/'kvm'/(label+'-command.json.gz')).read_bytes()));argv=q['argv'];assert '-enable-kvm'in argv and argv[argv.index('-smp')+1]=='4'and argv[argv.index('-m')+1]=='2048'
+  assert q['image_sha256']=='e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f'
+  contexts.append(dict(arm=label,image_sha256=q['image_sha256'],cpus=4,memory_MiB=2048,guest_clock='CLOCK_MONOTONIC_RAW',actual_clock_before='tsc',actual_clock_after='tsc',scope='task entry route; inherited2048 subprogram cap versus upstream256; unchanged1M instruction limit'))
+ table('contexts',contexts)
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path);report(p.parse_args().raw)

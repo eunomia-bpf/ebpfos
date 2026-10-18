@@ -1,0 +1,5 @@
+check,path,passed,bytes
+original derived unit unchanged through compiler repair,matched-v0.bc,True,18004
+original derived unit unchanged through compiler repair,v0.o,True,10904
+same controller/application bytes across counter and pricing arms,controller,True,6972128
+same controller/application bytes across counter and pricing arms,applications,True,17488

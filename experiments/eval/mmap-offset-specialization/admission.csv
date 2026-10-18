@@ -1,5 +1,7 @@
 arm,version,function,slot,load_rc,compiled_id,native_id,target
 forward,0,__x64_sys_mmap,0,0,17,36697,18446744072098939848
 forward,1,__x64_sys_mmap,16,0,17,36697,18446744072098940456
+reverse,0,__x64_sys_mmap,0,0,17,36697,18446744072098939860
+reverse,1,__x64_sys_mmap,16,0,17,36697,18446744072098940324
 counted,0,__x64_sys_mmap,0,0,17,36697,18446744072098939864
 counted,1,__x64_sys_mmap,16,0,17,36697,18446744072098940824

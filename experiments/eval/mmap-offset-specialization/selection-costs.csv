@@ -1,0 +1,4 @@
+kind,requests,median_ns,min_ns,max_ns,scope
+actual self selection,4,15225.0,11780,19071,calling-task view API wall; not global pause
+actual self restoration,4,16100.5,11801,18230,calling-task view API wall; not global pause
+initial native sham,2,15870.0,14910,16830,calling-task view API wall; not global pause

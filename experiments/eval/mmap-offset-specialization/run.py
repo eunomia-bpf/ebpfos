@@ -20,7 +20,7 @@ def archive(raw):
  with zipfile.ZipFile(raw/'replay-inputs.zip','w',zipfile.ZIP_DEFLATED,compresslevel=9)as z:
   for p in sorted(BUILD.rglob('*')):
    if p.is_file()and 'guests'not in p.relative_to(BUILD).parts:z.write(p,str(p.relative_to(BUILD)))
-  for p in [HERE/'run.py',HERE/'controller.cpp',HERE/'applications.c',ROOT/'experiments/rt-live/component_run.py',ROOT/'tools/kvm_guest.py',ROOT/'tools/componentizer/component_link/test_guarded_specialize.py']:
+  for p in [HERE/'run.py',HERE/'controller.cpp',HERE/'applications.c',HERE/'report.py',ROOT/'experiments/rt-live/component_run.py',ROOT/'tools/kvm_guest.py',ROOT/'tools/componentizer/component_link/test_guarded_specialize.py']:
    z.write(p,'published-source/'+str(p.relative_to(ROOT)))
   sdk=ROOT/'.build/rt-scheduler-frontier-20261015-07'
   for name in ['tools/field_authority.o','tools/field_authority_load.o','libbpf/libbpf.a']:z.write(sdk/name,'sdk/'+name)
