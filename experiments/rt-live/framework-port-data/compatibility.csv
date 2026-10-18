@@ -1,0 +1,8 @@
+obligation,check,limit
+representation,"same image, unchanged source layout; shared inode/alias readbacks","bounded fixture, no layout migration"
+synchronization and lock order,both groups use the same flock; no second shared lock; byte regions separately owned,not a proof for every kernel writer
+ownership and lifetimes,one private task-view owner per controller; alias descriptors live through checks; shared loader full fork regression,no remote owner transfer or abrupt-death recovery
+callbacks,existing kernel syscall callers only; exec descendants inherit selected task view,worker/IRQ propagation remains open
+in-flight calls,exec drains descendants before switch; old regression checks selected blocked frames and retained graphs,physical code retirement not demonstrated
+migration,data layout unchanged,two-layout migration remains open
+rollback,31 to30 to31 to native; common file checks equal to native after each step,code rollback does not invert arbitrary application effects

@@ -1,0 +1,7 @@
+artifact,path,bytes,sha256
+execution_image,results/rt-file-growth-20261018-01/execution-image/bzImage,3453952,3d95e1249585bbca18e57c969cce8fa9687302404af4ab69c64b2ad4f2d15f2b
+controller,.build/rt-whole-scheduler-20261016-01/framework-port/build/controller,7095120,e1f6abec02f91cdd071b43a26d74e9b78408079bc21dc0018bb91d8a2065bab5
+task_manager,.build/rt-whole-scheduler-20261016-01/framework-port/build/task_views.bpf.o,18488,2d2fc2cb484a6d0fca80b001c8f626f6d4ef3f7f1198d0f29a93153d28d4a783
+global_manager,.build/rt-whole-scheduler-20261016-01/framework-port/build/function_entries.bpf.o,14976,992b266b7e0adf24acd81a7cac911ba623239c8f1a7e72d16a40c3a641e87eaf
+workload,.build/rt-whole-scheduler-20261016-01/framework-port/build/named-shared-file,799040,2c995db59e5f18c173523aa82a3c03a8cd5b7b221626a53fb4657501db9d87bd
+regression_fixture,.build/rt-whole-scheduler-20261016-01/framework-port/build/file-demo,7304288,72bd2ec9a9d14e5c54e5057ac91d137ed98ac0ee9de09fa937a07eb29d4dc9d0

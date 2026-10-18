@@ -8,11 +8,11 @@ class RtObserver {
  struct Watch {bpf_object *object;std::vector<bpf_link *> links;};
  struct Slot {std::string name;unsigned key,version;};
  std::vector<RtSample> plan;std::vector<Watch> watches;std::vector<Slot> slots;
- int samples=-1,starts=-1,records=-1,entryCounts=-1;std::string path;bool countOnly=false;
+ int samples=-1,starts=-1,records=-1,entryCounts=-1;std::string path,directory="/output";bool countOnly=false;
 public:
  unsigned long long count=0,calls=0;
- bool open(const std::string &file,const std::string &object,bool countsOnly=false){
-  path=object;countOnly=countsOnly;if(file.empty())return true;auto input=llvm::MemoryBuffer::getFile(file);if(!input)return false;
+ bool open(const std::string &file,const std::string &object,bool countsOnly=false,const std::string &out="/output"){
+  directory=out;path=object;countOnly=countsOnly;if(file.empty())return true;auto input=llvm::MemoryBuffer::getFile(file);if(!input)return false;
   auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed||!parsed->getAsArray())return false;
   for(auto &item:*parsed->getAsArray()){
    auto *r=item.getAsObject();if(!r)return false;auto name=r->getString("function");auto bits=r->getInteger("result_bits"),slot=r->getInteger("slot");auto scalar=r->getBoolean("scalar_differential");
@@ -32,7 +32,7 @@ public:
     if(!rc)rc=bpf_object__load(obj);
     if(!rc)bpf_object__for_each_program(p,obj){auto *link=bpf_program__attach(p);rc=libbpf_get_error(link);if(rc)break;watch.links.push_back(link);}
    }
-   std::ofstream report("/output/sample-attachments.csv",std::ios::app);report<<name<<','<<version<<','<<slot<<','<<rc<<'\n';
+   std::ofstream report(directory+"/sample-attachments.csv",std::ios::app);report<<name<<','<<version<<','<<slot<<','<<rc<<'\n';
    if(rc){for(auto *link:watch.links)bpf_link__destroy(link);if(obj&&!libbpf_get_error(obj))bpf_object__close(obj);continue;}
    if(countOnly){if(entryCounts<0)entryCounts=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"calls")));}
    else {
@@ -56,17 +56,17 @@ public:
   }return found;
  }
  void finish(){
-  std::ofstream misses("/output/sample-misses.csv");misses<<"program_id,recursion_misses\n";
+  std::ofstream misses(directory+"/sample-misses.csv");misses<<"program_id,recursion_misses\n";
   for(auto &w:watches){bpf_program *p;bpf_object__for_each_program(p,w.object){bpf_prog_info info{};unsigned size=sizeof(info);if(!bpf_obj_get_info_by_fd(bpf_program__fd(p),&info,&size))misses<<info.id<<','<<info.recursion_misses<<'\n';}
    for(auto *link:w.links)bpf_link__destroy(link);bpf_object__close(w.object);}
-  watches.clear();std::ofstream spans("/output/sampled-spans.csv");spans<<"function,version,cpu,entries,total,omitted,unpaired,migrated,switched,entry_lost,sample,ns\n";
-  std::ofstream entries("/output/call-counts.csv");entries<<"function,version,cpu,calls\n";
+  watches.clear();std::ofstream spans(directory+"/sampled-spans.csv");spans<<"function,version,cpu,entries,total,omitted,unpaired,migrated,switched,entry_lost,sample,ns\n";
+  std::ofstream entries(directory+"/call-counts.csv");entries<<"function,version,cpu,calls\n";
   if(entryCounts>=0){std::vector<unsigned long long> values(libbpf_num_possible_cpus());for(auto &slot:slots){if(bpf_map_lookup_elem(entryCounts,&slot.key,values.data()))continue;
    for(unsigned cpu=0;cpu<values.size();++cpu){entries<<slot.name<<','<<slot.version<<','<<cpu<<','<<values[cpu]<<'\n';calls+=values[cpu];}}
    ::close(entryCounts);}
   if(samples>=0){std::vector<rt_cell_samples> values(libbpf_num_possible_cpus());for(auto &slot:slots){if(bpf_map_lookup_elem(samples,&slot.key,values.data()))continue;
    for(unsigned cpu=0;cpu<values.size();++cpu){auto &v=values[cpu];for(unsigned i=0;i<std::max(1u,std::min(v.count,unsigned(RT_CELL_TIMING_SAMPLES)));++i){spans<<slot.name<<','<<slot.version<<','<<cpu<<','<<v.entries<<','<<v.total<<','<<v.omitted<<','<<v.unpaired<<','<<v.migrated<<','<<v.switched<<','<<v.entry_lost<<',';if(v.count){spans<<i<<','<<v.duration[i];++count;}else spans<<',';spans<<'\n';}}}::close(samples);}
-  std::ofstream events("/output/scalar-observations.csv");events<<"function,version,cpu,index,argc,arg0,arg1,arg2,arg3,arg4,result,argument_status,result_status\n";
+  std::ofstream events(directory+"/scalar-observations.csv");events<<"function,version,cpu,index,argc,arg0,arg1,arg2,arg3,arg4,result,argument_status,result_status\n";
   if(records>=0){rt_record_key key{},next{};bool first=true;while(!bpf_map_get_next_key(records,first?nullptr:&key,&next)){rt_scalar_event event{};key=next;first=false;if(bpf_map_lookup_elem(records,&key,&event))continue;
     for(auto &slot:slots)if(slot.key==key.slot){events<<slot.name<<','<<slot.version<<','<<key.cpu<<','<<key.index<<','<<event.arguments_count;for(auto a:event.arguments)events<<','<<a;events<<','<<event.result<<','<<event.argument_status<<','<<event.result_status<<'\n';}}
    ::close(records);}

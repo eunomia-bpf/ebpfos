@@ -143,9 +143,14 @@ static bool exists(const std::string &path){return !path.empty()&&!access(path.c
 static void marker(const char *path,unsigned value){
  std::string temporary=std::string(path)+".tmp";{std::ofstream out(temporary);out<<value<<'\n';}rename(temporary.c_str(),path);
 }
+#include "../../runtime/host/function_candidate.h"
 #include "function_link_service.h"
+#include "../../runtime/host/task_link_service.h"
 int main(int argc,char **argv){
- if(argc>=5&&!strcmp(argv[3],"commands"))return rt_function_link_service(argv[1],argv[2],argv[4],argc>5?argv[5]:"/output");
+ if(argc>=5&&!strcmp(argv[3],"commands")){
+  if(argc>6&&!strcmp(argv[6],"task"))return rt_task_link_service(argv[1],argv[2],argv[4],argv[5]);
+  return rt_function_link_service(argv[1],argv[2],argv[4],argc>5?argv[5]:"/output");
+ }
  if(argc<4)return 2;bool native=!strcmp(argv[3],"native"),failure=!strcmp(argv[3],"failure"),count_only=false;
  unsigned batch=RT_ENTRY_CAPACITY;std::string complete,sample_plan,sample_object;
  for(int i=4;i<argc;++i){std::string arg=argv[i];

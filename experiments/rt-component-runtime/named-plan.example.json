@@ -1,0 +1,20 @@
+{
+  "image": "artifacts/bzImage",
+  "controller": "controller",
+  "manager": "manager.o",
+  "task_manager": "task-manager.o",
+  "files": {
+    "controller": "artifacts/controller",
+    "manager.o": "artifacts/function_entries.bpf.o",
+    "task-manager.o": "artifacts/task_views.bpf.o",
+    "application": "artifacts/application"
+  },
+  "native": "/application > /output/native.csv",
+  "sessions": [{
+    "scope": "task",
+    "catalog": "artifacts/functions.json",
+    "commands": "commands.jsonl",
+    "expect": [{"errno": 0}, {"errno": 0}, {"errno": 0}]
+  }],
+  "compare": [{"native": "native.csv", "compiled": "application.csv"}]
+}

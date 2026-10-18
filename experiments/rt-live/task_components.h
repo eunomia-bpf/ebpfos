@@ -49,9 +49,8 @@ struct rt_task_component_views {
     auto name=row->getString("function"),object=row->getString("object"),fields=row->getString("fields");
     if(!name||!object||!fields){rc=-EINVAL;break;}
     std::string prefix="/output/v"+std::to_string(v)+"-f"+std::to_string(f);
-    auto p=load(object->str().c_str(),name->str().c_str(),fields->str().c_str(),prefix,16<<20,context);loaded.push_back(p);
-    int cid=p.rc?-1:btf__find_by_name_kind(bpf_object__btf(p.object),name->str().c_str(),BTF_KIND_FUNC),nid=btf__find_by_name_kind(native,name->str().c_str(),BTF_KIND_FUNC);
-    auto address=cid>0?target(p,cid,prefix):0;unsigned slot=v*RT_TASK_EXPORTS+f;
+    auto candidate=rt_function_candidate(*row,native,context,prefix);auto p=candidate.program;loaded.push_back(p);
+    int cid=candidate.compiled_id,nid=candidate.native_id;auto address=candidate.address;unsigned slot=v*RT_TASK_EXPORTS+f;
     admission<<v<<','<<name->str()<<','<<slot<<','<<p.rc<<','<<cid<<','<<nid<<','<<address<<'\n';admission.flush();
     if(p.rc||cid<0||nid<0||!address){rc=p.rc?p.rc:-EPROTOTYPE;break;}
     bpf_prog_info info{};unsigned size=sizeof(info);if(bpf_obj_get_info_by_fd(p.fd,&info,&size)){rc=-errno;break;}

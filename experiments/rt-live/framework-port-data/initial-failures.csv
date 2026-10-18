@@ -1,0 +1,3 @@
+run,group,phase,kind,result,expected,reason
+task,0,0,initial-ptes,0,4,fixture requested writable mapping; retained eager version specializes read-only shared mappings
+task,0,2,initial-ptes,0,4,fixture requested writable mapping; retained eager version specializes read-only shared mappings

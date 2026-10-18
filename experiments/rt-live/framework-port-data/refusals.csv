@@ -1,0 +1,10 @@
+run,scope,group,function,reason,stage,errno
+task-final,task,0,__x64_sys_sync_file_range2,missing_native_entry,cold_link,-2
+task-final,task,1,__x64_sys_sync_file_range2,missing_native_entry,cold_link,-2
+task-observed-final,task,0,__x64_sys_sync_file_range2,missing_native_entry,cold_link,-2
+task-observed-final,task,1,__x64_sys_sync_file_range2,missing_native_entry,cold_link,-2
+batch,global,,__x64_sys_getegid,execution_context,cold_link,-95
+batch,global,,__x64_sys_geteuid,execution_context,cold_link,-95
+batch,global,,__x64_sys_getgid,execution_context,cold_link,-95
+batch,global,,__x64_sys_getuid,execution_context,cold_link,-95
+batch,global,,randomize_page,execution_context,cold_link,-95

@@ -1,0 +1,3 @@
+run,group,controller_rc,reason
+task-observed,0,2,invalid sample plan; result_bits and scalar_differential absent; observer refused before target publication
+task-observed,1,2,invalid sample plan; result_bits and scalar_differential absent; observer refused before target publication

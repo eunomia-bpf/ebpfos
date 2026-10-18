@@ -1,0 +1,9 @@
+run,arm,workload_checks,failed,linked_exports_per_group,loaded_graphs,declared_differentials
+task-final,native,736,0,0,,8
+task-final,compiled,736,0,31,,8
+task-observed-final,native,736,0,0,,8
+task-observed-final,compiled,736,0,31,,8
+file-regression,native,8142,0,0,0,2
+file-regression,compiled,8142,0,31,41,2
+batch,native,1,0,0,,1
+batch,compiled,5,0,5,,5

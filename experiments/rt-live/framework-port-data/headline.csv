@@ -1,0 +1,2 @@
+source_commit,whole_image_union,scheduler,BusyBox,rt_gain,scope
+a6d3edefd2322eb8deb3453fb01a59ca74b2237c,3283,291,163,0,committed WK evidence union; no whole-image execution in this run

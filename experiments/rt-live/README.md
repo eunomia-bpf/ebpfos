@@ -1,3 +1,8 @@
+The shared command is `python3 tools/rt.py run --plan PLAN --work WORK --out RAW`.
+See [the command and protocol](../rt-component-runtime/README.md) and
+[the global/task port evidence](framework-port-analysis.md). The old scripts
+remain compatibility imports for archived runs.
+
 # Generic live function updates
 
 Incoming named forward-declaration addresses can keep a64-bit scalar register

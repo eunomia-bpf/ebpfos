@@ -4,6 +4,7 @@ import argparse,gzip,json,shlex,subprocess
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 
+
 def entry_capacity(sites,independent):
     payload=sites.read_bytes()
     selection=json.loads(gzip.decompress(payload)if sites.suffix=='.gz'else payload)
@@ -17,7 +18,7 @@ def entry_capacity(sites,independent):
 def build(sites,sdk,libbpf,authority,authority_load,work,out,source=HERE,independent=False,process_views=False):
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     capacity=entry_capacity(sites,independent)
-    defines=['-DRT_ENTRY_CAPACITY='+str(capacity)]
+    defines=['-DRT_ENTRY_CAPACITY='+str(capacity),'-DRT_TASK_EXPORTS=32']
     if independent:defines.append('-DRT_INDEPENDENT_OBJECTS')
     if process_views:defines.append('-DRT_PROCESS_VIEWS')
     includes=['-I'+str(sdk/'include/uapi'),'-I'+str(sdk/'tools/include'),'-I'+str(sdk/'tools/lib')]
@@ -25,7 +26,7 @@ def build(sites,sdk,libbpf,authority,authority_load,work,out,source=HERE,indepen
         args=list(map(str,args));p=subprocess.run(args,capture_output=True)
         (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=args,rc=p.returncode)).encode()+b'\n'+p.stdout+p.stderr))
         if p.returncode:raise RuntimeError(label+': '+p.stderr.decode(errors='replace')[-1600:])
-    for name in ['function_entries']+([]if independent else['function_entries_observe']):
+    for name in ['function_entries']+(['task_views']if independent else['function_entries_observe']):
         run(name,['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*defines,
             *includes,'-I/usr/include/x86_64-linux-gnu','-c',source/(name+'.bpf.c'),'-o',work/(name+'.bpf.o')])
     libraries=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))

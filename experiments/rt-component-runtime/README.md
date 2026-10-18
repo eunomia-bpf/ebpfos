@@ -1,3 +1,89 @@
+# Shared named runtime entry point
+
+Run from the repository root:
+
+```sh
+python3 tools/rt.py run --plan PLAN.json --work .build/RT/step --out results/RT-step
+```
+
+This is the common entry point for global batches and caller-task versions.
+The command compiles no function-specific adapter in Python: `compile` (alias
+`prepare`) delegates to the existing `ondemand_prepare.py` compiler for an
+explicit retained-source manifest; `build` delegates to `entry_build.py`;
+`run` loads and verifies each offered object against the running image before
+cold linking, executes the declared workload, then checks its outputs against
+a separate native boot. Each stage accepts `--help`. For example:
+
+```sh
+python3 tools/rt.py compile --help
+python3 tools/rt.py build --help
+python3 tools/rt.py batch --snapshot FUNCTIONS.json --build-inputs INPUTS.json \
+  --scheduler-load APP --workload WORKLOAD --native-image BZIMAGE --image BZIMAGE \
+  --work .build/RT/batch --out results/RT-batch --retire-staging
+```
+
+`batch` defaults to the named service and performs link-all, unlink, and two
+rollbacks, with a workload differential at every switch point. Its explicit
+`--interface batch` mode retains the older streaming transport for existing
+receipts. `experiments/rt-live/ondemand_run.py` and `component_run.py` are
+compatibility wrappers; owned KVM transport is in `runtime/pipeline.py`, batch
+orchestration in `runtime/batch.py`, and cold adapters in `runtime/host/`.
+The older per-process loader uses the same `rt_function_candidate` operation.
+
+A plan names `image`, a `files` mapping of guest basenames to host artifacts,
+`controller`, `manager`, `task_manager`, `native` (a native workload shell
+script), `sessions`, and `compare` pairs. Paths are relative to the plan.
+An example is [named-plan.example.json](named-plan.example.json). Each session
+has a flat candidate `catalog`, a JSON-lines `commands` file, and `scope`
+(`global` or `task`). Catalog rows contain `function`, `status: "emitted"`,
+`object`, `fields`, and optional `module`/`site` metadata. Artifact paths are
+relative to the catalog; archived guest-root paths are also accepted. The
+live load and L1 checks, rather than the row's label, determine eligibility.
+Task sessions can use different catalogs for different versions of the same
+names. Sessions run concurrently in one compiled guest.
+
+Commands use the same protocol for both scopes:
+
+```json
+{"op":"link","functions":["__x64_sys_mmap","__x64_sys_munmap"]}
+{"op":"exec","argv":["/application"],"stdout":"/output/application.csv"}
+{"op":"unlink","functions":["__x64_sys_mmap"]}
+{"op":"rollback"}
+{"op":"status"}
+```
+
+`link_all` offers the catalog. Requests check the actual current-image verifier
+load, native entry and allowed execution context. Replies give each offered
+name's raw errno, stage, refusal reason and applied state. Eligible names may
+proceed alongside refused names. `rollback` reverses the last successful
+state-changing request; a failed switch retains recovery state and blocks
+further mutations/workload execution until recovery. EOF restores this
+session's native selection. Code rollback does not undo application effects.
+
+A task session selects the **calling controller task**, and `exec` children
+inherit its immutable syscall view. It cannot select arbitrary remote PIDs,
+workers or IRQ contexts. Task composition publishes one complete immutable
+view (currently at most32 exports); global selection retains independent
+per-function L1 journals and visibility points, not an atomic multi-entry
+switch. Existing L1 checks, code leases and switch semantics remain intact.
+Child draining occurs outside ordinary calls. This port adds no call-path
+operation; it establishes no zero-cost or universal compatibility claim.
+
+Declare per-command expectations with session `expect` entries (`errno`,
+`active_count`, etc.) and workload byte comparisons with `compare`.
+`table_checks` checks explicit CSV columns; `compare_tables` compares declared
+columns and explicitly excluded control kinds. Missing data or differences
+fail. `check --plan PLAN --out RAW` rechecks exported results without another
+boot. These are bounded differentials, not proofs for every argument. A plan
+with no declared comparisons earns no differential credit.
+
+Optional `RT_LINK_COUNT_PLAN`/`RT_LINK_COUNT_OBJECT` in a session's
+`environment` attach existing removable counters; the plan needs `function`,
+`slot`, `result_bits` and `scalar_differential` for each sample. Counter outputs
+are separate per session. No new timing study is enabled by default; unsampled
+costs remain unavailable. [Framework-port evidence](../rt-live/framework-port-analysis.md)
+records the global and task migrations, initial failures and remaining gaps.
+
 # Component runtime lane
 
 The first component is Linux's windowed min/max tracker:
