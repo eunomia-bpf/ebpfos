@@ -906,3 +906,35 @@ __hid_bus_reprobe_drivers,20359,"native-boundary: {""native_entries"":#,""native
 hidinput_reset_resume,20362,native-boundary,native-boundary: outside original function lacks a checked native binding,hidinput_change_resolution_multipliers
 hidinput_change_resolution_multipliers,20363,native-boundary,native-boundary: outside original function lacks a checked native binding,__hid_request;__hidinput_change_resolution_multipliers;hid_setup_resolution_multiplier
 __hidinput_change_resolution_multipliers,20364,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__hid_request
+hidinput_led_worker,20370,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,hid_output_report;hidinput_get_led_field
+hidinput_open,20372,native-boundary,native-boundary: outside original function lacks a checked native binding,hid_hw_open
+hidinput_close,20373,native-boundary,native-boundary: outside original function lacks a checked native binding,hid_hw_close
+hidinput_setkeycode,20374,native-boundary,native-boundary: outside original function lacks a checked native binding,hidinput_locate_usage
+hidinput_getkeycode,20375,native-boundary,native-boundary: outside original function lacks a checked native binding,hidinput_locate_usage
+hidinput_hid_event,20381,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,hid_report_release_tool;hid_report_set_tool;hidinput_handle_scroll
+hid_report_set_tool,20382,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,hid_report_release_tool
+hid_lookup_quirk,20387,"native-boundary: native inline get_current in hid_lookup_quirk: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,hid_match_one_id
+hid_ignore,20388,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,hid_match_one_id
+hid_generic_exit,20389,native-boundary,native-boundary: outside original function lacks a checked native binding,hid_unregister_driver
+hid_generic_match,20390,native-boundary,native-boundary: outside original function lacks a checked native binding,__check_hid_generic;bus_for_each_drv
+hid_generic_probe,20391,native-boundary,native-boundary: outside original function lacks a checked native binding,hid_hw_start;hid_open_report
+hid_generic_reset_resume,20392,native-boundary,native-boundary: outside original function lacks a checked native binding,hidinput_change_resolution_multipliers
+__check_hid_generic,20393,native-boundary,native-boundary: outside original function lacks a checked native binding,hid_match_device
+__initstub__kmod_hid_generic__411_94_hid_generic_init6,20394,native-boundary,native-boundary: outside original function lacks a checked native binding,__hid_register_driver
+tx_tick,20397,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,msg_submit
+mbox_free_channel,20402,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,mbox_clean_and_put_channel
+mbox_flush,20403,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,tx_tick
+mbox_controller_unregister,20404,"native-boundary: native inline get_current in mbox_controller_unregister: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,mbox_free_channel
+txdone_hrtimer,20406,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,tx_tick
+mbox_bind_client,20413,"native-boundary: native inline get_current in mbox_bind_client: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,__mbox_bind_client
+devm_mbox_controller_register,20414,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__devm_mbox_controller_unregister;mbox_controller_register
+__devm_mbox_controller_unregister,20415,native-boundary,native-boundary: outside original function lacks a checked native binding,mbox_controller_unregister
+pcc_mbox_free_channel,20417,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,mbox_free_channel
+__initstub__kmod_pcc__191_897_pcc_init2,20418,native-boundary,native-boundary: outside original function lacks a checked native binding,pcc_init
+pcc_send_data,20423,native-boundary,native-boundary: outside original function lacks a checked native binding,pcc_chan_reg_read_modify_write
+pcc_shutdown,20425,native-boundary,native-boundary: outside original function lacks a checked native binding,devm_free_irq
+pcc_last_tx_done,20426,native-boundary,native-boundary: outside original function lacks a checked native binding,pcc_mbox_cmd_complete_check
+pcc_mbox_cmd_complete_check,20427,native-boundary,native-boundary: outside original function lacks a checked native binding,pcc_chan_reg_read
+pcc_chan_acknowledge,20429,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pcc_chan_reg_read_modify_write
+pcc_mbox_irq,20430,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,mbox_chan_txdone;pcc_chan_acknowledge;pcc_chan_reg_read;pcc_chan_reg_read_modify_write;pcc_chan_reg_write;pcc_mbox_cmd_complete_check
+pcc_chan_reg_read_modify_write,20431,native-boundary,native-boundary: outside original function lacks a checked native binding,pcc_chan_reg_read;pcc_chan_reg_write

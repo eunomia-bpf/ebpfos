@@ -215,6 +215,7 @@ bpf_ringbuf_commit,5,P
 bpf_task_work_ctx_put,5,P
 btf_seq_show,5,P
 btf_type_resolve_ptr,5,P
+bus_for_each_drv,5,P
 class_find_device,5,P
 clockevents_config,5,P
 con_free_unimap,5,P
@@ -333,7 +334,6 @@ bpf_token_get_from_fd,4,P
 bpf_tracing_func_proto,4,P
 btf_find_by_name_kind,4,P
 btf_get_by_fd,4,P
-bus_for_each_drv,4,P
 cap_task_fix_setuid,4,P
 chacha_block_generic,4,P
 check_ids,4,P
@@ -368,6 +368,7 @@ futex_private_hash_get,4,P
 get_acpi_device,4,P
 handle_diacr,4,P
 hid_close_report,4,P
+hid_match_one_id,4,P
 intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
 kernfs_find_ns,4,P
@@ -633,6 +634,7 @@ gcd,3,P
 get_branch_type,3,P
 get_push_task,3,P
 get_work_pool,3,P
+hid_match_device,3,P
 hrtimer_update_next_event,3,P
 htab_map_update_elem_in_place,3,P
 hybrid_update_capacity,3,P
@@ -670,6 +672,8 @@ n_tty_receive_char_flow_ctrl,3,P
 out_of_line_wait_on_bit,3,P
 page_cache_ra_order,3,P
 page_vma_mkclean_one,3,P
+pcc_chan_reg_read,3,P
+pcc_chan_reg_read_modify_write,3,P
 pcpu_copy_value,3,P
 perf_event_create_kernel_counter,3,P
 perf_event_read,3,P
@@ -1329,8 +1333,11 @@ handle_spurious_interrupt,2,P
 hash,2,P
 hash_cands,2,P
 hid_disconnect,2,P
-hid_match_device,2,P
-hid_match_one_id,2,P
+hid_hw_start,2,P
+hid_open_report,2,P
+hid_report_release_tool,2,P
+hidinput_change_resolution_multipliers,2,P
+hidinput_locate_usage,2,P
 hpet_enable,2,P
 hrtimer_nanosleep,2,P
 htab_elem_free,2,P
@@ -1432,6 +1439,7 @@ matrix_alloc_area,2,P
 may_mount,2,P
 maybe_free_verifier_state,2,P
 mayday_cursor_func,2,P
+mbox_free_channel,2,P
 mc146818_avoid_UIP,2,P
 memblock_alloc_try_nid,2,P
 memblock_alloc_try_nid_raw,2,P
@@ -1464,6 +1472,8 @@ page_cache_async_ra,2,P
 page_cache_sync_ra,2,P
 page_fault_oops,2,P
 parse_omr_data_source,2,P
+pcc_chan_reg_write,2,P
+pcc_mbox_cmd_complete_check,2,P
 pcpu_chunk_depopulated,2,P
 pcpu_depopulate_chunk,2,P
 pcpu_free_chunk,2,P
@@ -1698,6 +1708,7 @@ tty_release,2,P
 tty_unthrottle,2,P
 tty_unthrottle_safe,2,P
 tty_write,2,P
+tx_tick,2,P
 uart_free_xmit_buf,2,P
 uart_port_shutdown,2,P
 uart_send_xchar,2,P
@@ -1826,6 +1837,7 @@ __btf_kfunc_is_allowed,1,P
 __btf_struct_show,1,P
 __build_all_zonelists,1,P
 __bus_removed_driver,1,P
+__check_hid_generic,1,P
 __check_mem_access,1,P
 __checkparam_dl,1,P
 __cleanup_mnt,1,P
@@ -1841,6 +1853,7 @@ __d_free,1,P
 __d_free_external,1,P
 __dec_zone_state,1,P
 __device_attach_async_helper,1,P
+__devm_mbox_controller_unregister,1,P
 __do_trace_alarmtimer_cancel,1,P
 __do_trace_alarmtimer_fired,1,P
 __do_trace_alarmtimer_start,1,P
@@ -1957,6 +1970,7 @@ __getparam_dl,1,P
 __group_cpus_evenly,1,P
 __hid_bus_driver_added,1,P
 __hid_bus_reprobe_drivers,1,P
+__hid_register_driver,1,P
 __hidinput_change_resolution_multipliers,1,P
 __hrtimer_get_remaining,1,P
 __inc_zone_state,1,P
@@ -1966,6 +1980,7 @@ __isig,1,P
 __kmem_cache_release,1,P
 __kmem_cache_shutdown,1,P
 __lapic_update_tsc_freq,1,P
+__mbox_bind_client,1,P
 __memblock_alloc_or_panic,1,P
 __memcpy_flushcache,1,P
 __mod_node_page_state,1,P
@@ -2801,6 +2816,7 @@ devm_battery_hook_unregister,1,P
 devm_bitmap_alloc,1,P
 devm_bitmap_free,1,P
 devm_component_match_release,1,P
+devm_free_irq,1,P
 devm_input_device_unregister,1,P
 devm_ioport_map_match,1,P
 devm_ioremap_match,1,P
@@ -3176,18 +3192,22 @@ hashlen_string,1,P
 hid_concatenate_last_usage_page,1,P
 hid_connect,1,P
 hid_device_release,1,P
-hid_hw_start,1,P
+hid_hw_close,1,P
+hid_hw_open,1,P
 hid_init,1,P
 hid_lookup_quirk,1,P
-hid_open_report,1,P
+hid_output_report,1,P
 hid_process_event,1,P
 hid_quirks_exit,1,P
 hid_report_raw_event,1,P
+hid_report_set_tool,1,P
 hid_set_group,1,P
 hid_setup_resolution_multiplier,1,P
+hid_unregister_driver,1,P
 hiddev_free,1,P
-hidinput_change_resolution_multipliers,1,P
 hidinput_disconnect,1,P
+hidinput_get_led_field,1,P
+hidinput_handle_scroll,1,P
 housekeeping_affine,1,P
 housekeeping_setup,1,P
 hpet_clkevt_legacy_resume,1,P
@@ -3526,6 +3546,10 @@ may_write_xattr,1,P
 maybe_fork_scalars,1,P
 maybe_kfree_parameter,1,P
 maybe_widen_reg,1,P
+mbox_chan_txdone,1,P
+mbox_clean_and_put_channel,1,P
+mbox_controller_register,1,P
+mbox_controller_unregister,1,P
 mc146818_get_time_callback,1,P
 mem16_serial_in,1,P
 mem16_serial_out,1,P
@@ -3574,6 +3598,7 @@ mremap_at,1,P
 mremap_to,1,P
 mrrm_init,1,P
 mseal_apply,1,P
+msg_submit,1,P
 msr_event_start,1,P
 msr_init,1,P
 mtl_get_event_constraints,1,P
@@ -3639,6 +3664,8 @@ parse_options,1,P
 pat_bp_init,1,P
 path_check_mount,1,P
 path_pts,1,P
+pcc_chan_acknowledge,1,P
+pcc_init,1,P
 pcc_mbox_free_channel,1,P
 pci_iommu_alloc,1,P
 pci_iommu_init,1,P

@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+20368,hidinput_count_leds,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,269,269,U
+20369,hidinput_connect,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20370,hidinput_led_worker,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20371,hidinput_input_event,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20372,hidinput_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20373,hidinput_close,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20374,hidinput_setkeycode,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20375,hidinput_getkeycode,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20376,hidinput_configure_usage,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+20377,hid_map_usage_clear,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20378,hid_map_usage,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20379,hidinput_calc_abs_res,1,admitted,0,,,,
+20380,hidinput_locate_usage,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,114,114,U
+20381,hidinput_hid_event,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20382,hid_report_set_tool,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20383,hid_report_release_tool,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",20,20,V
+20384,hidinput_handle_scroll,1,admitted,0,,,,
+20385,hid_quirks_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20386,hid_quirks_exit,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,36,36,V
+20387,hid_lookup_quirk,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20388,hid_ignore,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20389,hid_generic_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20390,hid_generic_match,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20391,hid_generic_probe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20392,hid_generic_reset_resume,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20393,__check_hid_generic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20394,__initstub__kmod_hid_generic__411_94_hid_generic_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20395,mbox_send_message,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20396,msg_submit,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",29,29,V
+20397,tx_tick,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20398,mbox_request_channel_byname,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20399,mbox_request_channel,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20400,__mbox_bind_client,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20401,mbox_clean_and_put_channel,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,11,11,V
+20402,mbox_free_channel,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20403,mbox_flush,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20404,mbox_controller_unregister,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20405,mbox_controller_register,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20406,txdone_hrtimer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20407,fw_mbox_index_xlate,1,admitted,0,,,,
+20408,mbox_client_txdone,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20409,mbox_client_peek_data,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',7,7,V
+20410,mbox_chan_txdone,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20411,mbox_chan_tx_slots_available,1,admitted,0,,,,
+20412,mbox_chan_received_data,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+20413,mbox_bind_client,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20414,devm_mbox_controller_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20415,__devm_mbox_controller_unregister,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20416,pcc_mbox_request_channel,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20417,pcc_mbox_free_channel,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20418,__initstub__kmod_pcc__191_897_pcc_init2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20419,pcc_init,0,not_compiled,,codegen: unsupported argument ABI,,,V
+20420,acpi_pcc_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20421,pcc_mbox_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20422,pcc_chan_reg_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20423,pcc_send_data,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20424,pcc_startup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20425,pcc_shutdown,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20426,pcc_last_tx_done,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20427,pcc_mbox_cmd_complete_check,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20428,pcc_chan_reg_read,1,rejected,-13,other: # type=scalar expected=fp,67,67,V
+20429,pcc_chan_acknowledge,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20430,pcc_mbox_irq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20431,pcc_chan_reg_read_modify_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
