@@ -1,19 +1,21 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,281,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,138,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,66,U
+compile,native-boundary: outside original function lacks a checked native binding,293,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,143,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,70,U
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,4,V
 compile,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 compile,codegen: BPF stack limit exceeded,3,U
+compile,assembly: typed CPU/context storage binding required,1,U
 compile,codegen: unsupported argument ABI,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
 compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,97,V
 compiled load,ownership: # must be referenced or trusted,44,U
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,23,V
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,25,V
+compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,V
 compiled load,other: pointer store: destination is not writable,23,V
 compiled load,other: # type=scalar expected=fp,22,V
-compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",21,V
+compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,14,U
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),14,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,11,V
 compiled load,memory_bounds: access beyond BTF type bounds,10,V
@@ -22,10 +24,9 @@ compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>')
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,8,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",8,V
 compiled load,other: pointer store: stored value is untrusted or expired,8,V
-compiled load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,6,V
+compiled load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,7,V
 compiled load,pointer_provenance: # invalid mem access 'scalar',6,V
 compiled load,unresolved_symbol: unresolved extern or call binding,6,P
-compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,5,U
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",5,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,5,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
@@ -49,6 +50,7 @@ compiled load,btf_metadata: pointer store: incompatible BTF pointee,1,V
 compiled load,memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,1,V
 compiled load,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 compiled load,no_diagnostic,1,V
+compiled load,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 compiled load,other: arg2 expected pointer to func,1,V
 compiled load,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 compiled load,other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,1,V

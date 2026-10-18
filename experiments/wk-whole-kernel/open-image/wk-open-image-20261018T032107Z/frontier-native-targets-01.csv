@@ -10,9 +10,12 @@ on_each_cpu_cond_mask,5,P
 vruntime_eligible,5,P
 __accumulate_pelt_segments,4,P
 amd_pmu_check_overflow,4,P
+get_branch_type,4,P
 intel_pmu_disable_bts,4,P
+intel_pmu_lbr_reset,4,P
 release_pebs_buffer,4,P
 smp_call_function_single,4,P
+x86_perf_event_update,4,P
 __amd_pmu_enable_all,3,P
 alloc_pebs_buffer,3,P
 amd_pmu_v2_enable_all,3,P
@@ -22,7 +25,6 @@ cpupri_find_fitness,3,P
 cr4_update_pce,3,P
 entity_lag,3,P
 find_lowest_rq,3,P
-get_branch_type,3,P
 get_data_src,3,P
 get_push_task,3,P
 init_dl_rq_bw_ratio,3,P
@@ -33,6 +35,8 @@ intel_pmu_save_and_restart_reload,3,P
 intel_set_tfa,3,P
 pebs_update_adaptive_cfg,3,P
 perf_aux_output_end,3,P
+perf_sched_cb_dec,3,P
+perf_sched_cb_inc,3,P
 pull_dl_task,3,P
 pull_rt_task,3,P
 requeue_task_rt,3,P
@@ -42,7 +46,6 @@ sugov_iowait_apply,3,P
 sugov_iowait_boost,3,P
 sugov_should_update_freq,3,P
 x86_add_exclusive,3,P
-x86_perf_event_update,3,P
 x86_pmu_disable_all,3,P
 x86_pmu_hw_config,3,P
 x86_release_hardware,3,P
@@ -50,6 +53,7 @@ __bts_event_start,2,P
 __intel_pmu_pebs_disable,2,P
 __intel_pmu_snapshot_branch_stack,2,P
 __migrate_task,2,P
+__p4_pmu_enable_event,2,P
 __sched_setaffinity,2,P
 __setup_pebs_counter_group,2,P
 __wait_on_bit,2,P
@@ -87,7 +91,9 @@ intel_cpuc_prepare,2,P
 intel_pmu_bts_config,2,P
 intel_pmu_enable_bts,2,P
 intel_pmu_lbr_disable_all,2,P
+intel_pmu_lbr_filter,2,P
 intel_pmu_lbr_save_brstack,2,P
+intel_pmu_store_lbr,2,P
 intel_pmu_store_pebs_lbrs,2,P
 msr_event_update,2,P
 parse_omr_data_source,2,P
@@ -98,8 +104,6 @@ perf_event_output,2,P
 perf_ibs_pmu_init,2,P
 perf_pmu_register,2,P
 perf_sample_event_took,2,P
-perf_sched_cb_dec,2,P
-perf_sched_cb_inc,2,P
 pick_next_pushable_dl_task,2,P
 pick_next_pushable_task,2,P
 place_entity,2,P
@@ -120,6 +124,7 @@ x86_event_sysfs_show,2,P
 x86_match_cpu,2,P
 x86_pmu_stop,2,P
 x86_reserve_hardware,2,P
+x86_setup_perfctr,2,P
 __checkparam_dl,1,P
 __do_trace_emulate_vsyscall,1,P
 __emulate_vsyscall,1,P
@@ -196,6 +201,7 @@ intel_commit_scheduling,1,P
 intel_ds_pebs_init,1,P
 intel_pebs_constraints,1,P
 intel_perf_event_update_pmc,1,P
+intel_pmu_arch_lbr_reset,1,P
 intel_pmu_check_dyn_constr,1,P
 intel_pmu_config_acr,1,P
 intel_pmu_drain_arch_pebs,1,P
@@ -206,7 +212,6 @@ intel_pmu_lbr_add,1,P
 intel_pmu_lbr_del,1,P
 intel_pmu_lbr_enable_all,1,P
 intel_pmu_lbr_read,1,P
-intel_pmu_lbr_reset,1,P
 intel_pmu_lbr_sched_task,1,P
 intel_pmu_pebs_add,1,P
 intel_pmu_pebs_del,1,P
@@ -293,5 +298,4 @@ x86_perf_event_set_period,1,P
 x86_pmu_extra_regs,1,P
 x86_pmu_max_precise,1,P
 x86_pmu_start,1,P
-x86_setup_perfctr,1,P
 yield_task_fair,1,P
