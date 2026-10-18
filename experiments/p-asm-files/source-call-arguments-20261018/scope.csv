@@ -1,0 +1,10 @@
+id,function,module,poison_entry_class,previous_joint_control
+4554,sched_set_fifo_low,kernel/sched/build_policy.c,False,True
+4556,sched_set_fifo,kernel/sched/build_policy.c,False,True
+4728,sched_setscheduler,kernel/sched/build_policy.c,False,True
+4730,sched_setscheduler_nocheck,kernel/sched/build_policy.c,False,True
+4731,sched_set_fifo_secondary,kernel/sched/build_policy.c,False,True
+4978,__mutex_lock_killable_slowpath,kernel/locking/mutex.c,True,False
+4981,__mutex_lock_slowpath,kernel/locking/mutex.c,True,False
+4983,__mutex_lock_interruptible_slowpath,kernel/locking/mutex.c,True,False
+13828,vfs_removexattr,fs/xattr.c,True,False

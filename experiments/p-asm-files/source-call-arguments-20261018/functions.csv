@@ -1,0 +1,10 @@
+function,before_admitted,after_admitted,before_cause,after_cause
+sched_set_fifo,True,True,,
+sched_set_fifo_low,True,True,,
+sched_setscheduler,True,True,,
+sched_setscheduler_nocheck,True,True,,
+sched_set_fifo_secondary,True,True,,
+__mutex_lock_killable_slowpath,True,False,,Possibly NULL pointer passed to trusted arg3
+__mutex_lock_slowpath,True,False,,Possibly NULL pointer passed to trusted arg3
+__mutex_lock_interruptible_slowpath,True,False,,Possibly NULL pointer passed to trusted arg3
+vfs_removexattr,True,True,,
