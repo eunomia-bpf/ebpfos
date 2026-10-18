@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+8712,stack_slot_obj_get_spi,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8713,check_helper_mem_access,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8714,get_constant_map_key,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8715,in_rbtree_lock_required_cb,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8716,process_spin_lock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8717,check_map_field_pointer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8718,check_ptr_alignment,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8719,check_mem_size_reg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8720,process_dynptr_func,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8721,check_reg_const_str,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8722,process_kptr_func,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8723,record_func_map,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8724,record_func_key,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8725,unmark_stack_slots_dynptr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8726,mark_reg_invalid,1,admitted,0,,,,
+8727,release_reference,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8728,set_map_elem_callback_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8729,push_callback_call,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8730,set_timer_callback_state,1,admitted,0,,,,
+8731,set_find_vma_callback_state,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8732,check_bpf_snprintf_call,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8733,update_loop_inline_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8734,set_loop_callback_state,1,admitted,0,,,,
+8735,get_dynptr_arg_reg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8736,dynptr_id,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8737,dynptr_ref_obj_id,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8738,dynptr_get_type,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8739,set_user_ringbuf_callback_state,1,admitted,0,,,,
+8740,helper_multiple_ref_obj_use,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8741,is_ptr_cast_function,1,admitted,0,,,,
+8742,is_acquire_function,1,admitted,0,,,,
+8743,do_refine_retval_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8744,check_map_func_compatibility,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8745,check_get_func_ip,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8746,clear_all_pkt_pointers,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8747,may_update_sockmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8748,loop_flag_is_zero,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8749,btf_check_subprog_call,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8750,setup_func_entry,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8751,check_mem_reg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8752,invalidate_dynptr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+8753,check_map_access,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8754,check_mem_region_access,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8755,btf_field_type_name,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),69,69,V
+8756,__check_mem_access,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8757,destroy_if_dynptr_stack_slot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8758,arg_to_dynptr_type,1,admitted,0,,,,
+8759,find_lock_state,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,82,82,U
+8760,release_lock_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8761,invalidate_non_owning_refs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8762,is_bpf_rbtree_api_kfunc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8763,check_packet_access,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8764,check_map_access_type,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8765,check_buffer_access,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8766,check_stack_range_initialized,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8767,check_ptr_to_btf_access,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8768,check_ebpfos_component_ctx_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8769,is_trusted_reg,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8770,mark_btf_ld_reg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8771,check_stack_access_within_bounds,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8772,realloc_array,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+8773,__check_buffer_access,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8774,map_kptr_match_type,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8775,btf_type_name,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,58,58,U
