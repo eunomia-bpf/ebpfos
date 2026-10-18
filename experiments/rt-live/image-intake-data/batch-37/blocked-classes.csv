@@ -1,0 +1,6 @@
+function,stage,failure_class,owner,reason
+acpi_cmos_rtc_init,host preparation,outside_live_core_text,P/RT,native-entry: outside_live_core_text
+acpi_memory_hotplug_init,host preparation,outside_live_core_text,P/RT,native-entry: outside_live_core_text
+pts_unix98_lookup,host preparation,needs_register_abi_lowering,P/RT,emit: 1
+tty_hung_up_p,host preparation,logical_argument_layout,P/RT,emit: 1
+tty_port_link_wq,host preparation,logical_argument_layout,P/RT,emit: 1

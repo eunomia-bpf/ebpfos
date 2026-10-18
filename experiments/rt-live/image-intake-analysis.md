@@ -2663,3 +2663,88 @@ retire after evidence publication;canonical artifacts and two reusable RT roots
 stay.
 
 After `a9704de85` was pushed,[retirement](image-intake-data/batch-36/retirement.csv) removed 41,022 completed raw/build files/245,284,864 allocated bytes across10 owned paths. Inventory was persisted before deletion. Raw directory citations above are now historical;all7,482 current canonical object/authority/final-IR references,prior/current manifests,quarantine,three before/after readbacks,two image pairs and all replay archives remain hash-identical. All21 retained ZIPs passed CRC. [Readback checks](image-intake-data/batch-36/retirement-checks.csv). No live reader or foreign path was removed;two reusable RT roots remain below3GiB.
+
+### Batch37: the next TTY, ACPI and PNP arrival cut
+
+**2,517 jointly linked (+23);2,472 outside project `kernel/ebpfos`,
+L145;scheduler272,canonical BusyBox149/1,012.**
+This bounded preparation freezes31 completed WK offers,maximum32,and emits26.
+Two init-only entries refuse outside live core text;one source-prototype layout
+and two logical-argument layouts refuse native-entry ABI emission. These remain
+unbound;no type or entry check is bypassed. There are no new scheduler or
+canonical BusyBox names in this frozen cut. All2,494 prior residents stay linked.
+Newly emitted but unlinked:3;actual load/cold refusals remain in the arm
+tables. The two ACPI choice roots stop after3 processed instructions on
+unsized references in the actual load caller (EINVAL);tty_unthrottle stops
+after26 on missing eight-byte bitmap write authority (EACCES). Each refusal
+is retained for both versions and both guests;these are not semantic
+differential failures. [Runtime stops](image-intake-data/batch-37/runtime-refusal-classes.csv).
+[Functions](image-intake-data/batch-37/functions.csv),
+[selection](image-intake-data/batch-37/selection.csv),
+[preparation](image-intake-data/batch-37/preparation.csv),
+[refusal classes](image-intake-data/batch-37/blocked-classes.csv).
+
+Separate native,normal and forced-rollback KVM boots pass with errors0.
+Both switched arms activate and restore2,517 entries through
+21/21 quiescent journals;all186,054 actual
+target-byte checks match. Complete BusyBox blocks native/normal/forced:
+2/359/
+350. Every complete block body equals native,
+with384 checked successful sched_yield calls. Final normal cohort complete
+blocks:2. Partial tails
+0/325
+bytes are excluded. Controller-owned workload ECHILD precedes restoration and
+program release. Native is a separate boot of the same L1-enabled image,not a
+separately built stock kernel. [Arms](image-intake-data/batch-37/arms.csv),
+[workload](image-intake-data/batch-37/workload.csv),
+[yields](image-intake-data/batch-37/workload-yields.csv),
+[drain](image-intake-data/batch-37/workload-retirement.csv),
+[journals](image-intake-data/batch-37/journals-parts.csv),
+[entry bytes](image-intake-data/batch-37/entry-byte-parts.csv),
+[images](image-intake-data/batch-37/images.csv).
+
+New roots record0 compiled calls across0 of23 additions in
+the normal BusyBox/CPU-hotplug guest;these counts do not attribute a call solely
+to BusyBox. The other23 receive linked-only credit. Counts cover14 additions;
+9 unsampled additions retain an explicit unknown,not zero. Per-function
+semantic differential and median/tail cost remain unknown. Whole-workload
+output equality and static machine-code comparison do not establish either.
+All72 removable entry observers attach;recursion misses0.
+A separate [TTY-only workload](tty-analysis.md) runs15 of these same roots,
+with335 compiled calls through tty_lock,tty_lock_interruptible,tty_unlock and
+tty_unlock_slave. Its native/normal/forced boots pass and restore15. Those
+four receive actual-entry execution credit in that distinct residency interval;
+these15 names are already counted here and add no further links.
+No new timing study ran. [Counts](image-intake-data/batch-37/observed-arrivals.csv),
+[cost cells](image-intake-data/batch-37/sampled-costs.csv),
+[differential cells](image-intake-data/batch-37/sampled-differentials.csv),
+[code counts](image-intake-data/batch-37/code-counts.csv).
+
+All7,482 preceding canonical object/authority/final-IR references match pushed
+Batch36 goldens before any Batch37 boot,after normal and after forced rollback.
+The initial receipt is preserved separately. Compiler binaries match the
+preceding replay;kernel,verifier,JIT,budgets,KOperations and ordinary call paths
+are unchanged. Frozen historical named union2593 becomes
+2616(+23);it combines distinct checked cohorts and is
+not2,517 joint residency or a readback of later concurrent lane publications.
+[Readbacks](image-intake-data/batch-37/baseline-readback.csv),
+[scopes](image-intake-data/batch-37/coverage-scopes.csv),
+[compiler references](image-intake-data/batch-37/compiler-source-reference.csv).
+
+Before this intake,the generic cold [task-view effect composition](policy-conflict/effects-analysis.md)
+was verified and pushed as25a0b4af7:502 checks/96 native-equal observations,
+24 probe-free leases,14 required peer overlaps and179 compiled entry calls.
+Partial apply/inverse and failed selector retain both code graphs;retry skips
+completed inverse steps;commit keeps effects. It adds no linked names and does
+not infer arbitrary stateful compatibility. General PoCs5/6 remain unaccepted,
+with their previous closed timebox unchanged. Usefulness2 retains its earlier
+5.58%/6.35% scope;existing task-table dispatch remains. This intake gain is
+previously verified original functions,not acceptance of a new compatibility
+rule. No whole-image compiler/admission batch ran or lane was awaited.
+
+Raw:`results/rt-image-intake-20261017-01/batch-37/` and sibling
+`open-next41-prepare/`. Declared runtime UTC is2026-10-18 despite the retained
+root's historical date. [Replay archives](image-intake-data/batch-37/input-archives.csv)
+retain exact sources,authority,tools,control closure,commands,all output tarballs
+and JIT/native/direct-callee/caller dumps. Expanded owned duplicates retire after
+push;canonical artifacts and the two reusable RT build roots remain.

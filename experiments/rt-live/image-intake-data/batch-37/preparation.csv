@@ -1,0 +1,32 @@
+function,module,status,stage,reason,diagnostic
+__start_tty,drivers/tty,emitted,,,{}
+__stop_tty,drivers/tty,emitted,,,{}
+_aggregate_choices,drivers/acpi,emitted,,,{}
+_remove_hidden_choices,drivers/acpi,emitted,,,{}
+acpi_cpc_valid,drivers/acpi,emitted,,,{}
+acpi_cmos_rtc_init,drivers/acpi/x86,native,emit,native-entry: outside_live_core_text,{}
+acpi_memory_hotplug_init,drivers/acpi,native,emit,native-entry: outside_live_core_text,{}
+cppc_allow_fast_switch,drivers/acpi,emitted,,,{}
+cppc_perf_ctrs_in_pcc_cpu,drivers/acpi,emitted,,,{}
+dev_is_pnp,drivers/pnp,emitted,,,{}
+force_storage_d3,drivers/acpi/x86,emitted,,,{}
+pnp_device_attach,drivers/pnp,emitted,,,{}
+pnp_device_detach,drivers/pnp,emitted,,,{}
+pnp_unregister_driver,drivers/pnp,emitted,,,{}
+pts_unix98_lookup,drivers/tty,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""pts_unix98_lookup"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""pts_unix98_lookup"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""pts_unix98_lookup"", ""native_arguments"": 3, ""prototype_layout_index"": 2, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+stop_tty,drivers/tty,emitted,,,{}
+tty_buffer_lock_exclusive,drivers/tty,emitted,,,{}
+tty_encode_baud_rate,drivers/tty,emitted,,,{}
+tty_hung_up_p,drivers/tty,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""tty_hung_up_p"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""tty_hung_up_p"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+tty_ldisc_setup,drivers/tty,emitted,,,{}
+tty_lock,drivers/tty,emitted,,,{}
+tty_lock_interruptible,drivers/tty,emitted,,,{}
+tty_lock_slave,drivers/tty,emitted,,,{}
+tty_port_link_wq,drivers/tty,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""tty_port_link_wq"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""tty_port_link_wq"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+tty_port_shutdown,drivers/tty,emitted,,,{}
+tty_set_termios_ldisc,drivers/tty,emitted,,,{}
+tty_throttle_safe,drivers/tty,emitted,,,{}
+tty_unlock,drivers/tty,emitted,,,{}
+tty_unthrottle,drivers/tty,emitted,,,{}
+tty_unlock_slave,drivers/tty,emitted,,,{}
+tty_unthrottle_safe,drivers/tty,emitted,,,{}

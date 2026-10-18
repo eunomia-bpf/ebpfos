@@ -1,0 +1,24 @@
+function,module,normal_compiled_calls,per_call_cost,differential
+__start_tty,drivers/tty,0,not measured,not measured
+__stop_tty,drivers/tty,0,not measured,not measured
+acpi_cpc_valid,drivers/acpi,0,not measured,not measured
+cppc_allow_fast_switch,drivers/acpi,0,not measured,not measured
+cppc_perf_ctrs_in_pcc_cpu,drivers/acpi,0,not measured,not measured
+dev_is_pnp,drivers/pnp,0,not measured,not measured
+force_storage_d3,drivers/acpi/x86,0,not measured,not measured
+pnp_device_attach,drivers/pnp,0,not measured,not measured
+pnp_device_detach,drivers/pnp,0,not measured,not measured
+pnp_unregister_driver,drivers/pnp,0,not measured,not measured
+stop_tty,drivers/tty,0,not measured,not measured
+tty_buffer_lock_exclusive,drivers/tty,0,not measured,not measured
+tty_encode_baud_rate,drivers/tty,0,not measured,not measured
+tty_ldisc_setup,drivers/tty,0,not measured,not measured
+tty_lock,drivers/tty,not measured,not measured,not measured
+tty_lock_interruptible,drivers/tty,not measured,not measured,not measured
+tty_lock_slave,drivers/tty,not measured,not measured,not measured
+tty_port_shutdown,drivers/tty,not measured,not measured,not measured
+tty_set_termios_ldisc,drivers/tty,not measured,not measured,not measured
+tty_throttle_safe,drivers/tty,not measured,not measured,not measured
+tty_unlock,drivers/tty,not measured,not measured,not measured
+tty_unlock_slave,drivers/tty,not measured,not measured,not measured
+tty_unthrottle_safe,drivers/tty,not measured,not measured,not measured
