@@ -1,0 +1,3 @@
+input,consumed_path,sha256,action
+native-inline.bc,/workspaces/canonical/wk-live-20261017/admission/image/kernel/ebpfos/native_inline.o,2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629,borrow canonical original;matches WK recorded hash
+source-callsite-types.json,/workspaces/repository/.build/p-native-binding-bulk-20261014/prototype-tail-20261018/tools/inputs/source-callsite-types.json,ab2657eaf46fd8e273d86df91f2baa7734e5f9691ddd76f55c604f815a9235da,restore small archived metadata;no IR/BTF/image copied
