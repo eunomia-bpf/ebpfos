@@ -87,3 +87,15 @@ execution image and the installed LLVM18.1.3 userspace toolchain. Expanded
 build/raw duplicates retire only after this analysis and CSVs are pushed.
 [Archives](file-selection-recovery-data/archives.csv),
 [controller compiler](file-selection-recovery-data/compiler.csv).
+
+After execution commit `27f2325ea` was pushed, cleanup removed **1,940 owned
+files /32,907,264 allocated bytes summed by path** from the completed scoped
+build and expanded KVM outputs; this is not a net disk-space measurement.
+Both replay ZIPs pass CRC and all four retained paths—the ZIPs and reused image
+pair—keep identical hashes. Post-retirement archive readback recovers all13,848
+passing child checks and both dispatch controls per boot. One RT input/toolkit
+tree remains:289 files,190,100,816 logical bytes/191,172,608 allocated path
+bytes,below the3GB cap. [Removed](file-selection-recovery-data/cleanup.csv),
+[retained](file-selection-recovery-data/retained.csv),
+[readback](file-selection-recovery-data/post-retirement-readback.csv),
+[remaining tree](file-selection-recovery-data/remaining-builds.csv).
