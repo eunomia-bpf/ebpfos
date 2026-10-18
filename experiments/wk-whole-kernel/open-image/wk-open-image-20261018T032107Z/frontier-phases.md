@@ -1,4 +1,4 @@
-**1,664 completed;1,045 compiled.** [All phase classes/owners](frontier-phases.csv).
+**1,728 completed;1,109 compiled.** [All phase classes/owners](frontier-phases.csv).
 
 | Phase | Leading first stop | Functions | Owner |
 |---|---|---:|---|
@@ -8,7 +8,7 @@
 | compile | assembly: pointer exchange requires source alignment and typed pointer storage | 4 | V |
 | compile | assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC | 3 | P |
 | compile | codegen: BPF stack limit exceeded | 3 | U |
-| compiled load | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 105 | V |
+| compiled load | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 137 | V |
 | compiled load | ownership: # must be referenced or trusted | 46 | U |
 | compiled load | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 25 | V |
 | compiled load | other: # type=scalar expected=fp | 25 | V |

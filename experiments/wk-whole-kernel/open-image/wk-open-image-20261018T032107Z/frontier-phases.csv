@@ -11,15 +11,15 @@ compile,assembly: typed CPU/context storage binding required,1,U
 compile,codegen: unsupported argument ABI,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,105,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,137,V
 compiled load,ownership: # must be referenced or trusted,46,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,25,V
 compiled load,other: # type=scalar expected=fp,25,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,V
 compiled load,other: pointer store: destination is not writable,23,V
+compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,20,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,15,U
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),14,V
-compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,13,V
 compiled load,memory_bounds: access beyond BTF type bounds,11,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",11,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,11,V
