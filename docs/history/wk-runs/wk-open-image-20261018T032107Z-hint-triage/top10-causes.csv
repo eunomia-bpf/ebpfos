@@ -1,19 +1,19 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,67,U,67,0
-hint-able,2,other: pointer store: destination is not writable,25,U,25,0
-hint-able,3,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,21,V,21,0
-hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,21,V,21,0
-hint-able,5,field_authority: pointer store: field authority missing for func## type=# off=# size=#,20,U,20,0
-hint-able,6,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",17,V,17,0
+hint-able,1,ownership: # must be referenced or trusted,71,U,71,0
+hint-able,2,other: pointer store: destination is not writable,26,U,26,0
+hint-able,3,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,22,V,22,0
+hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,22,V,22,0
+hint-able,5,field_authority: pointer store: field authority missing for func## type=# off=# size=#,21,U,21,0
+hint-able,6,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",18,V,18,0
 hint-able,7,other: # cannot write into rdonly_untrusted_mem,16,U,16,0
-hint-able,8,pointer_provenance: # invalid mem access 'scalar',14,U,14,0
-hint-able,9,"memory_bounds: invalid access to map value, value_size=# off=# size=#",13,V,0,13
-hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,11,U,11,0
-not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],127,P,127,0
+hint-able,8,pointer_provenance: # invalid mem access 'scalar',15,U,15,0
+hint-able,9,btf_metadata: pointer store: stored value is not a BTF pointer,13,U,13,0
+hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",13,V,0,13
+not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],128,P,128,0
 not hint-able,2,unresolved_symbol: unresolved extern or call binding,48,P,0,48
-not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",42,U,42,0
+not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",46,U,46,0
 not hint-able,4,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],35,P,0,35
-not hint-able,5,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],33,P,33,0
+not hint-able,5,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],34,P,34,0
 not hint-able,6,other: # type=scalar expected=fp,27,P/V,18,9
 not hint-able,7,memory_bounds: access beyond BTF type bounds,17,U,17,0
 not hint-able,8,return_abi: At subprogram exit the register # is not a scalar value (ptr_),17,V,17,0
