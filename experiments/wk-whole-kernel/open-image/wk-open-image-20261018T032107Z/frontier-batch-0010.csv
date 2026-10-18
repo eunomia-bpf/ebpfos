@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+4761,setup_relax_domain_level,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4762,sched_debug_setup,1,admitted,0,,,,
+4763,housekeeping_nohz_full_setup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4764,housekeeping_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4765,housekeeping_isolcpus_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4766,woken_wake_function,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,23,V
+4767,wake_up_var,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+4768,__wake_up_bit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+4769,__wake_up_common_lock,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,15,V
+4770,__wake_up_common,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,15,V
+4771,wake_up_bit,1,rejected,-13,pointer_provenance: # pointer arithmetic with <<= operator prohibited,15,15,V
+4772,wake_bit_function,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,15,15,V
+4773,wait_woken,1,admitted,0,,,,
+4774,wait_for_completion_timeout,1,admitted,0,,,,
+4775,wait_for_common,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,59,59,V
+4776,__finish_swait,1,rejected,-13,other: pointer store: destination is not writable,33,33,V
+4777,wait_for_completion_state,1,admitted,0,,,,
+4778,wait_for_completion_killable_timeout,1,admitted,0,,,,
+4779,wait_for_completion_killable,1,admitted,0,,,,
+4780,wait_for_completion_io_timeout,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4781,wait_for_common_io,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
+4782,wait_for_completion_io,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4783,wait_for_completion_interruptible_timeout,1,admitted,0,,,,
+4784,wait_for_completion_interruptible,1,admitted,0,,,,
+4785,wait_for_completion,1,admitted,0,,,,
+4786,try_wait_for_completion,1,admitted,0,,,,
+4787,swake_up_one,1,admitted,0,,,,
+4788,swake_up_locked,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,17,17,V
+4789,swake_up_all,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,27,27,V
+4790,sched_clock_idle_wakeup_event,1,admitted,0,,,,
+4791,sched_clock_tick,1,admitted,0,,,,
+4792,sched_clock_idle_sleep_event,1,admitted,0,,,,
+4793,sched_clock_cpu,1,admitted,0,,,,
+4794,remove_wait_queue,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,29,29,V
+4795,prepare_to_wait_exclusive,1,admitted,0,,,,
+4796,prepare_to_wait_event,1,admitted,0,,,,
+4797,prepare_to_wait,1,admitted,0,,,,
+4798,prepare_to_swait_exclusive,1,admitted,0,,,,
+4799,prepare_to_swait_event,1,admitted,0,,,,
+4800,out_of_line_wait_on_bit_timeout,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4801,__wait_on_bit,1,admitted,0,,,,
+4802,finish_wait,1,rejected,-22,ownership: # must be referenced or trusted,35,35,U
+4803,out_of_line_wait_on_bit_lock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4804,__wait_on_bit_lock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4805,out_of_line_wait_on_bit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4806,local_clock,1,admitted,0,,,,
+4807,local_clock_noinstr,1,admitted,0,,,,
+4808,init_wait_var_entry,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+4809,var_wake_function,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,15,15,V
+4810,init_wait_entry,1,rejected,-13,btf_metadata: pointer store: incompatible BTF pointee,12,12,V
+4811,autoremove_wake_function,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,18,V
+4812,housekeeping_test_cpu,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",33,33,V
+4813,housekeeping_enabled,1,admitted,0,,,,
+4814,housekeeping_cpumask,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",19,19,V
+4815,housekeeping_any_cpu,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",29,29,V
+4816,housekeeping_affine,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,32,V
+4817,finish_swait,1,rejected,-22,ownership: # must be referenced or trusted,35,35,U
+4818,do_wait_intr_irq,1,rejected,-13,other: pointer store: stored value is untrusted or expired,19,19,V
+4819,do_wait_intr,1,rejected,-13,other: pointer store: stored value is untrusted or expired,19,19,V
+4820,cpufreq_remove_update_util_hook,1,admitted,0,,,,
+4821,cpufreq_add_update_util_hook,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,37,37,V
+4822,completion_done,1,admitted,0,,,,
+4823,complete_all,1,admitted,0,,,,
+4824,complete,1,admitted,0,,,,
