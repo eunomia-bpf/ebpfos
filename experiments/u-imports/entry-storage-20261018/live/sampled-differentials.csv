@@ -1,0 +1,21 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,__kthread_bind_mask,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,__kthread_bind_mask,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,__kthread_bind_mask,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,__kthread_bind_mask,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,apply_workqueue_attrs,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,apply_workqueue_attrs,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,apply_workqueue_attrs,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,apply_workqueue_attrs,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,trace_syscall_exit,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,trace_syscall_exit,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,trace_syscall_exit,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,trace_syscall_exit,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,finish_swait,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,finish_swait,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,finish_swait,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,finish_swait,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,finish_wait,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,finish_wait,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,finish_wait,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,finish_wait,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

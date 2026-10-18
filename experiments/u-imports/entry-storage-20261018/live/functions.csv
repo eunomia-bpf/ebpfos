@@ -1,0 +1,6 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+kernel,__kthread_bind_mask,1,18446744072098939964,18446744072098940284,18446744071581460644,True,False,False,False,2,False,6,not measured,,,1,0,,not measured
+kernel,apply_workqueue_attrs,1,18446744072098941256,18446744072098941724,18446744071583009492,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/sched,finish_swait,1,18446744072098944724,18446744072098945248,18446744071581296084,True,False,False,False,2,True,288,not measured,,,1,0,,not measured
+kernel/sched,finish_wait,1,18446744072098943012,18446744072098943404,18446744071581131716,True,False,False,False,2,True,39,not measured,,,1,0,,not measured
+kernel/entry,trace_syscall_exit,1,18446744072098946504,18446744072098946764,18446744071583149396,True,False,False,False,2,False,0,not measured,,,1,0,,not measured

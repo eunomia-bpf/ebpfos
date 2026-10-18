@@ -1,0 +1,6 @@
+function,module,already_named,prior_execution_witness,compiled_calls,new_name,new_execution_name
+__kthread_bind_mask,kernel,True,False,6,False,True
+apply_workqueue_attrs,kernel,True,False,0,False,False
+finish_swait,kernel/sched,True,True,288,False,False
+finish_wait,kernel/sched,True,True,39,False,False
+trace_syscall_exit,kernel/entry,True,False,0,False,False
