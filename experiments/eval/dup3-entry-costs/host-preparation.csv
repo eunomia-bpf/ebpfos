@@ -1,0 +1,5 @@
+stage,rc,wall_ns,scope
+controller-build.json.gz,0,5386774518,host preparation; target source/object reused unchanged
+entry-abi.json.gz,0,70819161,host preparation; target source/object reused unchanged
+entry-site.json.gz,0,105294727,host preparation; target source/object reused unchanged
+initial-controller-build.json.gz,1,2056080455,host preparation; target source/object reused unchanged

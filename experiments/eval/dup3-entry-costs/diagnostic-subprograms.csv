@@ -1,0 +1,5 @@
+version,function,btf_id,address,jit_offset,jit_bytes,scope
+original,__wk_load_component,26,18446744072098939796,0,39,complete diagnostic load admitted; final target IDs still live; no pricing credit
+original,__x64_sys_dup3,17,18446744072098939876,39,168,complete diagnostic load admitted; final target IDs still live; no pricing credit
+copy,__wk_load_component,26,18446744072098940168,0,39,complete diagnostic load admitted; final target IDs still live; no pricing credit
+copy,__x64_sys_dup3,17,18446744072098940264,39,168,complete diagnostic load admitted; final target IDs still live; no pricing credit

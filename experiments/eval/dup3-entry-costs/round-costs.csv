@@ -1,0 +1,2 @@
+boot,host_guest_wall_ns,guest_round_ns,guest_qualification_ns,scope
+task-counted,12496555165,1301810161,1300083326,qualification/round exclude host preparation and VM startup

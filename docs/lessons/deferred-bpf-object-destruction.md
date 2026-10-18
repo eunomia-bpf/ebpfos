@@ -67,3 +67,20 @@ List program, map, userspace and deferred holders separately. Observe acquisitio
 Include an active compiled frame in the observation when the claim concerns
 code execution. Handle closure or registry disappearance cannot replace the
 actual call drain; do not let ID probing itself retain a program descriptor.
+
+## Published native-entry graphs are a different retained owner
+
+On2026-10-18 WK's [dup3 preflight and CSVs](../../experiments/eval/dup3-entry-costs/analysis.md),
+both direct-entry roots verify,count exactly once per actual syscall and restore
+the native entry,then remain visible after descriptor release and5000 bounded
+ID lookups each. The exact execution-image pin's native-entry substrate marks
+published sets retained to protect possible old frames;its close path frees
+only unpublished,error-free sets. This is not an immediate-last-close oracle
+or merely a deferred-RCU wait. Do not turn a successful restoration/release
+journal into program retirement,or remove that graph ownership without a
+whole-call quiescence argument. The same unchanged bodies through task views
+retire after native selection and owner close. Direct pricing is withheld;
+task-view pricing can proceed independently. Raw
+`results/wk-dup3-cost-20261018T024731Z/`keeps the source,admissions,entry bytes,
+release results and failed-retirement diagnostic. Lookup attempt counts do
+not establish wall-clock reclamation bounds or physical code-page release.

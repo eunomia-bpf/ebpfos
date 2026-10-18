@@ -1,0 +1,5 @@
+boot,route,version,function,compiled,own_body_admitted,complete_load_admitted,processed_insns,limit,scope
+task-counted,task,1,__wk_load_component,1,1,1,13,1000000,successful full real-body load; native ksys_dup3/KOperation boundaries retained; all-eBPF closure unmeasured
+task-counted,task,1,__x64_sys_dup3,1,1,1,13,1000000,successful full real-body load; native ksys_dup3/KOperation boundaries retained; all-eBPF closure unmeasured
+task-counted,task,2,__wk_load_component,1,1,1,13,1000000,successful full real-body load; native ksys_dup3/KOperation boundaries retained; all-eBPF closure unmeasured
+task-counted,task,2,__x64_sys_dup3,1,1,1,13,1000000,successful full real-body load; native ksys_dup3/KOperation boundaries retained; all-eBPF closure unmeasured

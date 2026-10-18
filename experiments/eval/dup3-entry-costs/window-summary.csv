@@ -1,0 +1,21 @@
+boot,route,phase,version,family,flags,windows,units_per_window,median_ns,p95_ns,min_ns,max_ns,scope
+task-counted,task,0,0,file,0,2,64,68.515625,68.90625,68.125,68.90625,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,0,0,file,524288,2,64,167.734375,269.375,66.09375,269.375,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,0,0,pipe,0,2,64,66.640625,66.71875,66.5625,66.71875,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,0,0,pipe,524288,2,64,65.8671875,65.9375,65.796875,65.9375,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,1,1,file,0,2,64,92.3515625,92.65625,92.046875,92.65625,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,1,1,file,524288,2,64,90.234375,90.3125,90.15625,90.3125,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,1,1,pipe,0,2,64,91.2578125,91.265625,91.25,91.265625,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,1,1,pipe,524288,2,64,91.5625,91.5625,91.5625,91.5625,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,2,0,file,0,2,64,75.9375,83.90625,67.96875,83.90625,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,2,0,file,524288,2,64,74.5390625,82.5,66.578125,82.5,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,2,0,pipe,0,2,64,66.71875,66.71875,66.71875,66.71875,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,2,0,pipe,524288,2,64,65.859375,65.9375,65.78125,65.9375,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,3,2,file,0,2,64,92.109375,92.1875,92.03125,92.1875,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,3,2,file,524288,2,64,90.859375,90.9375,90.78125,90.9375,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,3,2,pipe,0,2,64,91.9609375,92.03125,91.890625,92.03125,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,3,2,pipe,524288,2,64,92.5,92.65625,92.34375,92.65625,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,4,0,file,0,2,64,67.0390625,67.34375,66.734375,67.34375,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,4,0,file,524288,2,64,66.09375,66.09375,66.09375,66.09375,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,4,0,pipe,0,2,64,66.640625,66.71875,66.5625,66.71875,full dup3 syscall plus identical user-loop checks; counted is not priced
+task-counted,task,4,0,pipe,524288,2,64,65.9375,65.9375,65.9375,65.9375,full dup3 syscall plus identical user-loop checks; counted is not priced

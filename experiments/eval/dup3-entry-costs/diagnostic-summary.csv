@@ -1,0 +1,2 @@
+boot,controller_rc,functional_checks,failed_functional_checks,timed_compiled_calls,actual_loads_admitted,native_restoration,descriptor_release,target_IDs_still_live,acceptance,reason
+direct-counted,1,95,0,1024,2,matched,success,2,retirement precondition failed; direct pricing cancelled,published global graphs retained for possible in-flight old frames

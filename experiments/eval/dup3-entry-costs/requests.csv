@@ -1,0 +1,7 @@
+boot,phase,from,to,elapsed_ns,result,scope
+task-counted,0,0,0,2610,0,self task-view select API wall
+task-counted,1,0,1,3270,0,self task-view select API wall
+task-counted,2,1,0,1140,0,self task-view select API wall
+task-counted,3,0,2,1000,0,self task-view select API wall
+task-counted,4,2,0,950,0,self task-view select API wall
+task-counted,5,0,0,910,0,self task-view select API wall
