@@ -1,6 +1,6 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,42,U,42,0
-hint-able,2,other: pointer store: destination is not writable,22,U,22,0
+hint-able,1,ownership: # must be referenced or trusted,43,U,43,0
+hint-able,2,other: pointer store: destination is not writable,23,U,23,0
 hint-able,3,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,10,V,10,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,9,V,9,0
 hint-able,5,btf_metadata: pointer store: stored value is not a BTF pointer,8,U,8,0
@@ -20,13 +20,13 @@ hint-able,18,offset_bounds: math between untrusted_ptr_ pointer and register wit
 hint-able,19,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V,1,0
 not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],79,P,79,0
 not hint-able,2,other: # type=scalar expected=fp,22,P/V,18,4
-not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",19,U,19,0
+not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",21,U,21,0
 not hint-able,4,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],17,P,0,17
 not hint-able,5,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],14,P,14,0
-not hint-able,6,return_abi: At subprogram exit the register # is not a scalar value (ptr_),12,V,12,0
+not hint-able,6,return_abi: At subprogram exit the register # is not a scalar value (ptr_),13,V,13,0
 not hint-able,7,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,11,U,11,0
 not hint-able,8,caller_contract: BTF object/offset requirement not met,8,WK/V,0,8
-not hint-able,9,memory_bounds: access beyond BTF type bounds,7,U,7,0
+not hint-able,9,memory_bounds: access beyond BTF type bounds,8,U,8,0
 not hint-able,10,unresolved_symbol: unresolved extern or call binding,6,P,0,6
 not hint-able,11,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],5,P,0,5
 not hint-able,12,other: arg# expected pointer to func,5,SC,5,0
