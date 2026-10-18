@@ -1,0 +1,12 @@
+path,bytes,sha256,identical_after_cleanup
+results/rt-file-exit-20261018-01/outputs.zip,612969,fca38d10449302fbc42847c2e5646ce39deb415bd6063650189f1599253cfd76,1
+results/rt-file-exit-20261018-01/inputs.zip,11962566,845befa89dedc0c5eaeba6b846fbb13461423b8301b4f4e5429c2a70e5e2cbe6,1
+results/rt-file-exit-20261018-01/pre-barrier-control/inputs.zip,3102464,888dba612dc5ec970994a25cc78862483a08b04c465007fb40c37661218a014c,1
+results/rt-file-growth-20261018-01/execution-image/bzImage,3453952,3d95e1249585bbca18e57c969cce8fa9687302404af4ab69c64b2ad4f2d15f2b,1
+results/rt-file-growth-20261018-01/execution-image/vmlinux,78194952,b019d78caa392ae7a875847d7d205f4797148e1d26424285b7fb27e6dafdac5c,1
+results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit/component-final.bc,15144,ec93f78611b2f4ac2cd9651a619d76e911cff4088a0a215a197e4f6c55c417a6,1
+results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit/component.o,9616,0891461b90c7f0150483bd73c0db1480077d4f9a9f600c09c93ab753947be50f,1
+results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit/fields.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,1
+results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit_group/component-final.bc,15188,d46db21e9efb851b51482cac4cc655144953fe92b6561a0047876bcffdc9e11a,1
+results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit_group/component.o,9560,0f46412402b7287d5b655056f05bdee8b0b091cfcb95077dfcf67aee34aaf862,1
+results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit_group/fields.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,1

@@ -4,7 +4,7 @@
 canonical ledger. `__x64_sys_exit` and `__x64_sys_exit_group` now run at their
 real syscall entries in both process views. The existing component grows
 **26→28 exports per group**,38 retained target graphs/56 bindings; witnessed
-names grow20 from18. The canonical BusyBox cut grows157→158/1,012 through
+names grow18→20. The canonical BusyBox cut grows157→158/1,012 through
 exit_group; other cuts stay unchanged. This is a scoped arrival batch, not a
 whole-image run or3,100 jointly active functions.
 [Arrivals](file-exit-data/arrivals.csv), [headline](file-exit-data/headline.csv),
@@ -108,3 +108,15 @@ the unpaired diagnostic's exact source/binary. The reused image remains at
 component/field triples remain under this run's artifacts with their sleepable
 syscall context. Expanded build/raw duplicates retire after evidence push.
 [Archives](file-exit-data/archives.csv), [triples](file-exit-data/artifacts.csv).
+
+After execution commit `7b780ef1d` was pushed, cleanup removed **2,288 owned
+files /37,978,112 allocated bytes summed by path** from the scoped build and
+expanded final/diagnostic KVM output and disassembly. This is not net filesystem
+reclamation. Three ZIPs pass CRC and all11 retained archive,image and canonical
+triple paths keep identical hashes. Archive readback recovers21,186 passing
+primary child checks and96 lifecycle receipts. One RT input/toolkit root
+remains289 files,190,100,816 logical bytes/191,172,608 allocated path bytes,
+under3GB. [Removed](file-exit-data/cleanup.csv),
+[retained](file-exit-data/retained.csv),
+[readback](file-exit-data/post-retirement-readback.csv),
+[remaining tree](file-exit-data/remaining-builds.csv).
