@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+20240,cpuidle_get_cpu_driver,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),11,11,V
+20241,cpuidle_driver_state_disabled,1,rejected,-22,ownership: # must be referenced or trusted,31,31,U
+20242,cpuidle_find_governor,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20243,cpuidle_switch_governor,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20244,cpuidle_register_governor,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20245,cpuidle_governor_latency_req,1,admitted,0,,,,
+20246,cpuidle_add_interface,1,rejected,-22,ownership: # must be referenced or trusted,4,4,U
+20247,show_current_governor,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20248,store_current_governor,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20249,show_current_driver,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20250,show_available_governors,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20251,cpuidle_remove_interface,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+20252,cpuidle_add_device_sysfs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20253,cpuidle_state_sysfs_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+20254,show_state_default_status,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20255,show_state_below,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20256,show_state_above,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20257,show_state_disable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20258,store_state_disable,1,rejected,-22,ownership: # must be referenced or trusted,26,26,U
+20259,show_state_time,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20260,show_state_rejected,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20261,show_state_usage,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20262,show_state_power_usage,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20263,show_state_target_residency,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20264,show_state_exit_latency,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20265,show_state_desc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20266,show_state_name,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20267,cpuidle_state_show,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,6,V
+20268,cpuidle_state_store,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,12,V
+20269,cpuidle_remove_device_sysfs,1,rejected,-22,ownership: # must be referenced or trusted,70,70,U
+20270,cpuidle_add_sysfs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20271,cpuidle_sysfs_release,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+20272,cpuidle_show,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,6,V
+20273,cpuidle_store,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+20274,cpuidle_remove_sysfs,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+20275,__initstub__kmod_ladder__199_198_init_ladder2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20276,ladder_enable_device,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,77,77,U
+20277,ladder_select_state,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,291,291,V
+20278,ladder_reflect,1,admitted,0,,,,
+20279,cpuidle_poll_state_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20280,poll_idle,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20281,parse_pmtmr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20282,acpi_pmtmr_unregister_suspend_resume_callback,1,admitted,0,,,,
+20283,acpi_pmtmr_register_suspend_resume_callback,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+20284,__initstub__kmod_acpi_pm__342_252_init_acpi_pm_clocksource5,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20285,init_acpi_pm_clocksource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20286,acpi_pm_read,1,admitted,0,,,,
+20287,acpi_pm_suspend,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,21,V
+20288,acpi_pm_resume,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,21,V
+20289,acpi_pm_read_verified,1,admitted,0,,,,
+20290,clockevent_i8253_disable,1,admitted,0,,,,
+20291,clockevent_i8253_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20292,pit_set_oneshot,1,admitted,0,,,,
+20293,pit_next_event,1,admitted,0,,,,
+20294,pit_set_periodic,1,admitted,0,,,,
+20295,pit_shutdown,1,admitted,0,,,,
+20296,hid_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20297,hid_bus_match,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20298,hid_uevent,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20299,hid_device_probe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20300,hid_device_remove,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20301,hid_disconnect,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20302,hid_close_report,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,28,28,V
+20303,country_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
