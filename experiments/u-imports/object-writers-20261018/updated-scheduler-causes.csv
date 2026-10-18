@@ -1,0 +1,44 @@
+cause,functions,scope
+ownership: # must be referenced or trusted,33,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],13,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+other: pointer store: destination is not writable,12,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,10,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),8,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),8,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],7,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],6,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+memory_bounds: access beyond BTF type bounds,6,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",6,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+pointer_provenance: Possibly NULL pointer passed to trusted arg#,5,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+btf_metadata: pointer store: stored value is not a BTF pointer,5,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+pointer_provenance: # invalid mem access 'scalar',4,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+other: arg# expected pointer to func,4,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+other: # type=scalar expected=fp,3,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+other: pointer store: stored value is untrusted or expired,2,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,2,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,2,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",2,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,2,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+other: # cannot write into rdonly_untrusted_mem,2,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+"load_entry: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+link_refusal: native-entry no_entry_trace_site,1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+other: # is not a scalar,1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size #,1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+verifier_limit: BPF program is too large. Processed # insn,1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+load_entry: arg## fixed memory cannot erase typed write authority,1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+no_diagnostic,1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+btf_metadata: pointer store: incompatible BTF pointee,1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+verifier_limit: The sequence of # jumps is too complex.,1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
+return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,saved186 unlinked originals with available fresh outcomes overlaid;later stops remain censored
