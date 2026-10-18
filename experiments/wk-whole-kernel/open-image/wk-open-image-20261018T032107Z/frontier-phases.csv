@@ -1,8 +1,8 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,538,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,397,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,177,U
-compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,4,P
+compile,native-boundary: outside original function lacks a checked native binding,555,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,402,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,181,U
+compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,8,P
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,4,V
 compile,codegen: BPF stack limit exceeded,4,U
 compile,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
@@ -11,7 +11,9 @@ compile,assembly: typed CPU/context storage binding required,3,U
 compile,codegen: unsupported argument ABI,3,V
 compile,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 compile,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
+compile,assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P
 compile,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,P
+compile,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P
 compile,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V
 compile,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,P
 compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
@@ -23,19 +25,19 @@ compiled load,btf_prototype: native argument pointee must be scalar or a scalar-
 compiled load,ownership: # must be referenced or trusted,56,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,39,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",38,V
+compiled load,unresolved_symbol: unresolved extern or call binding,30,P
 compiled load,other: # type=scalar expected=fp,27,V
 compiled load,other: pointer store: destination is not writable,24,V
-compiled load,unresolved_symbol: unresolved extern or call binding,24,P
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,21,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,19,U
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),17,V
 compiled load,memory_bounds: access beyond BTF type bounds,16,V
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",15,V
-compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),15,V
 compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),12,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",12,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,12,V
+compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,11,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,10,V
-compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,9,V
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",9,V
 compiled load,other: pointer store: stored value is untrusted or expired,9,V
 compiled load,pointer_provenance: # invalid mem access 'scalar',9,V
@@ -64,14 +66,17 @@ compiled load,return_abi: At subprogram exit the register # is not a scalar valu
 compiled load,verifier_limit: The sequence of # jumps is too complex.,2,U
 compiled load,btf_prototype: arg## scalar exceeds declared maximum #,1,V
 compiled load,call_structure: recursive call,1,SC
+compiled load,instruction: last insn is not an exit or jmp,1,U
 compiled load,memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,1,V
 compiled load,memory_bounds: access beyond the end of member microcode (mend:#) in struct cpuinfo_x86 with off # size #,1,V
 compiled load,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 compiled load,no_diagnostic,1,V
 compiled load,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
+compiled load,other: # pointer |= pointer prohibited,1,V
 compiled load,other: arg2 expected pointer to func,1,V
 compiled load,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 compiled load,other: invalid size of register spill,1,V
+compiled load,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,1,V
 compiled load,other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,1,V
 compiled load,other: kernel function kvfree args## pointer type UNKNOWN  is not supported,1,V
 compiled load,other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
