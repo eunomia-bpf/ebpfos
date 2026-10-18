@@ -1,0 +1,11 @@
+control,expected,actual
+checked_replacement,1,1
+existing_raw_component,1,1
+sleepable_raw_refused,0,0
+ordinary_raw_refused,0,0
+ordinary_replacement_refused,0,0
+fentry_component_refused,0,0
+sleepable_replacement_refused,0,0
+missing_aux_refused,0,0
+null_program_refused,0,0
+syscall_not_component_hook,0,0
