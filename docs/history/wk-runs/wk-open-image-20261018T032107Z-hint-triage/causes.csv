@@ -1,12 +1,12 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,492,U,492,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',236,U,236,0
+hint-able,1,ownership: # must be referenced or trusted,494,U,494,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',241,U,241,0
 hint-able,3,other: pointer store: destination is not writable,148,U,148,0
 hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,127,V,127,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",79,V,79,0
 hint-able,6,other: # cannot write into rdonly_untrusted_mem,67,U,67,0
 hint-able,7,"memory_bounds: invalid access to map value, value_size=# off=# size=#",63,V,0,63
-hint-able,8,field_authority: pointer store: field authority missing for func## type=# off=# size=#,59,U,59,0
+hint-able,8,field_authority: pointer store: field authority missing for func## type=# off=# size=#,60,U,60,0
 hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",50,U,50,0
 hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,47,U,47,0
 hint-able,11,pointer_provenance: Possibly NULL pointer passed to trusted arg#,33,V,33,0
@@ -45,14 +45,14 @@ not hint-able,1,btf_prototype: native argument pointee must be scalar or a scala
 not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],233,P,0,233
 not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],227,P,227,0
 not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",145,U,145,0
-not hint-able,5,other: # type=scalar expected=fp,131,P/V,98,33
+not hint-able,5,other: # type=scalar expected=fp,137,P/V,104,33
 not hint-able,6,unresolved_symbol: unresolved extern or call binding,113,P,0,113
-not hint-able,7,pointer_provenance: Possibly NULL pointer passed to trusted arg#,98,P/WK,98,0
+not hint-able,7,pointer_provenance: Possibly NULL pointer passed to trusted arg#,99,P/WK,99,0
 not hint-able,8,memory_bounds: access beyond BTF type bounds,90,U,90,0
 not hint-able,9,caller_contract: BTF object/offset requirement not met,78,WK/V,0,78
 not hint-able,10,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",62,V,0,62
-not hint-able,11,ownership: Unreleased reference id=# alloc_insn=#,49,U,49,0
-not hint-able,12,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,48,P,48,0
+not hint-able,11,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,49,P,49,0
+not hint-able,12,ownership: Unreleased reference id=# alloc_insn=#,49,U,49,0
 not hint-able,13,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],45,P,0,45
 not hint-able,14,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,39,U,39,0
 not hint-able,15,return_abi: At subprogram exit the register # is not a scalar value (ptr_),29,V,29,0
@@ -109,9 +109,9 @@ not hint-able,65,pointer_provenance: # tried to subtract pointer from scalar,1,U
 not hint-able,66,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U,0,1
 not hint-able,67,stack: invalid read from stack # off=# size=#,1,U,1,0
 not hint-able,68,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,1,U,1,0
-unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],98,V,98,0
+unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],100,V,100,0
 unknown,2,other: pointer store: stored value is untrusted or expired,25,U,25,0
-unknown,3,caller_contract: ambiguous BTF type candidates,20,V,0,20
+unknown,3,caller_contract: ambiguous BTF type candidates,21,V,0,21
 unknown,4,other: # is not a scalar,15,V,4,11
 unknown,5,btf_metadata: pointer store: incompatible BTF pointee,12,U,12,0
 unknown,6,caller_contract: BTF type candidate matching failure,8,V,0,8
