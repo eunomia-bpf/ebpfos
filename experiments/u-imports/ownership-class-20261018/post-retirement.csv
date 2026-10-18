@@ -1,0 +1,17 @@
+check,passed,detail
+complete scoped verdicts,True,928 original pairs;7→8 complete;gain1/loss0
+earlier partial roots preserved,True,all4 earlier WK root successes retained
+only complete objects offered,True,all8 complete objects;no helper-refused root offered
+separate-native differential,True,2048 exact records
+old fixture refuses unsafe call,True,rejected before any execution
+failure evidence retained,True,"launch4,complete transport,not a successful launch"
+shared named commands and entry bytes,True,"1→0→1→0,5 entry checks,all6 workload windows"
+no original execution overclaim,True,linked original perf body has0 observed calls;cost unmeasured
+rebuilt before identity,True,all10 object/authority controls identical
+24-regression recovery,True,21 complete loads;3 later result-ABI stops
+read-only hint observations,True,4 immutable reads;3 phase families;0 promotions
+inference fixed-point-before/result.json,True,repeat changes=2
+inference fixed-point-after/result.json,True,repeat changes=0
+inference fixedpoint-product-controls/result.json,True,repeat changes=0
+all authority tables preserved,True,928 exact archived hashes equal
+compressed handoffs,True,8 complete admissions×4 plus2 entry artifacts checked
