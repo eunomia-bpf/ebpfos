@@ -1,0 +1,6 @@
+arm,function,version,samples,native_samples,median_ns,p99_ns,maximum_ns,native_median_ns,median_delta_ns,scope
+native,intel_perf_event_update_pmc,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,intel_perf_event_update_pmc,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,intel_perf_event_update_pmc,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,intel_perf_event_update_pmc,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,intel_perf_event_update_pmc,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated

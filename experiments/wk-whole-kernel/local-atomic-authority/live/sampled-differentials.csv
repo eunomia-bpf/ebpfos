@@ -1,0 +1,5 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,intel_perf_event_update_pmc,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,intel_perf_event_update_pmc,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,intel_perf_event_update_pmc,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,intel_perf_event_update_pmc,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

@@ -1,0 +1,4 @@
+analysis,cited_run,literal_Raw_colon_pattern_matched,common_reader_matched,new_KVM_calls
+experiments/u-imports/allocator-entry-20261018/analysis.md,results/u-record-pointer-choices-20261018,False,True,0
+experiments/rt-live/file-flags-analysis.md,results/rt-append-rollback-20261018-01,False,True,0
+experiments/wk-whole-kernel/local-atomic-authority/analysis.md,results/wk-local-atomic-authority-20261018T050307Z/entry,True,True,0

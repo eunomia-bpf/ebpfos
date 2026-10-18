@@ -25,6 +25,12 @@ def raw_directory():
 def rows(path,delimiter=','):
     with path.open()as f:return list(csv.DictReader(f,delimiter=delimiter))
 
+def raw_reference(text):
+    # Analyses also use descriptive labels such as "Raw commands, ... outputs:".
+    # Read the cited run, rather than requiring one editorial label spelling.
+    match=re.search(r'\bRaw(?: [^:\n`]*)?(?::| is)\s*`([^`]+)`',text)
+    return match[1].rstrip('/')if match else None
+
 def write(path,data):
     stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=list(dict.fromkeys(k for r in data for k in r)),lineterminator='\n');writer.writeheader();writer.writerows(data)
     body=stream.getvalue().encode();assert len(body)<=1000000,path
@@ -437,13 +443,17 @@ def collect():
         try:ff,mm=checked_cohort(path.parent)
         except (OSError,ValueError,KeyError,AssertionError)as e:
             pending.append(dict(source=str(path.relative_to(ROOT)),status='not a complete checked real-entry cohort',detail=type(e).__name__));continue
-        parent=path.parent.parent;analysis=parent/'analysis.md';body=analysis.read_text();run=re.search(r'Raw:\s*`([^`]+)`',body)[1].rstrip('/')
+        parent=path.parent.parent;analysis=parent/'analysis.md';body=analysis.read_text();run=raw_reference(body)
+        if run is None:
+            pending.append(dict(source=str(path.relative_to(ROOT)),status='checked cohort awaiting cited source run',detail='analysis has no Raw reference'));continue
         add('U-'+parent.name,'U',path,analysis,run,ff,mm)
     for path in sorted((ROOT/'experiments/u-imports').glob('*/live/summaries.csv')):
         if(path.parent/'functions.csv').exists():continue
-        parent=path.parent.parent;analysis=parent/'analysis.md';match=re.search(r'Raw(?: evidence)?:\s*`([^`]+)`',analysis.read_text());assert match,analysis
+        parent=path.parent.parent;analysis=parent/'analysis.md';run=raw_reference(analysis.read_text())
+        if run is None:
+            pending.append(dict(source=str(path.relative_to(ROOT)),status='checked cohort awaiting cited source run',detail='analysis has no Raw reference'));continue
         normal=OUT/'source-cohorts'/parent.name
-        ff,mm,records=checked_split_cohort(path.parent,ROOT/match[1].rstrip('/'),normal)
+        ff,mm,records=checked_split_cohort(path.parent,ROOT/run,normal)
         normalizations[parent.name]=records
         add('U-'+parent.name,'U',path.parent/'compiled-linked.csv',analysis,records['source'][0]['source_run'],ff,mm,[r['function']for r in ff if r['execution_hits']>0])
     # Scoped applications use the same checked runtime receipts in every lane.
@@ -453,8 +463,10 @@ def collect():
             except (OSError,ValueError,KeyError,AssertionError)as e:
                 pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused '+prefix+' runtime cohort',detail=type(e).__name__));continue
             parent=path.parent.parent;analysis=parent/'analysis.md'
-            match=re.search(r'Raw:\s*`([^`]+)`',analysis.read_text());assert match,analysis
-            add(prefix+'-'+parent.name,prefix,path,analysis,match[1].rstrip('/'),ff,mm,
+            run=raw_reference(analysis.read_text())
+            if run is None:
+                pending.append(dict(source=str(path.relative_to(ROOT)),status='checked cohort awaiting cited source run',detail='analysis has no Raw reference'));continue
+            add(prefix+'-'+parent.name,prefix,path,analysis,run,ff,mm,
                 [r['function']for r in ff if r.get('execution_hits','').isdigit()and int(r['execution_hits'])>0])
     # Latest P catalog contract family supersedes its earlier 11/10-entry sets.
     p=ROOT/'experiments/p-asm-files/boundary-contract-composition-20261017';pp=rows(p/'scheduler-links.csv');assert all(r['linked_together']=='1'and r['individually_observed']=='0'for r in pp)
@@ -489,8 +501,10 @@ def collect():
         add('RT-task-derive','RT',derived/'derived-bindings.csv',ROOT/'experiments/rt-live/task-derive-analysis.md','results/rt-task-derive-20261017-01',ff,mm,[r['function']for r in ff])
     for name,component,analysis in resident_task_sources(ROOT/'experiments/rt-live'):
         ff,mm=checked_resident_task_views(component)
-        run=re.search(r'Raw(?: evidence)?(?: output is|:)[ \n]*`([^`]+)`',analysis.read_text());assert run,analysis
-        add('RT-'+name,'RT',component/'compiled-bindings.csv',analysis,run[1].rstrip('/'),ff,mm,[r['function']for r in ff if r['execution_hits']>0])
+        run=raw_reference(analysis.read_text())
+        if run is None:
+            pending.append(dict(source=str(component.relative_to(ROOT)),status='checked cohort awaiting cited source run',detail='analysis has no Raw reference'));continue
+        add('RT-'+name,'RT',component/'compiled-bindings.csv',analysis,run,ff,mm,[r['function']for r in ff if r['execution_hits']>0])
     # Sampling changes between RT rounds. Earlier checked hits remain witnesses
     # for accepted names, but never resurrect withdrawn native-text variants.
     history,history_checks,history_pending=historical_rt_witnesses(

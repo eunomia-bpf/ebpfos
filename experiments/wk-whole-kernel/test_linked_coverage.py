@@ -5,6 +5,11 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_source_run_reference_accepts_the_observed_descriptive_label(self):
+        for label in ['Raw:','Raw evidence:','Raw output:','Raw output is','Raw commands, complete verifier logs and three-arm outputs:']:
+            self.assertEqual(coverage.raw_reference(label+' `results/checked-run/`, retained here.'),'results/checked-run')
+        self.assertIsNone(coverage.raw_reference('No source citation; `results/guessed-name/` is not a run receipt.'))
+
     def test_global_direct_cost_retains_route_and_retained_graph_scope(self):
         source=coverage.ROOT/'experiments/eval/dup3-direct-costs'
         value=coverage.dup3_task_call_cost(source,route='direct')
