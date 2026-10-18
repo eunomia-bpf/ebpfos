@@ -18,9 +18,10 @@ python3 tools/rt.py image --base RETAINED_LINUX_BUILD --native-set DECLARED.def 
 
 `--support-unit` is repeatable for landed L1 units absent from the retained
 archive. The builder reuses configured compiler flags, rebuilds every retained
-object that depends on a changed frozen header, and links extra support units
-through Linux's normal initcall, BTF and boot-image tools. The optional import
-subset keeps the selected declarations' argument contracts and context flags.
+object that depends on a changed frozen header (including Linux’s separately
+linked `init/version-timestamp.o`), and links extra support units
+through Linux's normal initcall, BTF and boot-image tools. Use `--kernel-revision COMMIT` to replay a recorded committed kernel without
+changing the checkout. The optional import subset keeps the selected declarations' argument contracts and context flags.
 This command does not compile or admit a whole-image eBPF batch. Feed the output
 image and BTF to `source`, then use `run` for named link/unlink/rollback requests.
 
