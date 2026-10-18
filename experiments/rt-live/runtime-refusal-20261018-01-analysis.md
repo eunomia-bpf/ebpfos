@@ -116,3 +116,23 @@ missing native entries,and240 runtime refusals. Later checked names supersede
 their original refusals;the original1,735-offer outcomes remain unchanged.
 [Historical class join](runtime-refusal-20261018-01-data/fixed/historical-gap-current-classes.csv),
 [remaining reasons](runtime-refusal-20261018-01-data/fixed/historical-gap-current-reasons.csv).
+
+After KVM evidence commit `b10df4e47` was pushed,retirement removed24,196 owned
+files and1,218,322,432 summed allocated path bytes(not net freed). Both current
+RT build roots and raw runs are retired,as are three older inactive execution
+image roots. No RT build tree remains. A check of active process arguments
+found no remaining RT input references at retirement;an earlier check had
+retained another lane's inline-definition input until that work naturally
+finished during this lane's publication. No other lane's build or source was
+removed. Keep82,273,261 bytes in69 files under
+`/workspaces/canonical/rt-runtime-refusal-20261018-01/`:the executable/BTF image,
+31-entry native definition,small compiler metadata and61 original source units
+for the next scoped repair. There is no raw replay archive. Compact receipt
+readback after retirement still validates26 entries,130 byte checks and exact
+rollback;the common union reader still reports3,446/261. These post-retirement
+checks are host readback,not new execution.
+[Retirement](runtime-refusal-20261018-01-data/fixed/retirement.csv),
+[retained inputs](runtime-refusal-20261018-01-data/fixed/retained-inputs.csv),
+[active references](runtime-refusal-20261018-01-data/fixed/active-inputs-retained.csv),
+[receipt check](runtime-refusal-20261018-01-data/fixed/post-retirement.csv),
+[union check](runtime-refusal-20261018-01-data/fixed/post-retirement-union.csv).
