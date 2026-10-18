@@ -1,19 +1,19 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
 hint-able,1,ownership: # must be referenced or trusted,46,U,46,0
 hint-able,2,other: pointer store: destination is not writable,23,U,23,0
-hint-able,3,field_authority: pointer store: field authority missing for func## type=# off=# size=#,15,U,15,0
-hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,13,V,13,0
+hint-able,3,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,20,V,20,0
+hint-able,4,field_authority: pointer store: field authority missing for func## type=# off=# size=#,15,U,15,0
 hint-able,5,pointer_provenance: Possibly NULL pointer passed to trusted arg#,13,V,13,0
 hint-able,6,"memory_bounds: invalid access to map value, value_size=# off=# size=#",11,V,0,11
 hint-able,7,btf_metadata: pointer store: stored value is not a BTF pointer,8,U,8,0
 hint-able,8,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,8,V,8,0
 hint-able,9,pointer_provenance: # invalid mem access 'scalar',7,U,7,0
 hint-able,10,other: # cannot write into rdonly_untrusted_mem,6,U,6,0
-not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],81,P,81,0
-not hint-able,2,other: # type=scalar expected=fp,25,P/V,18,7
-not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,U,23,0
-not hint-able,4,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],20,P,0,20
-not hint-able,5,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],20,P,20,0
+not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],107,P,107,0
+not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],26,P,26,0
+not hint-able,3,other: # type=scalar expected=fp,25,P/V,18,7
+not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,U,23,0
+not hint-able,5,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],20,P,0,20
 not hint-able,6,return_abi: At subprogram exit the register # is not a scalar value (ptr_),14,V,14,0
 not hint-able,7,memory_bounds: access beyond BTF type bounds,11,U,11,0
 not hint-able,8,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,11,U,11,0

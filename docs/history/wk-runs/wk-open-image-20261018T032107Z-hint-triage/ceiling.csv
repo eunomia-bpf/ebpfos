@@ -1,8 +1,8 @@
 metric,value
-conditional_additional_hint_ceiling,170
-existing_own_admitted,593
-conditional_own_admitted_ceiling,763
-optimistic_additional_including_unknown,189
+conditional_additional_hint_ceiling,177
+existing_own_admitted,618
+conditional_own_admitted_ceiling,795
+optimistic_additional_including_unknown,196
 guaranteed_additional_admissions,0
 actual_new_hint_admissions_measured,0
-hint_frontier_without_historical_other_group,167
+hint_frontier_without_historical_other_group,174
