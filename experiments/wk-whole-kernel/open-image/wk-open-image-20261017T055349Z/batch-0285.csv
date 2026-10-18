@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+18256,serial_port_remove,1,admitted,0,,,
+18257,serial_base_port_exit,1,admitted,0,,,
+18258,param_setup_earlycon_console_alias,0,not_compiled,,native-boundary,,V
+18259,param_setup_earlycon,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+18260,setup_earlycon,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+18261,register_earlycon,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18262,parse_options,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18263,earlycon_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18264,earlycon_print_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18265,serial8250_unregister_port,0,not_compiled,,"native-boundary: native inline get_current in serial8250_unregister_port: refused frame: non-scalar, comput",,V
+18266,univ8250_console_write,0,not_compiled,,native-boundary,,V
+18267,univ8250_console_setup,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18268,univ8250_console_exit,1,admitted,0,,,
+18269,univ8250_console_match,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18270,serial8250_setup_port,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18271,serial8250_timeout,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18272,univ8250_setup_irq,0,not_compiled,,"native-boundary: native inline get_current in univ8250_setup_irq: refused frame: non-scalar, computational ",,V
+18273,univ8250_release_irq,0,not_compiled,,"native-boundary: native inline get_current in univ8250_release_irq: refused frame: non-scalar, computationa",,V
+18274,univ8250_setup_timer,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18275,serial8250_backup_timeout,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18276,serial_do_unlink,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+18277,serial8250_interrupt,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+18278,serial8250_suspend_port,1,rejected,-22,offset_bounds: value -# makes ptr_ pointer be out of bounds,11,V
+18279,serial8250_resume_port,1,rejected,-22,offset_bounds: value -# makes ptr_ pointer be out of bounds,11,V
+18280,serial8250_register_8250_port,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18281,serial_8250_overrun_backoff_work,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18282,serial8250_get_port,1,rejected,-22,offset_bounds: value -# makes ptr_ pointer be out of bounds,10,V
+18283,__initstub__kmod_8250__353_518_univ8250_console_initcon,0,not_compiled,,native-boundary,,V
+18284,univ8250_console_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18285,serial8250_register_ports,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+18286,early_serial_setup,0,not_compiled,,native-boundary,,V
+18287,serial8250_exit,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+18288,serial8250_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18289,serial8250_remove,0,not_compiled,,native-boundary,,V
+18290,serial8250_suspend,1,admitted,0,,,
+18291,serial8250_resume,0,not_compiled,,native-boundary,,V
+18292,serial8250_set_isa_configurator,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,10,V
+18293,__initstub__kmod_8250__343_351_serial8250_init6,0,not_compiled,,native-boundary,,V
+18294,serial8250_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18295,serial8250_isa_init_ports,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18296,__serial8250_isa_init_ports,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18297,serial8250_pnp_init,1,rejected,-13,other: cannot access ptr member name with moff # in struct bus_type with off # size #,6,V
+18298,serial_pnp_probe,0,not_compiled,,codegen: BPF stack limit exceeded,,U
+18299,serial_pnp_remove,0,not_compiled,,native-boundary,,V
+18300,serial8250_pnp_exit,1,admitted,0,,,
+18301,serial8250_update_uartclk,0,not_compiled,,"native-boundary: native inline get_current in serial8250_update_uartclk: refused frame: non-scalar, computa",,V
+18302,serial8250_do_set_termios,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18303,serial8250_get_divisor,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,20,V
+18304,serial8250_set_divisor,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,V
+18305,serial8250_set_mctrl,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,20,V
+18306,serial8250_tx_chars,1,rejected,-13,other: pointer store: destination is not writable,67,V
+18307,serial8250_stop_tx,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18308,__stop_tx,1,rejected,-13,other: pointer store: destination is not writable,51,V
+18309,serial8250_set_defaults,0,not_compiled,,native-boundary,,V
+18310,set_io_from_upio,0,not_compiled,,native-boundary,,V
+18311,serial8250_tx_dma,1,admitted,0,,,
+18312,serial8250_rx_dma,1,admitted,0,,,
+18313,default_serial_dl_read,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+18314,default_serial_dl_write,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,V
+18315,no_serial_in,1,admitted,0,,,
+18316,io_serial_in,1,admitted,0,,,
+18317,mem32be_serial_in,1,admitted,0,,,
+18318,mem32_serial_in,1,admitted,0,,,
+18319,mem16_serial_in,1,admitted,0,,,
