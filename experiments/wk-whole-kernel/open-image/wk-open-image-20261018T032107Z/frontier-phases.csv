@@ -1,7 +1,7 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,3078,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1286,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,774,U
+compile,native-boundary: outside original function lacks a checked native binding,3087,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1290,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,776,U
 compile,codegen: unsupported argument ABI,96,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,27,V
 compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,24,SC
@@ -26,22 +26,22 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,717,V
-compiled load,ownership: # must be referenced or trusted,477,U
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,266,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,724,V
+compiled load,ownership: # must be referenced or trusted,482,U
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,269,V
 compiled load,pointer_provenance: # invalid mem access 'scalar',219,V
 compiled load,other: pointer store: destination is not writable,144,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",136,V
 compiled load,other: # type=scalar expected=fp,128,V
-compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,123,V
+compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,126,V
 compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),116,V
-compiled load,unresolved_symbol: unresolved extern or call binding,112,P
+compiled load,unresolved_symbol: unresolved extern or call binding,113,P
 compiled load,memory_bounds: access beyond BTF type bounds,88,V
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",78,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,67,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",58,V
+compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,57,U
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",54,V
-compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,51,U
 compiled load,ownership: Unreleased reference id=# alloc_insn=#,49,U
 compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",48,V
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,46,V
@@ -55,15 +55,15 @@ compiled load,return_abi: At subprogram exit the register # is not a scalar valu
 compiled load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,20,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,20,V
 compiled load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,19,V
+compiled load,pointer_provenance: # bitwise operator &= on pointer prohibited,17,V
 compiled load,offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
 compiled load,verifier_limit: The sequence of # jumps is too complex.,15,U
 compiled load,other: # is not a scalar,13,V
-compiled load,pointer_provenance: # bitwise operator &= on pointer prohibited,13,V
 compiled load,btf_metadata: pointer store: incompatible BTF pointee,12,V
 compiled load,other: arg1 expected pointer to func,12,V
 compiled load,memory_alignment: misaligned access off (#; #)+# size #,11,V
+compiled load,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,11,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,11,V
-compiled load,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,10,V
 compiled load,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",10,V
 compiled load,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",10,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (map_value),10,V
@@ -71,11 +71,11 @@ compiled load,offset_bounds: math between percpu_ptr_ pointer and register with 
 compiled load,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,8,V
 compiled load,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),8,V
+compiled load,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,7,V
 compiled load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,7,V
 compiled load,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",7,V
 compiled load,other: pointer store: immediate is not a nullable null pointer,7,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),7,V
-compiled load,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,6,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg3,6,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),6,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),6,V
