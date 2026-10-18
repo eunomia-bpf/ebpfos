@@ -16,9 +16,11 @@ __intel_pmu_enable_all,5,P
 __x86_pmu_enable_event,5,P
 avg_vruntime,5,P
 cpupri_set,5,P
+smp_call_function_single,5,P
 vruntime_eligible,5,P
 x86_perf_event_update,5,P
 __accumulate_pelt_segments,4,P
+__e820__range_add,4,P
 __text_poke,4,P
 amd_pmu_check_overflow,4,P
 do_trap,4,P
@@ -28,7 +30,6 @@ intel_pmu_lbr_reset,4,P
 memunmap,4,P
 perf_aux_output_begin,4,P
 release_pebs_buffer,4,P
-smp_call_function_single,4,P
 umwait_update_control_msr,4,P
 x86_add_exclusive,4,P
 x86_match_cpu,4,P
@@ -36,9 +37,9 @@ __amd_pmu_enable_all,3,P
 __copy_xstate_to_uabi_buf,3,P
 __die_body,3,P
 __die_header,3,P
-__e820__range_add,3,P
 __e820__range_update,3,P
 __raw_xsave_addr,3,P
+acpi_table_print_madt_entry,3,P
 alloc_pebs_buffer,3,P
 amd_pmu_v2_enable_all,3,P
 copy_uabi_to_xstate,3,P
@@ -147,6 +148,8 @@ intel_pmu_lbr_save_brstack,2,P
 intel_pmu_store_lbr,2,P
 intel_pmu_store_pebs_lbrs,2,P
 math_error,2,P
+memblock_free,2,P
+mp_map_gsi_to_irq,2,P
 msr_event_update,2,P
 notify_die,2,P
 oops_begin,2,P
@@ -170,6 +173,7 @@ pt_topa_entry_for_page,2,P
 ptrace_fill_bp_fields,2,P
 push_dl_tasks,2,P
 push_rt_tasks,2,P
+rdmsr_safe_on_cpu,2,P
 release_bts_buffer,2,P
 release_evntsel_nmi,2,P
 release_perfctr_nmi,2,P
@@ -181,6 +185,7 @@ show_signal,2,P
 speculation_ctrl_update_tif,2,P
 task_rq_unlock,2,P
 tick_nohz_user_enter_prepare.841,2,P
+topology_register_apic,2,P
 tsc_enable_sched_clock,2,P
 update_spec_ctrl_cond,2,P
 user_single_step_report,2,P
@@ -212,6 +217,7 @@ __memblock_reserve,1,P
 __setparam_dl,1,P
 __update_load_avg_cfs_rq,1,P
 __wait_on_bit_lock,1,P
+__wrmsr_safe_on_cpu,1,P
 __x64_sys_getcpu,1,P
 __x64_sys_gettimeofday,1,P
 __xfd_enable_feature,1,P
@@ -219,10 +225,13 @@ _load_microcode_amd,1,P
 access_process_vm,1,P
 account_guest_time,1,P
 account_system_time,1,P
+acpi_locate_initial_tables,1,P
 acpi_nvs_register,1,P
+acpi_reserve_initial_tables,1,P
 add_rtc_cmos,1,P
 adl_hw_config,1,P
 allocate_fake_cpuc,1,P
+amd_get_highest_perf,1,P
 amd_ibs_init,1,P
 amd_pmu_lbr_disable_all,1,P
 amd_pmu_lbr_enable_all,1,P
@@ -262,6 +271,7 @@ cond_local_irq_enable,1,P
 cond_tick_broadcast_enter,1,P
 cond_tick_broadcast_exit,1,P
 copy_bootdata,1,P
+cppc_get_reg_val,1,P
 cpu_detect,1,P
 cpu_detect_cache_sizes,1,P
 cpu_init_topology,1,P
@@ -291,9 +301,12 @@ do_sync_core,1,P
 driver_init,1,P
 e820__range_remove,1,P
 e820__register_nvs_regions,1,P
+e820__update_table_print,1,P
 early_fixup_exception,1,P
 early_init_intel,1,P
 early_initrdmem,1,P
+early_iounmap,1,P
+early_memremap,1,P
 early_parse_cmdline,1,P
 effective_cpu_util,1,P
 enqueue_pushable_dl_task,1,P
@@ -393,10 +406,11 @@ load_ucode_amd_bsp,1,P
 load_ucode_intel_bsp,1,P
 mask_and_ack_8259A,1,P
 match_id,1,P
-memblock_free,1,P
+memblock_alloc_try_nid,1,P
 microcode_bsp_resume,1,P
 microcode_init,1,P
 modify_user_hw_breakpoint,1,P
+mp_unmap_irq,1,P
 msr_event_start,1,P
 msr_init,1,P
 mtl_get_event_constraints,1,P
