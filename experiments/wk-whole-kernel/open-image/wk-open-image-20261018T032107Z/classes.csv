@@ -1,18 +1,18 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,2070,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1083,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,501,U
+native-boundary: outside original function lacks a checked native binding,2093,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1084,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,503,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,491,V
 ownership: # must be referenced or trusted,368,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,162,V
-pointer_provenance: # invalid mem access 'scalar',145,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,164,V
+pointer_provenance: # invalid mem access 'scalar',155,V
 other: pointer store: destination is not writable,118,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",116,V
-other: # type=scalar expected=fp,108,V
+other: # type=scalar expected=fp,110,V
 unresolved_symbol: unresolved extern or call binding,96,P
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),73,V
-memory_bounds: access beyond BTF type bounds,69,V
+memory_bounds: access beyond BTF type bounds,70,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",65,V
 codegen: unsupported argument ABI,59,V
 other: # cannot write into rdonly_untrusted_mem,57,V
@@ -27,7 +27,7 @@ ownership: Unreleased reference id=# alloc_insn=#,26,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,26,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
 other: pointer store: stored value is untrusted or expired,23,V
-pointer_provenance: # invalid mem access '<symbol>',18,V
+pointer_provenance: # invalid mem access '<symbol>',19,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 assembly: pointer exchange requires source alignment and typed pointer storage,17,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),17,V
@@ -41,11 +41,11 @@ types: LLVM ERROR: unresolved indirect call target set before BPF code generatio
 verifier_limit: The sequence of # jumps is too complex.,12,U
 other: arg1 expected pointer to func,11,V
 btf_metadata: pointer store: incompatible BTF pointee,9,V
+memory_alignment: misaligned access off (#; #)+# size #,7,V
 other: pointer store: immediate is not a nullable null pointer,7,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,6,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),6,V
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,5,V
-memory_alignment: misaligned access off (#; #)+# size #,5,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,5,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",5,V
@@ -86,6 +86,7 @@ codegen: only small returns supported,2,V
 instruction: last insn is not an exit or jmp,2,U
 "memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,V
 native-reconcile: unresolved compiler packet ABI at native boundary,2,V
+"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",2,V
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
@@ -121,8 +122,8 @@ memory_bounds: access beyond the end of member poll_event (mend:#) in struct seq
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 memory_bounds: access beyond the end of member wd_cpu (mend:#) in struct clocksource with off # size #,1,V
 "offset_bounds: # unbounded memory access, make sure to bounds check any such access",1,V
-"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",1,V
 offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
+offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V
 "other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,V
 other: arg0 expected pointer to func,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
