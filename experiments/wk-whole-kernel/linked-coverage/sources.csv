@@ -65,6 +65,7 @@ RT-file-exit,RT,results/rt-file-exit-20261018-01,experiments/rt-live/file-exit-d
 RT-file-flags,RT,results/rt-append-rollback-20261018-01,experiments/rt-live/file-flags-data/compiled-bindings.csv,experiments/rt-live/file-flags-analysis.md,16,16,0,2,2,1,0
 RT-file-handover,RT,results/rt-file-handover-20261018-01,experiments/rt-live/file-handover-data/compiled-bindings.csv,experiments/rt-live/file-handover-analysis.md,31,31,0,2,7,3,0
 RT-file-journal,RT,results/rt-resize-journal-20261018-01,experiments/rt-live/file-journal-data/compiled-bindings.csv,experiments/rt-live/file-journal-analysis.md,16,16,0,2,2,1,0
+RT-file-owner-fork,RT,results/rt-file-owner-fork-20261018-01,experiments/rt-live/file-owner-fork-data/compiled-bindings.csv,experiments/rt-live/file-owner-fork-analysis.md,31,31,0,2,7,3,0
 RT-file-resize,RT,results/rt-truncate-20261018-01,experiments/rt-live/file-resize-data/compiled-bindings.csv,experiments/rt-live/file-resize-analysis.md,16,16,0,2,2,1,0
 RT-file-sleepable,RT,results/rt-file-sleepable-20261018-01,experiments/rt-live/file-sleepable-data/compiled-bindings.csv,experiments/rt-live/file-sleepable-analysis.md,26,26,0,2,7,1,0
 RT-file-threadbase,RT,results/rt-file-threadbase-20261018-01,experiments/rt-live/file-threadbase-data/compiled-bindings.csv,experiments/rt-live/file-threadbase-analysis.md,31,31,0,2,7,3,0

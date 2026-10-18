@@ -393,6 +393,13 @@ RT-file-journal,primary_guests,3
 RT-file-journal,diagnostic_guests,0
 RT-file-journal,timing_samples,0
 RT-file-journal,native_control_rows_are_not_equivalence_proof,True
+RT-file-owner-fork,linked_exports,31
+RT-file-owner-fork,explicit_compiled_calls,3518
+RT-file-owner-fork,compiled_graph_checks,410
+RT-file-owner-fork,primary_guests,3
+RT-file-owner-fork,diagnostic_guests,0
+RT-file-owner-fork,timing_samples,0
+RT-file-owner-fork,native_control_rows_are_not_equivalence_proof,True
 RT-file-resize,linked_exports,16
 RT-file-resize,explicit_compiled_calls,941
 RT-file-resize,compiled_graph_checks,156
