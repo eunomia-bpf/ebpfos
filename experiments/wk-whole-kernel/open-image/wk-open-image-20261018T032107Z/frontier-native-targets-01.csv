@@ -31,6 +31,7 @@ __e820__range_add,4,P
 __text_poke,4,P
 amd_pmu_check_overflow,4,P
 apic_update_irq_cfg,4,P
+cap_task_fix_setuid,4,P
 do_trap,4,P
 get_branch_type,4,P
 intel_pmu_disable_bts,4,P
@@ -68,6 +69,7 @@ crash_nmi_callback,3,P
 entity_lag,3,P
 find_lowest_rq,3,P
 fixup_vdso_exception,3,P
+flag_nproc_exceeded,3,P
 fpu_sync_fpstate,3,P
 get_data_src,3,P
 get_push_task,3,P
@@ -91,6 +93,7 @@ ptrace_stop,3,P
 pull_dl_task,3,P
 pull_rt_task,3,P
 requeue_task_rt,3,P
+set_user,3,P
 setup_pebs_time,3,P
 sugov_get_util,3,P
 sugov_iowait_apply,3,P
@@ -139,6 +142,7 @@ bts_event_stop,2,P
 bts_update,2,P
 cache_rendezvous_handler,2,P
 cea_map_percpu_pages,2,P
+change_pid,2,P
 check_kill_permission,2,P
 chip_data_update,2,P
 cleanup,2,P
@@ -155,6 +159,7 @@ dequeue_rt_stack,2,P
 determine_cpu_tsc_frequencies,2,P
 devm_region_release,2,P
 devres_remove,2,P
+do_getpgid,2,P
 do_idle,2,P
 do_sched_setscheduler,2,P
 do_sched_yield,2,P
@@ -171,6 +176,7 @@ fair_server_pick_task,2,P
 find_get_task,2,P
 find_later_rq,2,P
 find_lock_later_rq,2,P
+find_user,2,P
 fini_debug_store_on_cpu,2,P
 flip_smm_bit,2,P
 fpstate_reset,2,P
@@ -259,6 +265,7 @@ tsc_enable_sched_clock,2,P
 uid_hash_find,2,P
 update_spec_ctrl_cond,2,P
 user_single_step_report,2,P
+uts_proc_notify,2,P
 wait_for_common_io,2,P
 wakeup_preempt_dl,2,P
 warn_bad_vsyscall,2,P
@@ -315,6 +322,14 @@ __ptrace_link,1,P
 __put_task_struct,1,P
 __release_child_resources,1,P
 __setparam_dl,1,P
+__sys_setfsgid,1,P
+__sys_setfsuid,1,P
+__sys_setgid,1,P
+__sys_setregid,1,P
+__sys_setresgid,1,P
+__sys_setresuid,1,P
+__sys_setreuid,1,P
+__sys_setuid,1,P
 __update_load_avg_cfs_rq,1,P
 __wait_on_bit_lock,1,P
 __wrmsr_safe_on_cpu,1,P
@@ -334,6 +349,7 @@ add_rtc_cmos,1,P
 adjust_range_page_size_mask,1,P
 adl_hw_config,1,P
 alloc_taint_buf,1,P
+alloc_uid,1,P
 allocate_fake_cpuc,1,P
 amd_get_highest_perf,1,P
 amd_ibs_init,1,P
@@ -372,6 +388,7 @@ cache_ap_offline,1,P
 cache_ap_online,1,P
 cache_ap_register,1,P
 calc_global_load_tick,1,P
+can_nice,1,P
 cap_capset,1,P
 cap_ptrace_traceme,1,P
 cap_validate_magic,1,P
@@ -581,6 +598,7 @@ irqentry_nmi_exit,1,P
 is_errata93,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
+ksys_setsid,1,P
 ksysfs_init,1,P
 kvrealloc_node_align_noprof,1,P
 l1d_flush_force_sigbus,1,P
@@ -661,6 +679,7 @@ prepare_to_wait_exclusive,1,P
 print_ICs,1,P
 print_local_APIC,1,P
 print_s5_reset_status_mmio,1,P
+proc_clear_tty,1,P
 pt_buffer_fini_topa,1,P
 pt_cap_show,1,P
 pt_event_destroy,1,P
@@ -704,6 +723,7 @@ set_cpu_online,1,P
 set_cyc2ns_scale,1,P
 set_max_threads,1,P
 set_memory_uc,1,P
+set_one_prio,1,P
 set_preempt_buddy,1,P
 setup_APIC_eilvt,1,P
 setup_IO_APIC,1,P
