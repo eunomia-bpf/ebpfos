@@ -118,14 +118,6 @@ def compile_one(wk,args,row):
     result.update(stage=stage,diagnostic=diagnostic)
     if obj is None:return result
     terminal=wk.final_lowered_unit(work,planned);load=work/'load';load.mkdir(exist_ok=True)
-    def command(label,argv):
-        argv=list(map(str,argv));p=subprocess.run(argv,capture_output=True,
-            env=dict(os.environ,EBPFOS_TYPE_BTF=str(args.btf.resolve())))
-        packed(logs/(label+'.json.gz'),dict(argv=argv,rc=p.returncode,
-            stdout=p.stdout.decode(errors='replace'),stderr=p.stderr.decode(errors='replace')))
-        if p.returncode:
-            result.update(stage=label,diagnostic=(p.stdout+p.stderr).decode(errors='replace'));return False
-        return True
     if not command('load-driver',[tools/'driver','--input',terminal,'--entry',row['function'],
                    '--btf',args.btf,'--published-contracts','--out',load/'load.bc']):return result
     if not command('load-codegen',[tools/'bpf-codegen','-mtriple=bpf','-mcpu='+args.bpf_cpu,
