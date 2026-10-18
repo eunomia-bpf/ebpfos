@@ -112,3 +112,6 @@ microcom route and all focused outputs. Initial host collection/test/setup
 failures remain distinct from successful guests. Canonical
 `current-functions.json.gz` and artifacts export the next2,518 cohort.
 Expanded owned duplicates retire only after this analysis and CSVs are pushed.
+
+After `17d39f7de` was pushed,[retirement](image-intake-data/batch-38/retirement.csv) removed 41,697 completed owned files/317,149,184 allocated bytes. The pre-deletion inventory and hashes remain under raw cleanup/. All7,610 retained canonical/archive/image references stay hash-identical;all four replay ZIPs pass CRC. No live reader or foreign path was removed. Deep raw directory citations above now identify retired expanded outputs;the exact archives,canonical2,518/16 manifests and two RT build roots remain.
+The verified field-tool binary is also retained at `.build/rt-whole-scheduler-20261016-01/image-intake/tools/field-tool-bit-writes`,byte-identical to `inputs.zip:tools/field-tool-fixed`,for the next scoped preparation. The older frozen tool names are unchanged.

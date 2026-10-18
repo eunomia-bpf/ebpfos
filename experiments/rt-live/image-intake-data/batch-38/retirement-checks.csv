@@ -1,0 +1,7 @@
+check,count,passed
+pushed evidence ancestor of origin/main,1,True
+retained canonical/archive/image references,7610,True
+replay ZIP CRCs,4,True
+live readers,0,True
+remaining RT build roots,2,True
+retained reusable fixed field tool matches replay binary,1,True
