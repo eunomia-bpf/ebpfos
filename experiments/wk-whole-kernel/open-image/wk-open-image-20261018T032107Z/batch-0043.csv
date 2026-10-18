@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+1930,smp_prepare_cpus_common,1,admitted,0,,,,
+1931,smp_prepare_boot_cpu,1,admitted,0,,,,
+1932,arch_cpuhp_init_parallel_bringup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1933,native_smp_prepare_cpus,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1934,disable_smp,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1935,smp_set_init_udelay,1,admitted,0,,,,
+1936,arch_thaw_secondary_cpus_begin,1,admitted,0,,,,
+1937,arch_thaw_secondary_cpus_end,1,admitted,0,,,,
+1938,native_smp_prepare_boot_cpu,1,admitted,0,,,,
+1939,native_smp_cpus_done,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1940,x86_cluster_flags,1,admitted,0,,,,
+1941,x86_core_flags,1,admitted,0,,,,
+1942,x86_sched_itmt_flags,1,admitted,0,,,,
+1943,setup_cpu_local_masks,1,admitted,0,,,,
+1944,cpu_disable_common,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",566,566,V
+1945,native_cpu_disable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1946,play_dead_common,1,admitted,0,,,,
+1947,mwait_play_dead,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1948,smp_kick_mwait_play_dead,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1949,hlt_play_dead,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1950,native_play_dead,1,admitted,0,,,,
+1951,__initstub__kmod_tsc_sync__257_121_start_sync_check_timer7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1952,start_sync_check_timer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1953,tsc_sync_check_timer_fn,1,admitted,0,,,,
+1954,tsc_verify_tsc_adjust,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1955,mark_tsc_async_resets,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1956,tsc_store_and_check_tsc_adjust,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1957,check_tsc_sync_target,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1958,check_tsc_sync_source,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1959,check_tsc_warp,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,54,54,U
+1960,tsc_sync_mark_tsc_unstable,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",8,8,V
+1961,pcpu_populate_pte,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1962,setup_per_cpu_areas,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1963,pcpu_cpu_distance,1,admitted,0,,,,
+1964,update_mptable_setup,1,admitted,0,,,,
+1965,parse_alloc_mptable_opt,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1966,__initstub__kmod_mpparse__354_943_update_mp_table7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1967,update_mp_table,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1968,get_mpc_size,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1969,smp_check_mpc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1970,replace_intsrc_all,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1971,check_irq_src,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1972,smp_dump_mptable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1973,print_mp_irq_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1974,get_MP_intsrc_index,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1975,mpparse_parse_early_smp_config,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1976,mpparse_get_smp_config,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1977,construct_default_ISA_mptable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1978,check_physptr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1979,smp_read_mpc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1980,MP_bus_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1981,construct_default_ioirq_mptable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1982,MP_processor_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1983,MP_ioapic_info,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1984,MP_lintsrc_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1985,construct_ioapic_table,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1986,mpparse_parse_smp_config,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1987,mpparse_find_mptable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1988,smp_scan_config,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1989,smp_reserve_memory,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1990,e820__memblock_alloc_reserved_mpc_new,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1991,setup_nolapic,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,10,10,V
+1992,setup_apicpmtimer,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",7,7,V
+1993,parse_nolapic_timer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
