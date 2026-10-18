@@ -1,0 +1,3 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+kernel/printk,prb_first_valid_seq,1,18446744072098939880,18446744072098940072,18446744071581393092,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/printk,prb_next_seq,1,18446744072098941008,18446744072098941208,18446744071583088468,True,False,False,False,2,False,512,not measured,,,1,0,,not measured

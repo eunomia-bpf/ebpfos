@@ -1,0 +1,5 @@
+argument,function,new_blocked,old_blocked,pointer_bearing,record
+0,__SCT__apic_call_send_IPI_mask,False,True,False,cpumask
+0,__SCT__apic_call_send_IPI_mask_allbutself,False,True,False,cpumask
+0,__mod_zone_page_state,False,True,True,zone
+0,_prb_read_valid,False,True,True,printk_ringbuffer

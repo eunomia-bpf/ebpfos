@@ -1559,3 +1559,5 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Cached build logs keep the producer's source paths](lessons/cached-build-log-origin-paths.md) — Replayed argv can name another snapshot with identical contents; replace its actual source operand rather than an assumed current path.
 
 The [native observer/direct-entry coexistence lesson](lessons/observer-occupies-direct-entry.md) retains the October17 WK switch refusals and unchanged-image lifecycle repair;the call-span analysis and adjacent CSVs preserve all failed and corrected attempts.
+
+- [Userspace kernel-log input policy](lessons/devkmsg-native-input-policy.md) — Native `/dev/kmsg` rewrites a zero userspace facility to LOG_USER and rate-limits records by default; preserve failed native controls before comparing compiled behavior.

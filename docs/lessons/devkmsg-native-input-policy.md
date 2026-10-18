@@ -1,0 +1,5 @@
+# Userspace kernel-log tests must retain native input policy
+
+The [October18 boundary-class run and CSVs](../../experiments/p-asm-files/sibling-parameter-contracts-20261018/analysis.md) first failed in native Linux before any binding. `/dev/kmsg` preserves severity six but changes a userspace facility of zero to `LOG_USER`, so `<6>` reads back as priority fourteen. The corrected control then encountered a read error during the finite record sequence; its original diagnostic did not retain errno. Native source also rate-limits userspace records by default. Setting the existing `printk_devkmsg` policy to `on` identically in all three guest arms makes the complete sequence pass.
+
+Keep both failed native controls as harness failures. Follow the actual input policy before treating a missing record or rewritten header as a compiler difference. Final native/compiled complete workload blocks match; the common framework activates both original functions and rolls them back. Only `prb_next_seq` has a compiled-entry witness; no pointer guarantee or scheduler entry context follows from this test.

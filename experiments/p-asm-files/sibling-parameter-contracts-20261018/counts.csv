@@ -9,6 +9,12 @@ lost,0
 before_admitted,1
 after_admitted,3
 actual_verifier_receipts,50
-new_linked_in_place,0
+new_linked_in_place,2
 new_scheduler_links,0
 new_execution_pairs,0
+new_execution_witnesses,1
+compiled_original_calls_witnessed,512
+compiled_version2_record_checks,512
+complete_kernel_log_blocks,10
+complete_kernel_log_records,2560
+whole_image_gain,2

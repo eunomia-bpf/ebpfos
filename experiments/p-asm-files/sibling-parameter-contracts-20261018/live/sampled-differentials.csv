@@ -1,0 +1,9 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,prb_first_valid_seq,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,prb_first_valid_seq,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,prb_first_valid_seq,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,prb_first_valid_seq,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,prb_next_seq,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,prb_next_seq,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,prb_next_seq,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,prb_next_seq,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

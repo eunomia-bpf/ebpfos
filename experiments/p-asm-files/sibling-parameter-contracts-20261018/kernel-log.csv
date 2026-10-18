@@ -1,0 +1,11 @@
+arm,block,cohort,exact_written_records,checked_sequence_pairs,seeks,rc,complete_body_equals_native
+native,0,1,256,256,512,0,True
+native,1,1,256,256,512,0,True
+compiled,0,0,256,256,512,0,True
+compiled,1,0,256,256,512,0,True
+compiled,2,0,256,256,512,0,True
+compiled,3,0,256,256,512,0,True
+compiled,4,2,256,256,512,0,True
+compiled,5,2,256,256,512,0,True
+failure,0,0,256,256,512,0,True
+failure,1,0,256,256,512,0,True

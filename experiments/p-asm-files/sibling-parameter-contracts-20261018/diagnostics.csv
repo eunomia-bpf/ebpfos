@@ -1,0 +1,3 @@
+attempt,arm,controller_rc,workload_rc,linked,credited,evidence,reason
+initial-facility,native only,1,7,0,False,results/p-sibling-parameter-contracts-20261018/entry/runtime-initial-facility/native/workload.log.gz,wrong priority-six expectation; actual native protocol enforces LOG_USER
+initial-ratelimit,native only,1,6,0,False,results/p-sibling-parameter-contracts-20261018/entry/runtime-initial-ratelimit/native/workload.log.gz,native record read error; original errno unrecorded; final common explicit printk_devkmsg=on policy succeeds
