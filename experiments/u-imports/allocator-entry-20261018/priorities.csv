@@ -1,0 +1,13 @@
+recipe,function,stage,verdict,rc,instruction,stop
+new-bindings,_prb_read_valid,ready,not_checked,-2,,libbpf: failed to find BTF for extern 'desc_read_finalized_seq' [42] section: -2
+new-bindings,copy_from_kernel_nofault,ready,not_checked,-2,,libbpf: failed to find BTF for extern 'copy_from_kernel_nofault_allowed' [17] section: -2
+new-bindings,__mod_zone_page_state,image-link,not_compiled,,,image-link: CPU descriptor operand needs symbolic source emission
+new-bindings,pcpu_chunk_refresh_hint,ready,not_checked,-2,,libbpf: failed to find BTF for extern 'pcpu_block_update' [37] section: -2
+new-bindings,pcpu_next_md_free_region,ready,admitted,0,,
+new-bindings,_copy_from_user,kernel-globals,not_compiled,,,"{""bindings"":[{""status"":""runtime capture is not immutable after boot"",""symbol"":""__ebpfos_captured_runtime_ptr_USER_PTR_MAX""}],""native_kernel_storage"":true}"
+new-bindings-fresh,_prb_read_valid,ready,rejected,-22,30,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+new-bindings-fresh,copy_from_kernel_nofault,ready,not_checked,-13,,Caller passes invalid args into func#1 ('__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74')
+new-bindings-fresh,__mod_zone_page_state,ready,rejected,-13,23,"R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+new-bindings-fresh,pcpu_chunk_refresh_hint,ready,admitted,0,,
+new-bindings-fresh,pcpu_next_md_free_region,ready,admitted,0,,
+new-bindings-fresh,_copy_from_user,kernel-globals,not_compiled,,,"{""bindings"":[{""status"":""runtime capture is not immutable after boot"",""symbol"":""__ebpfos_captured_runtime_ptr_USER_PTR_MAX""}],""native_kernel_storage"":true}"

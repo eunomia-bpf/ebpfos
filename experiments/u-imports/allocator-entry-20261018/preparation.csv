@@ -1,0 +1,3 @@
+function,status,object,fields,native_btf_id,trace_address
+pcpu_next_md_free_region,emitted,/workspaces/repository/.build/u-record-pointer-choices-20261018/entry-prepare-complete/11707/component/component.o,/workspaces/repository/.build/u-record-pointer-choices-20261018/entry-prepare-complete/11707/component/fields.tsv,65809,-2128355372
+pcpu_chunk_refresh_hint,emitted,/workspaces/repository/.build/u-record-pointer-choices-20261018/entry-prepare-complete/11706/component/component.o,/workspaces/repository/.build/u-record-pointer-choices-20261018/entry-prepare-complete/11706/component/fields.tsv,65764,-2128355564

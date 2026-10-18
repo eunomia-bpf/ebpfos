@@ -4,6 +4,8 @@ An array view, LLVM’s inbounds flag, or a masked index does not establish the 
 
 ## What happened
 
+The [October18 complete-global pointer check/CSVs](../../experiments/u-imports/record-pointer-choices-20261018/analysis.md) selects actual reads across the complete mutable record allocation, including trailing fields, signed offsets and wrapped full-width indices. A declared pointer-array prefix does not cut off the rest of the object. All19 saved scheduler offset functions are measured together:4 advance,0 admit,0 regress;all33 broader authority pairs remain identical.24 host shapes/185 comparisons and2,048 separate-native/BPF KVM records retain NULL and tail observations. This is a restricted constant-address lowering, not a general dynamic bound, stored-field lifetime proof or accepted hint.
+
 The [October 13 selected-record ABI/CSV](../../experiments/v-verifier/INDEXED-RECORD-ARGUMENTS-20261013.md)
 keeps the original index calculation at each closed private call, rather than
 assuming the record's size bounds an array index. The callee receives one

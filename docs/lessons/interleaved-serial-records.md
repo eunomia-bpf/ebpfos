@@ -4,6 +4,8 @@ An otherwise complete guest run can emit a structured record split by asynchrono
 
 ## What happened
 
+The [October18 complete-global differential/CSVs](../../experiments/u-imports/record-pointer-choices-20261018/analysis.md) completes its native operation but exports tar's leading-slash warning inside the payload marker. Strict decoding initially refuses. Recovery accepts the exact observed warning prefix, then checks strict base64, full gzip CRC, the expected member and all2,048 comparison rows; raw output and initial failure stay retained. The compiled guest uses relative tar paths and exports intact data. This is a specific transport recovery, not general console filtering or a repeated native run.
+
 U's [October18 alias-writer differential](../../experiments/u-imports/writer-aliases-20261018/analysis.md)
 has a zero-error native summary but a shutdown notice splits case 2031 of its
 serial comparison export. The host refuses the comparison. A fresh native

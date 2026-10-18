@@ -1,0 +1,11 @@
+arm,function,version,slot,rc
+native,pcpu_chunk_refresh_hint,0,0,0
+native,pcpu_next_md_free_region,0,1,0
+compiled,pcpu_next_md_free_region,1,1,0
+compiled,pcpu_next_md_free_region,2,17,0
+compiled,pcpu_chunk_refresh_hint,1,0,0
+compiled,pcpu_chunk_refresh_hint,2,16,0
+failure,pcpu_next_md_free_region,1,1,0
+failure,pcpu_next_md_free_region,2,17,0
+failure,pcpu_chunk_refresh_hint,1,0,0
+failure,pcpu_chunk_refresh_hint,2,16,0

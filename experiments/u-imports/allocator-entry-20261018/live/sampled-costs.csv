@@ -1,0 +1,11 @@
+arm,function,version,samples,native_samples,median_ns,p99_ns,maximum_ns,native_median_ns,median_delta_ns,scope
+native,pcpu_chunk_refresh_hint,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,pcpu_chunk_refresh_hint,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,pcpu_chunk_refresh_hint,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,pcpu_chunk_refresh_hint,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,pcpu_chunk_refresh_hint,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,pcpu_next_md_free_region,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,pcpu_next_md_free_region,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,pcpu_next_md_free_region,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,pcpu_next_md_free_region,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,pcpu_next_md_free_region,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated

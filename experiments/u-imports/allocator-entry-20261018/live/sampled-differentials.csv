@@ -1,0 +1,9 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,pcpu_chunk_refresh_hint,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,pcpu_chunk_refresh_hint,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,pcpu_chunk_refresh_hint,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,pcpu_chunk_refresh_hint,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,pcpu_next_md_free_region,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,pcpu_next_md_free_region,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,pcpu_next_md_free_region,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,pcpu_next_md_free_region,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
