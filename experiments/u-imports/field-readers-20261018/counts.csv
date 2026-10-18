@@ -1,0 +1,6 @@
+cohort,functions,KVM_loads,boots,advanced,newly_admitted,lost,note
+retained regressions,8,8,1,0,0,0,all admit/global roots checked
+initial authority setup,8,16,1,0,0,0,14 admits;both init_rt_rq arms reject because replay omitted original authority;failed run retained
+corrected paired regressions,8,16,1,0,0,0,16/16 admit;final source outputs exact
+33 roots:four forms,33,132,1,2,0,0,"two linked-source call boundaries advance;normal first-stop change1 is earlier masking,not a discharged trust obligation;6 linked graphs not checked due missing bindings"
+earlier hub priorities,3,3,1,0,0,0,two compile but lack native bindings;zone reaches per-CPU trust refusal

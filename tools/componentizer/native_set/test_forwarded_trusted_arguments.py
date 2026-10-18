@@ -293,6 +293,12 @@ def main():
  nullable.update(conditional)
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
  assert ('explicit','arg:untrusted',0) in tags
+ # Inferred nominal interfaces remain distinguishable when real providers
+ # are linked later. Explicit source annotations are never given this role.
+ for name in ['direct','inner','outer','compiled_direct','compiled_member']:
+  assert '"ebpfos.typed.object"' in re.search(r'^define[^\n]*@'+name+r'\([^\n]*',after,re.M)[0],name
+ for name in ['explicit','compiled_explicit','erased_cast_explicit','nonnull_object','nonnull_conditional','nonnull_embedded','erased_nonnull']:
+  assert '"ebpfos.typed.object"' not in re.search(r'^define[^\n]*@'+name+r'\([^\n]*',after,re.M)[0],name
  assert 'ebpfos.inferred.read.object' not in re.search(r'^define[^\n]*@delayed_unused\([^\n]*',after,re.M)[0]
  assert 'ebpfos.inferred.read.object' not in re.search(r'^define[^\n]*@delayed_inferred\([^\n]*',after,re.M)[0]
  assert 'context_release:source_lock' in before and 'context_release:source_lock' in after

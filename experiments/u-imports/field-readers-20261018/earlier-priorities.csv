@@ -1,0 +1,4 @@
+function,compiled,own_body,rc,message,elf_sha256
+_prb_read_valid,True,not_checked,-2,libbpf: failed to find BTF for extern 'desc_read_finalized_seq' [42] section: -2,fd51b18baa2d5c5422dcc8124cf94b0e1aaccb4ba866e8abc5d1c7a4984e9256
+pcpu_chunk_refresh_hint,True,not_checked,-2,libbpf: failed to find BTF for extern 'pcpu_block_update' [37] section: -2,4623b14f57eb2bdc96450d5b44a8d5312b90657832459fa8321bdf08a3d73d89
+__mod_zone_page_state,True,rejected,-13,"R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",c44b3c6c7785eba99a3d03b9f33892f6e6d9a6ca2997d8517a5b0fa5373b3cf5

@@ -1,0 +1,10 @@
+role,path,bytes,sha256
+baseline types,/workspaces/repository/.build/u-field-readers-20261018/types-candidate.so,2378464,45f29be76636ebdbe7c8687bfa0651e03b0cb36b0761a99462260c677127cbd9
+candidate types,/workspaces/repository/.build/u-field-readers-20261018/types-role-candidate.so,2382560,9d2d3732da19aefeb3132d7ab48a6c2deddffb23ac7e9093dcfcc24a0c8029a0
+baseline subprograms,/workspaces/repository/.build/u-field-readers-20261018/compiler/subprograms.so,755760,8000c3f6cbb7c9aceb59a258f1c4e3731a83bef406dfa4f974e3aadcaed047f7
+candidate subprograms,/workspaces/repository/.build/u-field-readers-20261018/subprograms-candidate.so,749192,7e367bd52bd387ea0da0567538a5d17dbf8f20777d54f01f4b766352ee2efa39
+caller,/workspaces/repository/.build/u-field-readers-20261018/driver-committed,2620672,236d2fed9b546f89b27718b1d589eea3ef5f6d99be3cafca6627e6561e2dccae
+admission vmlinux,/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+admission bzImage,/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+integration types,/workspaces/repository/.build/u-field-readers-20261018/integration-types.so,2382560,b21013bfbbb04d2f64945078bcb30ff4bb7f04aca5b3f7673f56ffaba308c511
+integration subprograms,/workspaces/repository/.build/u-field-readers-20261018/integration-subprograms.so,749192,7e367bd52bd387ea0da0567538a5d17dbf8f20777d54f01f4b766352ee2efa39

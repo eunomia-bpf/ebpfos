@@ -829,3 +829,13 @@ closes initialization, unknown writers or publication.
 ## Real compiled dependency versus caller lifetime,October17
 
 The [WK capability closure attempt/CSVs](../../experiments/wk-whole-kernel/callee-closure/analysis.md) compiles the actual81-instruction`cap_capable`body and includes it as a global after the real`__sched_setscheduler`. Six scheduler load logs still admit their roots,but the call now refuses`modeled lifetime cannot be erased at global call`:the incoming credential is RCU scoped,and the independent global contract cannot erase that fact. PCs121/111 and processed137/128 are unchanged from the preceding native-call stop;the cause change is not instruction progress. The separate capability root refuses its native trace helper atPC73/76 processed on the user_namespace argument contract. Two KVM boots,4 emitted roots,3 own admissions and0 complete objects/closures/links demonstrate that supplying the real body alone does not supply the required lifetime or native pointee contract. Every limit remains1,000,000. Raw:`results/wk-callee-closure-20261017T162604Z/`.
+
+The [retained-consumer batch/CSVs](../../experiments/u-imports/field-readers-20261018/analysis.md)
+separates an inferred object role from an explicit source requirement after
+contract composition. A trusted non-nullable result may still encode an
+original explicit non-NULL annotation; do not mark the combined interface as
+entirely inferred and erase that requirement by inlining. The mixed-contract
+control catches this unpublished variant. Real consumer bodies expose their
+ordinary checks without promoting loaded fields. An earlier offset stop in
+`__migrate_task` leaves its old native trust obligation unvisited; it is not
+a cleared failure merely because its first message changes.

@@ -618,3 +618,12 @@ host comparisons and4,608 unguarded CPU-validity comparisons pass. Real KVM admi
 `wake_up_if_idle`, with identical field declarations; scheduler235/827 and277
 bindings together restore in both positive/failure arms. This establishes no
 individual hit, Linux state differential or measured per-call cost.
+
+When the real consumer body is retained, a compiler-inferred nominal input
+can be exposed as its ordinary accesses at a loaded actual argument. The
+compiler preserves the inferred role separately; composition with an explicit
+source non-NULL requirement keeps that requirement at the call. Source tags,
+qualifiers, every write and modeled lifetime still undergo their normal checks.
+The [33-root scheduler comparison](../../experiments/u-imports/field-readers-20261018/analysis.md)
+advances two linked-source boundaries and admits no new function; it enables
+no field hint or trusted reload.

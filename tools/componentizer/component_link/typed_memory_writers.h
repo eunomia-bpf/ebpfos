@@ -185,13 +185,20 @@ inline unsigned inlineTypedMemoryWriters(llvm::Module &module,bool includeMinimu
     for(unsigned i=0;i<call->arg_size();++i) {
       if(!call->getArgOperand(i)->getType()->isPointerTy() ||
           call->getArgOperand(i)->getType()->getPointerAddressSpace() ||
-          !typedStorageArgument(call->getArgOperand(i),includeMinimumMemory) ||
-          typedStorageArgument(callee->getArg(i)))continue;
-      if(!typedStorageArgument(call->getArgOperand(i)) &&
+          !typedStorageArgument(call->getArgOperand(i),includeMinimumMemory))continue;
+      // A compiler-inferred object boundary does not justify a field load's
+      // lifetime. When the real provider is retained, expose its operations
+      // in the caller instead. Explicit source contracts are still checked
+      // by memoryInlineContracts below; no callee-entry facts are imported.
+      bool inferredObject=includeMinimumMemory &&
+          callee->getAttributes().hasParamAttr(i,"ebpfos.typed.object") &&
+          isa<LoadInst>(getUnderlyingObject(call->getArgOperand(i)));
+      if(typedStorageArgument(callee->getArg(i)) && !inferredObject)continue;
+      if(!inferredObject && !typedStorageArgument(call->getArgOperand(i)) &&
           !sourceMemoryPointer(*callee->getArg(i),true))continue;
       // A retained minimum-memory extent uses the same fixed-memory ABI.
       // Inline its real body too, retaining every typed field check.
-      bool suppliedExtent=false,invalidExtent=false,argumentWriter=false;
+      bool suppliedExtent=false,invalidExtent=false,argumentWriter=inferredObject;
       for(StringRef name:{"ebpfos.scalar.writer.extent","ebpfos.record.writer.extent","ebpfos.byte.writer.extent",
                           "ebpfos.required.memory.extent"}) {
         if(name=="ebpfos.required.memory.extent" && !includeMinimumMemory)continue;

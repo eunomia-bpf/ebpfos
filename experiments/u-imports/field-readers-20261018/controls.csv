@@ -1,0 +1,10 @@
+test,rc,summary
+forwarded,0,"{""controls"": 117, ""trusted"": 65, ""forwarder_bodies_unchanged"": true, ""opaque_record_completed"": true}"
+mixed,0,"{""controls"": 11, ""trusted"": 6, ""buffer_roles_preserved"": true, ""bodies_unchanged"": true}"
+inferred,0,"{""paired_cases"": 16, ""source_bodies_preserved"": 10, ""idempotent"": true}"
+memory,0,"{""paired_cases"": 28, ""inlined_cases"": 7, ""preserved_calls"": 7, ""source_exports_preserved"": true, ""write_declarations_retained"": true, ""idempotent"": true}"
+contracts,0,paired cases 34
+mixed explicit/inferred origin,0,4 host comparisons;old unpublished variant erases the explicit boundary;final retains it
+generated field hints,0,11 controls;55 unchanged tables
+integration compiler builds,0,clean committed source plus owned patch;both plugins build
+integration controls,0,117 forwarding;11 mixed;16 inferred;28 memory;34 contracts;4 mixed-origin host comparisons

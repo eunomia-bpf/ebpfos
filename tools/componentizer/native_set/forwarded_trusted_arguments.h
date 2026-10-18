@@ -598,7 +598,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
               (addressOnly && (types.describesParameter(id,source) ||
                (erasedObjectPointer(source) && nativeRecordHasPointer(types,id))))))continue;
         SmallVector<DILocalVariable *,4> variables;
-        bool valid=true;
+        bool valid=true,explicitRequirement=false;
         for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
           if(variable->getScope()==scope && variable->getArg()==index+1) {
             valid &= variable->getType()==source;
@@ -617,6 +617,8 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
               valid &= inferredRead || (kind && value && kind->getString()=="btf_decl_tag" &&
                   value->getString()=="arg:nonnull" && !selectedNullable.count(index) &&
                   nativeRecordHasPointer(types,id));
+              explicitRequirement |= kind && value && kind->getString()=="btf_decl_tag" &&
+                  value->getString()=="arg:nonnull";
             }
             variables.push_back(variable);
           }
@@ -641,6 +643,15 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
               variable->getLine(),source,index+1,variable->getFlags(),variable->getAlignInBits(),MDTuple::get(context,annotations));
         if(selectedNullable.count(index))nullable[&function].insert(index);
         function.removeParamAttr(index,"ebpfos.inferred.read.object");
+        // This requirement was derived from the retained source consumer,
+        // rather than written as a source annotation. Preserve that role so
+        // composing the real body can expose all of its ordinary checks.
+        // Remaining calls still enforce the emitted nominal input contract.
+        // A composed explicit non-NULL requirement is represented by the
+        // resulting trusted (non-nullable) interface. Keep it at the call,
+        // including when an earlier inferred read role carried this marker.
+        if(explicitRequirement)function.removeParamAttr(index,"ebpfos.typed.object");
+        else function.addParamAttr(index,Attribute::get(context,"ebpfos.typed.object"));
         required[&function][index]=id;++count;changed=true;
       }
       if(replacements.empty())continue;

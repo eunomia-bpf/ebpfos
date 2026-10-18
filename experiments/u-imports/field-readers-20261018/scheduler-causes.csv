@@ -1,0 +1,44 @@
+cause,functions,scope
+ownership: # must be referenced or trusted,32,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",17,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],13,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+other: pointer store: destination is not writable,12,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,10,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),8,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),8,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],7,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],6,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+memory_bounds: access beyond BTF type bounds,6,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",6,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+pointer_provenance: Possibly NULL pointer passed to trusted arg#,5,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+btf_metadata: pointer store: stored value is not a BTF pointer,5,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+pointer_provenance: # invalid mem access 'scalar',4,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+other: arg# expected pointer to func,4,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+other: # type=scalar expected=fp,3,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+other: pointer store: stored value is untrusted or expired,2,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,2,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,2,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",2,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,2,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+other: # cannot write into rdonly_untrusted_mem,2,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+"load_entry: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+link_refusal: native-entry no_entry_trace_site,1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+other: # is not a scalar,1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size #,1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+verifier_limit: BPF program is too large. Processed # insn,1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+load_entry: arg## fixed memory cannot erase typed write authority,1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+no_diagnostic,1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+btf_metadata: pointer store: incompatible BTF pointee,1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+verifier_limit: The sequence of # jumps is too complex.,1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
+return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,186 saved unlinked originals;33 fresh normal outcomes overlaid;other rows saved
