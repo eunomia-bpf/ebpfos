@@ -798,3 +798,14 @@ The [loaded-scalar specialization study](../../experiments/eval/loaded-scalar-sp
 
 
 The same [October18 retained native-scope comparison/CSVs](../../experiments/p-asm-files/retained-rcu-20261018/analysis.md) starts from saved BPF-target units containing lowered instruction bytes. Re-running early native import/assembly lowering is the wrong phase:it tries to inject x86 inline templates or re-lower source helpers and reports unrelated target/opcode failures. Preserve that failed diagnostic;apply the selected LLVM rule to the retained IR,then use ordinary BPF codegen and unchanged driver/authority preparation. The credited pair compiles all20 originals and independently re-decodes all42 actual KVM loader/libbpf/verifier triplets.
+
+The [completed open-image readback/CSVs](../history/wk-runs/wk-open-image-completed-20261018/analysis.md)
+replays328 batches/all11,094 final load triplets with unchanged named evidence.
+Its initial host reader misreads the invoke JSON envelope as a source-name pair,
+then mistakes three libbpf-only retry members for final triplets,and finally
+compares the aggregate's1,266 extra native declarations with the original-only
+denominator. Retained refusals precede publication. Remove only the known
+command envelope,keep partial attempts as diagnostics while requiring every
+planned final triplet,and compare the exact canonical original subset;every
+extra row is a native declaration,not a compilation failure or admitted body.
+No compiler/KVM/verdict change follows these reporting corrections.

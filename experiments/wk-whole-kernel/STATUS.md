@@ -25,7 +25,9 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 [File/pipe costs](../eval/dup3-entry-costs/analysis.md):unchanged task-view dup3 1.038–1.091×native(pipe),1.061–1.731×(file);both copy orders retained. Select/restore APIs4.545/4.085µs medians;pause/binding unmeasured. Direct pricing stopped:published graphs remain after native restoration/close.0new names.
 
-[Round delta](../../docs/history/wk-runs/wk-round-20261018T0301Z/analysis.md):**+36linked**(RT arrivals34,P printk2),+2witnesses. Exact named/source snapshots in CSV;secondary intersections update above.
+[Round delta](../../docs/history/wk-runs/wk-open-image-completed-20261018/analysis.md):**+35linked**, +3witnesses versus last round;exact names/source runs in CSV. Secondary intersections update above.
+
+Completed open census: **11,094 compiled /4,362 own /4,294 full loads of20,965**;[all328 batches independently replayed](../../docs/history/wk-runs/wk-open-image-completed-20261018/analysis.md). All-eBPF closure unmeasured.
 
 Open-boundary whole image: all20,965 originals **pending**; [live analysis/RT list](open-image/wk-open-image-20261018T032107Z/analysis.md). Latest committed compiler;checked native callees;P9 caches;4CPU/4GiB,limits unchanged.
 

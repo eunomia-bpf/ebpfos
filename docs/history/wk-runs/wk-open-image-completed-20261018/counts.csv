@@ -1,0 +1,90 @@
+metric,value,scope
+total,20965,completed independent-body open-boundary census
+completed,20965,completed independent-body open-boundary census
+pending,0,completed independent-body open-boundary census
+compiled,11094,completed independent-body open-boundary census
+own_body_admitted,4362,completed independent-body open-boundary census
+complete_load_admitted,4294,completed independent-body open-boundary census
+entries_executed,0,completed independent-body open-boundary census
+closed_compiled_image,not measured in open-boundary mode,completed independent-body open-boundary census
+blob_decode_executed,44139,saved P9 accounting; cache complete flag is false in scoped finally
+build/sections.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/stack-records.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/fences.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/clamp.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/memory.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/bindings.so_executed,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/kop-bindings.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/assembly.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/bounds.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/cttz.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/percpu-bounds.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/null-checks.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/global-bounds.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/arg-packets.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/abi.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/kernel-globals.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/types.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/subprograms.so_executed,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/scaled.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/rounded.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/induction.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/offsets.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/returns.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/loop-counts.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/identities.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/roundtrips.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/scalar-switches.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/tables.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/wide-integers.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/bpf-codegen_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/field_authority_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/asm-files.so_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/field_authority_load_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/result-codec_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/compiled-calls_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/loader_executed,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/units_executed,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/driver_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/field-tool_executed,1,saved P9 accounting; cache complete flag is false in scoped finally
+build/linker_executed,1,saved P9 accounting; cache complete flag is false in scoped finally
+image/native-set_reused,1,saved P9 accounting; cache complete flag is false in scoped finally
+image/assembly_executed,1,saved P9 accounting; cache complete flag is false in scoped finally
+image/bindings_executed,1,saved P9 accounting; cache complete flag is false in scoped finally
+image/prepare_executed,1,saved P9 accounting; cache complete flag is false in scoped finally
+busybox/prepared-inventory_executed,1,saved P9 accounting; cache complete flag is false in scoped finally
+image/field-authority_executed,1,saved P9 accounting; cache complete flag is false in scoped finally
+image/source-names_executed,1,saved P9 accounting; cache complete flag is false in scoped finally
+busybox/extraction_executed,328,saved P9 accounting; cache complete flag is false in scoped finally
+busybox/native-root_executed,20965,saved P9 accounting; cache complete flag is false in scoped finally
+busybox/native-inventory_executed,18669,saved P9 accounting; cache complete flag is false in scoped finally
+function_result_executed,18669,saved P9 accounting; cache complete flag is false in scoped finally
+lower/idioms_executed,18669,saved P9 accounting; cache complete flag is false in scoped finally
+lower/assembly_executed,18669,saved P9 accounting; cache complete flag is false in scoped finally
+lower/constant-data_executed,18669,saved P9 accounting; cache complete flag is false in scoped finally
+lower/kernel-globals_executed,18669,saved P9 accounting; cache complete flag is false in scoped finally
+lower/optimize_executed,16893,saved P9 accounting; cache complete flag is false in scoped finally
+lower/stack-records_executed,16893,saved P9 accounting; cache complete flag is false in scoped finally
+lower/memory-lowering_executed,16893,saved P9 accounting; cache complete flag is false in scoped finally
+lower/object-arguments_executed,16893,saved P9 accounting; cache complete flag is false in scoped finally
+lower/read-chains_executed,16893,saved P9 accounting; cache complete flag is false in scoped finally
+lower/refine_executed,16893,saved P9 accounting; cache complete flag is false in scoped finally
+lower/types_executed,16893,saved P9 accounting; cache complete flag is false in scoped finally
+lower/assembly-requirements_executed,16839,saved P9 accounting; cache complete flag is false in scoped finally
+lower/loop-checks_executed,16769,saved P9 accounting; cache complete flag is false in scoped finally
+lower/native-reconcile_executed,16769,saved P9 accounting; cache complete flag is false in scoped finally
+lower/global-bounds_executed,16755,saved P9 accounting; cache complete flag is false in scoped finally
+lower/percpu-bounds_executed,16755,saved P9 accounting; cache complete flag is false in scoped finally
+lower/codegen_executed,16755,saved P9 accounting; cache complete flag is false in scoped finally
+module/emitted-inventory_executed,16505,saved P9 accounting; cache complete flag is false in scoped finally
+preparation_result_executed,11094,saved P9 accounting; cache complete flag is false in scoped finally
+preparation_failure_executed,11094,saved P9 accounting; cache complete flag is false in scoped finally
+link/driver_executed,11094,saved P9 accounting; cache complete flag is false in scoped finally
+link/codegen_executed,11094,saved P9 accounting; cache complete flag is false in scoped finally
+link/field-authority_executed,11094,saved P9 accounting; cache complete flag is false in scoped finally
+stock_load_executed,10781,saved P9 accounting; cache complete flag is false in scoped finally
+stock_load_reused,313,saved P9 accounting; cache complete flag is false in scoped finally
+native_import_metadata_outside_original_denominator,1266,native declarations only; no compile attempts or admission credit
+cache_elapsed_seconds,77222.61917123199,saved cache clock through terminal publication; not isolated compiler time
+independent_receipt_audit_seconds,50.725159,host replay only; zero compiler/KVM calls
+own_admitted_complete_load_refused,68,later helper or complete-load refusal
