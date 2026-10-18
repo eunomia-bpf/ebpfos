@@ -34,6 +34,12 @@ def prepare(s,w,raw):
  # The ordinary entry emission still checks each source interface.
  (tools/'component-driver-current').unlink();(tools/'component-driver-current').symlink_to(str(ROOT/'.build/wk-whole-kernel/wk-open-image-20261018T032107Z/driver'))
  (tools/'field-tool-published').unlink();(tools/'field-tool-published').symlink_to(ROOT/'.build/wk-whole-kernel/wk-open-image-20261018T032107Z/field-tool')
+ # A later machine image can add entry slots without changing the producer
+ # of terminal units. Carry the real source BTF through ordinary relocation.
+ if s.get('entry_site_tool_archive'):
+  with zipfile.ZipFile(s['entry_site_tool_archive'])as z:
+   p=tools/'entry-points-emitted';p.unlink();p.write_bytes(z.read(s['entry_site_tool_member']));p.chmod(0o755)
+ source_btf=Path(s.get('source_btf',str(IMAGE/'vmlinux')))
  sys.path.insert(0,str(w/'source/experiments/rt-live'));from ondemand_intake import intake_offers
  selected=json.loads(gzip.decompress((Path(s['raw'])/'selection.json.gz').read_bytes()))
  offers=[];base=Path(s['source_run'])
@@ -44,9 +50,9 @@ def prepare(s,w,raw):
   pack(fields,global_data+local)
   offers.append(dict(id=i,function=r['function'],complete_load_admitted='1',unit=str(base/'units'/f'{i}.bc.gz'),object=str(base/'objects'/f'{i}.o.gz'),load_object=str(base/'batches'/f"{r['batch']:04d}"/'load-objects'/f'{i}.o.gz'),fields=str(fields)))
  assert offers,'no new named function to offer'
- table('entry-offers',offers);intake_offers([HERE/'entry-offers.csv'],IMAGE/'vmlinux',w/'intake')
+ table('entry-offers',offers);intake_offers([HERE/'entry-offers.csv'],source_btf,w/'intake')
  cmd[1]=str(w/'source/experiments/rt-live/ondemand_prepare.py')
- replacements={'--manifest':w/'intake/manifest.json.gz','--units':w/'intake/units','--source-btf':IMAGE/'vmlinux','--image':IMAGE/'vmlinux','--native-set':support/'native.def','--source-authority':support/'fields.tsv','--tools':tools,'--native-pass':support/'native-fixed.so','--storage-pass':tools/'wk-storage.so','--null-pass':tools/'null.so','--global-bounds-pass':tools/'global-bounds.so','--percpu-bounds-pass':tools/'percpu-bounds.so','--register-entry':tools/'register-entry-next','--compiled-imports':tools/'compiled-imports','--provider-manifest':support/'candidate-providers.json.gz','--work':w/'prepared','--out':raw/'preparation'}
+ replacements={'--manifest':w/'intake/manifest.json.gz','--units':w/'intake/units','--source-btf':source_btf,'--image':IMAGE/'vmlinux','--native-set':support/'native.def','--source-authority':support/'fields.tsv','--tools':tools,'--native-pass':support/'native-fixed.so','--storage-pass':tools/'wk-storage.so','--null-pass':tools/'null.so','--global-bounds-pass':tools/'global-bounds.so','--percpu-bounds-pass':tools/'percpu-bounds.so','--register-entry':tools/'register-entry-next','--compiled-imports':tools/'compiled-imports','--provider-manifest':support/'candidate-providers.json.gz','--work':w/'prepared','--out':raw/'preparation'}
  for key,value in replacements.items():cmd[cmd.index(key)+1]=str(value)
  if '--discard-intermediates'not in cmd:cmd.append('--discard-intermediates')
  cmd.extend(['--native-inline-ir',s['native_inline_ir']])

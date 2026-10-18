@@ -1,0 +1,5 @@
+# Source-admitted logic on the retained reserved-entry image
+
+Protocol: screen the actual retained reservation table against the latest complete WK source loads and the linked-name union. Select every remaining non-trace-forwarding original in that intersection. Source terminal units retain runtime358 BTF;ordinary image/field relocation targets RT’s reservations-fixed image. Use the already measured current reservation-aware entry reader,not the older borrowed reader. No image,BTF or full canonical IR is copied. Every source/preparation/load/activation refusal stays explicit;this is a scoped entry intake,not a new whole-image census or a compiler gain. Real source bodies/callees and unchanged verifier checks remain.
+
+Preparation and execution are pending. The common entry runner now accepts an explicit producer BTF and retained entry-reader binary;defaults preserve its previous same-image use. Native,compiled andforced-workload-failure arms must retain completed oracle blocks andrestoration before a name joins the headline. All-eBPF closure,execution witnesses andper-call cost are separate from source admission andlinking. PoC8 remains stopped/unaccepted.
