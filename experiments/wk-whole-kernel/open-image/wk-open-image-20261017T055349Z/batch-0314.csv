@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+20112,intel_pstate_update_limits,0,not_compiled,,native-boundary,,V
+20113,intel_pstate_cpu_online,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20114,intel_cpufreq_cpu_offline,0,not_compiled,,"native-boundary: native inline get_current in intel_cpufreq_cpu_offline: refused frame: non-scalar, computa",,V
+20115,intel_cpufreq_cpu_exit,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20116,intel_cpufreq_suspend,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20117,intel_pstate_resume,0,not_compiled,,"native-boundary: native inline get_current in intel_pstate_resume: refused frame: non-scalar, computational",,V
+20118,set_power_ctl_ee_state,1,admitted,0,,,
+20119,intel_pstate_hwp_enable,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20120,intel_pstate_notify_work,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20121,intel_pstate_get_epp,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20122,intel_pstate_set_epp,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20123,intel_pstate_update_max_freq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20124,hybrid_update_capacity,0,not_compiled,,"native-boundary: native inline get_current in hybrid_update_capacity: refused frame: non-scalar, computatio",,V
+20125,intel_pstate_get_hwp_cap,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20126,hybrid_set_capacity_of_cpus,0,not_compiled,,"native-boundary: native inline variable__ffs in hybrid_set_capacity_of_cpus: refused frame: non-scalar, com",,V
+20127,hybrid_update_cpu_capacity_scaling,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20128,hybrid_set_cpu_capacity,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,34,U
+20129,__intel_pstate_update_max_freq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20130,intel_pstate_disable_hwp_interrupt,1,admitted,0,,,
+20131,intel_pstate_set_pstate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20132,__do_trace_cpu_frequency.24353,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,V
+20133,intel_pstate_init_acpi_perf_limits,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20134,intel_pstste_sched_itmt_work_fn,0,not_compiled,,native-boundary,,V
+20135,intel_cpufreq_update_pstate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20136,intel_cpufreq_hwp_update,0,not_compiled,,native-boundary: native inline __wrmsrq in intel_cpufreq_hwp_update: refused frame: inline instruction grap,,P
+20137,intel_cpufreq_trace,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+20138,intel_pstate_verify_cpu_policy,0,not_compiled,,native-boundary,,V
+20139,intel_pstate_update_perf_limits,1,admitted,0,,,
+20140,__intel_pstate_cpu_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20141,intel_pstate_cpu_init,0,not_compiled,,native-boundary,,V
+20142,intel_pstate_verify_policy,0,not_compiled,,native-boundary,,V
+20143,intel_pstate_set_policy,0,not_compiled,,"native-boundary: native inline get_current in intel_pstate_set_policy: refused frame: non-scalar, computati",,V
+20144,intel_pstate_cpu_offline,0,not_compiled,,native-boundary,,V
+20145,intel_pstate_cpu_exit,1,admitted,0,,,
+20146,intel_pstate_suspend,0,not_compiled,,native-boundary,,V
+20147,intel_pstate_clear_update_util_hook,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',18,V
+20148,intel_pstate_update_util_hwp,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+20149,intel_pstate_update_util,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20150,__do_trace_pstate_sample,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+20151,core_get_max_pstate,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20152,core_get_max_pstate_physical,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20153,core_get_min_pstate,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20154,knl_get_turbo_pstate,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20155,core_get_scaling,1,admitted,0,,,
+20156,knl_get_aperf_mperf_shift,1,admitted,0,,,
+20157,core_get_val,1,admitted,0,,,
+20158,atom_get_max_pstate,1,admitted,0,,,
+20159,atom_get_min_pstate,1,admitted,0,,,
+20160,atom_get_turbo_pstate,1,admitted,0,,,
+20161,airmont_get_scaling,1,admitted,0,,,
+20162,atom_get_val,1,admitted,0,,,
+20163,atom_get_vid,1,admitted,0,,,
+20164,silvermont_get_scaling,1,admitted,0,,,
+20165,core_get_turbo_pstate,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20166,__initstub__kmod_intel_pstate__690_3915_intel_pstate_init6,0,not_compiled,,native-boundary,,V
+20167,intel_pstate_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20168,intel_pstate_platform_pwr_mgmt_exists,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20169,copy_cpu_funcs,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20170,hwp_check_dec,1,admitted,0,,,
+20171,intel_cpufreq_adjust_perf,0,not_compiled,,native-boundary,,V
+20172,hwp_get_cpu_scaling,1,admitted,0,,,
+20173,intel_pstate_msrs_not_valid,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20174,intel_pstate_sysfs_expose_params,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20175,intel_pstate_register_driver,0,not_compiled,,"native-boundary: native inline get_current in intel_pstate_register_driver: refused frame: non-scalar, comp",,V
