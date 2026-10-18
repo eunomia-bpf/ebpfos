@@ -1,0 +1,90 @@
+"""Read caller-task receipts from the shared named run; require actual selected-PID entry."""
+import argparse,gzip,json
+from collections import Counter
+from pathlib import Path
+from runtime.named_cohort import rows,write
+from runtime.transactions import check_replies
+
+
+def checked_tables(directory):
+    functions=rows(directory/'functions.csv');names={r['function']for r in functions}
+    assert names and len(names)==len(functions)
+    records=rows(directory/'named-commands.csv');sessions=sorted({int(r['session'])for r in records})
+    executing={};selected=set();verified=set();commands=0
+    for session in sessions:
+        sequence=[r for r in records if int(r['session'])==session]
+        assert [int(r['command'])for r in sequence]==list(range(len(sequence)))
+        requests=[json.loads(r['request'])for r in sequence];replies=[json.loads(r['reply'])for r in sequence]
+        receipt=check_replies(requests,replies,require_bindings=True,scope='task')
+        assert not receipt['active']
+        active=set()
+        for request,reply in zip(requests,replies):
+            if request['op']=='exec':
+                pid=int(reply['pid']);assert reply['errno']==0 and reply['children_drained']
+                assert pid not in executing;executing[pid]=set(active)
+            else:
+                active=set(reply['active']);selected.update(active)
+                verified.update(r['function']for r in reply.get('functions',[])
+                                if r.get('stage')=='current_image_verified'and r.get('applied')and not r['errno'])
+        commands+=len(sequence)
+    assert selected==names and names<=verified
+    attachments=rows(directory/'task-observers.csv')
+    observed={(int(r['session']),r['function'],r['version'])for r in attachments if r['rc']=='0'}
+    hits=Counter()
+    for r in rows(directory/'task-counts.csv'):
+        key=(int(r['session']),r['function'],r['version']);assert key in observed
+        calls=int(r['calls']);assert calls>=0
+        if calls:
+            pid=int(r['pid']);assert int(r['tgid'])==pid and r['function']in executing[pid]
+            hits[r['function']]+=calls
+    for r in functions:assert r['linked']=='1'and int(r['execution_hits'])==hits[r['function']]>0
+    differentials=rows(directory/'task-differentials.csv');assert differentials
+    assert all(r['equal']in {'True','true','1'}and r['native_sha256']==r['compiled_sha256']for r in differentials)
+    arms=rows(directory/'task-arms.csv');assert {r['arm']for r in arms}=={'native','compiled'}
+    assert all(r['launch_rc']=='0'and r['clock_before']==r['clock_after']=='tsc'for r in arms)
+    return functions,dict(functions=len(names),positive_compiled_calls=sum(hits.values()),
+        named_commands=commands,workload_differentials=len(differentials),
+        selected_workload_processes=sum(bool(v)for v in executing.values()),
+        native_workload_processes=sum(not v for v in executing.values()),forced_failure_guests=0)
+
+
+def collect(run,directory):
+    from runtime.pipeline import check_plan
+    plan=json.loads(gzip.decompress((run/'plan.json.gz').read_bytes()))
+    assert plan['sessions']and all(r.get('scope')=='task'for r in plan['sessions'])
+    check_plan(plan,run)
+    directory.mkdir(parents=True,exist_ok=True)
+    def read(arm,name):return gzip.decompress((run/arm/(name+'.gz')).read_bytes())
+    def table(arm,name):
+        import csv,io
+        return list(csv.DictReader(io.StringIO(read(arm,name).decode())))
+    records=[];counts=[];attachments=[];selected=set()
+    for session in range(len(plan['sessions'])):
+        prefix=f'session-{session}/'
+        requests=[json.loads(r)for r in gzip.decompress((run/f'session-{session}-requests.jsonl.gz').read_bytes()).splitlines()]
+        replies=[json.loads(r)for r in read('compiled',prefix+'commands.jsonl').splitlines()]
+        for index,(request,reply)in enumerate(zip(requests,replies)):
+            records.append(dict(scope='task',session=session,command=index,request=json.dumps(request),reply=json.dumps(reply)))
+            selected.update(reply.get('active',[]))
+        for name,target in [('call-counts-pid.csv',counts),('sample-attachments.csv',attachments)]:
+            path=run/'compiled'/(prefix+name+'.gz')
+            if path.exists():target.extend(dict(session=session,**r)for r in table('compiled',prefix+name))
+    write(directory/'named-commands.csv',records)
+    write(directory/'task-counts.csv',counts,['session','function','version','tgid','pid','calls'])
+    write(directory/'task-observers.csv',attachments,['session','function','version','slot','rc'])
+    hits=Counter()
+    for r in counts:hits[r['function']]+=int(r['calls'])
+    write(directory/'functions.csv',[dict(function=name,linked=1,execution_hits=hits[name],
+        per_function_differential='not measured',per_call_median_ns='',per_call_tail_ns='')for name in sorted(selected)])
+    write(directory/'task-differentials.csv',json.loads(gzip.decompress((run/'differential.json.gz').read_bytes())))
+    write(directory/'task-arms.csv',[dict(arm=arm,launch_rc=read(arm,'launch.rc').decode().strip(),
+        clock_before=read(arm,'clock-before').decode().strip(),clock_after=read(arm,'clock-after').decode().strip())for arm in ['native','compiled']])
+    functions,metrics=checked_tables(directory)
+    write(directory/'readback.csv',[dict(metric=k,value=v)for k,v in metrics.items()]);return functions,metrics
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    for name in ['run','out']:parser.add_argument('--'+name,type=Path,required=True)
+    args=parser.parse_args();_,metrics=collect(args.run,args.out);print(json.dumps(metrics))
+if __name__=='__main__':main()

@@ -24,6 +24,19 @@ subset keeps the selected declarations' argument contracts and context flags.
 This command does not compile or admit a whole-image eBPF batch. Feed the output
 image and BTF to `source`, then use `run` for named link/unlink/rollback requests.
 
+After a caller-task plan finishes, extract the same named receipt format used
+by the batch coverage reader:
+
+```sh
+python3 tools/rt.py report-task --run RESULTS/run --out DATA/live
+```
+
+The report checks settled link/unlink/rollback history and separate native
+outputs. It joins removable observer counts to the actual selected workload
+PIDs; counts from an unselected child do not establish an in-place function.
+Per-function equivalence and per-call cost remain unmeasured unless the run
+contains separate evidence for them.
+
 This is the common entry point for global batches and caller-task versions.
 For a retained original-source list, use `python3 tools/rt.py source --help`;
 the [source pipeline](../../runtime/SOURCE.md) compiles, verifies, prepares and

@@ -20,6 +20,10 @@ def write(path,data,columns=None):
 
 def checked_tables(directory):
  """Read explicit named-session scope; never relabel it a legacy failure arm."""
+ commands=rows(directory/'named-commands.csv')
+ if commands and all(r.get('scope')=='task'for r in commands):
+  from runtime.task_cohort import checked_tables as checked_tasks
+  return checked_tasks(directory)
  functions=rows(directory/'functions.csv');names={r['function']for r in functions}
  counts=Counter();attachments=rows(directory/'sample-attachments.csv')
  observed={r['function']for r in attachments if r['rc']=='0'}
