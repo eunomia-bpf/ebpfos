@@ -1,7 +1,7 @@
 callee,measured_roots_refused,owner
 verbose,61,P
 trace_seq_printf,46,P
-kernfs_remove_by_name_ns,38,P
+kernfs_remove_by_name_ns,39,P
 bpf_log,33,P
 console_unlock,31,P
 resilient_queued_spin_lock_slowpath,29,P
@@ -155,6 +155,7 @@ hide_cursor,6,P
 input_handle_event,6,P
 intel_get_event_constraints,6,P
 irq_fpu_usable,6,P
+kstrndup,6,P
 mnt_drop_write_file,6,P
 mnt_want_write_file,6,P
 pat_pagerange_is_ram,6,P
@@ -214,7 +215,6 @@ ftrace_set_regex,5,P
 generic_parse_monolithic,5,P
 group_open_release,5,P
 input_handler_for_each_handle,5,P
-kstrndup,5,P
 lookup_address_in_pgd_attr,5,P
 mas_next_range,5,P
 mix_pool_bytes,5,P
@@ -232,6 +232,8 @@ remove_proc_subtree,5,P
 seq_print_ip_sym,5,P
 serial_base_port_set_tx,5,P
 set_fs_pwd,5,P
+strcasecmp,5,P
+synaptics_mode_cmd,5,P
 task_work_match,5,P
 trace_function,5,P
 trace_pid_list_free,5,P
@@ -390,7 +392,6 @@ simple_strtol,4,P
 simple_xattr_rcu_free,4,P
 smp_call_function_many_cond,4,P
 stack_trace_consume_entry,4,P
-strcasecmp,4,P
 subprog_name,4,P
 subprog_returns_void,4,P
 task_seq_get_next,4,P
@@ -819,6 +820,7 @@ __rhashtable_walk_find_next,2,P
 __rt_mutex_slowtrylock,2,P
 __rwmsr_on_cpus,2,P
 __sched_setaffinity,2,P
+__serio_register_driver,2,P
 __set_cyc2ns_scale,2,P
 __set_tracer_option,2,P
 __setup_APIC_LVTT,2,P
@@ -1435,6 +1437,9 @@ proc_sys_make_inode,2,P
 processor_physically_present,2,P
 propagate_precision,2,P
 property_entry_free_data,2,P
+ps2_sliced_command,2,P
+psmouse_report_standard_motion,2,P
+psmouse_reset,2,P
 pt_buffer_reset_markers,2,P
 pt_buffer_reset_offsets,2,P
 pt_config_buffer,2,P
@@ -1880,7 +1885,6 @@ __reg_deduce_bounds,1,P
 __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
 __serial8250_isa_init_ports,1,P
-__serio_register_driver,1,P
 __setparam_dl,1,P
 __setup_pebs_counter_group,1,P
 __sg_alloc_table,1,P
@@ -1888,6 +1892,7 @@ __sg_page_iter_next,1,P
 __simple_rmdir,1,P
 __splice_from_pipe,1,P
 __start_renaming,1,P
+__synaptics_init,1,P
 __sys_setfsgid,1,P
 __sys_setfsuid,1,P
 __sys_setgid,1,P
@@ -2864,6 +2869,7 @@ flush_all_cpus_locked,1,P
 flush_rcu_sheaf,1,P
 flush_tlb_func,1,P
 fmt_reg_mask,1,P
+focaltech_init,1,P
 folio_end_dropbehind,1,P
 folio_end_writeback,1,P
 folio_end_writeback_no_dropbehind,1,P
@@ -3088,6 +3094,7 @@ input_open_device,1,P
 input_proc_exit,1,P
 input_register_handle,1,P
 input_register_handler,1,P
+input_set_abs_params,1,P
 input_set_keycode,1,P
 insert_char,1,P
 insert_resource,1,P
@@ -3116,6 +3123,7 @@ intel_pmu_save_and_restart_reload,1,P
 intel_pmu_store_lbr,1,P
 intel_pmu_store_pebs_lbrs,1,P
 intel_set_max_freq_ratio,1,P
+intellimouse_detect,1,P
 internal_container_klist_get,1,P
 internal_container_klist_put,1,P
 intlog2,1,P
@@ -3586,6 +3594,13 @@ prog_assoc_struct_ops,1,P
 prog_stream_read,1,P
 property_entries_free,1,P
 pseudo_fs_fill_super,1,P
+psmouse_matches_pnp_id,1,P
+psmouse_poll,1,P
+psmouse_process_byte,1,P
+psmouse_set_rate,1,P
+psmouse_set_resolution,1,P
+psmouse_set_scale,1,P
+psmouse_try_protocol,1,P
 pt_buffer_fini_topa,1,P
 pt_cap_show,1,P
 pt_event_start,1,P
@@ -3904,6 +3919,10 @@ swevent_hlist_get,1,P
 swiotlb_adjust_nareas,1,P
 swiotlb_tbl_map_single,1,P
 swnode_register,1,P
+synaptics_capability,1,P
+synaptics_detect,1,P
+synaptics_resolution,1,P
+synaptics_send_cmd,1,P
 sync_file_range,1,P
 sync_fs_one_sb,1,P
 sync_inodes_one_sb,1,P

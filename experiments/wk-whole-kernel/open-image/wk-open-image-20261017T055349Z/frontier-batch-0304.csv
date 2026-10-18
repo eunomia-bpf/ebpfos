@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+19472,psmouse_attr_set_helper,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+19473,psmouse_show_int_attr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19474,psmouse_set_int_attr,1,rejected,-22,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,30,30,V
+19475,psmouse_deactivate,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19476,psmouse_activate,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19477,psmouse_attr_set_resolution,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,39,39,V
+19478,psmouse_attr_set_rate,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,39,39,V
+19479,psmouse_attr_show_protocol,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19480,psmouse_attr_set_protocol,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19481,psmouse_protocol_by_name,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",17,17,V
+19482,psmouse_switch_protocol,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19483,psmouse_reset,1,admitted,0,,,,
+19484,psmouse_initialize,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,21,V
+19485,psmouse_set_state,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+19486,ps2bare_detect,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,14,14,V
+19487,thinking_detect,1,rejected,-13,other: pointer store: destination is not writable,96,96,V
+19488,genius_detect,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,22,22,V
+19489,intellimouse_detect,1,rejected,-13,other: pointer store: destination is not writable,56,56,V
+19490,im_explorer_detect,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19491,cortron_detect,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,13,13,V
+19492,psmouse_apply_defaults,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19493,psmouse_extensions,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19494,psmouse_try_protocol,1,rejected,-22,ownership: # must be referenced or trusted,100,100,U
+19495,psmouse_set_rate,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,34,34,U
+19496,psmouse_set_resolution,1,admitted,0,,,,
+19497,psmouse_set_scale,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,14,14,V
+19498,psmouse_poll,1,rejected,-22,other: kernel function ps2_command args## pointer type INT unsigned char is not supported,12,12,V
+19499,psmouse_process_byte,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19500,psmouse_report_standard_buttons,1,admitted,0,,,,
+19501,psmouse_report_standard_motion,1,admitted,0,,,,
+19502,__psmouse_reconnect,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19503,psmouse_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19504,psmouse_pre_receive_byte,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19505,psmouse_receive_byte,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19506,psmouse_resync,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19507,psmouse_handle_byte,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19508,psmouse_set_maxproto,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",10,10,V
+19509,psmouse_get_maxproto,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19510,__initstub__kmod_psmouse__335_2034_psmouse_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19511,psmouse_from_serio,1,admitted,0,,,,
+19512,psmouse_report_standard_packet,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19513,psmouse_matches_pnp_id,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19514,synaptics_detect,1,admitted,0,,,,
+19515,synaptics_reset,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19516,synaptics_mode_cmd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19517,synaptics_module_init,1,admitted,0,,,,
+19518,synaptics_init_absolute,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19519,__synaptics_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19520,synaptics_query_hardware,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19521,synaptics_init_ps2,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19522,synaptics_set_mode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19523,set_abs_position_params,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19524,synaptics_process_byte,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19525,synaptics_set_rate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19526,synaptics_disconnect,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19527,synaptics_reconnect,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19528,synaptics_pt_create,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19529,synaptics_show_disable_gesture,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19530,synaptics_set_disable_gesture,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19531,synaptics_pt_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19532,synaptics_pt_start,1,rejected,-13,other: # type=scalar expected=fp,19,19,V
+19533,synaptics_pt_stop,1,rejected,-13,other: # type=scalar expected=fp,19,19,V
+19534,synaptics_pt_open,1,rejected,-13,other: # type=scalar expected=fp,18,18,V
+19535,synaptics_pt_close,1,rejected,-13,other: # type=scalar expected=fp,19,19,V
