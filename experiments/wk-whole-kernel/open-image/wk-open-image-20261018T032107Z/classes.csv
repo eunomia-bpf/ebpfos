@@ -1,20 +1,20 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,180,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,118,P
+native-boundary: outside original function lacks a checked native binding,208,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,121,P
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,97,V
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,50,U
-ownership: # must be referenced or trusted,42,U
+ownership: # must be referenced or trusted,43,U
+other: pointer store: destination is not writable,23,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,22,V
 other: # type=scalar expected=fp,22,V
-other: pointer store: destination is not writable,22,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",19,V
-return_abi: At subprogram exit the register # is not a scalar value (ptr_),12,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",21,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),13,V
 other: # is ptr_<type> invalid negative access: off=-#,11,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,10,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),9,V
 btf_metadata: pointer store: stored value is not a BTF pointer,8,V
+memory_bounds: access beyond BTF type bounds,8,V
 other: pointer store: stored value is untrusted or expired,8,V
-memory_bounds: access beyond BTF type bounds,7,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",7,V
 pointer_provenance: # invalid mem access 'scalar',6,V
 unresolved_symbol: unresolved extern or call binding,6,P
@@ -29,13 +29,13 @@ field_authority: pointer store: field authority missing for func## type=# off=# 
 other: # cannot write into rdonly_untrusted_mem,3,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
+assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,2,P
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2,V
 other: kernel function strlen args## pointer type INT char is not supported,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
-assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,1,P
 btf_metadata: pointer store: incompatible BTF pointee,1,V
 codegen: BPF stack limit exceeded,1,U
 codegen: unsupported argument ABI,1,V
