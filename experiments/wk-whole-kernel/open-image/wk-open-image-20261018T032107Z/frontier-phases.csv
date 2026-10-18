@@ -26,16 +26,16 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,602,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,621,V
 compiled load,ownership: # must be referenced or trusted,426,U
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,217,V
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,224,V
 compiled load,pointer_provenance: # invalid mem access 'scalar',207,V
 compiled load,other: pointer store: destination is not writable,134,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",130,V
 compiled load,other: # type=scalar expected=fp,120,V
 compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),109,V
+compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,109,V
 compiled load,unresolved_symbol: unresolved extern or call binding,106,P
-compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,102,V
 compiled load,memory_bounds: access beyond BTF type bounds,85,V
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",72,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,66,V
