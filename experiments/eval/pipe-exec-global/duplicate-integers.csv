@@ -1,0 +1,3 @@
+name,btf_id,bytes,encoding
+unsigned int,76365,4,32
+unsigned int,78246,4,32

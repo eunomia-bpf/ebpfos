@@ -106,3 +106,19 @@ The October16 [scheduler vocabulary comparison/CSVs](../../experiments/u-imports
 
 
 The [October17 three-interface registration/CSVs](../../experiments/p-asm-files/null-dispatch-registration-20261017/analysis.md) repeats this in an actual KVM integration:blind graph append makes char/seq_file ambiguous and prevents the retained scheduler object loading. Unique source-FWD completion and whole retained-graph comparison,including callbacks/qualifiers/declaration annotations,then stock split-BTF dedup add12 function/prototype records without renumbering8518 existing bindings. All78237 old records retain except final-link rodata DATASEC coordinates. Eleven metadata controls refuse changed layouts,callbacks and annotations;the final KVM run restores all9 retained scheduler links. Equal C sizes alone remain insufficient. Both failed boots and final verdicts remain explicit;no new original admission or closed-ops acceptance follows.
+
+
+## Exact duplicate primitive IDs have one value ABI, 2026-10-18
+
+The [pipe/exec application preparation and controls](../../experiments/eval/pipe-exec-global/analysis.md)
+finds two unsigned-int records with identical name,size and encoding after the
+task image's callable-table append. The generic debug matcher returned0 on a
+second ID,so an unchanged scalar function failed its ABI audit. For integers,
+compare all storage/encoding bits,offset and width before treating repeated
+IDs as equivalent. Keep nominal record identity,qualifiers and differing scalar
+encodings distinct;no pointer capability follows. Eighteen paired controls
+recover only the identical primitive case. The actual auditor is rebuilt with
+the changed shared header;the application/verifier result remains separate.
+The first raw-BTF fixture lacks a64-bit pointer-size witness;the corrected
+fixture retains unsigned long before ImageTypes construction. Its failed and
+final host logs remain with the analysis;neither is a KVM execution claim.

@@ -98,6 +98,12 @@ public:
     if (!seen.insert({a,b}).second)return true;
     auto *left=image.type(a),*right=image.type(b);
     if (btf_kind(left)!=btf_kind(right) || image.name(a)!=image.name(b))return false;
+    // Appended callable-table BTF may repeat an identical primitive. IDs
+    // alone do not distinguish its value ABI; retain every storage/encoding
+    // bit,including offset and width. Record identities remain distinct.
+    if (btf_is_int(left))
+      return left->size==right->size && btf_int_encoding(left)==btf_int_encoding(right) &&
+          btf_int_offset(left)==btf_int_offset(right) && btf_int_bits(left)==btf_int_bits(right);
     if (btf_is_func_proto(left)) {
       if (btf_vlen(left)!=btf_vlen(right) || !equivalent(left->type,right->type,seen))return false;
       for (unsigned i=0;i<btf_vlen(left);++i)
@@ -436,7 +442,7 @@ public:
         if (native->size*8!=type->getSizeInBits())continue;
         if (!floating && (bool(btf_int_encoding(native)&BTF_INT_SIGNED)!=sign ||
             bool(btf_int_encoding(native)&BTF_INT_BOOL)!=boolean))continue;
-        if (id) {id=0;break;}
+        if (id && !equivalent(id,candidate)) {id=0;break;}
         id=candidate;
       }
     }
