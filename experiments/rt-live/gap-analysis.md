@@ -75,3 +75,11 @@ atomic module switch,arbitrary in-flight retirement or joint data/effect
 rollback. PoCs5/6 remain unaccepted. The earlier pushed file-replay build/raw
 were retired before this gap work;the current RT build stays below3GiB and
 retires after the corresponding archives,analysis and CSVs are pushed.
+
+
+After `6c1620bd7` pushed the complete gap evidence,retirement removes58,504
+expanded files/994,234,368 summed allocated path bytes (not measured net freed
+space). Both archives retain their SHA256 values. Post-deletion shared report
+readback reproduces every CSV for both initial batches and the complete gap,
+and all6 serial streams remain readable. The old gap build is gone;only the
+separate unused-input repair build remains. [Retirement](gap-data/retirement.csv).
