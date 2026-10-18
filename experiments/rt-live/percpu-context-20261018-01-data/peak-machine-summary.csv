@@ -1,0 +1,2 @@
+function,execution_hits,native_image_bytes,compiled_jit_bytes,native_image_instructions,compiled_jit_instructions,jit_exports,scope
+kernel_fpu_end,178,36,67,10,19,results/rt-percpu-context-20261018-01/run/compiled/candidate27.exports.csv.gz,static linked-image/JIT-body snapshots;not a timing or whole-caller-path comparison

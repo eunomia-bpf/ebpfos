@@ -1,0 +1,30 @@
+function,version,address,offset,bytes,instruction
+kernel_fpu_end,native_image,ffffffff81230340,0,f30f1efa,endbr64
+kernel_fpu_end,native_image,ffffffff81230344,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+kernel_fpu_end,native_image,ffffffff81230349,9,65c605ef3cbb0001,"movb   $0x1,%gs:0xbb3cef(%rip)        # 0xffffffff81de4040"
+kernel_fpu_end,native_image,ffffffff81230351,17,9c,pushf
+kernel_fpu_end,native_image,ffffffff81230352,18,58,pop    %rax
+kernel_fpu_end,native_image,ffffffff81230353,19,0fbae009,"bt     $0x9,%eax"
+kernel_fpu_end,native_image,ffffffff81230357,23,7201,jb     0xffffffff8123035a
+kernel_fpu_end,native_image,ffffffff81230359,25,c3,ret
+kernel_fpu_end,native_image,ffffffff8123035a,26,be00020000,"mov    $0x200,%esi"
+kernel_fpu_end,native_image,ffffffff8123035f,31,e93c4d0300,jmp    0xffffffff812650a0
+kernel_fpu_end,compiled_jit,ffffffffa0004bd4,0,f30f1efa,endbr64
+kernel_fpu_end,compiled_jit,ffffffffa0004bd8,4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+kernel_fpu_end,compiled_jit,ffffffffa0004bdd,9,0f1f00,nopl   (%rax)
+kernel_fpu_end,compiled_jit,ffffffffa0004be0,12,55,push   %rbp
+kernel_fpu_end,compiled_jit,ffffffffa0004be1,13,4889e5,"mov    %rsp,%rbp"
+kernel_fpu_end,compiled_jit,ffffffffa0004be4,16,f30f1efa,endbr64
+kernel_fpu_end,compiled_jit,ffffffffa0004be8,20,48c7c700e0dc81,"mov    $0xffffffff81dce000,%rdi"
+kernel_fpu_end,compiled_jit,ffffffffa0004bef,27,65c6874060010001,"movb   $0x1,%gs:0x16040(%rdi)"
+kernel_fpu_end,compiled_jit,ffffffffa0004bf7,35,b801000000,"mov    $0x1,%eax"
+kernel_fpu_end,compiled_jit,ffffffffa0004bfc,40,9c,pushf
+kernel_fpu_end,compiled_jit,ffffffffa0004bfd,41,58,pop    %rax
+kernel_fpu_end,compiled_jit,ffffffffa0004bfe,42,482500020000,"and    $0x200,%rax"
+kernel_fpu_end,compiled_jit,ffffffffa0004c04,48,4885c0,"test   %rax,%rax"
+kernel_fpu_end,compiled_jit,ffffffffa0004c07,51,740c,je     0xffffffffa0004c15
+kernel_fpu_end,compiled_jit,ffffffffa0004c09,53,31ff,"xor    %edi,%edi"
+kernel_fpu_end,compiled_jit,ffffffffa0004c0b,55,be00020000,"mov    $0x200,%esi"
+kernel_fpu_end,compiled_jit,ffffffffa0004c10,60,e88b0426e1,call   0xffffffff812650a0
+kernel_fpu_end,compiled_jit,ffffffffa0004c15,65,c9,leave
+kernel_fpu_end,compiled_jit,ffffffffa0004c16,66,c3,ret

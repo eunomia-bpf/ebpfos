@@ -1,0 +1,2 @@
+guest_jobs,guests,wall_seconds,offered,prepared,linked_here,new_linked,linked_revalidations_per_hour,new_linked_per_hour,scope
+2,2,34.42647262662649,61,45,37,11,3869.1155334043438,1150.2775910121022,"guest staging, boot, execution and export; excludes build/preparation and differential readback"

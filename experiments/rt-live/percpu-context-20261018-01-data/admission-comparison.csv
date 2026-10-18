@@ -1,0 +1,2 @@
+original_names,before_compiled,after_compiled,before_admitted,after_admitted,admitted_gains,admitted_losses,before_prepared,after_prepared,before_runtime_memory_mib,after_runtime_memory_mib,source_admission_memory_mib,scope
+61,54,54,52,52,0,0,45,45,2048,4096,4096,same original source list;fresh image bindings;not a timing comparison

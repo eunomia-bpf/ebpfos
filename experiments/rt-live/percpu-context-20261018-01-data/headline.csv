@@ -1,0 +1,2 @@
+previous_union,new_count,new_names,linked_union,offered,prepared,linked_here,refused,scope
+3447,11,arch_cpu_idle_enter;cr4_update_pce;fpu__init_cpu_xstate;kernel_fpu_end;local_touch_nmi;rcu_all_qs;run_ktimerd;set_cpuid_faulting;try_release_thread_stack_to_cache;update_spec_ctrl;update_spec_ctrl_cond,3458,61,45,37,24,checked named-cohort union; not simultaneous whole-image activation

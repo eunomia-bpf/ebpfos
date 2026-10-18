@@ -1,0 +1,8 @@
+jit_offsets,origin,native,status
+0;4;9;12;13;16;65,"standard BPF JIT entry slots,frame,CET and epilogue",native body has only initial endbr/ftrace slot and no frame,unchanged;entry observer uses the JIT slot
+20,materialized per-CPU area base,RIP-relative GS store,unchanged existing KOperation operand shape
+35,store instruction scalar-result bookkeeping,source store has no used result,unchanged existing instruction emission
+42;48,flags mask/test lowering,one bit-test,unchanged compiler lowering
+53,explicit first argument for native boundary,native LTO leaves this unused argument unset,unchanged checked boundary ABI
+60;65;66,normal boundary call and epilogue,tail jump to the same __local_bh_enable_ip address,unchanged;not a tail-call optimization claim
+native entry prefix,direct native-entry jump to JIT target,original ftrace NOP replaced by jump;native entry ENDBR remains,existing binding;separate from JIT-body static counts

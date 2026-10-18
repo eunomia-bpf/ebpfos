@@ -1,0 +1,2 @@
+start_boottime_seconds,start_utc,scope,end_boottime_seconds,wall_seconds,new_linked,new_linked_per_hour
+6819543.032811107,2026-10-18T17:23:43Z,"updated image build through scoped source compile/admission,preparation,shared KVM pair and checked readback;excludes implementation and prior diagnosis",6820454.417414091,911.3846029834822,11,43.45037196192101

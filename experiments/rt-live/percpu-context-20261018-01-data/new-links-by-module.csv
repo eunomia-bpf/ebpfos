@@ -1,0 +1,7 @@
+module,new_links,new_witnessed,compiled_calls,functions
+arch/x86/kernel,3,0,0,arch_cpu_idle_enter;local_touch_nmi;set_cpuid_faulting
+arch/x86/kernel/cpu,2,0,0,update_spec_ctrl;update_spec_ctrl_cond
+arch/x86/kernel/fpu,2,2,180,fpu__init_cpu_xstate;kernel_fpu_end
+arch/x86/mm,1,0,0,cr4_update_pce
+kernel,2,0,0,run_ktimerd;try_release_thread_stack_to_cache
+kernel/rcu,1,0,0,rcu_all_qs

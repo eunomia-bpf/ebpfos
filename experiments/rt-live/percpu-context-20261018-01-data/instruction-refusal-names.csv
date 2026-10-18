@@ -1,0 +1,8 @@
+function,btf_id,kfunc
+flush_tlb_one_user,33692,bpf_ebpfos_kop_invlpg
+bpf_ebpfos_x86_cpuid,33665,bpf_ebpfos_kop_cpuid
+bpf_ebpfos_x86_invlpg,33692,bpf_ebpfos_kop_invlpg
+bpf_ebpfos_x86_rdseed64,33830,bpf_ebpfos_kop_rdseed64
+bpf_ebpfos_x86_rdtscp,33832,bpf_ebpfos_kop_rdtscp
+bpf_ebpfos_x86_reload_cr3,33843,bpf_ebpfos_kop_reload_cr3
+is_endbr,33669,bpf_ebpfos_kop_fault_mov32
