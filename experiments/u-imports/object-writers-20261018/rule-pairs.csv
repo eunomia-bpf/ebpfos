@@ -1,0 +1,44 @@
+id,function,source,control,class_member,hub,before_own,after_own,before_rc,after_rc,before_message,after_message,before_instruction,after_instruction,elf_identical,authority_identical,newly_verified,lost
+4378,deactivate_task,kernel-src/kernel/sched/core.c,True,False,False,admitted,admitted,0,0,,,,,True,True,False,False
+4316,activate_task,kernel-src/kernel/sched/core.c,True,False,False,admitted,admitted,0,0,,,,,True,True,False,False
+4377,dequeue_task,kernel-src/kernel/sched/core.c,True,True,False,admitted,admitted,0,0,,,,,True,True,False,False
+4376,enqueue_task,kernel-src/kernel/sched/core.c,True,False,False,admitted,admitted,0,0,,,,,True,True,False,False
+4413,nr_running,kernel-src/kernel/sched/core.c,True,False,False,admitted,admitted,0,0,,,,,True,True,False,False
+4541,do_sched_yield,kernel-src/kernel/sched/syscalls.c,True,False,False,admitted,admitted,0,0,,,,,True,True,False,False
+4581,init_rt_rq,kernel-src/kernel/sched/rt.c,True,False,False,admitted,admitted,0,0,,,,,True,True,False,False
+4623,init_sched_rt_class,kernel-src/kernel/sched/rt.c,True,False,False,admitted,admitted,0,0,,,,,True,True,False,False
+4410,balance_callbacks,kernel-src/kernel/sched/core.c,False,True,False,rejected,rejected,-13,-13,pointer store: destination is not writable,pointer store: destination is not writable,18,18,True,True,False,False
+4322,__resched_curr,kernel-src/kernel/sched/core.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,37,37,True,True,False,False
+4449,dump_cpu_task,kernel-src/kernel/sched/core.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,47,47,True,True,False,False
+4339,do_set_cpus_allowed,kernel-src/kernel/sched/core.c,False,True,False,not_checked,not_checked,-13,-13,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,True,True,False,False
+4383,dup_user_cpus_ptr,kernel-src/kernel/sched/core.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,25,25,True,True,False,False
+4342,finish_task_switch,kernel-src/kernel/sched/core.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,174,174,True,True,False,False
+4705,__dl_server_attach_root,kernel-src/kernel/sched/deadline.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,27,27,True,True,False,False
+11537,__mod_zone_page_state,kernel-src/mm/vmstat.c,False,False,True,not_checked,rejected,-22,-13,arg#0 fixed memory cannot erase typed write authority,"R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",,23,False,True,False,False
+4509,__sched_balance_update_blocked_averages,kernel-src/kernel/sched/fair.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,39,39,True,True,False,False
+4724,__x64_sys_nice,kernel-src/kernel/sched/syscalls.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,45,45,True,True,False,False
+4723,can_nice,kernel-src/kernel/sched/syscalls.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,29,29,True,True,False,False
+4514,detach_task,kernel-src/kernel/sched/fair.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,34,34,True,True,False,False
+4708,dl_add_task_root_domain,kernel-src/kernel/sched/deadline.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,125,125,True,True,False,False
+4719,dl_bw_manage,kernel-src/kernel/sched/deadline.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,36,36,True,True,False,False
+4552,dl_rq_change_utilization,kernel-src/kernel/sched/deadline.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,56,56,True,True,False,False
+4704,dl_server_apply_params,kernel-src/kernel/sched/deadline.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,59,59,True,True,False,False
+4700,dl_server_start,kernel-src/kernel/sched/deadline.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,33,33,True,True,False,False
+4699,dl_server_update,kernel-src/kernel/sched/deadline.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,21,21,True,True,False,False
+4698,dl_server_update_idle,kernel-src/kernel/sched/deadline.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,24,24,True,True,False,False
+4857,get_next_freq,kernel-src/kernel/sched/cpufreq_schedutil.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,37,37,True,True,False,False
+4933,housekeeping_update,kernel-src/kernel/sched/isolation.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,13,13,True,True,False,False
+4649,migrate_task_rq_dl,kernel-src/kernel/sched/deadline.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,84,84,True,True,False,False
+4471,put_prev_task_fair,kernel-src/kernel/sched/fair.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,63,63,True,True,False,False
+4941,put_prev_task_stop,kernel-src/kernel/sched/stop_task.c,False,True,False,rejected,rejected,-22,-22,R2 must be referenced or trusted,R2 must be referenced or trusted,19,19,True,True,False,False
+4550,sched_dl_overflow,kernel-src/kernel/sched/deadline.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,52,52,True,True,False,False
+4923,sched_init_domains,kernel-src/kernel/sched/topology.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,29,29,True,True,False,False
+4472,set_next_task_fair,kernel-src/kernel/sched/fair.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,83,83,True,True,False,False
+4858,sugov_kthread_stop,kernel-src/kernel/sched/cpufreq_schedutil.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,24,24,True,True,False,False
+4482,switched_from_fair,kernel-src/kernel/sched/fair.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,50,50,True,True,False,False
+4671,task_non_contending,kernel-src/kernel/sched/deadline.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,133,133,True,True,False,False
+4478,task_tick_fair,kernel-src/kernel/sched/fair.c,False,True,False,rejected,rejected,-22,-22,R1 must be referenced or trusted,R1 must be referenced or trusted,59,59,True,True,False,False
+4694,thread_group_cputime_adjusted,kernel-src/kernel/sched/cputime.c,False,True,False,rejected,rejected,-22,-22,R2 must be referenced or trusted,R2 must be referenced or trusted,29,29,True,True,False,False
+4524,update_curr_common,kernel-src/kernel/sched/fair.c,False,True,False,rejected,rejected,-22,-22,R2 must be referenced or trusted,R2 must be referenced or trusted,12,12,True,True,False,False
+4661,update_curr_dl,kernel-src/kernel/sched/deadline.c,False,True,False,rejected,rejected,-22,-22,R2 must be referenced or trusted,R2 must be referenced or trusted,21,21,True,True,False,False
+4610,update_curr_rt,kernel-src/kernel/sched/rt.c,False,True,False,rejected,rejected,-22,-22,R2 must be referenced or trusted,R2 must be referenced or trusted,17,17,True,True,False,False

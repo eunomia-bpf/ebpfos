@@ -1,0 +1,11 @@
+path,bytes,sha256
+/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+/workspaces/repository/.build/u-object-writers-20261018/types-candidate.so,2378464,45f29be76636ebdbe7c8687bfa0651e03b0cb36b0761a99462260c677127cbd9
+/workspaces/repository/.build/u-object-writers-20261018/compiler/types.so,2378456,6627efbdd138645b61c61ec0e7e1419a62587bf22a12629184c41e7745d95290
+/workspaces/repository/.build/u-object-writers-20261018/compiler/subprograms.so,755760,8000c3f6cbb7c9aceb59a258f1c4e3731a83bef406dfa4f974e3aadcaed047f7
+/workspaces/repository/.build/u-object-writers-20261018/compiler/driver,2620224,c8afda8fa1a7c5ae4ddf853ca12aba4cf14db3e9dee3d4455df75832043764eb
+/workspaces/repository/.build/u-object-writers-20261018/compiler/bpf-codegen,65112,7af8b7ce51f5a91cb5f31d89004bde200f48cb31810faf56ce8abdeb44882e65
+/workspaces/repository/.build/u-object-writers-20261018/compiler/field-tool,2866728,05c3a5074c4551e26615046f6dcc835beddc3b2ecb524c9c3f285ce6c0859aaf
+/workspaces/repository/.build/u-object-writers-20261018/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+/workspaces/repository/.build/u-object-writers-20261018/result-codec,1765816,1a0ddf89047813e7cf769be7ed0e79dc48fbd2f83fdcb22e887489c5e83cc7ea

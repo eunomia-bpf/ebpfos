@@ -1,0 +1,9 @@
+test,rc,stdout,stderr
+decoded-writer,0,"OBJECT_WRITER_CONTROLS 11
+",
+forwarded,0,"{""controls"": 117, ""trusted"": 65, ""forwarder_bodies_unchanged"": true, ""opaque_record_completed"": true}
+",
+mixed,0,"{""controls"": 11, ""trusted"": 6, ""buffer_roles_preserved"": true, ""bodies_unchanged"": true}
+",
+hints,0,"GENERATED_HINT_CONTROLS 11 unchanged tables 55
+",

@@ -1482,7 +1482,7 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
         retained.push_back(node);continue;
       }
       bool nativeWriter=proto && ebpfos::native_set::nativeStorageHasPointer(types,target) &&
-          objectParameterLayout(types,id,source) && ebpfos::writesThroughObject(*argument);
+          objectParameterLayout(types,id,source) && ebpfos::writesThroughObject(*argument,types.image);
       // An input's exact use graph is independent of other pointer producers
       // and of the return ABI. Describe that input only when the complete
       // source/layout walk closes; every caller, access and returned value
