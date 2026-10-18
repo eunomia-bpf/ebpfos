@@ -1,21 +1,21 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,883,P
+native-boundary: outside original function lacks a checked native binding,885,P
 native-boundary: source ABI differs from matching-image FUNC_PROTO,686,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,307,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,261,V
-ownership: # must be referenced or trusted,162,U
+ownership: # must be referenced or trusted,164,U
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",73,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,69,V
-other: pointer store: destination is not writable,57,V
+other: pointer store: destination is not writable,59,V
 unresolved_symbol: unresolved extern or call binding,52,P
 other: # type=scalar expected=fp,48,V
 pointer_provenance: # invalid mem access 'scalar',41,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,36,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),29,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,26,U
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,25,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",24,V
 other: # cannot write into rdonly_untrusted_mem,24,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg1,24,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",21,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",20,V
 codegen: unsupported argument ABI,19,V
