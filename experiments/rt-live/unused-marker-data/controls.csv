@@ -1,0 +1,3 @@
+suite,rc,positive,negative,scope
+address_value_arguments,0,26,39,host only
+source_pipeline,0,,,three host tests; actual partial KVM records retained

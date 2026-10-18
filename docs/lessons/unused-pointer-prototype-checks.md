@@ -125,3 +125,24 @@ remain byte-identical;five entries emit and three reach missing sites. The3 real
 words and0 errors;the3 missing sites remain native. No new sampled call or
 application benefit is established. Actual admission,binding and execution
 retain separate tables in that analysis.
+
+
+## The inferred-nonnull marker blocked an unused native input, October18
+
+The [RT full-class replay](../../experiments/rt-live/unused-marker-analysis.md)
+includes all233 argument-zero contract refusals and171 earlier emissions.
+Only hid_parser_reserved has a changed load object under a same-tool paired
+repair:the compiler-added inferred-nonnull string had excluded its wholly
+unobserved pointers from the existing zero-word ABI. Accept that fact only
+when no executable uses remain;keep explicit declaration contracts and all
+argument-producing effects. The live-marker control remains excluded.
+Both404-root arms compile337 and admit336 complete objects;111→112 entries
+emit,38 link together and the checked union grows3,380→3,381. The remaining
+incoming-object contracts stay refused. Sixty earlier emissions do not emit
+under this fresh source recipe;they are not paired-rule losses or new links.
+Initial full-suite checks also confused different bitcode containers with
+changed IR and expected an optional packet where the existing pass retains a
+checked16-byte memory input. Complete canonical IR and that exact extent are
+checked;the before plugin reproduces both old harness stops.26 positive/39
+excluded final controls pass;the before arm excludes the new marker case.
+No call witness,individual differential or per-call price is inferred.

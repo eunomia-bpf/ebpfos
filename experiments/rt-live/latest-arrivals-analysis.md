@@ -46,3 +46,10 @@ the committed tables. Exact inputs,tools and outputs are CRC-checked in
 `arrivals-outputs.zip`;[archive counts/hashes](latest-arrivals-data/archives.csv).
 The active same-input compiler repair is separate;its incomplete measurements
 supply no result for this batch.
+
+
+After `38755c98a` was pushed,retirement removes2,028 expanded files and
+19,587,072 summed allocated path bytes,not measured net free space. Shared
+report replay from the checked archives reproduces every table after deletion.
+[Receipt](latest-arrivals-data/retirement.csv). Only the separate active
+compiler-repair build remains;no canonical/other-lane inputs are removed.

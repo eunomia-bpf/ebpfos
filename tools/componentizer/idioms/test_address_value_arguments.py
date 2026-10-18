@@ -30,6 +30,13 @@ def main():
             r.check_returncode()
         return r.stdout
 
+    def same_ir(left, right):
+        # Compare all instructions, attributes and metadata. Bitcode container
+        # encodings can differ while their canonical IR is identical.
+        atext = run(left.stem + '-canonical', ['llvm-dis-18', left, '-o', '-'])
+        btext = run(right.stem + '-canonical', ['llvm-dis-18', right, '-o', '-'])
+        return atext.splitlines()[1:] == btext.splitlines()[1:]
+
     def source(name, body, extra='', attributes='', signature=None, tag=''):
         p = a.out / (name + '.ll')
         p.write_text('''target triple = "bpf"
@@ -125,6 +132,8 @@ define internal i64 @forward(ptr %output, ptr %input) !dbg !20 {
         ('observe-call', '%x = ptrtoint ptr %a to i64\n %r = call i64 @observer(i64 %x)\n ret i64 %r', 'declare i64 @observer(i64)', '', None, '', True),
         ('unused', 'ret i64 %n', '', '', None, '', True),
         ('unused-nonnull', 'ret i64 %n', '', 'nonnull', None, '', True),
+        ('unused-inferred-nonnull', 'ret i64 %n', '', '"ebpfos.inferred.nonnull"', None, '', True),
+        ('live-inferred-nonnull', plain, '', '"ebpfos.inferred.nonnull"', None, '', False),
         ('unused-local-tag', 'call void @llvm.dbg.value(metadata ptr %a, metadata !10, metadata !DIExpression())\n ret i64 %n', '''
 declare void @llvm.dbg.value(metadata, metadata, metadata)
 !10 = !DILocalVariable(name: "a", arg: 1, scope: !4, file: !1, line: 1, type: !3, annotations: !7)
@@ -205,7 +214,10 @@ declare void @llvm.dbg.value(metadata, metadata, metadata)
                 assert 'call ptr @effect()' in text and 'store i64 0,' in text
         else:
             run(name + '-before', ['opt-18', '-passes=verify', p, '-o', a.out / (name + '-before.bc')])
-            assert output.read_bytes() == (a.out / (name + '-before.bc')).read_bytes(), name
+            # LLVM can reserialize an unchanged module differently. Compare
+            # its complete canonical IR, as for the idempotence check above.
+            before = run(name + '-before-ir', ['llvm-dis-18', a.out / (name + '-before.bc'), '-o', '-'])
+            assert text.splitlines()[1:] == before.splitlines()[1:], name
     # Retain the non-first read formal through extraction. Changed definitions
     # must override their earlier read contract rather than trusting the tag.
     forwarded = source('forward-contract', '%r = call i64 @forward(ptr %b, ptr %a)\n ret i64 %r',
@@ -260,7 +272,7 @@ declare void @llvm.dbg.value(metadata, metadata, metadata)
         else:
             baseline = a.out / (name + '-before.bc')
             run(name + '-before', ['opt-18', '-passes=verify', p, '-o', baseline])
-            assert output.read_bytes() == baseline.read_bytes()
+            assert same_ir(output, baseline)
     # Input packing retains the LLVM pointer result and source prototype.
     pointer_result = source('pointer-result', 'ret ptr null')
     pointer_result.write_text(pointer_result.read_text().replace('define i64 @root', 'define ptr @root', 1)
@@ -312,7 +324,7 @@ declare void @llvm.dbg.value(metadata, metadata, metadata)
     output = a.out / 'forwarding-changed-after.bc'
     run('forwarding-changed-before', ['opt-18', '-passes=verify', changed, '-o', unchanged])
     run('forwarding-changed-after', [*opt, changed, '-o', output])
-    assert output.read_bytes() == unchanged.read_bytes()
+    assert same_ir(output, unchanged)
     # Callback tables retain their C function prototype during preparation.
     # The descriptor crosses extraction and is consumed on the exported body.
     prepared = a.out / 'escaped-prepared'
@@ -497,11 +509,16 @@ word indexed_loaded(const struct node *p,word n) {
         prototype=next(l for l in returned_text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
         assert '"ebpfos.address.value"="read"' in prototype and '"ebpfos.read.graph"="read"' in prototype,prototype
         prototype=next(l for l in lowered_text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
-        assert 'ebpfos.source.value-abi' in prototype and '%scalar_tail' in prototype,prototype
+        assert 'ebpfos.source.value-abi' in prototype,prototype
+        if name=='indexed_forward':
+            # The required-memory pass retains this real, dereferenced node
+            # input rather than turning it into an optional scalar packet.
+            assert '(ptr ' in prototype and '"ebpfos.required.memory.extent"="16"' in prototype,prototype
+        else:assert '%scalar_tail' in prototype,prototype
     loaded_header=next(l for l in returned_text.splitlines() if l.startswith('define ') and '@indexed_loaded(' in l)
     assert '"ebpfos.address.value"="read"' not in loaded_header,loaded_header
     run('returned-index-repeat',[*opt,lowered,'-o',a.out/'returned-index-repeat.bc'])
-    assert lowered.read_bytes()==(a.out/'returned-index-repeat.bc').read_bytes()
+    assert same_ir(lowered,a.out/'returned-index-repeat.bc')
     identity_body=re.search(r'^define[^\n]+@identity\(.*?^}',returned_text,re.M|re.S).group()
     (a.out/'returned-caller-first.ll').write_text(returned_text.replace(identity_body,'')+'\n'+identity_body+'\n')
     run('returned-caller-first-lower',[*opt,a.out/'returned-caller-first.ll','-o',a.out/'returned-caller-first.bc'])
@@ -559,7 +576,9 @@ word indexed_loaded(const struct node *p,word n) {
         run('returned-extracted-'+name+'-lower',[*opt,extracted/(row['id']+'.bc'),'-o',lowered])
         text=run('returned-extracted-'+name+'-ir',['llvm-dis-18',lowered,'-o','-'])
         header=next(l for l in text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
-        assert '%scalar_tail' in header,header
+        if name=='indexed_forward':
+            assert '(ptr ' in header and '"ebpfos.required.memory.extent"="16"' in header,header
+        else:assert '%scalar_tail' in header,header
         if name=='forwarded':
             declaration=next(l for l in text.splitlines() if l.startswith('declare ') and '@identity(' in l)
             assert 'ptr nocapture readonly' in declaration and 'ebpfos.source.value-abi' in declaration,declaration

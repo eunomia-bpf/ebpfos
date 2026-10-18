@@ -163,9 +163,19 @@ def verify(wk,args,rows):
         row['load_index']=keys[key]
     wk.GUEST_MEMORY_MB=args.memory_mib
     results=wk.guest(args.work,out,list(keys.values()),'named-source-list',4)if keys else{}
+    # A completed guest can contain killed loaders rather than verdicts. Use
+    # WK's individual-guest retry shape, preserving both attempts and never
+    # interpreting an absent record as a verifier refusal or an admission.
+    for index in sorted(set(keys.values())-results.keys()):
+        results.update(wk.guest(args.work,out,[index],f'named-source-retry-{index}',4))
     packed(out/'results.json.gz',results)
     for row in rows:
         if not row['ready']:continue
+        if row['load_index']not in results:
+            row['verdict']=dict(function=row['function'],admitted=False,
+                own_body_verdict='measurement_incomplete',
+                diagnostic='loader produced no complete record after individual guest retry')
+            continue
         value=results[row['load_index']];verdict=dict(function=row['function'])
         wk.apply_verdict(verdict,value,value['verifier_log'],value['libbpf_log']);row['verdict']=verdict
     return rows
@@ -178,7 +188,8 @@ def execute(receipt,command):
 def prepare(args,rows):
     offers=[];units=args.work/'entry-units';units.mkdir(exist_ok=True)
     for row in rows:
-        if not row['verdict'].get('admitted'):continue
+        verdict=row['verdict']
+        if not(verdict.get('admitted')and verdict.get('load_verification')=='admitted'):continue
         target=units/(str(row['id'])+'.bc')
         if not target.exists():target.symlink_to(row['terminal'])
         offers.append(dict(id=row['id'],function=row['function'],module=row.get('module',''),
@@ -263,7 +274,8 @@ def main():
             execute(runtime_out/'source-command.json.gz',command)
         else:packed(args.out/'runtime-skipped.json.gz',dict(reason='no entry emitted; all preparation refusals retained'))
     summary=dict(selected=len(rows),compiled=sum(r['ready']for r in rows),
-                 admitted=sum(bool(r.get('verdict',{}).get('admitted'))for r in rows))
+                 admitted=sum(bool(r.get('verdict',{}).get('admitted')and
+                                   r['verdict'].get('load_verification')=='admitted')for r in rows))
     packed(args.out/'summary.json.gz',summary);print(json.dumps(summary),flush=True)
 
 if __name__=='__main__':main()

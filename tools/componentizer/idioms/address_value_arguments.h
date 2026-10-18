@@ -518,6 +518,10 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         return llvm::all_of(attributes, [&](Attribute attribute) {
           if (attribute.isStringAttribute())
             return attribute.getKindAsString() == "ebpfos.btf.pointee" ||
+                // Like LLVM nonnull, this compiler fact carries no value or
+                // capability once every non-debug use is absent. Declaration
+                // contracts below remain checked; live pointers keep the fact.
+                (unused && attribute.getKindAsString() == "ebpfos.inferred.nonnull") ||
                 attribute.getKindAsString() == "ebpfos.address.value" ||
                 (attribute.getKindAsString() == "ebpfos.read.graph" &&
                  attribute.getValueAsString() == "read");

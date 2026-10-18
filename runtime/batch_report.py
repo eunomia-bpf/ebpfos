@@ -33,7 +33,11 @@ def report(manifest,prepared,run,out,baseline,previous=()):
  for item in source:
   name=item['function'];r=byname.get(name);o=outcomes.get(name,{})
   if name in linked:stage='linked';reason='linked';category='linked';log_names=[]
-  elif r is None:stage='intake';reason=item.get('reason','not retained');category='intake_refusal';log_names=[]
+  elif r is None:
+   # Source-list callers retain earlier compiler/admission stops alongside
+   # the prepared catalog. Preserve those outcomes rather than calling them
+   # missing intake; neither kind is a runtime binding.
+   stage=item.get('stage','intake');reason=item.get('reason','not retained');category=item.get('category','intake_refusal');log_names=[]
   elif r['status']!='emitted':
    stage=r.get('stage','prepare');reason=r.get('reason','not prepared');detail=r.get('diagnostic',{}).get('refused',[])
    if detail:

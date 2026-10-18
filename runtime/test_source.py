@@ -8,6 +8,28 @@ from unittest.mock import patch
 from runtime import source
 
 class SourcePipelineTests(unittest.TestCase):
+    def test_missing_load_records_retry_only_missing_and_do_not_admit(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);work=root/'work';out=root/'out';tools=root/'tools'
+            for directory in [work,out,tools]:directory.mkdir()
+            for name in ['loader','result-codec']:(tools/name).write_bytes(b'host fixture')
+            fields=root/'fields';fields.write_text('function\tbtf_id\toffset\tsize\n')
+            rows=[]
+            for index in range(3):
+                obj=root/str(index);obj.write_bytes(str(index).encode())
+                rows.append(dict(id=index,function='f'+str(index),ready=True,object=str(obj),fields=str(fields)))
+            calls=[]
+            def guest(work,out,indices,label,cpus):
+                calls.append((indices,label))
+                complete=([1]if len(indices)>1 else[2]if indices==[2]else[])
+                return{i:dict(verifier_log='',libbpf_log='')for i in complete}
+            def verdict(row,*args):row.update(admitted=True,own_body_verdict='admitted')
+            args=SimpleNamespace(work=work,out=out,compiler_tools=tools,memory_mib=4096)
+            result=source.verify(SimpleNamespace(guest=guest,apply_verdict=verdict),args,rows)
+            self.assertEqual(calls,[([1,2,3],'named-source-list'),([2],'named-source-retry-2'),([3],'named-source-retry-3')])
+            self.assertEqual([r['verdict']['admitted']for r in result],[True,True,False])
+            self.assertEqual(result[2]['verdict']['own_body_verdict'],'measurement_incomplete')
+
     def test_identical_objects_with_different_authority_load_separately(self):
         with tempfile.TemporaryDirectory()as temporary:
             root=Path(temporary);work=root/'work';out=root/'out';tools=root/'tools'
@@ -24,7 +46,9 @@ class SourcePipelineTests(unittest.TestCase):
                 return{index:dict(verifier_log='',libbpf_log='')for index in indices}
             def verdict(row,value,verifier,libbpf):
                 # A checked global can still have a refused synthetic caller.
-                row.update(own_body_verdict='admitted',admitted=False)
+                # WK's admitted flag describes the root, even when another
+                # subprogram prevents the complete object from loading.
+                row.update(own_body_verdict='admitted',admitted=True,load_verification='verifier_failure')
             wk=SimpleNamespace(guest=guest,apply_verdict=verdict)
             args=SimpleNamespace(work=work,out=out,compiler_tools=tools,memory_mib=4096)
             result=source.verify(wk,args,rows)

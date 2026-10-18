@@ -65,3 +65,16 @@ The [October17 bulk-scheduler host interruption/CSV](../../experiments/wk-whole-
 
 
 The [October17 register-interface audit/CSVs](../../experiments/p-asm-files/native-register-objects-20261017/analysis.md) repeats guest memory exhaustion:4-GiB baseline batches lose loader receipts and one guest panics with System is deadlocked on memory. Actual ELF NOBITS argument maps can be536870912 bytes despite tiny on-disk objects. Replay complete triplets and retry only missing measurements;completed8-GiB retries recover509 baseline admissions with unchanged image/prototypes/verifier budgets. Nine large-map candidate objects load in separate fresh guests. This changes diagnostic transport resources,not proof budgets,and incomplete output never supplies a verifier verdict.
+
+
+The [RT404-root paired replay](../../experiments/rt-live/unused-marker-analysis.md)
+completes its KVM transports with several bitmap loaders reporting Killed but
+no complete JSON/verifier triplet. A completed guest is not a completed load.
+The source orchestrator previously indexed absent records and crashed.
+Individual-guest retries recover16 missing records at unchanged4-vCPU/4-GiB
+settings;all20 actual admission guests and1,333 complete receipts are retained.
+Still-missing records now stay measurement_incomplete and cannot create offers.
+The kill text alone does not establish a guest or host OOM cause. Also keep
+WK's own-body admitted flag separate from load_verification:79 actual census
+roots have successful own checks but refused complete objects. The source
+pipeline requires both,with the real flag combination covered by its control.

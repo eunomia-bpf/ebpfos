@@ -1,0 +1,12 @@
+category,functions
+native-entry: emitted_native_contract_argument_0,224
+compiler:native-boundary,60
+program_load:btf_prototype,43
+program_load:koperation_registration,15
+compiler:assembly-requirements,7
+program_load:program_context,6
+program_load:offset_bounds,3
+cold_link:no_diagnostic,3
+program_load:attachment,2
+program_load:pointer_provenance,2
+admission:btf_prototype,1
