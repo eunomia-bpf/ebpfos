@@ -185,7 +185,8 @@ the generated resolver source/headers,compiled L1 units and linker configuration
 All three replay ZIPs have unique members and pass CRC;all23 retained
 archive/image/component/dependency paths keep identical SHA256s. Post-retirement
 archive readback recovers13,794 passing final child checks,the21-export/31-graph
-views and first-candidate refusal. Two RT build roots remain.
+views and first-candidate refusal. The cleanup receipt records one RT build root;the shared SDK root has
+disappeared since the earlier build,while its replay dependencies stay retained.
 [Cleanup](file-operations-data/cleanup.csv),
 [retained paths](file-operations-data/retained.csv),
 [post-retirement readback](file-operations-data/cleanup-readback.csv).
