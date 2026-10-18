@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+18640,device_links_supplier_sync_state_pause,1,admitted,0,,,
+18641,device_links_force_bind,1,rejected,-13,memory_bounds: access beyond BTF type bounds,29,V
+18642,device_link_drop_managed,1,admitted,0,,,
+18643,device_links_driver_bound,0,not_compiled,,"native-boundary: native inline get_current in device_links_driver_bound: refused frame: non-scalar, computa",,V
+18644,__device_links_supplier_defer_sync,1,admitted,0,,,
+18645,device_links_no_driver,1,rejected,-13,memory_bounds: access beyond BTF type bounds,28,V
+18646,__device_links_no_driver,1,rejected,-13,memory_bounds: access beyond BTF type bounds,15,V
+18647,device_links_driver_cleanup,1,rejected,-13,memory_bounds: access beyond BTF type bounds,30,V
+18648,device_links_busy,1,rejected,-13,memory_bounds: access beyond BTF type bounds,28,V
+18649,device_links_unbind_consumers,1,rejected,-13,memory_bounds: access beyond BTF type bounds,28,V
+18650,fw_devlink_is_strict,1,admitted,0,,,
+18651,fw_devlink_drivers_done,0,not_compiled,,"native-boundary: native inline get_current in fw_devlink_drivers_done: refused frame: non-scalar, computati",,V
+18652,fw_devlink_no_driver,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,9,V
+18653,fw_devlink_probing_done,0,not_compiled,,"native-boundary: native inline get_current in fw_devlink_probing_done: refused frame: non-scalar, computati",,V
+18654,fw_devlink_dev_sync_state,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18655,wait_for_init_devices_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18656,lock_device_hotplug,1,admitted,0,,,
+18657,unlock_device_hotplug,1,admitted,0,,,
+18658,virtual_device_parent,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",14,V
+18659,device_get_devnode,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18660,devices_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18661,dev_uevent_filter,1,admitted,0,,,
+18662,dev_uevent_name,1,admitted,0,,,
+18663,dev_uevent,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18664,device_change_owner,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in device_change_owner: refused frame: non-scalar, com",,V
+18665,device_shutdown,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18666,subsys_virtual_register,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",19,V
+18667,subsys_register,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18668,bus_register,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18669,bus_to_subsys,1,rejected,-22,ownership: # must be referenced or trusted,12,U
+18670,system_root_device_release,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,7,V
+18671,bus_unregister,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+18672,bus_remove_file,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18673,bus_uevent_store,1,admitted,0,,,
+18674,drivers_probe_store,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18675,bus_find_device,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+18676,bus_rescan_devices_helper,1,rejected,-13,other: pointer store: destination is not writable,32,V
+18677,drivers_autoprobe_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18678,drivers_autoprobe_store,1,admitted,0,,,
+18679,bus_create_file,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
+18680,klist_devices_get,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18681,klist_devices_put,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18682,add_probe_files,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+18683,remove_probe_files,1,rejected,-22,ownership: # must be referenced or trusted,10,U
+18684,bus_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18685,bus_attr_show,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18686,bus_attr_store,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18687,subsys_system_register,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,V
+18688,subsys_interface_unregister,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+18689,subsys_interface_register,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+18690,driver_find,1,rejected,-22,ownership: # must be referenced or trusted,19,U
+18691,device_reprobe,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,14,V
+18692,bus_unregister_notifier,1,admitted,0,,,
+18693,bus_sort_breadthfirst,1,rejected,-22,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,31,U
+18694,bus_rescan_devices,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18695,bus_for_each_dev,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+18696,bus_register_notifier,1,admitted,0,,,
+18697,bus_get_kset,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),12,V
+18698,bus_get_dev_root,1,rejected,-13,other: pointer store: destination is not writable,17,V
+18699,bus_for_each_drv,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+18700,bus_find_device_reverse,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in bus_find_device_reverse: refused frame: non-scalar,",,V
+18701,bus_add_device,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18702,driver_override_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18703,driver_override_store,1,admitted,0,,,
