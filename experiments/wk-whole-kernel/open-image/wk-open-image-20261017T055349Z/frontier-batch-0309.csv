@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+19792,thermal_register_governors,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19793,thermal_unregister_governor,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19794,thermal_register_governor,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19795,thermal_zone_device_set_policy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19796,thermal_build_list_of_policies,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19797,thermal_governor_update_tz,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,10,V
+19798,thermal_zone_device_critical_shutdown,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19799,thermal_zone_device_critical_reboot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19800,thermal_zone_set_trip_hyst,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19801,for_each_thermal_governor,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+19802,for_each_thermal_cooling_device,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+19803,for_each_thermal_zone,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+19804,thermal_zone_get_by_id,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,34,34,V
+19805,thermal_pm_prepare,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+19806,thermal_pm_complete,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+19807,thermal_zone_device_resume,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19808,thermal_zone_create_device_groups,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19809,trip_point_type_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19810,trip_point_temp_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19811,trip_point_temp_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19812,trip_point_hyst_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19813,trip_point_hyst_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19814,mode_show.24003,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19815,mode_store.24004,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19816,offset_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19817,offset_store,1,rejected,-13,memory_bounds: access beyond BTF type bounds,17,17,V
+19818,slope_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19819,slope_store,1,rejected,-13,memory_bounds: access beyond BTF type bounds,17,17,V
+19820,integral_cutoff_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19821,integral_cutoff_store,1,rejected,-13,memory_bounds: access beyond BTF type bounds,17,17,V
+19822,k_d_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19823,k_d_store,1,rejected,-13,memory_bounds: access beyond BTF type bounds,17,17,V
+19824,k_i_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19825,k_i_store,1,rejected,-13,memory_bounds: access beyond BTF type bounds,17,17,V
+19826,k_pu_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19827,k_pu_store,1,rejected,-13,memory_bounds: access beyond BTF type bounds,17,17,V
+19828,k_po_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19829,k_po_store,1,rejected,-13,memory_bounds: access beyond BTF type bounds,17,17,V
+19830,sustainable_power_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19831,sustainable_power_store,1,rejected,-13,memory_bounds: access beyond BTF type bounds,17,17,V
+19832,available_policies_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19833,policy_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19834,policy_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19835,temp_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19836,type_show.24021,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19837,thermal_zone_destroy_device_groups,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,12,V
+19838,thermal_cooling_device_setup_sysfs,1,rejected,-13,other: cannot access ptr member __value with moff # in struct __btf_global_storage_4031 with off ,8,8,V
+19839,cur_state_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19840,cur_state_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19841,max_state_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19842,cdev_type_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19843,thermal_cooling_device_destroy_sysfs,1,admitted,0,,,,
+19844,thermal_cooling_device_stats_reinit,1,admitted,0,,,,
+19845,trip_point_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19846,weight_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19847,weight_store,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+19848,thermal_zone_for_each_trip,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+19849,for_each_thermal_trip,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+19850,thermal_trip_type_name,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),21,21,V
+19851,thermal_zone_set_trips,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19852,thermal_zone_trip_id,1,admitted,0,,,,
+19853,thermal_zone_get_temp,1,admitted,0,,,,
+19854,thermal_zone_get_slope,1,admitted,0,,,,
+19855,thermal_zone_get_offset,1,admitted,0,,,,
