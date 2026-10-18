@@ -1,0 +1,5 @@
+arm,middle_is_compiled,paired_windows,paired_ratio_median,ratio_of_medians,scope
+counted,1,16,6.076465959207406,6.1723814664356125,matched ordinary kernel-call loops; not isolated binding-only cost
+native-after,0,16,1.1382527119142134,1.1420835482207323,matched ordinary kernel-call loops; not isolated binding-only cost
+native-before,0,16,1.0055590909090908,1.066174382277762,matched ordinary kernel-call loops; not isolated binding-only cost
+priced,1,16,1.4606673588995247,1.5542902022383664,matched ordinary kernel-call loops; not isolated binding-only cost

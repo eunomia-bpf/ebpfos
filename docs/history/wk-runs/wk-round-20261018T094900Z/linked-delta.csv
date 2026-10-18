@@ -1,0 +1,11 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources,new_linked,withdrawn,new_witness,reason
+8978,bpf_get_current_pid_tgid,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,True,RT-batch-38;WK-framework-measurement;WK-kernel-call-costs,0,0,1,checked source run
+12435,nr_free_buffer_pages,mm,kernel-src/mm/page_alloc.c,False,False,False,False,P-binding-next-20261018,1,0,0,checked source run
+4550,sched_set_fifo,kernel/sched/build_policy.c,kernel-src/kernel/sched/syscalls.c,True,False,False,False,P-source-prototypes-20261018,1,0,0,checked source run
+4548,sched_set_fifo_low,kernel/sched/build_policy.c,kernel-src/kernel/sched/syscalls.c,True,False,False,False,P-source-prototypes-20261018,1,0,0,checked source run
+4725,sched_set_fifo_secondary,kernel/sched/build_policy.c,kernel-src/kernel/sched/syscalls.c,True,False,False,False,P-source-prototypes-20261018,1,0,0,checked source run
+4722,sched_setscheduler,kernel/sched/build_policy.c,kernel-src/kernel/sched/syscalls.c,True,False,False,False,P-source-prototypes-20261018,1,0,0,checked source run
+4724,sched_setscheduler_nocheck,kernel/sched/build_policy.c,kernel-src/kernel/sched/syscalls.c,True,False,False,False,P-source-prototypes-20261018,1,0,0,checked source run
+12358,vm_area_unmap_pages,mm,kernel-src/mm/vmalloc.c,False,False,False,False,P-binding-next-20261018,1,0,0,checked source run
+12354,vunmap_range,mm,kernel-src/mm/vmalloc.c,False,False,False,False,P-binding-next-20261018,1,0,0,checked source run
+12353,vunmap_range_noflush,mm,kernel-src/mm/vmalloc.c,False,False,False,False,P-binding-next-20261018,1,0,0,checked source run

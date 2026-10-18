@@ -1,0 +1,13 @@
+arm,phase,linked,windows,calls_per_window,median_ns,min_ns,max_ns,scope
+counted,0,0,16,8192,2.432861328125,2.12890625,2.4635009765625,ordinary helper-call loop; includes loop and two bracketing clock helpers
+counted,1,1,16,8192,13.2613525390625,12.89208984375,18.9017333984375,ordinary helper-call loop; includes loop and two bracketing clock helpers
+counted,2,0,16,8192,2.431640625,2.12890625,2.48779296875,ordinary helper-call loop; includes loop and two bracketing clock helpers
+native-after,0,0,16,8192,2.13629150390625,2.12890625,5.0623779296875,ordinary helper-call loop; includes loop and two bracketing clock helpers
+native-after,1,0,16,8192,2.43292236328125,2.12890625,3.3021240234375,ordinary helper-call loop; includes loop and two bracketing clock helpers
+native-after,2,0,16,8192,2.43231201171875,2.130126953125,5.8302001953125,ordinary helper-call loop; includes loop and two bracketing clock helpers
+native-before,0,0,16,8192,2.43231201171875,2.12890625,3.9613037109375,ordinary helper-call loop; includes loop and two bracketing clock helpers
+native-before,1,0,16,8192,2.291259765625,2.130126953125,3.7281494140625,ordinary helper-call loop; includes loop and two bracketing clock helpers
+native-before,2,0,16,8192,2.15087890625,2.130126953125,2.794189453125,ordinary helper-call loop; includes loop and two bracketing clock helpers
+priced,0,0,16,8192,2.447021484375,2.1302490234375,2.501220703125,ordinary helper-call loop; includes loop and two bracketing clock helpers
+priced,1,1,16,8192,3.382080078125,3.038330078125,3.7562255859375,ordinary helper-call loop; includes loop and two bracketing clock helpers
+priced,2,0,16,8192,2.3065185546875,2.12890625,5.1209716796875,ordinary helper-call loop; includes loop and two bracketing clock helpers

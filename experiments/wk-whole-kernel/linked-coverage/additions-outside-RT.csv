@@ -601,6 +601,11 @@ rt_mutex_futex_trylock,5085,kernel-src/kernel/locking/rtmutex_api.c,False,False,
 saved_cmdlines_stop,7568,kernel-src/kernel/trace/trace_sched_switch.c,False,False,False,other module,RT-gap-reserved-03
 saved_tgids_stop,7563,kernel-src/kernel/trace/trace_sched_switch.c,False,False,False,other module,RT-gap-reserved-03
 sched_clock,1252,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-03
+sched_set_fifo,4550,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-source-prototypes-20261018
+sched_set_fifo_low,4548,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-source-prototypes-20261018
+sched_set_fifo_secondary,4725,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-source-prototypes-20261018
+sched_setscheduler,4722,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-source-prototypes-20261018
+sched_setscheduler_nocheck,4724,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-source-prototypes-20261018
 serial8250_em485_start_tx,18359,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,other module,RT-gap-batch-05
 serial8250_pnp_exit,18284,kernel-src/drivers/tty/serial/8250/8250_pnp.c,False,False,False,other module,RT-gap-batch-05
 serial8250_rx_dma,18296,kernel-src/drivers/tty/serial/8250/8250.h,False,False,False,other module,RT-gap-reserved-03

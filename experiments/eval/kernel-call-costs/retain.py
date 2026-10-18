@@ -20,6 +20,8 @@ def archive(raw,build):
    if p.suffix in ['.py','.c','.csv','.md','.json']:add('repository/'+str(p.relative_to(ROOT)),p.read_bytes())
   for name in ['function_measure_report.py','function_measure.cpp','function_measure_build.py']:
    p=ROOT/'experiments/rt-live'/name;add('repository/'+str(p.relative_to(ROOT)),p.read_bytes())
+  for relative in ['runtime/measurement.py','runtime/measurement_build.py','runtime/host/function_measure.cpp']:
+   p=ROOT/relative;add('repository/'+relative,p.read_bytes())
   for p in sorted(raw.rglob('*')):
    if p.is_file()and p.name!='replay-inputs.zip':add('raw/'+str(p.relative_to(raw)),p.read_bytes())
  with zipfile.ZipFile(raw/'replay-inputs.zip')as z:

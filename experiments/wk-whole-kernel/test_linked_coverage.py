@@ -10,6 +10,10 @@ class LaneUnion(unittest.TestCase):
         ff,metrics=coverage.checked_kernel_measurement(source)
         self.assertEqual(ff[0]['execution_hits'],163840)
         self.assertIn('1.440× ordinary kernel-call loop',coverage.kernel_measurement_call_cost(source))
+        repeat=coverage.ROOT/'experiments/eval/framework-measurement'
+        if (repeat/'summary.csv').exists():
+            self.assertIn('1.461× ordinary kernel-call loop',coverage.kernel_measurement_call_cost(repeat))
+            self.assertIn('1.440–1.461× ordinary kernel-call loop',coverage.kernel_measurement_call_cost())
         for file,key,value in [('caller-targets.csv','direct_target','0'),('entry-bytes.csv','word0','0'),('call-counts.csv','calls','0')]:
             with self.subTest(file=file),tempfile.TemporaryDirectory()as d:
                 root=Path(d)/'data';shutil.copytree(source,root)

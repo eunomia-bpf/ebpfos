@@ -227,7 +227,7 @@ addition,bpf_get_attach_cookie_pe,False,False,False,RT-gap-reserved-01,former RT
 addition,bpf_get_attach_cookie_trace,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_get_attach_cookie_tracing,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_get_attach_cookie_uprobe_multi,False,False,False,RT-gap-reserved-01,former RT2230 headline
-addition,bpf_get_current_pid_tgid,False,False,False,RT-batch-38;WK-kernel-call-costs,former RT2230 headline
+addition,bpf_get_current_pid_tgid,False,False,False,RT-batch-38;WK-framework-measurement;WK-kernel-call-costs,former RT2230 headline
 addition,bpf_get_func_ip_kprobe_multi,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_get_func_ip_tracing,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_get_func_ip_uprobe_multi,False,False,False,RT-gap-reserved-01,former RT2230 headline
@@ -821,6 +821,11 @@ addition,rt_mutex_futex_trylock,False,False,False,P-binding-class-20261018,forme
 addition,saved_cmdlines_stop,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,saved_tgids_stop,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,sched_clock,False,False,False,RT-gap-reserved-03,former RT2230 headline
+addition,sched_set_fifo,True,False,False,P-source-prototypes-20261018,former RT2230 headline
+addition,sched_set_fifo_low,True,False,False,P-source-prototypes-20261018,former RT2230 headline
+addition,sched_set_fifo_secondary,True,False,False,P-source-prototypes-20261018,former RT2230 headline
+addition,sched_setscheduler,True,False,False,P-source-prototypes-20261018,former RT2230 headline
+addition,sched_setscheduler_nocheck,True,False,False,P-source-prototypes-20261018,former RT2230 headline
 addition,schedule_timeout_idle,False,False,False,RT-batch-38,former RT2230 headline
 addition,schedule_timeout_interruptible,False,False,False,RT-batch-38,former RT2230 headline
 addition,schedule_timeout_killable,False,False,False,RT-batch-38,former RT2230 headline

@@ -1096,7 +1096,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 8007,bpf_get_attach_cookie_trace,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,RT-gap-reserved-01
 8009,bpf_get_attach_cookie_tracing,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,RT-gap-reserved-01
 8006,bpf_get_attach_cookie_uprobe_multi,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,RT-gap-reserved-01
-8978,bpf_get_current_pid_tgid,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,True,RT-batch-38;WK-kernel-call-costs
+8978,bpf_get_current_pid_tgid,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,True,RT-batch-38;WK-framework-measurement;WK-kernel-call-costs
 8560,bpf_get_file_flag,kernel/bpf,kernel-src/kernel/bpf/syscall.c,False,False,False,False,RT-batch-38
 8003,bpf_get_func_ip_kprobe_multi,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,RT-gap-reserved-01
 8001,bpf_get_func_ip_tracing,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,RT-gap-reserved-01
@@ -2717,8 +2717,13 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4901,sched_get_rd,kernel/sched,kernel-src/kernel/sched/topology.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4739,sched_getaffinity,kernel/sched,kernel-src/kernel/sched/syscalls.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4396,sched_post_fork,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+4550,sched_set_fifo,kernel/sched/build_policy.c,kernel-src/kernel/sched/syscalls.c,True,False,False,False,P-source-prototypes-20261018
+4548,sched_set_fifo_low,kernel/sched/build_policy.c,kernel-src/kernel/sched/syscalls.c,True,False,False,False,P-source-prototypes-20261018
+4725,sched_set_fifo_secondary,kernel/sched/build_policy.c,kernel-src/kernel/sched/syscalls.c,True,False,False,False,P-source-prototypes-20261018
 2331,sched_set_itmt_core_prio,arch/x86/kernel,kernel-src/arch/x86/kernel/itmt.c,False,False,False,False,RT-batch-38
 2328,sched_set_itmt_support,arch/x86/kernel,kernel-src/arch/x86/kernel/itmt.c,False,False,False,False,RT-batch-38
+4722,sched_setscheduler,kernel/sched/build_policy.c,kernel-src/kernel/sched/syscalls.c,True,False,False,False,P-source-prototypes-20261018
+4724,sched_setscheduler_nocheck,kernel/sched/build_policy.c,kernel-src/kernel/sched/syscalls.c,True,False,False,False,P-source-prototypes-20261018
 4368,sched_task_on_rq,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4455,sched_update_scaling,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4329,schedule,kernel/sched,kernel-src/kernel/sched/core.c,True,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364

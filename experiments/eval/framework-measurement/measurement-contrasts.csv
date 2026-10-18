@@ -1,0 +1,5 @@
+arm,workload,middle_is_compiled,paired_jobs,paired_ratio_median,ratio_of_medians,scope
+counted,kernel,1,16,1.0066681401645847,1.0122812448672431,"same argv; middle versus faster native neighbors; subprocess wall,not binding-only cost"
+native-after,kernel,0,16,1.0131214049009283,1.0099334376488764,"same argv; middle versus faster native neighbors; subprocess wall,not binding-only cost"
+native-before,kernel,0,16,1.0276321479352415,1.0088432362177646,"same argv; middle versus faster native neighbors; subprocess wall,not binding-only cost"
+priced,kernel,1,16,1.012026241722058,0.9987937336123045,"same argv; middle versus faster native neighbors; subprocess wall,not binding-only cost"

@@ -15,3 +15,5 @@ Five earlier diagnostic guests arepreserved separately underraw/kvm andexcluded 
 The [archived reader](independent-readback.csv) reproduces all17 primary tables byte-identically withzero compiler/KVM calls;1,481 consumed/raw/derived-source members read back. No canonical IR,BTF orimage enters the archive. The per-subprogram verdict table isalso compressed inraw. Build/older raw retirement follows the evidence push.
 
 The first publication check refuses three metadata CSVs written with CRLF. [Check](publication-check.csv) andraw publication-crlf-refusal.json.gz preserve the host error;normalizing those owned tables toLF changes no consumed binary orKVM result. The repaired publisher keeps the census running across this refusal.
+
+After pushed analysis andkey CSV readback,[retirement](retirement.csv) removes69,701,632 allocated regular-file bytes of this closed build andolder cost-aware raw payload. Both original extracted root andfinal compiled object remain compressed;all17 primary tables replay after deletion. Latest two full scoped payloads arenamed measurement/kernel-call cost;older scoped raw isZIP-only. Active census/canonical inputs areuntouched.

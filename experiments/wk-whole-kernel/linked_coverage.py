@@ -95,6 +95,16 @@ def checked_kernel_measurement(directory):
     return functions,dict(checked_measurement_jobs=len(windows),entry_word_checks=len(words),normal_restored=2,forced_failure_guests=0,compiled_calls=compiled_calls)
 
 def kernel_measurement_call_cost(directory=None):
+    if directory is None:
+        directories=[p.parent for p in sorted((ROOT/'experiments/eval').glob('*/kernel-contrasts.csv'))if (p.parent/'summary.csv').exists()]
+        ratios=[]
+        for path in directories:
+            checked_kernel_measurement(path)
+            priced=[r for r in rows(path/'kernel-contrasts.csv')if r['arm']=='priced'];assert len(priced)==1
+            ratios.append(float(priced[0]['paired_ratio_median']))
+        if not ratios:return None
+        span=f'{min(ratios):.3f}–{max(ratios):.3f}'if len(ratios)>1 else f'{ratios[0]:.3f}'
+        return f'PID getter {span}× ordinary kernel-call loop; binding unmeasured'
     directory=directory or ROOT/'experiments/eval/kernel-call-costs'
     if not(directory/'summary.csv').exists():return None
     checked_kernel_measurement(directory)

@@ -27,3 +27,8 @@ For each metric row compare the actual source, pass order, object and caller con
 [source less admissions](source-less-admissions.md), [native caller bridges](native-caller-bridges.md), [measurement identity drift](measurement-identity-drift.md).
 
 The diagnostic target/order recurrence is recorded separately in [target triple before a specific pass](target-triple-before-specific-pass.md).
+
+
+The October18 [shared measurement relocation](../../experiments/eval/framework-measurement/analysis.md) removes another duplicated control path:client,builder,reader andfour-arm runner live inruntime/,with thin compatibility entry points. The relocated C++ client andcompatibility translation unit reproduce the actual previously executed binary byte for byte;12 earlier RAW/MONOTONIC tables reproduce exactly. Four fresh shared-CLI KVM boots then execute240 checked batches,with real named target admission,entry restoration and163,840 counted compiled calls. This establishes the measured global named subset,not per-process evolution orall-eBPF closure. New ratio1.461 versus1.440 withidentical client iswindow/copy variation,not relocation speedup.
+
+The first aggregate reader check inthat relocation refuses a session-launch plan where the coverage reader expects a workload plan(functions/rounds). The exact actually consumed inner plan isalready archived;publishing it asplan.json andthe outer launcher assession.json repairs the metadata join. Both initial host failure andlater pass remain in the same raw;no KVM output ischanged.

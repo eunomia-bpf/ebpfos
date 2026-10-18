@@ -49,7 +49,7 @@ bytes match.
 `--sample-size N` enables the existing removable entry counters for at most
 16 entries. `--runtime-out` retains a second measurement without overwriting
 the preceding run. Counts establish which compiled entries execute; they do
-not measure per-call latency. The shared runtime's timing tools remain the
+not measure per-call latency. The shared runtime's [measurement tools](MEASUREMENT.md) are the
 cost interface. Linking a set uses successive named switch points; it does
 not imply an atomic multi-function switch or reversal of workload data effects.
 

@@ -312,6 +312,13 @@ P-sibling-parameter-contracts-20261018,decoded_nonzero_targets,16
 P-sibling-parameter-contracts-20261018,controller_errors,0
 P-sibling-parameter-contracts-20261018,normal_restored,2
 P-sibling-parameter-contracts-20261018,failure_restored,2
+P-source-prototypes-20261018,functions,5
+P-source-prototypes-20261018,entry_byte_checks,25
+P-source-prototypes-20261018,decoded_nonzero_targets,10
+P-source-prototypes-20261018,controller_errors,0
+P-source-prototypes-20261018,normal_restored,5
+P-source-prototypes-20261018,named_workload_windows,6
+P-source-prototypes-20261018,forced_failure_guests,0
 P-variadic-bulk-20261018,functions,41
 P-variadic-bulk-20261018,entry_byte_checks,410
 P-variadic-bulk-20261018,decoded_nonzero_targets,328
@@ -474,6 +481,11 @@ RT-unshare,primary_guests,3
 RT-unshare,diagnostic_guests,1
 RT-unshare,timing_samples,0
 RT-unshare,native_control_rows_are_not_equivalence_proof,True
+WK-framework-measurement,checked_measurement_jobs,240
+WK-framework-measurement,entry_word_checks,22
+WK-framework-measurement,normal_restored,2
+WK-framework-measurement,forced_failure_guests,0
+WK-framework-measurement,compiled_calls,163840
 WK-kernel-call-costs,checked_measurement_jobs,240
 WK-kernel-call-costs,entry_word_checks,22
 WK-kernel-call-costs,normal_restored,2

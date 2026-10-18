@@ -1,5 +1,7 @@
 # Component runtime algorithms
 
+The shared entry point is `python3 tools/rt.py`: [source compilation andnamed linking](SOURCE.md), then [matched workload measurement](MEASUREMENT.md). Measurement uses the same public named controller andprepared objects;the client,builder,reader andfixed four-arm runner live here. The sections below retain the separately scoped compiled-runtime algorithms andtheir evidence.
+
 `compiled/link.c` is the first product runtime policy compiled by the
 project's LLVM pipeline into admitted eBPF. It scans publication-time export
 metadata by symbol, BTF prototype and interface layout versions, refuses

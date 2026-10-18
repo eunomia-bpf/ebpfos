@@ -4,16 +4,16 @@ import csv,gzip,importlib.util,json,re,statistics,subprocess,sys,tempfile,zipfil
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('measure',ROOT/'experiments/rt-live/function_measure_report.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 TARGET='bpf_get_current_pid_tgid'
-def report(raw,out):
+def report(raw,out,execution='matched'):
  with tempfile.TemporaryDirectory()as d:
-  view=Path(d);(view/'kvm').symlink_to(raw/'matched');(view/'consumed-inputs.zip').symlink_to(raw/'consumed-inputs.zip')
+  view=Path(d);(view/'kvm').symlink_to(raw/execution);(view/'consumed-inputs.zip').symlink_to(raw/'consumed-inputs.zip')
   result=m.report(view,out)
  with zipfile.ZipFile(raw/'consumed-inputs.zip')as z:site=json.loads(z.read('build/catalog.json'))[0]['site']
  address=int(site['entry_address'])%(1<<64)
  calls=[];targets=[];entries=[];loads=[];checks=[];subprograms=[];contexts=[]
- for b in sorted((raw/'matched').iterdir()):
+ for b in sorted((raw/execution).iterdir()):
   if not b.is_dir():continue
-  command=json.loads(gzip.decompress((raw/'matched'/(b.name+'-command.json.gz')).read_bytes()));argv=command['argv']
+  command=json.loads(gzip.decompress((raw/execution/(b.name+'-command.json.gz')).read_bytes()));argv=command['argv']
   contexts.append(dict(arm=b.name,image_sha256=command['image_sha256'],cpus=argv[argv.index('-smp')+1],memory_MiB=argv[argv.index('-m')+1],clock='CLOCK_MONOTONIC',scope='same retained L1 Linux image; unchanged verifier budgets'))
   for r in m.rows(b/'measurement-jobs.csv.gz'):
    prefix=b/('job-'+r['job']);tag=dict(arm=b.name,job=r['job'],round=r['round'],phase=r['phase'],linked=r['linked'],warmup=r['warmup'])
@@ -46,7 +46,7 @@ def report(raw,out):
    entries.append(dict(arm=b.name,**r))
   for p in sorted((b/'server').glob('*.load-attempts.csv.gz')):
    for r in m.rows(p):assert r['load_rc']=='0';loads.append(dict(arm=b.name,file=p.name,**r))
- counted=raw/'matched/counted';counts=m.rows(counted/'call-counts.csv.gz')
+ counted=raw/execution/'counted';counts=m.rows(counted/'call-counts.csv.gz')
  assert all(r['function']==TARGET and r['version']=='1'for r in counts)
  total=sum(int(r['calls'])for r in counts);assert total==4*5*8192
  assert all(r['rc']=='0'for r in m.rows(counted/'sample-attachments.csv.gz'))
