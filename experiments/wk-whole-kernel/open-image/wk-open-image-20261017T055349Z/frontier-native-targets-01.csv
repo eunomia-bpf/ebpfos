@@ -96,6 +96,7 @@ rb_event_length,8,P
 rcu_barrier,8,P
 rw_verify_area,8,P
 start_tty,8,P
+sysfs_emit_at,8,P
 tnum_strn,8,P
 __apply_to_page_range,7,P
 __nbcon_atomic_flush_pending,7,P
@@ -124,7 +125,6 @@ send_pcc_cmd,7,P
 set_console,7,P
 sysctl_head_finish,7,P
 sysctl_head_grab,7,P
-sysfs_emit_at,7,P
 trace_event_trigger_enable_disable,7,P
 uart_update_mctrl,7,P
 want_pages_array,7,P
@@ -138,6 +138,8 @@ __queue_work,6,P
 __sha256_final,6,P
 __shmem_file_setup,6,P
 alloc_and_copy_ftrace_hash,6,P
+atkbd_attr_set_helper,6,P
+atkbd_set_device_attrs,6,P
 bpf_link_free,6,P
 btf_type_id_resolve,6,P
 class_register,6,P
@@ -283,6 +285,9 @@ acpi_walk_resources,4,P
 acquire_reference_state,4,P
 apic_update_irq_cfg,4,P
 arch_stack_walk,4,P
+atkbd_activate,4,P
+atkbd_select_set,4,P
+atkbd_set_keycode_table,4,P
 attribute_container_remove_attrs,4,P
 battery_hook_unregister,4,P
 bpf_add_kfunc_desc,4,P
@@ -321,6 +326,7 @@ d_walk,4,P
 dbg_pnp_show_option,4,P
 desc_read,4,P
 desc_update_last_finalized,4,P
+devm_kmalloc,4,P
 do_trap,4,P
 early_iounmap,4,P
 ebpfos_binding_put,4,P
@@ -475,6 +481,7 @@ apply_range_set_cb,3,P
 arena_free_pages,3,P
 assign_vector_locked,3,P
 async_schedule_node_domain,3,P
+atkbd_reset_state,3,P
 attach_type_to_prog_type,3,P
 bit_wait,3,P
 bpf_adj_branches,3,P
@@ -530,7 +537,6 @@ ct_nmi_exit,3,P
 device_for_each_child_reverse,3,P
 device_match_name,3,P
 devm_action_release,3,P
-devm_kmalloc,3,P
 dname_to_vma_addr,3,P
 do_compute_shiftstate,3,P
 do_faccessat,3,P
@@ -576,6 +582,7 @@ ftrace_update_ops,3,P
 function_trace_call,3,P
 futex_private_hash_put,3,P
 futex_unqueue,3,P
+fwnode_property_read_bool,3,P
 gcd,3,P
 get_branch_type,3,P
 get_push_task,3,P
@@ -917,6 +924,9 @@ arch_vma_name,2,P
 arena_alloc_pages,2,P
 array_map_alloc,2,P
 async_run_entry_fn,2,P
+atkbd_probe,2,P
+atkbd_set_leds,2,P
+atkbd_set_repeat_rate,2,P
 attribute_container_add_attrs,2,P
 attribute_container_device_trigger,2,P
 auxiliary_device_init,2,P
@@ -1137,6 +1147,7 @@ ec_guard,2,P
 emit_insn_suffix_SIB,2,P
 enable_step,2,P
 enqueue_pushable_task,2,P
+erase_effect,2,P
 eval_replace,2,P
 event_filter_pid_sched_switch_probe_post,2,P
 event_filter_pid_sched_switch_probe_pre,2,P
@@ -1214,7 +1225,6 @@ fwnode_graph_get_port_parent,2,P
 fwnode_graph_remote_available,2,P
 fwnode_links_purge_consumers,2,P
 fwnode_property_match_string,2,P
-fwnode_property_read_bool,2,P
 generic_fadvise,2,P
 generic_smp_call_function_single_interrupt,2,P
 get_active_temp,2,P
@@ -1492,6 +1502,7 @@ serial8250_setup_port,2,P
 serial8250_timeout,2,P
 serial8250_unregister_port,2,P
 serial_do_unlink,2,P
+serio_unregister_driver,2,P
 set_cpus_allowed_common,2,P
 set_tracefs_inode_owner,2,P
 set_tracer_flag,2,P
@@ -1869,6 +1880,7 @@ __reg_deduce_bounds,1,P
 __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
 __serial8250_isa_init_ports,1,P
+__serio_register_driver,1,P
 __setparam_dl,1,P
 __setup_pebs_counter_group,1,P
 __sg_alloc_table,1,P
@@ -2176,6 +2188,16 @@ assign_cpus_to_groups,1,P
 assign_managed_vector,1,P
 assign_scalar_id_before_mov,1,P
 async_schedule_dev_nocall,1,P
+atkbd_event_work,1,P
+atkbd_pre_receive_byte,1,P
+atkbd_receive_byte,1,P
+atkbd_schedule_event_work,1,P
+atkbd_set_extra,1,P
+atkbd_set_force_release,1,P
+atkbd_set_scroll,1,P
+atkbd_set_set,1,P
+atkbd_set_softraw,1,P
+atkbd_set_softrepeat,1,P
 attribute_container_add_device,1,P
 attribute_container_device_trigger_safe,1,P
 attribute_container_register,1,P
@@ -3944,6 +3966,7 @@ topology_add_dev,1,P
 topology_get_logical_id,1,P
 topology_remove_dev,1,P
 total_mapping_size,1,P
+touchscreen_set_params,1,P
 tp_perf_event_destroy,1,P
 trace_alloc_tgid_map,1,P
 trace_array_destroy,1,P
@@ -4121,6 +4144,7 @@ vgacon_adjust_height,1,P
 vgacon_cursor,1,P
 vgacon_set_cursor_size,1,P
 visual_init,1,P
+vivaldi_function_row_physmap_show,1,P
 vm_flags_set,1,P
 vm_flags_set.13568,1,P
 vm_insert_page,1,P
