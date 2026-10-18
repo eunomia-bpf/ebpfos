@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+4505,sched_balance_find_dst_cpu,1,rejected,-7,no_diagnostic,915,915,V
+4506,choose_idle_cpu,1,admitted,0,,,,
+4507,select_idle_core,1,admitted,0,,,,
+4508,cpu_util,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,8,V
+4509,__sched_balance_update_blocked_averages,1,rejected,-22,ownership: # must be referenced or trusted,39,39,U
+4510,sched_balance_rq,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,12,V
+4511,update_group_capacity,1,rejected,-13,other: pointer store: destination is not writable,37,37,V
+4512,sched_use_asym_prio,1,not_checked,-22,other: # type=scalar expected=fp,,6,V
+4513,can_migrate_task,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4514,detach_task,1,rejected,-22,ownership: # must be referenced or trusted,34,34,U
+4515,need_active_balance,1,admitted,0,,,,
+4516,active_load_balance_cpu_stop,1,rejected,-13,memory_bounds: access beyond BTF type bounds,117,117,V
+4517,__do_trace_sched_cpu_capacity_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,V
+4518,pick_next_entity,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4519,set_preempt_buddy,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,4,V
+4520,update_protect_slice,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,6,V
+4521,__do_trace_sched_util_est_cfs_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4522,requeue_delayed_entity,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4523,place_entity,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4524,update_curr_common,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+4525,__setparam_fair,1,admitted,0,,,,
+4526,__update_idle_core,1,rejected,-13,other: pointer store: destination is not writable,107,107,V
+4527,cpu_util_cfs,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,8,8,V
+4528,cpu_util_cfs_boost,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,8,8,V
+4529,effective_cpu_util,1,admitted,0,,,,
+4530,sched_cpu_util,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,9,9,V
+4531,fair_server_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4532,fair_server_pick_task,1,admitted,0,,,,
+4533,update_max_interval,1,admitted,0,,,,
+4534,sched_balance_trigger,1,admitted,0,,,,
+4535,init_cfs_rq,1,admitted,0,,,,
+4536,print_cfs_stats,1,admitted,0,,,,
+4537,init_sched_fair_class,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,86,86,V
+4538,sched_balance_softirq,1,rejected,-13,other: pointer store: destination is not writable,125,125,V
+4539,yield_to,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4540,yield,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4541,do_sched_yield,1,admitted,0,,,,
+4542,task_cputime_adjusted,1,admitted,0,,,,
+4543,cputime_adjust,1,admitted,0,,,,
+4544,set_user_nice,1,admitted,0,,,,
+4545,sched_setattr_nocheck,1,admitted,0,,,,
+4546,__sched_setscheduler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4547,__checkparam_dl,1,admitted,0,,,,
+4548,check_same_owner,1,admitted,0,,,,
+4549,task_rq_unlock.4934,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+4550,sched_dl_overflow,1,rejected,-22,ownership: # must be referenced or trusted,52,52,U
+4551,__setparam_dl,1,admitted,0,,,,
+4552,dl_rq_change_utilization,1,rejected,-22,ownership: # must be referenced or trusted,56,56,U
+4553,sched_set_normal,1,admitted,0,,,,
+4554,sched_set_fifo_low,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4555,_sched_setscheduler,1,not_checked,-22,other: # type=scalar expected=fp,,11,V
+4556,sched_set_fifo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4557,play_idle_precise,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4558,idle_inject_timer_fn,1,admitted,0,,,,
+4559,do_idle,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+4560,default_idle_call,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4561,call_cpuidle,1,admitted,0,,,,
+4562,cpu_idle_poll,1,admitted,0,,,,
+4563,arch_cpu_idle_exit,1,admitted,0,,,,
+4564,trace_cpu_idle,1,admitted,0,,,,
+4565,__do_trace_cpu_idle,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,V
+4566,cond_tick_broadcast_enter,1,admitted,0,,,,
+4567,cond_tick_broadcast_exit,1,admitted,0,,,,
+4568,__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
