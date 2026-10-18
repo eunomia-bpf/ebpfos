@@ -4,21 +4,21 @@ hint-able,2,other: pointer store: destination is not writable,98,U,98,0
 hint-able,3,pointer_provenance: # invalid mem access 'scalar',72,U,72,0
 hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,60,V,60,0
 hint-able,5,other: # cannot write into rdonly_untrusted_mem,41,U,41,0
-hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,32,U,32,0
-hint-able,7,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",32,V,32,0
-hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",31,V,0,31
-hint-able,9,btf_metadata: pointer store: stored value is not a BTF pointer,29,U,29,0
-hint-able,10,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",28,U,28,0
+hint-able,6,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",33,V,33,0
+hint-able,7,field_authority: pointer store: field authority missing for func## type=# off=# size=#,32,U,32,0
+hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,31,U,31,0
+hint-able,9,"memory_bounds: invalid access to map value, value_size=# off=# size=#",31,V,0,31
+hint-able,10,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",29,U,29,0
 hint-able,11,offset_bounds: value -# makes ptr_ pointer be out of bounds,15,V,15,0
 hint-able,12,pointer_provenance: # invalid mem access '<symbol>',14,V,14,0
 hint-able,13,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,12,V,12,0
-hint-able,14,caller_contract: context range crosses permission region,5,U,0,5
-hint-able,15,caller_contract: nonnegative scalar bound missing,5,V,0,5
-hint-able,16,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V,5,0
-hint-able,17,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,5,V,5,0
-hint-able,18,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,5,V,5,0
-hint-able,19,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size #,4,V,4,0
-hint-able,20,pointer_provenance: Possibly NULL pointer passed to trusted arg#,4,V,4,0
+hint-able,14,pointer_provenance: Possibly NULL pointer passed to trusted arg#,9,V,9,0
+hint-able,15,caller_contract: context range crosses permission region,5,U,0,5
+hint-able,16,caller_contract: nonnegative scalar bound missing,5,V,0,5
+hint-able,17,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V,5,0
+hint-able,18,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,5,V,5,0
+hint-able,19,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,5,V,5,0
+hint-able,20,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size #,4,V,4,0
 hint-able,21,btf_prototype: arg## scalar exceeds declared maximum #,3,V,3,0
 hint-able,22,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V,3,0
 hint-able,23,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,V,2,0
@@ -38,15 +38,15 @@ not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: 
 not hint-able,5,unresolved_symbol: unresolved extern or call binding,88,P,0,88
 not hint-able,6,other: # type=scalar expected=fp,78,P/V,63,15
 not hint-able,7,pointer_provenance: Possibly NULL pointer passed to trusted arg#,69,P/WK,69,0
-not hint-able,8,caller_contract: BTF object/offset requirement not met,41,WK/V,0,41
-not hint-able,9,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],31,P,0,31
+not hint-able,8,caller_contract: BTF object/offset requirement not met,42,WK/V,0,42
+not hint-able,9,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],34,P,0,34
 not hint-able,10,memory_bounds: access beyond BTF type bounds,27,U,27,0
 not hint-able,11,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",24,V,0,24
 not hint-able,12,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,23,U,23,0
 not hint-able,13,return_abi: At subprogram exit the register # is not a scalar value (ptr_),22,V,22,0
-not hint-able,14,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,18,P,18,0
-not hint-able,15,ownership: Unreleased reference id=# alloc_insn=#,12,U,12,0
-not hint-able,16,other: arg# expected pointer to func,11,SC,11,0
+not hint-able,14,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,19,P,19,0
+not hint-able,15,other: arg# expected pointer to func,12,SC,12,0
+not hint-able,16,ownership: Unreleased reference id=# alloc_insn=#,12,U,12,0
 not hint-able,17,native_argument: kernel function <symbol> args## pointer type PTR  is not supported,10,P,10,0
 not hint-able,18,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),10,V,10,0
 not hint-able,19,return_abi: At subprogram exit the register # is not a scalar value (map_value),5,V,5,0
