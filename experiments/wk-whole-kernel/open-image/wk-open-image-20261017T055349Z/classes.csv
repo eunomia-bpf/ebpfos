@@ -1,34 +1,34 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,2267,P
-native-boundary,2231,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1877,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1756,U
-ownership: # must be referenced or trusted,920,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,896,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,858,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,2269,P
+native-boundary,2240,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1880,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1757,U
+ownership: # must be referenced or trusted,921,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,902,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,859,V
 pointer_provenance: # invalid mem access 'scalar',446,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),358,V
-other: pointer store: destination is not writable,229,V
-codegen: unsupported argument ABI,187,V
+other: pointer store: destination is not writable,231,V
+codegen: unsupported argument ABI,199,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",178,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",143,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",145,V
 other: # type=scalar expected=fp,143,V
 memory_bounds: access beyond BTF type bounds,135,V
 unresolved_symbol: unresolved extern or call binding,123,P
+other: # cannot write into rdonly_untrusted_mem,112,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,111,U
-other: # cannot write into rdonly_untrusted_mem,111,V
 btf_metadata: pointer store: stored value is not a BTF pointer,107,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",102,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",96,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",105,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",98,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,86,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",83,V
 ownership: Unreleased reference id=# alloc_insn=#,80,U
-pointer_provenance: Possibly NULL pointer passed to trusted arg1,68,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,69,V
 other: # is ptr_<type> invalid negative access: off=-#,65,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,54,SC
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,47,V
-pointer_provenance: # invalid mem access '<symbol>',43,V
+pointer_provenance: # invalid mem access '<symbol>',44,V
 verifier_limit: The sequence of # jumps is too complex.,39,U
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,37,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),35,V
@@ -91,6 +91,7 @@ other: kernel function sized_strscpy args## pointer type INT char is not support
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,5,V
 verifier_limit: BPF program is too large. Processed # insn,5,U
 codegen: unsupported LLVM opcode,4,U
+"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",4,V
 "native-boundary: {""native_constant_formals"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forw",4,V
 "native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",4,V
@@ -104,7 +105,6 @@ btf_prototype: arg## scalar exceeds declared maximum #,3,V
 codegen: only small returns supported,3,V
 codegen: unsupported dynamic stack allocation,3,U
 lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,3,U
-"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",3,V
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V
 other: # pointer |= pointer prohibited,3,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",3,V
@@ -1241,6 +1241,7 @@ native-boundary: native inline variable__ffs in amd_pstate_change_mode_without_d
 "native-boundary: native inline variable__ffs in cpuhp_report_idle_dead: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline variable__ffs in cpuhp_sysfs_init: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline variable__ffs in cpuidle_unregister: refused frame: non-scalar, computationa",1,V
+"native-boundary: native inline variable__ffs in cpumask_any_and_distribute: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline variable__ffs in dequeue_rt_stack: refused frame: non-scalar, computational ",1,U
 "native-boundary: native inline variable__ffs in dl_task_offline_migration: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline variable__ffs in find_random_bit: refused frame: non-scalar, computational o",1,V
@@ -1362,6 +1363,7 @@ other: kernel function strstr args## pointer type INT char is not supported,1,V
 other: kernel function text_poke_copy args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function trace_seq_puts args## pointer type INT char is not supported,1,V
+other: kernel function vsnprintf args## pointer type INT char is not supported,1,V
 other: math between mem pointer and # is not allowed,1,V
 other: same insn cannot be used with different pointers,1,V
 other: variable ? access var_off=(#; #) disallowed,1,V
