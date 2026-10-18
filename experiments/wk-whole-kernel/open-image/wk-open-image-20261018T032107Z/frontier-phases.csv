@@ -1,27 +1,31 @@
 phase,cause,functions,owner
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,29,P
-compile,native-boundary: outside original function lacks a checked native binding,9,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,31,P
+compile,native-boundary: outside original function lacks a checked native binding,21,P
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,2,V
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1,U
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,2,U
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,65,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,69,V
 compiled load,other: # type=scalar expected=fp,16,V
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,9,V
+compiled load,ownership: # must be referenced or trusted,9,U
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,7,V
-compiled load,other: pointer store: destination is not writable,5,V
-compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",4,V
-compiled load,other: pointer store: stored value is untrusted or expired,4,V
-compiled load,ownership: # must be referenced or trusted,4,U
-compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),3,V
+compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",6,V
+compiled load,other: pointer store: destination is not writable,6,V
+compiled load,memory_bounds: access beyond BTF type bounds,5,V
+compiled load,other: pointer store: stored value is untrusted or expired,5,V
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),4,V
+compiled load,other: # is ptr_<type> invalid negative access: off=-#,2,V
 compiled load,other: arg1 expected pointer to func,2,V
 compiled load,other: kernel function strlen args## pointer type INT char is not supported,2,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,2,V
-compiled load,memory_bounds: access beyond BTF type bounds,1,V
+compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),1,V
 compiled load,memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,1,V
+compiled load,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
+compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",1,V
 compiled load,other: # is not a scalar,1,V
-compiled load,other: # is ptr_<type> invalid negative access: off=-#,1,V
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,V
+compiled load,other: arg2 expected pointer to func,1,V
 compiled load,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 compiled load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,1,V
 compiled load,pointer_provenance: # invalid mem access 'scalar',1,V
