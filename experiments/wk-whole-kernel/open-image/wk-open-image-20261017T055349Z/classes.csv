@@ -1,16 +1,16 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,2232,P
-native-boundary,2207,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1852,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,2250,P
+native-boundary,2214,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1865,V
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1756,U
 ownership: # must be referenced or trusted,920,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,895,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,896,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,857,V
-pointer_provenance: # invalid mem access 'scalar',439,V
+pointer_provenance: # invalid mem access 'scalar',445,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),358,V
-other: pointer store: destination is not writable,228,V
-codegen: unsupported argument ABI,183,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",176,V
+other: pointer store: destination is not writable,229,V
+codegen: unsupported argument ABI,186,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",177,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",142,V
 other: # type=scalar expected=fp,142,V
 memory_bounds: access beyond BTF type bounds,135,V
@@ -18,11 +18,11 @@ unresolved_symbol: unresolved extern or call binding,123,P
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,111,U
 other: # cannot write into rdonly_untrusted_mem,111,V
 btf_metadata: pointer store: stored value is not a BTF pointer,107,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",101,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",102,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",96,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,86,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",83,V
-ownership: Unreleased reference id=# alloc_insn=#,76,U
+ownership: Unreleased reference id=# alloc_insn=#,79,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,68,V
 other: # is ptr_<type> invalid negative access: off=-#,64,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,53,SC
@@ -42,15 +42,15 @@ assembly: pointer exchange requires source alignment and typed pointer storage,3
 return_abi: At subprogram exit the register # is not a scalar value (map_value),28,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),27,V
 lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,24,U
+offset_bounds: math between mem pointer and register with unbounded min value is not allowed,23,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,22,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,22,V
-offset_bounds: math between mem pointer and register with unbounded min value is not allowed,21,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,20,U
 other: # is not a scalar,20,V
 pointer_provenance: # bitwise operator &= on pointer prohibited,17,V
+return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),17,V
 btf_metadata: pointer store: incompatible BTF pointee,16,V
 other: pointer store: immediate is not a nullable null pointer,16,V
-return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),16,V
 offset_bounds: value -# makes mem pointer be out of bounds,15,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),15,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),15,V
@@ -459,6 +459,7 @@ native-boundary: native inline arch_atomic_fetch_add in ebpfos_binding_alloc_bpf
 "native-boundary: native inline arch_atomic_fetch_add in eject_store: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline arch_atomic_fetch_add in filemap_fault: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline arch_atomic_fetch_add in futex_wake_mark: refused frame: non-scalar, computa",1,V
+"native-boundary: native inline arch_atomic_fetch_add in hid_device_release: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline arch_atomic_fetch_add in kref_put: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline arch_atomic_fetch_add in map_files_d_revalidate: refused frame: non-scalar, ",1,V
 "native-boundary: native inline arch_atomic_fetch_add in mounts_open_common: refused frame: non-scalar, comp",1,V

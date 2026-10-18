@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+20304,hid_set_group,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20305,hid_match_device,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20306,hid_open_report,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20307,hid_hw_start,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20308,hid_connect,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20309,hid_match_one_id,1,admitted,0,,,
+20310,fetch_item,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,22,V
+20311,hid_setup_resolution_multiplier,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20312,hid_parser_main,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20313,hid_parser_global,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20314,hid_parser_local,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20315,hid_parser_reserved,1,admitted,0,,,
+20316,hid_add_usage,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20317,hid_concatenate_last_usage_page,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+20318,hid_add_field,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20319,hid_register_report,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",40,V
+20320,hid_scan_main,0,not_compiled,,native-boundary,,V
+20321,new_id_store,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20322,report_descriptor_read,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,133,V
+20323,modalias_show.24599,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20324,hid_validate_values,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20325,hid_unregister_driver,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20326,__bus_removed_driver,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20327,hid_set_field,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20328,s32ton,1,admitted,0,,,
+20329,hid_safe_input_report,0,not_compiled,,codegen: unsupported argument ABI,,V
+20330,__hid_input_report,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20331,hid_report_raw_event,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20332,hid_field_extract,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20333,hid_process_event,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20334,hid_input_array_field,0,not_compiled,,native-boundary,,V
+20335,hid_parse_report,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',95,V
+20336,hid_output_report,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20337,hid_match_id,0,not_compiled,,native-boundary,,V
+20338,hid_input_report,0,not_compiled,,codegen: unsupported argument ABI,,V
+20339,hid_hw_stop,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20340,hid_hw_request,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20341,__hid_request,0,not_compiled,,codegen: unsupported argument ABI,,V
+20342,hid_hw_raw_request,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',42,V
+20343,hid_hw_output_report,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',14,V
+20344,hid_hw_open,1,admitted,0,,,
+20345,hid_hw_close,1,admitted,0,,,
+20346,hid_find_field,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,214,U
+20347,hid_destroy_device,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,V
+20348,hid_compare_device_paths,1,admitted,0,,,
+20349,hid_check_keys_pressed,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,152,U
+20350,hid_allocate_device,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20351,hid_device_release,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in hid_device_release: refused frame: non-scalar, comp",,V
+20352,hiddev_free,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20353,hid_alloc_report_buf,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),24,V
+20354,hid_add_device,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20355,__initstub__kmod_hid__449_3228_hid_init6,0,not_compiled,,native-boundary,,V
+20356,hid_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20357,__hid_register_driver,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20358,__hid_bus_driver_added,0,not_compiled,,native-boundary,,V
+20359,__hid_bus_reprobe_drivers,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20360,__hid_hw_raw_request,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',56,V
+20361,__hid_hw_output_report,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',20,V
+20362,hidinput_reset_resume,0,not_compiled,,native-boundary,,V
+20363,hidinput_change_resolution_multipliers,0,not_compiled,,native-boundary,,V
+20364,__hidinput_change_resolution_multipliers,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20365,hidinput_report_event,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',16,V
+20366,hidinput_get_led_field,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,189,U
+20367,hidinput_disconnect,1,rejected,-13,other: pointer store: destination is not writable,19,V
