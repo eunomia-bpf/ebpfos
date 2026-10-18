@@ -64,6 +64,43 @@ def named_measurement_call_cost(directory=None):
     assert len(priced)==1 and int(priced[0]['paired_windows'])==16
     return f'munmap {float(priced[0]["paired_ratio_median"]):.3f}× syscall via named link; binding unmeasured'
 
+def checked_kernel_measurement(directory):
+    """Named N/C/N measurement scope; no forced-failure or atomicity claim."""
+    plan=json.loads((directory/'plan.json').read_text());names=set(plan['functions']);assert len(names)==1
+    runs=rows(directory/'measurement-runs.csv');assert {r['arm']for r in runs}=={'native-before','counted','priced','native-after'}
+    assert all(r['errors']=='0'and r['clock']==plan['clock']for r in runs)
+    windows=rows(directory/'kernel-windows.csv');targets=rows(directory/'caller-targets.csv')
+    expected=4*plan['rounds']*3*(plan['samples']+plan['warmups']);assert len(windows)==len(targets)==expected
+    assert all(r['first_value']==r['last_value']==r['expected_first']==r['expected_last']and r['backwards']=='0'and r['clock']==plan['clock']for r in windows)
+    admitted=rows(directory/'per-subprogram.csv')
+    assert all(any(r['arm']==arm and r['function']==name and r['own_body_admitted']in TRUE for r in admitted)for arm in ['counted','priced']for name in names)
+    counts=rows(directory/'call-counts.csv');hits=Counter()
+    for r in counts:assert r['function']in names and r['version']=='1';hits[r['function']]+=int(r['calls'])
+    compiled_calls=sum(int(r['calls'])for r in windows if r['arm']=='counted'and r['linked']=='1');assert sum(hits.values())==compiled_calls>0
+    words=rows(directory/'entry-bytes.csv');functions=[]
+    for name in sorted(names):
+        selected=[r for r in words if r['function']==name]
+        for arm in ['counted','priced']:
+            own=[r for r in selected if r['arm']==arm];assert own and own[-1]['target']=='0'
+            assert len({(r['word0'],r['word1'])for r in own if r['target']=='0'})==1
+            assert any(int(r['target'])for r in own)
+        for r in selected:
+            assert r['matched']in TRUE
+            if int(r['target']):
+                word=int(r['word0']).to_bytes(8,'little');assert word[0]==0xe9
+                assert int(r['trace_address'])+5+int.from_bytes(word[1:5],'little',signed=True)==int(r['target'])
+        native={int(r['trace_address'])-4 for r in selected};assert len(native)==1
+        assert all(int(r['direct_target'])in native and r['static_calls_to_target']=='2'for r in targets)
+        functions.append(dict(function=name,module='',execution_hits=hits[name]))
+    return functions,dict(checked_measurement_jobs=len(windows),entry_word_checks=len(words),normal_restored=2,forced_failure_guests=0,compiled_calls=compiled_calls)
+
+def kernel_measurement_call_cost(directory=None):
+    directory=directory or ROOT/'experiments/eval/kernel-call-costs'
+    if not(directory/'summary.csv').exists():return None
+    checked_kernel_measurement(directory)
+    priced=[r for r in rows(directory/'kernel-contrasts.csv')if r['arm']=='priced'];assert len(priced)==1
+    return f'PID getter {float(priced[0]["paired_ratio_median"]):.3f}× ordinary kernel-call loop; binding unmeasured'
+
 def scoped_call_cost(label,directory=None):
     """Retain a priced syscall scope without projecting it onto the module."""
     file_cost=dup3_task_call_cost()if directory is None else None
@@ -103,7 +140,8 @@ def scoped_call_cost(label,directory=None):
         ratios.extend(float(r['ratio'])for r in overhead)
         value=f'2 measured syscalls: {min(ratios):.2f}–{max(ratios):.2f}× (priority_max unstable); binding unmeasured'
         named_cost=named_measurement_call_cost()if label=='Whole image'and include_specialization else None
-        return '; '.join([value]+([exec_cost]if exec_cost and label=='Whole image'else[])+([accounting_cost]if accounting_cost else[])+([file_cost]if file_cost and label=='Whole image'else[])+([direct_file_cost]if direct_file_cost and label=='Whole image'else[])+([named_cost]if named_cost else[]))
+        kernel_cost=kernel_measurement_call_cost()if label=='Whole image'and include_specialization else None
+        return '; '.join(([kernel_cost]if kernel_cost else[])+[value]+([exec_cost]if exec_cost and label=='Whole image'else[])+([accounting_cost]if accounting_cost else[])+([file_cost]if file_cost and label=='Whole image'else[])+([direct_file_cost]if direct_file_cost and label=='Whole image'else[])+([named_cost]if named_cost else[]))
     return f'1 function: sched_yield {min(ratios):.2f}–{max(ratios):.2f}× syscall; binding unmeasured'
 
 def leading_classes(data,limit=8):
@@ -523,6 +561,13 @@ def collect():
         if run is None:
             pending.append(dict(source=str(component.relative_to(ROOT)),status='checked cohort awaiting cited source run',detail='analysis has no Raw reference'));continue
         add('RT-'+name,'RT',component/'compiled-bindings.csv',analysis,run,ff,mm,[r['function']for r in ff if r['execution_hits']>0])
+    for entry in sorted((ROOT/'experiments/eval').glob('*/caller-targets.csv')):
+        component=entry.parent;analysis=component/'analysis.md'
+        if not analysis.exists():continue
+        run=raw_reference(analysis.read_text())
+        if run is None:continue
+        ff,mm=checked_kernel_measurement(component)
+        add('WK-'+component.name,'WK/EV',component/'entry-bytes.csv',analysis,run,ff,mm,[r['function']for r in ff if r['execution_hits']>0])
     # Sampling changes between RT rounds. Earlier checked hits remain witnesses
     # for accepted names, but never resurrect withdrawn native-text variants.
     history,history_checks,history_pending=historical_rt_witnesses(

@@ -1,0 +1,5 @@
+arm,image_sha256,cpus,memory_MiB,clock,scope
+counted,5aefbb4de9dc89daf4099495165c5a761a30ba36749217e7df6ed33d29a3030e,4,2048,CLOCK_MONOTONIC,same retained L1 Linux image; unchanged verifier budgets
+native-after,5aefbb4de9dc89daf4099495165c5a761a30ba36749217e7df6ed33d29a3030e,4,2048,CLOCK_MONOTONIC,same retained L1 Linux image; unchanged verifier budgets
+native-before,5aefbb4de9dc89daf4099495165c5a761a30ba36749217e7df6ed33d29a3030e,4,2048,CLOCK_MONOTONIC,same retained L1 Linux image; unchanged verifier budgets
+priced,5aefbb4de9dc89daf4099495165c5a761a30ba36749217e7df6ed33d29a3030e,4,2048,CLOCK_MONOTONIC,same retained L1 Linux image; unchanged verifier budgets

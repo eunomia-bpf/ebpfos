@@ -12,18 +12,19 @@ def table(out,name,data,fields=None):
 def report(raw,out):
  out.mkdir(parents=True,exist_ok=True)
  with zipfile.ZipFile(raw/'consumed-inputs.zip')as z:plan=json.loads(z.read('build/plan.json'))
+ clock=plan.get('clock','CLOCK_MONOTONIC_RAW')
  jobs=[];commands=[];summaries=[];phases=[];contrasts=[];command_groups=[]
  for b in sorted((raw/'kvm').iterdir()):
   if not b.is_dir():continue
   assert int(gzip.decompress((b/'controller.rc.gz').read_bytes()))==0,b
   for n in ['clock-before','clock-after']:assert gzip.decompress((b/(n+'.gz')).read_bytes()).strip()==b'tsc'
   summary=rows(b/'measurement-summary.csv.gz')[0];native=summary['native']=='1'
-  assert summary['errors']=='0'and summary['clock']=='CLOCK_MONOTONIC_RAW'
+  assert summary['errors']=='0'and summary['clock']==clock
   local=rows(b/'measurement-jobs.csv.gz');expected=plan['rounds']*3*len(plan['workloads'])*(plan['warmups']+plan['samples'])
   assert int(summary['jobs'])==len(local)==expected
   assert [int(r['job'])for r in local]==list(range(expected))
   for r in local:
-   assert r['exit_status']=='0'and r['clock']=='CLOCK_MONOTONIC_RAW'
+   assert r['exit_status']=='0'and r['clock']==clock
    assert int(r['end_ns'])-int(r['begin_ns'])==int(r['elapsed_ns'])>0
    assert int(r['linked'])==(not native and r['phase']=='1')
   jobs.extend(dict(arm=b.name,**r)for r in local);summaries.append(dict(arm=b.name,**summary))
@@ -41,7 +42,7 @@ def report(raw,out):
    replies=[json.loads(l)for l in gzip.decompress((b/'command-replies.jsonl.gz').read_bytes()).decode().splitlines()]
    assert len(replies)==len(cc);last=set()
    for i,(c,r)in enumerate(zip(cc,replies)):
-    assert c['clock']=='CLOCK_MONOTONIC_RAW'and c['errno']=='0'and c['partial']=='0'and c['recovery_pending']=='0'and c['active_matches']=='1'
+    assert c['clock']==clock and c['errno']=='0'and c['partial']=='0'and c['recovery_pending']=='0'and c['active_matches']=='1'
     assert int(c['end_ns'])-int(c['begin_ns'])==int(c['elapsed_ns'])>0
     active=set(r['active']);assert active in [set(),set(plan['functions'])]
     kind='cold_verify_link'if i==0 else'warm_link'if active and not last else'restore'if last and not active else'native_noop'

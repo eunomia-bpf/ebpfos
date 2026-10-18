@@ -1,0 +1,13 @@
+arm,workload,phase,linked,jobs,median_ns,min_ns,max_ns,scope
+counted,kernel,0,0,16,99222111.5,91765514,160003367,full subprocess/application wall; warmups excluded
+counted,kernel,1,1,16,98288987.0,91652022,101318289,full subprocess/application wall; warmups excluded
+counted,kernel,2,0,16,95237430.0,93324385,103744619,full subprocess/application wall; warmups excluded
+native-after,kernel,0,0,16,100522446.0,95681039,173006556,full subprocess/application wall; warmups excluded
+native-after,kernel,1,0,16,97377315.0,95775060,512192078,full subprocess/application wall; warmups excluded
+native-after,kernel,2,0,16,96770804.5,96003564,104519767,full subprocess/application wall; warmups excluded
+native-before,kernel,0,0,16,95667018.0,93706700,166054503,full subprocess/application wall; warmups excluded
+native-before,kernel,1,0,16,94922268.5,94307071,99139835,full subprocess/application wall; warmups excluded
+native-before,kernel,2,0,16,95530391.0,94262371,101968269,full subprocess/application wall; warmups excluded
+priced,kernel,0,0,16,98973341.5,91662541,163274210,full subprocess/application wall; warmups excluded
+priced,kernel,1,1,16,93285302.5,91672951,104833023,full subprocess/application wall; warmups excluded
+priced,kernel,2,0,16,98524168.0,91507718,100894118,full subprocess/application wall; warmups excluded

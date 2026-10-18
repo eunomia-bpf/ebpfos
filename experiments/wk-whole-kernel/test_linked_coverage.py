@@ -5,6 +5,17 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_kernel_call_measurement_requires_real_targets_and_compiled_counts(self):
+        source=coverage.ROOT/'experiments/eval/kernel-call-costs'
+        ff,metrics=coverage.checked_kernel_measurement(source)
+        self.assertEqual(ff[0]['execution_hits'],163840)
+        self.assertIn('1.440× ordinary kernel-call loop',coverage.kernel_measurement_call_cost(source))
+        for file,key,value in [('caller-targets.csv','direct_target','0'),('entry-bytes.csv','word0','0'),('call-counts.csv','calls','0')]:
+            with self.subTest(file=file),tempfile.TemporaryDirectory()as d:
+                root=Path(d)/'data';shutil.copytree(source,root)
+                data=coverage.rows(root/file);next(r for r in data if file!='entry-bytes.csv'or int(r['target']))[key]=value;coverage.write(root/file,data)
+                with self.assertRaises(AssertionError):coverage.checked_kernel_measurement(root)
+
     def test_named_cost_uses_probe_free_windows_and_keeps_syscall_scope(self):
         source=coverage.ROOT/'experiments/eval/named-measure'
         value=coverage.named_measurement_call_cost(source)

@@ -68,9 +68,12 @@ def _push(root, path, state, now):
     receipt = state['committed']
     try:
         git(root, 'push', 'origin', 'main')
-    except RuntimeError:
+    except RuntimeError as error:
         # Another lane's push may already contain this phase.
-        git(root, 'merge-base', '--is-ancestor', receipt['commit'], 'origin/main')
+        try:
+            git(root, 'merge-base', '--is-ancestor', receipt['commit'], 'origin/main')
+        except RuntimeError:
+            raise error
     git(root, 'merge-base', '--is-ancestor', receipt['commit'], 'origin/main')
     for name, expected in receipt['paths'].items():
         if digest(git(root, 'show', receipt['commit']+':'+name)) != expected:
@@ -141,8 +144,17 @@ def submit_locked(root, path, paths, *, completed_run=None, now=None):
         requested[name] = digest(source.read_bytes())
     state.setdefault('paths', {}).update(requested)
     save(path, state)
-    _flush(root, path, state, time.time() if now is None else now, completed_run)
-    return published(root, requested)
+    try:
+        _flush(root, path, state, time.time() if now is None else now, completed_run)
+        return published(root, requested)
+    except RuntimeError as error:
+        # The durable submission already exists. A publishing failure must
+        # leave measurements running and raw evidence retained for retry.
+        import sys
+        receipt = dict(error=str(error), submitted=sorted(requested), time=time.time())
+        path.with_name('publication-error.json').write_text(json.dumps(receipt))
+        print(str(error)+'; evidence remains queued', file=sys.stderr, flush=True)
+        return False
 
 
 def submit(root, paths, *, completed_run=None, now=None):

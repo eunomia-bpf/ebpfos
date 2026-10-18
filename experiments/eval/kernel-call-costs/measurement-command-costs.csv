@@ -1,0 +1,9 @@
+arm,kind,requests,median_ns,min_ns,max_ns,scope
+counted,cold_verify_link,1,354956548,354956548,354956548,client IPC plus complete command/journal wall; not isolated switch pause
+counted,native_noop,4,70227.0,16580,71671,client IPC plus complete command/journal wall; not isolated switch pause
+counted,restore,5,33253459,21833136,170054383,client IPC plus complete command/journal wall; not isolated switch pause
+counted,warm_link,4,1503856.0,1492831,1747006,client IPC plus complete command/journal wall; not isolated switch pause
+priced,cold_verify_link,1,233720585,233720585,233720585,client IPC plus complete command/journal wall; not isolated switch pause
+priced,native_noop,4,71031.5,16920,80541,client IPC plus complete command/journal wall; not isolated switch pause
+priced,restore,5,33641993,23406697,65323808,client IPC plus complete command/journal wall; not isolated switch pause
+priced,warm_link,4,1488448.5,1448358,1651622,client IPC plus complete command/journal wall; not isolated switch pause

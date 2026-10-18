@@ -55,3 +55,6 @@ guest into failed execution.
 [Verifier log capacity](px2-verifier-log-capacity.md),
 [loaded helper text sharing](px2-entry-helper-text-sharing.md),
 [complete measurements](measurement-identity-drift.md).
+
+
+The October18 [kernel-call driver pilots](../../experiments/eval/kernel-call-costs/analysis.md) expose an earlier refusal:socket-filter program type returnsEINVAL before a program trace on the retained CONFIG_NET-disabled image. Separate per-program logging still contains only BTF diagnostics. The standard SYSCALL PID-driver positive control loads andexecutes;its test-run options mustomit packet/repeat fields. This isprogram-type availability,not missing verifier logs or a new admission rule. Allfailed inputs remain compressed in the cited raw.

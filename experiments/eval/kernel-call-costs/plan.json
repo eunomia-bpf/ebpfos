@@ -1,0 +1,18 @@
+{
+  "functions": [
+    "bpf_get_current_pid_tgid"
+  ],
+  "clock": "CLOCK_MONOTONIC",
+  "rounds": 4,
+  "samples": 4,
+  "warmups": 1,
+  "workloads": [
+    {
+      "name": "kernel",
+      "argv": [
+        "/driver",
+        "@OUTPUT@"
+      ]
+    }
+  ]
+}

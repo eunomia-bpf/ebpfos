@@ -1,0 +1,9 @@
+metric,value
+boots,4
+jobs,240
+commands,28
+new_linked_names,0
+kernel_calls,1966080
+counted_compiled_entries,163840
+entry_word_checks,22
+caller_jits_checked,240

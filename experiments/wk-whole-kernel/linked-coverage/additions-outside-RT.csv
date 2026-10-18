@@ -36,7 +36,7 @@ __do_once_sleepable_done,15348,kernel-src/lib/once.c,False,False,False,other mod
 __do_once_sleepable_start,15347,kernel-src/lib/once.c,False,False,False,other module,RT-gap-reserved-01
 __do_softirq,2994,kernel-src/kernel/softirq.c,False,False,False,other module,RT-gap-reserved-01
 __execute_only_pkey,2635,kernel-src/arch/x86/mm/pkeys.c,False,False,False,other module,P-binding-class-20261018
-__file_ref_put,13590,kernel-src/fs/file.c,False,True,True,other module,P-live-prototype-bulk-20261018
+__file_ref_put,13590,kernel-src/fs/file.c,False,True,True,other module,P-binding-next-20261018;P-live-prototype-bulk-20261018
 __ftrace_modify_code,6927,kernel-src/kernel/trace/ftrace.c,False,False,False,other module,RT-gap-reserved-01
 __inode_add_bytes,13015,kernel-src/fs/stat.c,False,True,False,other module,WK-ready-entry-round4
 __inode_sub_bytes,13014,kernel-src/fs/stat.c,False,True,False,other module,WK-ready-entry-round4
@@ -310,7 +310,7 @@ exit_to_user_mode_loop,6143,kernel-src/kernel/entry/common.c,False,False,False,o
 f_stop,7714,kernel-src/kernel/trace/trace_events.c,False,False,False,other module,RT-gap-reserved-02
 fileattr_fill_flags,14401,kernel-src/fs/file_attr.c,False,True,False,other module,WK-ready-entry-round4
 fileattr_fill_xflags,14400,kernel-src/fs/file_attr.c,False,True,False,other module,WK-ready-entry-round4
-fill_mg_cmtime,13005,kernel-src/fs/stat.c,False,True,False,other module,P-live-prototype-bulk-20261018
+fill_mg_cmtime,13005,kernel-src/fs/stat.c,False,True,False,other module,P-binding-next-20261018;P-live-prototype-bulk-20261018
 flush_tlb_one_kernel,2529,kernel-src/arch/x86/mm/tlb.c,False,False,False,other module,P-binding-class-20261018
 folio_invalidate,11228,kernel-src/mm/truncate.c,False,False,False,other module,U-object-layout-application-20261017
 force_hpet_resume,1169,kernel-src/arch/x86/kernel/quirks.c,False,False,False,other module,P-variadic-bulk-20261018
@@ -478,6 +478,7 @@ nop_trace_init,7611,kernel-src/kernel/trace/trace_nop.c,False,False,False,other 
 nop_trace_reset,7612,kernel-src/kernel/trace/trace_nop.c,False,False,False,other module,RT-gap-reserved-02
 note_interrupt,5435,kernel-src/kernel/irq/spurious.c,False,False,True,other module,P-direct-varargs-20261018
 notify_hwp_interrupt,20187,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-gap-batch-04
+nr_free_buffer_pages,12435,kernel-src/mm/page_alloc.c,False,False,False,other module,P-binding-next-20261018
 ns2usecs,7343,kernel-src/kernel/trace/trace.c,False,False,False,other module,RT-gap-reserved-02
 ns_match,14266,kernel-src/fs/nsfs.c,False,True,False,other module,WK-ready-entry-round4
 nsecs_to_usecs,7354,kernel-src/kernel/trace/trace.c,False,False,False,other module,RT-gap-reserved-02
@@ -740,10 +741,13 @@ using_native_sched_clock,1250,kernel-src/arch/x86/kernel/tsc.c,False,False,False
 uuid_gen,15194,kernel-src/lib/uuid.c,False,False,False,other module,RT-gap-reserved-03
 uuid_is_valid,15193,kernel-src/lib/uuid.c,False,False,False,other module,RT-gap-reserved-03
 vfs_fileattr_get,14399,kernel-src/fs/file_attr.c,False,True,False,other module,U-object-layout-application-20261017
-vfs_get_fsid,14243,kernel-src/fs/statfs.c,False,True,False,other module,P-live-prototype-bulk-20261018
+vfs_get_fsid,14243,kernel-src/fs/statfs.c,False,True,False,other module,P-binding-next-20261018;P-live-prototype-bulk-20261018
 vfs_listxattr,13831,kernel-src/fs/xattr.c,False,True,False,other module,U-object-layout-application-20261017
 vfsmount_to_propagation_flags,13628,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
+vm_area_unmap_pages,12358,kernel-src/mm/vmalloc.c,False,False,False,other module,P-binding-next-20261018
 vma_mmu_pagesize,12428,kernel-src/mm/vma.c,False,False,False,other module,U-object-layout-application-20261017
+vunmap_range,12354,kernel-src/mm/vmalloc.c,False,False,False,other module,P-binding-next-20261018
+vunmap_range_noflush,12353,kernel-src/mm/vmalloc.c,False,False,False,other module,P-binding-next-20261018
 wait_for_completion_io,4776,kernel-src/kernel/sched/completion.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 wait_for_completion_io_timeout,4774,kernel-src/kernel/sched/completion.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 wait_for_initramfs,89,kernel-src/init/initramfs.c,False,False,False,other module,P-variadic-bulk-20261018

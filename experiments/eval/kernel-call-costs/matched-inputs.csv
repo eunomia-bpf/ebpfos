@@ -1,0 +1,12 @@
+name,path,sha256,bytes
+function-link,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T032107Z/kernel-call-costs/function-link,4341b5157687e1d621c0344daf2b4f956d8392ae2f2ba19502e620e3e60b893b,7034888
+manager.o,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T032107Z/kernel-call-costs/manager.o,09956d754a016d48ce2a884149f62d3e66e7c200aa11aafee50dc0f9c24a250f,15144
+target.o,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T032107Z/kernel-call-costs/target.o,f03a2570491da565cc099790be00c58a1e4e9de80de57c9a03af2dc760bf5dab,297120
+target.fields,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T032107Z/kernel-call-costs/target.fields,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,28
+count-observer.o,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T032107Z/kernel-call-costs/count-observer.o,bced361798e620c9098eedcf4984fc66d4bc7f5449a54df483824fcbf0d2d04f,6616
+count-plan.json,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T032107Z/kernel-call-costs/count-plan.json,5ff36bff620e85f75e28e1b9d3b9c006ee6085c83af49082bce732e3d5041f38,101
+catalog.json,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T032107Z/kernel-call-costs/catalog.json,f1b713ac199d1aa752a00cdc5369751cfee9c7ef010c1f8f29e7fbedc110c7ae,382
+function-measure,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T032107Z/kernel-call-costs/function-measure,30e34f491dd92ead07b034ab797edc58a662fecda53c7480af03fe6dcf9005b7,4048080
+plan.json,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T032107Z/kernel-call-costs/plan.json,9ce202d19566aa6b115f592bf86f6a0a54c52c5b81606b4c1cfa7df441115ace,253
+driver,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T032107Z/kernel-call-costs/driver,eccc30c2a89fb61662b268f90ce4bcd2c5679a33da15c641b157c444334ca226,3799800
+driver.o,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T032107Z/kernel-call-costs/driver.o,d0be0b778b8285a31fd5f7bbe53c81b217f105cb3e60d4915fe491ae2f6e98c9,7848

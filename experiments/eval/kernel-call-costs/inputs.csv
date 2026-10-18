@@ -1,0 +1,4 @@
+role,path,bytes,sha256
+driver.o,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T032107Z/kernel-call-costs/driver.o,7848,9cd6f9b24039f22345db1834b3eef79623fdd78181aae4fd7f4538c03255d936
+driver,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T032107Z/kernel-call-costs/driver,3799800,8d94a74786cc0203810e0f673bf24c47ca67036e8131a3cd312cfd4e0421fbb5
+bzImage,/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-image-fixed/arch/x86/boot/bzImage,3683328,5aefbb4de9dc89daf4099495165c5a761a30ba36749217e7df6ed33d29a3030e

@@ -1,0 +1,2 @@
+function,status,stage,reason,diagnostic
+bpf_get_current_pid_tgid,emitted,,,{}

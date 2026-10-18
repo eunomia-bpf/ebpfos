@@ -1,0 +1,15 @@
+path,regular_files,allocated_regular_file_bytes,removed
+.build/wk-whole-kernel/scoped/wk-crypto-cost-aware-20261018T083725Z,1412,35205120,True
+results/wk-local-atomic-authority-20261018T080331Z/cache-metrics.json.gz,1,4096,True
+results/wk-local-atomic-authority-20261018T080331Z/entry,177,786432,True
+results/wk-local-atomic-authority-20261018T080331Z/field-authority.tsv.gz,1,2674688,True
+results/wk-local-atomic-authority-20261018T080331Z/host,50,204800,True
+results/wk-local-atomic-authority-20261018T080331Z/identity.json.gz,1,4096,True
+results/wk-local-atomic-authority-20261018T080331Z/independent-admission-replay.json.gz,1,4096,True
+results/wk-local-atomic-authority-20261018T080331Z/independent-entry-replay.json.gz,1,4096,True
+results/wk-local-atomic-authority-20261018T080331Z/initial-independent-entry-alias-refusal.json.gz,1,4096,True
+results/wk-local-atomic-authority-20261018T080331Z/kvm,3,237568,True
+results/wk-local-atomic-authority-20261018T080331Z/link,48,196608,True
+results/wk-local-atomic-authority-20261018T080331Z/per-function.jsonl.gz,1,8192,True
+results/wk-local-atomic-authority-20261018T080331Z/retirement-script.py.gz,1,4096,True
+results/wk-local-atomic-authority-20261018T080331Z/verdict-cache-inputs.json.gz,1,4096,True

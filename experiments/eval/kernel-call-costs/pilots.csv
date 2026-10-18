@@ -1,0 +1,6 @@
+arm,controller_rc,verifier_final_bytes,priced,scope
+native-pilot,3,1509,0,diagnostic pilot; only compact PID driver passes
+native-log,3,1509,0,diagnostic pilot; only compact PID driver passes
+native-pid,3,1048575,0,diagnostic pilot; only compact PID driver passes
+native-pid-summary,3,109,0,diagnostic pilot; only compact PID driver passes
+native-pid-compact,0,154,0,diagnostic pilot; only compact PID driver passes

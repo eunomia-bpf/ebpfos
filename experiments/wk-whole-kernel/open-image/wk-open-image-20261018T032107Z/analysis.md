@@ -1,7 +1,7 @@
 # Whole-image independent-body open boundary
 
-**3,521 own-body admitted / 8,182 compiled / 14,272 completed of20,965; 6,693 pending.**
-3,470 complete objects admit. Entry execution and per-call cost are unmeasured in this census.
+**3,558 own-body admitted / 8,333 compiled / 14,528 completed of20,965; 6,437 pending.**
+3,507 complete objects admit. Entry execution and per-call cost are unmeasured in this census.
 Compiler `e98bb0237fc343adeb66ee1a3af148ac85b7f790`, image `aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83`;4 CPUs,4,096MiB,unchanged limits.
 The inherited L1 subprogram cap is2048 versus upstream256; no budget was changed for this run.
 
@@ -12,7 +12,7 @@ This open boundary does not establish an all-eBPF closure or admission on an unm
 
 Raw `results/wk-open-image-20261018T032107Z/`: compressed compiler receipts/real final units and objects; each `batches/NNNN/`
 contains actual KVM archives, exact verdict-cache keys and independently replayed receipt audit.
-Latest batch audit: `{'complete_triplets': 41, 'exact_receipts': 41, 'kvm_calls': 0, 'own_body_evidence_matches': True}`. P9 terminal compile, preparation and object/image/protocol verdict caches are used.
+Latest batch audit: `{'complete_triplets': 47, 'exact_receipts': 47, 'kvm_calls': 0, 'own_body_evidence_matches': True}`. P9 terminal compile, preparation and object/image/protocol verdict caches are used.
 Cached verdicts retain their actual preceding KVM receipts; no host build is counted as verification.
 
 RT: consume every `rt-admitted-NNNN.csv` here immediately, using `complete_load_admitted` to distinguish whole-object readiness.
@@ -20,5 +20,3 @@ The files name the actual compressed final units, objects and linked write autho
 Per-batch verdicts are `batch-NNNN.csv`; cumulative counts/classes are adjacent CSVs.
 The remaining functions stay pending and are not counted as failures. This list refreshes after each batch;
 committed compiler changes trigger the next content-addressed refresh after the current census.
-
-Controller exited1; exact failure remains in `/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T032107Z/controller.log`. No pending body receives a verdict.

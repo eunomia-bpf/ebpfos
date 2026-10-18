@@ -48,7 +48,10 @@ restoration and descriptor close.
 
 `measurement-jobs.csv` records complete subprocess walls and return status.
 `command-times.csv` records complete cold/warm command walls, including IPC,
-verification where applicable and journaling. Both use CLOCK_MONOTONIC_RAW.
+verification where applicable and journaling. Both default to CLOCK_MONOTONIC_RAW.
+Set plan `"clock": "CLOCK_MONOTONIC"` when matching ordinary kernel-call
+windows timed by bpf_ktime_get_ns. The reader requires the selected clock in
+every actual job, command and summary; timing sources are never mixed.
 Application-owned inner timing tables may be retained separately. Command
 walls are not isolated switch pauses, and syscall/application measurements
 are not an ordinary inner-function binding price. Probe-free and observed

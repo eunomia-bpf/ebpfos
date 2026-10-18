@@ -374,3 +374,6 @@ and field authority for retry. No verifier/program budget or bytecode changes.
 The invalid source's earlier caller-argument rejection is preserved;its unsafe
 scalar dereference is not claimed reached. Real-entry KVM reaches339/restores339
 with7104 matching byte observations;no new timing samples or per-function proof.
+
+
+The October18 [ordinary kernel-call measurement](../../experiments/eval/kernel-call-costs/analysis.md) repeats ENOSPC at levels2/1, including a109-byte rewound final log, with the identical driver BPF object. Statistics-only level4 admits andexecutes8192PID-getter calls at163,988processed instructions under the unchanged1,000,000limit. Raw `results/wk-kernel-call-costs-20261018T092424Z/kvm/` keeps all five pilots; four later matched guests areseparate from these diagnostics. No budget orprogram semantics changes.

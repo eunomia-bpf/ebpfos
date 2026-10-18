@@ -41,6 +41,21 @@ def class_rows(rows):
     return page_clusters(ranked,max_rows=len(ranked)+3)
 
 
+def restore_batches(raw, ordered, batch_size, rows):
+    """Reuse only the contiguous prefix of completed, audited real batches."""
+    completed=0
+    for number,start in enumerate(range(0,len(ordered),batch_size)):
+        batch=raw/'batches'/f'{number:04d}'
+        table=batch/'per-function.jsonl.gz';audit=batch/'audit.json.gz'
+        if not table.is_file() or not audit.is_file():break
+        actual=[json.loads(line) for line in gzip.decompress(table.read_bytes()).decode().splitlines()]
+        if {r['function'] for r in actual}!=set(ordered[start:start+batch_size]):
+            raise ValueError('completed batch does not match the frozen root order: '+str(batch))
+        json.loads(gzip.decompress(audit.read_bytes()))
+        rows.update({int(r['id']):r for r in actual});completed+=1
+    return completed
+
+
 def publish(runner, args, raw, identity, rows, roots, number, batch, audit):
     from publication import locked
     with locked(runner.ROOT) as phase:
@@ -135,13 +150,19 @@ def measure(runner,args,build,raw,prepared,inventory,rows,by_name,roots,identity
     ordered=sorted(roots,key=lambda n:(n not in scheduler,int(by_name[n]['id'])))
     batch_size=args.open_batch_size
     if batch_size<1:raise ValueError('positive open batch size required')
+    completed=restore_batches(raw,ordered,batch_size,rows)
+    print('OPEN_IMAGE_RESUME '+json.dumps(dict(completed_batches=completed,reused_roots=min(completed*batch_size,len(ordered)))),flush=True)
     for number,start in enumerate(range(0,len(ordered),batch_size)):
+        if number<completed:continue
         group=ordered[start:start+batch_size]
         compile_group(group)
         current={int(by_name[n]['id']):rows[int(by_name[n]['id'])] for n in group}
-        batchraw=raw/'batches'/f'{number:04d}';batchraw.mkdir(parents=True)
-        for name in ['objects','units']:(batchraw/name).symlink_to(raw/name,target_is_directory=True)
-        (batchraw/'field-authority.tsv.gz').symlink_to(raw/'field-authority.tsv.gz')
+        batchraw=raw/'batches'/f'{number:04d}';batchraw.mkdir(parents=True,exist_ok=True)
+        for name in ['objects','units','field-authority.tsv.gz']:
+            target=batchraw/name;expected=raw/name
+            if target.is_symlink():
+                if target.readlink()!=expected:raise ValueError('partial batch has a different input link: '+str(target))
+            else:target.symlink_to(expected,target_is_directory=name in ['objects','units'])
         runner.assemble_all(build,batchraw,prepared,[by_name[n] for n in group],current,
             args.load_jobs or args.jobs,indices=list(current),standalone_units=True)
         refresh_preparation_failures(batchraw,list(current.values()))

@@ -269,6 +269,13 @@ P-binding-class-20261018,decoded_nonzero_targets,1144
 P-binding-class-20261018,controller_errors,0
 P-binding-class-20261018,normal_restored,143
 P-binding-class-20261018,failure_restored,143
+P-binding-next-20261018,functions,7
+P-binding-next-20261018,entry_byte_checks,35
+P-binding-next-20261018,decoded_nonzero_targets,14
+P-binding-next-20261018,controller_errors,0
+P-binding-next-20261018,normal_restored,7
+P-binding-next-20261018,named_workload_windows,6
+P-binding-next-20261018,forced_failure_guests,0
 P-binding-tail-20261018,functions,37
 P-binding-tail-20261018,entry_byte_checks,370
 P-binding-tail-20261018,decoded_nonzero_targets,296
@@ -467,6 +474,11 @@ RT-unshare,primary_guests,3
 RT-unshare,diagnostic_guests,1
 RT-unshare,timing_samples,0
 RT-unshare,native_control_rows_are_not_equivalence_proof,True
+WK-kernel-call-costs,checked_measurement_jobs,240
+WK-kernel-call-costs,entry_word_checks,22
+WK-kernel-call-costs,normal_restored,2
+WK-kernel-call-costs,forced_failure_guests,0
+WK-kernel-call-costs,compiled_calls,163840
 RT-batch-38-terminal,functions,16
 RT-batch-38-terminal,entry_byte_checks,160
 RT-batch-38-terminal,decoded_nonzero_targets,128

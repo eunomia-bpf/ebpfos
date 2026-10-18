@@ -3,7 +3,7 @@ from pathlib import Path
 import csv,gzip,importlib.util,json,sys,tempfile
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 spec=importlib.util.spec_from_file_location('generic_measurement',ROOT/'experiments/rt-live/function_measure_report.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-raw=Path(sys.argv[1]);out=[]
+raw=Path(sys.argv[1]).resolve();out=[]
 for kind in ['unchanged','failed_job','mixed_clock','changed_duration','entry_mismatch']:
  with tempfile.TemporaryDirectory()as name:
   tmp=Path(name);(tmp/'consumed-inputs.zip').symlink_to(raw/'consumed-inputs.zip')

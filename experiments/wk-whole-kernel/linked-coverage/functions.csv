@@ -90,7 +90,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4987,__down_timeout,kernel/locking,kernel-src/kernel/locking/semaphore.c,False,False,False,False,RT-batch-38
 5375,__enable_irq,kernel/irq,kernel-src/kernel/irq/manage.c,False,False,False,False,RT-batch-38
 2635,__execute_only_pkey,arch/x86/mm,kernel-src/arch/x86/mm/pkeys.c,False,False,False,False,P-binding-class-20261018
-13590,__file_ref_put,fs,kernel-src/fs/file.c,False,True,True,True,P-live-prototype-bulk-20261018
+13590,__file_ref_put,fs,kernel-src/fs/file.c,False,True,True,True,P-binding-next-20261018;P-live-prototype-bulk-20261018
 4770,__finish_swait,kernel/sched,kernel-src/kernel/sched/swait.c,True,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 10950,__folio_lock,mm,kernel-src/mm/filemap.c,False,False,False,False,RT-batch-38
 10949,__folio_lock_killable,mm,kernel-src/mm/filemap.c,False,False,False,False,RT-batch-38
@@ -1096,7 +1096,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 8007,bpf_get_attach_cookie_trace,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,RT-gap-reserved-01
 8009,bpf_get_attach_cookie_tracing,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,RT-gap-reserved-01
 8006,bpf_get_attach_cookie_uprobe_multi,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,RT-gap-reserved-01
-8978,bpf_get_current_pid_tgid,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,False,RT-batch-38
+8978,bpf_get_current_pid_tgid,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,True,RT-batch-38;WK-kernel-call-costs
 8560,bpf_get_file_flag,kernel/bpf,kernel-src/kernel/bpf/syscall.c,False,False,False,False,RT-batch-38
 8003,bpf_get_func_ip_kprobe_multi,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,RT-gap-reserved-01
 8001,bpf_get_func_ip_tracing,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,RT-gap-reserved-01
@@ -1647,7 +1647,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 10938,filemap_flush_nr,mm,kernel-src/mm/filemap.c,False,False,False,False,RT-batch-38
 10936,filemap_get_folios,mm,kernel-src/mm/filemap.c,False,False,False,False,RT-batch-38
 10932,filemap_invalidate_unlock_two,mm,kernel-src/mm/filemap.c,False,False,False,False,RT-batch-38
-13005,fill_mg_cmtime,fs,kernel-src/fs/stat.c,False,True,False,False,P-live-prototype-bulk-20261018
+13005,fill_mg_cmtime,fs,kernel-src/fs/stat.c,False,True,False,False,P-binding-next-20261018;P-live-prototype-bulk-20261018
 6194,filter_irq_stacks,kernel,kernel-src/kernel/stacktrace.c,False,False,False,False,RT-batch-38
 12509,find_suitable_fallback,mm,kernel-src/mm/page_alloc.c,False,False,False,False,RT-batch-38
 9160,fini_seq_pidns,kernel/bpf,kernel-src/kernel/bpf/task_iter.c,False,False,False,False,RT-batch-38
@@ -2273,6 +2273,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 9464,notsupp_get_next_key,kernel/bpf,kernel-src/kernel/bpf/bpf_task_storage.c,False,False,False,False,RT-batch-38
 4409,nr_context_switches,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4408,nr_context_switches_cpu,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+12435,nr_free_buffer_pages,mm,kernel-src/mm/page_alloc.c,False,False,False,False,P-binding-next-20261018
 4411,nr_iowait,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4410,nr_iowait_cpu,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 2720,nr_processes,kernel,kernel-src/kernel/fork.c,False,False,False,False,RT-batch-38
@@ -3149,7 +3150,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 18092,vcs_scr_readw,drivers/tty/vt,kernel-src/drivers/tty/vt/vt.c,False,False,False,False,RT-batch-38
 1769,verify_equivalence_table,arch/x86/kernel/cpu/microcode,kernel-src/arch/x86/kernel/cpu/microcode/amd.c,False,False,False,False,RT-batch-38
 14399,vfs_fileattr_get,fs,kernel-src/fs/file_attr.c,False,True,False,False,U-object-layout-application-20261017
-14243,vfs_get_fsid,fs,kernel-src/fs/statfs.c,False,True,False,False,P-live-prototype-bulk-20261018
+14243,vfs_get_fsid,fs,kernel-src/fs/statfs.c,False,True,False,False,P-binding-next-20261018;P-live-prototype-bulk-20261018
 13007,vfs_getattr,fs,kernel-src/fs/stat.c,False,True,False,False,RT-batch-38
 13831,vfs_listxattr,fs,kernel-src/fs/xattr.c,False,True,False,False,U-object-layout-application-20261017
 13325,vfs_pressure_ratio,fs,kernel-src/fs/dcache.c,False,True,False,False,RT-batch-38
@@ -3161,6 +3162,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 15871,vgacon_scrolldelta,drivers/video/console,kernel-src/drivers/video/console/vgacon.c,False,False,False,False,RT-batch-38
 15881,vgacon_set_cursor_size,drivers/video/console,kernel-src/drivers/video/console/vgacon.c,False,False,False,False,RT-batch-38
 15872,vgacon_set_origin,drivers/video/console,kernel-src/drivers/video/console/vgacon.c,False,False,False,False,RT-batch-38
+12358,vm_area_unmap_pages,mm,kernel-src/mm/vmalloc.c,False,False,False,False,P-binding-next-20261018
 11508,vm_commit_limit,mm,kernel-src/mm/util.c,False,False,False,False,RT-batch-38
 11470,vm_memory_committed,mm,kernel-src/mm/util.c,False,False,False,False,RT-batch-38
 12077,vm_munmap,mm,kernel-src/mm/mmap.c,False,False,False,False,RT-batch-38
@@ -3181,6 +3183,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 18032,vt_console_setup,drivers/tty/vt,kernel-src/drivers/tty/vt/vt.c,False,False,False,False,RT-batch-38
 17979,vt_get_shift_state,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,RT-batch-38
 18051,vt_kmsg_redirect,drivers/tty/vt,kernel-src/drivers/tty/vt/vt.c,False,False,False,False,RT-batch-38
+12354,vunmap_range,mm,kernel-src/mm/vmalloc.c,False,False,False,False,P-binding-next-20261018
+12353,vunmap_range_noflush,mm,kernel-src/mm/vmalloc.c,False,False,False,False,P-binding-next-20261018
 128,vvar_vclock_fault,arch/x86/entry/vdso,kernel-src/arch/x86/entry/vdso/vma.c,False,False,False,False,RT-batch-38
 4779,wait_for_completion,kernel/sched,kernel-src/kernel/sched/completion.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4778,wait_for_completion_interruptible,kernel/sched,kernel-src/kernel/sched/completion.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364

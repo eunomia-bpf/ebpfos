@@ -75,7 +75,8 @@ class Publication(unittest.TestCase):
             if args[0]=='push':raise RuntimeError('remote unavailable')
             return actual(root,*args)
         with patch.object(publication,'git',side_effect=fail):
-            with self.assertRaises(RuntimeError):publication.submit(self.root,[a],now=self.previous+1800)
+            self.assertFalse(publication.submit(self.root,[a],now=self.previous+1800))
+        self.assertIn('remote unavailable',publication.state_path(self.root).with_name('publication-error.json').read_text())
         self.assertEqual(self.count(),2)
         state=json.loads(publication.state_path(self.root).read_text())
         self.assertIn('committed',state)
@@ -87,7 +88,7 @@ class Publication(unittest.TestCase):
         a=self.write('a.md','a')
         actual=publication.git
         with patch.object(publication,'git',side_effect=lambda root,*args: (_ for _ in ()).throw(RuntimeError('offline')) if args[0]=='push' else actual(root,*args)):
-            with self.assertRaises(RuntimeError):publication.submit(self.root,[a],now=self.previous+1800)
+            self.assertFalse(publication.submit(self.root,[a],now=self.previous+1800))
         self.write(a,'next completed phase')
         self.assertFalse(publication.submit(self.root,[a],now=self.previous+1801))
         self.assertEqual(self.count(),2)
