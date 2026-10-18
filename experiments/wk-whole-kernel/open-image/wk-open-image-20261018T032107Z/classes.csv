@@ -1,18 +1,18 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,2878,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1171,P
+native-boundary: outside original function lacks a checked native binding,2894,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1173,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,734,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,581,V
-ownership: # must be referenced or trusted,423,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,216,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,593,V
+ownership: # must be referenced or trusted,424,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,217,V
 pointer_provenance: # invalid mem access 'scalar',206,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",129,V
-other: pointer store: destination is not writable,129,V
-other: # type=scalar expected=fp,119,V
+other: pointer store: destination is not writable,134,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",130,V
+other: # type=scalar expected=fp,120,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),109,V
-unresolved_symbol: unresolved extern or call binding,102,P
+unresolved_symbol: unresolved extern or call binding,106,P
 codegen: unsupported argument ABI,93,V
-offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,90,V
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,93,V
 memory_bounds: access beyond BTF type bounds,85,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",72,V
 other: # cannot write into rdonly_untrusted_mem,66,V
@@ -23,7 +23,7 @@ btf_metadata: pointer store: stored value is not a BTF pointer,45,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",41,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",38,V
 other: # is ptr_<type> invalid negative access: off=-#,36,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg1,35,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,36,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,34,V
 assembly: pointer exchange requires source alignment and typed pointer storage,27,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),26,V
@@ -44,10 +44,10 @@ other: arg1 expected pointer to func,12,V
 memory_alignment: misaligned access off (#; #)+# size #,11,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,10,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,9,V
+pointer_provenance: # bitwise operator &= on pointer prohibited,9,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),9,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
 other: pointer store: immediate is not a nullable null pointer,7,V
-pointer_provenance: # bitwise operator &= on pointer prohibited,7,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),7,V
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,6,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,6,V
@@ -89,6 +89,7 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg3,3,V
 assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P
 assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
+btf_prototype: Arg## type UNION in <function>() is not supported yet.,2,V
 instruction: last insn is not an exit or jmp,2,U
 "memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,V
 "offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",2,V
@@ -113,7 +114,6 @@ assembly: opcode=OUT8ir; function reads incoming state not bound by its caller A
 assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,P
 "assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,P
 "assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
-btf_prototype: Arg## type UNION in <function>() is not supported yet.,1,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,1,V
 codegen: aggregate returns are not supported,1,V
 "component_link: br i1 %#, label %scalar_allowed, label %scalar_outside, !dbg !#",1,SC
