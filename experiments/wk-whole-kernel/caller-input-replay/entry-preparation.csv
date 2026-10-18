@@ -1,0 +1,27 @@
+function,status,stage,reason,diagnostic
+__get_old_timespec32,emitted,,,{}
+arch_get_shadow_stack_status,emitted,,,{}
+arch_prctl_get_branch_landing_pad_state,emitted,,,{}
+bad_inode_readlink,emitted,,,{}
+bpf_dummy_read,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""bpf_dummy_read"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""bpf_dummy_read"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+bpf_dummy_write,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""bpf_dummy_write"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""bpf_dummy_write"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+bpf_prog_test_run_syscall,native,native-text-variants,native-text-variants: 1,"{""accepted"": false, ""constant_source"": true, ""function"": ""bpf_prog_test_run_syscall"", ""refusal"": ""constant_source_has_unresolved_native_text_variants"", ""sites"": [{""feature_flags"": 308, ""offset"": 243, ""section"": "".altinstructions""}, {""feature_flags"": 66116, ""offset"": 256, ""section"": "".altinstructions""}, {""feature_flags"": 308, ""offset"": 261, ""section"": "".altinstructions""}, {""feature_flags"": 308, ""offset"": 306, ""section"": "".altinstructions""}, {""feature_flags"": 66116, ""offset"": 318, ""section"": "".altinstructions""}, {""feature_flags"": 308, ""offset"": 323, ""section"": "".altinstructions""}]}"
+default_read_file,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""default_read_file"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""default_read_file"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+bpf_prog_test_run_tracing,native,emit,native-entry: no_entry_trace_site,{}
+default_write_file,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""default_write_file"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""default_write_file"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+generic_read_dir,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""generic_read_dir"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""generic_read_dir"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+get_timespec64,emitted,,,{}
+get_xsave_addr_user,native,emit,native-entry: emitted_native_contract_result,{}
+kstrtoint_from_user,native,emit,native-entry: no_entry_trace_site,{}
+kstrtol_from_user,native,emit,native-entry: no_entry_trace_site,{}
+kstrtoll_from_user,native,emit,native-entry: no_entry_trace_site,{}
+kstrtou8_from_user,native,emit,native-entry: no_entry_trace_site,{}
+kstrtouint_from_user,native,emit,native-entry: no_entry_trace_site,{}
+kstrtoul_from_user,native,emit,native-entry: no_entry_trace_site,{}
+kstrtoull_from_user,native,emit,native-entry: no_entry_trace_site,{}
+set_user_sigmask,emitted,,,{}
+strnlen_user_nofault,emitted,,,{}
+tracing_err_log_write,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""tracing_err_log_write"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""tracing_err_log_write"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+tracing_free_buffer_write,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""tracing_free_buffer_write"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""tracing_free_buffer_write"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+tracing_write_stub,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""tracing_write_stub"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""tracing_write_stub"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+user_termio_to_kernel_termios,emitted,,,{}
