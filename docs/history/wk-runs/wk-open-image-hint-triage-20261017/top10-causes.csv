@@ -1,23 +1,23 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,829,U,829,0
+hint-able,1,ownership: # must be referenced or trusted,835,U,835,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',392,U,392,0
-hint-able,3,other: pointer store: destination is not writable,203,U,203,0
+hint-able,3,other: pointer store: destination is not writable,205,U,205,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,153,V,153,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",129,V,129,0
-hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,106,U,106,0
+hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,107,U,107,0
 hint-able,7,other: # cannot write into rdonly_untrusted_mem,103,U,103,0
 hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,100,U,100,0
 hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",85,U,85,0
 hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",80,V,0,80
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],746,P,0,746
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],747,P,0,747
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],508,P,508,0
 not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",164,U,164,0
-not hint-able,4,caller_contract: BTF object/offset requirement not met,135,WK/V,0,135
-not hint-able,5,other: # type=scalar expected=fp,124,P/V,83,41
+not hint-able,4,caller_contract: BTF object/offset requirement not met,136,WK/V,0,136
+not hint-able,5,other: # type=scalar expected=fp,125,P/V,84,41
 not hint-able,6,unresolved_symbol: unresolved extern or call binding,118,P,0,118
 not hint-able,7,caller_contract: incompatible user-address representation,111,WK/V,0,111
-not hint-able,8,memory_bounds: access beyond BTF type bounds,108,U,108,0
-not hint-able,9,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],105,P,105,0
+not hint-able,8,memory_bounds: access beyond BTF type bounds,109,U,109,0
+not hint-able,9,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],107,P,107,0
 not hint-able,10,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",99,V,0,99
 unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],187,V,187,0
 unknown,2,other: pointer store: stored value is untrusted or expired,30,U,30,0
@@ -26,6 +26,6 @@ unknown,4,other: # is not a scalar,20,V,8,12
 unknown,5,btf_metadata: pointer store: incompatible BTF pointee,16,U,16,0
 unknown,6,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",13,V,13,0
 unknown,7,caller_contract: BTF type candidate matching failure,11,V,0,11
-unknown,8,caller_contract: ambiguous BTF type candidates,10,V,0,10
+unknown,8,caller_contract: ambiguous BTF type candidates,11,V,0,11
 unknown,9,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",9,V,9,0
 unknown,10,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNION],7,V,7,0
