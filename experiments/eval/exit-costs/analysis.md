@@ -1,0 +1,11 @@
+# Matched costs for already-linked non-returning syscall components
+
+The fixed study measures two newly linked,hook-free original bodies,`__x64_sys_exit` and`__x64_sys_exit_group`,without changing their code. It extends the cost question to the actual per-process syscall-table route;it doesnot reopen the stopped/unaccepted PoC8 orclaim new linked names.
+
+Protocol recorded before execution:one counted preflight,one native-only guest andtwo probe-free forward/reverse guests. Each uses CPU0,CLOCK_MONOTONIC_RAW andthe same borrowed RT file-growth execution image. Two immutable views load identical copies ofthe two original compiled objects. Native/original/native/copy/native phases use matched inputs. Native-only labels remain native. Activation API walls,whole-job latency andraw exit-through-wait completion intervals areseparate;none isisolated binding overhead ormachine-wide pause.
+
+Workloads are fresh single-thread raw exit37,fresh raw exit_group37,andfork/exec ofunmodified BusyBox sha256sum overthe same262144-byte deterministic file with exact digest validation. Probe-free phases have13 samples of32 raw jobs or8 BusyBox jobs,plus2 warmups per family. Counted phases have2 samples of4/2 jobs;all actual compiled counters must match10 raw-exit and16 exit-group calls per loaded version (including warmups). Parents select once before a phase;children inherit the view. Costs include fork/exec,output andwait behavior;the raw child-to-parent interval includes wakeup/reaping andisnot the duration of a returning syscall.
+
+All target objects,field tables,manager,observer,source andSDK inputs areconsumed from the pushed RT file-exit archive orretained triples. Canonical IR/BTF/images areborrowed,never copied. No source transformation,new KOperation,verifier orbudget change. Compilation,verification,execution andcost results arepending;no speedup,cost,release ornew coverage iscredited before real KVM receipts.
+
+Raw: `results/wk-exit-costs-20261018T064515Z/`. [Actual inputs](inputs.csv),[preparation](preparation.csv). The exact objects,field tables andexecution image remain the RT file-exit inputs;only this measured workload/controller isnew. Host preparation adds0 source compilations and0 KVM calls.

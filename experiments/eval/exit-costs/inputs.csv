@@ -1,0 +1,11 @@
+role,path,sha256,bytes
+__x64_sys_exit:component-final.bc,results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit/component-final.bc,ec93f78611b2f4ac2cd9651a619d76e911cff4088a0a215a197e4f6c55c417a6,15144
+__x64_sys_exit:component.o,results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit/component.o,0891461b90c7f0150483bd73c0db1480077d4f9a9f600c09c93ab753947be50f,9616
+__x64_sys_exit:fields.tsv,results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit/fields.tsv,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,28
+__x64_sys_exit_group:component-final.bc,results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit_group/component-final.bc,d46db21e9efb851b51482cac4cc655144953fe92b6561a0047876bcffdc9e11a,15188
+__x64_sys_exit_group:component.o,results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit_group/component.o,0f46412402b7287d5b655056f05bdee8b0b091cfcb95077dfcf67aee34aaf862,9560
+__x64_sys_exit_group:fields.tsv,results/rt-file-exit-20261018-01/artifacts/__x64_sys_exit_group/fields.tsv,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,28
+borrowed_kernel,results/rt-file-growth-20261018-01/execution-image/bzImage,3d95e1249585bbca18e57c969cce8fa9687302404af4ab69c64b2ad4f2d15f2b,3453952
+controller,.build/wk-whole-kernel/scoped/wk-exit-costs-20261018T064515Z/controller,0c7eab1343c347cf0484a238b908f4f601dad97f876fab33ac1f2209af67aea8,6973496
+manager,.build/wk-whole-kernel/scoped/wk-exit-costs-20261018T064515Z/task-manager.o,969db4c4ccb378a461d4bf654569cbdce0d9c699710a93da6c5b0057eb3d2f8e,18696
+observer,.build/wk-whole-kernel/scoped/wk-exit-costs-20261018T064515Z/observer.o,db81137e41fee347ea2638acf9090106001e0b5ea6a2be3c3ca59ac1d937c93c,7320
