@@ -67,3 +67,10 @@ Both complete replay archives pass member-by-member and live-input readback.
 [Archive identities](archives.csv) retain the compiler snapshots, executables,
 fixtures, sources, all KVM attempts and full refusal/transport evidence. No raw
 or build file has been removed at this checkpoint.
+
+After source/analysis commit`49ede71a4` reached origin/main, both complete
+archives and all live captured members were checked again, with no active build
+reader. Retired 966 owned build files/2 links
+and 1585 captured raw files (75,882,843
+logical bytes). The checked compressed replay remains; no foreign path was
+removed. [Retirement](retirement.csv). U build trees remaining0.
