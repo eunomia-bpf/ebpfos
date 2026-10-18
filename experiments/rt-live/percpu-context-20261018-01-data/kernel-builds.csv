@@ -1,0 +1,5 @@
+unit,rc
+percpu_stores,0
+percpu_cmpxchg,0
+percpu_xadd,0
+locked_xchg,0
