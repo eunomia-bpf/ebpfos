@@ -938,3 +938,16 @@ pcc_mbox_cmd_complete_check,20427,native-boundary,native-boundary: outside origi
 pcc_chan_acknowledge,20429,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pcc_chan_reg_read_modify_write
 pcc_mbox_irq,20430,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,mbox_chan_txdone;pcc_chan_acknowledge;pcc_chan_reg_read;pcc_chan_reg_read_modify_write;pcc_chan_reg_write;pcc_mbox_cmd_complete_check
 pcc_chan_reg_read_modify_write,20431,native-boundary,native-boundary: outside original function lacks a checked native binding,pcc_chan_reg_read;pcc_chan_reg_write
+argv_split,20434,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kstrndup
+memparse,20448,native-boundary,native-boundary: outside original function lacks a checked native binding,simple_strtoull
+get_options,20449,native-boundary,native-boundary: outside original function lacks a checked native binding,get_option;simple_strtol
+get_option,20450,native-boundary,native-boundary: outside original function lacks a checked native binding,simple_strtoull
+cpumask_any_and_distribute,20454,"native-boundary: native inline variable__ffs in cpumask_any_and_distribute: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,_find_first_and_bit
+start_bunzip,20461,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__kmalloc_large_noprof;get_bits;nofill
+read_bunzip,20462,native-boundary,native-boundary: outside original function lacks a checked native binding,get_next_block
+get_next_block,20463,native-boundary,native-boundary: outside original function lacks a checked native binding,get_bits
+rc_is_bit_0,20472,native-boundary,native-boundary: outside original function lacks a checked native binding,rc_do_normalize
+rc_get_bit,20477,native-boundary,native-boundary: outside original function lacks a checked native binding,rc_is_bit_0
+rc_direct_bit,20478,native-boundary,native-boundary: outside original function lacks a checked native binding,rc_do_normalize
+copy_bytes,20479,native-boundary,native-boundary: outside original function lacks a checked native binding,peek_old_byte;write_byte
+decompress_single,20486,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ZSTD_findFrameSizeInfo;ZSTD_initDCtx_internal;handle_zstd_error;zstd_decompress_dctx

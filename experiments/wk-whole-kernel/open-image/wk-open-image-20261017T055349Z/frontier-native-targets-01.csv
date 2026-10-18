@@ -37,6 +37,7 @@ dev_set_name,15,P
 acpi_debug_print,14,P
 acpi_ns_validate_handle,14,P
 bitmap_print_to_buf,14,P
+simple_strtoull,14,P
 acpi_handle_printk,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
@@ -44,8 +45,8 @@ devres_remove,13,P
 simple_read_from_buffer,13,P
 btf_type_id_size,12,P
 device_for_each_child,12,P
+get_option,12,P
 perf_event_ctx_lock_nested,12,P
-simple_strtoull,12,P
 strncasecmp,12,P
 xa_load,12,P
 __bpf_dynptr_write,11,P
@@ -54,7 +55,6 @@ acpi_trip_temp,11,P
 add_uevent_var,11,P
 bpf_iter_run_prog,11,P
 bpf_map_init_from_attr,11,P
-get_option,11,P
 nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
 ring_buffer_record_off,11,P
@@ -122,6 +122,7 @@ do_error_trap,7,P
 do_update_region,7,P
 ebpfos_component_gate_exit,7,P
 env_type_is_resolve_sink,7,P
+kstrndup,7,P
 lookup_elem_raw,7,P
 lru_add,7,P
 memunmap,7,P
@@ -137,6 +138,7 @@ sysctl_head_grab,7,P
 trace_event_trigger_enable_disable,7,P
 uart_update_mctrl,7,P
 want_pages_array,7,P
+ZSTD_findFrameSizeInfo,6,P
 __anon_inode_getfile,6,P
 __bitmap_clear,6,P
 __bpf_get_stack,6,P
@@ -168,7 +170,6 @@ hide_cursor,6,P
 input_handle_event,6,P
 intel_get_event_constraints,6,P
 irq_fpu_usable,6,P
-kstrndup,6,P
 mnt_drop_write_file,6,P
 mnt_want_write_file,6,P
 pat_pagerange_is_ram,6,P
@@ -193,7 +194,7 @@ vc_do_resize,6,P
 vm_stat_account,6,P
 ERR_getErrorString,5,P
 ZSTD_DCtx_loadDictionary_advanced,5,P
-ZSTD_findFrameSizeInfo,5,P
+ZSTD_initDCtx_internal,5,P
 __bdi_set_max_ratio,5,P
 __check_reg_arg,5,P
 __devm_add_action,5,P
@@ -249,6 +250,7 @@ remove_proc_subtree,5,P
 seq_print_ip_sym,5,P
 serial_base_port_set_tx,5,P
 set_fs_pwd,5,P
+simple_strtol,5,P
 strcasecmp,5,P
 synaptics_mode_cmd,5,P
 task_work_match,5,P
@@ -265,7 +267,6 @@ workingset_update_node,5,P
 x86_match_cpu,5,P
 BIT_initDStream,4,P
 ZSTD_createDDict_advanced,4,P
-ZSTD_initDCtx_internal,4,P
 __accumulate_pelt_segments,4,P
 __acpi_dev_get_resources,4,P
 __acpi_processor_set_throttling,4,P
@@ -420,7 +421,6 @@ set_origin,4,P
 setup_sgl,4,P
 sg_copy_buffer,4,P
 sg_miter_stop,4,P
-simple_strtol,4,P
 simple_xattr_rcu_free,4,P
 smp_call_function_many_cond,4,P
 stack_trace_consume_entry,4,P
@@ -471,6 +471,7 @@ __hid_request,3,P
 __input_mt_drop_unused,3,P
 __kernel_physical_mapping_init,3,P
 __kernfs_remove,3,P
+__kmalloc_large_noprof,3,P
 __nbcon_atomic_flush_pending_con,3,P
 __pcpu_freelist_push,3,P
 __pnp_bus_suspend,3,P
@@ -851,7 +852,6 @@ __insert_resource,2,P
 __intel_pmu_snapshot_branch_stack,2,P
 __intel_pstate_update_max_freq,2,P
 __kernfs_fh_to_dentry,2,P
-__kmalloc_large_noprof,2,P
 __kmem_cache_shrink,2,P
 __kthread_queue_delayed_work,2,P
 __ldsem_wake_readers,2,P
@@ -1316,6 +1316,7 @@ fwnode_property_match_string,2,P
 generic_fadvise,2,P
 generic_smp_call_function_single_interrupt,2,P
 get_active_temp,2,P
+get_bits,2,P
 get_callchain_buffers,2,P
 get_microcode_blob,2,P
 get_next_freq,2,P
@@ -1564,6 +1565,7 @@ put_pi_state,2,P
 put_queue_utf8,2,P
 ramfs_mknod,2,P
 range_tree_destroy,2,P
+rc_do_normalize,2,P
 rcu_is_cpu_rrupt_from_idle,2,P
 rcu_spawn_tasks_kthread_generic,2,P
 rcu_tasks_pertask,2,P
@@ -2058,6 +2060,7 @@ __xfd_enable_feature,1,P
 _commmon_choices_show,1,P
 _dev_alert,1,P
 _dev_notice,1,P
+_find_first_and_bit,1,P
 _load_microcode_amd,1,P
 _parse_integer_limit,1,P
 _perf_event_period,1,P
@@ -3159,6 +3162,7 @@ get_data_src,1,P
 get_futex_key,1,P
 get_governor,1,P
 get_mpc_size,1,P
+get_next_block,1,P
 get_options,1,P
 get_params,1,P
 get_setup_data_paddr,1,P
@@ -3183,6 +3187,7 @@ handle_fasteoi_irq,1,P
 handle_invalid_op,1,P
 handle_pte_marker,1,P
 handle_xfd_event,1,P
+handle_zstd_error,1,P
 handler_chain,1,P
 has_ns_capability,1,P
 has_ns_capability_noaudit,1,P
@@ -3622,6 +3627,7 @@ nmi_cpu_backtrace,1,P
 nmi_handle,1,P
 no_serial_in,1,P
 no_serial_out,1,P
+nofill,1,P
 not_visible,1,P
 notify_debug,1,P
 nr_context_switches,1,P
@@ -3674,6 +3680,7 @@ pcpu_balance_free,1,P
 pcpu_free_vm_areas,1,P
 pcpu_get_vm_areas,1,P
 pebs_update_adaptive_cfg,1,P
+peek_old_byte,1,P
 percpu_counter_cpu_dead,1,P
 percpu_counter_startup,1,P
 percpu_counter_sync,1,P
@@ -3881,6 +3888,7 @@ rb_cpu_sync,1,P
 rb_free_cpu_buffer,1,P
 rb_free_rcu,1,P
 rb_watermark_hit,1,P
+rc_is_bit_0,1,P
 rcu_barrier_callback,1,P
 rcu_barrier_handler,1,P
 rcu_barrier_tasks_generic_cb,1,P
@@ -4482,6 +4490,7 @@ wq_barrier_func,1,P
 wq_cpu_intensive_thresh_init,1,P
 wq_device_release,1,P
 wqattrs_equal,1,P
+write_byte,1,P
 write_cr0,1,P
 write_ok_or_segv,1,P
 write_pool_user,1,P
@@ -4514,3 +4523,4 @@ zlib_inflate_table,1,P
 zone_absent_pages_in_node,1,P
 zone_spanned_pages_in_node,1,P
 zoneinfo_show_print,1,P
+zstd_decompress_dctx,1,P
