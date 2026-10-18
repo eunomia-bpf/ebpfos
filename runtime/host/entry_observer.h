@@ -8,7 +8,7 @@ class RtObserver {
  struct Watch {bpf_object *object;std::vector<bpf_link *> links;};
  struct Slot {std::string name;unsigned key,version;};
  std::vector<RtSample> plan;std::vector<Watch> watches;std::vector<Slot> slots;
- int samples=-1,starts=-1,records=-1,entryCounts=-1,pidCounts=-1;std::string path,directory="/output";bool countOnly=false;
+ int samples=-1,starts=-1,records=-1,entryCounts=-1,pidCounts=-1;std::string path,directory="/output";bool countOnly=false;unsigned versionSlots=16;
 public:
  unsigned long long count=0,calls=0;
  bool open(const std::string &file,const std::string &object,bool countsOnly=false,const std::string &out="/output"){
@@ -16,13 +16,19 @@ public:
   auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed||!parsed->getAsArray())return false;
   for(auto &item:*parsed->getAsArray()){
    auto *r=item.getAsObject();if(!r)return false;auto name=r->getString("function");auto bits=r->getInteger("result_bits"),slot=r->getInteger("slot");auto scalar=r->getBoolean("scalar_differential");
-   if(!name||!bits||!slot||!scalar||*slot<0||*slot>=16)return false;
+   if(!name||!bits||!slot||!scalar||*slot<0||*slot>=(countOnly?32:16))return false;
+   if(countOnly&&*slot>=16)versionSlots=32;
    plan.push_back({name->str(),unsigned(*slot),unsigned(*bits),*scalar});
+  }
+  if(countOnly&&versionSlots>16){
+   auto *obj=bpf_object__open_file(path.c_str(),nullptr);if(libbpf_get_error(obj))return false;
+   auto *map=bpf_object__find_map_by_name(obj,"calls");bool fits=map&&bpf_map__max_entries(map)>=2*versionSlots;
+   bpf_object__close(obj);if(!fits)return false;
   }return true;
  }
  void attach(int fd,const std::string &name,unsigned version){
   for(auto &cfg:plan)if(cfg.name==name){
-   unsigned slot=cfg.slot+(version==2?16:0);auto *obj=bpf_object__open_file(path.c_str(),nullptr);int rc=libbpf_get_error(obj);Watch watch{obj,{}};
+   unsigned slot=cfg.slot+(version==2?versionSlots:0);auto *obj=bpf_object__open_file(path.c_str(),nullptr);int rc=libbpf_get_error(obj);Watch watch{obj,{}};
    if(!rc){
     if(countOnly){if(entryCounts>=0)rc=bpf_map__reuse_fd(bpf_object__find_map_by_name(obj,"calls"),entryCounts);
      auto *pid_map=bpf_object__find_map_by_name(obj,"pid_calls");if(!rc&&pid_map&&pidCounts>=0)rc=bpf_map__reuse_fd(pid_map,pidCounts);}

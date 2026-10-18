@@ -1,0 +1,17 @@
+function,baseline_union,new_to_frozen_union
+__x64_sys_mlock,3402,1
+__x64_sys_mlock2,3402,1
+__x64_sys_mprotect,3402,1
+__x64_sys_pkey_mprotect,3402,1
+__x64_sys_readahead,3402,1
+__x64_sys_setfsgid,3402,1
+__x64_sys_setfsuid,3402,1
+__x64_sys_setgid,3402,1
+__x64_sys_setregid,3402,1
+__x64_sys_setresgid,3402,1
+__x64_sys_setresuid,3402,1
+__x64_sys_setreuid,3402,1
+__x64_sys_settimeofday,3402,1
+__x64_sys_setuid,3402,1
+__x64_sys_tgkill,3402,1
+__x64_sys_tkill,3402,1

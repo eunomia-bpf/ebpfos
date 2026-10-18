@@ -1,0 +1,2 @@
+stage,reason,errno,functions,detail
+cold_link,missing_native_entry,-2,1,native symbol exists; no actual x64 syscall table entry

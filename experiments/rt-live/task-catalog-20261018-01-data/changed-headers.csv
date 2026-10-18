@@ -1,0 +1,8 @@
+header
+/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/include/asm/syscall.h
+/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/bpf.h
+/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/bpf_verifier.h
+/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/sched.h
+/var/tmp/sc-native-inline-cr4-20261012/source/include/uapi/linux/bpf.h
+/var/tmp/sc-native-inline-cr4-20261012/source/tools/bpf/resolve_btfids/native_set.h
+/var/tmp/sc-native-inline-cr4-20261012/source/tools/include/uapi/linux/bpf.h

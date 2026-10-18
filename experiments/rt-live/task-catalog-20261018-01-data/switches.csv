@@ -1,0 +1,9 @@
+command,op,errno,active_count,active,pid,recovery_pending,history_depth
+0,link_all,0,22,"[""__x64_sys_fallocate"", ""__x64_sys_fchown"", ""__x64_sys_fdatasync"", ""__x64_sys_fsync"", ""__x64_sys_ftruncate"", ""__x64_sys_mlock"", ""__x64_sys_mlock2"", ""__x64_sys_mprotect"", ""__x64_sys_pkey_mprotect"", ""__x64_sys_readahead"", ""__x64_sys_setfsgid"", ""__x64_sys_setfsuid"", ""__x64_sys_setgid"", ""__x64_sys_setregid"", ""__x64_sys_setresgid"", ""__x64_sys_setresuid"", ""__x64_sys_setreuid"", ""__x64_sys_settimeofday"", ""__x64_sys_setuid"", ""__x64_sys_sync_file_range"", ""__x64_sys_tgkill"", ""__x64_sys_tkill""]",,False,1
+1,exec,0,,[],65,,
+2,unlink,0,0,[],,False,2
+3,exec,0,,[],67,,
+4,rollback,0,22,"[""__x64_sys_fallocate"", ""__x64_sys_fchown"", ""__x64_sys_fdatasync"", ""__x64_sys_fsync"", ""__x64_sys_ftruncate"", ""__x64_sys_mlock"", ""__x64_sys_mlock2"", ""__x64_sys_mprotect"", ""__x64_sys_pkey_mprotect"", ""__x64_sys_readahead"", ""__x64_sys_setfsgid"", ""__x64_sys_setfsuid"", ""__x64_sys_setgid"", ""__x64_sys_setregid"", ""__x64_sys_setresgid"", ""__x64_sys_setresuid"", ""__x64_sys_setreuid"", ""__x64_sys_settimeofday"", ""__x64_sys_setuid"", ""__x64_sys_sync_file_range"", ""__x64_sys_tgkill"", ""__x64_sys_tkill""]",,False,1
+5,exec,0,,[],68,,
+6,rollback,0,0,[],,False,0
+7,exec,0,,[],69,,

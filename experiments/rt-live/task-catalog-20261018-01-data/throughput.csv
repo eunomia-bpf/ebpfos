@@ -1,0 +1,2 @@
+guest_jobs,guest_stage_wall_seconds,offered,jointly_selected,new_unique_links,new_unique_links_per_guest_stage_hour,scope,sustained_end_to_end_rate
+2,14.86737384647131,23,22,16,3874.255170738916,"guest staging, boot, execution and export; excludes build/preparation and differential readback",not measured

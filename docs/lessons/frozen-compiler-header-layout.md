@@ -1104,3 +1104,13 @@ The [October18 late native-binding phase differential/CSVs](../../experiments/p-
 
 
 The [October18 final binding-census optional-input readback/CSVs](../../experiments/p-asm-files/binding-census-20261018/analysis.md) catches pathlib.rglob not traversing a toolkit directory symlink. A clone that checks is_dir before is_symlink creates an empty inputs directory. Keep the paired118-caller run identified with that actual absence:26 frontend TUs contain none of the8 sidefile witness files,236 native-boundary receipts have123 restore0 summaries and no missing-template stop. The18 unresolved indirect calls remain failures,not inferred recoveries. Preserve directory symlinks before recursing in future tool snapshots;do not retroactively claim those optional inputs were consumed.
+
+RT recurrence,2026-10-18: the retained native archive predates task views and
+later support units. The shared image builder now adds missing landed units
+using the configured C recipe with each unit's own Kbuild identity,retains
+assembly inputs,and freezes the complete relative linker-helper tree including
+dynamically selected sibling programs. Rebuilding the950-object changed-header
+closure plus four support units produces one image on which all23 selected
+syscall wrappers completely admit;22 switch at their real task entries.
+[Bounded KVM evidence](../../experiments/rt-live/task-catalog-20261018-01-analysis.md).
+No header/layout check is weakened and no whole-image eBPF batch is involved.

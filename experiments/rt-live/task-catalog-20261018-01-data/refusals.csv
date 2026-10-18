@@ -1,0 +1,2 @@
+function,stage,reason,errno,applied
+__x64_sys_sync_file_range2,cold_link,missing_native_entry,-2,False

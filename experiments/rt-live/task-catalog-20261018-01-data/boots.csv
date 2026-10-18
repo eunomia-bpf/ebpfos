@@ -1,0 +1,4 @@
+boot,scope,cpus,memory_mib,complete
+named-source-list,23-object complete admission,4,4096,1
+native,ordinary Linux oracle; no bindings,4,2048,1
+compiled,two task groups; 23 offered at one switch point,4,2048,1

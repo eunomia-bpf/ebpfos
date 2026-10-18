@@ -6,7 +6,7 @@
 const volatile struct rt_observer_config config={};
 struct {
  __uint(type,BPF_MAP_TYPE_PERCPU_ARRAY);
- __uint(max_entries,32);
+ __uint(max_entries,64);
  __type(key,__u32);
  __type(value,__u64);
 } calls SEC(".maps");
