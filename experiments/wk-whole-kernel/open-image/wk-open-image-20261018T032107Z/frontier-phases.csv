@@ -1,8 +1,8 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,3210,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1344,P
+compile,native-boundary: outside original function lacks a checked native binding,3243,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1345,P
 compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,859,U
-compile,codegen: unsupported argument ABI,99,V
+compile,codegen: unsupported argument ABI,100,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,28,V
 compile,codegen: BPF stack limit exceeded,24,U
 compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,24,SC
@@ -27,24 +27,24 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,760,V
-compiled load,ownership: # must be referenced or trusted,492,U
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,762,V
+compiled load,ownership: # must be referenced or trusted,494,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,289,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',236,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',241,V
 compiled load,other: pointer store: destination is not writable,148,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",144,V
-compiled load,other: # type=scalar expected=fp,131,V
+compiled load,other: # type=scalar expected=fp,137,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,127,V
-compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),124,V
+compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),125,V
 compiled load,unresolved_symbol: unresolved extern or call binding,113,P
 compiled load,memory_bounds: access beyond BTF type bounds,90,V
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",79,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,67,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",63,V
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",62,V
-compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,59,U
+compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,60,U
+compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,51,V
 compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",50,V
-compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,50,V
 compiled load,ownership: Unreleased reference id=# alloc_insn=#,49,U
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,47,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,41,V
@@ -169,6 +169,7 @@ compiled load,other: kernel function bitmap_parselist args## pointer type INT un
 compiled load,other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsigned int is not sup,1,V
 compiled load,other: kernel function bpf_jit_free_exec args## pointer type UNKNOWN  is not supported,1,V
 compiled load,other: kernel function bpf_prog_pack_free args## pointer type UNKNOWN  is not supported,1,V
+compiled load,other: kernel function filp_flush args## pointer type UNKNOWN  is not supported,1,V
 compiled load,other: kernel function hrtimer_start_range_ns args## expected pointer to STRUCT hrtimer but # has,1,V
 compiled load,other: kernel function kstrtoll args## pointer type INT long long is not supported,1,V
 compiled load,other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,1,V
