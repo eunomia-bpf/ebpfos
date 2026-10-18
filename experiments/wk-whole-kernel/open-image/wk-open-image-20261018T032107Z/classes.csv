@@ -1,19 +1,19 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,3289,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1354,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,864,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,765,V
-ownership: # must be referenced or trusted,508,U
+native-boundary: outside original function lacks a checked native binding,3303,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1358,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,867,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,769,V
+ownership: # must be referenced or trusted,516,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,294,V
-pointer_provenance: # invalid mem access 'scalar',248,V
-other: pointer store: destination is not writable,148,V
+pointer_provenance: # invalid mem access 'scalar',250,V
+other: pointer store: destination is not writable,150,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",145,V
-other: # type=scalar expected=fp,137,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),131,V
+other: # type=scalar expected=fp,144,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),132,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,127,V
-unresolved_symbol: unresolved extern or call binding,113,P
+unresolved_symbol: unresolved extern or call binding,114,P
 codegen: unsupported argument ABI,103,V
-memory_bounds: access beyond BTF type bounds,90,V
+memory_bounds: access beyond BTF type bounds,91,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",81,V
 other: # cannot write into rdonly_untrusted_mem,67,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",63,V
@@ -35,8 +35,8 @@ types: LLVM ERROR: unresolved indirect call target set before BPF code generatio
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,22,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,20,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,19,V
+offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,17,V
 pointer_provenance: # bitwise operator &= on pointer prohibited,17,V
-offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,16,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
 other: # is not a scalar,15,V
 verifier_limit: The sequence of # jumps is too complex.,15,U
@@ -142,6 +142,7 @@ memory_bounds: access beyond the end of member t_offs (mend:#) in struct btf_fie
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 memory_bounds: access beyond the end of member wd_cpu (mend:#) in struct clocksource with off # size #,1,V
 "memory_bounds: invalid access to context, ctx_size=# off=# size=#",1,V
+no_diagnostic_store,1,U
 offset_bounds: invalid unbounded variable-offset write to stack #,1,V
 offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V
