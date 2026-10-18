@@ -598,3 +598,15 @@ The [task-scoped crypto measurement](../../experiments/eval/framework-task-crypt
 [October18 P/SC retirement](../../experiments/sc-static-calls/PUSHED-RAW-RETIREMENT-20261018.md) finds8 old SC raw directories still using921,710,107 logical path bytes after all SC build trees were removed;the largest is a705MB diagnostics archive. Every citing analysis and adjacent small CSV already matches pushed origin/main,and no live file descriptor reads these directories. Retire those raw paths largest first instead of preserving rebuildable diagnostic archives indefinitely;canonical symlink targets stay untouched. This is disk maintenance,no new execution or admission.
 
 The [October18 inactive WK/EV raw retirement](../history/wk-runs/wk-results-retirement-20261018T1305Z/analysis.md) catches a metadata-archive alias recurrence before deletion: Python tarfile records a borrowed canonical definition symlink, then its member readback cannot resolve the resulting absolute target. The [host failure extract](../history/wk-runs/wk-results-retirement-20261018T1305Z/initial-failure.csv) preserves the actual exception. Exclude borrowed symlinks from a historical metadata capsule instead of following them into canonical data. The corrected capsule is byte-read back before removal; published analyses and CSVs establish the old results, while active commands, open descriptors and build aliases determine input lifetime. Archive readback is a host diagnostic and adds no execution or admission evidence.
+
+
+The [October18 RT raw retirement](../../experiments/rt-live/raw-retirement-20261018/analysis.md)
+finds most remaining lane storage in compressed replay archives after build
+retirement. Under the operator's keep-only-active-inputs instruction,remove
+108 pushed raw roots largest-first (69,372 files/13,763,723,264 summed allocated
+path bytes),after unchanged pushed analysis/CSV and active-reader checks.
+Preserve shared execution images and the failed-version ledger. The common
+3,381-name coverage set remains identical after deletion;committed extracts
+remain the historical evidence,but those raw archives are no longer available.
+Capturing the next scoped inputs before removing their producer archive keeps
+the active run intact. Archive retention alone is not disk retirement.
