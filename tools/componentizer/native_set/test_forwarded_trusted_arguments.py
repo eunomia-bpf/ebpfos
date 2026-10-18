@@ -201,6 +201,15 @@ long compiled_explicit(struct item *p __attribute__((btf_decl_tag("arg:untrusted
 long compiled_wrong_member(struct displaced *p) { return compiled_consumer((struct item *)((char *)p+1)); }
 '''
 
+NATIVE+='\nstruct lock_owner { struct scalar lock; struct item *next; };\nlong lock_owner_type(struct lock_owner *p) { return p->lock.value; }\n'
+SOURCE+=r'''
+struct lock_owner { struct scalar lock; struct item *next; };
+long inferred_lock_owner(struct lock_owner *p __attribute__((btf_decl_tag("arg:untrusted")))) { long n=opaque_scalar();return n+scalar_consume(&p->lock); }
+long conditional_lock_owner(struct lock_owner *p __attribute__((btf_decl_tag("arg:untrusted"))),int flag) { return flag ? scalar_consume(&p->lock) : 3; }
+long explicit_lock_owner(struct lock_owner *p __attribute__((btf_decl_tag("arg:untrusted")))) { return scalar_consume(&p->lock); }
+long bounded_lock_memory(struct scalar *p) { p->value=3;return scalar_consume(p); }
+'''
+
 def main():
  p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--early-contracts',action='store_true',help='also infer native requirements before later object typing')
@@ -223,6 +232,11 @@ def main():
  incoming,n=re.subn(r'(^define[^\n]*@late_write_conditional\(ptr)( )',
      r'\1 "ebpfos.required.memory.extent"="16"\2',incoming,flags=re.M)
  assert n==1
+ for name in ['inferred_lock_owner','conditional_lock_owner','explicit_lock_owner','bounded_lock_memory']:
+  role=' "ebpfos.inferred.read.object"' if name in ['inferred_lock_owner','conditional_lock_owner'] else ''
+  extent='8' if name=='bounded_lock_memory' else '16'
+  incoming,n=re.subn(r'(^define[^\n]*@'+name+r'\(ptr)( )',r'\1 "ebpfos.record.writer.extent"="'+extent+'"'+role+r'\2',incoming,flags=re.M)
+  assert n==1,name
  # These are already-retained source facts, distinct from an optimization-only
  # nonnull attribute or a native consumer's demand. Both must survive forwarding.
  incoming,n=re.subn(r'(^define[^\n]*@delayed_scalar_writer\(ptr)( )',
@@ -295,6 +309,8 @@ def main():
  positive.update(conditional);negative.difference_update(conditional)
  positive.update({'mixed_scalar_forward','mixed_address_forward'})
  negative.update({'mixed_same_forward','mixed_protocol_forward','mixed_explicit_forward'})
+ positive.update({'inferred_lock_owner','conditional_lock_owner'})
+ negative.update({'explicit_lock_owner','bounded_lock_memory'})
  for name in positive|negative:assert ((name,'arg:trusted',0) in tags)==(name in positive),(name,tags)
  for name in {'nonnull_scalar','nonnull_untrusted','nonnull_reload'}:
   assert (name,'arg:nonnull',0) in tags,(name,tags)
@@ -305,7 +321,7 @@ def main():
  nullable.update({'source_cast_read','source_cast_write','source_cast_inline','source_cast_loaded','source_cast_forward'})
  nullable.update({'scalar_union_forward','scalar_union_alias_forward','delayed_read','delayed_inferred','late_write_conditional'})
  nullable.add('guarded_displaced_compare')
- nullable.update({'compiled_direct','compiled_member'})
+ nullable.update({'compiled_direct','compiled_member','inferred_lock_owner','conditional_lock_owner'})
  nullable.update({'guarded_value_escape','guarded_escape','guarded_local_frame'})
  nullable.update(conditional)
  nullable.update({'mixed_scalar_forward','mixed_address_forward'})

@@ -649,6 +649,8 @@ The [October16 native-global call check/CSVs](../../experiments/u-imports/native
 
 ## Published contracts must survive measurement callers, 2026-10-18
 
+The [U inferred-input repair/CSVs](../../experiments/u-imports/writer-entry-contracts-20261018/analysis.md) repairs the source interface instead of replacing the diagnostic caller:two unlock copies recover their native embedded-lock requirement,with all45 instruction/authority pairs unchanged. A retained byte-span marker is not a substitute for that typed input. The first candidate also strengthens an ordinary scalar buffer;the existing control rejects it before KVM. Restricting composition to already inferred pointer-bearing parents preserves those buffers. All126 host controls/two pass orders pass,four invalid callers reject,and2,048 native affinity-query records match. Both common native-entry preparations still refuse,so scheduler links gain0.
+
 The [106-original caller replay](../../experiments/wk-whole-kernel/caller-input-replay/analysis.md)
 finds that an explicit user-address-value argument received a byte-map pointer.
 Repairing that input exposes26 independent global admissions and79 later body

@@ -1,0 +1,5 @@
+case,admitted,rc,message
+rq_scalar,False,-22,Caller passes invalid args into func#1 ('__wk_btf_7461736b5f72715f756e6c6f636b')
+task_scalar,False,-22,Caller passes invalid args into func#1 ('__wk_btf_7461736b5f72715f756e6c6f636b')
+rq_wrong_type,False,-13,Caller passes invalid args into func#1 ('__wk_btf_7461736b5f72715f756e6c6f636b')
+task_wrong_type,False,-13,Caller passes invalid args into func#1 ('__wk_btf_7461736b5f72715f756e6c6f636b')

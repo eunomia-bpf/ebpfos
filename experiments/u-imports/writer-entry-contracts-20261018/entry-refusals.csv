@@ -1,0 +1,3 @@
+function,status,stage,reason,diagnostic
+task_rq_unlock.4934,native,emit,emit: 1,"{""source"": ""closure-selection"", ""refused"": [{""function"": ""task_rq_unlock.4934"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""task_rq_unlock.4934"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}]}]}"
+task_rq_unlock,native,emit,native-entry: no_entry_trace_site,{}

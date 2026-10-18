@@ -315,13 +315,22 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         }
         return result;
       };
+      auto inferredNominalObject=[&](unsigned index) {
+        auto *source=dyn_cast_or_null<DIType>(signature[index+1]);
+        return function.getAttributes().hasParamAttr(index,"ebpfos.inferred.read.object") &&
+            nativeRecordHasPointer(types,objectParameterPointer(types,source));
+      };
       auto select=[&](unsigned index,unsigned type,bool mayNull,uint64_t offset=0) {
         // A pointer-free native consumer accepts the existing checked byte
         // window. Requiring a trusted enclosing object would unnecessarily
-        // reject valid bounded-memory callers of a compiled writer. Preserve
-        // that interface, including calls in its entry block.
+        // reject valid bounded-memory callers of a compiled writer. An
+        // inferred nominal read interface has already selected a typed
+        // object instead of that byte window. Its retained extent does not
+        // satisfy a native consumer's trust requirement; compose the checked
+        // object requirement below, without changing explicit contracts.
         auto attributes=function.getAttributes();
         if(!nativeRecordHasPointer(types,type) &&
+            !inferredNominalObject(index) &&
             (attributes.hasParamAttr(index,"ebpfos.required.memory.extent") ||
              attributes.hasParamAttr(index,"ebpfos.record.writer.extent") ||
              attributes.hasParamAttr(index,"ebpfos.enclosing.writer.extent")))return;
@@ -465,6 +474,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
           if(argument && offset.getZExtValue()>=interior && argument->getParent()==&function &&
               argument->getType()->isPointerTy() && !argument->getType()->getPointerAddressSpace() &&
               (call->getParent()==&function.getEntryBlock() || sourceRequiresObject(argument) ||
+               inferredNominalObject(argument->getArgNo()) ||
                nativeRecordHasPointer(types,nativeType)))
           {
             select(argument->getArgNo(),nativeType,
