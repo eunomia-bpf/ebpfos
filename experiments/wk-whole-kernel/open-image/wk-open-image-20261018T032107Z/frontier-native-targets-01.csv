@@ -269,6 +269,7 @@ __pcpu_freelist_push,3,P
 __raw_xsave_addr,3,P
 __rb_inc_dec_mapped,3,P
 __reset_stat_session,3,P
+__shmem_file_setup,3,P
 __swiotlb_tbl_unmap_single,3,P
 __synchronize_irq,3,P
 __sys_bpf,3,P
@@ -366,6 +367,7 @@ internal_add_timer,3,P
 invalidate_inode_pages2_range,3,P
 kstrndup,3,P
 kvrealloc_node_align_noprof,3,P
+logfc,3,P
 longest_prefix_match,3,P
 lookup_nulls_elem_raw,3,P
 mark_wakeup_next_waiter,3,P
@@ -375,6 +377,7 @@ page_cache_ra_order,3,P
 pat_pagerange_is_ram,3,P
 pcpu_copy_value,3,P
 pebs_update_adaptive_cfg,3,P
+percpu_counter_destroy_many,3,P
 perf_allow_kernel,3,P
 perf_event_create_kernel_counter,3,P
 perf_event_read,3,P
@@ -438,6 +441,7 @@ x86_event_sysfs_show,3,P
 x86_pmu_disable_all,3,P
 x86_pmu_hw_config,3,P
 x86_release_hardware,3,P
+xas_pause,3,P
 xstate_calculate_size,3,P
 ___bpf_copy_key,2,P
 __alloc,2,P
@@ -502,6 +506,7 @@ __migrate_task,2,P
 __modify_ftrace_direct,2,P
 __p4_pmu_enable_event,2,P
 __pause_named_trigger,2,P
+__percpu_counter_compare,2,P
 __perf_event_disable,2,P
 __perf_event_read_cpu,2,P
 __queue_map_get,2,P
@@ -854,7 +859,6 @@ pcpu_freelist_init,2,P
 pcpu_freelist_populate,2,P
 pcpu_init_value,2,P
 pebs_update_state,2,P
-percpu_counter_destroy_many,2,P
 perf_addr_filter_vma_adjust,2,P
 perf_event__header_size,2,P
 perf_event_disable_local,2,P
@@ -1012,7 +1016,6 @@ x86_reserve_hardware,2,P
 x86_setup_perfctr,2,P
 xas_find_marked,2,P
 xas_nomem,2,P
-xas_pause,2,P
 xfeature_get_offset,2,P
 zap_vma_range,2,P
 zext_32_to_64,2,P
@@ -1162,7 +1165,6 @@ __kmalloc_large_noprof,1,P
 __lapic_update_tsc_freq,1,P
 __mod_node_page_state,1,P
 __oom_reap_task_mm,1,P
-__percpu_counter_compare,1,P
 __percpu_counter_limited_add,1,P
 __perf_event_enable,1,P
 __perf_event_exit_context,1,P
@@ -1513,6 +1515,7 @@ check_deadlock_ABBA,1,P
 check_ebpfos_component_ctx_range,1,P
 check_flush_dependency,1,P
 check_mem_size_reg,1,P
+check_move_unevictable_folios,1,P
 check_msr,1,P
 check_resource_leak,1,P
 check_scalar_ids,1,P
@@ -1828,6 +1831,7 @@ futex_wait_setup,1,P
 futex_wake_op,1,P
 fwspec_to_domain,1,P
 generic_file_direct_write,1,P
+generic_file_llseek_size,1,P
 generic_file_mmap_prepare,1,P
 get_boottime_timespec,1,P
 get_cpu_address_sizes,1,P
@@ -2042,7 +2046,6 @@ load_ucode_intel_bsp,1,P
 local_clock,1,P
 lock_mm_and_find_vma,1,P
 log_buf_len_update,1,P
-logfc,1,P
 lookup_or_create_module_kobject,1,P
 loop_flag_is_zero,1,P
 lru_add_drain_per_cpu,1,P
@@ -2383,6 +2386,9 @@ setup_default_timer_irq,1,P
 setup_func_entry,1,P
 setup_new_dl_entity,1,P
 setup_userns_sysctls,1,P
+shmem_fill_super,1,P
+shmem_next_opt,1,P
+shmem_put_link,1,P
 should_flush_tlb,1,P
 shrink_slab,1,P
 shrinker_free_rcu_cb,1,P
@@ -2433,6 +2439,7 @@ swevent_hlist_get,1,P
 swiotlb_adjust_nareas,1,P
 swiotlb_tbl_map_single,1,P
 sync_timer_callback,1,P
+synchronous_wake_function,1,P
 sys_info_parse_param,1,P
 sys_off_notify,1,P
 syscall_get_nr,1,P
@@ -2549,12 +2556,15 @@ uprobe_pre_sstep_notifier,1,P
 uprobes_init,1,P
 uretprobe_dispatcher,1,P
 user_namespace_sysctl_init,1,P
+user_shm_lock,1,P
+user_shm_unlock,1,P
 vbin_printf,1,P
 verbose_arg_track,1,P
 verify_equivalence_table,1,P
 verify_patch,1,P
 version_sysfs_builtin,1,P
 vfs_fsync_range,1,P
+vfs_parse_monolithic_sep,1,P
 vm_flags_set,1,P
 vma_end_read,1,P
 vmemmap_populate_address,1,P
