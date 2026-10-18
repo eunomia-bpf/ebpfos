@@ -1,27 +1,27 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,3066,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1278,P
+native-boundary: outside original function lacks a checked native binding,3078,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1286,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,774,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,704,V
-ownership: # must be referenced or trusted,474,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,265,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,717,V
+ownership: # must be referenced or trusted,477,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,266,V
 pointer_provenance: # invalid mem access 'scalar',219,V
 other: pointer store: destination is not writable,144,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",136,V
 other: # type=scalar expected=fp,128,V
-offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,120,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),112,V
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,123,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),116,V
 unresolved_symbol: unresolved extern or call binding,112,P
 codegen: unsupported argument ABI,96,V
 memory_bounds: access beyond BTF type bounds,88,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",78,V
 other: # cannot write into rdonly_untrusted_mem,67,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",58,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",54,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,51,U
 ownership: Unreleased reference id=# alloc_insn=#,49,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",48,V
 btf_metadata: pointer store: stored value is not a BTF pointer,46,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",44,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,41,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,38,V
 other: # is ptr_<type> invalid negative access: off=-#,37,V
@@ -39,9 +39,9 @@ offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
 verifier_limit: The sequence of # jumps is too complex.,15,U
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 other: # is not a scalar,13,V
+pointer_provenance: # bitwise operator &= on pointer prohibited,13,V
 btf_metadata: pointer store: incompatible BTF pointee,12,V
 other: arg1 expected pointer to func,12,V
-pointer_provenance: # bitwise operator &= on pointer prohibited,12,V
 memory_alignment: misaligned access off (#; #)+# size #,11,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,11,V
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,10,V
@@ -54,10 +54,10 @@ offset_bounds: math between untrusted_ptr_ pointer and register with unbounded m
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),8,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,7,V
+"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",7,V
 other: pointer store: immediate is not a nullable null pointer,7,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),7,V
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,6,V
-"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",6,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,6,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),6,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),6,V
