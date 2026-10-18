@@ -45,4 +45,34 @@ check('redirect-target-collision',redirect+addition.replace('new_b','new_a'),Fal
 check('existing-registry-flags',addition,False,registered=catalog+'NATIVE_FUNCTION(new_b, new_b, 0)\n')
 check('existing-registry-contract',addition,False,registered=catalog+'NATIVE_FUNCTION(new_b, new_b, KF_DESTRUCTIVE)\nNATIVE_ARG(new_b, 0, "arg:nullable")\n')
 check('already-registered',addition,True,registered=catalog+'NATIVE_FUNCTION(new_b, new_b, KF_DESTRUCTIVE)\nNATIVE_ARG(new_b, 0, "arg:nonnull")\n')
+# A complete registration table can retain multiple source ABIs. Extending it
+# must preserve every alternative and cannot select one by registration order.
+ambiguous='NATIVE_FUNCTION(shared, old_shared, 0)\nNATIVE_FUNCTION(shared, checked_shared, 0)\nNATIVE_FUNCTION(shared, third_shared, 0)\nNATIVE_ALIAS(shared_alias, old_shared)\n'
+for label,fragment,ok,extend in [
+    ('full-registry-new',addition,True,True),
+    ('full-registry-strict',addition,False,False),
+    ('ambiguous-update','NATIVE_FUNCTION(shared, replacement, 0)\n',False,True),
+    ('ambiguous-name-collision','NATIVE_FUNCTION(new_source, shared, 0)\n',False,True),
+    ('full-registry-unambiguous-update',redirect+addition,True,True),
+]:
+    folder=out/label;folder.mkdir(exist_ok=True)
+    (folder/'old.def').write_text(catalog+ambiguous);(folder/'fragment.def').write_text(fragment)
+    p=subprocess.run([str(merge),*(['--extend']if extend else []),str(folder/'old.def'),
+                      str(folder/'result.def'),str(folder/'fragment.def')],capture_output=True)
+    (folder/'merge.log').write_bytes(p.stdout+p.stderr)
+    assert (p.returncode==0)==ok,(label,p.stdout,p.stderr)
+    if ok:
+        text=(folder/'result.def').read_text()
+        assert all(line in text for line in ambiguous.splitlines())
+        assert 'NATIVE_PROTOTYPE(original)' in text
+        assert all(line in text for line in addition.splitlines())
+    controls.append(dict(control=label,rc=p.returncode,passed=True))
+folder=out/'full-registry-missing-alias';folder.mkdir(exist_ok=True)
+(folder/'old.def').write_text(catalog+ambiguous+'NATIVE_ALIAS(orphan, missing)\n')
+(folder/'fragment.def').write_text(addition)
+p=subprocess.run([str(merge),'--extend',str(folder/'old.def'),str(folder/'result.def'),
+                  str(folder/'fragment.def')],capture_output=True)
+(folder/'merge.log').write_bytes(p.stdout+p.stderr)
+assert p.returncode!=0 and b'alias has no native target' in p.stderr
+controls.append(dict(control='full-registry-missing-alias',rc=p.returncode,passed=True))
 (out/'controls.json').write_text(json.dumps(controls,indent=2));print(json.dumps(dict(controls=len(controls),passed=True)))

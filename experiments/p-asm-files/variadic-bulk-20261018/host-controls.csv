@@ -1,0 +1,12 @@
+metric,value,KVM
+profiles,8,0
+host_comparisons,8192,0
+return_and_store_differences,0,0
+direct_sites,10,0
+direct_host_comparisons,12288,0
+bulk_sites,10,0
+bulk_repeat_changes,0,0
+bulk_original_bodies_equal,True,0
+refusal_controls,19,0
+mismatch_controls,8,0
+KVM,False,0

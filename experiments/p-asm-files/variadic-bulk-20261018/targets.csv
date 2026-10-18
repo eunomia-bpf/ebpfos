@@ -1,0 +1,54 @@
+function,status,reason,selected,existing
+SEQ_printf,processed,,22,0
+__btf_verifier_log,refused,original has no registered native effect contract,,
+__btf_verifier_log_type,refused,original has no registered native effect contract,,
+_dev_crit,refused,original has no registered native effect contract,,
+_dev_err,processed,,138,2
+_dev_info,processed,,24,0
+_dev_notice,refused,original has no registered native effect contract,,
+_dev_printk,refused,char-pointer prefix requires its source buffer contract,,
+_dev_warn,processed,,46,5
+_printk,processed,,1255,25
+_printk_deferred,processed,,6,0
+acpi_bios_error,refused,char-pointer prefix requires its source buffer contract,,
+acpi_error,refused,char-pointer prefix requires its source buffer contract,,
+acpi_exception,refused,char-pointer prefix requires its source buffer contract,,
+acpi_handle_printk,refused,char-pointer prefix requires its source buffer contract,,
+acpi_info,refused,original has no registered native effect contract,,
+acpi_os_printf,refused,original has no registered native effect contract,,
+acpi_warning,refused,char-pointer prefix requires its source buffer contract,,
+add_uevent_var,refused,original has no registered native effect contract,,
+bpf_log,refused,original has no registered native effect contract,,
+bpf_stream_stage_printk,processed,,2,0
+bpf_verifier_log_write,refused,original has no registered native effect contract,,
+btf_show,refused,original has no registered native effect contract,,
+btf_verifier_log,refused,original has no registered native effect contract,,
+btf_verifier_log_member,refused,original has no registered native effect contract,,
+btf_verifier_log_vsi,refused,original has no registered native effect contract,,
+console_prepend_message,processed,,2,0
+cpu_device_create,refused,formatted entry requires a final char format and integer or void return,,
+dev_err_probe,processed,,3,0
+dev_set_name,refused,original has no registered native effect contract,,
+dynamic_dname,refused,formatted entry requires a final char format and integer or void return,,
+kasprintf,refused,formatted entry requires a final char format and integer or void return,,
+kobject_add,refused,original has no registered native effect contract,,
+kobject_init_and_add,processed,,5,0
+kthread_create_on_node,refused,formatted entry requires a final char format and integer or void return,,
+kthread_create_worker_on_node,refused,formatted entry requires a final char format and integer or void return,,
+logfc,refused,char-pointer prefix requires its source buffer contract,,
+panic,refused,formatted entry requires a final char format and integer or void return,,
+pnp_printf,refused,original has no registered native effect contract,,
+scnprintf,refused,char-pointer prefix requires its source buffer contract,,
+seq_buf_printf,processed,,1,0
+seq_printf,processed,,153,0
+snprintf,refused,char-pointer prefix requires its source buffer contract,,
+sprintf,refused,char-pointer prefix requires its source buffer contract,,
+sysctl_err,refused,char-pointer prefix requires its source buffer contract,,
+sysfs_emit,refused,char-pointer prefix requires its source buffer contract,,
+sysfs_emit_at,refused,char-pointer prefix requires its source buffer contract,,
+trace_array_printk_buf,refused,original has no registered native effect contract,,
+trace_event_printf,processed,,24,0
+trace_seq_printf,refused,original has no registered native effect contract,,
+verbose,refused,original has no registered native effect contract,,
+verbose_linfo,refused,original has no registered native effect contract,,
+warn_alloc,processed,,6,0

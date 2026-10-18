@@ -1,0 +1,14 @@
+metric,value
+new_native_exports,1687
+existing_native_exports,32
+affected_functions,910
+affected_scheduler_functions,23
+KVM_return_store_pairs,12288
+KVM_mismatches,0
+KVM_invalid_format_guards,10
+catalog_controls_passed,19
+old_registration_changes,0
+context_requirements_retained,195
+newly_verified,unmeasured
+linked_in_place,unmeasured
+headline_delta,unmeasured

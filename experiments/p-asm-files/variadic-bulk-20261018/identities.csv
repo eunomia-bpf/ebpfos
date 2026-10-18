@@ -1,0 +1,11 @@
+role,path,sha256
+baseline-vmlinux,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/live-prototype-bulk/image/vmlinux,b32d41dd1cae24b28adb2762dd3d81d2dd88ad1d0d50f1a9218577409f8c62bd
+candidate-vmlinux,/workspaces/repository/.build/p-native-binding-bulk-20261014/variadic-bulk-20261018/image/vmlinux,7b2e92aab8758335b4a82cb2765d6e38b7909f63142af3e83744b31b612e16c3
+candidate-bzImage,/workspaces/repository/.build/p-native-binding-bulk-20261014/variadic-bulk-20261018/image/arch/x86/boot/bzImage,e68daa85484b3fa496e92b1f5f15f7ed2d4ea4d4590df7790b8148a3761e94c1
+family-native,/workspaces/repository/.build/p-native-binding-bulk-20261014/variadic-bulk-20261018/family-root/direct-original,b93b610af94fb8ce03f6f332dae32d1bce077e3bb89a7fc03e3a154033f5e2e6
+family-transformed,/workspaces/repository/.build/p-native-binding-bulk-20261014/variadic-bulk-20261018/family-root/direct-candidate,82ae1070d73111a4b60026034847ad1200d050ba432951b6b87515f2b3a52bdd
+frozen-types,/workspaces/repository/.build/p-native-binding-bulk-20261014/variadic-bulk-20261018/frozen-tools/types.so,41b43278509c221fd8c93c5e3910bcfe28ec2a921447f5974cd474e1f5487817
+tested-source,tools/componentizer/native_set/variadic_word_entries.cpp,b2d0aa3dd5cddc6a89ce724caf903e876281f8236ec624aac1783ae05be92019
+tested-source,tools/componentizer/native_set/test_variadic_word_entries.py,17b0ce22ab6e1812750d1c6b81cfc41c5a8b331ecf769de31efbd59bab9ca795
+tested-source,tools/componentizer/native_set/merge_exports.cpp,88a2fcebe67f9bcbcd6bde14af2bb3a80f6f0329412614c9b0f3946b9c0aafea
+tested-source,tools/componentizer/native_set/test_export_catalog_composition.py,6edac2db12854f598107ac051764626d8d3cad8a9bc23a211d4a252f28ec5b34

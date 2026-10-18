@@ -27,16 +27,33 @@ int main(int argc,char **argv) {
   bool extend=argc>1 && llvm::StringRef(argv[1])=="--extend";
   if(extend){++argv;--argc;}
   if(argc<4)return 2;
-  auto original=read(argv[1]);std::map<std::string,Row> updates;
+  auto original=read(argv[1],!extend);std::map<std::string,Row> updates;
+  std::set<std::string> originalSources,ambiguous;
+  if(extend) {
+    std::map<std::string,std::set<std::string>> targets;
+    for(auto &row:original.directives)
+      if(entry(row) || row.macro=="NATIVE_ALIAS") {
+        if(!original.entries.count(row.arguments[1]))
+          llvm::report_fatal_error("registered source alias has no native target");
+        targets[row.arguments[0]].insert(row.arguments[1]);
+      }
+    for(auto &[source,names]:targets) {
+      originalSources.insert(source);
+      if(names.size()==1)original.sources.emplace(source,*names.begin());
+      else ambiguous.insert(source);
+    }
+  }
   std::map<std::string,Row> additions;
   std::map<std::string,std::vector<Row>> contracts;
   for(int file=3;file<argc;++file) {
     auto fragment=read(argv[file]);
     for(auto &[name,row]:fragment.entries) {
+      if(ambiguous.count(row.arguments[0]))
+        llvm::report_fatal_error("export source has ambiguous registered ABIs");
       auto source=original.sources.find(row.arguments[0]);
       if(source==original.sources.end()) {
         if(!extend || row.macro!="NATIVE_FUNCTION" ||
-            original.entries.count(name) || original.sources.count(name) ||
+            original.entries.count(name) || original.sources.count(name) || originalSources.count(name) ||
             !additions.emplace(row.arguments[0],row).second)
           llvm::report_fatal_error("export has no unique new function binding");
         for(auto &[other,added]:additions)
@@ -87,5 +104,5 @@ int main(int argc,char **argv) {
   }
   for(auto &[source,row]:additions)emit(output,row);
   for(auto &[name,rows]:contracts)for(auto &row:rows)emit(output,row);
-  output.close();read(argv[2]);return 0;
+  output.close();read(argv[2],!extend);return 0;
 }

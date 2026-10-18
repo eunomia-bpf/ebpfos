@@ -279,8 +279,45 @@ int main(void) {
     assert run('direct-negative-rewrite', [args.tool, 'rewrite', refused, direct_def,
                                          args.out / 'direct-negative-after.bc']).strip() == '0'
     controls += 6
+    # The batch exporter handles the whole profile set in one native module,
+    # preserving each original's flags and fixed-formal contracts.
+    bulk_registry = args.out / 'bulk-registry.def'
+    bulk_registry.write_text('NATIVE_FUNCTION(collect, collect, KF_SLEEPABLE | KF_DESTRUCTIVE)\n'
+        'NATIVE_FUNCTION(collect_prefix, collect_prefix, KF_DESTRUCTIVE)\n'
+        'NATIVE_ARG(collect_prefix, 1, "arg:max:9")\n')
+    bulk = args.out / 'bulk.bc'; bulk_def = args.out / 'bulk.def'; bulk_report = args.out / 'bulk.json'
+    run('bulk-export', [args.tool, 'export-all', body, direct_profiles, bulk_registry, bulk, bulk_def, bulk_report])
+    bulk_rows = json.loads(bulk_report.read_text())['entries']
+    assert len(bulk_rows) == 10 and all(x['status'] == 'selected' for x in bulk_rows)
+    assert sum(x['flags'] == 'KF_SLEEPABLE | KF_DESTRUCTIVE' for x in bulk_rows) == 7
+    assert sum(x['flags'] == 'KF_DESTRUCTIVE' for x in bulk_rows) == 3
+    assert sum('arg:max:9' in line for line in bulk_def.read_text().splitlines()) == 3
+    bulk_registry.write_text(bulk_registry.read_text() + bulk_def.read_text())
+    run('bulk-repeat', [args.tool, 'export-all', bulk, direct_profiles, bulk_registry,
+         args.out / 'bulk-repeat.bc', args.out / 'bulk-repeat.def', args.out / 'bulk-repeat.json'])
+    repeated = json.loads((args.out / 'bulk-repeat.json').read_text())['entries']
+    assert len(repeated) == 10 and all(x['status'] == 'existing' for x in repeated)
+    assert not (args.out / 'bulk-repeat.def').read_text()
+    run('bulk-unchanged', ['llvm-diff-18', bulk, args.out / 'bulk-repeat.bc'])
+    for name in ['collect', 'collect_prefix', 'read_sink', 'reset_sink']:
+        run('bulk-original-' + name, ['llvm-diff-18', body, bulk, name])
+    run('bulk-unregistered', [args.tool, 'export-all', body, direct_profiles, empty,
+         args.out / 'bulk-unregistered.bc', args.out / 'bulk-unregistered.def', args.out / 'bulk-unregistered.json'])
+    refused_rows = json.loads((args.out / 'bulk-unregistered.json').read_text())
+    assert not refused_rows['entries'] and len(refused_rows['targets']) == 2
+    assert all(x['reason'] == 'original has no registered native effect contract' for x in refused_rows['targets'])
+    assert not (args.out / 'bulk-unregistered.def').read_text()
+    run('bulk-refused-unchanged', ['llvm-diff-18', body, args.out / 'bulk-unregistered.bc'])
+    bulk_linked = args.out / 'bulk-linked.bc'
+    run('bulk-link', ['llvm-link-18', direct_callers, bulk, '-o', bulk_linked])
+    run('bulk-object', ['llc-18', '-filetype=obj', bulk_linked, '-o', args.out / 'bulk.o'])
+    run('bulk-executable', ['clang-18', '-no-pie', '-static', '-DCANDIDATE_CONTROL', driver,
+                           args.out / 'bulk.o', '-o', args.out / 'bulk-candidate'])
+    assert run('bulk-host-diagnostic', [args.out / 'bulk-candidate']) == direct_outputs[0]
+    controls += 5
     result = dict(profiles=8, host_comparisons=8192, return_and_store_differences=0,
                   direct_sites=10, direct_host_comparisons=12288,
+                  bulk_sites=10, bulk_repeat_changes=0, bulk_original_bodies_equal=True,
                   refusal_controls=controls, mismatch_controls=8, KVM=False)
     (args.out / 'result.json').write_text(json.dumps(result, indent=2))
     print(json.dumps(result))
