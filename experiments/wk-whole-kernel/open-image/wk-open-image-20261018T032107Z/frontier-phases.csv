@@ -1,7 +1,7 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,1417,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,946,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,408,U
+compile,native-boundary: outside original function lacks a checked native binding,1440,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,955,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,411,U
 compile,codegen: unsupported argument ABI,33,V
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,13,V
@@ -17,20 +17,21 @@ compile,native-reconcile: unresolved compiler packet ABI at native boundary,2,V
 compile,assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P
 compile,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,P
 compile,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P
+compile,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,1,P
 compile,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V
 compile,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,P
 compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,381,V
-compiled load,ownership: # must be referenced or trusted,321,U
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,390,V
+compiled load,ownership: # must be referenced or trusted,322,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,146,V
+compiled load,other: pointer store: destination is not writable,112,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",110,V
-compiled load,other: pointer store: destination is not writable,109,V
-compiled load,unresolved_symbol: unresolved extern or call binding,89,P
-compiled load,other: # type=scalar expected=fp,81,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',78,V
+compiled load,unresolved_symbol: unresolved extern or call binding,90,P
+compiled load,other: # type=scalar expected=fp,82,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',82,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,60,V
 compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),58,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,41,V
@@ -55,6 +56,7 @@ compiled load,return_abi: At subprogram exit the register # is not a scalar valu
 compiled load,other: # is not a scalar,9,V
 compiled load,other: arg1 expected pointer to func,9,V
 compiled load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,8,V
+compiled load,verifier_limit: The sequence of # jumps is too complex.,6,U
 compiled load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 compiled load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,5,V
 compiled load,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,5,V
@@ -62,7 +64,6 @@ compiled load,other: kernel function notifier_chain_register args## pointer type
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (map_value),5,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),5,V
-compiled load,verifier_limit: The sequence of # jumps is too complex.,5,U
 compiled load,btf_metadata: pointer store: incompatible BTF pointee,4,V
 compiled load,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,V
 compiled load,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",4,V
@@ -73,6 +74,7 @@ compiled load,return_abi: At subprogram exit the register # is not a scalar valu
 compiled load,btf_prototype: arg## scalar exceeds declared maximum #,3,V
 compiled load,no_diagnostic,3,V
 compiled load,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V
+compiled load,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,3,V
 compiled load,other: pointer store: immediate is not a nullable null pointer,3,V
 compiled load,pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
@@ -85,7 +87,6 @@ compiled load,other: # pointer |= pointer prohibited,2,V
 compiled load,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
 compiled load,other: arg2 expected pointer to func,2,V
 compiled load,other: kernel function __ebpfos_native_unit_ae18ef8158aa___do_trace_contention_begin args## point,2,V
-compiled load,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,2,V
 compiled load,other: kernel function kstrtoint args## pointer type INT int is not supported,2,V
 compiled load,other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,2,V
 compiled load,other: kernel function kvfree args## pointer type UNKNOWN  is not supported,2,V
