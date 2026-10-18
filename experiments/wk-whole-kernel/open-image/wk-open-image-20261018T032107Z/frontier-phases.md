@@ -1,18 +1,18 @@
-**9,792 completed;5,500 compiled.** [All phase classes/owners](frontier-phases.csv).
+**9,856 completed;5,526 compiled.** [All phase classes/owners](frontier-phases.csv).
 
 | Phase | Leading first stop | Functions | Owner |
 |---|---|---:|---|
-| compile | native-boundary: outside original function lacks a checked native binding | 2,483 | P |
-| compile | native-boundary: source ABI differs from matching-image FUNC_PROTO | 1,111 | P |
-| compile | kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 532 | U |
+| compile | native-boundary: outside original function lacks a checked native binding | 2,512 | P |
+| compile | native-boundary: source ABI differs from matching-image FUNC_PROTO | 1,113 | P |
+| compile | kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 535 | U |
 | compile | codegen: unsupported argument ABI | 74 | V |
-| compile | assembly: pointer exchange requires source alignment and typed pointer storage | 18 | V |
+| compile | assembly: pointer exchange requires source alignment and typed pointer storage | 22 | V |
 | compile | types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 18 | SC |
-| compiled load | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 507 | V |
+| compiled load | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 510 | V |
 | compiled load | ownership: # must be referenced or trusted | 376 | U |
-| compiled load | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 178 | V |
-| compiled load | pointer_provenance: # invalid mem access 'scalar' | 173 | V |
-| compiled load | other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #) | 123 | V |
+| compiled load | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 186 | V |
+| compiled load | pointer_provenance: # invalid mem access 'scalar' | 177 | V |
+| compiled load | other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #) | 124 | V |
 | compiled load | other: pointer store: destination is not writable | 118 | V |
 
 Raw:`results/wk-open-image-20261018T032107Z/batches/NNNN/per-function.jsonl.gz`;same published first stops,0 compiler/0 KVM calls. Compiled load includes unchecked open/argument failures;it is not a claim that every original body was verified.

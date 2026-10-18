@@ -1,9 +1,9 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,2483,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1111,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,532,U
+compile,native-boundary: outside original function lacks a checked native binding,2512,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1113,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,535,U
 compile,codegen: unsupported argument ABI,74,V
-compile,assembly: pointer exchange requires source alignment and typed pointer storage,18,V
+compile,assembly: pointer exchange requires source alignment and typed pointer storage,22,V
 compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,18,SC
 compile,codegen: BPF stack limit exceeded,15,U
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
@@ -24,11 +24,11 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,507,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,510,V
 compiled load,ownership: # must be referenced or trusted,376,U
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,178,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',173,V
-compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",123,V
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,186,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',177,V
+compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",124,V
 compiled load,other: pointer store: destination is not writable,118,V
 compiled load,other: # type=scalar expected=fp,115,V
 compiled load,unresolved_symbol: unresolved extern or call binding,96,P
@@ -46,14 +46,14 @@ compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,3
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",31,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,30,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,27,V
+compiled load,other: pointer store: stored value is untrusted or expired,25,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
-compiled load,other: pointer store: stored value is untrusted or expired,24,V
-compiled load,pointer_provenance: # invalid mem access '<symbol>',20,V
+compiled load,pointer_provenance: # invalid mem access '<symbol>',21,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),18,V
+compiled load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,16,V
 compiled load,offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
 compiled load,verifier_limit: The sequence of # jumps is too complex.,15,U
-compiled load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,14,V
 compiled load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,13,V
 compiled load,btf_metadata: pointer store: incompatible BTF pointee,12,V
 compiled load,other: # is not a scalar,12,V
@@ -116,6 +116,7 @@ compiled load,verifier_limit: BPF program is too large. Processed # insn,2,U
 compiled load,btf_prototype: Arg## type UNION in <function>() is not supported yet.,1,V
 compiled load,btf_prototype: arg## fixed memory cannot erase typed write authority,1,V
 compiled load,global_linkage: callback function not static,1,V
+compiled load,"lock_state: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",1,U
 compiled load,lock_state: kernel function __wake_up_common_lock args## pointer type UNKNOWN  is not supported,1,U
 compiled load,lock_state: kernel function rcu_poll_gp_seq_start_unlocked args## pointer type INT unsigned long is no,1,U
 compiled load,loop_bound: infinite loop detected at insn #,1,U
