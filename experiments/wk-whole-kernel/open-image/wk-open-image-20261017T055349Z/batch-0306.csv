@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+19600,__alps_command_mode_write_reg,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',22,V
+19601,alps_get_v3_v7_resolution,0,not_compiled,,native-boundary,,V
+19602,alps_passthrough_mode_v2,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19603,alps_trackstick_enter_extended_mode_v3_v6,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,11,V
+19604,alps_monitor_mode_send_word,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',32,V
+19605,alps_decode_buttons_v3,1,admitted,0,,,
+19606,alps_process_bitmap,1,rejected,-22,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,336,V
+19607,alps_report_semi_mt_data,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19608,alps_setup_trackstick_v3,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19609,alps_passthrough_mode_v3,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19610,alps_report_buttons,1,admitted,0,,,
+19611,alps_report_bare_ps2_packet,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19612,alps_detect,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19613,byd_detect,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,62,V
+19614,byd_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19615,byd_reset_touchpad,1,rejected,-22,ownership: # must be referenced or trusted,150,U
+19616,byd_clear_touch,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19617,byd_disconnect,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19618,byd_reconnect,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19619,byd_process_byte,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19620,byd_report_input,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+19621,ps2pp_detect,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19622,ps2pp_cmd,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19623,ps2pp_set_smartscroll,1,admitted,0,,,
+19624,ps2pp_process_byte,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19625,ps2pp_set_resolution,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,38,V
+19626,ps2pp_disconnect,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19627,ps2pp_attr_show_smartscroll,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19628,ps2pp_attr_set_smartscroll,1,admitted,0,,,
+19629,trackpoint_detect,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19630,trackpoint_reconnect,1,admitted,0,,,
+19631,trackpoint_disconnect,1,rejected,-22,ownership: # must be referenced or trusted,17,U
+19632,trackpoint_power_on_reset,1,admitted,0,,,
+19633,trackpoint_sync,1,admitted,0,,,
+19634,trackpoint_is_dt_capable,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",11,V
+19635,trackpoint_is_attr_visible,1,admitted,0,,,
+19636,trackpoint_show_int_attr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19637,trackpoint_set_bit_attr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19638,trackpoint_set_int_attr,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,48,V
+19639,trackpoint_update_bit,1,admitted,0,,,
+19640,cypress_detect,0,not_compiled,,native-boundary,,V
+19641,cypress_send_ext_cmd,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19642,cypress_ps2_ext_cmd,0,not_compiled,,native-boundary,,V
+19643,cypress_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19644,cypress_set_absolute_mode,0,not_compiled,,native-boundary,,V
+19645,cypress_protocol_handler,0,not_compiled,,native-boundary,,V
+19646,cypress_set_rate,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,20,V
+19647,cypress_disconnect,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19648,cypress_reconnect,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19649,cypress_reset,0,not_compiled,,native-boundary,,V
+19650,cypress_process_packet,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19651,rtc_year_days,1,admitted,0,,,
+19652,rtc_valid_tm,1,admitted,0,,,
+19653,rtc_tm_to_time64,1,admitted,0,,,
+19654,rtc_tm_to_ktime,1,admitted,0,,,
+19655,rtc_time64_to_tm,1,admitted,0,,,
+19656,rtc_month_days,1,admitted,0,,,
+19657,rtc_ktime_to_tm,0,not_compiled,,native-boundary,,V
+19658,mc146818_set_time,1,rejected,-22,ownership: # must be referenced or trusted,38,U
+19659,mc146818_get_time,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19660,mc146818_get_time_callback,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+19661,mc146818_avoid_UIP,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19662,mc146818_does_rtc_work,0,not_compiled,,native-boundary,,V
+19663,power_supply_class_exit,0,not_compiled,,native-boundary,,V
