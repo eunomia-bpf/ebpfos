@@ -1,0 +1,10 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope,pushed_analysis_and_CSV_paths
+results/wk-history/wk-20261016T054519Z-compile-summary.tar.gz,older pushed inactive WK compressed historical payload,1,28168192,"allocated path bytes,not unique storage or net reclamation",25
+results/wk-history/wk-20261017T015712Z.tar.gz,older pushed inactive WK compressed historical payload,1,12132352,"allocated path bytes,not unique storage or net reclamation",17
+results/wk-btf-storage-rebase-20261016T123922Z,older pushed inactive WK raw,86,9351168,"allocated path bytes,not unique storage or net reclamation",23
+results/wk-history.tar.gz,older pushed inactive WK compressed historical payload,1,8568832,"allocated path bytes,not unique storage or net reclamation",126
+results/wk-history/wk-20261013T221458Z.tar.gz,older pushed inactive WK compressed historical payload,1,1740800,"allocated path bytes,not unique storage or net reclamation",43
+results/wk-history/wk-20261013T184705Z.tar.gz,older pushed inactive WK compressed historical payload,1,1699840,"allocated path bytes,not unique storage or net reclamation",32
+results/wk-history/wk-20261015T143402Z.tar.gz,older pushed inactive WK compressed historical payload,1,1294336,"allocated path bytes,not unique storage or net reclamation",724
+results/wk-history/wk-20261014T114931Z.tar.gz,older pushed inactive WK compressed historical payload,1,1220608,"allocated path bytes,not unique storage or net reclamation",33
+results/wk-history/wk-open-image-20261017T054227Z.tar.gz,older pushed inactive WK compressed historical payload,1,663552,"allocated path bytes,not unique storage or net reclamation",9

@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-current-four-entry-check-20261018T1915Z,pushed refused-entry check build; compressed exact derived inputs retained,32,9191424,"allocated path bytes,not unique storage or net reclamation"

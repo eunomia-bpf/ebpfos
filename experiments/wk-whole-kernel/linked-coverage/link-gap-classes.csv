@@ -1,5 +1,5 @@
 cause,frozen_functions,currently_linked,remaining_unlinked
-entry_check,709,42,667
+entry_check,709,46,663
 linked,394,394,0
 missing_native_entry,338,1,337
 runtime_refusal,294,71,223

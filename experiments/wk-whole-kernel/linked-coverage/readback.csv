@@ -176,6 +176,13 @@ RT-named-runtime-refusal-20261018-01-data-fixed,controller_errors,0
 RT-named-runtime-refusal-20261018-01-data-fixed,normal_restored,26
 RT-named-runtime-refusal-20261018-01-data-fixed,named_workload_windows,6
 RT-named-runtime-refusal-20261018-01-data-fixed,forced_failure_guests,0
+RT-named-source-refresh-20261018-01-data,functions,44
+RT-named-source-refresh-20261018-01-data,entry_byte_checks,220
+RT-named-source-refresh-20261018-01-data,decoded_nonzero_targets,88
+RT-named-source-refresh-20261018-01-data,controller_errors,0
+RT-named-source-refresh-20261018-01-data,normal_restored,44
+RT-named-source-refresh-20261018-01-data,named_workload_windows,6
+RT-named-source-refresh-20261018-01-data,forced_failure_guests,0
 RT-named-task-catalog-20261018-01-data,functions,22
 RT-named-task-catalog-20261018-01-data,positive_compiled_calls,354
 RT-named-task-catalog-20261018-01-data,named_commands,10
@@ -530,6 +537,13 @@ P-native-conditional-20261017,decoded_nonzero_targets,24
 P-native-conditional-20261017,controller_errors,0
 P-native-conditional-20261017,normal_restored,4
 P-native-conditional-20261017,failure_restored,4
+P-record-registers-20261018,functions,4
+P-record-registers-20261018,entry_byte_checks,20
+P-record-registers-20261018,decoded_nonzero_targets,8
+P-record-registers-20261018,controller_errors,0
+P-record-registers-20261018,normal_restored,4
+P-record-registers-20261018,named_workload_windows,6
+P-record-registers-20261018,forced_failure_guests,0
 P-scope-intake-20261018,functions,1
 P-scope-intake-20261018,entry_byte_checks,5
 P-scope-intake-20261018,decoded_nonzero_targets,2

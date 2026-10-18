@@ -1,0 +1,5 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources
+9039,tnum_in,kernel/bpf,kernel-src/kernel/bpf/tnum.c,False,False,False,False,P-record-registers-20261018
+9038,tnum_is_aligned,kernel/bpf,kernel-src/kernel/bpf/tnum.c,False,False,False,False,P-record-registers-20261018
+9035,tnum_overlap,kernel/bpf,kernel-src/kernel/bpf/tnum.c,False,False,False,False,P-record-registers-20261018
+9048,tnum_step,kernel/bpf,kernel-src/kernel/bpf/tnum.c,False,False,False,True,P-record-registers-20261018

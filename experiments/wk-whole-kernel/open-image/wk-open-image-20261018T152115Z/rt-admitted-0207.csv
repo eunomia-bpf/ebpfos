@@ -1,0 +1,2 @@
+id,function,complete_load_admitted,unit,object,load_object,fields
+13298,check_fcntl_cmd,1,results/wk-open-image-20261018T152115Z/units/13298.bc.gz,results/wk-open-image-20261018T152115Z/objects/13298.o.gz,results/wk-open-image-20261018T152115Z/batches/0207/load-objects/13298.o.gz,results/wk-open-image-20261018T152115Z/batches/0207/link/13298/field-authority.tsv.gz

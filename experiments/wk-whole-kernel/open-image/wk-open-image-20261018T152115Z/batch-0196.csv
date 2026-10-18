@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+12553,__page_frag_cache_drain,1,rejected,-13,memory_bounds: access beyond BTF type bounds,23,23,V
+12554,__page_frag_alloc_align,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12555,__page_frag_cache_refill,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg3,16,16,V
+12556,setup_initial_init_mm,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+12557,reserve_mem,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12558,reserve_mem_find_by_name,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12559,memblock_phys_alloc_range,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12560,memblock_alloc_range_nid,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12561,memblock_find_in_range_node,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12562,__memblock_reserve,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12563,memblock_add_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12564,memblock_insert_region,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,14,V
+12565,memblock_double_array,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12566,memblock_merge_regions,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,8,V
+12567,memblock_find_in_range,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12568,memblock_free,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12569,memblock_phys_free,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12570,memblock_remove_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12571,__free_reserved_area,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',43,43,V
+12572,first_valid_pfn.13795,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',54,54,V
+12573,memblock_isolate_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12574,memblock_remove_region,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,5,V
+12575,__memblock_find_range_bottom_up,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12576,__memblock_find_range_top_down,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12577,__next_mem_range_rev,0,not_compiled,,codegen: unsupported argument ABI,,,V
+12578,should_skip_region,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,7,V
+12579,__next_mem_range,0,not_compiled,,codegen: unsupported argument ABI,,,V
+12580,reserve_mem_find_by_name_nolock,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",61,61,V
+12581,early_memblock,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12582,memblock_has_mirror,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12583,memblock_addrs_overlap,1,admitted,0,,,,
+12584,memblock_overlaps_region,1,admitted,0,,,,
+12585,memblock_discard,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12586,memblock_add_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12587,memblock_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12588,memblock_validate_numa_coverage,1,admitted,0,,,,
+12589,__next_mem_pfn_range,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12590,memblock_phys_mem_size,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12591,memblock_remove,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12592,free_reserved_area,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12593,memblock_mark_hotplug,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12594,memblock_setclr_flag,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12595,memblock_clear_hotplug,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12596,memblock_mark_mirror,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12597,memblock_mark_nomap,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12598,memblock_clear_nomap,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12599,memblock_reserved_mark_noinit,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12600,memblock_reserved_mark_kern,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12601,memblock_mark_kho_scratch,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12602,memblock_clear_kho_scratch,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12603,memblock_set_node,1,admitted,0,,,,
+12604,memblock_phys_alloc_try_nid,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12605,memblock_alloc_exact_nid_raw,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12606,memblock_alloc_internal,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12607,memblock_alloc_try_nid_raw,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12608,memblock_alloc_try_nid,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12609,__memblock_alloc_or_panic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12610,memblock_reserved_size,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12611,memblock_reserved_kern_size,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12612,memblock_estimated_nr_free_pages,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12613,memblock_start_of_DRAM,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12614,memblock_end_of_DRAM,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12615,memblock_enforce_memory_limit,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12616,memblock_cap_memory_range,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P

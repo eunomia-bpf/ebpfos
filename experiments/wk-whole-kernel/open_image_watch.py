@@ -85,6 +85,111 @@ def bundle_completed_logs(raw):
     return True
 
 
+def finish_closures(raw,jobs=4,update_status=True):
+    """Finish emitted-closure accounting without another compile or guest."""
+    raw=Path(raw).resolve()
+    terminal=raw/'result.json.gz';publication=raw/'stream-publication.json.gz'
+    if not terminal.is_file()or not publication.is_file():return None
+    counts=json.loads(gzip.decompress(terminal.read_bytes()))
+    if counts.get('pending')!=0:return None
+    snapshot=json.loads(gzip.decompress(publication.read_bytes()))
+    if counts.get('completed')!=counts.get('total')or snapshot['counts']!=counts:
+        raise ValueError('terminal result and published whole-image cohort differ')
+    out=ROOT/'experiments/wk-whole-kernel/open-image'/raw.name/'closure-completed'
+    capsule=raw/'object-closure/closure-completed/completion.json.gz'
+    if capsule.is_file():
+        result=json.loads(gzip.decompress(capsule.read_bytes()))
+    else:
+        from object_closure import measure
+        previous=[]
+        for source in sorted((ROOT/'results').glob('wk-open-image-*'),reverse=True):
+            if source==raw or source.name>=raw.name:continue
+            marker=source/'result.json.gz'
+            if marker.is_file()and json.loads(gzip.decompress(marker.read_bytes())).get('pending')==0:
+                previous.append(source)
+            if len(previous)==2:break
+        result=measure(raw,out,jobs,raw_subdir=Path('closure-completed'),reuse_from=previous)
+        if result['published_originals']!=counts['completed']:
+            raise ValueError('closure audit did not consume the completed published cohort')
+    if result['current_emitted_closures']+result['remaining_without_established_closure']!=counts['total']:
+        raise ValueError('completed cohort does not cover the canonical original inventory')
+    # The auditor preserves raw capsules before writing tables. The completion
+    # marker follows the analysis; a failed export never becomes final credit.
+    analysis=out/'analysis.md'
+    analysis.write_text(f'''# Completed whole-image emitted-closure accounting
+
+Raw: `{raw.relative_to(ROOT)}/object-closure/closure-completed/`. The terminal
+published cohort contains {counts['completed']:,} original functions:
+{counts['compiled']:,} compiled, {counts['own_body_admitted']:,} own-body admitted,
+and {counts['complete_load_admitted']:,} complete loads admitted. This reader
+examines {result['current_complete_loads_examined']:,} actual complete loads with
+named own-body admission and establishes **{result['current_emitted_closures']:,}
+emitted artifact closures**. [Counts](counts.csv), [every examined root](functions.csv).
+
+{result['reused_same_receipt_closures']:,} successful prior capsules match the
+current actual loaded object, full P9 recipe and verifier receipt;
+{result['freshly_audited_emitted_closures']:,} graphs are freshly audited.
+The graphs contain {result['real_helper_instances']:,} real helper instances
+(per root, not unique original functions). Every emitted callee has a real
+global body and named verifier success. Missing bodies remain dependency not
+compiled. [Cause-only first stops](audit-stops.csv),
+[blocking callee ranking](missing-body-first-stops.csv), [secondary cuts](scopes.csv).
+Later stops are censored; this is not a transitive source blocking count.
+
+This adds zero compiler calls, zero KVM boots, zero source-equivalence claims
+and zero live links. The underlying compiler/image and real KVM verdicts are
+recorded in the [parent census](../analysis.md); limits are unchanged.
+Native boundaries, exception-entry declarations, function values and missing
+global bodies keep their actual obligations. An emitted closure is not a
+proof that every original source callee was independently compiled, nor a
+replacement-entry verdict. Other originals remain without established closure.
+All CSVs are bounded to 1 MB through the shared measurement writer.
+''')
+    capsule.parent.mkdir(parents=True,exist_ok=True)
+    (capsule.parent/'open_image_watch.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
+    write_packed(capsule,result)
+    from publication import locked,submit_locked
+    with locked(ROOT)as queue:
+        paths=[str(p.relative_to(ROOT))for p in out.iterdir()if p.suffix in {'.csv','.md'}]
+        if update_status:
+            status=ROOT/'experiments/wk-whole-kernel/STATUS.md';lines=status.read_text().splitlines()
+            prefix='Current emitted closure:'
+            line=(f'{prefix} [completed {counts["completed"]:,}-name census]'
+                  f'(open-image/{raw.name}/closure-completed/analysis.md) establishes'
+                  f'{result["current_emitted_closures"]:,} artifact closures;'
+                  f'{result["reused_same_receipt_closures"]:,} exact-receipt reuse/'
+                  f'{result["freshly_audited_emitted_closures"]:,} fresh audits. '
+                  'Source equivalence and linked-artifact closure remain unproved;0 new links.')
+            old=next((i for i,l in enumerate(lines)if l.startswith(prefix)),None)
+            if old is None:lines.append(line)
+            else:lines[old]=line
+            status.write_text('\n'.join(lines)+'\n');paths.append(str(status.relative_to(ROOT)))
+        submit_locked(ROOT,queue,paths,note='Completed census emitted-closure audit; exact object/recipe/receipt reuse only; no new compiler, KVM or link credit.')
+    return result
+
+
+def finish_completed_run(raw):
+    bundle_completed_logs(raw)
+    try:finish_closures(raw)
+    except Exception as error:
+        # Keep an actual reporting failure separate from compiler/verifier
+        # results, and keep the existing refresh loop alive for the next epoch.
+        import csv
+        raw=Path(raw);write_packed(raw/'closure-finalization-error.json.gz',dict(error=repr(error)))
+        out=ROOT/'experiments/wk-whole-kernel/open-image'/raw.name;out.mkdir(parents=True,exist_ok=True)
+        analysis=out/'closure-finalization-error.md';data=out/'closure-finalization-error.csv'
+        analysis.write_text(f'# Closure accounting remains incomplete\n\nRaw: `{raw.relative_to(ROOT)}/closure-finalization-error.json.gz`. '
+            f'The reporting reader failed with `{error!r}`. No final closure count is established by this attempt. '
+            'Compiler/verifier results are unchanged; the supervisor retains the ordinary refresh schedule. '
+            '[Reporting failure](closure-finalization-error.csv).\n')
+        with data.open('w',newline='')as stream:
+            writer=csv.writer(stream,lineterminator='\n');writer.writerow(['stage','error','new_compiler_calls','new_KVM_calls','new_links'])
+            writer.writerow(['completed closure accounting',repr(error),0,0,0])
+        from publication import submit
+        submit(ROOT,[str(p.relative_to(ROOT))for p in [analysis,data]])
+        print('Completed closure reporting failed: '+repr(error),flush=True)
+
+
 def supervisor_lease(root):
     """One adopter may own the next epoch; a duplicate exits without waiting."""
     directory=Path(root)/'.build/wk-whole-kernel';directory.mkdir(parents=True,exist_ok=True)
@@ -115,7 +220,7 @@ def main():
         launch=ROOT/record['raw']/'launch.json.gz'
         started=record.get('started_at',launch.stat().st_mtime)
         while adopted_alive(record):time.sleep(30)
-        bundle_completed_logs(ROOT/record['raw'])
+        finish_completed_run(ROOT/record['raw'])
         if not a.watch:return 0
         # Recompute the old pin using the current scheduling projection too.
         # A scheduler-key cleanup is not a changed compiler/input recipe.
@@ -175,7 +280,7 @@ The prior closed-callee full batch022937 is superseded, with its partial evidenc
         print(json.dumps(record),flush=True)
         rc=child.wait()
         write_packed(raw/'controller-exit.json.gz',dict(returncode=rc))
-        bundle_completed_logs(raw)
+        finish_completed_run(raw)
         if rc:
             with analysis.open('a') as s:s.write(f'\nController exited{rc}; exact failure remains in `{build}/controller.log`. No pending body receives a verdict.\n')
             from publication import submit

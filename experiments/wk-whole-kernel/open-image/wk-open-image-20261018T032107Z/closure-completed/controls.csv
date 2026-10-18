@@ -1,0 +1,4 @@
+suite,host_methods,rc,scope
+test_completed_closure_watch.py,8,0,host lifecycle/auditor controls; not execution evidence
+test_open_image_watch.py,12,0,host lifecycle/auditor controls; not execution evidence
+test_object_closure_reuse.py,5,0,host lifecycle/auditor controls; not execution evidence

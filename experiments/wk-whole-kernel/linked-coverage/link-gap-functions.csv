@@ -963,11 +963,11 @@ tnum_or,entry_check,preparation,emit: native_omits_used_formal,batch-06,experime
 tnum_xor,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 tnum_mul,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 tnum_union,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-tnum_overlap,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,0
+tnum_overlap,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,1
 tnum_intersect,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 tnum_cast,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-tnum_is_aligned,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,0
-tnum_in,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,0
+tnum_is_aligned,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,1
+tnum_in,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,1
 tnum_subreg,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 tnum_clear_subreg,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 tnum_with_subreg,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
@@ -975,7 +975,7 @@ tnum_const_subreg,entry_check,preparation,emit: native_omits_used_formal,batch-0
 tnum_bswap16,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 tnum_bswap32,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 tnum_bswap64,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-tnum_step,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,0
+tnum_step,entry_check,preparation,emit: native_omits_used_formal,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,1
 bpf_vlog_reset,runtime_refusal,KVM_link,sleepable global function bpf_vlog_reset() called in non-sleepable prog,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
 bpf_token_allow_prog_type,entry_check,preparation,emit: logical_argument_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
 arg_join_imprecise,entry_check,preparation,emit: native_omits_used_formal,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
