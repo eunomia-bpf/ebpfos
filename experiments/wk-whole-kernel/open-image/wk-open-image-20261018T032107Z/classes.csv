@@ -1,24 +1,24 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1183,P
+native-boundary: outside original function lacks a checked native binding,1190,P
 native-boundary: source ABI differs from matching-image FUNC_PROTO,868,P
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,340,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,352,V
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,338,U
-ownership: # must be referenced or trusted,269,U
+ownership: # must be referenced or trusted,270,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,133,V
 other: pointer store: destination is not writable,95,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",88,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",90,V
 unresolved_symbol: unresolved extern or call binding,83,P
 other: # type=scalar expected=fp,74,V
 pointer_provenance: # invalid mem access 'scalar',72,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,57,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),51,V
 other: # cannot write into rdonly_untrusted_mem,41,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,30,U
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,31,U
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",30,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,30,V
 codegen: unsupported argument ABI,29,V
+btf_metadata: pointer store: stored value is not a BTF pointer,27,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",27,V
-btf_metadata: pointer store: stored value is not a BTF pointer,26,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",26,V
 memory_bounds: access beyond BTF type bounds,25,V
 other: # is ptr_<type> invalid negative access: off=-#,21,V
