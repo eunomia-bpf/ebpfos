@@ -156,3 +156,15 @@ files/links. Eighteen admitted-object handoffs (108 compressed files) also stay
 directly accessible. No build or raw output has yet been retired at this
 archive checkpoint; retirement follows its pushed analysis and a second full
 readback. No foreign or canonical file is removed.
+
+After archive-record `e115c2f06710d50156f94efc26b6c9713099f9ba` was pushed,
+a second full archive/live readback preceded deletion of11,975 owned regular
+files and73 links:382,571,816 logical bytes (418,627,584 allocated file bytes).
+Both archives,108 direct compressed handoffs and late retirement receipts
+remain. No foreign or canonical path was removed; U build trees0. These byte
+counts do not claim a measured filesystem free-space delta. Thirteen
+[post-deletion checks](post-retirement.csv) replay all12,156 archive members,
+109 original source/object hashes,221 paired raw kernel result triplets,
+19 initial regression results, the1/1/0 delta, all3 negative refusals,2,048
+separate-native pairs, five native-equal named windows,11 common links/55
+entry readbacks and zero closed read hints. No new guest was run for cleanup.
