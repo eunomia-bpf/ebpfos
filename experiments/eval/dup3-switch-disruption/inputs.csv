@@ -1,0 +1,6 @@
+role,path,bytes,sha256
+kernel,results/rt-task-sleeping-20261017-01/execution-image/bzImage,3453952,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f
+unchanged_object,.build/wk-dup3-switch-disruption-current/component.o,9752,28dea150d8b2b3c6524a7326591287ead1239a6aeb52794c0853407baa73f580
+derived_IR,.build/wk-dup3-switch-disruption-current/derived.bc,15612,ffc3fbbb76b73ece3600e2f4536a0ccb0b76def2f2bede1a770ed42fd1e58186
+authority,.build/wk-dup3-switch-disruption-current/fields.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+controller,.build/wk-dup3-switch-disruption-current/controller,6985880,c046e5ab1ab22ccf9e2601f163775a8381f80b7771c40a70e7cf3a8e3239f4e6
