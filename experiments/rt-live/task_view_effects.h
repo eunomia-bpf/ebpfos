@@ -9,7 +9,10 @@
  * and keeps that graph, callbacks and arguments alive until finish succeeds.
  * Apply/undo return zero or a negative errno, return normally, and publish their
  * partial progress before returning. Undo must resume its own completed prefix
- * after failure. No effects are inferred from a syscall result or code change.
+ * after failure. A completed inverse stays recorded while code restoration is
+ * pending, including after a lost selection reply: retry never invokes it again.
+ * Commit stays closed from the first rollback attempt until recovery finishes.
+ * No effects are inferred from a syscall result or code change.
  * An active journal belongs to its creating task. Fork copies descriptors and
  * this record,but does not transfer the right to undo shared object effects.
  * A copied active journal refuses EXDEV before selecting or invoking callbacks.

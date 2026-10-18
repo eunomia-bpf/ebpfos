@@ -1,0 +1,8 @@
+obligation,contract,evidence
+representation,unchanged Linux file/inode/mm layouts and checked native prototypes,all32 original target loads pass;21 bound exports/group
+synchronization_lock_order,original native locking;all affected alias users quiescent during inverse,shared barriers;peer O_APPEND changes only between attempts
+ownership_lifetimes,caller retains shared inode/OFD/mappings and task-private journal,31 IDs survive both pending dispatch states;31→31→31→21→0;310 lease observations
+callbacks,inverse returns normally;publishes progress;no other owner API while pending,completed inverse skipped through lost acknowledgement and recovery
+in_flight_calls,only self-selection at a native bpf syscall boundary;pause stack inspected,compiled pause after refused request;native pause after lost acknowledgement
+migration_rollback,same layouts;bytes/length inverse only;completed prefix held stable,"partial EFBIG,append refusal,byte restore and code acknowledgement tested;no arbitrary graph/layout/death recovery"
+algorithm_scope,eager/demand mmap versions share original native allocator/file logic,prior usefulness result retained;no new independent stateful algorithm claim

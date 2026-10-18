@@ -1,0 +1,7 @@
+stage,group,pid,fd,same_expected_inode,position,expected_position,cloexec,expected_cloexec,pass
+selected,0,55,23,1,64,64,1,1,1
+selected,1,56,23,1,0,0,0,0,1
+selected,2,54,23,1,0,0,1,1,1
+both-native,0,55,23,1,64,64,1,1,1
+both-native,1,56,23,1,0,0,0,0,1
+both-native,2,54,23,1,0,0,1,1,1

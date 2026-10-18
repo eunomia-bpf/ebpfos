@@ -12,12 +12,27 @@
 #include <linux/falloc.h>
 struct SplitShared {
  std::atomic<unsigned> start{0},selected[2]{{0},{0}},sources_closed{0},split{0},resize_ready[2]{{0},{0}},shrunk{0},fault_checked[2]{{0},{0}},grown{0};
+ std::atomic<unsigned> selection_stage{0};
  std::atomic<unsigned> append_requested{0},append_set{0},append_repair{0},append_cleared{0};
  std::atomic<unsigned> written[2]{{0},{0}},checked[2]{{0},{0}},cursor{0};
  std::atomic<unsigned> done[2]{{0},{0}},restored[2]{{0},{0}},finish[2]{{0},{0}},errors[2]{{0},{0}};
 };
 static constexpr unsigned split_rounds=64,split_pages=4,split_bytes=split_pages*4096;
-struct ResizeEffect {int fd;rt_file_snapshot *snapshot;static int undo(void *p){return ((ResizeEffect*)p)->snapshot->restore();}};
+struct ResizeEffect {int fd;rt_file_snapshot *snapshot;unsigned undo_calls=0;
+ static int undo(void *p){auto &e=*(ResizeEffect*)p;++e.undo_calls;return e.snapshot->restore();}};
+// Fault only the cold transport: execution succeeds, but userspace cannot
+// read its reply. The stock manager and selected call path stay unchanged.
+static Loaded split_write_only_manager(){
+ Loaded out;out.object=bpf_object__open_file("/task-manager.o",nullptr);out.rc=libbpf_get_error(out.object);if(out.rc)return out;
+ auto *map=bpf_object__find_map_by_name(out.object,"task_requests");
+ out.rc=bpf_map__set_map_flags(map,bpf_map__map_flags(map)|BPF_F_WRONLY);if(out.rc)return out;
+ auto *program=bpf_object__find_program_by_name(out.object,"task_control");
+ out.rc=bpf_program__set_flags(program,BPF_F_SLEEPABLE);if(out.rc)return out;
+ std::vector<char> log(16<<20);bpf_program__set_log_buf(program,log.data(),log.size());bpf_program__set_log_level(program,1);
+ out.rc=bpf_object__load(out.object);std::ofstream("/output/write-only-manager.verifier")<<log.data();
+ std::ofstream("/output/write-only-manager.csv")<<"map_flags,load_rc\n"<<bpf_map__map_flags(map)<<','<<out.rc<<'\n';
+ if(!out.rc)out.fd=bpf_program__fd(program);return out;
+}
 static constexpr unsigned long uname26=0x20000;
 static long policy_query(){return syscall(SYS_personality,0xffffffffUL);}
 static int policy_uname(unsigned long policy){struct utsname u{};return !syscall(SYS_uname,&u)&&((strncmp(u.release,"2.6.",4)==0)==bool(policy&uname26));}
@@ -32,6 +47,9 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
  SplitShared *s,bool compiled,rt_task_component_views &component,Loaded &parent){
  if(!split_await([&]{return s->start.load();}))return 20;
  auto manager=compiled?load("/task-manager.o",nullptr,nullptr,"/output/manager-g"+std::to_string(g)):Loaded{};if(compiled&&manager.rc)return 21;
+ Loaded blocked{},write_only{};
+ if(compiled&&!g){blocked=load("/task-manager.o",nullptr,nullptr,"/output/blocked-manager");if(blocked.rc)return 51;
+  write_only=split_write_only_manager();if(write_only.rc)return 52;}
  std::ofstream out("/output/group"+std::to_string(g)+".checks.csv");out<<"group,round,kind,result,expected,pass\n";int errors=0;
  auto check=[&](unsigned round,const std::string &kind,long got,long expected){bool ok=got==expected;out<<g<<','<<round<<','<<kind<<','<<got<<','<<expected<<','<<ok<<'\n';errors+=!ok;};
  check(0,"setpgid",setpgid(0,0),0);check(0,"process-group",getpgrp()==getpid(),1);
@@ -181,7 +199,33 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
   s->append_repair.store(1);if(!split_await([&]{return s->append_cleared.load();}))return 50;
   check(split_rounds,"shared-peer-cleared",!!(fcntl(backing,F_GETFL)&O_APPEND),0);
 
-  check(split_rounds,"inverse-retry",compiled?rt_task_view_effect_finish(&effect,manager.object,0):snapshot.restore(),0);
+  // Complete the file inverse, then fail selection before dispatch. Both
+  // address spaces remain quiescent and all four aliases see restored bytes.
+  check(split_rounds,"selection-freeze-request",compiled?bpf_map_freeze(bpf_object__find_map_fd_by_name(blocked.object,"task_requests")):0,0);
+  unsigned undo_before=resize_effect.undo_calls;
+  check(split_rounds,"selection-pre-dispatch-refused",compiled?rt_task_view_effect_finish(&effect,blocked.object,0):(snapshot.restore()? -EIO:-EPERM),-EPERM);
+  check(split_rounds,"selection-inverse-complete",snapshot.restored(),split_bytes);
+  check(split_rounds,"selection-inverse-once",compiled?resize_effect.undo_calls-undo_before:1,1);
+  check(split_rounds,"selection-pending-journal",compiled?effect.active&&effect.undone&&!effect.applied&&owner.active&&!owner.published&&owner.previous==-1&&fcntl(owner.current,F_GETFD)>=0:1,1);
+  check(split_rounds,"selection-complete-alias-a",memcmp(resize_a,resize_snapshot.data(),split_bytes),0);
+  check(split_rounds,"selection-complete-alias-b",memcmp(resize_b,resize_snapshot.data(),split_bytes),0);
+  check(split_rounds,"selection-keeps-offset",lseek(backing,0,SEEK_CUR),split_rounds);
+  check(split_rounds,"selection-pending-commit-refused",compiled?rt_task_view_effect_finish(&effect,manager.object,1):-EOWNERDEAD,-EOWNERDEAD);
+  check(split_rounds,"selection-pending-close-refused",compiled?rt_task_view_owner_close(&owner,manager.object):-EBUSY,-EBUSY);
+  s->selection_stage.store(1);errno=0;long first_pause=syscall(SYS_pause);
+  check(split_rounds,"selection-pre-dispatch-pause",first_pause==-1&&errno==EINTR,1);
+  // Now selection actually restores native code, but its acknowledgement is
+  // lost. Keep the completed inverse and candidate lease until an explicit retry.
+  check(split_rounds,"selection-reply-lost",compiled?rt_task_view_effect_finish(&effect,write_only.object,0):-EPERM,-EPERM);
+  check(split_rounds,"selection-no-second-inverse",compiled?resize_effect.undo_calls-undo_before:1,1);
+  check(split_rounds,"selection-lost-reply-journal",compiled?effect.active&&effect.undone&&owner.active&&!owner.published&&fcntl(owner.current,F_GETFD)>=0:1,1);
+  check(split_rounds,"selection-lost-reply-commit-refused",compiled?rt_task_view_effect_finish(&effect,manager.object,1):-EOWNERDEAD,-EOWNERDEAD);
+  s->selection_stage.store(2);errno=0;long second_pause=syscall(SYS_pause);
+  check(split_rounds,"selection-lost-reply-pause",second_pause==-1&&errno==EINTR,1);
+  check(split_rounds,"inverse-retry",compiled?rt_task_view_effect_finish(&effect,manager.object,0):0,0);
+  check(split_rounds,"selection-retry-no-inverse",compiled?resize_effect.undo_calls-undo_before:1,1);
+  check(split_rounds,"selection-retry-inverse-total",compiled?resize_effect.undo_calls:4,4);
+  close(write_only);close(blocked);
   check(split_rounds,"inverse-completed-prefix",snapshot.restored(),split_bytes);
   unsigned char unrelated=0;check(split_rounds,"reused-source-byte-read",pread(snapshot_source,&unrelated,1,0),1);check(split_rounds,"reused-source-untouched",unrelated,90);
   check(split_rounds,"reused-source-close",::close(snapshot_source),0);
@@ -262,7 +306,19 @@ int main(int argc,char **argv){
  std::ofstream leases("/output/leases.csv");leases<<"stage,version,slot,function,program_id,expected_live,live,pass\n";
  auto lease_check=[&](const char *stage,unsigned restored,bool reaped=false){for(auto &p:component.programs){bool wanted=immediate&&!reaped||restored==0||restored==1&&p.version!=0;int live=-1;for(unsigned n=0;n<5000;++n){live=component.alive(p);if(live==int(wanted))break;usleep(1000);}bool ok=live==int(wanted);errors+=!ok;leases<<stage<<','<<p.version<<','<<p.slot<<','<<p.function<<','<<p.id<<','<<wanted<<','<<live<<','<<ok<<'\n';}leases.flush();};
  lease_check("selected-no-parent-producers-or-observers",0);
- for(unsigned g=0;g<2;++g){char restore='R';if(write(commands[g][1],&restore,1)!=1||!split_await([&]{return s->restored[g].load();}))return 17;lease_check(g?"both-native-tasks-live":"first-native-peer-selected",g+1);}
+ std::ofstream pending("/output/pending-selection.csv");pending<<"stage,pid,sleeping_pause,bpf_stack,expected_bpf,pass\n";
+ for(unsigned g=0;g<2;++g){char restore='R';if(write(commands[g][1],&restore,1)!=1)return 17;
+  if(!g)for(unsigned stage=1;stage<=2;++stage){
+   if(!split_await([&]{return s->selection_stage.load()==stage;}))return 53;
+   std::string stat,call,stack;bool asleep=sleeping(pids[g],stat,call,stack),bpf=stack.find("bpf_prog_")!=std::string::npos,expected=compiled&&stage==1,ok=asleep&&bpf==expected;
+   std::ofstream("/output/pending-selection-"+std::to_string(stage)+".stack")<<stack;
+   pending<<stage<<','<<pids[g]<<','<<asleep<<','<<bpf<<','<<expected<<','<<ok<<'\n';pending.flush();errors+=!ok;
+   lease_check(stage==1?"inverse-complete-selection-not-dispatched":"inverse-complete-native-selected-reply-lost",0);
+   if(kill(pids[g],SIGUSR1))return 54;
+  }
+  if(!split_await([&]{return s->restored[g].load();}))return 17;
+  lease_check(g?"both-native-tasks-live":"first-native-peer-selected",g+1);
+ }
  table_check("both-native");
  for(unsigned g=0;g<2;++g){s->finish[g].store(1);int status=0;bool reaped=waitpid(pids[g],&status,0)==pids[g];unsigned n=s->errors[g].load();errors+=n;if(!reaped||!WIFEXITED(status)||(WEXITSTATUS(status)&&!n))++errors;if(immediate)lease_check(g?"both-tables-reaped":"first-table-reaped",2,g==1);}
  for(auto &pair:commands)for(int fd:pair)::close(fd);::close(target);::close(backing);::close(original);munmap(s,sizeof(SplitShared));
