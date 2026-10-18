@@ -26,6 +26,13 @@ def source_refusal_category(stage,reason):
  if stage in ['admission','prepare']:return 'source:'+diag.classify(reason)
  return 'source:'+stage
 
+def source_refusal_reason(item,reason):
+ # Complete source records retain raw compiler dumps. The CSV carries the
+ # existing diagnostic parser's first error rather than repeating every
+ # binding and crash frame in each outcome; its diagnostics column points
+ # back to the complete source record. Admission/link reasons stay intact.
+ return diag.message(reason)if item.get('ready')is False else reason
+
 def throughput(report,offered,prepared,linked,new):
  """Separate repeated activation rate from unique headline growth."""
  if any(not r['ok']for r in report['arms']):raise ValueError('failed guest pair has no checked throughput')
@@ -70,7 +77,8 @@ def report(manifest,prepared,run,out,baseline,previous=()):
    if detail:
     dependencies=detail[0].get('dependencies',[])
     reason=';'.join(dict.fromkeys(d.get('status','')for d in dependencies))or detail[0]['status']
-   category=source_refusal_category(stage,reason);log_names=[]
+   category=source_refusal_category(stage,reason);reason=source_refusal_reason(item,reason)
+   log_names=[str(manifest)+'#function='+name]if item.get('ready')is False else[]
   else:
    stage=o.get('stage','runtime');reason=o.get('reason','no acknowledged binding');category=stage+':'+reason
    log_names=[load_logs[name]]if name in load_logs else[]

@@ -1,0 +1,20 @@
+cause,functions,scope
+linked receipt,299,frozen saved827 scheduler rows and committed named receipts
+native-boundary: outside original function lacks a checked native binding,94,frozen saved827 scheduler rows and committed named receipts
+native argument pointee restriction,90,frozen saved827 scheduler rows and committed named receipts
+"complete admitted, no checked link receipt",79,frozen saved827 scheduler rows and committed named receipts
+other,77,frozen saved827 scheduler rows and committed named receipts
+native-boundary: source ABI differs from matching-image FUNC_PROTO,52,frozen saved827 scheduler rows and committed named receipts
+ownership,33,frozen saved827 scheduler rows and committed named receipts
+btf_prototype,26,frozen saved827 scheduler rows and committed named receipts
+return_abi,19,frozen saved827 scheduler rows and committed named receipts
+memory_bounds,16,frozen saved827 scheduler rows and committed named receipts
+pointer_provenance,10,frozen saved827 scheduler rows and committed named receipts
+offset_bounds,9,frozen saved827 scheduler rows and committed named receipts
+btf_metadata,9,frozen saved827 scheduler rows and committed named receipts
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,7,frozen saved827 scheduler rows and committed named receipts
+assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,2,frozen saved827 scheduler rows and committed named receipts
+memory_write_authority,2,frozen saved827 scheduler rows and committed named receipts
+no_diagnostic,1,frozen saved827 scheduler rows and committed named receipts
+verifier_limit,1,frozen saved827 scheduler rows and committed named receipts
+field_authority,1,frozen saved827 scheduler rows and committed named receipts

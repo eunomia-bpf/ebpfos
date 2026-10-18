@@ -1,0 +1,4 @@
+group,functions,advanced,before_compiled,after_compiled,before_admitted,after_admitted,newly_admitted,lost
+all selected,832,462,45,467,41,41,0,0
+missing/ambiguous native VAR,780,462,0,422,0,0,0,0
+prior admission/hub/scheduler control,52,0,45,45,41,41,0,0

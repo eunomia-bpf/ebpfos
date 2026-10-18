@@ -1,8 +1,16 @@
 """Successful admission logs must not replace a real later-stage refusal."""
 import unittest
-from runtime.batch_report import refusal_detail,throughput,source_refusal_category
+from runtime.batch_report import refusal_detail,throughput,source_refusal_category,source_refusal_reason
 
 class BatchReportTests(unittest.TestCase):
+ def test_source_compiler_dump_uses_error_without_mutating_raw_record(self):
+  raw='{"bindings":['+'{"symbol":"unused"},'*10000+']}\nLLVM ERROR: live Linux allocation lacks real kernel storage\ncrash frame 0x1234'
+  item=dict(ready=False,diagnostic=raw)
+  self.assertEqual(source_refusal_reason(item,raw),'LLVM ERROR: live Linux allocation lacks real kernel storage')
+  self.assertEqual(item['diagnostic'],raw)
+ def test_admission_and_entry_reasons_are_not_compiler_summaries(self):
+  reason='native-entry: no patch space\nretained detail'
+  for item in [{},dict(ready=True)]:self.assertEqual(source_refusal_reason(item,reason),reason)
  def test_missing_imports_group_across_names_and_native_btf_ids(self):
   for name,index in [('alpha',7),('beta',601)]:
    self.assertEqual(source_refusal_category('admission',f"libbpf: failed to find BTF for extern '{name}' [{index}] section: -2"),'source:missing_native_import')

@@ -122,6 +122,10 @@ def main():
         bound=[r for r in bindings if r['status']=='typed kernel symbol']
         unsafe=arm=='before'and args.before_has_source_lookup
         assert len(bound)==int(unsafe),(arm,bindings)
+        restored=run('header-'+arm+'-text',['llvm-dis-18',output,'-o','-']).stdout.decode()
+        if bound:restored=re.sub(r'@common(?=[^a-zA-Z0-9_.$]|$)','@common.source.instance',restored)
+        (folder/(arm+'-projected.ll')).write_text(restored)
+        run('header-'+arm+'-body',['llvm-diff-18',folder/'input.ll',folder/(arm+'-projected.ll'),'two'])
         result=run('header-'+arm+'-strict',[tool.resolve(),folder/'input.ll',folder/'typed-image',folder/(arm+'-strict.bc'),'--require-bound'],True)
         assert result.returncode==(0 if unsafe else 6),(arm,result.returncode)
         assert unsafe or not(folder/(arm+'-strict.bc')).exists()

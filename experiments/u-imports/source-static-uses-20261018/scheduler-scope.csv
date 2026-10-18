@@ -1,0 +1,828 @@
+function,id,compiled,linked,cause,stop
+trace_raw_output_sched_wakeup_template,4121,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_wake_idle_without_ipi,4122,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_process_template,4123,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_switch,4124,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_stat_runtime,4125,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_process_wait,4126,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_process_fork,4127,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_process_exit,4128,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_process_exec,4129,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_prepare_exec,4130,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_pi_setprio,4131,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_migrate_task,4132,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_kthread_work_queue_work,4133,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_kthread_work_execute_start,4134,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_kthread_work_execute_end,4135,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_kthread_stop_ret,4136,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_sched_kthread_stop,4137,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_ipi_send_cpumask,4138,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_raw_output_ipi_send_cpu,4139,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set trace_event_printf: source ABI differs from matching-image FUNC_PROTO
+trace_event_raw_event_sched_wakeup_template,4140,1,0,native argument pointee restriction,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+perf_trace_sched_wakeup_template,4141,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set perf_trace_run_bpf_submit: source ABI differs from matching-image FUNC_PROTO
+trace_event_raw_event_sched_wake_idle_without_ipi,4142,1,0,native argument pointee restriction,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+perf_trace_sched_wake_idle_without_ipi,4143,1,0,offset_bounds,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+trace_event_raw_event_sched_switch,4144,1,0,native argument pointee restriction,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+perf_trace_sched_switch,4145,1,0,offset_bounds,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+trace_event_raw_event_sched_stat_runtime,4146,1,0,other,R1 type=scalar expected=fp
+perf_trace_sched_stat_runtime,4147,1,0,other,R1 type=scalar expected=fp
+trace_event_raw_event_sched_process_wait,4148,1,0,other,kernel function strlen args#0 pointer type INT char is not supported
+perf_trace_sched_process_wait,4149,1,0,other,kernel function strlen args#0 pointer type INT char is not supported
+trace_event_raw_event_sched_process_template,4150,1,0,other,R1 type=scalar expected=fp
+perf_trace_sched_process_template,4151,1,0,other,R1 type=scalar expected=fp
+trace_event_raw_event_sched_process_fork,4152,1,0,other,R1 type=scalar expected=fp
+perf_trace_sched_process_fork,4153,1,0,other,R1 type=scalar expected=fp
+trace_event_raw_event_sched_process_exit,4154,1,0,native argument pointee restriction,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+perf_trace_sched_process_exit,4155,1,0,offset_bounds,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+trace_event_raw_event_sched_process_exec,4156,1,0,other,R1 type=scalar expected=fp
+perf_trace_sched_process_exec,4157,1,0,other,R1 type=scalar expected=fp
+trace_event_raw_event_sched_prepare_exec,4158,1,0,other,R1 type=scalar expected=fp
+perf_trace_sched_prepare_exec,4159,1,0,other,R1 type=scalar expected=fp
+trace_event_raw_event_sched_pi_setprio,4160,1,0,other,R1 type=scalar expected=fp
+perf_trace_sched_pi_setprio,4161,1,0,other,R1 type=scalar expected=fp
+trace_event_raw_event_sched_migrate_task,4162,1,0,other,R1 type=scalar expected=fp
+perf_trace_sched_migrate_task,4163,1,0,other,R1 type=scalar expected=fp
+trace_event_raw_event_sched_kthread_work_queue_work,4164,1,0,native argument pointee restriction,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+perf_trace_sched_kthread_work_queue_work,4165,1,0,offset_bounds,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+trace_event_raw_event_sched_kthread_work_execute_start,4166,1,0,native argument pointee restriction,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+perf_trace_sched_kthread_work_execute_start,4167,1,0,offset_bounds,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+trace_event_raw_event_sched_kthread_work_execute_end,4168,1,0,native argument pointee restriction,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+perf_trace_sched_kthread_work_execute_end,4169,1,0,offset_bounds,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+trace_event_raw_event_sched_kthread_stop_ret,4170,1,0,native argument pointee restriction,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+perf_trace_sched_kthread_stop_ret,4171,1,0,offset_bounds,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+trace_event_raw_event_sched_kthread_stop,4172,1,0,other,R1 type=scalar expected=fp
+perf_trace_sched_kthread_stop,4173,1,0,other,R1 type=scalar expected=fp
+trace_event_raw_event_ipi_send_cpumask,4174,1,0,btf_prototype,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+perf_trace_ipi_send_cpumask,4175,1,0,btf_prototype,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+trace_event_raw_event_ipi_send_cpu,4176,1,0,btf_prototype,arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+perf_trace_ipi_send_cpu,4177,1,0,btf_prototype,arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+__traceiter_sched_waking,4178,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_waking,4179,1,1,linked receipt,
+__traceiter_sched_wakeup_new,4180,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_wakeup_new,4181,1,1,linked receipt,
+__traceiter_sched_wakeup,4182,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_wakeup,4183,1,1,linked receipt,
+__traceiter_sched_wake_idle_without_ipi,4184,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_wake_idle_without_ipi,4185,1,1,linked receipt,
+__traceiter_sched_wait_task,4186,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_wait_task,4187,1,1,linked receipt,
+__traceiter_sched_util_est_se_tp,4188,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_util_est_se_tp,4189,1,1,linked receipt,
+__traceiter_sched_util_est_cfs_tp,4190,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_util_est_cfs_tp,4191,1,1,linked receipt,
+__traceiter_sched_update_nr_running_tp,4192,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_update_nr_running_tp,4193,1,1,linked receipt,
+__traceiter_sched_switch,4194,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_switch,4195,1,1,linked receipt,
+__traceiter_sched_stat_runtime,4196,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_stat_runtime,4197,1,1,linked receipt,
+__traceiter_sched_set_state_tp,4198,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_set_state_tp,4199,1,1,linked receipt,
+__traceiter_sched_set_need_resched_tp,4200,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_set_need_resched_tp,4201,1,1,linked receipt,
+__traceiter_sched_process_wait,4202,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_process_wait,4203,1,1,linked receipt,
+__traceiter_sched_process_free,4204,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_process_free,4205,1,1,linked receipt,
+__traceiter_sched_process_fork,4206,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_process_fork,4207,1,1,linked receipt,
+__traceiter_sched_process_exit,4208,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_process_exit,4209,1,1,linked receipt,
+__traceiter_sched_process_exec,4210,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_process_exec,4211,1,1,linked receipt,
+__traceiter_sched_prepare_exec,4212,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_prepare_exec,4213,1,1,linked receipt,
+__traceiter_sched_pi_setprio,4214,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_pi_setprio,4215,1,1,linked receipt,
+__traceiter_sched_overutilized_tp,4216,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_overutilized_tp,4217,1,1,linked receipt,
+__traceiter_sched_migrate_task,4218,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_migrate_task,4219,1,1,linked receipt,
+__traceiter_sched_kthread_work_queue_work,4220,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_kthread_work_queue_work,4221,1,1,linked receipt,
+__traceiter_sched_kthread_work_execute_start,4222,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_kthread_work_execute_start,4223,1,1,linked receipt,
+__traceiter_sched_kthread_work_execute_end,4224,1,0,btf_prototype,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22
+__probestub_sched_kthread_work_execute_end,4225,1,1,linked receipt,
+__traceiter_sched_kthread_stop_ret,4226,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_kthread_stop_ret,4227,1,1,linked receipt,
+__traceiter_sched_kthread_stop,4228,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_kthread_stop,4229,1,1,linked receipt,
+__traceiter_sched_exit_tp,4230,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_exit_tp,4231,1,1,linked receipt,
+__traceiter_sched_entry_tp,4232,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_entry_tp,4233,1,1,linked receipt,
+__traceiter_sched_dl_update_tp,4234,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_dl_update_tp,4235,1,1,linked receipt,
+__traceiter_sched_dl_throttle_tp,4236,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_dl_throttle_tp,4237,1,1,linked receipt,
+__traceiter_sched_dl_server_stop_tp,4238,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_dl_server_stop_tp,4239,1,1,linked receipt,
+__traceiter_sched_dl_server_start_tp,4240,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_dl_server_start_tp,4241,1,1,linked receipt,
+__traceiter_sched_dl_replenish_tp,4242,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_dl_replenish_tp,4243,1,1,linked receipt,
+__traceiter_sched_cpu_capacity_tp,4244,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_cpu_capacity_tp,4245,1,1,linked receipt,
+__traceiter_sched_compute_energy_tp,4246,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_sched_compute_energy_tp,4247,1,0,"complete admitted, no checked link receipt",
+__traceiter_pelt_se_tp,4248,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_pelt_se_tp,4249,1,1,linked receipt,
+__traceiter_pelt_rt_tp,4250,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_pelt_rt_tp,4251,1,1,linked receipt,
+__traceiter_pelt_irq_tp,4252,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_pelt_irq_tp,4253,1,1,linked receipt,
+__traceiter_pelt_hw_tp,4254,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_pelt_hw_tp,4255,1,1,linked receipt,
+__traceiter_pelt_dl_tp,4256,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_pelt_dl_tp,4257,1,1,linked receipt,
+__traceiter_pelt_cfs_tp,4258,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__probestub_pelt_cfs_tp,4259,1,1,linked receipt,
+__traceiter_ipi_send_cpumask,4260,1,0,btf_prototype,arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+__probestub_ipi_send_cpumask,4261,1,1,linked receipt,
+__traceiter_ipi_send_cpu,4262,1,0,btf_prototype,arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+__probestub_ipi_send_cpu,4263,1,1,linked receipt,
+setup_resched_latency_warn_ms,4264,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+setup_proxy_exec,4265,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+__bpf_trace_sched_wakeup_template,4266,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_wake_idle_without_ipi,4267,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_process_template,4268,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_util_est_se_tp,4269,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_util_est_cfs_tp,4270,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_update_nr_running_tp,4271,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_switch,4272,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_stat_runtime,4273,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_set_need_resched_tp,4274,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_process_wait,4275,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_process_fork,4276,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_process_exit,4277,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_process_exec,4278,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_prepare_exec,4279,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_pi_setprio,4280,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_overutilized_tp,4281,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_migrate_task,4282,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_kthread_work_queue_work,4283,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_kthread_work_execute_start,4284,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_kthread_work_execute_end,4285,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_kthread_stop_ret,4286,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_kthread_stop,4287,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_exit_tp,4288,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_entry_tp,4289,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_dl_update_tp,4290,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_dl_throttle_tp,4291,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_dl_server_stop_tp,4292,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_dl_server_start_tp,4293,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_dl_replenish_tp,4294,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_cpu_capacity_tp,4295,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_sched_compute_energy_tp,4296,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_pelt_se_tp,4297,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_pelt_rt_tp,4298,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_pelt_irq_tp,4299,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_pelt_hw_tp,4300,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_pelt_dl_tp,4301,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_pelt_cfs_tp,4302,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_ipi_send_cpumask,4303,1,0,"complete admitted, no checked link receipt",
+__bpf_trace_ipi_send_cpu,4304,1,0,"complete admitted, no checked link receipt",
+wake_up_process,4305,1,1,linked receipt,
+try_to_wake_up,4306,1,1,linked receipt,
+__do_trace_sched_waking,4307,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__do_trace_sched_wakeup,4308,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+___task_rq_lock,4309,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (trusted_ptr_)
+update_rq_clock,4310,1,1,linked receipt,
+wakeup_preempt,4311,1,0,other,pointer store: stored value is untrusted or expired
+ttwu_queue_wakelist,4312,1,1,linked receipt,
+select_task_rq,4313,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: select_fallback_rq
+set_task_cpu,4314,1,1,linked receipt,
+ttwu_do_activate,4315,1,1,linked receipt,
+activate_task,4316,1,1,linked receipt,
+__do_trace_sched_migrate_task,4317,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+select_fallback_rq,4318,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk_deferred: source ABI differs from matching-image FUNC_PROTO
+set_cpus_allowed_force,4319,1,0,native argument pointee restriction,"arg#1 pointer type STRUCT affinity_context must point to scalar, or struct with scalar"
+sched_change_begin,4320,1,0,other,pointer store: stored value is untrusted or expired
+sched_change_end,4321,1,0,pointer_provenance,R7 invalid mem access 'scalar'
+__resched_curr,4322,1,0,ownership,R1 must be referenced or trusted
+__do_trace_sched_set_need_resched_tp,4323,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__do_trace_ipi_send_cpu,4324,1,0,btf_prototype,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+__do_trace_sched_wake_idle_without_ipi,4325,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+single_task_running,4326,1,1,linked receipt,
+set_cpus_allowed_ptr,4327,1,0,native argument pointee restriction,"arg#1 pointer type STRUCT affinity_context must point to scalar, or struct with scalar"
+__set_cpus_allowed_ptr,4328,1,1,linked receipt,
+_task_rq_lock,4329,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (trusted_ptr_)
+__set_cpus_allowed_ptr_locked,4330,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: task_rq_unlock
+push_cpu_stop,4331,1,0,other,arg1 expected pointer to func
+migration_cpu_stop,4332,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: __migrate_task
+move_queued_task,4333,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (trusted_ptr_)
+task_rq_unlock,4334,1,0,"complete admitted, no checked link receipt",
+schedule,4335,1,1,linked receipt,
+__schedule,4336,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: pick_next_task_fair, task_rq_unlock"
+__do_trace_sched_entry_tp,4337,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__schedule_bug,4338,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+do_set_cpus_allowed,4339,1,0,other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+put_prev_set_next_task,4340,1,0,other,pointer store: stored value is untrusted or expired
+__do_trace_sched_switch,4341,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+finish_task_switch,4342,1,0,ownership,R1 must be referenced or trusted
+__do_trace_sched_exit_tp,4343,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__migrate_task,4344,1,0,other,"R0 is ptr_cpumask invalid variable offset: off=4, var_off=(0x0; 0x1ffffff8)"
+sched_show_task,4345,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+preempt_schedule_notrace,4346,1,1,linked receipt,
+preempt_schedule,4347,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: preempt_schedule_common
+preempt_schedule_common,4348,1,1,linked receipt,
+migrate_enable,4349,1,0,"complete admitted, no checked link receipt",
+___migrate_enable,4350,1,0,native argument pointee restriction,"arg#1 pointer type STRUCT affinity_context must point to scalar, or struct with scalar"
+migrate_disable,4351,1,0,"complete admitted, no checked link receipt",
+kick_process,4352,1,0,pointer_provenance,Possibly NULL pointer passed to trusted arg2
+io_schedule_timeout,4353,1,1,linked receipt,
+io_schedule,4354,1,1,linked receipt,
+default_wake_function,4355,1,0,native argument pointee restriction,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar"
+__trace_set_need_resched,4356,1,1,linked receipt,
+__trace_set_current_state,4357,1,1,linked receipt,
+__do_trace_sched_set_state_tp,4358,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__initstub__kmod_core__1269_8858_migration_initearly,4359,1,0,"complete admitted, no checked link receipt",
+__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,4360,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,LLVM ERROR: live Linux allocation lacks real kernel storage
+__cond_resched_rwlock_write,4361,1,1,linked receipt,
+__cond_resched_rwlock_read,4362,1,1,linked receipt,
+__cond_resched_lock,4363,1,1,linked receipt,
+raw_spin_rq_lock_nested,4364,1,1,linked receipt,
+raw_spin_rq_trylock,4365,1,1,linked receipt,
+double_rq_lock,4366,1,1,linked receipt,
+wake_q_add,4367,0,0,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+wake_q_add_safe,4368,0,0,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+wake_up_q,4369,1,0,other,pointer store: destination is not writable
+resched_curr,4370,1,1,linked receipt,
+resched_curr_lazy,4371,1,1,linked receipt,
+resched_cpu,4372,1,1,linked receipt,
+set_load_weight,4373,1,0,memory_bounds,access beyond the end of member inv_weight (mend:12) in struct load_weight with off 8 size 8
+sched_task_on_rq,4374,1,1,linked receipt,
+get_wchan,4375,1,1,linked receipt,
+enqueue_task,4376,1,1,linked receipt,
+dequeue_task,4377,1,0,"complete admitted, no checked link receipt",
+deactivate_task,4378,1,1,linked receipt,
+task_curr,4379,1,1,linked receipt,
+wait_task_inactive,4380,1,1,linked receipt,
+__do_trace_sched_wait_task,4381,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+set_cpus_allowed_common,4382,1,1,linked receipt,pointer store: stored value is untrusted or expired
+dup_user_cpus_ptr,4383,1,0,ownership,R1 must be referenced or trusted
+release_user_cpus_ptr,4384,1,0,other,kernel function kfree args#0 pointer type UNKNOWN  is not supported
+force_compatible_cpus_allowed_ptr,4385,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk_deferred: source ABI differs from matching-image FUNC_PROTO
+relax_compatible_cpus_allowed_ptr,4386,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: __sched_setaffinity
+sched_set_stop_task,4387,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _sched_setscheduler: source ABI differs from matching-image FUNC_PROTO
+update_rq_avg_idle,4388,1,1,linked receipt,
+sched_ttwu_pending,4389,1,0,other,R9 is ptr_llist_node invalid negative access: off=-4
+call_function_single_prep_ipi,4390,1,1,linked receipt,pointer store: destination is not writable
+wake_up_if_idle,4391,1,1,linked receipt,
+cpus_equal_capacity,4392,1,1,linked receipt,
+cpus_share_cache,4393,1,1,linked receipt,
+cpus_share_resources,4394,1,1,linked receipt,
+task_call_func,4395,1,0,btf_prototype,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+cpu_curr_snapshot,4396,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_)
+wake_up_state,4397,1,1,linked receipt,
+sched_fork,4398,1,0,pointer_provenance,Possibly NULL pointer passed to trusted arg0
+__sched_fork,4399,1,0,other,R1 is not a scalar
+sched_cgroup_fork,4400,1,1,linked receipt,
+sched_cancel_fork,4401,1,1,linked receipt,
+sched_post_fork,4402,1,1,linked receipt,
+to_ratio,4403,1,1,linked receipt,
+wake_up_new_task,4404,1,1,linked receipt,
+__do_trace_sched_wakeup_new,4405,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+splice_balance_callbacks,4406,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_)
+balance_push,4407,1,0,other,pointer store: destination is not writable
+__balance_push_cpu_stop,4408,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: __migrate_task, select_fallback_rq"
+__balance_callbacks,4409,1,0,other,pointer store: destination is not writable
+balance_callbacks,4410,1,0,other,pointer store: destination is not writable
+_raw_spin_rq_lock_irqsave,4411,1,0,"complete admitted, no checked link receipt",
+schedule_tail,4412,1,0,pointer_provenance,Possibly NULL pointer passed to trusted arg2
+nr_running,4413,1,1,linked receipt,
+nr_context_switches_cpu,4414,1,1,linked receipt,
+nr_context_switches,4415,1,1,linked receipt,
+nr_iowait_cpu,4416,1,1,linked receipt,
+nr_iowait,4417,1,1,linked receipt,
+sched_exec,4418,1,0,other,arg1 expected pointer to func
+task_sched_runtime,4419,1,1,linked receipt,
+sched_tick,4420,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: calc_global_load_tick
+do_task_dead,4421,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+schedule_idle,4422,1,1,linked receipt,
+schedule_preempt_disabled,4423,1,1,linked receipt,
+preempt_schedule_irq,4424,1,1,linked receipt,
+__setscheduler_class,4425,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (ptr_)
+rt_mutex_pre_schedule,4426,1,1,linked receipt,
+rt_mutex_schedule,4427,1,1,linked receipt,
+rt_mutex_post_schedule,4428,1,1,linked receipt,
+rt_mutex_setprio,4429,1,0,other,cannot access ptr member enqueue_task with moff 0 in struct sched_class with off 0 size 1
+__do_trace_sched_pi_setprio,4430,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+preempt_model_str,4431,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set seq_buf_printf: source ABI differs from matching-image FUNC_PROTO
+io_schedule_prepare,4432,1,1,linked receipt,
+io_schedule_finish,4433,1,1,linked receipt,
+show_state_filter,4434,1,0,memory_bounds,access beyond struct list_head at off 584 size 8
+init_idle,4435,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set sprintf: source ABI differs from matching-image FUNC_PROTO
+cpuset_cpumask_can_shrink,4436,0,1,linked receipt,outside original functions cannot become BPF support: dl_cpuset_cpumask_can_shrink
+task_can_attach,4437,1,1,linked receipt,
+set_rq_online,4438,1,0,other,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+set_rq_offline,4439,1,0,other,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+sched_cpu_activate,4440,1,0,other,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+balance_push_set,4441,1,1,linked receipt,
+sched_cpu_deactivate,4442,1,0,other,"R6 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+sched_cpu_starting,4443,1,1,linked receipt,
+sched_cpu_wait_empty,4444,1,0,"complete admitted, no checked link receipt",
+sched_cpu_dying,4445,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+sched_init_smp,4446,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: init_sched_dl_class, init_sched_rt_class, sched_init_domains, sched_init_granularity"
+in_sched_functions,4447,1,1,linked receipt,
+sched_init,4448,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: fair_server_pick_task, init_dl_rq_bw_ratio, init_idle, init_rt_rq, init_sched_fair_class"
+dump_cpu_task,4449,1,0,ownership,R1 must be referenced or trusted
+call_trace_sched_update_nr_running,4450,1,1,linked receipt,
+__do_trace_sched_update_nr_running_tp,4451,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+setup_sched_thermal_decay_shift,4452,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,4453,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_init_granularity,4454,1,0,"complete admitted, no checked link receipt",
+avg_vruntime,4455,1,1,linked receipt,
+entity_eligible,4456,0,1,linked receipt,outside original functions cannot become BPF support: vruntime_eligible
+vruntime_eligible,4457,1,1,linked receipt,
+__pick_root_entity,4458,1,0,"complete admitted, no checked link receipt",
+__pick_first_entity,4459,1,0,"complete admitted, no checked link receipt",
+__pick_last_entity,4460,1,0,"complete admitted, no checked link receipt",
+sched_update_scaling,4461,1,1,linked receipt,
+init_entity_runnable_average,4462,1,0,memory_bounds,access beyond the end of member util_est (mend:60) in struct sched_avg with off 56 size 8
+post_init_entity_util_avg,4463,1,1,linked receipt,
+enqueue_task_fair,4464,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: place_entity
+dequeue_task_fair,4465,1,1,linked receipt,
+yield_task_fair,4466,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: vruntime_eligible
+yield_to_task_fair,4467,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: yield_task_fair
+wakeup_preempt_fair,4468,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: set_preempt_buddy, update_protect_slice"
+pick_task_fair,4469,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (trusted_ptr_)
+pick_next_task_fair,4470,1,0,"complete admitted, no checked link receipt",
+put_prev_task_fair,4471,1,0,ownership,R1 must be referenced or trusted
+set_next_task_fair,4472,1,0,ownership,R1 must be referenced or trusted
+select_task_rq_fair,4473,1,0,other,"R1 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+migrate_task_rq_fair,4474,1,1,linked receipt,
+set_cpus_allowed_fair,4475,0,1,linked receipt,outside original functions cannot become BPF support: set_cpus_allowed_common
+rq_online_fair,4476,1,1,linked receipt,
+rq_offline_fair,4477,1,1,linked receipt,
+task_tick_fair,4478,1,0,ownership,R1 must be referenced or trusted
+task_fork_fair,4479,1,1,linked receipt,
+task_dead_fair,4480,1,1,linked receipt,
+switching_from_fair,4481,1,1,linked receipt,
+switched_from_fair,4482,1,0,ownership,R1 must be referenced or trusted
+switched_to_fair,4483,1,1,linked receipt,
+prio_changed_fair,4484,1,1,linked receipt,
+reweight_task_fair,4485,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: avg_vruntime, entity_lag"
+get_rr_interval_fair,4486,1,1,linked receipt,
+update_curr_fair,4487,1,1,linked receipt,
+update_curr,4488,1,0,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7570646174655f63757272')
+update_se,4489,1,0,other,pointer store: destination is not writable
+update_deadline,4490,0,1,linked receipt,outside original functions cannot become BPF support: avg_vruntime
+__do_trace_sched_stat_runtime,4491,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+entity_lag,4492,1,0,memory_bounds,"invalid access to map value, value_size=1 off=0 size=256"
+__dequeue_entity,4493,1,0,other,pointer store: stored value is untrusted or expired
+__enqueue_entity,4494,1,0,other,arg2 expected pointer to func
+min_vruntime_cb_rotate,4495,1,0,"complete admitted, no checked link receipt",
+update_load_avg,4496,1,0,memory_bounds,access beyond struct cfs_rq at off 2392 size 8
+attach_entity_load_avg,4497,1,0,memory_bounds,access beyond struct cfs_rq at off 2536 size 4
+set_task_max_allowed_capacity,4498,1,0,memory_bounds,access beyond struct list_head at off 40 size 8
+__do_trace_pelt_cfs_tp,4499,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+update_cfs_rq_load_avg,4500,0,1,linked receipt,outside original functions cannot become BPF support: __update_load_avg_cfs_rq
+detach_entity_load_avg,4501,1,0,memory_bounds,access beyond struct cfs_rq at off 2536 size 4
+__do_trace_sched_util_est_se_tp,4502,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+dequeue_entities,4503,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: avg_vruntime, entity_lag, vruntime_eligible"
+remove_entity_load_avg,4504,1,0,other,R6 is ptr_sched_entity invalid negative access: off=-108
+sched_balance_find_dst_cpu,4505,1,0,no_diagnostic,
+choose_idle_cpu,4506,1,1,linked receipt,
+select_idle_core,4507,1,0,"complete admitted, no checked link receipt",
+cpu_util,4508,1,0,memory_bounds,"invalid access to map value, value_size=1 off=0 size=2368"
+__sched_balance_update_blocked_averages,4509,1,0,ownership,R1 must be referenced or trusted
+sched_balance_rq,4510,1,0,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+update_group_capacity,4511,1,0,other,pointer store: destination is not writable
+sched_use_asym_prio,4512,1,0,other,R1 type=scalar expected=fp
+can_migrate_task,4513,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: vruntime_eligible
+detach_task,4514,1,0,ownership,R1 must be referenced or trusted
+need_active_balance,4515,1,1,linked receipt,
+active_load_balance_cpu_stop,4516,1,0,memory_bounds,access beyond struct sched_domain at off 168 size 1
+__do_trace_sched_cpu_capacity_tp,4517,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+pick_next_entity,4518,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: vruntime_eligible
+set_preempt_buddy,4519,1,0,memory_bounds,"invalid access to map value, value_size=1 off=0 size=256"
+update_protect_slice,4520,1,0,memory_bounds,"invalid access to map value, value_size=1 off=0 size=256"
+__do_trace_sched_util_est_cfs_tp,4521,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+requeue_delayed_entity,4522,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: avg_vruntime, entity_lag, place_entity"
+place_entity,4523,0,1,linked receipt,outside original functions cannot become BPF support: avg_vruntime
+update_curr_common,4524,1,0,ownership,R2 must be referenced or trusted
+__setparam_fair,4525,1,1,linked receipt,
+__update_idle_core,4526,1,1,linked receipt,pointer store: destination is not writable
+cpu_util_cfs,4527,1,1,linked receipt,
+cpu_util_cfs_boost,4528,1,1,linked receipt,
+effective_cpu_util,4529,1,1,linked receipt,
+sched_cpu_util,4530,1,1,linked receipt,
+fair_server_init,4531,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: fair_server_pick_task
+fair_server_pick_task,4532,1,0,"complete admitted, no checked link receipt",
+update_max_interval,4533,1,1,linked receipt,
+sched_balance_trigger,4534,1,1,linked receipt,
+init_cfs_rq,4535,1,1,linked receipt,
+print_cfs_stats,4536,1,1,linked receipt,
+init_sched_fair_class,4537,1,0,btf_metadata,pointer store: stored value is not a BTF pointer
+sched_balance_softirq,4538,1,0,other,pointer store: destination is not writable
+yield_to,4539,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: double_rq_lock
+yield,4540,0,1,linked receipt,outside original functions cannot become BPF support: do_sched_yield
+do_sched_yield,4541,1,1,linked receipt,
+task_cputime_adjusted,4542,1,1,linked receipt,
+cputime_adjust,4543,1,1,linked receipt,
+set_user_nice,4544,1,1,linked receipt,
+sched_setattr_nocheck,4545,1,1,linked receipt,
+__sched_setscheduler,4546,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: __checkparam_dl, __setparam_dl"
+__checkparam_dl,4547,1,1,linked receipt,
+check_same_owner,4548,1,1,linked receipt,
+task_rq_unlock.4934,4549,1,0,"complete admitted, no checked link receipt",
+sched_dl_overflow,4550,1,0,ownership,R1 must be referenced or trusted
+__setparam_dl,4551,1,1,linked receipt,
+dl_rq_change_utilization,4552,1,0,ownership,R1 must be referenced or trusted
+sched_set_normal,4553,1,1,linked receipt,
+sched_set_fifo_low,4554,0,1,linked receipt,LLVM ERROR: native-set _sched_setscheduler: source ABI differs from matching-image FUNC_PROTO
+_sched_setscheduler,4555,1,0,other,R3 type=scalar expected=fp
+sched_set_fifo,4556,0,1,linked receipt,LLVM ERROR: native-set _sched_setscheduler: source ABI differs from matching-image FUNC_PROTO
+play_idle_precise,4557,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: do_idle
+idle_inject_timer_fn,4558,1,0,"complete admitted, no checked link receipt",
+do_idle,4559,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,LLVM ERROR: live Linux allocation lacks real kernel storage
+default_idle_call,4560,0,1,linked receipt,"outside original functions cannot become BPF support: cond_tick_broadcast_enter, cond_tick_broadcast_exit"
+call_cpuidle,4561,1,1,linked receipt,
+cpu_idle_poll,4562,1,0,"complete admitted, no checked link receipt",
+arch_cpu_idle_exit,4563,1,1,linked receipt,
+trace_cpu_idle,4564,1,0,"complete admitted, no checked link receipt",
+__do_trace_cpu_idle,4565,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+cond_tick_broadcast_enter,4566,1,1,linked receipt,
+cond_tick_broadcast_exit,4567,1,1,linked receipt,
+__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,4568,1,0,memory_write_authority,"write into map forbidden, value_size=24 off=0 size=1"
+__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,4569,1,0,memory_write_authority,"write into map forbidden, value_size=24 off=0 size=1"
+sched_rt_handler,4570,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set do_proc_dointvec: source ABI differs from matching-image FUNC_PROTO
+sched_rr_handler,4571,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set do_proc_dointvec: source ABI differs from matching-image FUNC_PROTO
+sched_dl_global_validate,4572,1,0,other,pointer store: destination is not writable
+sched_dl_do_global,4573,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: init_dl_rq_bw_ratio
+init_dl_rq_bw_ratio,4574,1,1,linked receipt,
+sched_idle_set_state,4575,1,0,btf_metadata,pointer store: stored value is not a BTF pointer
+cpu_idle_poll_ctrl,4576,1,1,linked receipt,
+arch_cpu_idle_prepare,4577,1,1,linked receipt,
+cpu_in_idle,4578,1,1,linked receipt,
+cpu_startup_entry,4579,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: arch_cpu_idle_prepare, do_idle"
+pick_task_idle,4580,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_)
+init_rt_rq,4581,1,1,linked receipt,
+unregister_rt_sched_group,4582,1,1,linked receipt,
+free_rt_sched_group,4583,1,1,linked receipt,
+alloc_rt_sched_group,4584,1,1,linked receipt,
+rto_push_irq_work_func,4585,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: rto_next_cpu
+push_rt_task,4586,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: find_lock_lowest_rq, find_lowest_rq, get_push_task, pick_next_pushable_task"
+rto_next_cpu,4587,1,1,linked receipt,
+pick_next_pushable_task,4588,1,0,"complete admitted, no checked link receipt",
+find_lowest_rq,4589,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: cpupri_find_fitness, rt_task_fits_capacity"
+get_push_task,4590,1,0,other,pointer store: destination is not writable
+find_lock_lowest_rq,4591,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: double_rq_lock, find_lowest_rq, pick_next_pushable_task"
+rt_task_fits_capacity,4592,1,1,linked receipt,
+enqueue_task_rt,4593,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: cpupri_set, dequeue_rt_stack, enqueue_pushable_task"
+dequeue_task_rt,4594,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: dequeue_pushable_task, dequeue_rt_stack"
+yield_task_rt,4595,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: requeue_task_rt
+wakeup_preempt_rt,4596,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: cpupri_find_fitness, requeue_task_rt"
+balance_rt,4597,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: pull_rt_task
+pick_task_rt,4598,1,0,"complete admitted, no checked link receipt",
+put_prev_task_rt,4599,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: enqueue_pushable_task
+set_next_task_rt,4600,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: dequeue_pushable_task, push_rt_tasks"
+select_task_rq_rt,4601,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: find_lowest_rq
+task_woken_rt,4602,1,1,linked receipt,
+rq_online_rt,4603,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: cpupri_set
+rq_offline_rt,4604,1,0,other,pointer store: destination is not writable
+task_tick_rt,4605,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: requeue_task_rt
+switched_from_rt,4606,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: pull_rt_task
+switched_to_rt,4607,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: push_rt_tasks
+prio_changed_rt,4608,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: pull_rt_task
+get_rr_interval_rt,4609,1,1,linked receipt,
+update_curr_rt,4610,1,0,ownership,R2 must be referenced or trusted
+pull_rt_task,4611,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: double_rq_lock, get_push_task, tell_cpu_to_push"
+tell_cpu_to_push,4612,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: rto_next_cpu
+move_queued_task_locked,4613,1,0,"complete admitted, no checked link receipt",
+update_rt_rq_load_avg,4614,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: __accumulate_pelt_segments
+push_rt_tasks,4615,1,1,linked receipt,
+__accumulate_pelt_segments,4616,1,0,"complete admitted, no checked link receipt",
+__do_trace_pelt_rt_tp,4617,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+requeue_task_rt,4618,1,0,memory_bounds,"invalid access to map value, value_size=1 off=0 size=2944"
+dequeue_pushable_task,4619,1,0,other,R1 is ptr_list_head invalid negative access: off=-836
+enqueue_pushable_task,4620,1,0,other,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+dequeue_rt_stack,4621,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: cpupri_set
+enqueue_top_rt_rq,4622,1,0,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_656e71756575655f746f705f72745f7271')
+init_sched_rt_class,4623,1,0,"complete admitted, no checked link receipt",
+print_rt_stats,4624,1,1,linked receipt,
+cpudl_find,4625,1,0,memory_bounds,"invalid access to memory, mem_size=8 off=536870904 size=8"
+cpudl_clear,4626,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: cpudl_heapify
+cpudl_heapify,4627,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: cpudl_heapify_up
+cpudl_heapify_up,4628,1,0,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+cpudl_set,4629,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: cpudl_heapify, cpudl_heapify_up"
+cpudl_init,4630,1,0,btf_metadata,pointer store: stored value is not a BTF pointer
+cpudl_cleanup,4631,1,0,other,kernel function kfree args#0 pointer type UNKNOWN  is not supported
+__update_load_avg_blocked_se,4632,1,1,linked receipt,
+__do_trace_pelt_se_tp,4633,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__update_load_avg_se,4634,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: __accumulate_pelt_segments
+__update_load_avg_cfs_rq,4635,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: __accumulate_pelt_segments
+__do_trace_pelt_cfs_tp.4967,4636,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+update_dl_rq_load_avg,4637,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: __accumulate_pelt_segments
+__do_trace_pelt_dl_tp,4638,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+update_other_load_avgs,4639,1,1,linked receipt,
+enqueue_task_dl,4640,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk_deferred: source ABI differs from matching-image FUNC_PROTO
+dequeue_task_dl,4641,0,1,linked receipt,outside original functions cannot become BPF support: update_curr_dl
+yield_task_dl,4642,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: update_curr_dl
+wakeup_preempt_dl,4643,1,0,other,"R2 is ptr_task_struct invalid variable offset: off=808, var_off=(0x0; 0x1ffffff8)"
+balance_dl,4644,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: pull_dl_task
+pick_task_dl,4645,1,0,memory_bounds,access beyond struct rb_node at off 256 size 8
+put_prev_task_dl,4646,0,1,linked receipt,"outside original functions cannot become BPF support: enqueue_pushable_dl_task, update_curr_dl"
+set_next_task_dl,4647,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: push_dl_tasks
+select_task_rq_dl,4648,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: find_later_rq
+migrate_task_rq_dl,4649,1,0,ownership,R1 must be referenced or trusted
+task_woken_dl,4650,1,1,linked receipt,
+set_cpus_allowed_dl,4651,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: set_cpus_allowed_common
+rq_online_dl,4652,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: cpudl_clear, cpudl_set"
+rq_offline_dl,4653,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: cpudl_clear
+find_lock_later_rq,4654,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: double_rq_lock, find_later_rq, pick_next_pushable_dl_task"
+task_tick_dl,4655,0,1,linked receipt,outside original functions cannot become BPF support: update_curr_dl
+task_fork_dl,4656,1,1,linked receipt,
+switched_from_dl,4657,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: pull_dl_task
+switched_to_dl,4658,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: push_dl_tasks, wakeup_preempt_dl"
+get_prio_dl,4659,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: update_curr_dl
+prio_changed_dl,4660,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: pull_dl_task
+update_curr_dl,4661,1,0,ownership,R2 must be referenced or trusted
+update_curr_dl_se,4662,1,0,other,negative offset trusted_ptr_ ptr R2 off=-432 disallowed
+dl_scaled_delta_exec,4663,1,1,linked receipt,
+__do_trace_sched_dl_replenish_tp,4664,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+start_dl_timer,4665,1,0,other,R6 is ptr_sched_dl_entity invalid negative access: off=-412
+__do_trace_sched_dl_throttle_tp,4666,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+dequeue_dl_entity,4667,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: cpudl_clear, cpudl_set, cpupri_set"
+dequeue_pushable_dl_task,4668,1,0,other,pointer store: destination is not writable
+replenish_dl_new_period,4669,1,0,"complete admitted, no checked link receipt",
+__do_trace_sched_dl_update_tp,4670,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+task_non_contending,4671,1,0,ownership,R1 must be referenced or trusted
+pull_dl_task,4672,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: double_rq_lock, get_push_task, pick_earliest_pushable_dl_task"
+pick_earliest_pushable_dl_task,4673,1,0,"complete admitted, no checked link receipt",
+push_dl_tasks,4674,1,1,linked receipt,
+push_dl_task,4675,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: find_lock_later_rq, pick_next_pushable_dl_task"
+pick_next_pushable_dl_task,4676,1,0,"complete admitted, no checked link receipt",
+find_later_rq,4677,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: cpudl_find
+enqueue_pushable_dl_task,4678,1,0,other,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+dl_server_stop,4679,1,1,linked receipt,
+__do_trace_sched_dl_server_stop_tp,4680,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+enqueue_dl_entity,4681,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: cpudl_set, cpupri_set, setup_new_dl_entity, task_contending"
+task_contending,4682,1,0,other,R6 is ptr_sched_dl_entity invalid negative access: off=-412
+replenish_dl_entity,4683,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk_deferred: source ABI differs from matching-image FUNC_PROTO
+setup_new_dl_entity,4684,1,0,other,R6 is ptr_sched_dl_entity invalid negative access: off=-412
+account_user_time,4685,1,1,linked receipt,
+account_guest_time,4686,1,1,linked receipt,
+account_system_index_time,4687,1,1,linked receipt,
+account_system_time,4688,0,1,linked receipt,outside original functions cannot become BPF support: account_guest_time
+account_steal_time,4689,1,1,linked receipt,
+account_idle_time,4690,1,1,linked receipt,
+thread_group_cputime,4691,1,0,pointer_provenance,R7 invalid mem access 'scalar'
+account_process_tick,4692,0,1,linked receipt,outside original functions cannot become BPF support: account_system_time
+account_idle_ticks,4693,1,1,linked receipt,
+thread_group_cputime_adjusted,4694,1,0,ownership,R2 must be referenced or trusted
+dl_bw_visited,4695,1,1,linked receipt,pointer store: destination is not writable
+init_dl_bw,4696,1,1,linked receipt,
+init_dl_rq,4697,0,1,linked receipt,outside original functions cannot become BPF support: init_dl_rq_bw_ratio
+dl_server_update_idle,4698,1,0,ownership,R1 must be referenced or trusted
+dl_server_update,4699,1,0,ownership,R1 must be referenced or trusted
+dl_server_start,4700,1,0,ownership,R1 must be referenced or trusted
+__do_trace_sched_dl_server_start_tp,4701,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+dl_server_init,4702,1,0,btf_metadata,pointer store: stored value is not a BTF pointer
+sched_init_dl_servers,4703,1,0,pointer_provenance,R2 tried to subtract pointer from scalar
+dl_server_apply_params,4704,1,0,ownership,R1 must be referenced or trusted
+__dl_server_attach_root,4705,1,0,ownership,R1 must be referenced or trusted
+dl_task_needs_bw_move,4706,1,1,linked receipt,
+init_sched_dl_class,4707,1,0,"complete admitted, no checked link receipt",
+dl_add_task_root_domain,4708,1,0,ownership,R1 must be referenced or trusted
+dl_clear_root_domain,4709,1,1,linked receipt,
+dl_clear_root_domain_cpu,4710,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: dl_clear_root_domain
+__getparam_dl,4711,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: update_curr_dl
+init_dl_entity,4712,1,0,other,arg1 expected pointer to func
+dl_task_timer,4713,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: wakeup_preempt_dl
+inactive_task_timer,4714,1,0,other,R7 is ptr_hrtimer invalid negative access: off=-84
+dl_task_offline_migration,4715,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: double_rq_lock, find_lock_later_rq"
+dl_param_changed,4716,1,1,linked receipt,
+dl_cpuset_cpumask_can_shrink,4717,1,0,offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+dl_bw_deactivate,4718,1,1,linked receipt,
+dl_bw_manage,4719,1,0,ownership,R1 must be referenced or trusted
+dl_bw_alloc,4720,1,1,linked receipt,
+dl_bw_free,4721,1,1,linked receipt,
+print_dl_stats,4722,1,1,linked receipt,
+can_nice,4723,1,0,ownership,R1 must be referenced or trusted
+__x64_sys_nice,4724,1,0,ownership,R1 must be referenced or trusted
+task_prio,4725,1,1,linked receipt,
+idle_cpu,4726,1,1,linked receipt,
+idle_task,4727,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_)
+sched_setscheduler,4728,0,1,linked receipt,LLVM ERROR: native-set _sched_setscheduler: source ABI differs from matching-image FUNC_PROTO
+sched_setattr,4729,1,1,linked receipt,
+sched_setscheduler_nocheck,4730,0,1,linked receipt,LLVM ERROR: native-set _sched_setscheduler: source ABI differs from matching-image FUNC_PROTO
+sched_set_fifo_secondary,4731,0,1,linked receipt,LLVM ERROR: native-set _sched_setscheduler: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_sched_setscheduler,4732,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: do_sched_setscheduler
+do_sched_setscheduler,4733,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _sched_setscheduler: source ABI differs from matching-image FUNC_PROTO
+find_get_task,4734,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (trusted_ptr_)
+__x64_sys_sched_setparam,4735,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: do_sched_setscheduler
+__x64_sys_sched_setattr,4736,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: find_get_task, get_params"
+get_params,4737,0,1,linked receipt,outside original functions cannot become BPF support: __getparam_dl
+__x64_sys_sched_getscheduler,4738,1,1,linked receipt,
+__x64_sys_sched_getparam,4739,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,LLVM ERROR: live Linux allocation lacks real kernel storage
+__x64_sys_sched_getattr,4740,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,LLVM ERROR: live Linux allocation lacks real kernel storage
+dl_task_check_affinity,4741,1,1,linked receipt,
+__sched_setaffinity,4742,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: dl_task_check_affinity
+sched_setaffinity,4743,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: __sched_setaffinity, find_get_task"
+__x64_sys_sched_setaffinity,4744,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: sched_setaffinity
+sched_getaffinity,4745,1,1,linked receipt,
+__x64_sys_sched_getaffinity,4746,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,LLVM ERROR: live Linux allocation lacks real kernel storage
+__x64_sys_sched_yield,4747,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: do_sched_yield
+__x64_sys_sched_get_priority_max,4748,1,1,linked receipt,
+__x64_sys_sched_get_priority_min,4749,1,1,linked receipt,
+__x64_sys_sched_rr_get_interval,4750,1,0,other,R2 type=scalar expected=fp
+dequeue_task_idle,4751,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+wakeup_preempt_idle,4752,1,1,linked receipt,
+balance_idle,4753,1,1,linked receipt,
+put_prev_task_idle,4754,1,1,linked receipt,pointer store: destination is not writable
+set_next_task_idle,4755,1,1,linked receipt,
+select_task_rq_idle,4756,1,1,linked receipt,
+task_tick_idle,4757,1,1,linked receipt,pointer store: destination is not writable
+switching_to_idle,4758,1,1,linked receipt,
+prio_changed_idle,4759,1,1,linked receipt,
+update_curr_idle,4760,1,1,linked receipt,pointer store: destination is not writable
+setup_relax_domain_level,4761,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+sched_debug_setup,4762,1,0,"complete admitted, no checked link receipt",
+housekeeping_nohz_full_setup,4763,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: housekeeping_setup
+housekeeping_setup,4764,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+housekeeping_isolcpus_setup,4765,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+woken_wake_function,4766,1,0,native argument pointee restriction,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar"
+wake_up_var,4767,1,0,btf_prototype,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+__wake_up_bit,4768,1,0,native argument pointee restriction,"arg#4 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+__wake_up_common_lock,4769,1,0,btf_prototype,arg#4 reference type('UNKNOWN ') size cannot be determined: -22
+__wake_up_common,4770,1,0,btf_prototype,arg#4 reference type('UNKNOWN ') size cannot be determined: -22
+wake_up_bit,4771,1,0,pointer_provenance,R4 pointer arithmetic with <<= operator prohibited
+wake_bit_function,4772,1,0,other,R6 is ptr_wait_queue_entry invalid negative access: off=-24
+wait_woken,4773,1,1,linked receipt,
+wait_for_completion_timeout,4774,1,1,linked receipt,
+wait_for_common,4775,1,0,btf_metadata,pointer store: stored value is not a BTF pointer
+__finish_swait,4776,1,1,linked receipt,pointer store: destination is not writable
+wait_for_completion_state,4777,1,1,linked receipt,
+wait_for_completion_killable_timeout,4778,1,1,linked receipt,
+wait_for_completion_killable,4779,1,1,linked receipt,
+wait_for_completion_io_timeout,4780,0,1,linked receipt,outside original functions cannot become BPF support: wait_for_common_io
+wait_for_common_io,4781,1,0,memory_bounds,"invalid access to map value, value_size=1 off=0 size=32"
+wait_for_completion_io,4782,0,1,linked receipt,outside original functions cannot become BPF support: wait_for_common_io
+wait_for_completion_interruptible_timeout,4783,1,1,linked receipt,
+wait_for_completion_interruptible,4784,1,1,linked receipt,
+wait_for_completion,4785,1,1,linked receipt,
+try_wait_for_completion,4786,1,1,linked receipt,
+swake_up_one,4787,1,1,linked receipt,
+swake_up_locked,4788,1,0,other,R6 is ptr_list_head invalid negative access: off=-8
+swake_up_all,4789,1,0,btf_metadata,pointer store: stored value is not a BTF pointer
+sched_clock_idle_wakeup_event,4790,1,1,linked receipt,
+sched_clock_tick,4791,1,1,linked receipt,
+sched_clock_idle_sleep_event,4792,1,1,linked receipt,
+sched_clock_cpu,4793,1,1,linked receipt,
+remove_wait_queue,4794,1,0,btf_metadata,pointer store: stored value is not a BTF pointer
+prepare_to_wait_exclusive,4795,1,1,linked receipt,
+prepare_to_wait_event,4796,1,1,linked receipt,
+prepare_to_wait,4797,1,1,linked receipt,
+prepare_to_swait_exclusive,4798,1,1,linked receipt,
+prepare_to_swait_event,4799,1,1,linked receipt,
+out_of_line_wait_on_bit_timeout,4800,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: __wait_on_bit
+__wait_on_bit,4801,1,0,"complete admitted, no checked link receipt",
+finish_wait,4802,1,1,linked receipt,
+out_of_line_wait_on_bit_lock,4803,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: __wait_on_bit_lock
+__wait_on_bit_lock,4804,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: prepare_to_wait_exclusive
+out_of_line_wait_on_bit,4805,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: __wait_on_bit
+local_clock,4806,1,1,linked receipt,
+local_clock_noinstr,4807,1,0,"complete admitted, no checked link receipt",
+init_wait_var_entry,4808,1,0,btf_prototype,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+var_wake_function,4809,1,0,other,R6 is ptr_wait_queue_entry invalid negative access: off=-24
+init_wait_entry,4810,1,0,btf_metadata,pointer store: incompatible BTF pointee
+autoremove_wake_function,4811,1,0,native argument pointee restriction,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar"
+housekeeping_test_cpu,4812,1,0,other,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+housekeeping_enabled,4813,1,1,linked receipt,
+housekeeping_cpumask,4814,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_)
+housekeeping_any_cpu,4815,1,0,ownership,R1 must be referenced or trusted
+housekeeping_affine,4816,1,0,native argument pointee restriction,"arg#1 pointer type STRUCT affinity_context must point to scalar, or struct with scalar"
+finish_swait,4817,1,1,linked receipt,
+do_wait_intr_irq,4818,1,1,linked receipt,pointer store: stored value is untrusted or expired
+do_wait_intr,4819,1,1,linked receipt,pointer store: stored value is untrusted or expired
+cpufreq_remove_update_util_hook,4820,1,1,linked receipt,
+cpufreq_add_update_util_hook,4821,1,0,btf_metadata,pointer store: stored value is not a BTF pointer
+completion_done,4822,1,1,linked receipt,
+complete_all,4823,1,1,linked receipt,
+complete,4824,1,1,linked receipt,
+complete_with_flags,4825,1,1,linked receipt,
+bit_waitqueue,4826,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (ptr_)
+bit_wait_timeout,4827,1,1,linked receipt,
+bit_wait_io,4828,1,1,linked receipt,
+bit_wait,4829,1,1,linked receipt,
+add_wait_queue_priority_exclusive,4830,1,1,linked receipt,pointer store: destination is not writable
+add_wait_queue_priority,4831,1,1,linked receipt,
+add_wait_queue_exclusive,4832,1,1,linked receipt,
+add_wait_queue,4833,1,1,linked receipt,
+__wake_up_sync_key,4834,1,0,btf_prototype,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+__wake_up_sync,4835,1,0,pointer_provenance,Possibly NULL pointer passed to trusted arg4
+__wake_up_locked_sync_key,4836,1,0,btf_prototype,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+__wake_up_locked_key,4837,1,0,btf_prototype,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+__wake_up_locked,4838,1,0,pointer_provenance,Possibly NULL pointer passed to trusted arg4
+__wake_up,4839,1,0,btf_prototype,arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+__var_waitqueue,4840,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (ptr_)
+__initstub__kmod_build_utility__844_641_sched_init_debug7,4841,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: sched_init_debug
+sched_init_debug,4842,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set snprintf: source ABI differs from matching-image FUNC_PROTO
+update_sched_domain_debugfs,4843,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set snprintf: source ABI differs from matching-image FUNC_PROTO
+__initstub__kmod_build_utility__840_950_schedutil_gov_init1,4844,1,0,"complete admitted, no checked link receipt",
+sugov_init,4845,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+sugov_exit,4846,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: sugov_kthread_stop
+sugov_start,4847,1,0,other,R9 cannot write into rdonly_untrusted_mem
+sugov_stop,4848,1,0,native argument pointee restriction,"arg#0 pointer type STRUCT irq_work must point to scalar, or struct with scalar"
+sugov_limits,4849,1,0,other,R1 cannot write into rdonly_untrusted_mem
+sugov_update_single_freq,4850,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: get_next_freq, sugov_get_util, sugov_iowait_apply, sugov_iowait_boost, sugov_should_update_freq"
+sugov_update_shared,4851,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: get_next_freq, sugov_get_util, sugov_iowait_apply, sugov_iowait_boost, sugov_should_update_freq"
+sugov_update_single_perf,4852,0,0,native-boundary: outside original function lacks a checked native binding,"outside original functions cannot become BPF support: sugov_get_util, sugov_iowait_apply, sugov_iowait_boost, sugov_should_update_freq, sugov_update_single_freq"
+sugov_iowait_boost,4853,1,1,linked receipt,
+sugov_should_update_freq,4854,1,0,other,"R1 is ptr_cpufreq_policy invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+sugov_iowait_apply,4855,1,1,linked receipt,
+sugov_get_util,4856,0,1,linked receipt,outside original functions cannot become BPF support: effective_cpu_util
+get_next_freq,4857,1,0,ownership,R1 must be referenced or trusted
+sugov_kthread_stop,4858,1,0,ownership,R1 must be referenced or trusted
+sugov_work,4859,1,0,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7375676f765f776f726b')
+sugov_irq_work,4860,1,0,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7375676f765f6972715f776f726b')
+sugov_tunables_free,4861,1,0,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7375676f765f74756e61626c65735f66726565')
+rate_limit_us_show,4862,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set sprintf: source ABI differs from matching-image FUNC_PROTO
+rate_limit_us_store,4863,1,0,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_726174655f6c696d69745f75735f73746f7265')
+__initstub__kmod_build_utility__808_247_sched_clock_init_late7,4864,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: sched_clock_init_late
+sched_clock_init_late,4865,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+__init_waitqueue_head,4866,1,1,linked receipt,
+__init_swait_queue_head,4867,1,1,linked receipt,
+sched_clock_stable,4868,1,1,linked receipt,
+clear_sched_clock_stable,4869,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,LLVM ERROR: live Linux allocation lacks real kernel storage
+__sched_clock_work,4870,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+sched_clock_init,4871,1,0,"complete admitted, no checked link receipt",
+__sched_clock_gtod_offset,4872,1,1,linked receipt,
+sched_clock_tick_stable,4873,1,1,linked receipt,
+running_clock,4874,1,0,"complete admitted, no checked link receipt",
+cpufreq_this_cpu_can_update,4875,1,1,linked receipt,
+sugov_effective_cpu_perf,4876,1,1,linked receipt,
+cpufreq_default_governor,4877,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (ptr_)
+sugov_is_governor,4878,1,1,linked receipt,
+dirty_sched_domain_sysctl,4879,1,0,other,"R3 is ptr___btf_global_storage_1651 invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+print_cfs_rq,4880,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+print_rt_rq,4881,0,1,linked receipt,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+print_dl_rq,4882,0,1,linked receipt,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+sysrq_sched_debug_show,4883,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+proc_sched_show_task,4884,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+proc_sched_set_task,4885,1,1,linked receipt,
+resched_latency_warn,4886,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+get_avenrun,4887,1,0,"complete admitted, no checked link receipt",
+calc_load_fold_active,4888,1,1,linked receipt,
+calc_load_n,4889,1,1,linked receipt,
+calc_global_load,4890,1,1,linked receipt,
+calc_global_load_tick,4891,1,1,linked receipt,
+complete_on_current_cpu,4892,1,1,linked receipt,
+swake_up_all_locked,4893,1,1,linked receipt,
+__prepare_to_swait,4894,1,1,linked receipt,pointer store: stored value is untrusted or expired
+wait_bit_init,4895,1,0,"complete admitted, no checked link receipt",
+__wake_up_on_current_cpu,4896,1,0,btf_prototype,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+__wake_up_pollfree,4897,1,0,native argument pointee restriction,"arg#4 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+cpupri_find,4898,0,1,linked receipt,outside original functions cannot become BPF support: cpupri_find_fitness
+cpupri_find_fitness,4899,1,0,verifier_limit,The sequence of 8193 jumps is too complex.
+cpupri_set,4900,1,0,other,"R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+cpupri_init,4901,1,0,pointer_provenance,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+cpupri_cleanup,4902,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+sched_domains_mutex_lock,4903,1,1,linked receipt,
+sched_domains_mutex_unlock,4904,1,1,linked receipt,
+rq_attach_root,4905,1,0,other,"R2 is ptr_root_domain invalid variable offset: off=32, var_off=(0x0; 0x1ffffff8)"
+free_rootdomain,4906,1,0,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_667265655f726f6f74646f6d61696e')
+sched_get_rd,4907,1,1,linked receipt,
+sched_put_rd,4908,1,0,other,arg1 expected pointer to func
+init_defrootdomain,4909,1,0,"complete admitted, no checked link receipt",
+init_rootdomain,4910,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: rto_push_irq_work_func
+group_balance_cpu,4911,1,1,linked receipt,
+sched_update_asym_prefer_cpu,4912,1,0,other,pointer store: destination is not writable
+cpu_smt_flags,4913,1,1,linked receipt,
+tl_smt_mask,4914,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (ptr_)
+cpu_cluster_flags,4915,1,1,linked receipt,
+tl_cls_mask,4916,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (ptr_)
+cpu_core_flags,4917,1,1,linked receipt,
+tl_mc_mask,4918,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (ptr_)
+tl_pkg_mask,4919,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (ptr_)
+set_sched_topology,4920,1,0,"complete admitted, no checked link receipt",
+alloc_sched_domains,4921,1,0,return_abi,At subprogram exit the register R0 is not a scalar value (scalar_or_null)
+free_sched_domains,4922,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+sched_init_domains,4923,1,0,ownership,R1 must be referenced or trusted
+asym_cpu_capacity_scan,4924,1,0,field_authority,pointer store: field authority missing for func#1 type=63173 off=40 size=8
+build_sched_domains,4925,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+cpu_attach_domain,4926,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+sd_degenerate,4927,1,1,linked receipt,
+destroy_sched_domain,4928,1,0,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+destroy_sched_domains_rcu,4929,1,0,other,R1 is ptr_callback_head invalid negative access: off=-136
+free_asym_cap_entry,4930,1,0,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_667265655f6173796d5f6361705f656e747279')
+partition_sched_domains,4931,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: dattrs_equal
+dattrs_equal,4932,1,0,native argument pointee restriction,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+housekeeping_update,4933,1,0,ownership,R1 must be referenced or trusted
+housekeeping_init,4934,0,0,native-boundary: outside original function lacks a checked native binding,outside original functions cannot become BPF support: memblock_free
+enqueue_task_stop,4935,1,1,linked receipt,pointer store: destination is not writable
+dequeue_task_stop,4936,1,1,linked receipt,
+yield_task_stop,4937,1,1,linked receipt,
+wakeup_preempt_stop,4938,1,1,linked receipt,
+balance_stop,4939,1,1,linked receipt,
+pick_task_stop,4940,1,0,"complete admitted, no checked link receipt",
+put_prev_task_stop,4941,1,0,ownership,R2 must be referenced or trusted
+set_next_task_stop,4942,1,1,linked receipt,
+select_task_rq_stop,4943,1,1,linked receipt,
+task_tick_stop,4944,1,1,linked receipt,
+switching_to_stop,4945,1,1,linked receipt,
+prio_changed_stop,4946,1,1,linked receipt,
+update_curr_stop,4947,1,1,linked receipt,

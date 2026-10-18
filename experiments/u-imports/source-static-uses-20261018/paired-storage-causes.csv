@@ -1,0 +1,15 @@
+arm,cause,live_allocations
+after,missing or ambiguous image VAR,460
+after,no binding row,26
+after,no persistent allocation,29
+after,physical layout mismatch,3
+after,source layout mismatch,3
+after,uncomposed variable contract,3
+after,unproved flexible allocation access,6
+before,missing or ambiguous image VAR,933
+before,no binding row,27
+before,no persistent allocation,29
+before,physical layout mismatch,3
+before,source layout mismatch,3
+before,uncomposed variable contract,3
+before,unproved flexible allocation access,6

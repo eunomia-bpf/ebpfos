@@ -1,0 +1,11 @@
+cause,functions
+missing native binding,315
+write into read-only map,94
+arg#2 reference type('UNKNOWN ') size cannot be determined: -22,3
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22,3
+pointer store: stored value is not a BTF pointer,2
+"R1 is ptr_event_counter invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)",1
+"invalid access to memory, mem_size=1 off=0 size=4",1
+arg#1 reference type('UNKNOWN ') size cannot be determined: -22,1
+"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",1
+R1 type=scalar expected=fp,1

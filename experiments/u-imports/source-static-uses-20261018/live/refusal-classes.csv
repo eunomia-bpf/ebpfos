@@ -1,0 +1,16 @@
+category,functions
+source:unbound_native_storage,320
+source:missing_native_import,317
+source:memory_write_authority,94
+source:indirect_target_set,28
+source:codegen,14
+source:emit,11
+source:btf_prototype,7
+source:other,4
+source:assembly-requirements,3
+source:btf_metadata,2
+source:field_authority,1
+source:memory_bounds,1
+cold_link:entry_check,1
+program_load:return_abi,1
+program_load:btf_prototype,1
