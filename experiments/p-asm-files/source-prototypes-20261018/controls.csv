@@ -2,3 +2,5 @@ control,result,scope
 source-retention,pass,host diagnostic
 named-receipts,pass,host diagnostic
 actual GCC Kbuild command refused before launch,configured source intake requires a Kbuild Clang command,host diagnostic
+original frozen reader missing scoped.py replay,refused before source compilation,host setup failure
+pre-fix named collector candidate field replay,ValueError retained; no new guest,host reporting failure
