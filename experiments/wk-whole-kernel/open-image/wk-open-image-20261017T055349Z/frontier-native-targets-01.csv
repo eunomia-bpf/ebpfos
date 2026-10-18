@@ -2,18 +2,18 @@ callee,measured_roots_refused,owner
 verbose,61,P
 trace_seq_printf,46,P
 bpf_log,33,P
+console_unlock,29,P
 resilient_queued_spin_lock_slowpath,29,P
 ebpfos_effect_current,28,P
 kernfs_put,28,P
 smp_call_function_single,28,P
 __btf_verifier_log_type,26,P
-console_unlock,23,P
 acpi_os_printf,22,P
+atomic_notifier_call_chain,21,P
 logfc,21,P
 acpi_evaluate_integer,20,P
 btf_type_skip_modifiers,20,P
 on_each_cpu_cond_mask,20,P
-atomic_notifier_call_chain,19,P
 btf_verifier_log,19,P
 bpf_verifier_log_write,18,P
 do_getname_kernel,18,P
@@ -69,6 +69,7 @@ __bitmap_weight,8,P
 __btf_type_int_is_regular,8,P
 __get_pfnblock_flags_mask,8,P
 __htab_map_lookup_and_delete_batch,8,P
+__tty_insert_flip_string_flags,8,P
 __vunmap_range_noflush,8,P
 __wake_up_klogd,8,P
 alloc_ftrace_hash,8,P
@@ -105,6 +106,7 @@ btf_show_start_type,7,P
 btf_type_show,7,P
 check_and_cancel_fields,7,P
 do_error_trap,7,P
+do_update_region,7,P
 ebpfos_component_gate_exit,7,P
 env_type_is_resolve_sink,7,P
 lookup_elem_raw,7,P
@@ -115,6 +117,7 @@ perf_output_copy,7,P
 printk_get_console_flush_type,7,P
 reg_type_str,7,P
 send_pcc_cmd,7,P
+set_console,7,P
 sysctl_head_finish,7,P
 sysctl_head_grab,7,P
 trace_event_trigger_enable_disable,7,P
@@ -136,6 +139,8 @@ copy_map_value_locked,6,P
 die,6,P
 double_rq_lock,6,P
 ebpfos_component_gate_enter,6,P
+gotoxy,6,P
+hide_cursor,6,P
 intel_get_event_constraints,6,P
 irq_fpu_usable,6,P
 mnt_drop_write_file,6,P
@@ -147,15 +152,17 @@ print_verifier_state,6,P
 put_queue,6,P
 register_syscore,6,P
 ring_buffer_record_on,6,P
-set_console,6,P
+set_cursor,6,P
 stack_slot_obj_get_spi,6,P
 sx_hashfn,6,P
 sysfs_notify,6,P
 task_work_cancel_match,6,P
 trace_ignore_this_task,6,P
 unit_alloc,6,P
+update_attr.21798,6,P
 update_cond_flag,6,P
 update_curr_dl,6,P
+vc_do_resize,6,P
 vm_stat_account,6,P
 ERR_getErrorString,5,P
 ZSTD_DCtx_loadDictionary_advanced,5,P
@@ -179,6 +186,7 @@ bpf_ringbuf_commit,5,P
 bpf_task_work_ctx_put,5,P
 btf_seq_show,5,P
 btf_type_resolve_ptr,5,P
+con_free_unimap,5,P
 cppc_set_reg_val,5,P
 cpupri_set,5,P
 ebpfos_fops_route_invoke,5,P
@@ -188,7 +196,6 @@ ftrace_call_replace,5,P
 ftrace_probe_print,5,P
 ftrace_set_regex,5,P
 generic_parse_monolithic,5,P
-hide_cursor,5,P
 input_handler_for_each_handle,5,P
 lookup_address_in_pgd_attr,5,P
 mas_next_range,5,P
@@ -215,7 +222,6 @@ try_to_take_rt_mutex,5,P
 tty_ldisc_get,5,P
 unit_free,5,P
 unit_free_rcu,5,P
-vc_do_resize,5,P
 verbose_linfo,5,P
 vruntime_eligible,5,P
 workingset_update_node,5,P
@@ -242,7 +248,6 @@ __iterate_supers,4,P
 __pcpu_freelist_pop,4,P
 __range_it_augment_rotate,4,P
 __text_poke,4,P
-__tty_insert_flip_string_flags,4,P
 __ww_mutex_check_waiters,4,P
 _parse_integer,4,P
 _perf_event_disable,4,P
@@ -284,10 +289,10 @@ cap_task_fix_setuid,4,P
 check_ids,4,P
 check_mem_access,4,P
 chmod_common,4,P
+clear_selection,4,P
 clockevents_config,4,P
 compare_pnp_id,4,P
 compute_scc_callchain,4,P
-con_free_unimap,4,P
 cpc_read,4,P
 cpuidle_get_driver,4,P
 d_walk,4,P
@@ -295,7 +300,6 @@ dbg_pnp_show_option,4,P
 desc_read,4,P
 desc_update_last_finalized,4,P
 do_trap,4,P
-do_update_region,4,P
 early_iounmap,4,P
 ebpfos_binding_put,4,P
 ebpfos_component_typed_enter_inner,4,P
@@ -349,7 +353,6 @@ remap_vmalloc_range_partial,4,P
 reset_vc,4,P
 ring_buffer_nest_end,4,P
 scc_visit_lookup,4,P
-set_cursor,4,P
 set_fs_root,4,P
 set_origin,4,P
 setup_sgl,4,P
@@ -368,6 +371,7 @@ umwait_update_control_msr,4,P
 unlock_device_hotplug,4,P
 unlock_rename,4,P
 update_last_data_if_empty,4,P
+vc_allocate,4,P
 verifier_remove_insns,4,P
 vmemmap_populate_address,4,P
 wait_on_new_inode,4,P
@@ -434,6 +438,7 @@ acpi_processor_unregister_idle_driver,3,P
 acpi_table_print_madt_entry,3,P
 acpi_ut_execute_CID,3,P
 acpi_ut_execute_HID,3,P
+add_softcursor,3,P
 alloc_buffer,3,P
 alloc_bulk,3,P
 alloc_empty_file_noaccount,3,P
@@ -475,9 +480,10 @@ chown_common,3,P
 class_register,3,P
 cleanup_mnt,3,P
 clear_irq_vector,3,P
-clear_selection,3,P
 clockevents_handle_noop,3,P
 commit_echoes,3,P
+con_release_unimap,3,P
+con_scroll,3,P
 con_set_default_unimap,3,P
 copy_from_user_nofault,3,P
 copy_uabi_to_xstate,3,P
@@ -490,6 +496,7 @@ cpudl_clear,3,P
 cpudl_set,3,P
 cpupri_find_fitness,3,P
 crash_nmi_callback,3,P
+csi_J,3,P
 ct_irq_enter,3,P
 ct_irq_exit,3,P
 ct_nmi_enter,3,P
@@ -600,10 +607,12 @@ remove_vm_area,3,P
 remove_waiter,3,P
 requeue_task_rt,3,P
 resource_list_free,3,P
+restore_cur,3,P
 ring_buffer_wake_waiters,3,P
 scalar32_min_max_add,3,P
 scalar_min_max_add,3,P
 set_user,3,P
+setledstate,3,P
 sg_free_table,3,P
 sget_fc,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
@@ -634,11 +643,11 @@ trace_user_fault_destroy,3,P
 tracefs_get_inode,3,P
 tty_init_dev,3,P
 tty_ldisc_lock,3,P
+tty_port_put,3,P
 tty_termios_input_baud_rate,3,P
 unpin_uptr_kaddr,3,P
 unregister_ftrace_function_probe_func,3,P
-update_attr.21798,3,P
-vc_allocate,3,P
+vc_uniscr_alloc,3,P
 vfs_fileattr_set,3,P
 vfs_fsync_range,3,P
 vma_interval_tree_augment_rotate,3,P
@@ -841,7 +850,6 @@ acpi_ut_get_mutex_object,2,P
 acpi_ut_is_pci_root_bridge,2,P
 acpi_ut_print_string,2,P
 acpi_walk_dep_device_list,2,P
-add_softcursor,2,P
 add_tracer_options,2,P
 alarmtimer_enqueue,2,P
 alloc_anon_inode,2,P
@@ -987,6 +995,7 @@ create_percpu_irqaction,2,P
 csi_csr2_release_connections,2,P
 ct_kernel_enter_state,2,P
 ct_kernel_exit_state,2,P
+cursor_report,2,P
 data_push_tail,2,P
 dec_elem_count,2,P
 decay_va_pool_node,2,P
@@ -1018,6 +1027,7 @@ dmam_pool_release,2,P
 dmam_release,2,P
 do_blank_screen,2,P
 do_call_rcu_ttrace,2,P
+do_con_write,2,P
 do_fsync,2,P
 do_futimesat,2,P
 do_getpgid,2,P
@@ -1141,7 +1151,6 @@ get_next_freq,2,P
 get_total_entries_cpu,2,P
 get_trace_buf,2,P
 glc_get_event_constraints,2,P
-gotoxy,2,P
 grab_super,2,P
 graph_entry,2,P
 handle_bad_irq,2,P
@@ -1178,6 +1187,7 @@ intel_collect_cpu_info,2,P
 intel_pmu_lbr_disable_all,2,P
 intel_set_tfa,2,P
 invalid_mkclean_vma,2,P
+invert_screen,2,P
 ipipe_prep,2,P
 irq_domain_fix_revmap,2,P
 irq_domain_free_irqs,2,P
@@ -1218,6 +1228,7 @@ kthread_create_worker_on_node,2,P
 kthread_flush_work_fn,2,P
 kvmemdup_bpfptr_noprof,2,P
 ldsem_down_write,2,P
+lf,2,P
 lock_device_hotplug,2,P
 lock_mount_exact,2,P
 lock_rename_child,2,P
@@ -1307,6 +1318,7 @@ pnp_disable_dev,2,P
 pnp_register_port_resource,2,P
 pnp_start_dev,2,P
 pnpacpi_parse_allocated_resource,2,P
+poke_blanked_console,2,P
 poll_select_finish,2,P
 populate_extra_pmd,2,P
 post_copy_siginfo_from_user,2,P
@@ -1370,6 +1382,7 @@ release_tty,2,P
 remove_hash,2,P
 reserve_irq_vector_locked,2,P
 reset_direct,2,P
+reset_terminal,2,P
 resource_is_exclusive,2,P
 rht_unlock.14809,2,P
 ring_buffer_empty,2,P
@@ -1387,9 +1400,10 @@ select_collect,2,P
 select_fallback_rq,2,P
 seq_put_hex_ll,2,P
 set_cpus_allowed_common,2,P
+set_inverse_trans_unicode,2,P
+set_inverse_transl,2,P
 set_tracefs_inode_owner,2,P
 set_tracer_flag,2,P
-setledstate,2,P
 sg_alloc_table,2,P
 sg_kmalloc,2,P
 sg_miter_get_next_page,2,P
@@ -1464,12 +1478,12 @@ tty_ldisc_reinit,2,P
 tty_ldisc_release,2,P
 tty_lookup_driver,2,P
 tty_port_init,2,P
-tty_port_put,2,P
 tty_port_shutdown,2,P
 tty_port_tty_set,2,P
 tty_register_device_attr,2,P
 tty_register_ldisc,2,P
 tty_release,2,P
+tty_standard_install,2,P
 tty_unthrottle,2,P
 tty_unthrottle_safe,2,P
 tty_write,2,P
@@ -1491,7 +1505,7 @@ user_single_step_report,2,P
 user_termios_to_kernel_termios_1,2,P
 uts_proc_notify,2,P
 validate_page_before_insert,2,P
-vc_uniscr_alloc,2,P
+vc_uniscr_copy_area,2,P
 verbose_invalid_scalar,2,P
 vfs_fallocate,2,P
 vfs_open_tree,2,P
@@ -2328,8 +2342,12 @@ comm_show,1,P
 complement_pos,1,P
 compound_section_tail_page,1,P
 compute_batch_value,1,P
+con_allocate_new,1,P
+con_do_clear_unimap,1,P
+con_flush_chars,1,P
 con_init,1,P
-con_scroll,1,P
+con_insert_unipair,1,P
+con_unify_unimap,1,P
 cond_local_irq_disable,1,P
 cond_local_irq_enable,1,P
 cond_tick_broadcast_enter,1,P
@@ -2338,6 +2356,7 @@ console_call_setup,1,P
 console_device,1,P
 construct_ioapic_table,1,P
 context_equiv,1,P
+conv_uni_to_pc,1,P
 copy_array,1,P
 copy_bootdata,1,P
 copy_compat_iovec_from_user,1,P
@@ -2399,7 +2418,8 @@ create_or_delete_trace_uprobe,1,P
 create_setup_data_node,1,P
 create_setup_data_nodes,1,P
 create_trace_instances,1,P
-csi_J,1,P
+csi_DEC_hl,1,P
+csi_hl,1,P
 ct_kernel_enter,1,P
 ctrl_alt_del,1,P
 ctx_event_to_rotate,1,P
@@ -2861,6 +2881,7 @@ input_open_device,1,P
 input_register_handle,1,P
 input_register_handler,1,P
 input_set_keycode,1,P
+insert_char,1,P
 insert_resource,1,P
 insert_stat,1,P
 insn_has_def32,1,P
@@ -2892,7 +2913,6 @@ invalid_folio_referenced_vma,1,P
 invalid_migration_vma,1,P
 invalidate_dynptr,1,P
 invalidate_non_owning_refs,1,P
-invert_screen,1,P
 io_check_error,1,P
 io_idle,1,P
 io_schedule_timeout,1,P
@@ -3021,7 +3041,6 @@ lapic_update_legacy_vectors,1,P
 late_trace_init,1,P
 legacy_pm_power_off,1,P
 legacy_pty_init,1,P
-lf,1,P
 license_is_gpl_compatible,1,P
 link_create,1,P
 link_detach,1,P
@@ -3289,7 +3308,6 @@ pnpacpi_add_device,1,P
 pnpacpi_init,1,P
 pnpacpi_parse_resource_option_data,1,P
 poison_endbr,1,P
-poke_blanked_console,1,P
 pollwake,1,P
 pool_mayday_timeout,1,P
 pop_stack,1,P
@@ -3418,11 +3436,13 @@ reserve_bp_slot,1,P
 reserve_mem_find_by_name_nolock,1,P
 reserve_range,1,P
 reset_palette,1,P
-reset_terminal,1,P
+respond_ID,1,P
 restore_ioapic_entries,1,P
 resume_user_mode_work,1,P
 retrigger_next_event,1,P
 reusable_anon_vma,1,P
+rgb_background,1,P
+rgb_foreground,1,P
 rhashtable_jhash2,1,P
 rhashtable_rehash_alloc,1,P
 rht_assign_unlock,1,P
@@ -3597,6 +3617,7 @@ start_sync_check_timer,1,P
 states_equal,1,P
 static_call_init,1,P
 statmount_mnt_idmap,1,P
+status_report,1,P
 stop_machine_from_inactive_cpu,1,P
 stop_machine_yield,1,P
 stpcpy,1,P
@@ -3752,7 +3773,6 @@ tty_set_ldisc,1,P
 tty_set_termios,1,P
 tty_set_termios_ldisc,1,P
 tty_signal_session_leader,1,P
-tty_standard_install,1,P
 tty_throttle_safe,1,P
 tty_write_unlock,1,P
 uid_cache_init,1,P
@@ -3797,7 +3817,7 @@ utf8_to_utf32,1,P
 vbin_printf,1,P
 vc_deallocate,1,P
 vc_init,1,P
-vc_uniscr_copy_area,1,P
+vc_t416_color,1,P
 vcs_make_sysfs,1,P
 vcs_notifier,1,P
 vcs_poll_data_get,1,P
@@ -3847,6 +3867,8 @@ vmemmap_pud_populate,1,P
 vmemmap_set_pmd,1,P
 vmf_insert_pfn_prot,1,P
 vmstat_update,1,P
+vt_kbd_con_start,1,P
+vt_kbd_con_stop,1,P
 vt_reset_keyboard,1,P
 vt_reset_unicode,1,P
 vt_set_leds_compute_shiftstate,1,P
