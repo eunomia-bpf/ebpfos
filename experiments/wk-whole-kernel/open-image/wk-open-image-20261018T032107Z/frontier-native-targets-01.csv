@@ -85,6 +85,7 @@ pt_config_start,3,P
 pt_config_stop,3,P
 pt_read_offset,3,P
 pt_update_head,3,P
+ptrace_access_vm,3,P
 pull_dl_task,3,P
 pull_rt_task,3,P
 requeue_task_rt,3,P
@@ -128,6 +129,7 @@ amd_pmu_v2_disable_all,2,P
 amd_pmu_wait_on_overflow,2,P
 arch_exit_to_user_mode_prepare.842,2,P
 bad_area_nosemaphore,2,P
+bit_wait,2,P
 bts_buffer_reset,2,P
 bts_event_start,2,P
 bts_event_stop,2,P
@@ -201,6 +203,7 @@ msr_event_update,2,P
 notify_die,2,P
 oops_begin,2,P
 oops_end,2,P
+out_of_line_wait_on_bit,2,P
 page_fault_oops,2,P
 parse_omr_data_source,2,P
 pebs_update_state,2,P
@@ -228,6 +231,7 @@ release_evntsel_nmi,2,P
 release_perfctr_nmi,2,P
 release_resource,2,P
 reserve_irq_vector_locked,2,P
+resource_is_exclusive,2,P
 rto_next_cpu,2,P
 select_fallback_rq,2,P
 set_cpus_allowed_common,2,P
@@ -294,6 +298,7 @@ __getparam_dl,1,P
 __intel_pmu_pebs_enable,1,P
 __intel_shared_reg_get_constraints,1,P
 __lapic_update_tsc_freq,1,P
+__ptrace_detach,1,P
 __ptrace_link,1,P
 __put_task_struct,1,P
 __release_child_resources,1,P
@@ -332,12 +337,12 @@ arch_bp_generic_fields,1,P
 arch_cpu_idle_prepare,1,P
 arch_early_ioapic_init,1,P
 arch_exit_to_user_mode_prepare,1,P
+arch_ptrace,1,P
 arch_release_task_struct,1,P
 arch_set_user_pkey_access,1,P
 arch_task_cache_init,1,P
 assign_managed_vector,1,P
 bad_area_access_error,1,P
-bit_wait,1,P
 boot_params_ksysfs_init,1,P
 bp_init_aperfmperf,1,P
 bpf_prog_pack_alloc,1,P
@@ -355,6 +360,9 @@ cache_ap_offline,1,P
 cache_ap_online,1,P
 cache_ap_register,1,P
 calc_global_load_tick,1,P
+cap_capset,1,P
+cap_ptrace_traceme,1,P
+cap_validate_magic,1,P
 check_msr,1,P
 check_system_tsc_reliable,1,P
 check_xstate_against_struct,1,P
@@ -440,6 +448,7 @@ exit_mmap,1,P
 fault_in_kernel_space,1,P
 ffh_cstate_init,1,P
 find_blobs_in_containers,1,P
+find_get_task_by_vpid,1,P
 find_irq_entry,1,P
 find_lock_lowest_rq,1,P
 find_microcode_in_initrd,1,P
@@ -473,6 +482,7 @@ handle_edge_irq,1,P
 handle_fasteoi_irq,1,P
 handle_invalid_op,1,P
 handle_xfd_event,1,P
+has_ns_capability_noaudit,1,P
 housekeeping_setup,1,P
 hpet_clkevt_legacy_resume,1,P
 hpet_clkevt_set_next_event,1,P
@@ -592,7 +602,6 @@ nmi_handle,1,P
 not_visible,1,P
 notify_debug,1,P
 oops_enter,1,P
-out_of_line_wait_on_bit,1,P
 pagefault_out_of_memory,1,P
 pagerange_is_ram_callback,1,P
 paranoid_xstate_size_valid,1,P
@@ -642,6 +651,7 @@ pt_cap_show,1,P
 pt_event_destroy,1,P
 pt_event_start,1,P
 pt_init,1,P
+ptrace_link,1,P
 ptrace_register_breakpoint,1,P
 ptrace_report_syscall_entry,1,P
 ptrace_report_syscall_exit,1,P
@@ -654,7 +664,6 @@ reserve_ds_buffers,1,P
 reserve_evntsel_nmi,1,P
 reserve_lbr_buffers,1,P
 reserve_perfctr_nmi,1,P
-resource_is_exclusive,1,P
 restore_ioapic_entries,1,P
 ring_buffer_record_off,1,P
 romchecksum,1,P
@@ -710,6 +719,7 @@ syscall_get_nr,1,P
 syscall_user_dispatch,1,P
 sysfs_emit_at,1,P
 takeover_tasklets,1,P
+task_clear_jobctl_trapping,1,P
 task_contending,1,P
 task_work_cancel_match,1,P
 task_work_match,1,P

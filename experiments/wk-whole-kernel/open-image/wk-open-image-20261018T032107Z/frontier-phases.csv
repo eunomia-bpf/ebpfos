@@ -1,9 +1,9 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,749,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,609,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,275,U
+compile,native-boundary: outside original function lacks a checked native binding,758,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,618,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,279,U
+compile,codegen: unsupported argument ABI,18,V
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
-compile,codegen: unsupported argument ABI,9,V
 compile,codegen: BPF stack limit exceeded,5,U
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,4,V
 compile,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
@@ -22,14 +22,14 @@ compile,codegen: only small returns supported,1,V
 compile,native-reconcile: unresolved compiler packet ABI at native boundary,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,214,V
-compiled load,ownership: # must be referenced or trusted,106,U
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,58,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,215,V
+compiled load,ownership: # must be referenced or trusted,112,U
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,61,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",56,V
 compiled load,unresolved_symbol: unresolved extern or call binding,51,P
-compiled load,other: pointer store: destination is not writable,35,V
+compiled load,other: pointer store: destination is not writable,38,V
+compiled load,other: # type=scalar expected=fp,32,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,31,V
-compiled load,other: # type=scalar expected=fp,31,V
 compiled load,pointer_provenance: # invalid mem access 'scalar',30,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,26,U
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,24,V
@@ -39,9 +39,9 @@ compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>')
 compiled load,memory_bounds: access beyond BTF type bounds,17,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",17,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),17,V
+compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",15,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,15,V
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,14,V
-compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",14,V
 compiled load,offset_bounds: value -# makes ptr_ pointer be out of bounds,14,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,12,V
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",11,V
