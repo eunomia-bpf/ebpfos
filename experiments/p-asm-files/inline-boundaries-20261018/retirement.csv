@@ -1,0 +1,9 @@
+metric,value
+analysis_and_extract_pushed,45c7874debad120f934f1bee28ee2751d9096173
+removed_paths,17558
+allocated_path_bytes_retired,313421824
+net_freed_bytes,not inferred from hardlinks
+one_P_build,1.2G
+retained_payload_and_frontend_hashes,59
+archive,.build/p-native-binding-bulk-20261014/inline-boundaries-20261018/receipts.tar.gz
+archive_sha256,2e72dd12044f727598340acaa895407c41c73bc5daa61a210a60b6b5ab9f5c77

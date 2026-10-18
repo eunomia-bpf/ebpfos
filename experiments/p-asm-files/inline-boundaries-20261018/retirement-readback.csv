@@ -1,0 +1,8 @@
+check,value
+KVM_load_receipts_replayed,36
+complete_loads_per_arm,5
+configured_inputs_archived,60
+retained_payload_and_frontend_hashes,59
+raw_directory_exists,False
+successful_new_links,0
+new_execution,False
