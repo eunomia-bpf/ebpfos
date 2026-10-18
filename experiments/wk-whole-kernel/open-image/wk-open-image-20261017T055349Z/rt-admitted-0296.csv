@@ -1,0 +1,4 @@
+id,function,complete_load_admitted,unit,object,load_object,fields
+18973,topology_is_visible,1,results/wk-open-image-20261017T055349Z/units/18973.bc.gz,results/wk-open-image-20261017T055349Z/objects/18973.o.gz,results/wk-open-image-20261017T055349Z/batches/0296/load-objects/18973.o.gz,results/wk-open-image-20261017T055349Z/batches/0296/link/18973/field-authority.tsv.gz
+18991,topology_set_cpu_scale,1,results/wk-open-image-20261017T055349Z/units/18991.bc.gz,results/wk-open-image-20261017T055349Z/objects/18991.o.gz,results/wk-open-image-20261017T055349Z/batches/0296/load-objects/18991.o.gz,results/wk-open-image-20261017T055349Z/batches/0296/link/18991/field-authority.tsv.gz
+18993,trivial_online,1,results/wk-open-image-20261017T055349Z/units/18993.bc.gz,results/wk-open-image-20261017T055349Z/objects/18993.o.gz,results/wk-open-image-20261017T055349Z/batches/0296/load-objects/18993.o.gz,results/wk-open-image-20261017T055349Z/batches/0296/link/18993/field-authority.tsv.gz
