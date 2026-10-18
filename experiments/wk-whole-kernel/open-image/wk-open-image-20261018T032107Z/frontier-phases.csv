@@ -1,6 +1,6 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,2865,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1164,P
+compile,native-boundary: outside original function lacks a checked native binding,2878,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1171,P
 compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,734,U
 compile,codegen: unsupported argument ABI,93,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,27,V
@@ -12,10 +12,10 @@ compile,codegen: unsupported LLVM opcode,4,U
 compile,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 compile,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 compile,codegen: only small returns supported,3,V
+compile,native-reconcile: unresolved compiler packet ABI at native boundary,3,V
 compile,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P
 compile,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 compile,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
-compile,native-reconcile: unresolved compiler packet ABI at native boundary,2,V
 compile,assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P
 compile,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,P
 compile,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P
@@ -26,26 +26,26 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,566,V
-compiled load,ownership: # must be referenced or trusted,417,U
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,214,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',204,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,581,V
+compiled load,ownership: # must be referenced or trusted,423,U
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,216,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',206,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",129,V
 compiled load,other: pointer store: destination is not writable,129,V
 compiled load,other: # type=scalar expected=fp,119,V
 compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),109,V
-compiled load,unresolved_symbol: unresolved extern or call binding,101,P
-compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,88,V
+compiled load,unresolved_symbol: unresolved extern or call binding,102,P
+compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,90,V
 compiled load,memory_bounds: access beyond BTF type bounds,85,V
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",72,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,66,V
-compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",50,V
+compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",51,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,47,U
 compiled load,ownership: Unreleased reference id=# alloc_insn=#,46,U
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,45,V
 compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",41,V
+compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",38,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,36,V
-compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",36,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,35,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,34,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),26,V
@@ -66,10 +66,10 @@ compiled load,offset_bounds: math between percpu_ptr_ pointer and register with 
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (map_value),9,V
 compiled load,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
 compiled load,other: pointer store: immediate is not a nullable null pointer,7,V
+compiled load,pointer_provenance: # bitwise operator &= on pointer prohibited,7,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),7,V
 compiled load,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,6,V
 compiled load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,6,V
-compiled load,pointer_provenance: # bitwise operator &= on pointer prohibited,6,V
 compiled load,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",6,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),6,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),6,V
