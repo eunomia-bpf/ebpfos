@@ -29,7 +29,7 @@ Earlier [pipe/exec trials](../eval/pipe-exec-global/analysis.md):exec0.981×/1.0
 
 [File/pipe costs](../eval/dup3-entry-costs/analysis.md):unchanged task-view dup3 1.038–1.091×native(pipe),1.061–1.731×(file);both copy orders retained. Select/restore APIs4.545/4.085µs medians;pause/binding unmeasured. Direct pricing stopped:published graphs remain after native restoration/close.0new names.
 
-Open-boundary whole image: **4,312 own admitted /10,905 compiled /20,672 completed of20,965**;293 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **4,327 own admitted /10,964 compiled /20,736 completed of20,965**;229 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
