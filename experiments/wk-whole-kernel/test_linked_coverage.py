@@ -5,6 +5,35 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_shared_task_views_keep_real_calls_and_unmeasured_cost(self):
+        for name,count,function,calls in [('memory-shared',12,'__x64_sys_mseal',258),('file-effects',13,'__x64_sys_dup3',133)]:
+            functions,metrics=coverage.checked_resident_task_views(coverage.ROOT/'experiments/rt-live'/(name+'-data'))
+            self.assertEqual(len(functions),count)
+            self.assertEqual(next(r['execution_hits']for r in functions if r['function']==function),calls)
+            self.assertEqual(metrics['timing_samples'],0)
+
+    def test_shared_views_refuse_wrong_target_partial_retirement_and_native_observer(self):
+        for mutation in ['target','retirement','native','slot']:
+            with self.subTest(mutation=mutation),tempfile.TemporaryDirectory()as temporary:
+                root=Path(temporary)/'data';shutil.copytree(coverage.ROOT/'experiments/rt-live/file-effects-data',root)
+                name={'target':'compiled-bindings.csv','retirement':'leases-leases.csv','native':'arms.csv','slot':'compiled-admission.csv'}[mutation]
+                path=root/name;data=coverage.rows(path)
+                if mutation=='target':data[0]['target']=format(int(data[0]['target'],16)+8,'x')
+                elif mutation=='retirement':
+                    row=next(r for r in data if r['stage']=='both-native-tasks-live');row['live']=row['expected_live']='1'
+                elif mutation=='native':next(r for r in data if r['role']=='original')['observed']='1'
+                else:
+                    row=next(r for r in data if r['function']=='__x64_sys_mseal');row['slot']='2'
+                    for other in ['compiled-bindings.csv','per-call.csv']:
+                        target=root/other;changed=coverage.rows(target)
+                        for item in changed:
+                            if item['function']=='__x64_sys_mseal':
+                                item['slot']='2'
+                                if other=='per-call.csv':item['entry_calls']='130'
+                        coverage.write(target,changed)
+                coverage.write(path,data)
+                with self.assertRaises(AssertionError):coverage.checked_resident_task_views(root)
+
     def test_nested_workload_keeps_the_joint_cohort_and_scoped_calls_separate(self):
         root=coverage.ROOT/'experiments/rt-live/image-intake-data/batch-38'
         functions,_=coverage.checked_cohort(root)

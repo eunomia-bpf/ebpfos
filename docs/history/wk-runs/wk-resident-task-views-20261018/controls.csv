@@ -1,0 +1,7 @@
+control,passed,new_KVM_calls
+actual12-export memory source,True,0
+actual13-export file source,True,0
+wrong target refuses,True,0
+partial retirement refuses,True,0
+native observer refuses,True,0
+two functions sharing an observer slot refuse,True,0

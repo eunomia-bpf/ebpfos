@@ -316,6 +316,52 @@ def historical_rt_witnesses(paths,linked_names,observed):
         checks.extend(dict(source_id=source,metric=k,value=v)for k,v in metrics.items())
     return witnesses,checks,pending
 
+def checked_resident_task_views(path):
+    """Read shared-graph task views without turning control rows into proof."""
+    arms={r['role']:r for r in rows(path/'arms.csv')}
+    assert set(arms)=={'original','compiled','leases'}
+    assert all(r['errors']=='0'and r['groups']=='2'and r['clock_before']==r['clock_after']=='tsc'for r in arms.values())
+    assert arms['original']['loaded_graphs']==arms['original']['observed']=='0'
+    assert arms['compiled']['observed']=='1'and arms['leases']['observed']=='0'
+    observed=rows(path/'compiled-observed.csv');counts=Counter()
+    for r in observed:
+        assert int(r['pid'])>0 and int(r['calls'])>=0
+        counts[r['slot']]+=int(r['calls'])
+    hits=Counter();names=None;checks=0
+    for role in ['compiled','leases']:
+        summary=arms[role];admissions=rows(path/(role+'-admission.csv'))
+        bound={(r['version'],r['function']):r for r in admissions}
+        assert len(bound)==len(admissions)==int(summary['loaded_graphs'])
+        assert len({r['slot']for r in admissions})==len(bound)
+        assert all(r['load_rc']=='0'and all(int(r[k])>0 for k in ['compiled_id','native_id','target'])for r in admissions)
+        binding=rows(path/(role+'-bindings.csv'));current={r['function']for r in binding}
+        assert len(current)==int(summary['derived_exports'])
+        if names is None:names=current
+        else:assert current==names
+        for r in binding:
+            a=bound[r['program_version'],r['function']]
+            assert r['slot']==a['slot']and int(r['target'],16)==int(a['target'])
+        functional=rows(path/(role+'-functional.csv'))
+        assert len(functional)==int(summary['functional_rows'])and all(r['pass']in TRUE and r['result']==r['expected']for r in functional)
+        leases=rows(path/(role+'-leases.csv'))
+        assert len(leases)==int(summary['lease_rows'])and all(r['pass']in TRUE and r['live']==r['expected_live']for r in leases)
+        final_stages={r['stage']for r in leases}&{'both-native-tasks-live','both-restored-tasks-live'}
+        assert len(final_stages)==1
+        final=[r for r in leases if r['stage']in final_stages]
+        assert len(final)==len(bound)and {(r['version'],r['function'])for r in final}==set(bound)
+        assert all(r['live']=='0'for r in final)and len({r['program_id']for r in final})==len(bound)
+        checks+=len(leases)
+        if role=='compiled':
+            prices=rows(path/'per-call.csv');assert len(prices)==len(bound)
+            assert {(r['version'],r['function'])for r in prices}==set(bound)
+            for r in prices:
+                a=bound[r['version'],r['function']]
+                assert r['slot']==a['slot']and int(r['entry_calls'])==counts[r['slot']]
+                assert r['median_ns']==r['tail_ns']==''
+                hits[r['function']]+=int(r['entry_calls'])
+            assert set(counts)<={r['slot']for r in admissions}
+    return [dict(function=n,execution_hits=hits[n])for n in sorted(names)],dict(linked_exports=len(names),explicit_compiled_calls=sum(hits.values()),compiled_graph_checks=checks,primary_guests=3,timing_samples=0,native_control_rows_are_not_equivalence_proof=True)
+
 def collect():
     inventory={r['function']:r for r in rows(INVENTORY,'\t')};assert len(inventory)==20965
     cuts=rows(ROOT/'experiments/wk-module-cut/large-members.csv')
@@ -395,6 +441,13 @@ def collect():
     if(derived/'derived-bindings.csv').exists():
         ff,mm=checked_derived_task_component(derived)
         add('RT-task-derive','RT',derived/'derived-bindings.csv',ROOT/'experiments/rt-live/task-derive-analysis.md','results/rt-task-derive-20261017-01',ff,mm,[r['function']for r in ff])
+    for name in ['memory-shared','file-effects']:
+        component=ROOT/'experiments/rt-live'/(name+'-data')
+        if not(component/'per-call.csv').exists():continue
+        ff,mm=checked_resident_task_views(component)
+        analysis=ROOT/'experiments/rt-live'/(name+'-analysis.md')
+        run=re.search(r'Raw(?: evidence)?:\s*`([^`]+)`',analysis.read_text());assert run,analysis
+        add('RT-'+name,'RT',component/'compiled-bindings.csv',analysis,run[1].rstrip('/'),ff,mm,[r['function']for r in ff if r['execution_hits']>0])
     # Sampling changes between RT rounds. Earlier checked hits remain witnesses
     # for accepted names, but never resurrect withdrawn native-text variants.
     history,history_checks,history_pending=historical_rt_witnesses(
