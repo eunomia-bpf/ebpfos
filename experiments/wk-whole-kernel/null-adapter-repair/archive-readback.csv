@@ -1,5 +1,6 @@
 metric,value
-build_files_byte_compared,1048
+build_files_byte_compared,1051
 frozen_host_controls_pass,32
 independent_primary_tables_equal,7
 independent_triplets_replayed,14
+independent_driver_body_checks,14

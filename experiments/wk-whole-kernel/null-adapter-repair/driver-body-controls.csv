@@ -1,0 +1,15 @@
+id,function,arm,original_definitions_preserved,driver_body_diff_rc
+4510,sched_balance_rq,before,10,0
+4510,sched_balance_rq,after,10,0
+4527,cpu_util_cfs,before,1,0
+4527,cpu_util_cfs,after,1,0
+4528,cpu_util_cfs_boost,before,1,0
+4528,cpu_util_cfs_boost,after,1,0
+4530,sched_cpu_util,before,1,0
+4530,sched_cpu_util,after,1,0
+4334,task_rq_unlock,before,1,0
+4334,task_rq_unlock,after,1,0
+4549,task_rq_unlock.4934,before,1,0
+4549,task_rq_unlock.4934,after,1,0
+4413,nr_running,before,1,0
+4413,nr_running,after,1,0
