@@ -288,3 +288,4 @@ tracing_buffers_open,7233,112,unknown,unknown,"arg#0 pointer type STRUCT trace_a
 tracing_last_boot_open,7251,113,unknown,unknown,"arg#0 pointer type STRUCT trace_array must point to scalar, or struct with scalar",,,,,,,results/wk-open-image-20261018T032107Z/batches/0113/kvm/0.tar.gz::./7251.verifier
 tracing_single_release_tr,7263,113,unknown,unknown,"arg#0 pointer type STRUCT trace_array must point to scalar, or struct with scalar",,,,,,,results/wk-open-image-20261018T032107Z/batches/0113/kvm/cached.tar.gz::7263.verifier
 s_next.7592,7297,113,unknown,unknown,"arg#0 pointer type STRUCT trace_iterator must point to scalar, or struct with scalar",,,,,,,results/wk-open-image-20261018T032107Z/batches/0113/kvm/0.tar.gz::./7297.verifier
+show_traces_open,7314,114,unknown,unknown,"arg#0 pointer type STRUCT trace_array must point to scalar, or struct with scalar",,,,,,,results/wk-open-image-20261018T032107Z/batches/0114/kvm/0.tar.gz::./7314.verifier
