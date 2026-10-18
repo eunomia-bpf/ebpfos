@@ -1,0 +1,11 @@
+kind,result,expected,pass
+capture,0,0,1
+peer-reaped,1,1,1
+shared-append,1,1,1
+inverse-refuses-append,0,-95,0
+no-completed-prefix,16384,0,0
+stat,0,0,1
+no-appended-bytes,32768,16384,0
+read,1,1,1
+refusal-keeps-input,66,66,1
+cursor-preserved,64,64,1

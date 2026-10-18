@@ -21,3 +21,21 @@ The record specified the missing ABI and claimed no component-mode result. [7438
 ## Notice it early
 
 Test two independent opens, shared open-file descriptions, seek followed by read, append under concurrency, and stat after writes. Follow every source state read and write across the actual call boundary. [Whole tmpfs record](https://github.com/eunomia-bpf/ebpfos/blob/f85cc0c8/components/clean/tmpfs-file/README.md), [ABI/counter report commit](https://github.com/eunomia-bpf/ebpfos/commit/f85cc0c8).
+
+
+## Shared OFD flags during a pending inverse, October18
+
+The [RT file-flag counterexample](../../experiments/rt-live/file-flags-analysis.md)
+relaxes the preceding inverse's caller-supplied stable-flags premise: a peer
+sets O_APPEND after capture. In actual native KVM the old helper returns0 and
+claims16KiB restored,but pwrite appends and grows the file16→32KiB. Three
+negative-control checks fail. The generic snapshot inverse now rechecks that
+shared OFD flag before each cold restoration attempt; two real peer-induced
+refusals preserve a12KiB partial inverse,then clearing the flag allows retry.
+Three final native/observed/probe-free KVM boots pass3,944 child+12 supervisor
+checks each,with26→16→0 graph retirement. The API contract lives in
+[file_snapshot.h](../../experiments/rt-live/file_snapshot.h): callers still
+serialize flag writers with an individual restore and preserve its completed
+byte prefix. A cold flag check does not make concurrent flag/write races
+atomic or prove general shared-state compatibility. Ordinary component-call
+objects/image remain unchanged;new latency is unmeasured.

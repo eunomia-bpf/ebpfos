@@ -9,13 +9,16 @@
 #include <vector>
 /* Cold, caller-owned byte/length inverse for one regular file. The caller
  * quiesces ALL aliases and writers before capture and during each restore,
- * keeps the journal alive, and serializes capture/restore. This is not a
+ * keeps the journal alive, and serializes capture/restore. Once restoration
+ * starts, its completed byte prefix must stay unchanged until recovery succeeds.
+ * This is not a
  * filesystem transaction: metadata, sparse allocation, PTE residency and
  * irreversible external effects are outside its contract. No process-death
  * recovery. Pair with task_view_effects.h for code/effect trial ownership.
  * A duplicate pins the actual open-file description despite descriptor reuse.
  * pread/pwrite preserve its shared cursor. Linux pwrite on O_APPEND appends;
- * reject that mode and keep OFD flags stable until restoration completes.
+ * every attempt refuses that mode before changing length or bytes. Serialize
+ * flag writers with each capture/restore; flags may change between attempts.
  * A failed restore retains both the descriptor and its completed byte prefix.
  */
 class rt_file_snapshot {
@@ -48,6 +51,8 @@ public:
  }
  int restore(){
   if(descriptor_<0)return -EINVAL;
+  int flags=fcntl(descriptor_,F_GETFL);if(flags<0)return -errno;
+  if(flags&O_APPEND)return -EOPNOTSUPP;
   struct stat st{};if(fstat(descriptor_,&st))return -errno;
   if(st.st_size!=static_cast<off_t>(bytes_.size())&&ftruncate(descriptor_,bytes_.size()))return -errno;
   while(restored_<bytes_.size()){

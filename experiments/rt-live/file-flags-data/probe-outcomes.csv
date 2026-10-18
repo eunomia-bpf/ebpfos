@@ -1,0 +1,3 @@
+arm,control,return_code,checks,failures
+before-fix,"old snapshot helper, no target programs",1,10,3
+fixed,"new helper in final separate native boot, no target programs",0,18,0

@@ -1,0 +1,5 @@
+role,image,sha256,CPUs,memory_MiB
+before-fix,results/rt-truncate-20261018-01/execution-image/bzImage,998491f84b6c637c8772adc11ae393e20e76bc4b05396c7c7126371ee8bedc34,4,2048
+original,results/rt-truncate-20261018-01/execution-image/bzImage,998491f84b6c637c8772adc11ae393e20e76bc4b05396c7c7126371ee8bedc34,4,2048
+compiled,results/rt-truncate-20261018-01/execution-image/bzImage,998491f84b6c637c8772adc11ae393e20e76bc4b05396c7c7126371ee8bedc34,4,2048
+leases,results/rt-truncate-20261018-01/execution-image/bzImage,998491f84b6c637c8772adc11ae393e20e76bc4b05396c7c7126371ee8bedc34,4,2048
