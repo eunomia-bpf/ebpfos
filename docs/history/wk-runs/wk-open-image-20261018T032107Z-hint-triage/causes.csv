@@ -1,5 +1,5 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,489,U,489,0
+hint-able,1,ownership: # must be referenced or trusted,491,U,491,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',231,U,231,0
 hint-able,3,other: pointer store: destination is not writable,148,U,148,0
 hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,127,V,127,0
@@ -9,15 +9,15 @@ hint-able,7,"memory_bounds: invalid access to map value, value_size=# off=# size
 hint-able,8,field_authority: pointer store: field authority missing for func## type=# off=# size=#,58,U,58,0
 hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",50,U,50,0
 hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,47,U,47,0
-hint-able,11,pointer_provenance: Possibly NULL pointer passed to trusted arg#,30,V,30,0
-hint-able,12,pointer_provenance: # invalid mem access '<symbol>',26,V,26,0
+hint-able,11,pointer_provenance: Possibly NULL pointer passed to trusted arg#,33,V,33,0
+hint-able,12,pointer_provenance: # invalid mem access '<symbol>',27,V,27,0
 hint-able,13,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,20,V,20,0
 hint-able,14,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,16,V,16,0
 hint-able,15,offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V,16,0
 hint-able,16,memory_alignment: misaligned access off (#; #)+# size #,11,V,11,0
-hint-able,17,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,10,V,10,0
-hint-able,18,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",10,U,10,0
-hint-able,19,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",10,V,10,0
+hint-able,17,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",11,V,11,0
+hint-able,18,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,10,V,10,0
+hint-able,19,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",10,U,10,0
 hint-able,20,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,8,V,8,0
 hint-able,21,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,8,V,8,0
 hint-able,22,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size #,7,V,7,0
@@ -42,17 +42,17 @@ hint-able,40,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, 
 hint-able,41,pointer_provenance: # invalid mem access 'mem_or_null',1,V,1,0
 hint-able,42,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
 not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],408,P,408,0
-not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],230,P,0,230
+not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],231,P,0,231
 not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],227,P,227,0
-not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",143,U,143,0
+not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",144,U,144,0
 not hint-able,5,other: # type=scalar expected=fp,131,P/V,98,33
 not hint-able,6,unresolved_symbol: unresolved extern or call binding,113,P,0,113
 not hint-able,7,pointer_provenance: Possibly NULL pointer passed to trusted arg#,98,P/WK,98,0
 not hint-able,8,memory_bounds: access beyond BTF type bounds,90,U,90,0
 not hint-able,9,caller_contract: BTF object/offset requirement not met,78,WK/V,0,78
-not hint-able,10,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",60,V,0,60
+not hint-able,10,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",62,V,0,62
 not hint-able,11,ownership: Unreleased reference id=# alloc_insn=#,49,U,49,0
-not hint-able,12,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,47,P,47,0
+not hint-able,12,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,48,P,48,0
 not hint-able,13,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],44,P,0,44
 not hint-able,14,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,39,U,39,0
 not hint-able,15,return_abi: At subprogram exit the register # is not a scalar value (ptr_),29,V,29,0
@@ -60,8 +60,8 @@ not hint-able,16,btf_prototype: native argument pointee must be scalar or a scal
 not hint-able,17,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),24,V,24,0
 not hint-able,18,pointer_provenance: # bitwise operator &= on pointer prohibited,17,U,17,0
 not hint-able,19,other: arg# expected pointer to func,15,SC,15,0
-not hint-able,20,verifier_limit: The sequence of # jumps is too complex.,15,U,15,0
-not hint-able,21,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,13,U,13,0
+not hint-able,20,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,15,U,15,0
+not hint-able,21,verifier_limit: The sequence of # jumps is too complex.,15,U,15,0
 not hint-able,22,native_argument: kernel function <symbol> args## pointer type INT char is not supported,12,P,12,0
 not hint-able,23,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FWD],11,P,0,11
 not hint-able,24,native_argument: kernel function <symbol> args## pointer type PTR  is not supported,10,P,10,0

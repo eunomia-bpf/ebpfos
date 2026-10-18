@@ -573,3 +573,6 @@ kmem_cache_alloc_node_noprof,12671,197,hint-able,hint-able,Possibly NULL pointer
 kmem_cache_alloc_lru_noprof,12672,197,hint-able,hint-able,Possibly NULL pointer passed to trusted arg1,,,,,,,results/wk-open-image-20261018T032107Z/batches/0197/kvm/cached.tar.gz::12672.verifier
 __kmalloc_noprof,12679,197,hint-able,hint-able,Possibly NULL pointer passed to trusted arg1,,,,,,,results/wk-open-image-20261018T032107Z/batches/0197/kvm/cached.tar.gz::12679.verifier
 __kmalloc_node_noprof,12680,197,hint-able,hint-able,Possibly NULL pointer passed to trusted arg1,,,,,,,results/wk-open-image-20261018T032107Z/batches/0197/kvm/cached.tar.gz::12680.verifier
+__kmalloc_large_noprof,12681,198,hint-able,hint-able,Possibly NULL pointer passed to trusted arg1,,,,,,,results/wk-open-image-20261018T032107Z/batches/0198/kvm/0.tar.gz::./12681.verifier
+__kmalloc_cache_noprof,12682,198,hint-able,hint-able,Possibly NULL pointer passed to trusted arg1,,,,,,,results/wk-open-image-20261018T032107Z/batches/0198/kvm/cached.tar.gz::12682.verifier
+__kmalloc_cache_node_noprof,12683,198,hint-able,hint-able,Possibly NULL pointer passed to trusted arg1,,,,,,,results/wk-open-image-20261018T032107Z/batches/0198/kvm/cached.tar.gz::12683.verifier
