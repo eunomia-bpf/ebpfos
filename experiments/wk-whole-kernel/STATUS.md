@@ -27,7 +27,7 @@ Earlier [pipe/exec trials](../eval/pipe-exec-global/analysis.md):exec0.981×/1.0
 
 [Memory-policy agent loop](../eval/crypto-agent-loop/analysis.md):984 libsodium jobs;unlocked36.5%/40.8%faster than matched native,2keeps;locked2rejections.200 future jobs proposed/200native. Guest-only qualification paid;end-to-end payback unproved. Global switch API1.38ms/restore40.8ms;pause/binding unmeasured,0new names.
 
-Open-boundary whole image: **4,287 own admitted /10,769 compiled /20,480 completed of20,965**;485 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **4,298 own admitted /10,818 compiled /20,544 completed of20,965**;421 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
