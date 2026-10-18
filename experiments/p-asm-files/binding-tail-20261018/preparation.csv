@@ -1,0 +1,106 @@
+function,status,stage,reason
+__initstub__kmod_core__548_1103_bpf_jit_charge_init0,native,emit,native-entry: outside_live_core_text
+__initstub__kmod_core__565_3442_bpf_global_ma_init7,native,emit,native-entry: outside_live_core_text
+__ftrace_vbprintk,native,emit,native-entry: no_entry_trace_site
+__perf_event_header__init_id,emitted,,
+__x64_sys_readahead,emitted,,
+_perf_event_refresh,emitted,,
+_perf_event_reset,emitted,,
+array_map_meta_equal,emitted,,
+bdi_set_max_bytes,emitted,,
+bdi_set_max_ratio,emitted,,
+bdi_set_max_ratio_no_scale,emitted,,
+bp_constraints_is_locked,emitted,,
+bp_perf_event_destroy,emitted,,
+bpf_get_stackid_tp,native,emit,native-entry: no_entry_trace_site
+bpf_core_types_are_compat,emitted,,
+bpf_iter_attach_map,native,emit,emit: 1
+bpf_hash_map_seq_show,native,emit,native-entry: emitted_native_contract_argument_1
+bpf_ktime_get_coarse_ns,emitted,,
+bpf_strcasecmp,emitted,,
+bpf_send_signal_task,native,emit,native-entry: no_entry_trace_site
+bpf_strcasestr,emitted,,
+bpf_strchr,emitted,,
+bpf_strcmp,emitted,,
+bpf_strlen,emitted,,
+bpf_strncasecmp,emitted,,
+bpf_strncasestr,emitted,,
+bpf_strnstr,emitted,,
+bpf_strstr,emitted,,
+bpf_sys_close,emitted,,
+bpf_timer_cancel_and_free,native,emit,native-entry: emitted_native_contract_argument_0
+bpf_vlog_finalize,emitted,,
+bpf_wq_cancel_and_free,native,emit,native-entry: emitted_native_contract_argument_0
+cpu_clock_event_add,emitted,,
+cpu_clock_event_del,emitted,,
+cpu_clock_event_init,emitted,,
+cpu_clock_event_read,emitted,,
+cpu_clock_event_start,emitted,,
+ct_irq_enter,native,emit,native-entry: no_entry_trace_site
+cpu_clock_event_stop,emitted,,
+ct_irq_enter_irqson,emitted,,
+ct_irq_exit,native,emit,native-entry: no_entry_trace_site
+ct_irq_exit_irqson,emitted,,
+ct_nmi_enter,native,emit,native-entry: no_entry_trace_site
+ct_nmi_exit,native,emit,native-entry: no_entry_trace_site
+dbg_release_bp_slot,emitted,,
+filemap_fault_recheck_pte_none,native,emit,emit: 1
+dbg_reserve_bp_slot,emitted,,
+event_trigger_free,native,emit,native-entry: no_entry_trace_site
+find_instance,native,emit,emit: 1
+filemap_invalidate_pages,emitted,,
+folio_end_dropbehind,emitted,,
+folio_end_writeback,emitted,,
+force_page_cache_ra,emitted,,
+folio_end_writeback_no_dropbehind,emitted,,
+ftrace_stacktrace,native,emit,native-entry: no_entry_trace_site
+function_trace_start,native,emit,native-entry: no_entry_trace_site
+generic_file_readonly_mmap_prepare,emitted,,
+get_total_entries,native,emit,native-entry: no_entry_trace_site
+graph_trace_update_thresh,native,emit,native-entry: no_entry_trace_site
+helper_multiple_ref_obj_use,emitted,,
+init_hw_breakpoint,native,emit,emit: 1
+hw_breakpoint_del,emitted,,
+hw_breakpoint_add,emitted,,
+invalidate_inode_pages2,emitted,,
+irq_work_queue,native,emit,native-entry: no_entry_trace_site
+is_trap_insn,emitted,,
+irq_work_queue_on,native,emit,native-entry: no_entry_trace_site
+kswapd_clear_hopeless,emitted,,
+l_start,native,emit,emit: 1
+kswapd_try_clear_hopeless,emitted,,
+lru_add_drain_cpu_zone,emitted,,
+mmap_action_prepare,emitted,,
+pagecache_isize_extended,native,emit,emit: 1
+pause_named_trigger,native,emit,native-entry: no_entry_trace_site
+pcpu_chunk_refresh_hint,emitted,,
+pcpu_freelist_push,native,emit,native-entry: no_entry_trace_site
+perf_event_fd_array_map_free,emitted,,
+perf_output_end,emitted,,
+perf_event_read_local,emitted,,
+print_graph_function,native,emit,native-entry: no_entry_trace_site
+print_graph_function_event,native,emit,native-entry: no_entry_trace_site
+rb_free_aux,emitted,,
+print_graph_headers,native,emit,native-entry: no_entry_trace_site
+register_btf_fmodret_id_set,emitted,,
+sync_overcommit_as,emitted,,
+register_btf_kfunc_id_set,emitted,,
+task_clock_event_add,emitted,,
+task_clock_event_del,emitted,,
+task_clock_event_init,emitted,,
+task_clock_event_read,emitted,,
+task_clock_event_start,emitted,,
+task_clock_event_stop,emitted,,
+task_seq_show,native,emit,native-entry: emitted_native_contract_argument_1
+task_vma_seq_show,emitted,,
+trace_array_destroy,native,emit,native-entry: no_entry_trace_site
+trace_create_savedcmd,native,emit,native-entry: no_entry_trace_site
+trace_array_init_printk,native,emit,native-entry: no_entry_trace_site
+trace_ctx_hex,native,emit,native-entry: no_entry_trace_site
+trace_ctx_raw,native,emit,native-entry: no_entry_trace_site
+trace_wake_hex,native,emit,native-entry: no_entry_trace_site
+trace_wake_raw,native,emit,native-entry: no_entry_trace_site
+tracer_init,native,emit,native-entry: no_entry_trace_site
+tracing_record_tgid,native,emit,native-entry: no_entry_trace_site
+tracing_reset_all_online_cpus,native,emit,native-entry: no_entry_trace_site
+unpause_named_trigger,native,emit,native-entry: no_entry_trace_site

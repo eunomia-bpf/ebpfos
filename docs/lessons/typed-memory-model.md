@@ -848,3 +848,6 @@ control catches this unpublished variant. Real consumer bodies expose their
 ordinary checks without promoting loaded fields. An earlier offset stop in
 `__migrate_task` leaves its old native trust obligation unvisited; it is not
 a cleared failure merely because its first message changes.
+
+
+The [October18 whole native-binding tail/CSVs](../../experiments/p-asm-files/binding-tail-20261018/analysis.md) repeats the distinction between a complete prototype and caller provenance. In the native verifier, get_kfunc_ptr_arg_type selects nominal matching for actual PTR_TO_BTF_ID registers; stack/bounded-memory registers still require the scalar-memory alternative. A complete record name cannot convert the latter into a live kernel object, and UNKNOWN void pointees cannot be repaired as forward declarations. The full class replay keeps these later typing, lifetime and authority stops visible after binding recovery;no provenance cast or weakened contract is introduced. See its actual receipt and later-stop tables;this source inspection is not acceptance of the mixed-context PoC.

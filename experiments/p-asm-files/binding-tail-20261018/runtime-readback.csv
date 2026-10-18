@@ -1,0 +1,7 @@
+metric,value
+functions,37
+entry_byte_checks,370
+decoded_nonzero_targets,296
+controller_errors,0
+normal_restored,37
+failure_restored,37

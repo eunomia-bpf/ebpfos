@@ -1,0 +1,64 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+__perf_event_header__init_id,kernel/events/core.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+__x64_sys_readahead,mm/readahead.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"0: R1=ctx() R10=fp0 | ;  @ whole-image-load-test:1 | 0: (18) r1 = 0xffff88800036cf50       ; R1=map_value(ks=4,vs=168) | 2: (85) call pc+2 | sleepable global function __x64_sys_readahead() called in non-sleepable prog | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+_perf_event_refresh,kernel/events/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_perf_event_reset,kernel/events/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+array_map_meta_equal,kernel/bpf/arraymap.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bdi_set_max_bytes,mm/page-writeback.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bdi_set_max_ratio,mm/page-writeback.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bdi_set_max_ratio_no_scale,mm/page-writeback.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bp_constraints_is_locked,kernel/events/hw_breakpoint.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bp_perf_event_destroy,kernel/events/hw_breakpoint.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,0: R1=ctx() R10=fp0 | ;  @ whole-image-load-test:1 | 0: (b7) r1 = 0                        ; R1=0 | 1: (85) call pc+2 | sleepable global function bp_perf_event_destroy() called in non-sleepable prog | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+bpf_core_types_are_compat,kernel/bpf/btf.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"5: (61) r4 = *(u32 *)(r1 +0)          ; R1=map_value(ks=4,vs=12,imm=8) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) | 6: (b7) r1 = 0                        ; R1=0 | 7: (b7) r3 = 0                        ; R3=0 | 8: (85) call pc+2 | sleepable global function bpf_core_types_are_compat() called in non-sleepable prog | processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+bpf_ktime_get_coarse_ns,kernel/bpf/helpers.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_strcasecmp,kernel/bpf/helpers.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_strcasestr,kernel/bpf/helpers.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_strchr,kernel/bpf/helpers.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_strcmp,kernel/bpf/helpers.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_strlen,kernel/bpf/helpers.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_strncasecmp,kernel/bpf/helpers.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_strncasestr,kernel/bpf/helpers.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_strnstr,kernel/bpf/helpers.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_strstr,kernel/bpf/helpers.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_sys_close,kernel/bpf/syscall.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"11: (79) r4 = *(u64 *)(r4 +0)         ; R4=scalar() | 12: (18) r5 = 0xffff888003985970      ; R5=map_value(ks=4,vs=40,imm=32) | 14: (79) r5 = *(u64 *)(r5 +0)         ; R5=scalar() | 15: (85) call pc+2 | sleepable global function bpf_sys_close() called in non-sleepable prog | processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+bpf_vlog_finalize,kernel/bpf/log.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,";  @ whole-image-load-test:1 | 0: (b7) r1 = 0                        ; R1=0 | 1: (18) r2 = 0xffff888003985b50       ; R2=map_value(ks=4,vs=4) | 3: (85) call pc+2 | sleepable global function bpf_vlog_finalize() called in non-sleepable prog | processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+cpu_clock_event_add,kernel/events/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+cpu_clock_event_del,kernel/events/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+cpu_clock_event_init,kernel/events/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+cpu_clock_event_read,kernel/events/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+cpu_clock_event_start,kernel/events/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+cpu_clock_event_stop,kernel/events/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ct_irq_enter_irqson,kernel/context_tracking.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ct_irq_exit_irqson,kernel/context_tracking.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+dbg_release_bp_slot,kernel/events/hw_breakpoint.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+dbg_reserve_bp_slot,kernel/events/hw_breakpoint.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,0: R1=ctx() R10=fp0 | ;  @ whole-image-load-test:1 | 0: (b7) r1 = 0                        ; R1=0 | 1: (85) call pc+2 | sleepable global function dbg_reserve_bp_slot() called in non-sleepable prog | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+filemap_invalidate_pages,mm/filemap.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"26: (79) r3 = *(u64 *)(r3 +0)         ; frame1: R3=scalar() cb | 27: (18) r4 = 0xffff8880039aa360      ; frame1: R4=map_value(ks=4,vs=17,imm=16) cb | 29: (71) r4 = *(u8 *)(r4 +0)          ; frame1: R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) cb | 30: (85) call pc+4 | sleepable global function filemap_invalidate_pages() called in non-sleepable prog | processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 3 mark_read 0"
+folio_end_dropbehind,mm/filemap.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,0: R1=ctx() R10=fp0 | ;  @ whole-image-load-test:1 | 0: (b7) r1 = 0                        ; R1=0 | 1: (85) call pc+2 | sleepable global function folio_end_dropbehind() called in non-sleepable prog | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+folio_end_writeback,mm/filemap.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,0: R1=ctx() R10=fp0 | ;  @ whole-image-load-test:1 | 0: (b7) r1 = 0                        ; R1=0 | 1: (85) call pc+2 | sleepable global function folio_end_writeback() called in non-sleepable prog | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+force_page_cache_ra,mm/readahead.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"0: (18) r1 = 0xffff88807faf4350       ; R1=map_value(ks=4,vs=8) | 2: (79) r2 = *(u64 *)(r1 +0)          ; R1=map_value(ks=4,vs=8) R2=scalar() | 3: (b7) r1 = 0                        ; R1=0 | 4: (85) call pc+2 | sleepable global function force_page_cache_ra() called in non-sleepable prog | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+folio_end_writeback_no_dropbehind,mm/filemap.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,0: R1=ctx() R10=fp0 | ;  @ whole-image-load-test:1 | 0: (b7) r1 = 0                        ; R1=0 | 1: (85) call pc+2 | sleepable global function folio_end_writeback_no_dropbehind() called in non-sleepable prog | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+generic_file_readonly_mmap_prepare,mm/filemap.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+helper_multiple_ref_obj_use,kernel/bpf/verifier.c,True,False,False,False,False,False,False,,,0,0,-91,0,-91,-91,-91,cold link refused: -91
+hw_breakpoint_del,kernel/events/hw_breakpoint.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+hw_breakpoint_add,kernel/events/hw_breakpoint.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+invalidate_inode_pages2,mm/truncate.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,15: (79) r1 = *(u64 *)(r1 +32)        ; frame1: R1=ptr_or_null_inode(id=2) cb | 16: (55) if r1 != 0x0 goto pc+3 20: frame1: R1=ptr_inode() R2=ptr_vm_area_struct() R3=0 R10=fp0 cb | 20: (07) r1 += 320                    ; frame1: R1=ptr_inode(imm=320) cb | 21: (85) call pc+4 | sleepable global function invalidate_inode_pages2() called in non-sleepable prog | processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 3 mark_read 0
+is_trap_insn,kernel/events/uprobes.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+kswapd_clear_hopeless,mm/vmscan.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+kswapd_try_clear_hopeless,mm/vmscan.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+lru_add_drain_cpu_zone,mm/swap.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,0: R1=ctx() R10=fp0 | ;  @ whole-image-load-test:1 | 0: (18) r1 = 0xffffffff820df5c0       ; R1=ptr_pglist_data() | 2: (85) call pc+2 | sleepable global function lru_add_drain_cpu_zone() called in non-sleepable prog | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+mmap_action_prepare,mm/util.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+pcpu_chunk_refresh_hint,mm/percpu.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+perf_event_fd_array_map_free,kernel/bpf/arraymap.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,0: R1=ctx() R10=fp0 | ;  @ whole-image-load-test:1 | 0: (b7) r1 = 0                        ; R1=0 | 1: (85) call pc+2 | sleepable global function perf_event_fd_array_map_free() called in non-sleepable prog | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+perf_output_end,kernel/events/ring_buffer.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+perf_event_read_local,kernel/events/core.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+rb_free_aux,kernel/events/ring_buffer.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,0: R1=ctx() R10=fp0 | ;  @ whole-image-load-test:1 | 0: (b7) r1 = 0                        ; R1=0 | 1: (85) call pc+2 | sleepable global function rb_free_aux() called in non-sleepable prog | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+register_btf_fmodret_id_set,kernel/bpf/btf.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,0: R1=ctx() R10=fp0 | ;  @ whole-image-load-test:1 | 0: (b7) r1 = 0                        ; R1=0 | 1: (85) call pc+2 | sleepable global function register_btf_fmodret_id_set() called in non-sleepable prog | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+sync_overcommit_as,mm/util.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+register_btf_kfunc_id_set,kernel/bpf/btf.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"0: (18) r1 = 0xffff88807faf4f50       ; R1=map_value(ks=4,vs=4) | 2: (61) r1 = *(u32 *)(r1 +0)          ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) | 3: (b7) r2 = 0                        ; R2=0 | 4: (85) call pc+2 | sleepable global function register_btf_kfunc_id_set() called in non-sleepable prog | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+task_clock_event_add,kernel/events/core.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+task_clock_event_del,kernel/events/core.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+task_clock_event_init,kernel/events/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+task_clock_event_read,kernel/events/core.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+task_clock_event_start,kernel/events/core.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+task_clock_event_stop,kernel/events/core.c,True,False,False,False,False,False,False,,,0,0,-95,0,-95,-95,-95,cold link refused: -95
+task_vma_seq_show,kernel/bpf/task_iter.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"0: (18) r1 = 0xffff88807fb8bf50       ; R1=map_value(ks=4,vs=8) | 2: (79) r2 = *(u64 *)(r1 +0)          ; R1=map_value(ks=4,vs=8) R2=scalar() | 3: (b7) r1 = 0                        ; R1=0 | 4: (85) call pc+2 | sleepable global function task_vma_seq_show() called in non-sleepable prog | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
