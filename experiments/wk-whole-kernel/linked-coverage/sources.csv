@@ -8,6 +8,7 @@ RT-gap-batch-04,RT,results/rt-link-gap-20261018-01/batch-04,experiments/rt-live/
 RT-gap-batch-05,RT,results/rt-link-gap-20261018-01/batch-05,experiments/rt-live/link-gap-data/batch-05/functions.csv,experiments/rt-live/link-gap-analysis.md,24,0,24,0,0,0,0
 RT-gap-batch-06,RT,results/rt-link-gap-20261018-01/batch-06,experiments/rt-live/link-gap-data/batch-06/functions.csv,experiments/rt-live/link-gap-analysis.md,16,0,16,0,0,0,0
 RT-gap-reserved-01,RT,results/rt-link-gap-20261018-01/reserved-01,experiments/rt-live/link-gap-data/reserved-01/functions.csv,experiments/rt-live/link-gap-analysis.md,90,0,90,0,1,0,0
+RT-gap-reserved-03,RT,results/rt-link-gap-20261018-01/reserved-03,experiments/rt-live/link-gap-data/reserved-03/functions.csv,experiments/rt-live/link-gap-analysis.md,93,0,93,0,0,0,0
 U-field-storage-layout-20261017,U,results/u-field-layout-20261017,experiments/u-imports/field-storage-layout-20261017/live/functions.csv,experiments/u-imports/field-storage-layout-20261017/analysis.md,32,32,0,0,0,0,0
 U-field-writer-spans-20261017,U,results/u-field-writer-spans-20261017/ready-run-receipts,experiments/u-imports/field-writer-spans-20261017/live/compiled-linked.csv,experiments/u-imports/field-writer-spans-20261017/analysis.md,9,0,9,0,0,0,0
 U-loop-pointer-origins-20261017,U,results/u-loop-pointer-origins-20261017/live-run-receipts,experiments/u-imports/loop-pointer-origins-20261017/live/compiled-linked.csv,experiments/u-imports/loop-pointer-origins-20261017/analysis.md,4,0,4,4,0,2,0
@@ -30,6 +31,7 @@ WK-ready-entry-round7,WK,results/wk-ready-entry-round7-20261017T213730Z,experime
 WK-ready-mm,WK,results/wk-ready-mm-20261017T172339Z,experiments/wk-whole-kernel/ready-mm/live/functions.csv,experiments/wk-whole-kernel/ready-mm/analysis.md,9,9,0,0,0,0,0
 WK-ready-scheduler,WK,results/wk-ready-scheduler-20261017T153719Z,experiments/wk-whole-kernel/ready-scheduler/live/functions.csv,experiments/wk-whole-kernel/ready-scheduler/analysis.md,1,1,0,0,0,1,0
 P-cold-entry-selection-20261017,P,results/p-cold-entry-selection-20261017,experiments/p-asm-files/cold-entry-selection-20261017/live/functions.csv,experiments/p-asm-files/cold-entry-selection-20261017/analysis.md,12,5,7,12,0,1,0
+P-live-prototype-bulk-20261018,P,results/p-live-prototype-bulk-20261018,experiments/p-asm-files/live-prototype-bulk-20261018/live/functions.csv,experiments/p-asm-files/live-prototype-bulk-20261018/analysis.md,13,0,13,0,13,1,0
 P-native-conditional-20261017,P,results/p-native-conditional-20261017,experiments/p-asm-files/native-conditional-20261017/live/functions.csv,experiments/p-asm-files/native-conditional-20261017/analysis.md,4,0,4,0,0,2,0
 P-sibling-parameter-contracts-20261018,P,results/p-sibling-parameter-contracts-20261018,experiments/p-asm-files/sibling-parameter-contracts-20261018/live/functions.csv,experiments/p-asm-files/sibling-parameter-contracts-20261018/analysis.md,2,0,2,0,0,0,0
 P-boundary-composition,P,results/p-boundary-contract-composition-20261017,experiments/p-asm-files/boundary-contract-composition-20261017/scheduler-links.csv,experiments/p-asm-files/boundary-contract-composition-20261017/analysis.md,9,6,3,9,0,0,0

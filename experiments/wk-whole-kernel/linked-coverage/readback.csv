@@ -53,6 +53,12 @@ RT-gap-reserved-01,decoded_nonzero_targets,1296
 RT-gap-reserved-01,controller_errors,0
 RT-gap-reserved-01,normal_restored,90
 RT-gap-reserved-01,failure_restored,90
+RT-gap-reserved-03,functions,93
+RT-gap-reserved-03,entry_byte_checks,1506
+RT-gap-reserved-03,decoded_nonzero_targets,1320
+RT-gap-reserved-03,controller_errors,0
+RT-gap-reserved-03,normal_restored,93
+RT-gap-reserved-03,failure_restored,93
 U-field-storage-layout-20261017,functions,32
 U-field-storage-layout-20261017,entry_byte_checks,320
 U-field-storage-layout-20261017,decoded_nonzero_targets,256
@@ -185,6 +191,12 @@ P-cold-entry-selection-20261017,decoded_nonzero_targets,72
 P-cold-entry-selection-20261017,controller_errors,0
 P-cold-entry-selection-20261017,normal_restored,12
 P-cold-entry-selection-20261017,failure_restored,12
+P-live-prototype-bulk-20261018,functions,13
+P-live-prototype-bulk-20261018,entry_byte_checks,130
+P-live-prototype-bulk-20261018,decoded_nonzero_targets,104
+P-live-prototype-bulk-20261018,controller_errors,0
+P-live-prototype-bulk-20261018,normal_restored,13
+P-live-prototype-bulk-20261018,failure_restored,13
 P-native-conditional-20261017,functions,4
 P-native-conditional-20261017,entry_byte_checks,64
 P-native-conditional-20261017,decoded_nonzero_targets,24
