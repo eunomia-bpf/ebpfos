@@ -1,0 +1,70 @@
+path,bytes,purpose
+/workspaces/canonical/rt-instruction-context-20261018-01/vmlinux,71411736,next scoped native image/BTF input
+/workspaces/canonical/rt-instruction-context-20261018-01/bzImage,3023872,next scoped native image/BTF input
+/workspaces/canonical/rt-instruction-context-20261018-01/native-inline.o,19492,next scoped native image/BTF input
+/workspaces/canonical/rt-instruction-context-20261018-01/.config,51154,next scoped native image/BTF input
+/workspaces/canonical/rt-instruction-context-20261018-01/source-context.json.gz,91765,next scoped native image/BTF input
+/workspaces/canonical/rt-runtime-refusal-20261018-01/source-manifest.json,10524,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/native-set.def,2177,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/native-units.json.gz,339950,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/10289.bc.gz,6847,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/10290.bc.gz,6184,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/10294.bc.gz,9504,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/10296.bc.gz,9438,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/10301.bc.gz,6158,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/10571.bc.gz,169262,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1186.bc.gz,7187,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1258.bc.gz,13635,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1298.bc.gz,214162,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1305.bc.gz,118555,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1311.bc.gz,7521,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1347.bc.gz,8241,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1386.bc.gz,159281,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1495.bc.gz,69095,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1497.bc.gz,67659,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1499.bc.gz,69975,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1557.bc.gz,116173,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1568.bc.gz,115641,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/15799.bc.gz,117416,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/15840.bc.gz,117559,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/15841.bc.gz,117564,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1668.bc.gz,115449,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1671.bc.gz,115526,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1704.bc.gz,118538,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1705.bc.gz,116277,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1706.bc.gz,116322,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1724.bc.gz,120513,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/1924.bc.gz,9347,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/19875.bc.gz,115572,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/19884.bc.gz,116269,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/20118.bc.gz,308493,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/20158.bc.gz,115632,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/20159.bc.gz,115620,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/20160.bc.gz,115621,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/20161.bc.gz,115939,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/20163.bc.gz,122439,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/20164.bc.gz,115852,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/20170.bc.gz,115571,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/2234.bc.gz,115582,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/2520.bc.gz,121652,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/2527.bc.gz,66634,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/2729.bc.gz,235392,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/3006.bc.gz,9067,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/3661.bc.gz,312174,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/447.bc.gz,263182,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/533.bc.gz,117161,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/534.bc.gz,189415,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/569.bc.gz,116336,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/570.bc.gz,116323,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/571.bc.gz,252024,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/572.bc.gz,252028,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/5862.bc.gz,11854,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/592.bc.gz,189169,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/6188.bc.gz,174390,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/624.bc.gz,254204,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/635.bc.gz,116335,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/636.bc.gz,116341,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/637.bc.gz,251940,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/638.bc.gz,251900,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/7564.bc.gz,201049,existing canonical source input reused without copying
+/workspaces/canonical/rt-runtime-refusal-20261018-01/units/992.bc.gz,6744,existing canonical source input reused without copying

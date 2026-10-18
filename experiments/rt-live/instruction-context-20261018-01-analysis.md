@@ -113,3 +113,16 @@ entry caller coverage stays separate and receives no own-entry execution credit.
 [historical gap](instruction-context-20261018-01-data/historical-gap-current-classes.csv),
 [step](instruction-context-20261018-01-data/historical-gap-step.csv),
 [remaining reasons](instruction-context-20261018-01-data/historical-gap-current-reasons.csv).
+
+Execution evidence is pushed in `62597d59d`. Compact-only readback still passes
+all44 bindings and220 byte checks. After that push,retired the completed RT
+build(15,136 files,813,251,942 logical bytes)and raw tree(4,489 files,33,599,050
+logical bytes). Own RT build roots now0;five current native image/configuration
+inputs remain canonical,and existing source IR/manifest inputs are reused. No
+live process named either retired tree as an input. Allocated path totals are
+recorded separately,without a net-freed-disk claim. No execution is claimed
+after retirement.
+[Post-publication readback](instruction-context-20261018-01-data/post-publication-readback.csv),
+[removed](instruction-context-20261018-01-data/retirement.csv),
+[remaining inputs](instruction-context-20261018-01-data/retained-inputs.csv),
+[retirement readback](instruction-context-20261018-01-data/retirement-readback.csv).
