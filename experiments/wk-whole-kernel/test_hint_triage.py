@@ -46,6 +46,21 @@ class HintTriage(unittest.TestCase):
   row=dict(id=1,function='original',own_body_verdict='rejected',verifier_message=message,verifier_class='btf_prototype',verifier_instruction=13)
   actual=triage.record(row,0,triage.ROOT/'results/fixture',producer=proof)
   self.assertEqual((actual['group'],actual['lane'],actual['own_instruction']),('not hint-able','P',13))
+ def test_literal_null_is_a_binding_obligation_and_needs_executed_zero_proof(self):
+  message='Possibly NULL pointer passed to trusted arg1'
+  before='\nValidating original() func#1...\n5: (b7) r2 = 0 ; R2=0\n6: (b4) w3 = -1 ; R3=0xffffffff\n'
+  tail='8: (85) call cpu_util#53815\n'+message+'\n'
+  proof=triage.null_argument(message,before+tail)
+  row=dict(id=1,function='original',own_body_verdict='rejected',verifier_message=message,verifier_instruction=8)
+  actual=triage.record(row,0,triage.ROOT/'results/fixture',producer=proof)
+  self.assertEqual((actual['group'],actual['lane'],actual['producer_register'],actual['producer_instruction']),('not hint-able','P/WK','R2',5))
+  for log in [before.replace('Validating original() func#1...','topological listing')+tail,
+              before.replace('r2 = 0 ; R2=0','r2 = r1 ; R2=trusted_ptr_or_null()')+tail,
+              before+'7: (bf) r2 = r1 ; R2=trusted_ptr_or_null()\n'+tail,
+              before+'7: (85) call other#2\n'+tail,
+              before+tail.replace('call cpu_util#53815','call pc+1'),
+              before.replace('R2=0','R2=scalar()')+tail]:
+   with self.subTest(log=log):self.assertIsNone(triage.null_argument(message,log))
  def test_caller_detail_requires_adjacent_executed_call_and_keeps_unknown_types(self):
   terminal="Caller passes invalid args into func#1 ('original')"
   header='\n0: R1=ctx() R10=fp0\n0: (18) r1 = 0xffff88810024f150 ; R1=map_value(ks=4,vs=2944)\n2: (85) call pc+2\n'

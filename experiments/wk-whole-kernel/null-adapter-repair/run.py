@@ -57,15 +57,27 @@ def scan():
  print(json.dumps(dict(scanned=len(rows),candidates=len(candidates))),flush=True)
 
 def prepare():
- assert not STATE.exists(),'preserve the actual attempt'
- raw=ROOT/'results'/('wk-null-adapter-repair-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'));raw.mkdir()
- state=dict(raw=str(raw),build=str(BUILD),source_run=str(CURRENT),phase='host preparation; KVM pending')
- STATE.write_text(json.dumps(state))
- for name in ['driver','bpf-codegen','loader','result-codec']:(BUILD/name).symlink_to(ACTIVE/name)
+ if STATE.exists():
+  state=json.loads(STATE.read_text());assert state['phase']=='host preparation; KVM pending'
+  raw=Path(state['raw']);initial=raw/'host/4510-before-reconcile.gz'
+  retained=initial.with_name('4510-before-reconcile-initial-unscoped.gz')
+  if initial.exists()and not retained.exists():initial.rename(retained)
+ else:
+  raw=ROOT/'results'/('wk-null-adapter-repair-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'));raw.mkdir()
+  state=dict(raw=str(raw),build=str(BUILD),source_run=str(CURRENT),phase='host preparation; KVM pending')
+  STATE.write_text(json.dumps(state))
+ for name in ['driver','bpf-codegen','loader','result-codec']:
+  if not(BUILD/name).exists():(BUILD/name).symlink_to(ACTIVE/name)
  identity=unpack(CURRENT/'identity.json.gz')
  env=dict(os.environ,EBPFOS_TYPE_BTF=str(Path(identity['kernel_build'])/'vmlinux'),EBPFOS_NATIVE_SET=identity['native_set'])
  spec=importlib.util.spec_from_file_location('contracts',HERE.parent/'caller-input-replay/contract_readback.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
  candidates=list(csv.DictReader((HERE/'candidates.csv').open()))
+ # The census excludes its measured root from the native set. Reuse that
+ # existing metadata writer; a full catalog would try to import the root.
+ sys.path.insert(0,str(HERE.parent.parent/'wk-busybox-open'))
+ sys.path.insert(0,str(HERE.parent))
+ from scoped import definition
+ catalog=unpack(Path('/workspaces/canonical/wk-live-20261017/runtime358/selected-candidate-definition-v2.json.gz'))
  # Include the two published-interface trust refusals and an admitted scalar control.
  selected=candidates+[dict(id=i,function=n,batch=b,source_own=v)for i,n,b,v in [(4334,'task_rq_unlock',0,'rejected'),(4549,'task_rq_unlock.4934',0,'rejected'),(4459,'nr_running',0,'admitted')]if str(i)not in {r['id']for r in candidates}]
  # Resolve actual source batch for controls instead of relying on inventory order.
@@ -75,7 +87,10 @@ def prepare():
   for row in map(json.loads,gzip.open(folder/'per-function.jsonl.gz','rt')):batch_rows[row['function']]=(row,int(folder.name))
  controls=[];load_id=0
  for selected_row in selected:
-  row,batch=batch_rows[selected_row['function']];index=row['id'];folder=BUILD/str(index);folder.mkdir()
+  row,batch=batch_rows[selected_row['function']];index=row['id'];folder=BUILD/str(index);folder.mkdir(exist_ok=True)
+  declaration=folder/'native-set.def';definition(catalog,declaration,excluded={row['function']})
+  pack(raw/'derived'/f'{index}-native-set.def.gz',declaration.read_bytes())
+  env['EBPFOS_NATIVE_SET']=str(declaration)
   source=folder/'source.bc';source.write_bytes(gzip.decompress((CURRENT/'units'/f'{index}.bc.gz').read_bytes()))
   original_obj=folder/'source.o';original_obj.write_bytes(gzip.decompress((CURRENT/'objects'/f'{index}.o.gz').read_bytes()))
   original=m.BTF(original_obj);graphs=original.functions();original.close()
@@ -88,8 +103,9 @@ def prepare():
    command(raw,f'{index}-{arm}-codegen',[BUILD/'bpf-codegen','-mtriple=bpf','-mcpu=v4','-filetype=obj',derived,'-o',obj])
    lowered=command(raw,f'{index}-{arm}-disassembly',['llvm-dis-18',adapted,'-o','-']).decode()
    final=m.BTF(obj);outgraphs=final.functions();final.close()
-   assert outgraphs[row['function']]==graphs[row['function']],(index,'published root interface changed')
-   target=raw/'link'/str(load_id)/'field-authority.tsv.gz';target.parent.mkdir(parents=True)
+   root='__wk_btf_'+row['function'].encode().hex()
+   assert outgraphs[root]==graphs[root],(index,'published root interface changed')
+   target=raw/'link'/str(load_id)/'field-authority.tsv.gz';target.parent.mkdir(parents=True,exist_ok=True)
    target.write_bytes((CURRENT/'batches'/f'{batch:04d}'/'link'/str(index)/'field-authority.tsv.gz').read_bytes())
    pack(raw/'derived'/f'{index}-{arm}.bc.gz',derived.read_bytes());pack(raw/'load-objects'/f'{load_id}.o.gz',obj.read_bytes())
    controls.append(dict(load_id=load_id,id=index,function=row['function'],batch=batch,arm=arm,source_own=row['own_body_verdict'],source_unit_sha256=sha(source.read_bytes()),reconciled_sha256=sha(adapted.read_bytes()),object_sha256=sha(obj.read_bytes()),null_calls_projected=sum(int(x)for x in re.findall(rb'"native_null_formals":(\d+)',output)),root_interface_unchanged=True,checked_adapter_calls=sum('__ebpfos_native_null_'in l and 'call 'in l for l in lowered.splitlines())))
