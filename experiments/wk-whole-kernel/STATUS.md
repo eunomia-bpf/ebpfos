@@ -12,9 +12,9 @@
 [One named union](linked-coverage/analysis.md):RT2,517 +108 distinct scoped lane names;scheduler +15 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,517,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
-Per-process:**11-export derived view /two process groups**([RT](../rt-live/task-derive-analysis.md));earlier agent demonstrations:**2 bounded loops /2 memory exports**,separate cohort. **PoC8 stopped,unaccepted**([gaps](../eval/agent-evolution/acceptance/analysis.md)). Earlier [entry intake](ready-entry-round7/analysis.md):+2 whole/+2 VFS,20 checked entry words;initial known-object fault remains failed. [Library intake](ready-entry-round6/analysis.md):55 source admissions,52 missing sites/3 argument contracts,0 new links.
+Per-process:**11-export derived view/two groups** ([RT](../rt-live/task-derive-analysis.md));earlier agent loops:2 memory exports,separate cohort. **PoC8 stopped/unaccepted** ([gaps](../eval/agent-evolution/acceptance/analysis.md)).
 
-[Fresh application agent loop](../eval/sqlite-agent-loop/analysis.md):**scan batches6.7–7.7% faster than native;lookup22.9–25.0× slower**. One memory component/two workloads,10 successful boots,274,752 checked queries,864 compiled hits/432 eligible inputs,16 graphs retire. **4/4 priced trials reject**:7.99–17.44s qualification versus0–0.672s projected credit;all256 remaining batches run native. Selection/rollback medians17.316/8.176µs,largest rollback1.849ms;global pause unmeasured. New names0. The3–4 target goal remains open:prior [pipe/exec bodies](../eval/application-evolution/analysis.md)admit,but task publication refuses ENOENT. RT's separate [conflicting SQLite policies](../rt-live/policy-conflict/analysis.md)beat the finite global catalogue5.58%/6.35%.
+[Memory application loop](../eval/sqlite-agent-loop/analysis.md):scan batches6.7–7.7% faster;lookup22.9–25×slower. **4/4 priced trials reject**:qualification exceeds projected credit;256 remaining batches native. One component;per-process3–4 target goal open. RT's separate [conflicting SQLite policies](../rt-live/policy-conflict/analysis.md)beat a finite global catalogue5.58%/6.35%.
 
 [New pipe/exec application trials](../eval/pipe-exec-global/analysis.md):**8 KVM boots/984 checked jobs;4/4 priced decisions reject**. Exec actually enters404 times in counted app windows;proposed/native0.981×/1.004×,no repeatable5% gain. Unchanged prctl1.018–1.039×native;global activation/restoration medians1.404/31.088ms,not a pause bound. Pipe target is inlined into its caller:zero compiled hits,timings are controls. New names/witnesses0;global scope,per-process pipe/exec binding remains ENOENT. Prior [sched costs](sched-call-cost/analysis.md):+148–151ns;[specialization](../eval/loaded-scalar-specialization/analysis.md):no reproducible chrt gain;[switch progress](sched-switch-progress/analysis.md):largest observed overlapping call186.784µs. Binding-only cost/global pause remain unmeasured.
 
@@ -22,9 +22,7 @@ Open-boundary whole image: **4,096 own admitted /10,225 compiled /19,136 complet
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
-[Targeted caller repair](caller-input-replay/analysis.md):**+26 own/full-load admissions of106**,79 later body rejections/1 unchecked;**+3 checked links (+1 VFS)**,0 new execution witnesses/cost unmeasured;23 entry refusals retained. Scoped10 BusyBox paths:0 newly admitted,10 past user-address caller,0 regressed. Original source contracts retained;204 cached verdicts/8 fresh loads.
-
-[Unused image-variant ABI](entry-abi-refresh/analysis.md):**+5 checked links (+1 VFS core)** from8 unchanged,callee-free admitted source units;3 missing entry sites. 50 entry-word checks/normal and forced restoration pass;0 new execution witnesses,cost/application benefit unmeasured.
+[Caller repair](caller-input-replay/analysis.md):+26 own/full-load admissions of106,+3 checked links(+1VFS);10 BusyBox stops advance,0new/0regressed. [Image-variant ABI](entry-abi-refresh/analysis.md):+5links(+1VFS);3missing sites. Neither adds execution witnesses.
 
 unverified: hint-able 2,619 / not hint-able 3,159 / unknown 351; hint ceiling 2,619 additional (conditional upper bound; later stops censored). [Classification](../../docs/history/wk-runs/wk-open-image-hint-triage-20261017/analysis.md).
 

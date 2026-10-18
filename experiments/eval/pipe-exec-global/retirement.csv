@@ -1,0 +1,3 @@
+path,allocated_regular_bytes,reason
+.build/wk-pipe-exec-global-current,25776128,8 KVM guests and replay inputs/24 primary CSVs pushed; final source archive byte readback passed
+results/wk-caller-inputs-20261018T001502Z,195780608,older pushed source/entry evidence; both readers reproduce all25 small CSVs; compressed inputs pass CRC
