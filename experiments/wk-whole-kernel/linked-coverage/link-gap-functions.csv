@@ -214,7 +214,7 @@ __bpf_trace_vector_alloc,entry_check,preparation,native-entry: emitted_native_co
 setup_unknown_nmi_panic,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 __bpf_trace_nmi_handler,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-04,experiments/rt-live/link-gap-data/reserved-04/link-outcomes.csv,prepared,,0
 __initstub__kmod_nmi__485_112_nmi_warning_debugfs5,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
-local_touch_nmi,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
+local_touch_nmi,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 __initstub__kmod_setup__489_1308_register_kernel_offset_dumper6,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 reserve_standard_io_resources,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 is_ISA_range,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
@@ -264,16 +264,16 @@ arch_cpu_idle,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-da
 disable_TSC,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
 get_tsc_mode,runtime_refusal,KVM_link,sleepable global function get_tsc_mode() called in non-sleepable prog,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
 wrmsrq.1308,missing_native_entry,native_entry_report,native_symbol,,raw/native-sites-reserved629.json.gz,native_symbol,,0
-set_cpuid_faulting,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
-arch_cpu_idle_enter,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+set_cpuid_faulting,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
+arch_cpu_idle_enter,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 prefer_mwait_c1_over_halt,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 __get_wchan,entry_check,preparation,emit: poison_control,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 __x64_sys_ni_syscall,missing_native_entry,native_entry_report,native_symbol,,raw/native-sites-reserved629.json.gz,native_symbol,,1
 __bpf_trace_x86_fpu,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-05,experiments/rt-live/link-gap-data/reserved-05/link-outcomes.csv,prepared,,0
-kernel_fpu_end,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+kernel_fpu_end,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 fpu__get_fpstate_size,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 __initstub__kmod_xstate__384_1557_xfd_update_static_branch3,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
-fpu__init_cpu_xstate,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+fpu__init_cpu_xstate,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 xfeature_size,entry_check,preparation,native-boundary: -6,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,0
 get_xsave_compacted_size,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 arch_set_user_pkey_access,entry_check,preparation,native-text-variants: 1,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
@@ -308,9 +308,9 @@ nossb_parse_cmdline,missing_native_entry,native_entry_report,outside_live_core_t
 nospectre_v2_parse_cmdline,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 nospectre_v1_cmdline,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 spec_ctrl_current,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
-update_spec_ctrl_cond,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,0
+update_spec_ctrl_cond,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,1
 update_gds_msr,entry_check,preparation,native-boundary: -6,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,0
-update_spec_ctrl,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,0
+update_spec_ctrl,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,1
 spectre_v2_user_select_mitigation,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 taa_select_mitigation,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 mmio_select_mitigation,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
@@ -423,7 +423,7 @@ leave_mm,entry_check,preparation,emit: poison_control,batch-04,experiments/rt-li
 __initstub__kmod_tlb__481_1815_create_tlb_single_page_flush_ceiling7,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 mm_free_global_asid,entry_check,preparation,native-text-variants: 1,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 switch_mm,entry_check,preparation,emit: poison_control,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
-cr4_update_pce,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+cr4_update_pce,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 should_flush_tlb,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('should_flush_tlb'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
 flush_tlb_one_user,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 get_cpu_entry_area,entry_check,native_entry_report,replacement_result_not_scalar_or_void,,raw/native-sites-reserved629.json.gz,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void;no_entry_trace_site,0
@@ -451,7 +451,7 @@ __probestub_task_prctl_unknown,entry_check,preparation,emit: native_register_lim
 __bpf_trace_task_rename,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-05,experiments/rt-live/link-gap-data/reserved-05/link-outcomes.csv,prepared,,0
 __bpf_trace_task_prctl_unknown,entry_check,preparation,emit: native_register_limit,reserved-05,experiments/rt-live/link-gap-data/reserved-05/link-outcomes.csv,prepared,,0
 __bpf_trace_task_newtask,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-05,experiments/rt-live/link-gap-data/reserved-05/link-outcomes.csv,prepared,,0
-try_release_thread_stack_to_cache,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+try_release_thread_stack_to_cache,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 arch_task_cache_init,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 __probestub_cpuhp_multi_enter,entry_check,preparation,emit: native_register_limit,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,0
 __bpf_trace_cpuhp_multi_enter,entry_check,preparation,emit: native_register_limit,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,0
@@ -469,7 +469,7 @@ __bpf_trace_softirq,entry_check,preparation,native-entry: emitted_native_contrac
 __bpf_trace_irq_handler_exit,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-04,experiments/rt-live/link-gap-data/reserved-04/link-outcomes.csv,prepared,,0
 __bpf_trace_irq_handler_entry,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-04,experiments/rt-live/link-gap-data/reserved-04/link-outcomes.csv,prepared,,0
 __do_softirq,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
-run_ktimerd,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+run_ktimerd,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 __region_intersects,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 devm_resource_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_resource_match'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
 r_next,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
@@ -553,7 +553,7 @@ __initstub__kmod_update__480_280_rcu_set_runtime_mode1,missing_native_entry,nati
 rcu_is_watching,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
 rcu_read_unlock_strict,runtime_refusal,KVM_link,Attaching tracing programs to function 'rcu_read_unlock_strict' is rejected.,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
 rcu_momentary_eqs,entry_check,preparation,emit: poison_control,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0
-rcu_all_qs,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+rcu_all_qs,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 __initstub__kmod_tree__840_1121_rcu_sysrq_initearly,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 __initstub__kmod_tree__740_159_check_cpu_stall_initearly,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 rcu_spawn_core_kthreads,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0

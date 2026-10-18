@@ -19,6 +19,16 @@ def call_offsets(code):
 
 def audit(obj,source,load,verifier):
     if not source_leaf(source['source_facts'])or not dependency_leaf(source['source_dependencies']):raise ValueError('source dependency retained')
+    return audit_bodies(obj,source,load,verifier)
+
+
+def audit_bodies(obj,source,load,verifier):
+    """Close the actual emitted graph; original source edges stay separate.
+
+    Inlining may remove calls present in the original source inventory. This
+    checks the resulting artifact, not independent admission of those source
+    callees, source equivalence, or a linked artifact from another recipe.
+    """
     if load.get('rc')!=0 or load.get('stage')!='load':raise ValueError('complete load not admitted')
     meta=json.loads(subprocess.check_output(['llvm-readobj-18','--elf-output-style=JSON','--symbols','--sections','--relocations','-'],input=obj))[0]
     sections={s['Section']['Index']:s['Section']for s in meta['Sections']};symbols=[s['Symbol']for s in meta['Symbols']]

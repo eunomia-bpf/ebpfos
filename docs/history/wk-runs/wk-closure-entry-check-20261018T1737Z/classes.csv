@@ -1,0 +1,11 @@
+cause,functions,owner,scope
+constant_source_has_unresolved_native_text_variants,22,P/RT,actual shared source-entry preparation refusal; no fresh entry verifier load
+native-entry: outside_live_core_text,10,P/RT,actual shared source-entry preparation refusal; no fresh entry verifier load
+logical_argument_layout,4,P/RT,actual shared source-entry preparation refusal; no fresh entry verifier load
+native-entry: no_entry_trace_site,3,P/RT,actual shared source-entry preparation refusal; no fresh entry verifier load
+native_omits_used_formal,2,P/RT,actual shared source-entry preparation refusal; no fresh entry verifier load
+native constant source symbol is missing or ambiguous,1,P/RT,actual shared source-entry preparation refusal; no fresh entry verifier load
+missing_source_or_native_entry,1,P/RT,actual shared source-entry preparation refusal; no fresh entry verifier load
+physical_result_register,1,P/RT,actual shared source-entry preparation refusal; no fresh entry verifier load
+native-entry: emitted_native_contract_argument_0,1,P/RT,actual shared source-entry preparation refusal; no fresh entry verifier load
+native-entry: replacement_result_not_scalar_or_void,1,P/RT,actual shared source-entry preparation refusal; no fresh entry verifier load

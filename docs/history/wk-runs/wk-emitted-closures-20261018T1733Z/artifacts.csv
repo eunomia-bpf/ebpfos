@@ -1,0 +1,11 @@
+path,bytes,SHA256,scope
+results/wk-open-image-20261018T032107Z/object-closure/call_free_closure.py.gz,4635,fd14a1eb9e542de32de1bd19b77bda061854de0a3ec25f086afd37773ef06b2e,compressed emitted-closure audit evidence; canonical inputs borrowed
+results/wk-open-image-20261018T032107Z/object-closure/controls.json.gz,1510,e3fdf25442da1ae075c81b3afca9ff98ddd547cd415dbf06c1b54e04a690af18,compressed emitted-closure audit evidence; canonical inputs borrowed
+results/wk-open-image-20261018T032107Z/object-closure/controls.py.gz,1314,d8641403ad1a44450a92b2cc9069fe35a13122235b2e7f6ad7483ed635dae4fc,compressed emitted-closure audit evidence; canonical inputs borrowed
+results/wk-open-image-20261018T032107Z/object-closure/helper_closure.py.gz,2843,19fb7dc5d9bfdbc71f3c8bc2eeb9573c518194e73c110150722030cdd3e5fd08,compressed emitted-closure audit evidence; canonical inputs borrowed
+results/wk-open-image-20261018T032107Z/object-closure/initial-debug-location-reader.py.gz,2539,00b20a54b0c6e7e02294dd32017aa7255770fd65a8aa9126571f197cef3d699f,compressed emitted-closure audit evidence; canonical inputs borrowed
+results/wk-open-image-20261018T032107Z/object-closure/initial-debug-location-scopes.csv.gz,245,f3e8a3619930bedc691225f3b641474bfa1e03eae9a67498ed9ba602162eefce,compressed emitted-closure audit evidence; canonical inputs borrowed
+results/wk-open-image-20261018T032107Z/object-closure/object_closure.py.gz,2814,5480de5d5047242e7c3e9b879457f2deb0e9f45c3728bfbbd4b4adfd19878d86,compressed emitted-closure audit evidence; canonical inputs borrowed
+results/wk-open-image-20261018T032107Z/object-closure/proofs.json.gz,521011,5305728f80b9a8142ca6f98d2ab88a14723087e2bced113e3c0cd6305e6197fe,compressed emitted-closure audit evidence; canonical inputs borrowed
+results/wk-open-image-20261018T032107Z/object-closure/read_helper_closure.py.gz,1973,c9bd6a2f81752809f0976542c12b78541d1804d8c227829144df3c042be55c34,compressed emitted-closure audit evidence; canonical inputs borrowed
+results/wk-open-image-20261018T032107Z/object-closure/records.json.gz,39271,6c5be0465bd3d445df29283cbe91c688510644dcb756d7fd3adbfce2909052c0,compressed emitted-closure audit evidence; canonical inputs borrowed

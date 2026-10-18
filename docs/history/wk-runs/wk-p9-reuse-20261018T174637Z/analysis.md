@@ -1,0 +1,11 @@
+# P9 reuse in the current compiler epoch
+
+Raw: `results/wk-open-image-20261018T152115Z/cache-reuse-20261018T174637Z.json.gz`; frozen batch audit/marker is `cache-reuse-audits-20261018T174637Z.json.gz`. These are readbacks of the sole running compiler epoch, not another compilation or verifier run. Actual source/compiler/image context remains in the [live census](../../../../experiments/wk-whole-kernel/open-image/wk-open-image-20261018T152115Z/analysis.md).
+
+[Operation counters](operations.csv) retain 5740 reused and 953 executed emitted-inventory operations; verifier-load operations reused 4722 and executed 184. They are cumulative operation counts, not unique original functions, new admissions or guest boots. Compiler and verifier recipes use their actual content keys; identical entries reuse prior execution receipts. Changed inputs must still run their affected stages.
+
+The [completed batch audits](batch-audits.csv) cover batches0..129:130 audited batches. Every complete triplet has an exact receipt and every own-body evidence comparison passes. The audit's `kvm_calls=0` means **the read-only audit itself launches no guest**; it does not mean the source batch used no new KVM. Separate numbered guest exports exist in 64 of these batch directories (64 payload archives). These are observed exports, not an exhaustive guest launch/retry count. Cache-only receipts retain their prior actual kernel verdicts; executed verdict operations are not relabelled host verification. The initial prepublication table incorrectly treated the audit counter as a batch-wide guest count; that table and its correction remain compressed in `cache-reuse-initial-audit-scope-20261018T174637Z.json.gz`.
+
+The operation-counter timestamp and batch marker are retained separately because the live files advance independently. This extraction runs zero compiler/KVM calls and adds zero links, own admissions or closure claims.
+
+The content-addressed cache collector remains active with a 200GB hard bound and190GB collection target. This snapshot adds no canonical IR/BTF/image copy. Compiler refresh cadence stays twice daily; the running epoch is not restarted for this readback. Publication goes through the shared30-minute WK publisher.

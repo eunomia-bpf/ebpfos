@@ -1,0 +1,5 @@
+check,value,scope
+original report retry,StopIteration at removed STATUS heading,classification reporter; full controller unaffected
+host controls,10 pass,four heading/update cases plus existing classifier controls; no compiler/KVM calls
+actual saved verdict checkpoint,7296 measured;4357 compiled;2229 own admitted;2211 complete loads,runtime358 frozen P9 epoch; not whole-image completion or compiled closure
+first-stop groups,883 hint-able;1159 not hint-able;86 unknown,"conditional first-stop classification;883 is a censored upper bound, not predicted admissions"

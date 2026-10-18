@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+7239,wait_pipe_cond,1,admitted,0,,,,
+7240,buffer_ref_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7241,buffer_pipe_buf_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7242,buffer_pipe_buf_get,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',12,12,V
+7243,tracing_buffers_mmap_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7244,tracing_buffers_mmap_close,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7245,tracing_buffers_may_split,1,admitted,0,,,,
+7246,trace_poll,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7247,trace_empty,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',62,62,V
+7248,update_last_data_if_empty,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7249,update_last_data,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7250,buffer_ftrace_now,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",24,24,V
+7251,tracing_last_boot_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,15,V
+7252,l_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7253,l_stop,1,admitted,0,,,,
+7254,l_next,1,admitted,0,,,,
+7255,l_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7256,trace_options_core_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7257,trace_options_core_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7258,tracing_open_generic,1,admitted,0,,,,
+7259,set_tracer_flag,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7260,buffer_subbuf_size_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7261,buffer_subbuf_size_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7262,tracing_time_stamp_mode_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7263,tracing_single_release_tr,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,33,33,V
+7264,tracing_time_stamp_mode_show,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,51,51,V
+7265,tracing_clock_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7266,tracing_clock_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7267,tracing_clock_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7268,tracing_set_clock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7269,tracing_reset_online_cpus,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7270,tracing_total_entries_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7271,tracing_entries_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7272,tracing_entries_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7273,tracing_read_pipe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7274,tracing_poll_pipe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7275,tracing_open_pipe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7276,tracing_release_pipe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7277,tracing_splice_read_pipe,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+7278,tracing_spd_release_pipe,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',18,18,V
+7279,tracing_wait_pipe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7280,trace_find_next_entry_inc,1,rejected,-22,other: kernel function __find_next_entry args## pointer type INT int is not supported,14,14,V
+7281,print_trace_line,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7282,print_hex_fmt,1,rejected,-22,other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,23,23,V
+7283,print_raw_fmt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7284,print_trace_fmt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7285,__find_next_entry,1,rejected,-22,ownership: # must be referenced or trusted,83,83,U
+7286,peek_next_entry,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7287,close_pipe_on_cpu,1,admitted,-13,,,116,
+7288,free_trace_iter_content,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,12,V
+7289,tracing_write_stub,1,admitted,0,,,,
+7290,tracing_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7291,tracing_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7292,tracing_reset_cpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7293,__tracing_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7294,tracing_iter_reset,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7295,s_start.7590,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7296,s_stop.7591,1,admitted,0,,,,
+7297,s_next.7592,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+7298,s_show.7593,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7299,trace_default_header,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7300,print_trace_header,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7301,print_event_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7302,get_total_entries,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

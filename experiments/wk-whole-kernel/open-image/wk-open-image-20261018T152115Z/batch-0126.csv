@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+8072,trace_raw_output_suspend_resume,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8073,trace_raw_output_pstate_sample,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8074,trace_raw_output_pm_qos_update,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8075,trace_raw_output_cpu_latency_qos_request,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8076,trace_raw_output_pm_qos_update_flags,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8077,trace_raw_output_guest_halt_poll_ns,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8078,trace_raw_output_dev_pm_qos_request,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8079,trace_raw_output_cpu_idle_miss,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8080,trace_raw_output_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8081,trace_raw_output_cpu_frequency_limits,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8082,trace_event_raw_event_wakeup_source,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",45,45,V
+8083,perf_trace_wakeup_source,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",30,30,V
+8084,trace_event_raw_event_suspend_resume,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,48,48,V
+8085,perf_trace_suspend_resume,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,41,41,V
+8086,trace_event_raw_event_pstate_sample,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,101,101,V
+8087,perf_trace_pstate_sample,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,93,93,V
+8088,trace_event_raw_event_pm_qos_update,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+8089,perf_trace_pm_qos_update,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,41,41,V
+8090,trace_event_raw_event_guest_halt_poll_ns,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+8091,perf_trace_guest_halt_poll_ns,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,42,42,V
+8092,trace_event_raw_event_dev_pm_qos_request,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",49,49,V
+8093,perf_trace_dev_pm_qos_request,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",34,34,V
+8094,trace_event_raw_event_cpu_latency_qos_request,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,41,V
+8095,perf_trace_cpu_latency_qos_request,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,33,33,V
+8096,trace_event_raw_event_cpu_idle_miss,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+8097,perf_trace_cpu_idle_miss,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,42,42,V
+8098,trace_event_raw_event_cpu_frequency_limits,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,40,40,V
+8099,perf_trace_cpu_frequency_limits,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,31,31,V
+8100,trace_event_raw_event_cpu,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+8101,perf_trace_cpu,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,37,37,V
+8102,__traceiter_wakeup_source_deactivate,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+8103,__probestub_wakeup_source_deactivate,1,admitted,0,,,,
+8104,__traceiter_wakeup_source_activate,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+8105,__probestub_wakeup_source_activate,1,admitted,0,,,,
+8106,__traceiter_suspend_resume,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,37,V
+8107,__probestub_suspend_resume,1,admitted,0,,,,
+8108,__traceiter_pstate_sample,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,110,110,V
+8109,__probestub_pstate_sample,1,admitted,0,,,,
+8110,__traceiter_pm_qos_update_target,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,35,35,V
+8111,__probestub_pm_qos_update_target,1,admitted,0,,,,
+8112,__traceiter_pm_qos_update_request,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+8113,__probestub_pm_qos_update_request,1,admitted,0,,,,
+8114,__traceiter_pm_qos_update_flags,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,35,35,V
+8115,__probestub_pm_qos_update_flags,1,admitted,0,,,,
+8116,__traceiter_pm_qos_remove_request,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+8117,__probestub_pm_qos_remove_request,1,admitted,0,,,,
+8118,__traceiter_pm_qos_add_request,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+8119,__probestub_pm_qos_add_request,1,admitted,0,,,,
+8120,__traceiter_guest_halt_poll_ns,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+8121,__probestub_guest_halt_poll_ns,1,admitted,0,,,,
+8122,__traceiter_dev_pm_qos_update_request,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+8123,__probestub_dev_pm_qos_update_request,1,admitted,0,,,,
+8124,__traceiter_dev_pm_qos_remove_request,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+8125,__probestub_dev_pm_qos_remove_request,1,admitted,0,,,,
+8126,__traceiter_dev_pm_qos_add_request,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+8127,__probestub_dev_pm_qos_add_request,1,admitted,0,,,,
+8128,__traceiter_cpu_idle_miss,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+8129,__probestub_cpu_idle_miss,1,admitted,0,,,,
+8130,__traceiter_cpu_idle,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,V
+8131,__probestub_cpu_idle,1,admitted,0,,,,
+8132,__traceiter_cpu_frequency_limits,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+8133,__probestub_cpu_frequency_limits,1,admitted,0,,,,
+8134,__traceiter_cpu_frequency,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,V
+8135,__probestub_cpu_frequency,1,admitted,0,,,,

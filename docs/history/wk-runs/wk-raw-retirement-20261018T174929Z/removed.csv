@@ -1,0 +1,3 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope,pushed_analysis_key_file_readbacks
+results/wk-cpu-offset-rule-20261017T041505Z,older pushed inactive scoped raw; analysis and key CSV retained,44,27660288,"allocated path bytes,not unique storage or net reclamation",21
+results/wk-ready-entry-round6-20261017T212952Z,older pushed inactive scoped raw; analysis and key CSV retained,1938,11313152,"allocated path bytes,not unique storage or net reclamation",14

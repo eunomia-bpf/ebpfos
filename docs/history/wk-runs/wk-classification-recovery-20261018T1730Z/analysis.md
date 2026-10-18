@@ -1,0 +1,7 @@
+# Classification publication recovers after a STATUS heading change
+
+Raw evidence is under `results/wk-open-image-20261018T152115Z/`: `hint-triage-status-marker-error.txt.gz` preserves the actual `StopIteration`; `hint-triage-status-controls.json.gz` preserves all ten passing host controls; `hint-triage-reporter-restart.json.gz` records the reporter-only restart. The old reporter required a removed human-readable heading. Its repeated failure prevented classification publication while the independent compile/verification controller kept progressing.
+
+The fix updates an existing classifier line, accepts either current or historical census headings, and appends if both are absent. It changes reporting only. Four heading/update cases include idempotence and preservation of other prose. The [actual saved checkpoint](controls.csv) refresh succeeds for 7,296 measured originals: 4,357 compiled, 2,229 own admitted, 2,211 complete loads; the first-stop groups are 883 hint-able, 1,159 not hint-able and 86 unknown. This extraction adds zero compiler/KVM calls and zero links. The hint ceiling is conditional on all later obligations and must not be presented as an admission gain.
+
+The [live classification](../wk-open-image-20261018T152115Z-hint-triage/analysis.md) continues on saved real verdicts. Its tables are queued through the shared 30-minute publisher. No canonical inputs, verifier semantics or execution limits change.

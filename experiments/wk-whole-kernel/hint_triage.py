@@ -323,15 +323,18 @@ Raw source:`{raw.relative_to(ROOT)}/batches/NNNN/per-function.jsonl.gz`,with the
  (evidence/'reader.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
  return snapshot
 
+def status_line(text,line):
+ if re.search(r'^unverified:.*$',text,re.M):return re.sub(r'^unverified:.*$',lambda _:line,text,flags=re.M)
+ marker=next((x for x in text.splitlines()if x.startswith(('All-eBPF closure-complete:','Open-boundary whole image:'))),None)
+ if marker is not None:return text.replace(marker,marker+'\n\n'+line,1)
+ return text.rstrip()+'\n\n'+line+'\n'
+
 def refresh(raw,commit=False):
  with locked(ROOT)as phase:
   out=report_out(raw);snapshot=render(raw,out);status=ROOT/'experiments/wk-whole-kernel/STATUS.md';text=status.read_text()
   link=os.path.relpath(out/'analysis.md',ROOT/'experiments/wk-whole-kernel')
   line=f"unverified: hint-able {snapshot['hint_able']:,} / not hint-able {snapshot['not_hint_able']:,} / unknown {snapshot['unknown']:,}; hint ceiling {snapshot['hint_ceiling']:,} additional (conditional upper bound; later stops censored; {snapshot['completed']:,}/20,965 measured). [Classification]({link})."
-  if re.search(r'^unverified:.*$',text,re.M):text=re.sub(r'^unverified:.*$',lambda _:line,text,flags=re.M)
-  else:
-   marker=next(x for x in text.splitlines()if x.startswith('All-eBPF closure-complete:'));text=text.replace(marker,marker+'\n\n'+line)
-  status.write_text(text)
+  status.write_text(status_line(text,line))
   selected=[str(p.relative_to(ROOT))for p in out_files(out)]+['experiments/wk-whole-kernel/STATUS.md']
   if commit:submit_locked(ROOT,phase,selected)
   return snapshot

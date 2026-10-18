@@ -148,6 +148,13 @@ RT-named-latest-arrivals-data,controller_errors,0
 RT-named-latest-arrivals-data,normal_restored,2
 RT-named-latest-arrivals-data,named_workload_windows,6
 RT-named-latest-arrivals-data,forced_failure_guests,0
+RT-named-percpu-context-20261018-01-data,functions,37
+RT-named-percpu-context-20261018-01-data,entry_byte_checks,185
+RT-named-percpu-context-20261018-01-data,decoded_nonzero_targets,74
+RT-named-percpu-context-20261018-01-data,controller_errors,0
+RT-named-percpu-context-20261018-01-data,normal_restored,37
+RT-named-percpu-context-20261018-01-data,named_workload_windows,6
+RT-named-percpu-context-20261018-01-data,forced_failure_guests,0
 RT-named-runtime-refusal-20261018-01-data-fixed,functions,26
 RT-named-runtime-refusal-20261018-01-data-fixed,entry_byte_checks,130
 RT-named-runtime-refusal-20261018-01-data-fixed,decoded_nonzero_targets,52
@@ -175,6 +182,13 @@ U-allocator-entry-20261018,decoded_nonzero_targets,16
 U-allocator-entry-20261018,controller_errors,0
 U-allocator-entry-20261018,normal_restored,2
 U-allocator-entry-20261018,failure_restored,2
+U-array-access-20261018,functions,10
+U-array-access-20261018,entry_byte_checks,50
+U-array-access-20261018,decoded_nonzero_targets,20
+U-array-access-20261018,controller_errors,0
+U-array-access-20261018,normal_restored,10
+U-array-access-20261018,named_workload_windows,6
+U-array-access-20261018,forced_failure_guests,0
 U-entry-storage-20261018,functions,5
 U-entry-storage-20261018,entry_byte_checks,50
 U-entry-storage-20261018,decoded_nonzero_targets,40

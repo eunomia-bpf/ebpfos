@@ -1,0 +1,5 @@
+operation,operations,observed_unix,scope
+module/emitted-inventory_reused,5740,1792345584.1045318,cumulative P9 operation counters; not unique functions or KVM guests
+module/emitted-inventory_executed,953,1792345584.1045318,cumulative P9 operation counters; not unique functions or KVM guests
+stock_load_reused,4722,1792345584.1045318,cumulative P9 operation counters; not unique functions or KVM guests
+stock_load_executed,184,1792345584.1045318,cumulative P9 operation counters; not unique functions or KVM guests

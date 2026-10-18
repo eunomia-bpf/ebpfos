@@ -5,6 +5,14 @@ from unittest.mock import patch
 import hint_triage as triage
 
 class HintTriage(unittest.TestCase):
+ def test_status_heading_changes_do_not_stop_classification_publication(self):
+  line='unverified: current classification'
+  for text in ['All-eBPF closure-complete: pending\n\nother lane\n','Open-boundary whole image: pending\n\nother lane\n','# renamed status\n\nother lane\n','unverified: stale\n\nother lane\n']:
+   with self.subTest(text=text):
+    got=triage.status_line(text,line)
+    self.assertEqual(got.count(line),1)
+    self.assertIn('other lane',got)
+    self.assertEqual(triage.status_line(got,line),got)
  def test_successor_has_separate_tables_and_dated_control_links(self):
   self.assertEqual(triage.report_out('results/wk-open-image-20261017T055349Z'),triage.OUT)
   successor=triage.report_out('results/wk-open-image-20261018T032107Z')

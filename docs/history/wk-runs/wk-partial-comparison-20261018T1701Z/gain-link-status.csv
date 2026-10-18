@@ -1,0 +1,24 @@
+function,BusyBox,linked_by_name,interpretation
+task_rq_unlock,0,0,name intersection across scoped recipes; not admission or execution of this prefix artifact
+cpu_util_cfs,0,1,name intersection across scoped recipes; not admission or execution of this prefix artifact
+cpu_util_cfs_boost,0,1,name intersection across scoped recipes; not admission or execution of this prefix artifact
+sched_cpu_util,0,1,name intersection across scoped recipes; not admission or execution of this prefix artifact
+task_rq_unlock.4934,0,0,name intersection across scoped recipes; not admission or execution of this prefix artifact
+finish_wait,1,1,name intersection across scoped recipes; not admission or execution of this prefix artifact
+finish_swait,1,1,name intersection across scoped recipes; not admission or execution of this prefix artifact
+perf_ibs_event_update,0,1,name intersection across scoped recipes; not admission or execution of this prefix artifact
+__icl_update_topdown_event,0,1,name intersection across scoped recipes; not admission or execution of this prefix artifact
+intel_perf_event_update_pmc,0,1,name intersection across scoped recipes; not admission or execution of this prefix artifact
+intel_pmu_arch_lbr_xsaves,0,0,name intersection across scoped recipes; not admission or execution of this prefix artifact
+intel_pmu_arch_lbr_xrstors,0,0,name intersection across scoped recipes; not admission or execution of this prefix artifact
+load_gs_index,0,0,name intersection across scoped recipes; not admission or execution of this prefix artifact
+fpu_idle_fpregs,0,0,name intersection across scoped recipes; not admission or execution of this prefix artifact
+arch_scale_freq_tick,1,1,name intersection across scoped recipes; not admission or execution of this prefix artifact
+x86_vector_msi_compose_msg,0,0,name intersection across scoped recipes; not admission or execution of this prefix artifact
+choose_new_asid,1,0,name intersection across scoped recipes; not admission or execution of this prefix artifact
+__flush_tlb_all,0,1,name intersection across scoped recipes; not admission or execution of this prefix artifact
+dup_mm_exe_file,1,1,name intersection across scoped recipes; not admission or execution of this prefix artifact
+apply_workqueue_attrs,0,1,name intersection across scoped recipes; not admission or execution of this prefix artifact
+__kthread_bind_mask,0,1,name intersection across scoped recipes; not admission or execution of this prefix artifact
+printk_parse_prefix,0,0,name intersection across scoped recipes; not admission or execution of this prefix artifact
+note_interrupt,1,1,name intersection across scoped recipes; not admission or execution of this prefix artifact

@@ -7,6 +7,11 @@ def replay(proof):
     source=proof['source_facts'];deps=proof['source_dependencies']
     assert not source['internal_callees']and all(source[k]=='0'for k in ['donor_calls','indirect_calls','asm_sites'])
     assert not deps['callees']and deps['indirect']==deps['assembly']=='0'
+    return replay_bodies(proof)
+
+
+def replay_bodies(proof):
+    """Independently replay emitted-body closure, without source-leaf claims."""
     assert proof['load']['rc']==0 and proof['load']['stage']=='load'
     recipe=proof['verdict_recipe'];assert recipe['object']==proof['load_object_SHA256']
     assert hashlib.sha256(json.dumps(recipe,sort_keys=True,separators=(',',':')).encode()).hexdigest()==proof['verdict_cache_key']

@@ -14,6 +14,34 @@ per-subprogram verifier verdicts separate. No graph-only eligibility result
 can establish compiled closure. Raw receipt andindependent traversal evidence
 are in `results/wk-open-image-20261018T032107Z/source-dependency-frontier*`.
 
+The [emitted-closure audit](../history/wk-runs/wk-emitted-closures-20261018T1733Z/analysis.md)
+checks the actual artifacts of all 3,013 remaining complete source loads and
+establishes 100 more emitted closures, including 23 real helper instances.
+An original source edge can be absent from the emitted graph; do not infer
+source equivalence, an isolated inlining transformation or independent callee
+admission from its absence. Every emitted call still needs a real globally
+admitted body. The 193 first missing-body stops remain dependency-not-compiled,
+with censored per-callee ranking. A preliminary module projection using debug
+source paths omitted header-defined functions (615 scheduler definitions versus
+the canonical cut's 827); module comparisons must use the existing source-unit
+cut, not replace it with a filename filter. Both tables and 106 actual-capsule
+controls remain compressed in the cited raw corpus.
+
+The [same-round entry offers](../history/wk-runs/wk-closure-entry-check-20261018T1737Z/analysis.md)
+emit zero of the 46 not-yet-linked names: actual native text, entry-site and
+ABI refusals remain. The first table reader expected an `id` in every prepared
+refusal and stopped after preparation succeeded. Joining IDs by function name
+from the consumed manifest recovers all 46 rows without rerunning preparation
+or KVM; a source-census ID is not an entry-verdict field.
+
+The [P9 reuse readback](../history/wk-runs/wk-p9-reuse-20261018T174637Z/analysis.md)
+also distinguishes a reader's work from its input's execution: the batch
+audit records `kvm_calls=0` because auditing launches no guest, even when the
+same batch has a numbered real guest export. Its zero cannot count cache-only
+batches. The frozen 130-batch snapshot has 64 numbered guest payload exports;
+their presence is not an exhaustive launch/retry count either. The initial
+prepublication scope error and corrected extracts remain in the cited raw.
+
 The [scoped archive-member readback/CSV](../history/wk-runs/wk-scoped-log-retry-members-20261014.md)
 finds diagnostic JSON members named `ID.log-SIZE` and `ID.level1-log-SIZE`
 beside the numeric final receipts. Counting every `.json` file inflates the

@@ -1,0 +1,5 @@
+scope,original_functions,previous_source_leaf_closures,additional_emitted_closures,combined_emitted_closures,scope_note
+whole image,20965,1481,100,1581,canonical source-unit cut; exact artifact/recipe only; no new linked artifact or native entry credit
+kernel/sched,827,73,5,78,canonical source-unit cut; exact artifact/recipe only; no new linked artifact or native entry credit
+VFS fs/*.c,1684,93,2,95,canonical source-unit cut; exact artifact/recipe only; no new linked artifact or native entry credit
+BusyBox,1012,9,4,13,canonical source-unit cut; exact artifact/recipe only; no new linked artifact or native entry credit

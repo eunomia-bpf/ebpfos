@@ -1,0 +1,47 @@
+function,id,source_emitted_closure_complete,entry_emitted,stage,cause,new_live_links,compiled_entry_calls
+emulate_vsyscall_gp,147,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+release_lbr_buffers,588,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+reserve_lbr_buffers,589,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+x86_pnpbios_disabled,729,1,0,emit,native-entry: outside_live_core_text,0,0
+handle_xfd_event,809,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+alt_reloc_selftest,1200,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+arch_set_user_pkey_access,1407,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+check_system_tsc_reliable,1268,1,0,emit,native-entry: outside_live_core_text,0,0
+proc_pid_arch_status,1421,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+fpu__get_fpstate_size,1383,1,0,emit,native-entry: outside_live_core_text,0,0
+__initstub__kmod_common__505_435_cpu_finalize_pre_userspace7,1494,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+ibt_save,1500,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+ibt_restore,1501,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+update_regset_xstate_info,1437,1,0,emit,native-entry: outside_live_core_text,0,0
+cet_disable,1502,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+bp_init_aperfmperf,1643,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+ap_init_aperfmperf,1659,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+amd_get_dr_addr_mask,1721,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+acpi_processor_init_invariance_cppc,1857,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+task_size_64bit,2474,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+mm_free_global_asid,2518,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+lapic_init_clockevent,2010,1,0,emit,native-entry: outside_live_core_text,0,0
+cpu_cache_invalidate_memregion,2582,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+cpu_cache_has_invalidate_memregion,2583,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+__initstub__kmod_pkeys__345_183_create_init_pkru_value7,2640,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+sched_init_granularity,4454,1,0,emit,native-entry: outside_live_core_text,0,0
+set_sched_topology,4920,1,0,emit,native-entry: outside_live_core_text,0,0
+__initstub__kmod_syscall_common__447_66_trace_init_flags_sys_exitearly,6171,1,0,emit,native-entry: outside_live_core_text,0,0
+__initstub__kmod_syscall_common__445_42_trace_init_flags_sys_enterearly,6172,1,0,emit,native-entry: outside_live_core_text,0,0
+setup_nr_cpu_ids,6757,1,0,emit,native-entry: outside_live_core_text,0,0
+stop_machine_yield,6797,1,0,emit,native-entry: no_entry_trace_site,0,0
+coerce_subreg_to_size_sx,8668,1,0,emit,logical_argument_layout,0,0
+coerce_reg_to_size_sx,8667,1,0,emit,logical_argument_layout,0,0
+__reg_deduce_bounds,8819,1,0,emit,logical_argument_layout,0,0
+tnum_range,9031,1,0,emit,native_omits_used_formal,0,0
+bpf_ebpfos_effect_pkru_read,10167,1,0,native-text-variants,native constant source symbol is missing or ambiguous,0,0
+tnum_step,9056,1,0,emit,native_omits_used_formal,0,0
+bpf_ebpfos_effect_mb,10163,1,0,emit,missing_source_or_native_entry,0,0
+mm_compute_batch_init,11624,1,0,emit,physical_result_register,0,0
+init_file,12916,1,0,emit,logical_argument_layout,0,0
+__clzsi2,15263,1,0,emit,native-entry: no_entry_trace_site,0,0
+lockref_put_return,15105,1,0,emit,native-entry: emitted_native_contract_argument_0,0,0
+__clzdi2,15264,1,0,emit,native-entry: no_entry_trace_site,0,0
+floor_freq_visibility,20064,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+intel_pstate_disable_hwp_interrupt,20130,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,0,0
+reciprocal_value,15454,1,0,emit,native-entry: replacement_result_not_scalar_or_void,0,0
