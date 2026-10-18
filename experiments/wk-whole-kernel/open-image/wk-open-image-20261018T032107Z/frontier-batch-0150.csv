@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+9608,btf_ctx_arg_idx,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9609,btf_type_is_struct_ptr.10428,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9610,btf_param_match_suffix,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",23,23,V
+9611,btf_is_prog_ctx_type,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9612,find_canonical_prog_ctx_type,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9613,btf_is_projection_of,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",13,13,V
+9614,bpf_find_btf_id,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9615,btf_find_by_name_kind,1,not_checked,-22,call_structure: recursive call,,,SC
+9616,__register_bpf_struct_ops,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9617,btf_type_str,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),101,101,V
+9618,btf_type_is_void,1,admitted,0,,,,
+9619,btf_is_vmlinux,1,admitted,0,,,,
+9620,btf_nr_types,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,162,162,U
+9621,btf_named_start_id,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,125,125,U
+9622,btf_base_btf,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),7,7,V
+9623,btf_name_by_offset,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,55,55,U
+9624,btf_is_module,1,rejected,-22,other: kernel function strcmp args## pointer type INT char is not supported,12,12,V
+9625,btf_type_resolve_ptr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9626,btf_type_resolve_func_ptr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9627,btf_str_by_offset,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,55,55,U
+9628,btf_type_is_i32,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9629,__btf_type_int_is_regular,1,not_checked,-22,other: # type=scalar expected=fp,,8,V
+9630,btf_type_is_i64,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9631,btf_type_is_primitive,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9632,btf_member_is_reg_int,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9633,btf_type_id_size,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9634,btf_type_nosize_or_null,1,admitted,0,,,,
+9635,btf_get_name,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),8,8,V
+9636,btf_header,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),8,8,V
+9637,btf_set_base_btf,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,9,9,V
+9638,btf_resolve_size,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9639,__btf_resolve_size,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9640,btf_find_next_decl_tag,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",32,32,V
+9641,btf_find_decl_tag_value,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9642,btf_parse_fields,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9643,btf_find_struct_field,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9644,btf_find_field_one,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9645,btf_find_dtor_kfunc,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,421,421,U
+9646,btf_parse_graph_root,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,8,V
+9647,btf_field_cmp.10642,1,admitted,0,,,,
+9648,btf_repeat_fields,1,admitted,-13,,,179,
+9649,btf_find_kptr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9650,btf_find_graph_root,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9651,btf_check_and_fixup_fields,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,530,530,U
+9652,btf_is_kernel,1,admitted,0,,,,
+9653,btf_find_struct_meta,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,411,411,U
+9654,get_kern_ctx_btf_id,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9655,btf_parse_vmlinux,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9656,btf_parse_hdr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9657,btf_parse_str_sec,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9658,btf_check_all_metas,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9659,btf_check_type_tags,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9660,btf_check_sorted,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+9661,btf_alloc_id,1,rejected,-22,ownership: # must be referenced or trusted,26,26,U
+9662,btf_verifier_log,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,V
+9663,btf_enum64_check_meta,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9664,btf_df_resolve,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9665,btf_enum_check_member,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9666,btf_enum_check_kflag_member,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9667,btf_enum_log,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9668,btf_enum64_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9669,btf_show_start_type,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9670,btf_show_name,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9671,btf_show,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,51,51,V
