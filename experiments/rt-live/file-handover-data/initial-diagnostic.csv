@@ -1,0 +1,4 @@
+role,errors,child_rows,failed_child_rows,passing_handover_cases,primary_credit,scope
+original,0,7972,0,8,0,initial default pthread-stack cohort;later exit test failure in probe-free boot
+compiled,0,7972,0,8,0,initial default pthread-stack cohort;later exit test failure in probe-free boot
+leases,8,7972,8,8,0,initial default pthread-stack cohort;later exit test failure in probe-free boot

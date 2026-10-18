@@ -1,0 +1,6 @@
+stage,live,expected,checks,errors
+selected-no-parent-producers-or-observers,41,41,41,0
+inverse-complete-selection-not-dispatched,41,41,41,0
+inverse-complete-native-selected-reply-lost,41,41,41,0
+first-native-peer-selected,31,31,41,0
+both-native-tasks-live,0,0,41,0

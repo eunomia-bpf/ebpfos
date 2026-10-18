@@ -1,0 +1,4 @@
+path,bytes,sha256,members,CRC
+results/rt-file-handover-20261018-01/inputs.zip,12614253,0e028dcb42748f196856c613154e5cfc6ade294a3e2d34d2885c3ae2755a52be,1609,passed
+results/rt-file-handover-20261018-01/outputs.zip,1113051,a1af5d3a5ec7f9f19f06cdeb9b8d3f14dd0878f0058aa275860d9ed87c2bde4e,1302,passed
+results/rt-file-handover-20261018-01/initial-cached-stack/inputs.zip,3115035,ef3e97db19ce0dec306d3556a10b85ca279903a890905ca1ee77e1ad780be5a3,4,passed

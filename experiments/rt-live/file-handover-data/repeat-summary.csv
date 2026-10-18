@@ -1,0 +1,2 @@
+role,errors,functional_rows,native_equal_rows,excluded_controls,handover_cases,exit_lifecycle_cases,graph_checks,scope
+leases-repeat,0,8020,7894,126,8,32,205,same-binary probe-free repeat;separate from three primary canonical arms

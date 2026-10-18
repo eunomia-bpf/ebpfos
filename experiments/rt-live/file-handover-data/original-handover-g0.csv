@@ -1,0 +1,5 @@
+group,iteration,main_tid,helper_tid,blocked,bpf_stack,trial_present,helper_present,rollback_present,helper_byte,shared_byte,joined,pass
+0,0,57,60,1,0,0,4,4,120,120,1,1
+0,1,57,62,1,0,0,4,4,120,120,1,1
+0,2,57,64,1,0,0,4,4,120,120,1,1
+0,3,57,66,1,0,0,4,4,120,120,1,1

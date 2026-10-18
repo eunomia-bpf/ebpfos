@@ -1,0 +1,2 @@
+guest_kernel_log,static_symbol,instruction,IP,failure_address,root_cause
+"demo[74]: segfault at 0 ip 00000000006fcfec sp 00007f5274440a48 error 6 in demo[2fcfec,401000+391000] likely on CPU 1 (core 1, socket 0)",__memcpy_avx_unaligned_erms,"vmovdqu %xmm0,(%rdi)",0x6fcfec,0x0,unresolved;no call stack;stack-cache interaction is a hypothesis;explicit stacks isolate fixture state

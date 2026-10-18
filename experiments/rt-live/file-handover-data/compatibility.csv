@@ -1,0 +1,8 @@
+obligation,contract,evidence_and_limit
+representation,"same source Linux layouts,BTF prototypes and typed storage;conditional MAP_POPULATE addition already checked",78 prior execution inputs byte-identical;31 exports per immutable view
+synchronization_lock_order,Linux mmap/file/exit locking remains native behind checked calls;controller uses release/acquire rendezvous,helper parked at actual old pause before main switch;shared inode byte writes visible through main mappings;not inferred global lock-order proof
+ownership_lifetimes,view selection is per calling task;clone inherits its own old lease;main owns trial/backup descriptors,old helper executes after main changes selection;helper joins before explicit stack unmap;41 target graphs eventually retire
+callbacks,existing native Linux allocator/file algorithms and policies retained;no new callback adapter,eager adds MAP_POPULATE only for PROT_READ/MAP_SHARED;demand leaves flags;not two independent stateful algorithms
+in_flight_calls,switch current at native bpf syscall boundary;never reclaim sibling selected pause frame,8 old-frame/main-trial overlaps per final boot;PTEs show main candidate and helper old behavior
+migration_rollback,no layout change;code rollback keeps committed shared file effects,main PTE behavior returns to old policy;helper write survives;prior partial file inverse/lost-reply regressions pass;no process-death recovery
+known_failure,initial probe-free exit test segfault unresolved;bounded final result uses explicitly owned handover stacks,three initial boots retained with0 primary credit;four final boots pass;no causal stack-cache fix or generalPoC5/6 acceptance claimed

@@ -876,3 +876,15 @@ The [October18 native static-call pair/CSVs](../../experiments/p-asm-files/stati
 The [October18 native-binding class scope/CSVs](../../experiments/p-asm-files/binding-class-20261018/analysis.md) catches a prose-only cutoff error:the immutable scope and counts include WK batch0111/7,168 completed functions,while the first analysis and commit message hardcode0110. Correct the prose from the frozen counts;the1,417 observed roots,1,178 selected callers and all input/relocation records are unchanged. A running frontier is not a frozen cutoff.
 
 The [October18 iterator-failure class](../../experiments/u-imports/null-iterator-exits-20261018/analysis.md) catches an inactive candidate: the frozen pipeline loads `null-checks.so`, while the first setup replaced `null.so`. Its 32 identical KVM object loads receive no candidate credit. Inspect the actual compressed pass command, bind both plugins at the path it names, and rerun the complete scoped class: 53 distinct loads establish 21 advances and 11 admissions without losses. A filename chosen by the test setup does not establish which compiler ran.
+
+## Policy handover cohort boundary, 2026-10-18
+
+The [RT sibling handover/CSVs](../../experiments/rt-live/file-handover-analysis.md)
+retain an initial probe-free userspace memcpy segfault in a later fork/exit
+case, even though all handover checks passed. Explicitly owned guarded helper
+stacks isolate reusable pthread-stack state and four final boots pass. The
+initial exact source/binary and all three outputs remain outside the primary
+comparison. There is no crash call stack or established cause: a stack-cache
+interaction is a hypothesis, not a causal fix inferred from passing reruns.
+The canonical reader covers only its three primary arms; separate diagnostic
+and repeat tables account for the other four real boots.

@@ -1,0 +1,9 @@
+role,group,round,kind,result,expected,pass
+leases,0,64,exit-status,-1,17,0
+leases,0,64,exit-thread-observed,0,1,0
+leases,0,64,threadbase-helper-inherited,0,1,0
+leases,0,64,threadbase-helper-private,0,1,0
+leases,0,64,threadbase-main-private,0,1,0
+leases,0,64,exit-thread-identity,-1,0,0
+leases,0,64,exit-thread-shared-byte,-1,81,0
+leases,0,64,exit-contract,0,1,0

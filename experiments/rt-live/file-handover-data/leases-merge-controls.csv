@@ -1,0 +1,7 @@
+group,kind,result,expected,pass
+0,duplicate-sources,-76,-76,1
+0,duplicate-updates,-76,-76,1
+0,invalid-native-function,-22,-22,1
+1,duplicate-sources,-76,-76,1
+1,duplicate-updates,-76,-76,1
+1,invalid-native-function,-22,-22,1

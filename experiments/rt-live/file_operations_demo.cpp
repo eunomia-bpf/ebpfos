@@ -12,6 +12,7 @@
 #include <linux/falloc.h>
 #include <pthread.h>
 #include <asm/prctl.h>
+#include "file_handover.h"
 struct SplitShared {
  std::atomic<unsigned> start{0},selected[2]{{0},{0}},sources_closed{0},split{0},resize_ready[2]{{0},{0}},shrunk{0},fault_checked[2]{{0},{0}},grown{0};
  std::atomic<unsigned> selection_stage{0},suspend_ready[2]{{0},{0}},exits_done[2]{{0},{0}};
@@ -89,6 +90,8 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
  if(!g){check(0,"unshare-files",syscall(SYS_unshare,CLONE_FILES),0);s->split.store(1);}else if(!split_await([&]{return s->split.load();}))return 25;
  check(0,"owner-initialize",compiled?rt_task_view_owner_init(&owner,manager.object):0,0);
  check(0,"owner-select",compiled?rt_task_view_owner_choose(&owner,manager.object,derived[g]):0,0);
+ int handover_candidate=compiled?fcntl(derived[1-g],F_DUPFD_CLOEXEC,0):-1;
+ check(0,"handover-candidate",compiled?handover_candidate>=0:1,1);
  component.close_producers();for(int i=0;i<2;++i)if(derived[i]>=0)::close(derived[i]);close(parent);s->sources_closed.fetch_add(1);
  if(!split_await([&]{return s->sources_closed.load()==2;}))return 24;
  errno=0;long paused=syscall(SYS_pause);check(0,"pause-interrupted",paused==-1&&errno==EINTR,1);
@@ -101,6 +104,8 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
  // Exercise their actual entries without claiming enabled port-I/O support.
  errno=0;check(0,"threadbase-ioperm-disabled",syscall(SYS_ioperm,0,0,0)==-1&&errno==ENOSYS,1);
  errno=0;check(0,"threadbase-iopl-disabled",syscall(SYS_iopl,0)==-1&&errno==ENOSYS,1);
+ split_handover(g,backing,compiled,manager.object,&owner,handover_candidate,check);
+ if(handover_candidate>=0)::close(handover_candidate);
  unsigned long initial=policy_query();check(0,"initial-policy",initial,0);unsigned long policy=g?0:uname26;
  struct stat a{},b{};if(fstat(backing,&a)||fstat(original,&b))return 26;
  for(unsigned round=0;round<split_rounds;++round){
@@ -152,7 +157,7 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
  // Exercise both noreturn contracts on a real multithreaded child. Raw
  // exit kills only the helper thread;exit_group kills a blocked helper too.
  std::ofstream exits("/output/exit-callers-g"+std::to_string(g)+".csv");
- exits<<"group,kind,iteration,pid,tid,expected_status,status,joined,main_survived,thread_asleep,bpf_stack,identity,byte,gs_inherited,gs_changed,main_gs_kept,pass\n";
+ exits<<"group,kind,iteration,pid,tid,expected_status,status,joined,main_survived,thread_asleep,bpf_stack,identity,byte,gs_inherited,gs_changed,main_gs_kept,wait_status,signal,pass\n";
  for(unsigned kind=0;kind<2;++kind)for(unsigned i=0;i<8;++i){
   auto *r=new(mmap(nullptr,sizeof(ExitReceipt),PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0))ExitReceipt{};
   r->kind=kind;r->backing=backing;r->expected_gs=desired_gs;r->offset=1024+g*64+kind*16+i;unsigned char value=80+g*32+kind*8+i;
@@ -177,7 +182,7 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
   unsigned char after=0;check(split_rounds,"exit-effect-read",pread(backing,&after,1,r->offset),1);check(split_rounds,"exit-effect-persists",after,value);
   check(split_rounds,"exit-keeps-shared-offset",lseek(backing,0,SEEK_CUR),split_rounds);
   bool ok=reaped&&WIFEXITED(status)&&WEXITSTATUS(status)==expected_status&&r->ready.load()&&r->identity==0&&r->byte==value&&(kind?r->asleep:r->joined&&r->main_survived)&&(!kind||r->bpf_stack==int(compiled));
-  exits<<g<<','<<(kind?"exit_group":"exit")<<','<<i<<','<<child<<','<<r->tid<<','<<expected_status<<','<<(reaped&&WIFEXITED(status)?WEXITSTATUS(status):-1)<<','<<r->joined<<','<<r->main_survived<<','<<r->asleep<<','<<r->bpf_stack<<','<<r->identity<<','<<r->byte<<','<<r->gs_inherited<<','<<r->gs_changed<<','<<r->main_gs_kept<<','<<ok<<'\n';exits.flush();
+  exits<<g<<','<<(kind?"exit_group":"exit")<<','<<i<<','<<child<<','<<r->tid<<','<<expected_status<<','<<(reaped&&WIFEXITED(status)?WEXITSTATUS(status):-1)<<','<<r->joined<<','<<r->main_survived<<','<<r->asleep<<','<<r->bpf_stack<<','<<r->identity<<','<<r->byte<<','<<r->gs_inherited<<','<<r->gs_changed<<','<<r->main_gs_kept<<','<<status<<','<<(reaped&&WIFSIGNALED(status)?WTERMSIG(status):0)<<','<<ok<<'\n';exits.flush();
   munmap(r,sizeof(ExitReceipt));
  }
  // Every child write must finish before either process captures a full-file
