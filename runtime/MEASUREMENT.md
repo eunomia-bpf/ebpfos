@@ -54,7 +54,7 @@ every actual job, command and summary; timing sources are never mixed.
 Application-owned inner timing tables may be retained separately. Command
 walls are not isolated switch pauses, and syscall/application measurements
 are not an ordinary inner-function binding price. Probe-free and observed
-arms stay separate; per-process selection is not provided by this client.
+arms stay separate. The default scope is global; task selection is described below.
 
 The common reader `python3 tools/rt.py measure report --raw RAW --out TABLES` consumes the
 standard `component_run.guest` output under `RAW/kvm/` and the exact plan from
@@ -62,6 +62,10 @@ standard `component_run.guest` output under `RAW/kvm/` and the exact plan from
 job counts/results, acknowledged active sets and entry-byte receipts, then
 extracts paired application and command-cost tables. Workload-specific
 differential checks remain in the workload reader.
+
+Long extracts are numbered `NAME-01.csv`, `NAME-02.csv`, and so on, each at
+most 1 MB. Small extracts keep `NAME.csv`. `runtime.measurement.table_rows`
+reads either representation in row order; the compressed raw retains all rows.
 
 [First real KVM use and bounded costs](../experiments/eval/named-measure/analysis.md):
 the already-linked munmap entry, unchanged libsodium and a syscall control.
@@ -154,6 +158,11 @@ or per-process compatibility result. Functional workload checks and native-entry
 byte decoding accompany the generic measurement tables.
 
 Set workload-plan `"scope":"task"` to measure the existing caller-task service.
+Its current backend selects actual, unaliased syscall-table exports. A helper
+that is globally linked may still be unavailable in task scope: the retained
+`is_mergeable_anon_vma` trial loads its object, then refuses cold linking because
+the native function is outside that table. No candidate workload or pricing arm
+runs after that refusal. [Evidence and limits](../experiments/eval/framework-task-crypto/analysis.md).
 The client sends workloads through its public `exec` operation,so the service's
 forked children inherit the selected immutable view. It never selects a view in
 the measurement client itself. `"native_peer":true` concurrently launches the

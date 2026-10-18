@@ -1,0 +1,3 @@
+stage,elapsed_ns,clock,scope
+native-before,272834072826,CLOCK_MONOTONIC_RAW,complete launch/export wall; not a switch pause
+counted,13264983197,CLOCK_MONOTONIC_RAW,complete launch/export wall; not a switch pause

@@ -1,4 +1,5 @@
 function,id,source,scheduler,VFS_core,BusyBox,kind,source_ids
+ZSTD_freeDStream,15662,kernel-src/lib/zstd/decompress/zstd_decompress.c,False,False,False,other module,P-binding-latest-20261018
 __UNIQUE_ID_nvidia_force_enable_hpet_379,1155,kernel-src/arch/x86/kernel/quirks.c,False,False,False,other module,P-binding-class-20261018
 __UNIQUE_ID_nvidia_force_enable_hpet_381,1154,kernel-src/arch/x86/kernel/quirks.c,False,False,False,other module,P-binding-class-20261018
 __UNIQUE_ID_nvidia_force_enable_hpet_383,1153,kernel-src/arch/x86/kernel/quirks.c,False,False,False,other module,P-binding-class-20261018
@@ -117,7 +118,11 @@ _parse_integer_limit,15414,kernel-src/lib/kstrtox.c,False,False,False,other modu
 _perf_event_refresh,10522,kernel-src/kernel/events/core.c,False,False,False,other module,P-binding-tail-20261018
 _perf_event_reset,10587,kernel-src/kernel/events/core.c,False,False,False,other module,P-binding-tail-20261018
 account_pipe_buffers,13087,kernel-src/fs/pipe.c,False,True,False,other module,WK-ready-entry-round4
+acpi_decode_space,16219,kernel-src/drivers/acpi/resource.c,False,False,False,other module,P-binding-latest-20261018
+acpi_dev_resource_io,16214,kernel-src/drivers/acpi/resource.c,False,False,False,other module,P-binding-latest-20261018
 acpi_ec_start,16284,kernel-src/drivers/acpi/ec.c,False,False,False,other module,P-variadic-bulk-20261018
+acpi_ev_finish_gpe,16536,kernel-src/drivers/acpi/acpica/evgpe.c,False,False,False,other module,P-binding-latest-20261018
+acpi_hw_read_port,16771,kernel-src/drivers/acpi/acpica/hwvalid.c,False,False,False,other module,P-binding-latest-20261018
 acpi_reboot,16007,kernel-src/drivers/acpi/reboot.c,False,False,False,other module,P-variadic-bulk-20261018
 acpi_reconfig_notifier_register,16125,kernel-src/drivers/acpi/scan.c,False,False,False,other module,U-ownership-extension-20261017
 acpi_reconfig_notifier_unregister,16124,kernel-src/drivers/acpi/scan.c,False,False,False,other module,U-ownership-extension-20261017
@@ -221,6 +226,7 @@ core_get_scaling,20139,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,Fal
 core_get_val,20141,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-gap-batch-02
 core_kernel_text,3591,kernel-src/kernel/extable.c,False,False,False,other module,RT-gap-reserved-01
 core_pmu_enable_event,484,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,P-binding-class-20261018
+cppc_perf_ctrs_in_pcc,17412,kernel-src/drivers/acpi/cppc_acpi.c,False,False,False,other module,P-binding-latest-20261018
 cpu_clock_event_add,10688,kernel-src/kernel/events/core.c,False,False,False,other module,P-binding-tail-20261018
 cpu_clock_event_del,10689,kernel-src/kernel/events/core.c,False,False,False,other module,P-binding-tail-20261018
 cpu_clock_event_init,10687,kernel-src/kernel/events/core.c,False,False,False,other module,P-binding-tail-20261018
@@ -275,6 +281,7 @@ dmi_setup,1028,kernel-src/include/linux/dmi.h,False,False,False,other module,RT-
 do_flush_tlb_all,2524,kernel-src/arch/x86/mm/tlb.c,False,False,False,other module,P-binding-class-20261018
 do_proc_uint_conv_pipe_maxsz,13083,kernel-src/fs/pipe.c,False,True,False,other module,WK-ready-entry-round7
 do_timer,6455,kernel-src/kernel/time/timekeeping.c,False,False,False,other module,P-binding-class-20261018
+do_trace_rdpmc,15822,kernel-src/arch/x86/lib/msr.c,False,False,False,other module,P-binding-latest-20261018
 driver_deferred_probe_check_state,18708,kernel-src/drivers/base/dd.c,False,False,False,other module,P-variadic-bulk-20261018
 drivers_autoprobe_store,18662,kernel-src/drivers/base/bus.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
 dummy_cmp,7490,kernel-src/kernel/trace/trace_stat.c,False,False,False,other module,RT-gap-reserved-01
@@ -309,11 +316,13 @@ event_trigger_empty_param,7863,kernel-src/kernel/trace/trace_events_trigger.c,Fa
 event_trigger_init,7858,kernel-src/kernel/trace/trace_events_trigger.c,False,False,False,other module,RT-gap-reserved-02
 exit_to_user_mode_loop,6143,kernel-src/kernel/entry/common.c,False,False,False,other module,RT-gap-reserved-02
 f_stop,7714,kernel-src/kernel/trace/trace_events.c,False,False,False,other module,RT-gap-reserved-02
+file_seek_cur_needs_f_lock,13602,kernel-src/fs/file.c,False,True,False,other module,RT-named-file-abi-data
 fileattr_fill_flags,14401,kernel-src/fs/file_attr.c,False,True,False,other module,WK-ready-entry-round4
 fileattr_fill_xflags,14400,kernel-src/fs/file_attr.c,False,True,False,other module,WK-ready-entry-round4
 fill_mg_cmtime,13005,kernel-src/fs/stat.c,False,True,False,other module,P-binding-next-20261018;P-live-prototype-bulk-20261018
 flush_tlb_one_kernel,2529,kernel-src/arch/x86/mm/tlb.c,False,False,False,other module,P-binding-class-20261018
 folio_invalidate,11228,kernel-src/mm/truncate.c,False,False,False,other module,U-object-layout-application-20261017
+folio_mark_dirty_lock,11074,kernel-src/mm/page-writeback.c,False,False,False,other module,RT-named-file-arrivals-data
 force_hpet_resume,1169,kernel-src/arch/x86/kernel/quirks.c,False,False,False,other module,P-variadic-bulk-20261018
 fpid_stop,6994,kernel-src/kernel/trace/ftrace.c,False,False,False,other module,RT-gap-reserved-02
 fpstate_init_user,1353,kernel-src/arch/x86/kernel/fpu/core.c,False,False,False,other module,U-field-writer-spans-20261017
@@ -341,7 +350,9 @@ ftrace_sync_ipi,6908,kernel-src/kernel/trace/ftrace.c,False,False,False,other mo
 fwnode_link_add,18611,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
 g_stop,7010,kernel-src/kernel/trace/ftrace.c,False,False,False,other module,RT-gap-reserved-02
 generic_atomic_write_valid,12862,kernel-src/fs/read_write.c,False,True,False,other module,WK-ready-entry-round3
+generic_file_open,12785,kernel-src/fs/open.c,False,True,False,other module,RT-named-file-abi-data
 generic_file_readonly_mmap_prepare,10901,kernel-src/mm/filemap.c,False,False,False,other module,P-binding-tail-20261018
+generic_file_rw_checks,12845,kernel-src/fs/read_write.c,False,True,False,other module,RT-named-file-abi-data
 generic_fill_statx_atomic_writes,13013,kernel-src/fs/stat.c,False,True,False,other module,WK-ready-entry-round4
 generic_fill_statx_attr,13012,kernel-src/fs/stat.c,False,True,False,other module,WK-ready-entry-round4
 generic_read_dir,13922,kernel-src/fs/libfs.c,False,True,False,other module,WK-entry-abi-refresh
@@ -356,6 +367,10 @@ hex_to_bin,15406,kernel-src/lib/hexdump.c,False,False,False,other module,RT-gap-
 hid_compare_device_paths,20332,kernel-src/drivers/hid/hid-core.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
 hid_hw_close,20329,kernel-src/drivers/hid/hid-core.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
 hid_hw_open,20328,kernel-src/drivers/hid/hid-core.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
+hmac_sha224,15480,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018
+hmac_sha224_final,15479,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018
+hmac_sha256,15475,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018
+hmac_sha256_final,15474,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018
 hpet_readl,2291,kernel-src/arch/x86/kernel/hpet.c,False,False,False,other module,RT-gap-reserved-02
 hw_breakpoint_add,10752,kernel-src/kernel/events/hw_breakpoint.c,False,False,False,other module,P-binding-tail-20261018
 hw_breakpoint_del,10753,kernel-src/kernel/events/hw_breakpoint.c,False,False,False,other module,P-binding-tail-20261018
@@ -397,6 +412,7 @@ intel_pmu_set_period,468,kernel-src/arch/x86/events/intel/core.c,False,False,Fal
 intel_pmu_setup_lbr_filter,598,kernel-src/arch/x86/events/intel/lbr.c,False,False,False,other module,WK-open-entry-wave
 intel_pmu_v6_addr_offset,393,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,RT-gap-reserved-02
 intel_tfa_commit_scheduling,371,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,P-binding-class-20261018
+intlog10,15440,kernel-src/lib/math/int_log.c,False,False,False,other module,P-binding-latest-20261018
 ioapic_suspend,2167,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,other module,P-binding-class-20261018
 iomem_is_exclusive,3077,kernel-src/kernel/resource.c,False,False,False,other module,P-binding-class-20261018
 ioport_unmap,15508,kernel-src/lib/iomap.c,False,False,False,other module,RT-gap-reserved-02
@@ -420,6 +436,7 @@ jiffies_64_to_clock_t,6211,kernel-src/kernel/time/time.c,False,False,False,other
 k_lock,17927,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,other module,RT-gap-batch-04
 k_lowercase,17928,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,other module,P-variadic-bulk-20261018
 kernel_text_address,3593,kernel-src/kernel/extable.c,False,False,False,other module,P-binding-class-20261018
+kernfs_break_active_protection,14866,kernel-src/fs/kernfs/dir.c,False,False,False,other module,P-binding-latest-20261018
 kstrtobool,15432,kernel-src/lib/kstrtox.c,False,False,False,other module,RT-gap-reserved-02
 kstrtoint,15430,kernel-src/lib/kstrtox.c,False,False,False,other module,RT-gap-reserved-02
 kstrtos16,15426,kernel-src/lib/kstrtox.c,False,False,False,other module,RT-gap-reserved-02
@@ -444,6 +461,8 @@ lapic_timer_broadcast,2014,kernel-src/arch/x86/kernel/apic/apic.c,False,False,Fa
 lapic_timer_set_oneshot,2013,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,other module,P-binding-class-20261018
 lapic_timer_set_periodic,2012,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,other module,P-binding-class-20261018
 lbr_from_signext_quirk_wr,582,kernel-src/arch/x86/events/intel/lbr.c,False,False,False,other module,RT-gap-reserved-02
+lcm,15438,kernel-src/lib/math/lcm.c,False,False,False,other module,P-binding-latest-20261018
+lcm_not_zero,15437,kernel-src/lib/math/lcm.c,False,False,False,other module,P-binding-latest-20261018
 lock_device_hotplug,18640,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-04
 lock_device_hotplug_sysfs,18492,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-04
 lock_vector_lock,2103,kernel-src/arch/x86/kernel/apic/vector.c,False,False,False,other module,RT-gap-batch-04
@@ -497,6 +516,8 @@ perf_output_end,10715,kernel-src/kernel/events/ring_buffer.c,False,False,False,o
 perf_swevent_event,10402,kernel-src/kernel/events/core.c,False,False,False,other module,U-write-once-fields-20261018;WK-local-atomic-followup
 pfnmap_untrack,2632,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,other module,P-binding-class-20261018
 pipe_double_lock,13086,kernel-src/fs/pipe.c,False,True,False,other module,U-object-writers-20261018
+pipe_lock,13076,kernel-src/fs/pipe.c,False,True,True,other module,RT-named-file-abi-data;RT-named-file-arrivals-data
+pipe_unlock,13075,kernel-src/fs/pipe.c,False,True,True,other module,RT-named-file-abi-data;RT-named-file-arrivals-data
 platform_dev_attrs_visible,18809,kernel-src/drivers/base/platform.c,False,False,False,other module,RT-gap-batch-04
 platform_device_unregister,18813,kernel-src/drivers/base/platform.c,False,False,False,other module,RT-gap-batch-05
 platform_driver_unregister,18812,kernel-src/drivers/base/platform.c,False,False,False,other module,RT-gap-batch-05
@@ -624,6 +645,10 @@ serio_unregister_port,19177,kernel-src/drivers/input/serio/serio.c,False,False,F
 set_named_trigger_data,7879,kernel-src/kernel/trace/trace_events_trigger.c,False,False,False,other module,RT-gap-reserved-03
 set_origin,17997,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-gap-batch-05
 sg_miter_stop,15164,kernel-src/lib/scatterlist.c,False,False,False,other module,RT-gap-reserved-03
+sha224,15468,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018
+sha224_final,15467,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018
+sha256,15465,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018
+sha256_final,15464,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018
 shmem_show_options,11454,kernel-src/mm/shmem.c,False,False,False,other module,P-variadic-bulk-20261018
 shrinker_register,11370,kernel-src/mm/shrinker.c,False,False,False,other module,P-variadic-bulk-20261018
 simple_ioremap_prepare,12030,kernel-src/mm/memory.c,False,False,False,other module,U-field-writer-spans-20261017
@@ -638,6 +663,7 @@ speculation_ctrl_update_current,1304,kernel-src/arch/x86/kernel/process.c,False,
 srso_alias_return_thunk,1612,kernel-src/arch/x86/include/asm/nospec-branch.h,False,False,False,other module,RT-gap-reserved-03
 srso_return_thunk,1613,kernel-src/arch/x86/include/asm/nospec-branch.h,False,False,False,other module,RT-gap-reserved-03
 start_poll_synchronize_rcu_expedited_full,5830,kernel-src/kernel/rcu/tree_exp.h,False,False,False,other module,P-binding-class-20261018
+start_tty,17651,kernel-src/drivers/tty/tty_io.c,False,False,False,other module,P-binding-latest-20261018
 super_trylock_shared,12938,kernel-src/fs/super.c,False,True,False,other module,WK-ready-entry-round4
 switching_from_fair,4475,kernel-src/kernel/sched/fair.c,True,False,False,scheduler logic and initialization,U-object-layout-application-20261017
 sync_fs_one_sb,14201,kernel-src/fs/sync.c,False,True,False,other module,U-object-layout-application-20261017
@@ -749,7 +775,10 @@ uuid_is_valid,15193,kernel-src/lib/uuid.c,False,False,False,other module,RT-gap-
 vfs_fileattr_get,14399,kernel-src/fs/file_attr.c,False,True,False,other module,U-object-layout-application-20261017
 vfs_get_fsid,14243,kernel-src/fs/statfs.c,False,True,False,other module,P-binding-next-20261018;P-live-prototype-bulk-20261018
 vfs_listxattr,13831,kernel-src/fs/xattr.c,False,True,False,other module,U-object-layout-application-20261017
+vfs_setpos,12836,kernel-src/fs/read_write.c,False,True,False,other module,RT-named-file-abi-data
 vfsmount_to_propagation_flags,13628,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
+vgacon_cursor,15863,kernel-src/drivers/video/console/vgacon.c,False,False,False,other module,P-binding-latest-20261018
+vgacon_resize,15869,kernel-src/drivers/video/console/vgacon.c,False,False,False,other module,P-binding-latest-20261018
 vm_area_unmap_pages,12358,kernel-src/mm/vmalloc.c,False,False,False,other module,P-binding-next-20261018
 vma_mmu_pagesize,12428,kernel-src/mm/vma.c,False,False,False,other module,U-object-layout-application-20261017
 vunmap_range,12354,kernel-src/mm/vmalloc.c,False,False,False,other module,P-binding-next-20261018

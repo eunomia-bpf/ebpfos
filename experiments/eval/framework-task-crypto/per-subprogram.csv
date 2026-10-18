@@ -1,0 +1,6 @@
+file,function,subprogram,whole_object_loaded,own_body_admitted,scope
+candidate2.verifier.gz,__wk_load_component,,1,0,named universal messages only; object load is not independent root admission
+candidate2.verifier.gz,is_mergeable_anon_vma,,1,0,named universal messages only; object load is not independent root admission
+candidate2.verifier.gz,__ebpfos_read_64_a8,,1,0,named universal messages only; object load is not independent root admission
+candidate2.verifier.gz,__ebpfos_read_64_a64,,1,0,named universal messages only; object load is not independent root admission
+candidate2.verifier.gz,__ebpfos_read_64_a8_volatile,4,1,1,named universal messages only; object load is not independent root admission

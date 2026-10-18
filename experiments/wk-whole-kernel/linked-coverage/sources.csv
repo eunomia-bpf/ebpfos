@@ -11,6 +11,8 @@ RT-gap-reserved-01,RT,results/rt-link-gap-20261018-01/reserved-01,experiments/rt
 RT-gap-reserved-02,RT,results/rt-link-gap-20261018-01/reserved-02,experiments/rt-live/link-gap-data/reserved-02/functions.csv,experiments/rt-live/link-gap-analysis.md,108,0,108,2,0,0,0
 RT-gap-reserved-03,RT,results/rt-link-gap-20261018-01/reserved-03,experiments/rt-live/link-gap-data/reserved-03/functions.csv,experiments/rt-live/link-gap-analysis.md,93,0,93,0,0,0,0
 RT-gap-reserved-05,RT,results/rt-link-gap-20261018-01/reserved-05,experiments/rt-live/link-gap-data/reserved-05/functions.csv,experiments/rt-live/link-gap-analysis.md,18,0,18,0,0,0,0
+RT-named-file-abi-data,RT,results/rt-file-abi-20261018-01,experiments/rt-live/file-abi-data/live/functions.csv,experiments/rt-live/file-abi-analysis.md,6,0,6,0,6,2,0
+RT-named-file-arrivals-data,RT,results/rt-file-arrivals-20261018-01,experiments/rt-live/file-arrivals-data/live/functions.csv,experiments/rt-live/file-arrivals-analysis.md,3,2,1,0,2,2,0
 U-allocator-entry-20261018,U,results/u-record-pointer-choices-20261018,experiments/u-imports/allocator-entry-20261018/live/functions.csv,experiments/u-imports/allocator-entry-20261018/analysis.md,2,1,1,0,0,2,0
 U-entry-storage-20261018,U,results/u-entry-storage-20261018,experiments/u-imports/entry-storage-20261018/live/functions.csv,experiments/u-imports/entry-storage-20261018/analysis.md,5,5,0,2,0,2,0
 U-field-storage-layout-20261017,U,results/u-field-layout-20261017,experiments/u-imports/field-storage-layout-20261017/live/functions.csv,experiments/u-imports/field-storage-layout-20261017/analysis.md,32,32,0,0,0,0,0
@@ -46,6 +48,7 @@ WK-ready-entry-round7,WK,results/wk-ready-entry-round7-20261017T213730Z,experime
 WK-ready-mm,WK,results/wk-ready-mm-20261017T172339Z,experiments/wk-whole-kernel/ready-mm/live/functions.csv,experiments/wk-whole-kernel/ready-mm/analysis.md,9,9,0,0,0,0,0
 WK-ready-scheduler,WK,results/wk-ready-scheduler-20261017T153719Z,experiments/wk-whole-kernel/ready-scheduler/live/functions.csv,experiments/wk-whole-kernel/ready-scheduler/analysis.md,1,1,0,0,0,1,0
 P-binding-class-20261018,P,results/p-binding-class-20261018,experiments/p-asm-files/binding-class-20261018/live/functions.csv,experiments/p-asm-files/binding-class-20261018/analysis.md,143,7,136,10,0,8,0
+P-binding-latest-20261018,P,results/p-binding-latest-20261018,experiments/p-asm-files/binding-latest-20261018/live/functions.csv,experiments/p-asm-files/binding-latest-20261018/analysis.md,22,0,22,0,0,0,0
 P-binding-next-20261018,P,results/p-binding-next-20261018,experiments/p-asm-files/binding-next-20261018/live/functions.csv,experiments/p-asm-files/binding-next-20261018/analysis.md,7,0,7,0,3,1,0
 P-binding-tail-20261018,P,results/p-binding-tail-20261018,experiments/p-asm-files/binding-tail-20261018/live/functions.csv,experiments/p-asm-files/binding-tail-20261018/analysis.md,37,1,36,0,0,2,0
 P-cold-entry-selection-20261017,P,results/p-cold-entry-selection-20261017,experiments/p-asm-files/cold-entry-selection-20261017/live/functions.csv,experiments/p-asm-files/cold-entry-selection-20261017/analysis.md,12,7,5,12,0,1,0

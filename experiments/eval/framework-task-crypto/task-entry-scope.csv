@@ -1,0 +1,2 @@
+function,native_address,native_symbol_present,syscall_table_slots,matching_slots,kernel_pin,scope
+is_mergeable_anon_vma,0xffffffff81354710,1,472,0,b63b2cdf8c92bcc0b778fb789e5c374cb1f89d22,read-only borrowed execution ELF; task view admits actual syscall table entries

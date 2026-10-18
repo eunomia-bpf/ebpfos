@@ -1,0 +1,13 @@
+metric,value
+previous_round,wk-round-20261018T111300Z
+previous_ledger,7c28337ab
+through_batch,304
+raw,results/wk-open-image-20261018T032107Z
+completed,19520
+compiler,e98bb0237fc343adeb66ee1a3af148ac85b7f790
+new_compiler_calls,0
+new_KVM_calls,0
+linked_before,3293
+linked_after,3296
+witnessed,239
+closure_complete,unmeasured in open-boundary recipe

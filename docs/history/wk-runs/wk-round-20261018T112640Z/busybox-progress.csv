@@ -1,0 +1,1011 @@
+function,id,BusyBox,scheduler,previously_measured,before_compiled,after_compiled,before_own,after_own,before_cause,after_cause,before_own_PC,after_own_PC,before_load_PC,after_load_PC,newly_admitted,regressed,first_stop_changed
+try_to_wake_up,4306,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+___task_rq_lock,4309,1,1,1,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),52,52,52,52,0,0,0
+update_rq_clock,4310,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+wakeup_preempt,4311,1,1,1,1,1,rejected,rejected,other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,60,60,60,60,0,0,0
+ttwu_queue_wakelist,4312,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+set_task_cpu,4314,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+ttwu_do_activate,4315,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+activate_task,4316,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+__resched_curr,4322,1,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,41,41,41,41,0,0,0
+schedule,4335,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+finish_task_switch,4342,1,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,174,174,174,174,0,0,0
+kick_process,4352,1,1,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg2,pointer_provenance: Possibly NULL pointer passed to trusted arg2,40,40,40,40,0,0,0
+dup_user_cpus_ptr,4383,1,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,25,25,25,25,0,0,0
+sched_ttwu_pending,4389,1,1,1,1,1,rejected,rejected,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,64,64,64,64,0,0,0
+call_function_single_prep_ipi,4390,1,1,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,19,19,19,19,0,0,0
+sched_fork,4398,1,1,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,pointer_provenance: Possibly NULL pointer passed to trusted arg0,9,9,9,9,0,0,0
+__sched_fork,4399,1,1,1,1,1,not_checked,not_checked,other: # is not a scalar,other: # is not a scalar,,,2,2,0,0,0
+sched_cgroup_fork,4400,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+wake_up_new_task,4404,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+schedule_tail,4412,1,1,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg2,pointer_provenance: Possibly NULL pointer passed to trusted arg2,39,39,39,39,0,0,0
+sched_exec,4418,1,1,1,1,1,rejected,rejected,other: arg1 expected pointer to func,other: arg1 expected pointer to func,69,69,69,69,0,0,0
+sched_tick,4420,1,1,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+do_task_dead,4421,1,1,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,60,60,0,0,0
+avg_vruntime,4455,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+vruntime_eligible,4457,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+post_init_entity_util_avg,4463,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+enqueue_task_fair,4464,1,1,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+dequeue_task_fair,4465,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+pick_task_fair,4469,1,1,1,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),34,34,34,34,0,0,0
+pick_next_task_fair,4470,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+put_prev_task_fair,4471,1,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,63,63,63,63,0,0,0
+set_next_task_fair,4472,1,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,83,83,83,83,0,0,0
+select_task_rq_fair,4473,1,1,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",75,75,75,75,0,0,0
+migrate_task_rq_fair,4474,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+task_tick_fair,4478,1,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,59,59,59,59,0,0,0
+task_fork_fair,4479,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+task_dead_fair,4480,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+update_curr,4488,1,1,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0,0
+update_se,4489,1,1,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,19,19,19,19,0,0,0
+update_deadline,4490,1,1,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+entity_lag,4492,1,1,1,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,9,9,0,0,0
+__dequeue_entity,4493,1,1,1,1,1,rejected,rejected,other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,50,50,50,50,0,0,0
+__enqueue_entity,4494,1,1,1,1,1,rejected,rejected,other: arg2 expected pointer to func,other: arg2 expected pointer to func,380,380,380,380,0,0,0
+attach_entity_load_avg,4497,1,1,1,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,96,96,96,96,0,0,0
+set_task_max_allowed_capacity,4498,1,1,1,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,36,36,36,36,0,0,0
+dequeue_entities,4503,1,1,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+remove_entity_load_avg,4504,1,1,1,1,1,rejected,rejected,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,9,9,9,9,0,0,0
+choose_idle_cpu,4506,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+cpu_util,4508,1,1,1,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,8,8,0,0,0
+__sched_balance_update_blocked_averages,4509,1,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,39,39,39,39,0,0,0
+sched_balance_rq,4510,1,1,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,12,12,0,0,0
+update_group_capacity,4511,1,1,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,37,37,37,37,0,0,0
+sched_use_asym_prio,4512,1,1,1,1,1,not_checked,not_checked,other: # type=scalar expected=fp,other: # type=scalar expected=fp,,,6,6,0,0,0
+pick_next_entity,4518,1,1,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+place_entity,4523,1,1,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+sched_balance_trigger,4534,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+sched_balance_softirq,4538,1,1,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,125,125,125,125,0,0,0
+cputime_adjust,4543,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+do_idle,4559,1,1,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+arch_cpu_idle_exit,4563,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+update_rt_rq_load_avg,4614,1,1,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__accumulate_pelt_segments,4616,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+__update_load_avg_blocked_se,4632,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+__update_load_avg_se,4634,1,1,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__update_load_avg_cfs_rq,4635,1,1,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+update_dl_rq_load_avg,4637,1,1,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+update_other_load_avgs,4639,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+update_curr_dl_se,4662,1,1,1,1,1,rejected,rejected,other: negative offset trusted_ptr_ ptr # off=-# disallowed,other: negative offset trusted_ptr_ ptr # off=-# disallowed,77,77,77,77,0,0,0
+start_dl_timer,4665,1,1,1,1,1,rejected,rejected,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,13,13,13,13,0,0,0
+account_system_time,4688,1,1,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+thread_group_cputime,4691,1,1,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',29,29,29,29,0,0,0
+account_process_tick,4692,1,1,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+dl_server_update_idle,4698,1,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,24,24,24,24,0,0,0
+dl_server_start,4700,1,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,33,33,33,33,0,0,0
+init_dl_entity,4712,1,1,1,1,1,rejected,rejected,other: arg1 expected pointer to func,other: arg1 expected pointer to func,18,18,18,18,0,0,0
+wakeup_preempt_idle,4752,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+put_prev_task_idle,4754,1,1,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,24,24,24,24,0,0,0
+set_next_task_idle,4755,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+task_tick_idle,4757,1,1,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,23,23,23,23,0,0,0
+woken_wake_function,4766,1,1,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,23,23,23,0,0,0
+__wake_up_bit,4768,1,1,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,36,36,0,0,0
+__wake_up_common_lock,4769,1,1,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,15,15,0,0,0
+__wake_up_common,4770,1,1,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,15,15,0,0,0
+swake_up_one,4787,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+swake_up_locked,4788,1,1,1,1,1,rejected,rejected,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,17,17,17,17,0,0,0
+prepare_to_wait_event,4796,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+prepare_to_swait_event,4799,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+finish_wait,4802,1,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,35,35,35,35,0,0,0
+autoremove_wake_function,4811,1,1,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,18,18,18,0,0,0
+finish_swait,4817,1,1,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,35,35,35,35,0,0,0
+add_wait_queue,4833,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+calc_global_load,4890,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+calc_global_load_tick,4891,1,1,1,1,1,admitted,admitted,,,,,,,0,0,0
+map_vdso,127,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,25,25,25,25,0,0,0
+vdso_fault,129,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+start_thread,730,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+current_save_fsgs,734,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+set_personality_64bit,747,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,18,18,18,18,0,0,0
+do_arch_prctl_64,748,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+get_sigframe,752,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+arch_do_signal_or_restart,754,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,19,19,19,0,0,0
+x64_setup_rt_frame,757,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+__x64_sys_rt_sigreturn,758,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+__common_interrupt,928,1,0,1,0,0,not_compiled,not_compiled,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,,,,,0,0,0
+__x64_sys_mmap,1071,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+arch_get_unmapped_area_topdown,1073,1,0,1,0,0,not_compiled,not_compiled,codegen: unsupported argument ABI,codegen: unsupported argument ABI,,,,,0,0,0
+ret_from_fork,1294,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,9,9,0,0,0
+copy_thread,1296,1,0,1,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0,0
+flush_thread,1297,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,9,9,9,9,0,0,0
+arch_setup_new_exec,1301,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+arch_align_stack,1319,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__x64_sys_arch_prctl,1322,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+kernel_fpu_end,1347,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+kernel_fpu_begin_mask,1348,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+save_fpregs_to_fpstate,1349,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+irq_fpu_usable,1350,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+restore_fpregs_from_fpstate,1351,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+fpstate_reset,1357,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+fpu_clone,1358,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+fpu__drop,1362,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+fpu__clear_user_states,1365,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+fpregs_mark_activate,1366,1,0,1,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,15,15,15,15,0,0,0
+fpu_flush_thread,1367,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+switch_fpu_return,1368,1,0,1,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,24,24,24,24,0,0,0
+copy_fpstate_to_sigframe,1378,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+fpu__restore_sig,1380,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+user_disable_single_step,1446,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,39,39,39,39,0,0,0
+arch_scale_freq_tick,1656,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+__sysvec_call_function_single,1910,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+tsc_verify_tsc_adjust,1954,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+lapic_next_deadline,2015,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__sysvec_apic_timer_interrupt,2022,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+native_smp_send_reschedule,2085,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+native_send_call_func_single_ipi,2086,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__default_send_IPI_dest_field,2091,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',22,22,22,22,0,0,0
+default_send_IPI_single_phys,2092,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+apic_ack_edge,2144,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,30,30,0,0,0
+apic_ack_irq,2152,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+arch_uprobe_clear_state,2303,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,30,30,30,30,0,0,0
+fault_in_kernel_space,2428,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+arch_pick_mmap_layout,2476,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+pte_alloc_one,2482,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg3,pointer_provenance: Possibly NULL pointer passed to trusted arg3,25,25,25,25,0,0,0
+pgd_alloc,2488,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+pgd_free,2489,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+switch_mm_irqs_off,2512,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+choose_new_asid,2513,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+mm_free_global_asid,2518,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+flush_tlb_func,2525,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+flush_tlb_one_user,2527,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+flush_tlb_mm_range,2528,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+copy_from_kernel_nofault_allowed,2547,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__mmdrop,2717,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+put_task_stack,2728,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+try_release_thread_stack_to_cache,2729,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+dup_mm_exe_file,2731,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+get_mm_exe_file,2732,1,0,1,1,1,rejected,rejected,other: kernel function __get_file_rcu args## pointer type PTR  is not supported,other: kernel function __get_file_rcu args## pointer type PTR  is not supported,36,36,36,36,0,0,0
+mm_alloc,2738,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,8,8,8,8,0,0,0
+mm_init,2739,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+set_mm_exe_file,2740,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',30,30,30,30,0,0,0
+get_task_exe_file,2742,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,17,17,17,17,0,0,0
+mm_release,2745,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+__cleanup_sighand,2747,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,26,26,26,26,0,0,0
+copy_process,2750,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+dup_task_struct,2751,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,16,16,16,16,0,0,0
+copy_files,2752,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,33,33,33,33,0,0,0
+copy_fs,2753,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,22,22,22,22,0,0,0
+copy_sighand,2754,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,32,32,32,32,0,0,0
+copy_signal,2755,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,17,17,17,17,0,0,0
+copy_mm,2756,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,36,36,36,36,0,0,0
+copy_oom_score_adj,2759,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,34,34,34,34,0,0,0
+kernel_clone,2764,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,pointer_provenance: Possibly NULL pointer passed to trusted arg0,47,47,47,47,0,0,0
+__x64_sys_clone,2771,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44,0,0,0
+sighand_ctor,2777,1,0,1,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,12,12,12,12,0,0,0
+unshare_fd,2779,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,20,20,20,20,0,0,0
+unshare_files,2781,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,8,8,8,8,0,0,0
+do_exit,2924,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+release_task,2927,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,43,43,43,43,0,0,0
+kill_orphaned_pgrp,2928,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',25,25,25,25,0,0,0
+put_task_struct_rcu_user,2930,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+delayed_put_task_struct,2931,1,0,1,1,1,rejected,rejected,other: arg1 expected pointer to func,other: arg1 expected pointer to func,31,31,31,31,0,0,0
+do_group_exit,2941,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,26,26,26,26,0,0,0
+__x64_sys_exit_group,2942,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+pid_child_should_wake,2943,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__do_wait,2945,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,16,16,16,0,0,0
+wait_consider_task,2946,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,1292,1292,1292,1292,0,0,0
+do_wait,2950,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+child_wait_callback,2952,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+kernel_wait4,2953,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,77,77,77,77,0,0,0
+__x64_sys_wait4,2955,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+__local_bh_enable_ip,2998,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+handle_softirqs,3001,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+irq_enter_rcu,3010,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+irq_exit_rcu,3012,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,78,78,78,78,0,0,0
+raise_softirq,3016,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,49,49,49,49,0,0,0
+ptrace_may_access,3132,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__ptrace_may_access,3133,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,86,86,86,86,0,0,0
+free_uid,3146,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,13,13,13,13,0,0,0
+__set_current_blocked,3166,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,3,3,0,0,0
+__set_task_blocked,3167,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+recalc_sigpending,3169,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+recalc_sigpending_tsk,3170,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+signal_wake_up_state,3171,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__send_signal_locked,3177,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,529,529,529,529,0,0,0
+flush_sigqueue_mask,3178,1,0,1,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,4,4,0,0,0
+task_clear_jobctl_pending,3179,1,0,1,1,1,rejected,rejected,other: math between trusted_ptr_ pointer and # is not allowed,other: math between trusted_ptr_ pointer and # is not allowed,38,38,38,38,0,0,0
+__sigqueue_free,3184,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,14,14,14,14,0,0,0
+flush_sigqueue,3198,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,18,18,18,18,0,0,0
+dequeue_signal,3199,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg2,pointer_provenance: Possibly NULL pointer passed to trusted arg2,32,32,32,32,0,0,0
+__dequeue_signal,3200,1,0,1,1,1,not_checked,not_checked,other: # type=scalar expected=fp,other: # type=scalar expected=fp,,,9,9,0,0,0
+calculate_sigpending,3203,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,10,10,10,10,0,0,0
+zap_other_threads,3211,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,10,10,10,10,0,0,0
+do_notify_parent,3228,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,25,25,25,25,0,0,0
+get_signal,3234,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+signal_setup_done,3240,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+exit_signals,3241,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,31,31,31,31,0,0,0
+sigaction_compat_abi,3264,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+do_sigaction,3265,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+do_sigaltstack,3267,1,0,1,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,7,7,0,0,0
+restore_altstack,3268,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,34,34,34,34,0,0,0
+__x64_sys_rt_sigaction,3272,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+__x64_sys_getppid,3304,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,24,24,24,24,0,0,0
+__x64_sys_newuname,3317,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+override_release,3318,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+do_prlimit,3325,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,51,51,51,51,0,0,0
+__x64_sys_prlimit64,3327,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+__x64_sys_prctl,3338,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+kick_pool,3397,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,161,161,161,161,0,0,0
+wq_worker_running,3509,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',13,13,13,13,0,0,0
+wq_worker_sleeping,3510,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',13,13,13,13,0,0,0
+put_pid,3548,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",11,11,11,11,0,0,0
+pid_vnr,3549,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",14,14,14,14,0,0,0
+get_task_pid,3552,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,89,89,89,89,0,0,0
+get_pid_task,3553,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",26,26,26,26,0,0,0
+__task_pid_nr_ns,3558,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",42,42,42,42,0,0,0
+free_pid,3566,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+delayed_put_pid,3567,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,9,9,9,9,0,0,0
+alloc_pid,3569,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,66,66,66,66,0,0,0
+find_task_by_pid_ns,3577,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg2,pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,18,18,18,0,0,0
+task_work_add,3586,1,0,1,1,1,rejected,rejected,other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,25,25,25,25,0,0,0
+task_work_run,3593,1,0,1,1,1,rejected,rejected,other: pointer store: immediate is not a nullable null pointer,other: pointer store: immediate is not a nullable null pointer,17,17,17,17,0,0,0
+__x64_sys_rseq,3906,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+copy_namespaces,3909,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,61,61,61,61,0,0,0
+switch_task_namespaces,3912,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,28,28,28,28,0,0,0
+exec_task_namespaces,3917,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,33,33,33,33,0,0,0
+__ns_ref_active_put,3938,1,0,1,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,12,12,12,12,0,0,0
+__ns_ref_active_get,3939,1,0,1,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,11,11,11,11,0,0,0
+notifier_call_chain,3960,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,12,12,0,0,0
+__put_cred,3993,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,24,24,24,24,0,0,0
+prepare_creds,3995,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,10,10,10,10,0,0,0
+commit_creds,3998,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,86,86,86,86,0,0,0
+copy_creds,4002,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,32,32,32,32,0,0,0
+set_cred_ucounts,4003,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,21,21,21,21,0,0,0
+put_ucounts,4095,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,60,60,60,60,0,0,0
+do_dec_rlimit_put_ucounts,4101,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",22,22,22,22,0,0,0
+inc_rlimit_get_ucounts,4102,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",35,35,35,35,0,0,0
+in_group_p,4111,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+mutex_trylock,4964,1,0,1,1,1,rejected,rejected,pointer_provenance: # bitwise operator |= on pointer prohibited,pointer_provenance: # bitwise operator |= on pointer prohibited,21,21,21,21,0,0,0
+up_write,5004,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+up_read,5007,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access '<symbol>',pointer_provenance: # invalid mem access '<symbol>',36,36,36,36,0,0,0
+downgrade_write,5008,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access '<symbol>',pointer_provenance: # invalid mem access '<symbol>',36,36,36,36,0,0,0
+down_write_killable,5010,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+down_write,5015,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+down_read_trylock,5016,1,0,1,1,1,rejected,rejected,pointer_provenance: # bitwise operator |= on pointer prohibited,pointer_provenance: # bitwise operator |= on pointer prohibited,63,63,63,63,0,0,0
+down_read_killable,5017,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access '<symbol>',pointer_provenance: # invalid mem access '<symbol>',36,36,36,36,0,0,0
+down_read,5020,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access '<symbol>',pointer_provenance: # invalid mem access '<symbol>',36,36,36,36,0,0,0
+_raw_write_unlock_irq,5036,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+_raw_write_lock_irq,5042,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+_raw_spin_unlock_irqrestore,5045,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+_raw_spin_unlock_irq,5046,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+_raw_spin_unlock,5048,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+_raw_spin_trylock,5050,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+_raw_spin_lock_irqsave,5051,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+_raw_spin_lock_irq,5052,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+_raw_spin_lock,5054,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+_raw_read_unlock,5058,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+_raw_read_lock,5063,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+queued_spin_lock_slowpath,5066,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__handle_irq_event_percpu,5363,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+handle_irq_event_percpu,5367,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+handle_irq_event,5368,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,14,14,14,14,0,0,0
+note_interrupt,5441,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+irq_chip_ack_parent,5484,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',8,8,8,8,0,0,0
+irq_can_handle_pm,5486,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+handle_edge_irq,5487,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,147,147,147,147,0,0,0
+finish_rcuwait,5723,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+exit_tasks_rcu_start,5741,1,0,1,1,1,rejected,rejected,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,36,36,36,36,0,0,0
+exit_tasks_rcu_finish,5742,1,0,1,1,1,rejected,rejected,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,17,17,17,17,0,0,0
+rcu_is_cpu_rrupt_from_idle,5819,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+rcu_start_this_gp,5822,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,23,23,23,23,0,0,0
+rcu_gp_kthread_wake,5823,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+call_rcu,5824,1,0,1,1,1,rejected,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,16,16,16,16,0,0,0
+invoke_rcu_core,5826,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,62,62,62,62,0,0,0
+note_gp_changes,5827,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,22,22,22,22,0,0,0
+rcu_accelerate_cbs,5830,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__note_gp_changes,5831,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+rcu_advance_cbs,5832,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+rcu_gpnum_ovf,5833,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+rcu_report_qs_rdp,5845,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,19,19,19,19,0,0,0
+rcu_report_qs_rnp,5846,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,50,50,50,50,0,0,0
+rcu_note_context_switch,5847,1,0,1,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",16,16,16,16,0,0,0
+rcu_qs,5849,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,40,40,40,40,0,0,0
+rcu_core,5888,1,0,1,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",39,39,39,39,0,0,0
+rcu_gp_init,5889,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,11,11,11,11,0,0,0
+rcu_gp_fqs_loop,5890,1,0,1,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0,0
+rcu_gp_cleanup,5891,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,12,12,12,12,0,0,0
+rcu_gp_slow,5892,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+rcu_watching_snap_save,5894,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+rcu_sched_clock_irq,5900,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+rcu_stall_kick_kthreads,5901,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+rcu_core_si,5926,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+rcu_segcblist_extract_done_cbs,5951,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,24,24,24,24,0,0,0
+rcu_segcblist_advance,5956,1,0,1,1,1,rejected,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,40,40,40,40,0,0,0
+rcu_segcblist_accelerate,5957,1,0,1,1,1,rejected,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,79,79,79,79,0,0,0
+raw_irqentry_exit_cond_resched,6151,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+unwind_deferred_task_exit,6186,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+set_normalized_timespec64,6205,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__try_to_del_timer_sync,6308,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+lock_timer_base,6309,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,25,25,25,25,0,0,0
+detach_if_pending,6310,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",51,51,51,51,0,0,0
+calc_wheel_index,6316,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+enqueue_timer,6317,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",31,31,31,31,0,0,0
+internal_add_timer,6318,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+update_process_times,6337,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+run_timer_softirq,6342,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,20,20,20,20,0,0,0
+call_timer_fn,6343,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,8,8,0,0,0
+hrtimer_try_to_cancel,6347,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,57,57,57,57,0,0,0
+hrtimer_active,6348,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+lock_hrtimer_base,6349,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,21,21,21,21,0,0,0
+__remove_hrtimer,6350,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+hrtimer_update_next_event,6352,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__hrtimer_get_next_event,6353,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+hrtimer_start_range_ns,6356,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+hrtimer_reprogram,6362,1,0,1,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,2,2,0,0,0
+__hrtimer_setup,6367,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+hrtimer_setup,6370,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,11,11,0,0,0
+hrtimer_run_queues,6379,1,0,1,1,1,rejected,rejected,other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,25,25,25,25,0,0,0
+__hrtimer_run_queues,6380,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",37,37,37,37,0,0,0
+schedule_timeout,6394,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+process_timeout,6395,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0,0
+ktime_get_with_offset,6409,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+ktime_get,6429,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+timekeeping_update_from_shadow,6437,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+ktime_expiry_to_cycles,6446,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+update_wall_time,6457,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+__timekeeping_advance,6458,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+ktime_get_coarse_real_ts64_mg,6459,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+ktime_get_update_offsets_now,6462,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+clockevents_program_event,6585,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+tick_handle_periodic,6597,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+tick_periodic,6598,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+update_vsyscall,6631,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+futex_exec_release,6660,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+futex_cleanup_begin,6661,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+futex_cleanup,6662,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+exit_robust_list,6663,1,0,1,1,1,rejected,rejected,other: # type=scalar expected=fp,other: # type=scalar expected=fp,71,71,71,71,0,0,0
+futex_exit_release,6666,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+futex_hash_free,6668,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26,0,0,0
+__smp_call_single_queue,6738,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__flush_smp_call_function_queue,6741,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+flush_smp_call_function_queue,6756,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+detach_task_ctx_data,10453,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+perf_lock_task_context,10547,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,29,29,29,29,0,0,0
+perf_event_task_tick,10589,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,65,65,65,65,0,0,0
+perf_adjust_freq_unthr_context,10590,1,0,1,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,29,29,29,29,0,0,0
+perf_event_exec,10604,1,0,1,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,64,64,64,64,0,0,0
+perf_pin_task_context,10605,1,0,1,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),19,19,19,19,0,0,0
+perf_event_fork,10606,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,12,12,12,12,0,0,0
+perf_event_task,10607,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+perf_event_namespaces,10608,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+perf_event_comm,10611,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+perf_event_mmap,10613,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+perf_event_exit_task,10666,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,30,30,30,30,0,0,0
+perf_event_exit_task_context,10667,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,44,44,44,44,0,0,0
+perf_event_init_task,10673,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,57,57,57,57,0,0,0
+delayed_uprobe_remove,10770,1,0,1,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,42,42,42,42,0,0,0
+uprobe_mmap,10787,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+uprobe_munmap,10788,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+uprobe_clear_state,10791,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,pointer_provenance: Possibly NULL pointer passed to trusted arg0,41,41,41,41,0,0,0
+uprobe_start_dup_mmap,10792,1,0,1,1,1,rejected,rejected,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p","other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",23,23,23,23,0,0,0
+uprobe_end_dup_mmap,10793,1,0,1,1,1,rejected,rejected,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p","other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",24,24,24,24,0,0,0
+uprobe_free_utask,10798,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,19,19,19,19,0,0,0
+uprobe_copy_process,10802,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+uprobe_deny_signal,10811,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,15,15,15,15,0,0,0
+filemap_get_entry,10888,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,42,42,0,0,0
+filemap_map_pages,10912,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,67,67,67,0,0,0
+next_uptodate_folio,10914,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,26,26,0,0,0
+splice_folio_into_pipe,10938,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",65,65,65,65,0,0,0
+copy_from_kernel_nofault,11061,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+unlock_page,11127,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',18,18,18,18,0,0,0
+release_pages,11184,1,0,1,1,1,not_checked,not_checked,btf_prototype: Arg## type UNION in <function>() is not supported yet.,btf_prototype: Arg## type UNION in <function>() is not supported yet.,,,5,5,0,0,0
+folios_put_refs,11185,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,46,46,46,46,0,0,0
+__page_cache_release,11186,1,0,1,1,1,rejected,rejected,other: # type=scalar expected=fp,other: # type=scalar expected=fp,26,26,26,26,0,0,0
+folio_mark_accessed,11187,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",66,66,66,66,0,0,0
+folio_activate,11188,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+lru_activate,11189,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,28,28,28,28,0,0,0
+__folio_batch_add_and_move,11190,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,8,8,0,0,0
+folio_batch_move_lru,11191,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+lru_add,11192,1,0,1,1,1,rejected,rejected,pointer_provenance: # bitwise operator &= on pointer prohibited,pointer_provenance: # bitwise operator &= on pointer prohibited,33,33,33,33,0,0,0
+lru_add_drain,11198,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+lru_add_drain_cpu,11199,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+folio_add_lru_vma,11207,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+truncate_setsize,11218,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+truncate_pagecache,11220,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,43,43,43,43,0,0,0
+truncate_inode_pages_range,11221,1,0,1,0,0,not_compiled,not_compiled,codegen: BPF stack limit exceeded,codegen: BPF stack limit exceeded,,,,,0,0,0
+truncate_inode_pages_final,11226,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+shmem_get_folio_gfp,11393,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+shmem_get_inode,11404,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,194,194,194,194,0,0,0
+shmem_file_read_iter,11406,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,49,49,49,49,0,0,0
+shmem_file_open,11408,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+shmem_get_unmapped_area,11409,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,47,47,0,0,0
+shmem_file_splice_read,11410,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',18,18,18,18,0,0,0
+shmem_mmap_prepare,11413,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,14,14,14,14,0,0,0
+shmem_fault,11414,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,30,30,30,30,0,0,0
+shmem_reserve_inode,11420,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+shmem_symlink,11425,1,0,1,1,1,rejected,rejected,other: # type=scalar expected=fp,other: # type=scalar expected=fp,46,46,46,46,0,0,0
+shmem_getattr,11430,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,53,53,53,53,0,0,0
+shmem_init_fs_context,11449,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,11,11,11,11,0,0,0
+shmem_free_fc,11450,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,9,9,9,9,0,0,0
+shmem_parse_one,11451,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+shmem_parse_monolithic,11452,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+shmem_alloc_inode,11457,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+shmem_init_inode,11469,1,0,1,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,6,6,6,6,0,0,0
+vm_mmap_pgoff,11477,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,56,56,56,56,0,0,0
+strndup_user,11480,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,22,22,22,22,0,0,0
+memdup_user,11481,1,0,1,1,1,rejected,rejected,pointer_provenance: nonzero byte count requires a non-NULL buffer,pointer_provenance: nonzero byte count requires a non-NULL buffer,25,25,25,25,0,0,0
+mmap_action_prepare,11484,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+mmap_action_complete,11485,1,0,1,1,1,rejected,rejected,other: kernel function __ebpfos_checked_destructive_status_p8350 args## expected pointer to STRUC,other: kernel function __ebpfos_checked_destructive_status_p8350 args## expected pointer to STRUC,80,80,80,80,0,0,0
+kstrdup,11491,1,0,1,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",12,12,12,12,0,0,0
+randomize_stack_top,11514,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+randomize_page,11515,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__vm_enough_memory,11518,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+mod_node_page_state,11532,1,0,1,1,1,rejected,rejected,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_","other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",29,29,29,29,0,0,0
+__mod_zone_page_state,11537,1,0,1,1,1,rejected,rejected,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_","other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",23,23,23,23,0,0,0
+pcpu_alloc_noprof,11695,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+pcpu_find_block_fit,11696,1,0,1,1,1,rejected,rejected,other: kernel function _find_next_zero_bit args## pointer type INT unsigned long is not supported,other: kernel function _find_next_zero_bit args## pointer type INT unsigned long is not supported,71,71,71,71,0,0,0
+pcpu_alloc_area,11697,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+pcpu_chunk_relocate,11698,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,49,49,49,49,0,0,0
+pcpu_free_area,11702,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+pcpu_block_update,11705,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+pcpu_chunk_refresh_hint,11706,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+pcpu_next_md_free_region,11707,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+pcpu_block_update_hint_alloc,11719,1,0,1,1,1,rejected,rejected,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,85,85,85,85,0,0,0
+pcpu_block_refresh_hint,11720,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+pcpu_next_fit_region,11721,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+free_percpu,11722,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+kvfree_call_rcu,11824,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,5,5,0,0,0
+vma_interval_tree_insert,11847,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+vma_interval_tree_augment_rotate,11848,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+vma_interval_tree_remove,11849,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+vma_interval_tree_insert_after,11853,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+anon_vma_interval_tree_insert,11854,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__anon_vma_interval_tree_augment_rotate,11855,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,4,4,0,0,0
+anon_vma_interval_tree_remove,11856,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+list_lru_del,11866,1,0,1,1,1,rejected,rejected,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,24,24,24,24,0,0,0
+list_lru_add,11870,1,0,1,1,1,rejected,rejected,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,24,24,24,24,0,0,0
+workingset_activation,11883,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__get_user_pages,11895,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+check_vma_flags,11897,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+gup_vma_lookup,11898,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+try_grab_folio,11899,1,0,1,1,1,rejected,rejected,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,28,28,28,28,0,0,0
+is_valid_gup_args,11903,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+get_user_pages_remote,11912,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__vma_start_write,11940,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,32,32,0,0,0
+__vma_start_exclude_readers,11941,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,2,2,0,0,0
+lock_vma_under_rcu,11949,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,54,54,54,54,0,0,0
+lock_mm_and_find_vma,11954,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access '<symbol>',pointer_provenance: # invalid mem access '<symbol>',90,90,90,90,0,0,0
+vm_area_alloc,11961,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,11,11,11,11,0,0,0
+vm_area_dup,11962,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,23,23,23,23,0,0,0
+vm_area_free,11963,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,22,22,22,22,0,0,0
+__zap_vma_range,11969,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+vm_normal_page,11970,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg3,pointer_provenance: Possibly NULL pointer passed to trusted arg3,69,69,69,69,0,0,0
+__pte_alloc,11976,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,37,37,37,0,0,0
+pmd_install,11977,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+__pud_alloc,11979,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+__pmd_alloc,11980,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+unmap_mapping_pages,12000,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,62,62,62,62,0,0,0
+handle_mm_fault,12004,1,0,1,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0,0
+__vmf_anon_prepare,12005,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,19,19,19,19,0,0,0
+map_anon_folio_pte_pf,12007,1,0,1,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,9,9,0,0,0
+__do_fault,12008,1,0,1,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0,0
+finish_fault,12009,1,0,1,1,1,rejected,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first","pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",37,37,37,37,0,0,0
+set_pte_range,12015,1,0,1,1,1,rejected,rejected,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,45,45,45,45,0,0,0
+map_anon_folio_pte_nopf,12016,1,0,1,1,1,rejected,rejected,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,61,61,61,61,0,0,0
+free_pgd_range,12030,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+free_pgtables,12031,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,52,52,52,52,0,0,0
+copy_page_range,12033,1,0,1,1,1,rejected,rejected,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",117,117,117,117,0,0,0
+unmap_vmas,12035,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+mlock_drain_local,12054,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+mm_get_unmapped_area_vmflags,12088,1,0,1,0,0,not_compiled,not_compiled,codegen: unsupported argument ABI,codegen: unsupported argument ABI,,,,,0,0,0
+vma_set_page_prot,12094,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__x64_sys_brk,12095,1,0,1,0,0,not_compiled,not_compiled,codegen: unsupported argument ABI,codegen: unsupported argument ABI,,,,,0,0,0
+check_brk_limits,12096,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,pointer_provenance: Possibly NULL pointer passed to trusted arg0,16,16,16,16,0,0,0
+__get_unmapped_area,12098,1,0,1,0,0,not_compiled,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,,,0,0,0
+mlock_future_ok,12099,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,42,42,42,42,0,0,0
+do_mmap,12100,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,180,180,180,180,0,0,0
+ksys_mmap_pgoff,12101,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,66,66,66,66,0,0,0
+vm_unmapped_area,12103,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+find_extend_vma_locked,12109,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access '<symbol>',pointer_provenance: # invalid mem access '<symbol>',37,37,37,37,0,0,0
+vm_brk_flags,12116,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+exit_mmap,12117,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,80,80,80,80,0,0,0
+tear_down_vmas,12118,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,21,21,0,0,0
+may_expand_vm,12120,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+vm_stat_account,12121,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+special_mapping_close,12123,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,29,29,0,0,0
+special_mapping_fault,12126,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,19,19,19,0,0,0
+_install_special_mapping,12128,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+mmap_read_lock_maybe_expand,12130,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+dup_mmap,12131,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__tlb_remove_folio_pages_size,12135,1,0,1,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,10,10,0,0,0
+tlb_remove_table,12140,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+tlb_table_flush,12142,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+tlb_flush_mmu,12144,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+__tlb_gather_mmu,12146,1,0,1,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,4,4,0,0,0
+tlb_finish_mmu,12149,1,0,1,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,15,15,15,15,0,0,0
+change_protection,12151,1,0,1,1,1,rejected,rejected,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",120,120,120,120,0,0,0
+mprotect_folio_pte_batch,12152,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+mprotect_fixup,12153,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+do_mprotect_pkey,12158,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+move_page_tables,12162,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+get_old_pud,12164,1,0,1,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",17,17,17,17,0,0,0
+alloc_new_pud,12165,1,0,1,1,1,rejected,rejected,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",39,39,39,39,0,0,0
+ptep_clear_flush,12200,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,56,56,56,56,0,0,0
+__pte_offset_map,12201,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,6,6,0,0,0
+pte_offset_map_rw_nolock,12203,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,10,10,0,0,0
+pte_offset_map_lock,12204,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,9,9,0,0,0
+__anon_vma_prepare,12235,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__put_anon_vma,12236,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,14,14,14,14,0,0,0
+anon_vma_clone,12237,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,52,52,52,52,0,0,0
+anon_vma_fork,12238,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,32,32,32,32,0,0,0
+unlink_anon_vmas,12239,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,30,30,30,30,0,0,0
+flush_tlb_batched_pending,12246,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+folio_add_new_anon_rmap,12256,1,0,1,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,90,90,90,90,0,0,0
+folio_add_file_rmap_ptes,12257,1,0,1,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,55,55,55,55,0,0,0
+folio_remove_rmap_ptes,12260,1,0,1,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,69,69,69,69,0,0,0
+__vmalloc_node_noprof,12294,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,14,14,0,0,0
+__vmalloc_node_range_noprof,12295,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+__get_vm_area_node,12296,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,13,13,0,0,0
+memalloc_apply_gfp_scope,12297,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__vmap_pages_range_noflush,12298,1,0,1,1,1,rejected,rejected,"offset_bounds: # unbounded memory access, make sure to bounds check any such access","offset_bounds: # unbounded memory access, make sure to bounds check any such access",41,41,41,41,0,0,0
+free_vmap_area_rb_augment_cb_rotate,12313,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,4,4,0,0,0
+insert_vmap_area,12317,1,0,1,1,1,rejected,rejected,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,21,21,21,21,0,0,0
+alloc_vmap_area,12324,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+va_alloc,12326,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+insert_vmap_area_augment,12330,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+find_vmap_area,12334,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+remove_vma,12388,1,0,1,1,1,rejected,rejected,other: cannot access ptr member open with moff # in struct vm_operations_struct with off # size #,other: cannot access ptr member open with moff # in struct vm_operations_struct with off # size #,35,35,35,35,0,0,0
+unmap_region,12389,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,33,33,33,33,0,0,0
+vma_merge_new_range,12390,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+can_vma_merge_left,12391,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+can_vma_merge_right,12392,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+vma_expand,12393,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,42,42,42,42,0,0,0
+commit_merge,12394,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,37,37,37,37,0,0,0
+vma_prepare,12395,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',11,11,11,11,0,0,0
+vma_complete,12396,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,18,18,0,0,0
+__remove_shared_vm_struct,12397,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__vma_link_file,12398,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+is_mergeable_anon_vma,12399,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+vma_shrink,12400,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,45,45,45,45,0,0,0
+do_vmi_align_munmap,12401,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,99,99,99,99,0,0,0
+vms_gather_munmap_vmas,12402,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+vms_complete_munmap_vmas,12403,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,18,18,18,18,0,0,0
+__split_vma,12405,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+do_vmi_munmap,12406,1,0,1,0,0,not_compiled,not_compiled,codegen: unsupported argument ABI,codegen: unsupported argument ABI,,,,,0,0,0
+vma_modify_flags,12408,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,68,68,68,68,0,0,0
+vma_modify,12409,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+unlink_file_vma_batch_add,12415,1,0,1,1,1,rejected,rejected,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,26,26,26,26,0,0,0
+unlink_file_vma_batch_process,12416,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,58,58,58,58,0,0,0
+vma_link,12419,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,47,47,0,0,0
+vma_link_file,12420,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,31,31,31,31,0,0,0
+find_mergeable_anon_vma,12421,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+reusable_anon_vma,12422,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+vma_wants_writenotify,12425,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+mmap_region,12428,1,0,1,0,0,not_compiled,not_compiled,codegen: BPF stack limit exceeded,codegen: BPF stack limit exceeded,,,,,0,0,0
+__mmap_complete,12429,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+do_brk_flags,12430,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+unmapped_area_topdown,12432,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+expand_downwards,12433,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__vm_munmap,12435,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,47,47,47,47,0,0,0
+insert_vm_struct,12436,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,55,55,55,55,0,0,0
+relocate_vma_down,12438,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+create_init_stack_vma,12439,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+get_free_pages_noprof,12448,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg3,pointer_provenance: Possibly NULL pointer passed to trusted arg3,12,12,12,12,0,0,0
+__alloc_frozen_pages_noprof,12449,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,136,136,136,136,0,0,0
+get_page_from_freelist,12450,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__zone_watermark_ok,12455,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__get_pfnblock_flags_mask,12464,1,0,1,1,1,not_checked,not_checked,other: # type=scalar expected=fp,other: # type=scalar expected=fp,,,3,3,0,0,0
+prep_new_page,12472,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,13,13,0,0,0
+kernel_init_pages,12473,1,0,1,1,1,rejected,rejected,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,22,22,22,22,0,0,0
+prep_compound_page,12474,1,0,1,1,1,rejected,rejected,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",52,52,52,52,0,0,0
+___free_pages,12477,1,0,1,1,1,admitted,admitted,,,,,86,86,0,0,0
+__free_frozen_pages,12481,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+free_tail_page_prepare,12484,1,0,1,1,1,rejected,rejected,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,24,24,24,24,0,0,0
+free_frozen_page_commit,12486,1,0,1,1,1,rejected,rejected,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,58,58,58,58,0,0,0
+free_pages,12491,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+free_unref_folios,12524,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__kvmalloc_node_noprof,12642,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,216,216,216,216,0,0,0
+kfree,12644,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+slab_free,12647,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,6,6,0,0,0
+free_to_pcs,12648,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,4,4,0,0,0
+free_to_partial_list,12649,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,11,11,0,0,0
+free_slab,12650,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__free_slab,12652,1,0,1,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,5,5,0,0,0
+slab_alloc_node,12655,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,8,8,0,0,0
+alloc_from_pcs,12656,1,0,1,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,2,2,0,0,0
+___slab_alloc,12657,1,0,1,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,8,8,0,0,0
+new_slab,12658,1,0,1,1,1,rejected,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first","pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",61,61,61,61,0,0,0
+__kmalloc_node_track_caller_noprof,12660,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,160,160,160,160,0,0,0
+kvfree,12662,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,2,2,0,0,0
+kmem_cache_free_bulk,12664,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26,0,0,0
+kmem_cache_free,12666,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+kmem_cache_alloc_noprof,12669,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,27,27,27,27,0,0,0
+kmem_cache_alloc_node_noprof,12671,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,31,31,31,31,0,0,0
+kmem_cache_alloc_lru_noprof,12672,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,30,30,30,30,0,0,0
+__kmem_cache_free_bulk,12674,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,25,25,0,0,0
+__kmalloc_noprof,12679,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,154,154,154,154,0,0,0
+__kmalloc_node_noprof,12680,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,158,158,158,158,0,0,0
+__kmalloc_cache_noprof,12682,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,36,36,36,36,0,0,0
+__kmalloc_cache_node_noprof,12683,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,39,39,39,39,0,0,0
+kmem_cache_prefill_sheaf,12691,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access '<symbol>',pointer_provenance: # invalid mem access '<symbol>',27,27,27,27,0,0,0
+kmem_cache_return_sheaf,12695,1,0,1,1,1,rejected,rejected,other: cannot access ptr member next with moff # in struct callback_head with off # size #,other: cannot access ptr member next with moff # in struct callback_head with off # size #,16,16,16,16,0,0,0
+kmem_cache_alloc_from_sheaf_noprof,12698,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",19,19,19,19,0,0,0
+memfd_check_seals_mmap,12775,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+do_truncate,12786,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+do_dentry_open,12793,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,4,4,0,0,0
+filp_flush,12801,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,3,3,0,0,0
+do_sys_open,12837,1,0,1,1,1,rejected,rejected,other: # type=scalar expected=fp,other: # type=scalar expected=fp,31,31,31,31,0,0,0
+do_sys_openat2,12838,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__x64_sys_openat,12840,1,0,1,1,1,rejected,rejected,other: # type=scalar expected=fp,other: # type=scalar expected=fp,15,15,15,15,0,0,0
+__x64_sys_close,12843,1,0,1,1,1,rejected,rejected,other: kernel function filp_flush args## pointer type UNKNOWN  is not supported,other: kernel function filp_flush args## pointer type UNKNOWN  is not supported,18,18,18,18,0,0,0
+rw_verify_area,12848,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+kernel_read,12864,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__kernel_read,12865,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',35,35,35,35,0,0,0
+vfs_read,12875,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+vfs_write,12876,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+ksys_read,12877,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',26,26,26,26,0,0,0
+ksys_write,12879,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',26,26,26,26,0,0,0
+do_sendfile,12899,1,0,1,0,0,not_compiled,not_compiled,codegen: unsupported argument ABI,codegen: unsupported argument ABI,,,,,0,0,0
+__x64_sys_sendfile64,12900,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg2,pointer_provenance: Possibly NULL pointer passed to trusted arg2,40,40,40,40,0,0,0
+fput,12903,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__fput_deferred,12904,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+____fput,12906,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,9,9,9,9,0,0,0
+__fput,12908,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,1,1,0,0,0
+file_init_path,12915,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',66,66,66,66,0,0,0
+init_file,12916,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+alloc_file_pseudo,12917,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,28,28,0,0,0
+alloc_file,12918,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,7,7,0,0,0
+alloc_empty_file,12919,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+alloc_file_clone,12924,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,6,6,0,0,0
+fput_close_sync,12925,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+fput_close,12926,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+vfs_get_tree,12929,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+deactivate_super,12970,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+mount_capable,12972,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,32,32,32,32,0,0,0
+exact_match,12998,1,0,1,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),11,11,11,11,0,0,0
+exact_lock,12999,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,5,5,0,0,0
+chrdev_open,13011,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,21,21,0,0,0
+vfs_getattr_nosec,13012,1,0,1,1,1,rejected,rejected,no_diagnostic_store,no_diagnostic_store,24,24,24,24,0,0,0
+generic_fillattr,13013,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+vfs_fstatat,13026,1,0,1,1,1,rejected,rejected,other: # type=scalar expected=fp,other: # type=scalar expected=fp,28,28,28,28,0,0,0
+vfs_statx,13027,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,48,48,48,48,0,0,0
+vfs_statx_path,13028,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+cp_new_stat,13034,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+__x64_sys_newfstatat,13036,1,0,1,1,1,rejected,rejected,other: # type=scalar expected=fp,other: # type=scalar expected=fp,39,39,39,39,0,0,0
+do_readlinkat,13039,1,0,1,1,1,rejected,rejected,other: # type=scalar expected=fp,other: # type=scalar expected=fp,25,25,25,25,0,0,0
+would_dump,13045,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',11,11,11,11,0,0,0
+setup_new_exec,13047,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,16,16,16,16,0,0,0
+setup_arg_pages,13048,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+get_arg_page,13051,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,31,31,31,31,0,0,0
+put_arg_page,13052,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',13,13,13,13,0,0,0
+acct_arg_size,13053,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,26,26,26,26,0,0,0
+do_open_execat,13055,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+finalize_exec,13056,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,14,14,14,14,0,0,0
+copy_string_kernel,13057,1,0,1,1,1,rejected,rejected,other: # type=scalar expected=fp,other: # type=scalar expected=fp,20,20,20,20,0,0,0
+begin_new_exec,13059,1,0,1,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,37,37,37,37,0,0,0
+exec_mmap,13061,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,34,34,34,34,0,0,0
+unshare_sighand,13062,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,19,19,19,19,0,0,0
+set_dumpable,13063,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__set_task_comm,13064,1,0,1,1,1,admitted,admitted,,,,,115,115,0,0,0
+alloc_bprm,13072,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+bprm_stack_limits,13074,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+bprm_execve,13076,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,16,16,16,16,0,0,0
+free_bprm,13077,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,20,20,20,20,0,0,0
+__x64_sys_execve,13079,1,0,1,1,1,rejected,rejected,other: # type=scalar expected=fp,other: # type=scalar expected=fp,13,13,13,13,0,0,0
+do_execveat_common,13080,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+count,13081,1,0,1,1,1,not_checked,not_checked,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,,,2,2,0,0,0
+copy_strings,13082,1,0,1,1,1,not_checked,not_checked,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,,,6,6,0,0,0
+pipe_unlock,13084,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+pipe_lock,13085,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+alloc_pipe_info,13100,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,16,16,16,16,0,0,0
+free_pipe_info,13101,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,14,14,14,14,0,0,0
+create_pipe_files,13102,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,17,17,17,17,0,0,0
+put_pipe_info,13103,1,0,1,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,40,40,40,40,0,0,0
+anon_pipe_read,13104,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,28,28,28,28,0,0,0
+anon_pipe_write,13105,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,27,27,27,27,0,0,0
+pipe_release,13109,1,0,1,1,1,rejected,rejected,memory_alignment: misaligned access off (#; #)+# size #,memory_alignment: misaligned access off (#; #)+# size #,38,38,38,38,0,0,0
+anon_pipe_put_page,13112,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',17,17,17,17,0,0,0
+anon_pipe_buf_release,13113,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,13,13,13,13,0,0,0
+__do_pipe_flags,13116,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,18,18,18,0,0,0
+do_pipe2,13118,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+inode_permission,13130,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+generic_permission,13132,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+may_create_dentry,13134,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+vfs_readlink,13138,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+__filename_parentat,13140,1,0,1,0,0,not_compiled,not_compiled,codegen: unsupported argument ABI,codegen: unsupported argument ABI,,,,,0,0,0
+path_parentat,13141,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,8,8,0,0,0
+restore_nameidata,13142,1,0,1,1,1,rejected,rejected,other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,10,10,10,10,0,0,0
+path_init,13143,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,5,5,0,0,0
+link_path_walk,13144,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,4,4,0,0,0
+complete_walk,13145,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,2,2,0,0,0
+terminate_walk,13146,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,2,2,0,0,0
+try_to_unlazy,13148,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,2,2,0,0,0
+legitimize_links,13149,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,2,2,0,0,0
+__legitimize_path,13150,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,19,19,19,19,0,0,0
+legitimize_root,13151,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,2,2,0,0,0
+handle_dots,13153,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,5,5,0,0,0
+lookup_fast,13154,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,2,2,0,0,0
+lookup_slow,13155,1,0,1,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),28,28,28,28,0,0,0
+step_into_slowpath,13156,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,8,8,0,0,0
+__follow_mount_rcu,13157,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,5,5,0,0,0
+__traverse_mounts,13159,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,135,135,135,135,0,0,0
+pick_link,13160,1,0,1,1,1,not_checked,not_checked,component_link: native_storage_input	#	init_fs	#	#	#,component_link: native_storage_input	#	init_fs	#	#	#,,,,,0,0,0
+path_put,13162,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,12,12,12,12,0,0,0
+nd_jump_root,13163,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,2,2,0,0,0
+set_root.14227,13164,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,2,2,0,0,0
+path_get,13165,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',8,8,8,8,0,0,0
+__lookup_slow,13166,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,30,30,0,0,0
+filename_lookup,13171,1,0,1,1,1,rejected,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,72,72,72,72,0,0,0
+putname,13172,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,21,21,21,0,0,0
+path_lookupat,13173,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,8,8,0,0,0
+end_dirop,13178,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,15,15,15,15,0,0,0
+user_path_at,13182,1,0,1,1,1,rejected,rejected,other: # type=scalar expected=fp,other: # type=scalar expected=fp,21,21,21,21,0,0,0
+do_getname,13183,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,5,5,0,0,0
+lookup_one_qstr_excl,13194,1,0,1,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),71,71,71,71,0,0,0
+lookup_dcache,13195,1,0,1,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),54,54,54,54,0,0,0
+__start_dirop,13200,1,0,1,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),43,43,43,43,0,0,0
+filename_create,13206,1,0,1,0,0,not_compiled,not_compiled,codegen: unsupported argument ABI,codegen: unsupported argument ABI,,,,,0,0,0
+may_open,13227,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,106,106,106,106,0,0,0
+end_creating_path,13235,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,17,17,17,17,0,0,0
+nd_jump_link,13249,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,36,36,36,36,0,0,0
+do_file_open,13256,1,0,1,1,1,rejected,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,74,74,74,74,0,0,0
+path_openat,13257,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,6,6,0,0,0
+lookup_open,13260,1,0,1,1,1,not_checked,not_checked,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,,13,13,0,0,0
+filename_symlinkat,13273,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,23,23,23,0,0,0
+__x64_sys_symlink,13275,1,0,1,1,1,rejected,rejected,other: # type=scalar expected=fp,other: # type=scalar expected=fp,12,12,12,12,0,0,0
+kill_fasync,13284,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+file_f_owner_release,13294,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',7,7,7,7,0,0,0
+__x64_sys_fcntl,13297,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+shrink_dentry_list,13337,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,18,18,18,18,0,0,0
+lock_for_kill,13338,1,0,1,1,1,rejected,rejected,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,19,19,19,19,0,0,0
+dentry_free,13339,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__dentry_kill,13340,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,82,82,82,82,0,0,0
+d_lru_del,13341,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+___d_drop,13342,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+dentry_unlink_inode,13343,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,32,32,32,32,0,0,0
+__d_free,13345,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,15,15,15,15,0,0,0
+shrink_dcache_tree,13349,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+select_collect,13351,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+d_walk,13352,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,5,5,0,0,0
+to_shrink_list,13354,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,26,26,26,26,0,0,0
+d_op_flags,13356,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+dput,13360,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+finish_dput,13362,1,0,1,1,1,rejected,rejected,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,115,115,115,115,0,0,0
+d_lru_add,13363,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+d_instantiate,13367,1,0,1,1,1,rejected,rejected,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,41,41,41,41,0,0,0
+__d_instantiate,13368,1,0,1,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,52,52,52,52,0,0,0
+d_flags_for_inode,13369,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+d_splice_alias_ops,13371,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+__d_lookup_unhash,13375,1,0,1,1,1,rejected,rejected,pointer_provenance: # pointer arithmetic with >>= operator prohibited,pointer_provenance: # pointer arithmetic with >>= operator prohibited,23,23,23,23,0,0,0
+__d_rehash,13376,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+d_same_name,13377,1,0,1,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",33,33,33,33,0,0,0
+d_find_any_alias,13384,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,37,37,37,37,0,0,0
+__d_alloc,13385,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+d_make_persistent,13391,1,0,1,1,1,rejected,rejected,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,39,39,39,39,0,0,0
+d_lookup,13393,1,0,1,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),35,35,35,35,0,0,0
+__d_lookup,13394,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+d_invalidate,13395,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+find_submount,13396,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,3,3,0,0,0
+d_alloc_parallel,13402,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,18,18,18,18,0,0,0
+__d_lookup_rcu,13403,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+d_alloc,13406,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,12,12,12,12,0,0,0
+d_add,13411,1,0,1,1,1,rejected,rejected,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,45,45,45,45,0,0,0
+dput_to_list,13416,1,0,1,1,1,rejected,rejected,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,53,53,53,53,0,0,0
+d_set_mounted,13420,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,7,7,7,7,0,0,0
+touch_atime,13455,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,17,17,17,17,0,0,0
+atime_needs_update,13456,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+generic_update_time,13457,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+inode_update_time,13458,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+current_time,13459,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+inode_set_ctime_current,13460,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+timestamp_truncate,13461,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',18,18,18,18,0,0,0
+inode_set_ctime_to_ts,13462,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+new_inode,13467,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,14,14,14,14,0,0,0
+alloc_inode,13468,1,0,1,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),39,39,39,39,0,0,0
+inode_init_always_gfp,13469,1,0,1,1,1,rejected,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,34,34,34,34,0,0,0
+dentry_needs_remove_privs,13477,1,0,1,1,1,rejected,rejected,"memory_write_authority: write into map forbidden, value_size=# off=# size=#","memory_write_authority: write into map forbidden, value_size=# off=# size=#",27,27,27,27,0,0,0
+iput,13480,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+evict,13482,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,52,52,52,52,0,0,0
+clear_inode,13483,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+destroy_inode,13485,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,42,42,42,42,0,0,0
+i_callback,13486,1,0,1,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,9,9,9,9,0,0,0
+inode_just_drop,13498,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+inode_init_owner,13499,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+igrab,13513,1,0,1,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),42,42,42,42,0,0,0
+get_next_ino,13517,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+free_inode_nonrcu,13518,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,33,33,33,33,0,0,0
+setattr_should_drop_suidgid,13545,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,53,53,53,53,0,0,0
+setattr_should_drop_sgid,13546,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+setattr_prepare,13547,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,85,85,85,85,0,0,0
+inode_newsize_ok,13548,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,58,58,58,58,0,0,0
+setattr_copy,13549,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+notify_change,13550,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+may_setattr,13551,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+alloc_fd,13578,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,23,23,23,23,0,0,0
+fd_install,13579,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,50,50,0,0,0
+__put_unused_fd,13581,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,36,36,36,36,0,0,0
+expand_files,13583,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+__get_file_rcu,13590,1,0,1,1,1,rejected,rejected,memory_alignment: misaligned access off (#; #)+# size #,memory_alignment: misaligned access off (#; #)+# size #,15,15,15,15,0,0,0
+fdget,13596,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',37,37,37,37,0,0,0
+file_close_fd_locked,13598,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,23,23,23,23,0,0,0
+__file_ref_put,13599,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+dup_fd,13601,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+sane_fdtable_size,13602,1,0,1,1,1,not_checked,not_checked,other: # type=scalar expected=fp,other: # type=scalar expected=fp,,,7,7,0,0,0
+put_files_struct,13603,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,57,57,0,0,0
+exit_files,13604,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,18,18,18,18,0,0,0
+file_close_fd,13607,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,15,15,15,15,0,0,0
+do_close_on_exec,13608,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,32,32,32,32,0,0,0
+fdget_raw,13610,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,36,36,36,36,0,0,0
+fdget_pos,13612,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',12,12,12,12,0,0,0
+do_dup2,13617,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,237,237,237,237,0,0,0
+ksys_dup3,13620,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,42,42,42,42,0,0,0
+__x64_sys_dup2,13621,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,35,35,35,35,0,0,0
+f_dupfd,13624,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,43,43,43,0,0,0
+find_filesystem,13627,1,0,1,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",22,22,22,22,0,0,0
+get_fs_type,13628,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',40,40,40,40,0,0,0
+fc_mount,13639,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,19,19,19,19,0,0,0
+vfs_create_mount,13640,1,0,1,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",13,13,13,13,0,0,0
+alloc_vfsmnt,13641,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+setup_mnt,13642,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,3,3,0,0,0
+__lookup_mnt,13645,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",45,45,45,45,0,0,0
+mntput_no_expire,13648,1,0,1,1,1,rejected,rejected,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_","other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",25,25,25,25,0,0,0
+mnt_add_to_ns,13649,1,0,1,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,20,20,20,20,0,0,0
+namespace_unlock,13652,1,0,1,1,1,rejected,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,17,17,17,17,0,0,0
+maybe_free_mountpoint,13657,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,19,19,19,19,0,0,0
+mnt_get_write_access,13674,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0,0
+mnt_want_write,13675,1,0,1,1,1,rejected,rejected,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p","other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",28,28,28,28,0,0,0
+mnt_put_write_access,13677,1,0,1,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",19,19,19,19,0,0,0
+mnt_drop_write,13679,1,0,1,1,1,rejected,rejected,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p","other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",31,31,31,31,0,0,0
+__legitimize_mnt,13697,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,5,5,0,0,0
+lookup_mnt,13698,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,38,38,38,38,0,0,0
+make_visible,13702,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,12,12,12,12,0,0,0
+count_mounts,13720,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__unlock_mount,13727,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,2,2,0,0,0
+get_mountpoint,13728,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,3,3,0,0,0
+do_add_mount,13730,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,6,6,0,0,0
+graft_tree,13731,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,3,3,0,0,0
+attach_recursive_mnt,13732,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,3,3,0,0,0
+path_mount,13735,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+mnt_warn_timestamp_expiry,13738,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+do_lock_mount,13739,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,8,8,0,0,0
+do_new_mount,13742,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+mount_too_revealing,13743,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,58,58,58,58,0,0,0
+do_mount,13748,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,12,12,0,0,0
+__x64_sys_mount,13750,1,0,1,1,1,rejected,rejected,other: # type=scalar expected=fp,other: # type=scalar expected=fp,19,19,19,19,0,0,0
+xattr_resolve_name,13835,1,0,1,1,1,rejected,rejected,ownership: Unreleased reference id=# alloc_insn=#,ownership: Unreleased reference id=# alloc_insn=#,177,177,177,177,0,0,0
+__vfs_getxattr,13842,1,0,1,0,0,not_compiled,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,,,0,0,0
+simple_read_from_buffer,13904,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+simple_setattr,13909,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+simple_lookup,13923,1,0,1,1,1,rejected,rejected,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,23,23,23,23,0,0,0
+kfree_link,13949,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,2,2,0,0,0
+simple_offset_add,13965,1,0,1,1,1,rejected,rejected,other: kernel function __ebpfos_native_packet_mtree_alloc_cyclic args## pointer type UNKNOWN  is ,other: kernel function __ebpfos_native_packet_mtree_alloc_cyclic args## pointer type UNKNOWN  is ,23,23,23,23,0,0,0
+inode_wait_for_writeback,14109,1,0,1,1,1,rejected,rejected,other: math between mem pointer and # is not allowed,other: math between mem pointer and # is not allowed,32,32,32,32,0,0,0
+sync_lazytime,14117,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+__mark_inode_dirty,14122,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,185,185,185,185,0,0,0
+inode_io_list_del,14134,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,43,43,43,43,0,0,0
+do_splice_read,14171,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,10,10,0,0,0
+do_splice_direct_actor,14176,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+direct_file_splice_eof,14177,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',8,8,8,8,0,0,0
+splice_direct_to_actor,14178,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,51,51,51,51,0,0,0
+iter_file_splice_write,14179,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,75,75,75,75,0,0,0
+splice_from_pipe_next,14180,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",63,63,63,63,0,0,0
+direct_splice_actor,14183,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',11,11,11,11,0,0,0
+splice_file_to_pipe,14189,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,41,41,41,0,0,0
+wait_for_space,14190,1,0,1,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,50,50,50,50,0,0,0
+page_cache_pipe_buf_release,14198,1,0,1,1,1,rejected,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first","pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",15,15,15,15,0,0,0
+page_cache_pipe_buf_confirm,14203,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',10,10,10,10,0,0,0
+prepend_name,14231,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,4,4,0,0,0
+prepend,14232,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,7,7,0,0,0
+d_path,14233,1,0,1,1,1,rejected,rejected,offset_bounds: value -# makes mem pointer be out of bounds,offset_bounds: value -# makes mem pointer be out of bounds,19,19,19,19,0,0,0
+prepend_path,14234,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,6,6,0,0,0
+copy_fs_struct,14244,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,11,11,11,11,0,0,0
+free_fs_struct,14245,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,20,20,20,20,0,0,0
+exit_fs,14249,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,17,17,17,17,0,0,0
+vfs_parse_monolithic_sep,14294,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,6,6,0,0,0
+vfs_parse_fs_qstr,14295,1,0,1,1,1,rejected,rejected,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first","pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",66,66,66,66,0,0,0
+vfs_parse_fs_param,14296,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+vfs_parse_fs_param_source,14298,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+put_fs_context,14300,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,10,10,10,10,0,0,0
+alloc_fs_context,14304,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,30,30,30,30,0,0,0
+lookup_constant,14311,1,0,1,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",34,34,34,34,0,0,0
+__fs_parse,14324,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+pidfs_add_pid,14376,1,0,1,1,1,rejected,rejected,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,27,27,27,27,0,0,0
+pidfs_remove_pid,14378,1,0,1,1,1,rejected,rejected,no_diagnostic,no_diagnostic,34,34,34,34,0,0,0
+pidfs_free_pid,14379,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+pidfs_exit,14388,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,14,14,14,14,0,0,0
+load_script,14454,1,0,1,1,1,rejected,rejected,other: kernel function strnchr args## pointer type INT char is not supported,other: kernel function strnchr args## pointer type INT char is not supported,15,15,15,15,0,0,0
+load_elf_binary,14457,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+load_elf_phdrs,14458,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,33,33,33,33,0,0,0
+elf_load,14461,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+create_elf_tables,14463,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+init_once.15498,14514,1,0,1,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,6,6,6,6,0,0,0
+proc_invalidate_siblings_dcache,14515,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,47,47,47,47,0,0,0
+proc_alloc_inode,14529,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+proc_free_inode,14530,1,0,1,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#","memory_bounds: invalid access to memory, mem_size=# off=-# size=#",8,8,8,8,0,0,0
+proc_evict_inode,14531,1,0,1,1,1,rejected,rejected,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,33,33,33,33,0,0,0
+proc_root_lookup,14545,1,0,1,1,1,rejected,rejected,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,56,56,56,56,0,0,0
+task_dump_owner,14551,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+proc_pid_evict_inode,14552,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,15,15,15,15,0,0,0
+proc_pid_make_inode,14553,1,0,1,1,1,rejected,rejected,other: cannot access ptr member lookup with moff # in struct inode_operations with off # size #,other: cannot access ptr member lookup with moff # in struct inode_operations with off # size #,34,34,34,34,0,0,0
+has_pid_permissions,14555,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+pid_delete_dentry,14557,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+proc_pident_instantiate,14562,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,21,21,21,21,0,0,0
+pid_revalidate,14563,1,0,1,1,1,rejected,rejected,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,29,29,29,29,0,0,0
+proc_exe_link,14569,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access '<symbol>',pointer_provenance: # invalid mem access '<symbol>',19,19,19,19,0,0,0
+proc_pid_get_link,14583,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,37,37,37,0,0,0
+proc_pid_readlink,14584,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+call_proc_get_link,14585,1,0,1,0,0,not_compiled,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,,,0,0,0
+proc_pid_make_base_inode,14615,1,0,1,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,4,4,0,0,0
+proc_pident_lookup,14619,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,36,36,36,36,0,0,0
+proc_pid_permission,14621,1,0,1,1,1,rejected,rejected,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,38,38,38,38,0,0,0
+proc_pid_lookup,14624,1,0,1,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,38,38,0,0,0
+proc_pid_instantiate,14625,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+proc_tgid_base_lookup,14626,1,0,1,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#","memory_bounds: invalid access to memory, mem_size=# off=-# size=#",10,10,10,10,0,0,0
+name_to_int,14731,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+proc_self_get_link,14742,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+kernfs_refresh_inode,14828,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,163,163,163,163,0,0,0
+kernfs_iop_permission,14830,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',58,58,58,58,0,0,0
+kernfs_active,14862,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+kernfs_dop_revalidate,14880,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',73,73,73,73,0,0,0
+tracefs_permission,15027,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+tracefs_setattr,15028,1,0,1,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,28,28,28,28,0,0,0
+set_tracefs_inode_owner,15030,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+tracefs_d_revalidate,15037,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+cap_capable,15080,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,84,84,84,84,0,0,0
+get_vfs_caps_from_disk,15091,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,37,37,37,37,0,0,0
+cap_bprm_creds_from_file,15092,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+cap_task_prctl,15100,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,78,78,78,78,0,0,0
+cap_mmap_addr,15102,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,21,21,21,21,0,0,0
+blake2s_update,15458,1,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",122,122,122,122,0,0,0
+blake2s_compress,15459,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+chacha_permute,15466,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+chacha_block_generic,15467,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+tty_wakeup,17599,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,36,36,36,36,0,0,0
+redirected_tty_write,17603,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,9,9,9,9,0,0,0
+tty_kref_put,17606,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+file_tty_write,17623,1,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+tty_write_lock,17624,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+tty_update_time,17625,1,0,1,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,5,5,0,0,0
+n_tty_write,17690,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+process_echoes,17699,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,16,16,16,16,0,0,0
+do_output_char,17701,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,120,120,120,120,0,0,0
+tty_ldisc_ref_wait,17752,1,0,1,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),26,26,26,26,0,0,0
+tty_port_tty_get,17791,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,17,17,17,17,0,0,0
+tty_port_default_wakeup,17806,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+ldsem_down_read,17824,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access '<symbol>',pointer_provenance: # invalid mem access '<symbol>',10,10,10,10,0,0,0
+disassociate_ctty,17845,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,72,72,72,72,0,0,0
+__uart_start,18157,1,0,1,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',12,12,12,12,0,0,0
+uart_write,18167,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,34,34,34,34,0,0,0
+uart_flush_chars,18169,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+uart_write_room,18170,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,15,15,15,15,0,0,0
+uart_start,18177,1,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,14,14,14,14,0,0,0
+serial8250_interrupt,18277,1,0,1,1,1,rejected,rejected,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,20,20,20,20,0,0,0
+serial8250_tx_chars,18306,1,0,1,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,67,67,67,67,0,0,0
+io_serial_in,18316,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+io_serial_out,18323,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+serial8250_default_handle_irq,18329,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0,0
+serial8250_handle_irq,18330,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,31,31,31,31,0,0,0
+serial8250_handle_irq_locked,18331,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,5,5,0,0,0
+serial8250_modem_status,18333,1,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,67,67,67,67,0,0,0
+serial8250_start_tx,18341,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0,0
+memory_open,18411,1,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,21,21,0,0,0
+crng_make_state,18424,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+_get_random_bytes,18425,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+get_random_u64,18427,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+get_random_u32,18428,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+get_random_u16,18429,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+add_interrupt_randomness,18431,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+fast_mix,18432,1,0,1,1,1,admitted,admitted,,,,,,,0,0,0
+add_device_randomness,18436,1,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,5,5,0,0,0
+__x64_sys_getrandom,18447,1,0,1,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0,0
+get_random_bytes_user,18448,1,0,1,0,0,not_compiled,not_compiled,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+kobj_lookup,18881,1,0,0,,1,unmeasured,rejected,,other: pointer store: destination is not writable,,34,,34,0,0,0
+devtmpfs_get_tree,19155,1,0,0,,1,unmeasured,rejected,,ownership: # must be referenced or trusted,,20,,20,0,0,0
+devtmpfs_init_fs_context,19159,1,0,0,,1,unmeasured,admitted,,,,,,,0,0,0
+serio_interrupt,19200,1,0,0,,1,unmeasured,rejected,,other: kernel function serio_queue_event args## pointer type UNKNOWN  is not supported,,47,,47,0,0,0
+i8042_command,19228,1,0,0,,1,unmeasured,rejected,,ownership: # must be referenced or trusted,,16,,16,0,0,0
+__i8042_command,19231,1,0,0,,0,unmeasured,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+i8042_wait_write,19232,1,0,0,,1,unmeasured,admitted,,,,,,,0,0,0
+i8042_interrupt,19240,1,0,0,,0,unmeasured,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+i8042_handle_data,19244,1,0,0,,0,unmeasured,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+i8042_aux_write,19245,1,0,0,,1,unmeasured,admitted,,,,,,,0,0,0
+__ps2_command,19270,1,0,0,,1,unmeasured,rejected,,ownership: # must be referenced or trusted,,28,,28,0,0,0
+ps2_do_sendbyte,19271,1,0,0,,1,unmeasured,rejected,,ownership: # must be referenced or trusted,,48,,48,0,0,0
+ps2_interrupt,19275,1,0,0,,1,unmeasured,rejected,,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,27,,27,0,0,0
+ps2_handle_response,19276,1,0,0,,1,unmeasured,rejected,,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",,17,,17,0,0,0
+ps2_command,19280,1,0,0,,1,unmeasured,rejected,,other: pointer store: destination is not writable,,30,,30,0,0,0
+input_set_capability,19298,1,0,0,,0,unmeasured,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0
+genius_detect,19488,1,0,0,,1,unmeasured,rejected,,pointer_provenance: Possibly NULL pointer passed to trusted arg1,,22,,22,0,0,0
+psmouse_apply_defaults,19492,1,0,0,,0,unmeasured,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,,,0,0,0
+psmouse_try_protocol,19494,1,0,0,,1,unmeasured,admitted,,,,,,,0,0,0
+psmouse_pre_receive_byte,19504,1,0,0,,0,unmeasured,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0,0

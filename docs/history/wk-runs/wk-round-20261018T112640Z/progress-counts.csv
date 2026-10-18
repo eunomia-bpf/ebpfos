@@ -1,0 +1,4 @@
+scope,measured,common,newly_admitted,regressed,first_stop_changed,first_measurements,first_measured_compiled,first_measured_admitted,compiled,own_admitted
+Whole image,19520,18816,0,0,0,704,323,88,10505,4341
+kernel/sched,827,827,0,0,0,0,0,0,646,332
+BusyBox,1010,990,0,0,0,20,14,4,765,184

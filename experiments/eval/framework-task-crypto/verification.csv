@@ -1,0 +1,3 @@
+check,observed,passed,scope
+shared measurement host regression methods,21,True,host only
+prior task study primary tables byte-identical,24,True,saved KVM readback; zero new compiler/KVM calls

@@ -679,3 +679,16 @@ that excludes unrecorded intake/repair gaps. It doesnot recompile completed OS
 units or invent a total. Future preparation persists its origin before work and
 refuses resume after input consumption. The actual first refusal,header-only
 repair,command clocks andcharged decision remain in that run andits cost CSV.
+
+
+The [task-selected crypto trial](../../experiments/eval/framework-task-crypto/analysis.md)
+loads a globally linked memory helper but receives task cold-link ENOENT before
+any selected workload. Its separate native control completes 10,520 jobs;
+that volume supplies no compiled speedup or task-execution credit. The actual
+execution ELF contains the helper but no matching slot among 472 syscalls;
+the pinned backend selects syscall-table exports only. Global entry support
+and per-process selection have different domains. Preserve the exact refusal,
+loaded-object versus named-own-body distinction, and the absent pricing arms;
+a scope flag does not establish internal-helper routing or shared-state
+compatibility. Raw `results/wk-framework-task-crypto-20261018T113312Z/` and
+adjacent refusals/entry-scope CSVs retain this evidence.

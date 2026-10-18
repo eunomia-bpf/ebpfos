@@ -1,0 +1,2 @@
+members,uncompressed_bytes,compressed_bytes,CRC_readback,scope
+47443,34858141,21972810,pass,actual derived inputs and compressed raw; no canonical image/IR/BTF

@@ -1,0 +1,4 @@
+function,linked,execution_hits,source_run,source_table,per_call_cost
+folio_mark_dirty_lock,1,0,results/rt-file-arrivals-20261018-01,experiments/rt-live/file-arrivals-data/live/functions.csv,unmeasured
+pipe_lock,1,32,results/rt-file-arrivals-20261018-01,experiments/rt-live/file-arrivals-data/live/functions.csv,unmeasured
+pipe_unlock,1,32,results/rt-file-arrivals-20261018-01,experiments/rt-live/file-arrivals-data/live/functions.csv,unmeasured

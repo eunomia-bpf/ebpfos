@@ -1,4 +1,5 @@
 change,function,scheduler,VFS_core,BusyBox,source_ids,baseline
+addition,ZSTD_freeDStream,False,False,False,P-binding-latest-20261018,former RT2230 headline
 addition,__UNIQUE_ID_nvidia_force_enable_hpet_379,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,__UNIQUE_ID_nvidia_force_enable_hpet_381,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,__UNIQUE_ID_nvidia_force_enable_hpet_383,False,False,False,P-binding-class-20261018,former RT2230 headline
@@ -147,8 +148,12 @@ addition,_raw_write_unlock_irqrestore,False,False,False,RT-batch-38,former RT223
 addition,account_pipe_buffers,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,acpi_bus_unregister_driver,False,False,False,RT-batch-38,former RT2230 headline
 addition,acpi_cpc_valid,False,False,False,RT-batch-38,former RT2230 headline
+addition,acpi_decode_space,False,False,False,P-binding-latest-20261018,former RT2230 headline
+addition,acpi_dev_resource_io,False,False,False,P-binding-latest-20261018,former RT2230 headline
 addition,acpi_ec_start,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
+addition,acpi_ev_finish_gpe,False,False,False,P-binding-latest-20261018,former RT2230 headline
 addition,acpi_hw_read_multiple,False,False,False,RT-batch-38;U-write-once-fields-20261018,former RT2230 headline
+addition,acpi_hw_read_port,False,False,False,P-binding-latest-20261018,former RT2230 headline
 addition,acpi_hw_write_multiple,False,False,False,RT-batch-38;U-write-once-fields-20261018,former RT2230 headline
 addition,acpi_is_pnp_device,False,False,False,RT-batch-38,former RT2230 headline
 addition,acpi_lock_hp_context,False,False,False,RT-batch-38,former RT2230 headline
@@ -297,6 +302,7 @@ addition,core_get_val,False,False,False,RT-gap-batch-02,former RT2230 headline
 addition,core_kernel_text,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,core_pmu_enable_event,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,cppc_allow_fast_switch,False,False,False,RT-batch-38,former RT2230 headline
+addition,cppc_perf_ctrs_in_pcc,False,False,False,P-binding-latest-20261018,former RT2230 headline
 addition,cppc_perf_ctrs_in_pcc_cpu,False,False,False,RT-batch-38,former RT2230 headline
 addition,cpu_clock_event_add,False,False,False,P-binding-tail-20261018,former RT2230 headline
 addition,cpu_clock_event_del,False,False,False,P-binding-tail-20261018,former RT2230 headline
@@ -363,6 +369,7 @@ addition,do_flush_tlb_all,False,False,False,P-binding-class-20261018,former RT22
 addition,do_proc_uint_conv_pipe_maxsz,False,True,False,WK-ready-entry-round7,former RT2230 headline
 addition,do_sched_yield,True,False,False,RT-batch-38;U-mixed-storage-calls-20261017;U-opaque-storage-20261018,former RT2230 headline
 addition,do_timer,False,False,False,P-binding-class-20261018,former RT2230 headline
+addition,do_trace_rdpmc,False,False,False,P-binding-latest-20261018,former RT2230 headline
 addition,down_write_trylock,False,False,False,RT-batch-38,former RT2230 headline
 addition,driver_deferred_probe_check_state,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
 addition,drivers_autoprobe_store,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost,former RT2230 headline
@@ -407,6 +414,7 @@ addition,evtsel_ext_is_visible,False,False,False,RT-batch-38;U-field-storage-lay
 addition,exit_to_user_mode_loop,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,exra_is_visible,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,f_stop,False,False,False,RT-gap-reserved-02,former RT2230 headline
+addition,file_seek_cur_needs_f_lock,False,True,False,RT-named-file-abi-data,former RT2230 headline
 addition,fileattr_fill_flags,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,fileattr_fill_xflags,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,filemap_fdatawait_range,False,False,False,RT-batch-38,former RT2230 headline
@@ -418,6 +426,7 @@ addition,flush_tlb_one_kernel,False,False,False,P-binding-class-20261018,former 
 addition,folio_end_private_2,False,False,False,RT-batch-38,former RT2230 headline
 addition,folio_end_read,False,False,False,RT-batch-38,former RT2230 headline
 addition,folio_invalidate,False,False,False,U-object-layout-application-20261017,former RT2230 headline
+addition,folio_mark_dirty_lock,False,False,False,RT-named-file-arrivals-data,former RT2230 headline
 addition,folio_unlock,False,False,False,RT-batch-38,former RT2230 headline
 addition,force_hpet_resume,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
 addition,force_storage_d3,False,False,False,RT-batch-38,former RT2230 headline
@@ -453,7 +462,9 @@ addition,futex_q_unlock,False,False,False,RT-batch-38,former RT2230 headline
 addition,fwnode_link_add,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost,former RT2230 headline
 addition,g_stop,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,generic_atomic_write_valid,False,True,False,WK-ready-entry-round3,former RT2230 headline
+addition,generic_file_open,False,True,False,RT-named-file-abi-data,former RT2230 headline
 addition,generic_file_readonly_mmap_prepare,False,False,False,P-binding-tail-20261018,former RT2230 headline
+addition,generic_file_rw_checks,False,True,False,RT-named-file-abi-data,former RT2230 headline
 addition,generic_fill_statx_atomic_writes,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,generic_fill_statx_attr,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,generic_read_dir,False,True,False,WK-entry-abi-refresh,former RT2230 headline
@@ -480,6 +491,10 @@ addition,hex_to_bin,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,hid_compare_device_paths,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost,former RT2230 headline
 addition,hid_hw_close,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost,former RT2230 headline
 addition,hid_hw_open,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost,former RT2230 headline
+addition,hmac_sha224,False,False,False,P-binding-latest-20261018,former RT2230 headline
+addition,hmac_sha224_final,False,False,False,P-binding-latest-20261018,former RT2230 headline
+addition,hmac_sha256,False,False,False,P-binding-latest-20261018,former RT2230 headline
+addition,hmac_sha256_final,False,False,False,P-binding-latest-20261018,former RT2230 headline
 addition,hpet_readl,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,hrtimers_prepare_cpu,False,False,False,RT-batch-38,former RT2230 headline
 addition,hw_breakpoint_add,False,False,False,P-binding-tail-20261018,former RT2230 headline
@@ -529,6 +544,7 @@ addition,intel_pmu_set_period,False,False,False,P-binding-class-20261018,former 
 addition,intel_pmu_setup_lbr_filter,False,False,False,WK-open-entry-wave,former RT2230 headline
 addition,intel_pmu_v6_addr_offset,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,intel_tfa_commit_scheduling,False,False,False,P-binding-class-20261018,former RT2230 headline
+addition,intlog10,False,False,False,P-binding-latest-20261018,former RT2230 headline
 addition,ioapic_suspend,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,iomem_is_exclusive,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,ioport_unmap,False,False,False,RT-gap-reserved-02,former RT2230 headline
@@ -564,6 +580,7 @@ addition,k_lock,False,False,False,RT-gap-batch-04,former RT2230 headline
 addition,k_lowercase,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
 addition,kernel_text_address,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,kernfs_activate_one,False,False,False,RT-batch-38;WK-ready-entry-round5,former RT2230 headline
+addition,kernfs_break_active_protection,False,False,False,P-binding-latest-20261018,former RT2230 headline
 addition,kernfs_get,False,False,False,RT-batch-38;WK-ready-entry-round4,former RT2230 headline
 addition,kernfs_test_super,False,False,False,RT-batch-38;WK-ready-entry-round4,former RT2230 headline
 addition,kill_anon_super,False,True,False,RT-batch-38,former RT2230 headline
@@ -592,6 +609,8 @@ addition,lapic_timer_set_oneshot,False,False,False,P-binding-class-20261018,form
 addition,lapic_timer_set_periodic,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,lbr_from_signext_quirk_wr,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,lbr_is_visible,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
+addition,lcm,False,False,False,P-binding-latest-20261018,former RT2230 headline
+addition,lcm_not_zero,False,False,False,P-binding-latest-20261018,former RT2230 headline
 addition,legacy_pm_power_off,False,False,False,RT-batch-38,former RT2230 headline
 addition,lock_device_hotplug,False,False,False,RT-gap-batch-04,former RT2230 headline
 addition,lock_device_hotplug_sysfs,False,False,False,RT-gap-batch-04,former RT2230 headline
@@ -689,6 +708,8 @@ addition,phys_package_first_cpu,False,False,False,RT-batch-38,former RT2230 head
 addition,pid_update_inode,False,False,False,RT-batch-38;WK-ready-entry-round4,former RT2230 headline
 addition,pidfs_prepare_pid,False,True,False,RT-batch-38;WK-ready-entry-round4,former RT2230 headline
 addition,pipe_double_lock,False,True,False,U-object-writers-20261018,former RT2230 headline
+addition,pipe_lock,False,True,True,RT-named-file-abi-data;RT-named-file-arrivals-data,former RT2230 headline
+addition,pipe_unlock,False,True,True,RT-named-file-abi-data;RT-named-file-arrivals-data,former RT2230 headline
 addition,platform_dev_attrs_visible,False,False,False,RT-gap-batch-04,former RT2230 headline
 addition,platform_device_unregister,False,False,False,RT-gap-batch-05,former RT2230 headline
 addition,platform_driver_unregister,False,False,False,RT-gap-batch-05,former RT2230 headline
@@ -853,6 +874,10 @@ addition,set_default_d_op,False,True,False,RT-batch-38,former RT2230 headline
 addition,set_named_trigger_data,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,set_origin,False,False,False,RT-gap-batch-05,former RT2230 headline
 addition,sg_miter_stop,False,False,False,RT-gap-reserved-03,former RT2230 headline
+addition,sha224,False,False,False,P-binding-latest-20261018,former RT2230 headline
+addition,sha224_final,False,False,False,P-binding-latest-20261018,former RT2230 headline
+addition,sha256,False,False,False,P-binding-latest-20261018,former RT2230 headline
+addition,sha256_final,False,False,False,P-binding-latest-20261018,former RT2230 headline
 addition,shmem_mapping,False,False,False,RT-batch-38;WK-ready-mm,former RT2230 headline
 addition,shmem_show_options,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
 addition,shmem_truncate_range,False,False,False,RT-batch-38;WK-ready-mm,former RT2230 headline
@@ -874,6 +899,7 @@ addition,srso_return_thunk,False,False,False,RT-gap-reserved-03,former RT2230 he
 addition,start_poll_synchronize_rcu,False,False,False,RT-batch-38,former RT2230 headline
 addition,start_poll_synchronize_rcu_expedited_full,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,start_poll_synchronize_rcu_full,False,False,False,RT-batch-38,former RT2230 headline
+addition,start_tty,False,False,False,P-binding-latest-20261018,former RT2230 headline
 addition,stop_tty,False,False,False,RT-batch-38,former RT2230 headline
 addition,super_s_dev_set,False,True,False,RT-batch-38,former RT2230 headline
 addition,super_s_dev_test,False,True,False,RT-batch-38,former RT2230 headline
@@ -1021,7 +1047,10 @@ addition,uuid_is_valid,False,False,False,RT-gap-reserved-03,former RT2230 headli
 addition,vfs_fileattr_get,False,True,False,U-object-layout-application-20261017,former RT2230 headline
 addition,vfs_get_fsid,False,True,False,P-binding-next-20261018;P-live-prototype-bulk-20261018,former RT2230 headline
 addition,vfs_listxattr,False,True,False,U-object-layout-application-20261017,former RT2230 headline
+addition,vfs_setpos,False,True,False,RT-named-file-abi-data,former RT2230 headline
 addition,vfsmount_to_propagation_flags,False,True,False,WK-ready-entry-round4,former RT2230 headline
+addition,vgacon_cursor,False,False,False,P-binding-latest-20261018,former RT2230 headline
+addition,vgacon_resize,False,False,False,P-binding-latest-20261018,former RT2230 headline
 addition,vm_area_unmap_pages,False,False,False,P-binding-next-20261018,former RT2230 headline
 addition,vma_is_anon_shmem,False,False,False,RT-batch-38;WK-ready-mm,former RT2230 headline
 addition,vma_is_shmem,False,False,False,RT-batch-38;WK-ready-mm,former RT2230 headline

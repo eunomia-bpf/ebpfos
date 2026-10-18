@@ -1,0 +1,9 @@
+metric,value
+current_preparation_ns,480094670
+charged_prior_preparation_ns,11036445468
+elapsed_ns,11516540138
+clock,CLOCK_MONOTONIC_RAW
+scope,"actual current archive intake plus charged prior global runtime/client preparation;historical source/image construction,current guest boot andcounted transport excluded"
+fixed_future_jobs,5000
+derived_bodies_recompiled,0
+guest_results_claimed_at_preparation,0

@@ -1,0 +1,8 @@
+check,observed,result,scope
+linked-ledger host regression methods,22,pass,host tests; no compiler or KVM calls
+named current per-function rows,19520,pass,raw verdict/readback equality
+compiled count raw equality,10505,pass,raw verdict/readback equality
+own-body count raw equality,4341,pass,raw verdict/readback equality
+normalized cause partition,15179,pass,one first cause per non-admitted row
+checked RT pipe entry calls,64,pass,two independently counted functions; folio zero
+CSV extracts at most 1 MB,15,pass,each CSV separately

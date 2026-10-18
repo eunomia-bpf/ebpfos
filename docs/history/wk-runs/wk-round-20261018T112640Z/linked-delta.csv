@@ -1,0 +1,4 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources,new_linked,withdrawn,new_witness
+11074,folio_mark_dirty_lock,mm,kernel-src/mm/page-writeback.c,False,False,False,False,RT-named-file-arrivals-data,1,0,0
+13076,pipe_lock,fs,kernel-src/fs/pipe.c,False,True,True,True,RT-named-file-arrivals-data,1,0,1
+13075,pipe_unlock,fs,kernel-src/fs/pipe.c,False,True,True,True,RT-named-file-arrivals-data,1,0,1
