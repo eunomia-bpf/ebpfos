@@ -1,0 +1,4 @@
+arm,errors,phases,peer_jobs,observed,native,compatibility_checks,lease_checks,required_overlaps,correct_subject_requests
+native-confirm,0,11,23,1,1,96,0,0,176
+observed-final,0,11,48,1,0,209,0,7,176
+lease-final,0,11,39,0,0,197,24,7,176

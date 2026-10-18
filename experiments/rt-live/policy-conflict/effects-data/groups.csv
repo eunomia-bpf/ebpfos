@@ -1,0 +1,7 @@
+arm,group,pid,pgid,pass
+native-confirm,0,56,56,1
+native-confirm,1,57,57,1
+observed-final,0,57,57,1
+observed-final,1,58,58,1
+lease-final,0,56,56,1
+lease-final,1,57,57,1

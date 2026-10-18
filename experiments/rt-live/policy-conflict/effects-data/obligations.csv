@@ -1,0 +1,8 @@
+obligation,scope,evidence_or_limit
+representation,unchanged Linux layouts;two actual file-backed aliases;permissions checked,bounded KVM checks
+synchronization and lock order,native mprotect owns VMA locking;caller excludes affected alias users;peer has a separate mm,caller quiescence requirement;no new locks
+ownership and lifetimes,both task-view descriptors survive failed undo and selector;probe-free graphs retire after commit/shutdown,KVM descriptor and lifetime checks
+callbacks,normal return;inverse records/resumes its own two-step prefix;storage survives every retry,KVM bounded callback checks;caller lifetime contract
+in-flight calls,affected alias users excluded;peer SQLite progresses;no general sleeping-frame drain added,caller exclusion;KVM peer overlap
+migration,VMA protection split/restore only;no kernel data-layout migration,not established
+rollback,failed apply/partial inverse/failed selection retain journals;completed inverse not replayed;commit preserves effects,KVM positive and negative paths

@@ -1,0 +1,4 @@
+path,bytes,sha256,CRC_readback
+results/rt-policy-effects-20261017-01/inputs.zip,20050458,12550e6996d98c5387c579789c4898fa461c78929b4e0944ce2b4ec11340b0e6,passed
+results/rt-policy-effects-20261017-01/outputs.zip,154696,adae588a49a837da7222b744cfe7ca3c822d739d53afb71f7a86e204e2bba0eb,passed
+results/rt-policy-effects-20261017-01/pilot.zip,1843842,0b52b7edae2b24d867c6a872a5cbcc1d27b2768d74a327a4e2c3e91fbb670fc0,passed

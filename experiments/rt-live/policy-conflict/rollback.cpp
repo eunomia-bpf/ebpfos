@@ -3,6 +3,7 @@
 #define RT_SQLITE_CLIENT_LIBRARY
 #include "applications.cpp"
 #include "../task_view_trial.h"
+#include "../task_view_effects.h"
 static constexpr unsigned phases=11,history_capacity=4096;
 struct RollbackControl {
  std::atomic<unsigned> request{0},stop{0},history_size{0},overflow{0};
@@ -39,6 +40,30 @@ static int unjournaled_close_control(rt_task_view_owner &copy,bpf_object *manage
  if(copy.current>=0)::close(copy.current);
  copy.current=copy.previous=-1;copy.initialized=0;return 0;
 }
+// Real per-mm VMA effects on two aliases of the shared database inode.
+// Their users remain quiescent until recovery;the peer has its own mappings.
+struct AliasEffects {
+ char *aliases[2];unsigned applied=0,cursor=0,undo_calls[2]{};
+ bool fail_apply=false,fail_undo=false;std::ofstream log;
+ AliasEffects(int backing):log("/output/alias-effects-"+std::to_string(getpid())+".csv"){
+  log<<"operation,alias,result,error,applied,cursor\n";
+  for(auto &a:aliases)a=(char*)mmap(nullptr,12288,PROT_READ,MAP_SHARED,backing,0);
+ }
+ int protect(const char *op,unsigned i,bool restore,bool misaligned=false){
+  errno=0;int rc=mprotect(aliases[i]+4096+(misaligned?1:0),4096,restore?PROT_READ:PROT_NONE);int error=errno;
+  log<<op<<','<<i<<','<<rc<<','<<error<<','<<applied<<','<<cursor<<'\n';log.flush();return rc?-error:0;
+ }
+ int permission(unsigned i){
+  std::ifstream in("/proc/self/maps");std::string line;unsigned long a,b,target=(unsigned long)(aliases[i]+4096);char mode[5];
+  while(std::getline(in,line))if(sscanf(line.c_str(),"%lx-%lx %4s",&a,&b,mode)==3&&a<=target&&target<b)return mode[0]=='r';return -1;
+ }
+ static int apply(void *argument){auto &c=*(AliasEffects*)argument;c.applied=c.cursor=0;c.undo_calls[0]=c.undo_calls[1]=0;
+  for(unsigned i=0;i<2;++i){int rc=c.protect("apply",i,false,c.fail_apply&&i==1);if(rc)return rc;++c.applied;}return 0;
+ }
+ static int undo(void *argument){auto &c=*(AliasEffects*)argument;
+  while(c.cursor<c.applied){unsigned i=c.cursor;++c.undo_calls[i];int rc=c.protect("undo",i,true,c.fail_undo&&i==1);if(rc)return rc;++c.cursor;}return 0;
+ }
+};
 static int rollback_child(unsigned g,int backing,RollbackControl *s,Channel *channels,bool native,int *views,Loaded &parent,rt_task_component_views &component){
  for(unsigned i=0;i<2;++i){
   ::close(channels[i].command[1]);::close(channels[i].start[1]);::close(channels[i].report[0]);
@@ -60,6 +85,9 @@ static int rollback_child(unsigned g,int backing,RollbackControl *s,Channel *cha
  struct stat a{},b{};int path=open("/shared.db",O_RDONLY);check(99,"backing-stat",fstat(backing,&a),0);check(99,"path-stat",fstat(path,&b),0);::close(path);
  check(99,"same-inode",a.st_ino==b.st_ino&&a.st_dev==b.st_dev,1);check(99,"readonly",fcntl(backing,F_GETFL)&O_ACCMODE,O_RDONLY);
  rt_task_view_owner owner=RT_TASK_VIEW_OWNER_INITIALIZER;int eager=-1,invalid=-1;
+ rt_task_view_effect_trial effect=RT_TASK_VIEW_EFFECT_TRIAL_INITIALIZER;AliasEffects graph(backing);
+ for(unsigned i=0;i<2;++i){check(99,"effect-alias-mapped",graph.aliases[i]!=MAP_FAILED,1);check(99,"effect-alias-header",!memcmp(graph.aliases[i],"SQLite format 3",15),1);}
+
  if(!native){
   check(99,"initialize-owner",rt_task_view_owner_init(&owner,manager.object),0);
   check(99,"double-init-refused",rt_task_view_owner_init(&owner,manager.object),-EBUSY);
@@ -92,16 +120,30 @@ static int rollback_child(unsigned g,int backing,RollbackControl *s,Channel *cha
      auto late=owner;check(p,"late-journal-reply-failure",late_journal_control(late,write_only.object,eager),-EPERM);
      check(p,"late-journal-missing-pending",late.active,0);probe("late-journal-query");
      check(p,"control-restore-old",rt_task_view_select(manager.object,owner.current),0);
-     check(p,"armed-journal-reply-failure",rt_task_view_trial_begin(&owner,write_only.object,eager),-EPERM);
+     check(p,"armed-journal-reply-failure",rt_task_view_effect_begin(&effect,&owner,write_only.object,eager,AliasEffects::apply,AliasEffects::undo,&graph),-EPERM);
+     check(p,"lost-reply-no-effects",graph.applied,0);check(p,"lost-reply-effect-commit-refused",rt_task_view_effect_finish(&effect,manager.object,1),-EOWNERDEAD);
      check(p,"lost-reply-pending",owner.active,1);check(p,"lost-reply-backup",owner.previous,current);
      check(p,"unknown-selection-not-committable",rt_task_view_trial_finish(&owner,manager.object,1),-EOWNERDEAD);
-     probe("armed-journal-query");check(p,"lost-reply-recover",rt_task_view_trial_finish(&owner,manager.object,0),0);
+     probe("armed-journal-query");check(p,"lost-reply-recover",rt_task_view_effect_finish(&effect,manager.object,0),0);check(p,"lost-reply-no-inverse",graph.undo_calls[0]+graph.undo_calls[1],0);
      check(p,"old-owner-restored",owner.current,current);break;}
-    case 2:check(p,"begin-eager",rt_task_view_trial_begin(&owner,manager.object,eager),0);for(unsigned v=0;v<2;++v)::close(views[v]);break;
+    case 2:check(p,"begin-eager",rt_task_view_effect_begin(&effect,&owner,manager.object,eager,AliasEffects::apply,AliasEffects::undo,&graph),0);
+     check(p,"effect-apply-prefix",graph.applied,2);for(unsigned i=0;i<2;++i)check(p,"effect-protected",graph.permission(i),0);
+     for(unsigned v=0;v<2;++v)::close(views[v]);break;
     case 3:{
-     int current=owner.current,previous=owner.previous;int map=bpf_object__find_map_fd_by_name(blocked.object,"task_requests");
+     int current=owner.current,previous=owner.previous;
+     graph.fail_undo=true;
+     check(p,"partial-effect-undo-refused",rt_task_view_effect_finish(&effect,manager.object,0),-EINVAL);
+     check(p,"partial-effect-undo-prefix",graph.cursor,1);check(p,"first-effect-restored",graph.permission(0),1);check(p,"second-effect-pending",graph.permission(1),0);
+     check(p,"effect-failure-blocks-commit",rt_task_view_effect_finish(&effect,manager.object,1),-EOWNERDEAD);
+     check(p,"effect-failure-keeps-both-leases",fcntl(current,F_GETFD)>=0&&fcntl(previous,F_GETFD)>=0,1);
+     graph.fail_undo=false;
+     int map=bpf_object__find_map_fd_by_name(blocked.object,"task_requests");
      check(p,"freeze-private-request-map",bpf_map_freeze(map),0);
-     check(p,"rollback-transport-refused",rt_task_view_trial_finish(&owner,blocked.object,0),-EPERM);
+     check(p,"rollback-transport-refused",rt_task_view_effect_finish(&effect,blocked.object,0),-EPERM);
+     check(p,"effect-undo-completed-before-selection",graph.cursor,2);
+     check(p,"effect-undo-first-once",graph.undo_calls[0],1);check(p,"effect-undo-second-retried",graph.undo_calls[1],2);
+     check(p,"effect-journal-pending",effect.active,1);check(p,"completed-inverse-retained",effect.undone,1);
+     for(unsigned i=0;i<2;++i)check(p,"effect-restored-before-selection",graph.permission(i),1);
      check(p,"current-lease-retained",owner.current,current);check(p,"backup-lease-retained",owner.previous,previous);
      check(p,"backup-fd-live",fcntl(previous,F_GETFD)>=0,1);check(p,"current-fd-live",fcntl(current,F_GETFD)>=0,1);
      check(p,"recovery-pending",owner.active,1);
@@ -109,12 +151,23 @@ static int rollback_child(unsigned g,int backing,RollbackControl *s,Channel *cha
      check(p,"nested-trial-refused",rt_task_view_trial_begin(&owner,manager.object,-1),-EBUSY);
      check(p,"pending-close-refused",rt_task_view_owner_close(&owner,manager.object),-EBUSY);break;
     }
-    case 4:check(p,"retry-rollback",rt_task_view_trial_finish(&owner,manager.object,0),0);break;
+    case 4:check(p,"retry-rollback",rt_task_view_effect_finish(&effect,manager.object,0),0);
+     check(p,"effect-journal-retired",effect.active,0);check(p,"effect-no-replayed-inverse-first",graph.undo_calls[0],1);check(p,"effect-no-replayed-inverse-second",graph.undo_calls[1],2);break;
     case 5:check(p,"begin-native",rt_task_view_trial_begin(&owner,manager.object,-1),0);break;
     case 6:check(p,"rollback-native",rt_task_view_trial_finish(&owner,manager.object,0),0);break;
-    case 7:check(p,"second-eager-trial",rt_task_view_trial_begin(&owner,manager.object,eager),0);break;
+    case 7:
+     graph.fail_apply=true;
+     check(p,"partial-effect-apply-refused",rt_task_view_effect_begin(&effect,&owner,manager.object,eager,AliasEffects::apply,AliasEffects::undo,&graph),-EINVAL);
+     check(p,"partial-effect-apply-prefix",graph.applied,1);check(p,"partial-apply-blocks-commit",rt_task_view_effect_finish(&effect,manager.object,1),-EOWNERDEAD);
+     check(p,"partial-apply-rollback",rt_task_view_effect_finish(&effect,manager.object,0),0);
+     check(p,"partial-apply-inverse-once",graph.undo_calls[0],1);check(p,"unapplied-effect-not-undone",graph.undo_calls[1],0);
+     for(unsigned i=0;i<2;++i)check(p,"partial-apply-restored",graph.permission(i),1);
+     graph.fail_apply=false;check(p,"second-eager-trial",rt_task_view_effect_begin(&effect,&owner,manager.object,eager,AliasEffects::apply,AliasEffects::undo,&graph),0);break;
     case 8:{
-     check(p,"commit-eager",rt_task_view_trial_finish(&owner,manager.object,1),0);
+     check(p,"commit-eager",rt_task_view_effect_finish(&effect,manager.object,1),0);
+     check(p,"effect-commit-idle",effect.active,0);check(p,"effect-commit-no-inverse",graph.undo_calls[0]+graph.undo_calls[1],0);
+     for(unsigned i=0;i<2;++i)check(p,"effect-commit-keeps-protection",graph.permission(i),0);
+     check(p,"explicit-later-graph-restoration",AliasEffects::undo(&graph),0);
      auto read_count=[&](unsigned slot){struct Key{unsigned pid,slot;}key{(unsigned)getpid(),slot};unsigned long long value=0;if(component.counts>=0&&bpf_map_lookup_elem(component.counts,&key,&value)&&errno!=ENOENT)++errors;return value;};
      auto probe=[&](const char *label,int version){unsigned long long before[2]={read_count(0),read_count(RT_TASK_EXPORTS)};auto r=application(1,1,uri);check(p,label,r.errors,0);if(component.counts>=0){check(p,"close-probe-old-root-calls",read_count(0)-before[0],version==0);check(p,"close-probe-eager-root-calls",read_count(RT_TASK_EXPORTS)-before[1],version==1);}};
      auto late=owner;late.current=fcntl(owner.current,F_DUPFD_CLOEXEC,0);
@@ -159,6 +212,7 @@ static int rollback_child(unsigned g,int backing,RollbackControl *s,Channel *cha
   }
   if(!expect_token(channel.command[0],'F'))return 32;
  }
+ for(unsigned i=0;i<2;++i){check(100,"effect-final-readable",graph.permission(i),1);check(100,"effect-final-unmap",munmap(graph.aliases[i],12288),0);}
  check(100,"retained-close",sqlite3_close(db),SQLITE_OK);check(100,"retained-unmap",munmap((void*)alias,8192),0);
  if(!native){check(100,"owner-close",rt_task_view_owner_close(&owner,manager.object),0);if(eager>=0)::close(eager);}
  close(write_only);close(blocked);close(manager);if(component.counts>=0)::close(component.counts);::close(backing);checks.flush();
