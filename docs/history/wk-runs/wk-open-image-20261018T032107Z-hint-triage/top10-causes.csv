@@ -1,7 +1,7 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,72,U,72,0
-hint-able,2,other: pointer store: destination is not writable,26,U,26,0
-hint-able,3,pointer_provenance: Possibly NULL pointer passed to trusted arg#,25,V,25,0
+hint-able,1,ownership: # must be referenced or trusted,73,U,73,0
+hint-able,2,pointer_provenance: Possibly NULL pointer passed to trusted arg#,43,V,43,0
+hint-able,3,other: pointer store: destination is not writable,26,U,26,0
 hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,23,V,23,0
 hint-able,5,pointer_provenance: # invalid mem access 'scalar',22,U,22,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,21,U,21,0
@@ -12,7 +12,7 @@ hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,13,U
 not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],133,P,133,0
 not hint-able,2,unresolved_symbol: unresolved extern or call binding,48,P,0,48
 not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",47,U,47,0
-not hint-able,4,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],36,P,0,36
+not hint-able,4,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],38,P,0,38
 not hint-able,5,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],36,P,36,0
 not hint-able,6,other: # type=scalar expected=fp,28,P/V,19,9
 not hint-able,7,memory_bounds: access beyond BTF type bounds,17,U,17,0
