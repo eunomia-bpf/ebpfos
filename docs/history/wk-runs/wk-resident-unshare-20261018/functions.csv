@@ -1,0 +1,15 @@
+function,execution_hits,source_run,already_linked,previously_witnessed,new_execution_witness
+__x64_sys_dup3,128,results/rt-unshare-20261018-01,1,1,0
+__x64_sys_getegid,0,results/rt-unshare-20261018-01,1,1,0
+__x64_sys_geteuid,0,results/rt-unshare-20261018-01,1,1,0
+__x64_sys_getgid,0,results/rt-unshare-20261018-01,1,1,0
+__x64_sys_getuid,18,results/rt-unshare-20261018-01,1,1,0
+__x64_sys_mmap,256,results/rt-unshare-20261018-01,1,1,0
+__x64_sys_mseal,0,results/rt-unshare-20261018-01,1,1,0
+__x64_sys_munmap,256,results/rt-unshare-20261018-01,1,1,0
+__x64_sys_pause,2,results/rt-unshare-20261018-01,1,1,0
+__x64_sys_restart_syscall,0,results/rt-unshare-20261018-01,1,1,0
+__x64_sys_sched_get_priority_max,0,results/rt-unshare-20261018-01,1,1,0
+__x64_sys_sched_get_priority_min,0,results/rt-unshare-20261018-01,1,1,0
+__x64_sys_time,0,results/rt-unshare-20261018-01,1,1,0
+__x64_sys_unshare,3,results/rt-unshare-20261018-01,1,0,1

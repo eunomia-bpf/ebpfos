@@ -15,7 +15,7 @@ Secondary cuts (intersections of the whole-image union):
 [One named union](linked-coverage/analysis.md):RT2,518 +108 distinct scoped lane names;scheduler +15 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,518,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
-Per-process:[13-export/two-group shared file effects](../rt-live/file-effects-analysis.md);[reconciled memory/file witnesses](../../docs/history/wk-runs/wk-resident-task-views-20261018/analysis.md):+2 witnessed names,0new links. Memory specialization below. **PoC8 stopped/unaccepted** ([gaps](../eval/agent-evolution/acceptance/analysis.md)).
+Per-process:[14-export/two-group descriptor-table split](../rt-live/unshare-analysis.md);[ledger readback](../../docs/history/wk-runs/wk-resident-unshare-20261018/analysis.md):24 graphs,3 unshare calls,+1 witnessed name,0new links. Memory specialization below. **PoC8 stopped/unaccepted** ([gaps](../eval/agent-evolution/acceptance/analysis.md)).
 
 Earlier [SQLite agent loop](../eval/sqlite-agent-loop/analysis.md):scan6.7–7.7% faster,lookup22.9–25×slower;4 priced rejections after qualification. RT's separate [conflicting policies](../rt-live/policy-conflict/analysis.md):5.58%/6.35% pair benefit.
 

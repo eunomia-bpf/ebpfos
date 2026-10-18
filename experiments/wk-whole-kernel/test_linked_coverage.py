@@ -6,11 +6,22 @@ import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
     def test_shared_task_views_keep_real_calls_and_unmeasured_cost(self):
-        for name,count,function,calls in [('memory-shared',12,'__x64_sys_mseal',258),('file-effects',13,'__x64_sys_dup3',133)]:
+        for name,count,function,calls in [('memory-shared',12,'__x64_sys_mseal',258),('file-effects',13,'__x64_sys_dup3',133),('unshare',14,'__x64_sys_unshare',3)]:
             functions,metrics=coverage.checked_resident_task_views(coverage.ROOT/'experiments/rt-live'/(name+'-data'))
             self.assertEqual(len(functions),count)
             self.assertEqual(next(r['execution_hits']for r in functions if r['function']==function),calls)
             self.assertEqual(metrics['timing_samples'],0)
+
+    def test_early_observer_diagnostic_cannot_add_witnesses(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary)/'data';shutil.copytree(coverage.ROOT/'experiments/rt-live/unshare-data',root)
+            path=root/'immediate-observed.csv';data=coverage.rows(path)
+            for row in data:row['calls']='999999'
+            coverage.write(path,data)
+            functions,metrics=coverage.checked_resident_task_views(root)
+            self.assertEqual(metrics['explicit_compiled_calls'],663)
+            self.assertEqual(metrics['diagnostic_guests'],1)
+            self.assertEqual(next(r['execution_hits']for r in functions if r['function']=='__x64_sys_unshare'),3)
 
     def test_shared_views_refuse_wrong_target_partial_retirement_and_native_observer(self):
         for mutation in ['target','retirement','native','slot']:

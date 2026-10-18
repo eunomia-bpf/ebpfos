@@ -319,10 +319,15 @@ def historical_rt_witnesses(paths,linked_names,observed):
 def checked_resident_task_views(path):
     """Read shared-graph task views without turning control rows into proof."""
     arms={r['role']:r for r in rows(path/'arms.csv')}
-    assert set(arms)=={'original','compiled','leases'}
+    assert set(arms)in [{'original','compiled','leases'},{'original','compiled','leases','immediate'}]
     assert all(r['errors']=='0'and r['groups']=='2'and r['clock_before']==r['clock_after']=='tsc'for r in arms.values())
     assert arms['original']['loaded_graphs']==arms['original']['observed']=='0'
     assert arms['compiled']['observed']=='1'and arms['leases']['observed']=='0'
+    # An early-observer retention control is diagnostic. Its inherited handles
+    # deliberately keep targets live and its counters cannot add witnesses.
+    if 'immediate'in arms:
+        assert arms['immediate']['observed']==arms['immediate']['immediate']=='1'
+        assert arms['immediate']['loaded_graphs']==arms['compiled']['loaded_graphs']
     observed=rows(path/'compiled-observed.csv');counts=Counter()
     for r in observed:
         assert int(r['pid'])>0 and int(r['calls'])>=0
@@ -360,7 +365,7 @@ def checked_resident_task_views(path):
                 assert r['median_ns']==r['tail_ns']==''
                 hits[r['function']]+=int(r['entry_calls'])
             assert set(counts)<={r['slot']for r in admissions}
-    return [dict(function=n,execution_hits=hits[n])for n in sorted(names)],dict(linked_exports=len(names),explicit_compiled_calls=sum(hits.values()),compiled_graph_checks=checks,primary_guests=3,timing_samples=0,native_control_rows_are_not_equivalence_proof=True)
+    return [dict(function=n,execution_hits=hits[n])for n in sorted(names)],dict(linked_exports=len(names),explicit_compiled_calls=sum(hits.values()),compiled_graph_checks=checks,primary_guests=3,diagnostic_guests=int('immediate'in arms),timing_samples=0,native_control_rows_are_not_equivalence_proof=True)
 
 def collect():
     inventory={r['function']:r for r in rows(INVENTORY,'\t')};assert len(inventory)==20965
@@ -441,7 +446,7 @@ def collect():
     if(derived/'derived-bindings.csv').exists():
         ff,mm=checked_derived_task_component(derived)
         add('RT-task-derive','RT',derived/'derived-bindings.csv',ROOT/'experiments/rt-live/task-derive-analysis.md','results/rt-task-derive-20261017-01',ff,mm,[r['function']for r in ff])
-    for name in ['memory-shared','file-effects']:
+    for name in ['memory-shared','file-effects','unshare']:
         component=ROOT/'experiments/rt-live'/(name+'-data')
         if not(component/'per-call.csv').exists():continue
         ff,mm=checked_resident_task_views(component)

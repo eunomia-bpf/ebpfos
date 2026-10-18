@@ -579,3 +579,11 @@ credit exceeds587.4/370.5ms,but the1.175s source-processing and9.496s fixture
 build costs remain separately visible. An actual keep is not evidence of
 end-to-end cost recovery. The full [analysis and stage CSV](../../experiments/eval/crypto-agent-loop/analysis.md)
 records bothkeeps,locked rejections and actual future execution.
+
+WK's14-export reconciliation retains RT's early-observer descriptor-retention
+control as a diagnostic source,not another primary execution cohort. Its
+inherited observer handles legitimately keep target IDs alive until worker
+tables exit;the deferred/probe-free arms independently retire all24 graphs.
+Use only the corresponding primary compiled counters for the one-name witness
+union. The [source/readback and inflated-diagnostic control](../history/wk-runs/wk-resident-unshare-20261018/analysis.md)
+recover three real unshare calls without another linked name or cost claim.
