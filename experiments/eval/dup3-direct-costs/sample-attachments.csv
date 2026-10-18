@@ -1,0 +1,3 @@
+boot,function,version,slot,rc
+direct-counted,__x64_sys_dup3,1,0,0
+direct-counted,__x64_sys_dup3,2,16,0

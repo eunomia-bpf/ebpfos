@@ -84,3 +84,12 @@ task-view pricing can proceed independently. Raw
 `results/wk-dup3-cost-20261018T024731Z/`keeps the source,admissions,entry bytes,
 release results and failed-retirement diagnostic. Lookup attempt counts do
 not establish wall-clock reclamation bounds or physical code-page release.
+
+The subsequent [separate direct-entry cost protocol and counted readback](../../experiments/eval/dup3-direct-costs/analysis.md)
+keeps the failed retirement preflight unchanged while separating its lifecycle
+question from steady-state syscall pricing. Safe retained graph ownership
+does not require withholding all call measurements. The new counted KVM
+arm admits both unchanged bodies,counts1,024 selected calls with zero native
+or inactive hits,and restores native entry words while both IDs remain live.
+It records retention and makes no graph reclamation,whole-call drain or pause
+claim. No old reference is removed and no verifier/kernel policy is changed.

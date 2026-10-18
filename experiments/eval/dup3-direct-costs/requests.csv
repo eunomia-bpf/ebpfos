@@ -1,0 +1,7 @@
+boot,phase,from,to,elapsed_ns,result,scope
+direct-counted,0,0,0,2120,0,global select API plus journal wall
+direct-counted,1,0,1,1792638,0,global select API plus journal wall
+direct-counted,2,1,0,27949156,0,global select API plus journal wall
+direct-counted,3,0,2,5042548,0,global select API plus journal wall
+direct-counted,4,2,0,113877790,0,global select API plus journal wall
+direct-counted,5,0,0,1760,0,global select API plus journal wall

@@ -1,0 +1,2 @@
+boot,image_sha256,cpus,memory_MiB,pricing_clock,actual_clock_before,actual_clock_after,scope
+direct-counted,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,CLOCK_MONOTONIC_RAW,tsc,tsc,same retained L1 image; inherited2048-subprogram cap unchanged

@@ -1,0 +1,5 @@
+boot,route,version,function,compiled,own_body_admitted,complete_load_admitted,processed_insns,limit,scope
+direct-counted,direct,1,__wk_load_component,1,1,1,13,1000000,successful real-body load; published global graph retained after native restore; all-eBPF closure unmeasured
+direct-counted,direct,1,__x64_sys_dup3,1,1,1,13,1000000,successful real-body load; published global graph retained after native restore; all-eBPF closure unmeasured
+direct-counted,direct,2,__wk_load_component,1,1,1,13,1000000,successful real-body load; published global graph retained after native restore; all-eBPF closure unmeasured
+direct-counted,direct,2,__x64_sys_dup3,1,1,1,13,1000000,successful real-body load; published global graph retained after native restore; all-eBPF closure unmeasured

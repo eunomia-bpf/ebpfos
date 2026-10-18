@@ -1,0 +1,2 @@
+route,counted_windows,calls_per_active_window,original_timed_calls,copy_timed_calls,inactive_and_native_timed_calls,scope
+direct,40,64,512,512,0,exact counts inside loop-only snapshot boundaries; snapshots outside timers
