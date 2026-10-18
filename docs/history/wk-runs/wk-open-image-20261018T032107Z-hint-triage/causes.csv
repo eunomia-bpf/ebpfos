@@ -31,13 +31,13 @@ hint-able,29,other: # cannot write into rdonly_mem,1,U,1,0
 hint-able,30,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
 hint-able,31,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V,1,0
 hint-able,32,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],192,P,192,0
-not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],96,P,0,96
-not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],89,P,89,0
+not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],203,P,203,0
+not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],104,P,0,104
+not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],90,P,90,0
 not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",88,U,88,0
 not hint-able,5,pointer_provenance: Possibly NULL pointer passed to trusted arg#,69,P/WK,69,0
-not hint-able,6,unresolved_symbol: unresolved extern or call binding,64,P,0,64
-not hint-able,7,other: # type=scalar expected=fp,50,P/V,37,13
+not hint-able,6,other: # type=scalar expected=fp,68,P/V,55,13
+not hint-able,7,unresolved_symbol: unresolved extern or call binding,64,P,0,64
 not hint-able,8,caller_contract: BTF object/offset requirement not met,39,WK/V,0,39
 not hint-able,9,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],25,P,0,25
 not hint-able,10,memory_bounds: access beyond BTF type bounds,25,U,25,0
