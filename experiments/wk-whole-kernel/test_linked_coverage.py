@@ -20,6 +20,19 @@ class LaneUnion(unittest.TestCase):
                 data=coverage.rows(root/file);next(r for r in data if file!='entry-bytes.csv'or int(r['target']))[key]=value;coverage.write(root/file,data)
                 with self.assertRaises(AssertionError):coverage.checked_kernel_measurement(root)
 
+    def test_checked_named_u_calls_reach_the_shared_witness_union(self):
+        source=coverage.ROOT/'experiments/u-imports/opaque-storage-20261018/live'
+        functions,metrics=coverage.checked_cohort(source)
+        self.assertEqual(next(r['execution_hits']for r in functions if r['function']=='__flush_tlb_all'),'16')
+        self.assertIn('__flush_tlb_all',coverage.named_cohort_observations(source,functions))
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary)/'data';shutil.copytree(source,root)
+            data=coverage.rows(root/'functions.csv');next(r for r in data if r['function']=='__flush_tlb_all')['execution_hits']='17';coverage.write(root/'functions.csv',data)
+            with self.assertRaises(AssertionError):coverage.checked_cohort(root)
+    def test_legacy_link_rows_do_not_gain_unchecked_witnesses(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            self.assertEqual(coverage.named_cohort_observations(Path(temporary),[dict(function='body',execution_hits='999')]),[])
+
     def test_named_cost_uses_probe_free_windows_and_keeps_syscall_scope(self):
         source=coverage.ROOT/'experiments/eval/named-measure'
         value=coverage.named_measurement_call_cost(source)

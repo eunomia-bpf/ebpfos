@@ -191,6 +191,12 @@ def checked_cohort(path):
     assert seen['compiled']==seen['failure']==names
     return functions,dict(functions=len(names),entry_byte_checks=checks,decoded_nonzero_targets=direct,controller_errors=0,normal_restored=len(names),failure_restored=len(names))
 
+def named_cohort_observations(path,functions):
+    # The named collector checked each count against successful attachments.
+    # Legacy cohorts have no equivalent count validation here.
+    if not(path/'named-commands.csv').exists():return []
+    return [r['function']for r in functions if str(r.get('execution_hits','')).isdigit()and int(r['execution_hits'])>0]
+
 def checked_task_component(path):
     """A task view is in-place only when its selected PID enters the real body."""
     witnesses=rows(path/'observed-entry.csv');programs=rows(path/'observed-programs.csv');admissions=rows(path/'observed-admissions.csv');releases=rows(path/'observed-releases.csv')
@@ -509,7 +515,7 @@ def collect():
         parent=path.parent.parent;analysis=parent/'analysis.md';body=analysis.read_text();run=raw_reference(body)
         if run is None:
             pending.append(dict(source=str(path.relative_to(ROOT)),status='checked cohort awaiting cited source run',detail='analysis has no Raw reference'));continue
-        add('U-'+parent.name,'U',path,analysis,run,ff,mm)
+        add('U-'+parent.name,'U',path,analysis,run,ff,mm,named_cohort_observations(path.parent,ff))
     for path in sorted((ROOT/'experiments/u-imports').glob('*/live/summaries.csv')):
         if(path.parent/'functions.csv').exists():continue
         parent=path.parent.parent;analysis=parent/'analysis.md';run=raw_reference(analysis.read_text())

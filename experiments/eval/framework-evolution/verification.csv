@@ -1,0 +1,6 @@
+check,methods,result,new_KVM_calls
+shared run-plan and candidate/decision reader controls,10,passed,0
+existing linked ledger controls,22,passed,0
+shared30-minute publication controls,10,passed,0
+previous single-candidate primary tables,6,byte-identical reader outputs,0
+new version-study primary tables,21,independent archived replay byte-identical,0

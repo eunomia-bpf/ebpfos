@@ -37,6 +37,7 @@ __do_once_sleepable_start,15347,kernel-src/lib/once.c,False,False,False,other mo
 __do_softirq,2994,kernel-src/kernel/softirq.c,False,False,False,other module,RT-gap-reserved-01
 __execute_only_pkey,2635,kernel-src/arch/x86/mm/pkeys.c,False,False,False,other module,P-binding-class-20261018
 __file_ref_put,13590,kernel-src/fs/file.c,False,True,True,other module,P-binding-next-20261018;P-live-prototype-bulk-20261018
+__flush_tlb_all,2525,kernel-src/arch/x86/mm/tlb.c,False,False,False,other module,U-opaque-storage-20261018
 __ftrace_modify_code,6927,kernel-src/kernel/trace/ftrace.c,False,False,False,other module,RT-gap-reserved-01
 __inode_add_bytes,13015,kernel-src/fs/stat.c,False,True,False,other module,WK-ready-entry-round4
 __inode_sub_bytes,13014,kernel-src/fs/stat.c,False,True,False,other module,WK-ready-entry-round4

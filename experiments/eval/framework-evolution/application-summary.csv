@@ -1,0 +1,13 @@
+arm,variant,jobs,median_ns,min_ns,max_ns,scope
+counted,native,144,13979945.5,13205059,22884957,4096 secretbox/open pairs plus source mprotect; explicitly unlocked page
+counted,original,48,14675689.5,13908034,18830044,4096 secretbox/open pairs plus source mprotect; explicitly unlocked page
+counted,proposal,48,8891661.5,8398451,14044937,4096 secretbox/open pairs plus source mprotect; explicitly unlocked page
+native-after,native,144,13741013.0,13232172,25217768,4096 secretbox/open pairs plus source mprotect; explicitly unlocked page
+native-after,original,48,13671672.0,13286733,20270572,4096 secretbox/open pairs plus source mprotect; explicitly unlocked page
+native-after,proposal,48,13777234.0,13367705,19212759,4096 secretbox/open pairs plus source mprotect; explicitly unlocked page
+native-before,native,144,14665487.5,13334359,95590592,4096 secretbox/open pairs plus source mprotect; explicitly unlocked page
+native-before,original,48,14438557.5,13270288,45284629,4096 secretbox/open pairs plus source mprotect; explicitly unlocked page
+native-before,proposal,48,14559210.0,13481343,17323373,4096 secretbox/open pairs plus source mprotect; explicitly unlocked page
+priced,native,144,14596116.0,13493330,33217867,4096 secretbox/open pairs plus source mprotect; explicitly unlocked page
+priced,original,48,15069596.5,14223567,48632922,4096 secretbox/open pairs plus source mprotect; explicitly unlocked page
+priced,proposal,48,8685341.0,8169714,9022664,4096 secretbox/open pairs plus source mprotect; explicitly unlocked page

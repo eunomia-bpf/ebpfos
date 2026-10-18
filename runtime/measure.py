@@ -34,7 +34,8 @@ def run_plan(plan,base,work,out,arm=None,*,execution_directory='kvm'):
     kvm=out/execution_directory;kvm.mkdir(exist_ok=True)
     for selected in [arm]if arm else ARMS:
         if (kvm/selected).exists():raise ValueError('retain the first actual measurement attempt: '+selected)
-        env=plan.get('count_environment',{})if selected=='counted'else{}
+        env=dict(plan.get('count_environment',{}))if selected=='counted'else{}
+        if selected=='counted'and measurement.get('evolution'):env['RT_MEASURE_OBSERVED']='1'
         prefix=' '.join(key+'='+shlex.quote(str(value))for key,value in env.items())
         mode='native'if selected.startswith('native')else'resident'
         argv=['/'+name for name in ['function-measure',plan['controller'],plan['catalog'],plan['manager']]]+['/output',mode,'/'+plan['measurement']]

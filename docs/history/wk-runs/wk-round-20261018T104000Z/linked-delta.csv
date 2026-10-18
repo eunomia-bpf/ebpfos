@@ -1,0 +1,4 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources,new_linked,withdrawn,new_witness,reason
+2525,__flush_tlb_all,arch/x86/mm,kernel-src/arch/x86/mm/tlb.c,False,False,False,True,U-opaque-storage-20261018,1,0,1,checked source run
+3657,__kthread_bind_mask,kernel,kernel-src/kernel/kthread.c,False,False,False,True,RT-batch-38;U-entry-storage-20261018;U-nominal-read-inputs-20261018;U-opaque-storage-20261018,0,0,1,checked source run
+11698,pcpu_next_md_free_region,mm,kernel-src/mm/percpu.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;U-allocator-entry-20261018;U-opaque-storage-20261018;WK-EV364,0,0,1,checked source run

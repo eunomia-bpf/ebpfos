@@ -1,0 +1,5 @@
+arm,jobs,linked,selection,total_wall_ns,scope
+counted,100,0,native,1762266251,actual post-decision work; no same-job counterfactual net-profit claim
+native-after,100,0,native,1733742258,actual post-decision work; no same-job counterfactual net-profit claim
+native-before,100,0,native,1943170595,actual post-decision work; no same-job counterfactual net-profit claim
+priced,100,0,native,2220431039,actual post-decision work; no same-job counterfactual net-profit claim

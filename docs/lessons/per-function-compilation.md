@@ -821,3 +821,18 @@ credit,and the canonical inputs remain borrowed in place.
 The [October18 newly arrived entry cohort](../../experiments/wk-whole-kernel/entry-arrivals/analysis.md) repeats own-body versus complete-load attribution:both emitted roots have explicit safe-body verdicts,but `uts_proc_notify` still fails its real `__ebpfos_storage_native___wake_up_common_lock` helper at instruction33 (possibly NULL trusted arg4). Only `tp_rcu_cond_sync` has a complete entry load andchecked link;neither has an observed execution hit. The adjacent per-subprogram/runtime-load CSVs andactual8 copy/arm verifier logs under `results/wk-entry-arrivals-20261018T062053Z/entry/runtime/` retain the evidence. Counting the two root successes as two links would conflate independently checked subprograms with their complete objects.
 
 The same readback also catches the shared entry reporter labeling an explicitly admitted root as “no independent root check” when a later helper rejects. Preserve the actual safe-body marker as its basis;the correction changes no own/load verdict orlinked count. The saved before-table,actual verifier text andcorrected per-subprogram CSV retain the contradiction andrepair;10 attribution controls include the safe-root/failed-helper order.
+
+## An accepted object did not provide a named universal verdict for every export
+
+The [shared framework evolution run/CSV](../../experiments/eval/framework-evolution/analysis.md)
+loads20 real retained memory-root instances and links their actual native entry,
+but its concise level1 verifier logs name only the volatile-read helper as safe
+for arbitrary arguments matching its prototype. The root and other local
+subprograms remain in the loaded object and actual exports; their own independent
+prototype verdict cannot be inferred from object success or the export list.
+The first reader refuses its invented root-message requirement, then the corrected
+per-subprogram CSV separates whole-object load from positively named own-body
+admission. Raw `results/wk-framework-evolution-20261018T102848Z/initial-reader-refusal.json.gz`
+and `kvm/counted/server/candidate1.verifier.gz` retain the exact distinction.
+This reporting repair adds0 KVM calls and does not change compiler, verifier,
+entry bindings, application results or the original-function headline.

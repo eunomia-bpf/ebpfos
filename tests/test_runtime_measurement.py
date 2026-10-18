@@ -19,6 +19,11 @@ class Measurement(unittest.TestCase):
   with patch('runtime.pipeline.guest',side_effect=self.guest):run_plan(self.plan,self.root,self.root/'work',self.root/'raw')
   self.assertEqual([name for name,_ in self.launches],['native-before','counted','priced','native-after'])
   self.assertEqual([name for name,launch in self.launches if 'RT_LINK_COUNT_PLAN='in launch],['counted'])
+ def test_evolution_counter_cannot_keep_a_pricing_proposal(self):
+  path=self.root/'plan.json';plan=json.loads(path.read_text());plan['evolution']={'proposal':'changed'};path.write_text(json.dumps(plan))
+  self.launches=[]
+  with patch('runtime.pipeline.guest',side_effect=self.guest):run_plan(self.plan,self.root,self.root/'work',self.root/'raw')
+  self.assertEqual([name for name,launch in self.launches if 'RT_MEASURE_OBSERVED='in launch],['counted'])
  def test_failed_guest_stops_before_pricing(self):
   self.launches=[]
   def fail(*args,**kwargs):

@@ -38,6 +38,7 @@ addition,__do_once_sleepable_start,False,False,False,RT-gap-reserved-01,former R
 addition,__do_softirq,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,__execute_only_pkey,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,__file_ref_put,False,True,True,P-binding-next-20261018;P-live-prototype-bulk-20261018,former RT2230 headline
+addition,__flush_tlb_all,False,False,False,U-opaque-storage-20261018,former RT2230 headline
 addition,__free_pages,False,False,False,RT-batch-38;WK-ready-entry-round3,former RT2230 headline
 addition,__ftrace_modify_code,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,__futex_queue,False,False,False,RT-batch-38,former RT2230 headline
@@ -360,7 +361,7 @@ addition,dma_unmap_resource,False,False,False,P-binding-class-20261018,former RT
 addition,dmi_setup,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,do_flush_tlb_all,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,do_proc_uint_conv_pipe_maxsz,False,True,False,WK-ready-entry-round7,former RT2230 headline
-addition,do_sched_yield,True,False,False,RT-batch-38;U-mixed-storage-calls-20261017,former RT2230 headline
+addition,do_sched_yield,True,False,False,RT-batch-38;U-mixed-storage-calls-20261017;U-opaque-storage-20261018,former RT2230 headline
 addition,do_timer,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,down_write_trylock,False,False,False,RT-batch-38,former RT2230 headline
 addition,driver_deferred_probe_check_state,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
@@ -939,7 +940,7 @@ addition,trace_pid_list_is_set,False,False,False,RT-gap-reserved-03,former RT223
 addition,trace_printk_control,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,trace_probe_log_set_index,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,trace_syscall_enter,False,False,False,P-binding-class-20261018,former RT2230 headline
-addition,trace_syscall_exit,False,False,False,RT-batch-38;U-entry-storage-20261018,former RT2230 headline
+addition,trace_syscall_exit,False,False,False,RT-batch-38;U-entry-storage-20261018;U-opaque-storage-20261018,former RT2230 headline
 addition,trace_uprobe_is_busy,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,trace_user_fault_get,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,trace_user_fault_put,False,False,False,RT-gap-reserved-03,former RT2230 headline

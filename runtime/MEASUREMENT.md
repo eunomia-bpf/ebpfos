@@ -106,3 +106,49 @@ The caller supplies workload-specific functional checks andpublication.
 
 [Shared-framework KVM repeat](../experiments/eval/framework-measurement/analysis.md)
 retains the exact compiled client andsource bodies;it adds no newly linked name.
+
+To compare a retained original with an agent proposal, supply explicit named
+phases. Each catalog is an offer to the same public link service:
+
+```json
+{
+  "phases": [
+    {"name": "native"},
+    {"name": "original", "catalog": "/original.json"},
+    {"name": "native"},
+    {"name": "proposal", "catalog": "/proposal.json"},
+    {"name": "native"}
+  ],
+  "reverse_rounds": true,
+  "evolution": {
+    "proposal": "proposal", "reference": "original", "workload": "application",
+    "future_jobs": 100, "minimum_gain": 0.05, "minimum_win_fraction": 0.75,
+    "known_cost_file": "/known-cost.ns"
+  }
+}
+```
+
+These keys extend the usual `functions`, `rounds`, `samples`, `warmups` and
+`workloads` plan. Odd rounds reverse the complete phase list. All actual
+candidate offers are preflighted before sampling; a repeated offer creates a
+new verified candidate through the service. Its cost is reported as verification,
+materialization and linking, never as a warm cached selection.
+
+The optional decision compares each proposal sample with the faster native
+sample at the same repeat index in that round and the unchanged reference.
+It requires the configured gain and fraction of wins, plus projected savings
+on the fixed future horizon greater than the supplied known preparation cost
+and all guest time from preflight through decision. It then executes those
+future jobs under the actual accepted selection and restores native. Native
+or observer arms always choose native for future jobs. The runner sets
+`RT_MEASURE_OBSERVED=1` automatically in an evolution study's counted arm. Known costs are nonnegative durations from the selected clock, not
+absolute timestamps across machines. Historical preparation and any excluded
+boot/transport costs must remain explicit; this is a measured lower bound.
+The client records `measurement-decision.csv`; the reader recomputes the
+criterion and checks every future job's acknowledged selection.
+
+[Real application migration and limits](../experiments/eval/framework-evolution/analysis.md)
+retains the original/proposed memory bodies and an unchanged real library client.
+This global experiment adds no independently admitted original, new linked name,
+or per-process compatibility result. Functional workload checks and native-entry
+byte decoding accompany the generic measurement tables.

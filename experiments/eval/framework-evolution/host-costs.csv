@@ -1,0 +1,6 @@
+stage,elapsed_ns,clock,scope
+counted-host.json.gz,26386959905,CLOCK_MONOTONIC_RAW,complete host guest launch/export wall; not part of guest price or patch pause
+native-after-host.json.gz,20795974587,CLOCK_MONOTONIC_RAW,complete host guest launch/export wall; not part of guest price or patch pause
+native-before-host.json.gz,21321449807,CLOCK_MONOTONIC_RAW,complete host guest launch/export wall; not part of guest price or patch pause
+priced-host.json.gz,25319135776,CLOCK_MONOTONIC_RAW,complete host guest launch/export wall; not part of guest price or patch pause
+current_host_preparation,11036445468,CLOCK_MONOTONIC_RAW,complete current archive intake and shared runtime/client builds; source/client/image historical construction and current guest boot/preflight transport excluded

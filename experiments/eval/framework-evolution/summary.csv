@@ -1,0 +1,17 @@
+metric,value
+boots,4
+jobs,1440
+commands,52
+keeps,0
+new_linked_names,0
+application_jobs,1440
+secretbox_open_pairs,5898240
+cow_checks,2880
+expected_access_faults,4320
+authentication_refusals,1440
+allocations_freed,1440
+root_instances_loaded,20
+root_independent_own_body_admissions,0
+entry_word_checks,42
+counted_compiled_entries,960856
+new_witnessed_names,0

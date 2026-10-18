@@ -1,0 +1,5 @@
+function,compiled_entries,new_witness,source_run,scope
+__flush_tlb_all,16,1,results/u-storage-types-20261018,"checked named table; successful attachments,entry words,restoration andnative-equal workload"
+__kthread_bind_mask,6,1,results/u-storage-types-20261018,"checked named table; successful attachments,entry words,restoration andnative-equal workload"
+do_sched_yield,768,0,results/u-storage-types-20261018,"checked named table; successful attachments,entry words,restoration andnative-equal workload"
+pcpu_next_md_free_region,20,1,results/u-storage-types-20261018,"checked named table; successful attachments,entry words,restoration andnative-equal workload"

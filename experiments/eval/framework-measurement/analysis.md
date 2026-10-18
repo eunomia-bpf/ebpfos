@@ -19,3 +19,5 @@ The first aggregate host check catches a metadata-shape mismatch:the session lau
 The current compatibility entry points also replay all35 preceding workload-specific tables(18 application/syscall and17 kernel-call tables) byte-identically withzero new KVM calls. [Prior functional replay](prior-functional-replay.csv) covers their complete published application andinner-window checks.
 
 The first due publication refuses a changed shared implementation.md digest after P advances HEAD. [Readback](publication-readback.csv) reconstructs current HEAD plusonly the owned WK row andmatches the live document exactly;no foreign uncommitted hunk isselected. Resubmitting that reviewed shared file changes no measured executable orKVM result. Raw publication-shared-head.json.gz retains the host diagnostic.
+
+After pushed analysis/key CSV readback,[retirement](retirement.csv) removes35,856,384 allocated regular-file bytes of this owned build andolder named-measurement raw payload. All17 primary tables replay after deletion. Latest two full scoped payloads arekernel-call cost/framework measurement;older scoped raw isZIP-only. Active census andcanonical inputs areuntouched.

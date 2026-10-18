@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+15952,__initstub__kmod_acpi__414_147_acpi_reserve_resources5s,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15953,acpi_reserve_resources,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15954,acpi_request_region,1,not_checked,-22,other: # type=scalar expected=fp,,11,V
+15955,acpi_os_get_root_pointer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15956,acpi_os_predefined_override,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+15957,acpi_os_install_interrupt_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+15958,acpi_irq,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,21,V
+15959,acpi_os_remove_interrupt_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15960,acpi_os_sleep,1,admitted,0,,,,
+15961,acpi_os_stall,1,admitted,0,,,,
+15962,acpi_os_get_timer,1,admitted,0,,,,
+15963,acpi_os_read_iomem,1,admitted,0,,,,
+15964,acpi_os_read_memory,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+15965,acpi_map_vaddr_lookup,1,admitted,0,,,,
+15966,acpi_os_write_memory,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+15967,acpi_hotplug_schedule,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15968,acpi_hotplug_work_fn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15969,acpi_queue_hotplug_work,1,rejected,-22,ownership: # must be referenced or trusted,30,30,U
+15970,acpi_os_create_semaphore,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15971,acpi_os_delete_semaphore,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15972,acpi_os_wait_semaphore,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15973,acpi_os_signal_semaphore,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15974,acpi_os_wait_command_ready,1,admitted,0,,,,
+15975,acpi_os_notify_command_complete,1,admitted,0,,,,
+15976,acpi_os_signal,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+15977,acpi_os_delete_lock,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,8,8,V
+15978,acpi_os_acquire_lock,1,admitted,0,,,,
+15979,acpi_os_release_lock,1,admitted,0,,,,
+15980,acpi_os_create_cache,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,24,24,V
+15981,acpi_os_purge_cache,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15982,acpi_os_delete_cache,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15983,acpi_os_release_object,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,3,V
+15984,acpi_os_initialize,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15985,acpi_os_initialize1,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+15986,acpi_os_terminate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15987,acpi_os_prepare_sleep,1,admitted,0,,,,
+15988,acpi_os_set_prepare_sleep,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,10,10,V
+15989,acpi_os_prepare_extended_sleep,1,admitted,0,,,,
+15990,acpi_os_set_prepare_extended_sleep,1,admitted,0,,,,
+15991,acpi_os_enter_sleep,1,admitted,0,,,,
+15992,acpi_backlight,1,rejected,-22,other: kernel function sized_strscpy args## pointer type INT char is not supported,10,10,V
+15993,acpi_reduced_hardware,1,admitted,0,,,,
+15994,acpi_match_platform_list,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15995,acpi_has_method,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+15996,acpi_handle_printk,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+15997,acpi_handle_path,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15998,acpi_handle_list_replace,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,14,V
+15999,acpi_handle_list_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,12,V
+16000,acpi_handle_list_equal,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,21,V
+16001,acpi_get_subsystem_id,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16002,acpi_get_physical_device_location,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16003,acpi_get_local_u64_address,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16004,acpi_evaluate_integer,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+16005,acpi_get_local_address,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16006,acpi_extract_package,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',227,227,V
+16007,acpi_execute_simple_method,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16008,acpi_evaluation_failure_warn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16009,acpi_evaluate_reg,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+16010,acpi_evaluate_reference,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16011,acpi_evaluate_ost,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+16012,acpi_evaluate_dsm,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16013,acpi_device_dep,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16014,acpi_dev_uid_to_integer,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",13,13,V
+16015,acpi_dev_present,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

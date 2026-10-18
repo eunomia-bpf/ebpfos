@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+17232,acpi_button_notify_run,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17233,acpi_lid_input_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17234,acpi_button_state_seq_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17235,param_set_lid_init_state,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17236,param_get_lid_init_state,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17237,acpi_lid_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17238,__initstub__kmod_button__331_819_acpi_button_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17239,acpi_button_init,1,rejected,-13,other: cannot access ptr member name with moff # in struct bus_type with off # size #,16,16,V
+17240,acpi_fan_driver_exit,1,admitted,0,,,,
+17241,acpi_fan_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17242,acpi_fan_remove,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17243,acpi_fan_speed_cmp,1,admitted,0,,,,
+17244,acpi_fan_notify_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17245,acpi_fan_notify_remove,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17246,acpi_fan_dsm_set_trip_points,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17247,fan_get_max_state,1,admitted,0,,,,
+17248,fan_get_cur_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17249,fan_set_cur_state,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17250,acpi_fan_get_fst,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17251,__initstub__kmod_fan__222_697_acpi_fan_driver_init6,1,rejected,-13,other: cannot access ptr member name with moff # in struct bus_type with off # size #,6,6,V
+17252,acpi_fan_create_attributes,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17253,show_fan_speed,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17254,show_fine_grain_control,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17255,show_state,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17256,acpi_fan_delete_attributes,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17257,acpi_processor_driver_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17258,acpi_processor_stop,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17259,acpi_processor_notify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17260,acpi_processor_notifier,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17261,__initstub__kmod_processor__224_308_acpi_processor_driver_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17262,acpi_processor_driver_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17263,acpi_soft_cpu_online,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17264,acpi_soft_cpu_dead,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+17265,acpi_thermal_cpufreq_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17266,acpi_thermal_cpufreq_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17267,acpi_processor_thermal_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17268,processor_get_max_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17269,processor_get_cur_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17270,processor_set_cur_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17271,cpu_has_cpufreq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17272,cpufreq_set_cur_state,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17273,phys_package_first_cpu,1,admitted,0,,,,
+17274,acpi_processor_thermal_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17275,acpi_idle_rescan_dead_smt_siblings,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17276,acpi_processor_ffh_lpi_probe,1,admitted,0,,,,
+17277,acpi_processor_ffh_lpi_enter,1,admitted,0,,,,
+17278,acpi_processor_hotplug,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17279,acpi_processor_get_power_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17280,acpi_processor_setup_cpuidle_dev,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",48,48,V
+17281,acpi_processor_evaluate_lpi,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17282,flatten_lpi_states,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17283,__lapic_timer_propagate_broadcast,1,admitted,0,,,,
+17284,acpi_processor_power_state_has_changed,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17285,acpi_processor_unregister_idle_driver,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17286,acpi_processor_register_idle_driver,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17287,acpi_processor_power_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17288,acpi_idle_lpi_enter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17289,acpi_idle_enter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17290,acpi_idle_play_dead,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17291,acpi_idle_enter_s2idle,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17292,acpi_idle_enter_bm,0,not_compiled,,assembly: typed CPU/context storage binding required,,,U
+17293,acpi_idle_do_entry,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17294,acpi_safe_halt,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17295,io_idle,1,admitted,0,,,,

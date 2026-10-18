@@ -643,3 +643,16 @@ group,36 aggregate calls total. These include selected cold-controller calls;
 they establish neither per-copy timing nor workload-only cost. Preserve failed
 row summations separately from actual event counts and leave timings unavailable.
 Raw archives: `results/rt-named-refresh-20261018-01/`.
+
+The [October18 U witness readback](../history/wk-runs/wk-round-20261018T104000Z/u-named-witnesses.csv)
+finds another collector omission:the checked named `live/functions.csv` has16
+compiled __flush_tlb_all calls,20 pcpu_next_md_free_region calls and6
+__kthread_bind_mask calls,butWK passed no observations from its U intake to the
+shared union. The common named reader already checks those counts against
+successful attachments,decoded real-entry targets,restoration and native-equal
+workloads. Passing only these validated named observations recovers3 witnesses,
+234→237,including one newly linked function;the linked total remains3,293.
+Legacy cohorts without this count validation stay unmeasured. The22-method
+ledger controls include an invented17-hit refusal and legacy exclusion.
+The source remains `results/u-storage-types-20261018/`,not a new WK guest or
+new cost sample;the round's compressed readback lives under the active census.
