@@ -103,6 +103,7 @@ sugov_get_util,3,P
 sugov_iowait_apply,3,P
 sugov_iowait_boost,3,P
 sugov_should_update_freq,3,P
+task_work_cancel_match,3,P
 vt8237_force_enable_hpet,3,P
 x86_event_sysfs_show,3,P
 x86_pmu_disable_all,3,P
@@ -113,6 +114,7 @@ __bad_area_nosemaphore,2,P
 __bitmap_weight,2,P
 __bpf_arch_text_poke,2,P
 __bts_event_start,2,P
+__change_pid,2,P
 __copy_siginfo_from_user,2,P
 __do_trace_reschedule_entry,2,P
 __do_trace_reschedule_exit,2,P
@@ -233,6 +235,7 @@ perf_pmu_register,2,P
 perf_sample_event_took,2,P
 pick_next_pushable_dl_task,2,P
 pick_next_pushable_task,2,P
+pidfd_get_pid,2,P
 place_entity,2,P
 populate_extra_pmd,2,P
 post_copy_siginfo_from_user,2,P
@@ -264,6 +267,7 @@ speculation_ctrl_update_tif,2,P
 sysfs_add_file_to_group,2,P
 task_rq_unlock,2,P
 task_set_jobctl_pending,2,P
+task_work_match,2,P
 tasklet_action_common,2,P
 tick_nohz_user_enter_prepare.841,2,P
 topology_register_apic,2,P
@@ -439,6 +443,11 @@ cpuhp_bringup_mask,1,P
 cpuhp_complete_idle_dead,1,P
 cpuhp_init_state,1,P
 cpuhp_sysfs_init,1,P
+cpus_dont_share,1,P
+cpus_share_cache,1,P
+cpus_share_cache_shard,1,P
+cpus_share_numa,1,P
+cpus_share_smt,1,P
 create_setup_data_node,1,P
 create_setup_data_nodes,1,P
 ct_irq_enter,1,P
@@ -449,6 +458,7 @@ dattrs_equal,1,P
 debug_locks_off,1,P
 decode_branch_type,1,P
 delay_loop,1,P
+delayed_put_pid,1,P
 delayed_put_task_struct,1,P
 detect_art,1,P
 dev_set_name,1,P
@@ -544,6 +554,7 @@ hw_perf_event_destroy,1,P
 icl_get_event_constraints,1,P
 idle_cull_fn,1,P
 idle_worker_timeout,1,P
+in_egroup_p,1,P
 in_task_stack,1,P
 init_arch_pebs_on_cpu,1,P
 init_bsp_APIC,1,P
@@ -553,6 +564,7 @@ init_hybrid_pmu,1,P
 init_ia32_feat_ctl,1,P
 init_idle,1,P
 init_intel_cacheinfo,1,P
+init_pod_type,1,P
 init_range_memory_mapping,1,P
 init_rmdir,1,P
 init_rt_rq,1,P
@@ -620,6 +632,7 @@ knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 ksys_setsid,1,P
 ksysfs_init,1,P
+kthread_create_worker_on_node,1,P
 kvrealloc_node_align_noprof,1,P
 l1d_flush_force_sigbus,1,P
 lapic_next_deadline,1,P
@@ -687,7 +700,6 @@ pgtable_bad,1,P
 pick_earliest_pushable_dl_task,1,P
 pick_next_task_fair,1,P
 pid_child_should_wake,1,P
-pidfd_get_pid,1,P
 pidfs_alloc_file,1,P
 pit_hpet_ptimer_calibrate_cpu,1,P
 pit_timer_init,1,P
@@ -695,6 +707,7 @@ pnc_latency_data,1,P
 poison_endbr,1,P
 pool_mayday_timeout,1,P
 populate_rootfs,1,P
+precompute_cache_shard_ids,1,P
 preempt_schedule_common,1,P
 prepare_to_wait_exclusive,1,P
 print_ICs,1,P
@@ -718,6 +731,8 @@ rcu_free_pool,1,P
 rcu_free_wq,1,P
 rcu_work_rcufn,1,P
 read_cr0,1,P
+receive_fd,1,P
+register_pidns_sysctls,1,P
 release_ds_buffers,1,P
 release_lbr_buffers,1,P
 reload_ucode_amd,1,P
@@ -748,6 +763,7 @@ sched_setaffinity,1,P
 send_sigtrap,1,P
 set_cpu_online,1,P
 set_cyc2ns_scale,1,P
+set_is_seen,1,P
 set_max_threads,1,P
 set_memory_uc,1,P
 set_one_prio,1,P
@@ -786,8 +802,7 @@ sysfs_emit_at,1,P
 takeover_tasklets,1,P
 task_clear_jobctl_trapping,1,P
 task_contending,1,P
-task_work_cancel_match,1,P
-task_work_match,1,P
+task_work_func_match,1,P
 tasklet_action,1,P
 tasklet_hi_action,1,P
 tell_cpu_to_push,1,P
@@ -812,6 +827,7 @@ umwait_cpu_offline,1,P
 umwait_cpu_online,1,P
 umwait_init,1,P
 unknown_nmi_error,1,P
+unregister_sysctl_table,1,P
 unsynchronized_tsc,1,P
 update_mp_table,1,P
 update_protect_slice,1,P
@@ -829,6 +845,7 @@ work_for_cpu_fn,1,P
 work_on_cpu_key,1,P
 workqueue_softirq_dead,1,P
 wq_barrier_func,1,P
+wq_cpu_intensive_thresh_init,1,P
 wq_device_release,1,P
 wqattrs_equal,1,P
 write_cr0,1,P
