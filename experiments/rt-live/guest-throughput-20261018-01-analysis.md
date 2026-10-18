@@ -75,3 +75,12 @@ No KVM failure or execution credit is inferred from that host setup failure.
 [Controls](guest-throughput-20261018-01-data/controls.csv),
 [inputs](guest-throughput-20261018-01-data/inputs.csv).
 PoCs5/6 remain unaccepted and their timeboxes closed.
+
+After `9c93ad1ef` pushed the evidence,retirement removes both owned build/raw
+roots:7,784 files/130,457,600 summed allocated path bytes (not measured net freed
+space). Active23-entry task inputs already live in a separate30MiB owned tree;
+no replay archive is retained. The common reader still accepts both264-entry
+cohorts after raw deletion. Its current source union is3,402/244 witnessed,
+including one additional other-lane publication after the frozen3,401 baseline.
+[Retirement](guest-throughput-20261018-01-data/retirement.csv),
+[post-deletion readback](guest-throughput-20261018-01-data/post-retirement.csv).
