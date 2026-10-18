@@ -176,3 +176,5 @@ linking evidence,not new witnessed execution or a timing result. The verifier
 and cold closure checks remain unchanged;the91 historical pointer-result
 refusals and remaining per-CPU/core restrictions are not bypassed. Source
 admission in a different program context cannot replace the live load check.
+
+The [October18 complete-word compiler rule/CSVs](../../experiments/u-imports/typed-words-20261018/analysis.md) retains two representative execution refusals after successful admission: the existing L1 test-run boundary rejects terminal-effect programs with EPERM even when the input mask makes the failure path unreachable. Prove the complete allocation bound and omit the terminal instruction only when every possible displacement is valid; do not weaken the runtime gate or invent an error return. The final2,048 read-only CPU-mask records match the separate native oracle;27 unproven real-body access checks retain the terminal instruction and use the common named-entry service instead. Ten actual compiled CPU-hotplug entries complete there with matching workload output; neither this observation nor admission establishes failure-path equivalence or per-call cost.

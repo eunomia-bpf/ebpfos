@@ -1,0 +1,15 @@
+path,files,logical_bytes,allocated_path_bytes
+.build/u-typed-words-20261018,3828,418273723,427106304
+results/u-array-access-20261018,138,243330258,243724288
+results/u-typed-words-20261018/after,4101,10966979,26300416
+results/u-typed-words-20261018/after.guarded-initial,4101,10962569,26300416
+results/u-typed-words-20261018/before,3329,10480247,22851584
+results/u-typed-words-20261018/live.guarded-initial,155,102483,692224
+results/u-typed-words-20261018/live,155,102323,692224
+results/u-typed-words-20261018/controls-final,155,133309,557056
+results/u-typed-words-20261018/controls,149,124988,536576
+results/u-typed-words-20261018/old-controls,64,89691,282624
+results/u-typed-words-20261018/differential-run,28,173482,270336
+results/u-typed-words-20261018/differential-run.terminal-refusal,27,123799,212992
+results/u-typed-words-20261018/differential-run.initial,27,123766,212992
+.build/u-pointer-equality-20261018,2,38337,40960
