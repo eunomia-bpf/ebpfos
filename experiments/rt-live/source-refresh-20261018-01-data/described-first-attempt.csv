@@ -1,0 +1,56 @@
+function,compiled,stage,admitted,diagnostic,linked
+kthread_unuse_mm,False,source-intake,False,"In file included from /workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/kernel/kthread.c:11:
+In file included from /workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux/mm.h:8:
+In file included from /workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux/gfp.h:7:
+In file included from /workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux/mmzone.h:8:
+/workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux/spinlock.h:538:42: warning: attribute declaration must precede definition [-Wignored-attributes]
+  538 | DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
+      |                                          ^
+/workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux",0
+disable_TSC,False,source-intake,False,"In file included from /workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/arch/x86/kernel/process.c:6:
+In file included from /workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux/mm.h:8:
+In file included from /workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux/gfp.h:7:
+In file included from /workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux/mmzone.h:8:
+/workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux/spinlock.h:538:42: warning: attribute declaration must precede definition [-Wignored-attributes]
+  538 | DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock, __acquires(_T), __releases(*(raw_spinlock_t **)_T))
+      |                                          ^
+/workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/rt-source-refresh-20261018-01/kernel-source/inclu",0
+set_power_ctl_ee_state,True,ready,False,libbpf: failed to find BTF for extern 'mutex_lock': -2,0
+tracing_record_cmdline,True,ready,False,libbpf: failed to find BTF for extern 'trace_save_cmdline' [623] section: -2,0
+unwind_deferred_request,False,kernel-globals,False,"Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 3 matching storage layouts
+{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-source-refresh-20261018-01/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-source-refresh-20261018-01/source-described/compile/6188/constant-data.bc -o /workspaces/repository/.build/rt-source-refresh-20261018-01/source-described/compile/6188/kernel-globals.bc
+ #0 0x00007f90f3b5a3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007f90f3b584f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007f90f3b5ab00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007f90f2964330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007f90f29bdb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007f90f296427e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007f90f29478ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007f90f3ab20c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007f90f3ab1efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007f90f04957aa (/workspaces/repository/.build/rt-source-refresh-20261018-01/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x00007f",0

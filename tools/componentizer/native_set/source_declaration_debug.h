@@ -17,7 +17,7 @@ inline unsigned sourceDeclarationDebug(llvm::Module &module) {
   auto *object=witness->hasInitializer() ?
       dyn_cast<GlobalVariable>(witness->getInitializer()->stripPointerCasts()):nullptr;
   SmallVector<DIGlobalVariableExpression *,2> descriptions;witness->getDebugInfo(descriptions);
-  if(!object || !object->isDeclaration() || descriptions.size()!=1)
+  if(!object || descriptions.size()!=1)
    report_fatal_error("invalid source extern declaration witness");
   auto *value=descriptions[0];auto *variable=value->getVariable();
   auto *pointer=dyn_cast_or_null<DIDerivedType>(variable->getType());
@@ -25,7 +25,9 @@ inline unsigned sourceDeclarationDebug(llvm::Module &module) {
      !pointer->getBaseType() || value->getExpression()->getNumElements())
    report_fatal_error("invalid source extern declaration type");
   SmallVector<DIGlobalVariableExpression *,2> existing;object->getDebugInfo(existing);
-  if(existing.empty()) {
+  // A differently named extern can have the same assembler symbol as a
+  // definition in this TU. Its genuine definition remains authoritative.
+  if(object->isDeclaration() && existing.empty()) {
    auto *decl=debug.createGlobalVariableExpression(variable->getScope(),witness->getName().drop_front(StringRef("__ebpfos_source_decl_").size()),
        object->getName(),variable->getFile(),variable->getLine(),pointer->getBaseType(),
        false,false,nullptr,nullptr,nullptr,0,variable->getAnnotations());

@@ -97,6 +97,14 @@ def configure(args):
     if args.native_units:
         from per_function_native import NativeUnits
         wk.NATIVE_UNITS=NativeUnits(args.native_units)
+    else:
+        # The census normally installs its per-unit native environment. A
+        # scoped source command without that catalog still has an explicit
+        # declared set; do not silently turn its imports into unresolved calls.
+        inherited=wk.environment
+        def environment():
+            return dict(inherited(),EBPFOS_NATIVE_SET=str(args.native_set.resolve()))
+        wk.environment=environment
     return wk
 
 def compile_one(wk,args,row):

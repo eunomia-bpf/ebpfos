@@ -23,7 +23,8 @@ extern volatile unsigned counter;
 extern unsigned tagged __attribute__((btf_decl_tag("keep_obligation")));
 extern unsigned alias __asm__("native_alias");
 extern unsigned unknown __attribute__((annotate("unsupported")));
-unsigned defined = 9;
+extern unsigned defined_alias __asm__("defined");
+unsigned defined __attribute__((btf_decl_tag("definition_tag"))) = 9;
 unsigned long f(void) { return record.count + counter + tagged + alias + unknown + defined; }
 ''')
         roots = root / 'roots'
@@ -41,6 +42,8 @@ unsigned long f(void) { return record.count + counter + tagged + alias + unknown
             for name in ['record', 'counter', 'tagged', 'native_alias']:
                 line = next(x for x in refreshed.splitlines() if x.startswith('@' + name + ' ='))
                 assert '!dbg ' in line, (optimize, name)
+            assert 'definition_tag' in refreshed
+            assert 'DIGlobalVariable(name: "defined"' in refreshed
             assert 'keep_obligation' in refreshed
             assert 'DW_TAG_volatile_type' in refreshed
             assert 'DIGlobalVariable(name: "alias", linkageName: "native_alias"' in refreshed

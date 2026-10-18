@@ -99,3 +99,8 @@ objects' actual C declaration types and tags,which Clang otherwise omits from
 LLVM debug metadata. The LLVM source pass removes its temporary records before
 lowering;ordinary native allocation,layout,field and call checks still apply.
 No object is allocated from a declaration.
+
+Without a per-unit native catalog,the source command forwards its explicit
+`--native-set` into every lowering stage. A supplied per-unit catalog keeps
+its own declaration scope. This avoids silently emitting unresolved native
+calls when only the selected set is provided;all prototype checks still run.

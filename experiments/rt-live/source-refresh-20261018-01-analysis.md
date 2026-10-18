@@ -43,3 +43,19 @@ identical native instructions/relocations and retain the tags;40 existing source
 retention controls and11 pipeline/tree controls pass. The next five-root KVM
 replay remains pending.
 [Declaration controls](source-refresh-20261018-01-data/declaration-host-controls.csv).
+
+The first declaration-enabled replay compiles two objects,but its source-
+admission guest stops before verification on unresolved native imports;no
+entry is offered. Inspection shows that the scoped command had set NATIVE_SET
+but WK's environment deliberately clears inherited native selections unless
+a per-unit catalog supplies them. The source orchestrator now explicitly
+forwards its declared set when no catalog is selected;per-unit catalogs retain
+their existing policy. One focused regression joins the11 existing controls.
+
+Two frontend failures identify a real assembler-alias case:an extern C name
+can name another variable defined in the same TU. Its actual definition's
+metadata remains authoritative;the temporary declaration is removed without
+replacing that definition. The O0/O2/Os controls now also cover this case,with
+identical machine code and retained definition tags. The three current-task
+initializer/other storage obligations remain enforced. No new link has yet
+been credited in these diagnostic attempts.
