@@ -1,0 +1,7 @@
+attempt,result,new_execution
+libbpf_type_tag_mode6,failed host assertion;explicit ordinary modifiers now match kernel,False
+debug_annotation_mode9,failed DINodeArray assertion;raw tuple traversal repaired,False
+entry_ABI_header_build,missing direct include repaired,False
+undefined_retained_source,simple_write_begin executable poison;erasure refuses,False
+final_family_host,29 controls pass,False
+scoped_shared_pipeline,"actual KVM source verification,named link/rollback and BusyBox differential",True

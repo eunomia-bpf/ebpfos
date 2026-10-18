@@ -1,0 +1,10 @@
+role,path,sha256
+BTF,/workspaces/repository/.build/p-native-binding-bulk-20261014/unused-tail-20261018/image-build/image/vmlinux,4c14a8a6ee05e6f5b7a9062b8e89f50535146e67d5de7306940c95207a45f57a
+image,/workspaces/repository/.build/p-native-binding-bulk-20261014/unused-tail-20261018/image-build/image/arch/x86/boot/bzImage,f72d2ff6d755694470c0e16c15a0a7ea5dd3eba5fa1dabd903d063249d542f78
+landed_phase_aware_importer,/workspaces/repository/.build/p-native-binding-bulk-20261014/unused-tail-20261018/compiler-tools/types.so,87026ea21dfff6db38d6b0bc51532b6f06537f21d912178d618da1d0096551f5
+product_pass,/workspaces/repository/.build/p-native-binding-bulk-20261014/unused-tail-20261018/native-register-arguments.so,6b5292b242c12930952470c30e10ee521edbebdee429d0558d526a9a7fdd0bcf
+before_entry_abi,/workspaces/repository/.build/p-native-binding-bulk-20261014/unused-tail-20261018/entry-abi-before,d3c1809bce4289a156e87a0d38feb3c7da23b38ae726c611ba361e2107b81176
+after_entry_abi,/workspaces/repository/.build/p-native-binding-bulk-20261014/unused-tail-20261018/entry-abi-after,fcad3347c5042b6e02b8ffe4c5fff5b804dfe5bb878b4ecbc68076ff68a9abc4
+before_register_restore,/workspaces/repository/.build/p-native-binding-bulk-20261014/unused-tail-20261018/register-entry-tested-before,8a81099145d2e7d9eef516e458f736ccf0e2c65d743a656edf67605388702a6a
+after_register_restore,/workspaces/repository/.build/p-native-binding-bulk-20261014/unused-tail-20261018/register-entry-tested-after,e4bd7bde72dfbf0533495e40b7803dc08f74e7e65c6eb2cf8b6306bab4abd70f
+kernel_commit,kernel,172a3c69b8b4c109216199f07954c464e11e9411

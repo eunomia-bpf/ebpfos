@@ -1,0 +1,117 @@
+id,function,stage,load_verification,diagnostic
+12292,__bpf_trace_alloc_vmap_area,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+"
+20105,__bpf_trace_amd_pstate_epp_perf,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run7
+"
+20104,__bpf_trace_amd_pstate_perf,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run9
+"
+14099,__bpf_trace_balance_dirty_pages,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run8
+"
+15079,__bpf_trace_cap_capable,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+"
+2839,__bpf_trace_cpuhp_multi_enter,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+"
+19173,__bpf_trace_devres,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+"
+6033,__bpf_trace_dma_alloc_class,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run7
+"
+6034,__bpf_trace_dma_alloc_sgt,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+"
+6032,__bpf_trace_dma_free_class,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+"
+6030,__bpf_trace_dma_map,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+"
+6029,__bpf_trace_dma_map_sg,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+"
+6028,__bpf_trace_dma_map_sg_err,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+"
+6025,__bpf_trace_dma_unmap,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+"
+6024,__bpf_trace_dma_unmap_sg,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+"
+11822,__bpf_trace_kmalloc,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+"
+11821,__bpf_trace_kmem_cache_alloc,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+"
+12224,__bpf_trace_mm_migrate_pages,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run8
+"
+11817,__bpf_trace_mm_page_alloc_extfrag,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+"
+11328,__bpf_trace_mm_vmscan_lru_isolate,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run7
+"
+11327,__bpf_trace_mm_vmscan_lru_shrink_active,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run7
+"
+11326,__bpf_trace_mm_vmscan_lru_shrink_inactive,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+"
+8138,__bpf_trace_pstate_sample,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run9
+"
+11030,__bpf_trace_reclaim_retry_zone,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run7
+"
+4296,__bpf_trace_sched_compute_energy_tp,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+"
+3163,__bpf_trace_signal_generate,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+"
+2712,__bpf_trace_task_prctl_unknown,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+"
+912,__bpf_trace_vector_mod,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+"
+8317,__bpf_trace_xdp_cpumap_kthread,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+"
+8316,__bpf_trace_xdp_devmap_xmit,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+"
+8314,__bpf_trace_xdp_redirect_template,source-image,not reached,"image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run7
+"
+20101,__probestub_amd_pstate_epp_perf,ready,admitted,
+12287,__probestub_alloc_vmap_area,ready,admitted,
+20099,__probestub_amd_pstate_perf,ready,admitted,
+14084,__probestub_balance_dirty_pages,ready,admitted,
+15078,__probestub_cap_capable,ready,admitted,
+2831,__probestub_cpuhp_multi_enter,ready,admitted,
+19172,__probestub_devres_log,ready,admitted,
+6023,__probestub_dma_alloc,ready,admitted,
+6021,__probestub_dma_alloc_pages,ready,admitted,
+6019,__probestub_dma_alloc_sgt,ready,admitted,
+6017,__probestub_dma_alloc_sgt_err,ready,admitted,
+6015,__probestub_dma_free,ready,admitted,
+6013,__probestub_dma_free_pages,ready,admitted,
+6009,__probestub_dma_map_phys,ready,admitted,
+6007,__probestub_dma_map_sg,ready,admitted,
+6005,__probestub_dma_map_sg_err,ready,admitted,
+5995,__probestub_dma_unmap_phys,ready,admitted,
+5993,__probestub_dma_unmap_sg,ready,admitted,
+11805,__probestub_kmalloc,ready,admitted,
+11803,__probestub_kmem_cache_alloc,ready,admitted,
+12221,__probestub_mm_migrate_pages,ready,admitted,
+11795,__probestub_mm_page_alloc_extfrag,ready,admitted,
+11319,__probestub_mm_shrink_slab_end,ready,admitted,
+11317,__probestub_mm_shrink_slab_start,ready,admitted,
+11303,__probestub_mm_vmscan_lru_isolate,ready,admitted,
+11301,__probestub_mm_vmscan_lru_shrink_active,ready,admitted,
+11299,__probestub_mm_vmscan_lru_shrink_inactive,ready,admitted,
+11688,__probestub_percpu_alloc_percpu,ready,admitted,
+8109,__probestub_pstate_sample,ready,admitted,
+11020,__probestub_reclaim_retry_zone,ready,admitted,
+4247,__probestub_sched_compute_energy_tp,ready,admitted,
+3159,__probestub_signal_generate,ready,admitted,
+2707,__probestub_task_prctl_unknown,ready,admitted,
+872,__probestub_vector_clear,ready,admitted,
+856,__probestub_vector_update,ready,admitted,
+8303,__probestub_xdp_cpumap_kthread,ready,admitted,
+8301,__probestub_xdp_devmap_xmit,ready,admitted,
+8297,__probestub_xdp_redirect,ready,admitted,
+8295,__probestub_xdp_redirect_err,ready,admitted,
+12455,__zone_watermark_ok,ready,admitted,
+13566,bad_inode_rename2,ready,admitted,
+8334,bpf_adj_delta_to_imm,ready,admitted,
+8577,bpf_link_init_sleepable,ready,admitted,
+5538,irq_domain_xlate_onecell,ready,admitted,
+5537,irq_domain_xlate_onetwocell,ready,admitted,
+6214,mktime64,ready,admitted,
+17849,n_null_read,ready,admitted,
+3108,proc_int_conv,source-image,not reached,"image-link: missing native entry: __ebpfos_checked_destructive_status_p4631
+"
+3105,proc_uint_conv,source-image,not reached,"image-link: missing native entry: __ebpfos_checked_destructive_status_p4620
+"
+12043,numa_migrate_check,ready,admitted,
+13898,simple_write_begin,ready,admitted,
+15890,vgacon_build_attr,ready,admitted,

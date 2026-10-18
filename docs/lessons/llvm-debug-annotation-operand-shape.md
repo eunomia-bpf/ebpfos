@@ -57,3 +57,5 @@ pass, and focused KVM restores internal_add_timer admission without executing
 timer code. Raw: results/p-compiled-dependencies-20261015/.
 
 The October18 [P entry-pointee class/CSVs](../../experiments/p-asm-files/entry-pointee-20261018/analysis.md) repeats the assertion by ranging DINodeArray over Clang annotation tuples. Inspect raw MDOperand two-string tuples instead;preserve exact arg:untrusted and reject additional tags. Four rejected first-candidate emissions and failed host controls remain compressed under results/p-entry-pointee-20261018/. The final19 host controls pass;the shared RT pipeline links two additional bodies with unchanged installed instructions. No verifier relaxation.
+
+The October18 [unused native suffix class/CSVs](../../experiments/p-asm-files/unused-tail-20261018/analysis.md) repeats the DINodeArray assertion while inspecting surviving size contracts. Traverse raw MDOperand tuples;the retained failed host receipt identifies LLVM mode9. The final controls preserve nonnull and refuse a size relation to an erased formal. Raw: `results/p-unused-tail-20261018/host-controls-annotation-iteration.json.gz`.

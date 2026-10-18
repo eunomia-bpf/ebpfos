@@ -1,0 +1,364 @@
+function,form,offset,bytes,instruction,origin
+__probestub_alloc_vmap_area,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_alloc_vmap_area,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_alloc_vmap_area,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_alloc_vmap_area,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_alloc_vmap_area,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_alloc_vmap_area,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_alloc_vmap_area,jit,20,c9,leave,stock BPF JIT frame
+__probestub_alloc_vmap_area,jit,21,c3,ret,same opcode as native
+__probestub_alloc_vmap_area,native,0,f30f1efa,endbr64,linked native image
+__probestub_alloc_vmap_area,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_alloc_vmap_area,native,9,c3,ret,linked native image
+__probestub_amd_pstate_epp_perf,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_amd_pstate_epp_perf,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_amd_pstate_epp_perf,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_amd_pstate_epp_perf,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_amd_pstate_epp_perf,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_amd_pstate_epp_perf,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_amd_pstate_epp_perf,jit,20,c9,leave,stock BPF JIT frame
+__probestub_amd_pstate_epp_perf,jit,21,c3,ret,same opcode as native
+__probestub_amd_pstate_epp_perf,native,0,f30f1efa,endbr64,linked native image
+__probestub_amd_pstate_epp_perf,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_amd_pstate_epp_perf,native,9,c3,ret,linked native image
+__probestub_amd_pstate_perf,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_amd_pstate_perf,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_amd_pstate_perf,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_amd_pstate_perf,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_amd_pstate_perf,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_amd_pstate_perf,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_amd_pstate_perf,jit,20,c9,leave,stock BPF JIT frame
+__probestub_amd_pstate_perf,jit,21,c3,ret,same opcode as native
+__probestub_amd_pstate_perf,native,0,f30f1efa,endbr64,linked native image
+__probestub_amd_pstate_perf,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_amd_pstate_perf,native,9,c3,ret,linked native image
+__probestub_balance_dirty_pages,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_balance_dirty_pages,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_balance_dirty_pages,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_balance_dirty_pages,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_balance_dirty_pages,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_balance_dirty_pages,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_balance_dirty_pages,jit,20,c9,leave,stock BPF JIT frame
+__probestub_balance_dirty_pages,jit,21,c3,ret,same opcode as native
+__probestub_balance_dirty_pages,native,0,f30f1efa,endbr64,linked native image
+__probestub_balance_dirty_pages,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_balance_dirty_pages,native,9,c3,ret,linked native image
+__probestub_cap_capable,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_cap_capable,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_cap_capable,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_cap_capable,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_cap_capable,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_cap_capable,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_cap_capable,jit,20,c9,leave,stock BPF JIT frame
+__probestub_cap_capable,jit,21,c3,ret,same opcode as native
+__probestub_cap_capable,native,0,f30f1efa,endbr64,linked native image
+__probestub_cap_capable,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_cap_capable,native,9,c3,ret,linked native image
+__probestub_cpuhp_multi_enter,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_cpuhp_multi_enter,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_cpuhp_multi_enter,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_cpuhp_multi_enter,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_cpuhp_multi_enter,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_cpuhp_multi_enter,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_cpuhp_multi_enter,jit,20,c9,leave,stock BPF JIT frame
+__probestub_cpuhp_multi_enter,jit,21,c3,ret,same opcode as native
+__probestub_cpuhp_multi_enter,native,0,f30f1efa,endbr64,linked native image
+__probestub_cpuhp_multi_enter,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_cpuhp_multi_enter,native,9,c3,ret,linked native image
+__probestub_devres_log,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_devres_log,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_devres_log,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_devres_log,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_devres_log,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_devres_log,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_devres_log,jit,20,c9,leave,stock BPF JIT frame
+__probestub_devres_log,jit,21,c3,ret,same opcode as native
+__probestub_devres_log,native,0,f30f1efa,endbr64,linked native image
+__probestub_devres_log,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_devres_log,native,9,c3,ret,linked native image
+__probestub_dma_alloc,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_dma_alloc,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_dma_alloc,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_dma_alloc,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_dma_alloc,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_dma_alloc,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_dma_alloc,jit,20,c9,leave,stock BPF JIT frame
+__probestub_dma_alloc,jit,21,c3,ret,same opcode as native
+__probestub_dma_alloc,native,0,f30f1efa,endbr64,linked native image
+__probestub_dma_alloc,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_dma_alloc,native,9,c3,ret,linked native image
+__probestub_dma_alloc_pages,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_dma_alloc_pages,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_dma_alloc_pages,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_dma_alloc_pages,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_dma_alloc_pages,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_dma_alloc_pages,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_dma_alloc_pages,jit,20,c9,leave,stock BPF JIT frame
+__probestub_dma_alloc_pages,jit,21,c3,ret,same opcode as native
+__probestub_dma_alloc_pages,native,0,f30f1efa,endbr64,linked native image
+__probestub_dma_alloc_pages,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_dma_alloc_pages,native,9,c3,ret,linked native image
+__probestub_dma_alloc_sgt,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_dma_alloc_sgt,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_dma_alloc_sgt,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_dma_alloc_sgt,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_dma_alloc_sgt,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_dma_alloc_sgt,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_dma_alloc_sgt,jit,20,c9,leave,stock BPF JIT frame
+__probestub_dma_alloc_sgt,jit,21,c3,ret,same opcode as native
+__probestub_dma_alloc_sgt,native,0,f30f1efa,endbr64,linked native image
+__probestub_dma_alloc_sgt,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_dma_alloc_sgt,native,9,c3,ret,linked native image
+__probestub_dma_alloc_sgt_err,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_dma_alloc_sgt_err,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_dma_alloc_sgt_err,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_dma_alloc_sgt_err,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_dma_alloc_sgt_err,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_dma_alloc_sgt_err,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_dma_alloc_sgt_err,jit,20,c9,leave,stock BPF JIT frame
+__probestub_dma_alloc_sgt_err,jit,21,c3,ret,same opcode as native
+__probestub_dma_alloc_sgt_err,native,0,f30f1efa,endbr64,linked native image
+__probestub_dma_alloc_sgt_err,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_dma_alloc_sgt_err,native,9,c3,ret,linked native image
+__probestub_dma_free,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_dma_free,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_dma_free,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_dma_free,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_dma_free,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_dma_free,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_dma_free,jit,20,c9,leave,stock BPF JIT frame
+__probestub_dma_free,jit,21,c3,ret,same opcode as native
+__probestub_dma_free,native,0,f30f1efa,endbr64,linked native image
+__probestub_dma_free,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_dma_free,native,9,c3,ret,linked native image
+__probestub_dma_free_pages,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_dma_free_pages,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_dma_free_pages,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_dma_free_pages,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_dma_free_pages,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_dma_free_pages,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_dma_free_pages,jit,20,c9,leave,stock BPF JIT frame
+__probestub_dma_free_pages,jit,21,c3,ret,same opcode as native
+__probestub_dma_free_pages,native,0,f30f1efa,endbr64,linked native image
+__probestub_dma_free_pages,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_dma_free_pages,native,9,c3,ret,linked native image
+__probestub_dma_map_phys,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_dma_map_phys,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_dma_map_phys,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_dma_map_phys,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_dma_map_phys,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_dma_map_phys,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_dma_map_phys,jit,20,c9,leave,stock BPF JIT frame
+__probestub_dma_map_phys,jit,21,c3,ret,same opcode as native
+__probestub_dma_map_phys,native,0,f30f1efa,endbr64,linked native image
+__probestub_dma_map_phys,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_dma_map_phys,native,9,c3,ret,linked native image
+__probestub_dma_map_sg,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_dma_map_sg,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_dma_map_sg,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_dma_map_sg,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_dma_map_sg,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_dma_map_sg,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_dma_map_sg,jit,20,c9,leave,stock BPF JIT frame
+__probestub_dma_map_sg,jit,21,c3,ret,same opcode as native
+__probestub_dma_map_sg,native,0,f30f1efa,endbr64,linked native image
+__probestub_dma_map_sg,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_dma_map_sg,native,9,c3,ret,linked native image
+__probestub_dma_map_sg_err,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_dma_map_sg_err,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_dma_map_sg_err,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_dma_map_sg_err,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_dma_map_sg_err,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_dma_map_sg_err,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_dma_map_sg_err,jit,20,c9,leave,stock BPF JIT frame
+__probestub_dma_map_sg_err,jit,21,c3,ret,same opcode as native
+__probestub_dma_map_sg_err,native,0,f30f1efa,endbr64,linked native image
+__probestub_dma_map_sg_err,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_dma_map_sg_err,native,9,c3,ret,linked native image
+__probestub_dma_unmap_phys,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_dma_unmap_phys,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_dma_unmap_phys,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_dma_unmap_phys,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_dma_unmap_phys,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_dma_unmap_phys,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_dma_unmap_phys,jit,20,c9,leave,stock BPF JIT frame
+__probestub_dma_unmap_phys,jit,21,c3,ret,same opcode as native
+__probestub_dma_unmap_phys,native,0,f30f1efa,endbr64,linked native image
+__probestub_dma_unmap_phys,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_dma_unmap_phys,native,9,c3,ret,linked native image
+__probestub_dma_unmap_sg,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_dma_unmap_sg,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_dma_unmap_sg,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_dma_unmap_sg,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_dma_unmap_sg,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_dma_unmap_sg,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_dma_unmap_sg,jit,20,c9,leave,stock BPF JIT frame
+__probestub_dma_unmap_sg,jit,21,c3,ret,same opcode as native
+__probestub_dma_unmap_sg,native,0,f30f1efa,endbr64,linked native image
+__probestub_dma_unmap_sg,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_dma_unmap_sg,native,9,c3,ret,linked native image
+__probestub_kmalloc,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_kmalloc,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_kmalloc,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_kmalloc,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_kmalloc,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_kmalloc,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_kmalloc,jit,20,c9,leave,stock BPF JIT frame
+__probestub_kmalloc,jit,21,c3,ret,same opcode as native
+__probestub_kmalloc,native,0,f30f1efa,endbr64,linked native image
+__probestub_kmalloc,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_kmalloc,native,9,c3,ret,linked native image
+__probestub_kmem_cache_alloc,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_kmem_cache_alloc,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_kmem_cache_alloc,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_kmem_cache_alloc,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_kmem_cache_alloc,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_kmem_cache_alloc,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_kmem_cache_alloc,jit,20,c9,leave,stock BPF JIT frame
+__probestub_kmem_cache_alloc,jit,21,c3,ret,same opcode as native
+__probestub_kmem_cache_alloc,native,0,f30f1efa,endbr64,linked native image
+__probestub_kmem_cache_alloc,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_kmem_cache_alloc,native,9,c3,ret,linked native image
+__probestub_mm_migrate_pages,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_mm_migrate_pages,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_mm_migrate_pages,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_mm_migrate_pages,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_mm_migrate_pages,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_mm_migrate_pages,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_mm_migrate_pages,jit,20,c9,leave,stock BPF JIT frame
+__probestub_mm_migrate_pages,jit,21,c3,ret,same opcode as native
+__probestub_mm_migrate_pages,native,0,f30f1efa,endbr64,linked native image
+__probestub_mm_migrate_pages,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_mm_migrate_pages,native,9,c3,ret,linked native image
+__probestub_mm_page_alloc_extfrag,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_mm_page_alloc_extfrag,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_mm_page_alloc_extfrag,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_mm_page_alloc_extfrag,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_mm_page_alloc_extfrag,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_mm_page_alloc_extfrag,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_mm_page_alloc_extfrag,jit,20,c9,leave,stock BPF JIT frame
+__probestub_mm_page_alloc_extfrag,jit,21,c3,ret,same opcode as native
+__probestub_mm_page_alloc_extfrag,native,0,f30f1efa,endbr64,linked native image
+__probestub_mm_page_alloc_extfrag,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_mm_page_alloc_extfrag,native,9,c3,ret,linked native image
+__probestub_mm_shrink_slab_end,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_mm_shrink_slab_end,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_mm_shrink_slab_end,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_mm_shrink_slab_end,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_mm_shrink_slab_end,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_mm_shrink_slab_end,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_mm_shrink_slab_end,jit,20,c9,leave,stock BPF JIT frame
+__probestub_mm_shrink_slab_end,jit,21,c3,ret,same opcode as native
+__probestub_mm_shrink_slab_end,native,0,f30f1efa,endbr64,linked native image
+__probestub_mm_shrink_slab_end,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_mm_shrink_slab_end,native,9,c3,ret,linked native image
+__probestub_mm_shrink_slab_start,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_mm_shrink_slab_start,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_mm_shrink_slab_start,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_mm_shrink_slab_start,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_mm_shrink_slab_start,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_mm_shrink_slab_start,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_mm_shrink_slab_start,jit,20,c9,leave,stock BPF JIT frame
+__probestub_mm_shrink_slab_start,jit,21,c3,ret,same opcode as native
+__probestub_mm_shrink_slab_start,native,0,f30f1efa,endbr64,linked native image
+__probestub_mm_shrink_slab_start,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_mm_shrink_slab_start,native,9,c3,ret,linked native image
+__probestub_mm_vmscan_lru_isolate,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_mm_vmscan_lru_isolate,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_mm_vmscan_lru_isolate,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_mm_vmscan_lru_isolate,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_mm_vmscan_lru_isolate,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_mm_vmscan_lru_isolate,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_mm_vmscan_lru_isolate,jit,20,c9,leave,stock BPF JIT frame
+__probestub_mm_vmscan_lru_isolate,jit,21,c3,ret,same opcode as native
+__probestub_mm_vmscan_lru_isolate,native,0,f30f1efa,endbr64,linked native image
+__probestub_mm_vmscan_lru_isolate,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_mm_vmscan_lru_isolate,native,9,c3,ret,linked native image
+__probestub_mm_vmscan_lru_shrink_active,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_mm_vmscan_lru_shrink_active,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_mm_vmscan_lru_shrink_active,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_mm_vmscan_lru_shrink_active,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_mm_vmscan_lru_shrink_active,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_mm_vmscan_lru_shrink_active,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_mm_vmscan_lru_shrink_active,jit,20,c9,leave,stock BPF JIT frame
+__probestub_mm_vmscan_lru_shrink_active,jit,21,c3,ret,same opcode as native
+__probestub_mm_vmscan_lru_shrink_active,native,0,f30f1efa,endbr64,linked native image
+__probestub_mm_vmscan_lru_shrink_active,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_mm_vmscan_lru_shrink_active,native,9,c3,ret,linked native image
+__probestub_mm_vmscan_lru_shrink_inactive,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_mm_vmscan_lru_shrink_inactive,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_mm_vmscan_lru_shrink_inactive,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_mm_vmscan_lru_shrink_inactive,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_mm_vmscan_lru_shrink_inactive,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_mm_vmscan_lru_shrink_inactive,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_mm_vmscan_lru_shrink_inactive,jit,20,c9,leave,stock BPF JIT frame
+__probestub_mm_vmscan_lru_shrink_inactive,jit,21,c3,ret,same opcode as native
+__probestub_mm_vmscan_lru_shrink_inactive,native,0,f30f1efa,endbr64,linked native image
+__probestub_mm_vmscan_lru_shrink_inactive,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_mm_vmscan_lru_shrink_inactive,native,9,c3,ret,linked native image
+__probestub_percpu_alloc_percpu,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_percpu_alloc_percpu,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_percpu_alloc_percpu,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_percpu_alloc_percpu,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_percpu_alloc_percpu,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_percpu_alloc_percpu,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_percpu_alloc_percpu,jit,20,c9,leave,stock BPF JIT frame
+__probestub_percpu_alloc_percpu,jit,21,c3,ret,same opcode as native
+__probestub_percpu_alloc_percpu,native,0,f30f1efa,endbr64,linked native image
+__probestub_percpu_alloc_percpu,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_percpu_alloc_percpu,native,9,c3,ret,linked native image
+__probestub_reclaim_retry_zone,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_reclaim_retry_zone,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_reclaim_retry_zone,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_reclaim_retry_zone,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_reclaim_retry_zone,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_reclaim_retry_zone,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_reclaim_retry_zone,jit,20,c9,leave,stock BPF JIT frame
+__probestub_reclaim_retry_zone,jit,21,c3,ret,same opcode as native
+__probestub_reclaim_retry_zone,native,0,f30f1efa,endbr64,linked native image
+__probestub_reclaim_retry_zone,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_reclaim_retry_zone,native,9,c3,ret,linked native image
+__probestub_task_prctl_unknown,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_task_prctl_unknown,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_task_prctl_unknown,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_task_prctl_unknown,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_task_prctl_unknown,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_task_prctl_unknown,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_task_prctl_unknown,jit,20,c9,leave,stock BPF JIT frame
+__probestub_task_prctl_unknown,jit,21,c3,ret,same opcode as native
+__probestub_task_prctl_unknown,native,0,f30f1efa,endbr64,linked native image
+__probestub_task_prctl_unknown,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_task_prctl_unknown,native,9,c3,ret,linked native image
+__probestub_vector_clear,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_vector_clear,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_vector_clear,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_vector_clear,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_vector_clear,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_vector_clear,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_vector_clear,jit,20,c9,leave,stock BPF JIT frame
+__probestub_vector_clear,jit,21,c3,ret,same opcode as native
+__probestub_vector_clear,native,0,f30f1efa,endbr64,linked native image
+__probestub_vector_clear,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_vector_clear,native,9,c3,ret,linked native image
+__probestub_vector_update,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_vector_update,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_vector_update,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_vector_update,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_vector_update,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_vector_update,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_vector_update,jit,20,c9,leave,stock BPF JIT frame
+__probestub_vector_update,jit,21,c3,ret,same opcode as native
+__probestub_vector_update,native,0,f30f1efa,endbr64,linked native image
+__probestub_vector_update,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_vector_update,native,9,c3,ret,linked native image
+__probestub_xdp_cpumap_kthread,jit,0,f30f1efa,endbr64,same opcode as native
+__probestub_xdp_cpumap_kthread,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",same opcode as native
+__probestub_xdp_cpumap_kthread,jit,9,0f1f00,nopl   (%rax),entry patch padding
+__probestub_xdp_cpumap_kthread,jit,12,55,push   %rbp,stock BPF JIT frame
+__probestub_xdp_cpumap_kthread,jit,13,4889e5,"mov    %rsp,%rbp",stock BPF JIT frame
+__probestub_xdp_cpumap_kthread,jit,16,f30f1efa,endbr64,stock BPF JIT landing pad
+__probestub_xdp_cpumap_kthread,jit,20,c9,leave,stock BPF JIT frame
+__probestub_xdp_cpumap_kthread,jit,21,c3,ret,same opcode as native
+__probestub_xdp_cpumap_kthread,native,0,f30f1efa,endbr64,linked native image
+__probestub_xdp_cpumap_kthread,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",linked native image
+__probestub_xdp_cpumap_kthread,native,9,c3,ret,linked native image

@@ -8,6 +8,7 @@
 #include <cstring>
 #include <string>
 #include "native_scalar_record_abi.h"
+#include "native_register_prefix.h"
 
 namespace ebpfos::component_link {
 inline bool entryLayout(const btf *a, unsigned ai, const btf *b, unsigned bi,
@@ -132,8 +133,8 @@ inline std::string entryTypeRefusal(const btf *native, unsigned ni,
   if (!n || !c || !btf_is_func_proto(n) || !btf_is_func_proto(c)) return "arity";
   if (!entryRegisterType(native, n->type, compiled, c->type, false)) return "result";
   if(scalarRecordInputs(native,ni,compiled,ci))return {};
-  if(btf_vlen(n)!=btf_vlen(c))return "arity";
-  for (unsigned i = 0; i < btf_vlen(n); ++i) {
+  if(btf_vlen(n)!=btf_vlen(c) && !entryNativePrefix(native,n,c))return "arity";
+  for (unsigned i = 0; i < btf_vlen(c); ++i) {
     unsigned a = btf_params(n)[i].type, b = btf_params(c)[i].type;
     if (!a || !b || !entryRegisterType(native, a, compiled, b, true))
       return "argument_" + std::to_string(i);

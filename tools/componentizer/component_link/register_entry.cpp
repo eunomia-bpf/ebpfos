@@ -6,6 +6,8 @@
 #include "packet_layout.h"
 #include "opaque_address.h"
 #include "native_entry_pointees.h"
+#include "unused_native_tail.h"
+#include "native_entry_abi.h"
 #include <llvm/Bitcode/BitcodeWriter.h>
 #include <llvm/IR/DIBuilder.h>
 #include <llvm/IR/IRBuilder.h>
@@ -62,7 +64,18 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  auto *prototype=types.image.type(types.image.type(ids[0])->type);
  if(!prototype||!btf_is_func_proto(prototype))return "native_prototype";
  unsigned count=btf_vlen(prototype);row["native_arguments"]=int(count);
- if(count>5)return "native_register_limit";
+ if(count>5 && llvm::all_of(source.args(),component_link::unusedNativeArgument)) {
+  auto *scope=source.getSubprogram();auto *saved=source.getMetadata("ebpfos.source.value-abi");
+  auto *logical=saved && saved->getNumOperands()==1?dyn_cast_or_null<DISubroutineType>(saved->getOperand(0)):nullptr;
+  if(scope && logical && logical->getTypeArray().size()==count+1 &&
+     registerType(types,prototype->type,c)==source.getReturnType() &&
+     ebpfos::objectParameterLayout(types,prototype->type,dyn_cast_or_null<DIType>(logical->getTypeArray()[0])) &&
+     ebpfos::component_link::entryNativeRegisterInputs(types.image.data,prototype)) {
+   if(component_link::eraseUnusedNativeTail(source)) {
+    row["erased_native_arguments"]=int(count);return "registers_restored";
+   }
+  }
+ }
  PacketImport plan;if(!component_link::compiled_import::packetLayout(source,count,plan))return "packet_descriptor";
  if(!source.getArg(plan.registers.size())->hasAttribute(Attribute::ReadOnly)||
     !source.getArg(plan.registers.size())->hasAttribute(Attribute::NoCapture))return "mutable_or_captured_packet";
@@ -229,7 +242,13 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  // Keep its typed stores and original consumers intact; stock admission must
  // still establish their bounds, pointer representation and lifetime.
  row["packet_fields"]=int(plan.indices.size());row["packet_eliminated"]=!retainedFrame&&!slots;
- row["packet_allocas_remaining"]=int(slots);return "registers_restored";
+ row["packet_allocas_remaining"]=int(slots);
+ if(count>5) {
+  auto *trimmed=component_link::eraseUnusedNativeTail(*entry);
+  if(!trimmed)return "native_register_limit";
+  row["erased_native_arguments"]=int(count-trimmed->arg_size());
+ }
+ return "registers_restored";
 }
 int main(int argc,char **argv){
  if(argc!=6){errs()<<"usage: register-entry INPUT.bc IMAGE MEMBERS OUTPUT.bc REPORT.json\n";return 2;}
@@ -271,7 +290,7 @@ struct NativeRegisterArguments : PassInfoMixin<NativeRegisterArguments> {
    auto ids=types.image.find(BTF_KIND_FUNC,function.getName());
    if(ids.size()==1) {
     auto *prototype=types.image.type(types.image.type(ids[0])->type);
-    if(prototype && btf_is_func_proto(prototype) && btf_vlen(prototype)<=5)
+    if(prototype && btf_is_func_proto(prototype))
      names.push_back(function.getName().str());
    }
   }

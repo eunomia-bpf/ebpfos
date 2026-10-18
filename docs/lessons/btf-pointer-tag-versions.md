@@ -25,3 +25,5 @@ Use real compiler-emitted BTF with tagged scalar, void, anonymous and named poin
 ## Related lessons
 
 [Stale pointee layouts](stale-pointee-layouts.md), [function and type safety units](function-type-safety-units.md), [pointer round-trip origin](pointer-roundtrip-origin.md).
+
+The October18 [unused native suffix class/CSVs](../../experiments/p-asm-files/unused-tail-20261018/analysis.md) catches a host/L1 mismatch: libbpf btf_is_mod includes TYPE_TAG,while the native register classifier must preserve that contract. The compiler now enumerates only typedef,const,volatile and restrict;actual TYPE_TAG input remains rejected. The failed mode6 assertion and corrected compiler/kernel controls remain under `results/p-unused-tail-20261018/`.

@@ -1,0 +1,6 @@
+check,value,result
+compiler_kernel_BTF_and_LLVM_family_controls,29,pass
+configured_function_entries,0,pass
+configured_function_views,0,pass
+configured_checked_dispatch,0,pass
+product_pass_build,LLVM18 shared plugin,pass

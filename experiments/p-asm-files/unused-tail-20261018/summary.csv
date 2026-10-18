@@ -1,0 +1,24 @@
+metric,value
+selected_register_limit_roots,83
+host_advanced,34
+host_register_limit_remaining,37
+host_source_layout_remaining,12
+source_binding_stops,33
+current_compiled,50
+current_complete_source_loads,50
+prepared_before,0
+prepared_after,33
+advanced,34
+new_source_admission_credit,0
+newly_linked_in_place,33
+linked_together,33
+lost_in_scope,0
+scheduler_linked_here,0
+compiled_calls_observed,0
+counted_linked_entries,16
+unobserved_linked_entries,33
+entry_byte_checks,165
+equal_workload_windows,6
+per_call_cost,not measured
+PoC2,unaccepted
+PoC4,unaccepted
