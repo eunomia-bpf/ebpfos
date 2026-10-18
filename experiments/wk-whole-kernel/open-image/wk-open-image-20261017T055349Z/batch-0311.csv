@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+19920,cpufreq_add_dev,0,not_compiled,,native-boundary,,V
+19921,cpufreq_remove_dev,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19922,__cpufreq_offline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19923,cpufreq_policy_free,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19924,cpufreq_policy_put_kobj,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+19925,cpufreq_online,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19926,add_cpu_dev_symlink,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19927,cpufreq_notifier_min,1,rejected,-22,ownership: # must be referenced or trusted,20,U
+19928,cpufreq_notifier_max,1,rejected,-22,ownership: # must be referenced or trusted,20,U
+19929,handle_update,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19930,__cpufreq_driver_target,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19931,get_governor,0,not_compiled,,"native-boundary: native inline get_current in get_governor: refused frame: non-scalar, computational or mul",,V
+19932,cpufreq_parse_policy,0,not_compiled,,native-boundary,,V
+19933,show_local_boost,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19934,store_local_boost,0,not_compiled,,native-boundary,,V
+19935,show_bios_limit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19936,show_cpuinfo_avg_freq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19937,show_cpuinfo_cur_freq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19938,cpufreq_sysfs_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+19939,show_scaling_setspeed,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19940,store_scaling_setspeed,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',38,V
+19941,show_scaling_available_governors,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19942,show_scaling_driver,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19943,show_scaling_governor,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19944,store_scaling_governor,0,not_compiled,,native-boundary,,V
+19945,show_related_cpus,0,not_compiled,,native-boundary,,V
+19946,cpufreq_show_cpus,0,not_compiled,,"native-boundary: native inline variable__ffs in cpufreq_show_cpus: refused frame: non-scalar, computational",,V
+19947,show_affected_cpus,0,not_compiled,,native-boundary,,V
+19948,show_scaling_max_freq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19949,store_scaling_max_freq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19950,show_scaling_min_freq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19951,store_scaling_min_freq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19952,show_scaling_cur_freq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19953,show_cpuinfo_transition_latency,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19954,show_cpuinfo_max_freq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19955,show_cpuinfo_min_freq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19956,show,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+19957,store,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+19958,cpufreq_register_notifier,0,not_compiled,,"native-boundary: native inline get_current in cpufreq_register_notifier: refused frame: non-scalar, computa",,V
+19959,cpufreq_register_governor,0,not_compiled,,"native-boundary: native inline get_current in cpufreq_register_governor: refused frame: non-scalar, computa",,V
+19960,cpufreq_register_driver,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+19961,create_boost_sysfs_file,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19962,cpuhp_cpufreq_online,0,not_compiled,,native-boundary,,V
+19963,cpuhp_cpufreq_offline,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19964,cpufreq_quick_get_max,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19965,cpufreq_quick_get,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19966,cpufreq_policy_transition_delay_us,1,admitted,0,,,
+19967,cpufreq_get_hw_max_freq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19968,cpufreq_get_driver_data,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),8,V
+19969,cpufreq_get_current_driver,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),5,V
+19970,cpufreq_get,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19971,cpufreq_generic_suspend,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19972,cpufreq_generic_init,1,admitted,0,,,
+19973,cpufreq_generic_get,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19974,cpufreq_enable_fast_switch,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19975,cpufreq_driver_target,1,admitted,0,,,
+19976,cpufreq_driver_resolve_freq,1,admitted,0,,,
+19977,cpufreq_driver_fast_switch,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,126,V
+19978,cpufreq_disable_fast_switch,1,admitted,0,,,
+19979,cpufreq_cpu_put,1,admitted,0,,,
+19980,cpufreq_cpu_policy,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),13,V
+19981,cpufreq_cpu_get_raw,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,V
+19982,cpufreq_boost_set_sw,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19983,cpufreq_boost_enabled,1,admitted,0,,,
