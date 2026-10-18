@@ -131,3 +131,6 @@ no KVM, module admission or execution claim.
 
 
 The October16 [fixed callback replay](../../experiments/p-asm-files/native-callback-20261016/analysis.md) repeats the non-PIC archive failure for its matched baseline plugin (`R_X86_64_TPOFF32` against `buf.0`). Linking the existing `/lib/x86_64-linux-gnu/libbpf.so.1` succeeds; the standalone tools may use an executable archive. Failed/corrected commands and logs remain in `results/p-native-callback-20261016/`; neither failed link receives source-call or admission credit.
+
+
+The [October18 native-binding diagnostics/CSV](../../experiments/p-asm-files/static-prototype-bulk-20261018/analysis.md) repeats the missing -lbpf development-alias failure in the discarded annotation census. Link the existing libbpf.so.1 for this non-shared CLI. Both1791-unit screens yield0 candidates;neither changes product code or supplies admission evidence. The failed link and exact diagnostic tools remain in the compressed raw.

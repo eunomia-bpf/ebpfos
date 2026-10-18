@@ -1,0 +1,25 @@
+compiled,own,stop,functions
+True,rejected,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",49
+True,not_checked,R1 is not a scalar,17
+True,not_checked,R2 is not a scalar,2
+True,not_checked,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,2
+False,not_compiled,"image-link: CPU descriptor operand needs symbolic source emission
+",2
+True,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,1
+True,not_checked,R4 is not a scalar,1
+False,not_compiled,LLVM ERROR: native-set __ebpfos_bound_tp_func_vector_clear: unresolved compiler packet ABI at native boundary,1
+False,not_compiled,LLVM ERROR: native-set __ebpfos_bound_tp_func_vector_update: unresolved compiler packet ABI at native boundary,1
+False,not_compiled,LLVM ERROR: native-set __ebpfos_bound_tp_func_task_prctl_unknown: unresolved compiler packet ABI at native boundary,1
+False,not_compiled,LLVM ERROR: native-set __ebpfos_bound_tp_func_dma_free: unresolved compiler packet ABI at native boundary,1
+False,not_compiled,LLVM ERROR: native-set __ebpfos_bound_tp_func_dma_alloc: unresolved compiler packet ABI at native boundary,1
+False,not_compiled,LLVM ERROR: native-set __ebpfos_bound_tp_func_dma_unmap_sg: unresolved compiler packet ABI at native boundary,1
+False,not_compiled,LLVM ERROR: native-set __ebpfos_bound_tp_func_dma_unmap_phys: unresolved compiler packet ABI at native boundary,1
+False,not_compiled,LLVM ERROR: native-set __ebpfos_bound_tp_func_dma_map_sg: unresolved compiler packet ABI at native boundary,1
+False,not_compiled,LLVM ERROR: native-set __ebpfos_bound_tp_func_dma_map_sg_err: unresolved compiler packet ABI at native boundary,1
+False,not_compiled,LLVM ERROR: native-set __ebpfos_bound_tp_func_dma_map_phys: unresolved compiler packet ABI at native boundary,1
+False,not_compiled,LLVM ERROR: native-set __ebpfos_bound_tp_func_dma_free_pages: unresolved compiler packet ABI at native boundary,1
+False,not_compiled,LLVM ERROR: native-set __ebpfos_bound_tp_func_dma_alloc_pages: unresolved compiler packet ABI at native boundary,1
+False,not_compiled,LLVM ERROR: native-set __ebpfos_bound_tp_func_dma_alloc_sgt: unresolved compiler packet ABI at native boundary,1
+False,not_compiled,LLVM ERROR: native-set __ebpfos_bound_tp_func_dma_alloc_sgt_err: unresolved compiler packet ABI at native boundary,1
+False,not_compiled,LLVM ERROR: native inline template target differs from source module,1
+True,not_checked,R3 is not a scalar,1

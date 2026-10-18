@@ -1,0 +1,56 @@
+role,path,sha256
+selector source,/workspaces/repository/tools/componentizer/native_set/register_declared.cpp,9fef9201bee64b0d1c66e6a15979bbf47967dbaf1e75fafa421543c6f432ca86
+controls source,/workspaces/repository/tools/componentizer/native_set/test_static_binding_selection.py,23a3f91f3b2af814126e0a6cb2ed4b171fa4a301faab0d8234193acd09b86b80
+selector,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/static-prototype-bulk/register-declared,af3532e96a0a3b06f01ae72a88c0a1cd0847a5338cccc5c56ee513e07b9c075c
+source native IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/prototype-recovery/final-native.bc,10944901ba796c73435352424b6b7d7d3554e318d22e739c1558fb36016eebeb
+source context/reference requirements,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/prototype-recovery/image/native-reference-contracts.json,bffd4075d7626371aa04c8d23d355b458f95647cf56bf7d9033573f8007b29d0
+before image,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/prototype-recovery/image/arch/x86/boot/bzImage,4d84c9d7460ad8566785a62310d255825495cd0d378d3ecb1dc9ad151d91d538
+after image,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/static-prototype-bulk/image-complete/arch/x86/boot/bzImage,121b597be4081e996ce6a75244af54b9efc11ff65632f05838c42077e0a8785b
+before BTF/ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/prototype-recovery/image/vmlinux,df87b791beb64766d8ae88001ec162625a55ca24479ca132e686ee58c83698b5
+after BTF/ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/static-prototype-bulk/image-complete/vmlinux,9cc3c861c0efeb7a87bcc24b6f1ebd2ccb29d4f4499d22adff9a4e2d7720846c
+before compiler catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/prototype-recovery/compiler-after.def,cfd9706d33429bfcc53c8b3d67243df7e43d55af02c05abacf3e761c00564657
+after compiler catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/static-prototype-bulk/compiler-after.def,e30c1af734c46790a351fbbb17ae5e84c7eaeae21c1f966634ab1297dd3bb227
+new prototype graph,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/static-prototype-bulk/prototypes.btf,16291c66f13fcf7687f2f49e2577ee725f89940e41586d89b850a4c9d41b88e5
+source caller field authority,/workspaces/repository/results/p-static-prototype-bulk-20261018/before/field-authority.tsv.gz,fc17047a74834712ace160a6d7ffe0fa17a035062461b63a66be400cbc6478a7
+WK loader,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+WK codegen,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/bpf-codegen,7af8b7ce51f5a91cb5f31d89004bde200f48cb31810faf56ce8abdeb44882e65
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/global-bounds.so,53d223cf493ab8edbdd2799d5f567000ae39be3050e95ea3c53ec184d80dd642
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/stack-records.so,b864d7c31030f9413cb86dca312ba1667412150285cf52a86ae6482096c502c0
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/tables.so,2b7b1268f26af0e4aa43eb8af59c680466e7be9dfdea520a24d06af6aae038fc
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/types.so,731c409509598148c49126f94c16e0d5ad223dc961ba87ebfc4f1f138cad9e0c
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/memory.so,5e97b1868ed8811243fd3d4489e3609aa1d6f0115869ac8fa99c794639794d7e
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/returns.so,b135c2936bb6dc817b2c3a3f8e624588d93af426739a4089b421e02137746634
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/fences.so,29cfe6fc67be10a76c295f50b5a771be613d4c3dbbf7d668ec8d7eece724f0bd
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/kop-bindings.so,ea4b4a5a71c85b79ead0894ba0c1769755b21fea703a468e2f4ad553a9c94e4b
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/asm-files.so,6afe416add3c425bbcdd8b3ccac34267bed578772e69e6486fa2bb7dd63c1eab
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/wide-integers.so,5a40192ed6fe0d0cef5c0745765106f106d176c06824f15bc959e09b3ddf22cf
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/loop-counts.so,856218dbca33d781bde428d88391557d45ad555a3efeb9878fbb2bbf387f3bde
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/cttz.so,14fc79d0f93745866d9374beb841692b8bc0e430bdd0bbfa93e972dd5f9769f5
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/bindings.so,01ea2e4b9b57b2825339ffb6a30c5d508944abf420eaab1741d05db2fdd5a8a9
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/arg-packets.so,6349f84f6f3326066f71b9958331b431a8491e8e539f8b801518d3ea0a3ced4b
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/subprograms.so,c0fa9b26dd21099d51d66b903d61ba51ba6e761c006a2038a49d11844ae283d5
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/abi.so,041418cd2e24f023344a8f00482f98e711b6bf435d466d4c06e1de092561a97c
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/kernel-globals.so,62a5e8383c384afcb390410f7f5e26dad6ed0b71e428d8518bf577d32f6ea687
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/percpu-bounds.so,c28f32f65833eb720ae897784190ab34a043173192565ca39a01051f1b0e9432
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/assembly.so,a66b5b600bf357b208dd6c3c4e6b4b26244ae756dabf00eb09476382461fa74e
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/null-checks.so,3aa1f754cc156704a50f4c8f52c5d11b1242bf481cdb83248c1560d5e878a85d
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+WK compiler plugin,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+WK controller,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/sources/d3897b148618d797a1f1fd06f23584cb01192fb6/experiments/wk-whole-kernel/run.py,f2af6fb8c7f9470824088e554f63a6ad976a93047f5c055a4c9bcb0c871f8909
+WK controller,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/sources/d3897b148618d797a1f1fd06f23584cb01192fb6/experiments/wk-whole-kernel/per_function_native.py,7b5eb4ace0fb851142809226ac766adac707636ee2694a5733e557723c7354d7
+WK controller,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/sources/d3897b148618d797a1f1fd06f23584cb01192fb6/experiments/wk-whole-kernel/pipeline.py,fa0813b3457c41984b8645c7c55cf7564893d60c922542e650edf306a8af916c
+WK controller,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/sources/d3897b148618d797a1f1fd06f23584cb01192fb6/experiments/wk-whole-kernel/scoped.py,e3b87e8b747754b459cf94d952815b5336939835fecc180004c91a7a45ff5e25
+WK controller,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/sources/d3897b148618d797a1f1fd06f23584cb01192fb6/experiments/wk-whole-kernel/source_callsite_types.py,5651336085f04fd083ad0656021ebe70bbfb104c3ab76e1ca5595cac573f3189
+published catalog,/workspaces/repository/experiments/p-asm-files/native-common-catalog-20261015.def,c63afa931db7545766eb4c32ae2723ae26991424955e45c87ce00d6073da3171
+checked source image linker,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/static-prototype-bulk/image-link,6e6654ff804c2df28d8f8c42c0d2eece842103fa6c037867663d41c52ce28963
+checked write relocator,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/static-prototype-bulk/field-relocate,6f11f9c6e592122aa01be9bd386f505f4f0832f064ec877dbb51fa1f35eae525
+runtime controller,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/runtime/controller,c6b0984644d04059b4f5bbff82a8d7490693e3dc0d0a41e6aa0e1d83c3e56d86
+reference family,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/final-guest-inputs/lifetime,367f3d1f8d3065d7930ef0529e06c6093cc8304c2fc7124596acdca8fc1976a7

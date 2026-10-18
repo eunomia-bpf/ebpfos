@@ -1,0 +1,6 @@
+attempt,screened,candidates,result
+census,1791,0,no product change
+abi-census,1791,0,no product change
+initial ELF-only key discovery,141,3,RET0 placeholder loses source ABI;stopped before any KVM;final source check refuses three
+initial retained-BTF image,138,138,new registration IDs unresolved zero;no KVM;final append-only graph supplies actual FUNC IDs
+initial caller image mismatch,160,73,unrebound KVM receipts not credited;canonical ID41175 names percpu_area_read32 but target names function_entries_prepare;checked image/source-write relocation precedes fresh paired KVM

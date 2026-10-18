@@ -1,0 +1,32 @@
+control,passed
+0 PASS run True,True
+1 PASS get True,True
+2 PASS missing False,True
+3 PASS run False,True
+4 PASS run False,True
+5 PASS run False,True
+6 PASS mismatch False,True
+7 PASS buffer False,True
+8 PASS data False,True
+function-template 0 PASS __SCT__run True,True
+function-template 1 PASS __SCT__run False,True
+function-template 2 PASS __SCT__missing False,True
+function-template 3 PASS run False,True
+function-template 4 PASS __SCT__run False,True
+function-template 5 PASS __SCT__buffer False,True
+bulk prototype PASS __SCT__buffer True,True
+bulk prototype PASS __SCT__run False,True
+bulk prototype PASS __SCT__missing False,True
+discovery append-only BTF PASS IDs and complete prototype graphs,True
+discovery retained BTF PASS idempotent registration,True
+discovery refusal PASS null,True
+discovery refusal PASS missing,True
+discovery refusal PASS expired_key,True
+discovery refusal PASS expired_target,True
+discovery refusal PASS expired_trampoline,True
+discovery original prototype PASS run,True
+discovery original prototype PASS buffer,True
+discovery source ABI refusal PASS ret0,True
+source record PASS run True,True
+source record PASS run False,True
+source record PASS missing_alias False,True

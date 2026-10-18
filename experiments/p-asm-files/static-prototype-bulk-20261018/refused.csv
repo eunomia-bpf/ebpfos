@@ -1,0 +1,15 @@
+native,reason
+__SCT__amd_pmu_branch_add,NULL initial target has no prototype witness
+__SCT__amd_pmu_branch_del,NULL initial target has no prototype witness
+__SCT__amd_pmu_branch_hw_config,source trampoline and initial target ABI differ or are unavailable
+__SCT__amd_pmu_branch_reset,NULL initial target has no prototype witness
+__SCT__bpf_arch_pred_flush,NULL initial target has no prototype witness
+__SCT__intel_pmu_disable_event_ext,NULL initial target has no prototype witness
+__SCT__intel_pmu_enable_acr_event,NULL initial target has no prototype witness
+__SCT__intel_pmu_enable_event_ext,NULL initial target has no prototype witness
+__SCT__perf_snapshot_branch_stack,source trampoline and initial target ABI differ or are unavailable
+__SCT__x86_pmu_filter,NULL initial target has no prototype witness
+__SCT__x86_pmu_guest_get_msrs,source trampoline and initial target ABI differ or are unavailable
+__SCT__x86_pmu_handle_irq,NULL initial target has no prototype witness
+__SCT__x86_pmu_pebs_aliases,NULL initial target has no prototype witness
+__SCT__x86_pmu_schedule_events,NULL initial target has no prototype witness
