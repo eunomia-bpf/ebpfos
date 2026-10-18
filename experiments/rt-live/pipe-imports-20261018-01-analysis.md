@@ -152,3 +152,12 @@ The FIFO guest pair takes22.9124s, about786 repeated activations/hour and0 new
 linked names/hour; native compilation/preparation are excluded. Counters are
 attached, so per-call median/tail remain unmeasured. The whole-image union stays
 3,568/271 and neither full functional unit is accepted.
+
+
+FIFO execution is landed as9c3d96c90. After both step commits are pushed, retire
+754 inactive owned build files(1,344,597,583 logical bytes),including the old33/
+34-declaration images,the first manual45-declaration image and preceding
+source/PoC scratch. No active descriptor references those directories. The
+final image-imports45,source tools and current pipe/allocation products stay;
+two active RT build roots are each below3GB. These are logical path bytes,
+not an inferred physical-disk saving. [Exact inventory](pipe-imports-20261018-01-data/fifo/build-retirement.csv).
