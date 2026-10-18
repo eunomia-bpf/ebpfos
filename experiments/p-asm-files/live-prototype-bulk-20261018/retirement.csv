@@ -1,0 +1,3 @@
+group,archive,archive_sha256,archive_bytes,regular_files,symlinks,full_member_readback,analysis_commit,summed_allocated_regular_path_bytes
+output,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/live-prototype-bulk-output.tar.gz,ad532b9dc9689ad9b038159bb997f3febec2fbc60e9c431859e448350b0ef23d,358318826,39592,1,True,a414c0d435f88bec669768e71a52f33ef9163b9b,682188800
+replay,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/live-prototype-bulk-replay.tar.gz,ec583e752100f7de88674ee1dda02fbe08e4d2569f757d9c0f7a2f50bd9dc6a7,441664509,1689,13,True,a414c0d435f88bec669768e71a52f33ef9163b9b,1119526912
