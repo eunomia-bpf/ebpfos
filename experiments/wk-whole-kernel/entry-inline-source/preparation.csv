@@ -1,0 +1,5 @@
+function,status,stage,reason,diagnostic
+current_clocksource_store,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""current_clocksource_store"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""current_clocksource_store"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""current_clocksource_store"", ""native_arguments"": 4, ""status"": ""register_type""}], ""source"": ""closure-selection""}"
+clockevents_tick_resume,emitted,,,{}
+get_pi_state,emitted,,,{}
+timecounter_init,emitted,,,{}

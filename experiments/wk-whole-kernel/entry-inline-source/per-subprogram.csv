@@ -1,0 +1,4 @@
+function,body,verdict,basis,instruction
+clockevents_tick_resume,clockevents_tick_resume,admitted,complete real-body load admitted,
+get_pi_state,get_pi_state,admitted,complete real-body load admitted,
+timecounter_init,timecounter_init,admitted,complete real-body load admitted,

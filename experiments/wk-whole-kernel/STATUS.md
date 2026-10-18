@@ -31,7 +31,7 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 [Open entry wave](open-entry-wave/analysis.md): **10 new checked links,0 witnesses**;31 source-admitted/22 emitted/12 entry-body admitted/10 complete loads. Three KVM arms,100 entry-byte checks,rollback0errors. Largest gap:7 unregistered KOperation IDs(P);9 preparation/12 entry-load refusals retained. Cost/application benefit unmeasured.
 
-[Local atomic authority](local-atomic-authority/analysis.md): **3 own/full-load gains,0 losses;1 new checked PMU link,0 witnesses**. Same bytecode;5 source-derived write rows;3 fresh loads/55P9 reuses. All26 authority failures tested;23 remain. Entry retry passes native/compiled/rollback;initial incomplete attempt uncredited;cost unmeasured. Earlier [NULL repair](null-adapter-repair/analysis.md) recovers3 already-linked names.
+[Inline input/frontier](entry-inline-source/analysis.md): **+3 checked links,0 witnesses**,30 entry-byte checks/rollback0errors. Two input repairs remain rejected by target/layout guard;four fresh source admissions emit3/link3,one register-ABI refusal(P/RT). Cost/benefit unmeasured. Incoherent RT32/31 snapshot remains pending;strict checks retained.
 
 Completed **prediction-interface** census: **11,094 compiled /4,362 own /4,294 full loads of20,965**;[328 batches replayed](../../docs/history/wk-runs/wk-open-image-completed-20261018/analysis.md). Historical [hint ceiling](../../docs/history/wk-runs/wk-open-image-hint-triage-20261017/analysis.md):2,740 additional,conditional (142 literal-NULL corrections). Refreshed source-interface counts below;all-eBPF closure unmeasured.
 

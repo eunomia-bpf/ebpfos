@@ -1,0 +1,13 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,get_pi_state,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,get_pi_state,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,get_pi_state,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,get_pi_state,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,clockevents_tick_resume,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,clockevents_tick_resume,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,clockevents_tick_resume,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,clockevents_tick_resume,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,timecounter_init,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,timecounter_init,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,timecounter_init,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,timecounter_init,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

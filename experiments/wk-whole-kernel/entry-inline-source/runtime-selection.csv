@@ -1,0 +1,5 @@
+function,status,already_linked,offered
+current_clocksource_store,native,False,False
+clockevents_tick_resume,emitted,False,True
+get_pi_state,emitted,False,True
+timecounter_init,emitted,False,True

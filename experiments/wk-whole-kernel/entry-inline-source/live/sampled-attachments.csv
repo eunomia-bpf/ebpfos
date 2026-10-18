@@ -1,0 +1,16 @@
+arm,function,version,slot,rc
+native,get_pi_state,0,0,0
+native,clockevents_tick_resume,0,1,0
+native,timecounter_init,0,2,0
+compiled,clockevents_tick_resume,1,1,0
+compiled,clockevents_tick_resume,2,17,0
+compiled,get_pi_state,1,0,0
+compiled,get_pi_state,2,16,0
+compiled,timecounter_init,1,2,0
+compiled,timecounter_init,2,18,0
+failure,clockevents_tick_resume,1,1,0
+failure,clockevents_tick_resume,2,17,0
+failure,get_pi_state,1,0,0
+failure,get_pi_state,2,16,0
+failure,timecounter_init,1,2,0
+failure,timecounter_init,2,18,0

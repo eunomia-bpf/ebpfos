@@ -362,7 +362,7 @@ def checked_resident_task_views(path):
     for role in ['compiled','leases']:
         summary=arms[role];admissions=rows(path/(role+'-admission.csv'))
         bound={(r['version'],r['function']):r for r in admissions}
-        assert len(bound)==len(admissions)==int(summary['loaded_graphs'])
+        assert len(bound)==len(admissions)==int(summary['loaded_graphs']), (str(path),role,'admission rows',len(admissions),'loaded graphs',summary['loaded_graphs'])
         assert len({r['slot']for r in admissions})==len(bound)
         assert all(r['load_rc']=='0'and all(int(r[k])>0 for k in ['compiled_id','native_id','target'])for r in admissions)
         binding=rows(path/(role+'-bindings.csv'));current={r['function']for r in binding}
@@ -500,7 +500,10 @@ def collect():
         ff,mm=checked_derived_task_component(derived)
         add('RT-task-derive','RT',derived/'derived-bindings.csv',ROOT/'experiments/rt-live/task-derive-analysis.md','results/rt-task-derive-20261017-01',ff,mm,[r['function']for r in ff])
     for name,component,analysis in resident_task_sources(ROOT/'experiments/rt-live'):
-        ff,mm=checked_resident_task_views(component)
+        try:
+            ff,mm=checked_resident_task_views(component)
+        except (OSError,ValueError,KeyError,AssertionError)as error:
+            pending.append(dict(source=str(component.relative_to(ROOT)),status='resident task cohort incomplete/refused; no linked or witness credit',detail=type(error).__name__+': '+str(error)));continue
         run=raw_reference(analysis.read_text())
         if run is None:
             pending.append(dict(source=str(component.relative_to(ROOT)),status='checked cohort awaiting cited source run',detail='analysis has no Raw reference'));continue

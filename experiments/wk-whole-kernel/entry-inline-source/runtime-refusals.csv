@@ -1,0 +1,2 @@
+function,stage,cause,owner,instruction,processed,stop_subprogram,source_scope
+current_clocksource_store,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-entry-inline-source-20261018T055951Z/frontier/prepare

@@ -1,0 +1,5 @@
+function,source,scheduler,canonical_BusyBox,source_compiled,source_own_admitted,source_complete_load_admitted,entry_emitted,entry_own_verdict,complete_entry_load_verdict,all_eBPF_closure_complete,linked,cause,instruction
+current_clocksource_store,kernel-src/kernel/time/clocksource.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: needs_register_abi_lowering,
+clockevents_tick_resume,kernel-src/kernel/time/clockevents.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+get_pi_state,kernel-src/kernel/futex/pi.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+timecounter_init,kernel-src/kernel/time/timecounter.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
