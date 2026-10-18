@@ -1,3 +1,9 @@
 arm,host_guest_wall_ns,guest_round_ns,guest_qualification_ns,scope
+monitor-native,16672954798,4043136932,1052254,qualification excludes fixture setup and host compilation; round excludes fixture setup
+monitor-forward,14617292799,4212915988,337261123,qualification excludes fixture setup and host compilation; round excludes fixture setup
+monitor-reverse,20137227271,4269258895,343294265,qualification excludes fixture setup and host compilation; round excludes fixture setup
 monitor-counted,12142720623,775267368,406415412,qualification excludes fixture setup and host compilation; round excludes fixture setup
+commands-native,18074786817,8270203797,302307,qualification excludes fixture setup and host compilation; round excludes fixture setup
+commands-forward,18585216102,8462356594,140989448,qualification excludes fixture setup and host compilation; round excludes fixture setup
+commands-reverse,18070281805,8397915746,106795793,qualification excludes fixture setup and host compilation; round excludes fixture setup
 commands-counted,12599655114,1250730453,379818601,qualification excludes fixture setup and host compilation; round excludes fixture setup

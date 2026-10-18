@@ -1,3 +1,9 @@
 arm,wins,samples,median_gain,projected_credit_ns,qualification_ns,future_jobs,keep,errors,scope
+monitor-native,0,12,-0.0239238,0,1052254,100,0,0,global trial; per-process binding unavailable
+monitor-forward,0,12,-0.0161207,0,337261123,100,0,0,global trial; per-process binding unavailable
+monitor-reverse,0,12,-0.0184186,0,343294265,100,0,0,global trial; per-process binding unavailable
 monitor-counted,0,2,-0.0404939,0,406415412,2,0,0,global trial; per-process binding unavailable
+commands-native,0,12,-0.00706712,0,302307,100,0,0,global trial; per-process binding unavailable
+commands-forward,0,12,-0.00314982,0,140989448,100,0,0,global trial; per-process binding unavailable
+commands-reverse,0,12,-0.0150136,0,106795793,100,0,0,global trial; per-process binding unavailable
 commands-counted,0,2,0.0233188,2.4963e+06,379818601,2,0,0,global trial; per-process binding unavailable

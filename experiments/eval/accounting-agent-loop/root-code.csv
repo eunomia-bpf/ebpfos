@@ -1,0 +1,13 @@
+arm,version,function,btf_id,address,jit_offset,jit_bytes
+commands-counted,original,cputime_adjust,26,18446744072098940204,88,600
+commands-counted,proposed,cputime_adjust,26,18446744072098940876,88,640
+commands-forward,original,cputime_adjust,26,18446744072098940184,88,600
+commands-forward,proposed,cputime_adjust,26,18446744072098940888,88,640
+commands-reverse,original,cputime_adjust,26,18446744072098940212,88,600
+commands-reverse,proposed,cputime_adjust,26,18446744072098940880,88,640
+monitor-counted,original,cputime_adjust,26,18446744072098940180,88,600
+monitor-counted,proposed,cputime_adjust,26,18446744072098940880,88,640
+monitor-forward,original,cputime_adjust,26,18446744072098940184,88,600
+monitor-forward,proposed,cputime_adjust,26,18446744072098940876,88,640
+monitor-reverse,original,cputime_adjust,26,18446744072098939868,88,600
+monitor-reverse,proposed,cputime_adjust,26,18446744072098940748,88,640

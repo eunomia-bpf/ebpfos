@@ -41,7 +41,17 @@ def scoped_call_cost(label,directory=None):
             assert len(matched)==2 and all(r['compiled_entry_observed']=='1'for r in matched)
             ratios=[float(r['ratio'])for r in matched]
             exec_cost=f'prctl {min(ratios):.2f}–{max(ratios):.2f}× syscall; binding unmeasured'
-    if label in ['VFS core fs/*.c','BusyBox paths']:return exec_cost or 'Unmeasured'
+    accounting=ROOT/'experiments/eval/accounting-agent-loop'
+    accounting_cost=None
+    if directory is None and (accounting/'syscall-comparisons.csv').exists():
+        engagement=rows(accounting/'engagement.csv')
+        if all(any(r['function']=='cputime_adjust'and int(r['version'])==v and int(r['application_window_calls'])>0 for r in engagement)for v in [1,2]):
+            measured=rows(accounting/'syscall-comparisons.csv');old=[float(r['ratio'])for r in measured if r['version']=='1'];new=[float(r['ratio'])for r in measured if r['version']=='2']
+            assert len(old)==len(new)==4 and all(r['compiled_entry_observed']=='1'for r in measured)
+            accounting_cost=f'getrusage {min(old):.2f}–{max(old):.2f}× (changed {min(new):.2f}–{max(new):.2f}×) syscall; binding unmeasured'
+    if label in ['VFS core fs/*.c','BusyBox paths']:
+        costs=[v for v in [exec_cost,accounting_cost if label=='BusyBox paths'else None]if v]
+        return '; '.join(costs)or'Unmeasured'
     if label not in ['Whole image','Target kernel/sched']:return 'Unmeasured'
     include_specialization=directory is None
     directory=directory or ROOT/'experiments/wk-whole-kernel/sched-call-cost'
@@ -56,7 +66,7 @@ def scoped_call_cost(label,directory=None):
         assert {(r['arm'],r['baseline'])for r in overhead}=={(a,b)for a in ['forward','reverse']for b in ['before','after']}and len(overhead)==4
         ratios.extend(float(r['ratio'])for r in overhead)
         value=f'2 measured syscalls: {min(ratios):.2f}–{max(ratios):.2f}× (priority_max unstable); binding unmeasured'
-        return value+('; '+exec_cost if exec_cost and label=='Whole image'else'')
+        return '; '.join([value]+([exec_cost]if exec_cost and label=='Whole image'else[])+([accounting_cost]if accounting_cost else[]))
     return f'1 function: sched_yield {min(ratios):.2f}–{max(ratios):.2f}× syscall; binding unmeasured'
 
 def leading_classes(data,limit=8):

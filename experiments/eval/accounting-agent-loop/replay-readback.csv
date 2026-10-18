@@ -1,0 +1,24 @@
+check,path,passed,bytes
+independent primary CSV replay,application-contrasts.csv,True,1463
+independent primary CSV replay,application-counts.csv,True,620
+independent primary CSV replay,application-summary.csv,True,4680
+independent primary CSV replay,call-counts.csv,True,645
+independent primary CSV replay,calls.csv,True,23918
+independent primary CSV replay,checks.csv,True,4111
+independent primary CSV replay,contexts.csv,True,1526
+independent primary CSV replay,decisions.csv,True,881
+independent primary CSV replay,engagement.csv,True,641
+independent primary CSV replay,entry-bytes.csv,True,12078
+independent primary CSV replay,jobs.csv,True,35265
+independent primary CSV replay,journal.csv,True,7213
+independent primary CSV replay,per-subprogram.csv,True,5330
+independent primary CSV replay,requests.csv,True,3811
+independent primary CSV replay,result-summary.csv,True,261
+independent primary CSV replay,round-costs.csv,True,1159
+independent primary CSV replay,runs.csv,True,581
+independent primary CSV replay,sample-attachments.csv,True,181
+independent primary CSV replay,sample-misses.csv,True,118
+independent primary CSV replay,switch-costs.csv,True,340
+independent primary CSV replay,syscall-comparisons.csv,True,1143
+independent primary CSV replay,syscall-costs.csv,True,4078
+all archived final build bytes match plus CRC,replay-inputs.zip,True,11792263

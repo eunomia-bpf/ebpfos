@@ -1,0 +1,9 @@
+arm,target,version,syscall_ns,native_neighbor_ns,ratio,delta_ns,compiled_entry_observed,scope
+monitor-forward,monitor,1,374.35693359375,184.7529296875,2.026257089546322,189.60400390625,1,full syscall cost; not binding-only
+monitor-forward,monitor,2,189.0107421875,185.646484375,1.0181218503750618,3.3642578125,1,full syscall cost; not binding-only
+monitor-reverse,monitor,1,374.788330078125,185.75341796875,2.0176658614226795,189.034912109375,1,full syscall cost; not binding-only
+monitor-reverse,monitor,2,188.031494140625,186.00732421875,1.0108822054743098,2.024169921875,1,full syscall cost; not binding-only
+commands-forward,commands,1,376.87109375,187.125732421875,2.0139992980780645,189.745361328125,1,full syscall cost; not binding-only
+commands-forward,commands,2,191.99658203125,187.316162109375,1.0249867382994002,4.680419921875,1,full syscall cost; not binding-only
+commands-reverse,commands,1,380.67822265625,185.23388671875,2.0551219293597884,195.4443359375,1,full syscall cost; not binding-only
+commands-reverse,commands,2,197.905029296875,185.23388671875,1.0684061798981968,12.671142578125,1,full syscall cost; not binding-only

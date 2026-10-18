@@ -1,0 +1,9 @@
+arm,target,version,application_median_ns,native_neighbors_median_ns,ratio_to_native_neighbors,paired_median_gain,ratio_to_unchanged,wins_against_faster_native_and_unchanged,kept,scope
+monitor-forward,monitor,1,35479126.0,22400330.5,1.5838661844743764,-0.5795322962799172,1.0,,,global whole application; separate counted copy engaged
+monitor-forward,monitor,2,22674237.5,22432882.0,1.0107590054634978,-0.016120692875146836,0.6390866984716591,0,0,global whole application; separate counted copy engaged
+monitor-reverse,monitor,1,31665000.5,22322311.0,1.418535943702245,-0.4248741815254077,1.0,,,global whole application; separate counted copy engaged
+monitor-reverse,monitor,2,22870688.0,22307151.5,1.0252625934781499,-0.018418571474392853,0.7222702554512829,0,0,global whole application; separate counted copy engaged
+commands-forward,commands,1,50402261.5,50258409.0,1.0028622573388664,-0.004502029894522641,1.0,,,global whole application; separate counted copy engaged
+commands-forward,commands,2,50407847.0,50350885.5,1.0011312909283392,-0.003149818722732123,1.0001108184401606,0,0,global whole application; separate counted copy engaged
+commands-reverse,commands,1,50337233.0,50178989.0,1.0031535908385878,-0.002378918490940962,1.0,,,global whole application; separate counted copy engaged
+commands-reverse,commands,2,50987733.5,50225075.0,1.0151848155527892,-0.012991709702269816,1.0129228497720564,0,0,global whole application; separate counted copy engaged
