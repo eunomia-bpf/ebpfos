@@ -388,7 +388,10 @@ int main(int argc,char **argv){
  std::ofstream selected("/output/selected.csv");selected<<"module,function,object,fields,active_generation,dump_prefix\n";
  if(!native)for(auto &c:ready){if(!c.linked||c.wave>=waves.size())continue;unsigned version=waves[c.wave]->version;if(version){auto &b=c.bindings[version-1];selected<<c.module<<','<<c.name<<','<<b.object<<','<<b.table<<','<<version<<','<<b.dump<<'\n';}}
  unsigned peak=active_count();
- if(!errors&&!failure){marker("/tmp/rt-active",native?1:peak);
+ // A small publication wave can finish before its first oracle block.
+ // Observe a complete active block before injecting workload failure too;
+ // otherwise rollback succeeds but no completed differential is available.
+ if(!errors&&(!failure||peak)){marker("/tmp/rt-active",native?1:peak);
   while(!exists("/tmp/rt-final-block")&&alive())usleep(10000);
   if(!exists("/tmp/rt-final-block"))++errors;
  }

@@ -39,3 +39,5 @@ Deriving the final expected marker from the phase count repairs the harness.
 The separate native/compiled `results/pp-late-20261016-02/` then passes. Worker
 completion alone was insufficient for a successful whole-run verdict; this
 failure concerns the harness oracle, not verifier admission or kernel policy.
+
+The [October18 one-original cold-link replay](../../experiments/wk-whole-kernel/local-atomic-authority/analysis.md) exposes a small-wave failure-injection race:publication and rollback both complete,but the forced-failure arm is killed before its first complete workload oracle block. The shared collector correctly refuses the attempt;link credit stays0. The controller must observe a completed active block before intentionally killing an otherwise healthy workload,for failure arms as well as successful arms. Retain the initial native/compiled/failure receipts and repeat with the same function bytecode;do not remove the complete-block assertion. This is a harness-completion correction,not an admission,verifier,call-path or timing rule.

@@ -59,7 +59,7 @@ def runtime(s,w,raw):
  s['entry_phase']='shared native/compiled/forced-failure arms complete';STATE.write_text(json.dumps(s))
 
 def collect(s,w,raw):
- (raw/'kvm').symlink_to('runtime',target_is_directory=True)
+ if not(raw/'kvm').exists():(raw/'kvm').symlink_to('runtime',target_is_directory=True)
  with(w/'busybox.csv').open('w')as f:q=csv.writer(f,lineterminator='\n');q.writerow(['function']);q.writerows([r['function']]for r in csv.DictReader((ROOT/'experiments/m2-busybox-set/canonical-executed.tsv').open(),delimiter='\t'))
  command(raw,'collect-result',['python3',w/'source/experiments/rt-live/ondemand_collect.py','--run',raw,'--out',HERE/'live','--baseline',w/'baseline.json','--prepared',w/'ready.json','--candidates',w/'intake/manifest.json.gz','--busybox',w/'busybox.csv'])
  s['entry_phase']='actual shared entry receipts collected';STATE.write_text(json.dumps(s))
