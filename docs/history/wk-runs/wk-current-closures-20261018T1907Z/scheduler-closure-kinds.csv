@@ -1,0 +1,5 @@
+kind,current_emitted_closures,new_entry_credit
+trace-forwarding wrappers,0,0
+tracepoint/perf instrumentation,42,0
+boot initstub wrappers,0,0
+scheduler logic and initialization,36,0

@@ -1,0 +1,5 @@
+function,id,source_emitted_closure_complete,entry_emitted,stage,cause,native_text_variant_sites,new_live_links,compiled_entry_calls
+intel_pmu_arch_lbr_xrstors,613,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,2,0,0
+fpu_idle_fpregs,1371,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,2,0,0
+intel_pmu_arch_lbr_xsaves,612,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,2,0,0
+choose_new_asid,2513,1,0,native-text-variants,constant_source_has_unresolved_native_text_variants,8,0,0

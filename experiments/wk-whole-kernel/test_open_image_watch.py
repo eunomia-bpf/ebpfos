@@ -42,7 +42,9 @@ class Cadence(unittest.TestCase):
  def test_reporting_and_tests_do_not_change_compiler_projection(self):
   def row(name,blob):return b'100644 blob '+blob+b'\t'+name.encode()+b'\0'
   compiler=row('tools/componentizer/native_set/native_pointer_contracts.h',b'compiler')
-  reports=row('experiments/wk-whole-kernel/linked_coverage.py',b'report')+row('experiments/wk-whole-kernel/test_linked_coverage.py',b'test')
+  reports=(row('experiments/wk-whole-kernel/linked_coverage.py',b'report')+
+           row('experiments/wk-whole-kernel/object_closure.py',b'closure-reader')+
+           row('experiments/wk-whole-kernel/test_linked_coverage.py',b'test'))
   self.assertEqual(watch.compiler_entries(compiler+reports),watch.compiler_entries(compiler))
   self.assertNotEqual(watch.compiler_entries(compiler),watch.compiler_entries(row('tools/componentizer/native_set/native_pointer_contracts.h',b'changed')))
  def test_actual_receipt_commits_do_not_schedule_a_compiler_epoch(self):

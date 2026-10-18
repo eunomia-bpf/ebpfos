@@ -1,0 +1,2 @@
+path,bytes,sha256,actual_build_members,crc,member_byte_readbacks,canonical_assets_copied
+results/wk-open-image-20261018T152115Z/current-four-entry-check/derived-inputs.zip,3822691,43cf714978ec9755764c6f7748cc6de738269a3960eb57f87dd8141ef90165fc,32,pass,all,0

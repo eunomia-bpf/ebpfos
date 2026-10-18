@@ -1,0 +1,2 @@
+old_full_image_positive_names,matched_original_names,old_closed_within_current_prefix,current_closed_within_prefix,newly_established_current_artifact_names,previous_positive_names_not_currently_established,same_receipt_reused,scope
+1581,10496,1117,1121,4,0,1043,"name-matched artifact audit; not isolated compiler effects, source equivalence or new live links"

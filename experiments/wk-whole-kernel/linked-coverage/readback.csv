@@ -241,6 +241,13 @@ U-ownership-class-20261018,controller_errors,0
 U-ownership-class-20261018,normal_restored,1
 U-ownership-class-20261018,named_workload_windows,6
 U-ownership-class-20261018,forced_failure_guests,0
+U-scalar-observations-20261018,functions,15
+U-scalar-observations-20261018,entry_byte_checks,75
+U-scalar-observations-20261018,decoded_nonzero_targets,30
+U-scalar-observations-20261018,controller_errors,0
+U-scalar-observations-20261018,normal_restored,15
+U-scalar-observations-20261018,named_workload_windows,6
+U-scalar-observations-20261018,forced_failure_guests,0
 U-store-widths-20261018,functions,8
 U-store-widths-20261018,entry_byte_checks,40
 U-store-widths-20261018,decoded_nonzero_targets,16

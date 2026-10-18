@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+10952,filemap_fdatawait_keep_errors,1,admitted,0,,,,
+10953,file_write_and_wait_range,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',18,18,V
+10954,file_check_and_advance_wb_err,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10955,__do_trace_file_check_and_advance_wb_err,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+10956,file_fdatawait_range,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,14,V
+10957,__folio_lock_killable,1,admitted,0,,,,
+10958,__folio_lock,1,admitted,0,,,,
+10959,__filemap_set_wb_err,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10960,__do_trace_filemap_set_wb_err,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+10961,__filemap_remove_folio,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10962,__do_trace_mm_filemap_delete_from_page_cache,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+10963,filemap_unaccount_folio,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10964,filemap_remove_folio,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
+10965,filemap_free_folio,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,10,V
+10966,delete_from_page_cache_batch,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10967,pagecache_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10968,__folio_lock_or_retry,1,rejected,-13,other: pointer store: destination is not writable,30,30,V
+10969,find_get_entries,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,56,56,V
+10970,find_lock_entries,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,58,58,V
+10971,filemap_get_folios_dirty,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,55,V
+10972,mapping_seek_hole_data,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10973,mempool_resize,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,43,V
+10974,mempool_alloc_slab,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),12,12,V
+10975,mempool_kmalloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+10976,mempool_kfree,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+10977,mempool_init_noprof,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+10978,mempool_init_node,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10979,mempool_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+10980,mempool_free_slab,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,3,V
+10981,mempool_free_pages,1,admitted,0,,,,
+10982,mempool_free_bulk,1,admitted,-13,,,119,
+10983,mempool_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10984,mempool_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10985,mempool_create_node_noprof,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+10986,mempool_alloc_preallocated,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10987,mempool_alloc_from_pool,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10988,mempool_alloc_pages,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+10989,mempool_alloc_noprof,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10990,mempool_alloc_bulk_noprof,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10991,__initstub__kmod_mempool__396_38_mempool_faul_inject_init7,1,admitted,0,,,,
+10992,trace_raw_output_wake_reaper,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10993,trace_raw_output_start_task_reaping,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10994,trace_raw_output_skip_task_reaping,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10995,trace_raw_output_reclaim_retry_zone,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10996,trace_raw_output_oom_score_adj_update,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10997,trace_raw_output_mark_victim,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10998,trace_raw_output_finish_task_reaping,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10999,trace_event_raw_event_wake_reaper,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,41,V
+11000,perf_trace_wake_reaper,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,33,33,V
+11001,trace_event_raw_event_start_task_reaping,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,41,V
+11002,perf_trace_start_task_reaping,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,33,33,V
+11003,trace_event_raw_event_skip_task_reaping,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,41,V
+11004,perf_trace_skip_task_reaping,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,33,33,V
+11005,trace_event_raw_event_reclaim_retry_zone,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,84,84,V
+11006,perf_trace_reclaim_retry_zone,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,76,76,V
+11007,trace_event_raw_event_oom_score_adj_update,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,40,40,V
+11008,perf_trace_oom_score_adj_update,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,31,31,V
+11009,trace_event_raw_event_mark_victim,1,rejected,-13,other: # type=scalar expected=fp,53,53,V
+11010,perf_trace_mark_victim,1,rejected,-13,other: # type=scalar expected=fp,38,38,V
+11011,trace_event_raw_event_finish_task_reaping,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,41,V
+11012,perf_trace_finish_task_reaping,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,33,33,V
+11013,__traceiter_wake_reaper,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+11014,__probestub_wake_reaper,1,admitted,0,,,,
+11015,__traceiter_start_task_reaping,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V

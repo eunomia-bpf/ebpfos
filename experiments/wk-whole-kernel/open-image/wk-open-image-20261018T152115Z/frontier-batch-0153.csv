@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+9800,do_call_rcu_ttrace,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9801,free_all,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,V
+9802,__free_by_rcu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9803,__free_rcu,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+9804,bpf_mem_alloc_percpu_init,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+9805,bpf_mem_alloc_percpu_unit_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9806,bpf_mem_alloc_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9807,drain_mem_cache,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+9808,destroy_mem_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9809,free_mem_alloc_no_barrier,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,18,V
+9810,free_mem_alloc_deferred,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9811,bpf_mem_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9812,unit_alloc,1,rejected,-13,other: pointer store: stored value is untrusted or expired,23,23,V
+9813,bpf_mem_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9814,unit_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,3,V
+9815,bpf_mem_free_rcu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9816,unit_free_rcu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,3,V
+9817,bpf_mem_cache_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9818,bpf_mem_cache_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9819,bpf_mem_cache_free_rcu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9820,bpf_mem_cache_raw_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+9821,bpf_mem_cache_alloc_flags,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9822,bpf_mem_alloc_check_size,1,admitted,0,,,,
+9823,bpf_mem_alloc_set_dtor,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+9824,bpf_res_spin_lock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9825,bpf_res_spin_lock_irqsave,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9826,bpf_res_spin_unlock,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,18,18,V
+9827,bpf_res_spin_unlock_irqrestore,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,27,27,V
+9828,resilient_queued_spin_lock_slowpath,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9829,check_timeout,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9830,check_deadlock_AA,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",72,72,V
+9831,__do_trace_contention_begin.10967,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+9832,__do_trace_contention_end.10968,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+9833,check_deadlock_ABBA,1,rejected,-13,"lock_state: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",100,100,U
+9834,resilient_tas_spin_lock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9835,__initstub__kmod_rqspinlock__468_762_rqspinlock_register_kfuncs7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9836,bpf_stream_print_stack,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',25,25,V
+9837,bpf_stream_vprintk,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9838,__bpf_stream_push_str,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',31,31,V
+9839,bpf_stream_stage_dump_stack,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9840,bpf_stream_stage_commit,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',25,25,V
+9841,bpf_stream_stage_printk,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+9842,bpf_prog_stream_read,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9843,bpf_stream_stage_init,1,admitted,0,,,,
+9844,bpf_stream_stage_free,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+9845,bpf_prog_stream_init,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,8,V
+9846,bpf_prog_stream_free,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+9847,bpf_arena_alloc_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9848,bpf_arena_free_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9849,bpf_arena_reserve_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9850,arena_free_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9851,apply_range_clear_cb,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+9852,zap_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9853,arena_alloc_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9854,apply_range_set_cb,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',73,73,V
+9855,__initstub__kmod_arena__573_1002_kfunc_init7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9856,bpf_arena_get_kern_vm_start,1,admitted,0,,,,
+9857,bpf_arena_get_user_vm_start,1,admitted,0,,,,
+9858,bpf_arena_alloc_pages_non_sleepable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9859,bpf_arena_free_pages_non_sleepable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9860,bpf_prog_report_arena_violation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9861,arena_map_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9862,arena_map_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9863,arena_map_get_next_key,1,admitted,0,,,,

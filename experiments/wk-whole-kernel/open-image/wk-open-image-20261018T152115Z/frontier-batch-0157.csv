@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+10056,ebpfos_executor_root_bundle_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10057,ebpfos_executor_root_slot_get,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10058,ebpfos_executor_root_source_validate,1,admitted,0,,,,
+10059,ebpfos_executor_root_commit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10060,ebpfos_executor_root_retire_rcu,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+10061,ebpfos_executor_root_lookup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10062,ebpfos_executor_root_lease_try_begin_slot,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',63,63,V
+10063,ebpfos_executor_root_lease_try_begin_slot_rcu,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',31,31,V
+10064,ebpfos_executor_root_lease_try_begin,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10065,ebpfos_executor_root_quiesce,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10066,ebpfos_executor_root_resume,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10067,__initstub__kmod_core__411_146_ebpfos_init4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10068,ebpfos_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10069,ebpfos_ioctl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10070,ebpfos_open,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+10071,ebpfos_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10072,ebpfos_fops_route_call,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10073,ebpfos_irq_route_call_slot,0,not_compiled,,codegen: unsupported argument ABI,,,V
+10074,ebpfos_irq_route_call,0,not_compiled,,codegen: unsupported argument ABI,,,V
+10075,ebpfos_component_entry_model,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10076,ebpfos_native_arg_alignment,0,not_compiled,,codegen: unsupported argument ABI,,,V
+10077,ebpfos_component_entry_destroy,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+10078,ebpfos_component_entry_create,0,not_compiled,,codegen: unsupported argument ABI,,,V
+10079,ebpfos_native_call,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10080,ebpfos_step_exit,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10081,ebpfos_component_entry_address,1,admitted,0,,,,
+10082,ebpfos_component_call_slot_rcu,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10083,ebpfos_component_call_slot,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10084,ebpfos_component_call_slot64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10085,bpf_ebpfos_component_pointer_result,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10086,bpf_ebpfos_component_result,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10087,bpf_ebpfos_component_result_pair,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10088,bpf_ebpfos_function_step_read,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10089,bpf_ebpfos_function_step_save,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10090,__initstub__kmod_step_scope__543_235_ebpfos_step_init7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10091,ebpfos_step_filter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10092,ebpfos_step_pointer_clear,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,8,V
+10093,ebpfos_step_result_reset,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10094,ebpfos_step_result_transfer,1,admitted,0,,,,
+10095,ebpfos_step_program_needs_scope,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10096,ebpfos_step_calls_native,1,admitted,0,,,,
+10097,bpf_ebpfos_component_caller,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10098,bpf_ebpfos_component_fault,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10099,ebpfos_component_typed_exit,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10100,ebpfos_component_typed_enter_caller_args,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10101,ebpfos_component_typed_enter_inner,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10102,ebpfos_component_typed_enter_caller,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10103,ebpfos_component_typed_enter_args,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10104,ebpfos_component_typed_enter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10105,__initstub__kmod_typed_entry__545_489_ebpfos_typed_init7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10106,ebpfos_typed_fault_filter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10107,ebpfos_component_context_export,0,not_compiled,,codegen: unsupported argument ABI,,,V
+10108,ebpfos_component_context_call,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10109,ebpfos_component_no_lease,1,admitted,0,,,,
+10110,ebpfos_component_context_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+10111,ebpfos_component_typed_export,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10112,bpf_ebpfos_function_output,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10113,__initstub__kmod_function_route__546_121_ebpfos_function_output_init7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10114,ebpfos_function_output_filter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10115,ebpfos_function_route_register,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10116,ebpfos_function_ftrace,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",55,55,V
+10117,ebpfos_function_route_register_direct,0,not_compiled,,codegen: unsupported argument ABI,,,V
+10118,ebpfos_function_route_native,1,admitted,0,,,,
+10119,ebpfos_function_route_pointer_arg,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U

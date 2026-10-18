@@ -21,6 +21,7 @@ def write_packed(path,value):
 # execute verification. Their edits must not create another compiler epoch.
 REPORTING_ONLY=frozenset({'experiments/wk-whole-kernel/linked_coverage.py',
     'experiments/wk-whole-kernel/hint_triage.py',
+    'experiments/wk-whole-kernel/object_closure.py',
     'experiments/wk-whole-kernel/open_image_frontier.py',
     'experiments/wk-whole-kernel/open_image_watch.py'})
 

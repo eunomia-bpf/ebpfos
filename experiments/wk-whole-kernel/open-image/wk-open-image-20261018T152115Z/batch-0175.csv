@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+11208,deactivate_file_folio,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11209,folio_deactivate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11210,folio_mark_lazyfree,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11211,lru_add_drain_cpu_zone,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11212,lru_add_drain_all,1,admitted,0,,,,
+11213,__lru_add_drain_all,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11214,lru_add_drain_per_cpu,1,admitted,0,,,,
+11215,lru_cache_disable,1,admitted,0,,,,
+11216,folio_batch_remove_exceptionals,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,81,81,V
+11217,swap_setup,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",19,19,V
+11218,truncate_setsize,1,admitted,0,,,,
+11219,pagecache_isize_extended,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11220,truncate_pagecache,1,rejected,-22,ownership: # must be referenced or trusted,43,43,U
+11221,truncate_inode_pages_range,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+11222,truncate_folio_batch_exceptionals,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11223,truncate_cleanup_folio,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,22,22,V
+11224,truncate_inode_partial_folio,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11225,truncate_pagecache_range,1,rejected,-22,ownership: # must be referenced or trusted,54,54,U
+11226,truncate_inode_pages_final,1,admitted,0,,,,
+11227,truncate_inode_pages,1,admitted,0,,,,
+11228,invalidate_mapping_pages,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg3,35,35,V
+11229,mapping_try_invalidate,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+11230,mapping_evict_folio,1,admitted,0,,,,
+11231,clear_shadow_entries,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11232,invalidate_inode_pages2_range,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+11233,folio_unmap_invalidate,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',37,37,V
+11234,invalidate_inode_pages2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11235,generic_error_remove_folio,1,admitted,0,,,,
+11236,folio_invalidate,1,admitted,0,,,,
+11237,truncate_inode_folio,1,admitted,0,,,,
+11238,trace_raw_output_mm_vmscan_write_folio,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11239,trace_raw_output_mm_vmscan_wakeup_kswapd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11240,trace_raw_output_mm_vmscan_throttled,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11241,trace_raw_output_mm_vmscan_reclaim_pages,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11242,trace_raw_output_mm_vmscan_direct_reclaim_end_template,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11243,trace_raw_output_mm_vmscan_node_reclaim_begin,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11244,trace_raw_output_mm_vmscan_lru_shrink_inactive,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11245,trace_raw_output_mm_vmscan_lru_shrink_active,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11246,trace_raw_output_mm_vmscan_lru_isolate,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11247,trace_raw_output_mm_vmscan_kswapd_wake,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11248,trace_raw_output_mm_vmscan_kswapd_sleep,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11249,trace_raw_output_mm_vmscan_kswapd_reclaim_fail,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11250,trace_raw_output_mm_vmscan_kswapd_clear_hopeless,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11251,trace_raw_output_mm_vmscan_direct_reclaim_begin_template,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11252,trace_raw_output_mm_shrink_slab_start,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11253,trace_raw_output_mm_shrink_slab_end,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11254,trace_event_raw_event_mm_vmscan_write_folio,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,40,40,V
+11255,perf_trace_mm_vmscan_write_folio,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,31,31,V
+11256,trace_event_raw_event_mm_vmscan_wakeup_kswapd,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,53,53,V
+11257,perf_trace_mm_vmscan_wakeup_kswapd,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,46,46,V
+11258,trace_event_raw_event_mm_vmscan_throttled,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,53,53,V
+11259,perf_trace_mm_vmscan_throttled,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,46,46,V
+11260,trace_event_raw_event_mm_vmscan_reclaim_pages,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,52,52,V
+11261,perf_trace_mm_vmscan_reclaim_pages,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,45,45,V
+11262,trace_event_raw_event_mm_vmscan_node_reclaim_begin,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+11263,perf_trace_mm_vmscan_node_reclaim_begin,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,42,42,V
+11264,trace_event_raw_event_mm_vmscan_lru_shrink_inactive,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,76,76,V
+11265,perf_trace_mm_vmscan_lru_shrink_inactive,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,69,69,V
+11266,trace_event_raw_event_mm_vmscan_lru_shrink_active,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,85,85,V
+11267,perf_trace_mm_vmscan_lru_shrink_active,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,78,78,V
+11268,trace_event_raw_event_mm_vmscan_lru_isolate,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,85,85,V
+11269,perf_trace_mm_vmscan_lru_isolate,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,77,V
+11270,trace_event_raw_event_mm_vmscan_kswapd_wake,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+11271,perf_trace_mm_vmscan_kswapd_wake,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,41,41,V

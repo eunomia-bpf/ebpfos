@@ -1,0 +1,2 @@
+old_supervisor,new_supervisor,controller_before,controller_after,controller_argv_unchanged,adopt_current,exclusive_supervisor_lease,compiler_calls,kvm_calls,refresh_seconds,watch_source_sha256
+1501327,1549791,1151738,1151738,True,True,True,0,0,43200,1be1936aefb9490dfab1a916932eb6d497bd7e3101e34b525be346081e1a8e16

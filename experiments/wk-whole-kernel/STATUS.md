@@ -19,9 +19,11 @@ Secondary cuts (intersections of the whole-image union):
 
 Latest linked intake: **+12 linked/+4 witnessed since cfd88b1f2** (RT7, U5);BusyBox+1,other secondary cuts unchanged. [Every name/source run](../../docs/history/wk-runs/wk-linked-arrivals-20261018T184830Z/analysis.md).
 
-Open-boundary whole image: **2,700 own admitted /5,511 compiled /9,792 completed of20,965**;11,173 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T152115Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **3,072 own admitted /6,428 compiled /11,520 completed of20,965**;9,445 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T152115Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
-unverified: hint-able 1,168 / not hint-able 1,505 / unknown 138; hint ceiling 1,168 additional (conditional upper bound; later stops censored; 9,792/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T152115Z-hint-triage/analysis.md).
+Current emitted closure: [10,496-name prefix](../../docs/history/wk-runs/wk-current-closures-20261018T1907Z/analysis.md) establishes1,121 (1,043 exact-receipt reuse/78 fresh audits);4 newly established names/0 losses versus matched older positives. All4 new entry offers refuse native text variants:0 links;source equivalence unproved.
+
+unverified: hint-able 1,397 / not hint-able 1,785 / unknown 174; hint ceiling 1,397 additional (conditional upper bound; later stops censored; 11,520/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T152115Z-hint-triage/analysis.md).
 
 [P9 matched prefix](../../docs/history/wk-runs/wk-partial-comparison-20261018T1821Z/analysis.md):9,216 common functions;compiled5,297→5,308,own2,575→2,611,complete loads2,547→2,583. **36 gains/0 losses**,99 first-cause changes/71 PC changes. Scheduler gains7 logic/0 trace wrappers. Suffix pending;source/compiler recipes differ,not isolated-rule effects.
 
@@ -44,7 +46,7 @@ unverified: hint-able 1,168 / not hint-able 1,505 / unknown 138; hint ceiling 1,
 | Unimplemented opcode | 0 | P/U/V/SC |
 | Dependency not compiled | 0 | P/U/V/SC |
 
-Dependency-not-compiled is0 **in this open-boundary recipe**. The separate emitted-closure audit encounters193 missing-body first stops;__outb blocks17,then __rdmsr/native_cpuid/APIC-read7each. Later stops are censored;[actual ranking](../../docs/history/wk-runs/wk-emitted-closures-20261018T1733Z/missing-body-first-stops.csv). [Missing native targets](../../docs/history/wk-runs/wk-final-20261018T115713Z/missing-native-targets.csv) and[source uncompiled-callee ranking](../../docs/history/wk-runs/wk-source-dependencies-20261018T1400Z/analysis.md) retain their separate meanings.
+Dependency-not-compiled is0 **in this open-boundary recipe**. The current-prefix emitted audit has129 missing-body first stops:__outb8,native_cpuid7,then MSR/APIC/timekeeping6each. Later stops are censored;[actual ranking](../../docs/history/wk-runs/wk-current-closures-20261018T1907Z/missing-body-first-stops.csv). [Missing native targets](../../docs/history/wk-runs/wk-final-20261018T115713Z/missing-native-targets.csv) and[source uncompiled-callee ranking](../../docs/history/wk-runs/wk-source-dependencies-20261018T1400Z/analysis.md) retain their separate meanings.
 
 **BusyBox:** completed census765 compiled/184 own/182 complete loads of1,012;≥13 emitted closures. [Leading first stops](../../docs/history/wk-runs/wk-call-free-closures-20261018T1536Z/busybox-first-stops.csv):145 trust,132 binding,52 storage. Prior different-recipe declared-native cut19 closures;80% target810 remains unmet. Matched prefix360 BusyBox names:6 newly admitted/0 regressed;19 first-stop cause changes,3 position changes. Ordered advancement unproved;the suffix is pending.
 
