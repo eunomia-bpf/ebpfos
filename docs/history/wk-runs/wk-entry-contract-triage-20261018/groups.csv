@@ -1,0 +1,4 @@
+group,before,after,only_this_group_proven
+hint-able,2370,2390,unmeasured
+not hint-able,2729,2951,unmeasured
+unknown,569,327,unmeasured

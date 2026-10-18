@@ -1,0 +1,14 @@
+check,value
+frozen_batch,277
+unverified_functions,5668
+immutable_saved_fields,14
+changed_verdicts_or_PCs,0
+caller_details_checked_against_raw,263
+caller_unknown_to_not_hint,222
+caller_unknown_to_hint,20
+caller_type_matches_still_unknown,21
+frame_pointer_stops_owned_P_V,122
+function_pointer_stops_owned_SC,14
+new_compiler_calls,0
+new_KVM_calls,0
+new_links,0

@@ -4,6 +4,21 @@ A function may contain several unresolved assembly sites. Ranking a familiar
 later diagnostic instead of the first emitted failure can assign the wrong
 compiler work and owner, even when every raw message is retained.
 
+## Generic caller summaries and frame-pointer spelling, 2026-10-18
+
+The [whole-image caller readback](../history/wk-runs/wk-entry-contract-triage-20261018/analysis.md)
+finds263 generic invalid-caller summaries with an adjacent actual explanation:
+222 address/object/ABI refusals,20 conditional range/permission facts and21
+unresolved BTF matches. All263 original bodies remain unchecked;the load PC
+is not an own-body PC. Linux spells `PTR_TO_STACK` as `fp`,so122
+`expected=fp` stops belong to frame/native-argument transport(P/V),not
+callback linkage(SC). Fourteen actual function-pointer refusals staySC.
+Require the executed call and immediately adjacent detail;topological
+listings and earlier prototype warnings cannot establish the failed check.
+Seven host methods and a5,668-original same-prefix readback preserve all
+verdicts and PCs. This is reporting/ownership repair,with0 compiler/KVM calls,
+0 admissions and0 links;raw evidence stays compressed in the cited census.
+
 ## What happened
 
 On 2026-10-10 [895fe045](https://github.com/eunomia-bpf/ebpfos/commit/895fe045)

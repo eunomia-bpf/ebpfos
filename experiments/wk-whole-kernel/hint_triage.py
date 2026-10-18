@@ -12,6 +12,7 @@ from module_readiness import table_parts
 from publication import locked,git,save
 OUT=ROOT/'docs/history/wk-runs/wk-open-image-hint-triage-20261017'
 GROUPS=('hint-able','not hint-able','unknown')
+PRODUCER_FIELDS=('producer_register','producer_state','producer_instruction','producer_native_call','producer_source','producer_kind','producer_detail')
 
 def read(p):return json.loads(gzip.decompress(p.read_bytes()))
 def csv_rows(p):
@@ -48,7 +49,9 @@ def decision(message,category=''):
  if 'kernel function 'in s and 'expected pointer to struct'in s:return U('V','Need actual argument producer to distinguish a missing typed-object fact from an incompatible native argument')
  if 'kernel function 'in s and 'pointer type'in s:return N('P','Native boundary requires a supported actual pointee/argument representation')
  if 'type=map_value expected=ptr_'in s:return N('V','Map storage is not the required kernel-object argument; repair transport/ABI')
- if 'expected=fp'in s or 'expected pointer to func'in s or category in {'unresolved_indirect_call','global_linkage'}:
+ if 'expected=fp'in s:
+  return N('P/V','fp means a frame pointer, not a function pointer; repair checked native/frame argument transport')
+ if 'expected pointer to func'in s or category in {'unresolved_indirect_call','global_linkage'}:
   return N('SC','Callback/indirect target and calling convention need checked dispatch/linkage')
  if category in {'return_abi','btf_prototype'}and ('not a scalar'in s or 'type struct'in s or 'type union'in s or 'return type'in s):
   return N('V','Unsupported result/aggregate calling convention')
@@ -121,6 +124,50 @@ def stack_argument(message,log):
  if not state or any(line[3].startswith('call ')for line in instructions[index+1:-1]):return None
  return dict(producer_register=register,producer_state=state[1],producer_instruction=int(last[1]),producer_native_call=instructions[-1][3].partition(';')[0].strip())
 
+def caller_argument(message,log):
+ """Keep the immediate checked-call explanation, never a prototype preamble.
+
+ A generic caller refusal is not an independently verified original body.
+ The verbose trace must end at an actual BPF call and the detail must be
+ immediately adjacent to the saved terminal message. Unknown type matches
+ remain unknown; selecting a type from its spelling would invent a fact.
+ """
+ if not message.startswith('Caller passes invalid args') or message not in log:return None
+ prefix=log[:log.rfind(message)].rstrip();lines=prefix.splitlines()
+ if not lines:return None
+ detail=lines[-1];start=prefix.rfind('\n0: R1=ctx()')
+ if start<0:return None
+ instructions=list(re.finditer(r'^\s*(\d+): \(([0-9a-f]{2})\) (.*)$',prefix[start:],re.M))
+ if not instructions or not re.match(r'call pc[+-]\d+\s*$',instructions[-1][3]):return None
+ if not (re.fullmatch(r'arg#\d+ (?:expects a user address value|requires BTF object offset \d+|has incompatible address space)',detail)
+         or re.fullmatch(r"R\d+ min value is negative, either use unsigned or 'var &= const'",detail)
+         or detail=='eBPFOS component context range crosses a forbidden or differently-permissioned region'
+         or re.fullmatch(r'Global function \S+\(\) with \d+ > \d+ args\. Buggy compiler\.',detail)
+         or re.fullmatch(r"arg#\d+ reference type\('[^']+'\) (?:is ambiguous|candidate matching error: -\d+)",detail)):
+  return None
+ return dict(producer_kind='caller_contract',producer_detail=detail,producer_instruction=int(instructions[-1][1]),producer_native_call=instructions[-1][3])
+
+def caller_choice(detail):
+ if re.search(r'expects a user address value|requires BTF object offset|has incompatible address space',detail):
+  return dict(group='not hint-able',lane='WK/V',fact='',reason='Actual load-test caller supplies an incompatible address/object representation; repair the caller/entry composition, not a field fact. Original body remains unchecked')
+ if 'Buggy compiler.'in detail:
+  return dict(group='not hint-able',lane='U',fact='',reason='Global signature exceeds the BPF argument ABI; original body remains unchecked')
+ if 'min value is negative'in detail:
+  return dict(group='hint-able',lane='V',fact='bound',reason='Checked caller needs a proved nonnegative scalar range; this is a load-driver obligation, not evidence about later original-body stops')
+ if 'differently-permissioned region'in detail:
+  return dict(group='hint-able',lane='U',fact='write authority',reason='Checked caller needs a proved compatible context extent/permission region; original-body checks remain censored')
+ return dict(group='unknown',lane='V',fact='',reason='Actual caller reports ambiguous/mismatched BTF candidates; inspect full types and producer before choosing fact inference versus representation repair')
+
+def caller_cause(detail):
+ if 'expects a user address value'in detail:return 'caller_contract: incompatible user-address representation'
+ if 'requires BTF object offset'in detail:return 'caller_contract: BTF object/offset requirement not met'
+ if 'has incompatible address space'in detail:return 'caller_contract: incompatible address space'
+ if 'Buggy compiler.'in detail:return 'caller_contract: global signature exceeds argument ABI'
+ if 'min value is negative'in detail:return 'caller_contract: nonnegative scalar bound missing'
+ if 'differently-permissioned region'in detail:return 'caller_contract: context range crosses permission region'
+ if 'is ambiguous'in detail:return 'caller_contract: ambiguous BTF type candidates'
+ return 'caller_contract: BTF type candidate matching failure'
+
 @lru_cache(maxsize=512)
 def producer_logs(arm,ids):
  wanted={str(n)+'.verifier':n for n in ids};found={}
@@ -137,14 +184,16 @@ def record(row,batch,raw,full_load=False,producer=None):
  message=(row.get('verifier_message')if is_own else row.get('load_verifier_message'))or row.get('verifier_message')or''
  category=(row.get('verifier_class')if is_own else row.get('load_verifier_class'))or classify(message)
  choice=decision(message,category)
- if producer:
+ if producer and producer.get('producer_kind')=='caller_contract':choice=caller_choice(producer['producer_detail'])
+ elif producer:
   choice=dict(group='not hint-able',lane='P',fact='',reason='Saved native call receives an actual frame pointer to a pointer-bearing record; requires checked local-record transport/ABI, not a field/type fact')
- return dict(id=row['id'],function=row['function'],batch=batch,**choice,cause=normalized(message,category),own_body_verdict=own,
+ label=caller_cause(producer['producer_detail'])if producer and producer.get('producer_kind')=='caller_contract'else normalized(message,category)
+ return dict(id=row['id'],function=row['function'],batch=batch,**choice,cause=label,own_body_verdict=own,
   own_instruction=row.get('verifier_instruction'),load_instruction=row.get('load_verifier_instruction'),stop_subprogram=row.get('failed_subprogram')or'',
   rc=row.get('rc'),loader_stage=row.get('stage')or'',verifier_attempted=row.get('stock_verifier_attempted',False),
   saved_stop=message,source_record=str((raw/'batches'/f'{batch:04d}'/'per-function.jsonl.gz').relative_to(ROOT)),
   only_this_group_proven='unmeasured',later_stops_censored=True,
-  **{k:(producer or{}).get(k,'')for k in ['producer_register','producer_state','producer_instruction','producer_native_call','producer_source']})
+  **{k:(producer or{}).get(k,'')for k in PRODUCER_FIELDS})
 
 def history(current):
  """Supplement only with saved paired changes; never merge their causal cohorts."""
@@ -170,14 +219,15 @@ def render(raw,out=OUT):
   arm=raw/'batches'/f'{i:04d}';audit=read(arm/'audit.json.gz');assert audit['own_body_evidence_matches']
   batch_rows=[json.loads(line)for line in gzip.open(arm/'per-function.jsonl.gz','rt')]
   candidates={r['id']:record(r,i,raw)for r in batch_rows if r['compiled']and r.get('own_body_verdict')!='admitted'}
-  candidates={n:r for n,r in candidates.items()if r['group']=='unknown'and'[pointee STRUCT]'in r['cause']}
+  candidates={n:r for n,r in candidates.items()if r['group']=='unknown'and ('[pointee STRUCT]'in r['cause']or r['saved_stop'].startswith('Caller passes invalid args'))}
   logs=producer_logs(arm,tuple(sorted(candidates)))if candidates else{}
   for r in batch_rows:
    allrows.append(r);producer=None
    if r['id']in candidates:
-    log,source=logs.get(r['id'],('',''));producer=stack_argument(candidates[r['id']]['saved_stop'],log)
+    log,source=logs.get(r['id'],('',''));producer=stack_argument(candidates[r['id']]['saved_stop'],log)or caller_argument(candidates[r['id']]['saved_stop'],log)
     if producer:producer['producer_source']=source
-    triaged.append(dict(function=r['function'],id=r['id'],batch=i,before_group='unknown',after_group='not hint-able'if producer else'unknown',saved_stop=candidates[r['id']]['saved_stop'],**{k:(producer or{}).get(k,'')for k in ['producer_register','producer_state','producer_instruction','producer_native_call']},source=source))
+    after=record(r,i,raw,producer=producer)
+    triaged.append(dict(function=r['function'],id=r['id'],batch=i,before_group='unknown',after_group=after['group'],saved_stop=candidates[r['id']]['saved_stop'],**{k:(producer or{}).get(k,'')for k in PRODUCER_FIELDS if k!='producer_source'},source=source))
    if r['compiled']and r.get('own_body_verdict')!='admitted':functions.append(record(r,i,raw,producer=producer))
    elif r['compiled']and r.get('own_body_verdict')=='admitted'and r.get('rc')!=0:load_only.append(record(r,i,raw,True))
  counts=publication['counts'];assert len(allrows)==counts['completed']and len({r['function']for r in allrows})==len(allrows)
@@ -222,7 +272,7 @@ Through published batch **{last}**: **{counts['completed']:,}/20,965 completed;{
 '''
  for r in summary:text+=f"| {r['group']} | {r['primary_stop_functions']:,} | {r['observed_only_this_group']:,} | {r['observed_other_group_in_history']:,} | {r['lanes']} |\n"
  text+='''\n*“Only observed” is a statement about saved evidence,not proof that this is the function's sole remaining blocker. All functions stop at a first failing obligation;unvisited instructions and unexamined bodies remain censored. Proven exclusive-blocker counts are **unmeasured for all three groups**,not zero. Historical checks use separate compiler/image/entry recipes;they identify observed masking and mixed obligations,not a causal change in the current program. The longitudinal supplement is limited to committed`experiments/proto/archive/typed-memory/*/changed-bodies.csv`tables;it is not an exhaustive search of all past experiments. Every current unverified census function is classified regardless of historical coverage. [Group counts](groups.csv),[lane totals](lanes.csv),[historical changed-stop chains](historical-stop-chains-01.csv),[counted transitions](masking-summary.csv). This selected historical population cannot supply an unbiased success-rate multiplier. [Semantic normalization readback](semantic-normalization-readback.csv) checks the same4676 batch221 originals:316 labels and0 owners change after removing incidental symbol/type-driven lock categories,with0 group or verdict changes. [Every correction](semantic-normalization.csv);the earlier source/tables remain compressed.\n'''
- text+=f"\n[Actual native-argument producer triage](producer-triage.csv) inspects the saved verbose call states for{len(triaged)} STRUCT-pointee stops. {sum(bool(r.get('producer_state'))for r in triaged)} receive a proved actual frame pointer at the failing native call and move unknown→not hint-able(P):local pointer-bearing record transport needs ABI/code shape work. This changes0 compilation,verdict,PC or link flags;unresolved producers remain unknown. Topological listings and earlier argument states alone supply no such evidence. [Same-batch readback](producer-triage-readback.csv) and [changed classifications](producer-triage-changes.csv) retain the initial99 corrections through batch225;five host methods refuse stale argument states,intervening calls and listings without actual validation. Earlier tables/reader remain compressed.\n"
+ text+=f"\n[Actual argument/caller triage](producer-triage.csv) inspects{len(triaged)} saved STRUCT-pointee or generic caller stops. {sum(bool(r.get('producer_state'))for r in triaged)} receive a proved actual frame pointer at a native call and move unknown→not hint-able(P):local pointer-bearing record transport needs ABI/code shape work. Generic caller refusals additionally retain their immediately preceding executed-call explanation. Address-space/object representation and argument ABI failures stay separate from conditional range/permission facts;ambiguous type candidates remain unknown. No load-driver PC becomes an own-body PC. `expected=fp` means frame pointer(P/V),while `expected pointer to func` remains callback linkage(SC). This changes0 compilation,verdict,PC or link flags. Topological listings,prototype preambles and stale argument states supply no evidence. [Earlier same-batch readback](producer-triage-readback.csv) retains the initial99 corrections;the [caller/frame readback](../wk-entry-contract-triage-20261018/analysis.md) records the next complete saved-log analysis.\n"
  for g in GROUPS:
   text+=f'\n## {g}: top ten normalized stops\n\n| Cause | Functions | Owner | Own rejected /not checked |\n|---|---:|---|---|\n'
   for r in ranked:

@@ -1,0 +1,9 @@
+group,cause,lane,functions
+not hint-able,caller_contract: incompatible user-address representation,WK/V,106
+not hint-able,caller_contract: BTF object/offset requirement not met,WK/V,103
+hint-able,caller_contract: nonnegative scalar bound missing,V,15
+unknown,caller_contract: BTF type candidate matching failure,V,11
+unknown,caller_contract: ambiguous BTF type candidates,V,10
+not hint-able,caller_contract: incompatible address space,WK/V,8
+hint-able,caller_contract: context range crosses permission region,U,5
+not hint-able,caller_contract: global signature exceeds argument ABI,U,5

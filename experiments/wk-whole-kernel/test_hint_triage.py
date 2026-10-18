@@ -39,6 +39,34 @@ class HintTriage(unittest.TestCase):
   row=dict(id=1,function='original',own_body_verdict='rejected',verifier_message=message,verifier_class='btf_prototype',verifier_instruction=13)
   actual=triage.record(row,0,triage.ROOT/'results/fixture',producer=proof)
   self.assertEqual((actual['group'],actual['lane'],actual['own_instruction']),('not hint-able','P',13))
+ def test_caller_detail_requires_adjacent_executed_call_and_keeps_unknown_types(self):
+  terminal="Caller passes invalid args into func#1 ('original')"
+  header='\n0: R1=ctx() R10=fp0\n0: (18) r1 = 0xffff88810024f150 ; R1=map_value(ks=4,vs=2944)\n2: (85) call pc+2\n'
+  cases=[('arg#0 requires BTF object offset 128','not hint-able','WK/V'),
+   ('arg#0 expects a user address value','not hint-able','WK/V'),
+   ('arg#1 has incompatible address space','not hint-able','WK/V'),
+   ('Global function original() with 6 > 5 args. Buggy compiler.','not hint-able','U'),
+   ("R3 min value is negative, either use unsigned or 'var &= const'",'hint-able','V'),
+   ('eBPFOS component context range crosses a forbidden or differently-permissioned region','hint-able','U'),
+   ("arg#0 reference type('STRUCT file') is ambiguous",'unknown','V'),
+   ("arg#0 reference type('STRUCT (anon)') candidate matching error: -22",'unknown','V')]
+  for detail,group,lane in cases:
+   with self.subTest(detail=detail):
+    proof=triage.caller_argument(terminal,header+detail+'\n'+terminal+'\nprocessed 2 insns\n')
+    self.assertEqual(proof['producer_detail'],detail)
+    row=dict(id=1,function='original',own_body_verdict='not_checked',verifier_message=terminal,load_verifier_message=terminal,load_verifier_instruction=2)
+    actual=triage.record(row,0,triage.ROOT/'results/fixture',producer=proof)
+    self.assertEqual((actual['group'],actual['lane'],actual['own_instruction'],actual['load_instruction']),(group,lane,None,2))
+    self.assertEqual(actual['saved_stop'],terminal)
+  detail=cases[0][0]
+  for log in [header.replace('0: R1=ctx() R10=fp0','topological listing')+detail+'\n'+terminal,
+              header+detail+'\nunrelated warning\n'+terminal,
+              header+detail+'\n3: (b7) r0 = 0\n'+terminal,
+              header+detail+'\nCaller passes invalid args into a different function']:
+   with self.subTest(log=log):self.assertIsNone(triage.caller_argument(terminal,log))
+ def test_frame_and_function_pointer_failures_have_different_owners(self):
+  self.assertEqual(triage.decision('R1 type=scalar expected=fp')['lane'],'P/V')
+  self.assertEqual(triage.decision('arg1 expected pointer to func')['lane'],'SC')
  def test_complete_partition_excludes_own_admitted_but_retains_failed_full_load(self):
   with tempfile.TemporaryDirectory()as folder,patch.object(triage,'ROOT',Path(folder)):
    root=Path(folder);raw=root/'results/fixture';arm=raw/'batches/0000';arm.mkdir(parents=True)

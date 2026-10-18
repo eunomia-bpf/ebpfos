@@ -1,0 +1,386 @@
+function,id,batch,before_group,after_group,before_lane,after_lane,before_cause,after_cause,own_body_verdict,own_instruction,load_instruction
+update_curr,4488,5,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+sched_use_asym_prio,4512,6,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,6
+_sched_setscheduler,4555,6,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,11
+enqueue_top_rt_rq,4622,7,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+__x64_sys_sched_rr_get_interval,4750,9,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,100,100
+sugov_work,4859,11,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+sugov_irq_work,4860,11,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+sugov_tunables_free,4861,11,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+rate_limit_us_store,4863,11,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,7
+free_rootdomain,4906,12,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+free_asym_cap_entry,4930,12,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+repair_env_string,62,13,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,117,117
+ptrace_report_syscall_entry,119,14,unknown,hint-able,V,U,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: context range crosses permission region,not_checked,,0
+syscall_get_nr,120,14,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,3
+arch_exit_to_user_mode_prepare,123,14,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,3
+cond_local_irq_enable,778,25,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,3
+cond_local_irq_disable,779,25,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,3
+fixup_iopl_exception,781,25,unknown,hint-able,V,U,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: context range crosses permission region,not_checked,,0
+arch_exit_to_user_mode_prepare.842,788,25,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,3
+e820_type_to_string,1123,30,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,3
+e820_type_to_iores_desc,1124,30,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,3
+text_poke_memcpy,1191,31,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+text_poke_early,1203,31,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+get_xsave_addr_user,1406,34,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+irq_complete_move,2157,46,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+vector_schedule_cleanup,2158,46,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+replace_pin_at_irq_node,2232,47,unknown,not hint-able,V,U,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: global signature exceeds argument ABI,not_checked,,14
+unmap_pmd_range,2565,52,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,45,45
+thread_stack_free_rcu,2730,55,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+kernel_wait4,2953,58,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+__x64_sys_waitpid,2956,59,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,12,12
+__tasklet_schedule_common,2995,59,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible address space,not_checked,,7
+__set_current_blocked,3166,62,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF type candidate matching failure,not_checked,,3
+retarget_shared_pending,3168,62,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,5
+send_sig_mceerr,3172,62,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+lock_task_sighand,3174,62,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,22,22
+kernel_sigaction,3194,62,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+__dequeue_signal,3200,62,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,13
+force_sig_fault_to_task,3216,63,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+force_sig_fault,3217,63,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,8
+send_sig_fault,3218,63,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+force_sig_mceerr,3219,63,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,8
+force_sig_bnderr,3220,63,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,6
+force_sig_pkuerr,3221,63,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+send_sig_perf,3222,63,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,8
+force_sig_ptrace_errno_trap,3224,63,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+force_sig_fault_trapno,3225,63,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+send_sig_fault_trapno,3226,63,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,13
+set_user_sigmask,3245,63,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+post_copy_siginfo_from_user,3251,63,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,8
+restore_altstack,3268,63,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,2
+arch_get_shadow_stack_status,3332,64,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+arch_prctl_get_branch_landing_pad_state,3335,64,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+rcu_free_wq,3398,65,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+wq_barrier_func,3414,66,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+idle_worker_timeout,3426,66,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+idle_cull_fn,3427,66,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+pool_mayday_timeout,3428,66,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+work_for_cpu_fn,3442,66,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+set_worker_desc,3444,66,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,60,60
+llc_count_cores,3545,68,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,3
+param_set_ulong,3602,69,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,12,12
+param_set_ullong,3603,69,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,12,12
+param_set_uint,3605,69,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,12,12
+param_set_long,3607,69,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,12,12
+param_set_int,3609,69,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,12,12
+param_set_hexint,3610,69,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,12,12
+param_set_byte,3614,69,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,12,12
+module_kobj_release,3647,69,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+module_attr_show,3648,69,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,6
+module_attr_store,3649,69,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,9
+parameq,3654,69,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,72,72
+kthread_cancel_delayed_work_timer,3679,70,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,4
+kthread_flush_work_fn,3683,70,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+sys_off_notify,4013,75,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,7
+async_run_entry_fn,4058,76,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+trace_event_raw_event_console,5136,80,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+perf_trace_console,5137,80,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+__add_preferred_console,5149,80,unknown,not hint-able,V,U,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: global signature exceeds argument ABI,not_checked,,12
+console_prepend_message,5162,80,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,51,51
+__do_trace_initcall_level.5610,5236,81,unknown,hint-able,V,U,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: context range crosses permission region,not_checked,,0
+delayed_free_desc,5326,83,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+irq_kobj_release,5336,83,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+irq_affinity_notify,5398,84,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+irq_domain_free_fwnode,5563,86,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+irq_affinity_list_proc_write,5593,87,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+irq_affinity_proc_write,5597,87,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+default_affinity_write,5603,87,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+wakeme_after_rcu,5689,88,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+call_rcu_tasks_iw_wakeup,5697,88,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+rcu_barrier_tasks_generic_cb,5716,89,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+call_rcu_tasks_generic_timer,5729,89,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+rcu_tasks_invoke_cbs_wq,5746,89,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+process_srcu,5764,89,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+srcu_irq_work,5765,89,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+srcu_delay_timer,5767,90,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+srcu_expedite_current_cb,5777,90,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+srcu_barrier_cb,5781,90,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+rcu_iw_handler,5910,92,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+swiotlb_init_io_tlb_pool,6128,95,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,12
+resume_user_mode_work,6154,96,unknown,hint-able,V,U,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: context range crosses permission region,not_checked,,0
+arch_exit_to_user_mode_prepare.6674,6155,96,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,3
+set_syscall_user_dispatch,6179,96,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+syscall_user_dispatch_set_config,6182,96,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,7
+get_timespec64,6220,97,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,4
+__get_old_timespec32,6222,97,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,4
+hrtimer_wakeup,6366,99,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+nanosleep_copyout,6381,99,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,15,15
+process_timeout,6395,99,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+timekeeping_forward_now,6435,100,unknown,hint-able,V,U,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: context range crosses permission region,not_checked,,0
+sysfs_get_uname,6508,101,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+__x64_sys_clock_gettime,6567,102,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,38,38
+futex_q_lockptr_lock,6657,103,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,21,21
+exit_robust_list,6663,104,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,71,71
+futex2_setup_timeout,6680,104,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,7
+__x64_sys_futex_wake,6681,104,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,34,34
+smp_call_on_cpu_callback,6733,105,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+function_trace_probe_call,6953,108,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,11
+__g_next,7020,109,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,5
+ring_buffer_subbuf_order_set,7038,109,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,255,255
+ring_buffer_empty,7096,110,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,89,89
+update_pages_handler,7109,110,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+tracing_err_log_write,7193,112,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+tracing_syscall_buf_write,7206,112,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,9
+buffer_percent_write,7208,112,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,9
+tracing_free_buffer_write,7219,112,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+tracing_write_stub,7289,113,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+tracing_thresh_write,7341,114,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+trace_get_user,7365,114,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,8
+tracing_nsecs_write,7396,115,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+trace_min_max_write,7416,115,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+trace_seq_puts,7480,116,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,62,62
+pid_list_refill_irq,7546,117,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+graph_depth_write,7651,119,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+event_enable_write,7726,120,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,9
+event_filter_write,7728,120,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,9
+trace_events_enabled,7735,120,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,121,121
+subsystem_filter_write,7737,120,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,9
+get_call_len,7785,121,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,31,31
+perf_uprobe_init,7818,122,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,20,20
+perf_ftrace_function_call,7824,122,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,11
+event_trigger_write,7913,123,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,9
+do_bpf_send_signal,7978,124,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+bpf_probe_read_user_str,7981,124,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,72,72
+bpf_probe_read_kernel_str,7983,124,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,72,72
+bpf_probe_read_compat_str,7985,124,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,111,111
+get_func_arg,8019,125,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,15
+get_func_ret,8020,125,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,15
+bpf_prog_test_run_tracing,8034,125,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,8
+__trace_probe_log_err,8187,127,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,33,33
+traceprobe_parse_event_name,8189,127,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,20,20
+traceprobe_expand_meta_args,8198,127,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,66,66
+trace_probe_compare_arg_type,8214,128,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,158,158
+trace_probe_match_command_args,8215,128,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,93,93
+trace_uprobe_release,8229,128,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+uprobe_perf_filter,8239,128,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,17
+uprobe_dispatcher,8245,128,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,7
+uretprobe_dispatcher,8246,128,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,10
+bpf_get_uprobe_info,8253,128,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,113,113
+__traceiter_xdp_redirect_err,8294,129,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: ambiguous BTF type candidates,not_checked,,9
+__traceiter_xdp_redirect,8296,129,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: ambiguous BTF type candidates,not_checked,,9
+bpf_obj_get_next_id,8428,131,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,9
+bpf_map_do_batch,8437,131,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,7
+bpf_dummy_read,8455,131,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+bpf_dummy_write,8456,132,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+bpf_prog_test_run_syscall,8520,133,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,8
+check_fastcall_stack_contract,8809,137,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,11
+scalar32_min_max_sdiv,8823,137,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,5
+scalar_min_max_sdiv,8824,137,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,5
+scalar32_min_max_smod,8825,137,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,5
+scalar_min_max_smod,8826,137,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,5
+bpf_iter_bits_next,8880,138,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,20,20
+bpf_timer_cb,8946,139,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+bpf_strncmp,8982,140,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,26,26
+bpf_get_current_comm,9002,140,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,95,95
+bpf_verifier_log_write,9058,141,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: ambiguous BTF type candidates,not_checked,,5
+bpf_vlog_init,9061,141,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible address space,not_checked,,9
+bpf_token_put_deferred,9077,141,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+do_mmap_read_unlock,9163,143,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+fd_array_map_free,9333,145,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+longest_prefix_match,9369,146,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,8
+bpf_ebpfos_map_external_put_rcu,9375,146,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+bloom_map_free,9379,146,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+queue_stack_map_free,9393,146,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+ringbuf_map_free,9418,147,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+bpf_ringbuf_notify,9427,147,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+bpf_insn_array_adjust,9433,147,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,8
+bpf_insn_array_adjust_after_remove,9434,147,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,8
+insn_array_free,9438,147,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+bpf_local_storage_free_trace_rcu,9453,147,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+btf_free_rcu,9599,149,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+__btf_type_int_is_regular,9629,150,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,6
+btf_type_needs_resolve,9684,151,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,3
+btf_is_dynptr_ptr,9752,152,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,6
+bpf_core_essential_name_len,9755,152,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,54,54
+btf_snprintf_show,9766,152,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,5
+arena_map_mmap,9872,154,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,14
+arena_free_irq,9881,154,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+stack_map_free,9907,154,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+bpf_struct_ops_map_link_update,9933,155,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,6
+bpf_core_calc_enumval_relo,9997,156,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,7
+cmp_btf_name_size,10004,156,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,42,42
+rb_free_rcu,10430,162,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+free_event_rcu,10455,163,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+__free_perf_ctx_data_rcu,10456,163,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+free_ctx,10461,163,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+free_epc_rcu,10462,163,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+free_cpc_rcu,10463,163,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+unregister_wide_hw_breakpoint,10738,167,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible address space,not_checked,,2
+ri_timer,10809,168,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+strncpy_from_user_nofault,11065,172,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,7
+strnlen_user_nofault,11066,172,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+__page_cache_release,11186,174,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,26,26
+inactive_is_low,11347,177,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,3
+shrinker_free_rcu_cb,11380,177,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+shmem_next_opt,11467,179,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,11,11
+vmemdup_user,11473,179,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+strndup_user,11480,179,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+memdup_user,11481,179,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+memdup_user_nul,11486,179,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+__anon_vma_interval_tree_augment_rotate,11855,185,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,4
+__pte_alloc,11976,186,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF type candidate matching failure,not_checked,,16
+mlock_pte_range,12065,188,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF type candidate matching failure,not_checked,,8
+can_align_down,12163,189,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,8
+__pte_offset_map,12201,190,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF type candidate matching failure,not_checked,,6
+pte_offset_map_ro_nolock,12202,190,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF type candidate matching failure,not_checked,,9
+pte_offset_map_rw_nolock,12203,190,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF type candidate matching failure,not_checked,,10
+pte_offset_map_lock,12204,190,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF type candidate matching failure,not_checked,,9
+free_vmap_area_rb_augment_cb_rotate,12313,192,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,4
+preload_this_cpu_lock,12325,192,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,6
+__set_pfnblock_flags_mask,12460,194,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,6
+__get_pfnblock_flags_mask,12464,194,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,3
+__folio_alloc_noprof,12506,195,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF type candidate matching failure,not_checked,,11
+__alloc_pages_noprof,12507,195,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF type candidate matching failure,not_checked,,11
+memblock_insert_region,12564,196,unknown,not hint-able,V,U,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: global signature exceeds argument ABI,not_checked,,14
+free_to_partial_list,12649,197,unknown,not hint-able,V,U,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: global signature exceeds argument ABI,not_checked,,11
+slab_alloc_node,12655,197,unknown,not hint-able,V,U,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: global signature exceeds argument ABI,not_checked,,8
+do_faccessat,12813,200,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+do_sys_open,12837,200,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+__x64_sys_open,12839,200,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,14,14
+__x64_sys_openat,12840,200,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,15,15
+__x64_sys_openat2,12841,200,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,51,51
+__x64_sys_creat,12842,200,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,17,17
+generic_file_llseek_size,12858,200,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: ambiguous BTF type candidates,not_checked,,13
+ksys_read,12877,201,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,8
+ksys_write,12879,201,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,8
+ksys_pread64,12881,201,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+ksys_pwrite64,12883,201,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+alloc_file_pseudo,12917,201,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: ambiguous BTF type candidates,not_checked,,28
+alloc_file,12918,201,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: ambiguous BTF type candidates,not_checked,,7
+alloc_file_clone,12924,201,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: ambiguous BTF type candidates,not_checked,,6
+destroy_super_work,12938,202,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+vfs_fstatat,13026,203,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,9
+__x64_sys_newstat,13033,203,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,38,38
+__x64_sys_newlstat,13035,203,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,38,38
+__x64_sys_newfstatat,13036,203,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,39,39
+__x64_sys_newfstat,13037,203,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,41,41
+do_readlinkat,13039,203,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+copy_string_kernel,13057,203,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,20,20
+__x64_sys_execve,13079,204,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,13,13
+__x64_sys_execveat,13083,204,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,18,18
+user_path_at,13182,205,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+do_getname,13183,205,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible address space,not_checked,,5
+getname_long,13184,205,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,3
+start_removing_user_path_at,13198,206,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,8
+start_creating_user_path,13205,206,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+getname_flags,13241,206,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+getname_uflags,13242,206,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+__getname_maybe_null,13243,206,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,2
+delayed_getname,13244,206,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,3
+delayed_getname_uflags,13245,206,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,6
+__x64_sys_mknodat,13263,207,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,14,14
+__x64_sys_mknod,13264,207,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,13,13
+__x64_sys_unlink,13272,207,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,10,10
+__x64_sys_symlinkat,13274,207,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,13,13
+__x64_sys_symlink,13275,207,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,12,12
+fasync_remove_entry,13289,207,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: ambiguous BTF type candidates,not_checked,,3
+fasync_insert_entry,13290,207,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: ambiguous BTF type candidates,not_checked,,7
+bad_inode_readlink,13558,211,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,8
+receive_fd,13577,212,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,7
+sane_fdtable_size,13602,212,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,7
+register_filesystem,13626,212,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,9,9
+mntput,13670,213,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+mnt_get_write_access,13674,213,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+__legitimize_mnt,13697,213,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,5
+ksys_umount,13710,214,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+dissolve_on_fput,13718,214,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+can_change_locked_flags,13736,214,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,6
+__x64_sys_mount,13750,214,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,19,19
+__x64_sys_pivot_root,13759,214,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,18,18
+wants_mount_setattr,13761,214,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,6
+copy_mnt_id_req,13766,214,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,7
+grab_requested_mnt_ns,13767,214,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,6
+seq_read,13793,215,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,9
+seq_hlist_start_percpu,13812,215,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible address space,not_checked,,7
+seq_hlist_next_percpu,13817,215,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible address space,not_checked,,8
+__seq_puts,13824,215,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,74,74
+xattr_supports_user_prefix,13828,215,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,88,88
+xattr_full_name,13829,215,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,42,42
+import_xattr_name,13845,216,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,4
+setxattr_copy,13846,216,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,3
+xattr_list_one,13875,216,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,77,77
+simple_xattr_obj_cmpfn,13883,216,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,75,75
+simple_transaction_get,13905,217,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,7
+generic_read_dir,13931,217,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+generic_remap_check_len,14373,224,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,14
+getname_maybe_null,14418,225,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,5
+fserror_worker,14420,225,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+show_vfsmnt,14430,225,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,3
+show_type,14432,225,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,35,35
+show_vfsstat,14438,225,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,3
+clear_refs_pte_range,14499,226,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF type candidate matching failure,not_checked,,8
+pagemap_pmd_range,14511,226,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF type candidate matching failure,not_checked,,8
+proc_reg_read,14520,226,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,9
+proc_reg_write,14521,226,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,9
+timerslack_ns_write,14573,227,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+oom_score_adj_write,14577,227,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+oom_adj_write,14581,227,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+mem_read,14586,227,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,9
+mem_write,14587,227,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,9
+comm_write,14592,227,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+sched_write,14595,227,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+proc_simple_write,14667,229,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+render_sigset_t,14669,229,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,86,86
+proc_ns_readlink,14739,230,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,7
+get_links,14760,230,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,67,67
+kernfs_name_hash,14844,231,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,71,71
+sysfs_create_bin_file,14928,233,unknown,unknown,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: ambiguous BTF type candidates,not_checked,,7
+default_read_file,15025,234,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+default_write_file,15026,234,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,11
+tracefs_destroy_inode,15041,234,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+tracefs_free_inode,15042,234,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+eventfs_remove_events_dir,15071,235,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+prandom_seed_full_state,15131,236,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible address space,not_checked,,2
+fault_in_iov_iter_readable,15248,238,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,58,58
+find_next_clump8,15268,238,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,30,30
+kfifo_copy_from_user,15305,238,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,12
+rht_deferred_irq_work,15352,239,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+once_deferred,15360,239,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+bitmap_parselist_user,15389,240,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+bitmap_parse_user,15392,240,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+match_string,15404,240,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,42,42
+__sysfs_match_string,15413,240,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,42,42
+hex2bin,15417,240,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+bin2hex,15418,240,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+kstrtoull_from_user,15419,240,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+kstrtoul_from_user,15425,240,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+kstrtouint_from_user,15426,240,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+kstrtou8_from_user,15428,240,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+kstrtoll_from_user,15437,241,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+kstrtol_from_user,15438,241,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+kstrtoint_from_user,15439,241,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,10
+iowrite8_rep,15508,242,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+iowrite32_rep,15511,242,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+iowrite16_rep,15514,242,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+ioread8_rep,15516,242,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+ioread32_rep,15519,242,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+ioread16_rep,15522,242,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+msrs_free,15832,247,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible address space,not_checked,,2
+memcpy_toio,15843,247,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+memcpy_fromio,15844,247,unknown,hint-able,V,V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: nonnegative scalar bound missing,not_checked,,7
+vga_set_mem_top,15896,248,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,3
+acpi_request_region,15954,249,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,11
+acpi_data_node_release,16046,250,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+acpi_data_node_attr_show,16049,250,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,6
+acpi_device_probe,16100,251,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+acpi_device_remove,16101,251,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+acpi_video_bus_device_release,16162,252,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+acpi_info_matches_ids,16187,252,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,128,128
+acpi_pnp_match,16327,254,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,53,53
+acpi_ex_convert_to_object_type_string,16646,259,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,not_checked,,5
+acpi_ex_stop_trace_method,16740,261,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,43,43
+acpi_ex_start_trace_opcode,16741,261,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,43,43
+acpi_ex_stop_trace_opcode,16742,261,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,43,43
+acpi_ns_convert_to_integer,16815,262,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,42,42
+acpi_tb_validate_rsdp,17037,265,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,19,19
+pprof_device_release,17363,271,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+pnp_release_card,17491,273,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+pnp_device_shutdown,17501,273,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+pnp_printf,17555,274,not hint-able,not hint-able,SC,P/V,other: # type=scalar expected=fp,other: # type=scalar expected=fp,rejected,52,52
+release_one_tty,17607,274,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+do_tty_hangup,17645,275,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: BTF object/offset requirement not met,not_checked,,2
+user_termios_to_kernel_termios_1,17732,276,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,4
+user_termio_to_kernel_termios,17734,276,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,4
+user_termios_to_kernel_termios,17735,276,unknown,not hint-able,V,WK/V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),caller_contract: incompatible user-address representation,not_checked,,4
