@@ -1,24 +1,24 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1965,P
+native-boundary: outside original function lacks a checked native binding,1995,P
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1081,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,495,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,486,V
-ownership: # must be referenced or trusted,364,U
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,501,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,489,V
+ownership: # must be referenced or trusted,365,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,159,V
-pointer_provenance: # invalid mem access 'scalar',141,V
+pointer_provenance: # invalid mem access 'scalar',143,V
 other: pointer store: destination is not writable,118,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",116,V
-other: # type=scalar expected=fp,102,V
+other: # type=scalar expected=fp,107,V
 unresolved_symbol: unresolved extern or call binding,96,P
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),72,V
 memory_bounds: access beyond BTF type bounds,68,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",64,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",65,V
+codegen: unsupported argument ABI,57,V
 other: # cannot write into rdonly_untrusted_mem,55,V
-codegen: unsupported argument ABI,52,V
 btf_metadata: pointer store: stored value is not a BTF pointer,40,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",39,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",38,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,37,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,32,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",30,V
