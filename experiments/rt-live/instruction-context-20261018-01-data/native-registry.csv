@@ -1,0 +1,32 @@
+function,native_btf_id,registered_elf,flags,declared_flags,set_entries
+native_read_cr4,48522,1,0,0,31
+native_write_cr4,48537,1,64,KF_DESTRUCTIVE,31
+__rdmsr,27295,1,0,0,31
+native_irq_disable,48513,1,64,KF_DESTRUCTIVE,31
+native_irq_enable,48514,1,64,KF_DESTRUCTIVE,31
+__wrmsrq,29034,1,64,KF_DESTRUCTIVE,31
+preempt_schedule_thunk,51728,1,64,KF_DESTRUCTIVE,31
+xsetbv,61821,1,64,KF_DESTRUCTIVE,31
+_raw_spin_unlock,29722,1,64,KF_DESTRUCTIVE,31
+_raw_spin_lock,29715,1,64,KF_DESTRUCTIVE,31
+__mutex_lock_slowpath,26483,1,96,KF_DESTRUCTIVE | KF_SLEEPABLE,31
+__local_bh_enable_ip,26421,1,64,KF_DESTRUCTIVE,31
+__do_trace_write_msr,25454,1,64,KF_DESTRUCTIVE,31
+__mmdrop,26450,1,96,KF_DESTRUCTIVE | KF_SLEEPABLE,31
+rcu_qs,53424,1,64,KF_DESTRUCTIVE,31
+__do_trace_read_msr,25373,1,64,KF_DESTRUCTIVE,31
+irq_work_queue,46117,1,64,KF_DESTRUCTIVE,31
+task_work_add,56957,1,64,KF_DESTRUCTIVE,31
+handle_softirqs,44050,1,64,KF_DESTRUCTIVE,31
+perf_clear_dirty_counters,50478,1,64,KF_DESTRUCTIVE,31
+rcu_momentary_eqs,53403,1,64,KF_DESTRUCTIVE,31
+sched_clock,54455,1,64,KF_DESTRUCTIVE,31
+tsc_verify_tsc_adjust,59599,1,64,KF_DESTRUCTIVE,31
+end_local_APIC_setup,41047,1,64,KF_DESTRUCTIVE,31
+identify_secondary_cpu,44687,1,64,KF_DESTRUCTIVE,31
+msr_clear_bit,48370,1,64,KF_DESTRUCTIVE,31
+msr_set_bit,48386,1,64,KF_DESTRUCTIVE,31
+notify_cpu_starting,48790,1,64,KF_DESTRUCTIVE,31
+set_cpu_sibling_map,54954,1,64,KF_DESTRUCTIVE,31
+setup_local_APIC,55153,1,64,KF_DESTRUCTIVE,31
+trace_save_cmdline,59083,1,64,KF_DESTRUCTIVE,31

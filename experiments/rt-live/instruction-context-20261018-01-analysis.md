@@ -1,16 +1,115 @@
-# Existing state and fault-load component registration
+# All seven remaining instruction-registration refusals now link
 
 Raw: `results/rt-instruction-context-20261018-01/`.
 
-Kernel `ab1a7a3dd` registers five existing state-instruction descriptor/proof
-service pairs and the existing fault-load family in the shared component
-context hook. The same non-sleepable component predicate excludes ordinary
-tracing observers and other attachment types. No instruction, proof, emitter,
-verifier analysis, budget or per-call logic changes. Both configured kernel C
-units build; ten host predicate controls pass. Host controls establish no
-execution. The seven previously published registration refusals are the scoped
-target; source admission, actual native-entry linking, separate native workload
-differential and rollback on the new image remain pending.
+The same61-name scoped cut now links44 functions through the shared named
+interface,up from37. All seven preceding instruction-registration refusals
+clear:flush_tlb_one_user,is_endbr,and the existing CPUID,INVLPG,RDSEED64,
+RDTSCP and reload-CR3 native service entries. The frozen checked union grows
+3,462→3,469 linked,with seven unique additions. This is a union of scoped
+cohorts,not one jointly active whole-image set. No whole-image eBPF batch runs.
+[Headline](instruction-context-20261018-01-data/headline.csv),
+[before/after](instruction-context-20261018-01-data/before-after.csv),
+[all outcomes](instruction-context-20261018-01-data/outcomes.csv).
 
-[Builds](instruction-context-20261018-01-data/configured-builds.csv),
-[host controls](instruction-context-20261018-01-data/context-controls.csv).
+The real KVM pair exercises44→0→44→0,with220 decoded native-entry byte
+checks and exact restoration of all44 original entry slots. Five replacement
+workload windows match the separate native Linux window byte for byte. Both
+guests use4GiB/four vCPUs,the same BusyBox/file/process workload and CPU3
+offline/online work as before. All45 prepared entries are offered together;
+unverified functions remain native. The source command delegates to the common
+`tools/rt.py batch --interface named` service;no per-function setup or new
+experiment runtime is added.
+[Commands](instruction-context-20261018-01-data/live/named-commands.csv),
+[entry bytes](instruction-context-20261018-01-data/live/entry-bytes.csv),
+[workload](instruction-context-20261018-01-data/live/named-workload.csv),
+[checked readback](instruction-context-20261018-01-data/live/readback.csv).
+
+Kernel `ab1a7a3dd`,pushed before parent `1a7de18b4`,adds the missing cold
+registrations for existing state-instruction descriptor/proof-service pairs and
+the existing fault-load family. RT supplies this minimal generic L1 registration
+piece directly. The same non-sleepable component predicate accepts checked raw
+components and TRACING/BPF_TRACE_REPLACE components;ordinary observers,other
+attachment types,sleepable programs and absent component metadata stay excluded.
+The shared-hook filters stay neutral for unrelated IDs. Instruction bodies,
+proofs,emitters,exception entries,verifier analyses,budgets and ordinary-call
+logic are unchanged. Both configured kernel C units build and ten host predicate
+controls pass. The common image command builds all952 required dependency
+objects successfully,and links through Linux LTO,BTF and boot-image tools.
+[Families](instruction-context-20261018-01-data/registration-families.csv),
+[host controls](instruction-context-20261018-01-data/context-controls.csv),
+[configured builds](instruction-context-20261018-01-data/configured-builds.csv),
+[identities](instruction-context-20261018-01-data/identities.csv).
+
+The image retains the same31 declared native entries;every linked-ELF ID/flag
+pair resolves,and both runtime boots report count=31,registration=0,replacement=0.
+All seven affected instruction BTF IDs resolve in the current image. The source
+phase recompiles the original61 retained roots against that image:54 compile
+and the same52 names complete source admission,with zero gains or losses.
+Forty-five entries prepare. One source-admission KVM boot precedes the separate
+native/replacement pair,three boots total. Source admission does not establish
+entry compatibility;each offered object is loaded and verified again in the
+running replacement guest before its cold entry check.
+[Registry](instruction-context-20261018-01-data/native-registry.csv),
+[image](instruction-context-20261018-01-data/image.csv),
+[instruction IDs](instruction-context-20261018-01-data/affected-instructions.csv),
+[admission comparison](instruction-context-20261018-01-data/admission-comparison.csv),
+[source summary](instruction-context-20261018-01-data/source-summary.csv).
+
+The first runtime-controller host build stops before boot because the freshly
+archived SDK lacks generated bpf_helper_defs.h. The frozen kernel's standard
+scripts/bpf_doc.py generates that header from its own UAPI. Resuming the same
+source command with --from-phase run retains all61 catalog outcomes and the
+verified triples,then completes the actual KVM pair. The failed recipe and
+successful generated-header command remain in the raw run;no failed host
+attempt receives execution credit. Nine shared source/handoff host controls
+also pass.
+[Host source controls](instruction-context-20261018-01-data/host-source-controls.csv).
+
+The deterministic removable sample observes16 linked functions:14 have zero
+calls;fpu__init_cpu_xstate and update_spec_ctrl have two compiled calls each.
+Both were already witnessed in the baseline,so there is no new witnessed-entry
+credit. Twenty-eight linked functions,including all seven new additions,are
+unobserved. Publication at their real entries is established by the current
+load acknowledgements and decoded branch targets;this workload establishes
+no executed-body claim for those seven. Per-function equivalence and per-call
+median/tail cost remain unmeasured. The joint workload differential is bounded
+evidence,not a proof of each function or arbitrary shared-state interleavings.
+[Attachments](instruction-context-20261018-01-data/live/sample-attachments.csv),
+[counts](instruction-context-20261018-01-data/live/call-counts.csv),
+[positive per-CPU counts](instruction-context-20261018-01-data/positive-cpu-counts.csv).
+
+The remaining17 outcomes retain every refusal:seven unavailable entry patch
+sites,five task_struct source/image layout mismatches,two missing image
+bindings,one missing pointer-store field authority,one unbounded per-CPU
+pointer calculation,and one cold entry_check(-91)without a finer acknowledged
+diagnostic. None is bypassed. The current scoped instruction-registration class
+is closed.
+[Refusal classes](instruction-context-20261018-01-data/refusal-classes.csv).
+
+The native/replacement guest stage takes32.361s,about779 unique new links/hour
+within that stage only. Recorded host-controls start through checked report
+extraction takes1,157.749s(19.30min),21.77 new links/hour,including image build,
+tool setup,source/admission,the SDK repair and runtime pair;preceding diagnosis
+and implementation are excluded. Neither rate is sustained lane throughput or
+per-call timing.
+[Guest rate](instruction-context-20261018-01-data/throughput.csv),
+[integration rate](instruction-context-20261018-01-data/integration-throughput.csv).
+
+The existing per-function quiescence and rollback journals are unchanged;44
+resident functions do not imply an atomic44-entry switch. Normal unlink and
+rollback restore code bindings;no forced-failure guest or application-effect
+rollback is demonstrated. No layout migration,different stateful per-process
+algorithms,compatibility acceptance or usefulness win is claimed. PoCs5/6
+remain unaccepted with their timeboxes closed.
+
+The shared coverage reader confirms3,469 linked/264 witnessed,scheduler299/74,
+VFS198/27 andBusyBox169/143. The BusyBox linked numerator rises168→169. The
+current historical gap retains667 entry checks,337 missing native entries and
+223 runtime refusals. Frozen offer classifications differ from each function's
+latest observed refusal;the step table keeps that distinction. Missing-native
+entry caller coverage stays separate and receives no own-entry execution credit.
+[Current scopes](instruction-context-20261018-01-data/current-union.csv),
+[historical gap](instruction-context-20261018-01-data/historical-gap-current-classes.csv),
+[step](instruction-context-20261018-01-data/historical-gap-step.csv),
+[remaining reasons](instruction-context-20261018-01-data/historical-gap-current-reasons.csv).

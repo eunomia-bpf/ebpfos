@@ -1,0 +1,8 @@
+function,old_btf_id,current_btf_id,kfunc,descriptor_in_current_image
+flush_tlb_one_user,33692,33692,bpf_ebpfos_kop_invlpg,True
+bpf_ebpfos_x86_cpuid,33665,33665,bpf_ebpfos_kop_cpuid,True
+bpf_ebpfos_x86_invlpg,33692,33692,bpf_ebpfos_kop_invlpg,True
+bpf_ebpfos_x86_rdseed64,33830,33830,bpf_ebpfos_kop_rdseed64,True
+bpf_ebpfos_x86_rdtscp,33832,33832,bpf_ebpfos_kop_rdtscp,True
+bpf_ebpfos_x86_reload_cr3,33843,33843,bpf_ebpfos_kop_reload_cr3,True
+is_endbr,33669,33669,bpf_ebpfos_kop_fault_mov32,True

@@ -1,0 +1,2 @@
+seconds,new_links,new_links_per_hour,scope
+1157.7488494450226,7,21.766378789389293,"recorded host-control start through checked readback extraction;includes native image build,tool setup,source/admission,SDK repair and runtime pair;excludes preceding diagnosis/implementation;not sustained lane rate"

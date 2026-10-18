@@ -1,0 +1,11 @@
+family,instruction,descriptor,proof,context,ordinary_observer
+state,cpuid,existing; unchanged,existing; unchanged,non-sleepable component raw tracepoint or TRACING/BPF_TRACE_REPLACE,refused
+state,rdseed64,existing; unchanged,existing; unchanged,non-sleepable component raw tracepoint or TRACING/BPF_TRACE_REPLACE,refused
+state,rdtscp,existing; unchanged,existing; unchanged,non-sleepable component raw tracepoint or TRACING/BPF_TRACE_REPLACE,refused
+state,reload_cr3,existing; unchanged,existing; unchanged,non-sleepable component raw tracepoint or TRACING/BPF_TRACE_REPLACE,refused
+state,invlpg,existing; unchanged,existing; unchanged,non-sleepable component raw tracepoint or TRACING/BPF_TRACE_REPLACE,refused
+fault_load,fault_mov8,existing; unchanged,existing; unchanged,non-sleepable component raw tracepoint or TRACING/BPF_TRACE_REPLACE,refused
+fault_load,fault_mov16,existing; unchanged,existing; unchanged,non-sleepable component raw tracepoint or TRACING/BPF_TRACE_REPLACE,refused
+fault_load,fault_mov32,existing; unchanged,existing; unchanged,non-sleepable component raw tracepoint or TRACING/BPF_TRACE_REPLACE,refused
+fault_load,fault_mov64,existing; unchanged,existing; unchanged,non-sleepable component raw tracepoint or TRACING/BPF_TRACE_REPLACE,refused
+fault_load,zeropad_mov64,existing; unchanged,existing; unchanged,non-sleepable component raw tracepoint or TRACING/BPF_TRACE_REPLACE,refused

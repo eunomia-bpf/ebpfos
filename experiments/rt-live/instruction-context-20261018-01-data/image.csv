@@ -1,0 +1,2 @@
+kernel,parent,image_sha256,native_entries,native_registry_check
+ab1a7a3dd09a1d2d24d0432c47f880c603f9bb20,f493db0ef3ccd1f7c8f033ed5a13868678f82f89,78a334327c6956dc45638e723a5f6bcc3bf0b3ae92b71bcd1dd847c89b2101f9,31,all 31 linked-ELF pairs present;both runtime boots count=31 registration=0 replacement=0

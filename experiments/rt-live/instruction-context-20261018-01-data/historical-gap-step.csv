@@ -1,0 +1,5 @@
+cause,before_remaining,after_remaining,newly_covered_frozen_members
+entry_check,668,667,1
+linked,0,0,0
+missing_native_entry,337,337,0
+runtime_refusal,229,223,6

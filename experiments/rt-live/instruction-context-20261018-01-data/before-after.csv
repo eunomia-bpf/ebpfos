@@ -1,0 +1,62 @@
+function,before_category,after_category,new_link,retained_link
+intel_set_tfa,linked,linked,0,1
+intel_pmu_enable_bts,linked,linked,0,1
+intel_pmu_disable_bts,linked,linked,0,1
+knc_pmu_disable_all,linked,linked,0,1
+knc_pmu_enable_all,linked,linked,0,1
+knc_pmu_enable_event,linked,linked,0,1
+knc_pmu_disable_event,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,0,0
+intel_pmu_lbr_disable_all,linked,linked,0,1
+p4_pmu_disable_event,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,0,0
+p6_pmu_disable_all,linked,linked,0,1
+p6_pmu_enable_all,linked,linked,0,1
+p6_pmu_enable_event,linked,linked,0,1
+p6_pmu_disable_event,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,0,0
+local_touch_nmi,linked,linked,0,1
+tsc_restore_sched_clock_state,image-link: missing native entry: __ebpfos_cpu_instance_637963326e73,image-link: missing native entry: __ebpfos_cpu_instance_637963326e73,0,0
+disable_TSC,image-link: unmatched source storage type 72935 task_struct,image-link: unmatched source storage type 72935 task_struct,0,0
+set_cpuid_faulting,linked,linked,0,1
+arch_cpu_idle_enter,linked,linked,0,1
+kernel_fpu_end,linked,linked,0,1
+fpu__init_cpu_xstate,linked,linked,0,1
+enable_lass,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,0,0
+cr4_update_irqsoff,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,0,0
+cr4_init,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,0,0
+update_spec_ctrl_cond,linked,linked,0,1
+update_spec_ctrl,linked,linked,0,1
+umwait_cpu_offline,linked,linked,0,1
+umwait_update_control_msr,linked,linked,0,1
+tsx_clear_cpuid,linked,linked,0,1
+tsx_disable,linked,linked,0,1
+tsx_enable,linked,linked,0,1
+early_init_hygon,linked,linked,0,1
+ap_starting,image-link: missing native entry: __ebpfos_native_abi_init_counter_refs,image-link: missing native entry: __ebpfos_native_abi_init_counter_refs,0,0
+apic_is_x2apic_enabled,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,0,0
+cr4_update_pce,linked,linked,0,1
+flush_tlb_one_user,program_load:koperation_registration,linked,1,0
+try_release_thread_stack_to_cache,linked,linked,0,1
+run_ktimerd,linked,linked,0,1
+kthread_unuse_mm,image-link: unmatched source storage type 72935 task_struct,image-link: unmatched source storage type 72935 task_struct,0,0
+rcu_all_qs,linked,linked,0,1
+unwind_deferred_request,image-link: unmatched source storage type 72935 task_struct,image-link: unmatched source storage type 72935 task_struct,0,0
+tracing_record_cmdline,image-link: unmatched source storage type 72935 task_struct,image-link: unmatched source storage type 72935 task_struct,0,0
+bpf_ebpfos_x86_cpuid,program_load:koperation_registration,linked,1,0
+bpf_ebpfos_x86_invlpg,program_load:koperation_registration,linked,1,0
+bpf_ebpfos_x86_rdseed64,program_load:koperation_registration,linked,1,0
+bpf_ebpfos_x86_rdtscp,program_load:koperation_registration,linked,1,0
+bpf_ebpfos_x86_reload_cr3,program_load:koperation_registration,linked,1,0
+perf_sample_event_took,pointer store: field authority missing for func#1 type=24326 off=0 size=8,pointer store: field authority missing for func#1 type=24326 off=0 size=8,0,0
+__wrmsr_on_cpu,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,0,0
+msr_set_bit,linked,linked,0,1
+msr_clear_bit,linked,linked,0,1
+thermal_clear_package_intr_status,linked,linked,0,1
+get_therm_status,cold_link:entry_check,cold_link:entry_check,0,0
+set_power_ctl_ee_state,image-link: unmatched source storage type 72935 task_struct,image-link: unmatched source storage type 72935 task_struct,0,0
+atom_get_max_pstate,linked,linked,0,1
+atom_get_min_pstate,linked,linked,0,1
+atom_get_turbo_pstate,linked,linked,0,1
+airmont_get_scaling,linked,linked,0,1
+atom_get_vid,linked,linked,0,1
+silvermont_get_scaling,linked,linked,0,1
+hwp_check_dec,linked,linked,0,1
+is_endbr,program_load:koperation_registration,linked,1,0

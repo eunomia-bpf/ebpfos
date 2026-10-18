@@ -1,0 +1,2 @@
+previous_union,new_count,new_names,linked_union,offered,prepared,linked_here,refused,scope
+3462,7,bpf_ebpfos_x86_cpuid;bpf_ebpfos_x86_invlpg;bpf_ebpfos_x86_rdseed64;bpf_ebpfos_x86_rdtscp;bpf_ebpfos_x86_reload_cr3;flush_tlb_one_user;is_endbr,3469,61,45,44,17,checked named-cohort union; not simultaneous whole-image activation

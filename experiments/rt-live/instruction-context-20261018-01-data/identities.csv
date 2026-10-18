@@ -1,0 +1,9 @@
+role,value
+kernel,ab1a7a3dd09a1d2d24d0432c47f880c603f9bb20
+framework,aba81fa7ae4cdae36af7ad0bf0dba78da9946bb3
+clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+BPF source CPU,v4
+runtime manager BPF CPU,v3
+image dependency object builds,952; all rc=0
+predicate controls,10 passed; host only
+shared source controls,9 passed; host only
