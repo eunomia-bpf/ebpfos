@@ -1,0 +1,6 @@
+id,function,instructions,batch,section,source,BusyBox,source_unit_sha256,complete_source_load_admitted,prior_materialized_entry_attempt
+7744,trace_event_get_offsets,45,120,.text,kernel-src/kernel/trace/trace_events.c,False,85eab6cff1a85097d206fefdc76220ae5b30f79ee4adf45aa2903dbe57b74a9b,True,False
+7822,perf_trace_buf_update,22,122,.text,kernel-src/kernel/trace/trace_event_perf.c,False,e170a746e3d398740f42bd0678d07827caa85a689e308802b8698ac57d444529,True,False
+7875,event_trigger_set_filter,29,122,.text,kernel-src/kernel/trace/trace_events_trigger.c,False,ffeed9915866ab8157efda27b8be64c8a24bd40d0e81bce3bc61278c597d7ac8,True,False
+7877,event_trigger_register,26,122,.text,kernel-src/kernel/trace/trace_events_trigger.c,False,4a4bfa86b9b33193bbb1e6a24ae7304cb50ec8c27b7e0d234f1be3ebef5f81ba,True,False
+7878,event_trigger_unregister,26,122,.text,kernel-src/kernel/trace/trace_events_trigger.c,False,3f019a4e43d3fd05d72e4570c9ddfd94ba0d940d5274f894b850cdaf984f951d,True,False
