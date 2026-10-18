@@ -1,27 +1,27 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,351,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,194,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,103,U
+compile,native-boundary: outside original function lacks a checked native binding,368,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,208,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,108,U
+compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,4,P
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,4,V
-compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,3,P
 compile,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 compile,assembly: typed CPU/context storage binding required,3,U
 compile,codegen: BPF stack limit exceeded,3,U
 compile,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 compile,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
-compile,codegen: unsupported argument ABI,1,V
+compile,codegen: unsupported argument ABI,2,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
 compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,141,V
-compiled load,ownership: # must be referenced or trusted,49,U
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,28,V
+compiled load,ownership: # must be referenced or trusted,50,U
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,29,V
 compiled load,other: # type=scalar expected=fp,25,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",24,V
 compiled load,other: pointer store: destination is not writable,23,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,20,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,15,U
+compiled load,unresolved_symbol: unresolved extern or call binding,15,P
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),14,V
-compiled load,unresolved_symbol: unresolved extern or call binding,13,P
 compiled load,memory_bounds: access beyond BTF type bounds,11,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",11,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,11,V
@@ -52,6 +52,7 @@ compiled load,ownership: Unreleased reference id=# alloc_insn=#,2,U
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (map_value),2,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
+compiled load,verifier_limit: The sequence of # jumps is too complex.,2,U
 compiled load,btf_prototype: arg## scalar exceeds declared maximum #,1,V
 compiled load,memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,1,V
 compiled load,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
@@ -67,7 +68,6 @@ compiled load,pointer_provenance: # pointer arithmetic with <<= operator prohibi
 compiled load,pointer_provenance: # tried to subtract pointer from scalar,1,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,V
 compiled load,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
-compiled load,verifier_limit: The sequence of # jumps is too complex.,1,U
 compiled load,dependency not compiled,0,P/U/V/SC (callees)
 compiled load,assembly: inline asm,0,P/U
 compiled load,codegen: unimplemented opcode,0,U
