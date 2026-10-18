@@ -1,0 +1,9 @@
+id,function,compiled,stage,before_reader_calls,after_reader_calls,added_reader_calls,before_null_checks,after_null_checks,added_null_checks,per_call_nanoseconds
+4321,sched_change_end,0,types,0,1,1,0,0,0,unmeasured
+4691,thread_group_cputime,1,types,0,6,6,6,8,2,unmeasured
+8210,trace_probe_register_event_call,1,types,0,1,1,8,9,1,unmeasured
+8330,__bpf_prog_map_compatible,1,types,0,3,3,5,7,2,unmeasured
+8360,bpf_jit_add_poke_descriptor,1,types,1,2,1,10,11,1,unmeasured
+8508,bpf_prog_inc_not_zero,1,types,0,1,1,1,2,1,unmeasured
+8793,mark_btf_func_reg_size,1,types,0,1,1,4,5,1,unmeasured
+9131,prepare_seq_file,0,types,0,1,1,0,0,0,unmeasured

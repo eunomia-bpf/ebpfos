@@ -1,0 +1,9 @@
+root,compiled,stage,function,before_checks,after_checks,added_checks,per_call_cycles,scope
+thread_group_cputime,1,types,__ebpfos_read_32_a4_volatile,0,1,1,unmeasured,compiler IR comparisons/branches and existing terminal failure; pre-codegen counts
+thread_group_cputime,1,types,__ebpfos_read_64_a8.1,0,1,1,unmeasured,compiler IR comparisons/branches and existing terminal failure; pre-codegen counts
+trace_probe_register_event_call,1,types,__ebpfos_read_32_a8,0,1,1,unmeasured,compiler IR comparisons/branches and existing terminal failure; pre-codegen counts
+__bpf_prog_map_compatible,1,types,__ebpfos_read_32_a8,0,1,1,unmeasured,compiler IR comparisons/branches and existing terminal failure; pre-codegen counts
+__bpf_prog_map_compatible,1,types,__ebpfos_read_8_a1,0,1,1,unmeasured,compiler IR comparisons/branches and existing terminal failure; pre-codegen counts
+bpf_jit_add_poke_descriptor,1,types,__ebpfos_read_32_a8,0,1,1,unmeasured,compiler IR comparisons/branches and existing terminal failure; pre-codegen counts
+bpf_prog_inc_not_zero,1,types,__ebpfos_read_64_a8_volatile,0,1,1,unmeasured,compiler IR comparisons/branches and existing terminal failure; pre-codegen counts
+mark_btf_func_reg_size,1,types,__ebpfos_read_32_a8,0,1,1,unmeasured,compiler IR comparisons/branches and existing terminal failure; pre-codegen counts

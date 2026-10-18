@@ -1,0 +1,4 @@
+cause,functions,eligible_equalities,applied
+ownership: # must be referenced or trusted,405,0,0
+other: pointer store: destination is not writable,130,0,0
+other: # cannot write into rdonly_untrusted_mem,66,0,0

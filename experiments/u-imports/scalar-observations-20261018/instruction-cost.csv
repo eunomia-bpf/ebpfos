@@ -1,0 +1,7 @@
+function,before_load_instructions,after_load_instructions,scope
+thread_group_cputime,162,211,submitted verifier input; per-call latency unmeasured
+trace_probe_register_event_call,109,120,submitted verifier input; per-call latency unmeasured
+__bpf_prog_map_compatible,104,142,submitted verifier input; per-call latency unmeasured
+bpf_jit_add_poke_descriptor,161,171,submitted verifier input; per-call latency unmeasured
+bpf_prog_inc_not_zero,31,43,submitted verifier input; per-call latency unmeasured
+mark_btf_func_reg_size,58,74,submitted verifier input; per-call latency unmeasured

@@ -2482,6 +2482,9 @@ static unsigned readonlyChains(Module &module) {
   if (!Triple(module.getTargetTriple()).isBPF() ||
       module.getDataLayout().getPointerSizeInBits(0)!=64)return 0;
   SmallPtrSet<LoadInst *,32> selected;
+  const char *readImagePath=std::getenv("EBPFOS_TYPE_BTF");
+  std::unique_ptr<ebpfos::BTF> readImage;
+  if(readImagePath)readImage=std::make_unique<ebpfos::BTF>(readImagePath);
   component_link::PointerSourceDescriptions pointerSources(module);
   auto unqualified=[](DIType *type) {
     while (auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
@@ -2622,10 +2625,28 @@ static unsigned readonlyChains(Module &module) {
       if(sourceRecord && sourceRecord->getTag()==dwarf::DW_TAG_structure_type &&
           !sourceRecord->isForwardDecl() && sourceRecord->getSizeInBits() &&
           !(sourceRecord->getSizeInBits()%8)) {
+        // A parent with a bounded-memory contract, or no native BTF record,
+        // exposes pointer slots as address bits, not pointer capabilities.
+        // Check individual scalar observations through the existing reader;
+        // keep the slot load, writers and escaping/native consumers unchanged.
+        auto *parent=dyn_cast<Argument>(getUnderlyingObject(load->getPointerOperand()));
+        auto *parentPointer=parent ? dyn_cast_or_null<DIDerivedType>(
+            unqualified(ebpfos::scalarArgumentSource(*parent))) : nullptr;
+        auto *parentRecord=parentPointer && parentPointer->getTag()==dwarf::DW_TAG_pointer_type ?
+            dyn_cast_or_null<DICompositeType>(unqualified(parentPointer->getBaseType())) : nullptr;
+        bool addressBits=readImage && parent && parentRecord &&
+            !parentRecord->isForwardDecl() && parentRecord->getAnnotations().empty() && !parentRecord->getName().empty() &&
+            parentRecord->getTag()==dwarf::DW_TAG_structure_type &&
+            parentRecord->getSizeInBits() && !(parentRecord->getSizeInBits()%8) &&
+            !function.getAttributes().hasParamAttr(parent->getArgNo(),"ebpfos.typed.object") &&
+            (readImage->find(BTF_KIND_STRUCT,parentRecord->getName()).empty() ||
+             (function.getAttributes().getParamAttr(parent->getArgNo(),ebpfos::RequiredMemoryAttribute).isStringAttribute() &&
+              function.getAttributes().getParamAttr(parent->getArgNo(),ebpfos::RequiredMemoryAttribute).getValueAsString()==
+                  std::to_string(parentRecord->getSizeInBits()/8)));
         // A source record view may also escape to a native consumer. Keep
         // that pointer, its stores/calls and all their checked obligations.
-        // Only fixed scalar reads outside the nominal loaded member use the
-        // ordinary untrusted reader; they produce no pointer capability.
+        // Fixed scalar observations use the ordinary untrusted reader,
+        // independently of the pointer's other consumers. No capability follows.
         for(Instruction &use:instructions(function)) {
           auto *read=dyn_cast<LoadInst>(&use);
           if(!read || read->isAtomic() || !read->getType()->isIntegerTy() ||
@@ -2638,7 +2659,8 @@ static unsigned readonlyChains(Module &module) {
               module.getDataLayout())!=load)continue;
           uint64_t bytes=sourceRecord->getSizeInBits()/8;
           uint64_t width=read->getType()->getIntegerBitWidth()/8;
-          if(offset<0 || uint64_t(offset)>bytes || width>bytes-uint64_t(offset))
+          if(offset<0 || uint64_t(offset)>bytes || width>bytes-uint64_t(offset) ||
+              addressBits)
             selected.insert(read);
         }
       }

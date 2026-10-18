@@ -1,0 +1,2 @@
+records,record_bytes,native_sha256,compiled_sha256,differences,processed_instructions,scope
+2048,96,e2b2078d30bb057c25357435a819bc97d507131e019f62a0bdc29f266e068bc2,e2b2078d30bb057c25357435a819bc97d507131e019f62a0bdc29f266e068bc2,0,107,local pointer-record scalar observations with preserved compiler barrier; not original Linux entry execution
