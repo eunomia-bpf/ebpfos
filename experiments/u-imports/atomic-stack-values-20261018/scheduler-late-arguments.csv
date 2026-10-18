@@ -1,0 +1,35 @@
+function,id,rc,native_object_arguments,restored_native_calls,prior_stop
+__resched_curr,4322,0,0,0,R1 must be referenced or trusted
+task_rq_unlock,4334,0,0,0,
+finish_task_switch,4342,0,0,0,R1 must be referenced or trusted
+dup_user_cpus_ptr,4383,0,0,0,R1 must be referenced or trusted
+dump_cpu_task,4449,0,0,0,R1 must be referenced or trusted
+put_prev_task_fair,4471,0,0,0,R1 must be referenced or trusted
+set_next_task_fair,4472,0,0,0,R1 must be referenced or trusted
+task_tick_fair,4478,0,0,0,R1 must be referenced or trusted
+switched_from_fair,4482,0,0,0,R1 must be referenced or trusted
+__sched_balance_update_blocked_averages,4509,0,0,0,R1 must be referenced or trusted
+detach_task,4514,0,0,0,R1 must be referenced or trusted
+update_curr_common,4524,0,0,0,R2 must be referenced or trusted
+task_rq_unlock.4934,4549,0,0,0,
+sched_dl_overflow,4550,0,0,0,R1 must be referenced or trusted
+dl_rq_change_utilization,4552,0,0,0,R1 must be referenced or trusted
+update_curr_rt,4610,0,0,0,R2 must be referenced or trusted
+migrate_task_rq_dl,4649,0,0,0,R1 must be referenced or trusted
+update_curr_dl,4661,0,0,0,R2 must be referenced or trusted
+task_non_contending,4671,0,0,0,R1 must be referenced or trusted
+thread_group_cputime_adjusted,4694,0,0,0,R2 must be referenced or trusted
+dl_server_update_idle,4698,0,0,0,R1 must be referenced or trusted
+dl_server_update,4699,0,0,0,R1 must be referenced or trusted
+dl_server_start,4700,0,0,0,R1 must be referenced or trusted
+dl_server_apply_params,4704,0,0,0,R1 must be referenced or trusted
+__dl_server_attach_root,4705,0,0,0,R1 must be referenced or trusted
+dl_add_task_root_domain,4708,0,0,0,R1 must be referenced or trusted
+dl_bw_manage,4719,0,0,0,R1 must be referenced or trusted
+can_nice,4723,0,0,0,R1 must be referenced or trusted
+__x64_sys_nice,4724,0,0,0,R1 must be referenced or trusted
+get_next_freq,4857,0,0,0,R1 must be referenced or trusted
+sugov_kthread_stop,4858,0,0,0,R1 must be referenced or trusted
+sched_init_domains,4923,0,0,0,R1 must be referenced or trusted
+housekeeping_update,4933,0,0,0,R1 must be referenced or trusted
+put_prev_task_stop,4941,0,0,0,R2 must be referenced or trusted

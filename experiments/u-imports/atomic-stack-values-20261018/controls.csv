@@ -1,0 +1,7 @@
+suite,cases,passed,raw
+machine_after,152,1,results/u-late-contracts-20261018/value-effects-controls-final2.log
+machine_before,152,1,results/u-late-contracts-20261018/controls-before-final.log
+field_values_after,28,1,results/u-late-contracts-20261018/atomic-field-controls.log
+field_values_before,28,1,results/u-late-contracts-20261018/atomic-fields-before.log
+existing_source_calls,36,1,results/u-late-contracts-20261018/source-field-controls.log
+existing_pointer_postconditions,25,1,results/u-late-contracts-20261018/pointer-controls.log

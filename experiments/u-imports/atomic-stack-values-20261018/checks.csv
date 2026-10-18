@@ -1,0 +1,29 @@
+check,passed,detail
+source_ir_unchanged,1,ce26ea2dd03f7364b10e3c1fb025915c
+whole_source_obligations,1,361 sites /216 bodies /5 scheduler bodies
+only_concrete_native_stack_identity,1,exact source census; implementation matches decoded semantics
+no_added_unknowns,1,unchanged source sites
+unknown_site_correspondence,1,361 exact source coordinates
+exact_scalar.tsv,1,authority and stored-value observations unchanged
+exact_source.tsv,1,authority and stored-value observations unchanged
+exact_load.tsv,1,authority and stored-value observations unchanged
+exact_pointers.tsv,1,authority and stored-value observations unchanged
+exact_writers.tsv,1,authority and stored-value observations unchanged
+only_unknown_counts_writers.tsv.fields.tsv,1,3884 coordinate rows
+no_read_promotion_writers.tsv.fields.tsv,1,all writer graphs remain open
+only_unknown_counts_nullability.tsv,1,2769 coordinate rows
+only_unknown_counts_hints.tsv,1,214 coordinate rows
+no_read_promotion_hints.tsv,1,all writer graphs remain open
+effect_records_only_added,1,361 assembly_preserves_values records
+unknown_records_only_removed,1,361 all_fields obligations removed
+bounded_return_count,1,38 result graphs change;22 newly bounded;23 return-witness row changes
+hint_sources,1,inference0 /Linux213 /proposals1; accepted reads0
+late_contract_hypothesis,1,34 saved scheduler units already settled
+separate_native_complete_records,1,2048 records /88 observed bytes /two separate KVM guests
+unchanged_instruction_limit,1,processed 139 instructions; real runtime358 verifier
+machine_after,1,value-effects-controls-final2.log
+machine_before,1,controls-before-final.log
+field_values_after,1,atomic-field-controls.log
+field_values_before,1,atomic-fields-before.log
+existing_source_calls,1,source-field-controls.log
+existing_pointer_postconditions,1,pointer-controls.log

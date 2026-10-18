@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../plan/asm_inline_constraints.h"
+#include "llvm/ADT/DenseSet.h"
 #include "../plan/mc_instruction_stream.h"
 #include "llvm/MC/MCDisassembler/MCDisassembler.h"
 #include "llvm/MC/MCAsmBackend.h"
@@ -8,18 +9,46 @@
 
 namespace ebpfos {
 namespace source_assembly_detail {
+// A locked identity update of the native stack's red zone assigns no new
+// source value. An unlocked read/modify/write can overwrite a concurrent
+// change. Arbitrary addresses remain unknown: MMIO write effects can differ
+// from their representation bits. No ordering, fault or lifetime fact follows.
+inline bool stackIdentity(const llvm::MCInst &instruction,
+    const llvm::MCInstrInfo &opcodes,const llvm::MCRegisterInfo &registers) {
+  using namespace llvm;
+  StringRef opcode=opcodes.getName(instruction.getOpcode());
+  bool mask=opcode.consume_front("AND");
+  if(!mask && !opcode.consume_front("ADD") && !opcode.consume_front("SUB") &&
+      !opcode.consume_front("OR") && !opcode.consume_front("XOR"))return false;
+  unsigned bits=0;
+  if(opcode.consumeInteger(10,bits) ||
+      !((bits==8 && opcode=="mi") ||
+        ((bits==16 || bits==32) && (opcode=="mi" || opcode=="mi8")) ||
+        (bits==64 && (opcode=="mi32" || opcode=="mi8"))) ||
+      instruction.getNumOperands()!=6)return false;
+  for(unsigned i:{0u,2u,4u})if(!instruction.getOperand(i).isReg())return false;
+  for(unsigned i:{1u,3u,5u})if(!instruction.getOperand(i).isImm())return false;
+  if(StringRef(registers.getName(instruction.getOperand(0).getReg()))!="RSP" ||
+      instruction.getOperand(1).getImm()!=1 || instruction.getOperand(2).getReg() ||
+      instruction.getOperand(4).getReg())return false;
+  int64_t displacement=instruction.getOperand(3).getImm();
+  if(displacement < -128 || displacement > -int64_t(bits/8))return false;
+  APInt value(bits,instruction.getOperand(5).getImm());
+  return mask ? value.isAllOnes() : value.isZero();
+}
 // Effect analysis only: unresolved data operands never become executable
 // bytes or KOperation bindings. Inherit the strict stream's directive/section
-// refusals, while keeping this analysis's placeholder bytes separate from its
-// concrete instruction inventory (which remains empty).
+// refusals, while keeping placeholder bytes separate from emitted code.
 struct ValueStreamer final : koperation_data::EncodingStreamer {
   llvm::MCAsmBackend &backend;
   llvm::MCDisassembler &decoder;
   llvm::SmallVector<uint8_t> effectBytes;
+  llvm::SmallDenseSet<uint64_t,8> stackIdentityEnds;
+  const llvm::MCRegisterInfo &registers;
   ValueStreamer(llvm::MCContext &context,const llvm::MCInstrInfo &info,
       const llvm::Target &target,llvm::MCAsmBackend &backend,
-      llvm::MCDisassembler &decoder):EncodingStreamer(context,info,target),
-      backend(backend),decoder(decoder) {}
+      llvm::MCDisassembler &decoder,const llvm::MCRegisterInfo &registers):
+      EncodingStreamer(context,info,target),backend(backend),decoder(decoder),registers(registers) {}
   void emitInstruction(const llvm::MCInst &instruction,
       const llvm::MCSubtargetInfo &subtarget) override {
     using namespace llvm;
@@ -44,6 +73,11 @@ struct ValueStreamer final : koperation_data::EncodingStreamer {
         unresolved=true;return;
       }
     }
+    // A placeholder relocation must not turn an unknown immediate into zero.
+    // Record only fully concrete stack identities; decoded instruction ends
+    // match both joined LOCK flags and separately emitted LOCK prefixes.
+    if(fixups.empty() && stackIdentity(instruction,info,registers))
+      stackIdentityEnds.insert(effectBytes.size()+encoded.size());
     for(unsigned char byte:encoded)effectBytes.push_back(byte);
   }
 };
@@ -95,7 +129,7 @@ inline bool sourceAssemblyPreservesValues(llvm::CallBase &call) {
   auto backend=std::unique_ptr<MCAsmBackend>(target->createMCAsmBackend(*subtarget,*registers,options));
   auto decoder=std::unique_ptr<MCDisassembler>(target->createMCDisassembler(*subtarget,context));
   if(!backend || !decoder)return false;
-  source_assembly_detail::ValueStreamer stream(context,*instructions,*target,*backend,*decoder);
+  source_assembly_detail::ValueStreamer stream(context,*instructions,*target,*backend,*decoder,*registers);
   auto parser=std::unique_ptr<MCAsmParser>(createMCAsmParser(sources,context,stream,*info));
   auto targetParser=std::unique_ptr<MCTargetAsmParser>(target->createMCAsmParser(*subtarget,*parser,*instructions,options));
   parser->setTargetParser(*targetParser);
@@ -104,15 +138,31 @@ inline bool sourceAssemblyPreservesValues(llvm::CallBase &call) {
   // and exception continuations still prevent a complete effect proof.
   if(parser->Run(false) || stream.unresolved || !stream.literalBytes.empty())return false;
   const auto &bytes=stream.effectBytes;
+  bool pendingLock=false;
   for(uint64_t offset=0;offset<bytes.size();) {
     MCInst instruction;uint64_t size=0;
     if(decoder->getInstruction(instruction,size,ArrayRef<uint8_t>(bytes).drop_front(offset),offset,nulls())
         !=MCDisassembler::Success || !size || size>bytes.size()-offset)return false;
     const auto &description=instructions->get(instruction.getOpcode());
+    StringRef opcode=instructions->getName(instruction.getOpcode());
+    constexpr unsigned lockPrefix=0x10;
+    if(opcode=="LOCK_PREFIX") {
+      if(pendingLock || instruction.getFlags() || instruction.getNumOperands())return false;
+      pendingLock=true;offset+=size;continue;
+    }
+    // LLVM 18 retains operand-size override as flag 0x1; the decoded
+    // opcode supplies its actual width. Other semantic prefixes stay unknown.
+    constexpr unsigned operandSize=0x1;
+    bool identity=(pendingLock || (instruction.getFlags()&lockPrefix)) &&
+        !(instruction.getFlags()&~(lockPrefix|operandSize)) &&
+        stream.stackIdentityEnds.contains(offset+size) &&
+        source_assembly_detail::stackIdentity(instruction,*instructions,*registers);
+    if(pendingLock && !identity)return false;
+    pendingLock=false;
     // MC's unmodeled flag is significant here: callback-storage summaries of
     // CPU/port/descriptor operations cannot prove arbitrary field invariants.
     // Calls, branches, implicit stack writes and unknown instructions stay open.
-    if(description.mayStore() || description.hasUnmodeledSideEffects() ||
+    if((description.mayStore() && !identity) || description.hasUnmodeledSideEffects() ||
         description.isCall() || description.isBranch() || description.isReturn() ||
         description.isTrap())return false;
     // A register-only RSP assignment changes the compiler's frame/address
@@ -128,6 +178,6 @@ inline bool sourceAssemblyPreservesValues(llvm::CallBase &call) {
     for(auto number:description.implicit_defs())if(changesStack(number))return false;
     offset+=size;
   }
-  return true;
+  return !pendingLock;
 }
 } // namespace ebpfos

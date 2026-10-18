@@ -76,8 +76,15 @@ A [complete-stream value-effect proof](../../experiments/u-imports/assembly-valu
 now distinguishes assembly that cannot assign source bytes. Empty barriers emit
 no instruction; ordinary register operations and read-only loads qualify only
 after binding the actual constraints, encoding and decoding every instruction.
-Memory stores, calls, branches, traps, implicit stack writes, stack-pointer
-changes and unmodeled effects remain unresolved. Literal bytes, relocations,
+Memory stores remain unresolved except a fully concrete, decoded locked identity
+update of native stack scratch: ADD/SUB/OR/XOR zero or AND all ones, with
+fixed RSP-relative bytes inside the native red zone. Unlocked updates can lose
+concurrent changes; arbitrary addresses can have MMIO write effects, so neither
+qualifies. Semantic prefixes and operand widths remain checked. This
+[follow-up](../../experiments/u-imports/atomic-stack-values-20261018/analysis.md)
+removes361 obligations in216 bodies without strengthening any read. Calls,
+branches, traps, other implicit stack writes, stack-pointer changes and unmodeled
+effects remain unresolved. Literal bytes, relocations,
 alignment and alternate sections cannot be silently discarded. Unknown operand
 bundles remain open even on empty assembly. This emits an
 `assembly_preserves_values` effect record, preserves the source and its ordering,

@@ -45,6 +45,16 @@ clobbers and read-only call attributes are not effect proofs. Unknown bundles,
 frame changes and unresolved machine effects still refuse. The source and all
 write permissions remain unchanged; this supplies no phase or read capability.
 
+The [locked stack barrier follow-up](../../experiments/u-imports/atomic-stack-values-20261018/analysis.md)
+removes361 more false writer obligations without closing any field graph. An
+unlocked identity update may overwrite a concurrent change; an arbitrary-address
+identity update may trigger MMIO semantics. Restrict the value proof to concrete
+locked native-stack scratch instructions and preserve every real operation.
+The16-bit control also requires retaining the decoder's operand-size override;
+unsupported semantic prefixes still refuse. All22 newly bounded return summaries
+remain source facts, not publication or live-object capabilities. Separate KVM
+private records match2,048 cases but complete neither field-hint nor loop PoC.
+
 The [constructor-effect correction/CSVs](../../experiments/u-imports/construction-source-effects-20261017/analysis.md)
 finds the same shortcut in sequential field summaries: an early read-only AA
 filter skipped source calls, and MemorySSA could forward a saved cell past an

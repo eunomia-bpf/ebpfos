@@ -18,7 +18,9 @@ int main(int argc,char **argv) {
     auto original=call->getAttributes();
     // Contradictory optimizer memory attributes cannot change machine effects.
     call->setMemoryEffects(MemoryEffects::none());
-    assert(ebpfos::sourceAssemblyPreservesValues(*call)==preserves);
+    bool actual=ebpfos::sourceAssemblyPreservesValues(*call);
+    if(actual!=preserves)errs()<<"effect mismatch: "<<text<<" expected="<<preserves<<" actual="<<actual<<'\n';
+    assert(actual==preserves);
     assert(ebpfos::sourceCallNeedsWriterProof(*call)==!preserves);
     call->setAttributes(original);++count;
     return call;
@@ -46,6 +48,33 @@ int main(int argc,char **argv) {
       "movw $$source_symbol,%ax", "movb $$source_symbol,%al",
       "cmpl $$0,source_symbol(%rip)", "movq $$0,source_symbol(%rip)",
       ".reloc 0,R_X86_64_NONE,source_symbol\n nop"})check(text,false);
+  // Native stack fences preserve value bits, with the atomic operation and
+  // every other effect retained. Unlocked identities are not a concurrency
+  // proof; unknown addresses are not a normal-RAM or stack proof.
+  bool beforeStack=argc==2 && StringRef(argv[1])=="--before-stack-identities";
+  for(StringRef width:{"b","w","l","q"}) {
+    std::string displacement=width=="b"?"-1":width=="w"?"-2":width=="l"?"-4":"-8";
+    for(StringRef operation:{"add","sub","or","xor","and"}) {
+      std::string immediate=operation=="and"?"-1":"0";
+      std::string text=(operation+width+" $$"+immediate+","+displacement+"(%rsp)").str();
+      check("lock; "+text,!beforeStack);
+      check(text,false);
+      check("lock; "+(operation+width+" $$1,"+displacement+"(%rsp)").str(),false);
+    }
+  }
+  for(StringRef text:{"lock addl $$0,-4(%rsp)",
+      "movq (%rax),%rbx; lock; addl $$0,-4(%rsp)",
+      "lock; andq $$-1,-128(%rsp)"})check(text,!beforeStack);
+  for(StringRef text:{"lock; addl $$0,(%rax)","lock; addl $$0,-4(%rax)",
+      "lock; addl $$0,%gs:-4(%rsp)","lock; addl $$0,-4(%rsp,%rax)",
+      "lock; addl $$0,-129(%rsp)","lock; addl $$0,-1(%rsp)",
+      "lock; addl $$unknown,-4(%rsp)","lock; addl $$0,source_symbol(%rip)",
+      "subq $$8,%rsp; lock; addl $$0,-4(%rsp)",
+      "lock; addl $$0,-4(%rsp); movq %rax,%rsp", "lock; nop; addl $$0,-4(%rsp)",
+      "lock; adcl $$0,-4(%rsp)","lock; sbbl $$0,-4(%rsp)",
+      "xacquire; lock; addl $$0,-4(%rsp)","xrelease; lock; orq $$0,-8(%rsp)",
+      "rep; lock; addl $$0,-4(%rsp)","lock; lock; addl $$0,-4(%rsp)",
+      ".byte 0xf0,0x83,0x44,0x24,0xfc,0"})check(text,false);
   // Actual indirect constraints, never a register alternative chosen by hand.
   auto *memorySignature=FunctionType::get(builder.getVoidTy(),{builder.getPtrTy()},false);
   auto *memory=InlineAsm::get(memorySignature,"cmpq $$0,$0","*m,~{flags}",true);
