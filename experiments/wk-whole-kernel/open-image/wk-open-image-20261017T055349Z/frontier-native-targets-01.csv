@@ -40,6 +40,7 @@ delta_to_ns_safe,13,P
 simple_read_from_buffer,13,P
 btf_type_id_size,12,P
 perf_event_ctx_lock_nested,12,P
+simple_strtoull,12,P
 xa_load,12,P
 __bpf_dynptr_write,11,P
 acpi_dev_for_one_check,11,P
@@ -50,7 +51,6 @@ get_option,11,P
 nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
 ring_buffer_record_off,11,P
-simple_strtoull,11,P
 ZSTD_getFrameHeader_advanced,10,P
 __folio_batch_add_and_move,10,P
 bpf_dynptr_slice_rdwr,10,P
@@ -1416,6 +1416,13 @@ scan_positives,2,P
 select_collect,2,P
 select_fallback_rq,2,P
 seq_put_hex_ll,2,P
+serial8250_console_setup,2,P
+serial8250_isa_init_ports,2,P
+serial8250_set_defaults,2,P
+serial8250_setup_port,2,P
+serial8250_timeout,2,P
+serial8250_unregister_port,2,P
+serial_do_unlink,2,P
 set_cpus_allowed_common,2,P
 set_tracefs_inode_owner,2,P
 set_tracer_flag,2,P
@@ -1783,6 +1790,7 @@ __rdmsr_safe_regs_on_cpu,1,P
 __reg_deduce_bounds,1,P
 __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
+__serial8250_isa_init_ports,1,P
 __setparam_dl,1,P
 __setup_pebs_counter_group,1,P
 __sg_alloc_table,1,P
@@ -2454,6 +2462,8 @@ debug_locks_off,1,P
 dec_vli,1,P
 decode_branch_type,1,P
 default_affinity_show,1,P
+default_serial_dl_read,1,P
+default_serial_dl_write,1,P
 defer_free_barrier,1,P
 delay_loop,1,P
 delayed_free_desc,1,P
@@ -2566,6 +2576,8 @@ early_fixup_exception,1,P
 early_init_intel,1,P
 early_initrdmem,1,P
 early_parse_cmdline,1,P
+earlycon_init,1,P
+earlycon_print_info,1,P
 ebpfos_admission_binding_get,1,P
 ebpfos_admission_consume_bundle_locked,1,P
 ebpfos_admission_get_from_fd,1,P
@@ -2838,6 +2850,8 @@ htab_map_alloc_check,1,P
 htab_map_free,1,P
 htab_mem_dtor,1,P
 htab_pcpu_mem_dtor,1,P
+hub6_serial_in,1,P
+hub6_serial_out,1,P
 hw_breakpoint_arch_parse,1,P
 hw_breakpoint_parse,1,P
 icl_get_event_constraints,1,P
@@ -2934,6 +2948,8 @@ invalidate_non_owning_refs,1,P
 io_check_error,1,P
 io_idle,1,P
 io_schedule_timeout,1,P
+io_serial_in,1,P
+io_serial_out,1,P
 ioctl_preallocate,1,P
 iomem_init_inode,1,P
 ioremap_prot,1,P
@@ -3112,7 +3128,15 @@ may_write_xattr,1,P
 maybe_fork_scalars,1,P
 maybe_kfree_parameter,1,P
 maybe_widen_reg,1,P
+mem16_serial_in,1,P
+mem16_serial_out,1,P
+mem32_serial_in,1,P
+mem32_serial_out,1,P
+mem32be_serial_in,1,P
+mem32be_serial_out,1,P
 mem_init_print_info,1,P
+mem_serial_in,1,P
+mem_serial_out,1,P
 memblock_alloc_exact_nid_raw,1,P
 memblock_alloc_range_nid,1,P
 memblock_discard,1,P
@@ -3170,6 +3194,8 @@ nbcon_kthread_create,1,P
 new_kmalloc_cache,1,P
 nmi_cpu_backtrace,1,P
 nmi_handle,1,P
+no_serial_in,1,P
+no_serial_out,1,P
 not_visible,1,P
 notify_debug,1,P
 nr_context_switches,1,P
@@ -3199,6 +3225,7 @@ pagefault_out_of_memory,1,P
 pagerange_is_ram_callback,1,P
 param_attr_show,1,P
 param_attr_store,1,P
+param_setup_earlycon,1,P
 param_sysfs_builtin,1,P
 param_sysfs_builtin_init,1,P
 param_sysfs_init,1,P
@@ -3207,6 +3234,7 @@ parse_csi2_resource,1,P
 parse_int_array,1,P
 parse_legacy,1,P
 parse_memmap_one,1,P
+parse_options,1,P
 pat_bp_init,1,P
 path_check_mount,1,P
 path_pts,1,P
@@ -3543,6 +3571,19 @@ seq_buf_hex_dump,1,P
 seq_buf_path,1,P
 seq_buf_to_user,1,P
 seq_show,1,P
+serial8250_backup_timeout,1,P
+serial8250_console_write,1,P
+serial8250_default_handle_irq,1,P
+serial8250_do_set_termios,1,P
+serial8250_em485_destroy,1,P
+serial8250_get_divisor,1,P
+serial8250_init,1,P
+serial8250_interrupt,1,P
+serial8250_resume_port,1,P
+serial8250_rx_dma,1,P
+serial8250_set_divisor,1,P
+serial8250_set_mctrl,1,P
+serial8250_tx_dma,1,P
 serial_base_ctrl_device_remove,1,P
 serial_base_port_device_remove,1,P
 serial_core_ctrl_find,1,P
@@ -3552,6 +3593,7 @@ set_callee_state,1,P
 set_cpu_online,1,P
 set_cyc2ns_scale,1,P
 set_groups,1,P
+set_io_from_upio,1,P
 set_irq_wake_real,1,P
 set_is_seen,1,P
 set_is_seen.4661,1,P
@@ -3818,6 +3860,7 @@ umount_check,1,P
 umwait_cpu_offline,1,P
 umwait_cpu_online,1,P
 umwait_init,1,P
+univ8250_console_init,1,P
 unix98_pty_init,1,P
 unknown_nmi_error,1,P
 unmark_stack_slots_iter,1,P
