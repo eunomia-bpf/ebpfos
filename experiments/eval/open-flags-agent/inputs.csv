@@ -1,0 +1,9 @@
+role,path,sha256,bytes
+image,/workspaces/repository/results/rt-link-gap-20261018-01/reservations-fixed/execution-image/bzImage,27227735e91ad8f9da4fd490649769755394c900913b239cbdfbdaf458a0d49e,3449856
+source_image,/workspaces/repository/results/rt-link-gap-20261018-01/reservations-fixed/execution-image/vmlinux,071417dfa795c5c48f57a792d38ed470207c886d93b47e71107c1e396e9adb12,77476992
+source_IR,/workspaces/repository/results/rt-link-gap-20261018-01/reserved-01/artifacts/build_open_flags/component-final.bc,4d3007bd663748d62d3979b0eadfa88680003b17c5340e5c880b69e38be13400,16020
+controller,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-open-flags-agent-20261018T074124Z/controller,df0dfd530b0d467730825b63a3cf514b3703006760194cd6f7c82f6feec04454,6973352
+original,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-open-flags-agent-20261018T074124Z/v0.o,424417edc0a77be4dc245a9e5186c7c8973e1ed3591de2890f41e0ffa1d3bf16,10912
+proposal,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-open-flags-agent-20261018T074124Z/v1.o,a8e3460a69ce8153f0aeaf0825fa3dc168ab55291064f227a6d6466a470d160f,12360
+compiler,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-open-flags-agent-20261018T074124Z/specialize,b83ef9c115b7842eb5c25bab6c5eea12278785ac22a9bb93f62dddf413dc01f9,75648
+entry_site_reader,/workspaces/repository/.build/wk-whole-kernel/scoped/wk-open-flags-agent-20261018T074124Z/entry-points,0548165c48685473670dd9cbadbcd6d314811be807a72903ff4e12150ffa8196,2047088
