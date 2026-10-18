@@ -115,6 +115,7 @@ btf_show_start_type,7,P
 btf_type_show,7,P
 bus_find_device,7,P
 check_and_cancel_fields,7,P
+check_pointer,7,P
 class_register,7,P
 class_unregister,7,P
 cppc_set_reg_val,7,P
@@ -125,6 +126,7 @@ env_type_is_resolve_sink,7,P
 kstrndup,7,P
 lookup_elem_raw,7,P
 lru_add,7,P
+memcmp,7,P
 memunmap,7,P
 old_ich_force_enable_hpet,7,P
 percpu_counter_destroy_many,7,P
@@ -380,7 +382,6 @@ kmem_cache_destroy,4,P
 mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 match_number,4,P
-memcmp,4,P
 move_trip_to_sorted_list,4,P
 n_tty_kick_worker,4,P
 nbcon_kthreads_wake,4,P
@@ -425,6 +426,7 @@ sg_miter_stop,4,P
 simple_xattr_rcu_free,4,P
 smp_call_function_many_cond,4,P
 stack_trace_consume_entry,4,P
+string_nocheck,4,P
 subprog_name,4,P
 subprog_returns_void,4,P
 sysfs_add_file_to_group,4,P
@@ -496,6 +498,7 @@ __wq_cpumask_show,3,P
 __x86_pmu_enable_event,3,P
 __zone_watermark_ok,3,P
 _e820__mapped_any,3,P
+_parse_integer_fixup_radix,3,P
 acpi_ac_get_state,3,P
 acpi_battery_get_info,3,P
 acpi_battery_get_state,3,P
@@ -913,7 +916,7 @@ __ww_mutex_wound,2,P
 __xa_insert,2,P
 __xstate_dump_leaves,2,P
 _kstrtoull,2,P
-_parse_integer_fixup_radix,2,P
+_parse_integer_limit,2,P
 _set_pages_array,2,P
 acpi_add_single_object,2,P
 acpi_battery_init_alarm,2,P
@@ -1475,6 +1478,7 @@ nbcon_context_can_proceed,2,P
 nested_table_alloc,2,P
 notifier_call_chain_robust,2,P
 notify_die,2,P
+number,2,P
 objpool_fini_percpu_slots,2,P
 objpool_free,2,P
 oops_begin,2,P
@@ -2072,7 +2076,6 @@ _dev_alert,1,P
 _dev_notice,1,P
 _find_first_and_bit,1,P
 _load_microcode_amd,1,P
-_parse_integer_limit,1,P
 _perf_event_period,1,P
 _perf_event_refresh,1,P
 _raw_write_lock_irqsave,1,P
@@ -3202,6 +3205,7 @@ handler_chain,1,P
 has_ns_capability,1,P
 has_ns_capability_noaudit,1,P
 hash_add,1,P
+hash_pointers_mode_parse,1,P
 hash_sub,1,P
 hashlen_string,1,P
 hid_concatenate_last_usage_page,1,P
@@ -3884,6 +3888,7 @@ ptrace_triggered,1,P
 pud_set_huge,1,P
 purge_vmap_node,1,P
 push_insn,1,P
+put_dec,1,P
 putconsxy,1,P
 pwq_release_workfn,1,P
 pwq_tryinc_nr_active,1,P
@@ -3893,6 +3898,7 @@ radix_tree_node_ctor,1,P
 radix_tree_tag_get,1,P
 ramfs_fill_super,1,P
 range_it_insert,1,P
+range_string,1,P
 range_within,1,P
 raw_irqentry_exit_cond_resched,1,P
 rb_alloc,1,P
@@ -3958,6 +3964,7 @@ reserve_bp_slot,1,P
 reserve_mem_find_by_name_nolock,1,P
 reserve_range,1,P
 reset_palette,1,P
+resource_string,1,P
 respond_ID,1,P
 restore_ioapic_entries,1,P
 resume_user_mode_work,1,P

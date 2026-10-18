@@ -980,3 +980,19 @@ objpool_fini,20681,"native-boundary: native inline variable__ffs in objpool_fini
 objpool_drop,20682,"native-boundary: native inline arch_atomic_fetch_add in objpool_drop: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,objpool_free
 radix_tree_init,20718,"native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,radix_tree_cpu_dead;radix_tree_node_ctor
+strstr,20757,native-boundary,native-boundary: outside original function lacks a checked native binding,memcmp
+strnstr,20763,native-boundary,native-boundary: outside original function lacks a checked native binding,memcmp
+bcmp,20784,native-boundary,native-boundary: outside original function lacks a checked native binding,memcmp
+no_hash_pointers_enable,20794,native-boundary,native-boundary: outside original function lacks a checked native binding,hash_pointers_mode_parse
+simple_strntoull,20799,native-boundary,native-boundary: outside original function lacks a checked native binding,_parse_integer_fixup_radix;_parse_integer_limit
+number,20803,native-boundary,native-boundary: outside original function lacks a checked native binding,put_dec
+string,20804,native-boundary,native-boundary: outside original function lacks a checked native binding,check_pointer;string_nocheck
+resource_or_range,20807,native-boundary,native-boundary: outside original function lacks a checked native binding,range_string;resource_string
+hex_string,20808,native-boundary,native-boundary: outside original function lacks a checked native binding,check_pointer
+bitmap_list_string,20809,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,check_pointer;number
+bitmap_string,20810,native-boundary,native-boundary: outside original function lacks a checked native binding,check_pointer;number
+mac_address_string,20811,native-boundary,native-boundary: outside original function lacks a checked native binding,check_pointer;string_nocheck
+escaped_string,20813,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,check_pointer
+uuid_string,20814,native-boundary,native-boundary: outside original function lacks a checked native binding,check_pointer;string_nocheck
+check_pointer,20815,native-boundary,native-boundary: outside original function lacks a checked native binding,string_nocheck
