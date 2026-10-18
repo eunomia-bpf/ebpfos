@@ -33,6 +33,7 @@ def main():
   p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--register-entry',type=Path);p.add_argument('--module',default='kernel/sched');p.add_argument('--jobs',type=int,default=2);p.add_argument('--limit',type=int)
  p.add_argument('--provider-manifest',type=Path)
+ p.add_argument('--native-inline-ir',type=Path,help='retained native inline definitions consumed by the ordinary native boundary pass')
  p.add_argument('--null-pass',type=Path)
  p.add_argument('--global-bounds-pass',type=Path)
  p.add_argument('--percpu-bounds-pass',type=Path)
@@ -59,6 +60,7 @@ def main():
   if built.returncode:raise RuntimeError('native text-variant compiler build failed')
  rows=json.loads(gzip.decompress(a.manifest.read_bytes()));rows=[r for r in rows if r['status']=='retained'];rows=rows[:a.limit]if a.limit else rows
  source_list=a.native_set.read_text().splitlines();env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.image.resolve()))
+ if a.native_inline_ir:env['EBPFOS_NATIVE_INLINE_IR']=str(a.native_inline_ir.resolve())
  def run(d,label,args,env=env):
   if label=='emit'and a.null_pass:args=[*args,'--null-pass',a.null_pass]
   if label=='emit'and a.global_bounds_pass:args=[*args,'--global-bounds-pass',a.global_bounds_pass]
