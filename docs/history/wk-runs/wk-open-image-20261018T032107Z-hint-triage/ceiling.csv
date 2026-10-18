@@ -1,7 +1,7 @@
 metric,value
 conditional_additional_hint_ceiling,1446
-existing_own_admitted,3059
-conditional_own_admitted_ceiling,4505
+existing_own_admitted,3097
+conditional_own_admitted_ceiling,4543
 optimistic_additional_including_unknown,1623
 guaranteed_additional_admissions,0
 actual_new_hint_admissions_measured,0

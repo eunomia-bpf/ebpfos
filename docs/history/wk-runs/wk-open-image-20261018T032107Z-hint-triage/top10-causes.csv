@@ -9,10 +9,10 @@ hint-able,7,"memory_bounds: invalid access to map value, value_size=# off=# size
 hint-able,8,field_authority: pointer store: field authority missing for func## type=# off=# size=#,49,U,49,0
 hint-able,9,btf_metadata: pointer store: stored value is not a BTF pointer,46,U,46,0
 hint-able,10,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",46,U,46,0
-not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],362,P,362,0
-not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],199,P,0,199
+not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],369,P,369,0
+not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],204,P,0,204
 not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],195,P,195,0
-not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",133,U,133,0
+not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",134,U,134,0
 not hint-able,5,other: # type=scalar expected=fp,127,P/V,98,29
 not hint-able,6,unresolved_symbol: unresolved extern or call binding,110,P,0,110
 not hint-able,7,pointer_provenance: Possibly NULL pointer passed to trusted arg#,90,P/WK,90,0

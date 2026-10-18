@@ -40,10 +40,10 @@ hint-able,38,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,
 hint-able,39,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
 hint-able,40,pointer_provenance: # invalid mem access 'mem_or_null',1,V,1,0
 hint-able,41,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],362,P,362,0
-not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],199,P,0,199
+not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],369,P,369,0
+not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],204,P,0,204
 not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],195,P,195,0
-not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",133,U,133,0
+not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",134,U,134,0
 not hint-able,5,other: # type=scalar expected=fp,127,P/V,98,29
 not hint-able,6,unresolved_symbol: unresolved extern or call binding,110,P,0,110
 not hint-able,7,pointer_provenance: Possibly NULL pointer passed to trusted arg#,90,P/WK,90,0
