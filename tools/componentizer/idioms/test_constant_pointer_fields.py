@@ -45,7 +45,7 @@ target triple = "bpf"
  for n in cases:
   body=after.split('@read_'+n+'(',1)[1].split('\n}',1)[0]
   assert ('load ' not in body)==(n in accepted),(n,body)
- assert stats==dict(pointer_table_loads=3,integer_table_loads=0,finite_global_reads=0,functions=3),stats
+ assert stats==dict(pointer_table_loads=3,integer_table_loads=0,finite_global_reads=0, constant_byte_copies=0,functions=3),stats
  assert not any(json.loads(run('repeat',[*base,'-S',a.out/'after.ll','-o',a.out/'twice.ll'])).values())
  normalize=lambda s:'\n'.join(s.splitlines()[1:])
  assert normalize(after)==normalize((a.out/'twice.ll').read_text())

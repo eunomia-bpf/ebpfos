@@ -112,8 +112,9 @@ def main():
            '-passes=ebpfos-constant-table-loads,verify']
     first = json.loads(run('lower', [*opt, a.out / 'source.bc', '-o', a.out / 'fixed.bc']))
     second = json.loads(run('repeat', [*opt, a.out / 'fixed.bc', '-o', a.out / 'twice.bc']))
-    assert first == dict(pointer_table_loads=3, integer_table_loads=2, finite_global_reads=1, functions=6), first
-    assert second == dict(pointer_table_loads=0, integer_table_loads=0, finite_global_reads=0, functions=0), second
+    assert first == dict(pointer_table_loads=3, integer_table_loads=2,
+                         finite_global_reads=1, constant_byte_copies=0, functions=6), first
+    assert second == dict(pointer_table_loads=0, integer_table_loads=0, finite_global_reads=0, constant_byte_copies=0, functions=0), second
     text = run('fixed-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
     twice = run('twice-ir', ['llvm-dis-18', a.out / 'twice.bc', '-o', '-'])
     assert text.splitlines()[1:] == twice.splitlines()[1:]
@@ -190,7 +191,7 @@ read:
     (a.out / 'dense-source.ll').write_text(dense)
     run('dense-assemble', ['llvm-as-18', a.out / 'dense-source.ll', '-o', a.out / 'dense-source.bc'])
     counts = json.loads(run('dense-lower', [*opt, a.out / 'dense-source.bc', '-o', a.out / 'dense-fixed.bc']))
-    assert counts == dict(pointer_table_loads=1, integer_table_loads=0, finite_global_reads=0, functions=1), counts
+    assert counts == dict(pointer_table_loads=1, integer_table_loads=0, finite_global_reads=0, constant_byte_copies=0, functions=1), counts
     dense_text = run('dense-fixed-ir', ['llvm-dis-18', a.out / 'dense-fixed.bc', '-o', '-'])
     assert 'load ptr' not in dense_text.split('@read_dense(', 1)[1].split('\n}', 1)[0]
     for name in ('mutable', 'capacity', 'padding', 'volatile'):
@@ -239,7 +240,7 @@ read:
     (a.out / 'packed-source.ll').write_text(packed_ir)
     run('packed-assemble', ['llvm-as-18', a.out / 'packed-source.ll', '-o', a.out / 'packed-source.bc'])
     counts = json.loads(run('packed-lower', [*opt, a.out / 'packed-source.bc', '-o', a.out / 'packed-fixed.bc']))
-    assert counts == dict(pointer_table_loads=0, integer_table_loads=4, finite_global_reads=0, functions=4), counts
+    assert counts == dict(pointer_table_loads=0, integer_table_loads=4, finite_global_reads=0, constant_byte_copies=0, functions=4), counts
     packed_text = run('packed-fixed-ir', ['llvm-dis-18', a.out / 'packed-fixed.bc', '-o', '-'])
     for bits in packed_values:
         body = packed_text.split(f'@read_packed_{bits}(', 1)[1].split('\n}', 1)[0]
@@ -248,7 +249,7 @@ read:
     for name in ('capacity', 'partial', 'volatile', 'atomic'):
         assert 'load ' in packed_text.split(f'@packed_keep_{name}_read(', 1)[1].split('\n}', 1)[0], name
     counts = json.loads(run('packed-repeat', [*opt, a.out / 'packed-fixed.bc', '-o', a.out / 'packed-twice.bc']))
-    assert counts == dict(pointer_table_loads=0, integer_table_loads=0, finite_global_reads=0, functions=0)
+    assert counts == dict(pointer_table_loads=0, integer_table_loads=0, finite_global_reads=0, constant_byte_copies=0, functions=0)
     libraries = []
     for label in ('packed-source', 'packed-fixed'):
         run(label + '-host-object', ['llc-18', '-mtriple=x86_64-pc-linux-gnu',

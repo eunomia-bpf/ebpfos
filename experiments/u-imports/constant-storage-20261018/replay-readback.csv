@@ -1,0 +1,5 @@
+kind,scope,checked,result
+complete raw loader triplets,results/u-constant-storage-20261018/pilot-load/kvm/pilot-load.tar.gz,15,pass
+complete raw loader triplets,results/u-constant-storage-20261018/class-load/kvm/class-load.tar.gz,1,pass
+source/object/authority hashes and re-attributed verdicts,complete scoped class and controls,31,pass
+original source hashes,both arms including compiler refusals,1576,pass

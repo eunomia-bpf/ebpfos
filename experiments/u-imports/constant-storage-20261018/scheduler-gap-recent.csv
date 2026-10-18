@@ -1,0 +1,377 @@
+function,cause,owner,evidence
+___migrate_enable,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+___task_rq_lock,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,saved WK census
+__accumulate_pelt_segments,admitted or not checked without link receipt,RT,saved WK census
+__balance_callbacks,other: pointer store: destination is not writable,V,saved WK census
+__bpf_trace_ipi_send_cpu,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_ipi_send_cpumask,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_pelt_cfs_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_pelt_dl_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_pelt_hw_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_pelt_irq_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_pelt_rt_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_pelt_se_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_compute_energy_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_cpu_capacity_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_dl_replenish_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_dl_server_start_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_dl_server_stop_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_dl_throttle_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_dl_update_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_entry_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_exit_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_kthread_stop,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_kthread_stop_ret,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_kthread_work_execute_end,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_kthread_work_execute_start,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_kthread_work_queue_work,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_migrate_task,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_overutilized_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_pi_setprio,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_prepare_exec,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_process_exec,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_process_exit,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_process_fork,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_process_template,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_process_wait,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_set_need_resched_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_stat_runtime,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_switch,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_update_nr_running_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_util_est_cfs_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_util_est_se_tp,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_wake_idle_without_ipi,admitted or not checked without link receipt,RT,saved WK census
+__bpf_trace_sched_wakeup_template,admitted or not checked without link receipt,RT,saved WK census
+__dequeue_entity,other: pointer store: stored value is untrusted or expired,V,saved WK census
+__dl_server_attach_root,ownership: # must be referenced or trusted,U,saved WK census
+__do_trace_cpu_idle,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_ipi_send_cpu,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+__do_trace_pelt_cfs_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_pelt_cfs_tp.4967,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_pelt_dl_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_pelt_rt_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_pelt_se_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_cpu_capacity_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_dl_replenish_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_dl_server_start_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_dl_server_stop_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_dl_throttle_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_dl_update_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_entry_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_exit_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_migrate_task,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_pi_setprio,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_set_need_resched_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_set_state_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_stat_runtime,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_switch,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_update_nr_running_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_util_est_cfs_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_util_est_se_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_wait_task,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_wake_idle_without_ipi,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_wakeup,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_wakeup_new,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__do_trace_sched_waking,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__enqueue_entity,other: arg2 expected pointer to func,V,saved WK census
+__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,saved WK census
+__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,saved WK census
+__initstub__kmod_build_utility__840_950_schedutil_gov_init1,admitted or not checked without link receipt,RT,saved WK census
+__initstub__kmod_core__1269_8858_migration_initearly,admitted or not checked without link receipt,RT,saved WK census
+__migrate_task,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+__pick_first_entity,admitted or not checked without link receipt,RT,saved WK census
+__pick_last_entity,admitted or not checked without link receipt,RT,saved WK census
+__pick_root_entity,admitted or not checked without link receipt,RT,saved WK census
+__probestub_sched_compute_energy_tp,admitted or not checked without link receipt,RT,saved WK census
+__resched_curr,ownership: # must be referenced or trusted,U,saved WK census
+__sched_balance_update_blocked_averages,ownership: # must be referenced or trusted,U,saved WK census
+__sched_fork,other: # is not a scalar,V,saved WK census
+__setscheduler_class,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,saved WK census
+__traceiter_ipi_send_cpu,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+__traceiter_ipi_send_cpumask,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+__traceiter_pelt_cfs_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_pelt_dl_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_pelt_hw_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_pelt_irq_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_pelt_rt_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_pelt_se_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_compute_energy_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_cpu_capacity_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_dl_replenish_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_dl_server_start_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_dl_server_stop_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_dl_throttle_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_dl_update_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_entry_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_exit_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_kthread_stop,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_kthread_stop_ret,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_kthread_work_execute_end,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+__traceiter_sched_kthread_work_execute_start,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_kthread_work_queue_work,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_migrate_task,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_overutilized_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_pi_setprio,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_prepare_exec,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_process_exec,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_process_exit,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_process_fork,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_process_free,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_process_wait,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_set_need_resched_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_set_state_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_stat_runtime,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_switch,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_update_nr_running_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_util_est_cfs_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_util_est_se_tp,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_wait_task,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_wake_idle_without_ipi,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_wakeup,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_wakeup_new,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__traceiter_sched_waking,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__var_waitqueue,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,saved WK census
+__wait_on_bit,admitted or not checked without link receipt,RT,saved WK census
+__wake_up,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+__wake_up_bit,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__wake_up_common,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+__wake_up_common_lock,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+__wake_up_locked,pointer_provenance: Possibly NULL pointer passed to trusted arg4,V,saved WK census
+__wake_up_locked_key,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+__wake_up_locked_sync_key,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+__wake_up_on_current_cpu,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+__wake_up_pollfree,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+__wake_up_sync,pointer_provenance: Possibly NULL pointer passed to trusted arg4,V,saved WK census
+__wake_up_sync_key,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+__x64_sys_nice,ownership: # must be referenced or trusted,U,saved WK census
+__x64_sys_sched_rr_get_interval,other: # type=scalar expected=fp,V,saved WK census
+_raw_spin_rq_lock_irqsave,admitted or not checked without link receipt,RT,saved WK census
+_sched_setscheduler,other: # type=scalar expected=fp,V,saved WK census
+_task_rq_lock,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,saved WK census
+active_load_balance_cpu_stop,memory_bounds: access beyond BTF type bounds,V,saved WK census
+alloc_sched_domains,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),V,saved WK census
+asym_cpu_capacity_scan,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,saved WK census
+attach_entity_load_avg,memory_bounds: access beyond BTF type bounds,V,saved WK census
+autoremove_wake_function,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+balance_callbacks,other: pointer store: destination is not writable,V,saved WK census
+balance_push,other: pointer store: destination is not writable,V,saved WK census
+bit_waitqueue,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,saved WK census
+can_nice,ownership: # must be referenced or trusted,U,saved WK census
+cpu_curr_snapshot,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),V,saved WK census
+cpu_idle_poll,admitted or not checked without link receipt,RT,saved WK census
+cpu_util,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,saved WK census
+cpudl_cleanup,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,saved WK census
+cpudl_find,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,saved WK census
+cpudl_heapify_up,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,V,saved WK census
+cpudl_init,btf_metadata: pointer store: stored value is not a BTF pointer,V,saved WK census
+cpufreq_add_update_util_hook,btf_metadata: pointer store: stored value is not a BTF pointer,V,saved WK census
+cpufreq_default_governor,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,saved WK census
+cpupri_cleanup,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+cpupri_find_fitness,verifier_limit: The sequence of # jumps is too complex.,U,saved WK census
+cpupri_init,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",V,saved WK census
+cpupri_set,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+dattrs_equal,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+default_wake_function,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+dequeue_pushable_dl_task,other: pointer store: destination is not writable,V,saved WK census
+dequeue_pushable_task,other: # is ptr_<type> invalid negative access: off=-#,V,saved WK census
+dequeue_task,admitted or not checked without link receipt,RT,this scoped comparison
+destroy_sched_domain,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,saved WK census
+destroy_sched_domains_rcu,other: # is ptr_<type> invalid negative access: off=-#,V,saved WK census
+detach_entity_load_avg,memory_bounds: access beyond BTF type bounds,V,saved WK census
+detach_task,ownership: # must be referenced or trusted,U,saved WK census
+dirty_sched_domain_sysctl,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+dl_add_task_root_domain,ownership: # must be referenced or trusted,U,saved WK census
+dl_bw_manage,ownership: # must be referenced or trusted,U,saved WK census
+dl_cpuset_cpumask_can_shrink,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,saved WK census
+dl_rq_change_utilization,ownership: # must be referenced or trusted,U,saved WK census
+dl_server_apply_params,ownership: # must be referenced or trusted,U,saved WK census
+dl_server_init,btf_metadata: pointer store: stored value is not a BTF pointer,V,saved WK census
+dl_server_start,ownership: # must be referenced or trusted,U,saved WK census
+dl_server_update,ownership: # must be referenced or trusted,U,saved WK census
+dl_server_update_idle,ownership: # must be referenced or trusted,U,saved WK census
+do_set_cpus_allowed,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,saved WK census
+do_task_dead,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+dump_cpu_task,ownership: # must be referenced or trusted,U,saved WK census
+dup_user_cpus_ptr,ownership: # must be referenced or trusted,U,saved WK census
+enqueue_pushable_dl_task,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+enqueue_pushable_task,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+enqueue_top_rt_rq,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,saved WK census
+entity_lag,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,saved WK census
+fair_server_pick_task,admitted or not checked without link receipt,RT,saved WK census
+find_get_task,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,saved WK census
+finish_task_switch,ownership: # must be referenced or trusted,U,saved WK census
+free_asym_cap_entry,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,saved WK census
+free_rootdomain,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,saved WK census
+free_sched_domains,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+get_avenrun,admitted or not checked without link receipt,RT,saved WK census
+get_next_freq,ownership: # must be referenced or trusted,U,saved WK census
+get_push_task,other: pointer store: destination is not writable,V,saved WK census
+housekeeping_affine,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+housekeeping_any_cpu,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+housekeeping_cpumask,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+housekeeping_test_cpu,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+housekeeping_update,ownership: # must be referenced or trusted,U,saved WK census
+idle_inject_timer_fn,admitted or not checked without link receipt,RT,saved WK census
+idle_task,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),V,saved WK census
+inactive_task_timer,other: # is ptr_<type> invalid negative access: off=-#,V,saved WK census
+init_defrootdomain,admitted or not checked without link receipt,RT,saved WK census
+init_dl_entity,other: arg1 expected pointer to func,V,saved WK census
+init_entity_runnable_average,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,V,saved WK census
+init_sched_dl_class,admitted or not checked without link receipt,RT,saved WK census
+init_sched_fair_class,btf_metadata: pointer store: stored value is not a BTF pointer,V,saved WK census
+init_sched_rt_class,admitted or not checked without link receipt,RT,this scoped comparison
+init_wait_entry,btf_metadata: pointer store: incompatible BTF pointee,V,saved WK census
+init_wait_var_entry,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+kick_process,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,saved WK census
+local_clock_noinstr,admitted or not checked without link receipt,RT,saved WK census
+migrate_disable,admitted or not checked without link receipt,RT,saved WK census
+migrate_enable,admitted or not checked without link receipt,RT,saved WK census
+migrate_task_rq_dl,ownership: # must be referenced or trusted,U,saved WK census
+min_vruntime_cb_rotate,admitted or not checked without link receipt,RT,saved WK census
+move_queued_task,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,saved WK census
+move_queued_task_locked,admitted or not checked without link receipt,RT,saved WK census
+perf_trace_ipi_send_cpu,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+perf_trace_ipi_send_cpumask,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+perf_trace_sched_kthread_stop,other: # type=scalar expected=fp,V,saved WK census
+perf_trace_sched_kthread_stop_ret,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,saved WK census
+perf_trace_sched_kthread_work_execute_end,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,saved WK census
+perf_trace_sched_kthread_work_execute_start,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,saved WK census
+perf_trace_sched_kthread_work_queue_work,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,saved WK census
+perf_trace_sched_migrate_task,other: # type=scalar expected=fp,V,saved WK census
+perf_trace_sched_pi_setprio,other: # type=scalar expected=fp,V,saved WK census
+perf_trace_sched_prepare_exec,other: # type=scalar expected=fp,V,saved WK census
+perf_trace_sched_process_exec,other: # type=scalar expected=fp,V,saved WK census
+perf_trace_sched_process_exit,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,saved WK census
+perf_trace_sched_process_fork,other: # type=scalar expected=fp,V,saved WK census
+perf_trace_sched_process_template,other: # type=scalar expected=fp,V,saved WK census
+perf_trace_sched_process_wait,other: kernel function strlen args## pointer type INT char is not supported,V,saved WK census
+perf_trace_sched_stat_runtime,other: # type=scalar expected=fp,V,saved WK census
+perf_trace_sched_switch,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,saved WK census
+perf_trace_sched_wake_idle_without_ipi,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,saved WK census
+pick_earliest_pushable_dl_task,admitted or not checked without link receipt,RT,saved WK census
+pick_next_pushable_dl_task,admitted or not checked without link receipt,RT,saved WK census
+pick_next_pushable_task,admitted or not checked without link receipt,RT,saved WK census
+pick_next_task_fair,admitted or not checked without link receipt,RT,saved WK census
+pick_task_dl,memory_bounds: access beyond BTF type bounds,V,saved WK census
+pick_task_fair,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,saved WK census
+pick_task_idle,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),V,saved WK census
+pick_task_rt,admitted or not checked without link receipt,RT,saved WK census
+pick_task_stop,admitted or not checked without link receipt,RT,saved WK census
+push_cpu_stop,other: arg1 expected pointer to func,V,saved WK census
+put_prev_set_next_task,other: pointer store: stored value is untrusted or expired,V,saved WK census
+put_prev_task_fair,ownership: # must be referenced or trusted,U,saved WK census
+put_prev_task_stop,ownership: # must be referenced or trusted,U,saved WK census
+rate_limit_us_store,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,saved WK census
+release_user_cpus_ptr,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,saved WK census
+remove_entity_load_avg,other: # is ptr_<type> invalid negative access: off=-#,V,saved WK census
+remove_wait_queue,btf_metadata: pointer store: stored value is not a BTF pointer,V,saved WK census
+replenish_dl_new_period,admitted or not checked without link receipt,RT,saved WK census
+requeue_task_rt,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,saved WK census
+rq_attach_root,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+rq_offline_rt,other: pointer store: destination is not writable,V,saved WK census
+rt_mutex_setprio,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,V,saved WK census
+running_clock,admitted or not checked without link receipt,RT,saved WK census
+sched_balance_find_dst_cpu,no_diagnostic,V,saved WK census
+sched_balance_rq,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,saved WK census
+sched_balance_softirq,other: pointer store: destination is not writable,V,saved WK census
+sched_change_begin,other: pointer store: stored value is untrusted or expired,V,saved WK census
+sched_change_end,pointer_provenance: # invalid mem access 'scalar',V,saved WK census
+sched_clock_init,admitted or not checked without link receipt,RT,saved WK census
+sched_cpu_activate,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+sched_cpu_deactivate,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+sched_cpu_wait_empty,admitted or not checked without link receipt,RT,saved WK census
+sched_debug_setup,admitted or not checked without link receipt,RT,saved WK census
+sched_dl_global_validate,other: pointer store: destination is not writable,V,saved WK census
+sched_dl_overflow,ownership: # must be referenced or trusted,U,saved WK census
+sched_exec,other: arg1 expected pointer to func,V,saved WK census
+sched_fork,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,saved WK census
+sched_idle_set_state,btf_metadata: pointer store: stored value is not a BTF pointer,V,saved WK census
+sched_init_dl_servers,pointer_provenance: # tried to subtract pointer from scalar,V,saved WK census
+sched_init_domains,ownership: # must be referenced or trusted,U,saved WK census
+sched_init_granularity,admitted or not checked without link receipt,RT,saved WK census
+sched_put_rd,other: arg1 expected pointer to func,V,saved WK census
+sched_set_normal,admitted or not checked without link receipt,RT,saved WK census
+sched_setattr,admitted or not checked without link receipt,RT,saved WK census
+sched_setattr_nocheck,admitted or not checked without link receipt,RT,saved WK census
+sched_ttwu_pending,other: # is ptr_<type> invalid negative access: off=-#,V,saved WK census
+sched_update_asym_prefer_cpu,other: pointer store: destination is not writable,V,saved WK census
+sched_use_asym_prio,other: # type=scalar expected=fp,V,saved WK census
+schedule_tail,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,saved WK census
+select_idle_core,admitted or not checked without link receipt,RT,saved WK census
+select_task_rq_fair,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+set_cpus_allowed_force,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+set_cpus_allowed_ptr,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+set_load_weight,memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,V,saved WK census
+set_next_task_fair,ownership: # must be referenced or trusted,U,saved WK census
+set_preempt_buddy,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,saved WK census
+set_rq_offline,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+set_rq_online,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+set_sched_topology,admitted or not checked without link receipt,RT,saved WK census
+set_task_max_allowed_capacity,memory_bounds: access beyond BTF type bounds,V,saved WK census
+setup_new_dl_entity,other: # is ptr_<type> invalid negative access: off=-#,V,saved WK census
+show_state_filter,memory_bounds: access beyond BTF type bounds,V,saved WK census
+splice_balance_callbacks,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),V,saved WK census
+start_dl_timer,other: # is ptr_<type> invalid negative access: off=-#,V,saved WK census
+sugov_irq_work,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,saved WK census
+sugov_kthread_stop,ownership: # must be referenced or trusted,U,saved WK census
+sugov_limits,other: # cannot write into rdonly_untrusted_mem,V,saved WK census
+sugov_should_update_freq,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+sugov_start,other: # cannot write into rdonly_untrusted_mem,V,saved WK census
+sugov_stop,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+sugov_tunables_free,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,saved WK census
+sugov_work,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,saved WK census
+swake_up_all,btf_metadata: pointer store: stored value is not a BTF pointer,V,saved WK census
+swake_up_locked,other: # is ptr_<type> invalid negative access: off=-#,V,saved WK census
+switched_from_fair,ownership: # must be referenced or trusted,U,saved WK census
+task_call_func,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+task_contending,other: # is ptr_<type> invalid negative access: off=-#,V,saved WK census
+task_non_contending,ownership: # must be referenced or trusted,U,saved WK census
+task_rq_unlock,admitted or not checked without link receipt,RT,"preceding U kernel-storage comparison, same runtime358 image"
+task_rq_unlock.4934,admitted or not checked without link receipt,RT,"preceding U kernel-storage comparison, same runtime358 image"
+task_tick_fair,ownership: # must be referenced or trusted,U,saved WK census
+thread_group_cputime,pointer_provenance: # invalid mem access 'scalar',V,saved WK census
+thread_group_cputime_adjusted,ownership: # must be referenced or trusted,U,saved WK census
+tl_cls_mask,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,saved WK census
+tl_mc_mask,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,saved WK census
+tl_pkg_mask,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,saved WK census
+tl_smt_mask,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,saved WK census
+trace_cpu_idle,admitted or not checked without link receipt,RT,saved WK census
+trace_event_raw_event_ipi_send_cpu,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+trace_event_raw_event_ipi_send_cpumask,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+trace_event_raw_event_sched_kthread_stop,other: # type=scalar expected=fp,V,saved WK census
+trace_event_raw_event_sched_kthread_stop_ret,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+trace_event_raw_event_sched_kthread_work_execute_end,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+trace_event_raw_event_sched_kthread_work_execute_start,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+trace_event_raw_event_sched_kthread_work_queue_work,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+trace_event_raw_event_sched_migrate_task,other: # type=scalar expected=fp,V,saved WK census
+trace_event_raw_event_sched_pi_setprio,other: # type=scalar expected=fp,V,saved WK census
+trace_event_raw_event_sched_prepare_exec,other: # type=scalar expected=fp,V,saved WK census
+trace_event_raw_event_sched_process_exec,other: # type=scalar expected=fp,V,saved WK census
+trace_event_raw_event_sched_process_exit,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+trace_event_raw_event_sched_process_fork,other: # type=scalar expected=fp,V,saved WK census
+trace_event_raw_event_sched_process_template,other: # type=scalar expected=fp,V,saved WK census
+trace_event_raw_event_sched_process_wait,other: kernel function strlen args## pointer type INT char is not supported,V,saved WK census
+trace_event_raw_event_sched_stat_runtime,other: # type=scalar expected=fp,V,saved WK census
+trace_event_raw_event_sched_switch,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+trace_event_raw_event_sched_wake_idle_without_ipi,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+trace_event_raw_event_sched_wakeup_template,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census
+update_curr,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,saved WK census
+update_curr_common,ownership: # must be referenced or trusted,U,saved WK census
+update_curr_dl,ownership: # must be referenced or trusted,U,saved WK census
+update_curr_dl_se,other: negative offset trusted_ptr_ ptr # off=-# disallowed,V,saved WK census
+update_curr_rt,ownership: # must be referenced or trusted,U,saved WK census
+update_group_capacity,other: pointer store: destination is not writable,V,saved WK census
+update_load_avg,memory_bounds: access beyond BTF type bounds,V,saved WK census
+update_protect_slice,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,saved WK census
+update_se,other: pointer store: destination is not writable,V,saved WK census
+var_wake_function,other: # is ptr_<type> invalid negative access: off=-#,V,saved WK census
+wait_bit_init,admitted or not checked without link receipt,RT,saved WK census
+wait_for_common,btf_metadata: pointer store: stored value is not a BTF pointer,V,saved WK census
+wait_for_common_io,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,saved WK census
+wake_bit_function,other: # is ptr_<type> invalid negative access: off=-#,V,saved WK census
+wake_up_bit,pointer_provenance: # pointer arithmetic with <<= operator prohibited,V,saved WK census
+wake_up_q,other: pointer store: destination is not writable,V,saved WK census
+wake_up_var,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,saved WK census
+wakeup_preempt,other: pointer store: stored value is untrusted or expired,V,saved WK census
+wakeup_preempt_dl,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,saved WK census
+woken_wake_function,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,saved WK census

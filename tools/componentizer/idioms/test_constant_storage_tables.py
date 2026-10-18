@@ -108,7 +108,7 @@ define i32 @keep_unaligned_constant(i64 %i) {
     run('assemble', ['llvm-as-18', a.out / 'source.ll', '-o', a.out / 'source.bc'])
     lower = ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()), '-passes=ebpfos-constant-table-loads,verify']
     counts = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'fixed.bc']))
-    assert counts == dict(pointer_table_loads=0, integer_table_loads=11, finite_global_reads=0, functions=11), counts
+    assert counts == dict(pointer_table_loads=0, integer_table_loads=11, finite_global_reads=0, constant_byte_copies=0, functions=11), counts
     after = run('fixed-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
     for name in ['unsized_view', 'masked_predicate']:
         body = after.split('@' + name + '(', 1)[1].split('\n}', 1)[0]

@@ -24,6 +24,29 @@ passes leave generated program storage alone. The
 record six admitted named bodies, one admitted complete graph and zero new
 links; five real tracing callees retain their argument-contract rejection.
 
+Fixed, nonvolatile `memcpy` operations can materialize initialized integer
+bytes directly at their original destination. The complete source GEP chain
+must have a constant byte displacement into one definitive, immutable,
+non-TLS allocation in address space zero. Every byte in the copied range is
+resolved through the actual array strides and record offsets. Padding,
+undefined or poison bytes, pointer representations and partial-byte integer
+types do not supply values, even inside a zero aggregate. A range may cross
+initialized integer fields or select part of an integer; its bytes follow
+the target's endianness. Mutable, interposable, externally initialized,
+volatile, dynamic and unsupported-address-space transfers retain their
+source operations. The existing inline-copy ceiling is 1,024 bytes; larger
+transfers keep the memory/loop path. This is a compiler expansion limit,
+not a changed verifier budget.
+
+`constant_copy_bytes.h` emits scalar stores covering precisely the original
+destination range, with its alignment, debug location and applicable alias
+metadata. It adds no map allocation, pointer fact, field invariant or runtime
+check. Every other use of the original source allocation still requires its
+real kernel binding. Destination authority and stored-value checks run as
+usual on the resulting stores. The
+[scoped storage comparison](../../experiments/u-imports/constant-storage-20261018/analysis.md)
+records the complete class and its independent native/compiled controls.
+
 Packed integer results retain the initializer's actual unsigned maximum.
 When it is below the type's full range, the compiler emits an identity
 remainder by `maximum + 1`; every packed lane, including fallback lanes,

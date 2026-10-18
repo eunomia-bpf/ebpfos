@@ -1,0 +1,3 @@
+function,module,status,stage,reason,diagnostic
+init_sched_rt_class,kernel/sched,native,emit,native-entry: outside_live_core_text,{}
+dequeue_task,kernel/sched,native,emit,native-entry: no_entry_trace_site,{}
