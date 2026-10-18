@@ -1,0 +1,18 @@
+role,path,bytes,sha256
+tested-source,/workspaces/repository/tools/componentizer/component_link/atomic_rcu_regions.h,10855,2ae3cc56a69576cc478fe6153ad2418808378a85f837f01e25d3c584e4759b49
+tested-source,/workspaces/repository/tools/componentizer/component_link/compiler_rcu_scopes.h,4751,3a8b1bbd2ae6677031f39d71e9bc461e0d2a746c210b4ae3c4e6faf098cdb3fc
+tested-source,/workspaces/repository/tools/componentizer/component_link/retained_rcu_scopes.h,4942,3c30ce34e49fc437f0acb28fdaa779dfd0bed10c856e6ca6cec9ce3235de2faa
+tested-source,/workspaces/repository/tools/componentizer/component_link/test_atomic_rcu_regions.cpp,7352,9b00b0de60160c117c5764b1e9b84286eba917b14f54f1cf7c91f4742b075cb9
+tested-source,/workspaces/repository/tools/componentizer/component_link/test_compiler_rcu_scopes.cpp,4847,60abc099ffbd08b3549e5dbda992fc7baad34895ca6240e53f99d64bac48de86
+tested-source,/workspaces/repository/tools/componentizer/component_link/test_retained_rcu_scopes.cpp,5042,bfac81087e408dab48f538ade3df7d8eafc59564e5e9d9dabfc4904c5bafad59
+retained L1 BTF/ELF,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+retained L1 boot,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+frozen code generator,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/bpf-codegen,65112,7af8b7ce51f5a91cb5f31d89004bde200f48cb31810faf56ce8abdeb44882e65
+frozen dependency reader,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/units,1064712,ab239f61e79a49aab1296153720b7cf7133c70519bcb3ed7a28898f837504308
+stock driver construction,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/driver,2215144,71c1d72e3098abf2466a6c2a1ef3056c2badab1c777e9f0a3b40ab11b92bf448
+actual loader,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+before replay,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/retained-rcu/replay-before,106640,a9b559afd4ecf60b4058d666c1c9233e9b1c2a34fbdbf19281738e757e5cf027
+after replay,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/retained-rcu/replay-after,133304,61a8160628fceb11952fc144e3b30ef20bc689685ee0263d4b5e59c25674ea97
+production plugin,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/retained-rcu/subprograms.so,790512,52cef048ff158a5d817e8d1e735417a4174dbf36fc5fa0038fa002a878c1f7b4
+userspace differential,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/retained-rcu/family,794824,7ffcbb52daa2897fc7280b11fbd5fd72d53135124e2fc470f31c0e41922ce9f0
+source field table,/workspaces/repository/results/p-retained-rcu-20261018/before/field-authority.tsv.gz,1959711,846a31abe408c01c793bc6bbc040d80debf4f68ce700996abdb86603e27b9e5e

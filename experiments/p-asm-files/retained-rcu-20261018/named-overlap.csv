@@ -1,0 +1,7 @@
+id,function,already_linked,scheduler,BusyBox,new_linked_name
+4795,prepare_to_wait_exclusive,True,True,False,False
+4798,prepare_to_swait_exclusive,True,True,False,False
+4799,prepare_to_swait_event,True,True,True,False
+4802,finish_wait,True,True,True,False
+4817,finish_swait,True,True,True,False
+4832,add_wait_queue_exclusive,True,True,False,False

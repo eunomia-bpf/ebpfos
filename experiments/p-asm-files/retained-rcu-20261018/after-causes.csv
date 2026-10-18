@@ -1,0 +1,7 @@
+stop,functions
+admitted,6
+pointer store: stored value is not a BTF pointer,4
+same insn cannot be used with different pointers,4
+terminal effect cannot be used inside bpf_rcu_read_lock-ed region,3
+R1 must be referenced or trusted,2
+"write into map forbidden, value_size=4 off=0 size=1",1

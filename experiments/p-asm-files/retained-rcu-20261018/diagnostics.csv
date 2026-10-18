@@ -1,0 +1,5 @@
+attempt,result
+replay complete lowering pipeline on retained BPF input,invalid replay phase: native inline target/x86 assembly failures;not used for credited delta
+first direct-codegen candidate,17 units expose missing native call witness on new stock unlock;all source remains retained;not KVM success credit
+initial host controls,namespace/incomplete Module header and explicit unknown-memory serialization controls corrected;raw failures retained
+saved-admission candidate,one extra cold unlock in tracefs_alloc_inode;fresh paired KVM admits both arms

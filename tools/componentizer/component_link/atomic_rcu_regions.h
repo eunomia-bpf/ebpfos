@@ -3,6 +3,7 @@
 #include "../btf_image.h"
 #include "../native_set/call_witness.h"
 #include "compiler_rcu_scopes.h"
+#include "retained_rcu_scopes.h"
 #include "llvm/IR/CFG.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -165,6 +166,15 @@ inline unsigned retainAtomicRcuRegions(llvm::Module &module,const char *path) {
       markCompilerRcu(*builder.CreateCall(unlock),scopes[object],false);
     }
     function.addFnAttr("ebpfos.atomic.rcu.regions");affected.insert(&function);
+  }
+  // Extraction may retain terminal operations emitted by an older producer,
+  // before per-call scope identities existed. Validate their native atomic
+  // boundaries, then apply the same cleanup used for newly emitted checks.
+  for(Function &function:module)if(!function.isDeclaration() &&
+      function.hasFnAttribute("ebpfos.atomic.rcu.regions")) {
+    unsigned markers=recoverRetainedRcuScopes(function,effect);
+    unsigned exits=closeRetainedRcuTerminals(function);
+    if(markers || exits) {count+=exits ? exits:1;affected.insert(&function);}
   }
   // RCU calls synchronize and touch current-task state. Inferred ordinary
   // memory/nosync promises must not hide those new effects from later code

@@ -1,0 +1,3 @@
+role,path,bytes,sha256,regular_files_checked,symlinks_checked
+p-retained-rcu-20261018,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/retained-rcu-output.tar.gz,33637566,8b3ff68f37bef10465c8f2e2c449f912679d8ec2f1d17fa6bdacb1a3aeba9512,1212,0
+retained-rcu,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/retained-rcu-replay.tar.gz,28538505,3b635ca48585af1bad59c18e23dcd96eb18840dc20b237f17708527338a29127,1845,438

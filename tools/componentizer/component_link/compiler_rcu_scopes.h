@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../native_set/call_witness.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/CFG.h"
@@ -83,6 +84,12 @@ inline bool closeCompilerRcuBeforeTerminal(llvm::IRBuilder<> &builder) {
   }
   if(!target.seen || target.invalid || !target.scope)return false;
   auto *call=builder.CreateCall(unlock);
+  // Retained imports already carry the checked zero-argument stock ABI on
+  // their declaration. Preserve it on the new edge as well: dependency
+  // discovery must not turn this ordinary stock call into outside BPF support.
+  if(auto *record=unlock->getMetadata("ebpfos.native.entry");
+      ebpfos::native_set::nativeCallKey(record))
+    ebpfos::native_set::markNativeCall(*call,record);
   markCompilerRcu(*call,target.scope,false);
   return true;
 }

@@ -1,0 +1,21 @@
+id,function,before_rc,before_admitted,before_stop,after_rc,after_admitted,after_stop,advanced,new_in_recipe,lost
+4789,swake_up_all,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,False,False,False
+4794,remove_wait_queue,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-13,False,pointer store: stored value is not a BTF pointer,True,False,False
+4795,prepare_to_wait_exclusive,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,0,True,,True,True,False
+4796,prepare_to_wait_event,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,False,same insn cannot be used with different pointers,True,False,False
+4797,prepare_to_wait,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,False,same insn cannot be used with different pointers,True,False,False
+4798,prepare_to_swait_exclusive,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,0,True,,True,True,False
+4799,prepare_to_swait_event,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,0,True,,True,True,False
+4802,finish_wait,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,0,True,,True,True,False
+4817,finish_swait,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,0,True,,True,True,False
+4831,add_wait_queue_priority,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,False,same insn cannot be used with different pointers,True,False,False
+4832,add_wait_queue_exclusive,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,0,True,,True,True,False
+4833,add_wait_queue,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,False,same insn cannot be used with different pointers,True,False,False
+6796,cpu_stop_queue_work,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,False,R1 must be referenced or trusted,True,False,False
+10445,perf_addr_filters_splice,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-13,False,pointer store: stored value is not a BTF pointer,True,False,False
+12306,purge_fragmented_block,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-13,False,pointer store: stored value is not a BTF pointer,True,False,False
+14262,pin_kill,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,False,False,False
+17842,__proc_set_tty,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,False,R1 must be referenced or trusted,True,False,False
+18693,bus_sort_breadthfirst,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,False,False,False
+18933,devres_node_remove,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-13,False,"write into map forbidden, value_size=4 off=0 size=1",True,False,False
+18935,attribute_container_unregister,-22,False,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-13,False,pointer store: stored value is not a BTF pointer,True,False,False

@@ -11,7 +11,7 @@ int main() {
       "nested","wrong-release","merge","diamond","loop","loop-conflict",
       "dead","unmarked-unlock","missing-owner","wrong-section","wrong-type",
       "wrong-direction","malformed-marker","independent-scope","two-scopes",
-      "unconnected","unterminated"}) {
+      "unconnected","unterminated","native-witness"}) {
     LLVMContext context;SMDiagnostic error;
     std::string lock="call void @bpf_rcu_read_lock()\n";
     std::string unlock="call void @bpf_rcu_read_unlock()\n";
@@ -37,6 +37,12 @@ int main() {
     if(mode!="missing-owner")function->addFnAttr("ebpfos.atomic.rcu.regions");
     if(mode=="wrong-section")module->getFunction("bpf_rcu_read_unlock")->setSection(".text");
     if(mode=="wrong-type")module->getFunction("bpf_rcu_read_unlock")->setCallingConv(CallingConv::Fast);
+    if(mode=="native-witness") {
+      auto *name=MDString::get(context,"bpf_rcu_read_unlock");
+      module->getFunction("bpf_rcu_read_unlock")->setMetadata("ebpfos.native.entry",
+          MDNode::get(context,{name,name,ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),123)),
+              ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),124))}));
+    }
     auto *scope=MDNode::getDistinct(context,{}),*other=MDNode::getDistinct(context,{});
     unsigned acquires=0;
     for(BasicBlock &block:*function)for(Instruction &instruction:block)
@@ -57,17 +63,18 @@ int main() {
     unsigned original=function->getInstructionCount();
     bool changed=component_link::closeCompilerRcuBeforeTerminal(builder);
     bool expected=mode=="active" || mode=="diamond" || mode=="loop" ||
-        mode=="two-scopes" || mode=="unterminated";
+        mode=="two-scopes" || mode=="unterminated" || mode=="native-witness";
     assert(changed==expected);
     assert(function->getInstructionCount()==original+unsigned(expected));
     if(expected) {
       auto *call=dyn_cast<CallInst>(end ? end->getPrevNode() : &block->back());assert(call);
       assert(call->getCalledFunction()->getName()=="bpf_rcu_read_unlock");
+      if(mode=="native-witness")assert(ebpfos::native_set::checkedNativeCall(*call));
       assert(!component_link::closeCompilerRcuBeforeTerminal(builder));
     }
     if(!end)builder.CreateUnreachable();
     assert(!verifyModule(*module,&errs()));
     outs()<<mode<<','<<changed<<'\n';++count;
   }
-  assert(count==22);
+  assert(count==23);
 }
