@@ -1,16 +1,16 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1234,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,898,P
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,357,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,344,U
+native-boundary: outside original function lacks a checked native binding,1257,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,901,P
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,362,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,345,U
 ownership: # must be referenced or trusted,287,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,137,V
-other: pointer store: destination is not writable,97,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",93,V
-unresolved_symbol: unresolved extern or call binding,85,P
-other: # type=scalar expected=fp,74,V
+other: pointer store: destination is not writable,98,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",94,V
+unresolved_symbol: unresolved extern or call binding,87,P
+other: # type=scalar expected=fp,75,V
 pointer_provenance: # invalid mem access 'scalar',72,V
-offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,57,V
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,58,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),55,V
 other: # cannot write into rdonly_untrusted_mem,41,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,32,U
@@ -18,11 +18,11 @@ field_authority: pointer store: field authority missing for func## type=# off=# 
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",31,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,30,V
 codegen: unsupported argument ABI,29,V
+btf_metadata: pointer store: stored value is not a BTF pointer,28,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",28,V
-btf_metadata: pointer store: stored value is not a BTF pointer,27,V
 memory_bounds: access beyond BTF type bounds,27,V
+other: # is ptr_<type> invalid negative access: off=-#,23,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",22,V
-other: # is ptr_<type> invalid negative access: off=-#,21,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,20,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),20,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
@@ -43,16 +43,18 @@ offset_bounds: math between percpu_ptr_ pointer and register with unbounded min 
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,5,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,5,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),5,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,V
 other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,4,V
 other: math between trusted_ptr_ pointer and # is not allowed,4,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),4,V
-return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),4,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4,SC
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 assembly: typed CPU/context storage binding required,3,U
+btf_metadata: pointer store: incompatible BTF pointee,3,V
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
+no_diagnostic,3,V
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V
 other: pointer store: immediate is not a nullable null pointer,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
@@ -62,12 +64,10 @@ return_abi: At subprogram exit the register # is not a scalar value (untrusted_p
 verifier_limit: The sequence of # jumps is too complex.,3,U
 assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
-btf_metadata: pointer store: incompatible BTF pointee,2,V
 codegen: only small returns supported,2,V
 instruction: last insn is not an exit or jmp,2,U
 "memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,V
 native-reconcile: unresolved compiler packet ABI at native boundary,2,V
-no_diagnostic,2,V
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,V
 other: # pointer |= pointer prohibited,2,V
