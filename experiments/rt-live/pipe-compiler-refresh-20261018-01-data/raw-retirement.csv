@@ -1,0 +1,7 @@
+path,files,logical_bytes,evidence,reason
+results/rt-distinct-components-20261018-01/image,1024,34209445,191e9edee;967baa09d;1e2a325cb,"pushed superseded image/source outputs;active source lists,catalog,image71 and its refusal diagnostics retained"
+results/rt-pipe-imports-20261018-01/image,993,11435059,191e9edee;967baa09d;1e2a325cb,"pushed superseded image/source outputs;active source lists,catalog,image71 and its refusal diagnostics retained"
+results/rt-pipe-imports-20261018-01/pipe,1234,2543992,191e9edee;967baa09d;1e2a325cb,"pushed superseded image/source outputs;active source lists,catalog,image71 and its refusal diagnostics retained"
+results/rt-distinct-components-20261018-01/pipe-closure,1170,2852258,191e9edee;967baa09d;1e2a325cb,"pushed superseded image/source outputs;active source lists,catalog,image71 and its refusal diagnostics retained"
+results/rt-pipe-imports-20261018-01/allocation,681,4337378,191e9edee;967baa09d;1e2a325cb,"pushed superseded image/source outputs;active source lists,catalog,image71 and its refusal diagnostics retained"
+results/rt-distinct-components-20261018-01/current-task-runtime,627,4408630,191e9edee;967baa09d;1e2a325cb,"pushed superseded image/source outputs;active source lists,catalog,image71 and its refusal diagnostics retained"

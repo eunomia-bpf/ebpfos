@@ -147,3 +147,12 @@ reports from the new compiler snapshot,retaining every program source/header.
 These are logical file bytes,not a claimed physical filesystem saving.
 [Baseline retirement](pipe-compiler-refresh-20261018-01-data/imports71/retirement.csv),
 [snapshot retirement](pipe-compiler-refresh-20261018-01-data/snapshot-prune.csv).
+
+
+Publication:framework1e2a325cb,actual image71 KVM e9685e23a are pushed.
+Afterwards,the six largest inactive old RT image/source raw subtrees are
+retired;active source lists,catalog,71-image inputs and its runtime/refusal
+logs remain. The common compact reader still validates both5-entry/25-check
+cohorts after retirement. This host readback is not additional KVM execution.
+[Raw retirement](pipe-compiler-refresh-20261018-01-data/raw-retirement.csv),
+[post-retirement readback](pipe-compiler-refresh-20261018-01-data/post-retirement-readback.csv).
