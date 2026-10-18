@@ -1,16 +1,16 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,712,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,586,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,269,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,200,V
-ownership: # must be referenced or trusted,89,U
+native-boundary: outside original function lacks a checked native binding,721,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,593,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,271,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,206,V
+ownership: # must be referenced or trusted,97,U
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",56,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,52,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",50,V
 unresolved_symbol: unresolved extern or call binding,49,P
-other: pointer store: destination is not writable,31,V
+other: pointer store: destination is not writable,32,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,29,V
 other: # type=scalar expected=fp,28,V
-pointer_provenance: # invalid mem access 'scalar',27,V
+pointer_provenance: # invalid mem access 'scalar',28,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,24,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,24,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",20,V
@@ -22,20 +22,20 @@ btf_prototype: Caller passes invalid args into func## ('<symbol>'),16,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,15,V
 btf_metadata: pointer store: stored value is not a BTF pointer,14,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,14,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",13,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,12,P
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",12,V
 other: # is ptr_<type> invalid negative access: off=-#,12,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",11,V
 codegen: unsupported argument ABI,9,V
 other: pointer store: stored value is untrusted or expired,9,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,8,V
 other: # is not a scalar,7,V
+other: arg1 expected pointer to func,6,V
 codegen: BPF stack limit exceeded,5,U
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 ownership: Unreleased reference id=# alloc_insn=#,5,U
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
 assembly: pointer exchange requires source alignment and typed pointer storage,4,V
-other: arg1 expected pointer to func,4,V
 pointer_provenance: # invalid mem access '<symbol>',4,V
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
