@@ -1,0 +1,10 @@
+metric,value
+analysis_and_extract_pushed,273e20cf428a2788bb76c03006bb3f2fdd49294c
+retired_paths,61106
+allocated_path_bytes_retired,1708806144
+net_freed_bytes,not inferred from shared path allocation
+retained_payload_hashes_checked,487
+stock_admitted_objects_kept,113
+prepared_entry_pairs_kept,74
+raw_removed,results/p-binding-latest-20261018
+retained_actual_receipts,.build/p-native-binding-bulk-20261014/binding-latest-20261018/receipts.tar.gz
