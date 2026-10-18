@@ -1,0 +1,3 @@
+id,function,instructions,batch,section,source,BusyBox,source_unit_sha256,complete_source_load_admitted,prior_materialized_entry_attempt,native_symbol,native_trace_site,ABI_screen
+8795,mark_reg_graph_node,44,137,.text,kernel-src/kernel/bpf/verifier.c,False,bf2c8b4dd695b043cc4dacd214140d2237b3c65b1b0b8404cd670fc449ca2bf5,True,False,18446744071584989520,18446744071584989520,unmeasured; source and emitted entry contracts must still pass
+9155,bpf_iter_task_new,13,142,.text,kernel-src/kernel/bpf/task_iter.c,False,00792f812db5946fbe131c954a8582b9e0d3d167cd38db8b7562193840a1a961,True,False,18446744071580987360,18446744071580987364,unmeasured; source and emitted entry contracts must still pass

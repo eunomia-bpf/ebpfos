@@ -1,0 +1,3 @@
+function,offered,reason
+mark_reg_graph_node,False,emit: 1
+bpf_iter_task_new,True,
