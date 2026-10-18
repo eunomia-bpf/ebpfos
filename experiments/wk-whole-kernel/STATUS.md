@@ -29,7 +29,7 @@ All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
 [Caller repair](caller-input-replay/analysis.md):+26 own/full-load admissions of106,+3 checked links(+1VFS);10 BusyBox stops advance,0new/0regressed. [Image-variant ABI](entry-abi-refresh/analysis.md):+5links(+1VFS);3missing sites. Neither adds execution witnesses.
 
-unverified: hint-able 2,674 / not hint-able 3,201 / unknown 357; hint ceiling 2,674 additional (conditional upper bound; later stops censored). [Classification](../../docs/history/wk-runs/wk-open-image-hint-triage-20261017/analysis.md).
+unverified: hint-able 2,678 / not hint-able 3,212 / unknown 357; hint ceiling 2,678 additional (conditional upper bound; later stops censored). [Classification](../../docs/history/wk-runs/wk-open-image-hint-triage-20261017/analysis.md).
 
 Target **kernel/sched**: strict827-function cut **814 compiled /366 own /82 closure-complete**,declared native boundary satisfied. [Actual counts/kinds/delta](scheduler-bulk-bindings/analysis.md). Own gain/loss:21/1 logic,0/0 trace wrappers (compiler/image changed). **527 compiled/unlinked:330 rejected /87 not checked /110 admitted.** [Current source/entry causes](scheduler-bulk-bindings/gap/analysis.md).
 
