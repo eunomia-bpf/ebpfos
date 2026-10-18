@@ -1,17 +1,17 @@
-**5,696 completed;3,414 compiled.** [All phase classes/owners](frontier-phases.csv).
+**5,760 completed;3,455 compiled.** [All phase classes/owners](frontier-phases.csv).
 
 | Phase | Leading first stop | Functions | Owner |
 |---|---|---:|---|
-| compile | native-boundary: outside original function lacks a checked native binding | 1,072 | P |
-| compile | native-boundary: source ABI differs from matching-image FUNC_PROTO | 796 | P |
+| compile | native-boundary: outside original function lacks a checked native binding | 1,088 | P |
+| compile | native-boundary: source ABI differs from matching-image FUNC_PROTO | 803 | P |
 | compile | kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 329 | U |
 | compile | codegen: unsupported argument ABI | 27 | V |
 | compile | assembly: opcode=POP64r; memory instruction requires its lowering: POP64r | 13 | P |
 | compile | assembly: pointer exchange requires source alignment and typed pointer storage | 12 | V |
-| compiled load | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 300 | V |
-| compiled load | ownership: # must be referenced or trusted | 241 | U |
+| compiled load | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 302 | V |
+| compiled load | ownership: # must be referenced or trusted | 245 | U |
 | compiled load | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 120 | V |
-| compiled load | other: pointer store: destination is not writable | 91 | V |
+| compiled load | other: pointer store: destination is not writable | 93 | V |
 | compiled load | other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #) | 88 | V |
 | compiled load | pointer_provenance: # invalid mem access 'scalar' | 71 | V |
 
