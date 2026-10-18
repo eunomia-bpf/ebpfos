@@ -2,7 +2,7 @@
 
 <!-- WK REAL ENTRY -->
 
-**Whole image: 3,381/20,965 functions linked in place.** ≥240 witnessed at real entry across waves. Cost: PID getter 1.440–1.461× ordinary kernel-call loop; binding unmeasured; 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured; prctl 1.02–1.04× syscall; binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured; dup3 task-view 1.04–1.73× syscall (file/pipe); binding unmeasured; dup3 global-direct 1.02–1.11× syscall (file/pipe); binding unmeasured; old graphs retained; munmap 1.042× syscall via named link; binding unmeasured.
+**Whole image: 3,401/20,965 functions linked in place.** ≥244 witnessed at real entry across waves. Cost: PID getter 1.440–1.461× ordinary kernel-call loop; binding unmeasured; 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured; prctl 1.02–1.04× syscall; binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured; dup3 task-view 1.04–1.73× syscall (file/pipe); binding unmeasured; dup3 global-direct 1.02–1.11× syscall (file/pipe); binding unmeasured; old graphs retained; munmap 1.042× syscall via named link; binding unmeasured.
 
 Secondary cuts (intersections of the whole-image union):
 
@@ -12,7 +12,7 @@ Secondary cuts (intersections of the whole-image union):
 | VFS core fs/*.c | 198/1,684 | ≥27 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured; dup3 task-view 1.04–1.73× syscall (file/pipe); binding unmeasured; dup3 global-direct 1.02–1.11× syscall (file/pipe); binding unmeasured; old graphs retained |
 | BusyBox paths | 165/1,012 | ≥141 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,518 +863 distinct scoped lane names;scheduler +27 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,518,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,518 +883 distinct scoped lane names;scheduler +27 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,518,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 [Completed census](../../docs/history/wk-runs/wk-final-20261018T115713Z/analysis.md): **20,965 measured /11,187 compiled /4,573 own-body admitted /4,494 complete loads**;0pending. Real outlined helpers and checked native callees;no placeholder bodies. **All-eBPF closure-complete: unmeasured.** Same L1 image/4CPU/4GiB;inherited subprogram cap2,048 versus upstream256,instruction budget1M unchanged.
@@ -34,7 +34,7 @@ Historical d3897→e98bb recipes:compiled+93;own **243 gains/32 losses** ([losse
 | Unimplemented opcode | 0 | P/U/V/SC |
 | Dependency not compiled | 0 | P/U/V/SC |
 
-[Missing checked native targets by refused roots](../../docs/history/wk-runs/wk-final-20261018T115713Z/missing-native-targets.csv);[uncompiled callees](../../docs/history/wk-runs/wk-final-20261018T115713Z/uncompiled-callees.csv) empty in this open-boundary recipe,not a closure result. [Live frontier](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md);[hint classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
+[Missing checked native targets by refused roots](../../docs/history/wk-runs/wk-final-20261018T115713Z/missing-native-targets.csv);[uncompiled callees](../../docs/history/wk-runs/wk-final-20261018T115713Z/uncompiled-callees.csv) empty in this open-boundary recipe,not a closure result. [Source-IR dependency worklist](../../docs/history/wk-runs/wk-source-dependencies-20261018T1400Z/analysis.md):5,160compiled roots reach uncompiled originals;not lowered-object stops. [Live frontier](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md);[hint classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
 
 Secondary admission cuts:current BusyBox765compiled/184own/182complete-load of1,012. [Round progress](../../docs/history/wk-runs/wk-final-20261018T115713Z/busybox-round-progress.csv):1,010common,0new admissions/0advanced(by class:none)/0regressed;2first measurements/0admitted. Retained strict different-recipe cuts:scheduler814/366/82closed ([classes](scheduler-bulk-bindings/gap/analysis.md)),VFS1,518/258/94 ([once](../../docs/history/wk-runs/wk-vfs-core-once-20261016T063735Z/joined-readback.md)),BusyBox931/185/19closed,goal810 ([blockers](../../docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/analysis.md)).
 
@@ -42,4 +42,4 @@ Usefulness:[resident task file](../eval/framework-task-resident-evolution/analys
 
 [Resident-version costs](../eval/framework-task-resident-evolution/analysis.md):2preflight bodies per service,then8warm compose/select requests at237.216µs API median;restore202.249µs. Cold median594.357ms(first includes startup). Different single-view [rollback](../eval/framework-task-resident-cost/analysis.md)32.501µs. Unchanged dup3 window1.108×native/tar1.017×,with drift visible. [Ordinary PID call](../eval/framework-measurement/analysis.md)1.440–1.461×native. Isolated pause/binding-only cost unmeasured.
 
-Disk:[29old WK/EV roots](../../docs/history/wk-runs/wk-results-retirement-20261018T1305Z/analysis.md)6,354,747,392allocated path bytes retired;[old file raw](../eval/framework-task-resident-evolution/older-raw-retirement.csv)53,493,760more. Current corpus/derived regression capsule kept;one12MB build retires after push. Cache190/200GB,collector active. P9 epoch≥15:21UTC;one WK commit per30minutes.
+Disk:[29old WK/EV roots](../../docs/history/wk-runs/wk-results-retirement-20261018T1305Z/analysis.md)6,354,747,392allocated path bytes retired;[old file raw](../eval/framework-task-resident-evolution/older-raw-retirement.csv)53,493,760more. Current corpus/derived regression capsule kept;resident build retired21,794,816allocated path bytes after push. Cache190/200GB,collector active. P9 epoch≥15:21UTC;one WK commit per30minutes.

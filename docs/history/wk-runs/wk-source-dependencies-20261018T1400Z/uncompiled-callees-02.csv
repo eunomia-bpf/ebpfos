@@ -1,0 +1,651 @@
+callee,compiled_roots,own_admitted_roots,linked_roots,busybox_compiled_roots,scheduler_compiled_roots,direct_compiled_callers,original_roots,frozen_compile_cause
+trace_seq_bitmask_list,0,0,0,0,0,0,2,native-boundary: source ABI differs from matching-image FUNC_PROTO
+trace_seq_hex_dump,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+trace_seq_path,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+trace_seq_print_sym,0,0,0,0,0,0,14,codegen: BPF stack limit exceeded
+trace_seq_to_user,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+trace_set_clr_event,0,0,0,0,0,0,0,codegen: unsupported argument ABI
+trace_set_options,0,0,0,0,0,0,11,native-boundary: outside original function lacks a checked native binding
+trace_stack_print,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trace_syscall_enter,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+trace_timerlat_print,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+trace_timerlat_raw,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trace_total_entries,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trace_total_entries_cpu,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trace_uprobe_create,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trace_uprobe_match,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+trace_uprobe_register,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trace_user_fault_init,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trace_user_stack_print,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trace_vbprintk,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+trace_vprintk,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trace_wake_hex,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trace_wake_print,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trace_wake_raw,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracefs_create_dir,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracefs_create_file,0,0,0,0,0,0,44,native-boundary: outside original function lacks a checked native binding
+tracefs_create_instance_dir,0,0,0,0,0,0,4,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+tracefs_d_release,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracefs_get_tree,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracefs_getattr,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracefs_init,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+tracefs_permission,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracefs_reconfigure,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+tracefs_remove,0,0,0,0,0,0,21,native-boundary: outside original function lacks a checked native binding
+tracefs_show_options,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracefs_syscall_mkdir,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+tracefs_syscall_rmdir,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+traceoff_trigger,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+traceoff_trigger_print,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+traceon_trigger,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+traceon_trigger_print,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracepoint_printk_sysctl,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+traceprobe_expand_dentry_args,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+traceprobe_parse_probe_arg,0,0,0,0,0,0,2,native-boundary: source ABI differs from matching-image FUNC_PROTO
+traceprobe_update_arg,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+tracer_alloc_buffers,0,0,0,0,0,0,4,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracer_init,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracer_init_tracefs,0,0,0,0,0,0,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+tracer_init_tracefs_work_func,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+tracer_tracing_off,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracer_tracing_on,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_buffers_flush,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_buffers_ioctl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_buffers_mmap,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_buffers_mmap_close,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_buffers_mmap_open,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_buffers_poll,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_buffers_read,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+tracing_buffers_release,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_buffers_splice_read,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+tracing_clock_open,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_clock_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracing_clock_write,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_cpumask_read,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracing_cpumask_write,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_entries_read,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracing_entries_write,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_err_log_open,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_err_log_seq_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracing_event_time_stamp,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_free_buffer_release,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_iter_reset,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+tracing_mark_open,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_mark_raw_write,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_mark_release,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_mark_write,0,0,0,0,0,0,0,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding
+tracing_nsecs_read,0,0,0,0,0,0,1,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracing_off,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_on,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_open,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_open_pipe,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_poll_pipe,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_prog_func_proto,0,0,0,0,0,0,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+tracing_prog_is_valid_access,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_read_dyn_info,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracing_read_pipe,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_readme_read,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_record_tgid,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_release,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_release_pipe,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_reset_all_online_cpus,0,0,0,0,0,0,6,native-boundary: outside original function lacks a checked native binding
+tracing_reset_all_online_cpus_unlocked,0,0,0,0,0,0,7,native-boundary: outside original function lacks a checked native binding
+tracing_reset_cpu,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+tracing_reset_online_cpus,0,0,0,0,0,0,34,native-boundary: outside original function lacks a checked native binding
+tracing_saved_cmdlines_size_read,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracing_saved_cmdlines_size_write,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_set_clock,0,0,0,0,0,0,16,native-boundary: outside original function lacks a checked native binding
+tracing_set_default_clock,0,0,0,0,0,0,2,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracing_set_trace_read,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracing_set_trace_write,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_set_tracer,0,0,0,0,0,0,10,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracing_splice_read_pipe,0,0,0,0,0,0,0,codegen: BPF stack limit exceeded
+tracing_stat_open,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_stat_release,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_stats_read,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_syscall_buf_read,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracing_thresh_read,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_time_stamp_mode_open,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_total_entries_read,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracing_trace_options_open,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_trace_options_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tracing_trace_options_write,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tracing_wait_pipe,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+trackpoint_detect,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+trackpoint_set_bit_attr,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trackpoint_show_int_attr,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+transport_add_class_device,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+transport_add_device,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+transport_class_register,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+transport_class_unregister,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+transport_configure_device,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+transport_destroy_classdev,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+transport_destroy_device,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+transport_remove_classdev,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+transport_remove_device,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+transport_setup_device,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trap_init,0,0,0,0,0,0,3,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+trie_alloc,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trie_delete_elem,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trie_free,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trie_get_next_key,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trie_update_elem,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trigger_create_kthread_locked,0,0,0,0,0,0,7,native-boundary: source ABI differs from matching-image FUNC_PROTO
+trigger_data_free,0,0,0,0,0,0,4,native-boundary: outside original function lacks a checked native binding
+trigger_data_free_init,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+trigger_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+trim_bios_range,0,0,0,0,0,0,4,native-boundary: outside original function lacks a checked native binding
+trip_point_hyst_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+trip_point_hyst_store,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trip_point_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+trip_point_temp_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+trip_point_temp_store,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+trip_point_type_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+try_match_pkt_pointers,0,0,0,0,0,0,11,native-boundary: outside original function lacks a checked native binding
+try_to_bring_up_aggregate_device,0,0,0,0,0,0,4,native-boundary: source ABI differs from matching-image FUNC_PROTO
+try_to_migrate,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+try_to_migrate_one,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+try_to_run_init_process,0,0,0,0,0,0,1,native-boundary: source ABI differs from matching-image FUNC_PROTO
+try_to_unmap_flush,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tsa_parse_cmdline,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tsa_select_mitigation,0,0,0,0,0,0,5,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tsc_cs_mark_unstable,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tsc_cs_tick_stable,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+tsc_early_init,0,0,0,0,0,0,4,native-boundary: outside original function lacks a checked native binding
+tsc_early_khz_setup,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+tsc_enable_sched_clock,0,0,0,0,0,0,7,native-boundary: outside original function lacks a checked native binding
+tsc_init,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+tsc_refine_calibration_work,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tsc_setup,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+tsc_store_and_check_tsc_adjust,0,0,0,0,0,0,10,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tsx_init,0,0,0,0,0,0,5,native-boundary: outside original function lacks a checked native binding
+tsx_parse_cmdline,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tts_notify_reboot,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tty_buffer_flush,0,0,0,0,0,0,11,native-boundary: outside original function lacks a checked native binding
+tty_buffer_flush_work,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_buffer_init,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_buffer_request_room,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_fasync,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_flush_works,0,0,0,0,0,0,5,native-boundary: outside original function lacks a checked native binding
+tty_init,0,0,0,0,0,0,2,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tty_init_dev,0,0,0,0,0,0,5,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tty_init_termios,0,0,0,0,0,0,13,native-boundary: outside original function lacks a checked native binding
+tty_insert_flip_string_and_push_buffer,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+tty_ioctl,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tty_jobctrl_ioctl,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+tty_kclose,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_kopen,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+tty_kopen_exclusive,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_kopen_shared,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_ldisc_failto,0,0,0,0,0,0,4,native-boundary: outside original function lacks a checked native binding
+tty_ldisc_flush,0,0,0,0,0,0,8,native-boundary: outside original function lacks a checked native binding
+tty_ldisc_init,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_ldisc_release,0,0,0,0,0,0,5,native-boundary: outside original function lacks a checked native binding
+tty_ldisc_restore,0,0,0,0,0,0,3,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tty_ldiscs_seq_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tty_lookup_driver,0,0,0,0,0,0,4,native-boundary: outside original function lacks a checked native binding
+tty_mode_ioctl,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+tty_open,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_open_proc_set_tty,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+tty_perform_flush,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_poll,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tty_port_close,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+tty_port_close_end,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+tty_port_close_start,0,0,0,0,0,0,2,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tty_port_default_receive_buf,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_port_destroy,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_port_hangup,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_port_init,0,0,0,0,0,0,14,native-boundary: outside original function lacks a checked native binding
+tty_port_install,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_port_open,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+tty_port_put,0,0,0,0,0,0,5,native-boundary: outside original function lacks a checked native binding
+tty_port_register_device,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_port_register_device_attr,0,0,0,0,0,0,0,codegen: unsupported argument ABI
+tty_port_register_device_attr_serdev,0,0,0,0,0,0,0,codegen: unsupported argument ABI
+tty_prepare_flip_string,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_read,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tty_register_device,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+tty_register_driver,0,0,0,0,0,0,10,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tty_release,0,0,0,0,0,0,2,native-boundary: source ABI differs from matching-image FUNC_PROTO
+tty_release_struct,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+tty_reopen,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+tty_send_xchar,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+tty_set_ldisc,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+tty_standard_install,0,0,0,0,0,0,9,native-boundary: outside original function lacks a checked native binding
+txdone_hrtimer,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+type_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+type_show.11325,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+type_show.22025,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+type_show.22872,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+type_show.23052,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+type_show.24021,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+type_show.4604,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+type_show.5726,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+type_store,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+uart_close,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uart_dtr_rts,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uart_get_info_user,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uart_get_iso7816_config,0,0,0,0,0,0,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+uart_get_rs485_config,0,0,0,0,0,0,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+uart_get_rs485_mode,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+uart_hangup,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uart_install,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uart_ioctl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uart_open,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uart_parse_earlycon,0,0,0,0,0,0,12,native-boundary: outside original function lacks a checked native binding
+uart_port_activate,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uart_proc_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+uart_register_driver,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+uart_set_info_user,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uart_set_iso7816_config,0,0,0,0,0,0,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+uart_set_rs485_config,0,0,0,0,0,0,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+uart_set_termios,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uart_startup,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+uart_throttle,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uart_tiocmset,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uart_tty_port_shutdown,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uart_unthrottle,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uart_wait_until_sent,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uartclk_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+ucs_is_double_width,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+ucs_is_zero_width,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+uevent_seqnum_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+uevent_show,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uevent_store,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+uid_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+umwait_cpu_online,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+umwait_init,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+umwait_syscore_resume,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+unbind_clocksource_store,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+unbind_device_store,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+unbind_store,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+unblank_screen,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uni2char,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+univ8250_console_init,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+univ8250_console_match,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+univ8250_console_setup,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+univ8250_console_write,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+univ8250_release_irq,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+univ8250_setup_irq,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+univ8250_setup_timer,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+unix98_pty_init,0,0,0,0,0,0,1,native-boundary: source ABI differs from matching-image FUNC_PROTO
+unknown_bootoption,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+unknown_nmi_error,0,0,0,0,0,0,2,native-boundary: source ABI differs from matching-image FUNC_PROTO
+unlock_ExtINT_logic,0,0,0,0,0,0,4,native-boundary: source ABI differs from matching-image FUNC_PROTO
+unlz4,0,0,0,0,0,0,0,codegen: unsupported argument ABI
+unlzma,0,0,0,0,0,0,0,codegen: unsupported argument ABI
+unlzo,0,0,0,0,0,0,0,codegen: unsupported argument ABI
+unmark_stack_slots_dynptr,0,0,0,0,0,0,13,native-boundary: outside original function lacks a checked native binding
+unmark_stack_slots_iter,0,0,0,0,0,0,13,native-boundary: outside original function lacks a checked native binding
+unpack_to_rootfs,0,0,0,0,0,0,1,native-boundary: source ABI differs from matching-image FUNC_PROTO
+unpause_named_trigger,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+unpin_user_pages_dirty_lock,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+unpriv_ebpf_notify,0,0,0,0,0,0,1,native-boundary: source ABI differs from matching-image FUNC_PROTO
+unregister_acpi_bus_type,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+unregister_ftrace_direct,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+unregister_ftrace_function_probe_func,0,0,0,0,0,0,11,codegen: BPF stack limit exceeded
+unregister_ftrace_graph,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+unregister_handler_proc,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+unregister_pidns_sysctls,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+unregister_stat_tracer,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+unregister_trigger,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+unsynchronized_tsc,0,0,0,0,0,0,4,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+unwind_task_free,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+unxlate_dev_mem_ptr,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+unxz,0,0,0,0,0,0,0,codegen: unsupported argument ABI
+unzstd,0,0,0,0,0,0,0,codegen: unsupported argument ABI
+update_attr.21798,0,0,0,0,0,0,39,native-boundary: outside original function lacks a checked native binding
+update_event_fields,0,0,0,0,0,0,4,native-boundary: outside original function lacks a checked native binding
+update_ftrace_direct_add,0,0,0,0,0,0,15,native-boundary: outside original function lacks a checked native binding
+update_ftrace_direct_del,0,0,0,0,0,0,15,native-boundary: outside original function lacks a checked native binding
+update_iter,0,0,0,0,0,0,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+update_last_data_if_empty,0,0,0,0,0,0,27,native-boundary: outside original function lacks a checked native binding
+update_loop_inline_state,0,0,0,0,0,0,12,native-boundary: outside original function lacks a checked native binding
+update_mp_table,0,0,0,0,0,0,1,native-boundary: source ABI differs from matching-image FUNC_PROTO
+update_per_cpu_data_slice_size,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+update_qos_requests,0,0,0,0,0,0,2,native-boundary: source ABI differs from matching-image FUNC_PROTO
+update_region,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+update_stibp_msr,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+update_tfa_sched,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+update_traceon_count,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+update_tracer_options,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+update_trip_devices,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+update_user_maps,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+uprobe_free_deferred,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uprobe_free_srcu,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uprobe_multi_link_handler,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uprobe_multi_link_ret_handler,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uprobe_write_opcode,0,0,0,0,0,0,0,codegen: unsupported argument ABI
+uptime_proc_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+urandom_read_iter,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+use_mwaitx_delay,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+use_tsc_delay,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+user_buffer_init,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+user_buffer_put,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+user_enable_block_step,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+user_enable_single_step,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+user_namespace_sysctl_init,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+user_proactive_reclaim,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+user_statfs,0,0,0,0,0,0,4,native-boundary: outside original function lacks a checked native binding
+utf16s_to_utf8s,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+utf8s_to_utf16s,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+uuid_parse,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+valid_phys_addr_range,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vbin_printf,0,0,0,0,0,0,3,codegen: only small returns supported
+vc_SAK,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vc_allocate,0,0,0,0,0,0,5,native-boundary: outside original function lacks a checked native binding
+vc_deallocate,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+vc_do_resize,0,0,0,0,0,0,8,native-boundary: outside original function lacks a checked native binding
+vc_init,0,0,0,0,0,0,8,native-boundary: outside original function lacks a checked native binding
+vc_uniscr_check,0,0,0,0,0,0,4,native-boundary: outside original function lacks a checked native binding
+vcs_fasync,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vcs_init,0,0,0,0,0,0,4,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vcs_lseek,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vcs_make_sysfs,0,0,0,0,0,0,11,native-boundary: outside original function lacks a checked native binding
+vcs_open,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vcs_poll,0,0,0,0,0,0,0,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+vcs_poll_data_get,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+vcs_read,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vcs_scr_updated,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vcs_scr_writew,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vcs_write,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vdso_fault,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vdso_setup,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vdso_setup_data_pages,0,0,0,0,0,0,3,native-boundary: source ABI differs from matching-image FUNC_PROTO
+verbose_arg_track,0,0,0,0,0,0,12,native-boundary: outside original function lacks a checked native binding
+verbose_invalid_scalar,0,0,0,0,0,0,14,native-boundary: outside original function lacks a checked native binding
+verbose_linfo,0,0,0,0,0,0,29,native-boundary: outside original function lacks a checked native binding
+verifier_remove_insns,0,0,0,0,0,0,13,native-boundary: outside original function lacks a checked native binding
+verify_insn,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+verify_opcode,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+verify_patch,0,0,0,0,0,0,7,native-boundary: source ABI differs from matching-image FUNC_PROTO
+version_proc_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+version_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+version_show.2238,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+version_sysfs_builtin,0,0,0,0,0,0,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vertical_position_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vfs_caches_init,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+vfs_caches_init_early,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vfs_clone_file_range,0,0,0,0,0,0,4,native-boundary: outside original function lacks a checked native binding
+vfs_copy_file_range,0,0,0,0,0,0,3,codegen: unsupported argument ABI
+vfs_dedupe_file_range,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+vfs_dedupe_file_range_one,0,0,0,0,0,0,4,native-boundary: outside original function lacks a checked native binding
+vfs_fadvise,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vfs_fallocate,0,0,1,0,0,0,7,native-boundary: outside original function lacks a checked native binding
+vfs_fchmod,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vfs_fchown,0,0,1,0,0,0,5,native-boundary: outside original function lacks a checked native binding
+vfs_fsconfig_locked,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+vfs_fsync,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vfs_get_fsid,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vfs_getxattr,0,0,0,0,0,0,10,native-boundary: outside original function lacks a checked native binding
+vfs_getxattr_alloc,0,0,0,0,0,0,12,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+vfs_iocb_iter_read,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vfs_iocb_iter_write,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vfs_iter_read,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vfs_iter_write,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vfs_move_mount,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+vfs_open_tree,0,0,0,0,0,0,4,native-boundary: outside original function lacks a checked native binding
+vfs_path_lookup,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+vfs_path_parent_lookup,0,0,0,0,0,0,0,codegen: unsupported argument ABI
+vfs_readv,0,0,0,0,0,0,7,codegen: unsupported argument ABI
+vfs_removexattr,0,0,0,0,0,0,8,native-boundary: outside original function lacks a checked native binding
+vfs_rename,0,0,0,0,0,0,6,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+vfs_setxattr,0,0,0,0,0,0,10,codegen: unsupported argument ABI
+vfs_splice_read,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vfs_statfs,0,0,0,0,0,0,8,native-boundary: outside original function lacks a checked native binding
+vfs_writev,0,0,0,0,0,0,7,codegen: unsupported argument ABI
+vgacon_adjust_height,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+vgacon_blank,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vgacon_cursor,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+vgacon_deinit,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vgacon_do_font_op,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+vgacon_font_get,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vgacon_font_set,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vgacon_init,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vgacon_resize,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vgacon_save_screen,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vgacon_scroll,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vgacon_set_palette,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vgacon_startup,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vgacon_switch,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+visit_abnormal_return_insn,0,0,0,0,0,0,9,native-boundary: outside original function lacks a checked native binding
+visit_func_call_insn,0,0,0,0,0,0,9,native-boundary: outside original function lacks a checked native binding
+visual_init,0,0,0,0,0,0,9,native-boundary: outside original function lacks a checked native binding
+vivaldi_function_row_physmap_show,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+vm_area_add_early,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vm_area_register_early,0,0,0,0,0,0,5,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vm_area_unmap_pages,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vm_brk_flags,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+vm_insert_page,0,0,0,0,0,0,5,native-boundary: outside original function lacks a checked native binding
+vm_iomap_memory,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vm_map_pages,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vm_map_pages_zero,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vm_map_ram,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vm_unmap_ram,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+vma_merge_extend,0,0,0,0,0,0,4,native-boundary: outside original function lacks a checked native binding
+vmalloc_info_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vmalloc_init,0,0,0,0,0,0,4,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vmap_init_free_space,0,0,0,0,0,0,5,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vmap_node_shrink_scan,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vmap_page_range,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vmemmap_alloc_block,0,0,0,0,0,0,19,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vmemmap_alloc_block_buf,0,0,0,0,0,0,14,native-boundary: outside original function lacks a checked native binding
+vmemmap_check_pmd,0,0,0,0,0,0,10,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vmemmap_p4d_populate,0,0,0,0,0,0,13,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vmemmap_pgd_populate,0,0,0,0,0,0,13,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vmemmap_pmd_populate,0,0,0,0,0,0,13,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vmemmap_populate,0,0,0,0,0,0,8,native-boundary: outside original function lacks a checked native binding
+vmemmap_populate_address,0,0,0,0,0,0,12,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vmemmap_populate_basepages,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vmemmap_populate_compound_pages,0,0,0,0,0,0,8,native-boundary: outside original function lacks a checked native binding
+vmemmap_populate_hugepages,0,0,0,0,0,0,9,native-boundary: outside original function lacks a checked native binding
+vmemmap_populate_print_last,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vmemmap_pte_populate,0,0,0,0,0,0,13,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vmemmap_pud_populate,0,0,0,0,0,0,13,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vmemmap_set_pmd,0,0,0,0,0,0,10,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vmemmap_use_new_sub_pmd,0,0,0,0,0,0,11,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vmemmap_verify,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vmf_insert_mixed,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vmf_insert_mixed_mkwrite,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vmf_insert_page_mkwrite,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vmf_insert_pfn,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vmf_insert_pfn_prot,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+vmscape_parse_cmdline,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vmscape_update_mitigation,0,0,0,0,0,0,5,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vmstat_cpu_online,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vmstat_refresh,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vread_iter,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vrm_stat_account,0,0,0,0,0,0,6,native-boundary: outside original function lacks a checked native binding
+vsyscall_setup,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vt8237_force_enable_hpet,0,0,3,0,0,0,3,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vt_console_print,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vt_disallocate,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+vt_disallocate_all,0,0,0,0,0,0,1,codegen: BPF stack limit exceeded
+vt_do_diacrit,0,0,0,0,0,0,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vt_do_kbkeycode_ioctl,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+vt_do_kdgkb_ioctl,0,0,0,0,0,0,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vt_do_kdsk_ioctl,0,0,0,0,0,0,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vt_do_kdskbmode,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+vt_do_kdskled,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+vt_event_wait_ioctl,0,0,0,0,0,0,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vt_ioctl,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vt_kdsetmode,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+vt_kdskbsent,0,0,0,0,0,0,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vt_move_to_console,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vt_reldisp,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+vt_resize,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vt_resizex,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+vt_set_led_state,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vt_set_leds_compute_shiftstate,0,0,0,0,0,0,29,native-boundary: outside original function lacks a checked native binding
+vt_setactivate,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+vt_waitactive,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+vtconsole_class_init,0,0,0,0,0,0,1,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vty_init,0,0,0,0,0,0,3,native-boundary: source ABI differs from matching-image FUNC_PROTO
+vulnerable_to_its,0,0,0,0,0,0,7,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vulnerable_to_rfds,0,0,0,0,0,0,7,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+vunmap_range,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vunmap_range_noflush,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+vvar_fault,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+wait_for_completion_io,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wait_for_completion_io_timeout,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wait_for_init_devices_probe,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+wait_for_root,0,0,0,0,0,0,3,native-boundary: source ABI differs from matching-image FUNC_PROTO
+wait_for_xmitr,0,0,0,0,0,0,4,native-boundary: outside original function lacks a checked native binding
+wait_on_pipe,0,0,0,0,0,0,5,native-boundary: outside original function lacks a checked native binding
+waiting_for_supplier_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+wake_oom_reaper,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wake_up_all_idle_cpus,0,0,0,0,0,0,30,native-boundary: outside original function lacks a checked native binding
+wake_up_klogd,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wake_up_klogd_work_func,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wakeup_preempt_fair,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wakeup_preempt_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wakeup_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+walk_iomem_res_desc,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+walk_kernel_page_table_range,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+walk_mem_res,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+walk_page_range_debug,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+walk_page_range_vma,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+walk_soft_reserve_res,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+walk_system_ram_res,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+walk_system_ram_res_rev,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+warn_bootconfig,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+warn_count_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+watermark_scale_factor_sysctl_handler,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+ways_of_associativity_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+wb_domain_init,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wb_workfn,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+wb_writeout_inc,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wbinvd_on_all_cpus,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wbinvd_on_cpu,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wbinvd_on_cpus_mask,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wbnoinvd_on_all_cpus,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wbnoinvd_on_cpus_mask,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+weight_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+widen_imprecise_scalars,0,0,0,0,0,0,15,native-boundary: outside original function lacks a checked native binding
+work_ioctl,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+work_on_cpu_key,0,0,0,0,0,0,19,native-boundary: outside original function lacks a checked native binding
+worker_for_call_rcu,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+workingset_init,0,0,0,0,0,0,1,native-boundary: source ABI differs from matching-image FUNC_PROTO
+workqueue_init,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+workqueue_init_early,0,0,0,0,0,0,3,native-boundary: source ABI differs from matching-image FUNC_PROTO
+workqueue_init_topology,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+workqueue_set_max_active,0,0,0,0,0,0,1,native-boundary: source ABI differs from matching-image FUNC_PROTO
+workqueue_softirq_action,0,0,2,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+workqueue_softirq_dead,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+workqueue_unbound_cpus_setup,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+wq_affinity_strict_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+wq_affinity_strict_store,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+wq_affn_dfl_get,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+wq_affn_scope_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+wq_cpu_intensive_thresh_init,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+wq_cpumask_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+wq_nice_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+wq_nice_store,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+write_policy_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+write_pool_user,0,0,1,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+writeback_iter,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+writeout_period,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wrmsr_on_cpu,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wrmsr_on_cpus,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wrmsr_safe_on_cpu,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wrmsr_safe_regs_on_cpu,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wrmsrq_on_cpu,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+wrmsrq_safe_on_cpu,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+ww_mutex_lock,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+ww_mutex_lock_interruptible,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+ww_mutex_trylock,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+x64_sys_call,0,0,0,0,0,0,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+x86_64_probe_apic,0,0,0,0,0,0,1,native-boundary: source ABI differs from matching-image FUNC_PROTO
+x86_64_start_kernel,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+x86_64_start_reservations,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+x86_event_sysfs_show,0,0,3,0,0,0,3,native-boundary: source ABI differs from matching-image FUNC_PROTO
+x86_fwspec_is_hpet,0,0,1,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+x86_fwspec_is_ioapic,0,0,1,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+x86_late_time_init,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+x86_match_min_microcode_rev,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+x86_nofsgsbase_setup,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+x86_noinvpcid_setup,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+x86_nopcid_setup,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+x86_perf_event_update,0,0,0,0,0,0,6,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC
+x86_pmu_add,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+x86_pmu_amd_ibs_dying_cpu,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+x86_pmu_amd_ibs_starting_cpu,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+x86_pmu_del,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+x86_pmu_enable,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+x86_pmu_enable_all,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+x86_pmu_enable_event,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+x86_pmu_event_init,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+x86_pmu_event_mapped,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+x86_pmu_event_unmapped,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+x86_pmu_hw_config,0,0,0,0,0,0,6,native-boundary: outside original function lacks a checked native binding
+x86_pmu_show_pmu_cap,0,0,0,0,0,0,4,native-boundary: source ABI differs from matching-image FUNC_PROTO
+x86_release_hardware,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+x86_reserve_hardware,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+x86_schedule_events,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+x86_setup_perfctr,0,0,0,0,0,0,8,native-boundary: outside original function lacks a checked native binding
+x86_vector_activate,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+x86_vector_alloc_irqs,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+x86_vector_deactivate,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+x86_vector_free_irqs,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+x86_vector_select,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+xa_clear_mark,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+xa_extract,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+xa_get_mark,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+xa_insert,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+xa_set_mark,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+xa_store,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+xattr_permission,0,0,0,0,0,0,31,native-boundary: outside original function lacks a checked native binding
+xfd_enable_feature,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+xfpregs_get,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+xfpregs_set,0,0,0,0,0,0,0,codegen: BPF stack limit exceeded
+xmit_fifo_size_show,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+xrstors,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+xsaves,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+xstateregs_get,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+xstateregs_set,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+xwrite,0,0,0,0,0,0,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+xz_dec_bcj_run,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+xz_dec_end,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+xz_dec_init,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+xz_dec_lzma2_create,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+xz_dec_lzma2_run,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+xz_dec_run,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+yield,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+yield_task_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+yield_task_fair,0,0,0,0,0,0,1,native-boundary: outside original function lacks a checked native binding
+yield_task_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+yield_to,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+yield_to_task_fair,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zap_pages,0,0,0,0,0,0,7,native-boundary: outside original function lacks a checked native binding
+zap_special_vma_range,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zap_vma_for_reaping,0,0,0,0,0,0,5,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+zen2_zenbleed_check,0,0,1,0,0,0,2,native-boundary: source ABI differs from matching-image FUNC_PROTO
+zenbleed_check_cpu,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zero_iter,0,0,0,0,0,0,2,native-boundary: outside original function lacks a checked native binding
+zhaoxin_arch_events_quirk,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+zhaoxin_event_sysfs_show,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zhaoxin_pmu_disable_event,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zhaoxin_pmu_enable_event,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zhaoxin_pmu_handle_irq,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zhaoxin_pmu_init,0,0,0,0,0,0,2,native-boundary: source ABI differs from matching-image FUNC_PROTO
+zlib_inflate,0,0,0,0,0,0,3,native-boundary: outside original function lacks a checked native binding
+zlib_inflateIncomp,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zlib_inflateInit2,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zlib_inflate_blob,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zone_absent_pages_in_node,0,0,0,0,0,0,7,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+zone_pcp_disable,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zone_spanned_pages_in_node,0,0,0,0,0,0,7,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+zone_watermark_ok,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zoneinfo_show,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zoneinfo_show_print,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO
+zstd_create_dctx_advanced,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zstd_create_ddict_byreference,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zstd_decompress_dctx,0,0,0,0,0,0,3,codegen: unsupported argument ABI
+zstd_decompress_stream,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zstd_decompress_using_ddict,0,0,0,0,0,0,0,codegen: unsupported argument ABI
+zstd_find_frame_compressed_size,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zstd_free_dctx,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zstd_get_error_name,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zstd_get_frame_header,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zstd_init_dctx,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding
+zstd_init_dstream,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding

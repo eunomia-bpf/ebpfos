@@ -1,0 +1,2 @@
+check,original_roots,uncompiled_callees,all_rank_counts_match,all_root_counts_match,all_scope_counts_match,elapsed_host_seconds,compiler_calls,KVM_calls
+independent breadth/depth traversal of raw canonical edges; no Reachability import,20965,9778,True,True,True,7.511580614373088,0,0

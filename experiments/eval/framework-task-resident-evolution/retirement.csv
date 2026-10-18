@@ -1,0 +1,2 @@
+path,regular_files,allocated_regular_file_path_bytes,removed,archive_readback
+.build/wk-whole-kernel/wk-framework-task-resident-evolution-20261018T133223Z,535,21794816,True,byte equal before removal

@@ -1,5 +1,7 @@
 function,id,source,scheduler,VFS_core,BusyBox,kind,source_ids
 ZSTD_freeDStream,15662,kernel-src/lib/zstd/decompress/zstd_decompress.c,False,False,False,other module,P-binding-latest-20261018
+ZSTD_getErrorCode,15732,kernel-src/lib/zstd/common/zstd_common.c,False,False,False,other module,P-enum-entry-20261018
+ZSTD_nextInputType,15654,kernel-src/lib/zstd/decompress/zstd_decompress.c,False,False,False,other module,P-enum-entry-20261018
 __UNIQUE_ID_nvidia_force_enable_hpet_379,1155,kernel-src/arch/x86/kernel/quirks.c,False,False,False,other module,P-binding-class-20261018
 __UNIQUE_ID_nvidia_force_enable_hpet_381,1154,kernel-src/arch/x86/kernel/quirks.c,False,False,False,other module,P-binding-class-20261018
 __UNIQUE_ID_nvidia_force_enable_hpet_383,1153,kernel-src/arch/x86/kernel/quirks.c,False,False,False,other module,P-binding-class-20261018
@@ -64,7 +66,7 @@ __probestub_dev_pm_qos_add_request,8119,kernel-src/include/trace/events/power.h,
 __probestub_dev_pm_qos_remove_request,8117,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
 __probestub_dev_pm_qos_update_request,8115,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
 __probestub_error_report_end,8061,kernel-src/include/trace/events/error_report.h,False,False,False,other module,RT-gap-reserved-05
-__probestub_file_check_and_advance_wb_err,10862,kernel-src/include/trace/events/filemap.h,False,False,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
+__probestub_file_check_and_advance_wb_err,10862,kernel-src/include/trace/events/filemap.h,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
 __probestub_guest_halt_poll_ns,8113,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
 __probestub_pm_qos_add_request,8111,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
 __probestub_pm_qos_remove_request,8109,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
@@ -74,8 +76,8 @@ __probestub_pm_qos_update_target,8103,kernel-src/include/trace/events/power.h,Fa
 __probestub_suspend_resume,8099,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
 __probestub_wakeup_source_activate,8097,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
 __probestub_wakeup_source_deactivate,8095,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
-__probestub_xdp_bulk_tx,8299,kernel-src/include/trace/events/xdp.h,False,False,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
-__probestub_xdp_exception,8291,kernel-src/include/trace/events/xdp.h,False,False,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
+__probestub_xdp_bulk_tx,8299,kernel-src/include/trace/events/xdp.h,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
+__probestub_xdp_exception,8291,kernel-src/include/trace/events/xdp.h,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
 __remove_shared_vm_struct,12388,kernel-src/mm/vma.c,False,False,True,other module,P-native-conditional-20261017
 __rt_mutex_futex_trylock,5086,kernel-src/kernel/locking/rtmutex_api.c,False,False,False,other module,P-binding-class-20261018
 __sched_clock_gtod_offset,4866,kernel-src/kernel/sched/clock.c,True,False,False,scheduler logic and initialization,P-boundary-composition
@@ -105,7 +107,7 @@ __x64_sys_getresgid,3291,kernel-src/kernel/sys.c,False,False,False,other module,
 __x64_sys_getresuid,3288,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase
 __x64_sys_getuid,3299,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
 __x64_sys_mmap_pgoff,12093,kernel-src/mm/mmap.c,False,False,False,other module,WK-ready-entry-round2
-__x64_sys_ni_syscall,1320,kernel-src/arch/x86/kernel/process.c,False,False,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
+__x64_sys_ni_syscall,1320,kernel-src/arch/x86/kernel/process.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
 __x64_sys_pause,3268,kernel-src/kernel/signal.c,False,False,False,other module,RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
 __x64_sys_restart_syscall,3236,kernel-src/kernel/signal.c,False,False,False,other module,RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
 __x64_sys_rt_sigsuspend,3269,kernel-src/kernel/signal.c,False,False,False,other module,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase
@@ -126,6 +128,7 @@ acpi_decode_space,16219,kernel-src/drivers/acpi/resource.c,False,False,False,oth
 acpi_dev_resource_io,16214,kernel-src/drivers/acpi/resource.c,False,False,False,other module,P-binding-latest-20261018
 acpi_ec_start,16284,kernel-src/drivers/acpi/ec.c,False,False,False,other module,P-variadic-bulk-20261018
 acpi_ev_finish_gpe,16536,kernel-src/drivers/acpi/acpica/evgpe.c,False,False,False,other module,P-binding-latest-20261018
+acpi_get_dma_attr,16188,kernel-src/drivers/acpi/scan.c,False,False,False,other module,P-enum-entry-20261018
 acpi_hw_read_port,16771,kernel-src/drivers/acpi/acpica/hwvalid.c,False,False,False,other module,P-binding-latest-20261018
 acpi_reboot,16007,kernel-src/drivers/acpi/reboot.c,False,False,False,other module,P-variadic-bulk-20261018
 acpi_reconfig_notifier_register,16125,kernel-src/drivers/acpi/scan.c,False,False,False,other module,U-ownership-extension-20261017
@@ -135,9 +138,11 @@ add_encrypt_protection_map,2543,kernel-src/arch/x86/mm/pgprot.c,False,False,Fals
 add_wait_queue,4827,kernel-src/kernel/sched/wait.c,True,False,True,scheduler logic and initialization,U-loop-pointer-origins-20261017
 add_wait_queue_priority,4825,kernel-src/kernel/sched/wait.c,True,False,False,scheduler logic and initialization,U-loop-pointer-origins-20261017
 adjust_jiffies_till_sched_qs,5791,kernel-src/kernel/rcu/tree.c,False,False,False,other module,P-variadic-bulk-20261018
+adl_get_hybrid_cpu_type,379,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,P-enum-entry-20261018
 alarm_cancel,6552,kernel-src/kernel/time/alarmtimer.c,False,False,False,other module,P-binding-class-20261018
 alarmtimer_enqueue,6543,kernel-src/kernel/time/alarmtimer.c,False,False,False,other module,P-binding-class-20261018
 alloc_chrdev_region,12994,kernel-src/fs/char_dev.c,False,True,False,other module,P-live-prototype-bulk-20261018
+alps_get_pkt_id_ss4_v2,19580,kernel-src/drivers/input/mouse/alps.c,False,False,False,other module,P-enum-entry-20261018
 amd_brs_hw_config,253,kernel-src/arch/x86/events/amd/../perf_event.h,False,False,False,other module,RT-gap-reserved-01
 amd_brs_reset,254,kernel-src/arch/x86/events/amd/../perf_event.h,False,False,False,other module,RT-gap-reserved-01
 amd_e400_c1e_apic_setup,1314,kernel-src/arch/x86/kernel/process.c,False,False,False,other module,P-variadic-bulk-20261018
@@ -164,15 +169,18 @@ arch_register_cpu,18849,kernel-src/drivers/base/cpu.c,False,False,False,other mo
 arch_report_meminfo,2582,kernel-src/arch/x86/mm/pat/set_memory.c,False,False,False,other module,P-variadic-bulk-20261018
 arch_scale_cpu_capacity,1638,kernel-src/arch/x86/kernel/cpu/aperfmperf.c,False,False,False,other module,RT-gap-batch-01
 arch_uprobe_abort_xol,2319,kernel-src/arch/x86/kernel/uprobes.c,False,False,False,other module,U-object-layout-application-20261017
+arg_to_dynptr_type,8750,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,P-enum-entry-20261018
 array_map_meta_equal,9297,kernel-src/kernel/bpf/arraymap.c,False,False,False,other module,P-binding-tail-20261018
 atkbd_attr_is_visible,19413,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,other module,RT-gap-batch-01
-atkbd_set_force_release,19438,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
+atkbd_pre_receive_byte,19445,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,other module,P-enum-entry-20261018
+atkbd_set_force_release,19438,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
 atom_get_val,20146,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-gap-batch-01
 atomic_dec_and_mutex_lock,4981,kernel-src/kernel/locking/mutex.c,False,False,False,other module,P-native-conditional-20261017
-bad_file_open,13544,kernel-src/fs/bad_inode.c,False,True,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
-bad_inode_atomic_open,13563,kernel-src/fs/bad_inode.c,False,True,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
+bad_chained_irq,5455,kernel-src/kernel/irq/chip.c,False,False,False,other module,P-enum-entry-20261018
+bad_file_open,13544,kernel-src/fs/bad_inode.c,False,True,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
+bad_inode_atomic_open,13563,kernel-src/fs/bad_inode.c,False,True,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
 bad_inode_readlink,13549,kernel-src/fs/bad_inode.c,False,True,False,other module,WK-caller-input-replay
-bad_inode_tmpfile,13564,kernel-src/fs/bad_inode.c,False,True,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
+bad_inode_tmpfile,13564,kernel-src/fs/bad_inode.c,False,True,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
 bdi_set_max_bytes,11101,kernel-src/mm/page-writeback.c,False,False,False,other module,P-binding-tail-20261018
 bdi_set_max_ratio,11075,kernel-src/mm/page-writeback.c,False,False,False,other module,P-binding-tail-20261018
 bdi_set_max_ratio_no_scale,11096,kernel-src/mm/page-writeback.c,False,False,False,other module,P-binding-tail-20261018
@@ -192,7 +200,7 @@ bpf_get_func_ip_tracing,8001,kernel-src/kernel/trace/bpf_trace.c,False,False,Fal
 bpf_get_func_ip_uprobe_multi,8005,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,RT-gap-reserved-01
 bpf_iter_map_show_fdinfo,9137,kernel-src/kernel/bpf/map_iter.c,False,False,False,other module,P-variadic-bulk-20261018
 bpf_iter_task_new,9147,kernel-src/kernel/bpf/task_iter.c,False,False,False,other module,WK-entry-fresh-sites
-bpf_jit_compile,8390,kernel-src/kernel/bpf/core.c,False,False,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
+bpf_jit_compile,8390,kernel-src/kernel/bpf/core.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
 bpf_kprobe_multi_link_attach,8035,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,WK-entry-reserved-source
 bpf_ktime_get_coarse_ns,9004,kernel-src/kernel/bpf/helpers.c,False,False,False,other module,P-binding-tail-20261018
 bpf_map_offload_map_free,8524,kernel-src/include/linux/bpf.h,False,False,False,other module,RT-gap-reserved-01
@@ -211,11 +219,11 @@ bpf_strncasecmp,8912,kernel-src/kernel/bpf/helpers.c,False,False,False,other mod
 bpf_strncasestr,8913,kernel-src/kernel/bpf/helpers.c,False,False,False,other module,P-binding-tail-20261018
 bpf_strnstr,8916,kernel-src/kernel/bpf/helpers.c,False,False,False,other module,P-binding-tail-20261018
 bpf_strstr,8919,kernel-src/kernel/bpf/helpers.c,False,False,False,other module,P-binding-tail-20261018
-bpf_struct_ops_link_release,9930,kernel-src/kernel/bpf/bpf_struct_ops.c,False,False,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
+bpf_struct_ops_link_release,9930,kernel-src/kernel/bpf/bpf_struct_ops.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
 bpf_task_pt_regs,7996,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,RT-gap-reserved-01
 bpf_tcp_sock_convert_ctx_access,9488,kernel-src/include/linux/bpf.h,False,False,False,other module,WK-entry-reserved-source
 bpf_xdp_sock_convert_ctx_access,9489,kernel-src/include/linux/bpf.h,False,False,False,other module,WK-entry-reserved-source
-bpffs_obj_open,8846,kernel-src/kernel/bpf/inode.c,False,False,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
+bpffs_obj_open,8846,kernel-src/kernel/bpf/inode.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
 branch_type_fused,236,kernel-src/arch/x86/events/utils.c,False,False,False,other module,P-binding-class-20261018
 bringup_hibernate_cpu,2907,kernel-src/kernel/cpu.c,False,False,False,other module,P-variadic-bulk-20261018
 build_open_flags,12790,kernel-src/fs/open.c,False,True,False,other module,RT-gap-reserved-01
@@ -230,8 +238,8 @@ clockevents_tick_resume,6578,kernel-src/kernel/time/clockevents.c,False,False,Fa
 clockevents_update_freq,6582,kernel-src/kernel/time/clockevents.c,False,False,False,other module,P-binding-class-20261018
 component_master_is_bound,18459,kernel-src/drivers/base/component.c,False,False,False,other module,RT-gap-batch-02
 compute_batch_value,15761,kernel-src/lib/percpu_counter.c,False,False,False,other module,RT-gap-reserved-01
-con_close,18057,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
-con_open,18056,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
+con_close,18057,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
+con_open,18056,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
 cond_tick_broadcast_enter,4560,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 cond_tick_broadcast_exit,4561,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 console_prepend_dropped,5223,kernel-src/kernel/printk/printk.c,False,False,False,other module,P-variadic-bulk-20261018
@@ -332,7 +340,7 @@ event_trigger_init,7858,kernel-src/kernel/trace/trace_events_trigger.c,False,Fal
 exclusive_event_installable,10515,kernel-src/kernel/events/core.c,False,False,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-02
 exit_to_user_mode_loop,6143,kernel-src/kernel/entry/common.c,False,False,False,other module,RT-gap-reserved-02
 f_stop,7714,kernel-src/kernel/trace/trace_events.c,False,False,False,other module,RT-gap-reserved-02
-faux_device_destroy,19109,kernel-src/drivers/base/faux.c,False,False,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
+faux_device_destroy,19109,kernel-src/drivers/base/faux.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
 file_seek_cur_needs_f_lock,13602,kernel-src/fs/file.c,False,True,False,other module,RT-named-file-abi-data
 fileattr_fill_flags,14401,kernel-src/fs/file_attr.c,False,True,False,other module,WK-ready-entry-round4
 fileattr_fill_xflags,14400,kernel-src/fs/file_attr.c,False,True,False,other module,WK-ready-entry-round4
@@ -376,9 +384,11 @@ generic_fill_statx_atomic_writes,13013,kernel-src/fs/stat.c,False,True,False,oth
 generic_fill_statx_attr,13012,kernel-src/fs/stat.c,False,True,False,other module,WK-ready-entry-round4
 generic_read_dir,13922,kernel-src/fs/libfs.c,False,True,False,other module,WK-entry-abi-refresh
 get_cpu_idle_time,19892,kernel-src/drivers/cpufreq/cpufreq.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
+get_dynptr_type_flag,8771,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,P-enum-entry-20261018
 get_func_arg_cnt,8013,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,RT-gap-reserved-02
 get_params,4731,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-binding-class-20261018
 get_pi_state,6679,kernel-src/kernel/futex/pi.c,False,False,False,other module,WK-entry-inline-source
+get_topology_cpu_type,1472,kernel-src/arch/x86/kernel/cpu/topology_common.c,False,False,False,other module,P-enum-entry-20261018
 guid_gen,15196,kernel-src/lib/uuid.c,False,False,False,other module,RT-gap-reserved-02
 handle_irq_desc,5344,kernel-src/kernel/irq/irqdesc.c,False,False,False,other module,U-ownership-class-20261017
 has_capability_noaudit,3112,kernel-src/kernel/capability.c,False,False,False,other module,P-binding-class-20261018
@@ -386,16 +396,16 @@ hex_to_bin,15406,kernel-src/lib/hexdump.c,False,False,False,other module,RT-gap-
 hid_compare_device_paths,20332,kernel-src/drivers/hid/hid-core.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
 hid_hw_close,20329,kernel-src/drivers/hid/hid-core.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
 hid_hw_open,20328,kernel-src/drivers/hid/hid-core.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
-hid_parser_reserved,20299,kernel-src/drivers/hid/hid-core.c,False,False,False,other module,RT-named-unused-marker-data
+hid_parser_reserved,20299,kernel-src/drivers/hid/hid-core.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-unused-marker-data
 hmac_sha224,15480,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018
 hmac_sha224_final,15479,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018
 hmac_sha256,15475,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018
 hmac_sha256_final,15474,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018
 hpet_readl,2291,kernel-src/arch/x86/kernel/hpet.c,False,False,False,other module,RT-gap-reserved-02
-hung_up_tty_compat_ioctl,17600,kernel-src/drivers/tty/tty_io.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
-hung_up_tty_fasync,17602,kernel-src/drivers/tty/tty_io.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
-hung_up_tty_ioctl,17599,kernel-src/drivers/tty/tty_io.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
-hung_up_tty_poll,17598,kernel-src/drivers/tty/tty_io.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+hung_up_tty_compat_ioctl,17600,kernel-src/drivers/tty/tty_io.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
+hung_up_tty_fasync,17602,kernel-src/drivers/tty/tty_io.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
+hung_up_tty_ioctl,17599,kernel-src/drivers/tty/tty_io.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
+hung_up_tty_poll,17598,kernel-src/drivers/tty/tty_io.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 hw_breakpoint_add,10752,kernel-src/kernel/events/hw_breakpoint.c,False,False,False,other module,P-binding-tail-20261018
 hw_breakpoint_del,10753,kernel-src/kernel/events/hw_breakpoint.c,False,False,False,other module,P-binding-tail-20261018
 hwp_get_cpu_scaling,20156,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
@@ -446,9 +456,12 @@ iomem_is_exclusive,3077,kernel-src/kernel/resource.c,False,False,False,other mod
 ioport_unmap,15508,kernel-src/lib/iomap.c,False,False,False,other module,RT-gap-reserved-02
 iov_iter_single_seg_count,15202,kernel-src/lib/iov_iter.c,False,False,False,other module,RT-gap-reserved-02
 iput_not_last,13470,kernel-src/fs/inode.c,False,True,False,other module,WK-ready-entry-round4
+irq_default_primary_handler,5369,kernel-src/kernel/irq/manage.c,False,False,False,other module,P-enum-entry-20261018
 irq_domain_associate_many,5561,kernel-src/kernel/irq/irqdomain.c,False,False,False,other module,WK-open-entry-wave
 irq_enter,3005,kernel-src/kernel/softirq.c,False,False,False,other module,P-binding-class-20261018
+irq_forced_secondary_handler,5372,kernel-src/kernel/irq/manage.c,False,False,False,other module,P-enum-entry-20261018
 irq_matrix_remove_reserved,5662,kernel-src/kernel/irq/matrix.c,False,False,False,other module,P-binding-class-20261018
+irq_nested_primary_handler,5371,kernel-src/kernel/irq/manage.c,False,False,False,other module,P-enum-entry-20261018
 irq_set_msi_desc,5490,kernel-src/kernel/irq/chip.c,False,False,False,other module,P-binding-class-20261018
 irq_work_needs_cpu,8257,kernel-src/kernel/irq_work.c,False,False,False,other module,RT-gap-reserved-02
 irq_work_run,8249,kernel-src/kernel/irq_work.c,False,False,False,other module,RT-gap-reserved-02
@@ -467,7 +480,7 @@ k_lock,17927,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,other module
 k_lowercase,17928,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,other module,P-variadic-bulk-20261018
 kernel_text_address,3593,kernel-src/kernel/extable.c,False,False,False,other module,P-binding-class-20261018
 kernfs_break_active_protection,14866,kernel-src/fs/kernfs/dir.c,False,False,False,other module,P-binding-latest-20261018
-kmsg_release,14786,kernel-src/fs/proc/kmsg.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+kmsg_release,14786,kernel-src/fs/proc/kmsg.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 kstrtobool,15432,kernel-src/lib/kstrtox.c,False,False,False,other module,RT-gap-reserved-02
 kstrtoint,15430,kernel-src/lib/kstrtox.c,False,False,False,other module,RT-gap-reserved-02
 kstrtos16,15426,kernel-src/lib/kstrtox.c,False,False,False,other module,RT-gap-reserved-02
@@ -516,7 +529,7 @@ mp_irqdomain_activate,2244,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False
 msr_event_add,332,kernel-src/arch/x86/events/msr.c,False,False,False,other module,P-binding-class-20261018
 msr_event_del,333,kernel-src/arch/x86/events/msr.c,False,False,False,other module,P-binding-class-20261018
 msr_event_stop,335,kernel-src/arch/x86/events/msr.c,False,False,False,other module,P-binding-class-20261018
-n_null_write,17834,kernel-src/drivers/tty/n_null.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+n_null_write,17834,kernel-src/drivers/tty/n_null.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 native_apic_mem_read,2248,kernel-src/arch/x86/include/asm/apic.h,False,False,False,other module,RT-gap-reserved-02
 native_cpu_disable,1940,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,other module,P-binding-class-20261018
 native_machine_shutdown,1872,kernel-src/arch/x86/kernel/reboot.c,False,False,False,other module,P-binding-class-20261018
@@ -525,9 +538,10 @@ native_write_cr0,1489,kernel-src/arch/x86/kernel/cpu/common.c,False,False,False,
 native_write_cr4,1493,kernel-src/arch/x86/kernel/cpu/common.c,False,False,False,other module,RT-gap-reserved-02
 nmi_cpu_backtrace_handler,2160,kernel-src/arch/x86/kernel/apic/hw_nmi.c,False,False,False,other module,P-binding-class-20261018
 nmi_raise_cpu_backtrace,2162,kernel-src/arch/x86/kernel/apic/hw_nmi.c,False,False,False,other module,WK-open-entry-wave
-no_open,13461,kernel-src/fs/inode.c,False,True,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+no_action,5354,kernel-src/kernel/irq/handle.c,False,False,False,other module,P-enum-entry-20261018
+no_open,13461,kernel-src/fs/inode.c,False,True,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 noirqdebug_setup,5432,kernel-src/kernel/irq/spurious.c,False,False,False,other module,P-variadic-bulk-20261018
-noop_fsync,13926,kernel-src/fs/libfs.c,False,True,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+noop_fsync,13926,kernel-src/fs/libfs.c,False,True,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 nop_trace_init,7611,kernel-src/kernel/trace/trace_nop.c,False,False,False,other module,RT-gap-reserved-02
 nop_trace_reset,7612,kernel-src/kernel/trace/trace_nop.c,False,False,False,other module,RT-gap-reserved-02
 note_interrupt,5435,kernel-src/kernel/irq/spurious.c,False,False,True,other module,P-direct-varargs-20261018
@@ -544,25 +558,26 @@ path_noexec,13061,kernel-src/fs/exec.c,False,True,False,other module,WK-ready-en
 pci_biosrom_size,1065,kernel-src/arch/x86/kernel/probe_roms.c,False,False,False,other module,P-binding-class-20261018
 pcpu_chunk_refresh_hint,11697,kernel-src/mm/percpu.c,False,False,True,other module,P-binding-tail-20261018;U-allocator-entry-20261018
 percpu_ref_noop_confirm_switch,15308,kernel-src/lib/percpu-refcount.c,False,False,False,other module,RT-gap-reserved-02
-perf_addr_filter_vma_adjust,10589,kernel-src/kernel/events/core.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+perf_addr_filter_vma_adjust,10589,kernel-src/kernel/events/core.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 perf_event_aux_pause,10415,kernel-src/kernel/events/core.c,False,False,False,other module,U-field-writer-spans-20261017
 perf_event_set_output,10630,kernel-src/kernel/events/core.c,False,False,False,other module,P-native-conditional-20261017
 perf_output_end,10715,kernel-src/kernel/events/ring_buffer.c,False,False,False,other module,P-binding-tail-20261018
 perf_swevent_event,10402,kernel-src/kernel/events/core.c,False,False,False,other module,U-write-once-fields-20261018;WK-local-atomic-followup
 pfnmap_untrack,2632,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,other module,P-binding-class-20261018
-phys_mem_access_prot_allowed,2629,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+phys_mem_access_prot_allowed,2629,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 pipe_double_lock,13086,kernel-src/fs/pipe.c,False,True,False,other module,U-object-writers-20261018
 pipe_lock,13076,kernel-src/fs/pipe.c,False,True,True,other module,RT-named-file-abi-data;RT-named-file-arrivals-data
 pipe_unlock,13075,kernel-src/fs/pipe.c,False,True,True,other module,RT-named-file-abi-data;RT-named-file-arrivals-data
 platform_dev_attrs_visible,18809,kernel-src/drivers/base/platform.c,False,False,False,other module,RT-gap-batch-04
-platform_device_put,18823,kernel-src/drivers/base/platform.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+platform_device_put,18823,kernel-src/drivers/base/platform.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 platform_device_unregister,18813,kernel-src/drivers/base/platform.c,False,False,False,other module,RT-gap-batch-05
 platform_driver_unregister,18812,kernel-src/drivers/base/platform.c,False,False,False,other module,RT-gap-batch-05
 pnc_latency_data,517,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,P-binding-class-20261018
+pnp_test_handler,17513,kernel-src/drivers/pnp/resource.c,False,False,False,other module,P-enum-entry-20261018
 power_supply_battery_info_get_prop,19669,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,other module,P-binding-final-20261018
 power_supply_put,19675,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,other module,RT-gap-batch-05
-power_supply_reg_notifier,19674,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
-power_supply_unreg_notifier,19653,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+power_supply_reg_notifier,19674,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
+power_supply_unreg_notifier,19653,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 prandom_u32_state,15121,kernel-src/lib/random32.c,False,False,False,other module,RT-gap-reserved-02
 prb_first_valid_seq,5309,kernel-src/kernel/printk/printk_ringbuffer.c,False,False,False,other module,P-sibling-parameter-contracts-20261018
 prb_next_seq,5310,kernel-src/kernel/printk/printk_ringbuffer.c,False,False,False,other module,P-sibling-parameter-contracts-20261018
@@ -609,6 +624,7 @@ rcuref_put_slowpath,15357,kernel-src/lib/rcuref.c,False,False,False,other module
 read_cr0,807,kernel-src/arch/x86/include/asm/special_insns.h,False,False,False,other module,RT-gap-reserved-02
 read_current_timer,20919,kernel-src/arch/x86/lib/delay.c,False,False,False,other module,RT-named-latest-arrivals-data
 read_iter_zero,18382,kernel-src/drivers/char/mem.c,False,False,False,other module,RT-gap-batch-05
+read_null,18391,kernel-src/drivers/char/mem.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after
 read_persistent_clock64,1280,kernel-src/arch/x86/kernel/rtc.c,False,False,False,other module,U-ownership-class-20261017
 read_tsc,1227,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-02
 recalc_sigpending,3163,kernel-src/kernel/signal.c,False,False,True,other module,P-binding-class-20261018
@@ -620,16 +636,16 @@ refcount_dec_not_one,15352,kernel-src/lib/refcount.c,False,False,False,other mod
 refcount_warn_saturate,15351,kernel-src/lib/refcount.c,False,False,False,other module,RT-gap-reserved-02
 register_acpi_notifier,16342,kernel-src/drivers/acpi/event.c,False,False,False,other module,U-ownership-extension-20261017
 register_die_notifier,3957,kernel-src/kernel/notifier.c,False,False,False,other module,U-ownership-extension-20261017
-register_keyboard_notifier,17904,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+register_keyboard_notifier,17904,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 register_oom_notifier,11027,kernel-src/mm/oom_kill.c,False,False,False,other module,U-ownership-extension-20261017
 register_reboot_notifier,4009,kernel-src/kernel/reboot.c,False,False,False,other module,U-ownership-extension-20261017
 register_restart_handler,4008,kernel-src/kernel/reboot.c,False,False,False,other module,U-ownership-extension-20261017
 register_syscore,18749,kernel-src/drivers/base/syscore.c,False,False,False,other module,RT-gap-batch-05
 register_vmap_purge_notifier,12344,kernel-src/mm/vmalloc.c,False,False,False,other module,U-ownership-extension-20261017
-register_vt_notifier,17995,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+register_vt_notifier,17995,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 release_child_resources,3062,kernel-src/kernel/resource.c,False,False,False,other module,P-binding-class-20261018
-remap_pfn_range_complete,12029,kernel-src/mm/memory.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
-remap_verify_area,14360,kernel-src/fs/remap_range.c,False,True,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+remap_pfn_range_complete,12029,kernel-src/mm/memory.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
+remap_verify_area,14360,kernel-src/fs/remap_range.c,False,True,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 retbleed_return_thunk,1614,kernel-src/arch/x86/include/asm/nospec-branch.h,False,False,False,other module,RT-gap-reserved-02
 return_run,7675,kernel-src/kernel/trace/fgraph.c,False,False,False,other module,RT-gap-reserved-02
 rgb_background,18081,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-gap-batch-05
@@ -673,9 +689,9 @@ sched_clock,1252,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module
 sched_set_fifo,4550,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-source-prototypes-20261018
 sched_set_fifo_low,4548,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-source-prototypes-20261018
 sched_set_fifo_secondary,4725,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-source-prototypes-20261018
-sched_set_normal,4547,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,RT-named-gap-data-all;RT-named-unused-marker-data
-sched_setattr,4723,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,RT-named-gap-data-all;RT-named-unused-marker-data
-sched_setattr_nocheck,4539,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,RT-named-gap-data-all;RT-named-unused-marker-data
+sched_set_normal,4547,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
+sched_setattr,4723,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
+sched_setattr_nocheck,4539,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 sched_setscheduler,4722,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-source-prototypes-20261018
 sched_setscheduler_nocheck,4724,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-source-prototypes-20261018
 serial8250_em485_start_tx,18359,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,other module,RT-gap-batch-05
@@ -683,7 +699,7 @@ serial8250_fifo_wait_for_lsr_thre,18357,kernel-src/drivers/tty/serial/8250/8250_
 serial8250_pnp_exit,18284,kernel-src/drivers/tty/serial/8250/8250_pnp.c,False,False,False,other module,RT-gap-batch-05
 serial8250_rx_dma,18296,kernel-src/drivers/tty/serial/8250/8250.h,False,False,False,other module,RT-gap-reserved-03
 serial8250_tx_dma,18295,kernel-src/drivers/tty/serial/8250/8250.h,False,False,False,other module,RT-gap-reserved-03
-serial_base_ctrl_device_remove,18216,kernel-src/drivers/tty/serial/serial_base_bus.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+serial_base_ctrl_device_remove,18216,kernel-src/drivers/tty/serial/serial_base_bus.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 serial_base_ctrl_exit,18229,kernel-src/drivers/tty/serial/serial_ctrl.c,False,False,False,other module,RT-gap-batch-05
 serial_base_driver_unregister,18215,kernel-src/drivers/tty/serial/serial_base_bus.c,False,False,False,other module,RT-gap-batch-05
 serial_base_port_exit,18241,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,other module,RT-gap-batch-05
@@ -704,6 +720,7 @@ sha256,15465,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-bin
 sha256_final,15464,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018
 shmem_show_options,11454,kernel-src/mm/shmem.c,False,False,False,other module,P-variadic-bulk-20261018
 shrinker_register,11370,kernel-src/mm/shrinker.c,False,False,False,other module,P-variadic-bulk-20261018
+siginfo_layout,3170,kernel-src/kernel/signal.c,False,False,False,other module,P-enum-entry-20261018
 simple_ioremap_prepare,12030,kernel-src/mm/memory.c,False,False,False,other module,U-field-writer-spans-20261017
 simple_offset_destroy,13960,kernel-src/fs/libfs.c,False,True,False,other module,WK-ready-entry-round4
 simple_offset_init,13955,kernel-src/fs/libfs.c,False,True,False,other module,WK-ready-entry-round4
@@ -815,13 +832,13 @@ unmask_8259A,1034,kernel-src/arch/x86/kernel/i8259.c,False,False,False,other mod
 unmask_8259A_irq,1032,kernel-src/arch/x86/kernel/i8259.c,False,False,False,other module,RT-gap-batch-06
 unregister_acpi_notifier,16341,kernel-src/drivers/acpi/event.c,False,False,False,other module,U-ownership-extension-20261017
 unregister_die_notifier,3945,kernel-src/kernel/notifier.c,False,False,False,other module,U-ownership-extension-20261017
-unregister_keyboard_notifier,17903,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+unregister_keyboard_notifier,17903,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 unregister_oom_notifier,11026,kernel-src/mm/oom_kill.c,False,False,False,other module,U-ownership-extension-20261017
 unregister_reboot_notifier,4004,kernel-src/kernel/reboot.c,False,False,False,other module,U-ownership-extension-20261017
 unregister_restart_handler,4003,kernel-src/kernel/reboot.c,False,False,False,other module,U-ownership-extension-20261017
 unregister_trace_event,7410,kernel-src/kernel/trace/trace_output.c,False,False,False,other module,RT-gap-reserved-03
 unregister_vmap_purge_notifier,12340,kernel-src/mm/vmalloc.c,False,False,False,other module,U-ownership-extension-20261017
-unregister_vt_notifier,17991,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-named-gap-data-all;RT-named-unused-marker-data
+unregister_vt_notifier,17991,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 update_cfs_rq_load_avg,4494,kernel-src/kernel/sched/fair.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 update_region,17986,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,P-binding-final-20261018
 update_stibp_msr,1568,kernel-src/arch/x86/kernel/cpu/bugs.c,False,False,False,other module,P-binding-class-20261018
@@ -847,7 +864,9 @@ wait_for_initramfs,89,kernel-src/init/initramfs.c,False,False,False,other module
 wake_up_all_idle_cpus,6725,kernel-src/kernel/smp.c,False,False,False,other module,P-binding-class-20261018
 wake_up_klogd,5218,kernel-src/kernel/printk/printk.c,False,False,False,other module,P-binding-class-20261018
 will_become_orphaned_pgrp,2923,kernel-src/kernel/exit.c,False,False,False,other module,RT-named-gap-data-all
+write_full,18381,kernel-src/drivers/char/mem.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after
 write_iter_null,18385,kernel-src/drivers/char/mem.c,False,False,False,other module,RT-gap-batch-06
+write_null,18384,kernel-src/drivers/char/mem.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after
 x86_init_rdrand,1530,kernel-src/arch/x86/kernel/cpu/rdrand.c,False,False,False,other module,P-variadic-bulk-20261018
 x86_match_min_microcode_rev,1531,kernel-src/arch/x86/kernel/cpu/match.c,False,False,False,other module,P-binding-class-20261018
 x86_pmu_aux_output_match,187,kernel-src/arch/x86/events/core.c,False,False,False,other module,WK-open-entry-wave
@@ -859,6 +878,7 @@ x86_sched_itmt_flags,1937,kernel-src/arch/x86/kernel/smpboot.c,False,False,False
 x86_vector_deactivate,2119,kernel-src/arch/x86/kernel/apic/vector.c,False,False,False,other module,P-binding-class-20261018
 x86_vector_select,2115,kernel-src/arch/x86/kernel/apic/vector.c,False,False,False,other module,P-binding-class-20261018
 xxh64_reset,15540,kernel-src/lib/xxhash.c,False,False,False,other module,RT-gap-reserved-03
+xz_dec_bcj_reset,15751,kernel-src/lib/xz/xz_dec_bcj.c,False,False,False,other module,P-enum-entry-20261018
 yield,4534,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 zenbleed_check_cpu,1718,kernel-src/arch/x86/kernel/cpu/amd.c,False,False,False,other module,P-binding-class-20261018
 zhaoxin_event_sysfs_show,704,kernel-src/arch/x86/events/zhaoxin/core.c,False,False,False,other module,P-binding-class-20261018

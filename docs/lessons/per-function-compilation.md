@@ -2,6 +2,18 @@
 
 Extracting and compiling every root’s whole call closure repeatedly makes one common callee block many roots before their own bodies can be measured.
 
+The [October18 source dependency projection/CSVs](../history/wk-runs/wk-source-dependencies-20261018T1400Z/analysis.md)
+finds5,160 compiled originals reaching an uncompiled internal source body,
+including1,016 own-admitted and999 linked roots. This does not contradict the
+open-boundary census's zero dependency-not-compiled stops:that recipe checks
+real native boundaries for other originals. The canonical graph precedes
+inlining/lowering anddoes not expand indirect targets,so its overlapping
+reach counts are worklist evidence,not actual load blockers orpredicted gains.
+Keep original-source dependencies,actual lowered-object dependencies and
+per-subprogram verifier verdicts separate. No graph-only eligibility result
+can establish compiled closure. Raw receipt andindependent traversal evidence
+are in `results/wk-open-image-20261018T032107Z/source-dependency-frontier*`.
+
 The [scoped archive-member readback/CSV](../history/wk-runs/wk-scoped-log-retry-members-20261014.md)
 finds diagnostic JSON members named `ID.log-SIZE` and `ID.level1-log-SIZE`
 beside the numeric final receipts. Counting every `.json` file inflates the
