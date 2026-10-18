@@ -1,0 +1,8 @@
+group,phase,property,result,expected,pass
+1,7,fork-undo-refused,0,-18,0
+1,7,fork-journal-still-pending,0,1,0
+1,7,fork-no-inverse,1,0,0
+1,7,cursor-shared-alias-after-child,8192,12288,0
+1,7,cursor-shared-alias-restored,4096,8192,0
+1,7,fork-commit-refused,0,-18,0
+1,7,fork-journal-still-pending,0,1,0

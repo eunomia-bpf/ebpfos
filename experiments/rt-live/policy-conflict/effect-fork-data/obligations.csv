@@ -1,0 +1,8 @@
+obligation,checked_scope,limit
+representation,same Linux file/inode/VMA layouts;40-byte LP64 cold record consumes prior tail padding at36;host diagnostic,no live migration of previous-format journals
+synchronization and lock order,parent waits for child;peer scans continue in each phase;native lseek/file operations preserve Linux locks,bounded serialized effect ownership;not arbitrary concurrent writers
+ownership and lifetimes,live creator task and unchanged PID namespace;active journal task_id rejects ordinary fork child before inverse/select,actual fork negative;TID not durable identity or ownership transfer
+callbacks,child inverse count0;parent inverse exactly once;partial VMA inverse resumes completed prefix,caller supplies callback semantics and storage lifetime
+in-flight calls,existing parent/peer overlap and retained graphs;fork children reaped before phase end,no new worker/IRQ or general frame-drain proof
+migration,kernel data layout unchanged;fresh bootstrap controllers use revised record,old active journal migration untested;drain before client-format upgrade
+rollback,file offset12288 unchanged by child;parent restores8192;old header double inverse ends4096,KVM old-header negative and fixed/native common-state checks

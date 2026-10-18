@@ -40,6 +40,12 @@ static int unjournaled_close_control(rt_task_view_owner &copy,bpf_object *manage
  if(copy.current>=0)::close(copy.current);
  copy.current=copy.previous=-1;copy.initialized=0;return 0;
 }
+// An inherited open-file description shares f_pos even when journals are copied.
+struct CursorEffect {
+ int fd,undo_calls=0;
+ static int apply(void *argument){auto &c=*(CursorEffect*)argument;return lseek(c.fd,4096,SEEK_CUR)<0?-errno:0;}
+ static int undo(void *argument){auto &c=*(CursorEffect*)argument;++c.undo_calls;return lseek(c.fd,-4096,SEEK_CUR)<0?-errno:0;}
+};
 // Real per-mm VMA effects on two aliases of the shared database inode.
 // Their users remain quiescent until recovery;the peer has its own mappings.
 struct AliasEffects {
@@ -112,6 +118,30 @@ static int rollback_child(unsigned g,int backing,RollbackControl *s,Channel *cha
   for(unsigned p=0;p<phases;++p){
    if(!expect_token(channel.command[0],'C'))return 29;
    s->action_begin[p]=app_time();
+   if(p==7)for(int keep=0;keep<2;++keep){
+    int pipefd[2];if(pipe2(pipefd,O_CLOEXEC))return 34;
+    int duplicate=fcntl(backing,F_DUPFD_CLOEXEC,0);if(duplicate<0)return 35;
+    CursorEffect cursor{duplicate};
+    check(p,"cursor-set-origin",lseek(backing,8192,SEEK_SET),8192);
+    check(p,"cursor-begin",native?CursorEffect::apply(&cursor):rt_task_view_effect_begin(&effect,&owner,manager.object,eager,CursorEffect::apply,CursorEffect::undo,&cursor),0);
+    check(p,"cursor-shared-alias-after-apply",lseek(backing,0,SEEK_CUR),12288);
+    pid_t child=fork();if(child<0)return 36;
+    if(!child){
+     ::close(pipefd[0]);struct Packet{int result,active,undo_calls;}packet{};
+     packet.result=native?0:rt_task_view_effect_finish(&effect,manager.object,keep);
+     packet.active=effect.active;packet.undo_calls=cursor.undo_calls;
+     ssize_t n=write(pipefd[1],&packet,sizeof(packet));_exit(n==sizeof(packet)?0:1);
+    }
+    ::close(pipefd[1]);int status=0;check(p,"cursor-child-reaped",waitpid(child,&status,0),child);check(p,"cursor-child-exit",WIFEXITED(status)?WEXITSTATUS(status):-1,0);
+    struct Packet{int result,active,undo_calls;}packet{};check(p,"cursor-child-receipt",read(pipefd[0],&packet,sizeof(packet)),sizeof(packet));::close(pipefd[0]);
+    if(!native){check(p,keep?"fork-commit-refused":"fork-undo-refused",packet.result,-EXDEV);check(p,"fork-journal-still-pending",packet.active,1);check(p,"fork-no-inverse",packet.undo_calls,0);check(p,"fork-parent-leases-live",fcntl(owner.current,F_GETFD)>=0&&fcntl(owner.previous,F_GETFD)>=0,1);}
+    check(p,"cursor-shared-alias-after-child",lseek(backing,0,SEEK_CUR),12288);
+    check(p,"cursor-parent-rollback",native?CursorEffect::undo(&cursor):rt_task_view_effect_finish(&effect,manager.object,0),0);
+    check(p,"cursor-shared-alias-restored",lseek(backing,0,SEEK_CUR),8192);check(p,"cursor-parent-inverse-once",cursor.undo_calls,1);
+    // Repair only the test cursor after recording any preceding-header failure.
+    // Subsequent SQLite/alias checks must still run and retain their failures.
+    check(p,"cursor-reset-after-observation",lseek(backing,8192,SEEK_SET),8192);::close(duplicate);
+   }
    if(!native){
     switch(p){
     case 1:{int current=owner.current;check(p,"closed-candidate",rt_task_view_trial_begin(&owner,manager.object,invalid),-EBADF);check(p,"current-unchanged",owner.current,current);check(p,"no-pending-trial",owner.active,0);

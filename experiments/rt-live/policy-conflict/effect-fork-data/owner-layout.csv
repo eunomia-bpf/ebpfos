@@ -1,0 +1,3 @@
+version,effect_bytes,view_owner_bytes,undone_offset,task_id_offset,scope
+preceding,40,20,32,-1,host LP64 diagnostic only
+fixed,40,20,32,36,host LP64 diagnostic only

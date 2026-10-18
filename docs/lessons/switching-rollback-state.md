@@ -130,3 +130,5 @@ failure are not exact thresholds, and `/proc/self/maps` lines are not direct
 The parent is parked during code action, so no concurrent-call or general
 state inverse follows. Five native/unchanged-copy controls pass; all 48 COW
 children preserve sampled parent bytes. Raw: `results/ev-eval-20261017-40/`.
+
+On 2026-10-18,[RT's copied-journal regression](../../experiments/rt-live/policy-conflict/effect-fork-analysis.md) demonstrates that private fork copies of a journal can still share one Linux open-file offset. The old helper lets child and parent each undo the same effect,ending4096 instead of8192;seven subject checks fail. The fixed cold helper rejects the child's active journal before inverse/selection and retains the parent's recovery. Three final KVM boots pass584 checks/114 native-equal observations. Its TID check requires a live creator and unchanged PID namespace;general migration and ownership transfer remain open. The existing no-duplicate-effects obligation applies;no new verifier or ordinary-call gate is added. Raw:`results/rt-policy-effect-fork-20261018-01/`.

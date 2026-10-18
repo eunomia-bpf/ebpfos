@@ -1,0 +1,4 @@
+path,bytes,sha256,CRC_readback
+results/rt-policy-effect-fork-20261018-01/inputs.zip,20070264,1563e234e76f88c18ef3e55f4ac38c2f451af97a60b144fd75fe9487ab4d3603,passed
+results/rt-policy-effect-fork-20261018-01/outputs.zip,169453,cd1b81ae6753adc413a461a25aafa234ab7b01255f757cf90345ab8aa37b7c97,passed
+results/rt-policy-effect-fork-20261018-01/preceding-replay.zip,1825140,3fac7dbeaf9ab4fb38323810b6a3ac454409a31ed39cceffd40e94a4a4eff604,passed
