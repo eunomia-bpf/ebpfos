@@ -110,3 +110,12 @@ still uses the explicit legacy mode and has not been ported in this step.
 The successful step is a common command and shared loading/switch mechanism,
 including per-name refusal and recovery reporting. It is not completion of
 two different compatible algorithms, agent evolution, or usefulness experiment2.
+
+After `16671d407` and its extracts were pushed, retirement removed3,879 owned
+build/expanded-raw files (166,898,214 logical bytes;179,486,720 summed allocated
+path bytes). No RT build tree remains. Both retained archives pass CRC/SHA256
+readback unchanged, and the22 sampled calls,2,944 task checks,8,142 file
+differential rows and25 entry-byte checks remain readable.
+[Removal](framework-port-data/cleanup.csv),
+[remaining builds](framework-port-data/remaining-builds.csv), and
+[archive readback](framework-port-data/post-retirement-readback.csv) record this.

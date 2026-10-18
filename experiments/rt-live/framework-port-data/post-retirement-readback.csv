@@ -1,0 +1,8 @@
+kind,scope,checks,failed
+archive,results/rt-framework-port-20261018-01/inputs.zip,1904,0
+archive,results/rt-framework-port-20261018-01/outputs.zip,1818,0
+task-workload,task-final,1472,0
+task-workload,task-observed-final,1472,0
+file-differential,group0,4141,0
+file-differential,group1,4001,0
+global-entry-bytes,batch,25,0
