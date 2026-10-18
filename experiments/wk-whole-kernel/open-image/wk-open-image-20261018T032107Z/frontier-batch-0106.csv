@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+6790,bpf_iter_ksym,1,admitted,0,,,,
+6791,stop_machine,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6792,stop_machine_cpuslocked,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6793,stop_cpus,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6794,multi_cpu_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6795,queue_stop_cpus_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6796,cpu_stop_queue_work,1,rejected,-22,ownership: # must be referenced or trusted,73,73,U
+6797,stop_machine_yield,1,admitted,0,,,,
+6798,stop_core_cpuslocked,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6799,__initstub__kmod_stop_machine__341_585_cpu_stop_initearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6800,cpu_stop_init,1,rejected,-22,ownership: # must be referenced or trusted,87,87,U
+6801,cpu_stop_should_run,1,admitted,0,,,,
+6802,cpu_stopper_thread,1,rejected,-13,other: pointer store: destination is not writable,30,30,V
+6803,cpu_stop_create,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6804,cpu_stop_park,1,admitted,0,,,,
+6805,print_stop_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6806,stop_one_cpu,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+6807,stop_two_cpus,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6808,stop_one_cpu_nowait,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+6809,stop_machine_park,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+6810,stop_machine_unpark,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+6811,stop_machine_from_inactive_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6812,__initstub__kmod_utsname_sysctl__82_144_utsname_sysctl_init6,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+6813,proc_do_uts_string,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6814,uts_proc_notify,1,admitted,-13,,,33,
+6815,tracepoint_probe_unregister,1,rejected,-13,memory_bounds: access beyond BTF type bounds,80,80,V
+6816,tp_stub_func,1,admitted,0,,,,
+6817,tp_rcu_cond_sync,1,admitted,0,,,,
+6818,tracepoint_update_call,1,rejected,-13,memory_bounds: access beyond BTF type bounds,12,12,V
+6819,rcu_free_old_probes,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,8,8,V
+6820,tracepoint_probe_register_prio_may_exist,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,55,V
+6821,tracepoint_add_func,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,7,V
+6822,tracepoint_probe_register_prio,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,55,V
+6823,tracepoint_probe_register,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+6824,for_each_kernel_tracepoint,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6825,syscall_regfunc,1,rejected,-13,memory_bounds: access beyond BTF type bounds,19,19,V
+6826,syscall_unregfunc,1,rejected,-13,memory_bounds: access beyond BTF type bounds,22,22,V
+6827,trace_clock_local,1,admitted,0,,,,
+6828,trace_clock_jiffies,1,admitted,0,,,,
+6829,trace_clock_global,1,admitted,0,,,,
+6830,trace_clock,1,admitted,0,,,,
+6831,trace_clock_counter,1,admitted,0,,,,
+6832,set_graph_notrace_function,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6833,set_graph_max_depth_function,1,rejected,-22,other: kernel function kstrtouint args## pointer type INT unsigned int is not supported,9,9,V
+6834,set_graph_function,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6835,set_ftrace_notrace,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6836,set_ftrace_filter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6837,unregister_ftrace_function,1,rejected,-13,memory_bounds: access beyond BTF type bounds,76,76,V
+6838,ftrace_shutdown,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6839,ops_references_ip,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,177,177,V
+6841,ftrace_lookup_ip,1,admitted,0,,,,
+6842,__unregister_ftrace_function,1,rejected,-13,other: pointer store: destination is not writable,46,46,V
+6843,__ftrace_hash_update_ipmodify,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6844,__ftrace_hash_rec_update,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6845,ftrace_trampoline_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,18,V
+6846,ftrace_ops_test,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',33,33,V
+6847,hash_contains_ip,1,admitted,0,,,,
+6848,ftrace_check_record,1,admitted,0,,,,
+6849,update_ftrace_function,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6850,ftrace_ops_assist_func,1,admitted,0,,,,
+6851,unregister_ftrace_direct,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6852,reset_direct,1,rejected,-13,memory_bounds: access beyond BTF type bounds,40,40,V
+6853,ftrace_free_filter,1,rejected,-22,ownership: # must be referenced or trusted,33,33,U
+6854,free_ftrace_hash,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
