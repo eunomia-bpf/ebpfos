@@ -1,15 +1,15 @@
 cause,functions,owner
-native-boundary,2136,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,2091,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1785,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1728,U
-ownership: # must be referenced or trusted,905,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,874,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,838,V
+native-boundary,2145,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,2100,P
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1792,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1730,U
+ownership: # must be referenced or trusted,906,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,879,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,844,V
 pointer_provenance: # invalid mem access 'scalar',435,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),346,V
-other: pointer store: destination is not writable,223,V
-codegen: unsupported argument ABI,182,V
+other: pointer store: destination is not writable,224,V
+codegen: unsupported argument ABI,183,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",173,V
 other: # type=scalar expected=fp,142,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",139,V
@@ -19,7 +19,7 @@ other: # cannot write into rdonly_untrusted_mem,110,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,108,U
 btf_metadata: pointer store: stored value is not a BTF pointer,107,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",100,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",94,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",96,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,86,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",82,V
 ownership: Unreleased reference id=# alloc_insn=#,75,U
@@ -29,7 +29,7 @@ types: LLVM ERROR: unresolved indirect call target set before BPF code generatio
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,46,V
 pointer_provenance: # invalid mem access '<symbol>',43,V
-verifier_limit: The sequence of # jumps is too complex.,37,U
+verifier_limit: The sequence of # jumps is too complex.,38,U
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,36,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),35,V
 codegen: BPF stack limit exceeded,31,U
@@ -61,13 +61,13 @@ call_structure: recursive call,13,SC
 other: math between trusted_ptr_ pointer and # is not allowed,13,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",13,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,13,V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),13,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,11,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,11,V
 other: arg1 expected pointer to func,11,V
 other: cannot access ptr member name with moff # in struct bus_type with off # size #,11,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,11,V
 return_abi: At subprogram exit the register # is not a scalar value (mem),11,V
-return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),11,V
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,10,V
 "native-boundary: {""native_scalar_results"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",10,V
@@ -76,8 +76,8 @@ return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),10,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",9,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",9,V
+return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),9,V
 "offset_bounds: # unbounded memory access, make sure to bounds check any such access",8,V
-return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),8,V
 assembly: typed CPU/context storage binding required,7,U
 loop_bound: infinite loop detected at insn #,7,U
 no_diagnostic,7,V
@@ -603,6 +603,7 @@ native-boundary: native inline arch_atomic_inc in compat_only_sysfs_link_entry_t
 "native-boundary: native inline get_current in __sys_setresuid: refused frame: non-scalar, computational or ",1,V
 "native-boundary: native inline get_current in __sys_setreuid: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in __sys_setuid: refused frame: non-scalar, computational or mul",1,V
+"native-boundary: native inline get_current in __thermal_zone_cdev_unbind: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline get_current in __trace_array_vprintk: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in __tracing_open: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in __x64_sys_capset: refused frame: non-scalar, computational or",1,V
@@ -1052,6 +1053,14 @@ native-boundary: native inline get_current in power_supply_deferred_register_wor
 "native-boundary: native inline get_current in target_store: refused frame: non-scalar, computational or mul",1,V
 "native-boundary: native inline get_current in task_join_group_stop: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in text_poke_set: refused frame: non-scalar, computational or mu",1,V
+native-boundary: native inline get_current in thermal_cooling_device_init_complete: refused frame: non-scal,1,V
+"native-boundary: native inline get_current in thermal_cooling_device_unregister: refused frame: non-scalar,",1,V
+"native-boundary: native inline get_current in thermal_zone_device_set_mode: refused frame: non-scalar, comp",1,V
+"native-boundary: native inline get_current in thermal_zone_device_unregister: refused frame: non-scalar, co",1,V
+"native-boundary: native inline get_current in thermal_zone_device_update: refused frame: non-scalar, comput",1,V
+"native-boundary: native inline get_current in thermal_zone_get_zone_by_name: refused frame: non-scalar, com",1,V
+"native-boundary: native inline get_current in thermal_zone_init_complete: refused frame: non-scalar, comput",1,V
+"native-boundary: native inline get_current in thermal_zone_init_governor: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline get_current in tioccons: refused frame: non-scalar, computational or multi-b",1,V
 "native-boundary: native inline get_current in tlb_remove_table: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in tlb_table_flush: refused frame: non-scalar, computational or ",1,V
@@ -1271,6 +1280,7 @@ other: cannot access ptr member tx_empty with moff # in struct uart_ops with off
 other: invalid size of register spill,1,V
 other: kernel function __bitmap_set args## pointer type INT unsigned long is not supported,1,V
 other: kernel function __do_once_start args## pointer type INT _Bool is not supported,1,V
+other: kernel function __ebpfos_checked_destructive_status_p11275 args## pointer type INT unsigne,1,V
 other: kernel function __ebpfos_checked_destructive_status_p767 args## pointer type UNKNOWN  is n,1,V
 other: kernel function __ebpfos_checked_destructive_status_p8350 args## expected pointer to STRUC,1,V
 other: kernel function __ebpfos_native_unit_524ff505bb9b___do_trace_contention_begin args## point,1,V

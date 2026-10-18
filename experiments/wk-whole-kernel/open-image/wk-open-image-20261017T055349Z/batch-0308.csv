@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+19728,power_supply_store_property,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19729,power_supply_format_property,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19730,power_supply_uevent,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19731,add_prop_uevent,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19732,power_supply_sysfs_add_extension,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",17,V
+19733,power_supply_sysfs_remove_extension,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",22,V
+19734,power_supply_attr_is_visible,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19735,trace_raw_output_thermal_zone_trip,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19736,trace_raw_output_thermal_temperature,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19737,trace_event_raw_event_thermal_zone_trip,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+19738,perf_trace_thermal_zone_trip,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+19739,trace_event_raw_event_thermal_temperature,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+19740,perf_trace_thermal_temperature,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+19741,trace_event_raw_event_cdev_update,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+19742,perf_trace_cdev_update,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+19743,trace_raw_output_cdev_update,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19744,__traceiter_thermal_zone_trip,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,V
+19745,__probestub_thermal_zone_trip,1,admitted,0,,,
+19746,__traceiter_thermal_temperature,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,V
+19747,__probestub_thermal_temperature,1,admitted,0,,,
+19748,__traceiter_cdev_update,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,V
+19749,__probestub_cdev_update,1,admitted,0,,,
+19750,__bpf_trace_thermal_zone_trip,1,admitted,0,,,
+19751,__bpf_trace_thermal_temperature,1,admitted,0,,,
+19752,__bpf_trace_cdev_update,1,admitted,0,,,
+19753,thermal_zone_set_trip_temp,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19754,move_trip_to_sorted_list,1,rejected,-13,other: pointer store: destination is not writable,13,V
+19755,thermal_zone_get_zone_by_name,0,not_compiled,,"native-boundary: native inline get_current in thermal_zone_get_zone_by_name: refused frame: non-scalar, com",,V
+19756,thermal_zone_get_crit_temp,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,49,U
+19757,thermal_zone_device_update,0,not_compiled,,"native-boundary: native inline get_current in thermal_zone_device_update: refused frame: non-scalar, comput",,V
+19758,__thermal_zone_device_update,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19759,thermal_zone_device_set_polling,1,rejected,-22,ownership: # must be referenced or trusted,50,U
+19760,__do_trace_thermal_temperature,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+19761,__do_trace_thermal_zone_trip,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,V
+19762,thermal_zone_device_unregister,0,not_compiled,,"native-boundary: native inline get_current in thermal_zone_device_unregister: refused frame: non-scalar, co",,V
+19763,__thermal_zone_cdev_unbind,0,not_compiled,,"native-boundary: native inline get_current in __thermal_zone_cdev_unbind: refused frame: non-scalar, comput",,V
+19764,thermal_zone_device_type,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),8,V
+19765,thermal_zone_device_register_with_trips,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19766,thermal_zone_device_critical,0,not_compiled,,native-boundary,,V
+19767,thermal_zone_device_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19768,thermal_zone_init_governor,0,not_compiled,,"native-boundary: native inline get_current in thermal_zone_init_governor: refused frame: non-scalar, comput",,V
+19769,thermal_zone_init_complete,0,not_compiled,,"native-boundary: native inline get_current in thermal_zone_init_complete: refused frame: non-scalar, comput",,V
+19770,__thermal_zone_cdev_bind,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19771,__find_governor,0,not_compiled,,native-boundary,,V
+19772,thermal_set_governor,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19773,thermal_zone_device_check,0,not_compiled,,native-boundary,,V
+19774,thermal_release,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+19775,thermal_zone_device_priv,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),7,V
+19776,thermal_zone_device_id,1,admitted,0,,,
+19777,thermal_zone_device_enable,0,not_compiled,,native-boundary,,V
+19778,thermal_zone_device_set_mode,0,not_compiled,,"native-boundary: native inline get_current in thermal_zone_device_set_mode: refused frame: non-scalar, comp",,V
+19779,thermal_zone_device_disable,0,not_compiled,,native-boundary,,V
+19780,thermal_zone_device,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),8,V
+19781,thermal_tripless_zone_device_register,0,not_compiled,,codegen: unsupported argument ABI,,V
+19782,thermal_of_cooling_device_register,0,not_compiled,,native-boundary,,V
+19783,__thermal_cooling_device_register,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+19784,thermal_cooling_device_init_complete,0,not_compiled,,native-boundary: native inline get_current in thermal_cooling_device_init_complete: refused frame: non-scal,,V
+19785,thermal_cooling_device_update,1,rejected,-22,other: kernel function __ebpfos_checked_destructive_status_p11275 args## pointer type INT unsigne,67,V
+19786,thermal_cooling_device_unregister,0,not_compiled,,"native-boundary: native inline get_current in thermal_cooling_device_unregister: refused frame: non-scalar,",,V
+19787,thermal_cooling_device_register,0,not_compiled,,native-boundary,,V
+19788,devm_thermal_of_cooling_device_register,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19789,thermal_cooling_device_release,0,not_compiled,,native-boundary,,V
+19790,__initstub__kmod_thermal_sys__556_1921_thermal_init2,0,not_compiled,,native-boundary,,V
+19791,thermal_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
