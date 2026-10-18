@@ -1,0 +1,12 @@
+metric,value
+previous_raw,wk-open-image-20261017T055349Z
+current_raw,wk-open-image-20261018T032107Z
+through_batch,173
+measured,11136
+linked_baseline,5c205abd4
+linked_endpoint,cb92a5bd8dcdb6f7ed978c17961a68801a5c7562
+linked_before,3287
+linked_after,3287
+linked_gain,0
+witnesses,231
+new_compiler_or_KVM_calls_from_readback,0
