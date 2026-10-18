@@ -1,0 +1,4 @@
+path,bytes,sha256,members,CRC
+results/rt-link-gap-20261018-01/batch-02/inputs.zip,64415404,3f4128744b74f10ba2d70cea4174a9ed48c7114c08a5adcec69fed0b6a09f3b3,3020,passed
+results/rt-link-gap-20261018-01/batch-02/outputs.zip,3580707,d92e6fd1b791748604b8951d73864e4d81de1941cbede6053037b9b7b1f60cc9,8139,passed
+results/rt-link-gap-20261018-01/batch-02/diagnostic-inputs.zip,12949440,3bf34b6283b7c6170e6f3c4989e22b9180739fa7bd714e4447ffbb03622eeb6e,1120,passed

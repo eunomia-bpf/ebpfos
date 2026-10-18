@@ -1,0 +1,15 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+drivers/base,bus_register_notifier,1,18446744072098939024,18446744072098940152,18446744071584350964,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/base,bus_unregister_notifier,1,18446744072098949196,18446744072098949452,18446744071584350516,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+arch/x86/kernel/cpu,cache_disable,1,18446744072098944488,18446744072098945008,18446744071581713636,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+arch/x86/kernel/cpu,cache_enable,1,18446744072098953488,18446744072098953876,18446744071581713796,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/base,component_master_is_bound,1,18446744072098957996,18446744072098958676,18446744071584337940,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/cpufreq,core_get_val,1,18446744072098959644,18446744072098959964,18446744071584500532,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/cpufreq,cpufreq_disable_fast_switch,1,18446744072098964856,18446744072098965320,18446744071584481460,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/cpufreq,cpufreq_driver_resolve_freq,1,18446744072098964364,18446744072098964656,18446744071582776276,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/cpufreq,cpufreq_driver_target,1,18446744072098969616,18446744072098969872,18446744071584481380,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/cpufreq,cpufreq_generic_init,1,18446744072098970124,18446744072098970476,18446744071584480996,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/cpufreq,cpufreq_gov_performance_limits,1,18446744072098970724,18446744072098970912,18446744071582756068,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/base,device_links_read_lock,1,18446744072098971024,18446744072098971288,18446744071585301092,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/base,device_links_supplier_sync_state_pause,1,18446744072098971532,18446744072098971788,18446744071584348804,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/base,device_set_node,1,18446744072098972524,18446744072098972688,18446744071584344964,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured

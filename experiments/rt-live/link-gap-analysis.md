@@ -88,3 +88,37 @@ object/IR/field triples remain under artifacts/. All three accepted boots use
 the same retained four-CPU/2GiB L1-enabled Linux7.1.8#358 image, with TSC selected;
 the native oracle is a separate boot, not a new stock build. No all-eBPF closure,
 zero-overhead, new per-process algorithm or PoC5/6 acceptance is claimed.
+
+
+## Batch02: fourteen more independently ready entries
+
+The second128-name cut emits50 and actually links14, leaving78 entry/preparation
+checks and36 runtime refusals. Both switched KVM arms restore all14 with140
+matching target-byte checks. Complete BusyBox bodies match native:2 native,
+12 normal (two after final publication),17 forced; the forced25-byte tail is
+excluded. Every arm reports errors0 and completes the workload process drain.
+[Functions](link-gap-data/batch-02/functions.csv),
+[all128 outcomes](link-gap-data/batch-02/link-outcomes.csv),
+[arms](link-gap-data/batch-02/arms.csv),
+[workload](link-gap-data/batch-02/workload.csv).
+
+The frozen-stage cumulative union is2,645 (+19 across the first two batches).
+The current ledger readback is2,647, including concurrent lane names.
+These are distinct scoped cohorts of5 and14, not19 jointly active new entries
+or a larger common RT cohort. Scheduler/BusyBox intersections gain zero from
+these19 names. [Stage counts](link-gap-data/batch-02/headline.csv),
+[current totals](link-gap-data/batch-02/headline-current.csv).
+
+Automatic sampling retains169 native instrumented spans and zero compiled
+spans. All14 new costs and individual differentials remain explicitly
+unmeasured. No unknown field/state differential is relabeled a pass.
+[Samples](link-gap-data/batch-02/sampled-costs.csv).
+Raw: `results/rt-link-gap-20261018-01/batch-02/`;
+three replay archives retain final and wrong-source setup inputs/outputs,
+with canonical accepted triples under artifacts/.
+
+After batch01 commit b6dedcb0d reached origin/main,11,535 owned expanded
+build/raw files were retired (127,668,224 allocated bytes). All30 retained
+archive/canonical/image files remain identical and all three ZIPs pass CRC.
+[Cleanup](link-gap-data/batch-01/cleanup.csv),
+[retained evidence](link-gap-data/batch-01/retained.csv).
