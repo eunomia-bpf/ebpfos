@@ -1,44 +1,44 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,847,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,657,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,302,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,254,V
-ownership: # must be referenced or trusted,149,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,65,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",62,V
-other: pointer store: destination is not writable,52,V
+native-boundary: outside original function lacks a checked native binding,861,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,663,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,304,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,255,V
+ownership: # must be referenced or trusted,154,U
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",73,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,66,V
+other: pointer store: destination is not writable,54,V
 unresolved_symbol: unresolved extern or call binding,52,P
-other: # type=scalar expected=fp,39,V
-pointer_provenance: # invalid mem access 'scalar',38,V
+other: # type=scalar expected=fp,40,V
+pointer_provenance: # invalid mem access 'scalar',39,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,36,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,26,U
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),24,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,24,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",21,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",22,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",21,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",20,V
+other: # cannot write into rdonly_untrusted_mem,20,V
 codegen: unsupported argument ABI,19,V
 memory_bounds: access beyond BTF type bounds,19,V
-other: # cannot write into rdonly_untrusted_mem,19,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),17,V
 btf_metadata: pointer store: stored value is not a BTF pointer,15,V
 other: # is ptr_<type> invalid negative access: off=-#,15,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,15,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,14,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
+other: pointer store: stored value is untrusted or expired,13,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",11,V
-other: pointer store: stored value is untrusted or expired,11,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,10,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,8,V
 other: # is not a scalar,7,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),7,V
+assembly: pointer exchange requires source alignment and typed pointer storage,6,V
 codegen: BPF stack limit exceeded,6,U
 other: arg1 expected pointer to func,6,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,6,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg2,6,V
-assembly: pointer exchange requires source alignment and typed pointer storage,5,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 ownership: Unreleased reference id=# alloc_insn=#,5,U
 pointer_provenance: # invalid mem access '<symbol>',5,V
-return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 assembly: typed CPU/context storage binding required,3,U
@@ -65,10 +65,12 @@ other: arg2 expected pointer to func,2,V
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,2,V
 other: kernel function strlen args## pointer type INT char is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
+other: pointer store: immediate is not a nullable null pointer,2,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V
+return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),2,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),2,V
 assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P
 assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,P
@@ -98,12 +100,10 @@ other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not s
 other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,1,V
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
-other: pointer store: immediate is not a nullable null pointer,1,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
 pointer_provenance: # tried to subtract pointer from scalar,1,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),1,V
-return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,V
 stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
 dependency not compiled,0,P/U/V/SC (callees)
 codegen: unimplemented opcode,0,U
