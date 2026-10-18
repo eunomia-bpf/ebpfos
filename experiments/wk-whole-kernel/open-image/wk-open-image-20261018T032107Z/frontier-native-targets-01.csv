@@ -79,6 +79,7 @@ __nbcon_atomic_flush_pending_con,3,P
 __raw_xsave_addr,3,P
 __swiotlb_tbl_unmap_single,3,P
 __synchronize_irq,3,P
+__timer_delete,3,P
 __wq_cpumask_show,3,P
 _e820__mapped_any,3,P
 acpi_table_print_madt_entry,3,P
@@ -110,6 +111,7 @@ intel_pmu_hw_config,3,P
 intel_pmu_save_and_restart,3,P
 intel_pmu_save_and_restart_reload,3,P
 intel_set_tfa,3,P
+internal_add_timer,3,P
 mark_wakeup_next_waiter,3,P
 microcode_loader_disabled,3,P
 pat_pagerange_is_ram,3,P
@@ -208,6 +210,7 @@ bts_event_start,2,P
 bts_event_stop,2,P
 bts_update,2,P
 cache_rendezvous_handler,2,P
+calc_wheel_index,2,P
 call_rcu_tasks_generic,2,P
 cea_map_percpu_pages,2,P
 change_pid,2,P
@@ -485,7 +488,6 @@ __sys_setresgid,1,P
 __sys_setresuid,1,P
 __sys_setreuid,1,P
 __sys_setuid,1,P
-__timer_delete,1,P
 __up,1,P
 __update_load_avg_cfs_rq,1,P
 __wait_on_bit_lock,1,P
@@ -766,6 +768,7 @@ init_sched_rt_class,1,P
 init_sigframe_size,1,P
 init_signal_sysctls,1,P
 init_stat,1,P
+init_timer_cpus,1,P
 init_tsc_clocksource,1,P
 init_unlink,1,P
 init_vdso_image,1,P
