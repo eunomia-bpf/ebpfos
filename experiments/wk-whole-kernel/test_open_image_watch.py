@@ -5,6 +5,17 @@ from pathlib import Path
 import open_image_watch as watch
 
 class Cadence(unittest.TestCase):
+ def test_reporters_keep_completed_epoch_until_successor_publishes(self):
+  import json
+  with tempfile.TemporaryDirectory()as temporary,patch.object(watch,'ROOT',Path(temporary)):
+   root=Path(temporary);old=root/'old';new=root/'new';old.mkdir();new.mkdir();state=root/'state.json'
+   self.assertEqual(watch.published_run(old,state),old)
+   state.write_text(json.dumps(dict(raw='new')))
+   self.assertEqual(watch.published_run(old,state),old)
+   (new/'stream-publication.json.gz').write_bytes(b'published')
+   self.assertEqual(watch.published_run(old,state),new)
+   # Both epochs may publish batch zero: the cursor must include the raw path.
+   self.assertNotEqual((str(old),0),(str(watch.published_run(old,state)),0))
  def test_duplicate_supervisor_lease_refuses_without_wait_and_releases(self):
   with tempfile.TemporaryDirectory()as temporary:
    first=watch.supervisor_lease(Path(temporary));self.assertIsNotNone(first)

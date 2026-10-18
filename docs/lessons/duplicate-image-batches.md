@@ -64,3 +64,12 @@ holds one nonblocking exclusive lease. The corrected restart retains the
 Popen handle through readiness and terminates that exact child on failure.
 The [adoption receipt and9 host controls](../history/wk-runs/wk-refresh-reporting-20261018/analysis.md)
 retain the mistake and correction;the original compiler/KVM never stops.
+
+After that census actually completed,the fixed-raw frontier/hint watchers would
+remain on its final batch while the sole supervisor started the next epoch.
+The [epoch-follow repair and18 controls](../history/wk-runs/wk-reporting-epoch-follow-20261018/analysis.md)
+follow only a successor with a published batch,include run identity in the
+report cursor,and give each hint epoch separate CSV shards. A newly launched
+but unpublished census does not erase the completed hint frontier. This
+changes reporting only;the one compiler and its content-addressed caches
+continue without another full run.

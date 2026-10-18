@@ -1,0 +1,7 @@
+# Follow completed and successor census epochs
+
+The sole supervisor completed `wk-open-image-20261017T055349Z` and launched `wk-open-image-20261018T032107Z` at committed compiler `e98bb0237fc343adeb66ee1a3af148ac85b7f790`. Both existing frontier and hint reporters had fixed raw arguments: they would remain on the completed epoch. No duplicate compiler is needed to repair reporting.
+
+The report-only `--follow-current` option retains the old published epoch until the successor publishes a verdict batch. Its cursor includes both run path and batch number, so batch zero in two epochs cannot suppress the next update. Hint tables use a separate directory per successor; the completed epoch stays intact and no stale trailing CSV shards become current results. Dated normalization/initial controls link back to their original cohort. STATUS identifies the measured denominator of a partial hint census.
+
+[18 host controls](controls.csv) pass, including unpublished-successor fallback and distinct hint-output directories. These are orchestration checks, with zero compiler or KVM calls and no verifier/cache recipe changes. Raw controls: `results/wk-open-image-20261017T055349Z/epoch-follow-test_*.log.gz`. The new census already has its own committed launch analysis/CSV and uses the unchanged runtime358 image, 4 CPUs/4 GiB and limits. Watcher process replacement is recorded after this verified code step is pushed.

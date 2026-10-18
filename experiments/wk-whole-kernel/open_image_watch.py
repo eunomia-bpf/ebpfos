@@ -43,6 +43,15 @@ def refresh_ready(started, now, interval, previous_key, current_key):
     return now >= started + interval and current_key != previous_key
 
 
+def published_run(fallback, state=None):
+    """Keep the last published epoch while its successor has no verdict yet."""
+    fallback=Path(fallback).resolve()
+    state=Path(state) if state is not None else ROOT/'.build/wk-whole-kernel/open-image-current.json'
+    if not state.exists():return fallback
+    record=json.loads(state.read_text());candidate=ROOT/record['raw']
+    return candidate.resolve() if (candidate/'stream-publication.json.gz').is_file() else fallback
+
+
 def wait_for_refresh(revision, key, started, interval):
     while True:
         current=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()

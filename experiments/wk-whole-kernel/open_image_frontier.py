@@ -195,10 +195,15 @@ def main():
     parser.add_argument('--raw',type=Path,required=True)
     parser.add_argument('--watch',action='store_true')
     parser.add_argument('--commit',action='store_true')
+    parser.add_argument('--follow-current',action='store_true',help='follow published successor epochs from the sole supervisor')
     args=parser.parse_args();last=None
     while True:
+        if args.follow_current:
+            from open_image_watch import published_run
+            args.raw=published_run(args.raw)
         number=read(args.raw/'stream-publication.json.gz')['batch']
-        if number!=last:
+        cursor=(str(args.raw.resolve()),number)
+        if cursor!=last:
             number,paths=render(args.raw)
             relative=[str(p.relative_to(ROOT))for p in paths]
             if args.commit and subprocess.check_output(['git','status','--porcelain','--',*relative],cwd=ROOT):
@@ -206,7 +211,7 @@ def main():
                     f'WK: published open-image frontier through batch{number}; preserve actual scope refusals and separate body/load PCs',
                     *relative],cwd=ROOT,check=True)
             print(f'frontier through batch{number}; compiler calls0 KVM calls0',flush=True)
-            last=number
+            last=cursor
         if not args.watch:return
         time.sleep(30)
 

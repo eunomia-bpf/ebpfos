@@ -2,7 +2,7 @@
 """Classify saved open-census stops; never assert facts or issue verifier loads."""
 from pathlib import Path
 from collections import Counter,defaultdict
-import argparse,csv,gzip,io,json,re,subprocess,sys,time,traceback,tarfile
+import argparse,csv,gzip,io,json,re,subprocess,sys,time,traceback,tarfile,os
 from functools import lru_cache
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -15,6 +15,14 @@ GROUPS=('hint-able','not hint-able','unknown')
 PRODUCER_FIELDS=('producer_register','producer_state','producer_instruction','producer_native_call','producer_source','producer_kind','producer_detail')
 
 def read(p):return json.loads(gzip.decompress(p.read_bytes()))
+def report_out(raw):
+ return OUT if Path(raw).name=='wk-open-image-20261017T055349Z'else ROOT/'docs/history/wk-runs'/(Path(raw).name+'-hint-triage')
+
+def historical_links(text,out):
+ # These are dated controls of the original reader, not results of the new epoch.
+ for name in ['semantic-normalization-readback.csv','semantic-normalization.csv','producer-triage-readback.csv','initial-readback.csv']:
+  if not(out/name).exists():text=text.replace(']('+name+')',']('+os.path.relpath(OUT/name,out)+')')
+ return text
 def csv_rows(p):
  with p.open()as f:return list(csv.DictReader(f))
 def write(p,rows,fields=None):
@@ -262,7 +270,7 @@ def render(raw,out=OUT):
  snapshot=dict(source_run=str(raw.relative_to(ROOT)),compiler=read(raw/'identity.json.gz')['git'],through_batch=last,**counts,unverified=len(functions),own_admitted_but_full_load_refused=len(load_only),hint_able=H,not_hint_able=totals['not hint-able'],unknown=unknown,hint_ceiling=H,new_compiler_calls=0,new_KVM_calls=0)
  write(out/'snapshot.csv',[snapshot])
  prior=csv_rows(out/'rounds.csv')if(out/'rounds.csv').exists()else[]
- prior=[r for r in prior if int(r['through_batch'])!=last]+[snapshot];write(out/'rounds.csv',prior)
+ prior=[r for r in prior if (r['source_run'],int(r['through_batch']))!=(snapshot['source_run'],last)]+[snapshot];write(out/'rounds.csv',prior)
  text=f'''# What hints can and cannot fix in the open-boundary census
 
 Through published batch **{last}**: **{counts['completed']:,}/20,965 completed;{counts['compiled']:,} compiled;{counts['own_body_admitted']:,} own-body admitted;{len(functions):,} compiled without own-body admission**. Every such original is in the numbered [per-function CSVs](functions-01.csv),with exact saved stop,own/load PC,subprogram,stage,classification reason and owning lane. [Snapshot](snapshot.csv),[all updates](rounds.csv). Compiler`{snapshot['compiler']}`;image/configuration/limits are those of the unchanged active census. No compiler or KVM is run by this report.
@@ -289,7 +297,7 @@ There are also **{len(load_only)} own-admitted originals whose complete load ref
 
 Raw source:`{raw.relative_to(ROOT)}/batches/NNNN/per-function.jsonl.gz`,with the published named-body audits and saved KVM triplets. Compressed projections are under`{raw.relative_to(ROOT)}/hint-triage/`;canonical IR/BTF/images are neither copied nor modified. Numbered data CSVs remain≤1MB. The watcher includes each newly published batch and publishes explicit paths;this is receipt analysis,not another coverage epoch. The [initial independent data readback](initial-readback.csv) checks all4,635 originals through batch220 against their exact saved stop and own PC;four host test methods protect opaque ABI versus hint facts,normalization,unchecked-body PCs,relative paths and the separate full-load-only cohort. Raw host controls/readback remain under`hint-triage/`. The first CLI reader stopped before publication on relative-versus-absolute path spelling;`hint-triage-initial-path-error.txt.gz` retains that host refusal. Normalizing the reader input changes0 verdicts.
 '''
- (out/'analysis.md').write_text(text)
+ (out/'analysis.md').write_text(historical_links(text,out))
  evidence=raw/'hint-triage';evidence.mkdir(exist_ok=True)
  with gzip.open(evidence/(f'snapshot-{last:04d}.jsonl.gz'),'wt')as f:
   for r in functions:f.write(json.dumps(r,sort_keys=True)+'\n')
@@ -299,13 +307,14 @@ Raw source:`{raw.relative_to(ROOT)}/batches/NNNN/per-function.jsonl.gz`,with the
 
 def refresh(raw,commit=False):
  with locked(ROOT)as phase:
-  snapshot=render(raw);status=ROOT/'experiments/wk-whole-kernel/STATUS.md';text=status.read_text()
-  line=f"unverified: hint-able {snapshot['hint_able']:,} / not hint-able {snapshot['not_hint_able']:,} / unknown {snapshot['unknown']:,}; hint ceiling {snapshot['hint_ceiling']:,} additional (conditional upper bound; later stops censored). [Classification](../../docs/history/wk-runs/wk-open-image-hint-triage-20261017/analysis.md)."
+  out=report_out(raw);snapshot=render(raw,out);status=ROOT/'experiments/wk-whole-kernel/STATUS.md';text=status.read_text()
+  link=os.path.relpath(out/'analysis.md',ROOT/'experiments/wk-whole-kernel')
+  line=f"unverified: hint-able {snapshot['hint_able']:,} / not hint-able {snapshot['not_hint_able']:,} / unknown {snapshot['unknown']:,}; hint ceiling {snapshot['hint_ceiling']:,} additional (conditional upper bound; later stops censored; {snapshot['completed']:,}/20,965 measured). [Classification]({link})."
   if re.search(r'^unverified:.*$',text,re.M):text=re.sub(r'^unverified:.*$',lambda _:line,text,flags=re.M)
   else:
    marker=next(x for x in text.splitlines()if x.startswith('All-eBPF closure-complete:'));text=text.replace(marker,marker+'\n\n'+line)
   status.write_text(text)
-  selected=[str(p.relative_to(ROOT))for p in out_files()]+['experiments/wk-whole-kernel/STATUS.md']
+  selected=[str(p.relative_to(ROOT))for p in out_files(out)]+['experiments/wk-whole-kernel/STATUS.md']
   if commit and git(ROOT,'status','--porcelain','--',*selected):
    git(ROOT,'add','--',*selected);git(ROOT,'diff','--cached','--check','--',*selected)
    output=git(ROOT,'commit','--only','-m',f"WK: classify batch{snapshot['through_batch']} unverified: hints {snapshot['hint_able']}/{snapshot['not_hint_able']}/{snapshot['unknown']}; conditional ceiling",'--',*selected)
@@ -315,14 +324,18 @@ def refresh(raw,commit=False):
    save(phase,state)
   return snapshot
 
-def out_files():return sorted(p for p in OUT.iterdir()if p.is_file())
+def out_files(out=OUT):return sorted(p for p in out.iterdir()if p.is_file())
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--watch',action='store_true');p.add_argument('--commit',action='store_true');a=p.parse_args();last=None
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--watch',action='store_true');p.add_argument('--commit',action='store_true');p.add_argument('--follow-current',action='store_true');a=p.parse_args();last=None
  while True:
   try:
+   if a.follow_current:
+    from open_image_watch import published_run
+    a.raw=published_run(a.raw)
    number=read(a.raw/'stream-publication.json.gz')['batch']
-   if number!=last:
-    result=refresh(a.raw,a.commit);print(json.dumps(result),flush=True);last=result['through_batch']
+   cursor=(str(a.raw.resolve()),number)
+   if cursor!=last:
+    result=refresh(a.raw,a.commit);print(json.dumps(result),flush=True);last=cursor
   except Exception:
    if not a.watch:raise
    (a.raw/'hint-triage-watch-error.txt.gz').write_bytes(gzip.compress(traceback.format_exc().encode(),mtime=0));traceback.print_exc()

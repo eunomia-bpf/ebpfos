@@ -5,6 +5,13 @@ from unittest.mock import patch
 import hint_triage as triage
 
 class HintTriage(unittest.TestCase):
+ def test_successor_has_separate_tables_and_dated_control_links(self):
+  self.assertEqual(triage.report_out('results/wk-open-image-20261017T055349Z'),triage.OUT)
+  successor=triage.report_out('results/wk-open-image-20261018T032107Z')
+  self.assertNotEqual(successor,triage.OUT)
+  got=triage.historical_links('[initial](initial-readback.csv) [functions](functions-01.csv)',successor)
+  self.assertIn('../'+triage.OUT.name+'/initial-readback.csv',got)
+  self.assertIn('[functions](functions-01.csv)',got)
  def test_field_facts_do_not_complete_opaque_bindings_or_revive_expired_values(self):
   cases=[('R1 must be referenced or trusted','ownership','hint-able'),
    ('pointer store: field authority missing for func#1 type=9 off=8 size=8','field_authority','hint-able'),
