@@ -143,6 +143,10 @@ def complete_functions(rows, graph):
 
 
 def normalize_cause_label(value):
+    # Older codegen records use this label for LLVM's unsupported operation
+    # diagnostic. The mandatory opcode row must count those real failures.
+    if value == 'codegen: unsupported LLVM opcode':
+        value = 'codegen: unimplemented opcode'
     # check_ptr_to_btf_access prints the pointee name at these two shared
     # checks. Record names (including generated storage IDs) are examples,
     # not different variable-offset or negative-access failure mechanisms.

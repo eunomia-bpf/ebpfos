@@ -28,6 +28,23 @@ class SavedReportClock(unittest.TestCase):
 
 
 class LinkedCompilerCauses(unittest.TestCase):
+    def test_legacy_unsupported_opcode_is_not_displayed_as_resolved(self):
+        rows=[dict(function='caller'+str(i),compiled=False,admitted=False,
+                   compiler_cause=label,idiom_candidates=[])
+              for i,label in enumerate(['codegen: unsupported LLVM opcode',
+                                        'codegen: unimplemented opcode'])]
+        before=copy.deepcopy(rows)
+        clusters=failure_clusters(rows)
+        self.assertEqual(len(clusters),1)
+        self.assertEqual(clusters[0]['cause'],'codegen: unimplemented opcode')
+        self.assertEqual(clusters[0]['functions'],2)
+        displayed=report.page_clusters(clusters)
+        self.assertEqual([r['functions']for r in displayed
+                          if r['cause']=='codegen: unimplemented opcode'],[2])
+        self.assertEqual(rows,before)
+        self.assertEqual(report.normalize_cause_label('assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC'),
+                         'assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC')
+
     def test_native_packet_targets_do_not_truncate_and_split_the_shared_cause(self):
         rows = [dict(compiled=False, compiler_stage='native-reconcile',
                      compiler_message='LLVM ERROR: native-set __ebpfos_bound_tp_func_' + name +

@@ -1,0 +1,10 @@
+check,result,compiler_calls,KVM_calls
+failed-exec,refused,0,0
+wrong-entry-jump,refused,0,0
+missing-workload,refused,0,0
+native-counter-credit,refused,0,0
+cause reporting,pass 25 host methods,0,0
+checkpoint own/complete distinction,pass 5 host methods,0,0
+supervisor compiler-key controls,pass 12 host methods,0,0
+linked source cohorts incl retired-raw fixture,pass 25 host methods,0,0
+legacy named cohort,pass 3 host methods,0,0

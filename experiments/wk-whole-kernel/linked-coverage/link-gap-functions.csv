@@ -407,18 +407,18 @@ spurious_kernel_fault_check,entry_check,preparation,native-entry: emitted_native
 is_early_ioremap_ptep,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 task_size_64bit,entry_check,preparation,native-text-variants: 1,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
 pgd_page_get_mm,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-ptep_set_access_flags,entry_check,preparation,emit: nonregister_argument,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+ptep_set_access_flags,entry_check,preparation,emit: nonregister_argument,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 reserve_top_address,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 __native_set_fixmap,entry_check,preparation,emit: nonregister_argument,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 native_set_fixmap,entry_check,preparation,emit: nonregister_argument,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
-p4d_set_huge,entry_check,preparation,emit: nonregister_argument,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
-pud_set_huge,entry_check,preparation,emit: nonregister_argument,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
-pmd_set_huge,entry_check,preparation,emit: nonregister_argument,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+p4d_set_huge,entry_check,preparation,emit: nonregister_argument,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
+pud_set_huge,entry_check,preparation,emit: nonregister_argument,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
+pmd_set_huge,entry_check,preparation,emit: nonregister_argument,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 pte_mkwrite,entry_check,preparation,emit: nonregister_argument,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 pmd_mkwrite,entry_check,preparation,emit: nonregister_argument,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-arch_check_zapped_pte,entry_check,preparation,emit: nonregister_argument,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
-arch_check_zapped_pmd,entry_check,preparation,emit: nonregister_argument,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
-arch_check_zapped_pud,entry_check,preparation,emit: nonregister_argument,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+arch_check_zapped_pte,entry_check,preparation,emit: nonregister_argument,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
+arch_check_zapped_pmd,entry_check,preparation,emit: nonregister_argument,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
+arch_check_zapped_pud,entry_check,preparation,emit: nonregister_argument,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 leave_mm,entry_check,preparation,emit: poison_control,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
 __initstub__kmod_tlb__481_1815_create_tlb_single_page_flush_ceiling7,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 mm_free_global_asid,entry_check,preparation,native-text-variants: 1,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
@@ -522,7 +522,7 @@ set_is_seen.4661,missing_native_entry,native_entry_report,native_symbol,,raw/nat
 is_rlimit_overlimit,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
 in_group_p,entry_check,preparation,emit: nonregister_argument,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 in_egroup_p,entry_check,preparation,emit: nonregister_argument,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
-groups_search,entry_check,preparation,emit: nonregister_argument,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+groups_search,entry_check,preparation,emit: nonregister_argument,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 __x64_sys_getgroups,runtime_refusal,KVM_link,sleepable global function __x64_sys_getgroups() called in non-sleepable prog,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 __bpf_trace_contention_end,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,0
 __bpf_trace_contention_begin,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,0
@@ -1367,7 +1367,7 @@ mem_open,entry_check,preparation,emit: logical_argument_layout,batch-04,experime
 auxv_open,entry_check,preparation,emit: logical_argument_layout,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 environ_open,entry_check,preparation,emit: logical_argument_layout,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
 mmap_read_unlock.15622,missing_native_entry,native_entry_report,native_symbol,,raw/native-sites-reserved629.json.gz,native_symbol,,0
-proc_set_user,entry_check,preparation,emit: nonregister_argument,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+proc_set_user,entry_check,preparation,emit: nonregister_argument,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 proc_get_parent_data,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 t_stop.15771,missing_native_entry,native_entry_report,native_symbol,,raw/native-sites-reserved629.json.gz,native_symbol,,0
 t_next.15772,missing_native_entry,native_entry_report,native_symbol,,raw/native-sites-reserved629.json.gz,native_symbol,,0

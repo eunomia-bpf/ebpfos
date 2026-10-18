@@ -1,0 +1,5 @@
+check,result,compiler_calls,KVM_calls
+failed-exec,refused,0,0
+wrong-entry-jump,refused,0,0
+missing-workload,refused,0,0
+native-counter-credit,refused,0,0

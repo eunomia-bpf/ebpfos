@@ -1,0 +1,31 @@
+function,id,status,stage,reason,new_links
+intel_pmu_arch_lbr_xsaves,612,native,native-text-variants,constant_source_has_unresolved_native_text_variants,0
+intel_pmu_arch_lbr_xrstors,613,native,native-text-variants,constant_source_has_unresolved_native_text_variants,0
+task_rq_unlock.4934,4549,native,emit,missing_source_or_native_entry,0
+task_rq_unlock,4334,native,emit,native-entry: no_entry_trace_site,0
+fpu_idle_fpregs,1371,native,native-text-variants,constant_source_has_unresolved_native_text_variants,0
+load_gs_index,746,native,emit,native-entry: no_entry_trace_site,0
+choose_new_asid,2513,native,native-text-variants,constant_source_has_unresolved_native_text_variants,0
+x86_vector_msi_compose_msg,2147,native,emit,logical_argument_layout,0
+printk_parse_prefix,5221,emitted,,,0
+futex_top_waiter,6650,native,emit,native-entry: replacement_result_not_scalar_or_void,0
+__trace_event_discard_commit,7167,native,emit,logical_argument_layout,0
+saved_cmdlines_next,7576,native,emit,native-entry: replacement_result_not_scalar_or_void,0
+is_named_trigger,7881,native,emit,native-entry: no_entry_trace_site,0
+bpf_find_linfo,8407,native,emit,needs_register_abi_lowering,0
+trace_probe_get_file_link,8212,native,emit,native-entry: replacement_result_not_scalar_or_void,0
+btf_type_name,8775,native,emit,needs_register_abi_lowering,0
+btf_type_by_id,9606,native,emit,native-entry: replacement_result_not_scalar_or_void,0
+btf_named_start_id,9621,emitted,,,0
+btf_nr_types,9620,native,emit,native-entry: emitted_native_contract_argument_0,0
+btf_name_by_offset,9623,native,emit,native-entry: replacement_result_not_scalar_or_void,0
+btf_str_by_offset,9627,native,emit,native-entry: replacement_result_not_scalar_or_void,0
+btf_type_id_resolve,9698,native,emit,native-entry: replacement_result_not_scalar_or_void,0
+is_flex_arr,9988,native,emit,needs_register_abi_lowering,0
+btf_types_are_same,9743,emitted,,,0
+__get_type_size,9746,emitted,,,0
+perf_event_validate_size,10639,emitted,,,0
+__next_zones_zonelist,11529,native,emit,native-entry: replacement_result_not_scalar_or_void,0
+vma_interval_tree_iter_next,11852,native,emit,native-entry: replacement_result_not_scalar_or_void,0
+anon_vma_interval_tree_iter_next,11858,native,emit,native-entry: replacement_result_not_scalar_or_void,0
+d_ancestor,13426,native,emit,native-entry: replacement_result_not_scalar_or_void,0

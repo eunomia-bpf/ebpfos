@@ -1,0 +1,2 @@
+successful_KVM_boots,failed_workload_KVM_boots,host_path_refusal_KVM_boots,prepared,linked,new_linked_names,compiled_entry_calls,new_witnessed_names,functions,entry_byte_checks,decoded_nonzero_targets,controller_errors,normal_restored,named_workload_windows,forced_failure_guests
+2,2,0,5,4,4,0,0,4,20,8,0,4,6,0

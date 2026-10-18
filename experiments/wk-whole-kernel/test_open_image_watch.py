@@ -43,6 +43,8 @@ class Cadence(unittest.TestCase):
   def row(name,blob):return b'100644 blob '+blob+b'\t'+name.encode()+b'\0'
   compiler=row('tools/componentizer/native_set/native_pointer_contracts.h',b'compiler')
   reports=(row('experiments/wk-whole-kernel/linked_coverage.py',b'report')+
+           row('experiments/wk-whole-kernel/report.py',b'cause-normalizer')+
+           row('experiments/wk-whole-kernel/checkpoint_delta.py',b'receipt-comparison')+
            row('experiments/wk-whole-kernel/object_closure.py',b'closure-reader')+
            row('experiments/wk-whole-kernel/test_linked_coverage.py',b'test'))
   self.assertEqual(watch.compiler_entries(compiler+reports),watch.compiler_entries(compiler))

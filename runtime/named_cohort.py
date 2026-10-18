@@ -21,6 +21,8 @@ def write(path,data,columns=None):
 def checked_tables(directory):
  """Read explicit named-session scope; never relabel it a legacy failure arm."""
  commands=rows(directory/'named-commands.csv')
+ if commands and all(r.get('protocol')=='session'for r in commands):
+  return checked_session_tables(directory)
  if commands and all(r.get('scope')=='task'for r in commands):
   from runtime.task_cohort import checked_tables as checked_tasks
   return checked_tasks(directory)
@@ -73,6 +75,77 @@ def checked_tables(directory):
   native_bytes={(r['word0'],r['word1'])for r in writes if r['target']=='0'};assert len(native_bytes)==1
   assert any(r['function']==function and r['stage']=='current_image_verified' and r['reason']=='linked' and r['errno']=='0' and r['applied']in TRUE for r in outcomes)
  return functions,dict(functions=len(names),entry_byte_checks=checks,decoded_nonzero_targets=sum(int(r['target'])>0 for r in patches),controller_errors=0,normal_restored=len(restored),named_workload_windows=len(workload),forced_failure_guests=0)
+
+def checked_session_tables(directory):
+ """Check the common pipeline's mixed command/exec session receipts."""
+ from runtime.transactions import check_replies
+ commands=rows(directory/'named-commands.csv')
+ requests=[json.loads(r['request'])for r in commands];replies=[json.loads(r['reply'])for r in commands]
+ assert [int(r['command'])for r in commands]==list(range(len(commands)))
+ receipt=check_replies(requests,replies,require_bindings=True,scope='global')
+ assert not receipt['active']
+ functions=rows(directory/'functions.csv');names={r['function']for r in functions}
+ assert names and len(names)==len(functions)and all(r['linked']in TRUE for r in functions)
+ assert max((set(r.get('active',[]))for r in replies),key=len)==names
+ workload=rows(directory/'named-workload.csv');native=[r for r in workload if r['arm']=='native']
+ assert len(native)==1 and native[0]['rc']=='0'
+ actual=[r for r in workload if r['arm']=='compiled'];expected={i for i,r in enumerate(requests)if r['op']=='exec'}
+ assert len(actual)==len(expected)and{int(r['command'])for r in actual}==expected
+ assert all(r['rc']=='0'and r['bytes']==native[0]['bytes']and r['sha256']==native[0]['sha256']for r in actual)
+ patches=rows(directory/'entry-bytes.csv');direct=set();restored=set()
+ for r in patches:
+  assert r['matched']in TRUE
+  if r['function']not in names:continue
+  target=int(r['target'])
+  if target:
+   word=int(r['word0']).to_bytes(8,'little');offset=int.from_bytes(word[1:5],'little',signed=True)
+   assert word[0]==0xe9 and int(r['trace_address'])+5+offset==target
+   assert str(target)==next(f['first_target']for f in functions if f['function']==r['function'])
+   direct.add(r['function'])
+  else:restored.add(r['function'])
+ assert direct==restored==names
+ counts=Counter();observed={r['function']for r in rows(directory/'sample-attachments.csv')if r['rc']=='0'}
+ for r in rows(directory/'call-counts.csv'):
+  assert r['function']in observed and r['version']=='1'and int(r['calls'])>=0
+  counts[r['function']]+=int(r['calls'])
+ for f in functions:
+  name=f['function'];assert f['execution_hits']==(str(counts[name])if name in observed else'not measured')
+  writes=[r for r in patches if r['function']==name];assert writes[-1]['target']=='0'
+  assert len({(r['word0'],r['word1'])for r in writes if r['target']=='0'})==1
+  assert any(o.get('applied')and o['errno']==0 and o['function']==name and o['stage']=='current_image_verified'for r in replies for o in r.get('functions',[]))
+ return functions,dict(functions=len(names),entry_byte_checks=len(patches),decoded_nonzero_targets=sum(int(r['target'])>0 for r in patches),controller_errors=0,normal_restored=len(names),named_workload_windows=len(workload),forced_failure_guests=0)
+
+def collect_session(run,ready,directory):
+ """Extract a completed runtime.pipeline global session, including exec jobs."""
+ directory.mkdir(parents=True,exist_ok=True)
+ def read(path):return gzip.decompress(path.read_bytes())
+ for arm in ['native','compiled']:assert read(run/arm/'launch.rc.gz').strip()==b'0'
+ assert read(run/'compiled/session-0/rc.gz').strip()==b'0'
+ requests=[json.loads(s)for s in read(run/'session-0-requests.jsonl.gz').splitlines()]
+ replies=[json.loads(s)for s in read(run/'compiled/session-0/commands.jsonl.gz').splitlines()]
+ assert len(requests)==len(replies)
+ write(directory/'named-commands.csv',[dict(command=i,protocol='session',operation=q['op'],request=json.dumps(q),reply=json.dumps(r))for i,(q,r)in enumerate(zip(requests,replies))])
+ write(directory/'named-outcomes.csv',[dict(command=i,**o)for i,r in enumerate(replies)for o in r.get('functions',[])])
+ native=read(run/'native/native.txt.gz');workload=[dict(arm='native',command='',rc=0,bytes=len(native),sha256=hashlib.sha256(native).hexdigest())]
+ for i,(q,r)in enumerate(zip(requests,replies)):
+  if q['op']!='exec':continue
+  body=read(run/'compiled'/(q['stdout'].removeprefix('/output/')+'.gz'))
+  workload.append(dict(arm='compiled',command=i,rc=r['errno'],bytes=len(body),sha256=hashlib.sha256(body).hexdigest()))
+ write(directory/'named-workload.csv',workload)
+ base=run/'compiled/session-0'
+ for name in ['entry-bytes','call-counts','sample-attachments']:
+  data=list(csv.DictReader(io.StringIO(read(base/(name+'.csv.gz')).decode())))
+  write(directory/(name+'.csv'),data)
+ observed={r['function']for r in rows(directory/'sample-attachments.csv')if r['rc']=='0'};hits=Counter()
+ for r in rows(directory/'call-counts.csv'):hits[r['function']]+=int(r['calls'])
+ largest=max((set(r.get('active',[]))for r in replies),key=len);catalog={r['function']:r for r in json.loads(ready.read_text())};patches=rows(directory/'entry-bytes.csv')
+ functions=[]
+ for name in sorted(largest):
+  first=next(r for r in patches if r['function']==name and int(r['target']))
+  functions.append(dict(function=name,module=catalog[name]['module'],linked=1,first_target=first['target'],trace_address=first['trace_address'],jit_version=1,execution_hits=hits[name]if name in observed else'not measured',per_function_differential='not measured',per_call_median_ns='',per_call_tail_ns=''))
+ write(directory/'functions.csv',functions)
+ checked=checked_session_tables(directory);write(directory/'readback.csv',[dict(metric=k,value=v)for k,v in checked[1].items()])
+ return checked
 
 def collect(run,ready,directory):
  directory.mkdir(parents=True,exist_ok=True)

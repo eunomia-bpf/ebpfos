@@ -1,0 +1,19 @@
+log,function,named_own_body_admitted,complete_object_loaded,scope,own_body_verdict
+candidate2.verifier.gz,__wk_load_component,0,1,actual prepared entry graph; prior census receipt is not substituted,not independently attributed
+candidate2.verifier.gz,btf_named_start_id,0,1,actual prepared entry graph; prior census receipt is not substituted,not independently attributed
+candidate2.verifier.gz,__ebpfos_read_64_a8,0,1,actual prepared entry graph; prior census receipt is not substituted,not independently attributed
+candidate2.verifier.gz,__ebpfos_read_32_a4,0,1,actual prepared entry graph; prior census receipt is not substituted,not independently attributed
+candidate2.verifier.gz,__ebpfos_read_32_a8,1,1,actual prepared entry graph; prior census receipt is not substituted,admitted
+candidate4.verifier.gz,__wk_load_component,0,1,actual prepared entry graph; prior census receipt is not substituted,not independently attributed
+candidate4.verifier.gz,btf_types_are_same,0,1,actual prepared entry graph; prior census receipt is not substituted,not independently attributed
+candidate4.verifier.gz,__ebpfos_read_32_a8,0,1,actual prepared entry graph; prior census receipt is not substituted,not independently attributed
+candidate4.verifier.gz,__ebpfos_read_64_a8,1,1,actual prepared entry graph; prior census receipt is not substituted,admitted
+candidate6.verifier.gz,__wk_load_component,0,1,actual prepared entry graph; prior census receipt is not substituted,not independently attributed
+candidate6.verifier.gz,__get_type_size,0,1,actual prepared entry graph; prior census receipt is not substituted,not independently attributed
+candidate6.verifier.gz,__ebpfos_read_32_a8,0,1,actual prepared entry graph; prior census receipt is not substituted,not independently attributed
+candidate6.verifier.gz,__ebpfos_read_64_a8,0,1,actual prepared entry graph; prior census receipt is not substituted,not independently attributed
+candidate6.verifier.gz,__ebpfos_read_32_a4,1,1,actual prepared entry graph; prior census receipt is not substituted,admitted
+candidate8.verifier.gz,__wk_load_component,0,1,actual prepared entry graph; prior census receipt is not substituted,not independently attributed
+candidate8.verifier.gz,perf_event_validate_size,0,1,actual prepared entry graph; prior census receipt is not substituted,not independently attributed
+candidate8.verifier.gz,__ebpfos_read_64_a8,0,1,actual prepared entry graph; prior census receipt is not substituted,not independently attributed
+candidate8.verifier.gz,__ebpfos_read_32_a8,1,1,actual prepared entry graph; prior census receipt is not substituted,admitted

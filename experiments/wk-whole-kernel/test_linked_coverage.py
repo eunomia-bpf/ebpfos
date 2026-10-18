@@ -345,8 +345,10 @@ class LaneUnion(unittest.TestCase):
     def test_split_runtime_receipts_and_native_counts(self):
         source=coverage.ROOT/'experiments/u-imports/sized-object-contracts-20261017/live'
         raw=coverage.ROOT/'results/u-scheduler-ownership-20261017'
+        published=coverage.ROOT/'experiments/wk-whole-kernel/linked-coverage/source-cohorts/sized-object-contracts-20261017'
         with tempfile.TemporaryDirectory()as temporary:
             normal=Path(temporary)/'normal';normal.mkdir()
+            for p in published.glob('*.csv'):shutil.copyfile(p,normal/p.name)
             functions,metrics,records=coverage.checked_split_cohort(source,raw,normal)
             self.assertEqual({r['function']:r['execution_hits']for r in functions},{'activate_task':979,'enqueue_task':0,'deactivate_task':0})
             self.assertEqual(metrics['entry_byte_checks'],30)
@@ -368,7 +370,12 @@ class LaneUnion(unittest.TestCase):
                         if r['arm']=='compiled':r['calls']='0'
                 coverage.write(root/(name+'.csv'),data)
                 if mutation=='native-only-hits':
-                    ff,mm,_=coverage.checked_split_cohort(root,raw,Path(temporary)/'normal')
+                    normal=Path(temporary)/'normal';normal.mkdir()
+                    for p in published.glob('*.csv'):shutil.copyfile(p,normal/p.name)
+                    expected=coverage.rows(normal/'functions.csv')
+                    for r in expected:r['execution_hits']='0'
+                    coverage.write(normal/'functions.csv',expected)
+                    ff,mm,_=coverage.checked_split_cohort(root,raw,normal)
                     self.assertEqual(mm['positive_compiled_calls'],0)
                     self.assertTrue(all(r['execution_hits']==0 for r in ff))
                 else:

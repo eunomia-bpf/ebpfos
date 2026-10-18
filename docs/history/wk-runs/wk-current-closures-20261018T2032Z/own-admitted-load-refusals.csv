@@ -1,0 +1,51 @@
+function,own_body_admitted,complete_load_cause,load_PC
+intel_pmu_pebs_late_setup,1,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,84
+intel_pmu_store_lbr,1,offset_bounds: value -# makes trusted_ptr_ pointer be out of bounds,198
+boot_params_data_read,1,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,112
+arch_dup_task_struct,1,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,167
+lapic_update_legacy_vectors,1,ownership: # must be referenced or trusted,70
+clear_IO_APIC,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",80
+find_isa_irq_pin,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",73
+find_isa_irq_apic,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",84
+mp_ioapic_registered,1,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,76
+pfn_range_is_mapped,1,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,87
+__usermodehelper_set_disable_depth,1,pointer_provenance: Possibly NULL pointer passed to trusted arg4,26
+get_kthread_comm,1,pointer_provenance: # invalid mem access 'scalar',75
+kernel_shutdown_prepare,1,pointer_provenance: Possibly NULL pointer passed to trusted arg2,25
+of_phandle_args_to_fwspec,1,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,98
+irq_domain_free_irqs_top,1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,66
+current_clocksource_store,1,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,148
+uts_proc_notify,1,pointer_provenance: Possibly NULL pointer passed to trusted arg4,33
+close_pipe_on_cpu,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",116
+init_events,1,ownership: # must be referenced or trusted,103
+filter_parse_regex,1,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,96
+bpf_uprobe_unregister,1,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",67
+trace_probe_cleanup,1,offset_bounds: value -# makes trusted_ptr_ pointer be out of bounds,61
+trace_probe_init,1,btf_metadata: pointer store: stored value is not a BTF pointer,121
+__bpf_free_used_btfs,1,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",67
+btf_record_free,1,offset_bounds: value -# makes mem pointer be out of bounds,65
+__bpf_prog_put_rcu,1,other: # is ptr_<type> invalid negative access: off=-#,54
+bpf_map_alloc_pages,1,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,114
+convert_pseudo_ld_imm64,1,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,56
+htab_free_elems,1,pointer_provenance: # invalid mem access 'scalar',69
+bpf_insn_array_init,1,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,201
+adjust_jmp_off,1,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,73
+compute_scc_callchain,1,pointer_provenance: # invalid mem access 'mem_or_null',73
+btf_struct_metas_free,1,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,64
+btf_repeat_fields,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",179
+bpf_struct_ops_map_free_ksyms,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,69
+bpf_struct_ops_map_free_image,1,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,62
+bpf_struct_ops_map_dissoc_progs,1,pointer_provenance: # invalid mem access 'scalar',61
+bpf_cpumask_populate,1,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",101
+ebpfos_binding_put,1,ownership: # must be referenced or trusted,69
+ebpfos_admission_consume_bundle_locked,1,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",72
+mempool_free_bulk,1,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",119
+exit_oom_victim,1,pointer_provenance: Possibly NULL pointer passed to trusted arg4,26
+si_mem_available,1,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,60
+split_page,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",67
+___free_pages,1,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,86
+__free_pages_core,1,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,71
+dma_pool_free,1,"lock_state: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",90
+__set_task_comm,1,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,115
+copy_strings_kernel,1,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,68
+kern_unmount_array,1,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",78

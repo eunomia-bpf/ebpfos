@@ -87,7 +87,9 @@ def named_file_call_cost(directory=None):
     return f'3 file entries {min(ratios):.3f}–{max(ratios):.3f}× syscall windows; binding unmeasured'
 
 def successful_file_task_cost(directory=None):
-    directory=directory or ROOT/'experiments/eval/task-file-success-costs'
+    latest=ROOT/'experiments/eval/task-select-timing'
+    directory=directory or (latest if(latest/'summary.csv').exists()
+                            else ROOT/'experiments/eval/task-file-success-costs')
     if not(directory/'summary.csv').exists():return None
     summary=rows(directory/'summary.csv');assert len(summary)==1 and summary[0]['boots']=='4'
     names={'__x64_sys_'+n for n in ['fallocate','fchown','fdatasync','fsync','ftruncate','sync_file_range']}
@@ -630,6 +632,17 @@ def collect():
         if run is None:continue
         ff,mm=checked_kernel_measurement(component)
         add('WK-'+component.name,'WK/EV',component/'entry-bytes.csv',analysis,run,ff,mm,[r['function']for r in ff if r['execution_hits']>0])
+    # Common pipeline sessions may mix named transitions and explicit exec jobs.
+    for entry in sorted((ROOT/'docs/history/wk-runs').glob('*/live/named-commands.csv')):
+        component=entry.parent;analysis=component.parent/'analysis.md'
+        if not analysis.exists()or not(component/'source.csv').exists():continue
+        commands=rows(entry)
+        if not commands or not all(r.get('protocol')=='session'for r in commands):continue
+        try:ff,mm=checked_cohort(component)
+        except (OSError,ValueError,KeyError,AssertionError,RuntimeError)as error:
+            pending.append(dict(source=str(component.relative_to(ROOT)),status='incomplete/refused named session',detail=str(error)));continue
+        run=rows(component/'source.csv')[0]['source_run']
+        add('WK-'+component.parent.name,'WK',component/'functions.csv',analysis,run,ff,mm,[r['function']for r in ff if r['execution_hits'].isdigit()and int(r['execution_hits'])>0])
     # Sampling changes between RT rounds. Earlier checked hits remain witnesses
     # for accepted names, but never resurrect withdrawn native-text variants.
     history,history_checks,history_pending=historical_rt_witnesses(

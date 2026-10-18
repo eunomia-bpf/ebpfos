@@ -27,10 +27,10 @@ __htab_map_lookup_elem,15,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 kernfs_remove_by_name_ns,13,P
+kstrtobool,13,P
 simple_read_from_buffer,13,P
 _dev_printk,12,P
 btf_type_id_size,12,P
-kstrtobool,12,P
 perf_event_ctx_lock_nested,12,P
 xa_load,12,P
 __bpf_dynptr_write,11,P
@@ -77,6 +77,7 @@ rcu_barrier,8,P
 rw_verify_area,8,P
 tnum_strn,8,P
 __apply_to_page_range,7,P
+__bitmap_weight,7,P
 __nbcon_atomic_flush_pending,7,P
 __trace_array_vprintk,7,P
 bpf_async_cancel_and_free,7,P
@@ -101,10 +102,15 @@ simple_strtoull,7,P
 sysctl_head_finish,7,P
 sysctl_head_grab,7,P
 trace_event_trigger_enable_disable,7,P
+want_pages_array,7,P
 __anon_inode_getfile,6,P
+__bitmap_clear,6,P
 __bpf_get_stack,6,P
 __d_obtain_alias,6,P
+__hmac_sha256_final,6,P
+__hmac_sha256_preparekey,6,P
 __queue_work,6,P
+__sha256_final,6,P
 __shmem_file_setup,6,P
 alloc_and_copy_ftrace_hash,6,P
 bpf_link_free,6,P
@@ -116,6 +122,7 @@ die,6,P
 double_rq_lock,6,P
 ebpfos_component_gate_enter,6,P
 intel_get_event_constraints,6,P
+irq_fpu_usable,6,P
 mnt_drop_write_file,6,P
 mnt_want_write_file,6,P
 pat_pagerange_is_ram,6,P
@@ -134,8 +141,6 @@ update_cond_flag,6,P
 update_curr_dl,6,P
 vm_stat_account,6,P
 __bdi_set_max_ratio,5,P
-__bitmap_clear,5,P
-__bitmap_weight,5,P
 __check_reg_arg,5,P
 __flush_tlb_all,5,P
 __futex_unqueue,5,P
@@ -143,6 +148,7 @@ __intel_pmu_enable_all,5,P
 __trace_stack,5,P
 __update_prog_stats,5,P
 __x86_pmu_enable_event,5,P
+__xas_next,5,P
 add_ftrace_hash_entry_direct,5,P
 avg_vruntime,5,P
 bpf_async_refcount_put,5,P
@@ -207,6 +213,7 @@ __pcpu_freelist_pop,4,P
 __range_it_augment_rotate,4,P
 __text_poke,4,P
 __ww_mutex_check_waiters,4,P
+_parse_integer,4,P
 _perf_event_disable,4,P
 _perf_event_enable,4,P
 access_process_vm,4,P
@@ -289,6 +296,9 @@ remap_vmalloc_range_partial,4,P
 ring_buffer_nest_end,4,P
 scc_visit_lookup,4,P
 set_fs_root,4,P
+setup_sgl,4,P
+sg_copy_buffer,4,P
+sg_miter_stop,4,P
 simple_strtol,4,P
 simple_xattr_rcu_free,4,P
 stack_trace_consume_entry,4,P
@@ -323,7 +333,9 @@ __die_header,3,P
 __e820__range_update,3,P
 __early_ioremap,3,P
 __fd_array_map_delete_elem,3,P
+__find_nth_bit,3,P
 __ftrace_hash_move,3,P
+__get_random_u32_below,3,P
 __graph_entry,3,P
 __kernel_physical_mapping_init,3,P
 __kernfs_remove,3,P
@@ -341,7 +353,6 @@ __trace_graph_return,3,P
 __unregister_chrdev_region,3,P
 __wait_on_freeing_inode,3,P
 __wq_cpumask_show,3,P
-__xas_next,3,P
 __zone_watermark_ok,3,P
 _e820__mapped_any,3,P
 acpi_table_print_madt_entry,3,P
@@ -507,7 +518,7 @@ scalar32_min_max_add,3,P
 scalar_min_max_add,3,P
 set_user,3,P
 setup_pebs_time,3,P
-sg_miter_stop,3,P
+sg_free_table,3,P
 sget_fc,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
 smp_call_function_many_cond,3,P
@@ -585,7 +596,6 @@ __do_trace_reschedule_entry,2,P
 __do_trace_reschedule_exit,2,P
 __drain_all_pages,2,P
 __e820__mapped_all,2,P
-__find_nth_bit,2,P
 __find_resource_space,2,P
 __fprop_add_percpu_max,2,P
 __free_ftrace_hash_rcu,2,P
@@ -598,7 +608,6 @@ __futex_pivot_hash,2,P
 __futex_wait,2,P
 __g_next,2,P
 __get_old_timespec32,2,P
-__get_random_u32_below,2,P
 __hrtimer_get_next_event,2,P
 __htab_lru_percpu_map_update_elem,2,P
 __init_extra_mapping,2,P
@@ -615,6 +624,7 @@ __p4_pmu_enable_event,2,P
 __page_get_link,2,P
 __pause_named_trigger,2,P
 __percpu_counter_compare,2,P
+__percpu_ref_switch_mode,2,P
 __perf_event_disable,2,P
 __perf_event_read_cpu,2,P
 __queue_map_get,2,P
@@ -624,6 +634,7 @@ __register_chrdev_region,2,P
 __regset_get,2,P
 __remove_instance,2,P
 __reserve_bp_slot,2,P
+__rhashtable_walk_find_next,2,P
 __rt_mutex_slowtrylock,2,P
 __sched_setaffinity,2,P
 __set_cyc2ns_scale,2,P
@@ -638,6 +649,7 @@ __task_vma_seq_show,2,P
 __trace_array_puts,2,P
 __update_reg32_bounds,2,P
 __update_reg_bounds,2,P
+__uuid_parse,2,P
 __vm_insert_mixed,2,P
 __vm_map_pages,2,P
 __wait_on_bit,2,P
@@ -647,7 +659,8 @@ __ww_mutex_wound,2,P
 __x86_pmu_enable_event.422,2,P
 __xa_insert,2,P
 __xstate_dump_leaves,2,P
-_parse_integer,2,P
+_kstrtoull,2,P
+_parse_integer_fixup_radix,2,P
 _set_pages_array,2,P
 add_tracer_options,2,P
 alarmtimer_enqueue,2,P
@@ -675,6 +688,7 @@ bad_area_nosemaphore,2,P
 base_probe,2,P
 bh_worker,2,P
 bit_wait,2,P
+bitmap_print_to_buf,2,P
 bp_constraints_is_locked,2,P
 bp_constraints_lock,2,P
 bp_constraints_unlock,2,P
@@ -744,6 +758,7 @@ bts_buffer_reset,2,P
 bts_event_start,2,P
 bts_event_stop,2,P
 bts_update,2,P
+bucket_table_alloc,2,P
 buffer_ref_release,2,P
 cache_mod,2,P
 cache_rendezvous_handler,2,P
@@ -754,6 +769,7 @@ can_vma_merge_left,2,P
 can_vma_merge_right,2,P
 cdev_purge,2,P
 cea_map_percpu_pages,2,P
+chacha_permute,2,P
 change_pid,2,P
 check_deadlock_AA,2,P
 check_fastcall_stack_contract,2,P
@@ -774,6 +790,7 @@ collect_events,2,P
 copy_from_bpfptr,2,P
 copy_page_to_iter_nofault,2,P
 copy_remote_vm_str,2,P
+copy_to_user_nofault,2,P
 cp_statx,2,P
 cpudl_heapify,2,P
 cpudl_heapify_up,2,P
@@ -881,6 +898,7 @@ find_prev_entry,2,P
 find_unlink_vmap_area,2,P
 find_user,2,P
 fini_debug_store_on_cpu,2,P
+first_iovec_segment,2,P
 fixup_user_fault,2,P
 flip_smm_bit,2,P
 fold_diff,2,P
@@ -924,6 +942,7 @@ futex_ref_is_dead,2,P
 futex_requeue,2,P
 futex_wait,2,P
 futex_wake_mark,2,P
+gcd,2,P
 generic_fadvise,2,P
 generic_smp_call_function_single_interrupt,2,P
 get_callchain_buffers,2,P
@@ -992,10 +1011,16 @@ kernfs_name_compare,2,P
 kernfs_name_hash,2,P
 kernfs_next_descendant_post,2,P
 kernfs_unlink_open_file,2,P
+kfifo_copy_from_user,2,P
+kfifo_copy_to_user,2,P
+kfifo_out_copy_r,2,P
 kill_proc_info,2,P
 kmem_cache_destroy,2,P
 kobj_ns_drop,2,P
 kpage_read,2,P
+kstrdup_quotable,2,P
+kstrtos16,2,P
+kstrtou16,2,P
 ksym_prog_seq_show,2,P
 ksys_sync_file_range,2,P
 ksys_umount,2,P
@@ -1039,6 +1064,7 @@ mpparse_get_smp_config,2,P
 msr_event_update,2,P
 multi_cpu_stop,2,P
 nbcon_context_can_proceed,2,P
+nested_table_alloc,2,P
 notifier_call_chain_robust,2,P
 notify_die,2,P
 oops_begin,2,P
@@ -1158,8 +1184,10 @@ set_tracefs_inode_owner,2,P
 set_tracer_flag,2,P
 setup_pebs_fixed_sample_data,2,P
 sg_alloc_table,2,P
-sg_free_table,2,P
+sg_kmalloc,2,P
 sg_miter_get_next_page,2,P
+sg_miter_next,2,P
+sg_miter_skip,2,P
 show_signal,2,P
 shrink_folio_list,2,P
 shrink_node,2,P
@@ -1172,6 +1200,7 @@ sparse_index_alloc,2,P
 speculation_ctrl_update_tif,2,P
 stack_map_get_build_id_offset,2,P
 statfs_by_dentry,2,P
+strncasecmp,2,P
 swevent_hlist_put_cpu,2,P
 swiotlb_init_remap,2,P
 swiotlb_map,2,P
@@ -1439,6 +1468,7 @@ __kmem_cache_shrink,1,P
 __kmem_cache_shutdown,1,P
 __lapic_update_tsc_freq,1,P
 __memblock_alloc_or_panic,1,P
+__memcpy_flushcache,1,P
 __mod_node_page_state,1,P
 __oom_reap_task_mm,1,P
 __percpu_counter_limited_add,1,P
@@ -1462,8 +1492,8 @@ __reg_deduce_bounds,1,P
 __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
 __setparam_dl,1,P
+__sg_alloc_table,1,P
 __sg_page_iter_next,1,P
-__sha256_final,1,P
 __simple_rmdir,1,P
 __splice_from_pipe,1,P
 __start_renaming,1,P
@@ -1496,7 +1526,7 @@ __xa_set_mark,1,P
 __xas_prev,1,P
 __xfd_enable_feature,1,P
 _load_microcode_amd,1,P
-_parse_integer_fixup_radix,1,P
+_parse_integer_limit,1,P
 _perf_event_period,1,P
 _perf_event_refresh,1,P
 account_event,1,P
@@ -1582,6 +1612,7 @@ barn_shrink,1,P
 bdi_set_max_bytes,1,P
 bdi_set_min_bytes,1,P
 bdi_set_strict_limit,1,P
+blake2s_mod_init,1,P
 boot_params_ksysfs_init,1,P
 bp_init_aperfmperf,1,P
 bp_perf_event_destroy,1,P
@@ -1784,6 +1815,7 @@ bts_event_destroy,1,P
 bts_event_init,1,P
 bts_event_read,1,P
 bts_init,1,P
+bvec_npages,1,P
 c_start,1,P
 cache_ap_offline,1,P
 cache_ap_online,1,P
@@ -1851,11 +1883,13 @@ construct_ioapic_table,1,P
 context_equiv,1,P
 copy_array,1,P
 copy_bootdata,1,P
+copy_compat_iovec_from_user,1,P
 copy_from_bpfptr.9709,1,P
+copy_iovec_from_user,1,P
 copy_map_value,1,P
 copy_mnt_idmap,1,P
 copy_siginfo_from_user,1,P
-copy_to_user_nofault,1,P
+copy_user_flushcache,1,P
 copy_vma,1,P
 core_sys_select,1,P
 cppc_get_reg_val,1,P
@@ -1925,6 +1959,7 @@ devm_irq_desc_release,1,P
 devm_irq_domain_remove,1,P
 devm_irq_match,1,P
 devm_irq_release,1,P
+devm_kfree_strarray,1,P
 devm_memremap_match,1,P
 devm_region_match,1,P
 devm_resource_match,1,P
@@ -2073,6 +2108,7 @@ existing_page_cb,1,P
 exit_mmap,1,P
 fasync_insert_entry,1,P
 fault_in_kernel_space,1,P
+fault_in_safe_writeable,1,P
 fault_in_writeable,1,P
 fetch_kfunc_meta,1,P
 ffh_cstate_init,1,P
@@ -2206,10 +2242,12 @@ generic_file_rw_checks,1,P
 generic_llseek_cookie,1,P
 generic_remap_check_len,1,P
 get_boottime_timespec,1,P
+get_cmdline,1,P
 get_cpu_address_sizes,1,P
 get_data,1,P
 get_futex_key,1,P
 get_mpc_size,1,P
+get_options,1,P
 get_params,1,P
 get_setup_data_paddr,1,P
 get_setup_data_total_num,1,P
@@ -2217,6 +2255,7 @@ get_si_code,1,P
 get_timespec64,1,P
 get_topology_cpu_type,1,P
 get_total_entries,1,P
+get_user_pages_fast,1,P
 get_vm_area,1,P
 get_xsave_compacted_size,1,P
 getname_maybe_null,1,P
@@ -2350,6 +2389,7 @@ intel_set_max_freq_ratio,1,P
 intel_snb_check_microcode,1,P
 intel_start_scheduling,1,P
 intel_stop_scheduling,1,P
+intlog2,1,P
 invalid_folio_referenced_vma,1,P
 invalid_migration_vma,1,P
 invalidate_dynptr,1,P
@@ -2360,6 +2400,16 @@ ioctl_preallocate,1,P
 iomem_init_inode,1,P
 ioremap_prot,1,P
 ioresources_init,1,P
+iov_iter_alignment_iovec,1,P
+iov_iter_bvec_advance,1,P
+iov_iter_extract_bvec_pages,1,P
+iov_iter_extract_folioq_pages,1,P
+iov_iter_extract_kvec_pages,1,P
+iov_iter_extract_pages,1,P
+iov_iter_extract_xarray_pages,1,P
+iov_iter_folioq_advance,1,P
+iov_iter_iovec_advance,1,P
+iov_npages,1,P
 irq_affinity_list_proc_show,1,P
 irq_affinity_proc_show,1,P
 irq_alloc_matrix,1,P
@@ -2367,7 +2417,6 @@ irq_create_fwspec_mapping,1,P
 irq_create_mapping_affinity_locked,1,P
 irq_domain_free_irqs_top,1,P
 irq_domain_remove,1,P
-irq_fpu_usable,1,P
 irq_matrix_alloc,1,P
 irq_matrix_alloc_managed,1,P
 irq_matrix_reserve,1,P
@@ -2385,12 +2434,16 @@ is_flex_arr,1,P
 is_live_before,1,P
 is_ptr_cast_function,1,P
 is_trap_insn,1,P
+iter_folioq_get_pages,1,P
+iter_xarray_get_pages,1,P
 jhash,1,P
 jhash.14808,1,P
+jhash.16363,1,P
 jhash.9748,1,P
 jhash.9831,1,P
 kallsyms_callback,1,P
 kallsyms_on_each_symbol,1,P
+kasprintf_strarray,1,P
 kernel_add_sysfs_param,1,P
 kernel_halt,1,P
 kernfs_create_empty_dir,1,P
@@ -2412,6 +2465,7 @@ kernfs_unlink_sibling,1,P
 kernfs_xattr_get,1,P
 kernfs_xattr_set,1,P
 kfree_link,1,P
+kfree_strarray,1,P
 kfunc_init,1,P
 kiocb_invalidate_post_direct_write,1,P
 kiocb_write_and_wait,1,P
@@ -2422,8 +2476,7 @@ knc_pmu_enable_all,1,P
 kobj_ns_current_may_mount,1,P
 kobj_ns_grab_current,1,P
 kstrtoint_from_user,1,P
-kstrtos16,1,P
-kstrtou16,1,P
+kstrtos8,1,P
 kswapd_clear_hopeless,1,P
 kswapd_init,1,P
 kswapd_run,1,P
@@ -2451,6 +2504,7 @@ ktime_get_raw_ts64,1,P
 ktime_get_real,1,P
 ktime_get_real_ns,1,P
 ktime_get_real_ts64,1,P
+kvfree_atomic,1,P
 l1d_flush_force_sigbus,1,P
 l_next,1,P
 lapic_next_deadline,1,P
@@ -2566,6 +2620,7 @@ ns_tree_node_add,1,P
 nsproxy_ns_active_put,1,P
 ntp_clear,1,P
 nullfs_fs_fill_super,1,P
+once_deferred,1,P
 oom_init,1,P
 oops_enter,1,P
 open_namespace_file,1,P
@@ -2588,6 +2643,7 @@ param_sysfs_builtin,1,P
 param_sysfs_builtin_init,1,P
 param_sysfs_init,1,P
 paranoid_xstate_size_valid,1,P
+parse_int_array,1,P
 parse_legacy,1,P
 parse_memmap_one,1,P
 pat_bp_init,1,P
@@ -2602,7 +2658,10 @@ pcpu_get_vm_areas,1,P
 percpu_counter_sync,1,P
 percpu_is_read_locked,1,P
 percpu_ref_exit,1,P
+percpu_ref_is_zero,1,P
 percpu_ref_kill_and_confirm,1,P
+percpu_ref_resurrect,1,P
+percpu_ref_switch_to_atomic,1,P
 percpu_rwsem_wake_function,1,P
 perf_allow_cpu,1,P
 perf_assign_events,1,P
@@ -2668,6 +2727,7 @@ pid_list_refill_irq,1,P
 pidfd_get_task,1,P
 pidfs_alloc_file,1,P
 pidfs_register_pid,1,P
+pin_user_pages_fast,1,P
 pipe_resize_ring,1,P
 pit_hpet_ptimer_calibrate_cpu,1,P
 pit_timer_init,1,P
@@ -2808,7 +2868,11 @@ restore_ioapic_entries,1,P
 resume_user_mode_work,1,P
 retrigger_next_event,1,P
 reusable_anon_vma,1,P
+rhashtable_jhash2,1,P
+rhashtable_rehash_alloc,1,P
 rht_assign_unlock,1,P
+rht_deferred_irq_work,1,P
+rht_deferred_worker,1,P
 rht_lock,1,P
 rht_unlock,1,P
 ri_free,1,P
@@ -2903,12 +2967,19 @@ setup_cpu_entry_area,1,P
 setup_default_timer_irq,1,P
 setup_func_entry,1,P
 setup_new_dl_entity,1,P
+setup_sgl_buf,1,P
 setup_userns_sysctls,1,P
 setup_zone_pageset,1,P
 setxattr_copy,1,P
-sg_copy_buffer,1,P
-sg_miter_next,1,P
-sg_miter_skip,1,P
+sg_alloc_append_table_from_pages,1,P
+sg_free_append_table,1,P
+sha224,1,P
+sha256_blocks_avx,1,P
+sha256_blocks_avx2,1,P
+sha256_blocks_ni,1,P
+sha256_blocks_phe,1,P
+sha256_blocks_ssse3,1,P
+sha256_mod_init,1,P
 shmem_fill_super,1,P
 shmem_match,1,P
 shmem_next_opt,1,P
@@ -2975,7 +3046,6 @@ strcasecmp,1,P
 strcpy,1,P
 strict_work_handler,1,P
 string_unescape,1,P
-strncasecmp,1,P
 strncpy_from_bpfptr,1,P
 subsys_virtual_register,1,P
 sugov_kthread_stop,1,P

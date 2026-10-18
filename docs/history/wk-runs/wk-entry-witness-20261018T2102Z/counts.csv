@@ -1,0 +1,2 @@
+primary_KVM_boots,failed_socket_fixture_boots,unchanged_linked_functions,new_linked_names,observed_functions,compiled_entry_calls,perf_event_validation_calls,native_workload_windows,compiled_workload_windows,successful_perf_events,successful_BTF_program_pairs,per_call_cost,application_speedup,functions,entry_byte_checks,decoded_nonzero_targets,controller_errors,normal_restored,named_workload_windows,forced_failure_guests
+2,2,4,0,1,512,512,1,5,1536,384,unmeasured,unmeasured,4,20,8,0,4,6,0

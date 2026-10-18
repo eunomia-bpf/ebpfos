@@ -1,0 +1,56 @@
+function,scheduler,BusyBox,linked,link_class,stage,reason,source,owner
+task_rq_unlock,1,0,0,missing_native_entry,native_entry_report,no_entry_trace_site,raw/native-sites-reserved629.json.gz,RT
+cpu_util_cfs,1,0,1,linked,,,,checked lane source
+cpu_util_cfs_boost,1,0,1,linked,,,,checked lane source
+sched_cpu_util,1,0,1,linked,,,,checked lane source
+task_rq_unlock.4934,1,0,0,missing_native_entry,native_entry_report,native_symbol,raw/native-sites-reserved629.json.gz,RT
+finish_wait,1,1,1,linked,,,,checked lane source
+finish_swait,1,1,1,linked,,,,checked lane source
+perf_ibs_event_update,0,0,1,linked,,,,checked lane source
+__icl_update_topdown_event,0,0,1,linked,,,,checked lane source
+intel_perf_event_update_pmc,0,0,1,linked,,,,checked lane source
+intel_pmu_arch_lbr_xsaves,0,0,0,no recorded offer,,,,RT
+intel_pmu_arch_lbr_xrstors,0,0,0,no recorded offer,,,,RT
+load_gs_index,0,0,0,no recorded offer,,,,RT
+fpu_idle_fpregs,0,0,0,no recorded offer,,,,RT
+arch_scale_freq_tick,0,1,1,linked,,,,checked lane source
+x86_vector_msi_compose_msg,0,0,0,no recorded offer,,,,RT
+choose_new_asid,0,1,0,no recorded offer,,,,RT
+__flush_tlb_all,0,0,1,linked,,,,checked lane source
+dup_mm_exe_file,0,1,1,linked,,,,checked lane source
+apply_workqueue_attrs,0,0,1,linked,,,,checked lane source
+__kthread_bind_mask,0,0,1,linked,,,,checked lane source
+printk_parse_prefix,0,0,0,no recorded offer,,,,RT
+note_interrupt,0,1,1,linked,,,,checked lane source
+dma_direct_get_required_mask,0,0,1,linked,,,,checked lane source
+dma_coherent_ok,0,0,1,linked,,,,checked lane source
+dma_direct_supported,0,0,1,linked,,,,checked lane source
+dma_direct_need_sync,0,0,1,linked,,,,checked lane source
+exit_to_user_mode_loop,0,0,1,linked,KVM_link,linked,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,checked lane source
+trace_syscall_exit,0,0,1,linked,,,,checked lane source
+futex_top_waiter,0,0,0,no recorded offer,,,,RT
+__trace_event_discard_commit,0,0,0,missing_native_entry,native_entry_report,no_entry_trace_site,raw/native-sites-reserved629.json.gz,RT
+saved_cmdlines_next,0,0,0,no recorded offer,,,,RT
+is_named_trigger,0,0,0,no recorded offer,,,,RT
+trace_probe_get_file_link,0,0,0,no recorded offer,,,,RT
+bpf_find_linfo,0,0,0,no recorded offer,,,,RT
+btf_type_name,0,0,0,no recorded offer,,,,RT
+btf_type_by_id,0,0,0,no recorded offer,,,,RT
+btf_nr_types,0,0,0,no recorded offer,,,,RT
+btf_named_start_id,0,0,0,no recorded offer,,,,RT
+btf_name_by_offset,0,0,0,no recorded offer,,,,RT
+btf_str_by_offset,0,0,0,no recorded offer,,,,RT
+btf_type_id_resolve,0,0,0,no recorded offer,,,,RT
+btf_types_are_same,0,0,0,no recorded offer,,,,RT
+__get_type_size,0,0,0,no recorded offer,,,,RT
+is_flex_arr,0,0,0,no recorded offer,,,,RT
+perf_swevent_event,0,0,1,linked,,,,checked lane source
+perf_swevent_overflow,0,0,1,linked,,,,checked lane source
+perf_event_validate_size,0,0,0,no recorded offer,,,,RT
+task_clock_event_update,0,0,1,linked,,,,checked lane source
+cpu_clock_event_update,0,0,1,linked,,,,checked lane source
+__next_zones_zonelist,0,0,0,no recorded offer,,,,RT
+vma_interval_tree_iter_next,0,0,0,no recorded offer,,,,RT
+anon_vma_interval_tree_iter_next,0,0,0,no recorded offer,,,,RT
+d_ancestor,0,0,0,no recorded offer,,,,RT
+vfs_fileattr_get,0,0,1,linked,,,,checked lane source

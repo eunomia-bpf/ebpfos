@@ -130,3 +130,5 @@ It adds no policy-call lookup, native type identity or verifier assumption.
 The corresponding after-image controls and two-process/fork KVM are retained
 by the linked analysis and CSVs. Numeric native IDs remain local to their
 actual native image; compiled export ordinals remain local to their graph.
+
+The [October18 common entry offers](../history/wk-runs/wk-current-closures-20261018T2032Z/analysis.md) repeat a schema trap from the earlier46-offer closure check:ready component rows do not promise a numeric id. The first extractor stops with KeyError:id after all30 preparations finish. Join IDs by function name to the actual consumed manifest;recover all30 records without compiling again. Runtime native IDs andexport ordinals remain image/graph local. The original extractor andfailure are compressed under the cited raw path.

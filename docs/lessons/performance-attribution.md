@@ -757,3 +757,5 @@ Default manager instructions are byte-identical when observation is disabled.
 The fresh image gives no causal comparison with the earlier API-only result,
 and the 1.039946× record-job ratio provides no application benefit. Raw:
 `results/wk-task-select-timing-20261018T2008Z/`.
+
+The [October18 four-link source-gain run](../history/wk-runs/wk-current-closures-20261018T2032Z/analysis.md) has four actual links but initially fails every BusyBox workload because cksum is absent. Keep that two-guest pair;check the exact applet list andcompare complete sorted file contents in a fresh native/compiled pair. Five comparisons and20 entry-word checks pass,while all four entry counters remain0. Linked/native-restored coverage is established;function execution,per-function differential,price andapplication benefit remain unestablished. A corrected fixture is not an optimization gain.

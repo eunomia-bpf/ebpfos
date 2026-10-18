@@ -1,0 +1,5 @@
+kind,closures
+trace-forwarding wrappers,0
+tracepoint/perf instrumentation,42
+boot initstub wrappers,0
+scheduler logic and initialization,36

@@ -1,0 +1,9 @@
+cause,functions,owner
+native-entry: replacement_result_not_scalar_or_void,11,P/RT
+constant_source_has_unresolved_native_text_variants,4,P/RT
+native-entry: no_entry_trace_site,3,P/RT
+needs_register_abi_lowering,3,P/RT
+logical_argument_layout,2,P/RT
+missing_source_or_native_entry,1,P/RT
+native-entry: emitted_native_contract_argument_0,1,P/RT
+verifier_limit: The sequence of 8193 jumps is too complex.,1,U

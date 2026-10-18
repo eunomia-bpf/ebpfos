@@ -1,0 +1,13 @@
+arm,window,kind,rounds,expected,actual,errors
+native,native.txt.gz,perf_groups,64,256,256,0
+native,native.txt.gz,btf_programs,64,64,64,0
+compiled,workload-0.txt.gz,perf_groups,64,256,256,0
+compiled,workload-0.txt.gz,btf_programs,64,64,64,0
+compiled,workload-1.txt.gz,perf_groups,64,256,256,0
+compiled,workload-1.txt.gz,btf_programs,64,64,64,0
+compiled,workload-2.txt.gz,perf_groups,64,256,256,0
+compiled,workload-2.txt.gz,btf_programs,64,64,64,0
+compiled,workload-3.txt.gz,perf_groups,64,256,256,0
+compiled,workload-3.txt.gz,btf_programs,64,64,64,0
+compiled,workload-4.txt.gz,perf_groups,64,256,256,0
+compiled,workload-4.txt.gz,btf_programs,64,64,64,0
