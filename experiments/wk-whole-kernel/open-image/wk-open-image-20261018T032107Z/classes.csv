@@ -1,12 +1,12 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,580,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,449,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,194,U
+native-boundary: outside original function lacks a checked native binding,588,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,452,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,198,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,161,V
-ownership: # must be referenced or trusted,56,U
+ownership: # must be referenced or trusted,60,U
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",40,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,39,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",39,V
-unresolved_symbol: unresolved extern or call binding,35,P
+unresolved_symbol: unresolved extern or call binding,36,P
 other: # type=scalar expected=fp,27,V
 other: pointer store: destination is not writable,24,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,21,V
@@ -18,11 +18,11 @@ assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,12,P
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),12,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",12,V
 other: # is ptr_<type> invalid negative access: off=-#,12,V
+pointer_provenance: # invalid mem access 'scalar',12,V
 btf_metadata: pointer store: stored value is not a BTF pointer,11,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,11,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",9,V
 other: pointer store: stored value is untrusted or expired,9,V
-pointer_provenance: # invalid mem access 'scalar',9,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",8,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,8,V
 other: # cannot write into rdonly_untrusted_mem,8,V
@@ -44,6 +44,7 @@ verifier_limit: The sequence of # jumps is too complex.,3,U
 assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 btf_metadata: pointer store: incompatible BTF pointee,2,V
+btf_prototype: arg## scalar exceeds declared maximum #,2,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2,V
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
@@ -51,6 +52,7 @@ offset_bounds: value -# makes ptr_ pointer be out of bounds,2,V
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,2,V
 other: kernel function strlen args## pointer type INT char is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
+pointer_provenance: # invalid mem access '<symbol>',2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),2,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
@@ -60,7 +62,6 @@ assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P
 assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V
 assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,P
 "assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
-btf_prototype: arg## scalar exceeds declared maximum #,1,V
 call_structure: recursive call,1,SC
 codegen: aggregate returns are not supported,1,V
 codegen: only small returns supported,1,V
@@ -74,6 +75,7 @@ other: # pointer |= pointer prohibited,1,V
 other: arg2 expected pointer to func,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 other: invalid size of register spill,1,V
+other: kernel function _find_next_bit args## pointer type INT unsigned long is not supported,1,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,1,V
 other: kernel function kvfree args## pointer type UNKNOWN  is not supported,1,V
