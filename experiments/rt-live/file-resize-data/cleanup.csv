@@ -1,0 +1,8 @@
+root,files,allocated_bytes,evidence_commit
+.build/rt-whole-scheduler-20261016-01/truncate,223,1090342912,e4657aea223f7c6827161f35be37fc60c647d2c4
+results/rt-truncate-20261018-01/kvm,877,4096000,e4657aea223f7c6827161f35be37fc60c647d2c4
+results/rt-truncate-20261018-01/code,3,12288,e4657aea223f7c6827161f35be37fc60c647d2c4
+results/rt-truncate-20261018-01/initial-inputs,4,12333056,e4657aea223f7c6827161f35be37fc60c647d2c4
+results/rt-truncate-20261018-01/before-filter-scope,7,127520768,e4657aea223f7c6827161f35be37fc60c647d2c4
+results/rt-truncate-20261018-01/image,22,3510272,e4657aea223f7c6827161f35be37fc60c647d2c4
+results/rt-truncate-20261018-01/image-final,22,3510272,e4657aea223f7c6827161f35be37fc60c647d2c4

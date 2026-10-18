@@ -130,3 +130,12 @@ Current canonical whole-image named union is3037;this component contributes
 zero new names and a real resize-entry witness. This union is not one joint
 active kernel;the largest retained common RT cohort remains2,518.
 [Headline readback](file-resize-data/headline.csv).
+
+After execution commit e4657aea2 reached origin/main,cleanup removed1,158 owned
+expanded build/raw files,1,241,325,568 allocated bytes. All nine retained paths
+(four replay archives,two executable images,three canonical component files)
+remain SHA-identical,and all four ZIPs pass CRC. The inventory and kept hashes
+were persisted before deletion. No foreign/canonical input was removed;exactly
+two reusable RT build roots remain.
+[Cleanup](file-resize-data/cleanup.csv),
+[retained inputs](file-resize-data/retained.csv).
