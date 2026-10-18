@@ -1,5 +1,5 @@
 scope,original_functions,compiled,own_body_admitted,complete_load_admitted,call_free_closure_lower_bound,linked_name_overlap,scope_note
-whole image,20965,11187,4573,4494,1490,1178,"exact frozen census closure evidence; linked names are planning overlaps across recipes,not proof of closed linked artifacts"
-kernel/sched,827,646,332,332,74,70,"exact frozen census closure evidence; linked names are planning overlaps across recipes,not proof of closed linked artifacts"
+whole image,20965,11187,4573,4494,1472,1167,"exact frozen census closure evidence; linked names are planning overlaps across recipes,not proof of closed linked artifacts"
+kernel/sched,827,646,332,332,73,70,"exact frozen census closure evidence; linked names are planning overlaps across recipes,not proof of closed linked artifacts"
 VFS fs/*.c,1684,1146,288,285,91,76,"exact frozen census closure evidence; linked names are planning overlaps across recipes,not proof of closed linked artifacts"
 BusyBox,1012,765,184,182,9,7,"exact frozen census closure evidence; linked names are planning overlaps across recipes,not proof of closed linked artifacts"

@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+4825,complete_with_flags,1,admitted,0,,,,
+4826,bit_waitqueue,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),30,30,V
+4827,bit_wait_timeout,1,admitted,0,,,,
+4828,bit_wait_io,1,admitted,0,,,,
+4829,bit_wait,1,admitted,0,,,,
+4830,add_wait_queue_priority_exclusive,1,rejected,-13,other: pointer store: destination is not writable,39,39,V
+4831,add_wait_queue_priority,1,admitted,0,,,,
+4832,add_wait_queue_exclusive,1,admitted,0,,,,
+4833,add_wait_queue,1,admitted,0,,,,
+4834,__wake_up_sync_key,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4835,__wake_up_sync,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg4,12,12,V
+4836,__wake_up_locked_sync_key,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4837,__wake_up_locked_key,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4838,__wake_up_locked,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg4,15,15,V
+4839,__wake_up,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+4840,__var_waitqueue,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),21,21,V
+4841,__initstub__kmod_build_utility__844_641_sched_init_debug7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4842,sched_init_debug,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4843,update_sched_domain_debugfs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4844,__initstub__kmod_build_utility__840_950_schedutil_gov_init1,1,admitted,0,,,,
+4845,sugov_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4846,sugov_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4847,sugov_start,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,21,21,V
+4848,sugov_stop,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,78,78,V
+4849,sugov_limits,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,20,20,V
+4850,sugov_update_single_freq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4851,sugov_update_shared,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4852,sugov_update_single_perf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4853,sugov_iowait_boost,1,admitted,0,,,,
+4854,sugov_should_update_freq,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",25,25,V
+4855,sugov_iowait_apply,1,admitted,0,,,,
+4856,sugov_get_util,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4857,get_next_freq,1,rejected,-22,ownership: # must be referenced or trusted,37,37,U
+4858,sugov_kthread_stop,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
+4859,sugov_work,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+4860,sugov_irq_work,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+4861,sugov_tunables_free,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+4862,rate_limit_us_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4863,rate_limit_us_store,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,7,V
+4864,__initstub__kmod_build_utility__808_247_sched_clock_init_late7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4865,sched_clock_init_late,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4866,__init_waitqueue_head,1,admitted,0,,,,
+4867,__init_swait_queue_head,1,admitted,0,,,,
+4868,sched_clock_stable,1,admitted,0,,,,
+4869,clear_sched_clock_stable,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+4870,__sched_clock_work,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4871,sched_clock_init,1,admitted,0,,,,
+4872,__sched_clock_gtod_offset,1,admitted,0,,,,
+4873,sched_clock_tick_stable,1,admitted,0,,,,
+4874,running_clock,1,admitted,0,,,,
+4875,cpufreq_this_cpu_can_update,1,admitted,0,,,,
+4876,sugov_effective_cpu_perf,1,admitted,0,,,,
+4877,cpufreq_default_governor,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),4,4,V
+4878,sugov_is_governor,1,admitted,0,,,,
+4879,dirty_sched_domain_sysctl,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,23,V
+4880,print_cfs_rq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4881,print_rt_rq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4882,print_dl_rq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4883,sysrq_sched_debug_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4884,proc_sched_show_task,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4885,proc_sched_set_task,1,admitted,0,,,,
+4886,resched_latency_warn,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4887,get_avenrun,1,admitted,0,,,,
+4888,calc_load_fold_active,1,admitted,0,,,,

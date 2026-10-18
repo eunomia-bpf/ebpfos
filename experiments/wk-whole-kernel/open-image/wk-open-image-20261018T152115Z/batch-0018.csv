@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+325,swfilt_show,1,admitted,0,,,,
+326,ibs_fetch_lat_is_visible,1,admitted,0,,,,
+327,rand_en_show,1,admitted,0,,,,
+328,forward_event_to_ibs,1,admitted,0,,,,
+329,__initstub__kmod_msr__421_243_msr_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+330,msr_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+331,msr_event_init,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",30,30,V
+332,msr_event_add,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+333,msr_event_del,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+334,msr_event_start,1,admitted,0,,,,
+335,msr_event_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+336,msr_event_update,1,admitted,0,,,,
+337,event_show.321,1,admitted,0,,,,
+338,test_aperfmperf,1,admitted,0,,,,
+339,test_intel,1,admitted,0,,,,
+340,test_ptsc,1,admitted,0,,,,
+341,test_irperf,1,admitted,0,,,,
+342,test_therm_status,1,admitted,0,,,,
+343,intel_pmu_topdown_event_update,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+344,__initstub__kmod_core__521_8606_fixup_ht_bug4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+345,fixup_ht_bug,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+346,free_excl_cntrs,1,rejected,-13,other: pointer store: destination is not writable,16,16,V
+347,intel_pmu_late_setup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+348,intel_pmu_save_and_restart,1,admitted,0,,,,
+349,x86_get_event_constraints,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),135,135,V
+350,intel_event_sysfs_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+351,intel_cpuc_prepare,1,rejected,-22,ownership: # must be referenced or trusted,32,32,U
+352,intel_cpuc_finish,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+353,intel_pmu_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+354,intel_pmu_nhm_enable_all,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+355,nhm_limit_period,1,admitted,0,,,,
+356,intel_pebs_aliases_core2,1,admitted,0,,,,
+357,glp_get_event_constraints,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+358,tnt_get_event_constraints,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+359,glc_limit_period,1,admitted,0,,,,
+360,cmt_get_event_constraints,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+361,intel_pmu_enable_acr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+362,intel_pebs_aliases_snb,1,admitted,0,,,,
+363,intel_pebs_aliases_ivb,1,admitted,0,,,,
+364,hsw_hw_config,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+365,hsw_get_event_constraints,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+366,hsw_limit_period,1,admitted,0,,,,
+367,bdw_limit_period,1,admitted,0,,,,
+368,intel_pebs_aliases_skl,1,admitted,0,,,,
+369,tfa_get_event_constraints,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+370,intel_tfa_pmu_enable_all,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+371,intel_tfa_commit_scheduling,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+372,icl_get_event_constraints,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+373,icl_update_topdown_event,0,not_compiled,,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,,,P
+374,icl_set_topdown_event_period,1,admitted,0,,,,
+375,glc_get_event_constraints,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+376,intel_pmu_filter,1,admitted,0,,,,
+377,adl_get_event_constraints,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+378,adl_hw_config,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+379,adl_get_hybrid_cpu_type,1,admitted,0,,,,
+380,mtl_get_event_constraints,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+381,arl_h_get_event_constraints,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+382,arl_h_hw_config,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+383,update_pmu_cap,1,rejected,-13,memory_bounds: access beyond BTF type bounds,36,36,V
+384,intel_pmu_disable_event_ext,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",67,67,V
+385,intel_pmu_enable_event_ext,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+386,intel_pmu_check_counters_mask,1,admitted,0,,,,
+387,intel_pmu_check_event_constraints_all,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+388,check_msr,1,admitted,0,,,,

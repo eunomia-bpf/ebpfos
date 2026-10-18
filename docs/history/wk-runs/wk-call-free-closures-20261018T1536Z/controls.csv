@@ -1,2 +1,2 @@
 check,tests,result,new_KVM_calls,new_original_compiles
-"LLVM ELF parser,real call,function address,wide immediate,missing root,own-only refusal,independent symbols/full local-label extent",8,pass,0,0
+"LLVM ELF,call/function value,wide immediate,missing root,own-only refusal,full local-label extent,source data dependency",9,pass,0,0

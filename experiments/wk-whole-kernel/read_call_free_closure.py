@@ -10,6 +10,8 @@ def readback(raw,out):
         if 'LLVM'not in proof:continue
         name=proof['function'];source=proof['source_facts'];view=proof['LLVM'];symbol=view['root']
         assert not source['internal_callees']and all(source[k]=='0'for k in ['donor_calls','indirect_calls','asm_sites'])
+        dependencies=proof['source_dependencies']
+        assert not dependencies['callees']and all(dependencies[k]=='0'for k in ['indirect','assembly'])
         assert proof['load']['rc']==0 and proof['load']['stage']=='load'
         assert proof['verifier_global_name']in [name,'__wk_btf_'+name.encode().hex()]
         assert ("('"+proof['verifier_global_name']+"') is safe for any args that match its prototype")in proof['verifier_global_line']

@@ -811,7 +811,9 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
     table=marker+f'\n\n**Whole image: {total_scope["linked_in_place"]:,}/{total_scope["denominator"]:,} functions linked in place.** ≥{total_scope["observed_compiled_entries"]} witnessed at real entry across waves. Cost: {cost}. [All scoped costs](linked-coverage/scopes.csv).\n\nSecondary cuts (intersections of the whole-image union):\n\n| Scope | Linked in place | Running at real entry | Per-call cost against native |\n|---|---:|---|---|\n'
     for r in data['scopes']:
         if r['scope']=='Whole image':continue
-        table+=f'| {r["scope"]} | {r["linked_in_place"]:,}/{r["denominator"]:,} | ≥{r["observed_compiled_entries"]} witnessed (any wave) | {r["per_call_cost_against_native"]} |\n'
+        representative_cost=r['per_call_cost_against_native'].split('; ')[0]
+        if representative_cost!='unmeasured':representative_cost+='; binding unmeasured'
+        table+=f'| {r["scope"]} | {r["linked_in_place"]:,}/{r["denominator"]:,} | ≥{r["observed_compiled_entries"]} witnessed (any wave) | {representative_cost} |\n'
     table+=f'\n[One named union](linked-coverage/analysis.md):RT{rt["linked_functions"]:,} +{added} distinct scoped lane names;scheduler +{logic} logic/{wrappers} trace wrappers. Sources/images remain scoped;largest common cohort RT{rt["linked_functions"]:,},not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.\n'+end
     revised=body[:a]+table+body[b:];revised=re.sub(r'\*\*\d+ compiled/unlinked:\d+ rejected /\d+ not checked /\d+ admitted\.\*\*',f"**{gap_counts['compiled_unlinked']} compiled/unlinked:{gap_counts['named_refusals_unlinked']} rejected /{gap_counts['unchecked_unlinked']} not checked /{gap_counts['admitted_unlinked']} admitted.**",revised)
     labels={

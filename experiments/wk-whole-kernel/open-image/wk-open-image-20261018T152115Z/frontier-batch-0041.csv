@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+1802,acpi_register_ioapic,1,admitted,0,,,,
+1803,acpi_register_gsi,1,admitted,0,,,,
+1804,acpi_register_gsi_pic,1,admitted,0,,,,
+1805,acpi_map_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1806,acpi_gsi_to_irq,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,46,46,V
+1807,acpi_get_cpu_uid,1,admitted,0,,,,
+1808,__initstub__kmod_boot__402_968_hpet_insert_resource7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1809,__acpi_map_table,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1810,__acpi_unmap_table,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1811,acpi_pic_sci_set_trigger,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1812,acpi_isa_irq_to_gsi,1,admitted,0,,,,
+1813,acpi_ioapic_registered,1,admitted,0,,,,
+1814,acpi_generic_reduced_hw_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1815,acpi_boot_table_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1816,early_acpi_boot_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1817,acpi_parse_sbf,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1818,early_acpi_process_madt,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1819,acpi_parse_madt,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1820,early_acpi_parse_madt_lapic_addr_ovr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1821,acpi_parse_lapic_addr_ovr,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1822,acpi_boot_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1823,acpi_parse_fadt,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1824,acpi_process_madt,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1825,acpi_parse_hpet,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1826,pci_acpi_init,1,admitted,0,,,,
+1827,acpi_parse_madt_lapic_entries,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1828,acpi_parse_madt_ioapic_entries,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1829,acpi_register_gsi_ioapic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1830,acpi_unregister_gsi_ioapic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1831,acpi_parse_ioapic,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1832,acpi_parse_int_src_ovr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1833,acpi_sci_ioapic_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1834,mp_config_acpi_legacy_irqs,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",96,96,V
+1835,acpi_parse_nmi_src,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1836,mp_override_legacy_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1837,mp_register_ioapic_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1838,acpi_parse_sapic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1839,acpi_check_lapic,1,admitted,0,,,,
+1840,acpi_parse_lapic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1841,acpi_parse_x2apic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1842,acpi_parse_x2apic_nmi,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1843,acpi_parse_lapic_nmi,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1844,acpi_mps_check,1,admitted,0,,,,
+1845,__acpi_acquire_global_lock,1,admitted,0,,,,
+1846,__acpi_release_global_lock,1,admitted,0,,,,
+1847,arch_reserve_mem_area,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1848,x86_default_set_root_pointer,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,8,8,U
+1849,x86_default_get_root_pointer,1,admitted,0,,,,
+1850,amd_get_highest_perf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1851,amd_get_boost_ratio_numerator,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1852,amd_detect_prefcore,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1853,cpc_supported_by_cpu,1,admitted,0,,,,
+1854,cpc_ffh_supported,1,admitted,0,,,,
+1855,cpc_read_ffh,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1856,cpc_write_ffh,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1857,acpi_processor_init_invariance_cppc,1,admitted,0,,,,
+1858,acpi_parse_mp_wake,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1859,acpi_mp_setup_reset,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1860,acpi_wakeup_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1861,acpi_mp_play_dead,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+1862,acpi_mp_stop_this_cpu,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+1863,acpi_mp_cpu_die,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1864,alloc_pgt_page,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1865,free_pgt_page,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

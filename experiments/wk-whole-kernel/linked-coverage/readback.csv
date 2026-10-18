@@ -141,6 +141,13 @@ RT-named-latest-arrivals-data,controller_errors,0
 RT-named-latest-arrivals-data,normal_restored,2
 RT-named-latest-arrivals-data,named_workload_windows,6
 RT-named-latest-arrivals-data,forced_failure_guests,0
+RT-named-task-catalog-20261018-01-data,functions,22
+RT-named-task-catalog-20261018-01-data,positive_compiled_calls,354
+RT-named-task-catalog-20261018-01-data,named_commands,10
+RT-named-task-catalog-20261018-01-data,workload_differentials,6
+RT-named-task-catalog-20261018-01-data,selected_workload_processes,2
+RT-named-task-catalog-20261018-01-data,native_workload_processes,4
+RT-named-task-catalog-20261018-01-data,forced_failure_guests,0
 RT-named-unused-marker-data,functions,38
 RT-named-unused-marker-data,entry_byte_checks,190
 RT-named-unused-marker-data,decoded_nonzero_targets,76

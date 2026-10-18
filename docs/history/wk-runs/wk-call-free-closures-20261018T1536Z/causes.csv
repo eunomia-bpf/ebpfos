@@ -1,4 +1,5 @@
 cause,functions
-call-free source and actual universally admitted root; singleton eBPF closure,1490
+call-free source and actual universally admitted root; singleton eBPF closure,1472
 call/function-value/exception edge retained; no closure credit,896
 own body admitted; complete load rejected; no closure credit,27
+source function-value/indirect/assembly dependency retained; no closure credit,18

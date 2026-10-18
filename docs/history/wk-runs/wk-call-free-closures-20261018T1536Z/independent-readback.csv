@@ -13,7 +13,6 @@ ignore_unknown_bootoption,53,16,691ef55febf784323bf2e7f34324a93a5c524c2f746c6fd0
 calibration_delay_done,115,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 vvar_vclock_fault,128,16,d4f8542f2b42fac5488aa8f74be7b3f93353a420a41b079ba54a178a262b504f,independent LLVM view and exact global receipt agree,0,0
 __probestub_emulate_vsyscall,139,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
-in_gate_area,150,152,d5c97a1d92257020a95d5e3b7fd40f6b336555d2a5736f52f33e3a4b41b7809a,independent LLVM view and exact global receipt agree,0,0
 in_gate_area_no_mm,151,96,f4b85a2ab1f407658cc8e8e50a82eab4d382f950d6c13edd6bda5df2b141058a,independent LLVM view and exact global receipt agree,0,0
 not_visible,232,16,691ef55febf784323bf2e7f34324a93a5c524c2f746c6fd0915b99a393c14930,independent LLVM view and exact global receipt agree,0,0
 amd_pmu_brs_sched_task,251,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
@@ -98,7 +97,6 @@ inv_show.761,706,104,f763d04dd0c89e9075ca0dd3f39ebd67c96d053052d3ad8decbfb0ea6ef
 edge_show.764,707,104,89f686609f672c9266266802c0f7c31bf8377ce75e12048a5e0e083d1904805c,independent LLVM view and exact global receipt agree,0,0
 umask_show.767,708,120,70665b3b78369e9fee55b368108b176a9e81d56e9ec49e041b3b077b25e50974,independent LLVM view and exact global receipt agree,0,0
 event_show.770,709,112,c798bc00e2b26fd10a43720c2a443205da783e6f8e3653106df30a3bfaf9f58f,independent LLVM view and exact global receipt agree,0,0
-x86_pnpbios_disabled,729,56,0ec504fb13e319cb390a0a5c16a13816fddafa586545ffc88fd35fcdd0ca1d82,independent LLVM view and exact global receipt agree,0,0
 release_thread,733,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 get_sigframe_size,753,32,c9f9ad6cf3b08c6daf8e1e1103c3fbd2821aee65b167edf366a0603b4780538c,independent LLVM view and exact global receipt agree,0,0
 always_true,775,16,b30cf65b7e0fa9c76814028c8d2f39f93b3e66144a9ed2a7c6c74fd005ca41d6,independent LLVM view and exact global receipt agree,0,0
@@ -183,7 +181,6 @@ tsc_cs_enable,1230,56,a8ab646e35912569f50b622e3e9bf882ab2ec99a86ff0afc99492fe549
 recalibrate_cpu_khz,1236,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 using_native_sched_clock,1252,16,b30cf65b7e0fa9c76814028c8d2f39f93b3e66144a9ed2a7c6c74fd005ca41d6,independent LLVM view and exact global receipt agree,0,0
 paravirt_set_sched_clock,1253,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
-check_system_tsc_reliable,1268,368,0c117321a63f4c5f7257953a74f7d54f6a98d4b65aa150af7f94a1639c867596,independent LLVM view and exact global receipt agree,0,0
 io_delay_init,1274,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 __x64_sys_ni_syscall,1323,16,6feec822afb8231f347c56e04c01f72889623b7869f8a0fd0c0c5267490bbcb4,independent LLVM view and exact global receipt agree,0,0
 __probestub_x86_fpu_xstate_check_failed,1333,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
@@ -195,7 +192,6 @@ __probestub_x86_fpu_before_save,1343,8,e1425229c865ac8b8222d13972f05098f084426a2
 __probestub_x86_fpu_after_save,1345,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 fpu_thread_struct_whitelist,1361,48,f69fe6efee1efa6a4b2072cb81e7dbaf30e42defe19443ff8ef32afc5364ae2d,independent LLVM view and exact global receipt agree,0,0
 __initstub__kmod_xstate__384_1557_xfd_update_static_branch3,1385,104,e0e00862a848100a3236b893a4f49dfe8181d86ead6bdf168eebaacc21be07e7,independent LLVM view and exact global receipt agree,0,0
-update_regset_xstate_info,1437,64,cc6a1663e99a30f833ca91a2346da014d5177efe8af888cd2b0a828fa558c118,independent LLVM view and exact global receipt agree,0,0
 set_cache_aps_delayed_init,1468,40,c79f0e5ed992512c7144473d685a2fae227a7031c4699bbe00a20b29abbc3d98,independent LLVM view and exact global receipt agree,0,0
 get_cache_aps_delayed_init,1469,32,26ff03ff674a0c8624d73cb473340fa2d931ef8e9b25ab0b2d25a0bbcae170eb,independent LLVM view and exact global receipt agree,0,0
 setup_setcpuid,1489,16,b30cf65b7e0fa9c76814028c8d2f39f93b3e66144a9ed2a7c6c74fd005ca41d6,independent LLVM view and exact global receipt agree,0,0
@@ -247,7 +243,6 @@ setup_cpu_local_masks,1943,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a
 pcpu_cpu_distance,1963,16,dca4f81e0d872fcbb2641b1ed246e5a46d9e3f023d221ff1b1d047a20f4cf5c7,independent LLVM view and exact global receipt agree,0,0
 update_mptable_setup,1964,40,88dc272e78cda3002d4ff7d8df84b2f1bc003ea8dc4e0957845b717006588d4c,independent LLVM view and exact global receipt agree,0,0
 parse_lapic_timer_c2_ok,1994,40,88dc272e78cda3002d4ff7d8df84b2f1bc003ea8dc4e0957845b717006588d4c,independent LLVM view and exact global receipt agree,0,0
-lapic_init_clockevent,2010,416,8847c31253d39b78869ae01888cf564b47b8fcd36d1e350c121eb2374396827f,independent LLVM view and exact global receipt agree,0,0
 apic_flat_calc_apicid,2065,24,0be2ee95cfa5a075b3fc74f9e127eb26407a54b66ad58b368fe3c3450fadf74f,independent LLVM view and exact global receipt agree,0,0
 noop_apic_eoi,2068,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 noop_apic_write,2069,32,e9bb1ad1fd4eb18c7663604f301b2ff83803902b0a8cd676a3ad1e6918a3ef53,independent LLVM view and exact global receipt agree,0,0
@@ -639,7 +634,6 @@ calc_global_load,4890,424,2fffaac2561f5953ea09f39386159b989caf27804523d1c0e620a8
 cpu_smt_flags,4913,16,272b89e4582e4f7a7646ddc84bd0c9e7efdb79627f95cfad0a52f6bd9ee4c8cd,independent LLVM view and exact global receipt agree,0,0
 cpu_cluster_flags,4915,16,b582944a3f941a2d0e8a10a9f772a46278cc0699702b748cb5919433ca47feb7,independent LLVM view and exact global receipt agree,0,0
 cpu_core_flags,4917,16,2608ea88bca43ac0c03d812dc338f94f8521c4c0e19de4f251d62770cc811e3a,independent LLVM view and exact global receipt agree,0,0
-set_sched_topology,4920,64,8bed5dd41564c2e2a67bca2d17b8f63d77f24f6d0cd4ae331bc57a1203a6670a,independent LLVM view and exact global receipt agree,0,0
 wakeup_preempt_stop,4938,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 task_tick_stop,4944,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 update_curr_stop,4947,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
@@ -685,8 +679,6 @@ __probestub_rcu_utilization,5684,8,e1425229c865ac8b8222d13972f05098f084426a25842
 __probestub_rcu_stall_warning,5686,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 synchronize_rcu_tasks_rude,5690,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 rcu_tasks_be_rude,5703,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
-rcu_tasks_rude_get_gp_data,5709,48,1b62a77d82cf927098451e6991238c554ed37a3500db143e83236fa8df2abad3,independent LLVM view and exact global receipt agree,0,0
-rcu_tasks_get_gp_data,5710,48,1b62a77d82cf927098451e6991238c554ed37a3500db143e83236fa8df2abad3,independent LLVM view and exact global receipt agree,0,0
 rcu_inkernel_boot_has_ended,5711,32,26ff03ff674a0c8624d73cb473340fa2d931ef8e9b25ab0b2d25a0bbcae170eb,independent LLVM view and exact global receipt agree,0,0
 rcu_gp_is_normal,5712,112,13795c641d10e78a688870316d97bc23f1d83c66339eef51c0a8349f9c802c41,independent LLVM view and exact global receipt agree,0,0
 rcu_gp_is_expedited,5713,96,e8d5fa6a65b52270aa9c6919971aa8a858d6652c07d3974ccd86b6669fc3ffde,independent LLVM view and exact global receipt agree,0,0
@@ -699,22 +691,16 @@ __initstub__kmod_update__480_280_rcu_set_runtime_mode1,5737,40,71f23f54d7b6693e8
 rcu_test_sync_prims,5739,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 rcu_early_boot_tests,5740,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 rcu_exp_jiffies_till_stall_check,5813,264,4b20aeb70f8f171ed83bed4ec1ebc1b21c831509e374b8d9d305855a30991e9e,independent LLVM view and exact global receipt agree,0,0
-rcutorture_get_gp_data,5840,56,dec999dd50ca237ef0494202284218d172d9f56ea3d4cf71f933159f07aec220,independent LLVM view and exact global receipt agree,0,0
-rcutorture_gather_gp_seqs,5841,136,1f9a1b06e64b710cae8b19b8552e9c8973a14c1d78c40791038a921e70a92de7,independent LLVM view and exact global receipt agree,0,0
 rcu_set_gpwrap_lag,5843,72,28b6cbc271d72402c1e5347a58ce7895f87c1d1be02e35bf97e77ec728b2937c,independent LLVM view and exact global receipt agree,0,0
 rcu_jiffies_till_stall_check,5852,88,1543ce5806bb2fd2baaca8a9a1ca791ba56bb8835269d46e82fc358fede6208f,independent LLVM view and exact global receipt agree,0,0
 rcu_gp_slow_unregister,5853,32,fdf99a0c30558debb366bf1cae0eee7292501bd703c6d3c9577e65b7983cc8d0,independent LLVM view and exact global receipt agree,0,0
 rcu_gp_set_torture_wait,5855,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
-rcu_get_gp_seq,5857,32,b65a0d300c69d2a5ae251b2e99725fe2ea0e765574f8883985bec7f3b2ed76ee,independent LLVM view and exact global receipt agree,0,0
 rcu_get_gp_kthreads_prio,5858,32,cfbcb53f31ffd7128f0f0caa751fc0f426ebe2572ba382a3b9e128bfcd2f3f9f,independent LLVM view and exact global receipt agree,0,0
-rcu_exp_batches_completed,5860,32,51652edf5ae23c218d77e9f201962571fbea90782e599104331074f389b8df38,independent LLVM view and exact global receipt agree,0,0
 get_completed_synchronize_rcu_full,5867,24,9badcbbd3a3c721c87822d95bb8cc8929920dd04a15ab5e11b9c759a75b52374,independent LLVM view and exact global receipt agree,0,0
 __initstub__kmod_tree__840_1121_rcu_sysrq_initearly,5872,56,acb9fa5a1002bab857e3afbd8b6bc7e06568f0ab142d115a944e60928d2513c8,independent LLVM view and exact global receipt agree,0,0
 rcu_panic,5874,40,88dc272e78cda3002d4ff7d8df84b2f1bc003ea8dc4e0957845b717006588d4c,independent LLVM view and exact global receipt agree,0,0
-rcutree_dead_cpu,5916,56,0e6ad091aed8b084d0b574a7925d8e816850f4d12f018bb5eca9c6193c1cf4f9,independent LLVM view and exact global receipt agree,0,0
 rcu_sysrq_start,5930,48,6ab154eb0b8db6dd9d3031f19bd1dd1c8d715ce4ac354150b32681d1e60a7b0f,independent LLVM view and exact global receipt agree,0,0
 rcu_sysrq_end,5931,48,2f9c76c3c820cff88d42b313c48b74f0fde6bc2d874ac437cb1a4a51268d8f87,independent LLVM view and exact global receipt agree,0,0
-rcu_cpu_stall_reset,5932,40,47373c83a5885723d6160c04f58392d67539b961e7ea25fd7de76bc9f56f8759,independent LLVM view and exact global receipt agree,0,0
 exit_rcu,5933,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 __probestub_dma_sync_single_for_device,5997,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 __probestub_dma_sync_single_for_cpu,5999,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
@@ -735,8 +721,6 @@ default_swiotlb_base,6143,32,c9f9ad6cf3b08c6daf8e1e1103c3fbd2821aee65b167edf366a
 default_swiotlb_limit,6144,40,600cb34a36a74dd7359c64c90f99684e10dbfb8e1534400b2d0b315d7b3fe8c2,independent LLVM view and exact global receipt agree,0,0
 __probestub_sys_exit,6166,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 __probestub_sys_enter,6168,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
-__initstub__kmod_syscall_common__447_66_trace_init_flags_sys_exitearly,6171,56,bdf957a66d14977ebad0cfaa88310697ec2ffe35fea2b28f5439164f846f1c01,independent LLVM view and exact global receipt agree,0,0
-__initstub__kmod_syscall_common__445_42_trace_init_flags_sys_enterearly,6172,56,bdf957a66d14977ebad0cfaa88310697ec2ffe35fea2b28f5439164f846f1c01,independent LLVM view and exact global receipt agree,0,0
 nsecs_to_jiffies,6210,24,05bab762bb7bf45fdb807f918404b279273e9a5c73231fb239225cb922214493,independent LLVM view and exact global receipt agree,0,0
 nsecs_to_jiffies64,6211,24,05bab762bb7bf45fdb807f918404b279273e9a5c73231fb239225cb922214493,independent LLVM view and exact global receipt agree,0,0
 ns_to_timespec64,6212,176,4d2e51268baa14429147618ac4230a56475b3e892bf1550f6638df1617ba0d7b,independent LLVM view and exact global receipt agree,0,0
@@ -839,7 +823,6 @@ ftrace_graph_stop,7666,64,3a387fe32380fbb1f3a650e97b1ae180022c1f40685526385ebd41
 return_run,7682,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 entry_run,7683,16,691ef55febf784323bf2e7f34324a93a5c524c2f746c6fd0915b99a393c14930,independent LLVM view and exact global receipt agree,0,0
 ftrace_event_register,7811,16,691ef55febf784323bf2e7f34324a93a5c524c2f746c6fd0915b99a393c14930,independent LLVM view and exact global receipt agree,0,0
-ftrace_event_is_function,7812,48,dd18402c151509b778d8a15ae1e4844be20c2f313ecf476da23bf755d4772dc4,independent LLVM view and exact global receipt agree,0,0
 select_comparison_fn,7838,320,33997e84bbcc09ba901fae6940ad9fbd3458c422645292be3699a6909b48a9f3,independent LLVM view and exact global receipt agree,0,0
 eprobe_trigger_cmd_parse,7932,16,42797bf71d19cf2475385ca5bc066b31023b8d63234bb40c4f5090c1acd730c8,independent LLVM view and exact global receipt agree,0,0
 eprobe_trigger_reg_func,7933,16,42797bf71d19cf2475385ca5bc066b31023b8d63234bb40c4f5090c1acd730c8,independent LLVM view and exact global receipt agree,0,0
@@ -954,7 +937,6 @@ bpf_iter_num_new,9116,144,51c239d6fd05d55d9897bee88f4c2c82d9034362359b70634836aa
 bpf_iter_bpf_map,9152,16,691ef55febf784323bf2e7f34324a93a5c524c2f746c6fd0915b99a393c14930,independent LLVM view and exact global receipt agree,0,0
 bpf_iter_bpf_map_elem,9153,16,691ef55febf784323bf2e7f34324a93a5c524c2f746c6fd0915b99a393c14930,independent LLVM view and exact global receipt agree,0,0
 bpf_iter_task_destroy,9154,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
-bpf_iter_task_new,9155,104,1de41dc99da4f15f5f51a897173714057b8932b2106739e613430be8d1aeba8f,independent LLVM view and exact global receipt agree,0,0
 fini_seq_pidns,9168,8,e1425229c865ac8b8222d13972f05098f084426a258428c2b5a470933aca6cc4,independent LLVM view and exact global receipt agree,0,0
 bpf_iter_task,9187,16,691ef55febf784323bf2e7f34324a93a5c524c2f746c6fd0915b99a393c14930,independent LLVM view and exact global receipt agree,0,0
 bpf_iter_task_file,9188,16,691ef55febf784323bf2e7f34324a93a5c524c2f746c6fd0915b99a393c14930,independent LLVM view and exact global receipt agree,0,0

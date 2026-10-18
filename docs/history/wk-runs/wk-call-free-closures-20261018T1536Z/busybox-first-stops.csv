@@ -1,0 +1,81 @@
+cause,functions,scope
+ownership: # must be referenced or trusted,145,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+native-boundary: outside original function lacks a checked native binding,132,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,52,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+native-boundary: source ABI differs from matching-image FUNC_PROTO,50,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: pointer store: destination is not writable,40,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+pointer_provenance: # invalid mem access 'scalar',29,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),25,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,20,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",18,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: # type=scalar expected=fp,17,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",17,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",17,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: # cannot write into rdonly_untrusted_mem,16,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,15,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,13,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",12,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: # is ptr_<type> invalid negative access: off=-#,10,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+memory_bounds: access beyond BTF type bounds,9,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+pointer_provenance: # invalid mem access '<symbol>',9,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",9,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),8,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+codegen: unsupported argument ABI,7,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+btf_metadata: pointer store: stored value is not a BTF pointer,7,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,6,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,5,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+unresolved_symbol: unresolved extern or call binding,4,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,4,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: pointer store: stored value is untrusted or expired,4,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,4,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+pointer_provenance: Possibly NULL pointer passed to trusted arg3,3,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: arg1 expected pointer to func,3,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",3,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,3,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",3,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",3,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),3,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,3,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+pointer_provenance: # bitwise operator |= on pointer prohibited,2,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+codegen: BPF stack limit exceeded,2,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,2,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+memory_alignment: misaligned access off (#; #)+# size #,2,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+assembly: typed CPU/context storage binding required,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: kernel function __get_file_rcu args## pointer type PTR  is not supported,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: math between trusted_ptr_ pointer and # is not allowed,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: pointer store: immediate is not a nullable null pointer,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: # is not a scalar,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: arg2 expected pointer to func,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+btf_prototype: Arg## type UNION in <function>() is not supported yet.,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+pointer_provenance: # bitwise operator &= on pointer prohibited,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+pointer_provenance: nonzero byte count requires a non-NULL buffer,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: kernel function __ebpfos_checked_destructive_status_p8350 args## expected pointer to STRUC,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: kernel function _find_next_zero_bit args## pointer type INT unsigned long is not supported,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+"offset_bounds: # unbounded memory access, make sure to bounds check any such access",1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: cannot access ptr member open with moff # in struct vm_operations_struct with off # size #,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+offset_bounds: math between mem pointer and register with unbounded min value is not allowed,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: cannot access ptr member next with moff # in struct callback_head with off # size #,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: kernel function filp_flush args## pointer type UNKNOWN  is not supported,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+no_diagnostic_store,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+component_link: native_storage_input	#	init_fs	#	#	#,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+pointer_provenance: # pointer arithmetic with >>= operator prohibited,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+ownership: Unreleased reference id=# alloc_insn=#,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: kernel function __ebpfos_native_packet_mtree_alloc_cyclic args## pointer type UNKNOWN  is ,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: math between mem pointer and # is not allowed,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+offset_bounds: value -# makes mem pointer be out of bounds,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+no_diagnostic,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: kernel function strnchr args## pointer type INT char is not supported,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: cannot access ptr member lookup with moff # in struct inode_operations with off # size #,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers
+other: kernel function serio_queue_event args## pointer type UNKNOWN  is not supported,1,first own-body/compile stop in frozen open-boundary census;not propagated closure blockers

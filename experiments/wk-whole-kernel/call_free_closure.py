@@ -73,6 +73,11 @@ def scan_code(code):
 def source_leaf(row):
     return not row['internal_callees']and all(row[k]=='0'for k in ['donor_calls','indirect_calls','asm_sites'])
 
+def dependency_leaf(row):
+    # The newer splitter also follows function values in global initializers.
+    # A call-free instruction extent alone cannot discharge those obligations.
+    return row is not None and not row['callees']and all(row[k]=='0'for k in ['indirect','assembly'])
+
 def complete_loaded(row):
     # Subprogram attribution intentionally rewrites admitted/verification to
     # the own-body verdict. The original complete-load result stays separate.
@@ -106,6 +111,7 @@ def measure(source,out,scratch,jobs):
     raw=source/'call-free-closure';raw.mkdir(exist_ok=True)
     original=Path('/workspaces/canonical/20261006-2d3e88d9f/inventory/functions.tsv')
     with original.open()as f:inventory={r['function']:r for r in csv.DictReader(f,delimiter='\t')}
+    with gzip.open(source/'functions.tsv.gz','rt')as f:dependencies={r['function']:r for r in csv.DictReader(f,delimiter='\t')}
     with gzip.open(source/'per-function.jsonl.gz','rt')as f:rows=[json.loads(line)for line in f]
     selected=[r for r in rows if r['function']in inventory and source_leaf(inventory[r['function']])and r.get('compiled')and r.get('admitted')and r.get('own_body_verdict')=='admitted'and r.get('global_root_verified')]
     inputs={}
@@ -137,9 +143,11 @@ def measure(source,out,scratch,jobs):
             proof.update(verifier_global_line=next(line.decode()for line in payload['verifier'].splitlines()if message in line),verifier_global_name=spelling,verdict_cache_key=expected,verdict_recipe=dict(object=identity,image=context['image'],btf=context['btf'],loader=context['loader'],protocol=context.get('object_protocols',{}).get(str(index),context['protocol'])))
             shape=elf_root(obj,name)
             record.update(load_object_SHA256=identity,verdict_cache_key=expected,verdict_origin=header['origin']['run'],verdict_input=str(path.relative_to(root)),**{k:v for k,v in shape.items()if k!='code_hex'})
-            proof.update(shape=shape,load_object_SHA256=identity,verifier_SHA256=hashlib.sha256(payload['verifier']).hexdigest(),source_facts=inventory[name],load=load)
+            proof.update(shape=shape,load_object_SHA256=identity,verifier_SHA256=hashlib.sha256(payload['verifier']).hexdigest(),source_facts=inventory[name],source_dependencies=dependencies.get(name),load=load)
             if any(shape[k]for k in ['call_instructions','function_values','function_relocations','exception_bytes','implicit_packet_loads']):
                 record['status']='call/function-value/exception edge retained; no closure credit'
+            elif not dependency_leaf(dependencies.get(name)):
+                record['status']='source function-value/indirect/assembly dependency retained; no closure credit'
             else:
                 with tempfile.TemporaryDirectory(dir=scratch)as folder:
                     p=Path(folder)/'actual-admitted.o';p.write_bytes(obj)
