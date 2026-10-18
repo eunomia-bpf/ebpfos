@@ -1,15 +1,15 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1146,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,843,P
+native-boundary: outside original function lacks a checked native binding,1166,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,853,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,329,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,316,V
-ownership: # must be referenced or trusted,266,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,130,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,318,V
+ownership: # must be referenced or trusted,267,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,133,V
 other: pointer store: destination is not writable,94,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",88,V
-unresolved_symbol: unresolved extern or call binding,77,P
+unresolved_symbol: unresolved extern or call binding,81,P
 pointer_provenance: # invalid mem access 'scalar',72,V
-other: # type=scalar expected=fp,68,V
+other: # type=scalar expected=fp,71,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),50,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,44,V
 other: # cannot write into rdonly_untrusted_mem,38,V
@@ -29,15 +29,15 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 other: pointer store: stored value is untrusted or expired,17,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,15,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
+pointer_provenance: # invalid mem access '<symbol>',13,V
 assembly: pointer exchange requires source alignment and typed pointer storage,12,V
-pointer_provenance: # invalid mem access '<symbol>',12,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,11,V
+ownership: Unreleased reference id=# alloc_insn=#,11,U
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),9,V
 other: # is not a scalar,7,V
 other: arg1 expected pointer to func,7,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,7,V
 codegen: BPF stack limit exceeded,6,U
-ownership: Unreleased reference id=# alloc_insn=#,6,U
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,5,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,5,V
@@ -53,6 +53,7 @@ assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 assembly: typed CPU/context storage binding required,3,U
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
+offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V
 other: pointer store: immediate is not a nullable null pointer,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
@@ -67,7 +68,6 @@ instruction: last insn is not an exit or jmp,2,U
 native-reconcile: unresolved compiler packet ABI at native boundary,2,V
 no_diagnostic,2,V
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
-offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,2,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,V
 other: # pointer |= pointer prohibited,2,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
