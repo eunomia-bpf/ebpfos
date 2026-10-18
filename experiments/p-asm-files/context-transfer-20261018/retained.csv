@@ -1,0 +1,10 @@
+role,path,sha256
+produced_image,.build/p-native-binding-bulk-20261014/context-transfer-20261018/final-image/vmlinux,81c6b47740f4271496b53a6d9da461f01212ac330cae85eb28c5a8d67fd5043b
+produced_image,.build/p-native-binding-bulk-20261014/context-transfer-20261018/final-image/arch/x86/boot/bzImage,68bcde363c4b5fa73d6c14d51fc7b6bc7dd0ebb4d17cae3289d344ec6c3215ac
+retained_runtime_input,.build/p-native-binding-bulk-20261014/context-transfer-20261018/runtime-inputs.json,0300996ccd8e1edf1d57aa0e9eb77cfdc2b430cc50a5d32d185a6be3597a8714
+retained_runtime_input,.build/p-native-binding-bulk-20261014/context-transfer-20261018/joint-ready.json,c28a634003d60edd010ed0c528974e29fc5354ab90b2b994dd3c5e176917e6ab
+retained_runtime_input,.build/p-native-binding-bulk-20261014/context-transfer-20261018/tested-product.json,119ee66ae21f63837f451d55c3d0a6dca3e635bea0a6600fc648bdd455a0667f
+retained_runtime_input,.build/p-native-binding-bulk-20261014/context-transfer-20261018/runtime-sdk/scripts/bpf_doc.py,7e3aa3b9cac901b366330e19f5e9b7bd9bb9095e167b74b67c3014c7b1d300f3
+retained_runtime_input,.build/p-native-binding-bulk-20261014/context-transfer-20261018/runtime-sdk/include/uapi/linux/bpf.h,7a652065242bd70bf45398586f3cb0c80eee8adef5d058da4fecd416e1f26780
+retained_runtime_input,.build/p-native-binding-bulk-20261014/context-transfer-20261018/framework/experiments/rt-live/entry_build.py,375f0b7fa7aa1d5d543f84bf4751081c6a45c4c401eaec13b2ec930d3a03e8b0
+retained_runtime_input,.build/p-native-binding-bulk-20261014/context-transfer-20261018/framework/tools/componentizer/component_link/native_context_requirements.h,d1bfe2e31d3756c5ef5bbf352db2c0a70686d5b9c765ac32ac36ea213d916c1b

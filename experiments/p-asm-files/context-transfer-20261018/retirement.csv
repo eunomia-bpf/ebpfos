@@ -1,0 +1,12 @@
+metric,value
+evidence_pushed,21ee2664a29f0ab0ef5125ba17dd4b0eb3dedf13
+removed_paths,22634
+allocated_path_bytes,875323392
+net_freed_bytes,not inferred from hardlinks
+retained_archive,.build/p-native-binding-bulk-20261014/context-transfer-20261018/receipts.tar.gz
+archive_sha256,5c9812b8e92a98e435c859d14c2f08c0adf71b014afd256d56470fc01f684da5
+cold_KVM_cases_readback,40
+named_regression_cohorts_readback,2
+tested_runtime_products_readback,6
+retained_image_runtime_inputs_readback,9
+remaining_P_build_roots,1
