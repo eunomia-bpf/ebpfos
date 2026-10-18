@@ -42,10 +42,10 @@ struct Table {
   bool nested = false;
   uint64_t offset = 0;
 };
-// Project one exact scalar field, rather than flattening the other fields or
+// Project one exact data field, rather than flattening the other fields or
 // padding of a record. The shared matcher preserves defined modular addresses.
 std::optional<Table> fieldTable(LoadInst &load) {
-  auto read = ebpfos::finiteGlobalRead(load);
+  auto read = ebpfos::finiteGlobalRead(load, false, true);
   if (!read || !read->global->isConstant()) return std::nullopt;
   Table result{nullptr, isPowerOf2_64(read->stride) ? read->stride : 1,
       {}, {}, {}, false};
@@ -60,8 +60,13 @@ std::optional<Table> fieldTable(LoadInst &load) {
     // LLVM may omit trailing zero indices for a load of the first field.
     for (unsigned depth = 0; value && depth < 16 && value->getType() != load.getType(); ++depth)
       value = value->getAggregateElement(0u);
-    if (!value || value->getType() != load.getType() || !isa<ConstantInt>(value))
-      return std::nullopt;
+    if (!value || value->getType() != load.getType()) return std::nullopt;
+    SmallPtrSet<Constant *, 8> seen;
+    // Only the immutable cell's actual initialized data addresses (or NULL)
+    // may replace a read. The referenced objects retain their own native
+    // symbol, type, bounds and mutability checks; no field trust is asserted.
+    if (load.getType()->isPointerTy() ? !dataPointer(value, seen) :
+        !isa<ConstantInt>(value)) return std::nullopt;
     result.values.push_back(value);
     result.reachable.push_back(true);
   }

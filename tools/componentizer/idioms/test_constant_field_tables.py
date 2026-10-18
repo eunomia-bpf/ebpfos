@@ -85,9 +85,9 @@ define i16 @partial(i64 %i) {
     run('assemble', ['llvm-as-18', a.out / 'source.ll', '-o', a.out / 'source.bc'])
     opt = ['opt-18', '-load-pass-plugin', a.plugin.resolve(), '-passes=ebpfos-constant-table-loads,verify']
     stats = json.loads(run('lower', [*opt, a.out / 'source.bc', '-o', a.out / 'fixed.bc']))
-    assert stats == dict(integer_table_loads=7, pointer_table_loads=0, finite_global_reads=0, functions=7), stats
+    assert stats == dict(integer_table_loads=7, pointer_table_loads=1, finite_global_reads=0, functions=8), stats
     after = run('fixed-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
-    for name in ['wide24', 'pointer', 'partial', 'volatile', 'atomic']:
+    for name in ['wide24', 'partial', 'volatile', 'atomic']:
         assert 'load ' in after.split('@' + name + '(', 1)[1].split('\n}', 1)[0], name
     assert not any(json.loads(run('repeat', [*opt, a.out / 'fixed.bc', '-o', a.out / 'twice.bc'])).values())
     twice = run('twice-ir', ['llvm-dis-18', a.out / 'twice.bc', '-o', '-'])
@@ -121,7 +121,7 @@ define i16 @partial(i64 %i) {
         assert lib.wide24(((1 << 64) + 8) // 24) == mixed[0][2]
     cases += 1
     summary = dict(host_paired_cases=cases, differences=0, field_widths=widths,
-                   record_strides=[16, 24], exclusions=5, wrapped_cross_field_case=True)
+                   record_strides=[16, 24], exclusions=4, wrapped_cross_field_case=True)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n'); print(json.dumps(summary))
 
 

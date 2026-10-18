@@ -65,7 +65,7 @@ define internal i64 @identity(ptr %value) {
     exclusions = {
         'mixed': ('internal constant', '<{ ptr, i64 }>', '<{ ptr @a, i64 17 }>'),
         'padding': ('internal constant', '{ ptr, i8 }', '{ ptr @a, i8 1 }'),
-        'capacity': ('internal constant', '<{ [33 x ptr] }>', 'zeroinitializer'),
+        'capacity': ('internal constant', '<{ [129 x ptr] }>', 'zeroinitializer'),
         'mutable': ('internal global', '<{ ptr, ptr }>', '<{ ptr @a, ptr @b }>'),
         'weak': ('weak constant', '<{ ptr, ptr }>', '<{ ptr @a, ptr @b }>'),
         'tls': ('internal thread_local constant', '<{ ptr, ptr }>', '<{ ptr @a, ptr @b }>'),

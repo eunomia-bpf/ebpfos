@@ -1,0 +1,9 @@
+function,id,verdict,rc,global_root_verified,index
+activate_task,4316,admitted,0,True,1
+deactivate_task,4378,admitted,0,True,2
+dequeue_task,4377,admitted,0,True,3
+enqueue_task,4376,admitted,0,True,4
+nr_running,4413,admitted,0,True,5
+do_sched_yield,4541,admitted,0,True,6
+init_rt_rq,4581,admitted,0,True,7
+init_sched_rt_class,4623,admitted,0,True,8

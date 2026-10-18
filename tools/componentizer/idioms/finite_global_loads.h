@@ -25,13 +25,19 @@ struct FiniteGlobalRead {
   llvm::AllocaInst *stack = nullptr;
 };
 inline std::optional<FiniteGlobalRead> finiteGlobalRead(llvm::LoadInst &read,
-                                                     bool local = false) {
+                                                     bool local = false,
+                                                     bool pointerFields = false) {
   using namespace llvm;
   auto *load = &read;
   const auto &layout = load->getModule()->getDataLayout();
-  if (load->isVolatile() || load->isAtomic() ||
-      load->getPointerAddressSpace() || !load->getType()->isIntegerTy()) return std::nullopt;
-  unsigned bits = load->getType()->getIntegerBitWidth();
+  // Pointer matching is opt-in for immutable initializer projection. Mutable
+  // and stack read lowering keep their existing scalar-only access domain.
+  bool pointer = pointerFields && load->getType()->isPointerTy() &&
+      !load->getType()->getPointerAddressSpace() &&
+      layout.getPointerSizeInBits(0)==64 && !layout.isNonIntegralAddressSpace(0);
+  if (load->isVolatile() || load->isAtomic() || load->getPointerAddressSpace() ||
+      (!load->getType()->isIntegerTy() && !pointer)) return std::nullopt;
+  unsigned bits = pointer ? 64 : load->getType()->getIntegerBitWidth();
   if (bits < 8 || bits > 64 || !isPowerOf2_32(bits)) return std::nullopt;
   auto *address = dyn_cast<GEPOperator>(load->getPointerOperand());
   if (!address || address->getNumIndices() < 2) return std::nullopt;

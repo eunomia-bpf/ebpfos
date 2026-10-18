@@ -1,0 +1,17 @@
+function,arm,finite_global_reads,functions,integer_table_loads,pointer_table_loads
+uts_proc_notify,before,0,0,0,0
+uts_proc_notify,after,0,1,0,1
+new_kmalloc_cache,before,0,1,1,0
+new_kmalloc_cache,after,0,1,1,1
+acpi_sysfs_init,before,0,0,0,0
+acpi_sysfs_init,after,0,1,0,1
+acpi_tb_create_local_fadt,before,0,1,8,0
+acpi_tb_create_local_fadt,after,0,1,8,3
+memory_open,before,0,1,1,0
+memory_open,after,0,1,1,1
+flags_string,before,0,1,3,0
+flags_string,after,0,1,3,2
+inat_get_escape_attribute,before,0,1,0,2
+inat_get_escape_attribute,after,0,1,0,2
+inat_get_group_attribute,before,0,1,0,2
+inat_get_group_attribute,after,0,1,0,2

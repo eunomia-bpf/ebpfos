@@ -1,0 +1,22 @@
+function,stage,terminal_exact,elf_exact
+zhaoxin_arch_events_quirk,native-boundary,not emitted,not emitted
+intel_arch_events_quirk,native-boundary,not emitted,not emitted
+intel_pmu_init,native-boundary,not emitted,not emitted
+alloc_taint_buf,native-boundary,not emitted,not emitted
+_print_tainted,native-boundary,not emitted,not emitted
+cpu_attach_domain,native-boundary,not emitted,not emitted
+allocate_trace_buffer,native-boundary,not emitted,not emitted
+uts_proc_notify,compiled,True,True
+proc_pid_limits,native-boundary,not emitted,not emitted
+new_kmalloc_cache,compiled,True,True
+param_get_debug_level,native-boundary,not emitted,not emitted
+param_get_debug_layer,native-boundary,not emitted,not emitted
+acpi_quirk_skip_acpi_ac_and_battery,native-boundary,not emitted,not emitted
+acpi_tb_create_local_fadt,kernel-globals,not emitted,not emitted
+acpi_sysfs_init,compiled,True,True
+synaptics_init_ps2,native-boundary,not emitted,not emitted
+amd_pstate_register_driver,native-boundary,not emitted,not emitted
+memory_open,compiled,True,True
+inat_get_escape_attribute,kernel-globals,not emitted,not emitted
+flags_string,compiled,True,True
+inat_get_group_attribute,compiled,True,True

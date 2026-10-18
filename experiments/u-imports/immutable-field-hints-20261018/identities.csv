@@ -1,0 +1,8 @@
+artifact,path,sha256,bytes
+admission vmlinux,/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,77205144
+admission boot,/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced,3437568
+measured tables baseline,/workspaces/repository/.build/u-immutable-field-hints-20261018/tables-before.so,91d1aa985e15140b943234f355aef07a93819c3e77fccbf680a7025430339dd2,242464
+measured tables candidate,/workspaces/repository/.build/u-immutable-field-hints-20261018/tables-after.so,43d99319cde83b03aff8f89a4e76dbcf81e0eb7313afbc11e14138e64d4f889e,242464
+committed-header tables candidate,/workspaces/repository/.build/u-immutable-field-hints-20261018/tables-integration.so,43d99319cde83b03aff8f89a4e76dbcf81e0eb7313afbc11e14138e64d4f889e,242464
+loader,/workspaces/repository/.build/u-immutable-field-hints-20261018/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294,3614512
+native definition,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562,846100
