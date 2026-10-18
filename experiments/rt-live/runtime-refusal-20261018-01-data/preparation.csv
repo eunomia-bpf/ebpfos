@@ -1,0 +1,62 @@
+function,status,stage,reason
+intel_pmu_enable_bts,emitted,prepare,
+knc_pmu_disable_all,emitted,prepare,
+intel_pmu_disable_bts,emitted,prepare,
+intel_set_tfa,emitted,prepare,
+knc_pmu_enable_all,emitted,prepare,
+knc_pmu_enable_event,emitted,prepare,
+intel_pmu_lbr_disable_all,emitted,prepare,
+knc_pmu_disable_event,native,emit,native-entry: no_entry_trace_site
+p4_pmu_disable_event,native,emit,native-entry: no_entry_trace_site
+p6_pmu_enable_all,emitted,prepare,
+p6_pmu_disable_all,emitted,prepare,
+p6_pmu_enable_event,emitted,prepare,
+local_touch_nmi,emitted,prepare,
+tsc_restore_sched_clock_state,native,emit,native-entry: no_entry_trace_site
+p6_pmu_disable_event,native,emit,native-entry: no_entry_trace_site
+disable_TSC,emitted,prepare,
+arch_cpu_idle_enter,emitted,prepare,
+set_cpuid_faulting,emitted,prepare,
+kernel_fpu_end,emitted,prepare,
+fpu__init_cpu_xstate,emitted,prepare,
+enable_lass,native,emit,native-entry: no_entry_trace_site
+cr4_update_irqsoff,native,emit,native-entry: no_entry_trace_site
+cr4_init,native,emit,native-entry: no_entry_trace_site
+update_spec_ctrl_cond,emitted,prepare,
+update_spec_ctrl,emitted,prepare,
+umwait_cpu_offline,emitted,prepare,
+umwait_update_control_msr,emitted,prepare,
+tsx_clear_cpuid,emitted,prepare,
+tsx_disable,emitted,prepare,
+tsx_enable,emitted,prepare,
+early_init_hygon,emitted,prepare,
+ap_starting,emitted,prepare,
+apic_is_x2apic_enabled,native,emit,native-entry: no_entry_trace_site
+cr4_update_pce,emitted,prepare,
+flush_tlb_one_user,emitted,prepare,
+try_release_thread_stack_to_cache,emitted,prepare,
+run_ktimerd,emitted,prepare,
+rcu_all_qs,emitted,prepare,
+kthread_unuse_mm,emitted,prepare,
+bpf_ebpfos_x86_cpuid,emitted,prepare,
+tracing_record_cmdline,native,emit,native-entry: no_entry_trace_site
+bpf_ebpfos_x86_invlpg,emitted,prepare,
+bpf_ebpfos_x86_rdseed64,emitted,prepare,
+bpf_ebpfos_x86_rdtscp,emitted,prepare,
+bpf_ebpfos_x86_reload_cr3,emitted,prepare,
+perf_sample_event_took,emitted,prepare,
+msr_set_bit,emitted,prepare,
+msr_clear_bit,emitted,prepare,
+thermal_clear_package_intr_status,emitted,prepare,
+get_therm_status,emitted,prepare,
+atom_get_max_pstate,emitted,prepare,
+atom_get_min_pstate,emitted,prepare,
+set_power_ctl_ee_state,emitted,prepare,
+atom_get_turbo_pstate,emitted,prepare,
+airmont_get_scaling,emitted,prepare,
+silvermont_get_scaling,emitted,prepare,
+hwp_check_dec,emitted,prepare,
+atom_get_vid,emitted,prepare,
+unwind_deferred_request,native,assembly-requirements,"error: unlowered x86 assembly: opcode=ADD32mr; memory instruction requires its lowering: ADD32mr in unwind_deferred_request
+"
+__wrmsr_on_cpu,native,verification,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed

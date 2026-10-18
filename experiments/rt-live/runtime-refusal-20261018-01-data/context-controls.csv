@@ -1,0 +1,16 @@
+control,id,expected_filter,actual_filter
+replacement_operation,11,0,0
+replacement_payload_operation,12,0,0
+replacement_proof_service,21,0,0
+replacement_payload_service,22,0,0
+nonoperation_member_refused,13,1,1
+unrelated_service_refused,23,1,1
+unrelated_family_neutral,99,0,0
+null_program_refused,11,1,1
+missing_aux_refused,11,1,1
+noncomponent_refused,11,1,1
+sleepable_refused,11,1,1
+fentry_refused,11,1,1
+original_syscall_operation,11,0,0
+original_syscall_service,23,0,0
+other_program_refused,11,1,1

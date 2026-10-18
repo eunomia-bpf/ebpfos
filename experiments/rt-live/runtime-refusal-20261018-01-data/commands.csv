@@ -1,0 +1,5 @@
+command,operation,errno,reason,active,recovery_pending
+0,link_all,0,partial,0,False
+1,unlink,0,complete,0,False
+2,rollback,-2,no_transaction,0,False
+3,rollback,-2,no_transaction,0,False
