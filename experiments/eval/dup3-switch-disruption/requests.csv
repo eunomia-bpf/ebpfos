@@ -1,0 +1,70 @@
+boot,phase,from,to,elapsed_ns,result,scope,begin_ns,end_ns,slot_begin_ns,slot_end_ns,kind,slot_overrun_ns
+direct-counted,0,0,0,15940,0,global select API plus journal wall,5288097377,5288113317,5188087531,5688087531,sham,0
+direct-counted,1,0,1,1197436,0,global select API plus journal wall,5796055212,5797252648,5692130029,6192130029,activate,0
+direct-counted,2,1,0,124276526,0,global select API plus journal wall,6296073930,6420350456,6192221859,6692221859,restore,0
+direct-counted,3,0,2,8606891,0,global select API plus journal wall,6792550680,6801157571,6692456972,7192456972,activate,0
+direct-counted,4,2,0,128306366,0,global select API plus journal wall,7300067374,7428373740,7196252744,7696252744,restore,0
+direct-counted,5,0,0,42231,0,global select API plus journal wall,7800196754,7800238985,7700094737,8200094737,sham,0
+native-native,0,0,0,100,0,native sham clock wall,1796168052,1796168152,1696068592,2196068592,sham,0
+native-native,1,0,0,400,0,native sham clock wall,2300065886,2300066286,2196168836,2696168836,sham,0
+native-native,2,0,0,210,0,native sham clock wall,2804065063,2804065273,2700143191,3200143191,sham,0
+native-native,3,0,0,40,0,native sham clock wall,3304063245,3304063285,3204056516,3704056516,sham,0
+native-native,4,0,0,100,0,native sham clock wall,3804161308,3804161408,3704160170,4204160170,sham,0
+native-native,5,0,0,90,0,native sham clock wall,4304455096,4304455186,4204164152,4704164152,sham,0
+native-native,6,0,0,90,0,native sham clock wall,4804226724,4804226814,4704169024,5204169024,sham,0
+native-native,7,0,0,470,0,native sham clock wall,5308176519,5308176989,5208087859,5708087859,sham,0
+native-native,8,0,0,290,0,native sham clock wall,5812166704,5812166994,5708182682,6208182682,sham,0
+native-native,9,0,0,60,0,native sham clock wall,6316074709,6316074769,6212062506,6712062506,sham,0
+native-native,10,0,0,460,0,native sham clock wall,6816168793,6816169253,6712168650,7212168650,sham,0
+native-native,11,0,0,60,0,native sham clock wall,7316081033,7316081093,7212169932,7712169932,sham,0
+native-native,12,0,0,100,0,native sham clock wall,7820166821,7820166921,7716165908,8216165908,sham,0
+native-native,13,0,0,50,0,native sham clock wall,8320073401,8320073451,8220057663,8720057663,sham,0
+native-native,14,0,0,80,0,native sham clock wall,8820325948,8820326028,8720161756,9220161756,sham,0
+native-native,15,0,0,100,0,native sham clock wall,9324162211,9324162311,9224158703,9724158703,sham,0
+native-native,16,0,0,100,0,native sham clock wall,9828157628,9828157728,9728057498,10228057498,sham,0
+native-native,17,0,0,460,0,native sham clock wall,10328166000,10328166460,10228059619,10728059619,sham,0
+native-native,18,0,0,60,0,native sham clock wall,10828072900,10828072960,10728061332,11228061332,sham,0
+native-native,19,0,0,300,0,native sham clock wall,11332164878,11332165178,11228169306,11728169306,sham,0
+native-native,20,0,0,220,0,native sham clock wall,11832065317,11832065537,11732062749,12232062749,sham,0
+direct-forward,0,0,0,25591,0,global select API plus journal wall,3140093336,3140118927,3036091569,3536091569,sham,0
+direct-forward,1,0,1,2570769,0,global select API plus journal wall,3640711882,3643282651,3536704015,4036704015,activate,0
+direct-forward,2,1,0,124289245,0,global select API plus journal wall,4144068371,4268357616,4040385659,4540385659,restore,0
+direct-forward,3,0,2,1232744,0,global select API plus journal wall,4648110912,4649343656,4544198147,5044198147,activate,0
+direct-forward,4,2,0,132765137,0,global select API plus journal wall,5152062552,5284827689,5048139516,5548139516,restore,0
+direct-forward,5,0,0,24910,0,global select API plus journal wall,5656071403,5656096313,5552117266,6052117266,sham,0
+direct-forward,6,0,1,1709002,0,global select API plus journal wall,6160069204,6161778206,6056815771,6556815771,activate,0
+direct-forward,7,1,0,124393617,0,global select API plus journal wall,6664079623,6788473240,6560192768,7060192768,restore,0
+direct-forward,8,0,2,4166670,0,global select API plus journal wall,7168091864,7172258534,7064538516,7564538516,activate,0
+direct-forward,9,2,0,124282284,0,global select API plus journal wall,7672074865,7796357149,7568577187,8068577187,restore,0
+direct-forward,10,0,0,221175,0,global select API plus journal wall,8176065585,8176286760,8073736010,8573736010,sham,0
+direct-forward,11,0,1,2834304,0,global select API plus journal wall,8676151391,8678985695,8576125930,9076125930,activate,0
+direct-forward,12,1,0,119417622,0,global select API plus journal wall,9184905783,9304323405,9080186342,9580186342,restore,0
+direct-forward,13,0,2,1201923,0,global select API plus journal wall,9688062627,9689264550,9584116851,10084116851,activate,0
+direct-forward,14,2,0,124262114,0,global select API plus journal wall,10188080932,10312343046,10084212997,10584212997,restore,0
+direct-forward,15,0,0,43491,0,global select API plus journal wall,10692058942,10692102433,10588177787,11088177787,sham,0
+direct-forward,16,0,1,1243604,0,global select API plus journal wall,11196069333,11197312937,11092165788,11592165788,activate,0
+direct-forward,17,1,0,120264358,0,global select API plus journal wall,11700076814,11820341172,11596116847,12096116847,restore,0
+direct-forward,18,0,2,1201113,0,global select API plus journal wall,12204168976,12205370089,12100108948,12600108948,activate,0
+direct-forward,19,2,0,120281499,0,global select API plus journal wall,12708073364,12828354863,12604122638,13104122638,restore,0
+direct-forward,20,0,0,41201,0,global select API plus journal wall,13212066635,13212107836,13108122609,13608122609,sham,0
+direct-reverse,0,0,0,9490,0,global select API plus journal wall,2652073037,2652082527,2548245490,3048245490,sham,0
+direct-reverse,1,0,2,1805362,0,global select API plus journal wall,3153167688,3154973050,3052082046,3552082046,activate,0
+direct-reverse,2,2,0,128377965,0,global select API plus journal wall,3656068252,3784446217,3552984024,4052984024,restore,0
+direct-reverse,3,0,1,1243849,0,global select API plus journal wall,4160076762,4161320611,4056209375,4556209375,activate,0
+direct-reverse,4,1,0,120346249,0,global select API plus journal wall,4660218642,4780564891,4560078871,5060078871,restore,0
+direct-reverse,5,0,0,76332,0,global select API plus journal wall,5168072951,5168149283,5064730236,5564730236,sham,0
+direct-reverse,6,0,2,1322111,0,global select API plus journal wall,5672219953,5673542064,5568375897,6068375897,activate,0
+direct-reverse,7,2,0,120341768,0,global select API plus journal wall,6176081750,6296423518,6072492559,6572492559,restore,0
+direct-reverse,8,0,1,1247819,0,global select API plus journal wall,6680063189,6681311008,6576134050,7076134050,activate,0
+direct-reverse,9,1,0,128228831,0,global select API plus journal wall,7184146240,7312375071,7080219391,7580219391,restore,0
+direct-reverse,10,0,0,13471,0,global select API plus journal wall,7688059347,7688072818,7584144619,8084144619,sham,0
+direct-reverse,11,0,2,1349111,0,global select API plus journal wall,8192057986,8193407097,8088149899,8588149899,activate,0
+direct-reverse,12,2,0,120279357,0,global select API plus journal wall,8692068683,8812348040,8588282848,9088282848,restore,0
+direct-reverse,13,0,1,1229509,0,global select API plus journal wall,9196059392,9197288901,9092418960,9592418960,activate,0
+direct-reverse,14,1,0,120293777,0,global select API plus journal wall,9700074642,9820368419,9596149753,10096149753,restore,0
+direct-reverse,15,0,0,13310,0,global select API plus journal wall,10204057601,10204070911,10100497771,10600497771,sham,0
+direct-reverse,16,0,2,1196727,0,global select API plus journal wall,10708090621,10709287348,10604146452,11104146452,activate,0
+direct-reverse,17,2,0,119800717,0,global select API plus journal wall,11208520247,11328320964,11108139821,11608139821,restore,0
+direct-reverse,18,0,1,3613593,0,global select API plus journal wall,11712199800,11715813393,11612079619,12112079619,activate,0
+direct-reverse,19,1,0,124339811,0,global select API plus journal wall,12220057668,12344397479,12116138790,12616138790,restore,0
+direct-reverse,20,0,0,124663,0,global select API plus journal wall,12720357792,12720482455,12616522136,13116522136,sham,0

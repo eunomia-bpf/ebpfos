@@ -1,0 +1,5 @@
+boot,route,arm,errors,counted,reverse,samples,units,warm,root_instances,round_ns,clock
+direct-counted,direct,counted,0,1,0,2,64,16,2,3372922845,CLOCK_MONOTONIC_RAW
+native-native,native,native,0,0,0,31,8192,1024,0,10570204975,CLOCK_MONOTONIC_RAW
+direct-forward,direct,forward,0,0,0,31,8192,1024,2,11572123884,CLOCK_MONOTONIC_RAW
+direct-reverse,direct,reverse,0,0,1,31,8192,1024,2,12404907192,CLOCK_MONOTONIC_RAW

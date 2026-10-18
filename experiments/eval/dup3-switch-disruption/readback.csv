@@ -1,0 +1,8 @@
+check,value,result
+frozen primary tables,18,byte-identical
+interval controls,4,pass
+largest three-peer slot interval,70160736,direct-reverse phase18
+interval begin CLOCK_MONOTONIC_RAW ns,11641929311,guest clock
+interval end CLOCK_MONOTONIC_RAW ns,11712090047,guest clock
+following request begin ns,11712199800,guest clock
+interval ends before request by ns,109753,separate interval; no switch-only causal attribution

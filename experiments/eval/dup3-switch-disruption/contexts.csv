@@ -1,0 +1,5 @@
+boot,image_sha256,CPUs,memory_MiB,controller_CPU,peer_CPUs,sample_clock,actual_clock_before,actual_clock_after,record_threshold_ns,slot_width_ns,subprogram_cap,upstream_subprogram_cap,instruction_limit,upstream_stock
+direct-counted,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,0,1;2;3,CLOCK_MONOTONIC_RAW,tsc,tsc,2000,500000000,2048,256,1000000,False
+native-native,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,0,1;2;3,CLOCK_MONOTONIC_RAW,tsc,tsc,2000,500000000,2048,256,1000000,False
+direct-forward,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,0,1;2;3,CLOCK_MONOTONIC_RAW,tsc,tsc,2000,500000000,2048,256,1000000,False
+direct-reverse,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,0,1;2;3,CLOCK_MONOTONIC_RAW,tsc,tsc,2000,500000000,2048,256,1000000,False

@@ -1,0 +1,8 @@
+boot,kind,events,API_wall_median_ns,median_peer_max_API_interval_ns,largest_peer_API_interval_ns,median_peer_max_slot_interval_ns,largest_peer_slot_interval_ns,slot_overruns,scope
+native-native,sham,21,100,0,435638,129573,14296865,0,observed sample intervals; no causal kernel-pause bound
+direct-forward,activate,8,1476303.0,126857.0,324796,503229.5,6709549,0,observed sample intervals; no causal kernel-pause bound
+direct-forward,restore,8,124272199.0,173558.5,77841458,250990.0,82550987,0,observed sample intervals; no causal kernel-pause bound
+direct-forward,sham,5,41201,0,3060,1484958,2799083,0,observed sample intervals; no causal kernel-pause bound
+direct-reverse,activate,8,1284965.0,150533.0,228973016,733567.0,228973016,0,observed sample intervals; no causal kernel-pause bound
+direct-reverse,restore,8,120344008.5,364443.0,955822,591304.0,140665830,0,observed sample intervals; no causal kernel-pause bound
+direct-reverse,sham,5,13471,2961,187774,646505,128791135,0,observed sample intervals; no causal kernel-pause bound

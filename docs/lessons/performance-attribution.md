@@ -2,6 +2,20 @@
 
 A direct call in source, a small timestamp difference or more observed calls does not establish near-native performance for the compiled kernel.
 
+The [October18 peer-disruption measurement/CSVs](../../experiments/eval/dup3-switch-disruption/analysis.md)
+records120–124ms median restoration API walls while three workers continue
+checked fstat work. The largest joint no-sample interval inside a request
+is1.225ms;native and unchanged-request controls retain their own large tails.
+A228.973ms single-peer sample interval spans a3.614ms request,so neither its
+full length nor one stalled CPU can be labeled a global switch pause.
+Intersect timestamped intervals from all peers and clip to the request;
+never merge adjacent intervals across an observed progress sample. Four
+reader controls cover these distinctions. Host invocation walls also include
+large serial exports:the reverse controller takes12.405s while the complete
+host guest invocation takes207.315s. Keep guest work,transport,API walls and
+isolated kernel-pause claims separate. Raw:
+`results/wk-dup3-switch-disruption-20261018T040757Z/`.
+
 The [EV memory-policy resource follow-up/CSVs](../../experiments/eval/usefulness/resource-analysis.md)
 retains the earlier 63–64% protection-loop gain but finds a functional cost:
 under equal 512-VMA headroom the verified replacement completes 256 protection

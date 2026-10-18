@@ -1,0 +1,7 @@
+boot,version,function,compiled,own_body_admitted,complete_load_admitted,all_ebpf_closure,native_boundary,graph_retired
+direct-counted,original,__x64_sys_dup3,True,True,True,unmeasured,ksys_dup3,False
+direct-counted,copy,__x64_sys_dup3,True,True,True,unmeasured,ksys_dup3,False
+direct-forward,original,__x64_sys_dup3,True,True,True,unmeasured,ksys_dup3,False
+direct-forward,copy,__x64_sys_dup3,True,True,True,unmeasured,ksys_dup3,False
+direct-reverse,original,__x64_sys_dup3,True,True,True,unmeasured,ksys_dup3,False
+direct-reverse,copy,__x64_sys_dup3,True,True,True,unmeasured,ksys_dup3,False

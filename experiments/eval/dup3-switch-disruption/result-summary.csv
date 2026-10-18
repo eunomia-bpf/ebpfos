@@ -1,0 +1,14 @@
+metric,value
+completed_KVM_boots,4
+functional_checks,1235
+peer_operations,445023475
+peer_errors,0
+timed_dup3_calls,60951040
+counted_compiled_calls,1024
+entry_word_checks,99
+loaded_root_instances,6
+retained_graphs,6
+new_linked_names,0
+new_source_compilations,0
+isolated_global_pause,unmeasured
+application_benefit,not measured; peer fstat microbenchmark
