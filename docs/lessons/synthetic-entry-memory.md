@@ -1,18 +1,3 @@
-# Published contracts must survive measurement callers, 2026-10-18
-
-The [106-original caller replay](../../experiments/wk-whole-kernel/caller-input-replay/analysis.md)
-finds that an explicit user-address-value argument received a byte-map pointer.
-Repairing that input exposes26 independent global admissions and79 later body
-rejections;one body remains unchecked. A second audit catches a different
-caller defect:repeated inference changes three current-header interfaces from
-nonnull to trusted,and the frozen caller already changes five source interfaces.
-Published-contract mode now retains the lowered source contracts instead of
-inferring them again. All359 final function prototype graphs/tags match their
-retained source objects;instruction-only LLVM diffs would have missed this.
-The initial two KVM boots remain preserved. After the repair,204 exact verdicts
-reuse the content cache and only8 changed objects need a third boot. These are
-admissions,not actual calls,links or evidence that later failures disappear.
-
 # Synthetic memory arguments measured a different entry contract
 
 Calling an unchanged function with NULL or a private bounded map object measures that synthetic entry. Neither rejection of the NULL input nor admission of the map input establishes whether the actual Linux caller's object and lifetime can be compiled faithfully.
@@ -649,3 +634,28 @@ under `results/pp-argument-controls-20261016-01/` and `-03/`.
 The October16 [checked typed-entry comparison/CSVs](../../experiments/proto/archive/typed-memory/sched-typed-entry-checks/analysis.md) finds that old diagnostic callers already supply real runqueue/task/global-member objects, but twelve emitted formals remain fixed-memory interfaces and reject typed write authority. Matching checked trusted+nullable preconditions expose all twelve body checks: two admit, ten reject; eight other inputs remain unsupported. A published-contract driver alone uses private storage for untagged formals and supplies no admission. Both same-size, same-nominal-BTF private-map negative callers refuse before body checking. All20 root instruction sequences stay byte-identical across the four checked interface/driver forms, so0 added BPF slots is not a latency measurement. The matched proof control gains one body, checked mode two (151/288 of827); task_woken_rt's own admission remains separate from its later push_rt_task whole-program rejection. Raw `results/proto-sched-typed-entry-checks-20261016-01/` retains102 ordinary KVM attempts, binary contracts and actual caller readback. No source body executes and no new authority or checker rule is installed.
 
 The [October16 native-global call check/CSVs](../../experiments/u-imports/native-global-calls-20261016/analysis.md) advances2 of24 scheduler roots without admission or loss. A separately checked helper on a source-validated permanent native allocation passes the native pointer trust check, but the unchanged captured string still rejects a writable-memory request. Six invalid callers reject before helper validation; five actual-global PoCs yield2 full loads and3 unchanged context-contract refusals. Keep those fixtures separate from scheduler body/load/entry claims. Preserve complete Debug Info Version, main-function BTF.ext scope and GPL license metadata before interpreting native-symbol failures. Raw retains all12 KVM boots/167 attempts, including superseded setup failures; only final pairs count.
+
+## Published contracts must survive measurement callers, 2026-10-18
+
+The [106-original caller replay](../../experiments/wk-whole-kernel/caller-input-replay/analysis.md)
+finds that an explicit user-address-value argument received a byte-map pointer.
+Repairing that input exposes26 independent global admissions and79 later body
+rejections;one body remains unchecked. A second audit catches a different
+caller defect:repeated inference changes three current-header interfaces from
+nonnull to trusted,and the frozen caller already changes five source interfaces.
+Published-contract mode now retains the lowered source contracts instead of
+inferring them again. All359 final function prototype graphs/tags match their
+retained source objects;instruction-only LLVM diffs would have missed this.
+The initial two KVM boots remain preserved. After the repair,204 exact verdicts
+reuse the content cache and only8 changed objects need a third boot. These are
+admissions,not actual calls,links or evidence that later failures disappear.
+
+
+Applying the same fix to native-entry preparation must use its actual driver binary.
+The retained RT component-driver was an older build of this common source and
+still supplied map pointers:both initial entry arms admit0 of8. An owned toolkit
+substitutes the verified common driver without touching the other lane’s tools.
+Three final ordinary-entry arms admit/link/restore3 originals;five still refuse
+sleepable-global calls from a non-sleepable context. No context check is removed.
+All48 entry logs and30 entry-word checks remain in the linked study. Source
+admission alone neither repairs the entry context nor supplies execution hits.

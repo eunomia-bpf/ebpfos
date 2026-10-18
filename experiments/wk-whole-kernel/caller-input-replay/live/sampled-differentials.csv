@@ -1,0 +1,17 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,user_termio_to_kernel_termios,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,user_termio_to_kernel_termios,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,user_termio_to_kernel_termios,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,user_termio_to_kernel_termios,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,bad_inode_readlink,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,bad_inode_readlink,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,bad_inode_readlink,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,bad_inode_readlink,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,arch_get_shadow_stack_status,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,arch_get_shadow_stack_status,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,arch_get_shadow_stack_status,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,arch_get_shadow_stack_status,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,__get_old_timespec32,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,__get_old_timespec32,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,__get_old_timespec32,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,__get_old_timespec32,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

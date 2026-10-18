@@ -1,0 +1,21 @@
+arm,function,version,samples,native_samples,median_ns,p99_ns,maximum_ns,native_median_ns,median_delta_ns,scope
+native,user_termio_to_kernel_termios,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,user_termio_to_kernel_termios,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,user_termio_to_kernel_termios,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,user_termio_to_kernel_termios,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,user_termio_to_kernel_termios,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,bad_inode_readlink,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,bad_inode_readlink,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,bad_inode_readlink,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,bad_inode_readlink,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,bad_inode_readlink,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,arch_get_shadow_stack_status,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,arch_get_shadow_stack_status,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,arch_get_shadow_stack_status,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,arch_get_shadow_stack_status,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,arch_get_shadow_stack_status,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,__get_old_timespec32,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,__get_old_timespec32,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,__get_old_timespec32,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,__get_old_timespec32,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,__get_old_timespec32,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated

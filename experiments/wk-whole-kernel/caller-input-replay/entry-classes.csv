@@ -1,0 +1,9 @@
+cause,functions,owner
+native entry: logical argument layout,8,P/RT
+native entry: no entry trace site,8,RT
+program context: sleepable global in non-sleepable entry,5,RT/U
+native entry: result contract unavailable,1,P/RT
+native text: unresolved runtime variants,1,P
+inline assembly,0,P
+unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC

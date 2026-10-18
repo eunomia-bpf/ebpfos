@@ -58,6 +58,26 @@ def retry_source(s,w,raw):
  path='experiments/wk-whole-kernel/pipeline.py';p=w/'source'/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(subprocess.check_output(['git','show',s['entry_source_pin']+':'+path]))
  cmd=json.loads(gzip.decompress((old/'prepare-command.json.gz').read_bytes()));packed(raw/'prepare-command.json.gz',cmd);command(raw,'prepare-result',cmd);summarize(s,w)
 
+def retry_driver(s,w,raw):
+ # The borrowed component-driver is another build of the same common caller
+ # source. Apply our verified product fix in an owned toolkit, leaving the
+ # other lane's live tools untouched. Keep both actual failed KVM arms.
+ (raw/'runtime').rename(raw/'runtime-before-driver')
+ (raw/'runtime-result.json.gz').rename(raw/'runtime-before-driver-result.json.gz')
+ (w/'runtime').rename(w/'runtime-before-driver')
+ (raw/'preparation').rename(raw/'preparation-before-driver')
+ with zipfile.ZipFile(raw/'objects-before-driver.zip','w',zipfile.ZIP_DEFLATED)as z:
+  for p in (w/'prepared').rglob('*'):
+   if p.is_file()and p.name in ['component.o','component-final.bc','fields.tsv','entry-sites.json']:z.write(p,str(p.relative_to(w)))
+ (w/'prepared').rename(w/'prepared-before-driver')
+ packed(raw/'preparation-before-driver.csv.gz',(HERE/'entry-preparation.csv').read_bytes())
+ tools=w/'tools';tools.mkdir()
+ for p in (RT/'application-37/tools').iterdir():
+  target=Path(s['build'])/'driver'if p.name=='component-driver-current'else p
+  (tools/p.name).symlink_to(target.resolve(),target_is_directory=target.is_dir())
+ cmd=json.loads(gzip.decompress((raw/'prepare-command.json.gz').read_bytes()));cmd[cmd.index('--tools')+1]=str(tools)
+ packed(raw/'prepare-command.json.gz',cmd);command(raw,'prepare-result',cmd);summarize(s,w)
+
 def runtime(s,w,raw):
  if not s['entry_offers']:raise RuntimeError('No prepared entry object; preserve refusals')
  sdk=ROOT/'.build/rt-scheduler-frontier-20261015-07';source=w/'source/experiments/rt-live'
@@ -74,5 +94,5 @@ def collect(s,w,raw):
  command(raw,'collect-result',cmd);s['entry_phase']='checked shared entry receipts; publication pending';STATE.write_text(json.dumps(s))
 
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('step',choices=['prepare','retry-source','run','collect']);a=p.parse_args();s=json.loads(STATE.read_text());w=Path(s['build'])/'entry';raw=Path(s['raw'])/'entry'
- {'prepare':prepare,'retry-source':retry_source,'run':runtime,'collect':collect}[a.step](s,w,raw)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('step',choices=['prepare','retry-source','retry-driver','run','collect']);a=p.parse_args();s=json.loads(STATE.read_text());w=Path(s['build'])/'entry';raw=Path(s['raw'])/'entry'
+ {'prepare':prepare,'retry-source':retry_source,'retry-driver':retry_driver,'run':runtime,'collect':collect}[a.step](s,w,raw)

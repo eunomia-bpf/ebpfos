@@ -1,0 +1,4 @@
+function,new_vs_captured_union,canonical_BusyBox_member,source_run
+arch_get_shadow_stack_status,True,False,results/wk-caller-inputs-20261018T001502Z
+arch_prctl_get_branch_landing_pad_state,True,False,results/wk-caller-inputs-20261018T001502Z
+bad_inode_readlink,True,False,results/wk-caller-inputs-20261018T001502Z

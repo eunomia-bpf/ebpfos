@@ -1,0 +1,13 @@
+arm,function,version,slot,rc
+native,user_termio_to_kernel_termios,0,0,0
+native,bad_inode_readlink,0,1,0
+native,arch_get_shadow_stack_status,0,2,0
+native,__get_old_timespec32,0,3,0
+compiled,arch_get_shadow_stack_status,1,2,0
+compiled,arch_get_shadow_stack_status,2,18,0
+compiled,bad_inode_readlink,1,1,0
+compiled,bad_inode_readlink,2,17,0
+failure,arch_get_shadow_stack_status,1,2,0
+failure,arch_get_shadow_stack_status,2,18,0
+failure,bad_inode_readlink,1,1,0
+failure,bad_inode_readlink,2,17,0

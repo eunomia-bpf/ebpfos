@@ -1,0 +1,4 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+kernel,arch_get_shadow_stack_status,1,18446744072098939920,18446744072098939728,18446744071585208068,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel,arch_prctl_get_branch_landing_pad_state,1,18446744072098940172,18446744072098940616,18446744071585208116,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,bad_inode_readlink,1,18446744072098941452,18446744072098941644,18446744071581284916,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
