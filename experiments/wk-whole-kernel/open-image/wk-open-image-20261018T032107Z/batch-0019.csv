@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+389,intel_pmu_disable_all,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+390,intel_pmu_snapshot_arch_branch_stack,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+391,intel_pmu_snapshot_branch_stack,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+392,intel_pmu_check_extra_regs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+393,intel_pmu_v6_addr_offset,1,admitted,0,,,,
+394,intel_pmu_assign_event,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+395,__intel_pmu_snapshot_branch_stack,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+396,__intel_pmu_enable_all,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+397,intel_pmu_check_dyn_constr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+398,cmask_show.408,1,admitted,0,,,,
+399,inv_show.409,1,admitted,0,,,,
+400,pc_show,1,admitted,0,,,,
+401,edge_show.411,1,admitted,0,,,,
+402,umask_show.412,1,admitted,0,,,,
+403,event_show.413,1,admitted,0,,,,
+404,intel_hybrid_get_attr_cpus,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+405,default_is_visible,1,admitted,0,,,,
+406,show_sysctl_tfa,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+407,set_sysctl_tfa,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+408,update_tfa_sched,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+409,freeze_on_smi_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+410,freeze_on_smi_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+411,flip_smm_bit,1,admitted,0,,,,
+412,acr_is_visible,1,admitted,0,,,,
+413,acr_mask_show,1,admitted,0,,,,
+414,evtsel_ext_is_visible,1,admitted,0,,,,
+415,metrics_clear_show,1,admitted,0,,,,
+416,eq_show,1,admitted,0,,,,
+417,umask2_show,1,admitted,0,,,,
+418,lbr_is_visible,1,admitted,0,,,,
+419,branch_counter_width_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+420,branch_counter_nr_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+421,branches_show.417,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+422,hybrid_format_is_visible,1,admitted,0,,,,
+423,hybrid_tsx_is_visible,1,admitted,0,,,,
+424,hybrid_events_is_visible,1,admitted,0,,,,
+425,hybrid_td_is_visible,1,admitted,0,,,,
+426,exra_is_visible,1,admitted,0,,,,
+427,tsx_is_visible,1,admitted,0,,,,
+428,mem_is_visible,1,admitted,0,,,,
+429,td_is_visible,1,admitted,0,,,,
+430,intel_pmu_hw_config,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+431,intel_pmu_bts_config,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+432,intel_pmu_large_pebs_flags,1,admitted,0,,,,
+433,intel_pmu_has_pebs_counter_group,1,admitted,0,,,,
+434,intel_pmu_is_acr_group,1,admitted,0,,,,
+435,intel_pmu_set_acr_caused_constr,1,admitted,0,,,,
+436,perf_allow_cpu,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
+437,snoop_rsp_show,1,admitted,0,,,,
+438,frontend_show,1,admitted,0,,,,
+439,ldlat_show,1,admitted,0,,,,
+440,offcore_rsp_show,1,admitted,0,,,,
+441,in_tx_cp_show,1,admitted,0,,,,
+442,in_tx_show,1,admitted,0,,,,
+443,__icl_update_topdown_event,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,111,111,U
+444,update_saved_topdown_regs,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,11,V
+445,intel_get_event_constraints,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+446,__intel_shared_reg_get_constraints,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+447,intel_set_tfa,1,admitted,0,,,,
+448,intel_pebs_isolation_quirk,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+449,intel_check_pebs_isolation,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+450,intel_ht_bug,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+451,intel_start_scheduling,1,rejected,-22,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,21,21,V
+452,intel_commit_scheduling,1,rejected,-22,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,28,28,V
