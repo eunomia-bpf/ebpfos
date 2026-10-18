@@ -16,6 +16,10 @@ def write(out,name,data,columns=None):
 
 def cold_stop(row):
  d=json.loads(row['diagnostic']);deps=[x for r in d.get('refused',[])for x in r.get('dependencies',[])]
+ if row['stage']=='native-boundary'and d.get('host_stop')=='native inline template target differs from source module':
+  return 'native-boundary: native inline template target differs from source module','P'
+ if row['reason']=='native-entry: replacement_result_not_scalar_or_void':
+  return 'native_entry: replacement result ABI is not scalar or void','P/RT'
  if row['stage']=='native-text-variants'and d.get('accepted')is False and d.get('refusal')=='constant_source_has_unresolved_native_text_variants':
   return 'native_text: unresolved runtime text variants','P'
  if deps:

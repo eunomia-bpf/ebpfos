@@ -1,0 +1,2 @@
+attempt,stage,rc,actual_KVM_boots,reason,raw
+initial launch,image file resolution,1,0,flat retained bzImage path differs from kernel build-tree layout,results/wk-entry-reserved-source-20261018T081812Z/entry/initial-runtime-flat-image-result.gz

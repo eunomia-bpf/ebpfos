@@ -1,0 +1,49 @@
+function,status,stage,reason,diagnostic
+apic_is_x2apic_enabled,emitted,,,{}
+bpf_kprobe_multi_link_attach,emitted,,,{}
+bpf_map_offload_map_alloc,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+bpf_session_cookie,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+bpf_sock_convert_ctx_access,emitted,,,{}
+bpf_tcp_sock_convert_ctx_access,emitted,,,{}
+check_null_seg_clears_base,native,native-boundary,native-boundary: -6,"{""host_stop"": ""native inline template target differs from source module""}"
+bpf_xdp_sock_convert_ctx_access,emitted,,,{}
+cpu_detect,native,native-boundary,native-boundary: -6,"{""host_stop"": ""native inline template target differs from source module""}"
+cpu_detect_cache_sizes,native,native-boundary,native-boundary: -6,"{""host_stop"": ""native inline template target differs from source module""}"
+cpu_idle_poll,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""cpu_idle_poll"", ""reason"": ""native_entry_abi"", ""status"": ""physical_result_register""}], ""function"": ""cpu_idle_poll"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+cr4_init,emitted,,,{}
+cr4_update_irqsoff,emitted,,,{}
+dyn_event_seq_next,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+enable_lass,emitted,,,{}
+ftrace_lookup_ip,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+event_release,native,emit,native-entry: emitted_native_contract_argument_1,{}
+generic_setlease,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""generic_setlease"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""generic_setlease"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+ftrace_rec_iter_record,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+get_cpu_address_sizes,native,native-boundary,native-boundary: -6,"{""host_stop"": ""native inline template target differs from source module""}"
+hrtimer_dummy_timeout,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+knc_pmu_disable_event,emitted,,,{}
+l_next,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+native_calibrate_tsc,native,native-boundary,native-boundary: -6,"{""host_stop"": ""native inline template target differs from source module""}"
+p4_pmu_disable_event,emitted,,,{}
+p6_pmu_disable_event,emitted,,,{}
+pe_prog_convert_ctx_access,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""pe_prog_convert_ctx_access"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""pe_prog_convert_ctx_access"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""pe_prog_convert_ctx_access"", ""native_arguments"": 5, ""prototype_layout_index"": 4, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+perf_trace_buf_update,native,emit,native-entry: emitted_native_contract_argument_0,{}
+queue_stack_map_lookup_elem,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+raw_tp_prog_is_valid_access,emitted,,,{}
+raw_tp_writable_prog_is_valid_access,emitted,,,{}
+rb_wait_once,native,emit,native-entry: emitted_native_contract_argument_0,{}
+rbm_next,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+rbm_start,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+rcu_momentary_eqs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""rcu_momentary_eqs"", ""function"": ""rcu_momentary_eqs"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""rcu_momentary_eqs"", ""function"": ""rcu_momentary_eqs"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""rcu_momentary_eqs"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+ring_buffer_meta_scratch,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+ringbuf_map_lookup_elem,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+tp_prog_is_valid_access,emitted,,,{}
+trace_handle_return,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+trace_pid_next,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+tracing_err_log_seq_next,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+tracing_open_generic,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""tracing_open_generic"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""tracing_open_generic"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""tracing_open_generic"", ""native_arguments"": 2, ""prototype_layout_index"": 2, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+tracing_record_cmdline,emitted,,,{}
+trie_lookup_elem,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+trigger_next,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+tsc_restore_sched_clock_state,emitted,,,{}
+vm_get_page_prot,native,emit,native-entry: replacement_result_not_scalar_or_void,{}
+wait_pipe_cond,native,emit,native-entry: emitted_native_contract_argument_0,{}

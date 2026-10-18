@@ -1,0 +1,6 @@
+function,stage,returncode,exact_host_stop,raw,verifier_attempted
+check_null_seg_clears_base,native-boundary,-6,native inline template target differs from source module,results/wk-entry-reserved-source-20261018T081812Z/entry/preparation/7/native-boundary.log.gz,False
+cpu_detect,native-boundary,-6,native inline template target differs from source module,results/wk-entry-reserved-source-20261018T081812Z/entry/preparation/8/native-boundary.log.gz,False
+cpu_detect_cache_sizes,native-boundary,-6,native inline template target differs from source module,results/wk-entry-reserved-source-20261018T081812Z/entry/preparation/9/native-boundary.log.gz,False
+get_cpu_address_sizes,native-boundary,-6,native inline template target differs from source module,results/wk-entry-reserved-source-20261018T081812Z/entry/preparation/19/native-boundary.log.gz,False
+native_calibrate_tsc,native-boundary,-6,native inline template target differs from source module,results/wk-entry-reserved-source-20261018T081812Z/entry/preparation/23/native-boundary.log.gz,False

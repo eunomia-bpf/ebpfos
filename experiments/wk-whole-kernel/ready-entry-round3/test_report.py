@@ -15,6 +15,14 @@ class Attribution(unittest.TestCase):
   self.assertEqual(m.cold_stop(row),('native_text: unresolved runtime text variants','P'))
   row['diagnostic']=json.dumps(dict(accepted=True,constant_source=True,refusal='constant_source_has_unresolved_native_text_variants'))
   with self.assertRaises(ValueError):m.cold_stop(row)
+ def test_native_template_abort_is_a_host_preparation_refusal(self):
+  row=dict(function='cpu_detect',stage='native-boundary',reason='native-boundary: -6',diagnostic=json.dumps(dict(host_stop='native inline template target differs from source module')))
+  self.assertEqual(m.cold_stop(row),('native-boundary: native inline template target differs from source module','P'))
+  row['diagnostic']='{}'
+  with self.assertRaises(ValueError):m.cold_stop(row)
+ def test_cold_result_abi_refusal_keeps_the_existing_abi_class(self):
+  row=dict(function='trace_pid_next',stage='emit',reason='native-entry: replacement_result_not_scalar_or_void',diagnostic='{}')
+  self.assertEqual(m.cold_stop(row),('native_entry: replacement result ABI is not scalar or void','P/RT'))
  def test_saved_scalar_stop_keeps_the_rejected_root_and_pc(self):
   r,_=m.load_stop('irq_finalize_oneshot',"Validating irq_finalize_oneshot() func#1...\n27: (79) r1 = *(u64 *)(r1 +120)\nR1 invalid mem access 'scalar'\nprocessed 26 insns (limit 1000000)\n",False)
   self.assertEqual((r['own'],r['instruction'],r['owner']),('rejected','27','U/V'))

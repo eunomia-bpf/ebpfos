@@ -62,6 +62,7 @@ def prepare(s,w,raw):
 
 def runtime(s,w,raw):
  assert s['entry_offers']
+ machine_image=Path(s.get('machine_image',str(IMAGE/'arch/x86/boot/bzImage')))
  source=w/'source/experiments/rt-live'
  support=w/'runtime-support';support.mkdir(exist_ok=True)
  # The former borrowed SDK was retired by its owner. Build this scope's
@@ -75,7 +76,7 @@ def runtime(s,w,raw):
  command(raw,'scheduler-support-build',['clang-18','-static','-O2',source/'scheduler_load.c','-o',support/'scheduler-load'])
  (w/'runtime-inputs.json').write_text(json.dumps(dict(sdk=str(sdk),libbpf=str(libbpf),authority=str(support/'field_authority.o'),authority_load=str(support/'field_authority_load.o'),source=str(source))))
  pack(raw/'runtime-failures.json.gz',list(csv.DictReader((ROOT/'experiments/rt-live/image-intake-data/runtime-failures.csv').open())))
- command(raw,'runtime-result',['python3',source/'ondemand_run.py','--work',w/'runtime','--out',raw/'runtime','--native-image',IMAGE/'arch/x86/boot/bzImage','--image',IMAGE/'arch/x86/boot/bzImage','--scheduler-load',support/'scheduler-load','--build-inputs',w/'runtime-inputs.json','--snapshot',w/'ready.json','--batch-size',str(s['entry_offers']),'--sample-size','4','--sample-new','--count-only','--retire-staging','--runtime-failures',raw/'runtime-failures.json.gz'])
+ command(raw,'runtime-result',['python3',source/'ondemand_run.py','--work',w/'runtime','--out',raw/'runtime','--native-image',machine_image,'--image',machine_image,'--scheduler-load',support/'scheduler-load','--build-inputs',w/'runtime-inputs.json','--snapshot',w/'ready.json','--batch-size',str(s['entry_offers']),'--sample-size','4','--sample-new','--count-only','--retire-staging','--runtime-failures',raw/'runtime-failures.json.gz'])
  s['entry_phase']='shared native/compiled/forced-failure arms complete';STATE.write_text(json.dumps(s))
 
 def collect(s,w,raw):
