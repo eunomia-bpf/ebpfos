@@ -1,0 +1,11 @@
+check,value
+source_verdicts_replayed,50
+joint_live_set,33
+normal_restored,33
+entry_byte_checks,165
+equal_workload_windows,6
+compiled_calls_observed,0
+sampled_entries,16
+payload_and_image_hashes_retained,253
+raw_directory_exists,False
+new_execution,False
