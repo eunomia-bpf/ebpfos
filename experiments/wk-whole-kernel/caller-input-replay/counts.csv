@@ -1,0 +1,3 @@
+arm,compiled,own_admitted,own_rejected,not_checked,complete_load_admitted,closure_complete,linked_in_place,new_original_body_compiles
+before,106,0,0,106,0,unmeasured; checked native boundary,0,0
+after,106,26,79,1,26,unmeasured; checked native boundary,0,0

@@ -1,0 +1,12 @@
+check,value
+initial_KVM_boots,2
+final_new_KVM_boots,1
+final_verdicts_reused,204
+final_changed_objects_loaded,8
+complete_final_triplets,212
+independent_raw_verdict_readbacks,212
+changed_source_definitions,0
+source_lowering_recompiles,0
+initial_diagnostic_codegen_objects,212
+whole_image_epochs_started,0
+actual_code_executions,0

@@ -939,7 +939,8 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             # keeps static. The driver only supplies test storage; never runs.
             rc, text = cached_command('link/driver',
                 [build/'driver', '--input', folder/'source.bc', '--entry', row['function'],
-                '--btf', CANONICAL/'vmlinux.btf', '--out', folder/'driver.bc'], logs/'driver.gz',
+                '--btf', CANONICAL/'vmlinux.btf', '--out', folder/'driver.bc',
+                *(['--published-contracts'] if standalone else [])], logs/'driver.gz',
                 {'unit':folder/'source.bc'}, {'unit':folder/'driver.bc'}, env=environment())
             failure_stage = 'driver'
         if rc:

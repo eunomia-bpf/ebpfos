@@ -1,3 +1,18 @@
+# Published contracts must survive measurement callers, 2026-10-18
+
+The [106-original caller replay](../../experiments/wk-whole-kernel/caller-input-replay/analysis.md)
+finds that an explicit user-address-value argument received a byte-map pointer.
+Repairing that input exposes26 independent global admissions and79 later body
+rejections;one body remains unchecked. A second audit catches a different
+caller defect:repeated inference changes three current-header interfaces from
+nonnull to trusted,and the frozen caller already changes five source interfaces.
+Published-contract mode now retains the lowered source contracts instead of
+inferring them again. All359 final function prototype graphs/tags match their
+retained source objects;instruction-only LLVM diffs would have missed this.
+The initial two KVM boots remain preserved. After the repair,204 exact verdicts
+reuse the content cache and only8 changed objects need a third boot. These are
+admissions,not actual calls,links or evidence that later failures disappear.
+
 # Synthetic memory arguments measured a different entry contract
 
 Calling an unchanged function with NULL or a private bounded map object measures that synthetic entry. Neither rejection of the NULL input nor admission of the map input establishes whether the actual Linux caller's object and lifetime can be compiled faithfully.

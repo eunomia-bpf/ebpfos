@@ -1,0 +1,106 @@
+load_id,arm,root,function,subprogram,verdict,instruction,message
+2813,after,get_xsave_addr_user,get_xsave_addr_user,1,admitted,,
+5907,after,kernel_wait4,kernel_wait4,1,rejected,77,"arg#0 pointer type STRUCT wait_opts must point to scalar, or struct with scalar"
+6345,after,send_sig_mceerr,send_sig_mceerr,1,rejected,28,"arg#1 pointer type STRUCT kernel_siginfo must point to scalar, or struct with scalar"
+6389,after,kernel_sigaction,kernel_sigaction,1,rejected,18,R1 must be referenced or trusted
+6433,after,force_sig_fault_to_task,force_sig_fault_to_task,1,rejected,27,"arg#0 pointer type STRUCT kernel_siginfo must point to scalar, or struct with scalar"
+6435,after,force_sig_fault,force_sig_fault,1,rejected,29,"arg#0 pointer type STRUCT kernel_siginfo must point to scalar, or struct with scalar"
+6437,after,send_sig_fault,send_sig_fault,1,rejected,29,"arg#1 pointer type STRUCT kernel_siginfo must point to scalar, or struct with scalar"
+6439,after,force_sig_mceerr,force_sig_mceerr,1,rejected,26,"arg#0 pointer type STRUCT kernel_siginfo must point to scalar, or struct with scalar"
+6441,after,force_sig_bnderr,force_sig_bnderr,1,rejected,25,"arg#0 pointer type STRUCT kernel_siginfo must point to scalar, or struct with scalar"
+6443,after,force_sig_pkuerr,force_sig_pkuerr,1,rejected,23,"arg#0 pointer type STRUCT kernel_siginfo must point to scalar, or struct with scalar"
+6445,after,send_sig_perf,send_sig_perf,1,rejected,31,"arg#1 pointer type STRUCT kernel_siginfo must point to scalar, or struct with scalar"
+6449,after,force_sig_ptrace_errno_trap,force_sig_ptrace_errno_trap,1,rejected,23,"arg#0 pointer type STRUCT kernel_siginfo must point to scalar, or struct with scalar"
+6451,after,force_sig_fault_trapno,force_sig_fault_trapno,1,rejected,30,"arg#0 pointer type STRUCT kernel_siginfo must point to scalar, or struct with scalar"
+6453,after,send_sig_fault_trapno,send_sig_fault_trapno,1,rejected,33,"arg#1 pointer type STRUCT kernel_siginfo must point to scalar, or struct with scalar"
+6491,after,set_user_sigmask,set_user_sigmask,1,admitted,,
+6537,after,restore_altstack,restore_altstack,1,rejected,34,"arg#0 pointer type STRUCT sigaltstack must point to scalar, or struct with scalar"
+6665,after,arch_get_shadow_stack_status,arch_get_shadow_stack_status,1,admitted,,
+6671,after,arch_prctl_get_branch_landing_pad_state,arch_prctl_get_branch_landing_pad_state,1,admitted,,
+11187,after,irq_affinity_list_proc_write,irq_affinity_list_proc_write,1,rejected,18,R1 invalid mem access 'scalar'
+11195,after,irq_affinity_proc_write,irq_affinity_proc_write,1,rejected,18,R1 invalid mem access 'scalar'
+11207,after,default_affinity_write,default_affinity_write,1,rejected,25,R1 type=scalar expected=fp
+12359,after,set_syscall_user_dispatch,set_syscall_user_dispatch,1,rejected,28,R5 type=scalar expected=fp
+12365,after,syscall_user_dispatch_set_config,syscall_user_dispatch_set_config,1,rejected,36,R1 must be referenced or trusted
+12441,after,get_timespec64,get_timespec64,1,admitted,,
+12445,after,__get_old_timespec32,__get_old_timespec32,1,admitted,,
+14387,after,tracing_err_log_write,tracing_err_log_write,1,admitted,,
+14413,after,tracing_syscall_buf_write,tracing_syscall_buf_write,1,rejected,17,R1 invalid mem access 'scalar'
+14417,after,buffer_percent_write,buffer_percent_write,1,rejected,23,R1 type=scalar expected=fp
+14439,after,tracing_free_buffer_write,tracing_free_buffer_write,1,admitted,,
+14579,after,tracing_write_stub,tracing_write_stub,1,admitted,,
+14683,after,tracing_thresh_write,tracing_thresh_write,1,rejected,38,R1 type=scalar expected=fp
+14731,after,trace_get_user,trace_get_user,1,rejected,212,R1 cannot write into rdonly_untrusted_mem
+14793,after,tracing_nsecs_write,tracing_nsecs_write,1,rejected,23,R1 type=scalar expected=fp
+14833,after,trace_min_max_write,trace_min_max_write,1,rejected,25,R1 type=scalar expected=fp
+15303,after,graph_depth_write,graph_depth_write,1,rejected,23,R1 type=scalar expected=fp
+15453,after,event_enable_write,event_enable_write,1,rejected,23,R1 type=scalar expected=fp
+15457,after,event_filter_write,event_filter_write,1,rejected,21,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+15475,after,subsystem_filter_write,subsystem_filter_write,1,rejected,21,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+15827,after,event_trigger_write,event_trigger_write,1,rejected,23,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+16069,after,bpf_prog_test_run_tracing,bpf_prog_test_run_tracing,1,admitted,,
+16857,after,bpf_obj_get_next_id,bpf_obj_get_next_id,1,rejected,19,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+16875,after,bpf_map_do_batch,bpf_map_do_batch,1,rejected,16,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+16911,after,bpf_dummy_read,bpf_dummy_read,1,admitted,,
+16913,after,bpf_dummy_write,bpf_dummy_write,1,admitted,,
+17041,after,bpf_prog_test_run_syscall,bpf_prog_test_run_syscall,1,admitted,,
+22131,after,strncpy_from_user_nofault,strncpy_from_user_nofault,1,rejected,27,arg#0 nonzero byte count requires a non-NULL buffer
+22133,after,strnlen_user_nofault,strnlen_user_nofault,1,admitted,,
+22947,after,vmemdup_user,vmemdup_user,1,rejected,24,arg#0 nonzero byte count requires a non-NULL buffer
+22961,after,strndup_user,strndup_user,1,rejected,22,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+22963,after,memdup_user,memdup_user,1,rejected,25,arg#0 nonzero byte count requires a non-NULL buffer
+22973,after,memdup_user_nul,memdup_user_nul,1,rejected,26,arg#0 nonzero byte count requires a non-NULL buffer
+25627,after,do_faccessat,do_faccessat,1,rejected,72,pointer store: field authority missing for func#1 type=54169 off=120 size=4
+25675,after,do_sys_open,do_sys_open,1,rejected,31,R2 type=scalar expected=fp
+25755,after,ksys_read,ksys_read,1,rejected,26,R8 invalid mem access 'scalar'
+25759,after,ksys_write,ksys_write,1,rejected,26,R8 invalid mem access 'scalar'
+25763,after,ksys_pread64,ksys_pread64,1,rejected,29,R9 invalid mem access 'scalar'
+25767,after,ksys_pwrite64,ksys_pwrite64,1,rejected,29,R9 invalid mem access 'scalar'
+26053,after,vfs_fstatat,vfs_fstatat,1,rejected,28,R1 type=scalar expected=fp
+26079,after,do_readlinkat,do_readlinkat,1,rejected,25,R1 type=scalar expected=fp
+26365,after,user_path_at,user_path_at,1,rejected,21,R1 type=scalar expected=fp
+26369,after,getname_long,getname_long,1,rejected,15,R1 must be referenced or trusted
+26397,after,start_removing_user_path_at,start_removing_user_path_at,1,rejected,17,R1 type=scalar expected=fp
+26411,after,start_creating_user_path,start_creating_user_path,1,rejected,21,R1 type=scalar expected=fp
+26483,after,getname_flags,getname_flags,1,rejected,10,R1 type=scalar expected=fp
+26485,after,getname_uflags,getname_uflags,1,rejected,12,R1 type=scalar expected=fp
+26487,after,__getname_maybe_null,__getname_maybe_null,1,rejected,19,R1 type=scalar expected=fp
+26489,after,delayed_getname,delayed_getname,1,rejected,11,R1 type=scalar expected=fp
+26491,after,delayed_getname_uflags,delayed_getname_uflags,1,rejected,16,R1 type=scalar expected=fp
+27117,after,bad_inode_readlink,bad_inode_readlink,1,admitted,,
+27155,after,receive_fd,receive_fd,1,rejected,66,"arg#1 pointer type STRUCT file must point to scalar, or struct with scalar"
+27421,after,ksys_umount,ksys_umount,1,rejected,22,R2 type=scalar expected=fp
+27523,after,wants_mount_setattr,wants_mount_setattr,1,rejected,38,R1 must be referenced or trusted
+27533,after,copy_mnt_id_req,copy_mnt_id_req,1,rejected,27,pointer store: destination is not writable
+27587,after,seq_read,seq_read,1,rejected,38,"arg#0 pointer type STRUCT kiocb must point to scalar, or struct with scalar"
+27691,after,import_xattr_name,import_xattr_name,1,rejected,10,arg#0 byte buffer cannot erase provenance or typed write authority
+27693,after,setxattr_copy,setxattr_copy,1,rejected,17,arg#0 byte buffer cannot erase provenance or typed write authority
+27811,after,simple_transaction_get,simple_transaction_get,1,rejected,23,R1 must be referenced or trusted
+27863,after,generic_read_dir,generic_read_dir,1,admitted,,
+28837,after,getname_maybe_null,getname_maybe_null,1,rejected,17,R1 type=scalar expected=fp
+29041,after,proc_reg_read,proc_reg_read,1,rejected,15,R5 invalid mem access 'scalar'
+29043,after,proc_reg_write,proc_reg_write,1,rejected,15,R5 invalid mem access 'scalar'
+29147,after,timerslack_ns_write,timerslack_ns_write,1,rejected,23,R1 type=scalar expected=fp
+29155,after,oom_score_adj_write,oom_score_adj_write,1,rejected,39,R1 cannot write into rdonly_mem
+29163,after,oom_adj_write,oom_adj_write,1,rejected,39,R1 cannot write into rdonly_mem
+29173,after,mem_read,mem_read,1,rejected,17,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar"
+29175,after,mem_write,mem_write,1,rejected,17,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar"
+29185,after,comm_write,comm_write,1,rejected,28,R7 invalid mem access 'scalar'
+29191,after,sched_write,sched_write,1,rejected,17,R1 invalid mem access 'scalar'
+29335,after,proc_simple_write,proc_simple_write,1,rejected,18,R1 invalid mem access 'scalar'
+29479,after,proc_ns_readlink,proc_ns_readlink,1,rejected,15,R1 invalid mem access 'scalar'
+30051,after,default_read_file,default_read_file,1,admitted,,
+30053,after,default_write_file,default_write_file,1,admitted,,
+30611,after,kfifo_copy_from_user,kfifo_copy_from_user,1,rejected,43,"R3 unbounded memory access, use 'var &= const' or 'if (var < const)'"
+30779,after,bitmap_parselist_user,bitmap_parselist_user,1,rejected,18,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+30785,after,bitmap_parse_user,bitmap_parse_user,1,rejected,18,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+30839,after,kstrtoull_from_user,kstrtoull_from_user,1,admitted,,
+30851,after,kstrtoul_from_user,kstrtoul_from_user,1,admitted,,
+30853,after,kstrtouint_from_user,kstrtouint_from_user,1,admitted,,
+30857,after,kstrtou8_from_user,kstrtou8_from_user,1,admitted,,
+30875,after,kstrtoll_from_user,kstrtoll_from_user,1,admitted,,
+30877,after,kstrtol_from_user,kstrtol_from_user,1,admitted,,
+30879,after,kstrtoint_from_user,kstrtoint_from_user,1,admitted,,
+35465,after,user_termios_to_kernel_termios_1,user_termios_to_kernel_termios_1,1,rejected,10,arg#0 byte buffer cannot erase provenance or typed write authority
+35469,after,user_termio_to_kernel_termios,user_termio_to_kernel_termios,1,admitted,,
+35471,after,user_termios_to_kernel_termios,user_termios_to_kernel_termios,1,rejected,10,arg#0 byte buffer cannot erase provenance or typed write authority

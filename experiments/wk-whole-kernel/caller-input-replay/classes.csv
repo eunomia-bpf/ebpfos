@@ -1,0 +1,16 @@
+cause,owner,functions
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,P/V,25
+other: # type=scalar expected=fp,P/V,22
+pointer_provenance: # invalid mem access 'scalar',U,13
+ownership: # must be referenced or trusted,U,5
+pointer_provenance: nonzero byte count requires a non-NULL buffer,V,4
+btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,V,4
+other: # cannot write into rdonly_mem,U,2
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,1
+other: # cannot write into rdonly_untrusted_mem,U,1
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,1
+other: pointer store: destination is not writable,U,1
+"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",V,1
+inline_assembly,P,0
+unimplemented_opcode,U,0
+dependency_not_compiled,P/U/V/SC,0

@@ -66,7 +66,7 @@ reused. Analysis/CSV are pushed before raw or owned rebuildable inputs retire.
  deps=shlex.split(subprocess.check_output(list(map(str,[*argv[:-2],'-MM','-MT','output'])),text=True).replace('\\\n',' ').split(':',1)[1])
  command(raw,'build/driver',argv,{str(p):Path(p)for p in deps},{'driver':BUILD/'driver'},dependencies=[sdk/'libbpf/libbpf.a'])
  with zipfile.ZipFile(raw/'source-inputs.zip','w',zipfile.ZIP_DEFLATED)as z:
-  for p in map(Path,deps):
+  for p in sorted({Path(p).resolve()for p in deps}):
    if p.is_relative_to(ROOT):z.write(p,str(p.relative_to(ROOT)))
   z.write(Path(__file__),'run.py')
   z.write(sdk/'libbpf/libbpf.a','link/libbpf.a')
@@ -82,7 +82,7 @@ reused. Analysis/CSV are pushed before raw or owned rebuildable inputs retire.
   names=re.findall(r'^define .*?@([^ (]+)\(',text,re.M)
   for arm,driver in [('before',TOOLS/'driver'),('after',BUILD/'driver')]:
    output=w/(arm+'.bc')
-   command(raw,f'host/{index}-{arm}',[driver,'--input',unit,'--entry',r['function'],'--btf',runner.CANONICAL/'vmlinux.btf','--out',output],{'source':unit},{'driver':output},env)
+   command(raw,f'host/{index}-{arm}',[driver,'--input',unit,'--entry',r['function'],'--btf',runner.CANONICAL/'vmlinux.btf','--out',output,*(['--published-contracts']if arm=='after'else[])],{'source':unit},{'driver':output},env)
    command(raw,f'host/{index}-{arm}-body-diff',['llvm-diff-18',unit,output,*names],{'source':unit,'driver':output},{})
    obj=w/(arm+'.o')
    command(raw,f'host/{index}-{arm}-codegen',[TOOLS/'bpf-codegen',*runner.codegen_flags(),output,'-o',obj],{'driver':output},{'object':obj})

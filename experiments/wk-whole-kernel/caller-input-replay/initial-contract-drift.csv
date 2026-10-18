@@ -1,0 +1,4 @@
+function,source_id,changed_function_graphs,action
+proc_reg_read,14520,__wk_btf_70726f635f7265675f72656164,preserve initial loads; exclude from contract-preserving comparison until repaired
+proc_reg_write,14521,__wk_btf_70726f635f7265675f7772697465,preserve initial loads; exclude from contract-preserving comparison until repaired
+proc_simple_write,14667,__wk_btf_70726f635f73696d706c655f7772697465,preserve initial loads; exclude from contract-preserving comparison until repaired

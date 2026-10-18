@@ -22,6 +22,8 @@ Open-boundary whole image: **3,951 own admitted /9,706 compiled /18,112 complete
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
+[Targeted caller repair](caller-input-replay/analysis.md):**+26 own/full-load admissions of106**,79 later body rejections/1 unchecked;0 links yet. Scoped10 BusyBox paths:0 newly admitted,10 past user-address caller,0 regressed. Original source contracts retained;204 cached verdicts/8 fresh loads.
+
 unverified: hint-able 2,451 / not hint-able 2,974 / unknown 330; hint ceiling 2,451 additional (conditional upper bound; later stops censored). [Classification](../../docs/history/wk-runs/wk-open-image-hint-triage-20261017/analysis.md).
 
 Target **kernel/sched**: strict827-function cut **814 compiled /366 own /82 closure-complete**,declared native boundary satisfied. [Actual counts/kinds/delta](scheduler-bulk-bindings/analysis.md). Own gain/loss:21/1 logic,0/0 trace wrappers (compiler/image changed). **527 compiled/unlinked:330 rejected /87 not checked /110 admitted.** [Current source/entry causes](scheduler-bulk-bindings/gap/analysis.md).

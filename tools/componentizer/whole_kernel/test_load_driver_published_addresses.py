@@ -21,7 +21,7 @@ __attribute__((noinline)) unsigned long unrelated(void *p __attribute__((btf_dec
   bodies={}
   for label,driver in [('before',a.baseline),('after',a.driver)]:
    output=a.out/(name+'-'+label+'.bc')
-   run(name+'-'+label,[driver,'--input',a.out/'source.bc','--entry',name,'--btf',a.btf,'--out',output])
+   run(name+'-'+label,[driver,'--input',a.out/'source.bc','--entry',name,'--btf',a.btf,'--out',output,*(['--published-contracts']if label=='after'else[])])
    run(name+'-'+label+'-verify',['opt-18','-passes=verify',output,'-disable-output'])
    run(name+'-'+label+'-body',['llvm-diff-18',a.out/'source.bc',output,name])
    text=run(name+'-'+label+'-text',['llvm-dis-18',output,'-o','-'])
