@@ -1,0 +1,5 @@
+function,reason,stage,errno,applied,candidate
+acpi_node_get_parent,not_verified_current_image,catalog,-2,False,0
+to_software_node,not_verified_current_image,catalog,-2,False,0
+software_node_get_name,not_verified_current_image,catalog,-2,False,0
+software_node_unregister,not_verified_current_image,program_load,-22,False,0

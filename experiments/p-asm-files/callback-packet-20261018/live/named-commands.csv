@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""is_acpi_data_node"", ""is_acpi_device_node"", ""is_software_node""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""is_acpi_data_node"", ""is_acpi_device_node"", ""is_software_node""]"
+3,rollback,0,0,False,False,[]

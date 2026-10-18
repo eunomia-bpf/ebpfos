@@ -1,0 +1,12 @@
+command,function,reason,stage,errno,applied,candidate
+0,acpi_node_get_parent,not_verified_current_image,catalog,-2,False,0
+0,is_acpi_device_node,linked,current_image_verified,0,True,1
+0,is_acpi_data_node,linked,current_image_verified,0,True,1
+0,to_software_node,not_verified_current_image,catalog,-2,False,0
+0,software_node_get_name,not_verified_current_image,catalog,-2,False,0
+0,software_node_unregister,not_verified_current_image,program_load,-22,False,0
+0,is_software_node,linked,current_image_verified,0,True,1
+1,is_acpi_data_node,unlinked,resident,0,True,0
+1,is_acpi_device_node,unlinked,resident,0,True,0
+1,is_software_node,unlinked,resident,0,True,0
+1,software_node_unregister,not_owned,selection,0,False,0

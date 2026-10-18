@@ -1,0 +1,8 @@
+function,module,status,stage,reason
+acpi_node_get_parent,drivers/acpi,native,emit,native-entry: replacement_result_not_scalar_or_void
+is_acpi_device_node,drivers/acpi,emitted,,
+is_acpi_data_node,drivers/acpi,emitted,,
+to_software_node,drivers/base,native,emit,native-entry: replacement_result_not_scalar_or_void
+software_node_get_name,drivers/base,native,emit,native-entry: replacement_result_not_scalar_or_void
+software_node_unregister,drivers/base,emitted,,
+is_software_node,drivers/base,emitted,,

@@ -1,0 +1,43 @@
+function,before_class,after_class,before_admitted,after_admitted,advanced,message,source_sha256
+is_acpi_device_node,native-boundary,admitted,False,True,True,,ab84a866199d7814642a2e9ba1a703c300015ad4e7def50b9b11a442292981cd
+acpi_fwnode_device_is_available,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern 'acpi_device_is_present' [172] section: -2,53f41fd347f282736321b0216e1ffbe5fa9f5dbfa28162f815184ef3539bb28a
+acpi_fwnode_device_dma_supported,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern 'acpi_dma_supported' [172] section: -2,5315fa0e02b1c4f5272395eb0e88abc14225803556a8d25d17b9ae544a02be1c
+acpi_fwnode_device_get_dma_attr,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern 'acpi_get_dma_attr' [171] section: -2,5bada59ca5e26aafdcfa82ee3ea650048c2a9a0a2e63b5791918ce04f111cb97
+acpi_fwnode_get_name,native-boundary,types,False,False,True,LLVM ERROR: unresolved indirect call target set before BPF code generation,9cec10e41bd26dc7aebbf4e3a846e27e7c63d67acb5f0f65481633c0004f2fb3
+acpi_node_get_parent,native-boundary,admitted,False,True,True,,8396f3a254d7ecb1f45e77c26e740533716b41019827a3ce0cfa8e73012b0063
+acpi_get_next_present_subnode,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern 'acpi_device_is_present' [188] section: -2,1c7341cb3447be116c6fefd809118823a2a9fdf8531b73d08119379071a9ef7d
+acpi_fwnode_get_named_child_node,native-boundary,pointer_provenance,False,False,True,Possibly NULL pointer passed to trusted arg1,4a9841823097e7a97f1831b7ffbf88a86b08f0e424cbced0a41fa01833f2ceaa
+acpi_graph_get_remote_endpoint,native-boundary,native-boundary,False,False,False,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO,b106860bfe748a69b234dc212322bbb924293220a982848aeb55e289b9ea3758
+acpi_get_next_subnode,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern 'acpi_dev_for_each_child' [308] section: -2,165ef07051bb1c6356ffb97ba819c430edd19dbcd770dedb74f8a98feccb0b90
+is_acpi_graph_node,native-boundary,other,False,False,True,R7 is ptr_fwnode_handle invalid negative access: off=-16,1795cb80b2f7e0cdd4657fee36dfea9652fa23ac9c7038c310b7b029b3af04c4
+acpi_parse_string_ref,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern 'acpi_fetch_acpi_dev' [32] section: -2,3a36438080be3d6b52e8507b9055e1dc85d3503621426327a7c55131ca2e440a
+acpi_get_ref_args,native-boundary,btf_prototype,False,False,True,"arg#0 pointer type STRUCT acpi_device_data must point to scalar, or struct with scalar",53e821c56c99d20596687a0f9aefb9a9cf7c70221aff4a78f533d7b9711f0352
+acpi_node_prop_read,native-boundary,load_entry,False,False,True,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,786da5a9143e7e2f1644739c005fa164bb7b21dcc9a8faf99cb9552b2716e13e
+acpi_node_prop_get,native-boundary,ownership,False,False,True,R1 must be referenced or trusted,4820425b9cae0690a7d77195cf66bd55bf416367547f249920c18a5009db2427
+is_acpi_data_node,native-boundary,admitted,False,True,True,,98c65c04846d7cb6831e5ffab3e596e7aad355c01e4a6672dc0175719b5513a0
+acpi_nondev_subnode_extract,native-boundary,native-boundary,False,False,False,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO,5d5cb5f5514dd4e6cb85c6523e515f1e45b8c41c54d3ec55623bcf7d35925c6b
+to_software_node,native-boundary,admitted,False,True,True,,4fd21157fefbec37e6432e4fc1137a6fbf5c91cc82eec88adf54aa4eabc8c980
+software_node_get,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern 'kobject_get' [32] section: -2,61dc1e9402d5fa3dd0ad0681f087b4970ebfad27ec82035adf661e61d769299f
+software_node_put,native-boundary,ownership,False,False,True,R1 must be referenced or trusted,a99f2bcb40e5d62cadc7fa8e081e28859fd624ddf278a739defa94eadbe2cdd3
+software_node_property_present,native-boundary,memory_bounds,False,False,True,access beyond struct fwnode_handle at off 64 size 8,a0ed171685015b62186f3c4b98d9942405aa5adf0101353d30bcc85e41abe291
+software_node_read_int_array,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern 'property_entry_find' [54] section: -2,2797c3809266d2b38626ebb0f643a7fae3e9fb38748a05e30d258af2a63dca5e
+software_node_read_string_array,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern 'property_entry_find' [90] section: -2,29f528ebb8519d0745b37929e5f90e366c3d19809258c64879a4708e71d87725
+software_node_get_name,native-boundary,admitted,False,True,True,,0d1d1cb7de91ec02fde94c3d22b6b4ffdf4b7dd89f9a334fd4ef320845422d0a
+software_node_get_name_prefix,native-boundary,types,False,False,True,LLVM ERROR: unresolved indirect call target set before BPF code generation,3ac1e6f19ee1ced326d8fb7e73893b81a56ca5f6496ce059d838414942a9d506
+software_node_get_parent,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern 'fwnode_handle_get' [23] section: -2,befd1ec7b5d21856281694029a2c047e014b88518a596f7e9cee17672967c261
+software_node_get_next_child,native-boundary,types,False,False,True,LLVM ERROR: unresolved indirect call target set before BPF code generation,820a2101af3e0a4e43e3858994847c2dd9a025f361ab3c846bbe255caf6dc78b
+software_node_get_named_child_node,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern 'kobject_get' [41] section: -2,9be5c90a497acd433e87045081d51bf372fb283d60cbd140ee36318a0ff70cbe
+software_node_graph_get_next_endpoint,native-boundary,types,False,False,True,LLVM ERROR: unresolved indirect call target set before BPF code generation,5e7d226c63b96a71325ec8e34bf71b528f551b138497d88535a18c5f558b226c
+software_node_graph_get_remote_endpoint,native-boundary,memory_bounds,False,False,True,access beyond struct fwnode_handle at off 64 size 8,7fdf4dcf1a3b2ae155505f038c7dc403a1c762664c23502fbe6f668200ad85e2
+software_node_graph_get_port_parent,native-boundary,memory_bounds,False,False,True,access beyond struct fwnode_handle at off 128 size 8,42986faf6430933080b8c63993b47348ba838bf5df88dca292f3e81871591d6b
+software_node_graph_parse_endpoint,native-boundary,memory_bounds,False,False,True,access beyond struct fwnode_handle at off 128 size 8,d53ef56db2993ffbd59ea2f0925f03422cf19c38f4ec470fc072bf3efc60111f
+swnode_graph_find_next_port,native-boundary,ownership,False,False,True,R2 must be referenced or trusted,b3ae9a686d644a95c73cf12347f97141d2658e528e3f080ff6420b13c331f22e
+software_node_unregister,native-boundary,admitted,False,True,True,,083e6028d839b7fe4aa5682d6482bee4ea642fcbd53ac4f4f92abf6bcdac42ff
+is_software_node,native-boundary,admitted,False,True,True,,1fb05ee90f3e769c7000dd3377d3f65193aaa076d2b6440bdab4a7af22210e1b
+fwnode_remove_software_node,native-boundary,ownership,False,False,True,R1 must be referenced or trusted,91f0d81200527ad68be6cc199013e511b00374936c63346451ff0119000718e9
+fwnode_create_software_node,native-boundary,kernel-globals,False,False,True,LLVM ERROR: live Linux allocation lacks real kernel storage,0d6e3aff87599416f0c32d80d57c5647b392b9ec86f6bd53b226b746eba9aa6d
+device_remove_software_node,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern '__dev_fwnode' [201] section: -2,deaecc0c38633dfe71d9484ab6359507257a39768d920ead13243984a2746e51
+software_node_notify_remove,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern '__dev_fwnode' [200] section: -2,8a31261ebf550067b8ee5e482505f53dca13e1d6a0e3d856f80dd18c4af85c28
+device_create_managed_software_node,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern 'fwnode_create_software_node' [221] section: -2,6e9247c37e0acb7181008608fe2d0fdc28b8b5605ae0532f9135f93aa7d34e1f
+software_node_notify,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern '__dev_fwnode' [200] section: -2,bffaf6b3c750519dfa9200be3b058780840685a04e32ce679602456cdfe1fde2
+device_add_software_node,native-boundary,unresolved_symbol,False,False,True,libbpf: failed to find BTF for extern '__dev_fwnode' [208] section: -2,0f3b1eb5c7a29086a8237a5a793cb2c7d6a84d6bef76138d5c63261155d0c414

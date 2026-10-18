@@ -1,0 +1,27 @@
+metric,value
+selected,42
+configured_source_units,2
+before_load_objects,0
+after_load_objects,35
+advanced,40
+admitted_new,7
+lost,0
+exact_verdict_replays,35
+host_identity_controls,70
+wider_inline_frame_control_before_rc,1
+wider_inline_frame_control_after_rc,1
+entry_emitted,4
+entry_preparation_refused,3
+current_image_entry_refused,1
+joint_linked,3
+new_unique_links,0
+observed_calls,0
+observer_attachments,3
+per_call_cost,not measured
+functions,3
+entry_byte_checks,15
+decoded_nonzero_targets,6
+controller_errors,0
+normal_restored,3
+named_workload_windows,6
+forced_failure_guests,0

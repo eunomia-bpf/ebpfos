@@ -1,0 +1,4 @@
+scope,baseline,new_unique,baseline_plus_this_set,observed_head,baseline_method
+whole image,3378,0,3378,38755c98a7673bff64a4dd5f8b257e3d92872a7d,committed WK ledger
+kernel/sched,299,0,299,38755c98a7673bff64a4dd5f8b257e3d92872a7d,committed WK ledger
+BusyBox,165,0,165,38755c98a7673bff64a4dd5f8b257e3d92872a7d,committed WK ledger

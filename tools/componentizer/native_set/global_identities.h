@@ -29,7 +29,8 @@ inline bool identityStorageDescription(ebpfos::ImageTypes &types,unsigned id,
 template<class StorageMatches>
 unsigned importNativeGlobalObservations(llvm::Module &module,
     ebpfos::ImageTypes &types,StorageMatches storageMatches,
-    const char *imagePath,bool scalarReads) {
+    const char *imagePath,bool scalarReads,
+    llvm::SmallPtrSetImpl<llvm::Function *> *discharged=nullptr) {
   using namespace llvm;
   auto allocated=persistentGlobalVariables(types);unsigned count=0;
   for(GlobalVariable &global:module.globals()) {
@@ -39,16 +40,21 @@ unsigned importNativeGlobalObservations(llvm::Module &module,
        global.getSection().contains("percpu") || global.use_empty())continue;
     SmallVector<Constant *,16> pending{global.getInitializer()};
     SmallPtrSet<Constant *,32> seen;bool native=false;
+    SmallPtrSet<Function *,16> initializerFunctions;
     while(!pending.empty()) {
       auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
       if(auto *function=dyn_cast<Function>(value)) {
+        initializerFunctions.insert(function);
         native |= function->isDeclaration() && function->getSection()==".ksyms" &&
                   bool(function->getMetadata("ebpfos.native.entry"));
       } else if(!isa<GlobalValue>(value))
         for(Value *operand:value->operands())if(auto *next=dyn_cast<Constant>(operand))
           pending.push_back(next);
     }
-    if(!native)continue;
+    // Equality observes this allocation, not its stored callbacks. Their
+    // call ABI (including packet adapters) is not an identity requirement.
+    // Scalar/presence reads retain their existing native-import restriction.
+    if(scalarReads && !native)continue;
     SmallVector<GlobalScalarRead,8> reads;
     bool complete=true;unsigned comparisons=0;
     if(scalarReads)complete=globalScalarReadUses(global,reads);
@@ -90,6 +96,7 @@ unsigned importNativeGlobalObservations(llvm::Module &module,
       ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),variable->type)),
       ConstantAsMetadata::get(global.getInitializer())}));
     global.setInitializer(nullptr);global.setSection(".ksyms");
+    if(discharged)discharged->insert(initializerFunctions.begin(),initializerFunctions.end());
     global.setDSOLocal(false);global.setVisibility(GlobalValue::DefaultVisibility);++count;
   }
   return count;
@@ -97,8 +104,9 @@ unsigned importNativeGlobalObservations(llvm::Module &module,
 template<class StorageMatches>
 unsigned importNativeGlobalIdentities(llvm::Module &module,
     ebpfos::ImageTypes &types,StorageMatches storageMatches,
-    const char *imagePath=nullptr) {
-  return importNativeGlobalObservations(module,types,storageMatches,imagePath,false);
+    const char *imagePath=nullptr,
+    llvm::SmallPtrSetImpl<llvm::Function *> *discharged=nullptr) {
+  return importNativeGlobalObservations(module,types,storageMatches,imagePath,false,discharged);
 }
 template<class StorageMatches>
 unsigned importNativeGlobalScalarReads(llvm::Module &module,

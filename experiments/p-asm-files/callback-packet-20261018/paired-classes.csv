@@ -1,0 +1,13 @@
+arm,cause,functions
+after,unresolved_symbol,16
+after,admitted,7
+after,types,4
+after,ownership,4
+after,memory_bounds,4
+after,native-boundary,2
+after,pointer_provenance,1
+after,other,1
+after,btf_prototype,1
+after,load_entry,1
+after,kernel-globals,1
+before,native-boundary,42

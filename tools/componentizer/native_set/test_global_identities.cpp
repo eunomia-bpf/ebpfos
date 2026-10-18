@@ -33,6 +33,7 @@ int main(int argc,char **argv) {
       "select","mixed","retained","missing_native","missing_marker","private","externally_initialized",
       "thread_local","no_debug","wrong_member","wrong_extent","debug_offset","missing_var",
       "duplicate_var","freed_section","var_tag"};
+  cases.append({"packet_callback","packet_callback_call","packet_callback_escape"});
   if(argc==3)cases.append({"static_eq","static_ne","static_wrong_debug","static_missing_image",
       "static_duplicate_symbol","static_wrong_size","static_global_symbol","static_nonalloc",
       "static_tls","static_executable","static_undefined"});
@@ -50,9 +51,11 @@ int main(int argc,char **argv) {
     module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
     auto *integer=Type::getInt64Ty(context);auto *ptr=PointerType::getUnqual(context);
     auto *storage=StructType::create(context,{ptr,integer},"struct.operations");
-    auto *target=Function::Create(FunctionType::get(integer,{integer},false),GlobalValue::ExternalLinkage,"native",module);
-    target->setSection(test=="missing_native" ? "" : ".ksyms");
-    if(test!="missing_marker")target->setMetadata("ebpfos.native.entry",MDNode::get(context,{
+    bool packet=test.starts_with("packet_callback");
+    SmallVector<Type *,6> arguments(packet ? 6 : 1,integer);
+    auto *target=Function::Create(FunctionType::get(integer,arguments,false),GlobalValue::ExternalLinkage,"native",module);
+    target->setSection(test=="missing_native" || packet ? "" : ".ksyms");
+    if(test!="missing_marker" && !packet)target->setMetadata("ebpfos.native.entry",MDNode::get(context,{
       MDString::get(context,"native"),MDString::get(context,"native"),
       ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),1)),
       ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),proto))}));
@@ -103,6 +106,10 @@ int main(int argc,char **argv) {
       builder.CreateCall(observer,{global});
     }
     if(test=="retained")appendToCompilerUsed(module,{global});
+    if(test=="packet_callback_call")builder.CreateCall(target,
+        {builder.getInt64(1),builder.getInt64(2),builder.getInt64(3),
+         builder.getInt64(4),builder.getInt64(5),builder.getInt64(6)});
+    if(test=="packet_callback_escape")builder.CreateStore(target,argument);
     builder.CreateRet(returned);
     SmallVector<std::pair<Instruction *,SmallVector<Value *,8>>,16> operands;
     for(auto &block:*owner)for(auto &instruction:block)
@@ -119,7 +126,11 @@ int main(int argc,char **argv) {
       int vvariable=btf__add_var(variant,"operations",local ? BTF_VAR_STATIC : BTF_VAR_GLOBAL_ALLOCATED,vqualified);
       btf__add_datasec(variant,test=="freed_section" ? ".init.rodata" : ".rodata",16);
       btf__add_datasec_var_info(variant,vvariable,0,16);
-      if(test=="duplicate_var")btf__add_var(variant,"operations",BTF_VAR_GLOBAL_ALLOCATED,qualified);
+      if(test=="duplicate_var") {
+        int duplicate=btf__add_var(variant,"operations",BTF_VAR_GLOBAL_ALLOCATED,vqualified);
+        btf__add_datasec(variant,".data",16);
+        btf__add_datasec_var_info(variant,duplicate,0,16);
+      }
       if(test=="var_tag")btf__add_decl_tag(variant,"contract",variable,-1);
       imagePath=std::string(argv[1])+"/"+test.str()+".btf";
       __u32 length;auto *raw=btf__raw_data(variant,&length);if(!raw)return 2;
@@ -127,12 +138,14 @@ int main(int argc,char **argv) {
     }
     ImageTypes types(imagePath.c_str(),module.getDataLayout());
     bool expected=scalarReads ? test=="field_read" || test=="unread_prototype" || test=="pointer_presence" :
-        test=="eq" || test=="ne" || test=="static_eq" || test=="static_ne";
+        test=="eq" || test=="ne" || test=="static_eq" || test=="static_ne" ||
+        test=="missing_native" || test=="missing_marker" || packet;
+    SmallPtrSet<Function *,16> discharged;
     std::string symbolImage=argc==3 ? std::string(argv[2])+"/"+test.str()+".elf" : "";
     auto import=[&](){return scalarReads ? ebpfos::native_set::importNativeGlobalScalarReads(module,types,
       [&](Type *value,unsigned id){return matchesStorage(types,value,id);},symbolImage.c_str()) :
       ebpfos::native_set::importNativeGlobalIdentities(module,types,
-      [&](Type *value,unsigned id){return matchesStorage(types,value,id);},symbolImage.c_str());};
+      [&](Type *value,unsigned id){return matchesStorage(types,value,id);},symbolImage.c_str(),&discharged);};
     const char *metadata=scalarReads ? "ebpfos.native.global.scalar.read" : "ebpfos.native.global.identity";
     unsigned changed=import();
     if(changed!=unsigned(expected) || global->hasInitializer()==expected ||
@@ -142,6 +155,8 @@ int main(int argc,char **argv) {
       errs()<<"FAIL "<<label<<" changed="<<changed<<"\n";return 1;
     }
     if(expected) {
+      if(!scalarReads && !discharged.contains(target))return 1;
+      if(packet && target->hasZeroLiveUses()!=bool(test=="packet_callback"))return 1;
       auto *evidence=global->getMetadata(metadata);
       if(mdconst::dyn_extract<Constant>(evidence->getOperand(2))!=initial ||
          ebpfos::native_set::nativeDataInitializer(*target))return 1;
