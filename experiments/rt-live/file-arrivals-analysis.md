@@ -116,3 +116,20 @@ unaccepted and their closed timebox is not reopened. Exact inputs, actual
 before/final binaries, rejected objects and all raw outputs are archived before
 expanded copies retire. Images are borrowed in place; no whole canonical tree
 is copied.
+
+
+## Retirement after publication
+
+After verified step `0698c9d66` was pushed, the one RT build and seven expanded
+raw directories were removed:3,985 files and231,989,248 summed allocated path
+bytes (not a measurement of net freed space). No RT build trees remain. The
+two checked archives stay under the raw run root; borrowed execution images
+and other lanes' files remain in place.
+
+Post-deletion readback reproduces every evidence CSV from `outputs.zip`,
+recovers the actual workload binaries and original source-image input, and
+checks both unchanged archive hashes. The common collector again rejects the
+intentional exit7 workload. All14 serial streams, including the two incomplete
+compiled starts, remain readable. [Archive inventory](file-arrivals-data/archives.csv),
+[retirement](file-arrivals-data/retirement.csv),
+[readback](file-arrivals-data/archive-readback.csv).

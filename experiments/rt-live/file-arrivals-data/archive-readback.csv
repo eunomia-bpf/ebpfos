@@ -1,0 +1,27 @@
+check,item,result
+CSV from archive,arms.csv,matches pushed analysis extract
+CSV from archive,checks.csv,matches pushed analysis extract
+CSV from archive,entry-classes.csv,matches pushed analysis extract
+CSV from archive,entry-refusals.csv,matches pushed analysis extract
+CSV from archive,failure-export.csv,matches pushed analysis extract
+CSV from archive,headline.csv,matches pushed analysis extract
+CSV from archive,intake.csv,matches pushed analysis extract
+CSV from archive,live/call-counts.csv,matches pushed analysis extract
+CSV from archive,live/entry-bytes.csv,matches pushed analysis extract
+CSV from archive,live/functions.csv,matches pushed analysis extract
+CSV from archive,live/named-commands.csv,matches pushed analysis extract
+CSV from archive,live/named-outcomes.csv,matches pushed analysis extract
+CSV from archive,live/named-workload.csv,matches pushed analysis extract
+CSV from archive,live/readback.csv,matches pushed analysis extract
+CSV from archive,live/refusals.csv,matches pushed analysis extract
+CSV from archive,live/sample-attachments.csv,matches pushed analysis extract
+CSV from archive,per-call-cost.csv,matches pushed analysis extract
+exit7 control,shared named collector,correctly rejected failed workload
+KVM serials,all starts including two incomplete compiled guests,14 retained
+retained actual input,work/file-arrival-workload,readable
+retained actual input,work/workload-before-crosspage,readable
+retained actual input,work/workload-before-vmsplice,readable
+retained actual input,work/before-source.py,readable
+retained actual input,borrowed/source-vmlinux,readable
+archive SHA256,results/rt-file-arrivals-20261018-01/inputs.zip,unchanged
+archive SHA256,results/rt-file-arrivals-20261018-01/outputs.zip,unchanged

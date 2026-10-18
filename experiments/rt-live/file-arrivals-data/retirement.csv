@@ -1,0 +1,9 @@
+path,files,logical_bytes,allocated_path_bytes,pushed_commit,archive,status
+.build/rt-file-arrivals-20261018-01,2220,213800888,220073984,0698c9d66e79ab979ac65caedb51238ccf65a69c,inputs.zip,removed after checked archive and evidence push
+results/rt-file-arrivals-20261018-01/before-pipeline,459,2265202,3964928,0698c9d66e79ab979ac65caedb51238ccf65a69c,outputs.zip,removed after checked archive and evidence push
+results/rt-file-arrivals-20261018-01/pipeline,1030,2749761,6623232,0698c9d66e79ab979ac65caedb51238ccf65a69c,outputs.zip,removed after checked archive and evidence push
+results/rt-file-arrivals-20261018-01/final,29,41462,143360,0698c9d66e79ab979ac65caedb51238ccf65a69c,outputs.zip,removed after checked archive and evidence push
+results/rt-file-arrivals-20261018-01/diagnostic,29,41578,143360,0698c9d66e79ab979ac65caedb51238ccf65a69c,outputs.zip,removed after checked archive and evidence push
+results/rt-file-arrivals-20261018-01/diagnostic2,74,81827,352256,0698c9d66e79ab979ac65caedb51238ccf65a69c,outputs.zip,removed after checked archive and evidence push
+results/rt-file-arrivals-20261018-01/crosspage,74,82167,352256,0698c9d66e79ab979ac65caedb51238ccf65a69c,outputs.zip,removed after checked archive and evidence push
+results/rt-file-arrivals-20261018-01/failure-export,70,77616,335872,0698c9d66e79ab979ac65caedb51238ccf65a69c,outputs.zip,removed after checked archive and evidence push
