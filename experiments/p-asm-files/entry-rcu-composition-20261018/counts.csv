@@ -1,0 +1,2 @@
+rule,newly_verified_originals,new_whole_image_names,retained_scheduler_active_together,cold_shapes_advanced,cold_shapes_lost,host_cold_controls,host_graph_path_comparisons,kvm_native_differential_pairs,kvm_differences,negative_lifetime_controls_per_image
+verified caller RCU scope composition,0,0,12,2,0,20,375000,49152,0,14

@@ -1,0 +1,6 @@
+attempt,result,raw
+initial source patch,host compile refused wrong callback insertion; corrected before all credited runs,results/p-entry-rcu-composition-20261018/build-verifier.log.gz
+TU relink,duplicate module assembly BTF symbols; retained graph checked with bijective private line suffixes,results/p-entry-rcu-composition-20261018/final/initcall-symbols.log.gz
+first context restoration,wrong context inventory refused before boot; retained 195 requirements restored,results/p-entry-rcu-composition-20261018/image.log.gz
+first tracing test-run,8192 ENOTSUPP results; no execution/differential credit,results/p-entry-rcu-composition-20261018/control-kvm/before/context-differential.csv.gz
+first candidate cold consumer,embedded old walk refused both new positive controls; no final image credit,results/p-entry-rcu-composition-20261018/control-kvm/after/context-controls.csv.gz

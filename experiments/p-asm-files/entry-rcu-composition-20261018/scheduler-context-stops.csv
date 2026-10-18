@@ -1,0 +1,14 @@
+function,id,compiled,own_body_verdict,verifier_class,verifier_message,rc,raw
+add_wait_queue,4833,True,rejected,lock_state,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,results/wk-open-image-20261017T055349Z/batches/0011/per-function.jsonl.gz
+add_wait_queue_exclusive,4832,True,rejected,lock_state,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,results/wk-open-image-20261017T055349Z/batches/0011/per-function.jsonl.gz
+add_wait_queue_priority,4831,True,rejected,lock_state,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,results/wk-open-image-20261017T055349Z/batches/0011/per-function.jsonl.gz
+dl_cpuset_cpumask_can_shrink,4717,True,rejected,offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,-22,results/wk-open-image-20261017T055349Z/batches/0009/per-function.jsonl.gz
+finish_swait,4817,True,rejected,lock_state,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,results/wk-open-image-20261017T055349Z/batches/0010/per-function.jsonl.gz
+finish_wait,4802,True,rejected,lock_state,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,results/wk-open-image-20261017T055349Z/batches/0010/per-function.jsonl.gz
+prepare_to_swait_event,4799,True,rejected,lock_state,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,results/wk-open-image-20261017T055349Z/batches/0010/per-function.jsonl.gz
+prepare_to_swait_exclusive,4798,True,rejected,lock_state,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,results/wk-open-image-20261017T055349Z/batches/0010/per-function.jsonl.gz
+prepare_to_wait,4797,True,rejected,lock_state,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,results/wk-open-image-20261017T055349Z/batches/0010/per-function.jsonl.gz
+prepare_to_wait_event,4796,True,rejected,lock_state,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,results/wk-open-image-20261017T055349Z/batches/0010/per-function.jsonl.gz
+prepare_to_wait_exclusive,4795,True,rejected,lock_state,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,results/wk-open-image-20261017T055349Z/batches/0010/per-function.jsonl.gz
+remove_wait_queue,4794,True,rejected,lock_state,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,results/wk-open-image-20261017T055349Z/batches/0010/per-function.jsonl.gz
+swake_up_all,4789,True,rejected,lock_state,terminal effect cannot be used inside bpf_rcu_read_lock-ed region,-22,results/wk-open-image-20261017T055349Z/batches/0010/per-function.jsonl.gz

@@ -1,0 +1,13 @@
+arm,mode,pairs,differences,raw
+before,0,4096,0,results/p-entry-rcu-composition-20261018/family-kvm/before/lifetime.csv.gz
+before,1,4096,0,results/p-entry-rcu-composition-20261018/family-kvm/before/lifetime.csv.gz
+before,2,4096,0,results/p-entry-rcu-composition-20261018/family-kvm/before/lifetime.csv.gz
+before,3,4096,0,results/p-entry-rcu-composition-20261018/family-kvm/before/lifetime.csv.gz
+before,4,4096,0,results/p-entry-rcu-composition-20261018/family-kvm/before/lifetime.csv.gz
+before,5,4096,0,results/p-entry-rcu-composition-20261018/family-kvm/before/lifetime.csv.gz
+after,0,4096,0,results/p-entry-rcu-composition-20261018/retained-kvm/current/lifetime.csv.gz
+after,1,4096,0,results/p-entry-rcu-composition-20261018/retained-kvm/current/lifetime.csv.gz
+after,2,4096,0,results/p-entry-rcu-composition-20261018/retained-kvm/current/lifetime.csv.gz
+after,3,4096,0,results/p-entry-rcu-composition-20261018/retained-kvm/current/lifetime.csv.gz
+after,4,4096,0,results/p-entry-rcu-composition-20261018/retained-kvm/current/lifetime.csv.gz
+after,5,4096,0,results/p-entry-rcu-composition-20261018/retained-kvm/current/lifetime.csv.gz

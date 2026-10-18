@@ -23,7 +23,7 @@ struct bpf_prog {
  unsigned long bpf_func;
  bool jited = true;
  unsigned len = 0;
- bpf_insn insnsi[4]{};
+ bpf_insn insnsi[16]{};
 };
 static unsigned *kvmalloc_array(unsigned n, unsigned size, int) { return static_cast<unsigned *>(malloc(n * size)); }
 static bool *kvcalloc(unsigned n, unsigned size, int) { return static_cast<bool *>(calloc(n, size)); }
@@ -34,6 +34,16 @@ static void __bpf_call_base() {}
 static void arch_bpf_timed_may_goto() {}
 struct bpf_func_proto { void (*func)(); };
 static const bpf_func_proto *bpf_base_func_proto(bpf_func_id, bpf_prog *) { return nullptr; }
+struct bpf_insn_aux_data { bool rcu_call_seen = false, rcu_call_unprotected = false; };
+struct bpf_subprog_info { unsigned start = 0; bool requires_rcu = false; };
+struct bpf_verifier_env {
+ bpf_prog *prog; bpf_insn_aux_data *insn_aux_data;
+ unsigned subprog_cnt; bpf_subprog_info *subprog_info;
+};
+static bool bpf_pseudo_call(const bpf_insn *p)
+{ return p->code == (BPF_JMP | BPF_CALL) && p->src_reg == BPF_PSEUDO_CALL; }
+using u32 = unsigned;
+#include "../../../kernel/kernel/bpf/native_rcu_requirements.h"
 #include "../../../kernel/kernel/ebpfos/function_native_context.h"
 int main()
 {
@@ -42,7 +52,25 @@ int main()
  bpf_prog *graph[] = {&functions[0], &functions[1], &functions[2], &functions[3]};
  aux[0].func = graph; aux[0].func_cnt = aux[0].real_func_cnt = 4;
  unsigned checks = 0;
- auto check = [&](bool expected) { assert(entry_context(&functions[0], 200) == expected); ++checks; };
+ bpf_insn_aux_data visits[16]{};
+ auto check = [&](bool expected) {
+  bpf_prog combined{&aux[0], 0}; combined.len = 16;
+  bpf_subprog_info info[5]{};
+  // The test model stores four instruction slots per function; production
+  // uses the actual post-fixup function starts and the stock auxiliary array.
+  for (unsigned i = 0; i < 4; ++i) {
+   info[i] = {i * 4, aux[i].requires_rcu};
+   for (unsigned j = 0; j < 4; ++j) combined.insnsi[i * 4 + j] = functions[i].insnsi[j];
+  }
+  info[4].start = 16;
+  bpf_verifier_env env{&combined, visits, 4, info};
+  bpf_native_rcu_requirements(&env);
+  bool direct[4];
+  for (unsigned i = 0; i < 4; ++i) {direct[i] = aux[i].requires_rcu; aux[i].requires_rcu = info[i].requires_rcu;}
+  assert(entry_context(&functions[0], 200) == expected);
+  for (unsigned i = 0; i < 4; ++i) aux[i].requires_rcu = direct[i];
+  ++checks;
+ };
  check(true);
  // The diagnostic loader's assumption cannot contaminate an independent export.
  aux[0].requires_rcu = true; check(true);
@@ -58,5 +86,63 @@ int main()
  functions[2].insnsi[0] = { .code = BPF_JMP | BPF_CALL, .src_reg = BPF_PSEUDO_CALL, .off = 1 };
  check(true); aux[2].requires_rcu = true; check(false);
  functions[1].insnsi[0].off = 4; check(false);
+ functions[2].len = 0; functions[2].insnsi[0] = {};
+ functions[1].insnsi[0] = { .code = BPF_JMP | BPF_CALL, .src_reg = BPF_PSEUDO_CALL, .off = 2 };
+ // Every visit must be explicitly protected; unseen or one unsafe path refuses.
+ visits[4].rcu_call_seen = true; check(true);
+ visits[4].rcu_call_unprotected = true; check(false);
+ visits[4].rcu_call_seen = false; check(false);
+ visits[4].rcu_call_unprotected = false; check(false);
+ visits[4].rcu_call_seen = true;
+ // Taking an address is never a protected call, regardless of bookkeeping.
+ functions[1].insnsi[0].code = BPF_LD | BPF_DW | BPF_IMM;
+ functions[1].insnsi[0].src_reg = BPF_PSEUDO_FUNC; check(false);
+ functions[1].insnsi[0] = { .code = BPF_JMP | BPF_CALL, .src_reg = BPF_PSEUDO_CALL, .off = 2 };
+ // A protected edge can discharge the complete transitive duty.
+ aux[2].requires_rcu = false; aux[3].requires_rcu = true;
+ functions[2].len = 1;
+ functions[2].insnsi[0] = { .code = BPF_JMP | BPF_CALL, .src_reg = BPF_PSEUDO_CALL, .off = 3 }; check(true);
+ visits[4].rcu_call_unprotected = true; check(false);
+ // Reverse-order propagation reaches a fixed point, including cycles.
+ functions[3].len = 1;
+ functions[3].insnsi[0] = { .code = BPF_JMP | BPF_CALL, .src_reg = BPF_PSEUDO_CALL, .off = 2 }; check(false);
+ visits[4].rcu_call_unprotected = false; check(true);
+ aux[1].requires_rcu = true; check(false);
+ // Exhaust all three-node graphs: missing evidence, safe/unsafe direct
+ // edges and address edges. A path oracle independently visits only edges
+ // that do not discharge the incoming requirement, including cyclic graphs.
+ unsigned graphs = 0;
+ for (unsigned graph = 0; graph < 15625; ++graph) {
+  unsigned edges[3][3]{}; unsigned bits = graph;
+  for (unsigned from = 0; from < 3; ++from)
+   for (unsigned to = 0; to < 3; ++to) if (from != to) {edges[from][to] = bits % 5; bits /= 5;}
+  for (unsigned required = 0; required < 8; ++required) {
+   bpf_prog program{&aux[0], 0}; program.len = 9;
+   bpf_insn_aux_data facts[9]{}; bpf_subprog_info info[4]{};
+   for (unsigned from = 0; from < 3; ++from) {
+    info[from] = {from * 3, bool(required & (1 << from))};
+    for (unsigned to = 0; to < 3; ++to) {
+     unsigned kind = edges[from][to], slot = from * 3 + to;
+     if (!kind) continue;
+     program.insnsi[slot] = { .code = BPF_JMP | BPF_CALL, .src_reg = BPF_PSEUDO_CALL, .off = short(to) };
+     facts[slot].rcu_call_seen = kind != 1;
+     facts[slot].rcu_call_unprotected = kind == 2;
+     if (kind == 4) {program.insnsi[slot].code = BPF_LD | BPF_DW | BPF_IMM; program.insnsi[slot].src_reg = BPF_PSEUDO_FUNC;}
+    }
+   }
+   info[3].start = 9;
+   bpf_verifier_env env{&program, facts, 3, info}; bpf_native_rcu_requirements(&env);
+   for (unsigned root = 0; root < 3; ++root) {
+    bool visited[3]{}; std::vector<unsigned> pending{root}; bool needs = false;
+    for (unsigned n = 0; n < pending.size(); ++n) {
+     unsigned from = pending[n]; if (visited[from]) continue; visited[from] = true;
+     needs |= bool(required & (1 << from));
+     for (unsigned to = 0; to < 3; ++to) if (edges[from][to] && edges[from][to] != 3) pending.push_back(to);
+    }
+    assert(needs == info[root].requires_rcu); ++graphs;
+   }
+  }
+ }
+ std::cout << "native RCU graph path comparisons: " << graphs << " passed\n";
  std::cout << "native context closure: " << checks << " controls passed\n";
 }

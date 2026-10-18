@@ -1,0 +1,4 @@
+function,id,compiled,own_body_verdict,verifier_class,verifier_message,rc,raw
+find_get_task,4734,True,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),-22,results/wk-open-image-20261017T055349Z/batches/0009/per-function.jsonl.gz
+__x64_sys_sched_getscheduler,4738,True,admitted,,,0,results/wk-open-image-20261017T055349Z/batches/0009/per-function.jsonl.gz
+__x64_sys_sched_rr_get_interval,4750,True,rejected,other,R2 type=scalar expected=fp,-13,results/wk-open-image-20261017T055349Z/batches/0009/per-function.jsonl.gz
