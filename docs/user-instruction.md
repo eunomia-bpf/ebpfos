@@ -481,3 +481,7 @@ Coordinator:
 2026-10-18 coordinator (disk87%):
 
 > .build/p-native-binding-bulk-20261014 has grown to 10.4 GB. Commit what you have, then cut it down to the objects your active run reads; rebuildable intermediates go. Keep future builds under 3 GB by deleting intermediates after each phase. Then continue.
+
+> 我们现在能自由选择链接什么函数吗
+
+Coordinator: not yet as a simple operation. Linking is driven by WK's verified lists, in batches, through per-experiment runners. RT now builds one interface: give any list of function names, then link or unlink them at the next switch point. The interface checks each function (verified on the current image, has a native entry, not excluded by context) and reports a reason for every refusal. Per-process selection follows on the same interface.
