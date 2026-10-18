@@ -96,7 +96,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 15286,__kfifo_out_linear_r,lib,kernel-src/lib/kfifo.c,False,False,False,False,RT-gap-reserved-01
 15281,__kfifo_skip_r,lib,kernel-src/lib/kfifo.c,False,False,False,False,RT-gap-reserved-01
 12696,__kmem_cache_empty,mm,kernel-src/mm/slub.c,False,False,False,False,RT-batch-38
-3657,__kthread_bind_mask,kernel,kernel-src/kernel/kthread.c,False,False,False,False,RT-batch-38
+3657,__kthread_bind_mask,kernel,kernel-src/kernel/kthread.c,False,False,False,False,RT-batch-38;U-nominal-read-inputs-20261018
 3670,__kthread_parkme,kernel,kernel-src/kernel/kthread.c,False,False,False,False,RT-batch-38
 2992,__local_bh_enable_ip,kernel,kernel-src/kernel/softirq.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 7044,__migrate_enable,kernel/trace,kernel-src/include/linux/sched.h,False,False,False,False,RT-gap-reserved-01
@@ -853,7 +853,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2083,apic_send_nmi_to_offline_cpu,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/ipi.c,False,False,False,False,RT-batch-38
 2078,apic_smt_update,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/ipi.c,False,False,False,False,RT-batch-38
 1188,apply_fineibt,arch/x86/kernel,kernel-src/arch/x86/kernel/alternative.c,False,False,False,False,RT-batch-38
-3514,apply_workqueue_attrs,kernel,kernel-src/kernel/workqueue.c,False,False,False,False,RT-batch-38
+3514,apply_workqueue_attrs,kernel,kernel-src/kernel/workqueue.c,False,False,False,False,RT-batch-38;U-nominal-read-inputs-20261018
 16169,arch_acpi_add_auto_dep,drivers/acpi,kernel-src/drivers/acpi/scan.c,False,False,False,False,RT-batch-38
 1316,arch_align_stack,arch/x86/kernel,kernel-src/arch/x86/kernel/process.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 2330,arch_asym_cpu_priority,arch/x86/kernel,kernel-src/arch/x86/kernel/itmt.c,False,False,False,False,RT-batch-38
@@ -1194,6 +1194,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6579,clockevents_program_event,kernel/time,kernel-src/kernel/time/clockevents.c,False,False,True,False,RT-batch-38
 6577,clockevents_shutdown,kernel/time,kernel-src/kernel/time/clockevents.c,False,False,False,False,RT-batch-38
 6576,clockevents_switch_state,kernel/time,kernel-src/kernel/time/clockevents.c,False,False,False,False,RT-batch-38
+6578,clockevents_tick_resume,kernel/time,kernel-src/kernel/time/clockevents.c,False,False,False,False,WK-entry-inline-source
 6501,clocks_calc_max_nsecs,kernel/time,kernel-src/kernel/time/clocksource.c,False,False,False,False,RT-batch-38
 6500,clocksource_touch_watchdog,kernel/time,kernel-src/kernel/time/clocksource.c,False,False,False,False,RT-batch-38
 6482,clocksource_watchdog_kthread,kernel/time,kernel-src/kernel/time/clocksource.c,False,False,False,False,RT-batch-38
@@ -1655,6 +1656,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 13508,get_next_ino,fs,kernel-src/fs/inode.c,False,True,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 13527,get_nr_dirty_inodes,fs,kernel-src/fs/inode.c,False,True,False,False,RT-batch-38
 13525,get_nr_inodes,fs,kernel-src/fs/inode.c,False,True,False,False,RT-batch-38
+6679,get_pi_state,kernel/futex,kernel-src/kernel/futex/pi.c,False,False,False,False,WK-entry-inline-source
 4480,get_rr_interval_fair,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4603,get_rr_interval_rt,kernel/sched,kernel-src/kernel/sched/rt.c,True,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 1027,get_rtc_noop,arch/x86/kernel,kernel-src/arch/x86/kernel/x86_init.c,False,False,False,False,RT-batch-38
@@ -2755,6 +2757,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6621,tick_resume_check_broadcast,kernel/time,kernel-src/kernel/time/tick-broadcast.c,False,False,False,False,RT-batch-38
 14673,tid_fd_update_inode,fs/proc,kernel-src/fs/proc/fd.c,False,False,False,False,RT-batch-38;WK-ready-entry-round4
 6526,time64_to_tm,kernel/time,kernel-src/kernel/time/timeconv.c,False,False,False,False,RT-batch-38
+6528,timecounter_init,kernel/time,kernel-src/kernel/time/timecounter.c,False,False,False,False,WK-entry-inline-source
 6397,timekeeping_clocksource_has_base,kernel/time,kernel-src/kernel/time/timekeeping.c,False,False,False,False,RT-batch-38
 6448,timekeeping_max_deferment,kernel/time,kernel-src/kernel/time/timekeeping.c,False,False,False,False,RT-batch-38
 6447,timekeeping_valid_for_hres,kernel/time,kernel-src/kernel/time/timekeeping.c,False,False,False,False,RT-batch-38

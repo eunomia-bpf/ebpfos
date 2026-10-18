@@ -197,6 +197,7 @@ addition,clear_vm_uninitialized_flag,False,False,False,RT-batch-38,former RT2230
 addition,clockevents_program_event,False,False,True,RT-batch-38,former RT2230 headline
 addition,clockevents_shutdown,False,False,False,RT-batch-38,former RT2230 headline
 addition,clockevents_switch_state,False,False,False,RT-batch-38,former RT2230 headline
+addition,clockevents_tick_resume,False,False,False,WK-entry-inline-source,former RT2230 headline
 addition,clocksource_watchdog_kthread,False,False,False,RT-batch-38,former RT2230 headline
 addition,component_master_is_bound,False,False,False,RT-gap-batch-02,former RT2230 headline
 addition,compute_batch_value,False,False,False,RT-gap-reserved-01,former RT2230 headline
@@ -351,6 +352,7 @@ addition,get_cpu_idle_time,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cos
 addition,get_func_arg_cnt,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,get_nr_dirty_inodes,False,True,False,RT-batch-38,former RT2230 headline
 addition,get_nr_inodes,False,True,False,RT-batch-38,former RT2230 headline
+addition,get_pi_state,False,False,False,WK-entry-inline-source,former RT2230 headline
 addition,get_state_synchronize_rcu,False,False,False,RT-batch-38,former RT2230 headline
 addition,get_state_synchronize_rcu_full,False,False,False,RT-batch-38,former RT2230 headline
 addition,get_unused_fd_flags,False,True,False,RT-batch-38,former RT2230 headline
@@ -717,6 +719,7 @@ addition,tick_broadcast_enter,False,False,False,RT-gap-reserved-03,former RT2230
 addition,tick_broadcast_exit,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,tick_nohz_user_enter_prepare,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,tid_fd_update_inode,False,False,False,RT-batch-38;WK-ready-entry-round4,former RT2230 headline
+addition,timecounter_init,False,False,False,WK-entry-inline-source,former RT2230 headline
 addition,timer_delete_sync,False,False,False,RT-batch-38,former RT2230 headline
 addition,timer_delete_sync_try,False,False,False,RT-batch-38,former RT2230 headline
 addition,timer_shutdown_sync,False,False,False,RT-batch-38,former RT2230 headline

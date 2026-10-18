@@ -83,6 +83,12 @@ U-field-storage-layout-20261017,decoded_nonzero_targets,256
 U-field-storage-layout-20261017,controller_errors,0
 U-field-storage-layout-20261017,normal_restored,32
 U-field-storage-layout-20261017,failure_restored,32
+U-nominal-read-inputs-20261018,functions,2
+U-nominal-read-inputs-20261018,entry_byte_checks,20
+U-nominal-read-inputs-20261018,decoded_nonzero_targets,16
+U-nominal-read-inputs-20261018,controller_errors,0
+U-nominal-read-inputs-20261018,normal_restored,2
+U-nominal-read-inputs-20261018,failure_restored,2
 U-field-writer-spans-20261017,functions,9
 U-field-writer-spans-20261017,entry_byte_checks,90
 U-field-writer-spans-20261017,decoded_nonzero_targets,72
@@ -155,6 +161,12 @@ WK-entry-abi-refresh,decoded_nonzero_targets,40
 WK-entry-abi-refresh,controller_errors,0
 WK-entry-abi-refresh,normal_restored,5
 WK-entry-abi-refresh,failure_restored,5
+WK-entry-inline-source,functions,3
+WK-entry-inline-source,entry_byte_checks,30
+WK-entry-inline-source,decoded_nonzero_targets,24
+WK-entry-inline-source,controller_errors,0
+WK-entry-inline-source,normal_restored,3
+WK-entry-inline-source,failure_restored,3
 WK-image-registration,functions,1
 WK-image-registration,entry_byte_checks,10
 WK-image-registration,decoded_nonzero_targets,8

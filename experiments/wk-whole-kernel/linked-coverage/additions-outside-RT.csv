@@ -132,6 +132,7 @@ cache_disable,1455,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,
 cache_enable,1456,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,other module,RT-gap-batch-02
 call_depth_return_thunk,1610,kernel-src/arch/x86/include/asm/nospec-branch.h,False,False,False,other module,RT-gap-reserved-01
 cdev_put,12998,kernel-src/fs/char_dev.c,False,True,False,other module,WK-ready-entry-round4
+clockevents_tick_resume,6578,kernel-src/kernel/time/clockevents.c,False,False,False,other module,WK-entry-inline-source
 component_master_is_bound,18459,kernel-src/drivers/base/component.c,False,False,False,other module,RT-gap-batch-02
 compute_batch_value,15761,kernel-src/lib/percpu_counter.c,False,False,False,other module,RT-gap-reserved-01
 cond_tick_broadcast_enter,4560,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
@@ -233,6 +234,7 @@ generic_fill_statx_attr,13012,kernel-src/fs/stat.c,False,True,False,other module
 generic_read_dir,13922,kernel-src/fs/libfs.c,False,True,False,other module,WK-entry-abi-refresh
 get_cpu_idle_time,19892,kernel-src/drivers/cpufreq/cpufreq.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
 get_func_arg_cnt,8013,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,RT-gap-reserved-02
+get_pi_state,6679,kernel-src/kernel/futex/pi.c,False,False,False,other module,WK-entry-inline-source
 guid_gen,15196,kernel-src/lib/uuid.c,False,False,False,other module,RT-gap-reserved-02
 handle_irq_desc,5344,kernel-src/kernel/irq/irqdesc.c,False,False,False,other module,U-ownership-class-20261017
 hex_to_bin,15406,kernel-src/lib/hexdump.c,False,False,False,other module,RT-gap-reserved-02
@@ -471,6 +473,7 @@ thermal_zone_set_trips,19835,kernel-src/drivers/thermal/thermal_trip.c,False,Fal
 tick_broadcast_enter,20206,kernel-src/include/linux/tick.h,False,False,False,other module,RT-gap-reserved-03
 tick_broadcast_exit,20209,kernel-src/include/linux/tick.h,False,False,False,other module,RT-gap-reserved-03
 tick_nohz_user_enter_prepare,122,kernel-src/include/linux/tick.h,False,False,False,other module,RT-gap-reserved-03
+timecounter_init,6528,kernel-src/kernel/time/timecounter.c,False,False,False,other module,WK-entry-inline-source
 topology_is_visible,18957,kernel-src/drivers/base/topology.c,False,False,False,other module,RT-gap-batch-06
 topology_set_cpu_scale,18975,kernel-src/drivers/base/topology.c,False,False,False,other module,RT-gap-batch-06
 total_mapping_size,14450,kernel-src/fs/binfmt_elf.c,False,True,False,other module,WK-ready-entry-round4
