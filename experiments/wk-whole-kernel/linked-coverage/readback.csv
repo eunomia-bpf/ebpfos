@@ -299,6 +299,13 @@ RT-file-effects,primary_guests,3
 RT-file-effects,diagnostic_guests,0
 RT-file-effects,timing_samples,0
 RT-file-effects,native_control_rows_are_not_equivalence_proof,True
+RT-file-resize,linked_exports,16
+RT-file-resize,explicit_compiled_calls,941
+RT-file-resize,compiled_graph_checks,156
+RT-file-resize,primary_guests,3
+RT-file-resize,diagnostic_guests,0
+RT-file-resize,timing_samples,0
+RT-file-resize,native_control_rows_are_not_equivalence_proof,True
 RT-memory-shared,linked_exports,12
 RT-memory-shared,explicit_compiled_calls,796
 RT-memory-shared,compiled_graph_checks,132
