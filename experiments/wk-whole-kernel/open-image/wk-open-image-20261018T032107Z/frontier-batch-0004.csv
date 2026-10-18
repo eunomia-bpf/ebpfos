@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+4377,dequeue_task,1,admitted,0,,,,
+4378,deactivate_task,1,admitted,0,,,,
+4379,task_curr,1,admitted,0,,,,
+4380,wait_task_inactive,1,admitted,0,,,,
+4381,__do_trace_sched_wait_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4382,set_cpus_allowed_common,1,rejected,-13,other: pointer store: stored value is untrusted or expired,16,16,V
+4383,dup_user_cpus_ptr,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U
+4384,release_user_cpus_ptr,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,12,12,V
+4385,force_compatible_cpus_allowed_ptr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4386,relax_compatible_cpus_allowed_ptr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4387,sched_set_stop_task,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4388,update_rq_avg_idle,1,admitted,0,,,,
+4389,sched_ttwu_pending,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,64,64,V
+4390,call_function_single_prep_ipi,1,rejected,-13,other: pointer store: destination is not writable,19,19,V
+4391,wake_up_if_idle,1,admitted,0,,,,
+4392,cpus_equal_capacity,1,admitted,0,,,,
+4393,cpus_share_cache,1,admitted,0,,,,
+4394,cpus_share_resources,1,admitted,0,,,,
+4395,task_call_func,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4396,cpu_curr_snapshot,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),56,56,V
+4397,wake_up_state,1,admitted,0,,,,
+4398,sched_fork,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,9,9,V
+4399,__sched_fork,1,not_checked,-22,other: # is not a scalar,,2,V
+4400,sched_cgroup_fork,1,admitted,0,,,,
+4401,sched_cancel_fork,1,admitted,0,,,,
+4402,sched_post_fork,1,admitted,0,,,,
+4403,to_ratio,1,admitted,0,,,,
+4404,wake_up_new_task,1,admitted,0,,,,
+4405,__do_trace_sched_wakeup_new,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4406,splice_balance_callbacks,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),16,16,V
+4407,balance_push,1,rejected,-13,other: pointer store: destination is not writable,88,88,V
+4408,__balance_push_cpu_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4409,__balance_callbacks,1,rejected,-13,other: pointer store: destination is not writable,21,21,V
+4410,balance_callbacks,1,rejected,-13,other: pointer store: destination is not writable,18,18,V
+4411,_raw_spin_rq_lock_irqsave,1,admitted,0,,,,
+4412,schedule_tail,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,39,39,V
+4413,nr_running,1,admitted,0,,,,
+4414,nr_context_switches_cpu,1,admitted,0,,,,
+4415,nr_context_switches,1,admitted,0,,,,
+4416,nr_iowait_cpu,1,admitted,0,,,,
+4417,nr_iowait,1,admitted,0,,,,
+4418,sched_exec,1,rejected,-22,other: arg1 expected pointer to func,69,69,V
+4419,task_sched_runtime,1,admitted,0,,,,
+4420,sched_tick,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4421,do_task_dead,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,V
+4422,schedule_idle,1,admitted,0,,,,
+4423,schedule_preempt_disabled,1,admitted,0,,,,
+4424,preempt_schedule_irq,1,admitted,0,,,,
+4425,__setscheduler_class,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),17,17,V
+4426,rt_mutex_pre_schedule,1,admitted,0,,,,
+4427,rt_mutex_schedule,1,admitted,0,,,,
+4428,rt_mutex_post_schedule,1,admitted,0,,,,
+4429,rt_mutex_setprio,1,rejected,-13,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,114,114,V
+4430,__do_trace_sched_pi_setprio,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,V
+4431,preempt_model_str,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4432,io_schedule_prepare,1,admitted,0,,,,
+4433,io_schedule_finish,1,admitted,0,,,,
+4434,show_state_filter,1,rejected,-13,memory_bounds: access beyond BTF type bounds,28,28,V
+4435,init_idle,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4436,cpuset_cpumask_can_shrink,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4437,task_can_attach,1,admitted,0,,,,
+4438,set_rq_online,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,32,V
+4439,set_rq_offline,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",67,67,V
+4440,sched_cpu_activate,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",73,73,V

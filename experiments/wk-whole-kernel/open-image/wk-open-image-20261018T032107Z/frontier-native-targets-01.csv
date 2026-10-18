@@ -1,6 +1,9 @@
 callee,measured_roots_refused,owner
+__migrate_task,2,P
+select_fallback_rq,2,P
 task_rq_unlock,2,P
-__migrate_task,1,P
+__sched_setaffinity,1,P
+calc_global_load_tick,1,P
+dl_cpuset_cpumask_can_shrink,1,P
 pick_next_task_fair,1,P
 preempt_schedule_common,1,P
-select_fallback_rq,1,P
