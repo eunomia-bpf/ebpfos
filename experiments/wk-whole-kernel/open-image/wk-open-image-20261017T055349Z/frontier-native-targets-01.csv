@@ -326,6 +326,7 @@ perf_swevent_start_hrtimer,4,P
 pgdat_balanced,4,P
 pnp_build_option,4,P
 pnp_register_mem_resource,4,P
+proc_clear_tty,4,P
 ramfs_get_inode,4,P
 range_tree_clear,4,P
 range_tree_set,4,P
@@ -609,6 +610,7 @@ trace_graph_entry,3,P
 trace_pid_start,3,P
 trace_user_fault_destroy,3,P
 tracefs_get_inode,3,P
+tty_init_dev,3,P
 tty_ldisc_lock,3,P
 tty_termios_input_baud_rate,3,P
 unpin_uptr_kaddr,3,P
@@ -708,6 +710,7 @@ __kernfs_fh_to_dentry,2,P
 __kmalloc_large_noprof,2,P
 __kmem_cache_shrink,2,P
 __kthread_queue_delayed_work,2,P
+__ldsem_wake_readers,2,P
 __memblock_reserve,2,P
 __migrate_task,2,P
 __mincore_unmapped_range,2,P
@@ -718,6 +721,7 @@ __percpu_counter_compare,2,P
 __percpu_ref_switch_mode,2,P
 __perf_event_disable,2,P
 __perf_event_read_cpu,2,P
+__proc_set_tty,2,P
 __queue_map_get,2,P
 __rcu_free_sheaf_prepare,2,P
 __register_btf_kfunc_id_set,2,P
@@ -1219,6 +1223,7 @@ move_iter,2,P
 move_vma,2,P
 mp_map_gsi_to_irq,2,P
 mpparse_get_smp_config,2,P
+msleep_interruptible,2,P
 msr_event_update,2,P
 multi_cpu_stop,2,P
 n_tty_receive_buf_common,2,P
@@ -1410,16 +1415,22 @@ trigger_data_free_queued_locked,2,P
 try_one_irq,2,P
 try_to_unmap_one,2,P
 tsc_enable_sched_clock,2,P
+tty_buffer_flush,2,P
 tty_buffer_free,2,P
+tty_buffer_free_all,2,P
 tty_driver_lookup_tty,2,P
 tty_flush_works,2,P
-tty_init_dev,2,P
+tty_init_termios,2,P
 tty_kopen,2,P
 tty_ldisc_kill,2,P
 tty_ldisc_reinit,2,P
 tty_ldisc_release,2,P
 tty_lookup_driver,2,P
+tty_port_shutdown,2,P
+tty_port_tty_set,2,P
 tty_register_device_attr,2,P
+tty_register_ldisc,2,P
+tty_release,2,P
 tty_unthrottle,2,P
 tty_unthrottle_safe,2,P
 tty_write,2,P
@@ -1955,6 +1966,7 @@ alloc_groups_to_nodes,1,P
 alloc_mnt_idmap,1,P
 alloc_percpu_trace_buffer,1,P
 alloc_taint_buf,1,P
+alloc_tty_struct,1,P
 alloc_uid,1,P
 allocate_fgraph_ops,1,P
 altmap_alloc_block_buf,1,P
@@ -2396,7 +2408,11 @@ devm_resource_release,1,P
 devm_unregister_reboot_notifier,1,P
 devm_unregister_sys_off_handler,1,P
 devm_workqueue_release,1,P
+devpts_acquire,1,P
 devpts_fill_super,1,P
+devpts_new_index,1,P
+devpts_pty_kill,1,P
+devpts_pty_new,1,P
 dict_repeat,1,P
 direct_file_splice_eof,1,P
 direct_write_fallback,1,P
@@ -2946,6 +2962,7 @@ lapic_next_deadline,1,P
 lapic_update_legacy_vectors,1,P
 late_trace_init,1,P
 legacy_pm_power_off,1,P
+legacy_pty_init,1,P
 license_is_gpl_compatible,1,P
 link_create,1,P
 link_detach,1,P
@@ -3035,7 +3052,6 @@ mremap_at,1,P
 mremap_to,1,P
 mrrm_init,1,P
 mseal_apply,1,P
-msleep_interruptible,1,P
 msr_event_start,1,P
 msr_init,1,P
 mtl_get_event_constraints,1,P
@@ -3242,7 +3258,6 @@ printk_sprint,1,P
 probe_sched_switch,1,P
 probe_sched_wakeup,1,P
 proc_apply_options,1,P
-proc_clear_tty,1,P
 proc_cmdline_init,1,P
 proc_devices_init,1,P
 proc_fd_link,1,P
@@ -3270,6 +3285,10 @@ ptrace_register_breakpoint,1,P
 ptrace_report_syscall_entry,1,P
 ptrace_report_syscall_exit,1,P
 ptrace_triggered,1,P
+pty_common_install,1,P
+pty_set_lock,1,P
+pty_set_pktmode,1,P
+pty_signal,1,P
 pud_set_huge,1,P
 purge_vmap_node,1,P
 push_insn,1,P
@@ -3646,12 +3665,11 @@ trigger_data_free_init,1,P
 try_to_migrate_one,1,P
 try_wait_for_completion,1,P
 tsc_sync_check_timer_fn,1,P
-tty_buffer_flush,1,P
-tty_buffer_free_all,1,P
 tty_change_softcar,1,P
-tty_init_termios,1,P
+tty_insert_flip_string_and_push_buffer,1,P
 tty_ioctl,1,P
 tty_ldisc_deref,1,P
+tty_ldisc_flush,1,P
 tty_ldisc_hangup,1,P
 tty_ldisc_receive_buf,1,P
 tty_ldisc_restore,1,P
@@ -3661,11 +3679,11 @@ tty_lock_interruptible,1,P
 tty_mode_ioctl,1,P
 tty_open_proc_set_tty,1,P
 tty_port_block_til_ready,1,P
-tty_port_shutdown,1,P
-tty_port_tty_set,1,P
+tty_port_close_end,1,P
+tty_port_close_start,1,P
+tty_port_init,1,P
+tty_port_put,1,P
 tty_read,1,P
-tty_register_ldisc,1,P
-tty_release,1,P
 tty_reopen,1,P
 tty_save_termios,1,P
 tty_send_xchar,1,P
@@ -3681,6 +3699,7 @@ umount_check,1,P
 umwait_cpu_offline,1,P
 umwait_cpu_online,1,P
 umwait_init,1,P
+unix98_pty_init,1,P
 unknown_nmi_error,1,P
 unmark_stack_slots_iter,1,P
 unpin_folios,1,P

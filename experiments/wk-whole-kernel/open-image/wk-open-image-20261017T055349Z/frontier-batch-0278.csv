@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+17808,tty_port_shutdown,1,admitted,0,,,,
+17809,tty_port_free_xmit_buf,1,rejected,-22,other: # is not a scalar,22,22,V
+17810,tty_port_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17811,tty_port_close_start,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17812,tty_port_close_end,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17813,tty_port_close,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17814,tty_port_carrier_raised,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,8,V
+17815,tty_port_alloc_xmit_buf,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,24,24,V
+17816,__tty_port_tty_hangup,1,rejected,-22,ownership: # must be referenced or trusted,37,37,U
+17817,tty_unlock,1,admitted,0,,,,
+17818,tty_lock,1,admitted,0,,,,
+17819,tty_lock_interruptible,1,admitted,0,,,,
+17820,tty_lock_slave,1,admitted,0,,,,
+17821,tty_unlock_slave,1,admitted,0,,,,
+17822,tty_set_lock_subclass,1,admitted,0,,,,
+17823,__init_ldsem,1,admitted,0,,,,
+17824,ldsem_down_read,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',10,10,V
+17825,__ldsem_wake,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17826,__ldsem_wake_readers,1,rejected,-13,memory_bounds: access beyond BTF type bounds,40,40,V
+17827,ldsem_down_read_trylock,1,admitted,0,,,,
+17828,ldsem_down_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17829,ldsem_up_read,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',7,7,V
+17830,ldsem_wake,1,admitted,0,,,,
+17831,ldsem_up_write,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',10,10,V
+17832,tty_termios_input_baud_rate,1,admitted,0,,,,
+17833,tty_termios_encode_baud_rate,1,admitted,0,,,,
+17834,tty_termios_baud_rate,1,admitted,0,,,,
+17835,tty_encode_baud_rate,1,admitted,0,,,,
+17836,tty_get_pgrp,1,rejected,-13,other: pointer store: destination is not writable,17,17,V
+17837,tty_check_change,1,admitted,0,,,,
+17838,__tty_check_change,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17839,get_current_tty,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+17840,proc_clear_tty,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+17841,tty_open_proc_set_tty,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17842,__proc_set_tty,1,rejected,-22,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,15,15,U
+17843,session_clear_tty,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17844,tty_signal_session_leader,1,rejected,-13,memory_bounds: access beyond BTF type bounds,44,44,V
+17845,disassociate_ctty,1,rejected,-22,ownership: # must be referenced or trusted,72,72,U
+17846,no_tty,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17847,tty_jobctrl_ioctl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17848,n_null_exit,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,12,12,V
+17849,n_null_read,1,admitted,0,,,,
+17850,n_null_write,1,admitted,0,,,,
+17851,__initstub__kmod_n_null__317_44_n_null_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17852,__initstub__kmod_pty__360_923_pty_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17853,legacy_pty_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17854,unix98_pty_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17855,ptmx_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17856,pts_unix98_lookup,1,admitted,0,,,,
+17857,pty_unix98_install,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17858,pty_unix98_remove,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',23,23,V
+17859,pty_open,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',65,65,V
+17860,pty_close,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17861,pty_cleanup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17862,pty_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17863,pty_write_room,1,admitted,0,,,,
+17864,pty_set_termios,1,rejected,-22,ownership: # must be referenced or trusted,77,77,U
+17865,pty_unthrottle,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,9,9,V
+17866,pty_stop,1,rejected,-22,ownership: # must be referenced or trusted,38,38,U
+17867,pty_start,1,rejected,-22,ownership: # must be referenced or trusted,38,38,U
+17868,pty_flush_buffer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17869,pty_common_install,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17870,ptm_unix98_lookup,1,admitted,0,,,,
+17871,pty_unix98_ioctl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
