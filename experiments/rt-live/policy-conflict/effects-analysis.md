@@ -81,3 +81,5 @@ naming date differs from its declared/frozen UTC records on 2026-10-18.
 recipes; `outputs.zip` retains all raw observations and commands; `pilot.zip`
 retains the excluded native pilot. Expanded duplicates retire after push;
 canonical objects and the two reusable RT roots remain.
+
+After `25a0b4af7` was pushed, [retirement](effects-data/retirement.csv) removed 200 completed raw/build files (117,293,056 allocated bytes). Inventory and retained hashes were saved before deletion. No active readers or foreign files were removed; all 12 retained paths, including six CRC-checked archives, canonical component artifacts and both image files, remain identical. Expanded raw citations above are historical; complete replay archives remain and there are two RT build roots.
