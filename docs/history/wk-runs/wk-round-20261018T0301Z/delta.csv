@@ -1,0 +1,9 @@
+change,new_linked,new_witness,id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources
+linked addition,1,0,18628,__device_links_supplier_defer_sync,drivers/base,kernel-src/drivers/base/core.c,False,False,False,False,RT-gap-batch-01
+execution witness,0,1,2778,__x64_sys_personality,kernel,kernel-src/kernel/exec_domain.c,False,False,False,True,RT-batch-38;RT-personality
+linked addition,1,0,18849,arch_register_cpu,drivers/base,kernel-src/drivers/base/cpu.c,False,False,False,False,RT-gap-batch-01
+linked addition,1,0,1638,arch_scale_cpu_capacity,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/aperfmperf.c,False,False,False,False,RT-gap-batch-01
+linked addition,1,0,19413,atkbd_attr_is_visible,drivers/input/keyboard,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,False,RT-gap-batch-01
+linked addition,1,0,20146,atom_get_val,drivers/cpufreq,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,False,RT-gap-batch-01
+linked addition,1,0,5309,prb_first_valid_seq,kernel/printk,kernel-src/kernel/printk/printk_ringbuffer.c,False,False,False,False,P-sibling-parameter-contracts-20261018
+linked addition,1,1,5310,prb_next_seq,kernel/printk,kernel-src/kernel/printk/printk_ringbuffer.c,False,False,False,True,P-sibling-parameter-contracts-20261018

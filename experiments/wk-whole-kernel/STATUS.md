@@ -17,17 +17,15 @@ Secondary cuts (intersections of the whole-image union):
 
 Per-process:[15-export/two-group task-field policy](../rt-live/personality-analysis.md);[ledger readback](../../docs/history/wk-runs/wk-resident-personality-20261018/analysis.md):25 graphs,266 personality calls,+1 witnessed name,0new links. Memory specialization below. **PoC8 stopped/unaccepted** ([gaps](../eval/agent-evolution/acceptance/analysis.md)).
 
-Earlier [SQLite agent loop](../eval/sqlite-agent-loop/analysis.md):scan6.7–7.7% faster,lookup22.9–25×slower;4 priced rejections after qualification. RT's separate [conflicting policies](../rt-live/policy-conflict/analysis.md):5.58%/6.35% pair benefit.
-
-Earlier [pipe/exec trials](../eval/pipe-exec-global/analysis.md):exec0.981×/1.004×native;4 priced rejections. Pipe has zero compiled hits:caller inlines it. Inner per-process publication remains ENOENT.
-
-[Accounting agent loop](../eval/accounting-agent-loop/analysis.md):benchmark27.8–36.1% faster than unchanged compiled code,**1.1–2.5% slower than native**;BusyBox no gain.4/4 rejections,600 future jobs native;400608 counted application calls,0new names.
+Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe-exec-global/analysis.md),[accounting](../eval/accounting-agent-loop/analysis.md):4 rejections each;pipe0compiled hits;accounting1.1–2.5%slower than native. Inner per-process publication remains ENOENT. RT's [conflicting policies](../rt-live/policy-conflict/analysis.md):5.58%/6.35%pair benefit.
 
 [Memory per-process specialization](../eval/mmap-offset-specialization/analysis.md):4 KVM boots/600 SQLite jobs,100642 compiled calls,zero peer/native hits. SQLite1.1% faster forward/1.7%slower reverse;**no repeatable gain**. Common static-alloca repair passes11 host tests;all6 graphs retire,0new names.
 
 [Memory-policy agent loop](../eval/crypto-agent-loop/analysis.md):984 libsodium jobs;unlocked36.5%/40.8%faster than matched native,2keeps;locked2rejections.200 future jobs proposed/200native. Guest-only qualification paid;end-to-end payback unproved. Global switch API1.38ms/restore40.8ms;pause/binding unmeasured,0new names.
 
 [File/pipe costs](../eval/dup3-entry-costs/analysis.md):unchanged task-view dup3 1.038–1.091×native(pipe),1.061–1.731×(file);both copy orders retained. Select/restore APIs4.545/4.085µs medians;pause/binding unmeasured. Direct pricing stopped:published graphs remain after native restoration/close.0new names.
+
+[Round delta](../../docs/history/wk-runs/wk-round-20261018T0301Z/analysis.md):**+7linked**(RT arrival5,P printk2),+2witnesses(personality,prb_next_seq). Secondary linked cuts unchanged;full source runs in CSV.
 
 Open-boundary whole image: **4,327 own admitted /10,964 compiled /20,736 completed of20,965**;229 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
