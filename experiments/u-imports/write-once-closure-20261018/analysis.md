@@ -129,3 +129,11 @@ The archives retain failed/corrected source scopes,actual verifier receipts,
 frontend/control sources and native/compiled differentials;direct compressed
 source/object/authority/terminal handoffs for all three admissions remain
 available. [Archive sizes and checksums](archives.csv).
+
+After archive record1a0a0226b was pushed,full archive/live comparison again
+checks all10,207 members. Retirement removes only U's10,184 scratch/raw files
+and links:323,207,359 logical bytes (352,329,728 allocated file bytes). Both
+compressed archives and12 direct admitted handoffs remain;zero U build trees;
+foreign/canonical removals0. Thirteen post-deletion checks replay paired
+admissions,entry refusals,source/configuration and native/BPF receipts from
+the archives. [Removal accounting](retirement.csv),[replayed checks](post-retirement.csv).

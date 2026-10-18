@@ -1,0 +1,9 @@
+metric,value
+archive_commit,1a0a0226be2b556701af95a394c246a538edd612
+archive_live_members_checked,10207
+removed_files,10184
+removed_logical_bytes,323207359
+removed_allocated_bytes,352329728
+retained_handoffs,12
+U_builds,0
+foreign_or_canonical_removed,0
