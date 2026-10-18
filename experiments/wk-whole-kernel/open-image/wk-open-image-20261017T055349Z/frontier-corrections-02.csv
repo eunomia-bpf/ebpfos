@@ -407,3 +407,16 @@ __device_attach_async_helper,18752,"native-boundary: native inline get_current i
 __initstub__kmod_dd__338_371_deferred_probe_initcall7,18753,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__flush_work
 __device_set_driver_override,18755,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kstrndup
 driver_detach,18763,"native-boundary: native inline arch_atomic_fetch_add in driver_detach: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,driver_allows_async_probing
+driver_set_override,18768,"native-boundary: native inline get_current in driver_set_override: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,kstrndup
+driver_remove_file,18769,native-boundary,native-boundary: outside original function lacks a checked native binding,kernfs_remove_by_name_ns
+class_remove_file_ns,18779,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kernfs_remove_by_name_ns
+class_destroy,18795,native-boundary,native-boundary: outside original function lacks a checked native binding,class_unregister
+class_create,18797,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,class_create_release;class_register
+class_compat_remove_link,18800,native-boundary,native-boundary: outside original function lacks a checked native binding,kernfs_remove_by_name_ns
+platform_irq_count,18805,native-boundary,native-boundary: outside original function lacks a checked native binding,platform_get_irq_affinity
+platform_get_irq_optional,18810,native-boundary,native-boundary: outside original function lacks a checked native binding,platform_get_irq_affinity
+platform_get_irq_byname_optional,18811,native-boundary,native-boundary: outside original function lacks a checked native binding,__platform_get_irq_byname
+__platform_get_irq_byname,18812,native-boundary,native-boundary: outside original function lacks a checked native binding,fwnode_irq_get_byname;platform_get_resource_byname
+platform_find_device_by_driver,18815,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__platform_match;bus_find_device
+platform_uevent,18818,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,add_uevent_var
+platform_device_del,18830,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,release_resource
