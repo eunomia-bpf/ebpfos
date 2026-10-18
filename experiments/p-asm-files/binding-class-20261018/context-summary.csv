@@ -1,0 +1,16 @@
+metric,value
+actual_registration_checks_added,4204
+complete_source_requirements,4394
+public_catalog_sleep_requirements_added,4355
+public_existing_rcu_requirements_restored,2
+public_existing_release_requirement_restored,1
+affected_loader_objects,332
+affected_native_boundaries,324
+old_body_admissions,90
+new_body_admissions,90
+provisional_joint,194
+safe_joint,143
+withdrawn,51
+native_and_BTF_bytes_unchanged,True
+hot_instructions_added,0
+host_controls,50

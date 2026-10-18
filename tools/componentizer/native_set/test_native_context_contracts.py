@@ -21,6 +21,10 @@ __attribute__((noinline)) long source_fault(long x) {might_fault();return x+1;}
 long source_forward(long x) {return source_fault(x);}
 long source_sleep(long x) {might_sleep();return x+3;}
 long source_atomic(long x) {return x^42;}
+long native_sleep_copy(long x) {return x+3;}
+long native_rcu_copy(long x) {return x;}
+__attribute__((noinline)) long native_contract_leaf(long x) {return x+7;}
+long native_contract_forward(long x) {return native_contract_leaf(x);}
 long source_conditional(long x) {might_sleep_if(x);return x;}
 long source_locked(long x) {lockdep_assert_held(x);return x;}
 long source_user(const char __attribute__((btf_type_tag("user"))) *p) {return p!=0;}
@@ -89,6 +93,27 @@ names=['source_fault','source_forward','source_sleep','source_atomic','source_co
 def infer(label,definition=w/'base.def',facts=w/'source.json',expected=4):
  args=[a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',definition,w/'native.bc',w/(label+'.def'),w/(label+'.json'),facts];run(args);r=json.loads((w/(label+'.json')).read_text());check(label,r['added_sleepable']==expected);return r
 r=infer('inferred');check('source call chain propagates duty',{x['function']for x in r['functions']if x['add_sleepable']}=={'source_fault','source_forward','source_sleep','source_implicit_sleep'})
+(w/'alias.def').write_text('NATIVE_FUNCTION(source_sleep, native_sleep_copy, KF_DESTRUCTIVE)\nNATIVE_FUNCTION(native_rcu_copy, native_rcu_copy, KF_DESTRUCTIVE)\nNATIVE_ALIAS(source_rcu, native_rcu_copy)\n')
+run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',w/'alias.def','-',w/'alias-out.def',w/'alias.json',w/'source.json'])
+alias=json.loads((w/'alias.json').read_text())
+check('physical ABI aliases retain their source sleepability',alias['added_sleepable']==1 and any(x['function']=='native_sleep_copy'and x['require_sleepable']for x in alias['required_contexts']))
+check('source aliases retain RCU duties without granting pointer kinds',alias['added_rcu_protected']==1 and any(x['function']=='native_rcu_copy'and x['require_rcu_protected']for x in alias['required_contexts']))
+(w/'registration-only.def').write_text('NATIVE_FUNCTION(native_sleep_copy, native_sleep_copy, 0)\n')
+run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',w/'registration-only.def','-',w/'composed-source.def',w/'composed-source.json',w/'source.json','--source-catalog='+str(w/'alias.def')])
+check('compiler-selected origins compose with a full registration catalog',json.loads((w/'composed-source.json').read_text())['added_sleepable']==1 and (w/'composed-source.def').read_text().count('NATIVE_FUNCTION(')==1)
+run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',w/'composed-source.def','-',w/'composed-repeat.def',w/'composed-repeat.json',w/'source.json','--source-catalog='+str(w/'alias.def')])
+check('composed source contracts reach a stable fixed point',json.loads((w/'composed-repeat.json').read_text())['added_sleepable']==0 and (w/'composed-repeat.def').read_bytes()==(w/'composed-source.def').read_bytes())
+(w/'known-context.def').write_text('NATIVE_FUNCTION(source_sleep, native_sleep_copy, KF_SLEEPABLE | KF_RCU_PROTECTED | KF_RELEASE)\n')
+(w/'known-registration.def').write_text('NATIVE_FUNCTION(native_sleep_copy, native_sleep_copy, 0)\nNATIVE_FUNCTION(source_sleep, source_sleep, 0)\n')
+(w/'empty-source.json').write_text('[]')
+run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',w/'known-registration.def','-',w/'known-context-out.def',w/'known-context.json',w/'empty-source.json','--effects=sleep','--source-catalog='+str(w/'known-context.def')])
+known=json.loads((w/'known-context.json').read_text());named={x['function']:x for x in known['required_contexts']}
+check('selected existing requirements survive effect selection',named['native_sleep_copy']['require_sleepable'] and named['native_sleep_copy']['require_rcu_protected'] and named['native_sleep_copy']['require_release'])
+check('reference release is not propagated across source aliases',not named['source_sleep']['require_release'] and known['inherited_release']==1)
+(w/'existing-context.def').write_text('NATIVE_FUNCTION(native_contract_leaf, native_contract_leaf, KF_SLEEPABLE)\nNATIVE_FUNCTION(native_contract_forward, native_contract_forward, 0)\n')
+run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',w/'existing-context.def','-',w/'existing-context-out.def',w/'existing-context.json',w/'source.json'])
+existing=json.loads((w/'existing-context.json').read_text())
+check('native call graphs compose previously registered sleepability',existing['added_sleepable']==1 and any(x['function']=='native_contract_forward'and x['require_sleepable']for x in existing['required_contexts']))
 run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',w/'base.def','-',w/'no-census.def',w/'no-census.json',w/'source.json'])
 check('native construction retains complete requirements without a caller census',(w/'no-census.def').read_bytes()==(w/'inferred.def').read_bytes() and json.loads((w/'no-census.json').read_text())['required_contexts']==r['required_contexts'])
 check('omitted caller census does not invent compiled callers',not json.loads((w/'no-census.json').read_text())['compiled_contexts'] and not json.loads((w/'no-census.json').read_text())['linked_boundaries'])

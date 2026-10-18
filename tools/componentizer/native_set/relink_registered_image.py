@@ -13,6 +13,7 @@ import re
 import shlex
 import struct
 import subprocess
+import shutil
 
 
 def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_globals=True, storage_btf=None,
@@ -63,10 +64,51 @@ def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_glob
     return prefix + "if target: raise SystemExit(subprocess.call(" + command + "))\n"
 
 
+def package_boot_image(base, source, output, run, saved, dependencies):
+    """Package a linked ELF with Linux's retained compression/header tools."""
+    boot = output / "arch/x86/boot"
+    compressed = boot / "compressed"
+    compressed.mkdir(parents=True)
+    run("compression-input", ["llvm-objcopy-18", "-R", ".comment", "-S", output / "vmlinux", compressed / "vmlinux.bin"])
+    data = (compressed / "vmlinux.bin").read_bytes()
+    packed = run("linux-xz", ["sh", source / "scripts/xz_wrap.sh"],
+                 env={**os.environ, "XZ": "xz", "SRCARCH": "x86"}, data=data)
+    (compressed / "vmlinux.bin.xz").write_bytes(packed + struct.pack("<I", len(data)))
+    (compressed / "piggy.S").write_bytes(run("linux-mkpiggy", [base / "arch/x86/boot/compressed/mkpiggy", "arch/x86/boot/compressed/vmlinux.bin.xz"]))
+    command = dependencies(saved("arch/x86/boot/compressed/.piggy.o.cmd"))
+    command[command.index("-o") + 1] = str(compressed / "piggy.o")
+    command[-1] = str(compressed / "piggy.S")
+    run("linux-piggy-object", command)
+    for label, path, preserved in (
+        ("linux-boot-link", "arch/x86/boot/compressed/.vmlinux.cmd", {"arch/x86/boot/compressed/piggy.o", "arch/x86/boot/compressed/vmlinux"}),
+        ("linux-setup-link", "arch/x86/boot/.setup.elf.cmd", {"arch/x86/boot/header.o", "arch/x86/boot/setup.elf"}),
+    ):
+        command = [str(base / item) if item.startswith("arch/") and item not in preserved else item for item in saved(path)]
+        if label == "linux-setup-link":
+            symbols = run("linux-zoffset-symbols", ["llvm-nm-18", compressed / "vmlinux"]).decode()
+            offsets = []
+            for line in symbols.splitlines():
+                match = re.fullmatch(r"([0-9a-fA-F]+) [a-zA-Z] (startup_32|efi.._stub_entry|efi(?:32)?_pe_entry|input_data|kernel_info|_end|_ehead|_text|_e?data|_e?sbat|z_.*)", line)
+                if match:
+                    offsets.append("#define ZO_" + match[2] + " 0x" + match[1])
+            (boot / "zoffset.h").write_text("\n".join(offsets) + "\n")
+            header = dependencies(saved("arch/x86/boot/.header.o.cmd"))
+            header.insert(1, "-I" + str(boot))
+            header[header.index("-o") + 1] = str(boot / "header.o")
+            run("linux-header-object", header)
+        run(label, command)
+    run("linux-boot-binary", ["llvm-objcopy-18", "-O", "binary", "-R", ".note", "-R", ".comment", "-S", compressed / "vmlinux", boot / "vmlinux.bin"])
+    run("linux-setup-binary", ["llvm-objcopy-18", "-O", "binary", boot / "setup.elf", boot / "setup.bin"])
+    setup = (boot / "setup.bin").read_bytes()
+    (boot / "bzImage").write_bytes(setup + b"\0" * (-len(setup) % 4096) + (boot / "vmlinux.bin").read_bytes())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("base", "source", "native-set", "output", "raw"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--context-only-from", type=Path,
+                        help="Repackage an owned linked image after adding stock context checks; keep native code and BTF unchanged")
     parser.add_argument("--pahole", type=Path,
                         help="DWARF encoder, required unless reusing linked BTF")
     parser.add_argument("--archive", type=Path,
@@ -134,7 +176,7 @@ def main():
         parser.error("btf-source requires machine-object")
     if (args.native_body_ir or args.native_reference_ir) and not args.machine_object:
         parser.error("native IR contracts require the unchanged machine-object")
-    if args.btf_source is None and args.pahole is None:
+    if args.btf_source is None and args.pahole is None and args.context_only_from is None:
         parser.error("pahole is required without btf-source")
     if args.machine_object and (args.replacement or args.extra_object or args.prototype_set or args.checked_dispatch):
         parser.error("unchanged machine-object mode cannot replace native objects")
@@ -169,6 +211,30 @@ def main():
                 if item.startswith("-I") and len(item)>2 and not Path(item[2:]).is_absolute()
                 else item).replace(original_source, str(source)) for item in command
                 if not item.startswith(("-Wp,-MMD,", "-Wp,-MD,", "-Wp,-MT,"))]
+
+    if args.context_only_from:
+        if not args.native_context_contracts or args.source_context_effects:
+            parser.error("context-only-from requires precomputed native-context-contracts")
+        original = args.context_only_from.resolve()
+        shutil.copyfile(original / "vmlinux", output / "vmlinux")
+        for name in ("include", ".config"):
+            retained = original / name if (original / name).exists() else base / name
+            (output / name).symlink_to(retained, target_is_directory=retained.is_dir())
+        encoder = output / "apply-context-flags"
+        flags = shlex.split(subprocess.check_output(
+            ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "object"], text=True))
+        run("native-context-tool", ["clang++-18", *flags, "-O1", "-std=c++17",
+            "-I" + str(source / "tools/lib"), Path(__file__).resolve().with_name("apply_context_flags.cpp"),
+            "-l:libbpf.so.1", "-lelf", "-lz", "-o", encoder])
+        run("native-context-flags", [encoder, output / "vmlinux",
+            args.native_context_contracts.resolve(), output / "native-context-flags.json"])
+        registry = output / "native-list/linux/ebpfos_native_set.def"
+        registry.parent.mkdir(parents=True)
+        registry.write_bytes(args.native_set.read_bytes())
+        package_boot_image(base, source, output, run, saved, dependencies)
+        with gzip.open(raw / "native-link-script.py.gz", "wb") as stream:
+            stream.write(Path(__file__).read_bytes())
+        return
 
     for name in ("include", ".config", "scripts", "tools"):
         (output / name).symlink_to(base / name, target_is_directory=(base / name).is_dir())
@@ -389,7 +455,7 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
     run("linux-final-link", [source / "scripts/link-vmlinux.sh", "ld.lld-18 --threads=1",
                             "-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack",
                             "-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn", "vmlinux.unstripped"], env=environment)
-    context_source = args.native_context_contracts
+    context_source = args.native_context_contracts.resolve() if args.native_context_contracts else None
     reference_ir = args.native_reference_ir or args.native_body_ir
     effective_registry = args.native_set
     if args.source_context_effects:
@@ -457,41 +523,7 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
         "vmlinux.unstripped"])
     run("linux-vmlinux", ["llvm-objcopy-18", "--set-section-flags", ".modinfo=noload", "vmlinux.unstripped", "vmlinux"])
     run("linux-strip-modinfo", ["llvm-objcopy-18", "--remove-section=.modinfo", "-w", "--strip-unneeded-symbol=__mod_device_table__*", "vmlinux"])
-    boot = output / "arch/x86/boot"
-    compressed = boot / "compressed"
-    compressed.mkdir(parents=True)
-    run("compression-input", ["llvm-objcopy-18", "-R", ".comment", "-S", output / "vmlinux", compressed / "vmlinux.bin"])
-    data = (compressed / "vmlinux.bin").read_bytes()
-    packed = run("linux-xz", ["sh", source / "scripts/xz_wrap.sh"],
-                 env={**os.environ, "XZ": "xz", "SRCARCH": "x86"}, data=data)
-    (compressed / "vmlinux.bin.xz").write_bytes(packed + struct.pack("<I", len(data)))
-    (compressed / "piggy.S").write_bytes(run("linux-mkpiggy", [base / "arch/x86/boot/compressed/mkpiggy", "arch/x86/boot/compressed/vmlinux.bin.xz"]))
-    command = dependencies(saved("arch/x86/boot/compressed/.piggy.o.cmd"))
-    command[command.index("-o") + 1] = str(compressed / "piggy.o")
-    command[-1] = str(compressed / "piggy.S")
-    run("linux-piggy-object", command)
-    for label, path, preserved in (
-        ("linux-boot-link", "arch/x86/boot/compressed/.vmlinux.cmd", {"arch/x86/boot/compressed/piggy.o", "arch/x86/boot/compressed/vmlinux"}),
-        ("linux-setup-link", "arch/x86/boot/.setup.elf.cmd", {"arch/x86/boot/header.o", "arch/x86/boot/setup.elf"}),
-    ):
-        command = [str(base / item) if item.startswith("arch/") and item not in preserved else item for item in saved(path)]
-        if label == "linux-setup-link":
-            symbols = run("linux-zoffset-symbols", ["llvm-nm-18", compressed / "vmlinux"]).decode()
-            offsets = []
-            for line in symbols.splitlines():
-                match = re.fullmatch(r"([0-9a-fA-F]+) [a-zA-Z] (startup_32|efi.._stub_entry|efi(?:32)?_pe_entry|input_data|kernel_info|_end|_ehead|_text|_e?data|_e?sbat|z_.*)", line)
-                if match:
-                    offsets.append("#define ZO_" + match[2] + " 0x" + match[1])
-            (boot / "zoffset.h").write_text("\n".join(offsets) + "\n")
-            header = dependencies(saved("arch/x86/boot/.header.o.cmd"))
-            header.insert(1, "-I" + str(boot))
-            header[header.index("-o") + 1] = str(boot / "header.o")
-            run("linux-header-object", header)
-        run(label, command)
-    run("linux-boot-binary", ["llvm-objcopy-18", "-O", "binary", "-R", ".note", "-R", ".comment", "-S", compressed / "vmlinux", boot / "vmlinux.bin"])
-    run("linux-setup-binary", ["llvm-objcopy-18", "-O", "binary", boot / "setup.elf", boot / "setup.bin"])
-    setup = (boot / "setup.bin").read_bytes()
-    (boot / "bzImage").write_bytes(setup + b"\0" * (-len(setup) % 4096) + (boot / "vmlinux.bin").read_bytes())
+    package_boot_image(base, source, output, run, saved, dependencies)
     with gzip.open(raw / "native-link-script.py.gz", "wb") as stream:
         stream.write(Path(__file__).read_bytes())
 

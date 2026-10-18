@@ -1,0 +1,290 @@
+function,status,stage,reason
+__UNIQUE_ID_nvidia_force_enable_hpet_383,emitted,,
+__UNIQUE_ID_nvidia_force_enable_hpet_381,emitted,,
+__UNIQUE_ID_nvidia_force_enable_hpet_385,emitted,,
+__UNIQUE_ID_nvidia_force_enable_hpet_379,emitted,,
+__UNIQUE_ID_nvidia_force_enable_hpet_387,emitted,,
+__UNIQUE_ID_nvidia_force_enable_hpet_389,emitted,,
+__UNIQUE_ID_nvidia_force_enable_hpet_393,emitted,,
+__UNIQUE_ID_nvidia_force_enable_hpet_391,emitted,,
+__UNIQUE_ID_nvidia_force_enable_hpet_395,emitted,,
+__UNIQUE_ID_nvidia_force_enable_hpet_397,emitted,,
+__UNIQUE_ID_nvidia_force_enable_hpet_399,emitted,,
+__UNIQUE_ID_old_ich_force_enable_hpet_367,emitted,,
+__UNIQUE_ID_old_ich_force_enable_hpet_369,emitted,,
+__UNIQUE_ID_old_ich_force_enable_hpet_user_357,emitted,,
+__UNIQUE_ID_old_ich_force_enable_hpet_user_359,emitted,,
+__UNIQUE_ID_old_ich_force_enable_hpet_user_361,emitted,,
+__UNIQUE_ID_old_ich_force_enable_hpet_user_363,emitted,,
+__UNIQUE_ID_old_ich_force_enable_hpet_user_365,emitted,,
+__UNIQUE_ID_vt8237_force_enable_hpet_371,emitted,,
+__UNIQUE_ID_vt8237_force_enable_hpet_373,emitted,,
+__clockevents_update_freq,emitted,,
+__UNIQUE_ID_vt8237_force_enable_hpet_375,emitted,,
+__cpa_flush_all,emitted,,
+__cpa_flush_tlb,native,emit,native-entry: emitted_native_contract_argument_0
+__cpuhp_remove_state,emitted,,
+__cpuhp_state_add_instance,emitted,,
+__die,emitted,,
+__dma_need_sync,emitted,,
+__execute_only_pkey,emitted,,
+__futex_wake_mark,emitted,,
+__getparam_dl,emitted,,
+__initstub__kmod_apic__613_2679_lapic_insert_resource7,native,emit,native-entry: outside_live_core_text
+__initstub__kmod_i8237__162_80_i8237A_init_ops6,native,emit,native-entry: outside_live_core_text
+__initstub__kmod_i8259__319_455_i8259A_init_ops6,native,emit,native-entry: outside_live_core_text
+__initstub__kmod_io_apic__392_2342_ioapic_init_ops6,native,emit,native-entry: outside_live_core_text
+__initstub__kmod_timekeeping__393_2245_timekeeping_init_ops6,native,emit,native-entry: outside_live_core_text
+__initstub__kmod_pid__670_877_pid_namespace_sysctl_init4,native,emit,native-entry: outside_live_core_text
+__lapic_update_tsc_freq,emitted,,
+__note_gp_changes,emitted,,
+__put_task_struct_rcu_cb,native,emit,native-entry: emitted_native_contract_argument_0
+__queue_delayed_work,emitted,,
+__rt_mutex_futex_trylock,emitted,,
+__set_pte_vaddr,native,emit,emit: 1
+__rt_mutex_futex_unlock,emitted,,
+__spurious_interrupt,emitted,,
+__swiotlb_sync_single_for_cpu,emitted,,
+__swiotlb_sync_single_for_device,emitted,,
+__sysvec_call_function,emitted,,
+__switch_to_xtra,emitted,,
+__sysvec_irq_work,emitted,,
+__x64_sys_getpgrp,native,emit,emit: 1
+__sysvec_spurious_apic_interrupt,emitted,,
+__x64_sys_getpgid,emitted,,
+__x64_sys_sched_yield,native,emit,emit: 1
+__x64_sys_setfsgid,emitted,,
+__x64_sys_setgid,emitted,,
+__x64_sys_setfsuid,emitted,,
+__x64_sys_setregid,emitted,,
+__x64_sys_setresgid,emitted,,
+__x64_sys_setsid,native,emit,emit: 1
+__x64_sys_setresuid,emitted,,
+__x64_sys_setreuid,emitted,,
+__x64_sys_stime,native,emit,emit: 1
+__x64_sys_settimeofday,emitted,,
+__x64_sys_setuid,emitted,,
+__x64_sys_tgkill,emitted,,
+__x64_sys_tkill,emitted,,
+account_process_tick,emitted,,
+account_system_time,emitted,,
+adl_hw_config,emitted,,
+alarm_cancel,emitted,,
+alarmtimer_enqueue,emitted,,
+amd_detect_prefcore,emitted,,
+amd_event_sysfs_show,emitted,,
+amd_get_highest_perf,emitted,,
+amd_pmu_disable_all,emitted,,
+amd_pmu_enable_all,emitted,,
+amd_pmu_lbr_sched_task,emitted,,
+amd_pmu_enable_event,emitted,,
+amd_pmu_v2_disable_all,emitted,,
+amd_pmu_v2_enable_all,emitted,,
+apic_soft_disable,emitted,,
+arch_cpu_rescan_dead_smt_siblings,emitted,,
+arch_freq_get_on_cpu,emitted,,
+arch_prctl_spec_ctrl_set,emitted,,
+arch_smt_update,native,emit,native-entry: no_entry_trace_site
+arl_h_hw_config,emitted,,
+arl_h_latency_data,emitted,,
+bad_area_nosemaphore,emitted,,
+balance_dl,emitted,,
+balance_rt,emitted,,
+bpf_iter_ksym_seq_show,emitted,,
+bpf_iter_ksym_seq_stop,emitted,,
+branch_type_fused,emitted,,
+cacheinfo_amd_init_llc_id,native,native-boundary,native-boundary: -6
+c_next,native,emit,emit: 1
+bts_event_del,emitted,,
+bts_event_destroy,emitted,,
+clockevents_config_and_register,emitted,,
+clockevents_update_freq,emitted,,
+clocksource_unregister,emitted,,
+console_call_setup,emitted,,
+core_pmu_enable_event,emitted,,
+console_resume,emitted,,
+cpc_read_ffh,emitted,,
+core_pmu_hw_config,emitted,,
+cpufreq_register_tsc_scaling,native,emit,emit: 1
+cpu_latency_qos_add_request,emitted,,
+cpu_latency_qos_update_request,emitted,,
+cpu_startup_entry,emitted,,
+cyc2ns_init_boot_cpu,native,emit,native-entry: outside_live_core_text
+default_do_nmi,native,emit,native-entry: no_entry_trace_site
+default_idle_call,native,emit,native-entry: no_entry_trace_site
+cpumask_store,emitted,,
+defer_console_output,emitted,,
+dequeue_task_dl,emitted,,
+devmem_is_allowed,emitted,,
+die,emitted,,
+die_addr,emitted,,
+disable_local_APIC,emitted,,
+disable_percpu_nmi,emitted,,
+dma_direct_max_mapping_size,emitted,,
+dma_get_required_mask,emitted,,
+dma_map_page_attrs,native,emit,emit: 1
+dma_map_resource,emitted,,
+dma_mmap_noncontiguous,native,emit,emit: 1
+dma_map_sg_attrs,emitted,,
+dma_max_mapping_size,emitted,,
+dma_opt_mapping_size,emitted,,
+dma_set_coherent_mask,emitted,,
+dma_unmap_page_attrs,emitted,,
+dma_unmap_resource,emitted,,
+do_flush_tlb_all,emitted,,
+do_kernel_range_flush,native,emit,native-entry: emitted_native_contract_argument_0
+do_timer,emitted,,
+down_interruptible,emitted,,
+down_killable,emitted,,
+e820__get_entry_type,emitted,,
+e820__mapped_all,native,emit,native-entry: outside_live_core_text
+enable_percpu_nmi,emitted,,
+enter_record,native,emit,native-entry: no_entry_trace_site
+entity_eligible,emitted,,
+exit_amd_microcode,native,emit,native-entry: outside_live_core_text
+finalize_late_load_amd,emitted,,
+flush_tlb_one_kernel,emitted,,
+flush_work,emitted,,
+flush_rcu_work,emitted,,
+fpu_sync_fpstate,emitted,,
+freq_invariance_set_perf_ratio,emitted,,
+fred_sysvec_reschedule_ipi,emitted,,
+ftrace_filter_open,native,emit,emit: 1
+ftrace_clear_pids,native,emit,native-entry: no_entry_trace_site
+ftrace_location,native,emit,native-entry: no_entry_trace_site
+ftrace_notrace_open,native,emit,emit: 1
+ftrace_set_filter,native,emit,native-entry: no_entry_trace_site
+ftrace_set_notrace,native,emit,native-entry: no_entry_trace_site
+ftrace_text_reserved,native,emit,native-entry: no_entry_trace_site
+get_cpu_cap,native,native-boundary,native-boundary: -6
+futex_hash_allocate_default,emitted,,
+futex_hash_prctl,emitted,,
+get_params,emitted,,
+get_prio_dl,emitted,,
+group_send_sig_info,emitted,,
+has_capability_noaudit,emitted,,
+hsw_hw_config,emitted,,
+hw_perf_event_destroy,emitted,,
+hw_perf_lbr_event_destroy,emitted,,
+init_bsp_APIC,native,emit,native-entry: outside_live_core_text
+intel_collect_cpu_info,native,native-boundary,native-boundary: -6
+init_dl_rq,emitted,,
+insert_resource,emitted,,
+intel_event_sysfs_show,emitted,,
+intel_get_arch_pebs_data_config,emitted,,
+intel_pmu_assign_event,emitted,,
+intel_pmu_add_event,emitted,,
+intel_pmu_del_event,emitted,,
+intel_pmu_disable_all,native,emit,native-entry: no_entry_trace_site
+intel_pmu_sched_task,native,emit,emit: 1
+intel_pmu_enable_acr,emitted,,
+intel_pmu_pebs_add,emitted,,
+intel_pmu_pebs_del,emitted,,
+internal_add_timer,emitted,,
+intel_tfa_commit_scheduling,emitted,,
+intel_pmu_set_period,emitted,,
+intel_pmu_topdown_event_update,native,emit,native-entry: no_entry_trace_site
+ioapic_suspend,emitted,,
+iomem_is_exclusive,emitted,,
+irq_enter,emitted,,
+irq_matrix_remove_reserved,emitted,,
+irqentry_enter,native,emit,emit: 1
+irqentry_nmi_exit,native,emit,emit: 1
+irq_set_msi_desc,emitted,,
+irqentry_nmi_enter,native,emit,native-entry: emitted_native_contract_result
+kernel_text_address,emitted,,
+kill_pid_info,emitted,,
+kthread_mod_delayed_work,emitted,,
+kill_proc_info,emitted,,
+kthread_queue_delayed_work,emitted,,
+ktime_get_clock_ts64,emitted,,
+lapic_shutdown,emitted,,
+lapic_timer_set_oneshot,emitted,,
+load_trampoline_pgtable,emitted,,
+lapic_timer_set_periodic,emitted,,
+microcode_bsp_syscore_resume,emitted,,
+modify_ftrace_direct,native,emit,native-entry: no_entry_trace_site
+modify_ftrace_direct_nolock,native,emit,native-entry: no_entry_trace_site
+msr_event_add,emitted,,
+msr_event_del,emitted,,
+native_calibrate_cpu,native,emit,native-entry: no_entry_trace_site
+msr_event_stop,emitted,,
+native_cpu_disable,emitted,,
+native_machine_shutdown,emitted,,
+nbcon_get_default_prio,emitted,,
+nbcon_reacquire_nobuf,emitted,,
+nmi_cpu_backtrace_handler,emitted,,
+nvl_latency_data,emitted,,
+oops_begin,emitted,,
+pci_biosrom_size,emitted,,
+perf_ibs_nmi_handler,emitted,,
+pfnmap_untrack,emitted,,
+pidfd_prepare,native,emit,emit: 1
+place_entity,emitted,,
+preempt_schedule,native,emit,native-entry: no_entry_trace_site
+pnc_latency_data,emitted,,
+printk_get_console_flush_type,native,emit,native-entry: no_entry_trace_site
+printk_get_console_flush_type.5635,native,emit,emit: 1
+printk_set_kthreads_ready,native,emit,emit: 1
+printk_legacy_allow_panic_sync,emitted,,
+pt_event_add,emitted,,
+pt_event_del,emitted,,
+ptrace_fill_bp_fields,emitted,,
+put_prev_task_dl,emitted,,
+queue_work_node,emitted,,
+queue_work_on,emitted,,
+rcu_accelerate_cbs,emitted,,
+rcu_accelerate_cbs_unlocked,emitted,,
+rcu_sync_dtor,emitted,,
+rcu_advance_cbs,emitted,,
+release_child_resources,emitted,,
+recalc_sigpending,emitted,,
+rt_mutex_futex_trylock,emitted,,
+rt_mutex_slowtrylock,emitted,,
+select_task_rq_dl,emitted,,
+select_task_rq_rt,emitted,,
+set_cyc2ns_scale,native,emit,native-entry: no_entry_trace_site
+set_cpus_allowed_fair,emitted,,
+set_memory_enc_stop_conversion,emitted,,
+set_pages_uc,emitted,,
+set_tsc_mode,emitted,,
+setup_panic_sys_info,native,emit,native-entry: outside_live_core_text
+speculation_ctrl_update,emitted,,
+speculation_ctrl_update_current,emitted,,
+staging_available,native,emit,native-entry: outside_live_core_text
+start_poll_synchronize_rcu_expedited_full,emitted,,
+target_store,emitted,,
+tasklet_action,emitted,,
+task_tick_dl,emitted,,
+tasklet_hi_action,emitted,,
+tick_broadcast_update_freq,emitted,,
+tick_periodic,emitted,,
+tick_resume,emitted,,
+tasks_cblist_init_generic,native,emit,native-entry: outside_live_core_text
+timekeeping_syscore_suspend,emitted,,
+timekeeping_syscore_resume,emitted,,
+timer_delete,emitted,,
+timer_shutdown,emitted,,
+umwait_cpu_online,native,emit,emit: 1
+umwait_syscore_resume,native,emit,emit: 1
+trace_syscall_enter,emitted,,
+update_cfs_rq_load_avg,native,emit,native-entry: no_entry_trace_site
+unregister_console,emitted,,
+unregister_ftrace_direct,native,emit,native-entry: no_entry_trace_site
+update_deadline,emitted,,
+update_stibp_msr,emitted,,
+user_enable_block_step,emitted,,
+user_enable_single_step,emitted,,
+wait_for_completion_io,emitted,,
+wait_for_completion_io_timeout,emitted,,
+wake_up_all_idle_cpus,emitted,,
+wake_up_klogd,emitted,,
+workqueue_unbound_housekeeping_update,emitted,,
+x86_match_min_microcode_rev,emitted,,
+x86_pmu_amd_ibs_dying_cpu,emitted,,
+x86_pmu_enable_event,emitted,,
+x86_vector_deactivate,emitted,,
+x86_vector_select,emitted,,
+zenbleed_check_cpu,emitted,,
+yield,emitted,,
+zhaoxin_event_sysfs_show,emitted,,

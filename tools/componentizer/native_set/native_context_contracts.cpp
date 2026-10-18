@@ -29,11 +29,15 @@ std::string quoted(StringRef value,bool literal=false) {
 }
 }
 int main(int argc,char **argv) {
- if(argc<8){errs()<<"usage: native-context-contracts NATIVE_IR IMAGE_BTF REGISTRY COMPILED_IR|- OUTPUT_DEF REPORT SOURCE_JSON... [--effects=all|sleep|rcu] [--before-export]\n";return 2;}
+ if(argc<8){errs()<<"usage: native-context-contracts NATIVE_IR IMAGE_BTF REGISTRY COMPILED_IR|- OUTPUT_DEF REPORT SOURCE_JSON... [--effects=all|sleep|rcu] [--before-export] [--source-catalog=REGISTRY]\n";return 2;}
  std::map<std::string,Source> sources;
+ std::vector<std::string> sourceCatalogs;
  bool inferSleep=true,inferRcu=true,beforeExport=false;
  for(int i=7;i<argc;++i) {
   StringRef option(argv[i]);
+  if(option.consume_front("--source-catalog=")) {
+   sourceCatalogs.push_back(option.str());continue;
+  }
   if(option=="--before-export"){beforeExport=true;continue;}
   if(option.starts_with("--effects=")) {
    auto selected=option.drop_front(10);
@@ -106,9 +110,44 @@ int main(int argc,char **argv) {
   if(positive)maySleep.insert(&f);
   if(rcu)requiresRcu.insert(&f);
  }
+ // A checked native export can have a different physical ABI/debug name
+ // from its source function. Its selected source duties still apply. This
+ // only adds checks: an alias never supplies pointer or lifetime authority.
+ std::map<std::string,std::vector<Function *>> sourceFunctions;
+ std::set<std::string> sleepBindings,rcuBindings,releaseBindings;
+ auto retainCatalog=[&](const List &catalog) {
+  for(auto &row:catalog.directives)
+   if(row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION" ||
+       row.macro=="NATIVE_STATIC_CALL" || row.macro=="NATIVE_ALIAS") {
+    if(auto *source=native->getFunction(row.arguments[0]))
+     sourceFunctions[row.arguments[1]].push_back(source);
+   }
+  for(auto &[name,row]:catalog.entries) {
+   if(StringRef(row.arguments.back()).contains("KF_SLEEPABLE"))sleepBindings.insert(name);
+   if(StringRef(row.arguments.back()).contains("KF_RCU_PROTECTED"))rcuBindings.insert(name);
+   if(StringRef(row.arguments.back()).contains("KF_RELEASE"))releaseBindings.insert(name);
+  }
+ };
+ retainCatalog(registry);
+ for(auto &path:sourceCatalogs)retainCatalog(read(path.c_str(),false));
+ const auto declaredSleep=sleepBindings,declaredRcu=rcuBindings;
+ // Already registered sleepability is a requirement even when extraction
+ // left only a declaration or erased a configured diagnostic in its body.
  changed=true;
  while(changed) {
   changed=false;
+  for(auto &[name,definitions]:sourceFunctions) {
+   auto *target=native->getFunction(name);
+   if(target) {
+    if(maySleep.count(target))changed |= sleepBindings.insert(name).second;
+    if(sleepBindings.count(name))changed |= maySleep.insert(target).second;
+   }
+   for(auto *source:definitions) {
+    if(maySleep.count(source))changed |= sleepBindings.insert(name).second;
+    if(requiresRcu.count(source))changed |= rcuBindings.insert(name).second;
+    if(sleepBindings.count(name))changed |= maySleep.insert(source).second;
+   }
+  }
   for(Function &f:*native)if(!f.isDeclaration())
    for(auto &block:f)for(auto &i:block)if(auto *call=dyn_cast<CallBase>(&i))
     if(auto *callee=call->getCalledFunction()) {
@@ -127,10 +166,15 @@ int main(int argc,char **argv) {
    auto *record=call->getMetadata("ebpfos.native.entry");
    ++sites[cast<MDString>(record->getOperand(1))->getString().str()];
   }
- json::Array entries,requiredContexts,linked,unmodeled,pending;unsigned added=0,addedRcu=0,deferredSleep=0;
+ json::Array entries,requiredContexts,linked,unmodeled,pending;unsigned added=0,addedRcu=0,addedRelease=0,deferredSleep=0;
  std::set<std::string> sleepableNames;
  for(auto &[name,row]:registry.entries) {
-  auto *f=native->getFunction(name);bool positive=f && maySleep.count(f);
+  auto *f=native->getFunction(name);bool positive=(f && maySleep.count(f)) || sleepBindings.count(name);
+  bool sourceRcu=rcuBindings.count(name);
+  for(auto *source:sourceFunctions[name]) {
+   positive |= maySleep.count(source);
+   sourceRcu |= requiresRcu.count(source);
+  }
   auto ids=image.find(BTF_KIND_FUNC,name);
   auto *p=ids.size()==1?image.type(image.type(ids[0])->type):nullptr;
   bool ready=p && btf_is_func_proto(p) &&
@@ -142,20 +186,25 @@ int main(int argc,char **argv) {
   if(!ready)pending.push_back(json::Object{{"function",name},
       {"registration_permitted",false},{"reason","actual C interface still required"}});
   bool existing=StringRef(row.arguments.back()).contains("KF_SLEEPABLE");
-  bool rcu=f && requiresRcu.count(f);
+  bool rcu=(f && requiresRcu.count(f)) || sourceRcu;
   bool existingRcu=StringRef(row.arguments.back()).contains("KF_RCU_PROTECTED");
-  bool newSleep=inferSleep && positive && !existing,newRcu=inferRcu && rcu && !existingRcu;
+  bool newSleep=(declaredSleep.count(name) || (inferSleep && positive)) && !existing;
+  bool newRcu=(declaredRcu.count(name) || (inferRcu && rcu)) && !existingRcu;
+  bool existingRelease=StringRef(row.arguments.back()).contains("KF_RELEASE");
+  bool newRelease=releaseBindings.count(name) && !existingRelease;
   if(newSleep || existing)sleepableNames.insert(name);
-  if(!inferSleep && positive && !existing)++deferredSleep;
+  if(!inferSleep && positive && !existing && !declaredSleep.count(name))++deferredSleep;
   if(newSleep) {
    row.arguments.back()+=" | KF_SLEEPABLE";++added;
   }
   if(newRcu){row.arguments.back()+=" | KF_RCU_PROTECTED";++addedRcu;}
-  if(newSleep || newRcu)entries.push_back(json::Object{{"function",name},
-      {"add_sleepable",newSleep},{"add_rcu_protected",newRcu},
+  if(newRelease){row.arguments.back()+=" | KF_RELEASE";++addedRelease;}
+  if(newSleep || newRcu || newRelease)entries.push_back(json::Object{{"function",name},
+      {"add_sleepable",newSleep},{"add_rcu_protected",newRcu},{"add_release",newRelease},
       {"native_btf_id",ready?ids[0]:0},{"prototype_ready",ready}});
-  if(existing || newSleep || existingRcu || newRcu)requiredContexts.push_back(json::Object{{"function",name},
-      {"require_sleepable",existing || newSleep},{"require_rcu_protected",existingRcu || newRcu}});
+  if(existing || newSleep || existingRcu || newRcu || existingRelease || newRelease)requiredContexts.push_back(json::Object{{"function",name},
+      {"require_sleepable",existing || newSleep},{"require_rcu_protected",existingRcu || newRcu},
+      {"require_release",existingRelease || newRelease}});
   if(sites.count(name))linked.push_back(json::Object{{"function",name},{"static_call_sites",sites[name]},
       {"rcu",rcu?"source_requires_rcu":existingRcu?"existing_rcu_protected":"unproven"},
       {"sleepability",newSleep?"source_may_sleep":existing?"existing_sleepable":positive?"source_candidate_not_applied":"unproven"}});
@@ -201,6 +250,7 @@ int main(int argc,char **argv) {
  }
  std::error_code ec;raw_fd_ostream report(argv[6],ec);if(ec)return 4;
  report<<json::Value(json::Object{{"added_sleepable",added},{"added_rcu_protected",addedRcu},
+     {"inherited_release",addedRelease},
      {"deferred_sleepable_candidates",deferredSleep},{"functions",std::move(entries)},
      {"required_contexts",std::move(requiredContexts)},
      {"linked_boundaries",std::move(linked)},{"compiled_contexts",std::move(compiledContexts)},

@@ -45,3 +45,17 @@ path,sha256,role
 /workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,borrowed exact input
 /workspaces/repository/.build/p-native-binding-bulk-20261014/variadic-bulk-20261018/image/vmlinux,7b2e92aab8758335b4a82cb2765d6e38b7909f63142af3e83744b31b612e16c3,borrowed exact input
 /workspaces/repository/.build/p-native-binding-bulk-20261014/variadic-bulk-20261018/image/arch/x86/boot/bzImage,e68daa85484b3fa496e92b1f5f15f7ed2d4ea4d4590df7790b8148a3761e94c1,borrowed exact input
+/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-image-fixed/vmlinux,61231c613a6497a7179c20537bf88cf762a3109cffaf059fb08dd6b39da91f4b,stronger-context actual KVM image
+/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-image-fixed/arch/x86/boot/bzImage,5aefbb4de9dc89daf4099495165c5a761a30ba36749217e7df6ed33d29a3030e,stronger-context actual boot image
+/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-final.def,01ef3f9c9fd9af73d386d515eac8316b277ac922961b00c7f9b02997306b4cf5,actual selected compiler catalog
+/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-final.json,0deb47b77c8750d3d3bf2163826e6eb25f0e98ebf498b3611f9feda89f9c3a85,complete actual source requirements
+/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-full.def,943e4645f923628332861f91c6b2a2b48bd5cbbddb8e1e8c5ed39e240980233d,full shared catalog source requirements
+/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-facts/core.json,c31a26ad2daef8232af98947513bfe459aa672e8b534b108847d48d59ede50ef,unchanged source effect inventory
+/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-facts/fair.json,37995c16299ff276a75cf68cc5275caeac2cbaac1efeb04c065c661306524ddd,unchanged source effect inventory
+/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-facts/build_policy.json,11c9796de2c0b9f5d629f583715c89bcd2305b99a2446bd80a099950e67a178e,unchanged source effect inventory
+/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-facts/build_utility.json,3643245811834ff9f2428606f182c91917618c845855922c72aadb892130fda5,unchanged source effect inventory
+/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-facts/pid.json,222f3fc4855684af79c57fdf25042aacabe6444c371b74145295867d885b27a2,unchanged source effect inventory
+/workspaces/repository/tools/componentizer/native_set/native_context_contracts.cpp,e70242b3798adc07d50201e5ece5f8e4ca20bc42666466b1485b35eaee202e84,tested source and published catalog
+/workspaces/repository/tools/componentizer/native_set/test_native_context_contracts.py,834c9d0ba733573b36b8e7cfb04f23d71cb7f22eb42fe087c12eba0fbbb68566,tested source and published catalog
+/workspaces/repository/tools/componentizer/native_set/relink_registered_image.py,bc1a62324def1dcd1a7c4b0e61e7120ac06637483da1181087e140064b918008,tested source and published catalog
+/workspaces/repository/experiments/p-asm-files/native-common-catalog-20261015.def,9bdcc8f5b207f961998c6d1f145fe0ccb4d5b1bb54ec9b5d897434cb85cb07de,tested source and published catalog

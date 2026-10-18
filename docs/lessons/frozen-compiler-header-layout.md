@@ -1075,3 +1075,6 @@ first omits RT_INDEPENDENT_OBJECTS and the retained SQLite header,then refuses
 in host syntax before KVM. Restoring that configured mode and archived header
 passes full-client syntax;public C/C++ header clients pass too. Keep the refused
 argv/output as host preparation evidence,not a verifier or runtime refusal.
+
+
+The [October18 context-only image replay/CSVs](../../experiments/p-asm-files/binding-class-20261018/analysis.md) repeats two setup traps. The image packager runs tools from its output directory, so resolve the precomputed contract path before invoking the flag encoder. A failed C++ rebuild (std::string passed where const char* was required) left an old executable behind; the next host controls correctly refused the new source-catalog option. Build with checked return codes into a temporary executable and rename only on success; the final50 controls and actual stronger-image KVM are the credited results. Replay the owning .pid.o.cmd from kernel/, rather than assuming every scheduler-related TU lives in kernel/sched/. Failed argv/output remain raw diagnostics, not execution or verifier evidence.
