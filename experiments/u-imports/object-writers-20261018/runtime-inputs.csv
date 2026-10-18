@@ -1,0 +1,8 @@
+path,bytes,sha256
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+/workspaces/repository/.build/u-object-writers-20261018/runtime-tools/publication-current.so,2368568,4c8cf9584f0c66c6d8ccd23523e14c85eed700d06492e59a853f4b8d87a6513d
+/workspaces/repository/.build/u-object-writers-20261018/runtime-tools/component-driver-current,2615296,6b2a40159488b9a667ad98e745aa75e4a3988e30eb9b3c619e0fa5727d618b80
+/workspaces/repository/.build/u-object-writers-20261018/runtime-tools/field-tool-published,2866728,3cc72ab5d2e33133c8ac2db30e1757eed6e05fb25d453c1e4ef384e9ccfec5fd
+/workspaces/repository/.build/u-object-writers-20261018/live-run/runtime-build/controller,6941672,8f081baa6803794ed7b3dce8f54597d4533a5f194799260c22942cdf074a70ed
+/workspaces/repository/.build/u-object-writers-20261018/live-run/runtime-build/function_entries.bpf.o,15040,70d926bf653187bbba3f43a5b7dd9119e8aebd9f427ca7231fcf0cbe465f5e7a

@@ -1,0 +1,4 @@
+arm,source_sha256,extra_published_mode_guards,scope
+measured-before,0cbace4fb5f49799e55426bf698f0130846203862ac23d810d4bd372c6f6973c,0,normal diagnostic mode
+measured-after,c6f350db9110985e5781d4b467d32f28dcab9c4c934ec690a25b6cd89696e039,0,normal diagnostic mode
+committed-64fc56dbf,5f5925a799e475e0ad965ab9fbf08197c56e07b6146cd954146e9c7a14b08414,2,122 normal-mode IR/ELF/authority triples exactly match measured-after;published host controls only

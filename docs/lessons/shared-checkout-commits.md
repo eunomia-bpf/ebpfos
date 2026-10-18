@@ -1,5 +1,17 @@
 # Concurrent Git operations needed explicit-path commits and retries
 
+U's [October18 optional-input publication/readback](../../experiments/u-imports/object-writers-20261018/analysis.md)
+repeats the source-file race in64fc56dbf:two concurrent PublishedContracts guards
+arrived after the measured caller snapshot and were captured by explicit-path
+staging. Both guards remain intact and are attributed separately. The exact
+committed caller is rebuilt;all122 normal-mode IR/ELF/authority triples match
+the measured candidate byte for byte. Sixteen host contract controls pass;
+publication-mode KVM is not claimed. The before/measured/committed source
+hashes and complete comparison remain raw. Stage compiler changes from HEAD
+plus the owned frozen hunk,as for shared documents;an earlier clean diff does
+not close the interval before the index reads the worktree.
+
+
 The [clocksource-flag prototype publication](../../experiments/proto/archive/loops/timekeeping-hres-verified-steps/analysis.md)
 creates its temporary index with `read-tree HEAD`. The owned commit refreshes
 unrelated archived reports before completing; no stop signal or retry occurs.

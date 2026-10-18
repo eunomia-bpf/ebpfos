@@ -1,0 +1,7 @@
+test,argv,rc,stdout,stderr
+optional,"['python3', '/workspaces/repository/tools/componentizer/whole_kernel/test_optional_object_inputs.py', '--baseline', '/workspaces/repository/.build/u-object-writers-20261018/driver-before', '--driver', '/workspaces/repository/.build/u-object-writers-20261018/driver-committed', '--out', '/workspaces/repository/.build/u-object-writers-20261018/committed-optional-controls']",0,"OPTIONAL_OBJECT_INPUT_CONTROLS 3; source bodies unchanged
+",
+published,"['python3', '/workspaces/repository/tools/componentizer/whole_kernel/test_published_inputs.py', '--tool', '/workspaces/repository/.build/u-object-writers-20261018/driver-committed', '--out', '/workspaces/repository/.build/u-object-writers-20261018/committed-published-controls']",0,"Ten argument-producer controls pass; all original bodies unchanged; no execution claim.
+",
+address,"['python3', '/workspaces/repository/tools/componentizer/whole_kernel/test_load_driver_published_addresses.py', '--driver', '/workspaces/repository/.build/u-object-writers-20261018/driver-committed', '--baseline', '/workspaces/repository/.build/u-object-writers-20261018/compiler/driver', '--btf', '/workspaces/canonical/wk-live-20261017/admission/image/vmlinux', '--out', '/workspaces/repository/.build/u-object-writers-20261018/committed-address-controls']",0,"3 parameter roles,6 independent body diffs;existing address bits change only the caller,ordinary/unrelated tags stay unchanged
+",
