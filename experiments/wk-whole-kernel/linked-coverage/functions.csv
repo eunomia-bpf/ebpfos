@@ -796,6 +796,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1921,arch_cpuhp_kick_ap_alive,arch/x86/kernel,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,False,U-ownership-class-20261017
 1923,arch_cpuhp_sync_state_poll,arch/x86/kernel,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,False,RT-batch-36
 2234,arch_dynirq_lower_bound,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,False,RT-batch-36
+3326,arch_get_shadow_stack_status,kernel,kernel-src/kernel/sys.c,False,False,False,False,WK-caller-input-replay
 925,arch_irq_stat,arch/x86/kernel,kernel-src/arch/x86/kernel/irq.c,False,False,False,False,RT-batch-36
 924,arch_irq_stat_cpu,arch/x86/kernel,kernel-src/arch/x86/kernel/irq.c,False,False,False,False,RT-batch-36
 1060,arch_irq_work_raise,arch/x86/kernel,kernel-src/arch/x86/kernel/irq_work.c,False,False,False,False,RT-batch-36
@@ -804,6 +805,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2469,arch_mmap_rnd,arch/x86/mm,kernel-src/arch/x86/mm/mmap.c,False,False,False,False,RT-batch-36
 223,arch_perf_update_userpage,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,RT-batch-36;U-field-storage-layout-20261017
 2470,arch_pick_mmap_layout,arch/x86/mm,kernel-src/arch/x86/mm/mmap.c,False,False,True,True,RT-batch-36;SCH-cpu-offset-joins;WK-EV364
+3329,arch_prctl_get_branch_landing_pad_state,kernel,kernel-src/kernel/sys.c,False,False,False,False,WK-caller-input-replay
 3331,arch_prctl_lock_branch_landing_pad_state,kernel,kernel-src/kernel/sys.c,False,False,False,False,RT-batch-36
 3330,arch_prctl_set_branch_landing_pad_state,kernel,kernel-src/kernel/sys.c,False,False,False,False,RT-batch-36
 1563,arch_prctl_spec_ctrl_get,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/bugs.c,False,False,False,False,RT-batch-36
@@ -856,6 +858,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 13560,bad_inode_listxattr,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-36
 13556,bad_inode_mknod,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-36
 13547,bad_inode_permission,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-36
+13549,bad_inode_readlink,fs,kernel-src/fs/bad_inode.c,False,True,False,False,WK-caller-input-replay
 13555,bad_inode_rmdir,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-36
 13565,bad_inode_set_acl,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-36
 13558,bad_inode_setattr,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-36

@@ -71,9 +71,12 @@ addition,amd_pmu_limit_period,False,False,False,RT-batch-36;U-field-storage-layo
 addition,amd_pmu_test_overflow_topbit,False,False,False,RT-batch-36;U-field-storage-layout-20261017,former RT2230 headline
 addition,amd_pmu_v2_enable_event,False,False,False,RT-batch-36;U-field-storage-layout-20261017,former RT2230 headline
 addition,arch_cpuhp_kick_ap_alive,False,False,False,U-ownership-class-20261017,former RT2230 headline
+addition,arch_get_shadow_stack_status,False,False,False,WK-caller-input-replay,former RT2230 headline
 addition,arch_perf_update_userpage,False,False,False,RT-batch-36;U-field-storage-layout-20261017,former RT2230 headline
+addition,arch_prctl_get_branch_landing_pad_state,False,False,False,WK-caller-input-replay,former RT2230 headline
 addition,arch_uprobe_abort_xol,False,False,False,U-object-layout-application-20261017,former RT2230 headline
 addition,atomic_dec_and_mutex_lock,False,False,False,P-native-conditional-20261017,former RT2230 headline
+addition,bad_inode_readlink,False,True,False,WK-caller-input-replay,former RT2230 headline
 addition,bpf_cpumask_any_distribute,False,False,False,RT-batch-36,former RT2230 headline
 addition,bpf_cpumask_weight,False,False,False,RT-batch-36,former RT2230 headline
 addition,bpf_get_current_pid_tgid,False,False,False,RT-batch-36,former RT2230 headline
