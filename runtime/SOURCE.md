@@ -53,6 +53,12 @@ not measure per-call latency. The shared runtime's [measurement tools](MEASUREME
 cost interface. Linking a set uses successive named switch points; it does
 not imply an atomic multi-function switch or reversal of workload data effects.
 
+`--workload` selects a workload script and repeated `--workload-file` arguments
+install its application files by basename, using the shared batch interface.
+For example, [host/map_workload.cpp](host/map_workload.cpp) exercises ordinary
+map allocation, update, lookup and deferred freeing without selecting or
+calling kernel functions itself. Its pacing delay is not a quiescence proof.
+
 The [22-function U replay](../experiments/u-imports/shared-pipeline-20261018/analysis.md)
 records real admission, entry refusals, two native comparisons and removable
 counts. The two host tests cover the observed original/lowered writer-table

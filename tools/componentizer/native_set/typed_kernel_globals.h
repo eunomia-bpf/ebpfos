@@ -222,8 +222,9 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   SmallPtrSet<Function *,16> exceptional;
   json::Array rows;
   if(linkerArrays)rows.push_back(json::Object{{"status","bounded native linker arrays"},{"loops",linkerArrays}});
+  auto storageUses=kernelStorageUses(module);
   for(auto &row:importKernelSymbolAddresses(module,types.image,imagePath,
-      kernelStorageUses(module).opaque))rows.push_back(std::move(row));
+      storageUses.opaque))rows.push_back(std::move(row));
   DIBuilder debug(module,true);
   auto *file=debug.createFile("typed-kernel-storage","/");
   DICompileUnit *storageUnit=nullptr;
@@ -235,7 +236,10 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   auto bindGlobal=[&](GlobalVariable &global) {
     SmallVector<DIGlobalVariableExpression *,2> source;
     ebpfos::sourceGlobalDebug(global,source);
-    if(source.empty() || global.use_empty() || global.getSection()==".ksyms" ||
+    // Opaque assembly can still name a source allocation after its last
+    // ordinary IR use disappears. The liveness check retains that obligation;
+    // bind it to the real object under the same layout/allocation checks.
+    if(source.empty() || (global.use_empty() && !storageUses.opaque) || global.getSection()==".ksyms" ||
         global.getSection().contains("percpu") || global.getSection()==".maps")return;
     if(!inspected.insert({&global,true}).second)return;
     std::string refusal;

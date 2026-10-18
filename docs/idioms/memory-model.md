@@ -42,6 +42,15 @@ verifier extension adds checks and changes no budget. [Design](../design.md#veri
 
 ## Rule
 
+Kernel storage binding and storage liveness use the same assembly obligations.
+Opaque assembly can name a source allocation after its last ordinary IR use
+disappears. Such a retained allocation still undergoes the existing matching-
+image VAR, persistent allocation, complete layout and contract checks before
+becoming a reference to the real kernel object. No private initializer remains;
+unsupported assembly still needs its own lowering and verifier checks. This
+representation establishes no field nullability, bound, trust or lifetime.
+[Complete storage comparison](../../experiments/u-imports/opaque-storage-20261018/analysis.md).
+
 Kernel code loads pointers from objects and writes through them. Stock
 `PTR_TO_MEM` loads return scalars; supported BTF walks retain pointee types.
 Component arguments use actual BTF global contracts, trusted only where source

@@ -1,0 +1,8 @@
+label,path,sha256
+plugin-before,/workspaces/repository/.build/u-storage-types-20261018/kernel-globals-before.so,3e7b449e121033fb48694c5a370d6fc44a1e2195072524427776654881ecbee3
+plugin-after,/workspaces/repository/.build/u-storage-types-20261018/kernel-globals-after.so,313027bb3462386a1ca2aba0755cef1138c5eecffe90336e44d8912dd7aef5c5
+source-before,/workspaces/repository/.build/u-storage-types-20261018/source-before/tools/componentizer/native_set/typed_kernel_globals.h,dc4af4daf79657ca3870aff0ded5cc4b3f9024c8692af7ebbcbc510da7b05f75
+source-after,/workspaces/repository/.build/u-storage-types-20261018/source-after/tools/componentizer/native_set/typed_kernel_globals.h,9fe3f56c3f161fc30b85767cbe2780d46136bac6ca16e774fa7bca24ff126e86
+executed-source-front,/workspaces/repository/.build/u-storage-types-20261018/framework/runtime/source.py,ff0ac81de3caa10ebf32cd6b4411b74144b3ddae41eb7096a57eb261da532b32
+map-workload-source,/workspaces/repository/.build/u-storage-types-20261018/framework/runtime/host/map_workload.cpp,71ca44adcf50a1465f91288846926c78dddfd037125e515826087f75be499149
+fixture,/workspaces/repository/results/u-storage-types-20261018/fixture.cpp,6a933a0e126c88d0347807563bcaa0a3db663689bb1da8a88839a30f64e02e06

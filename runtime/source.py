@@ -191,8 +191,9 @@ def main():
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--compiler-source',type=Path,default=ROOT/'experiments/wk-whole-kernel')
     parser.add_argument('--runtime-source',type=Path,default=RT)
-    for name in ['native-units','callsite-types','runtime-inputs','scheduler-load','commands','runtime-out']:
+    for name in ['native-units','callsite-types','runtime-inputs','scheduler-load','commands','runtime-out','workload']:
         parser.add_argument('--'+name,type=Path)
+    parser.add_argument('--workload-file',type=Path,action='append',default=[])
     parser.add_argument('--source-plugin',type=Path,
                         help='native source-boundary plugin for configured C manifests')
     parser.add_argument('--source-scopes',type=Path,
@@ -207,6 +208,7 @@ def main():
     args=parser.parse_args()
     for name,value in vars(args).items():
         if isinstance(value,Path):setattr(args,name,value.resolve())
+    args.workload_file=[path.resolve()for path in args.workload_file]
     for directory in [args.work,args.out]:directory.mkdir(parents=True,exist_ok=True)
     phases=['compile','verify','prepare','run'];first=phases.index(args.from_phase);last=phases.index(args.through)
     if first>last:parser.error('--from-phase follows --through')
@@ -238,6 +240,8 @@ def main():
                 '--build-inputs',args.runtime_inputs,'--scheduler-load',args.scheduler_load,'--retire-staging']
             if args.commands:command+=['--commands',args.commands]
             if args.sample_size:command+=['--sample-size',str(args.sample_size),'--count-only']
+            if args.workload:command+=['--workload',args.workload]
+            for path in args.workload_file:command+=['--workload-file',path]
             execute(runtime_out/'source-command.json.gz',command)
         else:packed(args.out/'runtime-skipped.json.gz',dict(reason='no entry emitted; all preparation refusals retained'))
     summary=dict(selected=len(rows),compiled=sum(r['ready']for r in rows),

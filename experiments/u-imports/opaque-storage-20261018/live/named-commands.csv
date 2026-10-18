@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""__flush_tlb_all"", ""__icl_update_topdown_event"", ""__kthread_bind_mask"", ""__x64_sys_sched_get_priority_max"", ""__x64_sys_sched_get_priority_min"", ""apply_workqueue_attrs"", ""cpu_clock_event_update"", ""do_sched_yield"", ""nr_running"", ""pcpu_next_md_free_region"", ""perf_ibs_event_update"", ""task_clock_event_update"", ""trace_syscall_exit""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""__flush_tlb_all"", ""__icl_update_topdown_event"", ""__kthread_bind_mask"", ""__x64_sys_sched_get_priority_max"", ""__x64_sys_sched_get_priority_min"", ""apply_workqueue_attrs"", ""cpu_clock_event_update"", ""do_sched_yield"", ""nr_running"", ""pcpu_next_md_free_region"", ""perf_ibs_event_update"", ""task_clock_event_update"", ""trace_syscall_exit""]"
+3,rollback,0,0,False,False,[]
