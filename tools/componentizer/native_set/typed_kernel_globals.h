@@ -262,10 +262,10 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     unsigned id=0,value=0,storage=0;
     std::optional<EncodedStorageValues::Proof> encoded;
     std::string sourceSymbol=global.getName().str();bool renamed=false;
-    auto ids=types.image.find(BTF_KIND_VAR,symbol);
+    auto ids=types.image.storageVariables(symbol);
     if(ids.empty() && !capture && refusal.empty())
       if(auto native=sourceStatics.find(global);native && !module.getNamedValue(*native)) {
-        symbol=*native;ids=types.image.find(BTF_KIND_VAR,symbol);renamed=!ids.empty();
+        symbol=*native;ids=types.image.storageVariables(symbol);renamed=!ids.empty();
       }
     if(!refusal.empty()) {}
     else if(global.getAddressSpace() || global.isThreadLocal())refusal="non-kernel address space";
@@ -389,7 +389,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   }
   if(cpuSources || boundCpuOffsets) {
     bool immutableOffsets=false;
-    auto ids=types.image.find(BTF_KIND_VAR,"__per_cpu_offset");
+    auto ids=types.image.storageVariables("__per_cpu_offset");
     if(ids.size()==1) {
       auto *variable=types.image.type(ids.front());
       auto bytes=btf__resolve_size(types.image.data,variable->type);

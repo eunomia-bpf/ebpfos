@@ -133,7 +133,7 @@ unsigned nativeGlobalDeclaration(llvm::GlobalVariable &global,
       global.getAddressSpace() || global.isThreadLocal() ||
       !global.hasExternalLinkage() || global.getSection()==".ksyms" ||
       global.getSection().contains("percpu"))return 0;
-  auto ids=types.image.find(BTF_KIND_VAR,global.getName());
+  auto ids=types.image.storageVariables(global.getName());
   if(ids.size()!=1)return 0;
   auto *variable=types.image.type(ids[0]);
   if(!allocated.count(variable) || btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED ||

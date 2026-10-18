@@ -93,7 +93,7 @@ inline unsigned materializeImageDataDescriptions(llvm::Module &module,
           v->getAnnotations().empty() && scalarDataDescription(v->getType());
     }
     if(!physical)continue;
-    auto ids=types.image.find(BTF_KIND_VAR,global->getName());if(ids.size()!=1)continue;
+    auto ids=types.image.storageVariables(global->getName());if(ids.size()!=1)continue;
     auto *variable=types.image.type(ids[0]);
     if(!allocated.count(variable) || btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED ||
         types.declarationTags.count(ids[0]))continue;

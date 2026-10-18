@@ -185,7 +185,7 @@ inline unsigned importGlobalNativeObjects(llvm::Module &module,ImageTypes &types
         global.isExternallyInitialized() || global.getAddressSpace() ||
         global.getSection()==".ksyms" || global.getSection().contains("percpu") ||
         (!global.isDeclaration() && !global.hasDefinitiveInitializer()))continue;
-    auto ids=types.image.find(BTF_KIND_VAR,global.getName());if(ids.size()!=1)continue;
+    auto ids=types.image.storageVariables(global.getName());if(ids.size()!=1)continue;
     auto *variable=types.image.type(ids[0]);unsigned root=types.image.strip(variable->type,false);
     auto *record=types.image.type(root);auto bytes=btf__resolve_size(types.image.data,root);
     bool local=btf_var(variable)->linkage==BTF_VAR_STATIC;
@@ -261,7 +261,7 @@ inline unsigned importGlobalNativeObjects(llvm::Module &module,ImageTypes &types
     if(!global.hasExternalLinkage() || !global.hasDefinitiveInitializer() ||
         global.isConstant() || global.isThreadLocal() || global.isExternallyInitialized() ||
         global.getAddressSpace() || global.getSection().contains("percpu"))continue;
-    auto ids=types.image.find(BTF_KIND_VAR,global.getName());if(ids.size()!=1)continue;
+    auto ids=types.image.storageVariables(global.getName());if(ids.size()!=1)continue;
     auto *variable=types.image.type(ids[0]);auto *scalar=types.image.type(types.image.strip(variable->type,false));
     if(!allocated.count(variable) || btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED ||
         types.declarationTags.count(ids[0]) || !global.getValueType()->isSized() ||

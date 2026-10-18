@@ -1,0 +1,6 @@
+"function","module","status","stage","reason","diagnostic"
+"task_rq_unlock","kernel/sched","native","emit","native-entry: no_entry_trace_site","{}"
+"dequeue_task","kernel/sched","native","emit","native-entry: no_entry_trace_site","{}"
+"task_rq_unlock.4934","kernel/sched","native","emit","emit: 1","{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""task_rq_unlock.4934"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""task_rq_unlock.4934"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+"init_sched_rt_class","kernel/sched","native","emit","native-entry: outside_live_core_text","{}"
+"__trace_event_discard_commit","kernel/trace","native","emit","emit: 1","{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__trace_event_discard_commit"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""__trace_event_discard_commit"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"

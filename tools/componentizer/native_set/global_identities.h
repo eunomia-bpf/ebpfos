@@ -63,7 +63,7 @@ unsigned importNativeGlobalObservations(llvm::Module &module,
       ++comparisons;
     }
     if(!complete || (!scalarReads && !comparisons))continue;
-    auto ids=types.image.find(BTF_KIND_VAR,global.getName());
+    auto ids=types.image.storageVariables(global.getName());
     if(ids.size()!=1)continue;
     auto *variable=types.image.type(ids[0]);
     bool local=btf_var(variable)->linkage==BTF_VAR_STATIC;

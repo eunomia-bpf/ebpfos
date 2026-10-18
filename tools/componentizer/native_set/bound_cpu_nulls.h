@@ -17,7 +17,7 @@ unsigned reuseBoundCpuInstanceNullComparisons(llvm::Module &module,
   auto *offsets=module.getGlobalVariable("__per_cpu_offset",true);
   if(!offsets || offsets->getSection()!=".ksyms" || offsets->hasInitializer() ||
       offsets->getAddressSpace() || offsets->isThreadLocal())return 0;
-  auto ids=types.image.find(BTF_KIND_VAR,"__per_cpu_offset");
+  auto ids=types.image.storageVariables("__per_cpu_offset");
   if(ids.size()!=1)return 0;
   auto *variable=types.image.type(ids.front());
   unsigned storage=variable->type,value=globalStorageValue(types.image.data,storage);

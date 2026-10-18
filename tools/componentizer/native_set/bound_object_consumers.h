@@ -53,7 +53,7 @@ inline unsigned boundNativeAllocation(llvm::GlobalVariable &global,ImageTypes &t
   if(!global.isDeclaration() || global.getSection()!=".ksyms" ||
       !global.hasExternalLinkage() || global.isConstant() || global.isThreadLocal() ||
       global.getAddressSpace() || global.isExternallyInitialized())return 0;
-  auto vars=types.image.find(BTF_KIND_VAR,global.getName());if(vars.size()!=1)return 0;
+  auto vars=types.image.storageVariables(global.getName());if(vars.size()!=1)return 0;
   unsigned id=vars[0];auto *var=types.image.type(id);
   bool local=btf_var(var)->linkage==BTF_VAR_STATIC;
   if((!local && btf_var(var)->linkage!=BTF_VAR_GLOBAL_ALLOCATED) ||

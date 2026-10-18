@@ -1,0 +1,7 @@
+"function","arm","btf_id","offset","size","source"
+"perf_ibs_event_update","before","66497","176","8","already committed local-atomic rule; frozen analyzer refreshed in both arms"
+"perf_ibs_event_update","before","66497","536","8","already committed local-atomic rule; frozen analyzer refreshed in both arms"
+"perf_ibs_event_update","final","66497","176","8","already committed local-atomic rule; frozen analyzer refreshed in both arms"
+"perf_ibs_event_update","final","66497","536","8","already committed local-atomic rule; frozen analyzer refreshed in both arms"
+"__icl_update_topdown_event","before","66497","176","8","already committed local-atomic rule; frozen analyzer refreshed in both arms"
+"__icl_update_topdown_event","final","66497","176","8","already committed local-atomic rule; frozen analyzer refreshed in both arms"

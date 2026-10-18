@@ -75,7 +75,7 @@ struct BTF {
   // Exact duplicate native graphs preserve nominal names and every layout,
   // qualifier and declaration annotation; IDs and parameter names may differ.
   bool sameGraph(unsigned a,unsigned b,
-                   std::set<std::pair<unsigned,unsigned>> &seen) {
+                   std::set<std::pair<unsigned,unsigned>> &seen) const {
     if(a==b)return true;
     if(!a || !b)return false;
     auto *x=type(a),*y=type(b);
@@ -148,6 +148,49 @@ struct BTF {
   std::vector<unsigned> find(unsigned kind, llvm::StringRef spelling) const {
     auto found = index.find({kind, spelling.str()});
     return found == index.end() ? std::vector<unsigned>{} : found->second;
+  }
+  // A retained BTF graph can describe one object more than once. Bind the
+  // exact VAR selected by libbpf, provided it owns the sole persistent
+  // allocation and every other description has the identical type/contract.
+  // Additional allocations, conflicting declarations and a loader-selected
+  // unallocated description remain ambiguous. This supplies storage identity,
+  // never constness, pointer provenance, non-nullness or writer permission.
+  std::vector<unsigned> storageVariables(llvm::StringRef spelling) const {
+    auto ids=find(BTF_KIND_VAR,spelling);
+    if(ids.size()<2)return ids;
+    int selected=btf__find_by_name_kind(data,spelling.str().c_str(),BTF_KIND_VAR);
+    if(selected<=0)return ids;
+    auto *variable=type(selected);
+    if(!variable || !btf_is_var(variable) ||
+        (btf_var(variable)->linkage!=BTF_VAR_STATIC &&
+         btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED))return ids;
+    for(unsigned id:ids) {
+      auto *other=type(id);
+      auto a=storageDeclTags.find(selected),b=storageDeclTags.find(id);
+      if(other->info!=variable->info || btf_var(other)->linkage!=btf_var(variable)->linkage ||
+          (a==storageDeclTags.end())!=(b==storageDeclTags.end()) ||
+          (a!=storageDeclTags.end() && a->second!=b->second))return ids;
+      std::set<std::pair<unsigned,unsigned>> graph;
+      if(!sameGraph(variable->type,other->type,graph))return ids;
+    }
+    unsigned allocations=0;
+    for(unsigned id=1;id<btf__type_cnt(data);++id) {
+      auto *section=type(id);if(!btf_is_datasec(section))continue;
+      for(unsigned i=0;i<btf_vlen(section);++i) {
+        auto cell=btf_var_secinfos(section)[i];
+        bool describes=false;
+        for(unsigned candidate:ids)describes|=cell.type==candidate;
+        if(!describes)continue;
+        llvm::StringRef area=btf__name_by_offset(data,section->name_off);
+        auto bytes=btf__resolve_size(data,variable->type);
+        if(++allocations!=1 || cell.type!=unsigned(selected) ||
+            area.starts_with(".init") || area.starts_with(".exit") ||
+            area.starts_with(".tdata") || area.starts_with(".tbss") || area.contains("percpu") ||
+            bytes<=0 || uint64_t(bytes)!=cell.size || cell.offset>section->size ||
+            cell.size>section->size-cell.offset)return ids;
+      }
+    }
+    return allocations==1 ? std::vector<unsigned>{unsigned(selected)} : ids;
   }
 };
 }

@@ -57,7 +57,7 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
     } else if(auto *loaded=dyn_cast<LoadInst>(templateAddress)) {
       auto *global=dyn_cast<GlobalVariable>(loaded->getPointerOperand()->stripPointerCasts());
       if(!global || !boundGlobals.contains(global))continue;
-      auto ids=image.find(BTF_KIND_VAR,global->getName());if(ids.size()!=1)continue;
+      auto ids=image.storageVariables(global->getName());if(ids.size()!=1)continue;
       unsigned value=globalStorageValue(image.data,image.type(ids.front())->type);
       if(!value || !kernelCpuPointer(image,value))continue;
       // Retain this exact load (including volatile/atomic ordering). The

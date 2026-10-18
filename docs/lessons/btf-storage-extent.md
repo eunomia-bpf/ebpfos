@@ -74,6 +74,8 @@ complete scalar-read graphs, with no writer, pointer escape, init/exit or per-CP
 binding. Twenty host controls pass; three actual callers reach U/V failures,
 with zero new admissions. Raw: `results/p-native-global-reads-20261013/`.
 
+The [October18 kernel-storage class](../../experiments/u-imports/kernel-storage-20261018/analysis.md) distinguishes duplicate declarations from duplicate allocations:runtime358 describes init_uts_ns twice through the same value type,but only the libbpf-selected VAR owns its704-byte persistent object. The shared compiler lookup checks every duplicate graph/linkage/annotation and exactly one persistent allocation;22 host cases retain conflicting/overlapping/retired/loader-disagreement refusals. This removes36 binding failures across the complete528-root class,advancing21 functions but admitting/linking0;2,048 real-global reads match separate native uname. No field-read invariant,writer authority or lifetime is inferred.
+
 ## Whole original object at a native call, 2026-10-13
 
 The [BusyBox FPU caller binding/CSV](../../experiments/p-asm-files/native-fpu-callers-20261013.md)

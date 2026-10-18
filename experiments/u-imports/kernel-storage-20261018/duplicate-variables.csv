@@ -1,0 +1,5 @@
+symbol,descriptions,storage_candidates,loader_variable,selected_variable
+ebpfos_kop_percpu_read64_requirements.digest,8,8,56264,0
+init_uts_ns,2,1,60996,60996
+regs_get_kernel_argument.argument_offs.8841,3,3,69788,0
+task_index_to_char.state_char.7898,3,3,72903,0

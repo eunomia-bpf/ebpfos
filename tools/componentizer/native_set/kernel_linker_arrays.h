@@ -62,7 +62,7 @@ public:
     if(ordered.size()!=(end.address-start.address)/bytes)return {};
     StaticDataIdentities allocations(path);std::vector<Item> result;unsigned nominal=0;
     for(auto &[address,entry]:ordered) {
-      auto &[name,symbol]=entry;auto ids=types.image.find(BTF_KIND_VAR,name);
+      auto &[name,symbol]=entry;auto ids=types.image.storageVariables(name);
       if(ids.size()!=1 || types.declarationTags.count(ids.front()))return {};
       auto *var=types.image.type(ids.front());unsigned type=var->type;
       if(btf_var(var)->linkage==BTF_VAR_GLOBAL_EXTERN || btf__resolve_size(types.image.data,type)!=int64_t(bytes) ||

@@ -1,0 +1,13 @@
+role,path,sha256
+types-before,/workspaces/repository/.build/u-kernel-storage-20261018/types-before.so,34f71d83f88e716a5faaa53bea2e0f3c7fc861c4f24b6fecb4d3b39b4f570839
+types-final,/workspaces/repository/.build/u-kernel-storage-20261018/types-final.so,1d6d7232a7a08520c9a64e4c73e8aa01290d00bc077520055580c9b118395b10
+storage-before,/workspaces/repository/.build/u-kernel-storage-20261018/kernel-globals-before.so,130c0ac8c7db4131484c25fe94a813bb28fe23f5381739f7f28ac92f883064f0
+storage-final,/workspaces/repository/.build/u-kernel-storage-20261018/kernel-globals-final.so,e5a70408107d985f8beb6760555795993978d1dacbef0f5e4009a2ef820238fb
+field-tool-before,/workspaces/repository/.build/u-kernel-storage-20261018/field-tool-before,9caba83ec41f6272404e7a8d11622ad3a2eaddcb5845f302307e5c343ee1800e
+field-tool-final,/workspaces/repository/.build/u-kernel-storage-20261018/field-tool-final,20986cda0584ac2d4102fe038e842d17a556987e2eb6f936f76a8aa562732fa9
+null,/workspaces/repository/.build/u-kernel-storage-20261018/null-final.so,f5997c070eefd06a2890778785d1a31cb5018ed423259f6a5d4696145e24b8d7
+image,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+boot-image,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+catalogue,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562
+source-before,/workspaces/repository/.build/u-kernel-storage-20261018/source-before/tools/componentizer/btf_image.h,1c6669c7299805a26985f0380dcba6a6d190dc220af1a1296e95f26cf3dea68a
+source-final,/workspaces/repository/.build/u-kernel-storage-20261018/source-final/tools/componentizer/btf_image.h,dbd0452b98ea3e831dd2473471a59ce5d20f6de8a39efdb00ebee1449eb01c20

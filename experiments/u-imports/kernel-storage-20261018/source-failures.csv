@@ -1,0 +1,827 @@
+function,id,symbol,status,receipt
+__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,4360,sched_core_sysctls,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/4360/kernel-globals.gz
+__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,4453,sched_fair_sysctls,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/4453/kernel-globals.gz
+do_idle,4559,initialized,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/4559/kernel-globals.gz
+__x64_sys_sched_getparam,4739,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/4739/kernel-globals.gz
+__x64_sys_sched_getattr,4740,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/4740/kernel-globals.gz
+__x64_sys_sched_getaffinity,4746,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/4746/kernel-globals.gz
+clear_sched_clock_stable,4869,__sched_clock_stable_early,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/4869/kernel-globals.gz
+rdinit_setup,18,ramdisk_execute_command_set,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/18/kernel-globals.gz
+rdinit_setup,18,argv_init,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/18/kernel-globals.gz
+init_setup,22,argv_init,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/22/kernel-globals.gz
+parse_early_param,30,parse_early_param.tmp_cmdline,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/30/kernel-globals.gz
+parse_early_param,30,parse_early_param.done,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/30/kernel-globals.gz
+parse_early_param,30,boot_command_line,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/30/kernel-globals.gz
+setup_command_line,36,boot_command_line,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/36/kernel-globals.gz
+unknown_bootoption,38,argv_init,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/38/kernel-globals.gz
+unknown_bootoption,38,envp_init,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/38/kernel-globals.gz
+set_init_arg,40,argv_init,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/40/kernel-globals.gz
+rest_init,42,kthreadd_done,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/42/kernel-globals.gz
+do_pre_smp_initcalls,48,__initcall0_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/48/kernel-globals.gz
+do_pre_smp_initcalls,48,__initcall_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/48/kernel-globals.gz
+do_initcall_level,52,__initcall4_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/52/kernel-globals.gz
+do_initcall_level,52,__initcall_end,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/52/kernel-globals.gz
+do_initcall_level,52,__initcall1_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/52/kernel-globals.gz
+do_initcall_level,52,__initcall0_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/52/kernel-globals.gz
+do_initcall_level,52,__initcall5_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/52/kernel-globals.gz
+do_initcall_level,52,__start___param,no binding attempt,results/wk-open-image-20261018T032107Z/compile/52/kernel-globals.gz
+do_initcall_level,52,__initcall2_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/52/kernel-globals.gz
+do_initcall_level,52,__initcall3_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/52/kernel-globals.gz
+do_initcall_level,52,__initcall6_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/52/kernel-globals.gz
+do_initcall_level,52,__stop___param,no binding attempt,results/wk-open-image-20261018T032107Z/compile/52/kernel-globals.gz
+do_initcall_level,52,__initcall7_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/52/kernel-globals.gz
+root_dev_setup,67,saved_root_name,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/67/kernel-globals.gz
+root_delay_setup,68,root_delay,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/68/kernel-globals.gz
+root_data_setup,69,root_mount_data,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/69/kernel-globals.gz
+fs_names_setup,72,root_fs_names,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/72/kernel-globals.gz
+split_fs_names,74,root_fs_names,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/74/kernel-globals.gz
+mount_root,76,root_fs_names,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/76/kernel-globals.gz
+mount_nodev_root,77,root_mount_data,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/77/kernel-globals.gz
+init_rootfs,81,saved_root_name,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/81/kernel-globals.gz
+init_rootfs,81,root_fs_names,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/81/kernel-globals.gz
+early_initrdmem,84,phys_initrd_start,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/84/kernel-globals.gz
+early_initrdmem,84,phys_initrd_size,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/84/kernel-globals.gz
+initrd_load,86,mount_initrd,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/86/kernel-globals.gz
+retain_initrd_param,87,do_retain_initrd,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/87/kernel-globals.gz
+initramfs_async_setup,88,initramfs_async,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/88/kernel-globals.gz
+populate_rootfs,91,initramfs_async,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/91/kernel-globals.gz
+flush_buffer,95,message,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/95/kernel-globals.gz
+flush_buffer,95,byte_count,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/95/kernel-globals.gz
+flush_buffer,95,victim,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/95/kernel-globals.gz
+flush_buffer,95,state,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/95/kernel-globals.gz
+flush_buffer,95,actions,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/95/kernel-globals.gz
+error,96,message,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/96/kernel-globals.gz
+dir_utime,97,dir_list,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/97/kernel-globals.gz
+free_hash,98,hardlink_seen,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/98/kernel-globals.gz
+free_hash,98,head,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/98/kernel-globals.gz
+do_start,99,remains,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/99/kernel-globals.gz
+do_start,99,byte_count,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/99/kernel-globals.gz
+do_start,99,this_header,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/99/kernel-globals.gz
+do_start,99,victim,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/99/kernel-globals.gz
+do_start,99,header_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/99/kernel-globals.gz
+do_start,99,next_state,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/99/kernel-globals.gz
+do_start,99,collected,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/99/kernel-globals.gz
+do_start,99,state,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/99/kernel-globals.gz
+do_start,99,collect,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/99/kernel-globals.gz
+do_collect,100,remains,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/100/kernel-globals.gz
+do_collect,100,byte_count,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/100/kernel-globals.gz
+do_collect,100,this_header,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/100/kernel-globals.gz
+do_collect,100,victim,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/100/kernel-globals.gz
+do_collect,100,next_state,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/100/kernel-globals.gz
+do_collect,100,state,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/100/kernel-globals.gz
+do_collect,100,collect,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/100/kernel-globals.gz
+do_header,101,mode,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,message,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,name_len,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,csum_present,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,remains,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,state,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,this_header,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,next_state,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,byte_count,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,victim,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,collected,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,name_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,body_len,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,next_header,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,collect,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_header,101,symlink_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/101/kernel-globals.gz
+do_skip,102,byte_count,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/102/kernel-globals.gz
+do_skip,102,this_header,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/102/kernel-globals.gz
+do_skip,102,victim,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/102/kernel-globals.gz
+do_skip,102,next_state,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/102/kernel-globals.gz
+do_skip,102,state,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/102/kernel-globals.gz
+do_skip,102,next_header,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/102/kernel-globals.gz
+do_copy,104,io_csum,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/104/kernel-globals.gz
+do_copy,104,mtime,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/104/kernel-globals.gz
+do_copy,104,message,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/104/kernel-globals.gz
+do_copy,104,csum_present,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/104/kernel-globals.gz
+do_copy,104,hdr_csum,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/104/kernel-globals.gz
+do_copy,104,byte_count,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/104/kernel-globals.gz
+do_copy,104,victim,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/104/kernel-globals.gz
+do_copy,104,this_header,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/104/kernel-globals.gz
+do_copy,104,state,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/104/kernel-globals.gz
+do_copy,104,wfile,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/104/kernel-globals.gz
+do_copy,104,body_len,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/104/kernel-globals.gz
+do_reset,106,message,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/106/kernel-globals.gz
+do_reset,106,byte_count,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/106/kernel-globals.gz
+do_reset,106,this_header,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/106/kernel-globals.gz
+do_reset,106,victim,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/106/kernel-globals.gz
+xwrite,108,wfile_pos,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/108/kernel-globals.gz
+xwrite,108,io_csum,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/108/kernel-globals.gz
+xwrite,108,csum_present,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/108/kernel-globals.gz
+maybe_link,109,mode,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/109/kernel-globals.gz
+maybe_link,109,ino,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/109/kernel-globals.gz
+maybe_link,109,collected,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/109/kernel-globals.gz
+maybe_link,109,major,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/109/kernel-globals.gz
+maybe_link,109,nlink,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/109/kernel-globals.gz
+maybe_link,109,minor,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/109/kernel-globals.gz
+parse_header.24796,112,mode,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/112/kernel-globals.gz
+parse_header.24796,112,mtime,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/112/kernel-globals.gz
+parse_header.24796,112,ino,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/112/kernel-globals.gz
+parse_header.24796,112,name_len,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/112/kernel-globals.gz
+parse_header.24796,112,rdev,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/112/kernel-globals.gz
+parse_header.24796,112,hdr_csum,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/112/kernel-globals.gz
+parse_header.24796,112,gid,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/112/kernel-globals.gz
+parse_header.24796,112,major,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/112/kernel-globals.gz
+parse_header.24796,112,uid,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/112/kernel-globals.gz
+parse_header.24796,112,body_len,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/112/kernel-globals.gz
+parse_header.24796,112,nlink,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/112/kernel-globals.gz
+parse_header.24796,112,minor,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/112/kernel-globals.gz
+x64_sys_call,117,__const.__do_sys_clock_getres.rtn_tp,no binding attempt,results/wk-open-image-20261018T032107Z/compile/117/kernel-globals.gz
+vdso_fault,129,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/129/kernel-globals.gz
+write_ok_or_segv,146,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/146/kernel-globals.gz
+map_vsyscall,153,init_top_pgt,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/153/kernel-globals.gz
+map_vsyscall,153,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/153/kernel-globals.gz
+map_vsyscall,153,__vsyscall_page,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/153/kernel-globals.gz
+perf_callchain_user,225,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/225/kernel-globals.gz
+perf_arch_instruction_pointer,226,gdt_page,no binding attempt,results/wk-open-image-20261018T032107Z/compile/226/kernel-globals.gz
+amd_pmu_init,239,amd_hw_cache_event_ids_f17h,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/239/kernel-globals.gz
+amd_pmu_init,239,amd_hw_cache_event_ids,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/239/kernel-globals.gz
+amd_pmu_init,239,amd_pmu,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/239/kernel-globals.gz
+amd_pmu_handle_irq,261,perf_nmi_window,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/261/kernel-globals.gz
+bts_buffer_setup_aux,496,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/496/kernel-globals.gz
+intel_pmu_pebs_data_source_nhm,505,pebs_data_source,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/505/kernel-globals.gz
+intel_pmu_pebs_data_source_skl,506,pebs_data_source,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/506/kernel-globals.gz
+intel_pmu_pebs_data_source_grt,507,pebs_data_source,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/507/kernel-globals.gz
+intel_pmu_pebs_data_source_adl,508,pebs_data_source,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/508/kernel-globals.gz
+intel_pmu_pebs_data_source_mtl,509,pebs_data_source,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/509/kernel-globals.gz
+intel_pmu_pebs_data_source_arl_h,510,lnc_pebs_data_source,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/510/kernel-globals.gz
+intel_pmu_pebs_data_source_arl_h,510,pebs_data_source,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/510/kernel-globals.gz
+intel_pmu_pebs_data_source_lnl,511,lnc_pebs_data_source,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/511/kernel-globals.gz
+intel_pmu_pebs_data_source_lnl,511,pebs_data_source,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/511/kernel-globals.gz
+intel_pmu_pebs_data_source_cmt,512,pebs_data_source,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/512/kernel-globals.gz
+grt_latency_data,513,pebs_data_source,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/513/kernel-globals.gz
+cmt_latency_data,514,pebs_data_source,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/514/kernel-globals.gz
+lnl_latency_data,515,pebs_data_source,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/515/kernel-globals.gz
+ds_update_cea,527,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/527/kernel-globals.gz
+init_arch_pebs_on_cpu,531,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/531/kernel-globals.gz
+get_data_src,562,pebs_data_source,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/562/kernel-globals.gz
+knc_pmu_init,567,knc_hw_cache_event_ids,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/567/kernel-globals.gz
+knc_pmu_init,567,knc_pmu,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/567/kernel-globals.gz
+knc_pmu_init,567,knc_event_constraints,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/567/kernel-globals.gz
+intel_pmu_arch_lbr_xsaves,612,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/612/kernel-globals.gz
+intel_pmu_arch_lbr_xrstors,613,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/613/kernel-globals.gz
+intel_pmu_arch_lbr_read_xsave,614,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/614/kernel-globals.gz
+p6_pmu_init,633,p6_pmu,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/633/kernel-globals.gz
+p6_pmu_init,633,p6_hw_cache_event_ids,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/633/kernel-globals.gz
+p6_pmu_init,633,p6_pmu_init.__quirk,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/633/kernel-globals.gz
+p6_pmu_init,633,p6_event_constraints,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/633/kernel-globals.gz
+pt_buffer_setup_aux,656,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/656/kernel-globals.gz
+topa_insert_table,662,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/662/kernel-globals.gz
+pt_config_buffer,670,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/670/kernel-globals.gz
+setup_real_mode,716,real_mode_blob,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/716/kernel-globals.gz
+setup_real_mode,716,real_mode_relocs,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/716/kernel-globals.gz
+setup_real_mode,716,init_top_pgt,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/716/kernel-globals.gz
+setup_real_mode,716,secondary_startup_64,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/716/kernel-globals.gz
+setup_real_mode,716,real_mode_blob_end,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/716/kernel-globals.gz
+setup_real_mode,716,trampoline_lock,no binding attempt,results/wk-open-image-20261018T032107Z/compile/716/kernel-globals.gz
+setup_real_mode,716,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/716/kernel-globals.gz
+set_real_mode_permissions,717,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/717/kernel-globals.gz
+set_real_mode_permissions,717,real_mode_blob,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/717/kernel-globals.gz
+set_real_mode_permissions,717,real_mode_blob_end,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/717/kernel-globals.gz
+__early_make_pgtable,718,next_early_pgt,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/718/kernel-globals.gz
+__early_make_pgtable,718,early_top_pgt,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/718/kernel-globals.gz
+__early_make_pgtable,718,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/718/kernel-globals.gz
+__early_make_pgtable,718,early_dynamic_pgts,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/718/kernel-globals.gz
+clear_bss,720,__brk_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/720/kernel-globals.gz
+clear_bss,720,__bss_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/720/kernel-globals.gz
+x86_64_start_kernel,721,__brk_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/721/kernel-globals.gz
+x86_64_start_kernel,721,__bss_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/721/kernel-globals.gz
+x86_64_start_kernel,721,init_top_pgt,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/721/kernel-globals.gz
+x86_64_start_kernel,721,early_top_pgt,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/721/kernel-globals.gz
+x86_64_start_kernel,721,next_early_pgt,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/721/kernel-globals.gz
+x86_64_start_kernel,721,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/721/kernel-globals.gz
+clear_page,722,init_top_pgt,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/722/kernel-globals.gz
+copy_bootdata,724,boot_command_line,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/724/kernel-globals.gz
+start_thread,730,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/730/kernel-globals.gz
+start_thread,730,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/730/kernel-globals.gz
+__switch_to,744,gdt_page,no binding attempt,results/wk-open-image-20261018T032107Z/compile/744/kernel-globals.gz
+__switch_to,744,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/744/kernel-globals.gz
+__switch_to,744,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/744/kernel-globals.gz
+load_gs_index,746,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/746/kernel-globals.gz
+do_arch_prctl_64,748,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/748/kernel-globals.gz
+x64_setup_rt_frame,757,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/757/kernel-globals.gz
+x64_setup_rt_frame,757,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/757/kernel-globals.gz
+__x64_sys_rt_sigreturn,758,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/758/kernel-globals.gz
+__x64_sys_rt_sigreturn,758,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/758/kernel-globals.gz
+exc_debug_kernel,794,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/794/kernel-globals.gz
+exc_debug_kernel,794,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/794/kernel-globals.gz
+trap_init,811,def_idts,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/811/kernel-globals.gz
+idt_setup_early_traps,813,early_idts,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/813/kernel-globals.gz
+idt_setup_traps,815,def_idts,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/815/kernel-globals.gz
+idt_setup_early_pf,816,early_pf_idts,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/816/kernel-globals.gz
+idt_setup_apic_and_irq_gates,817,irq_entries_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/817/kernel-globals.gz
+idt_setup_apic_and_irq_gates,817,idt_setup_done,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/817/kernel-globals.gz
+idt_setup_apic_and_irq_gates,817,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/817/kernel-globals.gz
+idt_setup_apic_and_irq_gates,817,apic_idts,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/817/kernel-globals.gz
+idt_setup_apic_and_irq_gates,817,spurious_entries_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/817/kernel-globals.gz
+idt_setup_early_handler,818,early_idt_handler_array,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/818/kernel-globals.gz
+idt_install_sysvec,820,idt_setup_done,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/820/kernel-globals.gz
+fred_sysvec_x86_platform_ipi,934,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/934/kernel-globals.gz
+fred_sysvec_thermal,940,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/940/kernel-globals.gz
+time_init,949,late_time_init,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/949/kernel-globals.gz
+x86_late_time_init,950,x86_init,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/950/kernel-globals.gz
+exc_nmi,983,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/983/kernel-globals.gz
+early_reserve_memory,1001,_text,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1001/kernel-globals.gz
+early_reserve_memory,1001,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1001/kernel-globals.gz
+early_reserve_memory,1001,__end_of_kernel_reserve,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1001/kernel-globals.gz
+setup_kernel_resources,1003,_text,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1003/kernel-globals.gz
+setup_kernel_resources,1003,__end_rodata,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1003/kernel-globals.gz
+setup_kernel_resources,1003,__bss_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1003/kernel-globals.gz
+setup_kernel_resources,1003,_etext,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1003/kernel-globals.gz
+setup_kernel_resources,1003,_edata,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1003/kernel-globals.gz
+setup_kernel_resources,1003,__start_rodata,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1003/kernel-globals.gz
+setup_kernel_resources,1003,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1003/kernel-globals.gz
+setup_kernel_resources,1003,__bss_stop,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1003/kernel-globals.gz
+setup_kernel_resources,1003,_sdata,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1003/kernel-globals.gz
+reserve_brk,1006,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1006/kernel-globals.gz
+early_reserve_initrd,1009,phys_initrd_start,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1009/kernel-globals.gz
+early_reserve_initrd,1009,phys_initrd_size,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1009/kernel-globals.gz
+i8259A_suspend,1049,irq_trigger.1,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1049/kernel-globals.gz
+i8259A_suspend,1049,irq_trigger.0,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1049/kernel-globals.gz
+i8259A_resume,1050,irq_trigger.1,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1050/kernel-globals.gz
+i8259A_resume,1050,irq_trigger.0,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1050/kernel-globals.gz
+init_IRQ,1054,x86_init,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1054/kernel-globals.gz
+fred_sysvec_irq_work,1060,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1060/kernel-globals.gz
+sbf_read,1087,sbf_port,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1087/kernel-globals.gz
+parse_memmap_one,1094,userdef,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1094/kernel-globals.gz
+e820__update_table,1105,change_point,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1105/kernel-globals.gz
+e820__update_table,1105,new_entries,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1105/kernel-globals.gz
+e820__update_table,1105,change_point_list,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1105/kernel-globals.gz
+e820__update_table,1105,overlap_list,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1105/kernel-globals.gz
+e820__reserve_resources,1122,e820_res,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1122/kernel-globals.gz
+e820__memblock_setup,1128,memblock_reserved_init_regions,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1128/kernel-globals.gz
+e820__memblock_setup,1128,memblock_debug,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1128/kernel-globals.gz
+e820__memblock_setup,1128,memblock_memory_init_regions,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1128/kernel-globals.gz
+e820__memblock_setup,1128,memblock,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1128/kernel-globals.gz
+e820__memblock_setup,1128,memblock_can_resize,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1128/kernel-globals.gz
+setup_noreplace_smp,1173,noreplace_smp,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/1173/kernel-globals.gz
+__initstub__kmod_alternative__429_2474_free_smp_locks3,1175,__smp_locks_end,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1175/kernel-globals.gz
+__initstub__kmod_alternative__429_2474_free_smp_locks3,1175,__smp_locks,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1175/kernel-globals.gz
+__text_poke,1192,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1192/kernel-globals.gz
+alternative_instructions,1198,_text,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1198/kernel-globals.gz
+alternative_instructions,1198,__alt_instructions,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1198/kernel-globals.gz
+alternative_instructions,1198,_etext,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1198/kernel-globals.gz
+alternative_instructions,1198,__ibt_endbr_seal_end,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1198/kernel-globals.gz
+alternative_instructions,1198,__alt_instructions_end,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1198/kernel-globals.gz
+alternative_instructions,1198,__ibt_endbr_seal,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1198/kernel-globals.gz
+alternative_instructions,1198,__smp_locks,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1198/kernel-globals.gz
+alternative_instructions,1198,noreplace_smp,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/1198/kernel-globals.gz
+alternative_instructions,1198,__smp_locks_end,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1198/kernel-globals.gz
+int3_selftest,1199,int3_selftest.int3_exception_nb,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1199/kernel-globals.gz
+smp_text_poke_batch_finish,1212,_stext,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1212/kernel-globals.gz
+smp_text_poke_batch_add,1213,_stext,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1213/kernel-globals.gz
+hw_breakpoint_arch_parse,1222,gdt_page,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1222/kernel-globals.gz
+hw_breakpoint_exceptions_notify,1225,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1225/kernel-globals.gz
+tsc_setup,1227,tsc_force_recalibrate,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/1227/kernel-globals.gz
+tsc_cs_tick_stable,1233,tsc_unstable,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/1233/kernel-globals.gz
+tsc_early_khz_setup,1234,tsc_early_khz,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1234/kernel-globals.gz
+check_tsc_unstable,1237,tsc_unstable,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/1237/kernel-globals.gz
+init_tsc_clocksource,1239,tsc_unstable,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/1239/kernel-globals.gz
+init_tsc_clocksource,1239,tsc_force_recalibrate,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/1239/kernel-globals.gz
+unsynchronized_tsc,1259,tsc_unstable,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/1259/kernel-globals.gz
+unsynchronized_tsc,1259,multi_checked,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/1259/kernel-globals.gz
+calibrate_delay_is_known,1270,tsc_unstable,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/1270/kernel-globals.gz
+stop_this_cpu,1313,apic_physflat,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1313/kernel-globals.gz
+mwait_idle,1316,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1316/kernel-globals.gz
+fpu__init_system_generic,1327,fpu__init_system_mxcsr.fxregs,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1327/kernel-globals.gz
+fpu__init_system_generic,1327,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1327/kernel-globals.gz
+kernel_fpu_begin_mask,1348,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1348/kernel-globals.gz
+save_fpregs_to_fpstate,1349,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1349/kernel-globals.gz
+restore_fpregs_from_fpstate,1351,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1351/kernel-globals.gz
+fpu__drop,1362,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1362/kernel-globals.gz
+fpu__clear_user_states,1365,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1365/kernel-globals.gz
+fpu_idle_fpregs,1371,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1371/kernel-globals.gz
+copy_fpstate_to_sigframe,1378,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1378/kernel-globals.gz
+copy_fpstate_to_sigframe,1378,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/1378/kernel-globals.gz
+copy_fpstate_to_sigframe,1378,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1378/kernel-globals.gz
+fpu__restore_sig,1380,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1380/kernel-globals.gz
+fpu__restore_sig,1380,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/1380/kernel-globals.gz
+fpu__restore_sig,1380,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1380/kernel-globals.gz
+xsaves,1413,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1413/kernel-globals.gz
+xrstors,1414,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1414/kernel-globals.gz
+arch_ptrace,1425,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/1425/kernel-globals.gz
+getreg,1426,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1426/kernel-globals.gz
+arch_stack_walk_user,1451,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/1451/kernel-globals.gz
+init_intel_cacheinfo,1465,cpuid_0x2_table,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/1465/kernel-globals.gz
+load_direct_gdt,1503,gdt_page,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1503/kernel-globals.gz
+switch_gdt_and_percpu_base,1504,gdt_page,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1504/kernel-globals.gz
+init_cpu_devs,1512,__x86_cpu_dev_start,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1512/kernel-globals.gz
+init_cpu_devs,1512,__x86_cpu_dev_end,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1512/kernel-globals.gz
+early_cpu_init,1513,__x86_cpu_dev_start,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1513/kernel-globals.gz
+early_cpu_init,1513,__x86_cpu_dev_end,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1513/kernel-globals.gz
+vulnerable_to_rfds,1519,cpu_vuln_blacklist,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1519/kernel-globals.gz
+vulnerable_to_its,1520,cpu_vuln_blacklist,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1520/kernel-globals.gz
+cpu_init_exception_handling,1527,gdt_page,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1527/kernel-globals.gz
+cpu_init_replace_early_idt,1528,early_pf_idts,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1528/kernel-globals.gz
+cpu_init,1529,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1529/kernel-globals.gz
+arch_cpu_finalize_init,1531,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture has non-read uses,results/wk-open-image-20261018T032107Z/compile/1531/kernel-globals.gz
+l1d_flush_parse_cmdline,1553,l1d_flush_mitigation,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1553/kernel-globals.gz
+intel_set_max_freq_ratio,1646,has_glm_turbo_ratio_limits,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1646/kernel-globals.gz
+intel_set_max_freq_ratio,1646,has_skx_turbo_ratio_limits,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1646/kernel-globals.gz
+intel_set_max_freq_ratio,1646,has_knl_turbo_ratio_limits,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1646/kernel-globals.gz
+setup_possible_cpus,1675,max_possible_cpus,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1675/kernel-globals.gz
+topo_register_apic,1680,topo_info.1,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1680/kernel-globals.gz
+topo_register_apic,1680,topo_info.0,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1680/kernel-globals.gz
+topo_register_apic,1680,topo_info.3,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1680/kernel-globals.gz
+topology_register_boot_apic,1681,topo_info.3,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1681/kernel-globals.gz
+topology_get_primary_thread,1683,topo_info.0,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1683/kernel-globals.gz
+topology_hotplug_apic,1684,topo_info.0,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1684/kernel-globals.gz
+topology_reset_possible_cpus_up,1688,topo_info.3,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1688/kernel-globals.gz
+intel_detect_tlb,1699,cpuid_0x2_table,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/1699/kernel-globals.gz
+early_parse_cmdline,1742,boot_command_line,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1742/kernel-globals.gz
+setup_acpi_sci,1793,acpi_sci_flags,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1793/kernel-globals.gz
+parse_acpi_use_timer_override,1795,acpi_use_timer_override,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1795/kernel-globals.gz
+parse_acpi_skip_timer_override,1796,acpi_skip_timer_override,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1796/kernel-globals.gz
+parse_acpi,1798,acpi_force,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1798/kernel-globals.gz
+parse_acpi,1798,acpi_spcr_add,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1798/kernel-globals.gz
+__initstub__kmod_boot__402_968_hpet_insert_resource7,1808,hpet_res,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1808/kernel-globals.gz
+acpi_generic_reduced_hw_init,1814,x86_init,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1814/kernel-globals.gz
+acpi_parse_sbf,1817,sbf_port,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1817/kernel-globals.gz
+acpi_parse_lapic_addr_ovr,1821,acpi_lapic_addr,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1821/kernel-globals.gz
+acpi_boot_init,1822,acpi_spcr_add,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1822/kernel-globals.gz
+acpi_boot_init,1822,earlycon_acpi_spcr_enable,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1822/kernel-globals.gz
+acpi_boot_init,1822,x86_init,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1822/kernel-globals.gz
+acpi_parse_ioapic,1831,__const.acpi_parse_ioapic.cfg,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1831/kernel-globals.gz
+acpi_sci_ioapic_setup,1833,acpi_sci_flags,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1833/kernel-globals.gz
+acpi_sci_ioapic_setup,1833,acpi_sci_override_gsi,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1833/kernel-globals.gz
+acpi_mp_setup_reset,1859,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1859/kernel-globals.gz
+acpi_mp_setup_reset,1859,__const.acpi_mp_setup_reset.info,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1859/kernel-globals.gz
+acpi_processor_ffh_cstate_enter,1871,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1871/kernel-globals.gz
+acpi_processor_ffh_cstate_enter,1871,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1871/kernel-globals.gz
+acpi_processor_ffh_cstate_enter,1871,x86_clear_cpu_buffers.ds.2392,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1871/kernel-globals.gz
+crash_nmi_callback,1888,x86_clear_cpu_buffers.ds.2395,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1888/kernel-globals.gz
+fred_sysvec_call_function,1908,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1908/kernel-globals.gz
+fred_sysvec_call_function_single,1913,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1913/kernel-globals.gz
+mwait_play_dead,1947,x86_clear_cpu_buffers.ds.2446,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1947/kernel-globals.gz
+hlt_play_dead,1949,x86_clear_cpu_buffers.ds.2446,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1949/kernel-globals.gz
+parse_alloc_mptable_opt,1965,mpc_new_length,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1965/kernel-globals.gz
+parse_alloc_mptable_opt,1965,alloc_mptable,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1965/kernel-globals.gz
+get_MP_intsrc_index,1974,irq_used,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1974/kernel-globals.gz
+MP_ioapic_info,1983,__const.MP_ioapic_info.cfg,no binding attempt,results/wk-open-image-20261018T032107Z/compile/1983/kernel-globals.gz
+e820__memblock_alloc_reserved_mpc_new,1990,mpc_new_phys,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1990/kernel-globals.gz
+e820__memblock_alloc_reserved_mpc_new,1990,mpc_new_length,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/1990/kernel-globals.gz
+e820__memblock_alloc_reserved_mpc_new,1990,alloc_mptable,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1990/kernel-globals.gz
+parse_nolapic_timer,1993,disable_apic_timer,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1993/kernel-globals.gz
+parse_disable_apic_timer,1996,disable_apic_timer,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/1996/kernel-globals.gz
+apic_needs_pit,2006,disable_apic_timer,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2006/kernel-globals.gz
+lapic_cal_handler,2012,lapic_cal_t1,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2012/kernel-globals.gz
+lapic_cal_handler,2012,lapic_cal_pm1,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2012/kernel-globals.gz
+lapic_cal_handler,2012,lapic_cal_tsc2,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2012/kernel-globals.gz
+lapic_cal_handler,2012,lapic_cal_pm2,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2012/kernel-globals.gz
+lapic_cal_handler,2012,lapic_cal_loops,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2012/kernel-globals.gz
+lapic_cal_handler,2012,lapic_cal_tsc1,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2012/kernel-globals.gz
+lapic_cal_handler,2012,lapic_cal_j1,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2012/kernel-globals.gz
+lapic_cal_handler,2012,lapic_cal_j2,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2012/kernel-globals.gz
+lapic_cal_handler,2012,lapic_cal_t2,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2012/kernel-globals.gz
+fred_sysvec_apic_timer_interrupt,2025,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2025/kernel-globals.gz
+apic_read_boot_cpu_id,2045,topo_info.3,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2045/kernel-globals.gz
+fred_sysvec_spurious_apic_interrupt,2054,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2054/kernel-globals.gz
+fred_sysvec_error_interrupt,2059,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2059/kernel-globals.gz
+apic_is_clustered_box,2063,multi_checked,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/2063/kernel-globals.gz
+setup_show_lapic,2100,show_lapic,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2100/kernel-globals.gz
+print_ICs,2103,show_lapic,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2103/kernel-globals.gz
+restore_override_callbacks,2163,__x86_apic_override,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2163/kernel-globals.gz
+notimercheck,2169,no_timer_check,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2169/kernel-globals.gz
+disable_timer_pin_setup,2170,disable_timer_pin_1,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2170/kernel-globals.gz
+mp_map_pin_to_irq,2181,ioapic_initialized,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/2181/kernel-globals.gz
+timer_irq_works,2231,no_timer_check,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2231/kernel-globals.gz
+default_acpi_madt_oem_check,2258,__apicdrivers_end,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2258/kernel-globals.gz
+default_acpi_madt_oem_check,2258,__apicdrivers,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2258/kernel-globals.gz
+ftrace_arch_code_modify_prepare,2259,ftrace_poke_late,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/2259/kernel-globals.gz
+ftrace_arch_code_modify_post_process,2260,ftrace_poke_late,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/2260/kernel-globals.gz
+ftrace_modify_code_direct,2264,ftrace_poke_late,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/2264/kernel-globals.gz
+hpet_disable,2298,hpet_base.3,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2298/kernel-globals.gz
+hpet_disable,2298,hpet_base.2,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2298/kernel-globals.gz
+hpet_disable,2298,hpet_base.0,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2298/kernel-globals.gz
+__initstub__kmod_uprobes__436_908_arch_uprobes_init7,2299,uprobe_trampoline_entry,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2299/kernel-globals.gz
+__initstub__kmod_uprobes__436_908_arch_uprobes_init7,2299,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2299/kernel-globals.gz
+arch_uretprobe_trampoline,2300,uretprobe_trampoline_entry,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2300/kernel-globals.gz
+arch_uretprobe_trampoline,2300,uretprobe_trampoline_end,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2300/kernel-globals.gz
+__x64_sys_uretprobe,2301,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/2301/kernel-globals.gz
+__x64_sys_uprobe,2304,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/2304/kernel-globals.gz
+emulate_push_stack,2317,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/2317/kernel-globals.gz
+ibt_setup,2342,ibt_fatal,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/2342/kernel-globals.gz
+early_alloc_pgt_buf,2358,pgt_buf_top,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2358/kernel-globals.gz
+early_alloc_pgt_buf,2358,pgt_buf_end,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2358/kernel-globals.gz
+early_alloc_pgt_buf,2358,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2358/kernel-globals.gz
+init_range_memory_mapping,2368,memblock_reserved_init_regions,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2368/kernel-globals.gz
+init_range_memory_mapping,2368,pgt_buf_top,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2368/kernel-globals.gz
+init_range_memory_mapping,2368,memblock_memory_init_regions,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2368/kernel-globals.gz
+init_range_memory_mapping,2368,memblock,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2368/kernel-globals.gz
+init_range_memory_mapping,2368,pgt_buf_end,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2368/kernel-globals.gz
+init_range_memory_mapping,2368,can_use_brk_pgt,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2368/kernel-globals.gz
+free_initmem,2373,__init_begin,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2373/kernel-globals.gz
+free_initmem,2373,__init_end,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2373/kernel-globals.gz
+kernel_ident_mapping_init,2380,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2380/kernel-globals.gz
+ident_p4d_init,2381,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2381/kernel-globals.gz
+ident_pud_init,2382,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2382/kernel-globals.gz
+__init_extra_mapping,2397,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2397/kernel-globals.gz
+cleanup_highmap,2399,level2_kernel_pgt,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2399/kernel-globals.gz
+__kernel_physical_mapping_init,2401,init_mm,unproved flexible allocation access,results/wk-open-image-20261018T032107Z/compile/2401/kernel-globals.gz
+__kernel_physical_mapping_init,2401,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2401/kernel-globals.gz
+__kernel_physical_mapping_init,2401,init_top_pgt,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2401/kernel-globals.gz
+phys_p4d_init,2402,init_mm,unproved flexible allocation access,results/wk-open-image-20261018T032107Z/compile/2402/kernel-globals.gz
+phys_p4d_init,2402,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2402/kernel-globals.gz
+phys_p4d_init,2402,init_top_pgt,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2402/kernel-globals.gz
+phys_pud_init,2403,init_mm,unproved flexible allocation access,results/wk-open-image-20261018T032107Z/compile/2403/kernel-globals.gz
+phys_pud_init,2403,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2403/kernel-globals.gz
+phys_pud_init,2403,init_top_pgt,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2403/kernel-globals.gz
+phys_pmd_init,2404,init_mm,unproved flexible allocation access,results/wk-open-image-20261018T032107Z/compile/2404/kernel-globals.gz
+phys_pmd_init,2404,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2404/kernel-globals.gz
+phys_pmd_init,2404,init_top_pgt,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2404/kernel-globals.gz
+mem_init,2410,x86_init,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2410/kernel-globals.gz
+vmemmap_set_pmd,2415,p_start,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2415/kernel-globals.gz
+vmemmap_set_pmd,2415,p_end,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2415/kernel-globals.gz
+vmemmap_set_pmd,2415,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2415/kernel-globals.gz
+vmemmap_set_pmd,2415,node_start,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2415/kernel-globals.gz
+vmemmap_use_new_sub_pmd,2416,unused_pmd_start,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2416/kernel-globals.gz
+vmemmap_populate_print_last,2419,p_end,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2419/kernel-globals.gz
+vmemmap_populate_print_last,2419,p_start,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2419/kernel-globals.gz
+vmemmap_populate_print_last,2419,node_start,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2419/kernel-globals.gz
+fixup_exception,2470,pt_regoff,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2470/kernel-globals.gz
+fixup_exception,2470,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/2470/kernel-globals.gz
+fixup_exception,2470,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2470/kernel-globals.gz
+early_fixup_exception,2472,early_recursion_flag,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2472/kernel-globals.gz
+valid_phys_addr_range,2479,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2479/kernel-globals.gz
+___pmd_free_tlb,2484,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2484/kernel-globals.gz
+___pud_free_tlb,2485,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2485/kernel-globals.gz
+___p4d_free_tlb,2486,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2486/kernel-globals.gz
+pgd_alloc,2488,init_top_pgt,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2488/kernel-globals.gz
+pgd_alloc,2488,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2488/kernel-globals.gz
+pgd_free,2489,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2489/kernel-globals.gz
+pud_free_pmd_page,2503,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2503/kernel-globals.gz
+__virt_addr_valid,2510,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2510/kernel-globals.gz
+switch_mm_irqs_off,2512,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2512/kernel-globals.gz
+switch_mm_irqs_off,2512,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2512/kernel-globals.gz
+choose_new_asid,2513,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2513/kernel-globals.gz
+use_temporary_mm,2521,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2521/kernel-globals.gz
+initialize_tlbstate_and_flush,2523,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2523/kernel-globals.gz
+flush_tlb_func,2525,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2525/kernel-globals.gz
+flush_tlb_mm_range,2528,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2528/kernel-globals.gz
+flush_tlb_mm_range,2528,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2528/kernel-globals.gz
+flush_tlb_all,2529,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2529/kernel-globals.gz
+__flush_tlb_all,2531,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2531/kernel-globals.gz
+flush_tlb_kernel_range,2532,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2532/kernel-globals.gz
+__get_current_cr3_fast,2534,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2534/kernel-globals.gz
+arch_tlbbatch_flush,2537,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2537/kernel-globals.gz
+setup_cpu_entry_area,2543,gdt_page,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2543/kernel-globals.gz
+__cpa_process_fault,2561,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2561/kernel-globals.gz
+alloc_pmd_page,2563,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2563/kernel-globals.gz
+__unmap_pmd_range,2566,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2566/kernel-globals.gz
+try_to_free_pmd_page,2567,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2567/kernel-globals.gz
+alloc_pte_page,2568,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2568/kernel-globals.gz
+set_memory_uc,2571,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2571/kernel-globals.gz
+set_memory_wc,2576,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2576/kernel-globals.gz
+set_max_threads,2735,memblock_memory_init_regions,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2735/kernel-globals.gz
+set_max_threads,2735,memblock,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2735/kernel-globals.gz
+set_max_threads,2735,memblock_reserved_init_regions,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/2735/kernel-globals.gz
+mm_release,2745,boot_cpu_data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2745/kernel-globals.gz
+copy_process,2750,init_struct_pid,unproved flexible allocation access,results/wk-open-image-20261018T032107Z/compile/2750/kernel-globals.gz
+fork_idle,2761,__const.fork_idle.args,no binding attempt,results/wk-open-image-20261018T032107Z/compile/2761/kernel-globals.gz
+__x64_sys_clone3,2772,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/2772/kernel-globals.gz
+oops_setup,2787,.str.4.1157,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2787/kernel-globals.gz
+crash_smp_send_stop,2793,crash_smp_send_stop.cpus_stopped,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/2793/kernel-globals.gz
+oops_may_print,2815,pause_on_oops_flag,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/2815/kernel-globals.gz
+do_oops_enter_exit,2817,pause_on_oops_flag,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/2817/kernel-globals.gz
+cpuhp_smt_enable,2881,topo_info.0,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2881/kernel-globals.gz
+coredump_task_exit,2925,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/2925/kernel-globals.gz
+__x64_sys_waitid,2949,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/2949/kernel-globals.gz
+__x64_sys_wait4,2955,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/2955/kernel-globals.gz
+strict_iomem,3025,strict_iomem_checks,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/3025/kernel-globals.gz
+free_resource,3053,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/3053/kernel-globals.gz
+resource_is_exclusive,3082,strict_iomem_checks,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/3082/kernel-globals.gz
+__x64_sys_capget,3124,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/3124/kernel-globals.gz
+__x64_sys_capget,3124,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3124/kernel-globals.gz
+ptrace_readdata,3137,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3137/kernel-globals.gz
+ptrace_request,3139,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/3139/kernel-globals.gz
+ptrace_request,3139,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3139/kernel-globals.gz
+ptrace_regset,3142,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3142/kernel-globals.gz
+__x64_sys_rt_sigprocmask,3246,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3246/kernel-globals.gz
+__x64_sys_rt_sigpending,3247,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3247/kernel-globals.gz
+copy_siginfo_to_user,3249,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3249/kernel-globals.gz
+__x64_sys_sigaltstack,3266,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3266/kernel-globals.gz
+__save_altstack,3269,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/3269/kernel-globals.gz
+__x64_sys_sigpending,3270,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3270/kernel-globals.gz
+__x64_sys_sigprocmask,3271,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3271/kernel-globals.gz
+__x64_sys_rt_sigaction,3272,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3272/kernel-globals.gz
+__x64_sys_times,3309,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3309/kernel-globals.gz
+__x64_sys_newuname,3317,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3317/kernel-globals.gz
+__x64_sys_uname,3319,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3319/kernel-globals.gz
+__x64_sys_olduname,3320,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3320/kernel-globals.gz
+__x64_sys_gethostname,3322,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3322/kernel-globals.gz
+__x64_sys_getrlimit,3324,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3324/kernel-globals.gz
+__x64_sys_old_getrlimit,3326,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3326/kernel-globals.gz
+__x64_sys_prlimit64,3327,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3327/kernel-globals.gz
+__x64_sys_getrusage,3330,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3330/kernel-globals.gz
+__x64_sys_prctl,3338,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3338/kernel-globals.gz
+prctl_get_auxv,3343,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3343/kernel-globals.gz
+__x64_sys_sysinfo,3346,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3346/kernel-globals.gz
+wq_nice_store,3478,print_type_format_s8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/3478/kernel-globals.gz
+wq_affinity_strict_store,3484,print_type_format_s8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/3484/kernel-globals.gz
+max_active_store,3488,print_type_format_s8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/3488/kernel-globals.gz
+cpus_share_cache_shard,3543,cpu_shard_id,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/3543/kernel-globals.gz
+llc_populate_cpu_shard_id,3546,cpu_shard_id,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/3546/kernel-globals.gz
+search_kernel_exception_table,3595,__stop___ex_table,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/3595/kernel-globals.gz
+search_kernel_exception_table,3595,__start___ex_table,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/3595/kernel-globals.gz
+search_exception_tables,3596,__stop___ex_table,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/3596/kernel-globals.gz
+search_exception_tables,3596,__start___ex_table,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/3596/kernel-globals.gz
+version_sysfs_builtin,3639,__stop___modver,no binding attempt,results/wk-open-image-20261018T032107Z/compile/3639/kernel-globals.gz
+version_sysfs_builtin,3639,__start___modver,no binding attempt,results/wk-open-image-20261018T032107Z/compile/3639/kernel-globals.gz
+__x64_sys_listns,3934,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/3934/kernel-globals.gz
+type_store,4042,.str.35.4610,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/4042/kernel-globals.gz
+copy_regset_to_user,4107,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/4107/kernel-globals.gz
+console_msg_format_setup,5150,console_msg_format,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/5150/kernel-globals.gz
+vprintk_emit,5152,console_may_schedule,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/5152/kernel-globals.gz
+console_trylock,5155,console_may_schedule,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/5155/kernel-globals.gz
+console_trylock,5155,console_locked,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/5155/kernel-globals.gz
+console_unlock,5156,console_may_schedule,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/5156/kernel-globals.gz
+__console_unlock,5160,console_locked,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/5160/kernel-globals.gz
+console_lock,5177,console_may_schedule,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/5177/kernel-globals.gz
+console_lock,5177,console_locked,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/5177/kernel-globals.gz
+get_init_console_seq,5181,keep_bootcon,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/5181/kernel-globals.gz
+is_console_locked,5191,console_locked,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/5191/kernel-globals.gz
+do_syslog,5217,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/5217/kernel-globals.gz
+syslog_print,5218,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/5218/kernel-globals.gz
+syslog_print_all,5219,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/5219/kernel-globals.gz
+console_unblank,5231,console_may_schedule,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/5231/kernel-globals.gz
+console_unblank,5231,console_locked,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/5231/kernel-globals.gz
+console_flush_on_panic,5232,console_may_schedule,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/5232/kernel-globals.gz
+console_init,5235,__con_initcall_end,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/5235/kernel-globals.gz
+console_init,5235,__con_initcall_start,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/5235/kernel-globals.gz
+devkmsg_read,5246,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/5246/kernel-globals.gz
+nbcon_get_cpu_emergency_nesting,5275,early_nbcon_pcpu_emergency_nesting,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/5275/kernel-globals.gz
+__irq_alloc_descs,5332,__const.irq_find_free_area.mas,no binding attempt,results/wk-open-image-20261018T032107Z/compile/5332/kernel-globals.gz
+irq_sysfs_init,5345,.str.53.22021,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/5345/kernel-globals.gz
+init_irq_proc,5601,.str.53.22021,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/5601/kernel-globals.gz
+task_set_syscall_user_dispatch,6180,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6180/kernel-globals.gz
+syscall_user_dispatch_get_config,6181,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6181/kernel-globals.gz
+put_timespec64,6206,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6206/kernel-globals.gz
+put_old_timespec32,6207,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6207/kernel-globals.gz
+put_old_itimerspec32,6208,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6208/kernel-globals.gz
+put_itimerspec64,6209,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6209/kernel-globals.gz
+__x64_sys_gettimeofday,6230,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6230/kernel-globals.gz
+do_sys_settimeofday64,6231,do_sys_settimeofday64.firsttime,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6231/kernel-globals.gz
+__x64_sys_adjtimex,6233,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6233/kernel-globals.gz
+clocksource_unbind,6478,watchdog_running,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6478/kernel-globals.gz
+clocksource_select_watchdog,6479,watchdog_running,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6479/kernel-globals.gz
+__clocksource_unstable,6485,finished_booting,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6485/kernel-globals.gz
+__clocksource_watchdog_kthread,6489,watchdog_running,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6489/kernel-globals.gz
+clocksource_done_booting,6498,finished_booting,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6498/kernel-globals.gz
+clocksource_default_clock,6516,cs_jiffies_registered,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/6516/kernel-globals.gz
+__x64_sys_clock_getres,6568,__const.__do_sys_clock_getres.rtn_tp,no binding attempt,results/wk-open-image-20261018T032107Z/compile/6568/kernel-globals.gz
+tick_broadcast_control,6612,tick_broadcast_forced,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6612/kernel-globals.gz
+get_futex_key,6648,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6648/kernel-globals.gz
+handle_futex_death,6665,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6665/kernel-globals.gz
+handle_futex_death,6665,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6665/kernel-globals.gz
+futex_lock_pi_atomic,6688,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6688/kernel-globals.gz
+lock_pi_update_atomic,6689,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6689/kernel-globals.gz
+lock_pi_update_atomic,6689,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6689/kernel-globals.gz
+handle_exit_race,6690,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6690/kernel-globals.gz
+fixup_pi_owner,6692,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6692/kernel-globals.gz
+fixup_pi_owner,6692,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6692/kernel-globals.gz
+futex_unlock_pi,6694,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6694/kernel-globals.gz
+futex_unlock_pi,6694,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6694/kernel-globals.gz
+futex_requeue,6695,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6695/kernel-globals.gz
+futex_wait_requeue_pi,6697,__const.futex_wait_requeue_pi.q,no binding attempt,results/wk-open-image-20261018T032107Z/compile/6697/kernel-globals.gz
+futex_wait_multiple_setup,6704,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6704/kernel-globals.gz
+futex_wait_setup,6706,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/6706/kernel-globals.gz
+__initstub__kmod_dma__290_144_proc_dma_init6,6712,.str.20.21408,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6712/kernel-globals.gz
+smp_call_function_single,6742,__const.smp_call_function_single.csd_stack,no binding attempt,results/wk-open-image-20261018T032107Z/compile/6742/kernel-globals.gz
+get_symbol_pos,6763,kallsyms_num_syms,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6763/kernel-globals.gz
+get_symbol_pos,6763,_end,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6763/kernel-globals.gz
+get_symbol_pos,6763,kallsyms_offsets,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6763/kernel-globals.gz
+get_symbol_pos,6763,_einittext,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6763/kernel-globals.gz
+get_symbol_offset,6764,kallsyms_names,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6764/kernel-globals.gz
+get_symbol_offset,6764,kallsyms_markers,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6764/kernel-globals.gz
+kallsyms_expand_symbol,6765,kallsyms_names,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6765/kernel-globals.gz
+kallsyms_expand_symbol,6765,kallsyms_token_table,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6765/kernel-globals.gz
+kallsyms_expand_symbol,6765,kallsyms_token_index,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6765/kernel-globals.gz
+kallsyms_open,6769,kallsyms_names,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6769/kernel-globals.gz
+kallsyms_open,6769,kallsyms_markers,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6769/kernel-globals.gz
+update_iter,6774,kallsyms_token_table,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6774/kernel-globals.gz
+update_iter,6774,kallsyms_names,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6774/kernel-globals.gz
+update_iter,6774,kallsyms_offsets,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6774/kernel-globals.gz
+update_iter,6774,kallsyms_num_syms,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6774/kernel-globals.gz
+update_iter,6774,kallsyms_token_index,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6774/kernel-globals.gz
+__initstub__kmod_kallsyms__554_880_bpf_ksym_iter_register7,6775,btf_ksym_iter_id,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6775/kernel-globals.gz
+bpf_iter_ksym_init,6776,kallsyms_names,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6776/kernel-globals.gz
+bpf_iter_ksym_init,6776,kallsyms_markers,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6776/kernel-globals.gz
+kallsyms_sym_address,6780,kallsyms_offsets,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6780/kernel-globals.gz
+kallsyms_lookup_name,6781,kallsyms_offsets,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6781/kernel-globals.gz
+kallsyms_lookup_name,6781,kallsyms_seqs_of_names,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6781/kernel-globals.gz
+kallsyms_lookup_names,6782,kallsyms_num_syms,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6782/kernel-globals.gz
+kallsyms_lookup_names,6782,kallsyms_seqs_of_names,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6782/kernel-globals.gz
+kallsyms_on_each_symbol,6783,kallsyms_num_syms,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6783/kernel-globals.gz
+kallsyms_on_each_symbol,6783,kallsyms_offsets,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6783/kernel-globals.gz
+kallsyms_on_each_match_symbol,6784,kallsyms_offsets,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6784/kernel-globals.gz
+kallsyms_on_each_match_symbol,6784,kallsyms_seqs_of_names,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6784/kernel-globals.gz
+proc_do_uts_string,6813,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6813/kernel-globals.gz
+for_each_kernel_tracepoint,6824,__start___tracepoints_ptrs,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6824/kernel-globals.gz
+for_each_kernel_tracepoint,6824,__stop___tracepoints_ptrs,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6824/kernel-globals.gz
+set_graph_notrace_function,6832,ftrace_graph_notrace_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/6832/kernel-globals.gz
+set_graph_function,6834,ftrace_graph_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/6834/kernel-globals.gz
+set_ftrace_notrace,6835,ftrace_filter_param,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/6835/kernel-globals.gz
+set_ftrace_notrace,6835,ftrace_notrace_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/6835/kernel-globals.gz
+set_ftrace_filter,6836,ftrace_filter_param,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/6836/kernel-globals.gz
+set_ftrace_filter,6836,ftrace_filter_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/6836/kernel-globals.gz
+__ftrace_hash_update_ipmodify,6843,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6843/kernel-globals.gz
+__ftrace_hash_rec_update,6844,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6844/kernel-globals.gz
+free_ftrace_hash,6854,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6854/kernel-globals.gz
+ftrace_startup,6858,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6858/kernel-globals.gz
+ftrace_set_hash,6875,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6875/kernel-globals.gz
+alloc_and_copy_ftrace_hash,6878,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6878/kernel-globals.gz
+match_records,6879,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6879/kernel-globals.gz
+__initstub__kmod_libftrace__707_4396_ftrace_check_sync7s,6913,ftrace_check_wq,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/6913/kernel-globals.gz
+ftrace_kill,6924,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6924/kernel-globals.gz
+ftrace_modify_all_code,6932,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6932/kernel-globals.gz
+ftrace_startup_subops,6935,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6935/kernel-globals.gz
+ftrace_shutdown_subops,6936,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6936/kernel-globals.gz
+ftrace_regex_open,6937,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6937/kernel-globals.gz
+t_start,6938,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6938/kernel-globals.gz
+t_next,6940,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6940/kernel-globals.gz
+ftrace_regex_write,6959,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6959/kernel-globals.gz
+ftrace_free_init_mem,6977,__init_begin,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6977/kernel-globals.gz
+ftrace_free_init_mem,6977,__init_end,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/6977/kernel-globals.gz
+set_ftrace_early_filters,6980,ftrace_graph_notrace_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/6980/kernel-globals.gz
+set_ftrace_early_filters,6980,ftrace_filter_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/6980/kernel-globals.gz
+set_ftrace_early_filters,6980,ftrace_graph_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/6980/kernel-globals.gz
+set_ftrace_early_filters,6980,ftrace_notrace_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/6980/kernel-globals.gz
+ftrace_graph_set_hash,6982,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/6982/kernel-globals.gz
+ftrace_graph_notrace_open,7013,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/7013/kernel-globals.gz
+ftrace_graph_open,7021,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/7021/kernel-globals.gz
+ftrace_avail_addrs_open,7024,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/7024/kernel-globals.gz
+ftrace_avail_open,7025,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/7025/kernel-globals.gz
+ftrace_is_dead,7026,ftrace_disabled,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/7026/kernel-globals.gz
+ring_buffer_free_read_page,7088,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/7088/kernel-globals.gz
+__rb_map_vma,7139,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/7139/kernel-globals.gz
+set_tracepoint_printk_stop,7148,tracepoint_printk_stop_on_boot,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/7148/kernel-globals.gz
+set_traceoff_after_boot,7150,traceoff_after_boot,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/7150/kernel-globals.gz
+set_trace_boot_options,7151,trace_boot_options_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/7151/kernel-globals.gz
+set_trace_boot_clock,7153,trace_boot_clock,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/7153/kernel-globals.gz
+set_trace_boot_clock,7153,trace_boot_clock_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/7153/kernel-globals.gz
+set_cmdline_ftrace,7155,bootup_tracer_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/7155/kernel-globals.gz
+trace_array_create_systems,7176,__end_rodata,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/7176/kernel-globals.gz
+tracing_buffers_read,7229,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/7229/kernel-globals.gz
+tracing_buffers_splice_read,7236,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/7236/kernel-globals.gz
+update_last_data,7249,_text,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/7249/kernel-globals.gz
+__remove_instance,7320,__end_rodata,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/7320/kernel-globals.gz
+tracer_init_tracefs,7332,tracerfs_init_work,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/7332/kernel-globals.gz
+tracer_init_tracefs,7332,trace_init_wq,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/7332/kernel-globals.gz
+__initstub__kmod_trace__599_9083_trace_eval_sync7s,7343,trace_init_wq,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/7343/kernel-globals.gz
+eval_map_work_func,7346,__start_ftrace_eval_maps,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7346/kernel-globals.gz
+eval_map_work_func,7346,__stop_ftrace_eval_maps,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7346/kernel-globals.gz
+apply_trace_boot_options,7367,trace_boot_options_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/7367/kernel-globals.gz
+ignore_event,7383,__start___tracepoint_str,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7383/kernel-globals.gz
+ignore_event,7383,__end_rodata,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/7383/kernel-globals.gz
+ignore_event,7383,__stop___tracepoint_str,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7383/kernel-globals.gz
+trace_adjust_address,7394,__end_rodata,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/7394/kernel-globals.gz
+print_event_fields,7443,print_type_format_char,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/7443/kernel-globals.gz
+print_event_fields,7443,print_type_format_symbol,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/7443/kernel-globals.gz
+print_event_fields,7443,_stext,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/7443/kernel-globals.gz
+trace_timerlat_print,7450,.str.53.22021,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/7450/kernel-globals.gz
+t_start.7888,7521,__start___tracepoint_str,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7521/kernel-globals.gz
+t_start.7888,7521,__start___trace_bprintk_fmt,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7521/kernel-globals.gz
+t_start.7888,7521,__stop___trace_bprintk_fmt,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7521/kernel-globals.gz
+t_start.7888,7521,__stop___tracepoint_str,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7521/kernel-globals.gz
+t_next.7890,7523,__start___tracepoint_str,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7523/kernel-globals.gz
+t_next.7890,7523,__start___trace_bprintk_fmt,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7523/kernel-globals.gz
+t_next.7890,7523,__stop___trace_bprintk_fmt,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7523/kernel-globals.gz
+t_next.7890,7523,__stop___tracepoint_str,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7523/kernel-globals.gz
+trace_is_tracepoint_string,7528,__start___tracepoint_str,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7528/kernel-globals.gz
+trace_is_tracepoint_string,7528,__stop___tracepoint_str,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7528/kernel-globals.gz
+trace_printk_start_comm,7529,buffers_allocated,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/7529/kernel-globals.gz
+trace_printk_start_stop_comm,7530,buffers_allocated,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/7530/kernel-globals.gz
+setup_trace_event,7687,bootup_event_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/7687/kernel-globals.gz
+__put_system,7696,__end_rodata,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/7696/kernel-globals.gz
+event_trace_enable_again,7739,bootup_event_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/7739/kernel-globals.gz
+event_trace_init,7796,ftrace_avail_fops.8209,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/7796/kernel-globals.gz
+event_trace_enable,7801,bootup_event_buf,no persistent allocation,results/wk-open-image-20261018T032107Z/compile/7801/kernel-globals.gz
+event_trace_enable,7801,__start_ftrace_events,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7801/kernel-globals.gz
+event_trace_enable,7801,buffers_allocated,uncomposed variable contract,results/wk-open-image-20261018T032107Z/compile/7801/kernel-globals.gz
+event_trace_enable,7801,__stop_ftrace_events,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7801/kernel-globals.gz
+__trace_eprobe_create,7928,eprobe_fields_array,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/7928/kernel-globals.gz
+print_eprobe_event,7942,print_type_format_u8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/7942/kernel-globals.gz
+bpf_session_filter,7975,session_kfunc_set_ids,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7975/kernel-globals.gz
+bpf_trace_printk,7987,__const.bpf_stream_vprintk.data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7987/kernel-globals.gz
+bpf_trace_vprintk,7991,__const.bpf_stream_vprintk.data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7991/kernel-globals.gz
+bpf_seq_printf,7993,__const.____bpf_snprintf.data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/7993/kernel-globals.gz
+tracing_prog_func_proto,8030,btf_seq_file_ids,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8030/kernel-globals.gz
+tracing_prog_func_proto,8030,bpf_seq_printf_btf_proto.8953,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8030/kernel-globals.gz
+bpf_d_path_allowed,8032,btf_allowlist_d_path,no binding attempt,results/wk-open-image-20261018T032107Z/compile/8032/kernel-globals.gz
+perf_event_attach_bpf_prog,8035,dummy_bpf_prog,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8035/kernel-globals.gz
+perf_event_detach_bpf_prog,8036,dummy_bpf_prog,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8036/kernel-globals.gz
+perf_event_query_prog_array,8037,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/8037/kernel-globals.gz
+bpf_get_raw_tracepoint,8038,__start__bpf_raw_tp,no binding attempt,results/wk-open-image-20261018T032107Z/compile/8038/kernel-globals.gz
+bpf_get_raw_tracepoint,8038,__stop__bpf_raw_tp,no binding attempt,results/wk-open-image-20261018T032107Z/compile/8038/kernel-globals.gz
+bpf_uprobe_multi_link_attach,8044,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/8044/kernel-globals.gz
+bpf_uprobe_multi_link_fill_link_info,8053,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/8053/kernel-globals.gz
+print_type_u8,8169,print_type_format_u8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8169/kernel-globals.gz
+print_type_u16,8170,print_type_format_u8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8170/kernel-globals.gz
+print_type_u32,8171,print_type_format_u8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8171/kernel-globals.gz
+print_type_u64,8172,print_type_format_u64,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8172/kernel-globals.gz
+print_type_s8,8173,print_type_format_s8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8173/kernel-globals.gz
+print_type_s16,8174,print_type_format_s8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8174/kernel-globals.gz
+print_type_s32,8175,print_type_format_s8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8175/kernel-globals.gz
+print_type_s64,8176,print_type_format_s64,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8176/kernel-globals.gz
+print_type_x8,8177,print_type_format_x8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8177/kernel-globals.gz
+print_type_x16,8178,print_type_format_x8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8178/kernel-globals.gz
+print_type_x32,8179,print_type_format_x8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8179/kernel-globals.gz
+print_type_x64,8180,print_type_format_x64,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8180/kernel-globals.gz
+print_type_char,8181,print_type_format_char,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8181/kernel-globals.gz
+print_type_symbol,8182,print_type_format_symbol,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8182/kernel-globals.gz
+bpf_prog_array_alloc,8381,bpf_empty_prog_array,unproved flexible allocation access,results/wk-open-image-20261018T032107Z/compile/8381/kernel-globals.gz
+bpf_prog_array_length,8385,dummy_bpf_prog,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8385/kernel-globals.gz
+bpf_prog_array_is_empty,8387,dummy_bpf_prog,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8387/kernel-globals.gz
+bpf_prog_array_copy_to_user,8388,dummy_bpf_prog,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8388/kernel-globals.gz
+bpf_prog_array_copy_to_user,8388,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/8388/kernel-globals.gz
+bpf_prog_array_delete_safe,8389,dummy_bpf_prog,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8389/kernel-globals.gz
+bpf_prog_array_delete_safe_at,8390,dummy_bpf_prog,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8390/kernel-globals.gz
+bpf_prog_array_update_at,8391,dummy_bpf_prog,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8391/kernel-globals.gz
+bpf_prog_array_copy,8392,dummy_bpf_prog,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8392/kernel-globals.gz
+bpf_prog_array_copy,8392,bpf_empty_prog_array,unproved flexible allocation access,results/wk-open-image-20261018T032107Z/compile/8392/kernel-globals.gz
+bpf_prog_array_copy_info,8393,dummy_bpf_prog,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8393/kernel-globals.gz
+map_lookup_elem,8416,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/8416/kernel-globals.gz
+map_get_next_key,8419,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/8419/kernel-globals.gz
+bpf_obj_get_info_by_fd,8431,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/8431/kernel-globals.gz
+map_lookup_and_delete_elem,8436,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/8436/kernel-globals.gz
+bpf_raw_tp_link_attach,8478,__start__bpf_raw_tp,no binding attempt,results/wk-open-image-20261018T032107Z/compile/8478/kernel-globals.gz
+bpf_raw_tp_link_attach,8478,__stop__bpf_raw_tp,no binding attempt,results/wk-open-image-20261018T032107Z/compile/8478/kernel-globals.gz
+bpf_copy_to_user,8488,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/8488/kernel-globals.gz
+unpin_uptr_kaddr,8525,phys_base,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8525/kernel-globals.gz
+generic_map_delete_batch,8570,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/8570/kernel-globals.gz
+generic_map_update_batch,8571,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/8571/kernel-globals.gz
+generic_map_lookup_batch,8572,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/8572/kernel-globals.gz
+bpf_is_sync_callback_calling_insn,8593,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8593/kernel-globals.gz
+bpf_is_async_callback_calling_insn,8594,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8594/kernel-globals.gz
+bpf_is_kfunc_pkt_changing,8628,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8628/kernel-globals.gz
+bpf_is_throw_kfunc,8629,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8629/kernel-globals.gz
+__is_kfunc_ptr_arg_type,8633,kf_arg_btf_ids,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8633/kernel-globals.gz
+bpf_check_attach_target,8638,__start__bpf_raw_tp,no binding attempt,results/wk-open-image-20261018T032107Z/compile/8638/kernel-globals.gz
+bpf_check_attach_target,8638,__stop__bpf_raw_tp,no binding attempt,results/wk-open-image-20261018T032107Z/compile/8638/kernel-globals.gz
+bpf_fixup_kfunc_call,8641,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8641/kernel-globals.gz
+bpf_check,8643,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8643/kernel-globals.gz
+bpf_check,8643,print_type_format_s8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/8643/kernel-globals.gz
+bpf_check,8643,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/8643/kernel-globals.gz
+check_attach_btf_id,8650,noreturn_deny,no binding attempt,results/wk-open-image-20261018T032107Z/compile/8650/kernel-globals.gz
+check_attach_btf_id,8650,btf_id_deny,no binding attempt,results/wk-open-image-20261018T032107Z/compile/8650/kernel-globals.gz
+do_check,8662,btf_bpf_map_id,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8662/kernel-globals.gz
+kfunc_spin_allowed,8678,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8678/kernel-globals.gz
+check_kfunc_call,8680,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8680/kernel-globals.gz
+check_kfunc_call,8680,btf_bpf_map_id,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8680/kernel-globals.gz
+check_kfunc_call,8680,kf_arg_btf_ids,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8680/kernel-globals.gz
+check_reg_type,8710,spin_lock_types,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/8710/kernel-globals.gz
+check_reg_type,8710,const_str_ptr_types,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/8710/kernel-globals.gz
+check_reg_type,8710,fullsock_types,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/8710/kernel-globals.gz
+check_reg_type,8710,func_ptr_types,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/8710/kernel-globals.gz
+check_reg_type,8710,dynptr_types,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/8710/kernel-globals.gz
+check_reg_type,8710,scalar_types,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/8710/kernel-globals.gz
+check_reg_type,8710,const_map_ptr_types,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/8710/kernel-globals.gz
+check_reg_type,8710,ringbuf_mem_types,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/8710/kernel-globals.gz
+check_reg_type,8710,stack_ptr_types,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/8710/kernel-globals.gz
+check_reg_type,8710,timer_types,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/8710/kernel-globals.gz
+check_reg_type,8710,context_types,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/8710/kernel-globals.gz
+push_callback_call,8729,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8729/kernel-globals.gz
+set_find_vma_callback_state,8731,btf_tracing_ids,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8731/kernel-globals.gz
+is_bpf_rbtree_api_kfunc,8762,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8762/kernel-globals.gz
+is_trusted_reg,8769,btf_bpf_map_id,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8769/kernel-globals.gz
+__process_kf_arg_ptr_to_graph_node,8783,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8783/kernel-globals.gz
+process_kf_arg_ptr_to_btf_id,8784,btf_bpf_map_id,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8784/kernel-globals.gz
+process_irq_flag,8786,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8786/kernel-globals.gz
+process_irq_flag,8786,.str.510,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8786/kernel-globals.gz
+check_special_kfunc,8791,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8791/kernel-globals.gz
+check_special_kfunc,8791,kf_arg_btf_ids,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8791/kernel-globals.gz
+is_bpf_list_api_kfunc,8796,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/8796/kernel-globals.gz
+check_map_kptr_access,8800,rcu_protected_types,no binding attempt,results/wk-open-image-20261018T032107Z/compile/8800/kernel-globals.gz
+bpf_snprintf,9005,__const.____bpf_snprintf.data,no binding attempt,results/wk-open-image-20261018T032107Z/compile/9005/kernel-globals.gz
+kfunc_init,9010,generic_dtor_ids,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9010/kernel-globals.gz
+bpf_vlog_reverse_ubuf,9064,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/9064/kernel-globals.gz
+dynptr_type_str,9067,.str.42.9560,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9067/kernel-globals.gz
+bpf_token_get_info_by_fd,9079,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/9079/kernel-globals.gz
+bpf_compute_live_registers,9112,print_type_format_s8,source layout mismatch,results/wk-open-image-20261018T032107Z/compile/9112/kernel-globals.gz
+bpf_compute_const_regs,9113,__const.const_reg_xfer.unknown,no binding attempt,results/wk-open-image-20261018T032107Z/compile/9113/kernel-globals.gz
+bpf_iter_link_fill_link_info,9127,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/9127/kernel-globals.gz
+bpf_map_iter_init,9142,btf_bpf_map_id,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9142/kernel-globals.gz
+task_iter_init,9162,btf_tracing_ids,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9162/kernel-globals.gz
+__initstub__kmod_prog_iter__534_106_bpf_prog_iter_init7,9191,btf_bpf_prog_id,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9191/kernel-globals.gz
+__initstub__kmod_link_iter__534_106_bpf_link_iter_init7,9198,btf_bpf_link_id,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9198/kernel-globals.gz
+__htab_map_lookup_and_delete_batch,9250,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/9250/kernel-globals.gz
+bpf_fd_array_map_update_elem,9291,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9291/kernel-globals.gz
+__fd_array_map_delete_elem,9332,init_uts_ns,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9332/kernel-globals.gz
+bpf_check_cfg,9510,special_kfunc_list,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9510/kernel-globals.gz
+__initstub__kmod_states__536_667_unbound_reg_init7,9516,unbound_reg,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/9516/kernel-globals.gz
+scalar_reg_for_stack,9529,unbound_reg,physical layout mismatch,results/wk-open-image-20261018T032107Z/compile/9529/kernel-globals.gz
+bpf_check_btf_line,9538,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/9538/kernel-globals.gz
+bpf_check_btf_info_early,9539,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/9539/kernel-globals.gz
+bpf_check_btf_info,9541,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/9541/kernel-globals.gz
+bpf_mprog_query,9554,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,runtime capture is not immutable after boot,results/wk-open-image-20261018T032107Z/compile/9554/kernel-globals.gz
+btf_ctx_access,9607,bpf_ctx_convert.0,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9607/kernel-globals.gz
+btf_ctx_access,9607,.str.18.10436,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9607/kernel-globals.gz
+find_canonical_prog_ctx_type,9612,bpf_ctx_convert.0,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9612/kernel-globals.gz
+btf_find_field_one,9644,__const.btf_get_field_type.field_types,no binding attempt,results/wk-open-image-20261018T032107Z/compile/9644/kernel-globals.gz
+get_kern_ctx_btf_id,9654,bpf_ctx_convert.0,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9654/kernel-globals.gz
+btf_parse_vmlinux,9655,bpf_ctx_convert.0,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9655/kernel-globals.gz
+btf_parse_vmlinux,9655,bpf_ctx_convert_btf_id,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9655/kernel-globals.gz
+btf_parse_vmlinux,9655,__start_BTF,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9655/kernel-globals.gz
+btf_parse_vmlinux,9655,__stop_BTF,missing or ambiguous image VAR,results/wk-open-image-20261018T032107Z/compile/9655/kernel-globals.gz

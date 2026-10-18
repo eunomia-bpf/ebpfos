@@ -1,0 +1,827 @@
+function,id,symbol,before_unbound,final_unbound,before_status,final_status
+MP_ioapic_info,1983,__const.MP_ioapic_info.cfg,1,1,no binding attempt,no binding attempt
+___p4d_free_tlb,2486,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+___pmd_free_tlb,2484,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+___pud_free_tlb,2485,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__clocksource_unstable,6485,finished_booting,1,1,uncomposed variable contract,uncomposed variable contract
+__clocksource_watchdog_kthread,6489,watchdog_running,1,1,uncomposed variable contract,uncomposed variable contract
+__console_unlock,5160,console_locked,1,1,uncomposed variable contract,uncomposed variable contract
+__cpa_process_fault,2561,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__early_make_pgtable,718,early_dynamic_pgts,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__early_make_pgtable,718,early_top_pgt,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__early_make_pgtable,718,next_early_pgt,1,1,no persistent allocation,no persistent allocation
+__early_make_pgtable,718,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__fd_array_map_delete_elem,9332,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+__flush_tlb_all,2531,boot_cpu_data,1,1,no binding attempt,no binding attempt
+__ftrace_hash_rec_update,6844,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+__ftrace_hash_update_ipmodify,6843,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+__get_current_cr3_fast,2534,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__htab_map_lookup_and_delete_batch,9250,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__init_extra_mapping,2397,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__initstub__kmod_alternative__429_2474_free_smp_locks3,1175,__smp_locks,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__initstub__kmod_alternative__429_2474_free_smp_locks3,1175,__smp_locks_end,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__initstub__kmod_boot__402_968_hpet_insert_resource7,1808,hpet_res,1,1,no persistent allocation,no persistent allocation
+__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,4360,sched_core_sysctls,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__initstub__kmod_dma__290_144_proc_dma_init6,6712,.str.20.21408,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,4453,sched_fair_sysctls,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__initstub__kmod_kallsyms__554_880_bpf_ksym_iter_register7,6775,btf_ksym_iter_id,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__initstub__kmod_libftrace__707_4396_ftrace_check_sync7s,6913,ftrace_check_wq,1,1,no persistent allocation,no persistent allocation
+__initstub__kmod_link_iter__534_106_bpf_link_iter_init7,9198,btf_bpf_link_id,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__initstub__kmod_prog_iter__534_106_bpf_prog_iter_init7,9191,btf_bpf_prog_id,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__initstub__kmod_states__536_667_unbound_reg_init7,9516,unbound_reg,1,1,physical layout mismatch,physical layout mismatch
+__initstub__kmod_trace__599_9083_trace_eval_sync7s,7343,trace_init_wq,1,1,no persistent allocation,no persistent allocation
+__initstub__kmod_uprobes__436_908_arch_uprobes_init7,2299,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__initstub__kmod_uprobes__436_908_arch_uprobes_init7,2299,uprobe_trampoline_entry,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__irq_alloc_descs,5332,__const.irq_find_free_area.mas,1,1,no binding attempt,no binding attempt
+__is_kfunc_ptr_arg_type,8633,kf_arg_btf_ids,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__kernel_physical_mapping_init,2401,init_mm,1,1,unproved flexible allocation access,unproved flexible allocation access
+__kernel_physical_mapping_init,2401,init_top_pgt,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__kernel_physical_mapping_init,2401,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__process_kf_arg_ptr_to_graph_node,8783,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__put_system,7696,__end_rodata,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__rb_map_vma,7139,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__remove_instance,7320,__end_rodata,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__save_altstack,3269,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+__switch_to,744,boot_cpu_data,1,1,no binding attempt,no binding attempt
+__switch_to,744,gdt_page,1,1,no binding attempt,no binding attempt
+__switch_to,744,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+__text_poke,1192,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__trace_eprobe_create,7928,eprobe_fields_array,1,1,physical layout mismatch,physical layout mismatch
+__unmap_pmd_range,2566,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__virt_addr_valid,2510,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+__x64_sys_adjtimex,6233,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_capget,3124,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_capget,3124,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+__x64_sys_clock_getres,6568,__const.__do_sys_clock_getres.rtn_tp,1,1,no binding attempt,no binding attempt
+__x64_sys_clone3,2772,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_gethostname,3322,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_getrlimit,3324,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_getrusage,3330,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_gettimeofday,6230,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_listns,3934,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_newuname,3317,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_old_getrlimit,3326,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_olduname,3320,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_prctl,3338,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_prlimit64,3327,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_rt_sigaction,3272,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_rt_sigpending,3247,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_rt_sigprocmask,3246,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_rt_sigreturn,758,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_rt_sigreturn,758,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+__x64_sys_sched_getaffinity,4746,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_sched_getattr,4740,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_sched_getparam,4739,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_sigaltstack,3266,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_sigpending,3270,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_sigprocmask,3271,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_sysinfo,3346,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_times,3309,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_uname,3319,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_uprobe,2304,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_uretprobe,2301,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_wait4,2955,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+__x64_sys_waitid,2949,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+acpi_boot_init,1822,acpi_spcr_add,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+acpi_boot_init,1822,earlycon_acpi_spcr_enable,1,1,no persistent allocation,no persistent allocation
+acpi_boot_init,1822,x86_init,1,1,no persistent allocation,no persistent allocation
+acpi_generic_reduced_hw_init,1814,x86_init,1,1,no persistent allocation,no persistent allocation
+acpi_mp_setup_reset,1859,__const.acpi_mp_setup_reset.info,1,1,no binding attempt,no binding attempt
+acpi_mp_setup_reset,1859,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+acpi_parse_ioapic,1831,__const.acpi_parse_ioapic.cfg,1,1,no binding attempt,no binding attempt
+acpi_parse_lapic_addr_ovr,1821,acpi_lapic_addr,1,1,no persistent allocation,no persistent allocation
+acpi_parse_sbf,1817,sbf_port,1,1,no persistent allocation,no persistent allocation
+acpi_processor_ffh_cstate_enter,1871,boot_cpu_data,1,1,no binding attempt,no binding attempt
+acpi_processor_ffh_cstate_enter,1871,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+acpi_processor_ffh_cstate_enter,1871,x86_clear_cpu_buffers.ds.2392,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+acpi_sci_ioapic_setup,1833,acpi_sci_flags,1,1,no persistent allocation,no persistent allocation
+acpi_sci_ioapic_setup,1833,acpi_sci_override_gsi,1,1,no persistent allocation,no persistent allocation
+alloc_and_copy_ftrace_hash,6878,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+alloc_pmd_page,2563,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+alloc_pte_page,2568,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+alternative_instructions,1198,__alt_instructions,1,1,no binding attempt,no binding attempt
+alternative_instructions,1198,__alt_instructions_end,1,1,no binding attempt,no binding attempt
+alternative_instructions,1198,__ibt_endbr_seal,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+alternative_instructions,1198,__ibt_endbr_seal_end,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+alternative_instructions,1198,__smp_locks,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+alternative_instructions,1198,__smp_locks_end,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+alternative_instructions,1198,_etext,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+alternative_instructions,1198,_text,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+alternative_instructions,1198,noreplace_smp,1,1,uncomposed variable contract,uncomposed variable contract
+amd_pmu_handle_irq,261,perf_nmi_window,1,1,uncomposed variable contract,uncomposed variable contract
+amd_pmu_init,239,amd_hw_cache_event_ids,1,1,no persistent allocation,no persistent allocation
+amd_pmu_init,239,amd_hw_cache_event_ids_f17h,1,1,no persistent allocation,no persistent allocation
+amd_pmu_init,239,amd_pmu,1,1,no persistent allocation,no persistent allocation
+apic_is_clustered_box,2063,multi_checked,1,1,uncomposed variable contract,uncomposed variable contract
+apic_needs_pit,2006,disable_apic_timer,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+apic_read_boot_cpu_id,2045,topo_info.3,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+apply_trace_boot_options,7367,trace_boot_options_buf,1,1,no persistent allocation,no persistent allocation
+arch_cpu_finalize_init,1531,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture has non-read uses,runtime capture has non-read uses
+arch_ptrace,1425,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+arch_stack_walk_user,1451,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+arch_tlbbatch_flush,2537,boot_cpu_data,1,1,no binding attempt,no binding attempt
+arch_uretprobe_trampoline,2300,uretprobe_trampoline_end,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+arch_uretprobe_trampoline,2300,uretprobe_trampoline_entry,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+bpf_check,8643,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+bpf_check,8643,print_type_format_s8,1,1,source layout mismatch,source layout mismatch
+bpf_check,8643,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+bpf_check_attach_target,8638,__start__bpf_raw_tp,1,1,no binding attempt,no binding attempt
+bpf_check_attach_target,8638,__stop__bpf_raw_tp,1,1,no binding attempt,no binding attempt
+bpf_check_btf_info,9541,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+bpf_check_btf_info_early,9539,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+bpf_check_btf_line,9538,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+bpf_check_cfg,9510,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+bpf_compute_const_regs,9113,__const.const_reg_xfer.unknown,1,1,no binding attempt,no binding attempt
+bpf_compute_live_registers,9112,print_type_format_s8,1,1,source layout mismatch,source layout mismatch
+bpf_copy_to_user,8488,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+bpf_d_path_allowed,8032,btf_allowlist_d_path,1,1,no binding attempt,no binding attempt
+bpf_fd_array_map_update_elem,9291,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+bpf_fixup_kfunc_call,8641,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+bpf_get_raw_tracepoint,8038,__start__bpf_raw_tp,1,1,no binding attempt,no binding attempt
+bpf_get_raw_tracepoint,8038,__stop__bpf_raw_tp,1,1,no binding attempt,no binding attempt
+bpf_is_async_callback_calling_insn,8594,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+bpf_is_kfunc_pkt_changing,8628,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+bpf_is_sync_callback_calling_insn,8593,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+bpf_is_throw_kfunc,8629,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+bpf_iter_ksym_init,6776,kallsyms_markers,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+bpf_iter_ksym_init,6776,kallsyms_names,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+bpf_iter_link_fill_link_info,9127,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+bpf_map_iter_init,9142,btf_bpf_map_id,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+bpf_mprog_query,9554,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+bpf_obj_get_info_by_fd,8431,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+bpf_prog_array_alloc,8381,bpf_empty_prog_array,1,1,unproved flexible allocation access,unproved flexible allocation access
+bpf_prog_array_copy,8392,bpf_empty_prog_array,1,1,unproved flexible allocation access,unproved flexible allocation access
+bpf_prog_array_copy,8392,dummy_bpf_prog,1,1,source layout mismatch,source layout mismatch
+bpf_prog_array_copy_info,8393,dummy_bpf_prog,1,1,source layout mismatch,source layout mismatch
+bpf_prog_array_copy_to_user,8388,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+bpf_prog_array_copy_to_user,8388,dummy_bpf_prog,1,1,source layout mismatch,source layout mismatch
+bpf_prog_array_delete_safe,8389,dummy_bpf_prog,1,1,source layout mismatch,source layout mismatch
+bpf_prog_array_delete_safe_at,8390,dummy_bpf_prog,1,1,source layout mismatch,source layout mismatch
+bpf_prog_array_is_empty,8387,dummy_bpf_prog,1,1,source layout mismatch,source layout mismatch
+bpf_prog_array_length,8385,dummy_bpf_prog,1,1,source layout mismatch,source layout mismatch
+bpf_prog_array_update_at,8391,dummy_bpf_prog,1,1,source layout mismatch,source layout mismatch
+bpf_raw_tp_link_attach,8478,__start__bpf_raw_tp,1,1,no binding attempt,no binding attempt
+bpf_raw_tp_link_attach,8478,__stop__bpf_raw_tp,1,1,no binding attempt,no binding attempt
+bpf_seq_printf,7993,__const.____bpf_snprintf.data,1,1,no binding attempt,no binding attempt
+bpf_session_filter,7975,session_kfunc_set_ids,1,1,no binding attempt,no binding attempt
+bpf_snprintf,9005,__const.____bpf_snprintf.data,1,1,no binding attempt,no binding attempt
+bpf_token_get_info_by_fd,9079,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+bpf_trace_printk,7987,__const.bpf_stream_vprintk.data,1,1,no binding attempt,no binding attempt
+bpf_trace_vprintk,7991,__const.bpf_stream_vprintk.data,1,1,no binding attempt,no binding attempt
+bpf_uprobe_multi_link_attach,8044,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+bpf_uprobe_multi_link_fill_link_info,8053,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+bpf_vlog_reverse_ubuf,9064,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+btf_ctx_access,9607,.str.18.10436,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+btf_ctx_access,9607,bpf_ctx_convert.0,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+btf_find_field_one,9644,__const.btf_get_field_type.field_types,1,1,no binding attempt,no binding attempt
+btf_parse_vmlinux,9655,__start_BTF,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+btf_parse_vmlinux,9655,__stop_BTF,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+btf_parse_vmlinux,9655,bpf_ctx_convert.0,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+btf_parse_vmlinux,9655,bpf_ctx_convert_btf_id,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+bts_buffer_setup_aux,496,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+calibrate_delay_is_known,1270,tsc_unstable,1,1,uncomposed variable contract,uncomposed variable contract
+check_attach_btf_id,8650,btf_id_deny,1,1,no binding attempt,no binding attempt
+check_attach_btf_id,8650,noreturn_deny,1,1,no binding attempt,no binding attempt
+check_kfunc_call,8680,btf_bpf_map_id,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+check_kfunc_call,8680,kf_arg_btf_ids,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+check_kfunc_call,8680,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+check_map_kptr_access,8800,rcu_protected_types,1,1,no binding attempt,no binding attempt
+check_reg_type,8710,const_map_ptr_types,1,1,physical layout mismatch,physical layout mismatch
+check_reg_type,8710,const_str_ptr_types,1,1,physical layout mismatch,physical layout mismatch
+check_reg_type,8710,context_types,1,1,physical layout mismatch,physical layout mismatch
+check_reg_type,8710,dynptr_types,1,1,physical layout mismatch,physical layout mismatch
+check_reg_type,8710,fullsock_types,1,1,physical layout mismatch,physical layout mismatch
+check_reg_type,8710,func_ptr_types,1,1,physical layout mismatch,physical layout mismatch
+check_reg_type,8710,ringbuf_mem_types,1,1,physical layout mismatch,physical layout mismatch
+check_reg_type,8710,scalar_types,1,1,physical layout mismatch,physical layout mismatch
+check_reg_type,8710,spin_lock_types,1,1,physical layout mismatch,physical layout mismatch
+check_reg_type,8710,stack_ptr_types,1,1,physical layout mismatch,physical layout mismatch
+check_reg_type,8710,timer_types,1,1,physical layout mismatch,physical layout mismatch
+check_special_kfunc,8791,kf_arg_btf_ids,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+check_special_kfunc,8791,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+check_tsc_unstable,1237,tsc_unstable,1,1,uncomposed variable contract,uncomposed variable contract
+choose_new_asid,2513,boot_cpu_data,1,1,no binding attempt,no binding attempt
+cleanup_highmap,2399,level2_kernel_pgt,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+clear_bss,720,__brk_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+clear_bss,720,__bss_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+clear_page,722,init_top_pgt,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+clear_sched_clock_stable,4869,__sched_clock_stable_early,1,1,uncomposed variable contract,uncomposed variable contract
+clocksource_default_clock,6516,cs_jiffies_registered,1,1,no persistent allocation,no persistent allocation
+clocksource_done_booting,6498,finished_booting,1,1,uncomposed variable contract,uncomposed variable contract
+clocksource_select_watchdog,6479,watchdog_running,1,1,uncomposed variable contract,uncomposed variable contract
+clocksource_unbind,6478,watchdog_running,1,1,uncomposed variable contract,uncomposed variable contract
+cmt_latency_data,514,pebs_data_source,1,1,physical layout mismatch,physical layout mismatch
+console_flush_on_panic,5232,console_may_schedule,1,1,uncomposed variable contract,uncomposed variable contract
+console_init,5235,__con_initcall_end,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+console_init,5235,__con_initcall_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+console_lock,5177,console_locked,1,1,uncomposed variable contract,uncomposed variable contract
+console_lock,5177,console_may_schedule,1,1,uncomposed variable contract,uncomposed variable contract
+console_msg_format_setup,5150,console_msg_format,1,1,uncomposed variable contract,uncomposed variable contract
+console_trylock,5155,console_locked,1,1,uncomposed variable contract,uncomposed variable contract
+console_trylock,5155,console_may_schedule,1,1,uncomposed variable contract,uncomposed variable contract
+console_unblank,5231,console_locked,1,1,uncomposed variable contract,uncomposed variable contract
+console_unblank,5231,console_may_schedule,1,1,uncomposed variable contract,uncomposed variable contract
+console_unlock,5156,console_may_schedule,1,1,uncomposed variable contract,uncomposed variable contract
+copy_bootdata,724,boot_command_line,1,1,no persistent allocation,no persistent allocation
+copy_fpstate_to_sigframe,1378,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+copy_fpstate_to_sigframe,1378,boot_cpu_data,1,1,no binding attempt,no binding attempt
+copy_fpstate_to_sigframe,1378,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+copy_process,2750,init_struct_pid,1,1,unproved flexible allocation access,unproved flexible allocation access
+copy_regset_to_user,4107,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+copy_siginfo_to_user,3249,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+coredump_task_exit,2925,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+cpu_init,1529,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+cpu_init_exception_handling,1527,gdt_page,1,1,no binding attempt,no binding attempt
+cpu_init_replace_early_idt,1528,early_pf_idts,1,1,no persistent allocation,no persistent allocation
+cpuhp_smt_enable,2881,topo_info.0,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+cpus_share_cache_shard,3543,cpu_shard_id,1,1,no persistent allocation,no persistent allocation
+crash_nmi_callback,1888,x86_clear_cpu_buffers.ds.2395,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+crash_smp_send_stop,2793,crash_smp_send_stop.cpus_stopped,1,1,uncomposed variable contract,uncomposed variable contract
+default_acpi_madt_oem_check,2258,__apicdrivers,1,1,no binding attempt,no binding attempt
+default_acpi_madt_oem_check,2258,__apicdrivers_end,1,1,no binding attempt,no binding attempt
+devkmsg_read,5246,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+dir_utime,97,dir_list,1,1,no persistent allocation,no persistent allocation
+disable_timer_pin_setup,2170,disable_timer_pin_1,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+do_arch_prctl_64,748,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+do_check,8662,btf_bpf_map_id,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+do_collect,100,byte_count,1,1,no persistent allocation,no persistent allocation
+do_collect,100,collect,1,1,no persistent allocation,no persistent allocation
+do_collect,100,next_state,1,1,no persistent allocation,no persistent allocation
+do_collect,100,remains,1,1,no persistent allocation,no persistent allocation
+do_collect,100,state,1,1,no persistent allocation,no persistent allocation
+do_collect,100,this_header,1,1,no persistent allocation,no persistent allocation
+do_collect,100,victim,1,1,no persistent allocation,no persistent allocation
+do_copy,104,body_len,1,1,no persistent allocation,no persistent allocation
+do_copy,104,byte_count,1,1,no persistent allocation,no persistent allocation
+do_copy,104,csum_present,1,1,no persistent allocation,no persistent allocation
+do_copy,104,hdr_csum,1,1,no persistent allocation,no persistent allocation
+do_copy,104,io_csum,1,1,no persistent allocation,no persistent allocation
+do_copy,104,message,1,1,no persistent allocation,no persistent allocation
+do_copy,104,mtime,1,1,no persistent allocation,no persistent allocation
+do_copy,104,state,1,1,no persistent allocation,no persistent allocation
+do_copy,104,this_header,1,1,no persistent allocation,no persistent allocation
+do_copy,104,victim,1,1,no persistent allocation,no persistent allocation
+do_copy,104,wfile,1,1,no persistent allocation,no persistent allocation
+do_header,101,body_len,1,1,no persistent allocation,no persistent allocation
+do_header,101,byte_count,1,1,no persistent allocation,no persistent allocation
+do_header,101,collect,1,1,no persistent allocation,no persistent allocation
+do_header,101,collected,1,1,no persistent allocation,no persistent allocation
+do_header,101,csum_present,1,1,no persistent allocation,no persistent allocation
+do_header,101,message,1,1,no persistent allocation,no persistent allocation
+do_header,101,mode,1,1,no persistent allocation,no persistent allocation
+do_header,101,name_buf,1,1,no persistent allocation,no persistent allocation
+do_header,101,name_len,1,1,no persistent allocation,no persistent allocation
+do_header,101,next_header,1,1,no persistent allocation,no persistent allocation
+do_header,101,next_state,1,1,no persistent allocation,no persistent allocation
+do_header,101,remains,1,1,no persistent allocation,no persistent allocation
+do_header,101,state,1,1,no persistent allocation,no persistent allocation
+do_header,101,symlink_buf,1,1,no persistent allocation,no persistent allocation
+do_header,101,this_header,1,1,no persistent allocation,no persistent allocation
+do_header,101,victim,1,1,no persistent allocation,no persistent allocation
+do_idle,4559,initialized,1,1,uncomposed variable contract,uncomposed variable contract
+do_initcall_level,52,__initcall0_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+do_initcall_level,52,__initcall1_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+do_initcall_level,52,__initcall2_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+do_initcall_level,52,__initcall3_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+do_initcall_level,52,__initcall4_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+do_initcall_level,52,__initcall5_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+do_initcall_level,52,__initcall6_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+do_initcall_level,52,__initcall7_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+do_initcall_level,52,__initcall_end,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+do_initcall_level,52,__start___param,1,1,no binding attempt,no binding attempt
+do_initcall_level,52,__stop___param,1,1,no binding attempt,no binding attempt
+do_oops_enter_exit,2817,pause_on_oops_flag,1,1,uncomposed variable contract,uncomposed variable contract
+do_pre_smp_initcalls,48,__initcall0_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+do_pre_smp_initcalls,48,__initcall_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+do_reset,106,byte_count,1,1,no persistent allocation,no persistent allocation
+do_reset,106,message,1,1,no persistent allocation,no persistent allocation
+do_reset,106,this_header,1,1,no persistent allocation,no persistent allocation
+do_reset,106,victim,1,1,no persistent allocation,no persistent allocation
+do_skip,102,byte_count,1,1,no persistent allocation,no persistent allocation
+do_skip,102,next_header,1,1,no persistent allocation,no persistent allocation
+do_skip,102,next_state,1,1,no persistent allocation,no persistent allocation
+do_skip,102,state,1,1,no persistent allocation,no persistent allocation
+do_skip,102,this_header,1,1,no persistent allocation,no persistent allocation
+do_skip,102,victim,1,1,no persistent allocation,no persistent allocation
+do_start,99,byte_count,1,1,no persistent allocation,no persistent allocation
+do_start,99,collect,1,1,no persistent allocation,no persistent allocation
+do_start,99,collected,1,1,no persistent allocation,no persistent allocation
+do_start,99,header_buf,1,1,no persistent allocation,no persistent allocation
+do_start,99,next_state,1,1,no persistent allocation,no persistent allocation
+do_start,99,remains,1,1,no persistent allocation,no persistent allocation
+do_start,99,state,1,1,no persistent allocation,no persistent allocation
+do_start,99,this_header,1,1,no persistent allocation,no persistent allocation
+do_start,99,victim,1,1,no persistent allocation,no persistent allocation
+do_sys_settimeofday64,6231,do_sys_settimeofday64.firsttime,1,1,uncomposed variable contract,uncomposed variable contract
+do_syslog,5217,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+ds_update_cea,527,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+dynptr_type_str,9067,.str.42.9560,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+e820__memblock_alloc_reserved_mpc_new,1990,alloc_mptable,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+e820__memblock_alloc_reserved_mpc_new,1990,mpc_new_length,1,1,no persistent allocation,no persistent allocation
+e820__memblock_alloc_reserved_mpc_new,1990,mpc_new_phys,1,1,no persistent allocation,no persistent allocation
+e820__memblock_setup,1128,memblock,1,1,no persistent allocation,no persistent allocation
+e820__memblock_setup,1128,memblock_can_resize,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+e820__memblock_setup,1128,memblock_debug,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+e820__memblock_setup,1128,memblock_memory_init_regions,1,1,no persistent allocation,no persistent allocation
+e820__memblock_setup,1128,memblock_reserved_init_regions,1,1,no persistent allocation,no persistent allocation
+e820__reserve_resources,1122,e820_res,1,1,no persistent allocation,no persistent allocation
+e820__update_table,1105,change_point,1,1,no persistent allocation,no persistent allocation
+e820__update_table,1105,change_point_list,1,1,no persistent allocation,no persistent allocation
+e820__update_table,1105,new_entries,1,1,no persistent allocation,no persistent allocation
+e820__update_table,1105,overlap_list,1,1,no persistent allocation,no persistent allocation
+early_alloc_pgt_buf,2358,pgt_buf_end,1,1,no persistent allocation,no persistent allocation
+early_alloc_pgt_buf,2358,pgt_buf_top,1,1,no persistent allocation,no persistent allocation
+early_alloc_pgt_buf,2358,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+early_cpu_init,1513,__x86_cpu_dev_end,1,1,no binding attempt,no binding attempt
+early_cpu_init,1513,__x86_cpu_dev_start,1,1,no binding attempt,no binding attempt
+early_fixup_exception,2472,early_recursion_flag,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+early_initrdmem,84,phys_initrd_size,1,1,no persistent allocation,no persistent allocation
+early_initrdmem,84,phys_initrd_start,1,1,no persistent allocation,no persistent allocation
+early_parse_cmdline,1742,boot_command_line,1,1,no persistent allocation,no persistent allocation
+early_reserve_initrd,1009,phys_initrd_size,1,1,no persistent allocation,no persistent allocation
+early_reserve_initrd,1009,phys_initrd_start,1,1,no persistent allocation,no persistent allocation
+early_reserve_memory,1001,__end_of_kernel_reserve,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+early_reserve_memory,1001,_text,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+early_reserve_memory,1001,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+emulate_push_stack,2317,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+error,96,message,1,1,no persistent allocation,no persistent allocation
+eval_map_work_func,7346,__start_ftrace_eval_maps,1,1,no binding attempt,no binding attempt
+eval_map_work_func,7346,__stop_ftrace_eval_maps,1,1,no binding attempt,no binding attempt
+event_trace_enable,7801,__start_ftrace_events,1,1,no binding attempt,no binding attempt
+event_trace_enable,7801,__stop_ftrace_events,1,1,no binding attempt,no binding attempt
+event_trace_enable,7801,bootup_event_buf,1,1,no persistent allocation,no persistent allocation
+event_trace_enable,7801,buffers_allocated,1,1,uncomposed variable contract,uncomposed variable contract
+event_trace_enable_again,7739,bootup_event_buf,1,1,no persistent allocation,no persistent allocation
+event_trace_init,7796,ftrace_avail_fops.8209,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+exc_debug_kernel,794,boot_cpu_data,1,1,no binding attempt,no binding attempt
+exc_debug_kernel,794,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+exc_nmi,983,boot_cpu_data,1,1,no binding attempt,no binding attempt
+find_canonical_prog_ctx_type,9612,bpf_ctx_convert.0,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+fixup_exception,2470,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+fixup_exception,2470,boot_cpu_data,1,1,no binding attempt,no binding attempt
+fixup_exception,2470,pt_regoff,1,1,no binding attempt,no binding attempt
+fixup_pi_owner,6692,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+fixup_pi_owner,6692,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+flush_buffer,95,actions,1,1,no persistent allocation,no persistent allocation
+flush_buffer,95,byte_count,1,1,no persistent allocation,no persistent allocation
+flush_buffer,95,message,1,1,no persistent allocation,no persistent allocation
+flush_buffer,95,state,1,1,no persistent allocation,no persistent allocation
+flush_buffer,95,victim,1,1,no persistent allocation,no persistent allocation
+flush_tlb_all,2529,boot_cpu_data,1,1,no binding attempt,no binding attempt
+flush_tlb_func,2525,boot_cpu_data,1,1,no binding attempt,no binding attempt
+flush_tlb_kernel_range,2532,boot_cpu_data,1,1,no binding attempt,no binding attempt
+flush_tlb_mm_range,2528,boot_cpu_data,1,1,no binding attempt,no binding attempt
+flush_tlb_mm_range,2528,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+for_each_kernel_tracepoint,6824,__start___tracepoints_ptrs,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+for_each_kernel_tracepoint,6824,__stop___tracepoints_ptrs,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+fork_idle,2761,__const.fork_idle.args,1,1,no binding attempt,no binding attempt
+fpu__clear_user_states,1365,boot_cpu_data,1,1,no binding attempt,no binding attempt
+fpu__drop,1362,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+fpu__init_system_generic,1327,boot_cpu_data,1,1,no binding attempt,no binding attempt
+fpu__init_system_generic,1327,fpu__init_system_mxcsr.fxregs,1,1,no persistent allocation,no persistent allocation
+fpu__restore_sig,1380,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+fpu__restore_sig,1380,boot_cpu_data,1,1,no binding attempt,no binding attempt
+fpu__restore_sig,1380,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+fpu_idle_fpregs,1371,boot_cpu_data,1,1,no binding attempt,no binding attempt
+fred_sysvec_apic_timer_interrupt,2025,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+fred_sysvec_call_function,1908,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+fred_sysvec_call_function_single,1913,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+fred_sysvec_error_interrupt,2059,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+fred_sysvec_irq_work,1060,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+fred_sysvec_spurious_apic_interrupt,2054,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+fred_sysvec_thermal,940,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+fred_sysvec_x86_platform_ipi,934,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+free_ftrace_hash,6854,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+free_hash,98,hardlink_seen,1,1,no persistent allocation,no persistent allocation
+free_hash,98,head,1,1,no persistent allocation,no persistent allocation
+free_initmem,2373,__init_begin,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+free_initmem,2373,__init_end,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+free_resource,3053,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+fs_names_setup,72,root_fs_names,1,1,no persistent allocation,no persistent allocation
+ftrace_arch_code_modify_post_process,2260,ftrace_poke_late,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_arch_code_modify_prepare,2259,ftrace_poke_late,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_avail_addrs_open,7024,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_avail_open,7025,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_free_init_mem,6977,__init_begin,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+ftrace_free_init_mem,6977,__init_end,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+ftrace_graph_notrace_open,7013,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_graph_open,7021,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_graph_set_hash,6982,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_is_dead,7026,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_kill,6924,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_modify_all_code,6932,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_modify_code_direct,2264,ftrace_poke_late,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_regex_open,6937,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_regex_write,6959,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_set_hash,6875,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_shutdown_subops,6936,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_startup,6858,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+ftrace_startup_subops,6935,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+futex_lock_pi_atomic,6688,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+futex_requeue,6695,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+futex_unlock_pi,6694,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+futex_unlock_pi,6694,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+futex_wait_multiple_setup,6704,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+futex_wait_requeue_pi,6697,__const.futex_wait_requeue_pi.q,1,1,no binding attempt,no binding attempt
+futex_wait_setup,6706,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+generic_map_delete_batch,8570,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+generic_map_lookup_batch,8572,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+generic_map_update_batch,8571,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+get_MP_intsrc_index,1974,irq_used,1,1,no persistent allocation,no persistent allocation
+get_data_src,562,pebs_data_source,1,1,physical layout mismatch,physical layout mismatch
+get_futex_key,6648,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+get_init_console_seq,5181,keep_bootcon,1,1,uncomposed variable contract,uncomposed variable contract
+get_kern_ctx_btf_id,9654,bpf_ctx_convert.0,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+get_symbol_offset,6764,kallsyms_markers,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+get_symbol_offset,6764,kallsyms_names,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+get_symbol_pos,6763,_einittext,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+get_symbol_pos,6763,_end,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+get_symbol_pos,6763,kallsyms_num_syms,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+get_symbol_pos,6763,kallsyms_offsets,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+getreg,1426,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+grt_latency_data,513,pebs_data_source,1,1,physical layout mismatch,physical layout mismatch
+handle_exit_race,6690,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+handle_futex_death,6665,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+handle_futex_death,6665,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+hlt_play_dead,1949,x86_clear_cpu_buffers.ds.2446,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+hpet_disable,2298,hpet_base.0,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+hpet_disable,2298,hpet_base.2,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+hpet_disable,2298,hpet_base.3,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+hw_breakpoint_arch_parse,1222,gdt_page,1,1,no binding attempt,no binding attempt
+hw_breakpoint_exceptions_notify,1225,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+i8259A_resume,1050,irq_trigger.0,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+i8259A_resume,1050,irq_trigger.1,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+i8259A_suspend,1049,irq_trigger.0,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+i8259A_suspend,1049,irq_trigger.1,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+ibt_setup,2342,ibt_fatal,1,1,source layout mismatch,source layout mismatch
+ident_p4d_init,2381,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+ident_pud_init,2382,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+idt_install_sysvec,820,idt_setup_done,1,1,no persistent allocation,no persistent allocation
+idt_setup_apic_and_irq_gates,817,apic_idts,1,1,no persistent allocation,no persistent allocation
+idt_setup_apic_and_irq_gates,817,idt_setup_done,1,1,no persistent allocation,no persistent allocation
+idt_setup_apic_and_irq_gates,817,irq_entries_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+idt_setup_apic_and_irq_gates,817,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+idt_setup_apic_and_irq_gates,817,spurious_entries_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+idt_setup_early_handler,818,early_idt_handler_array,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+idt_setup_early_pf,816,early_pf_idts,1,1,no persistent allocation,no persistent allocation
+idt_setup_early_traps,813,early_idts,1,1,no persistent allocation,no persistent allocation
+idt_setup_traps,815,def_idts,1,1,no persistent allocation,no persistent allocation
+ignore_event,7383,__end_rodata,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+ignore_event,7383,__start___tracepoint_str,1,1,no binding attempt,no binding attempt
+ignore_event,7383,__stop___tracepoint_str,1,1,no binding attempt,no binding attempt
+init_IRQ,1054,x86_init,1,1,no persistent allocation,no persistent allocation
+init_arch_pebs_on_cpu,531,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+init_cpu_devs,1512,__x86_cpu_dev_end,1,1,no binding attempt,no binding attempt
+init_cpu_devs,1512,__x86_cpu_dev_start,1,1,no binding attempt,no binding attempt
+init_intel_cacheinfo,1465,cpuid_0x2_table,1,1,physical layout mismatch,physical layout mismatch
+init_irq_proc,5601,.str.53.22021,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+init_range_memory_mapping,2368,can_use_brk_pgt,1,1,no persistent allocation,no persistent allocation
+init_range_memory_mapping,2368,memblock,1,1,no persistent allocation,no persistent allocation
+init_range_memory_mapping,2368,memblock_memory_init_regions,1,1,no persistent allocation,no persistent allocation
+init_range_memory_mapping,2368,memblock_reserved_init_regions,1,1,no persistent allocation,no persistent allocation
+init_range_memory_mapping,2368,pgt_buf_end,1,1,no persistent allocation,no persistent allocation
+init_range_memory_mapping,2368,pgt_buf_top,1,1,no persistent allocation,no persistent allocation
+init_rootfs,81,root_fs_names,1,1,no persistent allocation,no persistent allocation
+init_rootfs,81,saved_root_name,1,1,no persistent allocation,no persistent allocation
+init_setup,22,argv_init,1,1,physical layout mismatch,physical layout mismatch
+init_tsc_clocksource,1239,tsc_force_recalibrate,1,1,uncomposed variable contract,uncomposed variable contract
+init_tsc_clocksource,1239,tsc_unstable,1,1,uncomposed variable contract,uncomposed variable contract
+initialize_tlbstate_and_flush,2523,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+initramfs_async_setup,88,initramfs_async,1,1,no persistent allocation,no persistent allocation
+initrd_load,86,mount_initrd,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+int3_selftest,1199,int3_selftest.int3_exception_nb,1,1,no persistent allocation,no persistent allocation
+intel_detect_tlb,1699,cpuid_0x2_table,1,1,physical layout mismatch,physical layout mismatch
+intel_pmu_arch_lbr_read_xsave,614,boot_cpu_data,1,1,no binding attempt,no binding attempt
+intel_pmu_arch_lbr_xrstors,613,boot_cpu_data,1,1,no binding attempt,no binding attempt
+intel_pmu_arch_lbr_xsaves,612,boot_cpu_data,1,1,no binding attempt,no binding attempt
+intel_pmu_pebs_data_source_adl,508,pebs_data_source,1,1,physical layout mismatch,physical layout mismatch
+intel_pmu_pebs_data_source_arl_h,510,lnc_pebs_data_source,1,1,physical layout mismatch,physical layout mismatch
+intel_pmu_pebs_data_source_arl_h,510,pebs_data_source,1,1,physical layout mismatch,physical layout mismatch
+intel_pmu_pebs_data_source_cmt,512,pebs_data_source,1,1,physical layout mismatch,physical layout mismatch
+intel_pmu_pebs_data_source_grt,507,pebs_data_source,1,1,physical layout mismatch,physical layout mismatch
+intel_pmu_pebs_data_source_lnl,511,lnc_pebs_data_source,1,1,physical layout mismatch,physical layout mismatch
+intel_pmu_pebs_data_source_lnl,511,pebs_data_source,1,1,physical layout mismatch,physical layout mismatch
+intel_pmu_pebs_data_source_mtl,509,pebs_data_source,1,1,physical layout mismatch,physical layout mismatch
+intel_pmu_pebs_data_source_nhm,505,pebs_data_source,1,1,physical layout mismatch,physical layout mismatch
+intel_pmu_pebs_data_source_skl,506,pebs_data_source,1,1,physical layout mismatch,physical layout mismatch
+intel_set_max_freq_ratio,1646,has_glm_turbo_ratio_limits,1,1,no persistent allocation,no persistent allocation
+intel_set_max_freq_ratio,1646,has_knl_turbo_ratio_limits,1,1,no persistent allocation,no persistent allocation
+intel_set_max_freq_ratio,1646,has_skx_turbo_ratio_limits,1,1,no persistent allocation,no persistent allocation
+irq_sysfs_init,5345,.str.53.22021,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+is_bpf_list_api_kfunc,8796,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+is_bpf_rbtree_api_kfunc,8762,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+is_console_locked,5191,console_locked,1,1,uncomposed variable contract,uncomposed variable contract
+is_trusted_reg,8769,btf_bpf_map_id,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kallsyms_expand_symbol,6765,kallsyms_names,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kallsyms_expand_symbol,6765,kallsyms_token_index,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kallsyms_expand_symbol,6765,kallsyms_token_table,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kallsyms_lookup_name,6781,kallsyms_offsets,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kallsyms_lookup_name,6781,kallsyms_seqs_of_names,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kallsyms_lookup_names,6782,kallsyms_num_syms,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kallsyms_lookup_names,6782,kallsyms_seqs_of_names,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kallsyms_on_each_match_symbol,6784,kallsyms_offsets,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kallsyms_on_each_match_symbol,6784,kallsyms_seqs_of_names,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kallsyms_on_each_symbol,6783,kallsyms_num_syms,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kallsyms_on_each_symbol,6783,kallsyms_offsets,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kallsyms_open,6769,kallsyms_markers,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kallsyms_open,6769,kallsyms_names,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kallsyms_sym_address,6780,kallsyms_offsets,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kernel_fpu_begin_mask,1348,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+kernel_ident_mapping_init,2380,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kfunc_init,9010,generic_dtor_ids,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+kfunc_spin_allowed,8678,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+knc_pmu_init,567,knc_event_constraints,1,1,physical layout mismatch,physical layout mismatch
+knc_pmu_init,567,knc_hw_cache_event_ids,1,1,no persistent allocation,no persistent allocation
+knc_pmu_init,567,knc_pmu,1,1,no persistent allocation,no persistent allocation
+l1d_flush_parse_cmdline,1553,l1d_flush_mitigation,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+lapic_cal_handler,2012,lapic_cal_j1,1,1,no persistent allocation,no persistent allocation
+lapic_cal_handler,2012,lapic_cal_j2,1,1,no persistent allocation,no persistent allocation
+lapic_cal_handler,2012,lapic_cal_loops,1,1,no persistent allocation,no persistent allocation
+lapic_cal_handler,2012,lapic_cal_pm1,1,1,no persistent allocation,no persistent allocation
+lapic_cal_handler,2012,lapic_cal_pm2,1,1,no persistent allocation,no persistent allocation
+lapic_cal_handler,2012,lapic_cal_t1,1,1,no persistent allocation,no persistent allocation
+lapic_cal_handler,2012,lapic_cal_t2,1,1,no persistent allocation,no persistent allocation
+lapic_cal_handler,2012,lapic_cal_tsc1,1,1,no persistent allocation,no persistent allocation
+lapic_cal_handler,2012,lapic_cal_tsc2,1,1,no persistent allocation,no persistent allocation
+llc_populate_cpu_shard_id,3546,cpu_shard_id,1,1,no persistent allocation,no persistent allocation
+lnl_latency_data,515,pebs_data_source,1,1,physical layout mismatch,physical layout mismatch
+load_direct_gdt,1503,gdt_page,1,1,no binding attempt,no binding attempt
+load_gs_index,746,boot_cpu_data,1,1,no binding attempt,no binding attempt
+lock_pi_update_atomic,6689,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+lock_pi_update_atomic,6689,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+map_get_next_key,8419,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+map_lookup_and_delete_elem,8436,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+map_lookup_elem,8416,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+map_vsyscall,153,__vsyscall_page,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+map_vsyscall,153,init_top_pgt,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+map_vsyscall,153,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+match_records,6879,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+max_active_store,3488,print_type_format_s8,1,1,source layout mismatch,source layout mismatch
+maybe_link,109,collected,1,1,no persistent allocation,no persistent allocation
+maybe_link,109,ino,1,1,no persistent allocation,no persistent allocation
+maybe_link,109,major,1,1,no persistent allocation,no persistent allocation
+maybe_link,109,minor,1,1,no persistent allocation,no persistent allocation
+maybe_link,109,mode,1,1,no persistent allocation,no persistent allocation
+maybe_link,109,nlink,1,1,no persistent allocation,no persistent allocation
+mem_init,2410,x86_init,1,1,no persistent allocation,no persistent allocation
+mm_release,2745,boot_cpu_data,1,1,no binding attempt,no binding attempt
+mount_nodev_root,77,root_mount_data,1,1,no persistent allocation,no persistent allocation
+mount_root,76,root_fs_names,1,1,no persistent allocation,no persistent allocation
+mp_map_pin_to_irq,2181,ioapic_initialized,1,1,uncomposed variable contract,uncomposed variable contract
+mwait_idle,1316,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+mwait_play_dead,1947,x86_clear_cpu_buffers.ds.2446,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+nbcon_get_cpu_emergency_nesting,5275,early_nbcon_pcpu_emergency_nesting,1,1,no persistent allocation,no persistent allocation
+notimercheck,2169,no_timer_check,1,1,no persistent allocation,no persistent allocation
+oops_may_print,2815,pause_on_oops_flag,1,1,uncomposed variable contract,uncomposed variable contract
+oops_setup,2787,.str.4.1157,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+p6_pmu_init,633,p6_event_constraints,1,1,physical layout mismatch,physical layout mismatch
+p6_pmu_init,633,p6_hw_cache_event_ids,1,1,no persistent allocation,no persistent allocation
+p6_pmu_init,633,p6_pmu,1,1,no persistent allocation,no persistent allocation
+p6_pmu_init,633,p6_pmu_init.__quirk,1,1,no persistent allocation,no persistent allocation
+parse_acpi,1798,acpi_force,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+parse_acpi,1798,acpi_spcr_add,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+parse_acpi_skip_timer_override,1796,acpi_skip_timer_override,1,1,no persistent allocation,no persistent allocation
+parse_acpi_use_timer_override,1795,acpi_use_timer_override,1,1,no persistent allocation,no persistent allocation
+parse_alloc_mptable_opt,1965,alloc_mptable,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+parse_alloc_mptable_opt,1965,mpc_new_length,1,1,no persistent allocation,no persistent allocation
+parse_disable_apic_timer,1996,disable_apic_timer,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+parse_early_param,30,boot_command_line,1,1,no persistent allocation,no persistent allocation
+parse_early_param,30,parse_early_param.done,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+parse_early_param,30,parse_early_param.tmp_cmdline,1,1,no persistent allocation,no persistent allocation
+parse_header.24796,112,body_len,1,1,no persistent allocation,no persistent allocation
+parse_header.24796,112,gid,1,1,no persistent allocation,no persistent allocation
+parse_header.24796,112,hdr_csum,1,1,no persistent allocation,no persistent allocation
+parse_header.24796,112,ino,1,1,no persistent allocation,no persistent allocation
+parse_header.24796,112,major,1,1,no persistent allocation,no persistent allocation
+parse_header.24796,112,minor,1,1,no persistent allocation,no persistent allocation
+parse_header.24796,112,mode,1,1,no persistent allocation,no persistent allocation
+parse_header.24796,112,mtime,1,1,no persistent allocation,no persistent allocation
+parse_header.24796,112,name_len,1,1,no persistent allocation,no persistent allocation
+parse_header.24796,112,nlink,1,1,no persistent allocation,no persistent allocation
+parse_header.24796,112,rdev,1,1,no persistent allocation,no persistent allocation
+parse_header.24796,112,uid,1,1,no persistent allocation,no persistent allocation
+parse_memmap_one,1094,userdef,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+parse_nolapic_timer,1993,disable_apic_timer,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+perf_arch_instruction_pointer,226,gdt_page,1,1,no binding attempt,no binding attempt
+perf_callchain_user,225,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+perf_event_attach_bpf_prog,8035,dummy_bpf_prog,1,1,source layout mismatch,source layout mismatch
+perf_event_detach_bpf_prog,8036,dummy_bpf_prog,1,1,source layout mismatch,source layout mismatch
+perf_event_query_prog_array,8037,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+pgd_alloc,2488,init_top_pgt,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+pgd_alloc,2488,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+pgd_free,2489,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+phys_p4d_init,2402,init_mm,1,1,unproved flexible allocation access,unproved flexible allocation access
+phys_p4d_init,2402,init_top_pgt,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+phys_p4d_init,2402,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+phys_pmd_init,2404,init_mm,1,1,unproved flexible allocation access,unproved flexible allocation access
+phys_pmd_init,2404,init_top_pgt,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+phys_pmd_init,2404,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+phys_pud_init,2403,init_mm,1,1,unproved flexible allocation access,unproved flexible allocation access
+phys_pud_init,2403,init_top_pgt,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+phys_pud_init,2403,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+populate_rootfs,91,initramfs_async,1,1,no persistent allocation,no persistent allocation
+prctl_get_auxv,3343,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+print_ICs,2103,show_lapic,1,1,no persistent allocation,no persistent allocation
+print_eprobe_event,7942,print_type_format_u8,1,1,source layout mismatch,source layout mismatch
+print_event_fields,7443,_stext,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+print_event_fields,7443,print_type_format_char,1,1,source layout mismatch,source layout mismatch
+print_event_fields,7443,print_type_format_symbol,1,1,source layout mismatch,source layout mismatch
+print_type_char,8181,print_type_format_char,1,1,source layout mismatch,source layout mismatch
+print_type_s16,8174,print_type_format_s8,1,1,source layout mismatch,source layout mismatch
+print_type_s32,8175,print_type_format_s8,1,1,source layout mismatch,source layout mismatch
+print_type_s64,8176,print_type_format_s64,1,1,source layout mismatch,source layout mismatch
+print_type_s8,8173,print_type_format_s8,1,1,source layout mismatch,source layout mismatch
+print_type_symbol,8182,print_type_format_symbol,1,1,source layout mismatch,source layout mismatch
+print_type_u16,8170,print_type_format_u8,1,1,source layout mismatch,source layout mismatch
+print_type_u32,8171,print_type_format_u8,1,1,source layout mismatch,source layout mismatch
+print_type_u64,8172,print_type_format_u64,1,1,source layout mismatch,source layout mismatch
+print_type_u8,8169,print_type_format_u8,1,1,source layout mismatch,source layout mismatch
+print_type_x16,8178,print_type_format_x8,1,1,source layout mismatch,source layout mismatch
+print_type_x32,8179,print_type_format_x8,1,1,source layout mismatch,source layout mismatch
+print_type_x64,8180,print_type_format_x64,1,1,source layout mismatch,source layout mismatch
+print_type_x8,8177,print_type_format_x8,1,1,source layout mismatch,source layout mismatch
+proc_do_uts_string,6813,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+process_irq_flag,8786,.str.510,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+process_irq_flag,8786,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+process_kf_arg_ptr_to_btf_id,8784,btf_bpf_map_id,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+pt_buffer_setup_aux,656,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+pt_config_buffer,670,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+ptrace_readdata,3137,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+ptrace_regset,3142,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+ptrace_request,3139,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+ptrace_request,3139,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+pud_free_pmd_page,2503,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+push_callback_call,8729,special_kfunc_list,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+put_itimerspec64,6209,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+put_old_itimerspec32,6208,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+put_old_timespec32,6207,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+put_timespec64,6206,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+rdinit_setup,18,argv_init,1,1,physical layout mismatch,physical layout mismatch
+rdinit_setup,18,ramdisk_execute_command_set,1,1,no persistent allocation,no persistent allocation
+reserve_brk,1006,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+resource_is_exclusive,3082,strict_iomem_checks,1,1,uncomposed variable contract,uncomposed variable contract
+rest_init,42,kthreadd_done,1,1,no persistent allocation,no persistent allocation
+restore_fpregs_from_fpstate,1351,boot_cpu_data,1,1,no binding attempt,no binding attempt
+restore_override_callbacks,2163,__x86_apic_override,1,1,no persistent allocation,no persistent allocation
+retain_initrd_param,87,do_retain_initrd,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+ring_buffer_free_read_page,7088,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+root_data_setup,69,root_mount_data,1,1,no persistent allocation,no persistent allocation
+root_delay_setup,68,root_delay,1,1,no persistent allocation,no persistent allocation
+root_dev_setup,67,saved_root_name,1,1,no persistent allocation,no persistent allocation
+save_fpregs_to_fpstate,1349,boot_cpu_data,1,1,no binding attempt,no binding attempt
+sbf_read,1087,sbf_port,1,1,no persistent allocation,no persistent allocation
+scalar_reg_for_stack,9529,unbound_reg,1,1,physical layout mismatch,physical layout mismatch
+search_exception_tables,3596,__start___ex_table,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+search_exception_tables,3596,__stop___ex_table,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+search_kernel_exception_table,3595,__start___ex_table,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+search_kernel_exception_table,3595,__stop___ex_table,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+set_cmdline_ftrace,7155,bootup_tracer_buf,1,1,no persistent allocation,no persistent allocation
+set_find_vma_callback_state,8731,btf_tracing_ids,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+set_ftrace_early_filters,6980,ftrace_filter_buf,1,1,no persistent allocation,no persistent allocation
+set_ftrace_early_filters,6980,ftrace_graph_buf,1,1,no persistent allocation,no persistent allocation
+set_ftrace_early_filters,6980,ftrace_graph_notrace_buf,1,1,no persistent allocation,no persistent allocation
+set_ftrace_early_filters,6980,ftrace_notrace_buf,1,1,no persistent allocation,no persistent allocation
+set_ftrace_filter,6836,ftrace_filter_buf,1,1,no persistent allocation,no persistent allocation
+set_ftrace_filter,6836,ftrace_filter_param,1,1,no persistent allocation,no persistent allocation
+set_ftrace_notrace,6835,ftrace_filter_param,1,1,no persistent allocation,no persistent allocation
+set_ftrace_notrace,6835,ftrace_notrace_buf,1,1,no persistent allocation,no persistent allocation
+set_graph_function,6834,ftrace_graph_buf,1,1,no persistent allocation,no persistent allocation
+set_graph_notrace_function,6832,ftrace_graph_notrace_buf,1,1,no persistent allocation,no persistent allocation
+set_init_arg,40,argv_init,1,1,physical layout mismatch,physical layout mismatch
+set_max_threads,2735,memblock,1,1,no persistent allocation,no persistent allocation
+set_max_threads,2735,memblock_memory_init_regions,1,1,no persistent allocation,no persistent allocation
+set_max_threads,2735,memblock_reserved_init_regions,1,1,no persistent allocation,no persistent allocation
+set_memory_uc,2571,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+set_memory_wc,2576,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+set_real_mode_permissions,717,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+set_real_mode_permissions,717,real_mode_blob,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+set_real_mode_permissions,717,real_mode_blob_end,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+set_trace_boot_clock,7153,trace_boot_clock,1,1,no persistent allocation,no persistent allocation
+set_trace_boot_clock,7153,trace_boot_clock_buf,1,1,no persistent allocation,no persistent allocation
+set_trace_boot_options,7151,trace_boot_options_buf,1,1,no persistent allocation,no persistent allocation
+set_traceoff_after_boot,7150,traceoff_after_boot,1,1,no persistent allocation,no persistent allocation
+set_tracepoint_printk_stop,7148,tracepoint_printk_stop_on_boot,1,1,no persistent allocation,no persistent allocation
+setup_acpi_sci,1793,acpi_sci_flags,1,1,no persistent allocation,no persistent allocation
+setup_command_line,36,boot_command_line,1,1,no persistent allocation,no persistent allocation
+setup_cpu_entry_area,2543,gdt_page,1,1,no binding attempt,no binding attempt
+setup_kernel_resources,1003,__bss_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_kernel_resources,1003,__bss_stop,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_kernel_resources,1003,__end_rodata,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_kernel_resources,1003,__start_rodata,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_kernel_resources,1003,_edata,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_kernel_resources,1003,_etext,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_kernel_resources,1003,_sdata,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_kernel_resources,1003,_text,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_kernel_resources,1003,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_noreplace_smp,1173,noreplace_smp,1,1,uncomposed variable contract,uncomposed variable contract
+setup_possible_cpus,1675,max_possible_cpus,1,1,no persistent allocation,no persistent allocation
+setup_real_mode,716,init_top_pgt,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_real_mode,716,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_real_mode,716,real_mode_blob,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_real_mode,716,real_mode_blob_end,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_real_mode,716,real_mode_relocs,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_real_mode,716,secondary_startup_64,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+setup_real_mode,716,trampoline_lock,1,1,no binding attempt,no binding attempt
+setup_show_lapic,2100,show_lapic,1,1,no persistent allocation,no persistent allocation
+setup_trace_event,7687,bootup_event_buf,1,1,no persistent allocation,no persistent allocation
+smp_call_function_single,6742,__const.smp_call_function_single.csd_stack,1,1,no binding attempt,no binding attempt
+smp_text_poke_batch_add,1213,_stext,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+smp_text_poke_batch_finish,1212,_stext,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+split_fs_names,74,root_fs_names,1,1,no persistent allocation,no persistent allocation
+start_thread,730,boot_cpu_data,1,1,no binding attempt,no binding attempt
+start_thread,730,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+stop_this_cpu,1313,apic_physflat,1,1,no binding attempt,no binding attempt
+strict_iomem,3025,strict_iomem_checks,1,1,uncomposed variable contract,uncomposed variable contract
+switch_gdt_and_percpu_base,1504,gdt_page,1,1,no binding attempt,no binding attempt
+switch_mm_irqs_off,2512,boot_cpu_data,1,1,no binding attempt,no binding attempt
+switch_mm_irqs_off,2512,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+syscall_user_dispatch_get_config,6181,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+syslog_print,5218,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+syslog_print_all,5219,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+t_next,6940,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+t_next.7890,7523,__start___trace_bprintk_fmt,1,1,no binding attempt,no binding attempt
+t_next.7890,7523,__start___tracepoint_str,1,1,no binding attempt,no binding attempt
+t_next.7890,7523,__stop___trace_bprintk_fmt,1,1,no binding attempt,no binding attempt
+t_next.7890,7523,__stop___tracepoint_str,1,1,no binding attempt,no binding attempt
+t_start,6938,ftrace_disabled,1,1,uncomposed variable contract,uncomposed variable contract
+t_start.7888,7521,__start___trace_bprintk_fmt,1,1,no binding attempt,no binding attempt
+t_start.7888,7521,__start___tracepoint_str,1,1,no binding attempt,no binding attempt
+t_start.7888,7521,__stop___trace_bprintk_fmt,1,1,no binding attempt,no binding attempt
+t_start.7888,7521,__stop___tracepoint_str,1,1,no binding attempt,no binding attempt
+task_iter_init,9162,btf_tracing_ids,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+task_set_syscall_user_dispatch,6180,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+tick_broadcast_control,6612,tick_broadcast_forced,1,1,uncomposed variable contract,uncomposed variable contract
+time_init,949,late_time_init,1,1,no persistent allocation,no persistent allocation
+timer_irq_works,2231,no_timer_check,1,1,no persistent allocation,no persistent allocation
+topa_insert_table,662,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+topo_register_apic,1680,topo_info.0,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+topo_register_apic,1680,topo_info.1,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+topo_register_apic,1680,topo_info.3,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+topology_get_primary_thread,1683,topo_info.0,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+topology_hotplug_apic,1684,topo_info.0,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+topology_register_boot_apic,1681,topo_info.3,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+topology_reset_possible_cpus_up,1688,topo_info.3,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+trace_adjust_address,7394,__end_rodata,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+trace_array_create_systems,7176,__end_rodata,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+trace_is_tracepoint_string,7528,__start___tracepoint_str,1,1,no binding attempt,no binding attempt
+trace_is_tracepoint_string,7528,__stop___tracepoint_str,1,1,no binding attempt,no binding attempt
+trace_printk_start_comm,7529,buffers_allocated,1,1,uncomposed variable contract,uncomposed variable contract
+trace_printk_start_stop_comm,7530,buffers_allocated,1,1,uncomposed variable contract,uncomposed variable contract
+trace_timerlat_print,7450,.str.53.22021,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+tracer_init_tracefs,7332,trace_init_wq,1,1,no persistent allocation,no persistent allocation
+tracer_init_tracefs,7332,tracerfs_init_work,1,1,no persistent allocation,no persistent allocation
+tracing_buffers_read,7229,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+tracing_buffers_splice_read,7236,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+tracing_prog_func_proto,8030,bpf_seq_printf_btf_proto.8953,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+tracing_prog_func_proto,8030,btf_seq_file_ids,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+trap_init,811,def_idts,1,1,no persistent allocation,no persistent allocation
+try_to_free_pmd_page,2567,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+tsc_cs_tick_stable,1233,tsc_unstable,1,1,uncomposed variable contract,uncomposed variable contract
+tsc_early_khz_setup,1234,tsc_early_khz,1,1,no persistent allocation,no persistent allocation
+tsc_setup,1227,tsc_force_recalibrate,1,1,uncomposed variable contract,uncomposed variable contract
+type_store,4042,.str.35.4610,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+unknown_bootoption,38,argv_init,1,1,physical layout mismatch,physical layout mismatch
+unknown_bootoption,38,envp_init,1,1,physical layout mismatch,physical layout mismatch
+unpin_uptr_kaddr,8525,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+unsynchronized_tsc,1259,multi_checked,1,1,uncomposed variable contract,uncomposed variable contract
+unsynchronized_tsc,1259,tsc_unstable,1,1,uncomposed variable contract,uncomposed variable contract
+update_iter,6774,kallsyms_names,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+update_iter,6774,kallsyms_num_syms,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+update_iter,6774,kallsyms_offsets,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+update_iter,6774,kallsyms_token_index,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+update_iter,6774,kallsyms_token_table,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+update_last_data,7249,_text,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+use_temporary_mm,2521,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+valid_phys_addr_range,2479,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+vdso_fault,129,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+version_sysfs_builtin,3639,__start___modver,1,1,no binding attempt,no binding attempt
+version_sysfs_builtin,3639,__stop___modver,1,1,no binding attempt,no binding attempt
+vmemmap_populate_print_last,2419,node_start,1,1,no persistent allocation,no persistent allocation
+vmemmap_populate_print_last,2419,p_end,1,1,no persistent allocation,no persistent allocation
+vmemmap_populate_print_last,2419,p_start,1,1,no persistent allocation,no persistent allocation
+vmemmap_set_pmd,2415,node_start,1,1,no persistent allocation,no persistent allocation
+vmemmap_set_pmd,2415,p_end,1,1,no persistent allocation,no persistent allocation
+vmemmap_set_pmd,2415,p_start,1,1,no persistent allocation,no persistent allocation
+vmemmap_set_pmd,2415,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+vmemmap_use_new_sub_pmd,2416,unused_pmd_start,1,1,no persistent allocation,no persistent allocation
+vprintk_emit,5152,console_may_schedule,1,1,uncomposed variable contract,uncomposed variable contract
+vulnerable_to_its,1520,cpu_vuln_blacklist,1,1,no persistent allocation,no persistent allocation
+vulnerable_to_rfds,1519,cpu_vuln_blacklist,1,1,no persistent allocation,no persistent allocation
+wq_affinity_strict_store,3484,print_type_format_s8,1,1,source layout mismatch,source layout mismatch
+wq_nice_store,3478,print_type_format_s8,1,1,source layout mismatch,source layout mismatch
+write_ok_or_segv,146,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+x64_setup_rt_frame,757,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,1,1,runtime capture is not immutable after boot,runtime capture is not immutable after boot
+x64_setup_rt_frame,757,init_uts_ns,1,0,missing or ambiguous image VAR,typed kernel symbol
+x64_sys_call,117,__const.__do_sys_clock_getres.rtn_tp,1,1,no binding attempt,no binding attempt
+x86_64_start_kernel,721,__brk_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+x86_64_start_kernel,721,__bss_start,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+x86_64_start_kernel,721,early_top_pgt,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+x86_64_start_kernel,721,init_top_pgt,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+x86_64_start_kernel,721,next_early_pgt,1,1,no persistent allocation,no persistent allocation
+x86_64_start_kernel,721,phys_base,1,1,missing or ambiguous image VAR,missing or ambiguous image VAR
+x86_late_time_init,950,x86_init,1,1,no persistent allocation,no persistent allocation
+xrstors,1414,boot_cpu_data,1,1,no binding attempt,no binding attempt
+xsaves,1413,boot_cpu_data,1,1,no binding attempt,no binding attempt
+xwrite,108,csum_present,1,1,no persistent allocation,no persistent allocation
+xwrite,108,io_csum,1,1,no persistent allocation,no persistent allocation
+xwrite,108,wfile_pos,1,1,no persistent allocation,no persistent allocation

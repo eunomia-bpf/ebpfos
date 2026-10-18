@@ -31,7 +31,7 @@ unsigned materializeGlobalDeclarations(llvm::Module &module,
     if(name.consume_front("struct."))tag=dwarf::DW_TAG_structure_type;
     else if(name.consume_front("union."))tag=dwarf::DW_TAG_union_type;
     else continue;
-    auto ids=types.image.find(BTF_KIND_VAR,global.getName());
+    auto ids=types.image.storageVariables(global.getName());
     if(ids.size()!=1)continue;
     auto *variable=types.image.type(ids[0]);
     if(!allocated.count(variable) || btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED ||
