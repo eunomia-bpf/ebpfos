@@ -39,7 +39,7 @@ Cause snapshot: **9,088 measured** ([all normalized causes](../../docs/history/w
 
 [Live cause ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md); [missing native targets by blocked roots](../../docs/history/wk-runs/wk-round-20261018T070229Z/missing-native-targets.csv). Checked-boundary omissions are not uncompiled-callee evidence.
 
-unverified: hint-able 1,136 / not hint-able 1,450 / unknown 128; hint ceiling 1,136 additional (conditional upper bound; later stops censored; 9,152/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
+unverified: hint-able 1,139 / not hint-able 1,454 / unknown 129; hint ceiling 1,139 additional (conditional upper bound; later stops censored; 9,216/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
 
 [Matched exit costs](../eval/exit-costs/analysis.md):14,260 checked jobs/4 primary KVM boots,plus2 resource controls. BusyBox **1.010–1.032× loaded-native neighbors;1.266–1.270× native-only**. RSS2.6→26.2MB after cold loading;causality unproved. APIselect/restore10.975/10.720µs,not pause. All12 primary roots admit/release;0new names. No speedup ordefault-native near-zero-cost claim.
 

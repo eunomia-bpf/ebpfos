@@ -1,12 +1,12 @@
 group,lane,functions
-hint-able,U,834
+hint-able,U,837
 hint-able,V,302
-not hint-able,P,781
+not hint-able,P,783
 not hint-able,P/V,110
 not hint-able,P/WK,73
 not hint-able,SC,17
-not hint-able,U,304
+not hint-able,U,305
 not hint-able,V,111
-not hint-able,WK/V,54
+not hint-able,WK/V,55
 unknown,U,32
-unknown,V,96
+unknown,V,97
