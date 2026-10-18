@@ -1,0 +1,7 @@
+check,passed,count
+ordinary-final retained logical-version sequence,1,14
+observed-final retained logical-version sequence,1,14
+final native differential syscall checks,1,722
+owned entry-byte checks,1,91
+sampled calls with unique function/version/CPU rows,1,238
+late peer conflict; no-retry and after-release retry,1,2

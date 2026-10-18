@@ -115,3 +115,21 @@ usefulness result remain open. PoCs5/6 remain unaccepted.
 The frozen [committed WK evidence union](global-refresh-data/headline.csv)
 is3,287 (four higher than the previous snapshot through other work); RT gain
 is0. This union is not one simultaneous activation. No whole-image batch ran.
+
+## Publication and disk retirement
+
+The framework step landed as `526408805`. After that commit and the analysis/CSV
+extracts reached `origin/main`, the owned expanded build and twelve raw-output
+directories were removed:2,882 files,74,942,228 logical bytes and83,603,456
+summed path-allocated bytes. The latter is an inventory, not a measurement of
+physical disk space freed. No RT build tree remains; shared images and other
+lanes' files were untouched. [Retirement](global-refresh-data/retirement.csv)
+and [remaining builds](global-refresh-data/remaining-builds.csv) record this.
+
+Both ZIPs passed CRC and unchanged-SHA checks after deletion. Reading directly
+from the retained output archive rechecked both logical-version sequences,
+722 differential syscall checks,91 matching owned-entry byte rows,238 sampled
+calls in20 unique function/version/CPU rows, and both final two-client recovery
+cases. [Archive inventory](global-refresh-data/archives.csv) and
+[post-retirement readback](global-refresh-data/post-retirement-readback.csv)
+retain the results. This is evidence readback, not another guest run.
