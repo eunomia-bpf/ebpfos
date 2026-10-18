@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+4633,__do_trace_pelt_se_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+4634,__update_load_avg_se,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4635,__update_load_avg_cfs_rq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4636,__do_trace_pelt_cfs_tp.4967,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4637,update_dl_rq_load_avg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4638,__do_trace_pelt_dl_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,V
+4639,update_other_load_avgs,1,admitted,0,,,,
+4640,enqueue_task_dl,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4641,dequeue_task_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4642,yield_task_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4643,wakeup_preempt_dl,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",95,95,V
+4644,balance_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4645,pick_task_dl,1,rejected,-13,memory_bounds: access beyond BTF type bounds,27,27,V
+4646,put_prev_task_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4647,set_next_task_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4648,select_task_rq_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4649,migrate_task_rq_dl,1,rejected,-22,ownership: # must be referenced or trusted,84,84,U
+4650,task_woken_dl,1,admitted,0,,,,
+4651,set_cpus_allowed_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4652,rq_online_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4653,rq_offline_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4654,find_lock_later_rq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4655,task_tick_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4656,task_fork_dl,1,admitted,0,,,,
+4657,switched_from_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4658,switched_to_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4659,get_prio_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4660,prio_changed_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4661,update_curr_dl,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U
+4662,update_curr_dl_se,1,rejected,-13,other: negative offset trusted_ptr_ ptr # off=-# disallowed,77,77,V
+4663,dl_scaled_delta_exec,1,admitted,0,,,,
+4664,__do_trace_sched_dl_replenish_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,V
+4665,start_dl_timer,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,13,13,V
+4666,__do_trace_sched_dl_throttle_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,V
+4667,dequeue_dl_entity,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4668,dequeue_pushable_dl_task,1,rejected,-13,other: pointer store: destination is not writable,76,76,V
+4669,replenish_dl_new_period,1,admitted,0,,,,
+4670,__do_trace_sched_dl_update_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,V
+4671,task_non_contending,1,rejected,-22,ownership: # must be referenced or trusted,133,133,U
+4672,pull_dl_task,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4673,pick_earliest_pushable_dl_task,1,admitted,0,,,,
+4674,push_dl_tasks,1,admitted,0,,,,
+4675,push_dl_task,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4676,pick_next_pushable_dl_task,1,admitted,0,,,,
+4677,find_later_rq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4678,enqueue_pushable_dl_task,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",92,92,V
+4679,dl_server_stop,1,admitted,0,,,,
+4680,__do_trace_sched_dl_server_stop_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,V
+4681,enqueue_dl_entity,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4682,task_contending,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,18,18,V
+4683,replenish_dl_entity,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4684,setup_new_dl_entity,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,14,14,V
+4685,account_user_time,1,admitted,0,,,,
+4686,account_guest_time,1,admitted,0,,,,
+4687,account_system_index_time,1,admitted,0,,,,
+4688,account_system_time,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4689,account_steal_time,1,admitted,0,,,,
+4690,account_idle_time,1,admitted,0,,,,
+4691,thread_group_cputime,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',29,29,V
+4692,account_process_tick,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4693,account_idle_ticks,1,admitted,0,,,,
+4694,thread_group_cputime_adjusted,1,rejected,-22,ownership: # must be referenced or trusted,29,29,U
+4695,dl_bw_visited,1,rejected,-13,other: pointer store: destination is not writable,17,17,V
+4696,init_dl_bw,1,admitted,0,,,,
