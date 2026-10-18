@@ -1,0 +1,5 @@
+arm,jobs,version,total_actual_wall_ns,median_actual_wall_ns,scope
+unlocked-forward,100,2,1130109847,10963909.0,actual remaining jobs; no same-job native counterfactual or realized net-profit claim
+unlocked-reverse,100,2,1114667671,11095112.5,actual remaining jobs; no same-job native counterfactual or realized net-profit claim
+locked-forward,100,0,1190862576,11637875.5,actual remaining jobs; no same-job native counterfactual or realized net-profit claim
+locked-reverse,100,0,1166691715,11396271.5,actual remaining jobs; no same-job native counterfactual or realized net-profit claim

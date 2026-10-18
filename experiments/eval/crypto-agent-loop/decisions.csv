@@ -1,3 +1,9 @@
 arm,wins,samples,median_gain,projected_credit_ns,qualification_ns,future_jobs,keep,errors,scope
+unlocked-native,0,12,-0.0221925,0,74912,100,0,0,global memory-policy trial; arbitrary inner per-process binding unavailable
+unlocked-forward,12,12,0.347453,6.17524e+08,587440866,100,1,0,global memory-policy trial; arbitrary inner per-process binding unavailable
+unlocked-reverse,12,12,0.397822,7.9568e+08,370483439,100,1,0,global memory-policy trial; arbitrary inner per-process binding unavailable
 unlocked-counted,2,2,0.400091,2.70628e+07,540281226,2,0,0,global memory-policy trial; arbitrary inner per-process binding unavailable
+locked-native,0,12,-0.00530485,0,132773,100,0,0,global memory-policy trial; arbitrary inner per-process binding unavailable
+locked-forward,0,12,-0.0209033,0,499269467,100,0,0,global memory-policy trial; arbitrary inner per-process binding unavailable
+locked-reverse,0,12,0.00887309,1.04881e+07,409030941,100,0,0,global memory-policy trial; arbitrary inner per-process binding unavailable
 locked-counted,0,2,-0.0207052,0,377302004,2,0,0,global memory-policy trial; arbitrary inner per-process binding unavailable

@@ -1,3 +1,9 @@
 arm,errors,native,counted,reverse,samples,future_jobs,keep,round_ns,clock
+unlocked-native,0,1,0,0,12,100,0,3125643425,CLOCK_MONOTONIC_RAW
+unlocked-forward,0,0,0,0,12,100,1,3273267535,CLOCK_MONOTONIC_RAW
+unlocked-reverse,0,0,0,1,12,100,1,3267045206,CLOCK_MONOTONIC_RAW
 unlocked-counted,0,0,1,0,2,2,0,900330396,CLOCK_MONOTONIC_RAW
+locked-native,0,1,0,0,12,100,0,2167305814,CLOCK_MONOTONIC_RAW
+locked-forward,0,0,0,0,12,100,0,2939111534,CLOCK_MONOTONIC_RAW
+locked-reverse,0,0,0,1,12,100,0,2812580788,CLOCK_MONOTONIC_RAW
 locked-counted,0,0,1,0,2,2,0,633705226,CLOCK_MONOTONIC_RAW

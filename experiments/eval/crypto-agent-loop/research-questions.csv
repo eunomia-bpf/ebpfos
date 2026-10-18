@@ -1,0 +1,6 @@
+question,result,limitation
+coverage,12 admitted root instances; 0 new linked or witnessed names,all-eBPF closure unmeasured
+overhead,unchanged full-job ratio 0.975..1.176 unlocked; 0.995..1.031 locked,target-only ordinary-call and binding cost unmeasured
+switching,activation API median1.383ms; restore40.782ms; native words restored,global API/journal walls; no isolated pause bound or general inner per-process route
+safety,984 jobs; all state/COW/access/authentication/cleanup checks pass,bounded tests; no general state rollback or security equivalence to locked memory
+usefulness,unlocked whole jobs36.5/40.8%faster than matched native;2keeps/2locked rejections; actual future jobs follow decision,one retained candidate; native still implements surrounding VM; no end-to-end payback claim

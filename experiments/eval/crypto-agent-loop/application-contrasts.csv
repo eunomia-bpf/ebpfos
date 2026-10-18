@@ -1,0 +1,9 @@
+arm,target,version,application_median_ns,native_neighbors_median_ns,ratio_to_native_neighbors,paired_median_gain,ratio_to_unchanged,wins_against_faster_native_and_unchanged,kept,scope
+unlocked-forward,unlocked,1,17154014.5,17601568.0,0.9745730891702375,0.017252674957332348,1.0,,,global unlocked whole job; compiled application engagement; not isolated pair or binding cost
+unlocked-forward,unlocked,2,11151528.0,17562702.5,0.6349551272077859,0.3591033249915054,0.6500826963857352,12,1,global unlocked whole job; compiled application engagement; not isolated pair or binding cost
+unlocked-reverse,unlocked,1,20449998.5,17390189.5,1.175950296573824,-0.12934861914775575,1.0,,,global unlocked whole job; compiled application engagement; not isolated pair or binding cost
+unlocked-reverse,unlocked,2,11365638.0,19206087.5,0.591772686654687,0.4081946412645777,0.5557769600814396,12,1,global unlocked whole job; compiled application engagement; not isolated pair or binding cost
+locked-forward,locked,1,11490872.5,11546518.5,0.9951807118310164,0.011040311851797324,1.0,,,locked negative whole job; setup/check entry hits do not establish timed crypto-loop engagement
+locked-forward,locked,2,11613305.0,11514588.0,1.008573211651168,-0.011961870405736819,1.0106547609852952,0,0,locked negative whole job; setup/check entry hits do not establish timed crypto-loop engagement
+locked-reverse,locked,1,11904226.0,11542774.5,1.0313140917723032,-0.02801663761286466,1.0,,,locked negative whole job; setup/check entry hits do not establish timed crypto-loop engagement
+locked-reverse,locked,2,11684722.0,11788094.5,0.9912307710122277,0.012673658519676556,0.9815608339425007,0,0,locked negative whole job; setup/check entry hits do not establish timed crypto-loop engagement

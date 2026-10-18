@@ -95,7 +95,7 @@ def report(raw,out,partial=False):
  for name,rows in allrows.items():write(out,name,rows)
  for c in contrasts:
   engaged=any(r['application_engaged']for r in counts if r['target']==c['target'])
-  c['scope']='global whole application; separate counted copy engaged'if engaged else'control only; zero compiled entry calls; no component timing attribution'
+  c['scope']=('global unlocked whole job; compiled application engagement; not isolated pair or binding cost'if c['target']=='unlocked'else'locked negative whole job; setup/check entry hits do not establish timed crypto-loop engagement')
  for name,rows in [('application-summary',summaries),('application-contrasts',contrasts),('protection-pair-costs',costs),('per-subprogram',loads),('contexts',contexts),('round-costs',rounds),('engagement',counts)]:write(out,name,rows)
  switch=[]
  for kind,predicate in [('activate',lambda r:int(r['from'])==0 and int(r['to'])>0),('restore',lambda r:int(r['from'])>0 and int(r['to'])==0),('sham',lambda r:r['from']==r['to'])]:
@@ -110,7 +110,7 @@ def report(raw,out,partial=False):
    if not local:continue
    for version in [1,2]:
     r=next(r for r in local if r['version']==version);p=r['phase'];native=min(x['median_ns']for x in local if x['phase']in [p-1,p+1]);engaged=any(c['total_counted_calls']for c in counts if c['target']==target)
-    cost_summary.append(dict(arm=label,target=target,version=version,syscall_ns=r['median_ns'],native_neighbor_ns=native,ratio=r['median_ns']/native,delta_ns=r['median_ns']-native,compiled_entry_observed=int(engaged),scope='full mprotect pair cost; not binding-only'if engaged else'control only; no compiled entry observed'))
+    cost_summary.append(dict(arm=label,target=target,version=version,syscall_ns=r['median_ns'],native_neighbor_ns=native,ratio=r['median_ns']/native,delta_ns=r['median_ns']-native,compiled_entry_observed='unmeasured within pair-only windows',scope='standalone whole-page mprotect pair control; aggregate counters do not establish target calls within these windows; not binding-only'))
  write(out,'protection-pair-comparisons',cost_summary)
  for r in allrows['runs']:
   if not r['arm'].endswith('counted'):assert not any(x['arm']==r['arm']for x in allrows['sample-attachments'])
@@ -149,5 +149,36 @@ def client_evidence(raw,out):
  write(out,'crypto-contrasts',contrasts)
  return dict(jobs=len(cases),measured_pairs=len(cases)*4096,COW_checks=len(cases)*2,access_fault_checks=len(access),authentication_refusals=len(cases),allocations_freed=len(cleanup))
 
+def additional_evidence(raw,out):
+ meta=[]
+ for p in sorted(raw.glob('*.json.gz')):
+  try:q=json.loads(gzip.decompress(p.read_bytes()).split(b'\n',1)[0])
+  except Exception:continue
+  if 'argv'in q and 'wall_ns'in q:meta.append(dict(stage=p.name,rc=q['rc'],wall_ns=q['wall_ns'],scope='host fixture build'if any(x in p.name for x in ['controller-build','client-build'])else'host retained-source relocation/emission or entry audit'))
+ write(out,'host-preparation',meta)
+ root=[]
+ for b in sorted((raw/'kvm').iterdir()):
+  if not b.is_dir()or not(b/'controller.rc.gz').exists():continue
+  for v in ['original','proposed']:
+   p=b/(v+'.exports.csv.gz')
+   if p.exists():
+    for x in read(p):
+     if x['function']=='is_mergeable_anon_vma':root.append(dict(arm=b.name,version=v,**x))
+ write(out,'root-code',root)
+ jobs=list(csv.DictReader((out/'jobs.csv').open()));future=[]
+ for label in ['unlocked-forward','unlocked-reverse','locked-forward','locked-reverse']:
+  rows=[x for x in jobs if x['arm']==label and x['confirmed']=='1']
+  if not rows:continue
+  future.append(dict(arm=label,jobs=len(rows),version=rows[0]['version'],total_actual_wall_ns=sum(int(x['elapsed_ns'])for x in rows),median_actual_wall_ns=statistics.median(int(x['elapsed_ns'])for x in rows),scope='actual remaining jobs; no same-job native counterfactual or realized net-profit claim'))
+ write(out,'future-execution',future)
+ resources=[]
+ rows=list(csv.DictReader((out/'crypto-cases.csv').open()))
+ for target in ['unlocked','locked']:
+  for arm in ['native','forward','reverse','counted']:
+   for version in ['0','1','2']:
+    rr=[r for r in rows if r['arm']==target+'-'+arm and r['version']==version and r['future']=='0']
+    if rr:resources.append(dict(target=target,arm=arm,version=version,jobs=len(rr),warm_vmas_min=min(int(r['warm_vmas'])for r in rr),warm_vmas_max=max(int(r['warm_vmas'])for r in rr),timed_vmas_min=min(int(r['timed_vmas'])for r in rr),timed_vmas_max=max(int(r['timed_vmas'])for r in rr),locked_kb_min=min(int(r['locked_kb'])for r in rr),locked_kb_max=max(int(r['locked_kb'])for r in rr),scope='fresh private process per job; no shared-mm/high-map resource claim'))
+ write(out,'resource-summary',resources)
+
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path);p.add_argument('--out',type=Path,default=HERE);p.add_argument('--partial',action='store_true');a=p.parse_args();report(a.raw,a.out,a.partial);print(json.dumps(client_evidence(a.raw,a.out)))
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path);p.add_argument('--out',type=Path,default=HERE);p.add_argument('--partial',action='store_true');a=p.parse_args();report(a.raw,a.out,a.partial);print(json.dumps(client_evidence(a.raw,a.out)));additional_evidence(a.raw,a.out)

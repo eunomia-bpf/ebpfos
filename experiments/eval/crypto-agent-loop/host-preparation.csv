@@ -1,0 +1,16 @@
+stage,rc,wall_ns,scope
+client-build.json.gz,0,186461186,host fixture build
+controller-build.json.gz,0,4635275962,host fixture build
+counted-controller-build.json.gz,0,4674222623,host fixture build
+emit-0.json.gz,0,65337801,host retained-source relocation/emission or entry audit
+emit-1.json.gz,0,68353143,host retained-source relocation/emission or entry audit
+entry-abi-0.json.gz,0,77333587,host retained-source relocation/emission or entry audit
+entry-abi-1.json.gz,0,80611984,host retained-source relocation/emission or entry audit
+entry-site.json.gz,0,124715810,host retained-source relocation/emission or entry audit
+fields-0.json.gz,0,148978988,host retained-source relocation/emission or entry audit
+fields-1.json.gz,0,138890170,host retained-source relocation/emission or entry audit
+image-link-0.json.gz,0,213359599,host retained-source relocation/emission or entry audit
+image-link-1.json.gz,0,160234669,host retained-source relocation/emission or entry audit
+initial-controller-build.json.gz,1,2276985146,host fixture build
+opt-0.json.gz,0,48932254,host retained-source relocation/emission or entry audit
+opt-1.json.gz,0,48411354,host retained-source relocation/emission or entry audit

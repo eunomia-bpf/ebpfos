@@ -570,3 +570,12 @@ counts as entry evidence,without relabeling them timed-loop hits or assigning
 locked-mode timing changes to the merge policy. The [counted preflight and
 CSVs](../../experiments/eval/crypto-agent-loop/analysis.md) retain both strata;
 raw `results/wk-crypto-agent-20261018T022619Z/kvm/` contains the exact windows.
+
+The same run retains standalone whole-page mprotect pair windows as controls:
+application-wide counters cannot assign target hits to those separate windows.
+Do not promote them to ordinary target-call or binding cost. Its two useful
+unlocked decisions charge guest qualification only;617.5/795.7ms projected
+credit exceeds587.4/370.5ms,but the1.175s source-processing and9.496s fixture
+build costs remain separately visible. An actual keep is not evidence of
+end-to-end cost recovery. The full [analysis and stage CSV](../../experiments/eval/crypto-agent-loop/analysis.md)
+records bothkeeps,locked rejections and actual future execution.
