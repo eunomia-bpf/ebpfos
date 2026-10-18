@@ -15,29 +15,29 @@ Secondary cuts (intersections of the whole-image union):
 [One named union](linked-coverage/analysis.md):RT2,518 +769 distinct scoped lane names;scheduler +20 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,518,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
-[Round delta](../../docs/history/wk-runs/wk-round-20261018T073203Z/analysis.md):**+1 linked/+0 witnesses** (3,286→3,287). First10,176 matched:compiled5572→5665,own2627→2745;133gains/15losses. [Every loss/owner](../../docs/history/wk-runs/wk-round-20261018T073203Z/regressions.csv);12 recovered in scoped variants.
+[Round delta](../../docs/history/wk-runs/wk-round-20261018T075516Z/analysis.md):**+0 linked/+0 witnesses** (3,287→3,287). First11,136 matched:compiled6052→6145,own2807→2931;141gains/17losses. [Every loss/owner](../../docs/history/wk-runs/wk-round-20261018T075516Z/regressions.csv);12 recovered in scoped variants.
 
-Open-boundary whole image: **2,931 own admitted /6,145 compiled /11,136 completed of20,965**;9,829 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T032107Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **2,945 own admitted /6,191 compiled /11,200 completed of20,965**;9,765 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T032107Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census. Real helpers and checked native calls are retained; no placeholder bodies. P9 caches and the sole frozen e98 census continue; coverage epochs stay twice daily.
 
-Cause snapshot: **10,176 measured** ([all normalized causes](../../docs/history/wk-runs/wk-round-20261018T073203Z/cause-snapshot.csv)).
+Cause snapshot: **11,136 measured** ([all normalized causes](../../docs/history/wk-runs/wk-round-20261018T075516Z/cause-snapshot.csv)).
 
 | Normalized first cause | Functions | Owner |
 |---|---:|---|
-| native-boundary: outside original function lacks a checked native binding | 2615 | P |
-| native-boundary: source ABI differs from matching-image FUNC_PROTO | 1119 | P |
-| kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 585 | U |
-| btf_prototype: native argument pointee must be scalar or a scalar-only struct | 515 | V |
-| ownership: # must be referenced or trusted | 381 | U |
+| native-boundary: outside original function lacks a checked native binding | 2878 | P |
+| native-boundary: source ABI differs from matching-image FUNC_PROTO | 1171 | P |
+| kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 734 | U |
+| btf_prototype: native argument pointee must be scalar or a scalar-only struct | 581 | V |
+| ownership: # must be referenced or trusted | 423 | U |
 
 | Additional visible class | Functions | Owner |
 |---|---:|---|
-| inline asm | 62 | P/U/V/SC |
+| inline asm | 64 | P/U/V/SC |
 | unimplemented opcode | 0 | P/U/V/SC |
 | dependency not compiled | 0 | P/U/V/SC |
 
-[Live cause ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md);[missing native targets by refused roots](../../docs/history/wk-runs/wk-round-20261018T073203Z/missing-native-targets.csv). Checked-boundary omissions are not [uncompiled-callee evidence](../../docs/history/wk-runs/wk-round-20261018T073203Z/uncompiled-callees.csv).
+[Live cause ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md);[missing native targets by refused roots](../../docs/history/wk-runs/wk-round-20261018T075516Z/missing-native-targets.csv). Checked-boundary omissions are not [uncompiled-callee evidence](../../docs/history/wk-runs/wk-round-20261018T075516Z/uncompiled-callees.csv).
 
 unverified: hint-able 1,330 / not hint-able 1,718 / unknown 166; hint ceiling 1,330 additional (conditional upper bound; later stops censored; 11,136/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
 
