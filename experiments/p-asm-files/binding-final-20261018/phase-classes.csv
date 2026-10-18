@@ -1,0 +1,52 @@
+phase,cause,functions
+compile,native-boundary: outside original function lacks a checked native binding,5298
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,2212
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1583
+compile,codegen: unsupported argument ABI,183
+compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,53
+compile,codegen: BPF stack limit exceeded,33
+compile,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,18
+compile,native-reconcile: unresolved compiler packet ABI at native boundary,14
+compile,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,14
+compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13
+compile,assembly: typed CPU/context storage binding required,8
+compile,codegen: unsupported LLVM opcode,4
+compile,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3
+compile,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3
+compile,codegen: only small returns supported,3
+compile,codegen: unsupported dynamic stack allocation,3
+compile,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2
+compile,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2
+compile,codegen: aggregate returns are not supported,2
+compile,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2
+compile,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1
+compile,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1
+compile,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1
+compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1
+compile,assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1
+compile,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1
+compile,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1
+compile,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1
+compile,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1
+compiled load,btf_prototype,1797
+compiled load,other,1332
+compiled load,ownership,990
+compiled load,pointer_provenance,661
+compiled load,memory_bounds,430
+compiled load,offset_bounds,294
+compiled load,return_abi,209
+compiled load,btf_metadata,131
+compiled load,unresolved_symbol,125
+compiled load,memory_write_authority,100
+compiled load,field_authority,98
+compiled load,verifier_limit,43
+compiled load,lock_state,31
+compiled load,memory_alignment,19
+compiled load,call_structure,13
+compiled load,loop_bound,8
+compiled load,no_diagnostic,7
+compiled load,stack,5
+compiled load,instruction,2
+compiled load,component_link,2
+compiled load,global_linkage,1
+compiled load,no_diagnostic_store,1
