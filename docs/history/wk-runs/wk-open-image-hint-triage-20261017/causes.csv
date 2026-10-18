@@ -1,17 +1,17 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,891,U,891,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',424,U,424,0
-hint-able,3,other: pointer store: destination is not writable,212,U,212,0
+hint-able,1,ownership: # must be referenced or trusted,893,U,893,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',427,U,427,0
+hint-able,3,other: pointer store: destination is not writable,218,U,218,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,161,V,161,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",135,V,135,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",136,V,136,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,107,U,107,0
-hint-able,7,other: # cannot write into rdonly_untrusted_mem,104,U,104,0
-hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,103,U,103,0
-hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",91,U,91,0
+hint-able,7,other: # cannot write into rdonly_untrusted_mem,105,U,105,0
+hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,104,U,104,0
+hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",92,U,92,0
 hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",81,V,0,81
 hint-able,11,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,U,0,51
 hint-able,12,pointer_provenance: # invalid mem access '<symbol>',43,V,43,0
-hint-able,13,memory_alignment: misaligned access off (#; #)+# size #,29,V,29,0
+hint-able,13,memory_alignment: misaligned access off (#; #)+# size #,30,V,30,0
 hint-able,14,offset_bounds: value -# makes ptr_ pointer be out of bounds,22,V,22,0
 hint-able,15,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,21,V,21,0
 hint-able,16,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,21,V,21,0
@@ -43,10 +43,10 @@ hint-able,41,offset_bounds: math between fp pointer and register with unbounded 
 hint-able,42,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V,1,0
 hint-able,43,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
 hint-able,44,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],764,P,0,764
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],765,P,0,765
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],515,P,515,0
-not hint-able,3,caller_contract: BTF object/offset requirement not met,171,WK/V,0,171
-not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",169,U,169,0
+not hint-able,3,caller_contract: BTF object/offset requirement not met,172,WK/V,0,172
+not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",171,U,171,0
 not hint-able,5,other: # type=scalar expected=fp,132,P/V,91,41
 not hint-able,6,memory_bounds: access beyond BTF type bounds,122,U,122,0
 not hint-able,7,unresolved_symbol: unresolved extern or call binding,118,P,0,118
@@ -56,11 +56,11 @@ not hint-able,10,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
 not hint-able,11,btf_prototype: arg## fixed memory cannot erase typed write authority,86,P,2,84
 not hint-able,12,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,76,P,76,0
 not hint-able,13,ownership: Unreleased reference id=# alloc_insn=#,72,U,72,0
-not hint-able,14,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,59,U,59,0
+not hint-able,14,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,60,U,60,0
 not hint-able,15,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],54,P,0,54
 not hint-able,16,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee PTR],43,P,43,0
 not hint-able,17,verifier_limit: The sequence of # jumps is too complex.,36,U,36,0
-not hint-able,18,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),34,V,34,0
+not hint-able,18,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),35,V,35,0
 not hint-able,19,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,30,U,30,0
 not hint-able,20,return_abi: At subprogram exit the register # is not a scalar value (map_value),26,V,26,0
 not hint-able,21,return_abi: At subprogram exit the register # is not a scalar value (ptr_),26,V,26,0
@@ -82,11 +82,11 @@ not hint-able,36,return_abi: At subprogram exit the register # is not a scalar v
 not hint-able,37,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),10,V,10,0
 not hint-able,38,"typed_pointer_offset: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",9,U,9,0
 not hint-able,39,caller_contract: incompatible address space,8,WK/V,0,8
-not hint-able,40,loop_bound: infinite loop detected at insn #,7,U,7,0
-not hint-able,41,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),7,V,7,0
-not hint-able,42,caller_contract: global signature exceeds argument ABI,5,U,0,5
-not hint-able,43,native_argument: kernel function <symbol> args## pointer type INT unsigned int is not supported,5,P,5,0
-not hint-able,44,native_argument: kernel function <symbol> args## pointer type INT unsigned long is not supported,5,P,5,0
+not hint-able,40,native_argument: kernel function <symbol> args## pointer type INT unsigned long is not supported,8,P,8,0
+not hint-able,41,loop_bound: infinite loop detected at insn #,7,U,7,0
+not hint-able,42,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),7,V,7,0
+not hint-able,43,caller_contract: global signature exceeds argument ABI,5,U,0,5
+not hint-able,44,native_argument: kernel function <symbol> args## pointer type INT unsigned int is not supported,5,P,5,0
 not hint-able,45,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,5,P,0,5
 not hint-able,46,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # s,5,U,5,0
 not hint-able,47,verifier_limit: BPF program is too large. Processed # insn,5,U,5,0
@@ -119,7 +119,7 @@ not hint-able,73,stack: [#] VAR init_stack type_id=# linkage=# Linkage not suppo
 not hint-able,74,stack: invalid read from stack # off=# size=#,1,U,1,0
 not hint-able,75,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,1,U,1,0
 not hint-able,76,stack: invalid variable-offset write to stack # var_off=(#; #) off=# size=#,1,U,1,0
-unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],191,V,191,0
+unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],194,V,194,0
 unknown,2,other: pointer store: stored value is untrusted or expired,31,U,31,0
 unknown,3,native_argument: kernel function <symbol> args## expected pointer to STRUCT raw_spinlock but # has a pointe,27,V,27,0
 unknown,4,other: # is not a scalar,20,V,8,12
