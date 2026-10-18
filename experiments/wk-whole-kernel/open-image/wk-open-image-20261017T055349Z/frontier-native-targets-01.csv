@@ -21,10 +21,10 @@ btf_verifier_log,19,P
 do_getname_kernel,19,P
 bpf_verifier_log_write,18,P
 kernfs_put_active,18,P
+mas_prev,18,P
 perf_event__output_id_sample,18,P
 perf_output_end,18,P
 __bpf_prog_get,17,P
-mas_prev,17,P
 __anon_inode_getfd,16,P
 __bpf_map_area_alloc,16,P
 __flush_work,16,P
@@ -375,6 +375,7 @@ is_swbp_insn,4,P
 kernfs_find_ns,4,P
 kernfs_get_inode,4,P
 kernfs_setattr,4,P
+kmem_cache_alloc_from_sheaf_noprof,4,P
 kmem_cache_destroy,4,P
 mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
@@ -658,7 +659,8 @@ kernel_read_file,3,P
 kernfs_get_parent,3,P
 kernfs_rename_ns,3,P
 klist_prev,3,P
-kmem_cache_alloc_from_sheaf_noprof,3,P
+kmem_cache_free_bulk,3,P
+kmem_cache_return_sheaf,3,P
 ksize,3,P
 kvrealloc_node_align_noprof,3,P
 last_level_cache_is_valid,3,P
@@ -1408,8 +1410,7 @@ kfifo_copy_from_user,2,P
 kfifo_copy_to_user,2,P
 kfifo_out_copy_r,2,P
 kill_proc_info,2,P
-kmem_cache_free_bulk,2,P
-kmem_cache_return_sheaf,2,P
+kmem_cache_prefill_sheaf,2,P
 kobj_ns_drop,2,P
 kobject_add,2,P
 kpage_read,2,P
@@ -1437,6 +1438,8 @@ lru_deactivate_file,2,P
 lru_lazyfree,2,P
 lru_move_tail,2,P
 make_file_dynptr,2,P
+mas_dup_build,2,P
+mas_dup_free,2,P
 match_device,2,P
 match_records,2,P
 match_string,2,P
@@ -1464,6 +1467,7 @@ move_vma,2,P
 mp_map_gsi_to_irq,2,P
 mpparse_get_smp_config,2,P
 msr_event_update,2,P
+mt_free_walk,2,P
 multi_cpu_stop,2,P
 n_tty_receive_buf_common,2,P
 n_tty_receive_char_flagged,2,P
@@ -1471,6 +1475,8 @@ nbcon_context_can_proceed,2,P
 nested_table_alloc,2,P
 notifier_call_chain_robust,2,P
 notify_die,2,P
+objpool_fini_percpu_slots,2,P
+objpool_free,2,P
 oops_begin,2,P
 oops_end,2,P
 opipe_prep,2,P
@@ -3457,7 +3463,6 @@ kfree_strarray,1,P
 kfunc_init,1,P
 kiocb_invalidate_post_direct_write,1,P
 kiocb_write_and_wait,1,P
-kmem_cache_prefill_sheaf,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 kobj_ns_current_may_mount,1,P
@@ -3544,6 +3549,8 @@ map_update_elem,1,P
 mapping_wrprotect_range_one,1,P
 mark_ptr_or_null_reg,1,P
 mark_reg_stack_read,1,P
+mas_alloc_cyclic,1,P
+mas_next,1,P
 mask_and_ack_8259A,1,P
 match_any,1,P
 match_id,1,P
@@ -3609,8 +3616,8 @@ mseal_apply,1,P
 msg_submit,1,P
 msr_event_start,1,P
 msr_init,1,P
-mt_free_walk,1,P
 mtl_get_event_constraints,1,P
+mtree_insert_range,1,P
 mwait_play_dead,1,P
 n_tty_check_unthrottle,1,P
 n_tty_ioctl_helper,1,P
