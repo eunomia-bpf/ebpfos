@@ -728,6 +728,7 @@ find_prev_entry,2,P
 find_user,2,P
 fini_debug_store_on_cpu,2,P
 flip_smm_bit,2,P
+fold_diff,2,P
 folio_clear_dirty_for_io,2,P
 folio_mkclean,2,P
 folio_putback_lru,2,P
@@ -1004,6 +1005,7 @@ visit_groups_merge,2,P
 wait_for_common_io,2,P
 wake_q_add_safe,2,P
 wakeup_preempt_dl,2,P
+walk_zones_in_node,2,P
 warn_bad_vsyscall,2,P
 widen_imprecise_scalars,2,P
 workqueue_apply_unbound_cpumask,2,P
@@ -1062,6 +1064,7 @@ __cpuhp_remove_state_cpuslocked,1,P
 __cpuhp_state_add_instance_cpuslocked,1,P
 __cpuhp_state_remove_instance,1,P
 __create_dir,1,P
+__dec_zone_state,1,P
 __do_trace_alarmtimer_cancel,1,P
 __do_trace_alarmtimer_fired,1,P
 __do_trace_alarmtimer_start,1,P
@@ -1139,6 +1142,7 @@ __do_trace_vector_update,1,P
 __do_trace_wake_reaper,1,P
 __do_trace_wbc_writepage,1,P
 __do_trace_workqueue_activate_work,1,P
+__do_trace_writeback_bdi_register,1,P
 __do_trace_writeback_dirty_folio,1,P
 __do_trace_x86_fpu_after_save,1,P
 __do_trace_x86_fpu_before_save,1,P
@@ -1160,6 +1164,7 @@ __generic_file_write_iter,1,P
 __get_type_size,1,P
 __getparam_dl,1,P
 __hrtimer_get_remaining,1,P
+__inc_zone_state,1,P
 __intel_pmu_pebs_enable,1,P
 __intel_shared_reg_get_constraints,1,P
 __kmalloc_large_noprof,1,P
@@ -1291,6 +1296,7 @@ assign_managed_vector,1,P
 assign_scalar_id_before_mov,1,P
 async_schedule_node_domain,1,P
 bad_area_access_error,1,P
+bdi_set_strict_limit,1,P
 boot_params_ksysfs_init,1,P
 bp_init_aperfmperf,1,P
 bp_perf_event_destroy,1,P
@@ -1602,6 +1608,7 @@ delayed_put_task_struct,1,P
 destroy_mem_alloc,1,P
 destroy_session,1,P
 detect_art,1,P
+device_create,1,P
 devkmsg_emit,1,P
 devm_irq_desc_release,1,P
 devm_irq_domain_remove,1,P
@@ -1783,6 +1790,7 @@ fpu__exception_code,1,P
 fpu__init_system_early_generic,1,P
 fpu__init_system_generic,1,P
 fpu__init_system_xstate,1,P
+frag_show_print,1,P
 freader_cleanup,1,P
 free_cpc_rcu,1,P
 free_ctx,1,P
@@ -2576,6 +2584,7 @@ vm_flags_set,1,P
 vma_end_read,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
+vmstat_update,1,P
 vrealloc_node_align_noprof,1,P
 wait_on_pipe,1,P
 wait_pipe_cond,1,P
@@ -2617,3 +2626,4 @@ zhaoxin_pmu_disable_all,1,P
 zhaoxin_pmu_disable_fixed,1,P
 zhaoxin_pmu_enable_all,1,P
 zhaoxin_pmu_enable_fixed,1,P
+zoneinfo_show_print,1,P
