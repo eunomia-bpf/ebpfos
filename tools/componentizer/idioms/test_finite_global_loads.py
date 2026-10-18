@@ -51,7 +51,7 @@ def main():
   ret i64 %result
 }
 '''
-    exclusions = ['weak', 'late', 'external', 'large', 'thread', 'volatile', 'atomic', 'partial', 'view', 'pointers', 'bounded']
+    exclusions = ['weak', 'late', 'external', 'large', 'thread', 'volatile', 'atomic', 'partial', 'view', 'pointers', 'private_bounded']
     for name in exclusions:
         count, bits = (33, 64) if name == 'large' else (8, 64)
         cell = 'ptr' if name == 'pointers' else f'i{bits}'
@@ -64,23 +64,37 @@ def main():
         operation = 'load volatile' if name == 'volatile' else 'load atomic' if name == 'atomic' else 'load'
         suffix = ' monotonic, align 8' if name == 'atomic' else ''
         ir += f'define {load_type} @keep_{name}_read(i64 %index) {{\n'
-        if name == 'bounded':
+        if name == 'private_bounded':
             ir += '  %bounded = and i64 %index, 7\n'
-        index = '%bounded' if name == 'bounded' else '%index'
+        index = '%bounded' if name == 'private_bounded' else '%index'
         ir += f'''  %p = getelementptr {source_type}, ptr @keep_{name}, i64 0, i64 {index}
   %result = {operation} {load_type}, ptr %p{suffix}
   ret {load_type} %result
 }}
 '''
+    ir += '@bounded_cells = internal global [8 x i64] zeroinitializer\n'
+    ir += '''define i64 @bounded_kernel(i64 %index) {
+  %i = and i64 %index, 7
+  %p = getelementptr [8 x i64], ptr @bounded_cells, i64 0, i64 %i
+  %v = load i64, ptr %p
+  ret i64 %v
+}
+'''
+    # The private bounded control has an actual compiler storage descriptor;
+    # an ordinary kernel global with internal linkage does not imply a map.
+    ir = ir.replace('@keep_private_bounded = internal global [8 x i64] zeroinitializer',
+        '@keep_private_bounded = internal global [8 x i64] zeroinitializer, !ebpfos.program.storage !0')
+    ir += '!0 = !{}\n'
     (a.out / 'source.ll').write_text(ir)
     run('assemble', ['llvm-as-18', a.out / 'source.ll', '-o', a.out / 'source.bc'])
     opt = ['opt-18', '-load-pass-plugin', a.plugin.resolve(), '-passes=ebpfos-constant-table-loads,verify']
     stats = json.loads(run('lower', [*opt, a.out / 'source.bc', '-o', a.out / 'fixed.bc']))
-    assert stats['finite_global_reads'] == 6 and stats['functions'] == 5, stats
+    assert stats['finite_global_reads'] == 7 and stats['functions'] == 6, stats
     text = run('fixed-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
     for name in exclusions:
         body = text.split('@keep_' + name + '_read(', 1)[1].split('\n}', 1)[0]
         assert body.count('load ') == 1 and 'switch ' not in body, name
+    assert 'switch ' in text.split('@bounded_kernel(', 1)[1].split('\n}', 1)[0]
     for bits in (8, 16, 32, 64):
         body = text.split(f'@read_{bits}(', 1)[1].split('\n}', 1)[0]
         assert body.count('load ') == 8 and 'switch ' in body
@@ -119,7 +133,7 @@ def main():
             expected = (seed + (7-i)*1009) & ((1 << 64)-1)
             assert libs[0].chained(i) == libs[1].chained(i) == expected
             cases += 1
-    summary = dict(host_paired_cases=cases,differences=0,finite_global_reads=6,mutable_updates=4,widths=[8,16,32,64],exclusions=exclusions)
+    summary = dict(host_paired_cases=cases,differences=0,finite_global_reads=7,mutable_updates=4,widths=[8,16,32,64],exclusions=exclusions)
     (a.out / 'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary))
 

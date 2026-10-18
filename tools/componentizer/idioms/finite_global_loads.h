@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "percpu_instance_expression.h"
+#include "bounded_writer_offsets.h"
+#include "../program_storage.h"
 #include <optional>
 #include "llvm/ADT/MapVector.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -92,9 +94,20 @@ inline std::optional<FiniteGlobalRead> finiteGlobalRead(llvm::LoadInst &read,
   // select rows when the complete unsigned byte offset cannot wrap.
   if (!isPowerOf2_64(stride.getFixedValue())) {
     APInt maximum = known.getMaxValue().zextOrTrunc(128);
-    if (!known.isNonNegative() ||
-        (maximum * stride.getFixedValue() + offset.zext(128)).getActiveBits() > 64)
-      return std::nullopt;
+    bool bounded = known.isNonNegative() &&
+        (maximum * stride.getFixedValue() + offset.zext(128)).getActiveBits() <= 64;
+    // Existing source guards can bound a mutable record-table index even
+    // when its producer has no useful known bits. Use the original guarded
+    // range only to prove the same no-wrap condition; do not clamp the index
+    // or turn this local fact into a field invariant.
+    if (!bounded) {
+      auto range = writerIndexRange(index, *load);
+      if (range.isEmptySet() || range.isFullSet() ||
+          range.getSignedMin().isNegative()) return std::nullopt;
+      maximum = range.getSignedMax().zextOrTrunc(128);
+      if ((maximum * stride.getFixedValue() + offset.zext(128)).getActiveBits() > 64)
+        return std::nullopt;
+    }
   }
   return FiniteGlobalRead{load, global, array, index, stride.getFixedValue(), members, stack};
 }
@@ -131,7 +144,11 @@ inline unsigned lowerFiniteArrayLoads(llvm::Function &function, bool local) {
     auto plan = load ? finiteGlobalRead(*load, local) : std::nullopt;
     if (!plan || (!local && plan->global->isConstant())) continue;
     auto known = computeKnownBits(plan->index, layout, 0, nullptr, load);
-    if (!local && known.isNonNegative() &&
+    // A bounded private-map load already has a verifier-visible allocation.
+    // Real kernel storage is a typed symbol: a finite range still cannot
+    // authorize its variable BTF offset. Keep real loads at constant source
+    // addresses for these tables too, including already-bounded indices.
+    if (!local && isProgramStorage(*plan->global) && known.isNonNegative() &&
         known.getMaxValue().zextOrTrunc(64).ult(plan->array->getNumElements())) continue;
     plans.push_back(*plan);
   }

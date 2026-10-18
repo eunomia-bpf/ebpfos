@@ -137,16 +137,27 @@ loads and a result PHI. Constant field indices may select complete scalar
 fields of padded or mixed records, including an implicit first field. The
 field's exact type and complete byte extent must lie within its row.
 Power-of-two row strides preserve defined modular GEP addresses by normalizing
-the row index. Other strides require a known nonnegative index and proof that
-the complete unsigned byte offset cannot wrap; otherwise the load stays intact.
+the row index. Other strides require a nonnegative index and proof that
+the complete unsigned byte offset cannot wrap. Known bits or the original
+dominating source guards and loop ranges supply that proof; a guard after
+the load supplies none. Unproved or possibly negative ranges retain the load.
 Out-of-allocation source reads are undefined;
 the default arm reads the existing first cell. Every defined source execution
 still reads exactly its original cell once, with its load metadata intact.
-Known nonnegative indices already bounded within the array stay unchanged.
+Known nonnegative indices already bounded within the array stay unchanged
+only for storage explicitly marked as program-owned. Real kernel globals
+retain constant-address selection even with a bounded index: a finite range
+does not make a variable BTF offset legal. The original scalar loads still
+observe current kernel values, with ordinary symbol/type checks; no cached
+initializer, field read invariant or write permission is inferred.
 Pointer cells, partial/mismatched fields, variable field indices, weak or
 externally initialized storage, TLS, volatile/atomic reads and larger arrays
 retain their source loads.
 Shared storage and writes remain intact; no pointer or write contract is added.
+The [complete113-root offset comparison](../../experiments/u-imports/array-access-20261018/analysis.md)
+advances3/admits3/loses0 and adds two named in-place links; all15 prior
+admissions remain. The17 scheduler controls gain0; their indexed atomics and
+non-global typed objects retain their existing obligations.
 
 For an existing `.ksyms` allocation of exactly eight bytes, an i64 load or
 store through a variable stride-eight GEP can instead check its effective

@@ -182,7 +182,7 @@ miss:
     stats = json.loads(run('lower', [*opt, a.out/'source.bc', '-o', a.out/'fixed.bc']))
     # Two exact fields of the complete table, plus the initialized sentinel
     # field of the table whose other field is poison. No invented field value.
-    assert stats == dict(functions=7, integer_table_loads=8, pointer_table_loads=0, finite_global_reads=0), stats
+    assert stats == dict(functions=7, integer_table_loads=8, pointer_table_loads=0, finite_global_reads=0, constant_byte_copies=0), stats
     fixed = run('fixed-ir', ['llvm-dis-18', a.out/'fixed.bc', '-o', '-'])
     def body(name):
         return fixed.split('@'+name+'(', 1)[1].split('\n}', 1)[0]
@@ -201,7 +201,7 @@ miss:
     assert 'load i8' in body('keep_predicate_output')
     assert 'ptrtoint' not in fixed and 'inttoptr' not in fixed
     repeated = json.loads(run('repeat', [*opt, a.out/'fixed.bc', '-o', a.out/'twice.bc']))
-    assert repeated == dict(functions=0, integer_table_loads=0, pointer_table_loads=0, finite_global_reads=0), repeated
+    assert repeated == dict(functions=0, integer_table_loads=0, pointer_table_loads=0, finite_global_reads=0, constant_byte_copies=0), repeated
     libraries = []
     for label in ('source', 'fixed'):
         run(label+'-object', ['llc-18', '-mtriple=x86_64-pc-linux-gnu', '-relocation-model=pic',

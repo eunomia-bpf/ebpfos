@@ -1,0 +1,9 @@
+function,reason,stage,errno,applied,candidate
+task_rq_unlock.4934,missing_native_entry,native_entry,-2,False,0
+task_rq_unlock,not_verified_current_image,catalog,-2,False,0
+intel_pmu_lbr_init_core,not_verified_current_image,catalog,-2,False,0
+detect_art,not_verified_current_image,catalog,-2,False,0
+ftrace_call_replace,not_verified_current_image,catalog,-2,False,0
+pgprot2cachemode,not_verified_current_image,catalog,-2,False,0
+pcpu_next_md_free_region,entry_check,cold_link,-91,False,0
+ec_parse_io_ports,not_verified_current_image,catalog,-2,False,0

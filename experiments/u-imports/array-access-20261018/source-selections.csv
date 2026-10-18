@@ -1,0 +1,14 @@
+id,function,stage,before_finite_reads,after_finite_reads
+4473,select_task_rq_fair,constant-data,2,2
+4812,housekeeping_test_cpu,constant-data,1,1
+331,msr_event_init,constant-data,0,1
+1685,topology_hotunplug_apic,constant-data,1,1
+1801,acpi_unmap_cpu,constant-data,1,1
+1834,mp_config_acpi_legacy_irqs,constant-data,1,1
+2355,x86_has_pat_wp,constant-data,0,1
+2356,pgprot2cachemode,constant-data,0,1
+3384,wq_calc_pod_cpumask,constant-data,1,1
+3527,workqueue_prepare_cpu,constant-data,1,1
+3528,workqueue_online_cpu,constant-data,1,1
+6466,ntp_clear,constant-data,4,4
+6472,ntp_adjtimex,constant-data,39,39

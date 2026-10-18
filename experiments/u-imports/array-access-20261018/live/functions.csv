@@ -1,0 +1,11 @@
+function,module,linked,first_target,trace_address,jit_version,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns
+__icl_update_topdown_event,,1,18446744072098940972,18446744071585279632,1,0,not measured,,
+cpu_clock_event_update,,1,18446744072098954388,18446744071584895952,1,0,not measured,,
+intel_perf_event_update_pmc,,1,18446744072098944724,18446744071585272400,1,0,not measured,,
+msr_event_init,,1,18446744072098939172,18446744071582811956,1,0,not measured,,
+perf_swevent_event,,1,18446744072098948324,18446744071581231460,1,0,not measured,,
+perf_swevent_overflow,,1,18446744072098950268,18446744071581232388,1,0,not measured,,
+task_clock_event_update,,1,18446744072098952788,18446744071584896336,1,0,not measured,,
+tty_encode_baud_rate,,1,18446744072098958840,18446744071584247028,1,0,not measured,,
+x86_default_set_root_pointer,,1,18446744072098943056,18446744071581714356,1,0,not measured,,
+x86_has_pat_wp,,1,18446744072098946388,18446744071582934548,1,0,not measured,,

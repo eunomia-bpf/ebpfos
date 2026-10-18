@@ -78,6 +78,33 @@ define i64 @bounded(i64 %index) {
   %v = load i64, ptr %p
   ret i64 %v
 }
+define i64 @guarded24(i64 %index) {
+  %valid = icmp ult i64 %index, 3
+  br i1 %valid, label %read, label %outside
+read:
+  %p = getelementptr [3 x %three], ptr @three, i64 0, i64 %index, i32 1
+  %v = load i64, ptr %p
+  ret i64 %v
+outside:
+  ret i64 99
+}
+define i64 @signed_upper_only(i64 %index) {
+  %valid = icmp slt i64 %index, 3
+  br i1 %valid, label %read, label %outside
+read:
+  %p = getelementptr [3 x %three], ptr @three, i64 0, i64 %index, i32 1
+  %v = load i64, ptr %p
+  ret i64 %v
+outside:
+  ret i64 99
+}
+define i64 @guard_after_read(i64 %index) {
+  %p = getelementptr [3 x %three], ptr @three, i64 0, i64 %index, i32 1
+  %v = load i64, ptr %p
+  %valid = icmp ult i64 %index, 3
+  %r = select i1 %valid, i64 %v, i64 99
+  ret i64 %r
+}
 '''
     for name, operation, scalar in [('volatile','load volatile','i64'),('atomic','load atomic','i64'),('partial','load','i32')]:
         suffix = ' monotonic, align 8' if name == 'atomic' else ''
@@ -106,11 +133,14 @@ define i64 @bounded(i64 %index) {
     run('assemble',['llvm-as-18',a.out/'source.ll','-o',a.out/'source.bc'])
     opt=['opt-18','-load-pass-plugin',a.plugin.resolve(),'-passes=ebpfos-constant-table-loads,verify']
     stats=json.loads(run('lower',[*opt,a.out/'source.bc','-o',a.out/'fixed.bc']))
-    assert stats['finite_global_reads']==5 and stats['functions']==5,stats
+    assert stats['finite_global_reads']==7 and stats['functions']==7,stats
     after=run('fixed-ir',['llvm-dis-18',a.out/'fixed.bc','-o','-'])
-    for name in ['wide24','signed24','overflow24','dynamic_member','cross_row_constant','bounded','volatile','atomic','partial']:
+    for name in ['wide24','signed24','overflow24','dynamic_member','cross_row_constant','signed_upper_only','guard_after_read','volatile','atomic','partial']:
         body=after.split('@'+name+'(',1)[1].split('\n}',1)[0]
         assert body.count('load ')==1 and 'switch ' not in body,name
+    for name, cells in [('bounded', 4), ('guarded24', 3)]:
+        body=after.split('@'+name+'(',1)[1].split('\n}',1)[0]
+        assert body.count('load ')==cells and 'switch ' in body,name
     repeat=json.loads(run('repeat',[*opt,a.out/'fixed.bc','-o',a.out/'twice.bc']))
     assert not any(repeat.values())
     twice=run('twice-ir',['llvm-dis-18',a.out/'twice.bc','-o','-'])
@@ -130,6 +160,8 @@ define i64 @bounded(i64 %index) {
             fn=getattr(lib,'read_'+str(bits));fn.argtypes,fn.restype=[ctypes.c_uint64],ctypes.c_uint64
         lib.narrow24.argtypes,lib.narrow24.restype=[ctypes.c_uint32],ctypes.c_uint64
         lib.wide24.argtypes,lib.wide24.restype=[ctypes.c_uint64],ctypes.c_uint64
+        for name in ['bounded','guarded24']:
+            fn=getattr(lib,name);fn.argtypes,fn.restype=[ctypes.c_uint64],ctypes.c_uint64
     cases=0;mask=(1<<64)-1
     for seed in [0,1,mask]+[((i*0x9e3779b97f4a7c15)^0xabcdef0123456789)&mask for i in range(97)]:
         for lib in libs:lib.update(seed)
@@ -147,7 +179,13 @@ define i64 @bounded(i64 %index) {
         index=((1<<64)+8)//24
         assert libs[0].wide24(index)==libs[1].wide24(index)==(seed+101)&mask
         cases+=1
-    summary=dict(host_paired_cases=cases,differences=0,mutable_updates=100,field_widths=[8,16,32,64],nonpower_wrap_other_field_cases=100,exclusions=9)
+        for i in [0,1,2,3,4,7,1<<63,mask]:
+            expected=(seed+i*17+101)&mask if i<3 else 99
+            assert libs[0].guarded24(i)==libs[1].guarded24(i)==expected
+            expected=(seed+(i&3)*1009+3*123)&mask
+            assert libs[0].bounded(i)==libs[1].bounded(i)==expected
+            cases+=2
+    summary=dict(host_paired_cases=cases,differences=0,mutable_updates=100,field_widths=[8,16,32,64],nonpower_wrap_other_field_cases=100,guarded_and_bounded_cases=1600,exclusions=10)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 
 
