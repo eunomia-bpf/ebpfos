@@ -1326,6 +1326,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 13351,dput,fs,kernel-src/fs/dcache.c,False,True,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 11545,drain_zonestat,mm,kernel-src/mm/vmstat.c,False,False,False,False,RT-batch-38
 18687,driver_override_store,drivers/base,kernel-src/drivers/base/bus.c,False,False,False,False,RT-batch-38
+18662,drivers_autoprobe_store,drivers/base,kernel-src/drivers/base/bus.c,False,False,False,False,RT-gap-batch-03
 6408,dummy_clock_read,kernel/time,kernel-src/kernel/time/timekeeping.c,False,False,False,False,RT-batch-38
 15856,dummycon_blank,drivers/video/console,kernel-src/drivers/video/console/dummycon.c,False,False,False,False,RT-batch-38
 15850,dummycon_clear,drivers/video/console,kernel-src/drivers/video/console/dummycon.c,False,False,False,False,RT-batch-38
@@ -1370,6 +1371,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4370,enqueue_task,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;U-sized-object-contracts-20261017
 4929,enqueue_task_stop,kernel/sched,kernel-src/kernel/sched/stop_task.c,True,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4450,entity_eligible,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,False,P-cold-entry-selection-20261017;RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+2212,eoi_ioapic_pin,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,False,RT-gap-batch-03
 20047,epp_visibility,drivers/cpufreq,kernel-src/drivers/cpufreq/amd-pstate.c,False,False,False,False,RT-batch-38
 15056,eventfs_dir_ino,fs/tracefs,kernel-src/fs/tracefs/event_inode.c,False,False,False,False,RT-batch-38
 15063,eventfs_remount_lock,fs/tracefs,kernel-src/fs/tracefs/event_inode.c,False,False,False,False,RT-batch-38
@@ -1461,6 +1463,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6648,futex_q_unlock,kernel/futex,kernel-src/kernel/futex/core.c,False,False,False,False,RT-batch-38
 6638,futex_ref_is_dead,kernel/futex,kernel-src/kernel/futex/core.c,False,False,False,False,RT-batch-38
 18634,fw_devlink_is_strict,drivers/base,kernel-src/drivers/base/core.c,False,False,False,False,RT-batch-38
+18611,fwnode_link_add,drivers/base,kernel-src/drivers/base/core.c,False,False,False,False,RT-gap-batch-03
 15436,gcd,lib/math,kernel-src/lib/math/gcd.c,False,False,False,False,RT-batch-38
 1557,gds_ucode_mitigated,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/bugs.c,False,False,False,False,RT-batch-38
 12862,generic_atomic_write_valid,fs,kernel-src/fs/read_write.c,False,True,False,False,WK-ready-entry-round3
@@ -1480,6 +1483,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 13606,get_close_on_exec,fs,kernel-src/fs/file.c,False,True,False,False,RT-batch-38
 5716,get_completed_synchronize_rcu,kernel/rcu,kernel-src/kernel/rcu/update.c,False,False,False,False,RT-batch-38
 5861,get_completed_synchronize_rcu_full,kernel/rcu,kernel-src/kernel/rcu/tree.c,False,False,False,False,RT-batch-38
+19892,get_cpu_idle_time,drivers/cpufreq,kernel-src/drivers/cpufreq/cpufreq.c,False,False,False,False,RT-gap-batch-03
 1771,get_cutoff_revision,arch/x86/kernel/cpu/microcode,kernel-src/arch/x86/kernel/cpu/microcode/amd.c,False,False,False,False,RT-batch-38
 294,get_ibs_caps,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-38
 310,get_ibs_fetch_count,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-38
@@ -1517,6 +1521,9 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 14546,has_pid_permissions,fs/proc,kernel-src/fs/proc/base.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 19971,has_target_index,drivers/cpufreq,kernel-src/drivers/cpufreq/cpufreq.c,False,False,False,False,RT-batch-38
 19890,have_governor_per_policy,drivers/cpufreq,kernel-src/drivers/cpufreq/cpufreq.c,False,False,False,False,RT-batch-38
+20332,hid_compare_device_paths,drivers/hid,kernel-src/drivers/hid/hid-core.c,False,False,False,False,RT-gap-batch-03
+20329,hid_hw_close,drivers/hid,kernel-src/drivers/hid/hid-core.c,False,False,False,False,RT-gap-batch-03
+20328,hid_hw_open,drivers/hid,kernel-src/drivers/hid/hid-core.c,False,False,False,False,RT-gap-batch-03
 20293,hid_match_one_id,drivers/hid,kernel-src/drivers/hid/hid-core.c,False,False,False,False,RT-batch-38
 20363,hidinput_calc_abs_res,drivers/hid,kernel-src/drivers/hid/hid-input.c,False,False,False,False,RT-batch-38
 20368,hidinput_handle_scroll,drivers/hid,kernel-src/drivers/hid/hid-input.c,False,False,False,False,RT-batch-38
@@ -1538,12 +1545,18 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1224,hw_breakpoint_pmu_read,arch/x86/kernel,kernel-src/arch/x86/kernel/hw_breakpoint.c,False,False,False,False,RT-batch-38
 10754,hw_breakpoint_start,kernel/events,kernel-src/kernel/events/hw_breakpoint.c,False,False,False,False,RT-batch-38
 10755,hw_breakpoint_stop,kernel/events,kernel-src/kernel/events/hw_breakpoint.c,False,False,False,False,RT-batch-38
+20156,hwp_get_cpu_scaling,drivers/cpufreq,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,False,RT-gap-batch-03
 424,hybrid_events_is_visible,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-38
 422,hybrid_format_is_visible,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-38
 425,hybrid_td_is_visible,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-38
 423,hybrid_tsx_is_visible,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-38
 19229,i8042_aux_write,drivers/input,kernel-src/drivers/input/serio/i8042.c,False,False,True,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+19233,i8042_lock_chip,drivers/input/serio,kernel-src/drivers/input/serio/i8042.c,False,False,False,False,RT-gap-batch-03
+19202,i8042_pnp_exit,drivers/input/serio,kernel-src/drivers/input/serio/i8042-acpipnpio.h,False,False,False,False,RT-gap-batch-03
+19218,i8042_toggle_aux,drivers/input/serio,kernel-src/drivers/input/serio/i8042.c,False,False,False,False,RT-gap-batch-03
+19231,i8042_unlock_chip,drivers/input/serio,kernel-src/drivers/input/serio/i8042.c,False,False,False,False,RT-gap-batch-03
 19216,i8042_wait_write,drivers/input,kernel-src/drivers/input/serio/i8042.c,False,False,True,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+1037,i8259A_irq_pending,arch/x86/kernel,kernel-src/arch/x86/kernel/i8259.c,False,False,False,False,RT-gap-batch-03
 1050,i8259A_shutdown,arch/x86/kernel,kernel-src/arch/x86/kernel/i8259.c,False,False,False,False,RT-batch-38
 326,ibs_fetch_lat_is_visible,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-38
 320,ibs_op_dtlb_pgsize_is_visible,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-38
@@ -1587,11 +1600,13 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 19385,input_dev_poller_stop,drivers/input,kernel-src/drivers/input/input-poller.c,False,False,False,False,RT-batch-38
 19314,input_device_enabled,drivers/input,kernel-src/drivers/input/input.c,False,False,False,False,RT-batch-38
 19308,input_free_minor,drivers/input,kernel-src/drivers/input/input.c,False,False,False,False,RT-batch-38
+19306,input_get_new_minor,drivers/input,kernel-src/drivers/input/input.c,False,False,False,False,RT-gap-batch-03
 19382,input_get_poll_interval,drivers/input,kernel-src/drivers/input/input-poller.c,False,False,False,False,RT-batch-38
 19296,input_handle_events_null,drivers/input,kernel-src/drivers/input/input.c,False,False,False,False,RT-batch-38
 19292,input_match_device_id,drivers/input,kernel-src/drivers/input/input.c,False,False,False,False,RT-batch-38
 19367,input_mt_report_finger_count,drivers/input,kernel-src/drivers/input/input-mt.c,False,False,False,False,RT-batch-38
 19386,input_poller_attrs_visible,drivers/input,kernel-src/drivers/input/input-poller.c,False,False,False,False,RT-batch-38
+19286,input_reset_device,drivers/input,kernel-src/drivers/input/input.c,False,False,False,False,RT-gap-batch-03
 19285,input_scancode_to_scalar,drivers/input,kernel-src/drivers/input/input.c,False,False,False,False,RT-batch-38
 19280,input_set_timestamp,drivers/input,kernel-src/drivers/input/input.c,False,False,False,False,RT-batch-38
 9428,insn_array_alloc_check,kernel/bpf,kernel-src/kernel/bpf/bpf_insn_array.c,False,False,False,False,RT-batch-38
