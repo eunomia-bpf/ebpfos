@@ -1,13 +1,13 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,788,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,622,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,287,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,242,V
-ownership: # must be referenced or trusted,124,U
+native-boundary: outside original function lacks a checked native binding,811,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,623,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,297,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,244,V
+ownership: # must be referenced or trusted,131,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,61,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",56,V
 unresolved_symbol: unresolved extern or call binding,51,P
-other: pointer store: destination is not writable,44,V
+other: pointer store: destination is not writable,45,V
 other: # type=scalar expected=fp,36,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,33,V
 pointer_provenance: # invalid mem access 'scalar',32,V
@@ -15,11 +15,11 @@ field_authority: pointer store: field authority missing for func## type=# off=# 
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,24,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",20,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",19,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",19,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),18,V
 codegen: unsupported argument ABI,18,V
 memory_bounds: access beyond BTF type bounds,18,V
 other: # cannot write into rdonly_untrusted_mem,18,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",17,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),17,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,15,V
 btf_metadata: pointer store: stored value is not a BTF pointer,14,V
@@ -31,13 +31,13 @@ other: pointer store: stored value is untrusted or expired,11,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,9,V
 other: # is not a scalar,7,V
 other: arg1 expected pointer to func,6,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,6,V
 codegen: BPF stack limit exceeded,5,U
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 ownership: Unreleased reference id=# alloc_insn=#,5,U
 pointer_provenance: # invalid mem access '<symbol>',5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
 assembly: pointer exchange requires source alignment and typed pointer storage,4,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg2,4,V
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 assembly: typed CPU/context storage binding required,3,U
@@ -63,6 +63,7 @@ other: kernel function kstrtoull args## pointer type INT unsigned long long is n
 other: kernel function strlen args## pointer type INT char is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",2,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg3,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),2,V
@@ -100,7 +101,6 @@ other: pointer store: immediate is not a nullable null pointer,1,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
 pointer_provenance: # tried to subtract pointer from scalar,1,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg3,1,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),1,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,V
 stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
