@@ -1,0 +1,10 @@
+role,path,sha256
+image,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-registers-20261018/image-build/image/arch/x86/boot/bzImage,dc25dfdf75a6aac07fe99597f937f101d22ecd381b64a030100543c1396bfcff
+BTF,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-registers-20261018/image-build/image/vmlinux,11e55435899570430837fa97bcdfa06ec590908b26df8fd144f7675b90b4b747
+before_abi,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-registers-20261018/entry-abi-before,2b1b272b53bb4660659658120c289bf55298ac62631eb963364ca04e9a8529f6
+after_abi,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-registers-20261018/entry-abi-after,d3c1809bce4289a156e87a0d38feb3c7da23b38ae726c611ba361e2107b81176
+before_entry_types,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-registers-20261018/entry-points-emitted-before,743016fac714340f33cb149f0378167c74ecd3457163f92ab4599ed97acce3c4
+after_entry_types,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-registers-20261018/entry-points-emitted-after,8d0381874469dc0016ef762f1ecae2c45ac735a51642218c0b3ae22e03123a20
+landed_phase_aware_importer,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-registers-20261018/compiler-tools/types.so,87026ea21dfff6db38d6b0bc51532b6f06537f21d912178d618da1d0096551f5
+family_workload,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-registers-20261018/bpf-admission,676f623ec911ecdb1fed7f46208d211660d000b23a882a02986634d7ca04a5e7
+kernel_source,kernel,3e7101ca1bc23756524c51c998ede0c1482fe486

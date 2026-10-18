@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""tnum_in"", ""tnum_is_aligned"", ""tnum_overlap"", ""tnum_step""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""tnum_in"", ""tnum_is_aligned"", ""tnum_overlap"", ""tnum_step""]"
+3,rollback,0,0,False,False,[]

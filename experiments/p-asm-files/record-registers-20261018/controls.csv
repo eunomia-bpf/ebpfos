@@ -1,0 +1,4 @@
+check,value,result
+host_kernel_shape_and_initial_projection_controls,32,pass
+configured_L1_function_entries_build,0,pass
+inert_native_entry_adapter_instructions,0,read-only IR audit and identical function bytecode

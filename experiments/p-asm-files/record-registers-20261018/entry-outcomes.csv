@@ -1,0 +1,6 @@
+function,source_stage,source_admitted,before,before_reason,after,after_reason,linked,compiled_calls
+tnum_in,ready,True,native,native_omits_used_formal,emitted,,True,0
+tnum_is_aligned,ready,True,native,native_omits_used_formal,emitted,,True,0
+tnum_overlap,ready,True,native,native_omits_used_formal,emitted,,True,0
+tnum_step,ready,True,native,native_omits_used_formal,emitted,,True,15168
+update_persistent_clock64,source-image,False,native,image-link: missing native entry: __ebpfos_checked_destructive_status_p3497,native,image-link: missing native entry: __ebpfos_checked_destructive_status_p3497,False,not linked

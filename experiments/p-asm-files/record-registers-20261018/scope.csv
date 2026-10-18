@@ -1,0 +1,6 @@
+id,function,source,module,historical_class,census_abi_failures,census_record_candidates
+9047,tnum_in,/workspaces/repository/results/wk-open-image-20261018T032107Z/units/9047.bc.gz,kernel/bpf,native_omits_used_formal,193,5
+9046,tnum_is_aligned,/workspaces/repository/results/wk-open-image-20261018T032107Z/units/9046.bc.gz,kernel/bpf,native_omits_used_formal,193,5
+9043,tnum_overlap,/workspaces/repository/results/wk-open-image-20261018T032107Z/units/9043.bc.gz,kernel/bpf,native_omits_used_formal,193,5
+9056,tnum_step,/workspaces/repository/results/wk-open-image-20261018T032107Z/units/9056.bc.gz,kernel/bpf,native_omits_used_formal,193,5
+1281,update_persistent_clock64,/workspaces/repository/results/wk-open-image-20261018T032107Z/units/1281.bc.gz,kernel/time,native_omits_used_formal,193,5

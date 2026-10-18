@@ -1,0 +1,85 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "native_entry_abi.h"
+#include "native_scalar_record_registers.h"
+#include <llvm/IR/DIBuilder.h>
+#include <llvm/IR/IRBuilder.h>
+#include <llvm/IR/Verifier.h>
+#include <cassert>
+#include <cstdio>
+#include <fstream>
+using u32=uint32_t;
+#define btf_type_by_id btf__type_by_id
+#include "../../../kernel/kernel/ebpfos/function_scalar_record_abi.h"
+#undef btf_type_by_id
+using namespace llvm;
+int main(int argc,char **argv) {
+ assert(argc==2);unsigned checks=0;
+ for(unsigned mode=0;mode<26;++mode) {
+  auto *n=btf__new_empty(),*c=btf__new_empty();
+  int word=btf__add_int(n,"unsigned long",8,0),small=btf__add_int(n,"unsigned int",4,0);
+  int field=word;
+  if(mode==2)field=btf__add_ptr(n,word);
+  if(mode==3)field=btf__add_float(n,"double",8);
+  if(mode==4)field=small;
+  if(mode==17)field=btf__add_type_tag(n,"unknown",word);
+  int rec=btf__add_struct(n,"record",mode==5?24:mode==1?8:16);
+  assert(btf__add_field(n,"lo",field,0,mode==18?64:0)==0);
+  if(mode!=1)assert(btf__add_field(n,"hi",word,mode==6?72:64,0)==0);
+  int input=rec;
+  if(mode==12 || mode==13)input=btf__add_typedef(n,"alias",rec);
+  if(mode==14)input=btf__add_const(n,rec);
+  if(mode==11 || mode==13)assert(btf__add_decl_tag(n,"field:protected",rec,0)>0);
+  int pointer=btf__add_ptr(n,word);
+  int result=mode==16?btf__add_ptr(n,rec):word;
+  int np=btf__add_func_proto(n,result);
+  assert(btf__add_func_param(n,"a",mode==19?word:input)==0);
+  assert(btf__add_func_param(n,"b",mode==15?pointer:mode==19?word:input)==0);
+  if(mode==7)assert(btf__add_func_param(n,"c",input)==0);
+  int nf=btf__add_func(n,"entry",BTF_FUNC_GLOBAL,np);
+  int cw=btf__add_int(c,"unsigned long",8,0),cs=btf__add_int(c,"unsigned int",4,0);
+  int cp=btf__add_func_proto(c,cw);unsigned count=mode==1||mode==19?2:mode==8?3:4;
+  for(unsigned i=0;i<count;++i)assert(btf__add_func_param(c,"word",mode==9&&i==1?cs:cw)==0);
+  int cf=btf__add_func(c,"entry",BTF_FUNC_GLOBAL,cp);
+  if(mode==10)assert(btf__add_decl_tag(c,"arg:range:3",cf,0)>0);
+  if(mode==20)assert(btf__add_decl_tag(n,"arg:range:3",nf,0)>0);
+  bool expected=mode==0 || mode==1 || mode==12 || mode>=21;
+  assert(ebpfos::component_link::scalarRecordInputs(n,nf,c,cf)==expected);
+  assert(cell_scalar_record_inputs(n,btf__type_by_id(n,nf),c,btf__type_by_id(c,cf))==expected);
+  if(expected)assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty());
+  if(mode==19)assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty());
+  ++checks;
+  if(mode==0 || mode>=21) {
+   __u32 length;auto *bytes=btf__raw_data(n,&length);std::string path=std::string(argv[1])+"/record.btf";
+   {std::ofstream file(path,std::ios::binary);file.write((const char *)bytes,length);}
+   LLVMContext context;Module module("record-register-ABI",context);module.setDataLayout("e-p:64:64");
+   module.setTargetTriple("bpf");DIBuilder debug(module);auto *file=debug.createFile("input.c","/");
+   debug.createCompileUnit(dwarf::DW_LANG_C11,file,"ABI controls",false,"",0);
+   auto *integer=debug.createBasicType("unsigned long",64,dwarf::DW_ATE_unsigned);
+   auto *record=debug.createStructType(file,"record",file,1,128,64,DINode::FlagZero,nullptr,debug.getOrCreateArray({}));
+   record=MDNode::replaceWithDistinct(record->clone());
+   debug.replaceArrays(record,debug.getOrCreateArray({debug.createMemberType(record,"lo",file,1,64,0,0,DINode::FlagZero,integer),debug.createMemberType(record,"hi",file,1,64,0,64,DINode::FlagZero,integer)}));
+   auto *fn=Function::Create(FunctionType::get(Type::getInt64Ty(context),
+       {Type::getInt64Ty(context),Type::getInt64Ty(context),Type::getInt64Ty(context),Type::getInt64Ty(context)},false),GlobalValue::ExternalLinkage,"entry",module);
+   auto *physical=debug.createSubroutineType(debug.getOrCreateTypeArray({integer,integer,integer,integer,integer}));
+   auto *scope=debug.createFunction(file,"entry","entry",file,1,physical,1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);fn->setSubprogram(scope);
+   auto *logical=debug.createSubroutineType(debug.getOrCreateTypeArray({integer,record,record}));
+   if(mode!=24)fn->setMetadata("ebpfos.source.value-abi",MDNode::get(context,{logical}));
+   IRBuilder<> builder(BasicBlock::Create(context,"entry",fn));
+   if(mode==25)builder.CreateAdd(fn->getArg(0),fn->getArg(1),"before.argument.descriptions");
+   auto *ret=builder.CreateRet(builder.getInt64(0));
+   auto *a=debug.createAutoVariable(scope,"a",file,1,record,true),*b=debug.createAutoVariable(scope,"b",file,1,record,true);
+   for(unsigned i=0;i<4;++i) {
+    auto *expression=debug.createExpression({dwarf::DW_OP_LLVM_fragment,
+        (mode==21?1-i%2:i%2)*64,mode==23?32u:64u});
+    debug.insertDbgValueIntrinsic(fn->getArg(i),mode==22?(i<2?b:a):(i<2?a:b),expression,DILocation::get(context,1,0,scope),ret);
+   }
+   debug.finalize();assert(!verifyModule(module,&errs()));
+   std::string before,after;raw_string_ostream first(before);module.print(first,nullptr);first.flush();
+   ebpfos::ImageTypes types(path.c_str(),module.getDataLayout());
+   assert(component_link::nativeScalarRecordRegisters(*fn,types,nf)==(mode==0));
+   raw_string_ostream second(after);module.print(second,nullptr);second.flush();assert(before==after);++checks;
+  }
+  btf__free(n);btf__free(c);
+ }
+ std::printf("scalar-record ABI: %u host checks;host/kernel parity and unchanged IR;reordered projections refuse\n",checks);
+}

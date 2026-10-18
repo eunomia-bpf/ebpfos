@@ -1,0 +1,17 @@
+function,version,cpu,calls
+tnum_in,1,0,0
+tnum_in,1,1,0
+tnum_in,1,2,0
+tnum_in,1,3,0
+tnum_is_aligned,1,0,0
+tnum_is_aligned,1,1,0
+tnum_is_aligned,1,2,0
+tnum_is_aligned,1,3,0
+tnum_overlap,1,0,0
+tnum_overlap,1,1,0
+tnum_overlap,1,2,0
+tnum_overlap,1,3,0
+tnum_step,1,0,15168
+tnum_step,1,1,0
+tnum_step,1,2,0
+tnum_step,1,3,0

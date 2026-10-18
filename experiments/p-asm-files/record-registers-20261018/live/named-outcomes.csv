@@ -1,0 +1,10 @@
+command,function,reason,stage,errno,applied,candidate
+0,tnum_in,linked,current_image_verified,0,True,1
+0,tnum_is_aligned,linked,current_image_verified,0,True,1
+0,tnum_overlap,linked,current_image_verified,0,True,1
+0,tnum_step,linked,current_image_verified,0,True,1
+0,update_persistent_clock64,not_verified_current_image,catalog,-2,False,0
+1,tnum_in,unlinked,resident,0,True,0
+1,tnum_is_aligned,unlinked,resident,0,True,0
+1,tnum_overlap,unlinked,resident,0,True,0
+1,tnum_step,unlinked,resident,0,True,0

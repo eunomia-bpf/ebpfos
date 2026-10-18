@@ -1,0 +1,6 @@
+function,id,stage,admitted,load_verification,object_sha256
+tnum_in,9047,ready,True,admitted,8bd2670099db9e32a310a0a81bc184f686a85200e5c48f2970af65c53a5cf24e
+tnum_is_aligned,9046,ready,True,admitted,b0133ac69ccaefdef636820790d07f82de69c162e27629f30a4002efb2413628
+tnum_overlap,9043,ready,True,admitted,30790c6dea75edf42be7041f9e060aee1deda9c4a1c091f120b18b4bf5cc0ad2
+tnum_step,9056,ready,True,admitted,8c848425079710b52b96de95bde069cc75a3557f16de078c3f2f4904d249686f
+update_persistent_clock64,1281,source-image,False,not reached,

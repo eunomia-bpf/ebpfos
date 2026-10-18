@@ -916,3 +916,6 @@ Keep the earlier verifier message and later catalog refusal errno in separate
 fields;the runtime -ENOENT cannot stand in for the verifier errno. The first
 extract omitted that numeric verifier field before raw retirement;it remains
 explicitly unavailable rather than reconstructed from a different stage.
+
+The October18 [record-register source scope/CSV](../../experiments/p-asm-files/record-registers-20261018/analysis.md) finds that historical inventory ID9039 names tnum_in while the saved WK unit9039 defines tnum_or. The actual five selected unit definitions are checked before scoped compilation (tnum_in is9047);the mismatched inventory projection receives no execution credit. Source names and actual definitions,not an ID reused across inventories,determine this diagnostic cut.
+The configured-C diagnostic also initially chooses the merged compile unit's x86_init.c for the clock root;the function's own DISubprogram file is rtc.c. The missing-definition diagnostic is retained and receives no source-execution credit. The final paired ABI check uses the exact retained root definitions.

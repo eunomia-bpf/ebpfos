@@ -174,3 +174,5 @@ native/observed/probe-free boots pass;five existing sleepable-source refusals
 bind through the already supported syscall context. This is a fixture repair,
 not a verifier or kernel configuration change. Retain the failed controller,
 commands and serial output separately from the successful evidence.
+
+The October18 [record-register family/CSVs](../../experiments/p-asm-files/record-registers-20261018/analysis.md) submits an ordinary socket-filter program to an image configured without CONFIG_NET. Both native/compiled windows stop with EINVAL and empty verifier logs before linking;this is an unavailable program type,not a stack-bounds rejection. The corrected workload uses the image's existing syscall program type and base random-scalar helper prototype,without running or attaching the submitted programs. `results/p-record-registers-20261018/after/runtime/` retains the failed pair;the final named run is recorded separately.

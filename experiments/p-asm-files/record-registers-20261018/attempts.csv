@@ -1,0 +1,9 @@
+attempt,result,source_verdicts,linked
+host-C++-parity-build,failed before host test;explicit BTF payload casts repaired,0,0
+host-BTF-builder-order,failed assertion before controls;types now created before FUNC_PROTO,0,0
+snapshot-intake,missing sibling scoped.py;restored from same revision,0,0
+retained-stale-importer,3 actual loads;phase-aware importer not yet consumed,3,0
+configured-C-diagnostic,3 actual loads;fls64 binding refused;wrong merged-CU choice omits clock definition,3,0
+final-retained-source,4 actual loads;obsolete clock dispatch binding refused,4,0
+socket-filter-workload,CONFIG_NET disabled;both workload starts fail before linking,0,0
+final-named-syscall-workload,6 native-equal windows;4->0->4->0,normal runtime rechecks,4

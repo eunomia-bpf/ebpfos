@@ -4,6 +4,7 @@
 // memory capability or executable adapter. Packet arguments remain distinct.
 #include "../btf_object_layout.h"
 #include "opaque_address.h"
+#include "native_scalar_record_registers.h"
 #include <llvm/IR/IntrinsicInst.h>
 #include <llvm/IR/InstIterator.h>
 #include <llvm/IRReader/IRReader.h>
@@ -52,6 +53,9 @@ int main(int argc,char **argv) {
    row["native_arguments"]=int(count);row["compiled_arguments"]=int(source.arg_size());row["native_btf_id"]=int(plan.native);
    if(!prototype || !btf_is_func_proto(prototype) || !debug || !logical || logical->getTypeArray().size()<count+1)
     reason="missing_source_prototype";
+   else if(component_link::nativeScalarRecordRegisters(source,types,plan.native)) {
+    row["scalar_record_registers"]=int(source.arg_size());
+   }
    else if(source.isVarArg() || source.hasFnAttribute("ebpfos.scalar-tail") || count>5 || count>source.arg_size())
     reason="needs_register_abi_lowering";
    else {

@@ -1,0 +1,25 @@
+metric,value
+historical_abi_failures_scanned,193
+record_candidates,5
+current_compiled,4
+current_complete_source_loads,4
+prepared_before,0
+prepared_after,4
+advanced,4
+additional_source_admissions,0
+newly_linked_in_place,4
+linked_together,4
+lost_in_scope,0
+scheduler_delta,0
+busybox_path_delta,0
+compiled_calls_observed,15168
+unobserved_linked_entries,3
+host_controls,32
+body_bytecode_pairs_equal,4
+entry_byte_checks,20
+equal_workload_windows,6
+bpf_load_decisions,1920
+actual_rollback,4->0->4->0
+per_call_cost,not measured
+PoC2,unaccepted
+PoC4,unaccepted

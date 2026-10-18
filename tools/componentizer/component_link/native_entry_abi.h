@@ -7,6 +7,7 @@
 #include <bpf/btf.h>
 #include <cstring>
 #include <string>
+#include "native_scalar_record_abi.h"
 
 namespace ebpfos::component_link {
 inline bool entryLayout(const btf *a, unsigned ai, const btf *b, unsigned bi,
@@ -128,9 +129,10 @@ inline std::string entryTypeRefusal(const btf *native, unsigned ni,
       std::strcmp(btf__name_by_offset(native, n->name_off),
                   btf__name_by_offset(compiled, c->name_off))) return "function";
   n = btf__type_by_id(native, n->type);c = btf__type_by_id(compiled, c->type);
-  if (!n || !c || !btf_is_func_proto(n) || !btf_is_func_proto(c) ||
-      btf_vlen(n) != btf_vlen(c)) return "arity";
+  if (!n || !c || !btf_is_func_proto(n) || !btf_is_func_proto(c)) return "arity";
   if (!entryRegisterType(native, n->type, compiled, c->type, false)) return "result";
+  if(scalarRecordInputs(native,ni,compiled,ci))return {};
+  if(btf_vlen(n)!=btf_vlen(c))return "arity";
   for (unsigned i = 0; i < btf_vlen(n); ++i) {
     unsigned a = btf_params(n)[i].type, b = btf_params(c)[i].type;
     if (!a || !b || !entryRegisterType(native, a, compiled, b, true))
