@@ -1,24 +1,24 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,20,U,20,0
-hint-able,2,other: pointer store: destination is not writable,14,U,14,0
+hint-able,1,ownership: # must be referenced or trusted,29,U,29,0
+hint-able,2,other: pointer store: destination is not writable,17,U,17,0
 hint-able,3,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,7,V,7,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,6,V,6,0
 hint-able,5,"memory_bounds: invalid access to map value, value_size=# off=# size=#",5,V,0,5
-hint-able,6,btf_metadata: pointer store: stored value is not a BTF pointer,3,U,3,0
+hint-able,6,btf_metadata: pointer store: stored value is not a BTF pointer,4,U,4,0
 hint-able,7,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,U,2,0
 hint-able,8,pointer_provenance: # invalid mem access 'scalar',2,U,2,0
 hint-able,9,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size ,1,V,1,0
 hint-able,10,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size #,1,V,1,0
-not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],68,P,68,0
-not hint-able,2,other: # type=scalar expected=fp,18,P/V,16,2
+not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],69,P,69,0
+not hint-able,2,other: # type=scalar expected=fp,19,P/V,17,2
 not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],11,P,11,0
 not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",9,U,9,0
 not hint-able,5,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],8,P,0,8
 not hint-able,6,memory_bounds: access beyond BTF type bounds,7,U,7,0
-not hint-able,7,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,6,U,6,0
-not hint-able,8,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),4,V,4,0
-not hint-able,9,other: arg# expected pointer to func,3,SC,3,0
-not hint-able,10,caller_contract: BTF object/offset requirement not met,2,WK/V,0,2
+not hint-able,7,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,7,U,7,0
+not hint-able,8,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V,5,0
+not hint-able,9,other: arg# expected pointer to func,4,SC,4,0
+not hint-able,10,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V,3,0
 unknown,1,other: pointer store: stored value is untrusted or expired,5,U,5,0
 unknown,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],1,V,1,0
 unknown,3,no_diagnostic,1,V,1,0
