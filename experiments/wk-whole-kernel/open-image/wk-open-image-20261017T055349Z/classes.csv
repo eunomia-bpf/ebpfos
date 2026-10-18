@@ -1,28 +1,28 @@
 cause,functions,owner
 native-boundary: source ABI differs from matching-image FUNC_PROTO,2296,P
 native-boundary,2292,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1911,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1773,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1915,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1776,U
 ownership: # must be referenced or trusted,936,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,929,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,891,V
-pointer_provenance: # invalid mem access 'scalar',462,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),364,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,894,V
+pointer_provenance: # invalid mem access 'scalar',463,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),365,V
 other: pointer store: destination is not writable,236,V
 codegen: unsupported argument ABI,201,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",181,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",183,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",166,V
 other: # type=scalar expected=fp,146,V
 memory_bounds: access beyond BTF type bounds,137,V
-unresolved_symbol: unresolved extern or call binding,125,P
+unresolved_symbol: unresolved extern or call binding,126,P
+btf_metadata: pointer store: stored value is not a BTF pointer,122,V
 other: # cannot write into rdonly_untrusted_mem,117,V
-btf_metadata: pointer store: stored value is not a BTF pointer,116,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",116,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,114,U
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",114,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",100,V
 ownership: Unreleased reference id=# alloc_insn=#,88,U
 btf_prototype: arg## fixed memory cannot erase typed write authority,87,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",84,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",85,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,72,V
 other: # is ptr_<type> invalid negative access: off=-#,70,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,54,SC
@@ -1219,6 +1219,8 @@ native-boundary: native inline native_cpuid in populate_cache_leaves: refused fr
 native-boundary: native inline native_cpuid in save_microcode_in_initrd: refused frame: inline frame is inc,1,V
 native-boundary: native inline native_read_msr_safe in lpit_read_residency_counter_us: refused frame: non-s,1,V
 "native-boundary: native inline native_read_msr_safe in perf_msr_probe: refused frame: non-scalar, computati",1,V
+"native-boundary: native inline native_store_gdt in get_seg_base_limit: refused frame: non-scalar, computati",1,V
+"native-boundary: native inline native_store_gdt in insn_get_seg_base: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline variable__ffs in __bpf_array_map_seq_show: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline variable__ffs in __bpf_hash_map_seq_show: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline variable__ffs in __drain_all_pages: refused frame: non-scalar, computational",1,V
@@ -1389,6 +1391,7 @@ other: variable ? access var_off=(#; #) disallowed,1,V
 other: variable trusted_ptr_ access var_off=(#; #) disallowed,1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
 pointer_provenance: # pointer arithmetic with >>= operator prohibited,1,V
+pointer_provenance: nonzero byte count requires a non-NULL buffer,1,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem),1,V
 stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
 stack: invalid read from stack # off=# size=#,1,U

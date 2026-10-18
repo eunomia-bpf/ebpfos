@@ -1,0 +1,38 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+20945,insn_get_seg_base,0,not_compiled,,"native-boundary: native inline native_store_gdt in insn_get_seg_base: refused frame: non-scalar, computatio",,V
+20946,get_segment_selector,1,admitted,0,,,
+20947,insn_get_code_seg_params,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',33,V
+20948,insn_get_modrm_rm_off,1,admitted,0,,,
+20949,insn_get_modrm_reg_off,1,admitted,0,,,
+20950,insn_get_modrm_reg_ptr,1,admitted,0,,,
+20951,insn_get_addr_ref,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20952,get_eff_addr_reg,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+20953,get_seg_base_limit,0,not_compiled,,"native-boundary: native inline native_store_gdt in get_seg_base_limit: refused frame: non-scalar, computati",,V
+20954,get_eff_addr_sib,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20955,get_eff_addr_modrm,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+20956,get_reg_offset,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+20957,is_string_insn,1,admitted,0,,,
+20958,insn_get_effective_ip,1,admitted,0,,,
+20959,insn_fetch_from_user,1,rejected,-13,pointer_provenance: nonzero byte count requires a non-NULL buffer,27,V
+20960,insn_fetch_from_user_inatomic,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+20961,insn_decode_from_regs,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20962,insn_decode_mmio,1,admitted,0,,,
+20963,insn_is_nop,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",15,V
+20964,insn_init,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20965,insn_get_prefixes,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",80,V
+20966,insn_get_opcode,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20967,insn_get_modrm,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20968,insn_rip_relative,1,admitted,0,,,
+20969,insn_get_sib,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,32,V
+20970,insn_get_displacement,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,45,V
+20971,insn_get_immediate,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,110,V
+20972,__get_immptr,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,21,V
+20973,__get_immv32,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,40,V
+20974,__get_immv,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,76,V
+20975,insn_get_length,1,admitted,0,,,
+20976,insn_decode,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20977,num_digits,1,admitted,0,,,
+20978,copy_from_user_nmi,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20979,arch_wb_cache_pmem,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+20980,__memcpy_flushcache,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+20981,copy_user_flushcache,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
