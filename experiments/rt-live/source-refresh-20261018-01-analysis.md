@@ -83,3 +83,23 @@ the archive. A recorded committed kernel revision can be replayed without
 changing the shared checkout. Four host recipe/link-input controls pass,
 including a real Clang header-layout replay. KVM validation of the rebuilt
 image remains pending. No name matching,layout or verifier guard is relaxed.
+
+The repaired pinned image builds953 configured objects and28 link/package
+stages with no failures,and contains exactly one178-member task_struct. The
+five-root refresh newly admits tracing_record_cmdline's full body,but retains
+its independent no_entry_trace_site refusal. No patch site is invented.
+
+A61-name integration diagnostic initially omitted --source-btf for retained
+bitcode,so image-local instruction IDs were stale. Its1 admission receives no
+link credit. The corrected relocation replay admits51 and links42→0→42→0
+with210 checked entry bytes and matching separate-native workload windows.
+Two previously linked scalar roots were removed by the explicit native list:
+msr_set_bit and msr_clear_bit. The catalog-free source path now uses the same
+per-root boundary context and root readback as the census path. It narrows
+registrations/aliases and their associated contracts for the measured root;
+all other declaration lines stay verbatim and the existing C++ reader still
+checks every import. Thirteen host controls pass. A real LLVM NativeSet control
+reproduces body removal without protection and retains it with protection.
+The final KVM revalidation follows;there is no new-link credit yet.
+[Root controls](source-refresh-20261018-01-data/root-protection.csv),
+[Image types](source-refresh-20261018-01-data/image-types.csv).

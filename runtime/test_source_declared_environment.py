@@ -25,6 +25,18 @@ class DeclaredSourceEnvironmentTests(unittest.TestCase):
             self.assertNotIn('EBPFOS_NATIVE_SET',wk.environment())
             self.assertNotEqual(wk.stages(root/'tools',root/'source.bc',root/'work')[0][0],'native-boundary')
 
+    def test_root_alias_and_its_contracts_are_excluded_without_changing_other_lines(self):
+        from per_function_native import without_root
+        root='NATIVE_FUNCTION(original, native, KF_DESTRUCTIVE)\n'
+        root+='NATIVE_ALIAS(alias, native)\nNATIVE_ARG(native, 0, "arg:trusted")\n'
+        root+='NATIVE_POINTEE_TAG(native, 0, "owner")\n'
+        kept='/* original is the measured body */\nNATIVE_PROTOTYPE(original)\n'
+        kept+='NATIVE_FUNCTION(other, other, KF_SLEEPABLE)\nNATIVE_ARG(other, 0, "arg:nullable")\n'
+        self.assertEqual(without_root(root+kept,'original'),kept)
+        self.assertEqual(without_root(root+kept,'native'),kept)
+        self.assertEqual(without_root(root+kept,'alias'),(root+kept).replace('NATIVE_ALIAS(alias, native)\n',''))
+        self.assertEqual(without_root(root+kept,'unrelated'),root+kept)
+
 
 if __name__=='__main__':
     unittest.main()

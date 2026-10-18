@@ -97,6 +97,9 @@ def configure(args):
     if args.native_units:
         from per_function_native import NativeUnits
         wk.NATIVE_UNITS=NativeUnits(args.native_units)
+    else:
+        from per_function_native import DeclaredUnits
+        wk.NATIVE_UNITS=DeclaredUnits(args.native_set)
     return wk
 
 def compile_one(wk,args,row):

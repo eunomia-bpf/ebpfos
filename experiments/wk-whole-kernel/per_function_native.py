@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import threading
 import sys
+import re
 
 
 class NativeUnits:
@@ -86,3 +87,48 @@ class NativeUnits:
         writer.writeheader()
         writer.writerows(inventory)
         runner.packed(raw/'functions.tsv.gz', stream.getvalue().encode())
+
+
+def without_root(text, root):
+    """Narrow an actual declaration file; retain every other line verbatim.
+
+    This selects boundaries only. The existing C++ reader still interprets
+    contracts and checks their prototypes against the execution image.
+    """
+    lines=text.splitlines(keepends=True)
+    entry=re.compile(r'\s*NATIVE_(?:INLINE_FUNCTION|FUNCTION|STATIC_CALL)\(\s*([A-Za-z_]\w*)\s*,\s*([A-Za-z_]\w*)\s*[,)]')
+    alias=re.compile(r'\s*NATIVE_ALIAS\(\s*([A-Za-z_]\w*)\s*,\s*([A-Za-z_]\w*)\s*\)')
+    contract=re.compile(r'\s*NATIVE_(?:ARG|POINTEE_TAG|ENUM_MAX|COUNT_MAX)\(\s*([A-Za-z_]\w*)\s*[,)]')
+    removed={m[2] for line in lines if (m:=entry.match(line)) and root in m.groups()}
+    kept=[]
+    for line in lines:
+        if (m:=entry.match(line)) and m[2] in removed:continue
+        if (m:=alias.match(line)) and (m[1]==root or m[2] in removed):continue
+        if (m:=contract.match(line)) and m[1] in removed:continue
+        kept.append(line)
+    return ''.join(kept)
+
+
+class DeclaredUnits(NativeUnits):
+    """Apply the same per-root protection without a historical census catalog."""
+    def __init__(self, definition):
+        self.definition=Path(definition)
+        self.names={}
+        self.local=threading.local()
+
+    @contextmanager
+    def unit(self, runner, build, work, index):
+        if getattr(self.local,'declaration',None):
+            yield
+            return
+        declaration=work/'native-set.def'
+        declaration.write_text(without_root(self.definition.read_text(),self.names[index]))
+        self.local.declaration=declaration
+        self.local.inline=runner.native_inline_ir(build)
+        self.local.graph=None
+        try:
+            yield
+        finally:
+            self.local.declaration=None
+            self.local.inline=None
+            declaration.unlink(missing_ok=True)

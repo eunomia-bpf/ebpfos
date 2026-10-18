@@ -463,11 +463,9 @@ def environment():
                 EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
                 P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
     env = SOURCE_CALLSITE_TYPES.environment(env)
-    if NATIVE_UNITS:
-        return NATIVE_UNITS.environment(env)
     if NATIVE_SET:
         env['EBPFOS_NATIVE_SET'] = str(NATIVE_SET)
-    return env
+    return NATIVE_UNITS.environment(env) if NATIVE_UNITS else env
 
 
 def preparation_linker_map(snapshot):
