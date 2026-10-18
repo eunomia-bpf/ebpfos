@@ -1,0 +1,8 @@
+own_body_verdict,stop,functions,basis
+rejected,R1 must be referenced or trusted,206,complete matched214-function scope; not a whole-image rerun
+not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,3,complete matched214-function scope; not a whole-image rerun
+rejected,pointer store: destination is not writable,1,complete matched214-function scope; not a whole-image rerun
+admitted,Possibly NULL pointer passed to trusted arg4,1,complete matched214-function scope; not a whole-image rerun
+not_checked,Caller passes invalid args into func#2 ('__wk_btf_6368726465765f6f70656e'),1,complete matched214-function scope; not a whole-image rerun
+not_checked,arg#0 fixed memory cannot erase typed write authority,1,complete matched214-function scope; not a whole-image rerun
+not_checked,arg#0 reference type('FUNC_PROTO ') size cannot be determined: -22,1,complete matched214-function scope; not a whole-image rerun

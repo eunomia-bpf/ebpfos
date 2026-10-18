@@ -22,3 +22,7 @@ inferred_field_hints,0
 linux_annotation_hints,0
 proposed_hints,0
 mutable_read_promotions,0
+runtime_component_version_attempts,2
+runtime_new_links,0
+whole_image_linked_in_place,2626
+total_KVM_boots,4
