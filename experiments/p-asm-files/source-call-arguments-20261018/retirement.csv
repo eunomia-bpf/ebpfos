@@ -1,0 +1,6 @@
+metric,value
+retired_paths,1774
+allocated_path_bytes_retired,76709888
+net_freed_bytes,not inferred from hardlinked paths
+raw_removed_after_pushed,179d6f9da
+retained,18 actual receipts;candidate source;Python orchestrator used by next scoped run

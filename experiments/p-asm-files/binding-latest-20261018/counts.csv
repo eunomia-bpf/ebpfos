@@ -6,3 +6,27 @@ prior_replayed_excluded,2929
 remaining_observed,1603
 selected,860
 unchanged_unavailable,743
+before_load_objects,855
+after_load_objects,835
+before_complete_loads,0
+after_complete_loads,113
+advanced,787
+admitted_new,113
+lost,0
+exact_verdict_replays,1690
+entry_preparation_emitted,74
+entry_preparation_refused,39
+current_image_load_refused,52
+joint_linked,22
+new_unique_links,22
+scheduler_new,0
+busybox_new,0
+entry_byte_checks,110
+named_workload_windows,6
+controller_errors,0
+normal_restored,22
+observer_attachments,4
+observed_calls,0
+unobserved_linked,18
+per_call_cost,not measured
+host_source_tests,2

@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""ZSTD_freeDStream"", ""acpi_decode_space"", ""acpi_dev_resource_io"", ""acpi_ev_finish_gpe"", ""acpi_hw_read_port"", ""cppc_perf_ctrs_in_pcc"", ""do_trace_rdpmc"", ""hmac_sha224"", ""hmac_sha224_final"", ""hmac_sha256"", ""hmac_sha256_final"", ""intlog10"", ""kernfs_break_active_protection"", ""lcm"", ""lcm_not_zero"", ""sha224"", ""sha224_final"", ""sha256"", ""sha256_final"", ""start_tty"", ""vgacon_cursor"", ""vgacon_resize""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""ZSTD_freeDStream"", ""acpi_decode_space"", ""acpi_dev_resource_io"", ""acpi_ev_finish_gpe"", ""acpi_hw_read_port"", ""cppc_perf_ctrs_in_pcc"", ""do_trace_rdpmc"", ""hmac_sha224"", ""hmac_sha224_final"", ""hmac_sha256"", ""hmac_sha256_final"", ""intlog10"", ""kernfs_break_active_protection"", ""lcm"", ""lcm_not_zero"", ""sha224"", ""sha224_final"", ""sha256"", ""sha256_final"", ""start_tty"", ""vgacon_cursor"", ""vgacon_resize""]"
+3,rollback,0,0,False,False,[]

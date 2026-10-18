@@ -1,0 +1,5 @@
+function,version,slot,rc
+lcm,1,12,0
+hmac_sha256,1,11,0
+ZSTD_freeDStream,1,0,0
+acpi_decode_space,1,1,0

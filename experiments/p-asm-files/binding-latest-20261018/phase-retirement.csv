@@ -1,0 +1,3 @@
+paths,allocated_path_bytes,reason
+5320,652730368,"completed compile rows;load object,authority and terminal retained"
+9622,970387456,completed compile rows;1658 retained object/authority hashes checked

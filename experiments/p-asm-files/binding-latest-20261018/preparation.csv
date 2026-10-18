@@ -1,0 +1,114 @@
+function,module,status,stage,reason
+get_vma_name,fs/proc,native,emit,emit: 1
+proc_sys_read,fs/proc,emitted,,
+proc_sys_write,fs/proc,emitted,,
+kernfs_break_active_protection,fs/kernfs,emitted,,
+ramfs_create,fs/ramfs,native,emit,emit: 1
+devpts_ptmx_path,fs/devpts,emitted,,
+ramfs_mkdir,fs/ramfs,native,emit,emit: 1
+tracefs_permission,fs/tracefs,native,emit,emit: 1
+tracefs_d_release,fs/tracefs,emitted,,
+bust_spinlocks,lib,native,emit,native-entry: no_entry_trace_site
+sg_miter_skip,lib,native,emit,native-entry: no_entry_trace_site
+sg_miter_get_next_page,lib,native,emit,native-entry: no_entry_trace_site
+percpu_ref_reinit,lib,native,emit,native-entry: no_entry_trace_site
+iov_iter_advance,lib,native,emit,native-entry: no_entry_trace_site
+kstrtou16_from_user,lib,native,emit,native-entry: no_entry_trace_site
+kstrtos8_from_user,lib,native,emit,native-entry: no_entry_trace_site
+kstrtos16_from_user,lib,native,emit,native-entry: no_entry_trace_site
+kstrtobool_from_user,lib,native,emit,native-entry: no_entry_trace_site
+lcm_not_zero,lib/math,emitted,,
+lcm,lib/math,emitted,,
+intlog10,lib/math,emitted,,
+hchacha_block_generic,lib/crypto,native,emit,native-entry: emitted_native_contract_argument_1
+chacha_block_generic,lib/crypto,native,emit,native-entry: emitted_native_contract_argument_1
+sha256_final,lib/crypto,emitted,,
+sha256,lib/crypto,emitted,,
+sha224_final,lib/crypto,emitted,,
+sha224,lib/crypto,emitted,,
+__hmac_sha256_final,lib/crypto,emitted,,
+hmac_sha256_final,lib/crypto,emitted,,
+hmac_sha256,lib/crypto,emitted,,
+hmac_sha224_final,lib/crypto,emitted,,
+hmac_sha224,lib/crypto,emitted,,
+zstd_free_dctx,lib/zstd,native,emit,emit: 1
+zstd_decompress_stream,lib/zstd,native,emit,emit: 1
+ZSTD_initDStream_usingDDict,lib/zstd/decompress,native,emit,emit: 1
+ZSTD_freeDStream,lib/zstd/decompress,emitted,,
+rdmsrq_safe_on_cpu,arch/x86/lib,emitted,,
+do_trace_rdpmc,arch/x86/lib,emitted,,
+vgacon_cursor,drivers/video/console,emitted,,
+vgacon_resize,drivers/video/console,emitted,,
+acpi_os_purge_cache,drivers/acpi,native,emit,emit: 1
+acpi_os_delete_cache,drivers/acpi,native,emit,emit: 1
+acpi_sleep_state_supported,drivers/acpi,emitted,,
+acpi_power_off,drivers/acpi,emitted,,
+acpi_device_setup_files,drivers/acpi,emitted,,
+fix_up_power_if_applicable,drivers/acpi,emitted,,
+acpi_device_fix_up_power,drivers/acpi,emitted,,
+acpi_power_up_if_adr_present,drivers/acpi,emitted,,
+acpi_bus_table_handler,drivers/acpi,native,emit,emit: 1
+acpi_get_resource_memory,drivers/acpi,native,emit,native-entry: emitted_native_contract_argument_1
+acpi_scan_add_handler_with_hotplug,drivers/acpi,emitted,,
+acpi_generic_device_attach,drivers/acpi,emitted,,
+acpi_dev_resource_io,drivers/acpi,emitted,,
+acpi_dev_free_resource_list,drivers/acpi,emitted,,
+acpi_decode_space,drivers/acpi,emitted,,
+acpi_ec_gpe_handler,drivers/acpi,native,emit,native-entry: emitted_native_contract_argument_2
+acpi_ec_irq_handler,drivers/acpi,native,emit,native-entry: replacement_result_not_scalar_or_void
+ged_remove,drivers/acpi,emitted,,
+acpi_ev_finish_gpe,drivers/acpi/acpica,emitted,,
+acpi_hw_read_port,drivers/acpi/acpica,emitted,,
+acpi_check_address_range,drivers/acpi/acpica,emitted,,
+acpi_processor_driver_exit,drivers/acpi,native,emit,native-entry: outside_live_core_text
+acpi_processor_notifier,drivers/acpi,native,emit,native-entry: emitted_native_contract_argument_2
+processor_get_max_state,drivers/acpi,emitted,,
+processor_get_cur_state,drivers/acpi,emitted,,
+cpu_has_cpufreq,drivers/acpi,emitted,,
+acpi_idle_rescan_dead_smt_siblings,drivers/acpi,emitted,,
+acpi_processor_unregister_idle_driver,drivers/acpi,emitted,,
+acpi_idle_do_entry,drivers/acpi,native,emit,native-entry: no_entry_trace_site
+acpi_idle_bm_check,drivers/acpi,emitted,,
+acpi_processor_tstate_has_changed,drivers/acpi,emitted,,
+acpi_processor_set_throttling,drivers/acpi,emitted,,
+acpi_processor_reevaluate_tstate,drivers/acpi,emitted,,
+acpi_processor_get_throttling,drivers/acpi,native,emit,emit: 1
+check_offline,drivers/acpi,emitted,,
+_aggregate_profiles,drivers/acpi,native,emit,native-entry: emitted_native_contract_argument_1
+battery_hook_unregister,drivers/acpi,emitted,,
+acpi_battery_refresh,drivers/acpi,emitted,,
+cppc_set_perf_limited,drivers/acpi,emitted,,
+devm_battery_hook_unregister,drivers/acpi,native,emit,native-entry: emitted_native_contract_argument_0
+cppc_set_epp,drivers/acpi,emitted,,
+cppc_set_enable,drivers/acpi,emitted,,
+cppc_set_auto_sel,drivers/acpi,emitted,,
+cppc_set_auto_act_window,drivers/acpi,emitted,,
+cppc_perf_ctrs_in_pcc,drivers/acpi,emitted,,
+cppc_get_perf_limited,drivers/acpi,emitted,,
+cppc_get_highest_perf,drivers/acpi,emitted,,
+cppc_get_epp_perf,drivers/acpi,emitted,,
+cppc_get_desired_perf,drivers/acpi,emitted,,
+cppc_get_auto_sel,drivers/acpi,emitted,,
+cppc_get_auto_act_window,drivers/acpi,emitted,,
+cppc_get_nominal_perf,drivers/acpi,emitted,,
+pnp_register_port_resource,drivers/pnp,native,emit,emit: 1
+pnp_register_dma_resource,drivers/pnp,emitted,,
+pnp_register_mem_resource,drivers/pnp,native,emit,emit: 1
+pnp_disable_dev,drivers/pnp,emitted,,
+pnp_activate_dev,drivers/pnp,emitted,,
+pnp_init_resources,drivers/pnp,emitted,,
+pnpacpi_parse_irq_option,drivers/pnp/pnpacpi,native,emit,native-entry: outside_live_core_text
+this_tty,drivers/tty,native,emit,emit: 1
+pnpacpi_parse_dma_option,drivers/pnp/pnpacpi,native,emit,native-entry: outside_live_core_text
+n_tty_ioctl,drivers/tty,native,emit,emit: 1
+start_tty,drivers/tty,emitted,,
+n_tty_receive_char_flow_ctrl,drivers/tty,emitted,,
+n_tty_receive_signal_char,drivers/tty,emitted,,
+__tty_perform_flush,drivers/tty,native,emit,emit: 1
+n_tty_ioctl_helper,drivers/tty,native,emit,emit: 1
+tty_ldisc_failto,drivers/tty,native,emit,emit: 1
+tty_buffer_request_room,drivers/tty,emitted,,
+tty_buffer_flush_work,drivers/tty,emitted,,
+no_tty,drivers/tty,emitted,,
+tty_port_destroy,drivers/tty,emitted,,
+pty_unix98_install,drivers/tty,emitted,,

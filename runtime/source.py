@@ -132,6 +132,11 @@ def compile_one(wk,args,row):
     result.update(ready=True,stage='ready',terminal=str(terminal),object=str(load/'load.o'),
                   fields=str(authority),elf_sha256=hashlib.sha256((load/'load.o').read_bytes()).hexdigest(),
                   authority_sha256=hashlib.sha256(authority.read_bytes()).hexdigest())
+    # Admission consumes load.o/merged.fields; entry preparation consumes the
+    # terminal unit. Retire completed driver/field intermediates at this phase.
+    for artifact in [obj,load/'load.bc',*[load/(label+suffix)
+            for label in ['original','final']for suffix in ['.scalar','.sites','.fields']]]:
+        artifact.unlink(missing_ok=True)
     shutil.rmtree(work/'native-inventory',ignore_errors=True)
     return result
 
