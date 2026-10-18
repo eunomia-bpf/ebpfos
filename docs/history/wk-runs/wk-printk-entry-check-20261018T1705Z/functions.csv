@@ -1,0 +1,2 @@
+function,id,P9_source_own_admitted,ABI_preflight,common_emitted,entry_load_rc,first_stop,processed,instruction_limit,new_links,compiled_target_calls
+printk_parse_prefix,5221,1,needs_register_abi_lowering,1,-7,8193-jump complexity limit,130110,1000000,0,0

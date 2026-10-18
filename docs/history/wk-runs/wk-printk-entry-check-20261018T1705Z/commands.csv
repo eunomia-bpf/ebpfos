@@ -1,0 +1,5 @@
+op,errno,active,reason,interpretation
+link_all,0,0,partial,actual recorded reply;no replacement transaction opened
+unlink,0,0,complete,actual recorded reply;no replacement transaction opened
+rollback,-2,0,no_transaction,actual recorded reply;no replacement transaction opened
+rollback,-2,0,no_transaction,actual recorded reply;no replacement transaction opened

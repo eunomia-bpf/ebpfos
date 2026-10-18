@@ -1,0 +1,2 @@
+path,bytes,sha256,consumed_inputs,CRC_and_consumed_input_readback
+results/wk-open-image-20261018T152115Z/printk-entry-check/consumed-inputs.zip,6990228,1b585126cfd156c80dd11437d9902b930804d0adc5ae8c2ecee4f65f024b372e,10,pass

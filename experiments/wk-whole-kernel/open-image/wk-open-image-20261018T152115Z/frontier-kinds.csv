@@ -3,4 +3,4 @@ trace-forwarding wrappers,42,42,42,42
 tracepoint/perf instrumentation,173,153,44,44
 boot initstub wrappers,8,4,2,2
 scheduler logic and initialization,604,447,251,251
-other image originals,4229,2389,1329,1316
+other image originals,6341,3663,1875,1858

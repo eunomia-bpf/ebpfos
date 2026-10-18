@@ -782,7 +782,8 @@ def link_gap_summary(ledger):
         classes.append(dict(cause=cause,frozen_functions=len(members),currently_linked=sum(r['currently_linked']for r in members),remaining_unlinked=sum(not r['currently_linked']for r in members)))
     reasons=Counter((r['classification'],r['reason_class'])for r in joined if not r['currently_linked'])
     details=[dict(cause=c,reason=reason,remaining_unlinked=count)for(c,reason),count in sorted(reasons.items(),key=lambda p:(-p[1],p[0]))]
-    return dict(functions=joined,classes=classes,reasons=details)
+    caller_coverage=rows(ROOT/'experiments/rt-live/entry-contract-20261018-01-data/missing-entry-summary.csv')
+    return dict(functions=joined,classes=classes,reasons=details,caller_coverage=caller_coverage)
 
 
 def render(data):
@@ -798,7 +799,7 @@ def render(data):
     raw=raw_directory()
     gap_paths,gap_counts=render_scheduler_gap(data,raw);paths.extend(gap_paths)
     link_gap=link_gap_summary(data['ledger'])
-    for name,key in [('link-gap-functions','functions'),('link-gap-classes','classes'),('link-gap-reasons','reasons')]:
+    for name,key in [('link-gap-functions','functions'),('link-gap-classes','classes'),('link-gap-reasons','reasons'),('link-gap-caller-coverage','caller_coverage')]:
         p=OUT/(name+'.csv');write(p,link_gap[key]);paths.append(p)
     (raw/'link-gap-current-join.json.gz').write_bytes(gzip.compress(json.dumps(link_gap,sort_keys=True).encode(),mtime=0))
     analysis=f'''# One canonical count across checked lane cohorts
@@ -823,7 +824,7 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
 
 [Host regression controls](controls.csv) preserve the frozen RT2230/U32/P9 union and canonical scheduler ownership,then refuse duplicate names,partial rollback and a changed decoded target. These perform no KVM execution. The [component controls](component-controls.csv) retain two actual compiled exports/960 calls each,then refuse a substituted native-control PID,a changed count or a missing graph release. Their three host test methods pass;raw:`results/wk-open-image-20261017T055349Z/linked-component-tests.json.gz`. The [scheduler join controls](scheduler-controls.csv) retain the frozen RT-only390/86 versus full-union387/83 gap and restore the former on receipt withdrawal. Its four earlier host test methods pass;raw:`results/wk-open-image-20261017T055349Z/scheduler-link-gap-tests.json.gz`. No compiler/verifier verdict changes.
 '''
-    analysis+='''\n\n[RT frozen offer outcomes andcurrent named links](link-gap-classes.csv) retain distinct scopes. The [1,735-name intake](../../rt-live/link-gap-analysis.md) originally linked394,with709 entry checks,338 missing native entries and294 runtime refusals. The [named join](link-gap-functions.csv) removes later checked links from the remaining gap without rewriting the original outcome. [Remaining normalized reasons](link-gap-reasons.csv) rank cause alone;no idiom cross-product is used. Missing-native-entry bodies remain a separate caller-only category:source/inlined caller coverage andindividual execution are unmeasured here,andthey receive no independent link credit. This bookkeeping neither runs KVM norchanges an admission/refusal. Raw:`'''+str(raw.relative_to(ROOT))+'''/link-gap-current-join.json.gz`.
+    analysis+='''\n\n[RT frozen offer outcomes andcurrent named links](link-gap-classes.csv) retain distinct scopes. The [1,735-name intake](../../rt-live/link-gap-analysis.md) originally linked394,with709 entry checks,338 missing native entries and294 runtime refusals. The [named join](link-gap-functions.csv) removes later checked links from the remaining gap without rewriting the original outcome. [Remaining normalized reasons](link-gap-reasons.csv) rank cause alone;no idiom cross-product is used. Missing-native-entry bodies remain separate. [RT static caller connections](link-gap-caller-coverage.csv) count7 names withlinked direct callers;inlined-body retention andexecution remain unestablished,andthese connections receive no independent link credit. This bookkeeping neither runs KVM norchanges an admission/refusal. Raw:`'''+str(raw.relative_to(ROOT))+'''/link-gap-current-join.json.gz`.
 
 The October18 refresh encountered a checked live CSV before its source analysis existed,stopping all cohort updates. `cohort_run` now records the incomplete analysis as pending while collecting the unrelated completed cohorts. The [regression control](link-gap-refresh-controls.csv) repeats this real collection with that analysis missing andretains the RT cohort. The original traceback andobserved host result are compressed under the current census raw root as `link-gap-missing-analysis-error.txt.gz` and`link-gap-refresh-controls.json.gz`. These are host reporting diagnostics,not a new KVM oradmission result.\n'''
     p=OUT/'analysis.md'
@@ -838,7 +839,8 @@ The October18 refresh encountered a checked live CSV before its source analysis 
     table=marker+f'\n\n**Whole image: {total_scope["linked_in_place"]:,}/{total_scope["denominator"]:,} functions linked in place.** ≥{total_scope["observed_compiled_entries"]} witnessed at real entry across waves. Cost: {cost}. [All scoped costs](linked-coverage/scopes.csv).\n\nSecondary cuts (intersections of the whole-image union):\n\n| Scope | Linked in place | Running at real entry | Per-call cost against native |\n|---|---:|---|---|\n'
     gap={r['cause']:r for r in link_gap['classes']}
     argument_zero=next((r['remaining_unlinked']for r in link_gap['reasons']if r['reason']=='native-entry: emitted_native_contract_argument_0'),0)
-    gap_line=f"[Link-gap intake](../rt-live/link-gap-analysis.md): frozen 1,735 offers: 394 links, 709 entry checks (argument-zero 220), 338 missing native entries, 294 runtime refusals. [Current named join](linked-coverage/link-gap-classes.csv): {gap['entry_check']['remaining_unlinked']} entry checks (argument-zero {argument_zero}), {gap['runtime_refusal']['remaining_unlinked']} runtime refusals; **{gap['missing_native_entry']['remaining_unlinked']} missing-native-entry functions counted separately**; caller coverage unmeasured. Later links supersede their frozen refusals.\n\n"
+    callers=link_gap['caller_coverage'][0]['with_static_linked_direct_caller']
+    gap_line=f"[Link-gap intake](../rt-live/link-gap-analysis.md): frozen 1,735 offers: 394 links, 709 entry checks (argument-zero 220), 338 missing native entries, 294 runtime refusals. [Current named join](linked-coverage/link-gap-classes.csv): {gap['entry_check']['remaining_unlinked']} entry checks (argument-zero {argument_zero}), {gap['runtime_refusal']['remaining_unlinked']} runtime refusals; **{gap['missing_native_entry']['remaining_unlinked']} missing-native-entry functions counted separately**. [RT caller evidence](../rt-live/entry-contract-20261018-01-analysis.md): {callers} have statically linked direct callers; inlined-body execution remains unestablished. Later links supersede frozen refusals.\n\n"
     table=table.replace('\n\nSecondary cuts', '\n\n'+gap_line+'Secondary cuts',1)
     for r in data['scopes']:
         if r['scope']=='Whole image':continue

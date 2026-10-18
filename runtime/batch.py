@@ -100,6 +100,7 @@ def main():
  p.add_argument('--count-only',action='store_true',help='use removable entry counters without timing or scalar observations')
  p.add_argument('--batch-size',type=int,default=128)
  p.add_argument('--guest-jobs',type=int,choices=[1,2],default=2,help='independent native/compiled boots in parallel; all differential and rollback checks remain')
+ p.add_argument('--guest-memory-mib',type=int,default=2048,help='memory for each matched guest; use the verification cohort setting when replaying its objects')
  p.add_argument('--runtime-failures',type=Path,help='actual failed differential versions; changed objects can be offered again')
  p.add_argument('--retire-staging',action='store_true',help='remove duplicate guest staging after each fully exported and checked arm')
  p.add_argument('--arm',choices=['native','compiled','failure'],action='append')
@@ -209,7 +210,7 @@ def main():
    launch=named_launch(bool(selected),a.sample_size>0)
    packed(o/(arm+'-launch.sh.gz'),launch.encode())
    try:
-    guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm,retire_staging=a.retire_staging)
+    guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm,memory_mib=a.guest_memory_mib,retire_staging=a.retire_staging)
    except RuntimeError:
     feedback=record_fault(o/(arm+'-serial.log.gz'),feedback_snapshots,a.runtime_failures)
     packed(o/(arm+'-fault-feedback.json.gz'),json.dumps(feedback).encode())
@@ -224,7 +225,7 @@ def main():
   if arm!='native':launch+='kill "$feeder" 2>/dev/null\nwait "$feeder" 2>/dev/null\n'
   launch+='echo $rc > /output/controller.rc\n';packed(o/(arm+'-launch.sh.gz'),launch.encode())
   try:
-   guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm,retire_staging=a.retire_staging)
+   guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm,memory_mib=a.guest_memory_mib,retire_staging=a.retire_staging)
   except RuntimeError:
    feedback=record_fault(o/(arm+'-serial.log.gz'),feedback_snapshots,a.runtime_failures)
    packed(o/(arm+'-fault-feedback.json.gz'),json.dumps(feedback).encode())
