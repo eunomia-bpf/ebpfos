@@ -1,26 +1,26 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,2397,P
+native-boundary: outside original function lacks a checked native binding,2456,P
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1109,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,528,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,504,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,505,V
 ownership: # must be referenced or trusted,376,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,177,V
 pointer_provenance: # invalid mem access 'scalar',172,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",123,V
 other: pointer store: destination is not writable,118,V
-other: # type=scalar expected=fp,112,V
+other: # type=scalar expected=fp,113,V
 unresolved_symbol: unresolved extern or call binding,96,P
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),92,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
 memory_bounds: access beyond BTF type bounds,74,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",71,V
 codegen: unsupported argument ABI,66,V
-other: # cannot write into rdonly_untrusted_mem,59,V
+other: # cannot write into rdonly_untrusted_mem,60,V
 btf_metadata: pointer store: stored value is not a BTF pointer,43,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",42,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,40,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,V
-ownership: Unreleased reference id=# alloc_insn=#,37,U
+ownership: Unreleased reference id=# alloc_insn=#,39,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,32,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",31,V
 other: # is ptr_<type> invalid negative access: off=-#,30,V
