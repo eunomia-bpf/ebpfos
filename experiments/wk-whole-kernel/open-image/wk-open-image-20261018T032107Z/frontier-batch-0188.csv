@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+12041,unmap_mapping_folio,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,23,V
+12042,do_set_pmd,1,admitted,0,,,,
+12043,numa_migrate_check,1,admitted,0,,,,
+12044,access_remote_vm,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,26,V
+12045,print_vma_addr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12046,vma_pgtable_walk_begin,1,admitted,0,,,,
+12047,vma_pgtable_walk_end,1,admitted,0,,,,
+12048,__x64_sys_mincore,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12049,mincore_pte_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12050,mincore_unmapped_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12051,mincore_hugetlb,1,admitted,0,,,,
+12052,__mincore_unmapped_range,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",28,28,V
+12053,can_do_mlock,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U
+12054,mlock_drain_local,1,admitted,0,,,,
+12055,mlock_folio_batch,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,50,50,V
+12056,mlock_drain_remote,1,admitted,0,,,,
+12057,need_mlock_drain,1,admitted,0,,,,
+12058,mlock_folio,1,rejected,-22,ownership: # must be referenced or trusted,63,63,U
+12059,mlock_new_folio,1,rejected,-22,ownership: # must be referenced or trusted,51,51,U
+12060,munlock_folio,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",38,38,V
+12061,__x64_sys_mlock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12062,do_mlock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12063,apply_vma_lock_flags,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12064,mlock_fixup,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,21,V
+12065,mlock_pte_range,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,8,V
+12066,__x64_sys_mlock2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12067,__x64_sys_munlock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12068,__x64_sys_mlockall,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12069,apply_mlockall_flags,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12070,__x64_sys_munlockall,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12071,user_shm_lock,1,rejected,-22,ownership: # must be referenced or trusted,27,27,U
+12072,user_shm_unlock,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+12073,trace_raw_output_vm_unmapped_area,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12074,trace_raw_output_exit_mmap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12075,trace_event_raw_event_vm_unmapped_area,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+12076,perf_trace_vm_unmapped_area,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,36,36,V
+12077,trace_event_raw_event_exit_mmap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,40,40,V
+12078,perf_trace_exit_mmap,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,31,31,V
+12079,__traceiter_vm_unmapped_area,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+12080,__probestub_vm_unmapped_area,1,admitted,0,,,,
+12081,__traceiter_exit_mmap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,V
+12082,__probestub_exit_mmap,1,admitted,0,,,,
+12083,cmdline_parse_stack_guard_gap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12084,__bpf_trace_vm_unmapped_area,1,admitted,0,,,,
+12085,__bpf_trace_exit_mmap,1,admitted,0,,,,
+12086,vm_munmap,1,admitted,0,,,,
+12087,mm_get_unmapped_area,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,21,V
+12088,mm_get_unmapped_area_vmflags,0,not_compiled,,codegen: unsupported argument ABI,,,V
+12089,find_vma_intersection,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),35,35,V
+12090,find_vma,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),32,32,V
+12091,__initstub__kmod_mmap__521_1685_init_reserve_notifier4,1,admitted,0,,,,
+12092,__initstub__kmod_mmap__519_1619_init_admin_reserve4,1,admitted,0,,,,
+12093,__initstub__kmod_mmap__514_1598_init_user_reserve4,1,admitted,0,,,,
+12094,vma_set_page_prot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12095,__x64_sys_brk,0,not_compiled,,codegen: unsupported argument ABI,,,V
+12096,check_brk_limits,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,16,16,V
+12097,mmap_write_unlock.13340,1,admitted,0,,,,
+12098,__get_unmapped_area,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+12099,mlock_future_ok,1,rejected,-22,ownership: # must be referenced or trusted,42,42,U
+12100,do_mmap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,180,180,V
+12101,ksys_mmap_pgoff,1,rejected,-22,ownership: # must be referenced or trusted,66,66,U
+12102,__x64_sys_mmap_pgoff,1,admitted,0,,,,
+12103,vm_unmapped_area,1,admitted,0,,,,
+12104,__do_trace_vm_unmapped_area,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
