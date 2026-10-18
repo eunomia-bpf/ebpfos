@@ -1,0 +1,15 @@
+check,count,passed
+all_original_source_hashes,938,1
+published_compiler_header_equals_measured,1,1
+all_loader_libbpf_verifier_triplets,61,1
+new_admissions,6,1
+advanced,22,1
+lost,0,1
+after/runtime:native_equal_windows,5,1
+after/runtime:entry_words,65,1
+maps-runtime:native_equal_windows,5,1
+maps-runtime:entry_words,65,1
+map_workload_compiled_calls,810,1
+new_real_entry_calls,16,1
+representative_native_equal_pairs,2048,1
+direct_handoffs,92,1

@@ -53,3 +53,8 @@ existing_private_input_markers_retained,1
 current_shared_whole_image,3293
 current_shared_scheduler,296
 current_shared_BusyBox,163
+owned_regular_files_retired,26244
+owned_links_retired,1993
+owned_logical_bytes_retired,1626094193
+owned_allocated_file_bytes_retired,1713901568
+owned_build_trees_remaining,0
