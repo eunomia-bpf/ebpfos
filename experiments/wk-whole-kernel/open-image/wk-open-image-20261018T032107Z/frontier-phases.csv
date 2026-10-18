@@ -1,11 +1,11 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,2312,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1099,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,516,U
-compile,codegen: unsupported argument ABI,59,V
+compile,native-boundary: outside original function lacks a checked native binding,2345,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1102,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,522,U
+compile,codegen: unsupported argument ABI,61,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,18,V
+compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,15,SC
 compile,codegen: BPF stack limit exceeded,14,U
-compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,14,SC
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 compile,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 compile,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
@@ -24,11 +24,11 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,500,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,502,V
 compiled load,ownership: # must be referenced or trusted,374,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,176,V
-compiled load,pointer_provenance: # invalid mem access 'scalar',166,V
-compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",122,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',169,V
+compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",123,V
 compiled load,other: pointer store: destination is not writable,118,V
 compiled load,other: # type=scalar expected=fp,111,V
 compiled load,unresolved_symbol: unresolved extern or call binding,96,P
@@ -48,7 +48,7 @@ compiled load,ownership: Unreleased reference id=# alloc_insn=#,28,U
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,26,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
 compiled load,other: pointer store: stored value is untrusted or expired,24,V
-compiled load,pointer_provenance: # invalid mem access '<symbol>',19,V
+compiled load,pointer_provenance: # invalid mem access '<symbol>',20,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),18,V
 compiled load,offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
@@ -70,6 +70,7 @@ compiled load,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percp
 compiled load,other: cannot access ptr member module with moff # in struct (anon) with off # size #,5,V
 compiled load,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,5,V
 compiled load,other: kernel function notifier_chain_register args## pointer type PTR  is not supported,5,V
+compiled load,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",5,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),5,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),5,V
@@ -80,7 +81,6 @@ compiled load,other: kernel function notifier_chain_unregister args## pointer ty
 compiled load,other: kernel function sized_strscpy args## pointer type INT char is not supported,4,V
 compiled load,other: kernel function strlen args## pointer type INT char is not supported,4,V
 compiled load,other: math between trusted_ptr_ pointer and # is not allowed,4,V
-compiled load,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",4,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),4,V
 compiled load,btf_prototype: arg## has invalid combination of tags,3,V
 compiled load,btf_prototype: arg## scalar exceeds declared maximum #,3,V
@@ -102,6 +102,7 @@ compiled load,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",
 compiled load,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
 compiled load,other: arg2 expected pointer to func,2,V
 compiled load,other: kernel function __ebpfos_native_unit_ae18ef8158aa___do_trace_contention_begin args## point,2,V
+compiled load,other: kernel function bcmp args## pointer type UNKNOWN  is not supported,2,V
 compiled load,other: kernel function kstrtoint args## pointer type INT int is not supported,2,V
 compiled load,other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,2,V
 compiled load,other: kernel function kvfree args## pointer type UNKNOWN  is not supported,2,V
@@ -113,6 +114,7 @@ compiled load,return_abi: At subprogram exit the register # is not a scalar valu
 compiled load,stack: invalid write to stack # off=# size=#,2,U
 compiled load,verifier_limit: BPF program is too large. Processed # insn,2,U
 compiled load,btf_prototype: Arg## type UNION in <function>() is not supported yet.,1,V
+compiled load,btf_prototype: arg## fixed memory cannot erase typed write authority,1,V
 compiled load,global_linkage: callback function not static,1,V
 compiled load,lock_state: kernel function __wake_up_common_lock args## pointer type UNKNOWN  is not supported,1,U
 compiled load,lock_state: kernel function rcu_poll_gp_seq_start_unlocked args## pointer type INT unsigned long is no,1,U
@@ -142,7 +144,6 @@ compiled load,other: kernel function __ebpfos_native_unit_524ff505bb9b___do_trac
 compiled load,other: kernel function __find_next_entry args## pointer type INT int is not supported,1,V
 compiled load,other: kernel function __get_file_rcu args## pointer type PTR  is not supported,1,V
 compiled load,other: kernel function _find_next_bit args## pointer type INT unsigned long is not supported,1,V
-compiled load,other: kernel function bcmp args## pointer type UNKNOWN  is not supported,1,V
 compiled load,other: kernel function bitmap_parselist args## pointer type INT unsigned long is not supported,1,V
 compiled load,other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsigned int is not sup,1,V
 compiled load,other: kernel function bpf_jit_free_exec args## pointer type UNKNOWN  is not supported,1,V
