@@ -39,7 +39,7 @@ Cause snapshot: **9,088 measured** ([all normalized causes](../../docs/history/w
 
 [Live cause ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md); [missing native targets by blocked roots](../../docs/history/wk-runs/wk-round-20261018T070229Z/missing-native-targets.csv). Checked-boundary omissions are not uncompiled-callee evidence.
 
-unverified: hint-able 1,173 / not hint-able 1,515 / unknown 136; hint ceiling 1,173 additional (conditional upper bound; later stops censored; 9,664/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
+unverified: hint-able 1,174 / not hint-able 1,519 / unknown 136; hint ceiling 1,174 additional (conditional upper bound; later stops censored; 9,728/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
 
 [Helper-isolated exit costs](../eval/helper-exit-costs/analysis.md):23,680 checked jobs/6 successful KVM boots;20 roots admit/release,0new names. Requester RSS26.24→2.49MB. BusyBox active/native-only **1.249–1.447×→1.002–1.077×**;helper copy/neighbor1.012–1.031×. Independent-guest histories remain;raw exits noisy. Select/restore API8.495/9.125µs,not pause/binding cost. [Prior loaded-floor evidence](../eval/exit-costs/analysis.md);initial socket boot retained as failure.
 
