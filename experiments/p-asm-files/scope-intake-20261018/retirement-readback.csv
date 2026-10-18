@@ -1,0 +1,15 @@
+check,value
+functions,1
+entry_byte_checks,5
+decoded_nonzero_targets,2
+controller_errors,0
+normal_restored,1
+named_workload_windows,6
+forced_failure_guests,0
+actual_archived_verdict_replays,66
+retained_hashes,5
+raw_directory_exists,False
+default_complete,5
+withdrawn_auto_losses,5
+guard_before_complete,0
+guard_after_complete,1

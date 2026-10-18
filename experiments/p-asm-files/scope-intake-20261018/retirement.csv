@@ -1,0 +1,9 @@
+metric,value
+analysis_and_extract_pushed,8601aa9cb72b961aadc4a63db4ac98343c4fe772
+removed_paths,4994
+allocated_path_bytes_retired,289619968
+net_freed_bytes,not inferred from shared path allocation
+one_P_build,823M
+retained_payload_hashes,5
+retained_archive,.build/p-native-binding-bulk-20261014/scope-intake-20261018/receipts.tar.gz
+archive_sha256,a25318d98f6e9bbc6fe6d372368b6bf311ef9fe45d9643e8d6d0f881bc288faf

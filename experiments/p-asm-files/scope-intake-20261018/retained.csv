@@ -1,0 +1,6 @@
+path,sha256
+.build/p-native-binding-bulk-20261014/scope-intake-20261018/guard-after/compile/4359/load/load.o,08c5330f49ed065d47b7d4ebee0b669dfcae1ac5e02bd5bf5629a0d1ced15538
+.build/p-native-binding-bulk-20261014/scope-intake-20261018/guard-after/compile/4359/load/merged.fields,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+.build/p-native-binding-bulk-20261014/scope-intake-20261018/guard-after/compile/4359/percpu-bounds.bc,3935c139a09c4741cb98fee9e1d09ade9617a4889d88241026fc6373fc741082
+.build/p-native-binding-bulk-20261014/scope-intake-20261018/guard-after/entry/4359/component/component.o,97ef34f3801eff3554316008e157257059b8cbc6616e3d92ebdeb876f03462d1
+.build/p-native-binding-bulk-20261014/scope-intake-20261018/guard-after/entry/4359/component/fields.tsv,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
