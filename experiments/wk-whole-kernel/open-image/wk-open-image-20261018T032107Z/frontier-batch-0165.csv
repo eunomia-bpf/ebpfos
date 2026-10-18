@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+10568,perf_event_max_sample_rate_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10569,perf_cpu_time_max_percent_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10570,perf_cpu_task_ctx,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),9,9,V
+10571,perf_sample_event_took,1,admitted,0,,,,
+10572,perf_duration_warn,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10573,perf_pmu_disable,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+10574,perf_pmu_enable,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+10575,perf_event_disable_inatomic,1,admitted,0,,,,
+10576,perf_pmu_resched,1,rejected,-22,ownership: # must be referenced or trusted,23,23,U
+10577,perf_sched_cb_dec,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,17,V
+10578,perf_sched_cb_inc,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,17,V
+10579,__perf_event_task_sched_out,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10580,perf_pmu_sched_task,1,rejected,-22,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,33,33,V
+10581,context_equiv,1,admitted,0,,,,
+10582,perf_ctx_disable,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,2,V
+10583,perf_ctx_sched_task_cb,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',21,21,V
+10584,perf_ctx_enable,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,2,V
+10585,perf_event_sync_stat,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10586,perf_event_switch_output,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10587,perf_iterate_sb,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+10588,__perf_event_task_sched_in,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10589,perf_event_task_tick,1,rejected,-22,ownership: # must be referenced or trusted,65,65,U
+10590,perf_adjust_freq_unthr_context,1,rejected,-13,memory_bounds: access beyond BTF type bounds,29,29,V
+10591,perf_adjust_freq_unthr_events,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10592,perf_event_read_local,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10593,perf_event_task_enable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10594,perf_event_for_each_child,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,3,V
+10595,_perf_event_reset,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10596,perf_event_addr_filters_apply,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10597,perf_addr_filter_vma_adjust,1,admitted,0,,,,
+10598,perf_event_task_disable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10599,perf_misc_flags,1,admitted,0,,,,
+10600,perf_instruction_pointer,1,admitted,0,,,,
+10601,perf_event_header__init_id,1,admitted,0,,,,
+10602,perf_prepare_header,1,admitted,0,,,,
+10603,perf_event_output,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10604,perf_event_exec,1,rejected,-13,memory_bounds: access beyond BTF type bounds,64,64,V
+10605,perf_pin_task_context,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),19,19,V
+10606,perf_event_fork,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,12,12,V
+10607,perf_event_task,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10608,perf_event_namespaces,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10609,perf_event_namespaces_output,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10610,perf_event_task_output,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10611,perf_event_comm,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10612,perf_event_comm_output,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10613,perf_event_mmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10614,perf_event_mmap_output,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10615,perf_event_aux_event,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10616,perf_log_lost_samples,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10617,perf_event_ksymbol,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+10618,perf_event_ksymbol_output,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10619,perf_event_bpf_event,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10620,perf_event_bpf_output,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10621,perf_event_text_poke,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10622,perf_event_text_poke_output,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10623,perf_event_itrace_started,1,admitted,0,,,,
+10624,perf_event_account_interrupt,1,admitted,0,,,,
+10625,perf_event_overflow,1,admitted,0,,,,
+10626,perf_exclude_event,1,admitted,0,,,,
+10627,perf_swevent_put_recursion_context,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",12,12,V
+10628,___perf_sw_event,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10629,__perf_sw_event,1,rejected,-22,ownership: # must be referenced or trusted,38,38,U
+10630,perf_event_set_bpf_prog,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10631,__perf_event_set_bpf_prog,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
