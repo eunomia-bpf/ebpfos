@@ -82,6 +82,7 @@ memunmap,7,P
 old_ich_force_enable_hpet,7,P
 perf_output_copy,7,P
 printk_get_console_flush_type,7,P
+rcu_barrier,7,P
 reg_type_str,7,P
 trace_event_trigger_enable_disable,7,P
 __bpf_get_stack,6,P
@@ -99,7 +100,6 @@ perf_aux_output_end,6,P
 perf_event_output,6,P
 pidfd_get_pid,6,P
 print_verifier_state,6,P
-rcu_barrier,6,P
 register_syscore,6,P
 ring_buffer_record_on,6,P
 stack_slot_obj_get_spi,6,P
@@ -657,6 +657,7 @@ cpudl_heapify,2,P
 cpudl_heapify_up,2,P
 cpuhp_smt_disable,2,P
 cpuhp_smt_enable,2,P
+create_kmalloc_cache,2,P
 create_percpu_irqaction,2,P
 ct_kernel_enter_state,2,P
 ct_kernel_exit_state,2,P
@@ -823,6 +824,7 @@ kernel_restart,2,P
 kernelmode_fixup_or_oops,2,P
 kill_proc_info,2,P
 kmem_cache_destroy,2,P
+ksize,2,P
 ksym_prog_seq_show,2,P
 kthread_cancel_delayed_work_timer,2,P
 kthread_create_worker_on_node,2,P
@@ -1185,6 +1187,8 @@ __intel_pmu_pebs_enable,1,P
 __intel_shared_reg_get_constraints,1,P
 __is_kernel_percpu_address,1,P
 __kmalloc_large_noprof,1,P
+__kmem_cache_shrink,1,P
+__kmem_cache_shutdown,1,P
 __lapic_update_tsc_freq,1,P
 __memblock_alloc_or_panic,1,P
 __mod_node_page_state,1,P
@@ -1622,6 +1626,7 @@ dattrs_equal,1,P
 debug_locks_off,1,P
 decode_branch_type,1,P
 default_affinity_show,1,P
+defer_free_barrier,1,P
 delay_loop,1,P
 delayed_free_desc,1,P
 delayed_put_pid,1,P
@@ -2040,7 +2045,6 @@ kiocb_invalidate_post_direct_write,1,P
 kiocb_write_and_wait,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
-ksize,1,P
 kstrtoint_from_user,1,P
 kstrtos16,1,P
 kstrtou16,1,P
@@ -2131,6 +2135,7 @@ native_kick_ap,1,P
 native_sched_clock_from_tsc,1,P
 nbcon_context_try_acquire_requested,1,P
 nbcon_kthread_create,1,P
+new_kmalloc_cache,1,P
 nmi_cpu_backtrace,1,P
 nmi_handle,1,P
 not_visible,1,P
@@ -2445,6 +2450,7 @@ siginfo_layout,1,P
 simple_ioremap_prepare,1,P
 simple_lookup,1,P
 skb_copy_bits,1,P
+slab_kmem_cache_release,1,P
 smp_call_function,1,P
 smp_call_on_cpu_callback,1,P
 smp_scan_config,1,P
@@ -2615,6 +2621,7 @@ vfs_fsync_range,1,P
 vfs_parse_monolithic_sep,1,P
 vm_flags_set,1,P
 vma_end_read,1,P
+vma_interval_tree_augment_rotate,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
 vmstat_update,1,P

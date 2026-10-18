@@ -1,7 +1,7 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,2996,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1252,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,759,U
+compile,native-boundary: outside original function lacks a checked native binding,3002,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1258,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,760,U
 compile,codegen: unsupported argument ABI,94,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,27,V
 compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,23,SC
@@ -26,12 +26,12 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,658,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,665,V
 compiled load,ownership: # must be referenced or trusted,455,U
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,254,V
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,259,V
 compiled load,pointer_provenance: # invalid mem access 'scalar',213,V
 compiled load,other: pointer store: destination is not writable,141,V
-compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",132,V
+compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",133,V
 compiled load,other: # type=scalar expected=fp,127,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,116,V
 compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),110,V
