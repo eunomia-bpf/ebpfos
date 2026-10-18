@@ -57,6 +57,8 @@ intel_pmu_disable_bts,4,P
 intel_pmu_lbr_reset,4,P
 nbcon_kthreads_wake,4,P
 perf_aux_output_begin,4,P
+rcu_segcblist_accelerate,4,P
+rcu_segcblist_advance,4,P
 release_pebs_buffer,4,P
 remove_proc_subtree,4,P
 umwait_update_control_msr,4,P
@@ -120,8 +122,6 @@ pull_dl_task,3,P
 pull_rt_task,3,P
 put_mnt_ns,3,P
 rcu_barrier,3,P
-rcu_segcblist_accelerate,3,P
-rcu_segcblist_advance,3,P
 rcu_segcblist_entrain,3,P
 remove_waiter,3,P
 requeue_task_rt,3,P
@@ -132,6 +132,7 @@ sugov_get_util,3,P
 sugov_iowait_apply,3,P
 sugov_iowait_boost,3,P
 sugov_should_update_freq,3,P
+sysfs_add_file_to_group,3,P
 sysfs_emit_at,3,P
 task_work_cancel_match,3,P
 vt8237_force_enable_hpet,3,P
@@ -338,7 +339,6 @@ show_signal,2,P
 simple_strtol,2,P
 simple_strtoull,2,P
 speculation_ctrl_update_tif,2,P
-sysfs_add_file_to_group,2,P
 task_blocks_on_rt_mutex,2,P
 task_rq_unlock,2,P
 task_set_jobctl_pending,2,P
@@ -897,7 +897,12 @@ rcu_barrier_tasks_generic_cb,1,P
 rcu_exp_handler,1,P
 rcu_free_pool,1,P
 rcu_free_wq,1,P
+rcu_gp_cleanup,1,P
+rcu_gp_fqs_loop,1,P
+rcu_gp_init,1,P
+rcu_gpnum_ovf,1,P
 rcu_is_cpu_rrupt_from_idle,1,P
+rcu_spawn_gp_kthread,1,P
 rcu_spawn_tasks_kthread,1,P
 rcu_sync_dtor,1,P
 rcu_sync_func,1,P
@@ -983,6 +988,7 @@ srcu_expedite_current_cb,1,P
 srcu_invoke_callbacks,1,P
 srcu_irq_work,1,P
 start_kernel,1,P
+start_poll_synchronize_rcu_expedited,1,P
 start_sync_check_timer,1,P
 stop_machine_cpuslocked,1,P
 stop_machine_from_inactive_cpu,1,P
