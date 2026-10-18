@@ -1,0 +1,129 @@
+function,classification,reason
+__bitmap_complement,runtime_refusal,"{""call_target"":""pc+5"",""checked_function"":""__bitmap_complement"",""diagnostic"":""Caller passes invalid args into func#4 ('__bitmap_complement.bounded.step')"",""instruction"":""51"",""instruction_limit"":""1000000"",""operation"":""call pc+5"",""processed"":""48"",""rc"":""-22""}"
+__bitmap_andnot,runtime_refusal,"{""call_target"":""pc+5"",""checked_function"":""__bitmap_andnot"",""diagnostic"":""Caller passes invalid args into func#4 ('__bitmap_andnot.bounded.step')"",""instruction"":""58"",""instruction_limit"":""1000000"",""operation"":""call pc+5"",""processed"":""54"",""rc"":""-22""}"
+__bitmap_and,runtime_refusal,"{""call_target"":""pc+5"",""checked_function"":""__bitmap_and"",""diagnostic"":""Caller passes invalid args into func#4 ('__bitmap_and.bounded.step')"",""instruction"":""58"",""instruction_limit"":""1000000"",""operation"":""call pc+5"",""processed"":""54"",""rc"":""-22""}"
+__bitmap_equal,linked,
+__bitmap_intersects,linked,
+__bitmap_or,runtime_refusal,"{""call_target"":""pc+5"",""checked_function"":""__bitmap_or"",""diagnostic"":""Caller passes invalid args into func#4 ('__bitmap_or.bounded.step')"",""instruction"":""55"",""instruction_limit"":""1000000"",""operation"":""call pc+5"",""processed"":""51"",""rc"":""-22""}"
+__bitmap_or_equal,linked,
+__bitmap_replace,runtime_refusal,"{""call_target"":""pc+5"",""checked_function"":""__bitmap_replace"",""diagnostic"":""Caller passes invalid args into func#4 ('__bitmap_replace.bounded.step')"",""instruction"":""59"",""instruction_limit"":""1000000"",""operation"":""call pc+5"",""processed"":""54"",""rc"":""-22""}"
+__bitmap_subset,linked,
+__bitmap_weight_and,linked,
+__bitmap_weight,linked,
+__bitmap_weight_andnot,linked,
+__bitmap_weighted_or,runtime_refusal,"{""call_target"":""pc+5"",""checked_function"":""__bitmap_weighted_or"",""diagnostic"":""Caller passes invalid args into func#4 ('__bitmap_weighted_or.bounded.step')"",""instruction"":""57"",""instruction_limit"":""1000000"",""operation"":""call pc+5"",""processed"":""53"",""rc"":""-22""}"
+__bitmap_weighted_xor,runtime_refusal,"{""call_target"":""pc+5"",""checked_function"":""__bitmap_weighted_xor"",""diagnostic"":""Caller passes invalid args into func#4 ('__bitmap_weighted_xor.bounded.step')"",""instruction"":""57"",""instruction_limit"":""1000000"",""operation"":""call pc+5"",""processed"":""53"",""rc"":""-22""}"
+__bitmap_xor,runtime_refusal,"{""call_target"":""pc+5"",""checked_function"":""__bitmap_xor"",""diagnostic"":""Caller passes invalid args into func#4 ('__bitmap_xor.bounded.step')"",""instruction"":""55"",""instruction_limit"":""1000000"",""operation"":""call pc+5"",""processed"":""51"",""rc"":""-22""}"
+__cyc2ns_read,linked,
+__do_softirq,linked,
+__ftrace_modify_code,linked,
+__do_once_sleepable_done,linked,
+__do_once_sleepable_start,linked,
+__ioread64_hi_lo,runtime_refusal,"{""call_target"":""pc+2"",""checked_function"":"""",""diagnostic"":""Caller passes invalid args into func#1 ('__ioread64_hi_lo')"",""instruction"":""2"",""instruction_limit"":""1000000"",""operation"":""call pc+2"",""processed"":""2"",""rc"":""-22""}"
+__ioread64_lo_hi,runtime_refusal,"{""call_target"":""pc+2"",""checked_function"":"""",""diagnostic"":""Caller passes invalid args into func#1 ('__ioread64_lo_hi')"",""instruction"":""2"",""instruction_limit"":""1000000"",""operation"":""call pc+2"",""processed"":""2"",""rc"":""-22""}"
+__ioread64be_hi_lo,runtime_refusal,"{""call_target"":""pc+2"",""checked_function"":"""",""diagnostic"":""Caller passes invalid args into func#1 ('__ioread64be_hi_lo')"",""instruction"":""2"",""instruction_limit"":""1000000"",""operation"":""call pc+2"",""processed"":""2"",""rc"":""-22""}"
+__ioread64be_lo_hi,runtime_refusal,"{""call_target"":""pc+2"",""checked_function"":"""",""diagnostic"":""Caller passes invalid args into func#1 ('__ioread64be_lo_hi')"",""instruction"":""2"",""instruction_limit"":""1000000"",""operation"":""call pc+2"",""processed"":""2"",""rc"":""-22""}"
+__kfifo_len_r,linked,
+__kfifo_max_r,linked,
+__kfifo_out_linear,linked,
+__kfifo_out_linear_r,linked,
+__rhltable_init_noprof,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":""__rhltable_init_noprof"",""function"":""__rhltable_init_noprof"",""reason"":""undefined_executable_operand"",""status"":""poison_control""},{""callee"":""__rhltable_init_noprof"",""function"":""__rhltable_init_noprof"",""reason"":""undefined_executable_operand"",""status"":""poison_control""}],""function"":""__rhltable_init_noprof"",""status"":""missing_compiled_dependency""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+__kfifo_skip_r,linked,
+__percpu_counter_compare,linked,
+__migrate_enable,linked,
+__sg_page_iter_start,linked,
+__x86_return_thunk,linked,
+_bcd2bin,linked,
+__trace_graph_retaddr_entry,linked,
+_bin2bcd,linked,
+_find_first_and_and_bit,runtime_refusal,"{""call_target"":"""",""checked_function"":""_find_first_and_and_bit"",""diagnostic"":""The sequence of 8193 jumps is too complex."",""instruction"":""64"",""instruction_limit"":""1000000"",""operation"":""may_goto pc+1"",""processed"":""126973"",""rc"":""-7""}"
+_find_first_and_bit,runtime_refusal,"{""call_target"":"""",""checked_function"":""_find_first_and_bit"",""diagnostic"":""The sequence of 8193 jumps is too complex."",""instruction"":""47"",""instruction_limit"":""1000000"",""operation"":""may_goto pc+1"",""processed"":""94205"",""rc"":""-7""}"
+_find_first_andnot_bit,runtime_refusal,"{""call_target"":"""",""checked_function"":""_find_first_andnot_bit"",""diagnostic"":""The sequence of 8193 jumps is too complex."",""instruction"":""49"",""instruction_limit"":""1000000"",""operation"":""may_goto pc+1"",""processed"":""98301"",""rc"":""-7""}"
+_find_first_bit,runtime_refusal,"{""call_target"":"""",""checked_function"":""_find_first_bit"",""diagnostic"":""R8 pointer arithmetic on mem_or_null prohibited, null-check it first"",""instruction"":""18"",""instruction_limit"":""1000000"",""operation"":""r8 += 8"",""processed"":""17"",""rc"":""-13""}"
+_find_first_zero_bit,runtime_refusal,"{""call_target"":"""",""checked_function"":""_find_first_zero_bit"",""diagnostic"":""R8 pointer arithmetic on mem_or_null prohibited, null-check it first"",""instruction"":""18"",""instruction_limit"":""1000000"",""operation"":""r8 += 8"",""processed"":""17"",""rc"":""-13""}"
+_find_next_and_bit,runtime_refusal,"{""call_target"":"""",""checked_function"":""_find_next_and_bit"",""diagnostic"":""The sequence of 8193 jumps is too complex."",""instruction"":""74"",""instruction_limit"":""1000000"",""operation"":""may_goto pc+1"",""processed"":""90137"",""rc"":""-7""}"
+_find_last_bit,linked,
+_find_next_andnot_bit,runtime_refusal,"{""call_target"":"""",""checked_function"":""_find_next_andnot_bit"",""diagnostic"":""The sequence of 8193 jumps is too complex."",""instruction"":""68"",""instruction_limit"":""1000000"",""operation"":""may_goto pc+1"",""processed"":""73755"",""rc"":""-7""}"
+_find_next_bit,runtime_refusal,"{""call_target"":"""",""checked_function"":""_find_next_bit"",""diagnostic"":""The sequence of 8193 jumps is too complex."",""instruction"":""40"",""instruction_limit"":""1000000"",""operation"":""may_goto pc+1"",""processed"":""45072"",""rc"":""-7""}"
+_find_next_zero_bit,runtime_refusal,"{""call_target"":"""",""checked_function"":""_find_next_zero_bit"",""diagnostic"":""The sequence of 8193 jumps is too complex."",""instruction"":""40"",""instruction_limit"":""1000000"",""operation"":""may_goto pc+1"",""processed"":""49166"",""rc"":""-7""}"
+_find_next_or_bit,runtime_refusal,"{""call_target"":"""",""checked_function"":""_find_next_or_bit"",""diagnostic"":""The sequence of 8193 jumps is too complex."",""instruction"":""66"",""instruction_limit"":""1000000"",""operation"":""may_goto pc+1"",""processed"":""69659"",""rc"":""-7""}"
+_kstrtol,linked,
+_kstrtoul,linked,
+_parse_integer_limit,linked,
+add_encrypt_protection_map,linked,
+amd_brs_reset,linked,
+amd_brs_hw_config,linked,
+amd_pmu_brs_add,linked,
+amd_pmu_brs_del,linked,
+apic_is_x2apic_enabled,runtime_refusal,"{""call_target"":"""",""checked_function"":"""",""diagnostic"":""kfunc btf_id 41241 is not registered as a KOperation"",""instruction"":"""",""instruction_limit"":""1000000"",""operation"":"""",""processed"":""0"",""rc"":""-2""}"
+amd_pmu_brs_sched_task,linked,
+arch_cpu_idle,linked,
+arch_ftrace_update_code,linked,
+bpf_dynptr_from_skb_rdonly,linked,
+bpf_disable_instrumentation,linked,
+bpf_enable_instrumentation,linked,
+bpf_get_attach_cookie_kprobe_multi,linked,
+bpf_get_attach_cookie_pe,linked,
+bpf_get_attach_cookie_trace,linked,
+bpf_get_attach_cookie_tracing,linked,
+bpf_get_attach_cookie_uprobe_multi,linked,
+bpf_get_func_ip_tracing,linked,
+bpf_get_func_ip_kprobe_multi,linked,
+bpf_kprobe_multi_link_attach,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""bpf_kprobe_multi_link_attach"",""reason"":""native_entry_abi"",""status"":""logical_argument_layout""}],""function"":""bpf_kprobe_multi_link_attach"",""status"":""native_entry_dependency""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+bpf_get_func_ip_uprobe_multi,linked,
+bpf_map_offload_map_free,linked,
+bpf_map_offload_map_mem_usage,linked,
+bpf_put_raw_tracepoint,linked,
+bpf_ringbuf_query,linked,
+bpf_sock_convert_ctx_access,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""bpf_sock_convert_ctx_access"",""reason"":""native_entry_abi"",""status"":""logical_argument_layout""}],""function"":""bpf_sock_convert_ctx_access"",""status"":""native_entry_dependency""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+bpf_session_is_return,linked,
+bpf_tcp_sock_convert_ctx_access,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""bpf_tcp_sock_convert_ctx_access"",""reason"":""native_entry_abi"",""status"":""logical_argument_layout""}],""function"":""bpf_tcp_sock_convert_ctx_access"",""status"":""native_entry_dependency""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+bpf_task_pt_regs,linked,
+check_null_seg_clears_base,entry_check,"{""diagnostic"":{},""reason"":""native-boundary: -6"",""stage"":""native-boundary""}"
+bpf_xdp_sock_convert_ctx_access,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""bpf_xdp_sock_convert_ctx_access"",""reason"":""native_entry_abi"",""status"":""logical_argument_layout""}],""function"":""bpf_xdp_sock_convert_ctx_access"",""status"":""native_entry_dependency""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+build_open_flags,linked,
+call_depth_return_thunk,linked,
+cpu_detect,entry_check,"{""diagnostic"":{},""reason"":""native-boundary: -6"",""stage"":""native-boundary""}"
+compute_batch_value,linked,
+cpu_detect_cache_sizes,entry_check,"{""diagnostic"":{},""reason"":""native-boundary: -6"",""stage"":""native-boundary""}"
+core_get_scaling,linked,
+core_kernel_text,linked,
+cpu_idle_poll,entry_check,"{""diagnostic"":{""refused"":[{""dependencies"":[{""callee"":"""",""function"":""cpu_idle_poll"",""reason"":""native_entry_abi"",""status"":""physical_result_register""}],""function"":""cpu_idle_poll"",""status"":""native_entry_dependency""}],""source"":""closure-selection""},""reason"":""emit: 1"",""stage"":""emit""}"
+cr4_init,runtime_refusal,"{""call_target"":"""",""checked_function"":"""",""diagnostic"":""kfunc btf_id 41180 is not registered as a KOperation"",""instruction"":"""",""instruction_limit"":""1000000"",""operation"":"""",""processed"":""0"",""rc"":""-2""}"
+cr4_read_shadow,linked,
+cr4_update_irqsoff,runtime_refusal,"{""call_target"":"""",""checked_function"":"""",""diagnostic"":""kfunc btf_id 41180 is not registered as a KOperation"",""instruction"":"""",""instruction_limit"":""1000000"",""operation"":"""",""processed"":""0"",""rc"":""-2""}"
+cyc2ns_read_begin,linked,
+cyc2ns_read_end,linked,
+debug_locks_off,linked,
+default_get_nmi_reason,linked,
+devm_arch_io_free_memtype_wc_release,linked,
+devm_arch_phys_ac_add_release,linked,
+devm_ioport_map_match,runtime_refusal,"{""call_target"":""pc+2"",""checked_function"":"""",""diagnostic"":""Caller passes invalid args into func#1 ('devm_ioport_map_match')"",""instruction"":""6"",""instruction_limit"":""1000000"",""operation"":""call pc+2"",""processed"":""4"",""rc"":""-22""}"
+devm_ioport_map_release,linked,
+devm_ioremap_match,runtime_refusal,"{""call_target"":""pc+2"",""checked_function"":"""",""diagnostic"":""Caller passes invalid args into func#1 ('devm_ioremap_match')"",""instruction"":""6"",""instruction_limit"":""1000000"",""operation"":""call pc+2"",""processed"":""4"",""rc"":""-22""}"
+disable_trace_buffered_event,linked,
+dmi_setup,linked,
+dummy_cmp,linked,
+enable_lass,runtime_refusal,"{""call_target"":"""",""checked_function"":"""",""diagnostic"":""kfunc btf_id 41180 is not registered as a KOperation"",""instruction"":"""",""instruction_limit"":""1000000"",""operation"":"""",""processed"":""0"",""rc"":""-2""}"
+dyn_event_create,linked,
+dyn_event_seq_stop,linked,
+dyn_event_register,linked,
+enable_trace_buffered_event,linked,
+entry_run,linked,
+eprobe_dyn_event_is_busy,linked,
+eprobe_trigger_cmd_parse,linked,
+eprobe_trigger_free,linked,
+eprobe_trigger_init,linked,
+eprobe_trigger_print,linked,
+eprobe_trigger_reg_func,linked,
+errseq_check,linked,
+eprobe_trigger_unreg_func,linked,
+errseq_check_and_advance,linked,
+errseq_sample,linked,
+errseq_set,linked,
+event_enable_count_func,linked,
+event_file_get,linked,
+event_release,entry_check,"{""diagnostic"":{},""reason"":""native-entry: emitted_native_contract_argument_1"",""stage"":""emit""}"
+event_trigger_check_remove,linked,
+event_trigger_empty_param,linked,
+event_trigger_count,linked,

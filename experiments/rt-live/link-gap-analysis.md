@@ -310,3 +310,63 @@ reasons. This completes preparation of the initial775 retained-planner
 site-bearing candidates. [Seven outcomes](link-gap-data/batch-07/link-outcomes.csv).
 Raw: `results/rt-link-gap-20261018-01/batch-07/`;the input/output archives
 retain compiler diagnostics,not kernel execution.
+
+
+## reserved-01: 90 more scoped links
+
+The cut offers128,retains10 entry/preparation checks
+and28 runtime refusals,and links90 in both switched KVM arms.
+All90 restore;1476 matching target-byte checks and errors0. Complete
+BusyBox bodies match native:2 native,62 normal
+(2 after final publication),55 forced. The forced
+345-byte tail receives no complete-body credit.
+[Functions](link-gap-data/reserved-01/functions.csv),
+[outcomes](link-gap-data/reserved-01/link-outcomes.csv),
+[arms](link-gap-data/reserved-01/arms.csv),
+[workload](link-gap-data/reserved-01/workload.csv).
+
+Frozen-stage cumulative union:2785;current named ledger:2,909,
+including concurrent lane additions. This is a distinct scoped cohort;the
+common RT2,518 cohort remains unchanged. Automatic sampling:0 native spans,
+7007 compiled instrumented spans across4 sampled functions; median/p99 distributions retained. Instrumented spans include callees and
+observer work;they do not isolate binding overhead.
+[Headline](link-gap-data/reserved-01/headline-current.csv),
+[cost distributions](link-gap-data/reserved-01/sampled-costs.csv),
+[scalar comparisons](link-gap-data/reserved-01/sampled-differentials.csv).
+Raw: `results/rt-link-gap-20261018-01/reserved-01/`;CRC-checked replay archives
+and accepted canonical triples remain.
+
+
+## Generic repair: report-driven native entry reservations
+
+The actual runtime358 reader classified617 missing trace sites as the largest
+initial primary refusal class. The reservation tool now unions prior sites
+with every `no_entry_trace_site` obligation in the reader report, including
+secondary obligations. This changes patch space, not source algorithms,
+calling contracts, verifier rules or publication permission. All selected LLVM
+bodies compare unchanged. The current image exposes629 reserved entries,
+with all629 ENDBR/NOP prefixes checked; the usable site/result set grows
+603→1,158, recovering555 names. Admission and runtime linking are separate.
+
+An initial619-slot image failed the existing reader because three nocf_check
+functions omit ENDBR. The generic helper now refuses that attribute without
+mutating the function; the reader remains unchanged. Current helper support
+for13 zero-argument fastcc entries was already landed and is not a gain from
+this guard. Four report-selection tests and73 padding controls pass.
+[Controls](link-gap-data/reserved-01/reservation-controls.csv),
+[prefixes](link-gap-data/reserved-01/reservation-prefixes.csv),
+[image and replay archive](link-gap-data/reserved-01/reservation-artifacts.csv).
+Raw image diagnostics: `results/rt-link-gap-20261018-01/reservations{,-fixed}/`.
+The replay archive retains image assembly inputs, scaffold, compiler closure,
+current reader and exact binaries. No new whole-image verifier census or
+KOperation was run or added; native is a separate boot of this retained
+L1-enabled image, not a newly built stock kernel.
+
+Reserved01 binds90 new names and restores90 in both switched arms. Its
+7,007 normal and4,624 forced instrumented compiled spans cover four functions;
+all16 native observer attachments return−16(EBUSY), so there is no native
+per-call baseline for this cut. A linked name with no witnessed call is still
+unobserved. The two return-thunk names in this cut are empty LLVM ret-void
+bodies in this source configuration; this does not establish replacement
+of their assembly variants. The complete BusyBox differential covers workload
+output and exit behavior, not every function's state effects.

@@ -1,0 +1,91 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+lib,__bitmap_equal,1,18446744072098939916,18446744072098941340,18446744071582655316,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,__bitmap_intersects,1,18446744072098942740,18446744072098944136,18446744071582655396,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,__bitmap_or_equal,1,18446744072098945552,18446744072098947152,18446744071582655524,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,__bitmap_subset,1,18446744072098948692,18446744072098950096,18446744071582655684,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,__bitmap_weight,1,18446744072098954720,18446744072098956184,18446744071581689796,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,__bitmap_weight_and,1,18446744072098951496,18446744072098953108,18446744071582655780,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,__bitmap_weight_andnot,1,18446744072098957664,18446744072098959240,18446744071582655876,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel,__cyc2ns_read,1,18446744072098960756,18446744072098961096,18446744071582661716,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+lib,__do_once_sleepable_done,1,18446744072098973852,18446744072098974056,18446744071582661796,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,__do_once_sleepable_start,1,18446744072098974360,18446744072098975008,18446744071582661876,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel,__do_softirq,1,18446744072098965588,18446744072098965648,18446744071585352772,True,False,False,False,2,False,7,not measured,5115.0,9500,1,0,2,instrumented unpaired body/callee span; binding overhead not isolated
+kernel/trace,__ftrace_modify_code,1,18446744072098969556,18446744072098969800,18446744071582661988,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+lib,__kfifo_len_r,1,18446744072098975640,18446744072098976416,18446744071582662372,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,__kfifo_max_r,1,18446744072098977332,18446744072098977576,18446744071582662420,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,__kfifo_out_linear,1,18446744072098977800,18446744072098978280,18446744071582662452,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,__kfifo_out_linear_r,1,18446744072098978696,18446744072098979680,18446744071582662516,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,__kfifo_skip_r,1,18446744072098980648,18446744072098981000,18446744071582662596,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,__migrate_enable,1,18446744072098982052,18446744072098982372,18446744071581621284,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,__percpu_counter_compare,1,18446744072098981392,18446744072098981812,18446744071582662660,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,__sg_page_iter_start,1,18446744072098982840,18446744072098983084,18446744071582663060,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,__trace_graph_retaddr_entry,1,18446744072098985744,18446744072098989008,18446744071582663092,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel/cpu,__x86_return_thunk,1,18446744072098983260,18446744072098983372,18446744071582663108,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+lib,_bcd2bin,1,18446744072098988940,18446744072098989196,18446744071581368644,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,_bin2bcd,1,18446744072098989560,18446744072098989820,18446744071581367572,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,_find_last_bit,1,18446744072098989928,18446744072098991752,18446744071581201764,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,_kstrtol,1,18446744072098993632,18446744072098993876,18446744071582663652,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,_kstrtoul,1,18446744072098994128,18446744072098994376,18446744071582663700,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,_parse_integer_limit,1,18446744072098994632,18446744072098996240,18446744071581230292,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/mm,add_encrypt_protection_map,1,18446744072098997724,18446744072098997852,18446744071582663748,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+arch/x86/events/amd,amd_brs_hw_config,1,18446744072099002912,18446744072099003408,18446744071582663764,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+arch/x86/events/amd,amd_brs_reset,1,18446744072099003344,18446744072099003556,18446744071582663780,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+arch/x86/events/amd,amd_pmu_brs_add,1,18446744072099012960,18446744072099013192,18446744071582663796,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/events/amd,amd_pmu_brs_del,1,18446744072099000224,18446744072099014224,18446744071582663812,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/events/amd,amd_pmu_brs_sched_task,1,18446744072099005896,18446744072099013004,18446744071582663828,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel,arch_cpu_idle,1,18446744072099014284,18446744072099014492,18446744071585318036,True,False,False,False,2,False,4248,not measured,3823162.0,6480098,1,0,2,instrumented unpaired body/callee span; binding overhead not isolated
+arch/x86/kernel,arch_ftrace_update_code,1,18446744072099014356,18446744072099018956,18446744071581530836,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/bpf,bpf_disable_instrumentation,1,18446744072099023264,18446744072099023564,18446744071582663844,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/bpf,bpf_dynptr_from_skb_rdonly,1,18446744072099019160,18446744072099018768,18446744071582663940,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/bpf,bpf_enable_instrumentation,1,18446744072099027816,18446744072099028220,18446744071582663956,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,bpf_get_attach_cookie_kprobe_multi,1,18446744072099016204,18446744072099028808,18446744071582664116,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,bpf_get_attach_cookie_pe,1,18446744072099029044,18446744072099029420,18446744071582664132,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,bpf_get_attach_cookie_trace,1,18446744072099029776,18446744072099030184,18446744071582664164,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,bpf_get_attach_cookie_tracing,1,18446744072099027276,18446744072099030688,18446744071582664196,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,bpf_get_attach_cookie_uprobe_multi,1,18446744072099031084,18446744072099031440,18446744071582664228,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,bpf_get_func_ip_kprobe_multi,1,18446744072099027412,18446744072099032468,18446744071582664276,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,bpf_get_func_ip_tracing,1,18446744072099018256,18446744072099021008,18446744071582664292,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,bpf_get_func_ip_uprobe_multi,1,18446744072099032688,18446744072099033040,18446744071582664308,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/bpf,bpf_map_offload_map_free,1,18446744072099033484,18446744072099033752,18446744071582664388,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/bpf,bpf_map_offload_map_mem_usage,1,18446744072099034012,18446744072099033296,18446744071582664404,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,bpf_put_raw_tracepoint,1,18446744072099034328,18446744072099034660,18446744071582664420,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/bpf,bpf_ringbuf_query,1,18446744072099034980,18446744072099036024,18446744071582664452,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,bpf_session_is_return,1,18446744072099037048,18446744072099037400,18446744071580981604,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,bpf_task_pt_regs,1,18446744072099037796,18446744072099038152,18446744071582664612,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,build_open_flags,1,18446744072099038552,18446744072099039452,18446744071582664676,True,False,False,False,2,False,1351,not measured,210,760,1,0,2,instrumented unpaired body/callee span; binding overhead not isolated
+arch/x86/kernel/cpu,call_depth_return_thunk,1,18446744072099033812,18446744072099044440,18446744071582665044,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+lib,compute_batch_value,1,18446744072099046676,18446744072099049812,18446744071582665380,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/cpufreq,core_get_scaling,1,18446744072099044316,18446744072099049940,18446744071582665428,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel,core_kernel_text,1,18446744072099055440,18446744072099055708,18446744071581300388,True,False,False,False,2,False,1401,not measured,50,140,1,0,2,instrumented unpaired body/callee span; binding overhead not isolated
+arch/x86/kernel/cpu,cr4_read_shadow,1,18446744072099059992,18446744072099060260,18446744071581710388,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel,cyc2ns_read_begin,1,18446744072099060368,18446744072099060696,18446744071581210036,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel,cyc2ns_read_end,1,18446744072099061012,18446744072099061212,18446744071581210116,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,debug_locks_off,1,18446744072099061392,18446744072099061832,18446744071581048388,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel,default_get_nmi_reason,1,18446744072099054872,18446744072099059344,18446744071581365876,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,devm_arch_io_free_memtype_wc_release,1,18446744072099061708,18446744072099062284,18446744071582665444,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,devm_arch_phys_ac_add_release,1,18446744072099063304,18446744072099063516,18446744071582665460,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,devm_ioport_map_release,1,18446744072099063704,18446744072099063968,18446744071582665508,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,disable_trace_buffered_event,1,18446744072099064236,18446744072099064468,18446744071581601764,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel,dmi_setup,1,18446744072099064588,18446744072099064724,18446744071581714932,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,dummy_cmp,1,18446744072099063764,18446744072099065040,18446744071582665588,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,dyn_event_create,1,18446744072099065312,18446744072099065808,18446744071582665604,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,dyn_event_register,1,18446744072099066864,18446744072099067340,18446744071582665716,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,dyn_event_seq_stop,1,18446744072099066312,18446744072099066660,18446744071582665924,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,enable_trace_buffered_event,1,18446744072099068084,18446744072099068324,18446744071581601796,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,entry_run,1,18446744072099068572,18446744072099068772,18446744071582666036,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,eprobe_dyn_event_is_busy,1,18446744072099068872,18446744072099069336,18446744071582666052,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,eprobe_trigger_cmd_parse,1,18446744072099069848,18446744072099070088,18446744071582666084,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,eprobe_trigger_free,1,18446744072099069924,18446744072099070424,18446744071582666100,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,eprobe_trigger_init,1,18446744072099070612,18446744072099070800,18446744071582666116,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,eprobe_trigger_print,1,18446744072099071000,18446744072099071240,18446744071582666132,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,eprobe_trigger_reg_func,1,18446744072099071436,18446744072099071708,18446744071582666148,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,eprobe_trigger_unreg_func,1,18446744072099071052,18446744072099072788,18446744071582666164,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,errseq_check,1,18446744072099071912,18446744072099072304,18446744071582666180,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,errseq_check_and_advance,1,18446744072099072968,18446744072099073252,18446744071582666212,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,errseq_sample,1,18446744072099073364,18446744072099073616,18446744071582073908,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+lib,errseq_set,1,18446744072099073956,18446744072099074356,18446744071581147428,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,event_enable_count_func,1,18446744072099074724,18446744072099075276,18446744071582666260,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,event_file_get,1,18446744072099075784,18446744072099075976,18446744071581610868,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,event_trigger_check_remove,1,18446744072099076216,18446744072099076580,18446744071582666324,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,event_trigger_count,1,18446744072099077156,18446744072099077408,18446744071582666356,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/trace,event_trigger_empty_param,1,18446744072099076812,18446744072099076944,18446744071582666388,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured

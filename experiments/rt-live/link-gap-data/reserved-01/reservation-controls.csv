@@ -1,0 +1,7 @@
+control,rc,result
+entry-report-controls,0,"....
+----------------------------------------------------------------------
+Ran 4 tests in 0.172s
+
+OK"
+padding-controls,0,native_entry_cases=14 controls=73 kernel_execution=0

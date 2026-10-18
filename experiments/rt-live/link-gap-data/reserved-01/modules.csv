@@ -1,0 +1,11 @@
+module,prior_linked,linked_in_place,newly_linked,retained_first,retained_second,updated,new_timing_samples
+arch/x86/events/amd,0,5,5,0,0,0,0
+arch/x86/kernel,0,7,7,0,0,0,4248
+arch/x86/kernel/cpu,0,3,3,0,0,0,0
+arch/x86/mm,0,1,1,0,0,0,0
+drivers/cpufreq,0,1,1,0,0,0,0
+fs,0,1,1,0,0,0,1351
+kernel,0,2,2,0,0,0,1408
+kernel/bpf,0,6,6,0,0,0,0
+kernel/trace,0,33,33,0,0,0,0
+lib,0,31,31,0,0,0,0

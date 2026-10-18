@@ -39,6 +39,9 @@ inline std::string reserveNativeEntryPadding(llvm::Function &function) {
   if(!nativeEntryRegisterConvention(function) || function.getAddressSpace())return "native_calling_convention";
   if(function.isWeakForLinker() || function.hasAvailableExternallyLinkage())return "replaceable_definition";
   if(function.hasFnAttribute(Attribute::Naked))return "naked_body";
+  // L1's reserved slot starts after ENDBR. nocf_check deliberately suppresses
+  // that instruction, so publishing it would invalidate the entire table.
+  if(function.hasFnAttribute(Attribute::NoCfCheck))return "native_entry_ibt";
   auto section=function.getSection();
   if(section.starts_with(".noinstr") || section.starts_with(".entry") ||
      section.starts_with(".head") || section.starts_with(".init"))return "native_entry_context";

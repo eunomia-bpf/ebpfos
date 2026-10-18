@@ -1,0 +1,129 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+__bitmap_complement,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"50: (61) r2 = *(u32 *)(r4 +48)        ; frame2: R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=fp[0]-64 cb | 51: (85) call pc+5 | invalid access to memory, mem_size=8 off=0 size=536870912 | R1 min value is outside of the allowed memory range | Caller passes invalid args into func#4 ('__bitmap_complement.bounded.step') | processed 48 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 6 mark_read 0"
+__bitmap_andnot,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"57: (61) r2 = *(u32 *)(r4 +64)        ; frame2: R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=fp[0]-80 cb | 58: (85) call pc+5 | invalid access to memory, mem_size=8 off=0 size=536870912 | R1 min value is outside of the allowed memory range | Caller passes invalid args into func#4 ('__bitmap_andnot.bounded.step') | processed 54 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 6 mark_read 0"
+__bitmap_and,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"57: (61) r2 = *(u32 *)(r4 +64)        ; frame2: R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=fp[0]-80 cb | 58: (85) call pc+5 | invalid access to memory, mem_size=8 off=0 size=536870912 | R1 min value is outside of the allowed memory range | Caller passes invalid args into func#4 ('__bitmap_and.bounded.step') | processed 54 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 6 mark_read 0"
+__bitmap_equal,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__bitmap_intersects,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__bitmap_or,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"54: (61) r2 = *(u32 *)(r4 +56)        ; frame2: R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=fp[0]-72 cb | 55: (85) call pc+5 | invalid access to memory, mem_size=8 off=0 size=536870912 | R1 min value is outside of the allowed memory range | Caller passes invalid args into func#4 ('__bitmap_or.bounded.step') | processed 51 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 6 mark_read 0"
+__bitmap_or_equal,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__bitmap_replace,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"58: (61) r2 = *(u32 *)(r4 +64)        ; frame2: R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=fp[0]-80 cb | 59: (85) call pc+5 | invalid access to memory, mem_size=8 off=0 size=536870912 | R1 min value is outside of the allowed memory range | Caller passes invalid args into func#4 ('__bitmap_replace.bounded.step') | processed 54 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 6 mark_read 0"
+__bitmap_subset,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__bitmap_weight_and,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__bitmap_weight,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__bitmap_weight_andnot,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__bitmap_weighted_or,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"56: (61) r2 = *(u32 *)(r4 +64)        ; frame2: R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=fp[0]-80 cb | 57: (85) call pc+5 | invalid access to memory, mem_size=8 off=0 size=536870912 | R1 min value is outside of the allowed memory range | Caller passes invalid args into func#4 ('__bitmap_weighted_or.bounded.step') | processed 53 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 6 mark_read 0"
+__bitmap_weighted_xor,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"56: (61) r2 = *(u32 *)(r4 +64)        ; frame2: R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=fp[0]-80 cb | 57: (85) call pc+5 | invalid access to memory, mem_size=8 off=0 size=536870912 | R1 min value is outside of the allowed memory range | Caller passes invalid args into func#4 ('__bitmap_weighted_xor.bounded.step') | processed 53 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 6 mark_read 0"
+__bitmap_xor,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"54: (61) r2 = *(u32 *)(r4 +56)        ; frame2: R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=fp[0]-72 cb | 55: (85) call pc+5 | invalid access to memory, mem_size=8 off=0 size=536870912 | R1 min value is outside of the allowed memory range | Caller passes invalid args into func#4 ('__bitmap_xor.bounded.step') | processed 51 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 6 mark_read 0"
+__cyc2ns_read,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__do_softirq,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__ftrace_modify_code,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__do_once_sleepable_done,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__do_once_sleepable_start,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__ioread64_hi_lo,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,";  @ whole-image-load-test:1 | 0: (18) r1 = 0xffff88800485d750       ; R1=map_value(ks=4,vs=1) | 2: (85) call pc+2 | arg#0 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('__ioread64_hi_lo') | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+__ioread64_lo_hi,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,";  @ whole-image-load-test:1 | 0: (18) r1 = 0xffff88800485d750       ; R1=map_value(ks=4,vs=1) | 2: (85) call pc+2 | arg#0 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('__ioread64_lo_hi') | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+__ioread64be_hi_lo,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,";  @ whole-image-load-test:1 | 0: (18) r1 = 0xffff88800485d750       ; R1=map_value(ks=4,vs=1) | 2: (85) call pc+2 | arg#0 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('__ioread64be_hi_lo') | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+__ioread64be_lo_hi,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,";  @ whole-image-load-test:1 | 0: (18) r1 = 0xffff88800485d750       ; R1=map_value(ks=4,vs=1) | 2: (85) call pc+2 | arg#0 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('__ioread64be_lo_hi') | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+__kfifo_len_r,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__kfifo_max_r,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__kfifo_out_linear,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__kfifo_out_linear_r,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__rhltable_init_noprof,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__kfifo_skip_r,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__percpu_counter_compare,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__migrate_enable,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__sg_page_iter_start,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__x86_return_thunk,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_bcd2bin,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__trace_graph_retaddr_entry,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_bin2bcd,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_find_first_and_and_bit,,True,False,False,False,False,False,False,,,-7,-7,-7,0,,,,62: R0=scalar() | 62: (5f) r6 &= r0                     ; R6=scalar() | 63: (55) if r6 != 0x0 goto pc+6       ; R6=0 | 64: (e5) may_goto pc+1 | The sequence of 8193 jumps is too complex. | processed 126973 insns (limit 1000000) max_states_per_insn 65 total_states 4114 peak_states 4114 mark_read 0
+_find_first_and_bit,,True,False,False,False,False,False,False,,,-7,-7,-7,0,,,,45: R0=scalar() | 45: (5f) r0 &= r9                     ; R0=scalar() | 46: (55) if r0 != 0x0 goto pc+6       ; R0=0 | 47: (e5) may_goto pc+1 | The sequence of 8193 jumps is too complex. | processed 94205 insns (limit 1000000) max_states_per_insn 65 total_states 4110 peak_states 4110 mark_read 0
+_find_first_andnot_bit,,True,False,False,False,False,False,False,,,-7,-7,-7,0,,,,46: (a7) r0 ^= -1                     ; R0=scalar() | 47: (5f) r9 &= r0                     ; R9=scalar() | 48: (55) if r9 != 0x0 goto pc+6       ; R9=0 | 49: (e5) may_goto pc+1 | The sequence of 8193 jumps is too complex. | processed 98301 insns (limit 1000000) max_states_per_insn 65 total_states 4110 peak_states 4110 mark_read 0
+_find_first_bit,,True,False,False,False,False,False,False,,,-13,-13,-13,0,,,,"15: (55) if r0 != 0x0 goto pc+15      ; R0=0 | 16: (b7) r9 = 64                      ; R9=64 | 17: (bf) r8 = r7                      ; R7=mem_or_null(id=1,sz=8) R8=mem_or_null(id=1,sz=8) | 18: (07) r8 += 8 | R8 pointer arithmetic on mem_or_null prohibited, null-check it first | processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+_find_first_zero_bit,,True,False,False,False,False,False,False,,,-13,-13,-13,0,,,,"15: (55) if r0 != 0xffffffff goto pc+15       ; R0=-1 | 16: (b7) r9 = 64                      ; R9=64 | 17: (bf) r8 = r7                      ; R7=mem_or_null(id=1,sz=8) R8=mem_or_null(id=1,sz=8) | 18: (07) r8 += 8 | R8 pointer arithmetic on mem_or_null prohibited, null-check it first | processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+_find_next_and_bit,,True,False,False,False,False,False,False,,,-7,-7,-7,0,,,,71: (79) r1 = *(u64 *)(r10 -24)       ; R1=scalar(id=12297) R10=fp0 fp-24=scalar(id=12297) | 72: (5f) r9 &= r1                     ; R9=scalar() | 73: (55) if r9 != 0x0 goto pc+12      ; R9=0 | 74: (e5) may_goto pc+1 | The sequence of 8193 jumps is too complex. | processed 90137 insns (limit 1000000) max_states_per_insn 65 total_states 4105 peak_states 4105 mark_read 0
+_find_last_bit,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_find_next_andnot_bit,,True,False,False,False,False,False,False,,,-7,-7,-7,0,,,,65: (a7) r0 ^= -1                     ; R0=scalar() | 66: (5f) r9 &= r0                     ; R9=scalar() | 67: (55) if r9 != 0x0 goto pc+9       ; R9=0 | 68: (e5) may_goto pc+1 | The sequence of 8193 jumps is too complex. | processed 73755 insns (limit 1000000) max_states_per_insn 65 total_states 4106 peak_states 4106 mark_read 0
+_find_next_bit,,True,False,False,False,False,False,False,,,-7,-7,-7,0,,,,Func#2 ('__ebpfos_read_64_a8') is global and assumed valid. | 39: R0=scalar() | 39: (55) if r0 != 0x0 goto pc+9       ; R0=0 | 40: (e5) may_goto pc+1 | The sequence of 8193 jumps is too complex. | processed 45072 insns (limit 1000000) max_states_per_insn 65 total_states 4100 peak_states 4100 mark_read 0
+_find_next_zero_bit,,True,False,False,False,False,False,False,,,-7,-7,-7,0,,,,38: R0=scalar() | 38: (bf) r9 = r0                      ; R9=scalar(id=4099) | 39: (55) if r9 != 0xffffffff goto pc+8        ; R9=-1 | 40: (e5) may_goto pc+1 | The sequence of 8193 jumps is too complex. | processed 49166 insns (limit 1000000) max_states_per_insn 65 total_states 4101 peak_states 4101 mark_read 0
+_find_next_or_bit,,True,False,False,False,False,False,False,,,-7,-7,-7,0,,,,64: R0=scalar() | 64: (4f) r0 |= r9                     ; R0=scalar() | 65: (55) if r0 != 0x0 goto pc+10      ; R0=0 | 66: (e5) may_goto pc+1 | The sequence of 8193 jumps is too complex. | processed 69659 insns (limit 1000000) max_states_per_insn 65 total_states 4105 peak_states 4105 mark_read 0
+_kstrtol,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_kstrtoul,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+_parse_integer_limit,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+add_encrypt_protection_map,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+amd_brs_reset,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+amd_brs_hw_config,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+amd_pmu_brs_add,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+amd_pmu_brs_del,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+apic_is_x2apic_enabled,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41241 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+amd_pmu_brs_sched_task,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+arch_cpu_idle,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+arch_ftrace_update_code,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_dynptr_from_skb_rdonly,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_disable_instrumentation,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_enable_instrumentation,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_get_attach_cookie_kprobe_multi,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_get_attach_cookie_pe,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_get_attach_cookie_trace,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_get_attach_cookie_tracing,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_get_attach_cookie_uprobe_multi,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_get_func_ip_tracing,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_get_func_ip_kprobe_multi,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_kprobe_multi_link_attach,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+bpf_get_func_ip_uprobe_multi,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_map_offload_map_free,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_map_offload_map_mem_usage,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_put_raw_tracepoint,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_ringbuf_query,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_sock_convert_ctx_access,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+bpf_session_is_return,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+bpf_tcp_sock_convert_ctx_access,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+bpf_task_pt_regs,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+check_null_seg_clears_base,,False,False,False,False,False,False,False,,native-boundary,,,,,,,,native-boundary: -6
+bpf_xdp_sock_convert_ctx_access,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+build_open_flags,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+call_depth_return_thunk,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+cpu_detect,,False,False,False,False,False,False,False,,native-boundary,,,,,,,,native-boundary: -6
+compute_batch_value,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+cpu_detect_cache_sizes,,False,False,False,False,False,False,False,,native-boundary,,,,,,,,native-boundary: -6
+core_get_scaling,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+core_kernel_text,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+cpu_idle_poll,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+cr4_init,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41180 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+cr4_read_shadow,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+cr4_update_irqsoff,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41180 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+cyc2ns_read_begin,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+cyc2ns_read_end,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+debug_locks_off,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+default_get_nmi_reason,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+devm_arch_io_free_memtype_wc_release,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+devm_arch_phys_ac_add_release,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+devm_ioport_map_match,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"2: (18) r2 = 0xffff8880027b7750       ; R2=map_value(ks=4,vs=1) | 4: (18) r3 = 0xffff8880027b7950       ; R3=map_value(ks=4,vs=1) | 6: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('devm_ioport_map_match') | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+devm_ioport_map_release,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+devm_ioremap_match,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"2: (18) r2 = 0xffff8880027b7f50       ; R2=map_value(ks=4,vs=1) | 4: (18) r3 = 0xffff8880068fa150       ; R3=map_value(ks=4,vs=1) | 6: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('devm_ioremap_match') | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+disable_trace_buffered_event,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+dmi_setup,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+dummy_cmp,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+enable_lass,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41180 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+dyn_event_create,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+dyn_event_seq_stop,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+dyn_event_register,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+enable_trace_buffered_event,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+entry_run,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+eprobe_dyn_event_is_busy,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+eprobe_trigger_cmd_parse,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+eprobe_trigger_free,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+eprobe_trigger_init,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+eprobe_trigger_print,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+eprobe_trigger_reg_func,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+errseq_check,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+eprobe_trigger_unreg_func,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+errseq_check_and_advance,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+errseq_sample,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+errseq_set,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+event_enable_count_func,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+event_file_get,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+event_release,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_1
+event_trigger_check_remove,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+event_trigger_empty_param,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+event_trigger_count,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,

@@ -14,3 +14,17 @@ The October17 [RT reserved-entry integration/CSVs](../../experiments/rt-live/ent
 ## Empty native register interfaces, October17
 
 The [coalesced56-site class/CSVs](../../experiments/p-asm-files/native-entry-coalesce-20261017/analysis.md) finds3 physically and logically zero-argument `fastcc` bodies behind the blanket convention refusal. On Linux x86-64, their scalar/void return and call stack interface need no argument remapping. The producer retains `fastcc` on the original body and callers; the ordinary entry importer still checks actual image prototypes and contexts. Nonempty/dropped-source interfaces, pointer results and unsupported conventions retain refusal. The whole class reserves51 sites with56 executable bodies unchanged.72 controls and49,152 native C/fastcc return/state comparisons pass in KVM userspace. The3 originals and5 prior CPU-util entries switch together, one object/journal, with forced rollback of8/8. This is8 scoped active entries, not8 new admissions or a sum with RT; individual source hits/cost remain unmeasured. Raw: `results/p-native-entry-coalesce-20261017/`.
+
+
+## Reserved slots do not imply ENDBR, October18
+
+The [RT link-gap repair](../../experiments/rt-live/link-gap-analysis.md) selected
+619 native slots, but three nocf_check bodies deliberately omitted ENDBR.
+The existing L1 reader rejected the complete table. Refuse NoCfCheck before
+changing attributes; do not weaken the reader's instruction contract. With
+already-landed empty-fastcc support, the corrected current helper reserves629
+sites and all629 actual ENDBR/NOP prefixes match. Four selection tests and73
+host controls pass;90 newly reserved names switch and restore under separate
+native/compiled/forced BusyBox KVM boots. Patch space grants neither tracing
+permission nor admission. Native observer attachment is−16 for this cut;
+compiled-only spans cannot establish per-call overhead against native.

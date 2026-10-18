@@ -88,6 +88,11 @@ int main(int argc,char **argv) {
     check(ebpfos::native_set::reserveNativeEntryPadding(*f)=="native_calling_convention" && f->getAttributes()==attrs);
     module.setTargetTriple(triple);f->eraseFromParent();
   }
+  {
+    auto *f=make("no_ibt");f->addFnAttr(Attribute::NoCfCheck);auto attrs=f->getAttributes();
+    check(ebpfos::native_set::reserveNativeEntryPadding(*f)=="native_entry_ibt" && f->getAttributes()==attrs);
+    f->eraseFromParent();
+  }
   for(StringRef section:{".noinstr.text",".entry.text",".head.text",".init.text"}) {
     auto *f=make("context");f->setSection(section);auto attrs=f->getAttributes();
     check(ebpfos::native_set::reserveNativeEntryPadding(*f)=="native_entry_context" && f->getAttributes()==attrs);f->eraseFromParent();
