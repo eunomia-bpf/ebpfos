@@ -7,6 +7,32 @@ extern int bpf_ebpfos_task_view_open(const struct rt_function_view_source *sourc
 extern int bpf_ebpfos_task_view_select(int descriptor) __ksym;
 struct {__uint(type,BPF_MAP_TYPE_ARRAY);__uint(max_entries,1);
  __type(key,__u32);__type(value,struct rt_task_request);} task_requests SEC(".maps");
+/* Per-manager scratch for cold derivation only. Requests to one manager are
+ * serialized by the transport. Retain every inserted key before the helper
+ * call, so a refusal/partial request can be cleared on the next derivation.
+ * Ordinary selected syscalls never consult these maps. */
+struct merge_key { __u32 domain,function; };
+struct merge_history { struct merge_key keys[2*RT_TASK_EXPORTS]; };
+struct {__uint(type,BPF_MAP_TYPE_HASH);__uint(max_entries,2*RT_TASK_EXPORTS);
+ __type(key,struct merge_key);__type(value,__u32);} merge_seen SEC(".maps");
+struct {__uint(type,BPF_MAP_TYPE_ARRAY);__uint(max_entries,1);
+ __type(key,__u32);__type(value,struct merge_history);} merge_keys SEC(".maps");
+struct merge_context { struct rt_task_request *request; __u32 count; int result; };
+/* Use the stock bounded callback helper for source compaction. It executes
+ * every supplied update (at most the declared transport capacity), preserving
+ * the completed output count and reporting any refusal before publication. */
+static long merge_update(__u32 i,void *opaque)
+{
+ struct merge_context *c=opaque;struct rt_task_request *r=c->request;
+ if(i>=RT_TASK_EXPORTS){c->result=-7;return 1;}
+ struct merge_key k={0,r->updates[i].native_function};
+ __u32 *position=bpf_map_lookup_elem(&merge_seen,&k),destination=c->count;
+ if(position){destination=*position;if(destination>=r->count){c->result=-22;return 1;}}
+ if(destination>=RT_TASK_EXPORTS){c->result=-7;return 1;}
+ r->sources[destination]=r->updates[i];
+ if(destination==c->count)++c->count;
+ return 0;
+}
 SEC("syscall") int task_control(void *context)
 {
  __u32 key=0;struct rt_task_request *r=bpf_map_lookup_elem(&task_requests,&key);
@@ -21,36 +47,33 @@ SEC("syscall") int task_control(void *context)
    * Keep updates separate so compaction cannot erase a duplicate witness. */
   __u32 count=r->count,updates=r->update_count;
   if(count>RT_TASK_EXPORTS||updates>RT_TASK_EXPORTS){r->result=-7;return 0;}
+  struct merge_history *history=bpf_map_lookup_elem(&merge_keys,&key);
+  if(!history){r->result=-2;return 0;}
+  #pragma clang loop unroll(disable)
+  for(__u32 i=0;i<2*RT_TASK_EXPORTS;++i)
+   bpf_map_delete_elem(&merge_seen,&history->keys[i]);
+  /* Check both complete input sets before compaction can erase duplicates. */
   #pragma clang loop unroll(disable)
   for(__u32 i=0;i<RT_TASK_EXPORTS;++i){
    if(i>=count)break;
-   #pragma clang loop unroll(disable)
-   for(__u32 j=0;j<RT_TASK_EXPORTS;++j){
-    if(j>=i)break;
-    if(r->sources[i].native_function==r->sources[j].native_function){r->result=-76;return 0;}
-   }
+   struct merge_key k={0,r->sources[i].native_function};history->keys[i]=k;
+   int rc=bpf_map_update_elem(&merge_seen,&k,&i,BPF_NOEXIST);
+   if(rc){r->result=rc==-17?-76:rc;return 0;}
   }
   #pragma clang loop unroll(disable)
   for(__u32 i=0;i<RT_TASK_EXPORTS;++i){
    if(i>=updates)break;
-   #pragma clang loop unroll(disable)
-   for(__u32 j=0;j<RT_TASK_EXPORTS;++j){
-    if(j>=i)break;
-    if(r->updates[i].native_function==r->updates[j].native_function){r->result=-76;return 0;}
-   }
-   __u32 destination=count;
-   #pragma clang loop unroll(disable)
-   for(__u32 j=0;j<RT_TASK_EXPORTS;++j){
-    if(j>=count)break;
-    if(r->sources[j].native_function==r->updates[i].native_function){destination=j;break;}
-   }
-   if(destination>=RT_TASK_EXPORTS){r->result=-7;return 0;}
-   r->sources[destination]=r->updates[i];
-   if(destination==count)++count;
+   struct merge_key k={1,r->updates[i].native_function};history->keys[RT_TASK_EXPORTS+i]=k;
+   int rc=bpf_map_update_elem(&merge_seen,&k,&i,BPF_NOEXIST);
+   if(rc){r->result=rc==-17?-76:rc;return 0;}
   }
-  if(!count){r->result=-22;return 0;}
-  r->count=count;
-  r->result=bpf_ebpfos_task_view_open(r->sources,count*sizeof(r->sources[0]),r->generation);
+  struct merge_context c={r,count,0};
+  long completed=bpf_loop(updates,merge_update,&c,0);
+  if(completed<0){r->result=completed;return 0;}
+  if(c.result){r->result=c.result;return 0;}
+  if(!c.count||c.count>RT_TASK_EXPORTS){r->result=-22;return 0;}
+  r->count=c.count;
+  r->result=bpf_ebpfos_task_view_open(r->sources,c.count*sizeof(r->sources[0]),r->generation);
  }
  else r->result=-22;
  return 0;

@@ -1,0 +1,13 @@
+kind,native_execution
+append-refusal-blocks-commit,control receipt only; no native equivalence credit
+append-refusal-retains-trial,control receipt only; no native equivalence credit
+effect-owner-initialize,control receipt only; no native equivalence credit
+effect-previous-native,control receipt only; no native equivalence credit
+failed-inverse-refuses-commit,control receipt only; no native equivalence credit
+failed-inverse-retains-trial,control receipt only; no native equivalence credit
+fork-journal-refused,control receipt only; no native equivalence credit
+inverse-journal-disarmed,control receipt only; no native equivalence credit
+owner-initialize,control receipt only; no native equivalence credit
+owner-select,control receipt only; no native equivalence credit
+restore-native,control receipt only; no native equivalence credit
+select-derived,control receipt only; no native equivalence credit

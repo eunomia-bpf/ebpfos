@@ -1,0 +1,11 @@
+function,body,instructions,bytes,scope
+__x64_sys_fallocate,jit,54,211,static root disassembly; excludes callee execution; not latency
+__x64_sys_fallocate,native,10,33,static root disassembly; excludes callee execution; not latency
+__x64_sys_fchown,jit,44,168,static root disassembly; excludes callee execution; not latency
+__x64_sys_fchown,native,9,28,static root disassembly; excludes callee execution; not latency
+__x64_sys_fdatasync,jit,25,87,static root disassembly; excludes callee execution; not latency
+__x64_sys_fdatasync,native,7,25,static root disassembly; excludes callee execution; not latency
+__x64_sys_fsync,jit,25,84,static root disassembly; excludes callee execution; not latency
+__x64_sys_fsync,native,7,22,static root disassembly; excludes callee execution; not latency
+__x64_sys_sync_file_range,jit,54,211,static root disassembly; excludes callee execution; not latency
+__x64_sys_sync_file_range,native,10,33,static root disassembly; excludes callee execution; not latency

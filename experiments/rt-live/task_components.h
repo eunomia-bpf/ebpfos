@@ -19,6 +19,7 @@ struct rt_task_component_views {
  std::vector<int> views;
  std::vector<rt_task_component_program> programs;
  int counts=-1;
+ bool admission_started=false;
  int open(Loaded &manager,const char *manifest,bool observed,bool refusal_control=false,unsigned observe_from=2,LoadContext context=LoadContext::native_entry){
   return open_range(manager,manifest,0,~0u,observed,refusal_control,observe_from,context);
  }
@@ -34,8 +35,8 @@ struct rt_task_component_views {
   if(!views.empty()&&views.size()!=versions->size())return -EINVAL;
   if(views.empty())views.resize(versions->size(),-1);
   for(unsigned v=first;v<first+count;++v)if(views[v]>=0)return -EEXIST;
-  bool initial=programs.empty();
   auto *native=btf__parse("/sys/kernel/btf/vmlinux",nullptr);int rc=libbpf_get_error(native);if(rc)return rc;
+  bool initial=!admission_started;admission_started=true;
   std::ofstream admission("/output/admission.csv",initial?std::ios::out:std::ios::app);if(initial)admission<<"version,function,slot,load_rc,compiled_id,native_id,target\n";
   std::ofstream controls("/output/view-refusals.csv",initial?std::ios::out:std::ios::app);if(initial)controls<<"version,exports,invalid_index,result\n";
   for(unsigned v=first;v<first+count;++v){
@@ -73,6 +74,35 @@ struct rt_task_component_views {
    if(rc)break;
   }
   btf__free(native);return rc;
+ }
+ // Admit independent candidate views without holding eligible neighbors behind
+ // a refusal. A failed candidate publishes nothing and releases only its own
+ // temporary records. The native syscall remains in each derived table.
+ int open_eligible_range(Loaded &manager,const char *manifest,unsigned first,unsigned count,
+  LoadContext context=LoadContext::native_entry){
+  auto bytes=llvm::MemoryBuffer::getFile(manifest);if(!bytes)return -ENOENT;
+  auto parsed=llvm::json::parse((*bytes)->getBuffer());if(!parsed)return -EINVAL;
+  auto *versions=parsed->getAsArray();
+  if(!versions||first>=versions->size()||!count||count>versions->size()-first)return -EINVAL;
+  if(!views.empty()&&views.size()!=versions->size())return -EINVAL;
+  for(unsigned v=first;v<first+count;++v)if(!views.empty()&&views[v]>=0)return -EEXIST;
+  std::ofstream outcomes("/output/component-intake.csv");
+  outcomes<<"version,result,eligible,class\n";unsigned accepted=0;
+  for(unsigned v=first;v<first+count;++v){
+   size_t before=programs.size();int rc=open_range(manager,manifest,v,1,false,false,0,context);
+   if(rc){
+    for(size_t i=before;i<programs.size();++i){auto &p=programs[i];
+     if(p.link)bpf_link__destroy(p.link);
+     if(p.observer)bpf_object__close(p.observer);
+    }
+    programs.resize(before);
+    if(v<views.size()&&views[v]>=0){::close(views[v]);views[v]=-1;}
+   }else ++accepted;
+   const char *kind=!rc?"linked":rc==-ENOENT?"missing_native_entry":
+    rc==-EPROTOTYPE||rc==-ENOTUNIQ||rc==-EINVAL?"entry_check":"runtime_refusal";
+   outcomes<<v<<','<<rc<<','<<!rc<<','<<kind<<'\n';outcomes.flush();
+  }
+  return accepted?0:-ENODATA;
  }
  // Cold observation can live in a different descriptor table from the tested
  // tasks. The caller must retain the source views/tasks while reopening IDs.

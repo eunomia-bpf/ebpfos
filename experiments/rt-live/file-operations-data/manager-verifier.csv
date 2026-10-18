@@ -1,0 +1,9 @@
+arm,program,processed,limit,load_rc,implementation
+compiled,manager-g1.verifier.gz,56389,1000000,0,stock hash maps and bounded bpf_loop callback; transport32
+compiled,manager.verifier.gz,56389,1000000,0,stock hash maps and bounded bpf_loop callback; transport32
+compiled,manager-g0.verifier.gz,56389,1000000,0,stock hash maps and bounded bpf_loop callback; transport32
+leases,manager-g1.verifier.gz,56389,1000000,0,stock hash maps and bounded bpf_loop callback; transport32
+leases,manager.verifier.gz,56389,1000000,0,stock hash maps and bounded bpf_loop callback; transport32
+leases,manager-g0.verifier.gz,56389,1000000,0,stock hash maps and bounded bpf_loop callback; transport32
+quadratic-control,task_control,1000001,1000000,-7,nested scans;transport32;no targets loaded
+hash-loop-control,task_control,1000001,1000000,-7,hash index with path-dependent C merge loop;transport32;no targets loaded

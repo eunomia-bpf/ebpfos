@@ -1,0 +1,5 @@
+scope,linked_in_place,new_originals_this_step,previous_frozen_observed_entries,newly_witnessed_in_this_component,status,source
+Whole image,3037,0,215,5,last frozen named union; no whole-image run; canonical BusyBox membership unchanged,file-flags-data/headline.csv
+Target kernel/sched,289,0,73,0,last frozen named union; no whole-image run; canonical BusyBox membership unchanged,file-flags-data/headline.csv
+VFS core fs/*.c,186,0,19,5,last frozen named union; no whole-image run; canonical BusyBox membership unchanged,file-flags-data/headline.csv
+BusyBox paths,156,0,135,0,last frozen named union; no whole-image run; canonical BusyBox membership unchanged,file-flags-data/headline.csv

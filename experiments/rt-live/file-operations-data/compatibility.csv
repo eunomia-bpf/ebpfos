@@ -1,0 +1,9 @@
+obligation,contract,evidence_and_limit
+representation,same Linux file/inode/mm layouts; original BTF prototypes; all32 candidate graph loads verify,31 graphs bound as21 exports/group; one x86 syscall-table refusal
+synchronization_lock_order,"original ksys_fallocate,ksys_fchown,do_fsync,ksys_sync_file_range locking; caller barriers serialize shared-file writes and inverse",128 positive calls/new function on one shared inode; both private mappings/OFD cursor preserve expected state
+ownership_lifetimes,original native OFD/pagecache/refcount ownership; task owners pin immutable views,31→21→0 IDs;186 lease observations; private snapshot OFD survives source-fd reuse
+callbacks,stock bounded callback only in cold merge; native file callbacks remain unchanged,every supplied update processes or refuses before publication; ordinary calls never access merge maps
+in_flight_calls,self-selection at native bpf syscall; each task retains sleeping graph lease,two actual compiled pause frames; fork inherits selected graph;48 new file calls witnessed in BusyBox applets
+migration,layouts unchanged; snapshot restores only file bytes and length,"no metadata,sparse/PTE/kernel-layout rollback or process-death recovery"
+rollback,generic effect journal preserves prefix/lease through EFBIG and O_APPEND refusal,peer flag repair allows suffix retry; then native selection and full shared-alias validation
+algorithms,existing eager/demand mmap policies over one original native allocator/resize body; all new file exports share original source,not two independent replacement stateful implementations or generalPoC5/6 acceptance

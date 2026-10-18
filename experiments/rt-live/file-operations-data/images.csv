@@ -1,0 +1,4 @@
+role,image,sha256,CPUs,memory_MiB
+original,results/rt-file-growth-20261018-01/execution-image/bzImage,3d95e1249585bbca18e57c969cce8fa9687302404af4ab69c64b2ad4f2d15f2b,4,2048
+compiled,results/rt-file-growth-20261018-01/execution-image/bzImage,3d95e1249585bbca18e57c969cce8fa9687302404af4ab69c64b2ad4f2d15f2b,4,2048
+leases,results/rt-file-growth-20261018-01/execution-image/bzImage,3d95e1249585bbca18e57c969cce8fa9687302404af4ab69c64b2ad4f2d15f2b,4,2048

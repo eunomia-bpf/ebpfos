@@ -29,3 +29,21 @@ The recorded helper attempt was reverted; its unmeasured admission outcome remai
 ## Notice it early
 
 Follow the actual eligible and fallback branches into the emitted helper call, then observe count, flags, callback identity and destination facts in that program's load trace. Separate bytes, callback iterations, printed visits and processed proof work. Check callback convergence and post-admission fixups before declaring a mechanism incapable of helping. A proposed execution control should compare full writes and guards at lengths 0, 7, 8, 9 and the helper boundary, including the fallback branch; none was executed by this review. [Authored host control](https://github.com/eunomia-bpf/ebpfos/blob/6a7cd46621bf2cdd6d205e4925b512dd9a024746/tests/target-source-closure/test_target_component_providers.py), [actual helper contract](https://github.com/eunomia-bpf/ebpfos-linux/blob/b9f21ad136a09594ec22f255f2c35e7c81fd9ba2/kernel/bpf/bpf_iter.c), [measurement limits](verifier-trace-count-versus-total-work.md).
+
+
+## Bounded cold view construction still needs affordable proof work, October18
+
+The [RT21-export component step](../../experiments/rt-live/file-operations-analysis.md)
+raises the declared cold request capacity16→32,then two real KVM manager loads
+exhaust the unchanged1,000,000-instruction verifier budget: first nested
+duplicate scans,then a hash-indexed path-dependent compaction loop. The final
+runtime uses separate hash domains for both complete input sets and stock
+bpf_loop for compaction. Its callback processes every supplied update or
+returns the error before publication;count and destination bounds remain
+explicit. Six actual loads admit at56,389 instructions. Twelve duplicate and
+invalid-native controls still refuse;five new file exports run in both task
+views and BusyBox callers witness48 of their entries. This is a bounded runtime
+protocol,not a cap on Linux source work or a private verifier analysis. The
+source implementation remains in task_views.bpf.c;ordinary calls never consult
+its scratch maps. The actual failed sources/logs and final native comparison
+are retained;no new latency or general loop theorem follows from these counts.

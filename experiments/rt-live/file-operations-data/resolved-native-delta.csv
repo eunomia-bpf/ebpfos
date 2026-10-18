@@ -1,0 +1,6 @@
+function,set_functions,set_flags,native_btf_id,kfunc_flags
+do_fsync,5,1,55627,96
+ksys_fallocate,5,1,63037,96
+ksys_fchown,5,1,63038,96
+ksys_sync_file_range,5,1,63039,96
+ksys_ftruncate,5,1,63048,96

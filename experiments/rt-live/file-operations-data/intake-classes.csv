@@ -1,0 +1,5 @@
+scope,link_class,count
+six independently admitted VFS syscall arrivals,linked,5
+six independently admitted VFS syscall arrivals,missing_native_entry,1
+six independently admitted VFS syscall arrivals,entry_check,0
+six independently admitted VFS syscall arrivals,runtime_refusal,0
