@@ -171,12 +171,16 @@ bpf_get_func_ip_tracing,8001,kernel-src/kernel/trace/bpf_trace.c,False,False,Fal
 bpf_get_func_ip_uprobe_multi,8005,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,RT-gap-reserved-01
 bpf_iter_map_show_fdinfo,9137,kernel-src/kernel/bpf/map_iter.c,False,False,False,other module,P-variadic-bulk-20261018
 bpf_iter_task_new,9147,kernel-src/kernel/bpf/task_iter.c,False,False,False,other module,WK-entry-fresh-sites
+bpf_kprobe_multi_link_attach,8035,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,WK-entry-reserved-source
 bpf_map_offload_map_free,8524,kernel-src/include/linux/bpf.h,False,False,False,other module,RT-gap-reserved-01
 bpf_map_offload_map_mem_usage,8526,kernel-src/include/linux/bpf.h,False,False,False,other module,RT-gap-reserved-01
 bpf_put_raw_tracepoint,8031,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,RT-gap-reserved-01
 bpf_ringbuf_query,9404,kernel-src/kernel/bpf/ringbuf.c,False,False,False,other module,RT-gap-reserved-01
 bpf_session_is_return,7945,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,RT-gap-reserved-01
+bpf_sock_convert_ctx_access,9490,kernel-src/include/linux/bpf.h,False,False,False,other module,WK-entry-reserved-source
 bpf_task_pt_regs,7996,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,RT-gap-reserved-01
+bpf_tcp_sock_convert_ctx_access,9488,kernel-src/include/linux/bpf.h,False,False,False,other module,WK-entry-reserved-source
+bpf_xdp_sock_convert_ctx_access,9489,kernel-src/include/linux/bpf.h,False,False,False,other module,WK-entry-reserved-source
 branch_type_fused,236,kernel-src/arch/x86/events/utils.c,False,False,False,other module,P-binding-class-20261018
 bringup_hibernate_cpu,2907,kernel-src/kernel/cpu.c,False,False,False,other module,P-variadic-bulk-20261018
 build_open_flags,12790,kernel-src/fs/open.c,False,True,False,other module,RT-gap-reserved-01
@@ -491,6 +495,8 @@ queue_work_on,3424,kernel-src/kernel/workqueue.c,False,False,False,other module,
 ramfs_show_options,15000,kernel-src/fs/ramfs/inode.c,False,False,False,other module,P-variadic-bulk-20261018
 random_online_cpu,18430,kernel-src/drivers/char/random.c,False,False,False,other module,RT-gap-batch-05
 random_prepare_cpu,18426,kernel-src/drivers/char/random.c,False,False,False,other module,RT-gap-batch-05
+raw_tp_prog_is_valid_access,8051,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,WK-entry-reserved-source
+raw_tp_writable_prog_is_valid_access,8053,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,WK-entry-reserved-source
 rb_cpu_sync,7138,kernel-src/kernel/trace/ring_buffer.c,False,False,False,other module,RT-gap-reserved-02
 rbm_stop,7115,kernel-src/kernel/trace/ring_buffer.c,False,False,False,other module,RT-gap-reserved-02
 rcu_accelerate_cbs,5824,kernel-src/kernel/rcu/tree.c,False,False,True,other module,P-binding-class-20261018
@@ -614,6 +620,7 @@ timer_shutdown,6306,kernel-src/kernel/time/timer.c,False,False,False,other modul
 topology_is_visible,18957,kernel-src/drivers/base/topology.c,False,False,False,other module,RT-gap-batch-06
 topology_set_cpu_scale,18975,kernel-src/drivers/base/topology.c,False,False,False,other module,RT-gap-batch-06
 total_mapping_size,14450,kernel-src/fs/binfmt_elf.c,False,True,False,other module,WK-ready-entry-round4
+tp_prog_is_valid_access,8050,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,WK-entry-reserved-source
 tp_rcu_cond_sync,6811,kernel-src/kernel/tracepoint.c,False,False,False,other module,WK-entry-arrivals
 trace_array_get,7183,kernel-src/kernel/trace/trace.c,False,False,False,other module,RT-gap-reserved-03
 trace_array_put,7166,kernel-src/kernel/trace/trace.c,False,False,False,other module,RT-gap-reserved-03

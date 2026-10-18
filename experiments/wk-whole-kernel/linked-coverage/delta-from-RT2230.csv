@@ -226,6 +226,7 @@ addition,bpf_get_func_ip_tracing,False,False,False,RT-gap-reserved-01,former RT2
 addition,bpf_get_func_ip_uprobe_multi,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_iter_map_show_fdinfo,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
 addition,bpf_iter_task_new,False,False,False,WK-entry-fresh-sites,former RT2230 headline
+addition,bpf_kprobe_multi_link_attach,False,False,False,WK-entry-reserved-source,former RT2230 headline
 addition,bpf_map_offload_map_free,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_map_offload_map_mem_usage,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_map_put_with_uref,False,False,False,RT-batch-38,former RT2230 headline
@@ -233,8 +234,11 @@ addition,bpf_map_sum_elem_count,False,False,False,RT-batch-38,former RT2230 head
 addition,bpf_put_raw_tracepoint,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_ringbuf_query,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_session_is_return,False,False,False,RT-gap-reserved-01,former RT2230 headline
+addition,bpf_sock_convert_ctx_access,False,False,False,WK-entry-reserved-source,former RT2230 headline
 addition,bpf_task_pt_regs,False,False,False,RT-gap-reserved-01,former RT2230 headline
+addition,bpf_tcp_sock_convert_ctx_access,False,False,False,WK-entry-reserved-source,former RT2230 headline
 addition,bpf_user_rnd_u32,False,False,False,RT-batch-38,former RT2230 headline
+addition,bpf_xdp_sock_convert_ctx_access,False,False,False,WK-entry-reserved-source,former RT2230 headline
 addition,branch_type_fused,False,False,False,P-binding-class-20261018,former RT2230 headline
 addition,bringup_hibernate_cpu,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
 addition,build_open_flags,False,True,False,RT-gap-reserved-01,former RT2230 headline
@@ -693,6 +697,8 @@ addition,queue_work_on,False,False,False,P-binding-class-20261018,former RT2230 
 addition,ramfs_show_options,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
 addition,random_online_cpu,False,False,False,RT-gap-batch-05,former RT2230 headline
 addition,random_prepare_cpu,False,False,False,RT-gap-batch-05,former RT2230 headline
+addition,raw_tp_prog_is_valid_access,False,False,False,WK-entry-reserved-source,former RT2230 headline
+addition,raw_tp_writable_prog_is_valid_access,False,False,False,WK-entry-reserved-source,former RT2230 headline
 addition,rb_cpu_sync,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,rbm_stop,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,rcu_accelerate_cbs,False,False,True,P-binding-class-20261018,former RT2230 headline
@@ -863,6 +869,7 @@ addition,timer_shutdown_sync,False,False,False,RT-batch-38,former RT2230 headlin
 addition,topology_is_visible,False,False,False,RT-gap-batch-06,former RT2230 headline
 addition,topology_set_cpu_scale,False,False,False,RT-gap-batch-06,former RT2230 headline
 addition,total_mapping_size,False,True,False,WK-ready-entry-round4,former RT2230 headline
+addition,tp_prog_is_valid_access,False,False,False,WK-entry-reserved-source,former RT2230 headline
 addition,tp_rcu_cond_sync,False,False,False,WK-entry-arrivals,former RT2230 headline
 addition,trace_array_get,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,trace_array_put,False,False,False,RT-gap-reserved-03,former RT2230 headline

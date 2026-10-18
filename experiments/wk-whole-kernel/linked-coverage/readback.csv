@@ -191,6 +191,12 @@ WK-entry-inline-source,decoded_nonzero_targets,24
 WK-entry-inline-source,controller_errors,0
 WK-entry-inline-source,normal_restored,3
 WK-entry-inline-source,failure_restored,3
+WK-entry-reserved-source,functions,7
+WK-entry-reserved-source,entry_byte_checks,70
+WK-entry-reserved-source,decoded_nonzero_targets,56
+WK-entry-reserved-source,controller_errors,0
+WK-entry-reserved-source,normal_restored,7
+WK-entry-reserved-source,failure_restored,7
 WK-image-registration,functions,1
 WK-image-registration,entry_byte_checks,10
 WK-image-registration,decoded_nonzero_targets,8

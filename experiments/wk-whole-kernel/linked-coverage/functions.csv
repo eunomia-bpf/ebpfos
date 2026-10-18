@@ -1129,6 +1129,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2686,bpf_jit_supports_timed_may_goto,arch/x86/net,kernel-src/arch/x86/net/bpf_jit_comp.c,False,False,False,False,RT-batch-38
 8359,bpf_jit_uncharge_modmem,kernel/bpf,kernel-src/kernel/bpf/core.c,False,False,False,False,RT-batch-38
 9080,bpf_jmp_offset,kernel/bpf,kernel-src/kernel/bpf/liveness.c,False,False,False,False,RT-batch-38
+8035,bpf_kprobe_multi_link_attach,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,WK-entry-reserved-source
 8972,bpf_ktime_get_boot_ns,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,False,RT-batch-38
 8971,bpf_ktime_get_ns,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,False,RT-batch-38
 8973,bpf_ktime_get_tai_ns,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,False,RT-batch-38
@@ -1159,18 +1160,21 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 8901,bpf_rcu_read_unlock,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,False,RT-batch-38
 9404,bpf_ringbuf_query,kernel/bpf,kernel-src/kernel/bpf/ringbuf.c,False,False,False,False,RT-gap-reserved-01
 7945,bpf_session_is_return,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,RT-gap-reserved-01
+9490,bpf_sock_convert_ctx_access,kernel/bpf,kernel-src/include/linux/bpf.h,False,False,False,False,WK-entry-reserved-source
 9835,bpf_stream_stage_init,kernel/bpf,kernel-src/kernel/bpf/stream.c,False,False,False,False,RT-batch-38
 9932,bpf_struct_ops_map_alloc_check,kernel/bpf,kernel-src/kernel/bpf/bpf_struct_ops.c,False,False,False,False,RT-batch-38
 9940,bpf_struct_ops_map_mem_usage,kernel/bpf,kernel-src/kernel/bpf/bpf_struct_ops.c,False,False,False,False,RT-batch-38
 9916,bpf_struct_ops_supported,kernel/bpf,kernel-src/kernel/bpf/bpf_struct_ops.c,False,False,False,False,RT-batch-38
 7996,bpf_task_pt_regs,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,RT-gap-reserved-01
 8923,bpf_task_release,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,False,RT-batch-38
+9488,bpf_tcp_sock_convert_ctx_access,kernel/bpf,kernel-src/include/linux/bpf.h,False,False,False,False,WK-entry-reserved-source
 8984,bpf_this_cpu_ptr,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,False,RT-batch-38
 9075,bpf_token_allow_cmd,kernel/bpf,kernel-src/kernel/bpf/token.c,False,False,False,False,RT-batch-38
 9076,bpf_token_allow_map_type,kernel/bpf,kernel-src/kernel/bpf/token.c,False,False,False,False,RT-batch-38
 9067,bpf_token_inc,kernel/bpf,kernel-src/kernel/bpf/token.c,False,False,False,False,RT-batch-38
 8388,bpf_user_rnd_u32,kernel/bpf,kernel-src/kernel/bpf/core.c,False,False,False,False,RT-batch-38
 9064,bpf_vlog_alignment,kernel/bpf,kernel-src/kernel/bpf/log.c,False,False,False,False,RT-batch-38
+9489,bpf_xdp_sock_convert_ctx_access,kernel/bpf,kernel-src/include/linux/bpf.h,False,False,False,False,WK-entry-reserved-source
 13065,bprm_stack_limits,fs,kernel-src/fs/exec.c,False,True,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 2312,branch_emulate_op,arch/x86/kernel,kernel-src/arch/x86/kernel/uprobes.c,False,False,False,False,RT-batch-38
 2313,branch_post_xol_op,arch/x86/kernel,kernel-src/arch/x86/kernel/uprobes.c,False,False,False,False,RT-batch-38
@@ -2492,6 +2496,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6145,raw_irqentry_exit_cond_resched,kernel/entry,kernel-src/kernel/entry/common.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4358,raw_spin_rq_lock_nested,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4359,raw_spin_rq_trylock,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+8051,raw_tp_prog_is_valid_access,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,WK-entry-reserved-source
+8053,raw_tp_writable_prog_is_valid_access,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,WK-entry-reserved-source
 7138,rb_cpu_sync,kernel/trace,kernel-src/kernel/trace/ring_buffer.c,False,False,False,False,RT-gap-reserved-02
 7115,rbm_stop,kernel/trace,kernel-src/kernel/trace/ring_buffer.c,False,False,False,False,RT-gap-reserved-02
 5824,rcu_accelerate_cbs,kernel/rcu,kernel-src/kernel/rcu/tree.c,False,False,True,False,P-binding-class-20261018
@@ -2916,6 +2922,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 19399,touchscreen_report_pos,drivers/input,kernel-src/drivers/input/touchscreen.c,False,False,False,False,RT-batch-38
 19398,touchscreen_set_mt_pos,drivers/input,kernel-src/drivers/input/touchscreen.c,False,False,False,False,RT-batch-38
 10410,tp_perf_event_destroy,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38
+8050,tp_prog_is_valid_access,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,WK-entry-reserved-source
 6811,tp_rcu_cond_sync,kernel,kernel-src/kernel/tracepoint.c,False,False,False,False,WK-entry-arrivals
 6810,tp_stub_func,kernel,kernel-src/kernel/tracepoint.c,False,False,False,False,RT-batch-38
 7183,trace_array_get,kernel/trace,kernel-src/kernel/trace/trace.c,False,False,False,False,RT-gap-reserved-03
