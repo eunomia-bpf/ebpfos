@@ -215,3 +215,47 @@ files/102166528 allocated bytes;all59 retained paths remain
 identical and2 ZIPs pass CRC.
 [Cleanup](link-gap-data/batch-04/cleanup.csv),
 [retained inputs](link-gap-data/batch-04/retained.csv).
+
+
+## batch-03-cost: 15 more scoped links
+
+The cut offers15,retains0 entry/preparation checks
+and0 runtime refusals,and links15 in both switched KVM arms.
+All15 restore;150 matching target-byte checks and errors0. Complete
+BusyBox bodies match native:2 native,17 normal
+(2 after final publication),13 forced. The forced
+25-byte tail receives no complete-body credit.
+[Functions](link-gap-data/batch-03-cost/functions.csv),
+[outcomes](link-gap-data/batch-03-cost/link-outcomes.csv),
+[arms](link-gap-data/batch-03-cost/arms.csv),
+[workload](link-gap-data/batch-03-cost/workload.csv).
+
+Frozen-stage cumulative union:2671;current named ledger:2,697,
+including concurrent lane additions. This is a distinct scoped cohort;the
+common RT2,518 cohort remains unchanged. Automatic sampling:52 native spans,
+78 compiled instrumented spans across1 sampled functions; median/p99 distributions retained. Instrumented spans include callees and
+observer work;they do not isolate binding overhead.
+[Headline](link-gap-data/batch-03-cost/headline-current.csv),
+[cost distributions](link-gap-data/batch-03-cost/sampled-costs.csv),
+[scalar comparisons](link-gap-data/batch-03-cost/sampled-differentials.csv).
+Raw: `results/rt-link-gap-20261018-01/batch-03-cost/`;CRC-checked replay archives
+and accepted canonical triples remain.
+
+
+The cost replay adds **zero new names**. Its generic `--sample-linked-from`
+option chooses the measurement set from preceding successful bindings,without
+filtering publication or changing calls. The same15 canonical bodies load
+unchanged. A BusyBox sysfs workload toggles and restores every bus's existing
+drivers_autoprobe flag through ordinary writes/reads,with13 buses per complete
+body. There are52 native and78 compiled drivers_autoprobe_store spans:median
+210/245ns,p99 480/65,531ns (native/compiled). The compiled p99 is the maximum of
+only78 samples;these single-boot,unpaired,instrumented spans are not stable
+binding overhead or a few-nanosecond total-cost claim. Fourteen other roots
+remain unpriced. The forced arm has no compiled bus-store observations;its
+partial workload does not establish cancellation during a flag change.
+
+Batch04 also retains only two compiled lock_vector_lock spans:median1,070ns
+versus two native spans at640ns;p99 1,210/710ns. That tiny sample does not price
+all lock paths. Both measured distributions and every zero/failed attachment
+remain explicit. No function's unknown scalar/state differential becomes a
+pass. The standard complete-workload and binding restoration checks still pass.

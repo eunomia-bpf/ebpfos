@@ -48,6 +48,7 @@ def main():
  p.add_argument('--sample-history',type=Path,help='prior observed entry counts; default uses deterministic module sampling')
  p.add_argument('--sample-size',type=int,default=0,choices=range(0,17))
  p.add_argument('--sample-new',action='store_true',help='sample newly offered names across modules instead of repeatedly observing resident names')
+ p.add_argument('--sample-linked-from',type=Path,help='choose measurement candidates from a preceding linked-functions CSV; does not filter publication')
  p.add_argument('--count-only',action='store_true',help='use removable entry counters without timing or scalar observations')
  p.add_argument('--batch-size',type=int,default=128)
  p.add_argument('--runtime-failures',type=Path,help='actual failed differential versions; changed objects can be offered again')
@@ -94,6 +95,10 @@ def main():
  if a.sample_new:
   previous={r['function']for r in raw_snapshots[0]if r['status']=='emitted'}if len(raw_snapshots)>1 else set()
   arrivals=set(by_name)-previous
+ if a.sample_linked_from:
+  with a.sample_linked_from.open() as stream:
+   linked={r['function']for r in csv.DictReader(stream)if r.get('linked')in ['1','true','True']}
+  arrivals=(set(by_name)if arrivals is None else arrivals)&linked
  chosen=sample_functions(by_name,scores,a.sample_size,arrivals)
  plan=[dict(function=n,slot=i,result_bits=by_name[n]['site'].get('result_bits',0),scalar_differential=by_name[n]['site'].get('scalar_differential',False))for i,n in enumerate(chosen)]
  sample_plan=w/'sample-plan.json';sample_plan.write_text(json.dumps(plan));files['sample-plan.json']=sample_plan;packed(o/'sample-plan.json.gz',sample_plan.read_bytes())
