@@ -830,6 +830,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 255,amd_pmu_brs_add,arch/x86/events/amd,kernel-src/arch/x86/events/amd/../perf_event.h,False,False,False,False,RT-gap-reserved-01
 256,amd_pmu_brs_del,arch/x86/events/amd,kernel-src/arch/x86/events/amd/../perf_event.h,False,False,False,False,RT-gap-reserved-01
 251,amd_pmu_brs_sched_task,arch/x86/events/amd,kernel-src/arch/x86/events/amd/../perf_event.h,False,False,False,False,RT-gap-reserved-01
+286,amd_pmu_lbr_hw_config,arch/x86/events/amd,kernel-src/arch/x86/events/amd/lbr.c,False,False,False,False,WK-open-entry-wave
 252,amd_pmu_limit_period,arch/x86/events/amd,kernel-src/arch/x86/events/amd/core.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
 245,amd_pmu_test_overflow_status,arch/x86/events/amd,kernel-src/arch/x86/events/amd/core.c,False,False,False,False,RT-batch-38
 238,amd_pmu_test_overflow_topbit,arch/x86/events/amd,kernel-src/arch/x86/events/amd/core.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
@@ -1727,6 +1728,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 321,ibs_op_ldlat_is_visible,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-38
 318,ibs_op_rmtsocket_is_visible,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-38
 319,ibs_op_strmst_is_visible,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-38
+374,icl_set_topdown_event_period,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,WK-open-entry-wave
 4720,idle_cpu,kernel/sched,kernel-src/kernel/sched/syscalls.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 2756,idle_dummy,kernel,kernel-src/kernel/fork.c,False,False,False,False,RT-batch-38
 13567,iget_failed,fs,kernel-src/fs/bad_inode.c,False,True,False,False,P-live-prototype-bulk-20261018
@@ -1807,6 +1809,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 549,intel_pmu_pebs_disable_all,arch/x86/events/intel,kernel-src/arch/x86/events/intel/ds.c,False,False,False,False,RT-batch-38
 548,intel_pmu_pebs_enable_all,arch/x86/events/intel,kernel-src/arch/x86/events/intel/ds.c,False,False,False,False,RT-batch-38
 348,intel_pmu_save_and_restart,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-38
+598,intel_pmu_setup_lbr_filter,arch/x86/events/intel,kernel-src/arch/x86/events/intel/lbr.c,False,False,False,False,WK-open-entry-wave
 393,intel_pmu_v6_addr_offset,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-gap-reserved-02
 20129,intel_pstate_cpu_exit,drivers/cpufreq,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,False,RT-batch-38
 20123,intel_pstate_update_perf_limits,drivers/cpufreq,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,False,RT-batch-38
@@ -1835,6 +1838,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 5505,irq_chip_pm_get,kernel/irq,kernel-src/kernel/irq/chip.c,False,False,False,False,RT-batch-38
 5506,irq_chip_pm_put,kernel/irq,kernel-src/kernel/irq/chip.c,False,False,False,False,RT-batch-38
 5496,irq_disable,kernel/irq,kernel-src/kernel/irq/chip.c,False,False,False,False,RT-batch-38
+5561,irq_domain_associate_many,kernel/irq,kernel-src/kernel/irq/irqdomain.c,False,False,False,False,WK-open-entry-wave
 5539,irq_domain_reset_irq_data,kernel/irq,kernel-src/kernel/irq/irqdomain.c,False,False,False,False,RT-batch-38
 5536,irq_domain_translate_onecell,kernel/irq,kernel-src/kernel/irq/irqdomain.c,False,False,False,False,RT-batch-38
 5535,irq_domain_translate_twocell,kernel/irq,kernel-src/kernel/irq/irqdomain.c,False,False,False,False,RT-batch-38
@@ -1966,6 +1970,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1998,lapic_get_maxlvt,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,False,RT-batch-38
 2010,lapic_next_deadline,arch/x86,kernel-src/arch/x86/kernel/apic/apic.c,False,False,True,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 2011,lapic_next_event,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,False,RT-batch-38
+2014,lapic_timer_broadcast,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,False,WK-open-entry-wave
 2009,lapic_timer_shutdown,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,False,RT-batch-38
 582,lbr_from_signext_quirk_wr,arch/x86/events/intel,kernel-src/arch/x86/events/intel/lbr.c,False,False,False,False,RT-gap-reserved-02
 418,lbr_is_visible,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
@@ -2087,6 +2092,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4509,need_active_balance,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 12048,need_mlock_drain,mm,kernel-src/mm/mlock.c,False,False,False,False,RT-batch-38;WK-ready-entry-round2
 355,nhm_limit_period,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-38
+2162,nmi_raise_cpu_backtrace,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/hw_nmi.c,False,False,False,False,WK-open-entry-wave
 2532,nmi_uaccess_okay,arch/x86/mm,kernel-src/arch/x86/mm/tlb.c,False,False,False,False,RT-batch-38
 2786,no_blink,kernel,kernel-src/kernel/panic.c,False,False,False,False,RT-batch-38
 18299,no_serial_in,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,False,RT-batch-38
@@ -2344,6 +2350,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 18506,put_device,drivers/base,kernel-src/drivers/base/core.c,False,False,False,False,RT-batch-38
 13623,put_filesystem,fs,kernel-src/fs/filesystems.c,False,True,False,False,RT-batch-38
 4748,put_prev_task_idle,kernel/sched,kernel-src/kernel/sched/idle.c,True,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+3442,queue_delayed_work_on,kernel,kernel-src/kernel/workqueue.c,False,False,False,False,WK-open-entry-wave
 9383,queue_stack_map_alloc_check,kernel/bpf,kernel-src/kernel/bpf/queue_stack_maps.c,False,False,False,False,RT-gap-reserved-02
 9389,queue_stack_map_delete_elem,kernel/bpf,kernel-src/kernel/bpf/queue_stack_maps.c,False,False,False,False,RT-gap-reserved-02
 9386,queue_stack_map_get_next_key,kernel/bpf,kernel-src/kernel/bpf/queue_stack_maps.c,False,False,False,False,RT-gap-reserved-02
@@ -3040,10 +3047,13 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1015,x86_op_int_noop,arch/x86/kernel,kernel-src/arch/x86/kernel/x86_init.c,False,False,False,False,RT-batch-38
 618,x86_perf_get_lbr,arch/x86/events/intel,kernel-src/arch/x86/events/intel/lbr.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
 213,x86_perf_rdpmc_index,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,RT-batch-38
+187,x86_pmu_aux_output_match,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,WK-open-entry-wave
+189,x86_pmu_check_period,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,WK-open-entry-wave
 166,x86_pmu_dead_cpu,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
 173,x86_pmu_disable,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
 168,x86_pmu_dying_cpu,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
 185,x86_pmu_event_idx,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,RT-batch-38
+204,x86_pmu_extra_regs,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,WK-open-entry-wave
 197,x86_pmu_max_precise,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
 165,x86_pmu_prepare_cpu,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
 181,x86_pmu_read,arch/x86/events,kernel-src/arch/x86/events/core.c,False,False,False,False,RT-batch-38

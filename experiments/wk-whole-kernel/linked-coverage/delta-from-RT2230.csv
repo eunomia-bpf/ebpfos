@@ -136,6 +136,7 @@ addition,amd_e400_c1e_apic_setup,False,False,False,P-variadic-bulk-20261018,form
 addition,amd_pmu_brs_add,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,amd_pmu_brs_del,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,amd_pmu_brs_sched_task,False,False,False,RT-gap-reserved-01,former RT2230 headline
+addition,amd_pmu_lbr_hw_config,False,False,False,WK-open-entry-wave,former RT2230 headline
 addition,amd_pmu_limit_period,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,amd_pmu_test_overflow_topbit,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,amd_pmu_v2_enable_event,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
@@ -372,6 +373,7 @@ addition,i8042_pnp_exit,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost,f
 addition,i8042_toggle_aux,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost,former RT2230 headline
 addition,i8042_unlock_chip,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost,former RT2230 headline
 addition,i8259A_irq_pending,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost,former RT2230 headline
+addition,icl_set_topdown_event_period,False,False,False,WK-open-entry-wave,former RT2230 headline
 addition,iget_failed,False,True,False,P-live-prototype-bulk-20261018,former RT2230 headline
 addition,ihold,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,in_lock_functions,False,False,False,RT-gap-reserved-02,former RT2230 headline
@@ -397,11 +399,13 @@ addition,intel_pmu_large_pebs_flags,False,False,False,RT-batch-38;U-field-storag
 addition,intel_pmu_lbr_reset,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,intel_pmu_lbr_reset_32,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,intel_pmu_lbr_reset_64,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
+addition,intel_pmu_setup_lbr_filter,False,False,False,WK-open-entry-wave,former RT2230 headline
 addition,intel_pmu_v6_addr_offset,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,ioport_unmap,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,iov_iter_single_seg_count,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,iput_not_last,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,irq_calc_affinity_vectors,False,False,False,RT-batch-38,former RT2230 headline
+addition,irq_domain_associate_many,False,False,False,WK-open-entry-wave,former RT2230 headline
 addition,irq_domain_reset_irq_data,False,False,False,RT-batch-38,former RT2230 headline
 addition,irq_free_descs,False,False,False,RT-batch-38,former RT2230 headline
 addition,irq_lock_sparse,False,False,False,RT-batch-38,former RT2230 headline
@@ -443,6 +447,7 @@ addition,ktime_get_real,False,False,False,RT-gap-reserved-02,former RT2230 headl
 addition,ktime_get_real_ns,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,ktime_get_tai_fast_ns,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,l_stop,False,False,False,RT-gap-reserved-02,former RT2230 headline
+addition,lapic_timer_broadcast,False,False,False,WK-open-entry-wave,former RT2230 headline
 addition,lbr_from_signext_quirk_wr,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,lbr_is_visible,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,legacy_pm_power_off,False,False,False,RT-batch-38,former RT2230 headline
@@ -489,6 +494,7 @@ addition,native_sched_clock_from_tsc,False,False,False,RT-gap-reserved-02,former
 addition,native_write_cr0,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,native_write_cr4,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,need_mlock_drain,False,False,False,RT-batch-38;WK-ready-entry-round2,former RT2230 headline
+addition,nmi_raise_cpu_backtrace,False,False,False,WK-open-entry-wave,former RT2230 headline
 addition,node_dirty_ok,False,False,False,RT-batch-38,former RT2230 headline
 addition,noirqdebug_setup,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
 addition,noop_dirty_folio,False,False,False,RT-batch-38,former RT2230 headline
@@ -556,6 +562,7 @@ addition,profile_class_registered,False,False,False,RT-gap-batch-05,former RT223
 addition,propagation_would_overmount,False,True,False,WK-ready-entry-round7,former RT2230 headline
 addition,ps2pp_attr_set_smartscroll,False,False,False,RT-gap-batch-05,former RT2230 headline
 addition,pty_show_fdinfo,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
+addition,queue_delayed_work_on,False,False,False,WK-open-entry-wave,former RT2230 headline
 addition,queue_stack_map_alloc_check,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,queue_stack_map_delete_elem,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,queue_stack_map_get_next_key,False,False,False,RT-gap-reserved-02,former RT2230 headline
@@ -834,9 +841,12 @@ addition,watchdog_check_skew_remote,False,False,False,RT-batch-38,former RT2230 
 addition,write_iter_null,False,False,False,RT-gap-batch-06,former RT2230 headline
 addition,x86_init_rdrand,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
 addition,x86_perf_get_lbr,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
+addition,x86_pmu_aux_output_match,False,False,False,WK-open-entry-wave,former RT2230 headline
+addition,x86_pmu_check_period,False,False,False,WK-open-entry-wave,former RT2230 headline
 addition,x86_pmu_dead_cpu,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,x86_pmu_disable,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,x86_pmu_dying_cpu,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
+addition,x86_pmu_extra_regs,False,False,False,WK-open-entry-wave,former RT2230 headline
 addition,x86_pmu_max_precise,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,x86_pmu_prepare_cpu,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,x86_pmu_starting_cpu,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline

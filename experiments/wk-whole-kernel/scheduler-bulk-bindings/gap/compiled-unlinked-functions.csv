@@ -204,7 +204,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4084,dequeue_pushable_dl_task,1,rejected,-13,other: pointer store: destination is not writable,76,76,U / V,,,
 4035,dequeue_pushable_task,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,25,25,U / V,,,
 4037,dequeue_rt_stack,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',191,191,U / V,,,
-3793,dequeue_task,1,admitted,0,,,,,,,
+3793,dequeue_task,1,admitted,0,,,,,native_entry: no entry trace site,RT,results/wk-open-entry-wave-20261018T053922Z/entry/prepare
 4167,dequeue_task_idle,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,37,P / V,,,
 4010,dequeue_task_rt,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,15,U / V,,,
 4344,destroy_sched_domain,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,U / V,,,
