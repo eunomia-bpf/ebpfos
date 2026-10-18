@@ -14,6 +14,8 @@ atomic_notifier_call_chain,10,P
 kstrtobool,10,P
 console_unlock,9,P
 swiotlb_bounce,9,P
+__bpf_dynptr_write,8,P
+bpf_dynptr_slice_rdwr,8,P
 nbcon_get_cpu_emergency_nesting,8,P
 rb_event_length,8,P
 trace_create_file,8,P
@@ -89,6 +91,7 @@ intel_pmu_disable_bts,4,P
 intel_pmu_lbr_reset,4,P
 nbcon_kthreads_wake,4,P
 perf_aux_output_begin,4,P
+perf_event_output,4,P
 rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
 release_pebs_buffer,4,P
@@ -128,8 +131,10 @@ amd_pmu_v2_enable_all,3,P
 apic_smt_update,3,P
 apic_soft_disable,3,P
 assign_vector_locked,3,P
+bpf_send_signal_common,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
+copy_from_user_nofault,3,P
 copy_uabi_to_xstate,3,P
 cpu_latency_qos_apply,3,P
 cpudl_clear,3,P
@@ -276,6 +281,7 @@ __ww_mutex_wound,2,P
 __x86_pmu_enable_event.422,2,P
 __xstate_dump_leaves,2,P
 _set_pages_array,2,P
+access_process_vm,2,P
 add_tracer_options,2,P
 alarmtimer_enqueue,2,P
 allocate_cmdlines_buffer,2,P
@@ -459,7 +465,7 @@ page_fault_oops,2,P
 parse_omr_data_source,2,P
 pebs_update_state,2,P
 perf_allow_kernel,2,P
-perf_event_output,2,P
+perf_event_read_local,2,P
 perf_ibs_pmu_init,2,P
 perf_pmu_register,2,P
 perf_sample_event_took,2,P
@@ -585,7 +591,6 @@ __add_preferred_console,1,P
 __apic_intr_mode_select,1,P
 __bad_area,1,P
 __bpf_arch_ibpb,1,P
-__bpf_dynptr_write,1,P
 __checkparam_dl,1,P
 __control_devkmsg,1,P
 __cpa_addr,1,P
@@ -695,7 +700,6 @@ __x64_sys_getcpu,1,P
 __x64_sys_gettimeofday,1,P
 __xfd_enable_feature,1,P
 _load_microcode_amd,1,P
-access_process_vm,1,P
 account_guest_time,1,P
 account_system_time,1,P
 acpi_locate_initial_tables,1,P
@@ -747,10 +751,14 @@ async_schedule_node_domain,1,P
 bad_area_access_error,1,P
 boot_params_ksysfs_init,1,P
 bp_init_aperfmperf,1,P
-bpf_dynptr_slice_rdwr,1,P
+bpf_btf_printf_prepare,1,P
+bpf_get_btf_vmlinux,1,P
 bpf_iter_run_prog,1,P
 bpf_prog_pack_alloc,1,P
 bpf_task_storage_free,1,P
+bpf_trace_kfuncs_init,1,P
+btf_seq_show,1,P
+btf_type_show,1,P
 bts_buffer_free_aux,1,P
 bts_buffer_setup_aux,1,P
 bts_event_add,1,P
@@ -798,7 +806,9 @@ cond_tick_broadcast_exit,1,P
 console_call_setup,1,P
 construct_ioapic_table,1,P
 copy_bootdata,1,P
+copy_remote_vm_str,1,P
 copy_siginfo_from_user,1,P
+copy_to_user_nofault,1,P
 cppc_get_reg_val,1,P
 cpu_detect,1,P
 cpu_detect_cache_sizes,1,P
@@ -876,6 +886,7 @@ dma_direct_sync_sg_for_cpu,1,P
 dma_direct_sync_sg_for_device,1,P
 dma_mmap_pages,1,P
 dmam_match,1,P
+do_bpf_send_signal,1,P
 do_futex,1,P
 do_initcalls,1,P
 do_int3,1,P
@@ -1307,6 +1318,7 @@ regex_match_front,1,P
 regex_match_full,1,P
 regex_match_glob,1,P
 regex_match_middle,1,P
+register_btf_kfunc_id_set,1,P
 register_pidns_sysctls,1,P
 register_tracer,1,P
 register_trigger_enable_disable_cmds,1,P
@@ -1366,6 +1378,7 @@ sched_init_granularity,1,P
 sched_set_stop_task,1,P
 sched_setaffinity,1,P
 select_comparison_fn,1,P
+send_signal_irq_work_init,1,P
 send_sigtrap,1,P
 seq_buf_hex_dump,1,P
 seq_buf_path,1,P
