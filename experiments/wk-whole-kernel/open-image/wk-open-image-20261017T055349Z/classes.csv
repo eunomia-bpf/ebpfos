@@ -1,20 +1,20 @@
 cause,functions,owner
-native-boundary,1938,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1772,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1694,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1531,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,826,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,810,V
-ownership: # must be referenced or trusted,797,U
-pointer_provenance: # invalid mem access 'scalar',380,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),266,V
+native-boundary,1948,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1778,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1698,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1547,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,827,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,811,V
+ownership: # must be referenced or trusted,803,U
+pointer_provenance: # invalid mem access 'scalar',386,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),267,V
 other: pointer store: destination is not writable,196,V
 codegen: unsupported argument ABI,167,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",154,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",155,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",127,V
 other: # type=scalar expected=fp,122,V
 unresolved_symbol: unresolved extern or call binding,118,P
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,105,U
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,106,U
 memory_bounds: access beyond BTF type bounds,104,V
 btf_metadata: pointer store: stored value is not a BTF pointer,98,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",97,V
@@ -72,13 +72,13 @@ call_structure: recursive call,9,SC
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,9,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",9,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",9,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),8,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),8,V
 assembly: typed CPU/context storage binding required,7,U
 loop_bound: infinite loop detected at insn #,7,U
 no_diagnostic,7,V
 "offset_bounds: # unbounded memory access, make sure to bounds check any such access",7,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,7,V
-return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),7,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),7,V
 other: cannot access ptr member name with moff # in struct bus_type with off # size #,6,V
 "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",6,V

@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+18000,vc_font_size,1,admitted,0,,,
+18001,vc_font_pitch,1,admitted,0,,,
+18002,update_region,0,not_compiled,,native-boundary,,V
+18003,hide_cursor,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18004,do_update_region,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',36,V
+18005,set_cursor,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18006,add_softcursor,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,V
+18007,unregister_vt_notifier,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+18008,screen_pos,1,admitted,0,,,
+18009,screen_glyph_unicode,1,admitted,0,,,
+18010,screen_glyph,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',14,V
+18011,register_vt_notifier,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+18012,redraw_screen,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18013,set_origin,1,admitted,0,,,
+18014,update_attr.21798,0,not_compiled,,native-boundary,,V
+18015,clear_buffer_attributes,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',68,V
+18016,build_attr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',49,V
+18017,give_up_console,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18018,do_unregister_con_driver,1,rejected,-22,ownership: # must be referenced or trusted,46,U
+18019,con_driver_unregister_callback,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18020,do_unblank_screen,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18021,blank_screen_t,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+18022,console_callback,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+18023,poke_blanked_console,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+18024,do_blank_screen,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+18025,do_take_over_console,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18026,visual_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18027,show_name,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18028,show_bind,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18029,store_bind,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18030,con_is_visible,1,admitted,0,,,
+18031,con_is_bound,1,admitted,0,,,
+18032,con_debug_leave,1,admitted,0,,,
+18033,con_debug_enter,1,admitted,0,,,
+18034,__vc_resize,0,not_compiled,,native-boundary,,V
+18035,vc_do_resize,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18036,vc_uniscr_alloc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,V
+18037,vc_uniscr_copy_area,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',98,V
+18038,gotoxy,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,43,U
+18039,__initstub__kmod_vt__445_4645_vtconsole_class_init2,0,not_compiled,,native-boundary,,V
+18040,vtconsole_class_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18041,__initstub__kmod_vt__426_3909_con_initcon,0,not_compiled,,native-boundary,,V
+18042,con_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18043,vc_init,0,not_compiled,,native-boundary,,V
+18044,csi_J,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18045,vt_console_print,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18046,vt_console_device,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),19,V
+18047,unblank_screen,0,not_compiled,,native-boundary,,V
+18048,vt_console_setup,1,admitted,0,,,
+18049,lf,0,not_compiled,,native-boundary,,V
+18050,con_scroll,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18051,juggle_array,0,not_compiled,,native-boundary,,V
+18052,reset_terminal,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18053,schedule_console_callback,1,rejected,-22,ownership: # must be referenced or trusted,11,U
+18054,vc_uniscr_check,0,not_compiled,,native-boundary,,V
+18055,vc_uniscr_copy_line,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+18056,invert_screen,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18057,complement_pos,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18058,vc_cons_allocated,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",22,V
+18059,vc_allocate,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18060,vc_port_destruct,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18061,vc_deallocate,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18062,scrollback,1,rejected,-22,ownership: # must be referenced or trusted,22,U
+18063,scrollfront,1,rejected,-22,ownership: # must be referenced or trusted,26,U
