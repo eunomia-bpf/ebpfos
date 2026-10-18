@@ -1,0 +1,3 @@
+command,tests,result,scope
+python3 -m unittest discover -s experiments/wk-whole-kernel -p test_linked_coverage.py -v,23,pass,"summary of actual completed host controls; diagnostics,not KVM execution"
+/usr/bin/python3 -m unittest test_linked_coverage.LaneUnion.test_file_cost_excludes_observer_prices_and_requires_all_three_witnesses -v,1,pass,after exact expected-entry column rename; missing witness/counter-price controls

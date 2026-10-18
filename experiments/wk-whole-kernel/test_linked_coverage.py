@@ -5,6 +5,18 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_file_cost_excludes_observer_prices_and_requires_all_three_witnesses(self):
+        source=coverage.ROOT/'experiments/eval/named-file-costs'
+        self.assertIn('1.009–1.052× syscall windows',coverage.named_file_call_cost(source))
+        for file,key,value in [('engagement.csv','actual_compiled_entries','0'),
+                               ('window-contrasts.csv','arm','counted')]:
+            with self.subTest(file=file),tempfile.TemporaryDirectory()as d:
+                root=Path(d)/'data';shutil.copytree(source,root)
+                data=coverage.rows(root/file)
+                next(r for r in data if file=='engagement.csv'or(r['arm']=='priced'and r['workload']=='read_null'))[key]=value
+                coverage.write(root/file,data)
+                with self.assertRaises(AssertionError):coverage.named_file_call_cost(root)
+
     def test_kernel_call_measurement_requires_real_targets_and_compiled_counts(self):
         source=coverage.ROOT/'experiments/eval/kernel-call-costs'
         ff,metrics=coverage.checked_kernel_measurement(source)

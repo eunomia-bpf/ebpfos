@@ -1,5 +1,14 @@
 # Shared disk filled with duplicate inputs and raw runs
 
+The [October18 file-cost intake](../../experiments/eval/named-file-costs/analysis.md)
+stops before KVM when its producer retires pushed scratch just before intake.
+A previously observed path is not a retained input. Preserve the actual small
+derived consumer inputs before use;borrow canonical IR/BTF/images in place.
+If scratch is gone,rebuild the minimal named source scope rather than waiting
+for the producer or claiming an archived payload still exists. The original
+FileNotFoundError andsubsequent three-leaf rebuild attempts remain in
+`results/wk-named-file-costs-20261018T140548Z/`.
+
 SCH's [file-loop retirement/CSVs](../../experiments/sch-file-link/global-bounds-20261016/analysis.md)
 initially sums `Path.stat().st_blocks` over file paths, following source-unit
 aliases and counting their targets again. Its earlier1.69GB core cleanup

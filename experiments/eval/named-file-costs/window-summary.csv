@@ -1,0 +1,49 @@
+arm,workload,phase,linked,windows,median_ns_per_unit,min_ns_per_unit,max_ns_per_unit,scope
+counted,read_null,0,0,16,71.17950439453125,68.97119140625,78.76513671875,complete syscall window mean
+counted,read_null,1,1,16,103.678466796875,100.0120849609375,113.9368896484375,complete syscall window mean
+counted,read_null,2,0,16,71.213134765625,68.8260498046875,84.9530029296875,complete syscall window mean
+counted,write_full,0,0,16,79.92547607421875,77.01220703125,87.932861328125,complete syscall window mean
+counted,write_full,1,1,16,114.0888671875,109.034423828125,157.077392578125,complete syscall window mean
+counted,write_full,2,0,16,80.55718994140625,78.0302734375,87.7509765625,complete syscall window mean
+counted,write_null,0,0,16,75.013916015625,72.7615966796875,85.9931640625,complete syscall window mean
+counted,write_null,1,1,16,109.549560546875,103.33349609375,138.1402587890625,complete syscall window mean
+counted,write_null,2,0,16,74.847900390625,72.6138916015625,82.8399658203125,complete syscall window mean
+counted,dd,0,0,16,594.38818359375,571.2724609375,1250.35986328125,complete BusyBox dd fork/exec/wait per4096-byte output block
+counted,dd,1,1,16,642.85595703125,608.42626953125,1016.04296875,complete BusyBox dd fork/exec/wait per4096-byte output block
+counted,dd,2,0,16,600.96337890625,573.79736328125,1639.64599609375,complete BusyBox dd fork/exec/wait per4096-byte output block
+native-after,read_null,0,0,16,73.2156982421875,71.560302734375,231.40625,complete syscall window mean
+native-after,read_null,1,0,16,73.21075439453125,71.07568359375,83.544189453125,complete syscall window mean
+native-after,read_null,2,0,16,72.9166259765625,70.97802734375,80.231201171875,complete syscall window mean
+native-after,write_full,0,0,16,105.1279296875,104.325927734375,122.4403076171875,complete syscall window mean
+native-after,write_full,1,0,16,105.52044677734375,103.735107421875,114.283447265625,complete syscall window mean
+native-after,write_full,2,0,16,105.65350341796875,102.809814453125,113.8585205078125,complete syscall window mean
+native-after,write_null,0,0,16,93.9661865234375,91.10791015625,100.669921875,complete syscall window mean
+native-after,write_null,1,0,16,94.47705078125,90.9442138671875,99.5968017578125,complete syscall window mean
+native-after,write_null,2,0,16,94.9927978515625,90.9052734375,103.5006103515625,complete syscall window mean
+native-after,dd,0,0,16,587.495361328125,565.32421875,1323.76318359375,complete BusyBox dd fork/exec/wait per4096-byte output block
+native-after,dd,1,0,16,606.13818359375,572.1455078125,758.51220703125,complete BusyBox dd fork/exec/wait per4096-byte output block
+native-after,dd,2,0,16,581.1572265625,569.80224609375,1306.0966796875,complete BusyBox dd fork/exec/wait per4096-byte output block
+native-before,read_null,0,0,16,73.6954345703125,70.9305419921875,88.0841064453125,complete syscall window mean
+native-before,read_null,1,0,16,71.65185546875,71.0196533203125,83.30859375,complete syscall window mean
+native-before,read_null,2,0,16,73.81744384765625,71.42724609375,76.6240234375,complete syscall window mean
+native-before,write_full,0,0,16,85.01458740234375,81.45556640625,95.8748779296875,complete syscall window mean
+native-before,write_full,1,0,16,85.7720947265625,81.935302734375,94.8189697265625,complete syscall window mean
+native-before,write_full,2,0,16,85.58349609375,82.908203125,98.7044677734375,complete syscall window mean
+native-before,write_null,0,0,16,79.7490234375,76.6336669921875,90.1533203125,complete syscall window mean
+native-before,write_null,1,0,16,79.7996826171875,76.7972412109375,86.9281005859375,complete syscall window mean
+native-before,write_null,2,0,16,79.93212890625,76.8875732421875,89.446533203125,complete syscall window mean
+native-before,dd,0,0,16,588.044921875,566.33544921875,2949.94580078125,complete BusyBox dd fork/exec/wait per4096-byte output block
+native-before,dd,1,0,16,583.5302734375,567.38037109375,686.953125,complete BusyBox dd fork/exec/wait per4096-byte output block
+native-before,dd,2,0,16,586.435791015625,570.28076171875,610.095703125,complete BusyBox dd fork/exec/wait per4096-byte output block
+priced,read_null,0,0,16,73.67889404296875,70.9952392578125,79.2520751953125,complete syscall window mean
+priced,read_null,1,1,16,74.48590087890625,71.6298828125,83.507568359375,complete syscall window mean
+priced,read_null,2,0,16,74.5145263671875,71.14404296875,88.6468505859375,complete syscall window mean
+priced,write_full,0,0,16,83.36175537109375,81.490966796875,91.623046875,complete syscall window mean
+priced,write_full,1,1,16,87.31201171875,82.596923828125,95.6685791015625,complete syscall window mean
+priced,write_full,2,0,16,86.2255859375,81.7119140625,95.9248046875,complete syscall window mean
+priced,write_null,0,0,16,79.4053955078125,76.76806640625,93.245361328125,complete syscall window mean
+priced,write_null,1,1,16,80.4442138671875,77.4832763671875,86.6705322265625,complete syscall window mean
+priced,write_null,2,0,16,79.8106689453125,76.8192138671875,88.452880859375,complete syscall window mean
+priced,dd,0,0,16,635.02099609375,568.82568359375,893.17333984375,complete BusyBox dd fork/exec/wait per4096-byte output block
+priced,dd,1,1,16,595.31298828125,575.701171875,1022.580078125,complete BusyBox dd fork/exec/wait per4096-byte output block
+priced,dd,2,0,16,610.3330078125,571.08154296875,1283.4111328125,complete BusyBox dd fork/exec/wait per4096-byte output block

@@ -5,6 +5,15 @@ prepared module need not select the same function in the original canonical IR.
 
 ## What happened
 
+The [October18 named file-cost rebuild/CSV](../../experiments/eval/named-file-costs/source-selection.csv)
+repeats this trap inside retained compiled units. Canonical ledger IDs18391,18381
+and18384 do not name read_null,write_full andwrite_null in the prepared image.
+The existing source-definition check refuses all three before verification;the
+prepared inventory maps them to18407,18397 and18400. Select through the inventory
+that belongs to the consumed units,even when both inventories contain the same
+original function names. The failed selections remain under
+`results/wk-named-file-costs-20261018T140548Z/entry/`;no execution is credited to them.
+
 On 2026-10-10, [3be84b8d](https://github.com/eunomia-bpf/ebpfos/commit/3be84b8d64a43934cc53468e88473fd61025fbe4)
 published the [scoped check/CSV](../../experiments/p-asm-files/encoded-refusals-20261010.csv), which,
 raw `results/p-encoded-refusals-20261010.tar.gz` (expanded

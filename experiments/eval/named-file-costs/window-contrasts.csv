@@ -1,0 +1,17 @@
+arm,workload,paired_windows,middle_vs_faster_native,min_ratio,max_ratio,scope
+counted,read_null,16,1.49452490812993,1.3684025054280484,1.622315164173152,same round and repeat; native-only middle labels are sham controls
+counted,write_full,16,1.4692375078205935,1.2852241784104281,1.95239995448166,same round and repeat; native-only middle labels are sham controls
+counted,write_null,16,1.4460376716859362,1.4031608107755358,1.8250160464718728,same round and repeat; native-only middle labels are sham controls
+counted,dd,16,1.0989929358534531,0.9699781663432737,1.7439186997729648,same round and repeat; native-only middle labels are sham controls
+native-after,read_null,16,1.016807189778949,0.980837498306978,1.1456728040939246,same round and repeat; native-only middle labels are sham controls
+native-after,write_full,16,1.0075760327409493,0.9698662131799631,1.080235140492232,same round and repeat; native-only middle labels are sham controls
+native-after,write_null,16,1.0089653344727858,0.941006780746173,1.059411155734976,same round and repeat; native-only middle labels are sham controls
+native-after,dd,16,1.0609458912360346,0.956501796926347,1.324262945657044,same round and repeat; native-only middle labels are sham controls
+native-before,read_null,16,0.9995030201100381,0.9489335745029953,1.1300700597602635,same round and repeat; native-only middle labels are sham controls
+native-before,write_full,16,1.027123889443359,0.8572307096830051,1.1640575826784398,same round and repeat; native-only middle labels are sham controls
+native-before,write_null,16,1.0048318391470958,0.9688298839838757,1.091039598954487,same round and repeat; native-only middle labels are sham controls
+native-before,dd,16,1.0101386839882198,0.9512729783796634,1.1852043565515866,same round and repeat; native-only middle labels are sham controls
+priced,read_null,16,1.0092941736050556,0.9498346510420758,1.1414636425373719,same round and repeat; native-only middle labels are sham controls
+priced,write_full,16,1.0524010535388193,0.9578000300093709,1.1339728703201302,same round and repeat; native-only middle labels are sham controls
+priced,write_null,16,1.0191573851991098,0.883671954137835,1.1227079525113692,same round and repeat; native-only middle labels are sham controls
+priced,dd,16,1.0331466438979202,0.8594215531469481,1.7650067086038688,same round and repeat; native-only middle labels are sham controls

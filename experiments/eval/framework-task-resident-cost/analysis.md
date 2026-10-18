@@ -23,3 +23,5 @@ The guarded publication first refuses default-CRLF metadata extracts. [Eight iso
 After pushed analysis and CSV readback, [retirement](retirement.csv) removes 214,728,704 allocated regular-file bytes of this owned build and older framework-task-crypto raw. All primary tables replay after deletion. Latest two full scoped payloads are framework-task-file and framework-task-resident-cost; older payloads remain ZIP-only. Canonical inputs and the active census remain untouched.
 
 Retirement checks the pushed execution analysis andall28 key CSVs at95767e275,including exact table bytes andthe analysis prefix,before removing the build andolder task-crypto raw. The newer whitespace-control note is append-only;its raw diagnostic remains in this latest run andis not deleted. Exact readback andthe executed retirement helper are compressed beside the KVM receipts.
+
+The later [named file-cost retirement](../named-file-costs/older-raw-retirement.csv) removes this now-older raw after exact origin/main analysis/key CSV readback. The latest two WK scoped raw payloads remain resident-evolution andnamed-file-costs;the active whole-image corpus andborrowed images stay in place.

@@ -1,0 +1,7 @@
+arm,file,subprogram,function,own_body_admitted,scope
+counted,candidate1.verifier.gz,1,read_null,1,positively named independent global body; actual complete object load checked separately
+counted,candidate3.verifier.gz,1,write_full,1,positively named independent global body; actual complete object load checked separately
+counted,candidate5.verifier.gz,1,write_null,1,positively named independent global body; actual complete object load checked separately
+priced,candidate1.verifier.gz,1,read_null,1,positively named independent global body; actual complete object load checked separately
+priced,candidate3.verifier.gz,1,write_full,1,positively named independent global body; actual complete object load checked separately
+priced,candidate5.verifier.gz,1,write_null,1,positively named independent global body; actual complete object load checked separately

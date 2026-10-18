@@ -64,6 +64,19 @@ def named_measurement_call_cost(directory=None):
     assert len(priced)==1 and int(priced[0]['paired_windows'])==16
     return f'munmap {float(priced[0]["paired_ratio_median"]):.3f}× syscall via named link; binding unmeasured'
 
+def named_file_call_cost(directory=None):
+    directory=directory or ROOT/'experiments/eval/named-file-costs'
+    if not(directory/'summary.csv').exists():return None
+    summary=rows(directory/'summary.csv');assert len(summary)==1 and summary[0]['boots']=='4'
+    names={'read_null','write_full','write_null'}
+    engaged=rows(directory/'engagement.csv')
+    assert {r['function']for r in engaged}==names
+    assert all(r['matches']=='1'and int(r['actual_compiled_entries'])==int(r['expected_entries_in_active_jobs'])>0 for r in engaged)
+    priced=[r for r in rows(directory/'window-contrasts.csv')if r['arm']=='priced'and r['workload']in names]
+    assert len(priced)==3 and {r['workload']for r in priced}==names
+    ratios=[float(r['middle_vs_faster_native'])for r in priced]
+    return f'3 file entries {min(ratios):.3f}–{max(ratios):.3f}× syscall windows; binding unmeasured'
+
 def checked_kernel_measurement(directory):
     """Named N/C/N measurement scope; no forced-failure or atomicity claim."""
     plan=json.loads((directory/'plan.json').read_text());names=set(plan['functions']);assert len(names)==1
@@ -150,8 +163,9 @@ def scoped_call_cost(label,directory=None):
         ratios.extend(float(r['ratio'])for r in overhead)
         value=f'2 measured syscalls: {min(ratios):.2f}–{max(ratios):.2f}× (priority_max unstable); binding unmeasured'
         named_cost=named_measurement_call_cost()if label=='Whole image'and include_specialization else None
+        leaf_cost=named_file_call_cost()if label=='Whole image'and include_specialization else None
         kernel_cost=kernel_measurement_call_cost()if label=='Whole image'and include_specialization else None
-        return '; '.join(([kernel_cost]if kernel_cost else[])+[value]+([exec_cost]if exec_cost and label=='Whole image'else[])+([accounting_cost]if accounting_cost else[])+([file_cost]if file_cost and label=='Whole image'else[])+([direct_file_cost]if direct_file_cost and label=='Whole image'else[])+([named_cost]if named_cost else[]))
+        return '; '.join(([kernel_cost]if kernel_cost else[])+[value]+([exec_cost]if exec_cost and label=='Whole image'else[])+([accounting_cost]if accounting_cost else[])+([file_cost]if file_cost and label=='Whole image'else[])+([direct_file_cost]if direct_file_cost and label=='Whole image'else[])+([named_cost]if named_cost else[])+([leaf_cost]if leaf_cost else[]))
     return f'1 function: sched_yield {min(ratios):.2f}–{max(ratios):.2f}× syscall; binding unmeasured'
 
 def leading_classes(data,limit=8):

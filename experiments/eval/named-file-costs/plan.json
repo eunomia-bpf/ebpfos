@@ -1,0 +1,45 @@
+{
+  "functions": [
+    "read_null",
+    "write_full",
+    "write_null"
+  ],
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "rounds": 4,
+  "samples": 4,
+  "warmups": 1,
+  "workloads": [
+    {
+      "name": "read_null",
+      "argv": [
+        "/workload",
+        "read_null",
+        "@OUTPUT@"
+      ]
+    },
+    {
+      "name": "write_full",
+      "argv": [
+        "/workload",
+        "write_full",
+        "@OUTPUT@"
+      ]
+    },
+    {
+      "name": "write_null",
+      "argv": [
+        "/workload",
+        "write_null",
+        "@OUTPUT@"
+      ]
+    },
+    {
+      "name": "dd",
+      "argv": [
+        "/workload",
+        "dd",
+        "@OUTPUT@"
+      ]
+    }
+  ]
+}

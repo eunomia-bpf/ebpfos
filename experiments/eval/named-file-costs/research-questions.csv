@@ -1,0 +1,6 @@
+question,result,limitation
+coverage,3 compiled /3 own-admitted /3 leaf closures complete; three already linked originals,0 new linked names; whole-image closure unmeasured
+overhead,3 matched syscall windows and BusyBox dd; same raw monotonic clock,complete syscalls/application; no binding-only cost
+switching,cold/warm/restoration API walls and actual direct entry bytes,no isolated pause or graph reclamation bound
+safety,960 jobs/2880 controls; counts match actual activation; normal limits,bounded leaf semantics; no state migration or arbitrary-context proof
+usefulness,unchanged BusyBox dd ratio1.033x native,no application speedup; no policy proposal or agent keep decision

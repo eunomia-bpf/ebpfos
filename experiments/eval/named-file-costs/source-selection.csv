@@ -1,0 +1,4 @@
+requested,canonical_ledger_id,wrong_prepared_name,correct_prepared_id,KVM_calls_before_repair,refusal
+read_null,18391,init_port,18407,0,native-text-variants: missing requested source definition
+write_full,18381,serial8250_do_set_divisor,18397,0,native-text-variants: missing requested source definition
+write_null,18384,serial8250_console_write,18400,0,native-text-variants: missing requested source definition

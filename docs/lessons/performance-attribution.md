@@ -1,5 +1,16 @@
 # Call-shape and noisy timings did not establish product speed
 
+The [October18 three-file cost study/CSVs](../../experiments/eval/named-file-costs/analysis.md)
+first records exactly532,720 compiled calls but omits the emitter’ssite metadata
+from its catalog. Logical selection andpositive counters do not manufacture
+entry-byte readbacks:the common reader refuses the empty table. Keep those
+four guests as a distinct metadata-incomplete attempt,restore the actual site
+metadata,andrepeat the fixed native/counted/priced/native protocol. The complete
+second attempt gives1.009–1.052× syscall-window costs and1.033× BusyBox dd,
+with native sham drift still visible. These are not binding-only prices or
+usefulness gains. Raw `results/wk-named-file-costs-20261018T140548Z/` retains
+both attempts andthe initial reader refusal.
+
 A direct call in source, a small timestamp difference or more observed calls does not establish near-native performance for the compiled kernel.
 
 The [October18 peer-disruption measurement/CSVs](../../experiments/eval/dup3-switch-disruption/analysis.md)

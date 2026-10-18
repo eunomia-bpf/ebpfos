@@ -1,0 +1,7 @@
+source,destination,bytes,sha256
+/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/entry-current-abi/18400/component/component.o,write_null.o,149808,9d9369f0a24593c32731a091a5a1678263f24b760226e19a8b0bb056204b8d78
+/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/entry-current-abi/18400/component/fields.tsv,write_null.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/entry-current-abi/18407/component/component.o,read_null.o,149568,400f081fa5e2f23516ace0c1ea095641386d7a1c9341cce971991140c60be457
+/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/entry-current-abi/18407/component/fields.tsv,read_null.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/entry-current-abi/18397/component/component.o,write_full.o,149568,ed444259f3a4cd581ce98dbcb76f571f3e54cb063d428edc9e21c685d290c123
+/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/entry-current-abi/18397/component/fields.tsv,write_full.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743

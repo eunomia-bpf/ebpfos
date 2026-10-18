@@ -1,0 +1,4 @@
+check,functions,result
+independent final compiled minus frozen accepted names,8085,exact set equal
+independent final complete-load minus frozen accepted names,1433,exact set equal
+cause-only classes partition every remaining compiled function,8085,exact counts equal

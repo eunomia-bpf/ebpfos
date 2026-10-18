@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-framework-task-resident-cost-20261018T123622Z,older published full scoped raw,10187,60772352,"allocated path bytes,not unique storage or net reclamation"

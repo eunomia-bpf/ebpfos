@@ -1,0 +1,4 @@
+function,compiled,own_body_admitted,closure_complete,original_internal_callees,original_external_calls,original_indirect_calls,original_assembly_sites,undefined_object_symbols,root_call_instructions,recipe
+read_null,1,1,1,0,0,0,0,0,0,scoped unchanged leaf; not a whole-image closure census
+write_full,1,1,1,0,0,0,0,0,0,scoped unchanged leaf; not a whole-image closure census
+write_null,1,1,1,0,0,0,0,0,0,scoped unchanged leaf; not a whole-image closure census

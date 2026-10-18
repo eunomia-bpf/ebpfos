@@ -1,0 +1,24 @@
+stage,elapsed_ns,clock,scope
+counted-host.json.gz,17921882277,CLOCK_MONOTONIC_RAW,actual guest launch/export; not switching pause or isolated compilation
+native-after-host.json.gz,12908114038,CLOCK_MONOTONIC_RAW,actual guest launch/export; not switching pause or isolated compilation
+native-before-host.json.gz,13397551418,CLOCK_MONOTONIC_RAW,actual guest launch/export; not switching pause or isolated compilation
+priced-host.json.gz,15401137357,CLOCK_MONOTONIC_RAW,actual guest launch/export; not switching pause or isolated compilation
+with-sites/counted-host.json.gz,14928378298,CLOCK_MONOTONIC_RAW,actual guest launch/export; not switching pause or isolated compilation
+with-sites/native-after-host.json.gz,11933173898,CLOCK_MONOTONIC_RAW,actual guest launch/export; not switching pause or isolated compilation
+with-sites/native-before-host.json.gz,12891428767,CLOCK_MONOTONIC_RAW,actual guest launch/export; not switching pause or isolated compilation
+with-sites/priced-host.json.gz,16903698657,CLOCK_MONOTONIC_RAW,actual guest launch/export; not switching pause or isolated compilation
+arguments-read_null.json.gz,49518050,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
+arguments-write_full.json.gz,45072210,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
+arguments-write_null.json.gz,43423610,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
+build-current-entry-abi.json.gz,6742692279,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
+build-current-register-entry-tested.json.gz,12934472797,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
+counted-host.json.gz,17921882277,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
+current-argument-pass-namebound.json.gz,15087327617,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
+current-argument-pass-with-libbpf.json.gz,15257235947,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
+current-argument-pass.json.gz,4277724830,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
+native-after-host.json.gz,12908114038,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
+native-before-host.json.gz,13397551418,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
+prepare-three.json.gz,2270795090,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
+priced-host.json.gz,15401137357,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
+resume-setup.json.gz,33737569374,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
+workload-build.json.gz,156167670,CLOCK_MONOTONIC_RAW,recorded current preparation stage only; unrecorded intake/repair gaps excluded; stages overlap
