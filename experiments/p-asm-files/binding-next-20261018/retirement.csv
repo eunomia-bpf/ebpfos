@@ -1,0 +1,15 @@
+path,removed_paths,files,allocated_path_bytes,reason,evidence_commit
+.build/p-native-binding-bulk-20261014/binding-next-20261018/aligned,1,441,245948416,pushed rebuildable compiler intermediate,646040f0c33f0cd4efabd60cfe040389196b3f46
+.build/p-native-binding-bulk-20261014/binding-next-20261018/before,1,0,0,pushed rebuildable compiler intermediate,646040f0c33f0cd4efabd60cfe040389196b3f46
+.build/p-native-binding-bulk-20261014/binding-next-20261018/after,1,0,0,pushed rebuildable compiler intermediate,646040f0c33f0cd4efabd60cfe040389196b3f46
+.build/p-native-binding-bulk-20261014/binding-next-20261018/tools,1,37,27914240,pushed rebuildable compiler intermediate,646040f0c33f0cd4efabd60cfe040389196b3f46
+.build/p-native-binding-bulk-20261014/binding-next-20261018/sources,1,1,466944,pushed rebuildable compiler intermediate,646040f0c33f0cd4efabd60cfe040389196b3f46
+.build/p-native-binding-bulk-20261014/binding-next-20261018/entry/tools,1,57,47063040,pushed rebuildable entry tools,646040f0c33f0cd4efabd60cfe040389196b3f46
+.build/p-native-binding-bulk-20261014/binding-next-20261018/entry/prepared/* (except ready objects/fields),333,333,8310784,pushed rebuildable entry intermediate,646040f0c33f0cd4efabd60cfe040389196b3f46
+".build/p-native-binding-bulk-20261014/binding-next-20261018/entry/intake/*.{bc,o,ll,s}",38,38,8241152,pushed rebuildable intake object,646040f0c33f0cd4efabd60cfe040389196b3f46
+.build/p-native-binding-bulk-20261014/binding-next-20261018/definition-before,1,1,606208,pushed diagnostic executable/intermediate,646040f0c33f0cd4efabd60cfe040389196b3f46
+.build/p-native-binding-bulk-20261014/binding-next-20261018/definition-after,1,1,2605056,pushed diagnostic executable/intermediate,646040f0c33f0cd4efabd60cfe040389196b3f46
+.build/p-native-binding-bulk-20261014/binding-next-20261018/image-link,1,1,180224,pushed diagnostic executable/intermediate,646040f0c33f0cd4efabd60cfe040389196b3f46
+.build/p-native-binding-bulk-20261014/binding-next-20261018/field-relocate,1,1,69632,pushed diagnostic executable/intermediate,646040f0c33f0cd4efabd60cfe040389196b3f46
+results/p-binding-next-20261018,1,22947,437608448,pushed execution raw retired after final analysis and CSV,646040f0c33f0cd4efabd60cfe040389196b3f46
+.build/p-native-binding-bulk-20261014/abi-discarded-results-20261018,1,11,2928640,pushed prototype diagnostics and orchestration scratch,646040f0c33f0cd4efabd60cfe040389196b3f46
