@@ -1,0 +1,16 @@
+check,ok
+all832 pairs retained,1
+all780 class roots retained,1
+462 advances retained,1
+41 prior admissions retain,1
+no new admissions or losses,1
+473 resolved allocations retained,1
+45 prior objects and authority identical,1
+36 paired host-control rows retained,1
+827 saved scheduler rows retained,1
+27 named links and135 byte checks,1
+six native-equal workload windows,1
+all compact CSVs below1MB,1
+owned build retired,1
+owned raw retired,1
+14 shared report tests pass,1
