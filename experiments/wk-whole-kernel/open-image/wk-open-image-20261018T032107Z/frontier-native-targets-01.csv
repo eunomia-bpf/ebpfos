@@ -12,13 +12,13 @@ kstrtobool,10,P
 console_unlock,9,P
 swiotlb_bounce,9,P
 nbcon_get_cpu_emergency_nesting,8,P
+rb_event_length,8,P
 __nbcon_atomic_flush_pending,7,P
 __wake_up_klogd,7,P
 do_error_trap,7,P
 get_option,7,P
 old_ich_force_enable_hpet,7,P
 printk_get_console_flush_type,7,P
-rb_event_length,7,P
 ring_buffer_record_off,7,P
 __flush_work,6,P
 __queue_work,6,P
@@ -29,6 +29,7 @@ double_rq_lock,6,P
 intel_get_event_constraints,6,P
 perf_aux_output_end,6,P
 register_syscore,6,P
+trace_seq_printf,6,P
 update_curr_dl,6,P
 __flush_tlb_all,5,P
 __futex_unqueue,5,P
@@ -77,6 +78,7 @@ rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
 release_pebs_buffer,4,P
 remove_proc_subtree,4,P
+simple_read_from_buffer,4,P
 stack_trace_consume_entry,4,P
 task_work_match,4,P
 umwait_update_control_msr,4,P
@@ -165,7 +167,6 @@ ring_buffer_wake_waiters,3,P
 set_user,3,P
 setup_pebs_time,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
-simple_read_from_buffer,3,P
 simple_strtoull,3,P
 smp_call_function_many_cond,3,P
 stop_machine_cpuslocked,3,P
@@ -178,7 +179,7 @@ sysfs_emit_at,3,P
 tick_handle_periodic,3,P
 timerqueue_del,3,P
 trace_create_file,3,P
-trace_seq_printf,3,P
+update_last_data_if_empty,3,P
 vt8237_force_enable_hpet,3,P
 walk_system_ram_range,3,P
 x86_event_sysfs_show,3,P
@@ -253,6 +254,7 @@ bts_buffer_reset,2,P
 bts_event_start,2,P
 bts_event_stop,2,P
 bts_update,2,P
+buffer_ref_release,2,P
 cache_mod,2,P
 cache_rendezvous_handler,2,P
 calc_global_load,2,P
@@ -267,6 +269,7 @@ cleanup,2,P
 clear_ftrace_pids,2,P
 clear_local_APIC,2,P
 clocksource_unbind,2,P
+close_pipe_on_cpu,2,P
 cmt_get_event_constraints,2,P
 collect_events,2,P
 cpudl_heapify,2,P
@@ -317,6 +320,7 @@ find_user,2,P
 fini_debug_store_on_cpu,2,P
 flip_smm_bit,2,P
 fpstate_reset,2,P
+free_trace_iter_content,2,P
 freq_invariance_enable,2,P
 ftrace_filter_pid_sched_switch_probe,2,P
 ftrace_graph_set_hash,2,P
@@ -437,6 +441,8 @@ remove_hash,2,P
 reserve_irq_vector_locked,2,P
 reset_direct,2,P
 resource_is_exclusive,2,P
+ring_buffer_empty,2,P
+ring_buffer_free_read_page,2,P
 ring_buffer_record_on,2,P
 ring_buffer_wait,2,P
 rt_mutex_schedule,2,P
@@ -462,7 +468,11 @@ topology_register_apic,2,P
 trace_ignore_this_task,2,P
 trace_pid_list_free,2,P
 trace_pid_start,2,P
+trace_poll,2,P
 trace_user_fault_destroy,2,P
+tracing_iter_reset,2,P
+tracing_reset_online_cpus,2,P
+tracing_resize_ring_buffer,2,P
 try_one_irq,2,P
 tsc_enable_sched_clock,2,P
 uid_hash_find,2,P
@@ -567,6 +577,7 @@ __emulate_vsyscall,1,P
 __getparam_dl,1,P
 __intel_pmu_pebs_enable,1,P
 __intel_shared_reg_get_constraints,1,P
+__kmalloc_large_noprof,1,P
 __lapic_update_tsc_freq,1,P
 __ptrace_detach,1,P
 __ptrace_link,1,P
@@ -585,6 +596,7 @@ __sys_setresuid,1,P
 __sys_setreuid,1,P
 __sys_setuid,1,P
 __timekeeping_inject_offset,1,P
+__tracing_open,1,P
 __up,1,P
 __update_load_avg_cfs_rq,1,P
 __wait_on_bit_lock,1,P
@@ -657,7 +669,6 @@ bts_event_destroy,1,P
 bts_event_init,1,P
 bts_event_read,1,P
 bts_init,1,P
-buffer_ref_release,1,P
 c_start,1,P
 cache_ap_offline,1,P
 cache_ap_online,1,P
@@ -838,6 +849,7 @@ ftrace_check_for_weak_functions,1,P
 ftrace_hash_move_and_update_subops,1,P
 ftrace_hash_rec_update_modify,1,P
 ftrace_init_dyn_tracefs,1,P
+ftrace_pid_follow_fork,1,P
 ftrace_pid_follow_sched_process_exit,1,P
 ftrace_pid_follow_sched_process_fork,1,P
 ftrace_process_regex,1,P
@@ -869,6 +881,7 @@ get_setup_data_total_num,1,P
 get_si_code,1,P
 get_timespec64,1,P
 get_topology_cpu_type,1,P
+get_total_entries_cpu,1,P
 get_xsave_compacted_size,1,P
 getreg,1,P
 group_cpus_evenly,1,P
@@ -1002,6 +1015,7 @@ ktime_get_real,1,P
 ktime_get_real_ts64,1,P
 kvrealloc_node_align_noprof,1,P
 l1d_flush_force_sigbus,1,P
+l_next,1,P
 lapic_next_deadline,1,P
 lapic_update_legacy_vectors,1,P
 legacy_pm_power_off,1,P
@@ -1162,12 +1176,21 @@ reserve_perfctr_nmi,1,P
 restore_ioapic_entries,1,P
 resume_user_mode_work,1,P
 retrigger_next_event,1,P
-ring_buffer_empty,1,P
+ring_buffer_change_overwrite,1,P
 ring_buffer_free,1,P
-ring_buffer_free_read_page,1,P
+ring_buffer_iter_reset,1,P
 ring_buffer_map,1,P
+ring_buffer_map_dup,1,P
 ring_buffer_map_get_reader,1,P
 ring_buffer_oldest_event_ts,1,P
+ring_buffer_overruns,1,P
+ring_buffer_poll_wait,1,P
+ring_buffer_read_finish,1,P
+ring_buffer_read_start,1,P
+ring_buffer_reset_cpu,1,P
+ring_buffer_reset_online_cpus,1,P
+ring_buffer_subbuf_order_set,1,P
+ring_buffer_unmap,1,P
 romchecksum,1,P
 romsignature,1,P
 rt_mutex_futex_unlock,1,P
@@ -1178,6 +1201,7 @@ rt_task_fits_capacity,1,P
 rto_push_irq_work_func,1,P
 run_crash_ipi_callback,1,P
 rwsem_spin_on_owner,1,P
+s_next.7592,1,P
 save_builtin_microcode,1,P
 save_ioapic_entries,1,P
 save_microcode_in_initrd,1,P
@@ -1206,6 +1230,7 @@ set_max_threads,1,P
 set_memory_uc,1,P
 set_one_prio,1,P
 set_preempt_buddy,1,P
+set_tracer_flag,1,P
 setup_APIC_eilvt,1,P
 setup_IO_APIC,1,P
 setup_cpu_entry_area,1,P
@@ -1276,8 +1301,12 @@ timekeeping_suspend,1,P
 timerqueue_add,1,P
 tnt_get_event_constraints,1,P
 topology_get_logical_id,1,P
+trace_alloc_tgid_map,1,P
 trace_array_create_systems,1,P
 trace_array_destroy,1,P
+trace_event_enable_cmd_record,1,P
+trace_event_enable_tgid_record,1,P
+trace_event_follow_fork,1,P
 trace_get_user,1,P
 trace_initcall_finish_cb,1,P
 trace_initcall_level_cb,1,P
@@ -1285,15 +1314,20 @@ trace_initcall_start_cb,1,P
 trace_page_fault_kernel,1,P
 trace_page_fault_user,1,P
 trace_pid_write,1,P
-trace_poll,1,P
+trace_printk_start_stop_comm,1,P
 trace_reschedule_entry,1,P
 trace_reschedule_exit,1,P
+trace_seq_to_user,1,P
 trace_syscall_enter,1,P
 trace_syscall_exit,1,P
 trace_user_fault_read,1,P
 tracefs_remove,1,P
+tracing_clock_show,1,P
 tracing_open_generic_tr,1,P
-tracing_resize_ring_buffer,1,P
+tracing_reset_cpu,1,P
+tracing_set_clock,1,P
+tracing_time_stamp_mode_show,1,P
+tracing_wait_pipe,1,P
 try_wait_for_completion,1,P
 tsc_sync_check_timer_fn,1,P
 uid_cache_init,1,P
@@ -1317,6 +1351,7 @@ verify_patch,1,P
 version_sysfs_builtin,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
+wait_on_pipe,1,P
 wait_pipe_cond,1,P
 wait_rcu_exp_gp,1,P
 wake_up_all_idle_cpus,1,P
