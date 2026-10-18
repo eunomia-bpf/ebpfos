@@ -48,6 +48,7 @@ class GuestIncomplete(RuntimeError):
 
 
 PLUGINS = [
+    ('source-control', 'whole_kernel/source_control.cpp', 'core passes'),
     ('stack-records', 'idioms/stack_record_choices.cpp', 'core analysis passes scalaropts transformutils'),
     ('bindings', 'static_calls/pass.cpp', 'core analysis passes transformutils'),
     ('sections', 'sections/pass.cpp', 'core analysis passes mc mcparser x86'),
@@ -579,7 +580,10 @@ def stages(build, source, work):
     object_types = 'ebpfos-btf-object-types' if KERNEL_BUILD else 'ebpfos-btf-types'
     null_checks = ['null-checks'] if KERNEL_BUILD else []
     checked_uses = 'ebpfos-checked-null-uses,' if KERNEL_BUILD else ''
-    return ([('native-boundary', ['types'], 'ebpfos-native-set,verify')] if NATIVE_SET or NATIVE_UNITS else []) + [
+    # Diagnose retained undefined control before any transformation can erase
+    # it. As a real pipeline stage its binary/pass also invalidates cached
+    # lowering prefixes and verdicts made without this source check.
+    return [('source-control', ['source-control'], 'ebpfos-source-control,verify')] + ([('native-boundary', ['types'], 'ebpfos-native-set,verify')] if NATIVE_SET or NATIVE_UNITS else []) + [
         ('idioms', early, 'ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify'),
         ('assembly', ['kop-bindings', 'assembly'], 'ebpfos-koperation-bindings,p-x86-lower,verify'),
         *optimizer_stages(),

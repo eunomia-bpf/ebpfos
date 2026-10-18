@@ -1,0 +1,5 @@
+attempt,result
+initial scoped named switch,native passes;compiled guest invalid-opcode;no completed compiled export;withdraw all credit
+configured core source,snapshot missed io_uring/io-wq.h;restored same-pin header;core later refuses missing native binding
+audit driver diagnostic,criterion passes;replaced by proper compiler stage so old cache prefixes invalidate
+final source-control pass,8 LLVM controls and83 cache tests pass;30 old/30 configured inputs checked

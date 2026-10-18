@@ -1,0 +1,31 @@
+function,module,initial_retained_load,guarded_retained_stop,configured_C_stage,configured_C_load,prepared,stop
+__d_alloc,fs,not reached,source-image,types,not reached,native,unresolved indirect call in __d_alloc: i32 (ptr) line=1861
+__get_wchan,arch/x86/kernel,not reached,source-image,native-boundary,not reached,native,LLVM ERROR: native-set get_current: missing or ambiguous matching-image FUNC
+__inode_lru_list_add,fs,admitted,source-control,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'list_lru_add_obj' [112] section: -2
+__rhltable_init_noprof,lib,admitted,source-control,ready,admitted,native,emit: 1
+__sysvec_reboot,arch/x86/kernel,not reached,source-image,native-boundary,not reached,native,LLVM ERROR: native-set __SCT__apic_call_eoi: missing or ambiguous matching-image FUNC
+count_shadow_nodes,mm,admitted,source-control,ready,verifier_failure,native,calling kernel function list_lru_count_one is not allowed
+d_lru_add,fs,admitted,source-control,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'list_lru_add_obj' [81] section: -2
+d_lru_del,fs,admitted,source-control,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'list_lru_del_obj' [81] section: -2
+fair_server_pick_task,kernel/sched,not reached,source-image,ready,admitted,native,emit: 1
+get_locked_pte,mm,verifier_failure,source-control,ready,verifier_failure,native,calling kernel function walk_to_pmd is not allowed
+handle_pte_marker,mm,admitted,source-control,native-boundary,not reached,native,LLVM ERROR: native-set __preempt_count_dec_and_test: missing or ambiguous matching-image FUNC
+hrtimers_resume_local,kernel/time,admitted,source-control,ready,admitted,native,emit: 1
+iput,fs,not reached,source-image,types,not reached,native,unresolved indirect call in iput: i32 (ptr) line=1926
+kthread_use_mm,kernel,not reached,source-image,native-boundary,not reached,native,LLVM ERROR: native-set arch_atomic_inc: missing or ambiguous matching-image FUNC
+leave_mm,arch/x86/mm,admitted,source-control,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'switch_mm' [362] section: -2
+list_lru_add_obj,mm,admitted,source-control,ready,admitted,native,emit: 1
+list_lru_del_obj,mm,admitted,source-control,ready,admitted,native,emit: 1
+pagecache_get_page,mm,admitted,source-control,ready,verifier_failure,native,calling kernel function __filemap_get_folio_mpol is not allowed
+pick_next_task_fair,kernel/sched,not reached,source-image,kernel-globals,not reached,native,"{""bindings"":[{""status"":""missing or ambiguous image VAR"",""symbol"":""jiffies""},{""status"":""typed kernel symbol"",""storage"":55788,""storage_view"":false,""symbol"":""sched_asym_cpucapacity"",""value"":55788,""var"":54064},{""status"":""typed kernel symbol"",""storage"":37884,""storage_view"":false,""symbol"":""__cpu_active_mask"",""value"":37884,""var"":24793},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""max_load_balance_interval"",""value"":59774,""var"":47304},{""status"":""typed kernel symbol"",""storage"":282,""storage_view"":false,""symbol"":""fair_sched_class"",""value"":282,""var"":41705},{""status"":""typed kernel symbol"",""storage"":24369,""storage_view"":true,""symbol"":""__per_cpu_offset"",""value"":4154,""var"":26522},{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""sysctl_sched_features"",""value"":59773,""var"":56296},{""selected_instances"":1,""status"":""original per-CPU storage"",""template_addresses"":2}],""native_kernel_storage"":true}"
+proc_alloc_inode,fs/proc,admitted,source-control,ready,verifier_failure,native,calling kernel function kmem_cache_alloc_lru_noprof is not allowed
+rcu_momentary_eqs,kernel/rcu,not reached,source-image,native-boundary,not reached,native,LLVM ERROR: native-set get_current: missing or ambiguous matching-image FUNC
+rcu_softirq_qs,kernel/rcu,not reached,source-image,native-boundary,not reached,native,LLVM ERROR: native-set get_current: missing or ambiguous matching-image FUNC
+rcutree_report_cpu_dead,kernel/rcu,not reached,source-image,native-boundary,not reached,native,LLVM ERROR: native-set get_current: missing or ambiguous matching-image FUNC
+sched_cpu_wait_empty,kernel/sched,not reached,source-image,native-boundary,not reached,native,LLVM ERROR: native-set __SCT__tp_func_sched_set_state_tp: missing or ambiguous matching-image FUNC
+shmem_alloc_inode,mm,admitted,source-control,ready,verifier_failure,native,calling kernel function kmem_cache_alloc_lru_noprof is not allowed
+smp_stop_nmi_callback,arch/x86/kernel,admitted,source-control,ready,verifier_failure,native,calling kernel function stop_this_cpu is not allowed
+switch_mm,arch/x86/mm,verifier_failure,source-control,ready,verifier_failure,native,calling kernel function native_save_fl is not allowed
+tracefs_alloc_inode,fs/tracefs,admitted,source-control,ready,verifier_failure,native,calling kernel function kmem_cache_alloc_lru_noprof is not allowed
+user_page_pipe_buf_try_steal,fs,admitted,source-control,ready,verifier_failure,native,calling kernel function generic_pipe_buf_try_steal is not allowed
+workingset_update_node,mm,admitted,source-control,kernel-globals,not reached,native,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59774,""var"":60609},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59774,""var"":48843},{""status"":""typed kernel symbol"",""storage"":46851,""storage_view"":false,""symbol"":""shadow_nodes"",""value"":46851,""var"":54893}],""native_kernel_storage"":true}"

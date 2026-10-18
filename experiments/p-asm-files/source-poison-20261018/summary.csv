@@ -1,0 +1,19 @@
+metric,value
+selected,30
+retained_source_controls_refused,30
+configured_source_controls_accepted,30
+unguarded_retained_complete_loads_withdrawn,17
+unguarded_prepared_entries_withdrawn,11
+guarded_retained_compiled,0
+configured_C_compiled,18
+configured_C_complete_KVM_loads,5
+clean_objects_authority_and_verdicts_unchanged,18
+valid_clean_losses,0
+configured_C_prepared,0
+new_admission_credit,0
+linked_in_place,0
+scheduler_linked_in_place,0
+whole_image_delta,0
+PoC2,unaccepted
+PoC4,unaccepted
+per_call_cost,not measured

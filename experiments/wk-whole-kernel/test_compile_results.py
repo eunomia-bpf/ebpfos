@@ -50,6 +50,28 @@ class TerminalCompilation(unittest.TestCase):
         del self.runner.codegen_flags
         self.assertEqual(expected,self.plan().prefixes)
 
+    def test_source_control_invalidates_unguarded_terminal_results(self):
+        before=self.plan();row=self.row()
+        self.assertTrue(before.save(row,b'unguarded ELF',b'optimized IR',self.logs()))
+        (self.root/'source-control.so').write_bytes(b'early source control audit')
+        previous=self.runner.stages
+        self.runner.stages=lambda *args: [
+            ('source-control',['source-control'],'ebpfos-source-control,verify'),
+            *previous(*args)]
+        after=self.plan()
+        self.assertIsNone(after.restore(row['input_ir_hash'],9,'body',self.root/'restored'))
+        self.assertTrue(set(before.prefixes).isdisjoint(after.prefixes))
+
+    def test_source_control_precedes_native_and_optimizer_passes(self):
+        for native in [None,Path('selected-native.def')]:
+            with self.subTest(native=native),patch.object(run,'FROZEN_STAGES',None), \
+                 patch.object(run,'NATIVE_SET',native),patch.object(run,'NATIVE_UNITS',None), \
+                 patch.object(run,'KERNEL_BUILD',None):
+                stages=run.stages(self.root,None,None)
+            self.assertEqual(stages[0],
+                ('source-control',['source-control'],'ebpfos-source-control,verify'))
+            self.assertEqual(stages[1][0],'native-boundary'if native else'idioms')
+
     def test_late_native_inline_handoff_invalidates_its_old_failure_only(self):
         self.runner.stages = lambda *_: [('early', ['early'], 'first,verify'),
                                         ('types', ['late'], 'ebpfos-native-set,verify')]

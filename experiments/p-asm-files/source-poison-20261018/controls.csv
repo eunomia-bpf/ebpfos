@@ -1,0 +1,9 @@
+case,expected,rc
+poison_branch,poison_control,1
+undef_switch,undef_control,1
+poison_indirect,poison_control,1
+defined_branch,accepted,0
+frozen_branch,accepted,0
+aggregate_construction,accepted,0
+optional_undefined_argument,accepted,0
+optimized_poison_is_no_longer_control,early check required,0

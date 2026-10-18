@@ -1,0 +1,5 @@
+arm,result,evidence,compiled_execution
+native,pass,initial-before/runtime/native/controller.rc.gz,False
+unguarded retained source,FAIL: invalid opcode in compiled d_lru_add+0x7f/0x81;withdraw all link/admission credit,initial-before/runtime/compiled-serial.log.gz,True
+guarded retained source,all30 refused before optimization/entry;0 emitted,pass-before/verified.json.gz and source-control.csv,False
+configured C,18 compile;5 complete loads;0 emitted (closure refusals),pass-after/verified.json.gz and prepared.json.gz,False

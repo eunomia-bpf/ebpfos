@@ -1,0 +1,6 @@
+role,path,sha256
+BTF,/workspaces/repository/.build/p-native-binding-bulk-20261014/unused-tail-20261018/image-build/image/vmlinux,4c14a8a6ee05e6f5b7a9062b8e89f50535146e67d5de7306940c95207a45f57a
+image,/workspaces/repository/.build/p-native-binding-bulk-20261014/unused-tail-20261018/image-build/image/arch/x86/boot/bzImage,f72d2ff6d755694470c0e16c15a0a7ea5dd3eba5fa1dabd903d063249d542f78
+source_control_plugin,/workspaces/repository/.build/p-native-binding-bulk-20261014/source-poison-20261018/compiler-tools/source-control.so,1fd84f5ed263cd2ffa89911b282c74a4cff556cbb363fc105cbef9f3ee8bf1d4
+source_boundaries,/workspaces/repository/.build/p-native-binding-bulk-20261014/source-poison-20261018/source-tools/source-boundaries.so,38d0346bc2ce4cd02052945772fece21d8f91f3b9ef87f189dc01cdf432f0670
+source_declarations,/workspaces/repository/.build/p-native-binding-bulk-20261014/source-poison-20261018/source-tools/source-declarations.so,7e6cc1a81dd4e8849ce2712449bc59068145e59503def3f44e618b63c00ef498
