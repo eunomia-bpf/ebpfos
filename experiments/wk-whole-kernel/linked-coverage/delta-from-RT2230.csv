@@ -271,6 +271,8 @@ addition,pnp_unregister_driver,False,False,False,RT-batch-38,former RT2230 headl
 addition,poll_select_set_timeout,False,True,False,RT-batch-38,former RT2230 headline
 addition,poll_state_synchronize_rcu,False,False,False,RT-batch-38,former RT2230 headline
 addition,poll_state_synchronize_rcu_full,False,False,False,RT-batch-38,former RT2230 headline
+addition,prb_first_valid_seq,False,False,False,P-sibling-parameter-contracts-20261018,former RT2230 headline
+addition,prb_next_seq,False,False,False,P-sibling-parameter-contracts-20261018,former RT2230 headline
 addition,prepare_to_wait,True,False,False,U-loop-pointer-origins-20261017,former RT2230 headline
 addition,prepare_to_wait_event,True,False,True,U-loop-pointer-origins-20261017,former RT2230 headline
 addition,proc_alloc_inum,False,False,False,RT-batch-38;WK-ready-entry-round4,former RT2230 headline

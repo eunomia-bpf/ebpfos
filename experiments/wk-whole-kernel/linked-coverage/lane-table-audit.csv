@@ -14,6 +14,8 @@ experiments/p-asm-files/rcu-call-composition-20261017/scheduler-links.csv,linked
 experiments/p-asm-files/scheduler-native-entry-20261017/functions.csv,linked,2,2,,
 experiments/p-asm-files/scope-dependency-safety-20261017/scheduler-links.csv,linked_together,9,9,,
 experiments/p-asm-files/semantic-source-scopes-20261017/scheduler-links.csv,linked_together,9,9,,
+experiments/p-asm-files/sibling-parameter-contracts-20261018/live/candidates.csv,linked,2,2,,
+experiments/p-asm-files/sibling-parameter-contracts-20261018/live/functions.csv,linked,2,2,,
 experiments/p-asm-files/stock-source-scopes-20261017/scheduler-links.csv,linked_together,9,9,,
 experiments/u-imports/field-storage-layout-20261017/live/candidates.csv,linked,32,32,,
 experiments/u-imports/field-storage-layout-20261017/live/functions.csv,linked,32,32,,

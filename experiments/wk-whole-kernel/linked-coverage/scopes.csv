@@ -1,5 +1,5 @@
 scope,denominator,linked_in_place,RT_cohort,other_lane_unique_additions,observed_compiled_entries,per_call_cost_against_native,scope_note
-Whole image,20965,2626,2518,108,200,2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured; prctl 1.02–1.04× syscall; binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
+Whole image,20965,2628,2518,110,201,2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured; prctl 1.02–1.04× syscall; binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
 Target kernel/sched,827,287,272,15,73,2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
 VFS core fs/*.c,1684,172,128,44,16,prctl 1.02–1.04× syscall; binding unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
 BusyBox paths,1012,153,149,4,133,prctl 1.02–1.04× syscall; binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort

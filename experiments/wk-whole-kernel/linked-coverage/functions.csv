@@ -2003,6 +2003,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 19677,power_supply_ocv2cap_simple,drivers/power/supply,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,False,RT-batch-38
 19654,power_supply_temp2resist_simple,drivers/power/supply,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,False,RT-batch-38
 19648,power_supply_vbat2ri,drivers/power/supply,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,False,RT-batch-38
+5309,prb_first_valid_seq,kernel/printk,kernel-src/kernel/printk/printk_ringbuffer.c,False,False,False,False,P-sibling-parameter-contracts-20261018
+5310,prb_next_seq,kernel/printk,kernel-src/kernel/printk/printk_ringbuffer.c,False,False,False,True,P-sibling-parameter-contracts-20261018
 5312,prb_record_text_space,kernel/printk,kernel-src/kernel/printk/printk_ringbuffer.c,False,False,False,False,RT-batch-38
 4418,preempt_schedule_irq,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 20046,prefcore_visibility,drivers/cpufreq,kernel-src/drivers/cpufreq/amd-pstate.c,False,False,False,False,RT-batch-38
