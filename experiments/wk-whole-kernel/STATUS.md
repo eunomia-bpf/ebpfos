@@ -25,7 +25,7 @@ Per-process:**11-export derived view/two groups** ([RT](../rt-live/task-derive-a
 
 [Memory specialization preflight](../eval/mmap-offset-specialization/analysis.md):guarded zero-offset mmap now emits after a common static-alloca fix. One counted KVM:150 SQLite jobs,100642 compiled calls,zero peer/native-phase hits;both graphs retire. Actual per-process pricing pending;0new names.
 
-Open-boundary whole image: **4,166 own admitted /10,456 compiled /19,648 completed of20,965**;1,317 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **4,175 own admitted /10,483 compiled /19,712 completed of20,965**;1,253 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
