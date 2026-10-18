@@ -1,6 +1,9 @@
 metric,value
-total_originals,20965
-compiled,pending
-own_body_admitted,pending
-entry_execution,unmeasured
-canonical_inputs_copied,0
+total,20965
+completed,64
+pending,20901
+compiled,44
+own_body_admitted,3
+complete_load_admitted,3
+entries_executed,0
+closed_compiled_image,not measured in open-boundary mode

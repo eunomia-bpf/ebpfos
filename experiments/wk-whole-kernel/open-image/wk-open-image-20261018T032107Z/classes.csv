@@ -1,0 +1,10 @@
+cause,functions,owner
+native-boundary: source ABI differs from matching-image FUNC_PROTO,20,P
+other: # type=scalar expected=fp,16,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,V
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,7,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,4,V
+other: kernel function strlen args## pointer type INT char is not supported,2,V
+dependency not compiled,0,P/U/V/SC (callees)
+assembly: inline asm,0,P/U
+codegen: unimplemented opcode,0,U
