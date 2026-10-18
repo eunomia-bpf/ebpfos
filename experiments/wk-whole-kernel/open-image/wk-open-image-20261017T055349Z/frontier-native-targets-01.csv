@@ -3888,6 +3888,8 @@ putconsxy,1,P
 pwq_release_workfn,1,P
 pwq_tryinc_nr_active,1,P
 quirk_awe32_add_ports,1,P
+radix_tree_cpu_dead,1,P
+radix_tree_node_ctor,1,P
 radix_tree_tag_get,1,P
 ramfs_fill_super,1,P
 range_it_insert,1,P
