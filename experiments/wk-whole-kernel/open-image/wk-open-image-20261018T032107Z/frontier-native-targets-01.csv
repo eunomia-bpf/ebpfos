@@ -236,6 +236,8 @@ function_graph_enter_regs,2,P
 get_microcode_blob,2,P
 get_next_freq,2,P
 glc_get_event_constraints,2,P
+handle_bad_irq,2,P
+handle_edge_irq,2,P
 handle_level_irq,2,P
 handle_spurious_interrupt,2,P
 hpet_enable,2,P
@@ -368,6 +370,8 @@ __do_trace_contention_begin.5507,1,P
 __do_trace_contention_end.5501,1,P
 __do_trace_contention_end.5508,1,P
 __do_trace_emulate_vsyscall,1,P
+__do_trace_irq_handler_entry.5838,1,P
+__do_trace_irq_handler_exit.5839,1,P
 __do_trace_irq_matrix_remove_reserved,1,P
 __do_trace_irq_work_entry,1,P
 __do_trace_irq_work_exit,1,P
@@ -632,9 +636,7 @@ get_si_code,1,P
 get_topology_cpu_type,1,P
 get_xsave_compacted_size,1,P
 getreg,1,P
-handle_bad_irq,1,P
 handle_bug,1,P
-handle_edge_irq,1,P
 handle_fasteoi_irq,1,P
 handle_invalid_op,1,P
 handle_xfd_event,1,P
@@ -723,6 +725,7 @@ irq_matrix_remove_managed,1,P
 irq_matrix_reserve,1,P
 irq_matrix_reserve_managed,1,P
 irq_redirect_work,1,P
+irq_set_msi_desc_off,1,P
 irq_sysfs_init,1,P
 irqentry_nmi_enter,1,P
 irqentry_nmi_exit,1,P
