@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+902,__probestub_error_apic_entry,1,admitted,0,,,,
+903,__traceiter_call_function_single_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+904,__probestub_call_function_single_exit,1,admitted,0,,,,
+905,__traceiter_call_function_single_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+906,__probestub_call_function_single_entry,1,admitted,0,,,,
+907,__traceiter_call_function_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+908,__probestub_call_function_exit,1,admitted,0,,,,
+909,__traceiter_call_function_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+910,__probestub_call_function_entry,1,admitted,0,,,,
+911,__bpf_trace_x86_irq_vector,1,admitted,0,,,,
+912,__bpf_trace_vector_mod,1,admitted,0,,,,
+913,__bpf_trace_vector_teardown,1,admitted,0,,,,
+914,__bpf_trace_vector_setup,1,admitted,0,,,,
+915,__bpf_trace_vector_reserve,1,admitted,0,,,,
+916,__bpf_trace_vector_free_moved,1,admitted,0,,,,
+917,__bpf_trace_vector_activate,1,admitted,0,,,,
+918,__bpf_trace_vector_config,1,admitted,0,,,,
+919,__bpf_trace_vector_alloc_managed,1,admitted,0,,,,
+920,__bpf_trace_vector_alloc,1,admitted,0,,,,
+921,__initstub__kmod_irq__698_74_trace_init_perf_perm_irq_work_exitearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+922,perf_perm_irq_work_exit,1,admitted,0,,,,
+923,ack_bad_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+924,arch_show_interrupts,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+925,arch_irq_stat_cpu,1,admitted,0,,,,
+926,arch_irq_stat,1,admitted,0,,,,
+927,common_interrupt,0,not_compiled,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,,P
+928,__common_interrupt,0,not_compiled,,assembly: typed CPU/context storage binding required,,,U
+929,reevaluate_vector,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+930,sysvec_x86_platform_ipi,0,not_compiled,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,,P
+931,__sysvec_x86_platform_ipi,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+932,__do_trace_x86_platform_ipi_entry,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+933,__do_trace_x86_platform_ipi_exit,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+934,fred_sysvec_x86_platform_ipi,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+935,fixup_irqs,0,not_compiled,,assembly: typed CPU/context storage binding required,,,U
+936,sysvec_thermal,0,not_compiled,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,,P
+937,__sysvec_thermal,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+938,__do_trace_thermal_apic_entry,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+939,__do_trace_thermal_apic_exit,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+940,fred_sysvec_thermal,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+941,irq_init_percpu_irqstack,1,rejected,-22,other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,27,27,V
+942,stack_type_name,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),35,35,V
+943,get_stack_info_noinstr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+944,get_stack_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+945,profile_pc,1,admitted,0,,,,
+946,hpet_time_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+947,setup_default_timer_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+948,timer_interrupt,1,rejected,-22,ownership: # must be referenced or trusted,19,19,U
+949,time_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+950,x86_late_time_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+951,clocksource_arch_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+952,ksys_ioperm,1,admitted,0,,,,
+953,__x64_sys_ioperm,1,admitted,0,,,,
+954,__x64_sys_iopl,1,admitted,0,,,,
+955,in_task_stack,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,34,34,V
+956,in_entry_stack,1,rejected,-13,btf_metadata: pointer store: incompatible BTF pointee,38,38,V
+957,show_opcodes,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+958,show_ip,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+959,show_iret_regs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+960,show_stack,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,31,31,V
+961,show_trace_log_lvl,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,35,35,V
+962,__show_trace_log_lvl,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+963,show_stack_regs,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,19,19,V
+964,oops_begin,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+965,oops_end,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P

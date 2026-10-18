@@ -1,6 +1,6 @@
 # Published own-body first stops
 
-**1,728 measured /1,109 compiled /618 own-body admitted /616 complete loads admitted;19,237 pending of20,965.**
+**1,792 measured /1,147 compiled /640 own-body admitted /638 complete loads admitted;19,173 pending of20,965.**
 [Counts](frontier-counts.csv), [cause-only ranking and owners](frontier-classes.csv).
 [Compiler and compiled-load classes/owners](frontier-phases.md) partition the same measured failures;load includes unchecked open/argument failures,not only verifier rejections.
 [Scheduler logic, trace-forwarding, generated tracing and initstub counts](frontier-kinds.csv)
