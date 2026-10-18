@@ -1,16 +1,16 @@
-**704 completed;549 compiled.** [All phase classes/owners](frontier-phases.csv).
+**768 completed;593 compiled.** [All phase classes/owners](frontier-phases.csv).
 
 | Phase | Leading first stop | Functions | Owner |
 |---|---|---:|---|
-| compile | native-boundary: outside original function lacks a checked native binding | 102 | P |
-| compile | native-boundary: source ABI differs from matching-image FUNC_PROTO | 45 | P |
-| compile | kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 6 | U |
+| compile | native-boundary: outside original function lacks a checked native binding | 109 | P |
+| compile | native-boundary: source ABI differs from matching-image FUNC_PROTO | 57 | P |
+| compile | kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 7 | U |
 | compile | assembly: pointer exchange requires source alignment and typed pointer storage | 2 | V |
-| compiled load | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 84 | V |
-| compiled load | ownership: # must be referenced or trusted | 31 | U |
+| compiled load | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 85 | V |
+| compiled load | ownership: # must be referenced or trusted | 33 | U |
 | compiled load | other: # type=scalar expected=fp | 19 | V |
-| compiled load | other: pointer store: destination is not writable | 18 | V |
-| compiled load | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 13 | V |
-| compiled load | other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #) | 13 | V |
+| compiled load | other: pointer store: destination is not writable | 19 | V |
+| compiled load | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 17 | V |
+| compiled load | other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #) | 15 | V |
 
 Raw:`results/wk-open-image-20261018T032107Z/batches/NNNN/per-function.jsonl.gz`;same published first stops,0 compiler/0 KVM calls. Compiled load includes unchecked open/argument failures;it is not a claim that every original body was verified.
