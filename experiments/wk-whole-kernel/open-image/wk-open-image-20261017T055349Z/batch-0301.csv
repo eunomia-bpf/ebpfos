@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+19280,ps2_command,1,rejected,-13,other: pointer store: destination is not writable,30,V
+19281,ps2_begin_command,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+19282,input_exit,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19283,input_proc_exit,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",10,V
+19284,input_devnode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19285,input_unregister_handler,1,rejected,-22,ownership: # must be referenced or trusted,36,U
+19286,input_unregister_handle,1,rejected,-13,other: pointer store: destination is not writable,12,V
+19287,input_unregister_device,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19288,devm_input_device_unregister,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+19289,devm_input_device_match,1,admitted,0,,,
+19290,__input_unregister_device,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,49,V
+19291,input_dev_release_keys,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19292,input_event_dispose,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",66,V
+19293,input_pass_values,0,not_compiled,,"native-boundary: native inline __preempt_count_add in input_pass_values: refused frame: non-scalar, computa",,V
+19294,input_handle_event,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19295,input_handle_abs_event,1,rejected,-13,other: pointer store: destination is not writable,20,V
+19296,input_set_timestamp,1,admitted,0,,,
+19297,input_set_keycode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19298,input_set_capability,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19299,input_alloc_absinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19300,input_set_abs_params,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",75,V
+19301,input_scancode_to_scalar,1,admitted,0,,,
+19302,input_reset_device,1,admitted,0,,,
+19303,input_dev_toggle,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,257,V
+19304,input_release_device,0,not_compiled,,"native-boundary: native inline get_current in input_release_device: refused frame: non-scalar, computationa",,V
+19305,__input_release_device,1,rejected,-13,other: pointer store: destination is not writable,11,V
+19306,input_register_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19307,input_attach_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19308,input_match_device_id,1,admitted,0,,,
+19309,input_register_handle,0,not_compiled,,"native-boundary: native inline get_current in input_register_handle: refused frame: non-scalar, computation",,V
+19310,input_handle_events_filter,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',27,V
+19311,input_handle_events_default,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',39,V
+19312,input_handle_events_null,1,admitted,0,,,
+19313,input_register_device,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19314,input_repeat_key,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19315,input_default_getkeycode,1,admitted,0,,,
+19316,input_default_setkeycode,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,194,V
+19317,input_open_device,1,rejected,-13,other: pointer store: destination is not writable,17,V
+19318,input_inject_event,0,not_compiled,,"native-boundary: native inline __preempt_count_add in input_inject_event: refused frame: non-scalar, comput",,V
+19319,input_handler_for_each_handle,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+19320,input_grab_device,1,rejected,-13,other: pointer store: destination is not writable,17,V
+19321,input_get_timestamp,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),20,V
+19322,input_get_new_minor,1,admitted,0,,,
+19323,input_get_keycode,1,rejected,-22,ownership: # must be referenced or trusted,24,U
+19324,input_free_minor,1,admitted,0,,,
+19325,input_free_device,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19326,devm_input_device_release,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+19327,input_flush_device,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,18,V
+19328,input_event,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19329,input_enable_softrepeat,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,17,V
+19330,input_device_enabled,1,admitted,0,,,
+19331,input_copy_abs,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",24,V
+19332,input_close_device,0,not_compiled,,"native-boundary: native inline get_current in input_close_device: refused frame: non-scalar, computational ",,V
+19333,input_allocate_device,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19334,input_dev_uevent,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19335,input_dev_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+19336,input_add_uevent_bm_var,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19337,input_add_uevent_modalias_var,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+19338,input_print_modalias_parts,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19339,input_print_modalias_bits,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19340,input_print_bitmap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19341,input_dev_show_cap_sw,1,rejected,-22,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,20,V
+19342,input_dev_show_cap_ff,1,rejected,-22,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,20,V
+19343,input_dev_show_cap_snd,1,rejected,-22,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,20,V
