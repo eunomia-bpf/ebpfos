@@ -5,6 +5,12 @@ RT-batch-38,decoded_nonzero_targets,181166
 RT-batch-38,controller_errors,0
 RT-batch-38,normal_restored,2518
 RT-batch-38,failure_restored,2518
+RT-gap-batch-01,functions,5
+RT-gap-batch-01,entry_byte_checks,50
+RT-gap-batch-01,decoded_nonzero_targets,40
+RT-gap-batch-01,controller_errors,0
+RT-gap-batch-01,normal_restored,5
+RT-gap-batch-01,failure_restored,5
 U-field-storage-layout-20261017,functions,32
 U-field-storage-layout-20261017,entry_byte_checks,320
 U-field-storage-layout-20261017,decoded_nonzero_targets,256

@@ -1,4 +1,5 @@
 function,id,source,scheduler,VFS_core,BusyBox,kind,source_ids
+__device_links_supplier_defer_sync,18628,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-01
 __inode_add_bytes,13015,kernel-src/fs/stat.c,False,True,False,other module,WK-ready-entry-round4
 __inode_sub_bytes,13014,kernel-src/fs/stat.c,False,True,False,other module,WK-ready-entry-round4
 __intel_pmu_pebs_enable,552,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,U-field-writer-spans-20261017
@@ -25,7 +26,11 @@ add_wait_queue_priority,4825,kernel-src/kernel/sched/wait.c,True,False,False,sch
 arch_cpuhp_kick_ap_alive,1921,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,other module,U-ownership-class-20261017
 arch_get_shadow_stack_status,3326,kernel-src/kernel/sys.c,False,False,False,other module,WK-caller-input-replay
 arch_prctl_get_branch_landing_pad_state,3329,kernel-src/kernel/sys.c,False,False,False,other module,WK-caller-input-replay
+arch_register_cpu,18849,kernel-src/drivers/base/cpu.c,False,False,False,other module,RT-gap-batch-01
+arch_scale_cpu_capacity,1638,kernel-src/arch/x86/kernel/cpu/aperfmperf.c,False,False,False,other module,RT-gap-batch-01
 arch_uprobe_abort_xol,2319,kernel-src/arch/x86/kernel/uprobes.c,False,False,False,other module,U-object-layout-application-20261017
+atkbd_attr_is_visible,19413,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,other module,RT-gap-batch-01
+atom_get_val,20146,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-gap-batch-01
 atomic_dec_and_mutex_lock,4981,kernel-src/kernel/locking/mutex.c,False,False,False,other module,P-native-conditional-20261017
 bad_inode_readlink,13549,kernel-src/fs/bad_inode.c,False,True,False,other module,WK-caller-input-replay
 bpf_dummy_read,8447,kernel-src/kernel/bpf/syscall.c,False,False,False,other module,WK-entry-abi-refresh

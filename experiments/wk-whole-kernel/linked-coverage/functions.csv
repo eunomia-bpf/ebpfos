@@ -46,6 +46,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2553,__cpa_addr,arch/x86/mm/pat,kernel-src/arch/x86/mm/pat/set_memory.c,False,False,False,False,RT-batch-38
 13406,__d_drop,fs,kernel-src/fs/dcache.c,False,True,False,False,RT-batch-38
 11538,__dec_node_page_state,mm,kernel-src/mm/vmstat.c,False,False,False,False,RT-batch-38
+18628,__device_links_supplier_defer_sync,drivers/base,kernel-src/drivers/base/core.c,False,False,False,False,RT-gap-batch-01
 5418,__disable_irq,kernel/irq,kernel-src/kernel/irq/manage.c,False,False,False,False,RT-batch-38
 5410,__disable_irq_nosync,kernel/irq,kernel-src/kernel/irq/manage.c,False,False,False,False,RT-batch-38
 4996,__down,kernel/locking,kernel-src/kernel/locking/semaphore.c,False,False,False,False,RT-batch-38
@@ -815,7 +816,9 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 14661,arch_proc_pid_thread_features,fs/proc,kernel-src/fs/proc/array.c,False,False,False,False,RT-batch-38
 2644,arch_protect_bpf_trampoline,arch/x86/net,kernel-src/arch/x86/net/bpf_jit_comp.c,False,False,False,False,RT-batch-38
 1317,arch_randomize_brk,arch/x86/kernel,kernel-src/arch/x86/kernel/process.c,False,False,False,False,RT-batch-38
+18849,arch_register_cpu,drivers/base,kernel-src/drivers/base/cpu.c,False,False,False,False,RT-gap-batch-01
 1281,arch_remove_reservations,arch/x86/kernel,kernel-src/arch/x86/kernel/resource.c,False,False,False,False,RT-batch-38
+1638,arch_scale_cpu_capacity,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/aperfmperf.c,False,False,False,False,RT-gap-batch-01
 1653,arch_scale_freq_tick,arch/x86,kernel-src/arch/x86/kernel/cpu/aperfmperf.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 1637,arch_set_max_freq_ratio,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/aperfmperf.c,False,False,False,False,RT-batch-38
 3327,arch_set_shadow_stack_status,kernel,kernel-src/kernel/sys.c,False,False,False,False,RT-batch-38
@@ -850,7 +853,9 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4057,async_synchronize_cookie,kernel,kernel-src/kernel/async.c,False,False,False,False,RT-batch-38
 4053,async_synchronize_full_domain,kernel,kernel-src/kernel/async.c,False,False,False,False,RT-batch-38
 13447,atime_needs_update,fs,kernel-src/fs/inode.c,False,True,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+19413,atkbd_attr_is_visible,drivers/input/keyboard,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,False,RT-gap-batch-01
 19429,atkbd_select_set,drivers/input/keyboard,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,False,RT-batch-38
+20146,atom_get_val,drivers/cpufreq,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,False,RT-gap-batch-01
 4981,atomic_dec_and_mutex_lock,kernel/locking,kernel-src/kernel/locking/mutex.c,False,False,False,False,P-native-conditional-20261017
 3972,atomic_notifier_call_chain_is_empty,kernel,kernel-src/kernel/notifier.c,False,False,False,False,RT-batch-38
 4449,avg_vruntime,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364

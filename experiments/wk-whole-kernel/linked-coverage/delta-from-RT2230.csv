@@ -1,4 +1,5 @@
 change,function,scheduler,VFS_core,BusyBox,source_ids,baseline
+addition,__device_links_supplier_defer_sync,False,False,False,RT-gap-batch-01,former RT2230 headline
 addition,__disable_irq_nosync,False,False,False,RT-batch-38,former RT2230 headline
 addition,__free_pages,False,False,False,RT-batch-38;WK-ready-entry-round3,former RT2230 headline
 addition,__futex_queue,False,False,False,RT-batch-38,former RT2230 headline
@@ -77,7 +78,11 @@ addition,arch_cpuhp_kick_ap_alive,False,False,False,U-ownership-class-20261017,f
 addition,arch_get_shadow_stack_status,False,False,False,WK-caller-input-replay,former RT2230 headline
 addition,arch_perf_update_userpage,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,arch_prctl_get_branch_landing_pad_state,False,False,False,WK-caller-input-replay,former RT2230 headline
+addition,arch_register_cpu,False,False,False,RT-gap-batch-01,former RT2230 headline
+addition,arch_scale_cpu_capacity,False,False,False,RT-gap-batch-01,former RT2230 headline
 addition,arch_uprobe_abort_xol,False,False,False,U-object-layout-application-20261017,former RT2230 headline
+addition,atkbd_attr_is_visible,False,False,False,RT-gap-batch-01,former RT2230 headline
+addition,atom_get_val,False,False,False,RT-gap-batch-01,former RT2230 headline
 addition,atomic_dec_and_mutex_lock,False,False,False,P-native-conditional-20261017,former RT2230 headline
 addition,bad_inode_readlink,False,True,False,WK-caller-input-replay,former RT2230 headline
 addition,bpf_cpumask_any_distribute,False,False,False,RT-batch-38,former RT2230 headline
