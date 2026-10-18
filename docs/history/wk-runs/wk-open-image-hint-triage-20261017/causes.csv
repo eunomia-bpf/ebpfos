@@ -3,7 +3,7 @@ hint-able,1,ownership: # must be referenced or trusted,911,U,911,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',438,U,438,0
 hint-able,3,other: pointer store: destination is not writable,228,U,228,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,169,V,169,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",139,V,139,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",142,V,142,0
 hint-able,6,other: # cannot write into rdonly_untrusted_mem,111,U,111,0
 hint-able,7,field_authority: pointer store: field authority missing for func## type=# off=# size=#,108,U,108,0
 hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,107,U,107,0
@@ -43,13 +43,13 @@ hint-able,41,offset_bounds: invalid unbounded variable-offset write to stack #,1
 hint-able,42,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V,1,0
 hint-able,43,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
 hint-able,44,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],778,P,0,778
-not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],526,P,526,0
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],784,P,0,784
+not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],529,P,529,0
 not hint-able,3,caller_contract: BTF object/offset requirement not met,183,WK/V,0,183
 not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",176,U,176,0
 not hint-able,5,other: # type=scalar expected=fp,142,P/V,101,41
 not hint-able,6,memory_bounds: access beyond BTF type bounds,135,U,135,0
-not hint-able,7,unresolved_symbol: unresolved extern or call binding,120,P,0,120
+not hint-able,7,unresolved_symbol: unresolved extern or call binding,121,P,0,121
 not hint-able,8,caller_contract: incompatible user-address representation,113,WK/V,0,113
 not hint-able,9,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],108,P,108,0
 not hint-able,10,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",101,V,0,101
@@ -62,7 +62,7 @@ not hint-able,16,btf_prototype: native argument pointee must be scalar or a scal
 not hint-able,17,verifier_limit: The sequence of # jumps is too complex.,38,U,38,0
 not hint-able,18,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),35,V,35,0
 not hint-able,19,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,30,U,30,0
-not hint-able,20,return_abi: At subprogram exit the register # is not a scalar value (map_value),27,V,27,0
+not hint-able,20,return_abi: At subprogram exit the register # is not a scalar value (map_value),28,V,28,0
 not hint-able,21,return_abi: At subprogram exit the register # is not a scalar value (ptr_),27,V,27,0
 not hint-able,22,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,20,P,20,0
 not hint-able,23,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FWD],17,P,0,17
@@ -79,8 +79,8 @@ not hint-able,33,other: math between trusted_ptr_ pointer and # is not allowed,1
 not hint-able,34,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),13,V,13,0
 not hint-able,35,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),13,V,13,0
 not hint-able,36,return_abi: At subprogram exit the register # is not a scalar value (mem),11,V,11,0
-not hint-able,37,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,10,P,0,10
-not hint-able,38,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),10,V,10,0
+not hint-able,37,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),11,V,11,0
+not hint-able,38,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,10,P,0,10
 not hint-able,39,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),10,V,10,0
 not hint-able,40,"typed_pointer_offset: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",9,U,9,0
 not hint-able,41,caller_contract: incompatible address space,8,WK/V,0,8
