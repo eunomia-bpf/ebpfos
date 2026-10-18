@@ -25,10 +25,12 @@ struct NativeSourceBoundaries : PassInfoMixin<NativeSourceBoundaries> {
     const char *roots = std::getenv("EBPFOS_SOURCE_ROOTS");
     if (!path && !roots)
       return PreservedAnalyses::all();
-    std::set<std::string> selected;
+    std::set<std::string> selected, native;
     if (path)
-      for (const auto &entry : ebpfos::native_set::read(path).sources)
+      for (const auto &entry : ebpfos::native_set::read(path).sources) {
         selected.insert(entry.first);
+        native.insert(entry.first);
+      }
     // Extraction occurs after optimization. Requested private definitions
     // need the same complete source ABI as native boundaries: otherwise
     // inlining or argument specialization can erase the named replacement.
@@ -51,10 +53,16 @@ struct NativeSourceBoundaries : PassInfoMixin<NativeSourceBoundaries> {
       auto *function = module.getFunction(name);
       if (!function || function->isDeclaration())
         continue;
-      bool changed = function->hasFnAttribute(Attribute::AlwaysInline) ||
-                     !function->hasFnAttribute(Attribute::NoInline);
-      function->removeFnAttr(Attribute::AlwaysInline);
-      function->addFnAttr(Attribute::NoInline);
+      bool changed = false;
+      if (native.count(name)) {
+        changed = function->hasFnAttribute(Attribute::AlwaysInline) ||
+                  !function->hasFnAttribute(Attribute::NoInline);
+        function->removeFnAttr(Attribute::AlwaysInline);
+        function->addFnAttr(Attribute::NoInline);
+      }
+      // Requested roots need an addressable definition, not a new call
+      // boundary. Keep ordinary source inlining into their sibling callers;
+      // otherwise a selected inline helper becomes an unavailable extern.
       // noinline alone still permits IPSCCP/DeadArgumentElimination to
       // specialize a constant call's ABI. Keep the original typed address
       // observable, just as Linux's native inline-body retention does.

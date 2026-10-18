@@ -1,0 +1,3 @@
+function,stage,cause,receipt
+tty_release_struct,current-image entry load,sleepable global called in non-sleepable program,results/p-prototype-tail-20261018/after/runtime/compiled/candidate1.verifier.gz
+acpi_lid_notify,entry preparation,emitted_native_contract_argument_2,results/p-prototype-tail-20261018/after/prepared.json.gz

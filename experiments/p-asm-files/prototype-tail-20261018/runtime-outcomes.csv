@@ -1,0 +1,4 @@
+command,applied,candidate,errno,function,reason,stage
+0,False,0,-22,tty_release_struct,not_verified_current_image,program_load
+0,False,0,-2,acpi_lid_notify,not_verified_current_image,catalog
+1,False,0,0,tty_release_struct,not_owned,selection

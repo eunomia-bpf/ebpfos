@@ -1,0 +1,98 @@
+id,function,before_load_object,after_load_object,before_admitted,after_admitted,before_class,after_class,advanced,after_message
+15944,acpi_os_map_iomem,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+15541,__devm_ioremap,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'ioremap' [234] section: -2
+15964,acpi_os_read_memory,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'ioremap_cache' [36] section: -2
+15966,acpi_os_write_memory,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'ioremap_cache' [35] section: -2
+16089,acpi_companion_match,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'is_acpi_device_node' [123] section: -2
+16129,acpi_unbind_one,False,False,False,False,native-boundary,native-boundary,False,LLVM ERROR: native-set snprintf: source ABI differs from matching-image FUNC_PROTO
+16136,acpi_device_notify,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+16092,acpi_driver_match_device,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'is_acpi_device_node' [453] section: -2
+16137,acpi_device_notify_remove,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+16318,acpi_ec_probe,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+16397,is_acpi_device_node,False,False,False,False,native-boundary,native-boundary,False,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16205,acpi_dma_get_range,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'is_acpi_device_node' [120] section: -2
+16398,acpi_fwnode_device_is_available,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16400,acpi_fwnode_device_dma_supported,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16405,acpi_fwnode_get_name,False,False,False,False,types,native-boundary,False,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16401,acpi_fwnode_device_get_dma_attr,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16407,acpi_node_get_parent,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16408,acpi_get_next_present_subnode,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16409,acpi_fwnode_get_named_child_node,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16412,acpi_graph_get_remote_endpoint,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16413,acpi_fwnode_get_parent,True,True,False,False,return_abi,return_abi,False,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_)
+16417,acpi_get_next_subnode,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16418,is_acpi_graph_node,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16421,acpi_parse_string_ref,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16422,acpi_get_ref_args,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16424,acpi_node_prop_read,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16426,is_acpi_data_node,False,False,False,False,native-boundary,native-boundary,False,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16435,acpi_nondev_subnode_extract,False,False,False,False,native-boundary,native-boundary,False,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16425,acpi_node_prop_get,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set acpi_fwnode_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+16444,acpi_init_lpit,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+17242,acpi_fan_remove,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'is_acpi_device_node' [128] section: -2
+17258,acpi_processor_stop,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'is_acpi_device_node' [118] section: -2
+17443,acpi_cppc_processor_probe,False,False,False,False,native-boundary,native-boundary,False,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+17330,acpi_container_offline,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'is_acpi_device_node' [124] section: -2
+17466,acpi_quirk_skip_serdev_enumeration,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'is_acpi_device_node' [122] section: -2
+17572,pnpacpi_set_resources,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern '_dev_printk': -2
+18358,serial8250_request_std_resource,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+17573,pnpacpi_disable_resources,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'is_acpi_device_node' [130] section: -2
+18438,proc_do_rointvec,True,True,False,False,load_entry,load_entry,False,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+18588,device_match_acpi_handle,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'is_acpi_device_node' [116] section: -2
+18589,device_match_acpi_dev,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'is_acpi_device_node' [116] section: -2
+18806,platform_get_irq_affinity,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern '__dev_fwnode' [215] section: -2
+18831,platform_device_register_full,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'is_software_node' [43] section: -2
+18845,devm_platform_get_irqs_affinity_release,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'irq_dispose_mapping' [113] section: -2
+19085,to_software_node,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19086,software_node_get,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19087,software_node_put,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19088,software_node_property_present,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19089,software_node_read_int_array,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19090,software_node_read_string_array,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19092,software_node_get_name_prefix,False,False,False,False,types,native-boundary,False,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19091,software_node_get_name,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19094,software_node_get_next_child,False,False,False,False,types,native-boundary,False,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19093,software_node_get_parent,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19097,software_node_graph_get_next_endpoint,False,False,False,False,types,native-boundary,False,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19095,software_node_get_named_child_node,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19098,software_node_graph_get_remote_endpoint,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19099,software_node_graph_get_port_parent,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19100,software_node_graph_parse_endpoint,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19103,swnode_graph_find_next_port,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19116,is_software_node,False,False,False,False,native-boundary,native-boundary,False,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19106,software_node_unregister,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19118,fwnode_create_software_node,False,False,False,False,kernel-globals,native-boundary,False,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19117,fwnode_remove_software_node,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19119,device_remove_software_node,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19120,software_node_notify_remove,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19122,software_node_notify,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19121,device_create_managed_software_node,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+19162,dev_add_physical_location,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+20416,pcc_mbox_request_channel,False,False,False,False,native-boundary,native-boundary,False,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+20422,pcc_chan_reg_init,False,False,False,False,native-boundary,native-boundary,False,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+20805,pointer,False,False,False,False,native-boundary,native-boundary,False,LLVM ERROR: native-set fwnode_string: source ABI differs from matching-image FUNC_PROTO
+19123,device_add_software_node,True,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set software_node_get_reference_args: source ABI differs from matching-image FUNC_PROTO
+14343,init_mknod,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'getname_kernel' [12] section: -2
+14323,fs_lookup_param,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'getname_kernel' [72] section: -2
+14344,init_link,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'getname_kernel' [9] section: -2
+14345,init_symlink,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'getname_kernel' [9] section: -2
+14346,init_unlink,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'getname_kernel' [9] section: -2
+14347,init_mkdir,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'getname_kernel' [11] section: -2
+14348,init_rmdir,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'getname_kernel' [9] section: -2
+14353,kernel_read_file_from_path,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'filp_open' [29] section: -2
+14371,__generic_remap_file_range_prep,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'vfs_dedupe_file_range_compare' [266] section: -2
+14541,proc_reconfigure,True,True,False,False,ownership,ownership,False,R1 must be referenced or trusted
+15880,vgacon_scroll,True,True,False,False,pointer_provenance,pointer_provenance,False,R1 invalid mem access 'scalar'
+15883,vgacon_font_set,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'vgacon_do_font_op' [114] section: -2
+17227,acpi_lid_notify,True,True,True,True,admitted,admitted,False,
+17233,acpi_lid_input_open,True,True,False,False,pointer_provenance,pointer_provenance,False,R1 invalid mem access 'scalar'
+17289,acpi_idle_enter,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+17291,acpi_idle_enter_s2idle,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+17346,acpi_thermal_unregister_thermal_zone,True,True,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'thermal_zone_device_disable' [323] section: -2
+17619,tty_release_struct,True,True,True,True,admitted,admitted,False,
+17744,tty_set_ldisc,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+17659,tty_kclose,True,True,False,False,other,other,False,pointer store: destination is not writable
+18565,device_link_add,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+19158,devtmpfs_work_loop,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+19616,byd_clear_touch,True,True,False,False,memory_bounds,memory_bounds,False,access beyond struct timer_list at off 40 size 8
+19645,cypress_protocol_handler,True,True,False,False,other,other,False,R2 cannot write into rdonly_untrusted_mem

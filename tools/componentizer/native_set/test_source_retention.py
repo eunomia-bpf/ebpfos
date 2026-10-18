@@ -69,7 +69,10 @@ int untouched(unsigned int value) { return value * 13 + 17; }
                     run([*command, "-fpass-plugin=" + str(plugin), "-o", named], selected)
                     named_ir = run(["llvm-dis-18", named, "-o", "-"], environment).decode()
                     assert re.search(r"define .*i32 @requested\(i32 [^,]*, ptr [^)]*\)", named_ir), named_ir
-                    assert re.search(r"call .*i32 @requested\(i32 [^,]*11, ptr [^)]*null\)", named_ir), named_ir
+                    entry_body = re.search(r"define [^\n]*@entry\([^\n]*\).*?^}", named_ir, re.M | re.S)[0]
+                    assert not re.search(r"call .*@requested\(", entry_body), entry_body
+                    native_call = bool(re.search(r"call .*@native_selected\(", entry_body))
+                    assert native_call == (label == "combined"), entry_body
                     assert re.search(r"define .*i32 @native_selected\(i32 [^,]*, ptr [^)]*\)", named_ir), named_ir
                     one = work / (label + "-once.bc")
                     two = work / (label + "-twice.bc")

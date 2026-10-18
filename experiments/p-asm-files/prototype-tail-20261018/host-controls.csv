@@ -1,0 +1,3 @@
+control,rc,receipt
+old-root-inlining-control,1,results/p-prototype-tail-20261018/old-root-inlining-control.json.gz
+candidate-root-inlining-control,0,results/p-prototype-tail-20261018/candidate-root-inlining-control.json.gz

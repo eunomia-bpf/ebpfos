@@ -1,0 +1,3 @@
+function,module,status,stage,reason
+tty_release_struct,drivers/tty,emitted,,
+acpi_lid_notify,drivers/acpi,native,emit,native-entry: emitted_native_contract_argument_2
