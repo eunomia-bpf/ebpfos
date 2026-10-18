@@ -1,0 +1,11 @@
+arm,target,phase,version,jobs,median_ns,min_ns,max_ns,scope
+monitor-counted,monitor,0,0,2,23447121.0,23067303,23826939,full BusyBox application wall; counted is never priced
+monitor-counted,monitor,1,1,2,32106187.0,23669515,40542859,full BusyBox application wall; counted is never priced
+monitor-counted,monitor,2,0,2,22767316.5,22666184,22868449,full BusyBox application wall; counted is never priced
+monitor-counted,monitor,3,2,2,23689861.0,23448221,23931501,full BusyBox application wall; counted is never priced
+monitor-counted,monitor,4,0,2,22904655.0,22749327,23059983,full BusyBox application wall; counted is never priced
+commands-counted,commands,0,0,2,80146516.0,67231510,93061522,full BusyBox application wall; counted is never priced
+commands-counted,commands,1,1,2,55940428.0,55003255,56877601,full BusyBox application wall; counted is never priced
+commands-counted,commands,2,0,2,52952291.0,52379002,53525580,full BusyBox application wall; counted is never priced
+commands-counted,commands,3,2,2,51285400.5,51176783,51394018,full BusyBox application wall; counted is never priced
+commands-counted,commands,4,0,2,52681249.0,52641948,52720550,full BusyBox application wall; counted is never priced

@@ -1,0 +1,2 @@
+function,composition_wall_ns,original_body_compiles,derived_emissions,original_entry_abi,proposed_entry_abi,entry_site,new_KVM_calls,new_linked_names
+cputime_adjust,18786554,0,2,pass,pass,prepared,0,0

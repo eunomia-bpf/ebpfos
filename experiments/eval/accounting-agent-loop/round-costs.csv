@@ -1,0 +1,3 @@
+arm,host_guest_wall_ns,guest_round_ns,guest_qualification_ns,scope
+monitor-counted,12142720623,775267368,406415412,qualification excludes fixture setup and host compilation; round excludes fixture setup
+commands-counted,12599655114,1250730453,379818601,qualification excludes fixture setup and host compilation; round excludes fixture setup

@@ -1,0 +1,11 @@
+arm,target,phase,version,windows,units_per_window,median_ns,p95_ns,scope
+monitor-counted,monitor,0,0,2,64,180.3125,180.78125,full getrusage RUSAGE_SELF syscall
+monitor-counted,monitor,1,1,2,64,379.2265625,382.046875,full getrusage RUSAGE_SELF syscall
+monitor-counted,monitor,2,0,2,64,180.625,181.25,full getrusage RUSAGE_SELF syscall
+monitor-counted,monitor,3,2,2,64,194.0703125,194.53125,full getrusage RUSAGE_SELF syscall
+monitor-counted,monitor,4,0,2,64,180.5546875,181.109375,full getrusage RUSAGE_SELF syscall
+commands-counted,commands,0,0,2,64,180.46875,181.09375,full getrusage RUSAGE_SELF syscall
+commands-counted,commands,1,1,2,64,372.5859375,375.015625,full getrusage RUSAGE_SELF syscall
+commands-counted,commands,2,0,2,64,180.3203125,180.78125,full getrusage RUSAGE_SELF syscall
+commands-counted,commands,3,2,2,64,193.6796875,194.21875,full getrusage RUSAGE_SELF syscall
+commands-counted,commands,4,0,2,64,180.546875,181.09375,full getrusage RUSAGE_SELF syscall

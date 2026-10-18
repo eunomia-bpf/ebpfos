@@ -1,0 +1,9 @@
+arm,version,function,compiled,own_body_admitted,complete_load_admitted,processed_insns,limit,attribution,all_eBPF_closure
+monitor-counted,original,__wk_load_component,1,1,1,7824,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+monitor-counted,original,cputime_adjust,1,1,1,7824,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+monitor-counted,proposed,__wk_load_component,1,1,1,5706,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+monitor-counted,proposed,cputime_adjust,1,1,1,5706,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+commands-counted,original,__wk_load_component,1,1,1,7824,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+commands-counted,original,cputime_adjust,1,1,1,7824,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+commands-counted,proposed,__wk_load_component,1,1,1,5706,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries
+commands-counted,proposed,cputime_adjust,1,1,1,5706,1000000,complete successful real-body load and exported subprogram; level-1 log may retain only last safe marker,unmeasured; retained native/KOperation boundaries

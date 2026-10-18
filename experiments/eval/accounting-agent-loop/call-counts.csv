@@ -1,0 +1,17 @@
+arm,function,version,cpu,calls
+monitor-counted,cputime_adjust,1,0,200132
+monitor-counted,cputime_adjust,1,1,0
+monitor-counted,cputime_adjust,1,2,0
+monitor-counted,cputime_adjust,1,3,0
+monitor-counted,cputime_adjust,2,0,200132
+monitor-counted,cputime_adjust,2,1,0
+monitor-counted,cputime_adjust,2,2,0
+monitor-counted,cputime_adjust,2,3,0
+commands-counted,cputime_adjust,1,0,432
+commands-counted,cputime_adjust,1,1,0
+commands-counted,cputime_adjust,1,2,0
+commands-counted,cputime_adjust,1,3,0
+commands-counted,cputime_adjust,2,0,432
+commands-counted,cputime_adjust,2,1,0
+commands-counted,cputime_adjust,2,2,0
+commands-counted,cputime_adjust,2,3,0

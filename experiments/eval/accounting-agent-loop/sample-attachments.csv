@@ -1,0 +1,5 @@
+arm,function,version,slot,rc
+monitor-counted,cputime_adjust,1,0,0
+monitor-counted,cputime_adjust,2,16,0
+commands-counted,cputime_adjust,1,0,0
+commands-counted,cputime_adjust,2,16,0

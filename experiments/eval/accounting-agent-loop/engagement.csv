@@ -1,0 +1,5 @@
+target,function,version,active_application_windows,positive_application_windows,application_window_calls,total_counted_calls,application_engaged,scope
+monitor,cputime_adjust,1,2,2,200002,200132,1,separate counted guest; application plus output validation window; global scope
+monitor,cputime_adjust,2,2,2,200002,200132,1,separate counted guest; application plus output validation window; global scope
+commands,cputime_adjust,1,2,2,302,432,1,separate counted guest; application plus output validation window; global scope
+commands,cputime_adjust,2,2,2,302,432,1,separate counted guest; application plus output validation window; global scope
