@@ -1,38 +1,39 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,140,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,108,P
+native-boundary: outside original function lacks a checked native binding,156,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,114,P
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,97,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,46,U
-ownership: # must be referenced or trusted,40,U
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,49,U
+ownership: # must be referenced or trusted,41,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,22,V
 other: # type=scalar expected=fp,22,V
-other: pointer store: destination is not writable,21,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",17,V
+other: pointer store: destination is not writable,22,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",19,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),12,V
 other: # is ptr_<type> invalid negative access: off=-#,11,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,10,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),9,V
-return_abi: At subprogram exit the register # is not a scalar value (ptr_),9,V
 btf_metadata: pointer store: stored value is not a BTF pointer,8,V
 other: pointer store: stored value is untrusted or expired,8,V
 memory_bounds: access beyond BTF type bounds,7,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",6,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",7,V
 pointer_provenance: # invalid mem access 'scalar',6,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",4,V
 other: arg1 expected pointer to func,4,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,4,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",3,V
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,3,V
 other: # cannot write into rdonly_untrusted_mem,3,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
+unresolved_symbol: unresolved extern or call binding,3,P
 assembly: pointer exchange requires source alignment and typed pointer storage,2,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2,V
-offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,2,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function strlen args## pointer type INT char is not supported,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
-unresolved_symbol: unresolved extern or call binding,2,P
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
 assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,1,P
 btf_metadata: pointer store: incompatible BTF pointee,1,V
 codegen: unsupported argument ABI,1,V
@@ -53,7 +54,6 @@ pointer_provenance: # tried to subtract pointer from scalar,1,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,1,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),1,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,V
-return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,V
 verifier_limit: The sequence of # jumps is too complex.,1,U
 dependency not compiled,0,P/U/V/SC (callees)
 codegen: unimplemented opcode,0,U
