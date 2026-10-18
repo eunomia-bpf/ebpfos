@@ -1,4 +1,4 @@
 group,primary_stop_functions,observed_only_this_group,observed_other_group_in_history,only_this_group_proven,lanes,later_stops_censored
-hint-able,134,131,3,unmeasured,U:91;V:43,134
-not hint-able,237,232,5,unmeasured,P:127;P/V:22;SC:5;U:45;V:30;WK/V:8,237
+hint-able,139,136,3,unmeasured,U:92;V:47,139
+not hint-able,240,235,5,unmeasured,P:128;P/V:22;SC:5;U:47;V:30;WK/V:8,240
 unknown,15,14,1,unmeasured,U:9;V:6,15
