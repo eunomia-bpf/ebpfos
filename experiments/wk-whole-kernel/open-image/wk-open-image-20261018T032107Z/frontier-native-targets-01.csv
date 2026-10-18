@@ -163,6 +163,7 @@ workingset_update_node,5,P
 x86_match_cpu,5,P
 x86_perf_event_update,5,P
 __accumulate_pelt_segments,4,P
+__bitmap_clear,4,P
 __bpf_call_base,4,P
 __bpf_lru_node_move,4,P
 __bpf_obj_drop_impl,4,P
@@ -224,6 +225,7 @@ is_swbp_insn,4,P
 mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 nbcon_kthreads_wake,4,P
+pcpu_block_update,4,P
 perf_aux_output_begin,4,P
 perf_event_read_local,4,P
 perf_output_put_handle,4,P
@@ -528,6 +530,7 @@ __task_vma_seq_show,2,P
 __trace_array_puts,2,P
 __update_reg32_bounds,2,P
 __update_reg_bounds,2,P
+__vunmap_range_noflush,2,P
 __wait_on_bit,2,P
 __ww_mutex_die,2,P
 __ww_mutex_lock,2,P
@@ -856,9 +859,15 @@ page_cache_async_ra,2,P
 page_cache_sync_ra,2,P
 page_fault_oops,2,P
 parse_omr_data_source,2,P
+pcpu_chunk_depopulated,2,P
+pcpu_depopulate_chunk,2,P
+pcpu_free_chunk,2,P
+pcpu_free_pages,2,P
 pcpu_freelist_init,2,P
 pcpu_freelist_populate,2,P
+pcpu_get_pages,2,P
 pcpu_init_value,2,P
+pcpu_mem_zalloc,2,P
 pebs_update_state,2,P
 perf_addr_filter_vma_adjust,2,P
 perf_event__header_size,2,P
@@ -1028,7 +1037,6 @@ __acct_reclaim_writeback,1,P
 __add_preferred_console,1,P
 __apic_intr_mode_select,1,P
 __bad_area,1,P
-__bitmap_clear,1,P
 __bpf_arch_ibpb,1,P
 __bpf_core_types_are_compat,1,P
 __bpf_event_entry_free,1,P
@@ -1121,6 +1129,8 @@ __do_trace_page_cache_ra_unbounded,1,P
 __do_trace_page_cache_sync_ra,1,P
 __do_trace_page_fault_kernel,1,P
 __do_trace_page_fault_user,1,P
+__do_trace_percpu_create_chunk,1,P
+__do_trace_percpu_destroy_chunk,1,P
 __do_trace_pm_qos_add_request,1,P
 __do_trace_pm_qos_remove_request,1,P
 __do_trace_pm_qos_update_flags,1,P
@@ -2147,6 +2157,10 @@ pat_bp_init,1,P
 pci_iommu_alloc,1,P
 pci_iommu_init,1,P
 pci_serr_error,1,P
+pcpu_balance_free,1,P
+pcpu_free_vm_areas,1,P
+pcpu_get_vm_areas,1,P
+pcpu_init_md_blocks,1,P
 percpu_counter_sync,1,P
 percpu_is_read_locked,1,P
 percpu_ref_exit,1,P
