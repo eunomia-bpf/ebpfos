@@ -33,7 +33,7 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 Completed **prediction-interface** census: **11,094 compiled /4,362 own /4,294 full loads of20,965**;[328 batches replayed](../../docs/history/wk-runs/wk-open-image-completed-20261018/analysis.md). Refreshed published-interface counts below;all-eBPF closure unmeasured.
 
-Open-boundary whole image: **1,204 own admitted /2,139 compiled /3,776 completed of20,965**;17,189 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T032107Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **1,225 own admitted /2,187 compiled /3,840 completed of20,965**;17,125 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261018T032107Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
