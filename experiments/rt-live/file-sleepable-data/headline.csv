@@ -1,0 +1,4 @@
+scope,before,after,new_names,source,source_commit,scope_note
+Whole image named union,3092,3097,5,experiments/wk-whole-kernel/linked-coverage/functions.csv,155649204ab2d542cf26c1f4b51f43c223040633,frozen committed ledger plus five checked task-view entries;not one joint active set
+Per-process component exports,21,26,5,compiled-bindings.csv,,36 retained target graphs;18 witnessed names
+Witnessed entries in this component,13,18,5,per-call.csv,,observed boot before observer withdrawal

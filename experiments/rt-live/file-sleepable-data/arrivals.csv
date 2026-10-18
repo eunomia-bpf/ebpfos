@@ -1,0 +1,6 @@
+version,function,source_archive,source_member,previous_class,load_rc,linked_in_task_view,native_entry_calls,new_whole_image_name
+14,__x64_sys_getcpu,results/rt-link-gap-20261018-01/batch-01/inputs.zip,prepared/34/component/component-final.bc,sleepable global function called in non-sleepable prog,0,1,256,1
+15,__x64_sys_getgroups,results/rt-link-gap-20261018-01/batch-01/inputs.zip,prepared/35/component/component-final.bc,sleepable global function called in non-sleepable prog,0,1,258,1
+16,__x64_sys_getresgid,results/rt-link-gap-20261018-01/batch-01/inputs.zip,prepared/36/component/component-final.bc,sleepable global function called in non-sleepable prog,0,1,130,1
+17,__x64_sys_getresuid,results/rt-link-gap-20261018-01/batch-01/inputs.zip,prepared/37/component/component-final.bc,sleepable global function called in non-sleepable prog,0,1,130,1
+18,__x64_sys_rt_sigsuspend,results/rt-link-gap-20261018-01/batch-01/inputs.zip,prepared/38/component/component-final.bc,sleepable global function called in non-sleepable prog,0,1,176,1

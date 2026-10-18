@@ -12,7 +12,7 @@
 #include <linux/falloc.h>
 struct SplitShared {
  std::atomic<unsigned> start{0},selected[2]{{0},{0}},sources_closed{0},split{0},resize_ready[2]{{0},{0}},shrunk{0},fault_checked[2]{{0},{0}},grown{0};
- std::atomic<unsigned> selection_stage{0};
+ std::atomic<unsigned> selection_stage{0},suspend_ready[2]{{0},{0}};
  std::atomic<unsigned> append_requested{0},append_set{0},append_repair{0},append_cleared{0};
  std::atomic<unsigned> written[2]{{0},{0}},checked[2]{{0},{0}},cursor{0};
  std::atomic<unsigned> done[2]{{0},{0}},restored[2]{{0},{0}},finish[2]{{0},{0}},errors[2]{{0},{0}};
@@ -52,6 +52,9 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
   write_only=split_write_only_manager();if(write_only.rc)return 52;}
  std::ofstream out("/output/group"+std::to_string(g)+".checks.csv");out<<"group,round,kind,result,expected,pass\n";int errors=0;
  auto check=[&](unsigned round,const std::string &kind,long got,long expected){bool ok=got==expected;out<<g<<','<<round<<','<<kind<<','<<got<<','<<expected<<','<<ok<<'\n';errors+=!ok;};
+ cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(g+1,&cpus);check(0,"bind-workload-cpu",sched_setaffinity(0,sizeof(cpus),&cpus),0);
+ int group_count=getgroups(0,nullptr);if(group_count<0)return 55;
+ std::vector<gid_t> original_groups(group_count);if(getgroups(group_count,original_groups.data())!=group_count)return 56;
  check(0,"setpgid",setpgid(0,0),0);check(0,"process-group",getpgrp()==getpid(),1);
  struct sigaction action{};action.sa_handler=signal_handler;sigemptyset(&action.sa_mask);if(sigaction(SIGUSR1,&action,nullptr))return 22;
  rt_task_view_owner owner=RT_TASK_VIEW_OWNER_INITIALIZER;
@@ -79,6 +82,16 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
   for(unsigned page=0;page<split_pages;++page)common[page*4096+g*64]=1+round+96*g;
   s->written[g].store(round+1,std::memory_order_release);if(!split_await([&]{return s->written[1-g].load(std::memory_order_acquire)>=round+1;}))return 28;
   if(!g){check(round,"set-shared-cursor",lseek(backing,round+1,SEEK_SET),round+1);s->cursor.store(round+1);}else if(!split_await([&]{return s->cursor.load()>=round+1;}))return 29;
+  uid_t ruid=-1,euid=-1,suid=-1;gid_t rgid=-1,egid=-1,sgid=-1;
+  check(round,"arrival-getresuid",syscall(SYS_getresuid,&ruid,&euid,&suid),0);
+  check(round,"arrival-ruid",ruid,0);check(round,"arrival-euid",euid,0);check(round,"arrival-suid",suid,0);
+  check(round,"arrival-getresgid",syscall(SYS_getresgid,&rgid,&egid,&sgid),0);
+  check(round,"arrival-rgid",rgid,0);check(round,"arrival-egid",egid,0);check(round,"arrival-sgid",sgid,0);
+  std::vector<gid_t> groups(group_count);check(round,"arrival-getgroups-count",syscall(SYS_getgroups,0,nullptr),group_count);
+  check(round,"arrival-getgroups-copy",syscall(SYS_getgroups,group_count,groups.data()),group_count);check(round,"arrival-groups-equal",groups==original_groups,1);
+  unsigned cpu=~0u,node=~0u;check(round,"arrival-getcpu",syscall(SYS_getcpu,&cpu,&node,nullptr),0);
+  check(round,"arrival-cpu",cpu,g+1);check(round,"arrival-node",node,0);check(round,"arrival-getcpu-optional",syscall(SYS_getcpu,nullptr,nullptr,nullptr),0);
+  unsigned long mask=0;errno=0;check(round,"arrival-sigsuspend-invalid-size",syscall(SYS_rt_sigsuspend,&mask,0)==-1&&errno==EINVAL,1);
   check(round,"allocate-keep-size",syscall(SYS_fallocate,backing,FALLOC_FL_KEEP_SIZE,0,split_bytes),0);
   check(round,"file-fsync",syscall(SYS_fsync,backing),0);check(round,"file-fdatasync",syscall(SYS_fdatasync,backing),0);
   check(round,"file-sync-range",syscall(SYS_sync_file_range,backing,0,split_bytes,0),0);
@@ -90,6 +103,18 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
   check(round,"munmap-common",munmap(common,split_bytes),0);check(round,"munmap-local",munmap(local,split_bytes),0);
   s->checked[g].store(round+1,std::memory_order_release);if(!split_await([&]{return s->checked[1-g].load(std::memory_order_acquire)>=round+1;}))return 30;
  }
+ // Block the supervisor's signal before publishing readiness. The syscall
+ // atomically installs the empty mask;the supervisor observes its actual
+ // blocked native entry before sending SIGUSR1. No timer facility is required.
+ sigset_t suspend_set,old_mask;sigemptyset(&suspend_set);sigaddset(&suspend_set,SIGUSR1);
+ check(split_rounds,"arrival-suspend-block",sigprocmask(SIG_BLOCK,&suspend_set,&old_mask),0);
+ s->suspend_ready[g].store(1);out.flush();unsigned long empty_mask=0;
+ errno=0;long suspended=syscall(SYS_rt_sigsuspend,&empty_mask,sizeof(empty_mask));
+ check(split_rounds,"arrival-sigsuspend-interrupted",suspended==-1&&errno==EINTR,1);
+ check(split_rounds,"arrival-suspend-mask-restore",sigprocmask(SIG_SETMASK,&old_mask,nullptr),0);
+ errno=0;check(split_rounds,"arrival-getresuid-invalid",syscall(SYS_getresuid,(void*)1,(void*)1,(void*)1)==-1&&errno==EFAULT,1);
+ errno=0;check(split_rounds,"arrival-getresgid-invalid",syscall(SYS_getresgid,(void*)1,(void*)1,(void*)1)==-1&&errno==EFAULT,1);
+ errno=0;check(split_rounds,"arrival-getgroups-negative",syscall(SYS_getgroups,-1,nullptr)==-1&&errno==EINVAL,1);
  // Both address spaces keep two aliases while either version resizes the
  // same inode. Workload barriers quiesce accesses during the destructive step.
  auto *resize_a=(unsigned char*)mmap(nullptr,split_bytes,PROT_READ|PROT_WRITE,MAP_SHARED,backing,0);
@@ -259,7 +284,7 @@ int main(int argc,char **argv){
  if(argc!=2)return 2;bool compiled=strcmp(argv[1],"original")!=0,immediate=!strcmp(argv[1],"immediate"),observed=!strcmp(argv[1],"compiled")||immediate;int errors=0;
  Loaded manager{};rt_task_component_views component;int derived[2]={-1,-1};unsigned exports=0;
  if(compiled){manager=load("/task-manager.o",nullptr,nullptr,"/output/manager");if(manager.rc)return 3;
-  int rc=component.open_eligible_range(manager,"/task-components.json",8,6,LoadContext::syscall);if(rc){std::ofstream("/output/intake-error")<<rc;return 4;}
+  int rc=component.open_eligible_range(manager,"/task-components.json",8,11,LoadContext::syscall);if(rc){std::ofstream("/output/intake-error")<<rc;return 4;}
   rc=component.open_range(manager,"/task-components.json",0,8,immediate,true,0,LoadContext::syscall);if(rc){std::ofstream("/output/open-error")<<rc;return 4;}
   std::vector<rt_task_graph_export> base[2],updates;for(auto &p:component.programs){rt_task_graph_export e{p.id,p.native_id,p.compiled_id};if(p.version<2)base[p.version].push_back(e);else updates.push_back(e);}
   if(base[0].size()!=10||base[1].size()!=10||updates.empty())return 5;
@@ -287,6 +312,15 @@ int main(int argc,char **argv){
   std::ofstream("/output/group"+std::to_string(g)+".stack")<<stack;sleeping_out<<g<<','<<pids[g]<<','<<ok<<','<<bpf<<'\n';errors+=!ok||bpf!=compiled;
  }
  for(pid_t pid:pids)if(kill(pid,SIGUSR1))return 15;
+ std::ofstream suspension("/output/sigsuspend.csv");suspension<<"group,pid,sleeping_sigsuspend,bpf_stack,expected_bpf,pass\n";
+ for(unsigned g=0;g<2;++g){if(!split_await([&]{return s->suspend_ready[g].load();}))return 57;
+  bool asleep=false;std::string stack;
+  for(unsigned n=0;n<10000;++n){auto base="/proc/"+std::to_string(pids[g]);auto stat=contents(base+"/stat"),call=contents(base+"/syscall");auto at=stat.rfind(')');std::istringstream input(call);long number=-1;
+   if(at!=std::string::npos&&stat.size()>at+2&&stat[at+2]=='S'&&(input>>number)&&number==SYS_rt_sigsuspend){asleep=true;stack=contents(base+"/stack");break;}usleep(1000);}
+  bool bpf=stack.find("bpf_prog_")!=std::string::npos,expected=compiled&&std::any_of(component.programs.begin(),component.programs.end(),[](const auto &p){return p.function=="__x64_sys_rt_sigsuspend";});
+  std::ofstream("/output/sigsuspend-g"+std::to_string(g)+".stack")<<stack;bool ok=asleep&&bpf==expected;suspension<<g<<','<<pids[g]<<','<<asleep<<','<<bpf<<','<<expected<<','<<ok<<'\n';suspension.flush();errors+=!ok;
+  if(kill(pids[g],SIGUSR1))return 58;
+ }
  if(!split_await([&]{return s->done[0].load()&&s->done[1].load();}))return 16;
  std::ofstream policies("/output/policies.csv");policies<<"stage,group,pid,policy,expected,pass\n";
  std::ofstream tables("/output/tables.csv");tables<<"stage,group,pid,fd,same_expected_inode,position,expected_position,cloexec,expected_cloexec,pass\n";

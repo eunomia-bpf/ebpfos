@@ -159,3 +159,18 @@ ownership, not evidence of SCM_RIGHTS or arbitrary queued callback transfer.
 No kernel configuration, verifier budget or target call-path instruction changes.
 
 RT's [queued task-view attempt](../../experiments/rt-live/policy-conflict/queue-attempt-analysis.md) repeats the recorded socketpair setup trap:the native workload returns34 before forking/selecting,and a separate same-image KVM probe records−1/ENOSYS38. The attempt closes unaccepted at2026-10-17T23:49:53.912238+00:00;no compiled guest or queued graph survival is claimed. Its unaccepted source/binary and base CONFIG_NET=n configuration remain in replay. Existing pipe/pidfd or shared-file-table successes do not fill this missing SCM_RIGHTS result. No configuration change or new runtime transport is landed.
+
+
+## A timer-dependent signal fixture on a timer-disabled image, October18
+
+The [RT sleepable-entry arrival step](../../experiments/rt-live/file-sleepable-analysis.md)
+first calls setitimer without stopping after its failed precondition,then waits
+in sigsuspend. The retained execution image has CONFIG_POSIX_TIMERS=n:two guests
+time out and a progress diagnostic is stopped,with zero completed-run credit.
+Two corrected KVM precondition controls actually return ENOSYS. The workload
+uses supervisor-observed blocked syscalls and a signal blocked before readiness,
+so no timer feature or signal-before-sleep assumption is required. Three final
+native/observed/probe-free boots pass;five existing sleepable-source refusals
+bind through the already supported syscall context. This is a fixture repair,
+not a verifier or kernel configuration change. Retain the failed controller,
+commands and serial output separately from the successful evidence.

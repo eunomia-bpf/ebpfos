@@ -1,0 +1,11 @@
+function,body,instructions,bytes,scope
+__x64_sys_getcpu,jit,57,196,static root disassembly; excludes callee execution; not latency
+__x64_sys_getcpu,native,24,76,static root disassembly; excludes callee execution; not latency
+__x64_sys_getgroups,jit,50,193,static root disassembly; excludes callee execution; not latency
+__x64_sys_getgroups,native,35,118,static root disassembly; excludes callee execution; not latency
+__x64_sys_getresgid,jit,131,477,static root disassembly; excludes callee execution; not latency
+__x64_sys_getresgid,native,32,118,static root disassembly; excludes callee execution; not latency
+__x64_sys_getresuid,jit,131,477,static root disassembly; excludes callee execution; not latency
+__x64_sys_getresuid,native,32,118,static root disassembly; excludes callee execution; not latency
+__x64_sys_rt_sigsuspend,jit,122,510,static root disassembly; excludes callee execution; not latency
+__x64_sys_rt_sigsuspend,native,42,191,static root disassembly; excludes callee execution; not latency

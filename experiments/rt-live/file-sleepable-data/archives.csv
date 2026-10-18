@@ -1,0 +1,4 @@
+path,bytes,sha256,members,CRC
+results/rt-file-sleepable-20261018-01/inputs.zip,13134944,961331fcece7eb9cb6b99e28eb2b2ab73b95a8c7b78a2b3b4ed25826618ffb1e,1609,passed
+results/rt-file-sleepable-20261018-01/outputs.zip,445748,414f79280df3a311360d879536d19a5ed395316cf92c360d26c9ae0d40374f34,480,passed
+results/rt-file-sleepable-20261018-01/timer-control/inputs.zip,6641337,d159eb65683978b7e8a71e6b5e1184e6bd4e67b19f473e09ca4bf720b430af70,159,passed

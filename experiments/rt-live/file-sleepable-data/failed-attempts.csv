@@ -1,0 +1,4 @@
+arm,complete,execution_credit,reason,raw_serial
+timer-original,0,0,fixture entered sigsuspend after unsupported setitimer on CONFIG_POSIX_TIMERS=n image,results/rt-file-sleepable-20261018-01/kvm/original-serial.log.gz
+timer-compiled,0,0,fixture entered sigsuspend after unsupported setitimer on CONFIG_POSIX_TIMERS=n image,results/rt-file-sleepable-20261018-01/kvm/compiled-serial.log.gz
+timer-progress-compiled,0,0,fixture entered sigsuspend after unsupported setitimer on CONFIG_POSIX_TIMERS=n image,results/rt-file-sleepable-20261018-01/diagnostic/compiled-serial.log.gz
