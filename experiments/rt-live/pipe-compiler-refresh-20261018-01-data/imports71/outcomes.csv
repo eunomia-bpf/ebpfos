@@ -1,0 +1,413 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+1,__initstub__kmod_pipe__467_1552_init_pipe_fs5,fs,native,0,kernel-globals,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":24045,""storage_view"":true,""symbol"":""pipe_mnt"",""value"":165,""var"":50907},{""status"":""typed kernel symbol"",""storage"":42004,""storage_view"":false,""symbol"":""pipe_fs_type"",""value"":42004,""var"":50899},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.7""},{""status"":""typed kernel symbol"",""storage"":24437,""storage_view"":true,""symbol"":""fs_pipe_sysctls"",""value"":4603,""var"":42777},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.8""}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.7""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.8""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/1/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/1/kernel-globals.bc
+ #0 0x000070bb291cd3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000070bb291cb4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000070bb291cdb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000070bb27fd7330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000070bb28030b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000070bb27fd727e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000070bb27fba8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000070bb291250c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000070bb29124efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000070bb25b0781a (/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so+0x3081a)
+#10 0x000070bb29355261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005d361e8cca1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005d361e8d9411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000070bb27fbc1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000070bb27fbc28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005d361e8c6705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:unbound_native_storage,-2,
+2,__x64_sys_pipe,fs,native,0,kernel-globals,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_soft"",""value"":59821,""var"":50915},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_hard"",""value"":59821,""var"":50914},{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""pipe_max_size"",""value"":59820,""var"":50906},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str""},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.2""},{""status"":""typed kernel symbol"",""storage"":24045,""storage_view"":true,""symbol"":""pipe_mnt"",""value"":165,""var"":50907},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.5""},{""status"":""typed kernel symbol"",""storage"":189,""storage_view"":false,""symbol"":""pipeanon_fops"",""value"":189,""var"":50919},{""status"":""typed kernel symbol"",""storage"":23540,""storage_view"":true,""symbol"":""kmalloc_caches"",""value"":8245,""var"":46341}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.2""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.5""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/2/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/2/kernel-globals.bc
+ #0 0x00007ad0bdc5b3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007ad0bdc594f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007ad0bdc5bb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007ad0bca65330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007ad0bcabeb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007ad0bca6527e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007ad0bca488ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007ad0bdbb30c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007ad0bdbb2efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007ad0ba59581a (/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so+0x3081a)
+#10 0x00007ad0bdde3261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005edb640d1a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005edb640de411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007ad0bca4a1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007ad0bca4a28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005edb640cb705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:unbound_native_storage,-2,
+3,__do_pipe_flags,fs,native,0,kernel-globals,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_soft"",""value"":59821,""var"":50915},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_hard"",""value"":59821,""var"":50914},{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""pipe_max_size"",""value"":59820,""var"":50906},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str""},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.2""},{""status"":""typed kernel symbol"",""storage"":24045,""storage_view"":true,""symbol"":""pipe_mnt"",""value"":165,""var"":50907},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.5""},{""status"":""typed kernel symbol"",""storage"":189,""storage_view"":false,""symbol"":""pipeanon_fops"",""value"":189,""var"":50919},{""status"":""typed kernel symbol"",""storage"":23540,""storage_view"":true,""symbol"":""kmalloc_caches"",""value"":8245,""var"":46341}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.2""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.5""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/3/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/3/kernel-globals.bc
+ #0 0x000074f9b9b273bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000074f9b9b254f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000074f9b9b27b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000074f9b8931330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000074f9b898ab2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000074f9b893127e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000074f9b89148ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000074f9b9a7f0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000074f9b9a7eefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000074f9b646181a (/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so+0x3081a)
+#10 0x000074f9b9caf261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000629ec3392a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000629ec339f411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000074f9b89161ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000074f9b891628b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000629ec338c705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:unbound_native_storage,-2,
+4,alloc_pipe_info,fs,native,0,kernel-globals,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_soft"",""value"":59821,""var"":50915},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_hard"",""value"":59821,""var"":50914},{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""pipe_max_size"",""value"":59820,""var"":50906},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str""},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.2""},{""status"":""typed kernel symbol"",""storage"":23540,""storage_view"":true,""symbol"":""kmalloc_caches"",""value"":8245,""var"":46341}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.2""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/4/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/4/kernel-globals.bc
+ #0 0x0000748bf33f53bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000748bf33f34f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000748bf33f5b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000748bf21ff330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000748bf2258b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000748bf21ff27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000748bf21e28ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000748bf334d0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000748bf334cefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x0000748befd2f81a (/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so+0x3081a)
+#10 0x0000748bf357d261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005d111bdb7a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005d111bdc4411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000748bf21e41ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000748bf21e428b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005d111bdb1705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:unbound_native_storage,-2,
+5,__x64_sys_pipe2,fs,native,0,kernel-globals,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_soft"",""value"":59821,""var"":50915},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_hard"",""value"":59821,""var"":50914},{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""pipe_max_size"",""value"":59820,""var"":50906},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str""},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.2""},{""status"":""typed kernel symbol"",""storage"":24045,""storage_view"":true,""symbol"":""pipe_mnt"",""value"":165,""var"":50907},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.5""},{""status"":""typed kernel symbol"",""storage"":189,""storage_view"":false,""symbol"":""pipeanon_fops"",""value"":189,""var"":50919},{""status"":""typed kernel symbol"",""storage"":23540,""storage_view"":true,""symbol"":""kmalloc_caches"",""value"":8245,""var"":46341}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.2""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.5""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/5/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/5/kernel-globals.bc
+ #0 0x00007a8086c213bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007a8086c1f4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007a8086c21b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007a8085a2b330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007a8085a84b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007a8085a2b27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007a8085a0e8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007a8086b790c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007a8086b78efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007a808355b81a (/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so+0x3081a)
+#10 0x00007a8086da9261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000055bb94894a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000055bb948a1411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007a8085a101ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007a8085a1028b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000055bb9488e705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:unbound_native_storage,-2,
+6,account_pipe_buffers,fs,emitted,1,linked,linked,linked,0,
+7,anon_pipe_buf_try_steal,fs,native,0,admission,R1 invalid mem access 'scalar',source:pointer_provenance,-2,
+8,anon_pipe_buf_release,fs,native,0,prepare,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",source:pointer_provenance,-2,
+9,anon_pipe_write,fs,native,0,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi __alloc_pages_noprof
+abi_debug_linkage	anon_pipe_write	global
+abi_debug_linkage	anon_pipe_put_page	global
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in anon_pipe_write: i32 (ptr, ptr) line=286
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":11,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":4,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":4,""koperation_pointer_results"":3,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":41,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",source:indirect_target_set,-2,
+10,anon_pipe_put_page,fs,native,0,admission,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",source:pointer_provenance,-2,
+11,anon_pipe_read,fs,native,0,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+abi_debug_linkage	anon_pipe_read	global
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in anon_pipe_read: i32 (ptr, ptr) line=286
+unresolved indirect call in anon_pipe_read: void (ptr, ptr) line=273
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":2,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":15,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",source:indirect_target_set,-2,
+12,create_pipe_files,fs,native,0,kernel-globals,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_soft"",""value"":59821,""var"":50915},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_hard"",""value"":59821,""var"":50914},{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""pipe_max_size"",""value"":59820,""var"":50906},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str""},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.2""},{""status"":""typed kernel symbol"",""storage"":24045,""storage_view"":true,""symbol"":""pipe_mnt"",""value"":165,""var"":50907},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.5""},{""status"":""typed kernel symbol"",""storage"":189,""storage_view"":false,""symbol"":""pipeanon_fops"",""value"":189,""var"":50919},{""status"":""typed kernel symbol"",""storage"":23540,""storage_view"":true,""symbol"":""kmalloc_caches"",""value"":8245,""var"":46341}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.2""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.5""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/12/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/12/kernel-globals.bc
+ #0 0x000076b1ce7ee3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000076b1ce7ec4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000076b1ce7eeb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000076b1cd5f8330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000076b1cd651b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000076b1cd5f827e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000076b1cd5db8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000076b1ce7460c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000076b1ce745efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000076b1cb12881a (/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so+0x3081a)
+#10 0x000076b1ce976261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000065098ed25a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000065098ed32411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000076b1cd5dd1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000076b1cd5dd28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000065098ed1f705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:unbound_native_storage,-2,
+13,do_proc_uint_conv_pipe_maxsz,fs,native,0,codegen,"/workspaces/repository/.build/rt-entry-contracts-20261018-03/kernel-source/fs/pipe.c:1497:9: in function do_proc_uint_conv_pipe_maxsz i32 (ptr, ptr, i32, ptr): 0x6423066efb20: i64 = GlobalAddress<ptr @proc_uint_conv> 0, /workspaces/repository/.build/rt-entry-contracts-20261018-03/kernel-source/fs/pipe.c:1497:9 too many arguments",source:codegen,-2,
+14,do_pipe2,fs,native,0,kernel-globals,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_soft"",""value"":59821,""var"":50915},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_hard"",""value"":59821,""var"":50914},{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""pipe_max_size"",""value"":59820,""var"":50906},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str""},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.2""},{""status"":""typed kernel symbol"",""storage"":24045,""storage_view"":true,""symbol"":""pipe_mnt"",""value"":165,""var"":50907},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.5""},{""status"":""typed kernel symbol"",""storage"":189,""storage_view"":false,""symbol"":""pipeanon_fops"",""value"":189,""var"":50919},{""status"":""typed kernel symbol"",""storage"":23540,""storage_view"":true,""symbol"":""kmalloc_caches"",""value"":8245,""var"":46341}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.2""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.5""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/14/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/14/kernel-globals.bc
+ #0 0x00007c53c18403bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007c53c183e4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007c53c1840b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007c53c064a330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007c53c06a3b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007c53c064a27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007c53c062d8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007c53c17980c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007c53c1797efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007c53be17a81a (/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so+0x3081a)
+#10 0x00007c53c19c8261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000056d186cc9a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000056d186cd6411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007c53c062f1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007c53c062f28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000056d186cc3705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:unbound_native_storage,-2,
+15,do_pipe_flags,fs,native,0,kernel-globals,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_soft"",""value"":59821,""var"":50915},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_hard"",""value"":59821,""var"":50914},{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""pipe_max_size"",""value"":59820,""var"":50906},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str""},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.2""},{""status"":""typed kernel symbol"",""storage"":24045,""storage_view"":true,""symbol"":""pipe_mnt"",""value"":165,""var"":50907},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.5""},{""status"":""typed kernel symbol"",""storage"":189,""storage_view"":false,""symbol"":""pipeanon_fops"",""value"":189,""var"":50919},{""status"":""typed kernel symbol"",""storage"":23540,""storage_view"":true,""symbol"":""kmalloc_caches"",""value"":8245,""var"":46341}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.2""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.5""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/15/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/15/kernel-globals.bc
+ #0 0x0000725e3fe043bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000725e3fe024f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000725e3fe04b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000725e3ec0e330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000725e3ec67b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000725e3ec0e27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000725e3ebf18ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000725e3fd5c0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000725e3fd5befd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x0000725e3c73e81a (/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so+0x3081a)
+#10 0x0000725e3ff8c261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000056843d720a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000056843d72d411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000725e3ebf31ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000725e3ebf328b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000056843d71a705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:unbound_native_storage,-2,
+16,fifo_open,fs,native,0,kernel-globals,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_soft"",""value"":59821,""var"":50915},{""status"":""typed kernel symbol"",""storage"":23611,""storage_view"":true,""symbol"":""pipe_user_pages_hard"",""value"":59821,""var"":50914},{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""pipe_max_size"",""value"":59820,""var"":50906},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str""},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.2""},{""status"":""typed kernel symbol"",""storage"":189,""storage_view"":false,""symbol"":""pipeanon_fops"",""value"":189,""var"":50919},{""status"":""typed kernel symbol"",""storage"":23540,""storage_view"":true,""symbol"":""kmalloc_caches"",""value"":8245,""var"":46341}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""alloc_pipe_info.__key.1""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.2""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/16/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/16/kernel-globals.bc
+ #0 0x00007e2381d6c3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007e2381d6a4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007e2381d6cb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007e2380b76330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007e2380bcfb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007e2380b7627e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007e2380b598ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007e2381cc40c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007e2381cc3efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007e237e6a681a (/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so+0x3081a)
+#10 0x00007e2381ef4261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000062e7a127ba1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000062e7a1288411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007e2380b5b1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007e2380b5b28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000062e7a1275705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:unbound_native_storage,-2,
+17,fifo_pipe_read,fs,native,0,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+abi_debug_linkage	fifo_pipe_read	global
+abi_debug_linkage	anon_pipe_read	global
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in anon_pipe_read: i32 (ptr, ptr) line=286
+unresolved indirect call in anon_pipe_read: void (ptr, ptr) line=273
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":6,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":3,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":18,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",source:indirect_target_set,-2,
+18,fifo_pipe_write,fs,native,0,types,"bpf_full_fence_function fifo_pipe_write sites=1 scratch_bytes=4
+bpf_full_fences lowered=1 functions=1 scratch_bytes=4
+pointer_result_abi __alloc_pages_noprof
+abi_debug_linkage	fifo_pipe_write	global
+abi_debug_linkage	anon_pipe_write	global
+abi_debug_linkage	anon_pipe_put_page	global
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in anon_pipe_write: i32 (ptr, ptr) line=286
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":21,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":7,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":4,""koperation_pointer_results"":3,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":58,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",source:indirect_target_set,-2,
+19,free_pipe_info,fs,native,0,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in free_pipe_info.bounded.step: void (ptr, ptr) line=1
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",source:indirect_target_set,-2,
+20,generic_pipe_buf_get,fs,native,0,admission,R6 invalid mem access 'scalar',source:pointer_provenance,-2,
+21,generic_pipe_buf_release,fs,native,0,admission,R6 invalid mem access 'scalar',source:pointer_provenance,-2,
+22,generic_pipe_buf_try_steal,fs,native,0,admission,libbpf: failed to find BTF for extern '__folio_lock' [72] section: -2,source:missing_native_import,-2,
+23,get_pipe_info,fs,native,0,emit,native-entry: replacement_result_not_scalar_or_void,source:emit,-2,
+24,init_pipe_fs,fs,native,0,kernel-globals,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":24045,""storage_view"":true,""symbol"":""pipe_mnt"",""value"":165,""var"":50907},{""status"":""typed kernel symbol"",""storage"":42004,""storage_view"":false,""symbol"":""pipe_fs_type"",""value"":42004,""var"":50899},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.7""},{""status"":""typed kernel symbol"",""storage"":24437,""storage_view"":true,""symbol"":""fs_pipe_sysctls"",""value"":4603,""var"":42777},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.8""}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.7""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.8""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/24/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/24/kernel-globals.bc
+ #0 0x000070ddb78843bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000070ddb78824f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000070ddb7884b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000070ddb668e330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000070ddb66e7b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000070ddb668e27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000070ddb66718ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000070ddb77dc0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000070ddb77dbefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000070ddb41be81a (/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so+0x3081a)
+#10 0x000070ddb7a0c261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005d44f37e7a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005d44f37f4411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000070ddb66731ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000070ddb667328b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005d44f37e1705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:unbound_native_storage,-2,
+25,pipe_double_lock,fs,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+26,pipe_fasync,fs,native,0,admission,"arg#0 pointer type STRUCT mutex must point to scalar, or struct with scalar",source:btf_prototype,-2,
+27,pipe_ioctl,fs,native,0,admission,"arg#0 pointer type STRUCT mutex must point to scalar, or struct with scalar",source:btf_prototype,-2,
+28,pipe_fcntl,fs,native,0,admission,libbpf: failed to find BTF for extern 'capable' [105] section: -2,source:missing_native_import,-2,
+29,pipe_is_unprivileged_user,fs,native,0,admission,libbpf: failed to find BTF for extern 'capable' [7] section: -2,source:missing_native_import,-2,
+30,pipe_poll,fs,native,0,types,"bpf_full_fence_function pipe_poll sites=2 scratch_bytes=4
+bpf_full_fences lowered=2 functions=1 scratch_bytes=4
+abi_debug_linkage	pipe_poll	global
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in pipe_poll: void (ptr, ptr, ptr) line=45
+unresolved indirect call in pipe_poll: void (ptr, ptr, ptr) line=45
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":6,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":14,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",source:indirect_target_set,-2,
+31,pipe_lock,fs,emitted,0,program_load,sleepable global function pipe_lock() called in non-sleepable prog,program_load:program_context,-22,candidate3.verifier.gz
+32,pipe_release,fs,native,0,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+abi_debug_linkage	put_pipe_info	global
+abi_debug_linkage	pipe_release	global
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in free_pipe_info.bounded.step: void (ptr, ptr) line=1
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":5,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":2,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":13,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",source:indirect_target_set,-2,
+33,pipe_resize_ring,fs,native,0,admission,libbpf: failed to find BTF for extern '__wake_up' [115] section: -2,source:missing_native_import,-2,
+34,pipe_unlock,fs,emitted,1,linked,linked,linked,0,
+35,pipe_wait_readable,fs,native,0,admission,libbpf: failed to find BTF for extern 'init_wait_entry' [108] section: -2,source:missing_native_import,-2,
+36,pipe_wait_writable,fs,native,0,admission,libbpf: failed to find BTF for extern 'init_wait_entry' [108] section: -2,source:missing_native_import,-2,
+37,pipefs_dname,fs,native,0,kernel-globals,"{""bindings"":[{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.10""}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":"".str.10""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/37/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-pipe/compile/37/kernel-globals.bc
+ #0 0x0000741a7f73c3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000741a7f73a4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000741a7f73cb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000741a7e546330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000741a7e59fb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000741a7e54627e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000741a7e5298ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000741a7f6940c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000741a7f693efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x0000741a7c07681a (/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/kernel-globals.so+0x3081a)
+#10 0x0000741a7f8c4261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000055de6c1b0a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000055de6c1bd411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000741a7e52b1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000741a7e52b28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000055de6c1aa705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:unbound_native_storage,-2,
+38,proc_dopipe_max_size,fs,native,0,codegen,"/workspaces/repository/.build/rt-entry-contracts-20261018-03/kernel-source/fs/pipe.c:1505:9: in function proc_dopipe_max_size i32 (ptr, i32, ptr, ptr, ptr): 0x593ebf70fe80: i64 = GlobalAddress<ptr @proc_douintvec_conv> 0, /workspaces/repository/.build/rt-entry-contracts-20261018-03/kernel-source/fs/pipe.c:1505:9 too many arguments",source:codegen,-2,
+39,pipefs_init_fs_context,fs,native,0,admission,cannot access ptr member d_revalidate with moff 0 in struct dentry_operations with off 0 size 1,source:other,-2,
+40,put_pipe_info,fs,native,0,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+abi_debug_linkage	put_pipe_info	global
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in free_pipe_info.bounded.step: void (ptr, ptr) line=1
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":2,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":3,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",source:indirect_target_set,-2,
+41,round_pipe_size,fs,emitted,1,linked,linked,linked,0,
+42,round_pipe_size_ul,fs,native,0,emit,missing_source_or_native_entry,source:emit,-2,
+43,too_many_pipe_buffers_hard,fs,emitted,1,linked,linked,linked,0,
+44,too_many_pipe_buffers_soft,fs,emitted,1,linked,linked,linked,0,
+45,wait_for_partner,fs,native,0,admission,libbpf: failed to find BTF for extern 'autoremove_wake_function' [84] section: -2,source:missing_native_import,-2,
+46,u2k_pipe_maxsz,fs,native,0,admission,libbpf: failed to find BTF for extern 'round_pipe_size_ul': -2,source:missing_native_import,-2,
+47,perf_trace_rss_stat,mm,native,0,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in perf_trace_rss_stat at line 2148255965,source:assembly-requirements,-2,
+48,trace_event_raw_event_rss_stat,mm,native,0,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_rss_stat at line 2148255965,source:assembly-requirements,-2,
+49,__alloc_frozen_pages_noprof,mm,native,0,admission,libbpf: failed to find BTF for extern '__next_zones_zonelist' [22] section: -2,source:missing_native_import,-2,
+50,__alloc_pages_direct_reclaim,mm,native,0,admission,libbpf: failed to find BTF for extern 'try_to_free_pages' [36] section: -2,source:missing_native_import,-2,
+51,__alloc_pages_may_oom,mm,native,0,admission,libbpf: failed to find BTF for extern 'out_of_memory' [92] section: -2,source:missing_native_import,-2,
+52,__alloc_pages_slowpath,mm,native,0,native-boundary,"LLVM ERROR: native-set warn_alloc: source ABI differs from matching-image FUNC_PROTO
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-allocation/compile/6/source-control.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-allocation/compile/6/native-boundary.bc
+ #0 0x000072f1d16d63bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000072f1d16d44f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000072f1d16d6b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000072f1d04e0330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000072f1d0539b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000072f1d04e027e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000072f1d04c38ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000072f1d162e0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000072f1cde7b9b4 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000072f1cde64a6d llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000072f1d185e261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005c8a1b275a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005c8a1b282411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000072f1d04c51ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000072f1d04c528b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005c8a1b26f705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:native-boundary,-2,
+53,__gfp_pfmemalloc_flags,mm,native,0,emit,missing_source_or_native_entry,source:emit,-2,
+54,alloc_frozen_pages_nolock_noprof,mm,native,0,admission,libbpf: failed to find BTF for extern '__next_zones_zonelist' [18] section: -2,source:missing_native_import,-2,
+55,alloc_pages_bulk_noprof,mm,native,0,admission,libbpf: failed to find BTF for extern '__next_zones_zonelist' [55] section: -2,source:missing_native_import,-2,
+56,bad_page,mm,native,0,native-boundary,"LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-allocation/compile/10/source-control.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-allocation/compile/10/native-boundary.bc
+ #0 0x0000745d170863bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000745d170844f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000745d17086b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000745d15e90330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000745d15ee9b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000745d15e9027e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000745d15e738ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000745d16fde0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000745d1387b9b4 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x0000745d13864a6d llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x0000745d1720e261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005dcc118f3a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005dcc11900411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000745d15e751ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000745d15e7528b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005dcc118ed705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:native-boundary,-2,
+57,gfp_pfmemalloc_allowed,mm,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate12.verifier.gz
+58,post_alloc_hook,mm,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+59,prep_new_page,mm,native,0,admission,pointer store: stored value is not a BTF pointer,source:btf_metadata,-2,
+60,should_reclaim_retry,mm,native,0,admission,libbpf: failed to find BTF for extern '__next_zones_zonelist' [33] section: -2,source:missing_native_import,-2,
+61,warn_alloc,mm,native,0,native-boundary,"LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-current/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-allocation/compile/15/source-control.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-refresh/imports71-allocation/compile/15/native-boundary.bc
+ #0 0x00007e1a42f163bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007e1a42f144f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007e1a42f16b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007e1a41d20330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007e1a41d79b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007e1a41d2027e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007e1a41d038ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007e1a42e6e0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007e1a3f67b9b4 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007e1a3f664a6d llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007e1a4309e261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005a0e821b8a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005a0e821c5411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007e1a41d051ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007e1a41d0528b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005a0e821b2705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:native-boundary,-2,
+62,warn_alloc_show_mem,mm,native,0,emit,missing_source_or_native_entry,source:emit,-2,
+63,__free_slab,mm,native,0,admission,libbpf: failed to find BTF for extern 'free_frozen_pages' [67] section: -2,source:missing_native_import,-2,
+64,kmem_cache_alloc_bulk_noprof,mm,native,0,admission,libbpf: failed to find BTF for extern '___slab_alloc' [75] section: -2,source:missing_native_import,-2,
+65,slab_alloc_node,mm,native,0,admission,libbpf: failed to find BTF for extern 'alloc_from_pcs' [68] section: -2,source:missing_native_import,-2,

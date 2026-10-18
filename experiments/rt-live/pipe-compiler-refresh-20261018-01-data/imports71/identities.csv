@@ -1,0 +1,4 @@
+kind,path,sha256
+native-set,/workspaces/repository/results/rt-pipe-compiler-refresh-20261018-01/image71/imports/native-set.def,0520954955f1822270b1e2b4d395fd4d214ddf3c18f4678af4868e5594d2d6ce
+image,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/image-imports71/arch/x86/boot/bzImage,fdc2a01f8a48d25aff4810d8987e2003edc977f1e6e41d0d5388905f6a269e13
+BTF,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/image-imports71/vmlinux,b4ebb48bbee0230130b4716854a5e5a8b827f3af45ac183ae423aba679dd5c05

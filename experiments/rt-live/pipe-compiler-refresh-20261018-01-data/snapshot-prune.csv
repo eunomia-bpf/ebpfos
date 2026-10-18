@@ -1,0 +1,3 @@
+root,kind,files,logical_bytes,reason
+.build/rt-entry-contracts-20261018-03/framework-current/experiments,.csv,15688,1841294835,unused duplicate committed historical reports in compiler snapshot; all program sources and headers retained
+.build/rt-entry-contracts-20261018-03/framework-current/experiments,.md,374,3439048,unused duplicate committed historical reports in compiler snapshot; all program sources and headers retained

@@ -62,8 +62,8 @@ The scan also finds alloc_pipe_info,free_pipe_info,put_pipe_info and the absent
 round_pipe_size_ul inside the requested pipe component. Its source membership
 makes them component_body_required,not new native forwards. Seven imports have
 no checked declaration and three require unavailable native adapters. The
-71-declaration image build is in progress at this checkpoint;26 selections
-receive no admission/link credit yet.
+71-declaration image build was in progress at first checkpoint1e2a325cb;26
+selections received no admission/link credit there. The completed replay follows.
 
 All39 related host methods pass,including a real two-import ELF whose later
 import is invisible in the first load error,metadata retention,component-member
@@ -77,3 +77,73 @@ runtime pairs are retired after9c3d96c90;current inputs remain in two RT build
 roots. The exact removed file/logical-byte totals are in the
 [retirement extract](pipe-compiler-refresh-20261018-01-data/retirement.csv).
 Neither complete functional unit nor the broad mutable-state PoC6 is accepted.
+
+## Completed71-declaration image: the later barriers remain
+
+The shared image request succeeds in268.800s,reusing953 completed configured
+native-object logs and the same pinned native helper tree;new image and BTF
+are measured inputs to both fresh scoped source runs. Two admission KVM guests
+and a separate native/compiled runtime pair execute. All prior complete
+admissions retain. Pipe remains25 compiled/8 complete-admit/6 prepared;
+allocation-related compilation falls18→16 while complete admission remains4
+and preparation1. __alloc_pages_slowpath and warn_alloc now stop earlier at
+real warn_alloc/_printk source-versus-image ABI checks. bad_page,already not
+compiled before,also reaches that boundary check. No rejection is waived and
+the18→16 compile decrease is reported,not credited as progress or as fixed
+storage identities.
+[Every paired source result](pipe-compiler-refresh-20261018-01-data/imports71/source-comparison.csv),
+[counts](pipe-compiler-refresh-20261018-01-data/imports71/source-counts.csv),
+[actual image/BTF hashes](pipe-compiler-refresh-20261018-01-data/imports71/identities.csv).
+
+The common named service again links5 together→0→5→0 with25 matching entry-byte
+checks and all original prefixes restored. All302 native and2,436 compiled
+FIFO payload checks pass;the compiled workload spans phases0…4,and6 foreground
+windows match native. Compiled pipe_unlock runs1,476 times,including1,404 on
+CPU1;per-PID totals agree. Only that entry is observed here. **New links0**,
+checked union**3,572/274**;this is the same union snapshot,not extra RT credit for
+concurrent arrivals. The guest pair takes21.8596s,823 repeated activations/hour
+and0 new names/hour;that interval excludes compilation/image building.
+Per-call median/tail and individual state/effect equivalence remain unmeasured.
+[Checked bindings](pipe-compiler-refresh-20261018-01-data/imports71/live/readback.csv),
+[CPU counts](pipe-compiler-refresh-20261018-01-data/imports71/call-counts-cpu.csv),
+[PID counts](pipe-compiler-refresh-20261018-01-data/imports71/call-counts-pid.csv),
+[payload checks](pipe-compiler-refresh-20261018-01-data/imports71/background-checks.csv),
+[throughput](pipe-compiler-refresh-20261018-01-data/imports71/throughput.csv).
+
+Every65-name outcome remains reported:5 links/60 refusals. Missing-import
+stops20→17,storage stops12→11,indirect targets8 unchanged. The lower storage
+count is an earlier ABI stop masking warn_alloc's old storage failure,not a
+storage repair. Other stops are5 pointer-provenance,5 entry emission,3 native
+ABI,2 codegen,2 prototype,2 assembly,one ownership,one ordinary program context,
+one cold entry context,one field-store metadata andone other.
+[All classes](pipe-compiler-refresh-20261018-01-data/imports71/refusal-classes.csv),
+[all detailed outcomes](pipe-compiler-refresh-20261018-01-data/imports71/outcomes.csv),
+[changed causes](pipe-compiler-refresh-20261018-01-data/imports71/cause-changes.csv).
+
+The real pipe_fasync path now passes its earlier missing fasync_helper import
+and reaches instruction35: file.private_data produces rdonly_untrusted_mem(sz=0),
+which cannot satisfy mutex_lock's object argument. A native pointer cast does
+not establish that this allocation is pipe_inode_info or provide its writable
+mutex authority. pipe_ioctl has the same observed prototype barrier. Pipe
+construction also needs original lock-class keys/string identities;substituting
+byte-equal allocations can change escaped identities. Eight callback/indirect
+target closures remain. Existing pipe_lock actual program-context and
+allocation gfp_pfmemalloc_allowed cold-context refusals retain. No helper-set
+relaxation,pointer trust assertion,callee stub or internal native forwarding is
+introduced. The full pipe path and full allocation path remain unaccepted.
+
+Object selection is landed in1e2a325cb;the actual image71 replay does not move
+the headline. The next functional repair must establish the constructor's real
+object/field/callback contracts rather than another first-extern image rebuild.
+The already-passed immutable shared group_info case remains bounded;this step
+adds no mutable shared-state,worker/IRQ,descriptor-transfer or joint effect
+rollback acceptance. The initial evidence-extraction script missed its Python
+module path;setting PYTHONPATH repairs extraction without altering KVM outputs.
+
+Disk: retired superseded pushed baseline source/runtime scratch,baseline raw
+pair and45-declaration image after1e2a325cb;the active71 image and source/runtime
+inputs remain. Also removed16,062 unused duplicate historical CSV/Markdown
+reports from the new compiler snapshot,retaining every program source/header.
+These are logical file bytes,not a claimed physical filesystem saving.
+[Baseline retirement](pipe-compiler-refresh-20261018-01-data/imports71/retirement.csv),
+[snapshot retirement](pipe-compiler-refresh-20261018-01-data/snapshot-prune.csv).

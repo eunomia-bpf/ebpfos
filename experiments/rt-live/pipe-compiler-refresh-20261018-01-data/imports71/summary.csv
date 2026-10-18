@@ -1,0 +1,17 @@
+metric,value
+selected_outside_imports,26
+component_body_required,4
+missing_checked_declaration,7
+provider_absent,3
+source_names,65
+linked_together,5
+new_linked_names,0
+entry_byte_checks,25
+foreground_equal_windows,6
+pipe_unlock_calls,1476
+CPU1_pipe_unlock_calls,1404
+native_FIFO_checks,302
+compiled_FIFO_checks,2436
+per_call_cost,unmeasured; counter attached
+whole_image_union,3572
+witnessed,274
