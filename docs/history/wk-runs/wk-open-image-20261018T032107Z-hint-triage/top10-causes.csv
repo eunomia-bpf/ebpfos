@@ -1,18 +1,18 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,195,U,195,0
-hint-able,2,other: pointer store: destination is not writable,66,U,66,0
-hint-able,3,pointer_provenance: # invalid mem access 'scalar',49,U,49,0
+hint-able,1,ownership: # must be referenced or trusted,200,U,200,0
+hint-able,2,other: pointer store: destination is not writable,68,U,68,0
+hint-able,3,pointer_provenance: # invalid mem access 'scalar',50,U,50,0
 hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,36,V,36,0
 hint-able,5,field_authority: pointer store: field authority missing for func## type=# off=# size=#,29,U,29,0
 hint-able,6,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",26,V,26,0
 hint-able,7,other: # cannot write into rdonly_untrusted_mem,26,U,26,0
 hint-able,8,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",25,U,25,0
-hint-able,9,"memory_bounds: invalid access to map value, value_size=# off=# size=#",22,V,0,22
-hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,18,U,18,0
+hint-able,9,"memory_bounds: invalid access to map value, value_size=# off=# size=#",23,V,0,23
+hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,20,U,20,0
 not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],166,P,166,0
 not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],87,P,0,87
 not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",82,U,82,0
-not hint-able,4,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],79,P,79,0
+not hint-able,4,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],80,P,80,0
 not hint-able,5,pointer_provenance: Possibly NULL pointer passed to trusted arg#,61,P/WK,61,0
 not hint-able,6,unresolved_symbol: unresolved extern or call binding,57,P,0,57
 not hint-able,7,other: # type=scalar expected=fp,49,P/V,36,13
@@ -26,3 +26,4 @@ unknown,4,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percp
 unknown,5,btf_metadata: pointer store: incompatible BTF pointee,2,U,2,0
 unknown,6,no_diagnostic,2,V,2,0
 unknown,7,caller_contract: BTF type candidate matching failure,1,V,0,1
+unknown,8,pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,1,V,1,0
