@@ -40,13 +40,14 @@ struct Plan {
   int result=p&&btf_is_func_proto(p)?(p->type?btf__resolve_type(types,p->type):0):-1;
   const btf_type *r=result>0?btf__type_by_id(types,result):nullptr;
   std::string kind=result==0?"void":r&&btf_is_int(r)?"integer":
-                   r&&btf_is_enum(r)?"enum":r&&btf_is_ptr(r)?"pointer":"unresolved";
+                   r&&btf_is_enum(r)?"enum":r&&btf_is_enum64(r)?"enum64":r&&btf_is_ptr(r)?"pointer":"unresolved";
   emit(json::Object{{"kind","entry"},{"function",function.getName().str()},
    {"origin",origin.str()},{"holder",holder.str()},{"slot",slot.str()},
    {"byte_offset",int64_t(offset)},{"btf_function",id},
    {"btf_prototype",f?int64_t(f->type):0},
    {"arguments",p&&btf_is_func_proto(p)?int(btf_vlen(p)):-1},
-   {"result",kind},{"replacement_result_supported",kind=="void"||(kind=="integer"&&r->size<=8)}});
+   {"result",kind},{"replacement_result_supported",kind=="void"||
+    ((kind=="integer"||kind=="enum"||kind=="enum64")&&r->size&&r->size<=8)}});
  }
  std::string field(StructType *structure,unsigned index,int id) {
   const auto *type=id>0?btf__type_by_id(types,id):nullptr;

@@ -3,8 +3,6 @@
 // No symbol-specific adapters or source bodies are supplied by this tool.
 #include "../btf_image.h"
 #include "../btf_object_layout.h"
-#include "../native_set/typed_kernel_globals.h"
-#include "../plan/koperation_result.h"
 #include <llvm/IR/InstIterator.h>
 #include <llvm/Bitcode/BitcodeWriter.h>
 #include <llvm/IR/DIBuilder.h>
@@ -23,6 +21,8 @@ using namespace llvm;
 using ebpfos::ImageTypes;
 using ebpfos::Address;
 #include "../btf_storage_types.h"
+#include "../native_set/typed_kernel_globals.h"
+#include "../plan/koperation_result.h"
 static bool debugOnly(const Argument &argument) {
  for(const User *user:argument.users())if(!isa<DbgInfoIntrinsic>(user))return false;
  return true;
@@ -124,11 +124,12 @@ int main(int argc,char **argv) {
  // This is the current L1 interface's result rule, not verifier evidence.
  // Unsupported result classes are reported for the whole cohort, not cast
  // to scalars to conceal a pointer/aggregate result from the loader.
- if(nativeReturn&&(!btf_is_int(nativeReturn)||nativeReturn->size>8))return finish("native_result_contract",7);
+ if(nativeReturn&&(!(btf_is_int(nativeReturn)||btf_is_enum(nativeReturn)||btf_is_enum64(nativeReturn))||
+    !nativeReturn->size||nativeReturn->size>8))return finish("native_result_contract",7);
  if((!nativeReturn&&!result->isVoidTy())||(nativeReturn&&
     (!result->isIntegerTy()||result->getIntegerBitWidth()>64)))return finish("physical_result_type",7);
  if(nativeReturn&&result->getIntegerBitWidth()!=nativeReturn->size*8&&
-    !((btf_int_encoding(nativeReturn)&BTF_INT_BOOL)&&result->isIntegerTy(1)))
+    !(btf_is_int(nativeReturn)&&(btf_int_encoding(nativeReturn)&BTF_INT_BOOL)&&result->isIntegerTy(1)))
   return finish("physical_result_width",7);
  ImageTypes storageTypes(argv[2],module->getDataLayout());
  DISubroutineType *logical=nullptr;
@@ -279,7 +280,7 @@ int main(int argc,char **argv) {
  auto *call=builder.CreateCall(source,values);call->setCallingConv(source->getCallingConv());call->setAttributes(source->getAttributes());
  if(result->isVoidTy())builder.CreateRet(builder.getInt64(0));
  else {
-  bool signedResult=btf_is_int(nativeReturn)&&(btf_int_encoding(nativeReturn)&BTF_INT_SIGNED);
+  bool signedResult=btf_is_int(nativeReturn)?(btf_int_encoding(nativeReturn)&BTF_INT_SIGNED):btf_kflag(nativeReturn);
   builder.CreateRet(signedResult?builder.CreateSExtOrBitCast(call,builder.getInt64Ty()):builder.CreateZExtOrBitCast(call,builder.getInt64Ty()));
  }
  bool license=false;for(auto &global:module->globals())if(global.hasSection()&&global.getSection()=="license")license=true;

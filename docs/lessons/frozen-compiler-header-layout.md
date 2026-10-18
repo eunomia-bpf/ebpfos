@@ -1095,3 +1095,6 @@ relative path and fails before KVM. Capture that complete committed relative
 header tree as well;do not silently borrow another lane's pending task-service
 changes. Both final paired controllers then build against that same snapshot.
 The failed build remains a host diagnostic,not an admission or execution.
+
+
+The [October18 enum-entry rebuild/CSVs](../../experiments/p-asm-files/enum-entry-20261018/analysis.md) catches btf_storage_types.h first included inside x86_effects through a transitive header:its include guard then hides the intended global matcher. Include it explicitly before those consumers in live_entry.cpp;the rebuilt116 controls pass. Retired native aggregates cannot be relinked from a final executable. A fresh configured LLVM18 native build borrows source/config,finishes in388seconds and peaks at1.54GB for the one P tree,allowing the actual17-function shared switch without restoring canonical copies or speculative capabilities.

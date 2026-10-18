@@ -1,0 +1,8 @@
+function,reason,stage,errno,applied,candidate
+attach_type_to_prog_type,not_verified_current_image,catalog,-2,False,0
+bpf_attach_type_to_tramp,not_verified_current_image,catalog,-2,False,0
+hrtimer_dummy_timeout,not_verified_current_image,catalog,-2,False,0
+pat_get_cache_mode,not_verified_current_image,catalog,-2,False,0
+select_comparison_fn,not_verified_current_image,catalog,-2,False,0
+trace_handle_return,not_verified_current_image,catalog,-2,False,0
+umount_check,not_verified_current_image,program_load,-22,False,0

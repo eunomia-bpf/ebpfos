@@ -1,0 +1,8 @@
+phase,cause,owner,functions
+compile,native-boundary: outside original function lacks a checked native binding,P,5483
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,2296
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,1603
+compiled but not linked,runtime: complete object admitted; no checked link receipt,RT,1456
+compiled but not linked,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,1111
+compiled but not linked,ownership: # must be referenced or trusted,U,928
+compiled but not linked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,458

@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""ZSTD_getErrorCode"", ""ZSTD_nextInputType"", ""acpi_get_dma_attr"", ""adl_get_hybrid_cpu_type"", ""alps_get_pkt_id_ss4_v2"", ""arg_to_dynptr_type"", ""atkbd_pre_receive_byte"", ""bad_chained_irq"", ""get_dynptr_type_flag"", ""get_topology_cpu_type"", ""irq_default_primary_handler"", ""irq_forced_secondary_handler"", ""irq_nested_primary_handler"", ""no_action"", ""pnp_test_handler"", ""siginfo_layout"", ""xz_dec_bcj_reset""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""ZSTD_getErrorCode"", ""ZSTD_nextInputType"", ""acpi_get_dma_attr"", ""adl_get_hybrid_cpu_type"", ""alps_get_pkt_id_ss4_v2"", ""arg_to_dynptr_type"", ""atkbd_pre_receive_byte"", ""bad_chained_irq"", ""get_dynptr_type_flag"", ""get_topology_cpu_type"", ""irq_default_primary_handler"", ""irq_forced_secondary_handler"", ""irq_nested_primary_handler"", ""no_action"", ""pnp_test_handler"", ""siginfo_layout"", ""xz_dec_bcj_reset""]"
+3,rollback,0,0,False,False,[]

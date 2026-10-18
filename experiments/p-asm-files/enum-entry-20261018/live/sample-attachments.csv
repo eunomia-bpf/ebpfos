@@ -1,0 +1,16 @@
+function,version,slot,rc
+adl_get_hybrid_cpu_type,1,0,0
+acpi_get_dma_attr,1,2,0
+alps_get_pkt_id_ss4_v2,1,4,0
+arg_to_dynptr_type,1,8,0
+atkbd_pre_receive_byte,1,3,0
+bad_chained_irq,1,10,0
+get_dynptr_type_flag,1,9,0
+get_topology_cpu_type,1,1,0
+irq_default_primary_handler,1,11,0
+irq_forced_secondary_handler,1,12,0
+irq_nested_primary_handler,1,13,0
+no_action,1,14,0
+pnp_test_handler,1,5,0
+siginfo_layout,1,7,0
+xz_dec_bcj_reset,1,15,0

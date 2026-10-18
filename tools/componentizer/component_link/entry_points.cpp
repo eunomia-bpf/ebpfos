@@ -94,7 +94,8 @@ int main(int argc,char**argv) {
   // pointer results supported by BPF_TRACE_REPLACE.
   const auto *prototype=image.type(image.type(f[0])->type);
   auto *result=prototype->type?image.type(image.strip(prototype->type)):nullptr;
-  if(prototype->type && (!result || !btf_is_int(result) || result->size>8))
+  if(prototype->type && (!result || !(btf_is_int(result)||btf_is_enum(result)||btf_is_enum64(result)) ||
+     !result->size || result->size>8))
    refuse("replacement_result_not_scalar_or_void");
   if(compiled){
    auto functions=compiled->find(BTF_KIND_FUNC,name);

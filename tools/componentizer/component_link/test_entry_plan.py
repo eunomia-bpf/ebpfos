@@ -37,7 +37,7 @@ define void @install(ptr %destination, ptr %dynamic_source, ptr %callback) {
   check('nested callback offsets',[(r['slot'],r['byte_offset']) for r in table]==[('index:0',0),('index:1.0',8),('index:1.1',16)])
   check('pointer result refused',all(not r['replacement_result_supported'] for r in table if r['function']=='serial8250_type'))
   check('integer result supported',any(r['replacement_result_supported'] for r in table if r['function']=='serial8250_verify_port'))
-  check('enum result currently refused',any(r['result']=='enum' and not r['replacement_result_supported'] for r in table if r['function']=='serial8250_interrupt'))
+  check('enum result supported',any(r['result']=='enum' and r['replacement_result_supported'] for r in table if r['function']=='serial8250_interrupt'))
   check('void result supported',any(r['result']=='void' and r['replacement_result_supported'] for r in records if r['kind']=='entry' and r['holder']=='void_result'))
   check('folded name cannot replace variable BTF',[(r['slot'],r['byte_offset']) for r in records if r['kind']=='entry' and r['holder']=='univ8250_driver_ops']==[('setup_irq',0),('release_irq',8),('setup_timer',16)])
   check('wrong table layout never names a BTF field',any(r['kind']=='entry' and r['holder']=='wrong_layout' and r['slot']=='index:0' for r in records))

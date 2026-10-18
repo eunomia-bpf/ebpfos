@@ -1,0 +1,18 @@
+function,prior_source_union,new_linked,observed_compiled_calls,scheduler,BusyBox_static_cut
+ZSTD_getErrorCode,0,1,not measured,False,False
+ZSTD_nextInputType,0,1,not measured,False,False
+acpi_get_dma_attr,0,1,0,False,False
+adl_get_hybrid_cpu_type,0,1,0,False,False
+alps_get_pkt_id_ss4_v2,0,1,0,False,False
+arg_to_dynptr_type,0,1,0,False,False
+atkbd_pre_receive_byte,0,1,0,False,False
+bad_chained_irq,0,1,0,False,False
+get_dynptr_type_flag,0,1,0,False,False
+get_topology_cpu_type,0,1,0,False,False
+irq_default_primary_handler,0,1,0,False,False
+irq_forced_secondary_handler,0,1,0,False,False
+irq_nested_primary_handler,0,1,0,False,False
+no_action,0,1,0,False,False
+pnp_test_handler,0,1,0,False,False
+siginfo_layout,0,1,32,False,False
+xz_dec_bcj_reset,0,1,0,False,False

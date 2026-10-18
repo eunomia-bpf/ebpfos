@@ -21,7 +21,20 @@ __attribute__((noinline)) word byte_read(word i){return i;}
 __attribute__((noinline)) word native_signature(struct object *p){return p->value;}
 __attribute__((noinline)) long packed_sum(long a,int b,word c){return a+b+c;}
 __attribute__((noinline)) long sum_signature(long a,int b,word c){return a+b+c;}
+struct scalar_record {word value;};
+__attribute__((noinline)) struct scalar_record record_result(word x){return (struct scalar_record){x};}
 '''
+  # One scalar-result family, covering both BTF enum kinds and every native
+  # register width. The oracle is the same C source compiled for the host.
+  enum_functions=[]
+  for bits,base in [(8,'char'),(16,'short'),(32,'int'),(64,'long long')]:
+   for signed in [False,True]:
+    name='enum_result_'+('s' if signed else 'u')+str(bits)
+    low='(-'+str((1 << (bits-1))-1)+'LL-1LL)' if signed else '0ULL'
+    high=str((1 << (bits-int(signed)))-1)+('LL' if signed else 'ULL')
+    schema+=f'enum {name}_type : {"signed" if signed else "unsigned"} {base} {{ {name}_low={low}, {name}_high={high} }};\n'
+    schema+=f'__attribute__((noinline)) enum {name}_type {name}(word x){{return x&1?{name}_high:{name}_low;}}\n'
+    enum_functions.append(name)
   (w/'native.c').write_text(schema+'int main(void){return 0;}\n')
   subprocess.run(['clang-18','-O0','-g','-fno-eliminate-unused-debug-types','-fno-pie','-no-pie',w/'native.c','-o',w/'native'],check=True,capture_output=True)
   subprocess.run([a.pahole,'-J',w/'native'],check=True,capture_output=True)
@@ -80,7 +93,23 @@ int main(void){unsigned long context[]={(unsigned long)-3,7,11};return ebpfos_li
    return report
   for symbol in ['number','boolean','read_object','no_result']:
    run(symbol,schema,symbol,'prepared_for_entry_verification')
+  for symbol in enum_functions:
+   run(symbol,schema,symbol,'prepared_for_entry_verification')
+  # Compare every adapter against native C over both branches and high input
+  # bits, including negative enums and enum64's top bit. This is a host ABI
+  # diagnostic; real kernel admission and execution require the shared runner.
+  import re
+  functions=re.findall(r'__attribute__\(\(noinline\)\)\s+[^\n{]+?\b(\w+)\(',schema)
+  oracle='\n'.join('#define '+name+' oracle_'+name for name in functions)+'\n'+schema
+  oracle+='\nextern unsigned long ebpfos_live_entry(unsigned long *);\n'
+  for symbol in enum_functions:
+   driver=oracle+'int main(void){unsigned long values[]={0,1,2,3,~0UL,1UL<<63};for(unsigned i=0;i<sizeof(values)/sizeof(values[0]);++i){unsigned long context[]={values[i]};if(ebpfos_live_entry(context)!=(unsigned long)oracle_'+symbol+'(values[i]))return 1;}return 0;}\n'
+   path=w/(symbol+'-differential.c');path.write_text(driver)
+   subprocess.run(['clang-18','-target','x86_64-unknown-linux-gnu','-O2',w/(symbol+'-out.bc'),path,'-o',w/(symbol+'-differential')],check=True,capture_output=True)
+   check(symbol+' native C differential',subprocess.run([w/(symbol+'-differential')],capture_output=True).returncode==0)
   run('pointer-result',schema,'address','native_result_contract')
+  run('aggregate-result',schema,'record_result','physical_argument_count')
+  run('changed-enum-width',schema.replace('enum enum_result_s64_type enum_result_s64(', 'enum enum_result_s32_type enum_result_s64('),'enum_result_s64','physical_result_width')
   run('changed-result',schema.replace('long number(long x)','int number(long x)'),'number','physical_result_width')
   run('changed-parameter',schema.replace('long number(long x)','long number(int x)'),'number','source_prototype_layout')
   run('changed-field',schema.replace('word value;','unsigned value;'),'read_object','source_prototype_layout')
