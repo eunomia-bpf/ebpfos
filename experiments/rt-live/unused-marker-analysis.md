@@ -118,3 +118,13 @@ sources are archived in `results/rt-unused-marker-20261018-01/inputs.zip`
 readback;[sizes and SHA256 values](unused-marker-data/archives.csv) are retained.
 The two separate arrivals archives were already checked and pushed with their
 analysis. No foreign or canonical build/raw inputs are retirement targets.
+
+
+After `7fbcbb4a0` pushed the repair and complete evidence,retirement removes
+59,772 expanded files/1,881,366,528 summed allocated path bytes,not measured
+net reclaimed space. Both archive SHA256 values remain unchanged. Shared
+report replay from the archives reproduces all18 generated CSVs after deletion;
+all22 admission/runtime serial streams remain readable. The checked3,381-name
+union is unchanged. [Retirement receipt](unused-marker-data/retirement.csv).
+Remaining RT build trees:0. Canonical images and other lanes' inputs stay in
+place.
