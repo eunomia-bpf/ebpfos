@@ -1,0 +1,1179 @@
+id,function,scheduler,before_compiled,after_compiled,own_body_admitted,complete_load_admitted,load_rc,advanced,lost,observed_outside_edges_removed,after_phase,after_cause,failed_subprogram
+20,loglevel,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,loglevel
+118,do_syscall_64,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+121,ptrace_report_syscall_exit,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,ptrace_report_syscall_exit
+124,vdso_setup,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,vdso_setup
+142,emulate_vsyscall_pf,False,False,True,False,False,-13,True,False,2,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",emulate_vsyscall_pf
+144,__emulate_vsyscall,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+171,perf_event_nmi_handler,False,False,True,False,False,-2,True,False,2,open,unresolved_symbol: unresolved extern or call binding,
+174,x86_pmu_event_init,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+175,x86_pmu_event_mapped,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+176,x86_pmu_event_unmapped,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+177,x86_pmu_add,False,False,True,False,False,-2,True,False,1,open,unresolved_symbol: unresolved extern or call binding,
+193,hw_perf_event_destroy,False,False,True,True,True,0,True,False,1,load,admitted,
+194,allocate_fake_cpuc,False,False,True,False,False,-13,True,False,4,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+199,set_attr_rdpmc,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+200,hw_perf_lbr_event_destroy,False,False,True,True,True,0,True,False,1,load,admitted,
+205,x86_pmu_hw_config,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+208,x86_pmu_enable_all,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,x86_pmu_enable_all
+214,x86_pmu_enable_event,False,False,True,True,True,0,True,False,1,load,admitted,
+219,events_ht_sysfs_show,False,False,True,False,False,-13,True,False,1,load,other: # type=scalar expected=fp,events_ht_sysfs_show
+231,perf_msr_probe,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+233,branch_type,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,branch_type
+234,get_branch_type,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,get_branch_type
+236,branch_type_fused,False,False,True,True,True,0,True,False,1,load,admitted,
+241,amd_pmu_v2_enable_all,False,False,True,True,True,0,True,False,2,load,admitted,
+242,amd_pmu_v2_disable_all,False,False,True,True,True,0,True,False,3,load,admitted,
+262,amd_pmu_disable_all,False,False,True,True,True,0,True,False,2,load,admitted,
+263,amd_pmu_enable_all,False,False,True,True,True,0,True,False,1,load,admitted,
+264,amd_pmu_enable_event,False,False,True,True,True,0,True,False,1,load,admitted,
+268,amd_pmu_hw_config,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+273,amd_event_sysfs_show,False,False,True,True,True,0,True,False,1,load,admitted,
+282,__amd_pmu_enable_all,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__amd_pmu_enable_all
+283,amd_pmu_enable_virt,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+284,amd_pmu_disable_virt,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+285,amd_pmu_lbr_read,False,False,True,False,False,-13,True,False,2,load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,amd_pmu_lbr_read
+288,amd_pmu_lbr_add,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+290,amd_pmu_lbr_sched_task,False,False,True,True,True,0,True,False,1,load,admitted,
+299,x86_pmu_amd_ibs_dying_cpu,False,False,True,True,True,0,True,False,2,load,admitted,
+303,perf_ibs_init,False,False,True,False,False,-13,True,False,1,load,memory_bounds: access beyond BTF type bounds,perf_ibs_init
+304,perf_ibs_add,False,False,True,False,False,-13,True,False,1,load,memory_bounds: access beyond BTF type bounds,perf_ibs_add
+305,perf_ibs_del,False,False,True,False,False,-13,True,False,2,load,memory_bounds: access beyond BTF type bounds,perf_ibs_del
+306,perf_ibs_start,False,False,True,False,False,-13,True,False,3,load,memory_bounds: access beyond BTF type bounds,perf_ibs_start
+307,perf_ibs_stop,False,False,True,False,False,-13,True,False,3,load,memory_bounds: access beyond BTF type bounds,perf_ibs_stop
+314,perf_ibs_nmi_handler,False,False,True,True,True,0,True,False,3,load,admitted,
+317,perf_ibs_pmu_init,False,False,True,False,False,-13,True,False,3,load,btf_metadata: pointer store: stored value is not a BTF pointer,perf_ibs_pmu_init
+332,msr_event_add,False,False,True,True,True,0,True,False,1,load,admitted,
+333,msr_event_del,False,False,True,True,True,0,True,False,1,load,admitted,
+335,msr_event_stop,False,False,True,True,True,0,True,False,1,load,admitted,
+343,intel_pmu_topdown_event_update,False,False,True,True,True,0,True,False,1,load,admitted,
+347,intel_pmu_late_setup,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,intel_pmu_late_setup
+350,intel_event_sysfs_show,False,False,True,True,True,0,True,False,1,load,admitted,
+352,intel_cpuc_finish,False,False,True,False,False,-13,True,False,2,load,other: pointer store: destination is not writable,intel_cpuc_finish
+354,intel_pmu_nhm_enable_all,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+357,glp_get_event_constraints,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),glp_get_event_constraints
+358,tnt_get_event_constraints,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),tnt_get_event_constraints
+360,cmt_get_event_constraints,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),cmt_get_event_constraints
+361,intel_pmu_enable_acr,False,False,True,True,True,0,True,False,1,load,admitted,
+364,hsw_hw_config,False,False,True,True,True,0,True,False,1,load,admitted,
+365,hsw_get_event_constraints,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),hsw_get_event_constraints
+369,tfa_get_event_constraints,False,False,True,False,False,-22,True,False,1,load,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,tfa_get_event_constraints
+370,intel_tfa_pmu_enable_all,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+371,intel_tfa_commit_scheduling,False,False,True,True,True,0,True,False,1,load,admitted,
+372,icl_get_event_constraints,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),icl_get_event_constraints
+375,glc_get_event_constraints,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),glc_get_event_constraints
+377,adl_get_event_constraints,False,False,True,False,False,-22,True,False,2,load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),adl_get_event_constraints
+378,adl_hw_config,False,False,True,True,True,0,True,False,2,load,admitted,
+380,mtl_get_event_constraints,False,False,True,False,False,-22,True,False,2,load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),mtl_get_event_constraints
+381,arl_h_get_event_constraints,False,False,True,False,False,-22,True,False,2,load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),arl_h_get_event_constraints
+382,arl_h_hw_config,False,False,True,True,True,0,True,False,2,load,admitted,
+385,intel_pmu_enable_event_ext,False,False,True,False,False,-22,True,False,3,load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,intel_pmu_enable_event_ext
+389,intel_pmu_disable_all,False,False,True,True,True,0,True,False,3,load,admitted,
+390,intel_pmu_snapshot_arch_branch_stack,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,intel_pmu_snapshot_arch_branch_stack
+391,intel_pmu_snapshot_branch_stack,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,intel_pmu_snapshot_branch_stack
+394,intel_pmu_assign_event,False,False,True,True,True,0,True,False,1,load,admitted,
+395,__intel_pmu_snapshot_branch_stack,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+396,__intel_pmu_enable_all,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+407,set_sysctl_tfa,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+408,update_tfa_sched,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,update_tfa_sched
+410,freeze_on_smi_store,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+430,intel_pmu_hw_config,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+448,intel_pebs_isolation_quirk,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+449,intel_check_pebs_isolation,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,intel_check_pebs_isolation
+462,intel_pmu_enable_all,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+465,intel_pmu_add_event,False,False,True,True,True,0,True,False,2,load,admitted,
+466,intel_pmu_del_event,False,False,True,True,True,0,True,False,2,load,admitted,
+467,intel_pmu_read_event,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+468,intel_pmu_set_period,False,False,True,True,True,0,True,False,1,load,admitted,
+469,intel_pmu_update,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,intel_pmu_update
+472,intel_pmu_cpu_prepare,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+473,intel_pmu_cpu_starting,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+474,intel_pmu_cpu_dying,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+475,intel_pmu_cpu_dead,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+476,intel_pmu_sched_task,False,False,True,True,True,0,True,False,2,load,admitted,
+484,core_pmu_enable_event,False,False,True,True,True,0,True,False,1,load,admitted,
+486,core_pmu_hw_config,False,False,True,True,True,0,True,False,2,load,admitted,
+489,bts_init,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+490,bts_event_init,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+491,bts_event_add,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,bts_event_add
+492,bts_event_del,False,False,True,True,True,0,True,False,1,load,admitted,
+493,bts_event_start,False,False,True,False,False,-22,True,False,4,load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,bts_event_start
+494,bts_event_stop,False,False,True,False,False,-22,True,False,3,load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,bts_event_stop
+499,bts_buffer_reset,False,False,True,False,False,-13,True,False,1,load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",
+500,__bts_event_start,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,__bts_event_start
+501,bts_event_destroy,False,False,True,True,True,0,True,False,1,load,admitted,
+502,intel_bts_enable_local,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,intel_bts_enable_local
+503,intel_bts_disable_local,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,intel_bts_disable_local
+504,intel_bts_interrupt,False,False,True,False,False,-22,True,False,4,load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,intel_bts_interrupt
+516,arl_h_latency_data,False,False,True,True,True,0,True,False,2,load,admitted,
+517,pnc_latency_data,False,False,True,True,True,0,True,False,1,load,admitted,
+519,nvl_latency_data,False,False,True,True,True,0,True,False,2,load,admitted,
+520,init_debug_store_on_cpu,False,False,True,False,False,-13,True,False,1,load,other: invalid size of register spill,init_debug_store_on_cpu
+521,fini_debug_store_on_cpu,False,False,True,False,False,-22,True,False,1,load,other: arg1 expected pointer to func,fini_debug_store_on_cpu
+532,fini_arch_pebs_on_cpu,False,False,True,False,False,-22,True,False,1,load,other: arg1 expected pointer to func,fini_arch_pebs_on_cpu
+535,intel_pmu_drain_bts_buffer,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: # invalid mem access 'scalar',intel_pmu_drain_bts_buffer
+540,intel_get_arch_pebs_data_config,False,False,True,True,True,0,True,False,1,load,admitted,
+542,intel_pmu_pebs_add,False,False,True,True,True,0,True,False,1,load,admitted,
+543,pebs_update_state,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+545,intel_pmu_pebs_del,False,False,True,True,True,0,True,False,1,load,admitted,
+554,intel_pmu_drain_pebs_core,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+555,intel_pmu_drain_pebs_nhm,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+557,intel_pmu_pebs_event_update_no_drain,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',intel_pmu_pebs_event_update_no_drain
+558,setup_pebs_adaptive_sample_data,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+559,setup_arch_pebs_sample_data,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+560,setup_pebs_fixed_sample_data,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+563,setup_pebs_time,False,False,True,False,False,-22,True,False,1,load,other: # type=scalar expected=fp,
+564,__setup_pebs_counter_group,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+568,knc_pmu_handle_irq,False,False,True,False,False,-22,True,False,7,load,ownership: # must be referenced or trusted,knc_pmu_handle_irq
+597,intel_pmu_lbr_filter,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,intel_pmu_lbr_filter
+599,intel_pmu_store_pebs_lbrs,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+617,intel_pmu_arch_lbr_read,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,intel_pmu_arch_lbr_read
+620,p4_pmu_handle_irq,False,False,True,False,False,-22,True,False,4,load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,p4_pmu_handle_irq
+622,p4_pmu_enable_all,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,p4_pmu_enable_all
+623,p4_pmu_enable_event,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,p4_pmu_enable_event
+626,p4_hw_config,False,False,True,False,False,-13,True,False,3,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",p4_hw_config
+648,pt_pmu_hw_init,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+650,pt_event_add,False,False,True,True,True,0,True,False,1,load,admitted,
+651,pt_event_del,False,False,True,True,True,0,True,False,1,load,admitted,
+652,pt_event_start,False,False,True,False,False,-22,True,False,9,load,ownership: # must be referenced or trusted,pt_event_start
+653,pt_event_stop,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,pt_event_stop
+654,pt_event_snapshot_aux,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,pt_event_snapshot_aux
+657,pt_buffer_free_aux,False,False,True,False,False,-22,True,False,2,load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,pt_buffer_free_aux
+668,pt_buffer_reset_offsets,False,False,True,False,False,-13,True,False,1,load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",
+669,pt_buffer_reset_markers,False,False,True,False,False,-13,True,False,1,load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",
+691,intel_pt_interrupt,False,False,True,False,False,-22,True,False,10,load,ownership: # must be referenced or trusted,intel_pt_interrupt
+693,cpu_emergency_stop_pt,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,cpu_emergency_stop_pt
+697,zhaoxin_pmu_handle_irq,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+704,zhaoxin_event_sysfs_show,False,False,True,True,True,0,True,False,1,load,admitted,
+713,load_trampoline_pgtable,False,False,True,True,True,0,True,False,2,load,admitted,
+749,strict_sas_size,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",strict_sas_size
+761,exc_divide_error,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+762,do_error_trap,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+763,do_trap,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+767,exc_invalid_op,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+773,exc_alignment_check,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+777,exc_bounds,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+783,gp_try_fixup_and_notify,False,False,True,False,False,-22,True,False,2,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+785,exc_int3,False,False,False,False,False,,True,False,8,native-boundary,native-boundary: outside original still lacks checked binding,
+786,do_int3_user,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+789,do_int3,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,do_int3
+798,notify_debug,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,notify_debug
+800,exc_debug_user,False,False,False,False,False,,True,False,8,native-boundary,native-boundary: outside original still lacks checked binding,
+803,exc_coprocessor_error,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+804,math_error,False,False,True,False,False,-22,True,False,7,load,ownership: # must be referenced or trusted,math_error
+805,exc_simd_coprocessor_error,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+807,exc_device_not_available,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+921,__initstub__kmod_irq__698_74_trace_init_perf_perm_irq_work_exitearly,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+931,__sysvec_x86_platform_ipi,False,False,True,False,False,-13,True,False,2,load,other: pointer store: stored value is untrusted or expired,__sysvec_x86_platform_ipi
+943,get_stack_info_noinstr,False,False,True,False,False,-13,True,False,2,load,btf_metadata: pointer store: incompatible BTF pointee,get_stack_info_noinstr
+964,oops_begin,False,False,True,True,True,0,True,False,2,load,admitted,
+966,__die,False,False,True,True,True,0,True,False,2,load,admitted,
+968,__die_body,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,__die_body
+970,die,False,False,True,True,True,0,True,False,4,load,admitted,
+971,die_addr,False,False,True,True,True,0,True,False,4,load,admitted,
+984,default_do_nmi,False,False,True,True,True,0,True,False,7,load,admitted,
+1036,init_8259A,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+1039,make_8259A_irq,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+1048,__initstub__kmod_i8259__319_455_i8259A_init_ops6,False,False,True,True,True,0,True,False,1,load,admitted,
+1053,init_ISA_irqs,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+1057,__sysvec_irq_work,False,False,True,True,True,0,True,False,3,load,admitted,
+1064,find_oprom,False,False,True,False,False,-22,True,False,2,load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),find_oprom
+1066,pci_biosrom_size,False,False,True,True,True,0,True,False,1,load,admitted,
+1077,get_setup_data_total_num,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access '<symbol>',get_setup_data_total_num
+1079,setup_data_data_read,False,False,True,False,False,-13,True,False,4,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",setup_data_data_read
+1080,get_setup_data_paddr,False,False,True,True,False,-13,True,False,2,load,pointer_provenance: # invalid mem access '<symbol>',get_setup_data_paddr.bounded.step
+1082,get_setup_data_size,False,False,True,True,False,-13,True,False,2,load,pointer_provenance: # invalid mem access '<symbol>',get_setup_data_size.bounded.step
+1096,e820__mapped_any,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,e820__mapped_any
+1099,e820__register_nvs_regions,False,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",e820__register_nvs_regions
+1100,e820__mapped_raw_any,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,e820__mapped_raw_any
+1101,e820__mapped_all,False,False,True,True,True,0,True,False,1,load,admitted,
+1103,e820__get_entry_type,False,False,True,True,True,0,True,False,1,load,admitted,
+1133,__UNIQUE_ID_vt8237_force_enable_hpet_375,False,False,True,True,True,0,True,False,1,load,admitted,
+1135,__UNIQUE_ID_vt8237_force_enable_hpet_373,False,False,True,True,True,0,True,False,1,load,admitted,
+1136,__UNIQUE_ID_vt8237_force_enable_hpet_371,False,False,True,True,True,0,True,False,1,load,admitted,
+1137,__UNIQUE_ID_old_ich_force_enable_hpet_user_365,False,False,True,True,True,0,True,False,1,load,admitted,
+1139,__UNIQUE_ID_old_ich_force_enable_hpet_user_363,False,False,True,True,True,0,True,False,1,load,admitted,
+1140,__UNIQUE_ID_old_ich_force_enable_hpet_user_361,False,False,True,True,True,0,True,False,1,load,admitted,
+1141,__UNIQUE_ID_old_ich_force_enable_hpet_user_359,False,False,True,True,True,0,True,False,1,load,admitted,
+1142,__UNIQUE_ID_old_ich_force_enable_hpet_user_357,False,False,True,True,True,0,True,False,1,load,admitted,
+1143,__UNIQUE_ID_old_ich_force_enable_hpet_369,False,False,True,True,True,0,True,False,1,load,admitted,
+1144,__UNIQUE_ID_old_ich_force_enable_hpet_367,False,False,True,True,True,0,True,False,1,load,admitted,
+1145,__UNIQUE_ID_nvidia_force_enable_hpet_399,False,False,True,True,True,0,True,False,1,load,admitted,
+1147,__UNIQUE_ID_nvidia_force_enable_hpet_397,False,False,True,True,True,0,True,False,1,load,admitted,
+1148,__UNIQUE_ID_nvidia_force_enable_hpet_395,False,False,True,True,True,0,True,False,1,load,admitted,
+1149,__UNIQUE_ID_nvidia_force_enable_hpet_393,False,False,True,True,True,0,True,False,1,load,admitted,
+1150,__UNIQUE_ID_nvidia_force_enable_hpet_391,False,False,True,True,True,0,True,False,1,load,admitted,
+1151,__UNIQUE_ID_nvidia_force_enable_hpet_389,False,False,True,True,True,0,True,False,1,load,admitted,
+1152,__UNIQUE_ID_nvidia_force_enable_hpet_387,False,False,True,True,True,0,True,False,1,load,admitted,
+1153,__UNIQUE_ID_nvidia_force_enable_hpet_385,False,False,True,True,True,0,True,False,1,load,admitted,
+1154,__UNIQUE_ID_nvidia_force_enable_hpet_383,False,False,True,True,True,0,True,False,1,load,admitted,
+1155,__UNIQUE_ID_nvidia_force_enable_hpet_381,False,False,True,True,True,0,True,False,1,load,admitted,
+1156,__UNIQUE_ID_nvidia_force_enable_hpet_379,False,False,True,True,True,0,True,False,1,load,admitted,
+1178,__apply_relocation,False,False,True,False,False,-22,True,False,2,load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,__apply_relocation
+1204,text_poke,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+1205,text_poke_kgdb,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+1206,text_poke_copy_locked,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+1208,text_poke_set,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+1209,smp_text_poke_sync_each_cpu,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+1242,set_cyc2ns_scale,False,False,True,True,True,0,True,False,3,load,admitted,
+1245,cpufreq_register_tsc_scaling,False,False,True,True,True,0,True,False,1,load,admitted,
+1246,time_cpufreq_notifier,False,False,True,False,False,-13,True,False,2,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",time_cpufreq_notifier
+1262,tsc_enable_sched_clock,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+1263,cyc2ns_init_boot_cpu,False,False,True,True,True,0,True,False,1,load,admitted,
+1265,tsc_init,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+1266,native_calibrate_cpu,False,False,True,True,True,0,True,False,2,load,admitted,
+1295,ptrace_report_syscall_exit.1307,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,ptrace_report_syscall_exit.1307
+1300,set_tsc_mode,False,False,True,True,True,0,True,False,2,load,admitted,
+1303,speculation_ctrl_update,False,False,True,True,True,0,True,False,1,load,admitted,
+1307,speculation_ctrl_update_current,False,False,True,True,True,0,True,False,2,load,admitted,
+1309,__switch_to_xtra,False,False,True,True,True,0,True,False,6,load,admitted,
+1353,fpu_sync_fpstate,False,False,True,True,True,0,True,False,4,load,admitted,
+1358,fpu_clone,False,False,True,False,False,-13,True,False,8,load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,fpu_clone
+1367,fpu_flush_thread,False,False,True,False,False,-22,True,False,2,load,memory_bounds: access beyond BTF type bounds,fpu_flush_thread
+1369,fpregs_lock_and_load,False,False,True,False,False,-13,True,False,3,load,memory_bounds: access beyond BTF type bounds,fpregs_lock_and_load
+1374,xfpregs_get,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+1376,xstateregs_get,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+1377,xstateregs_set,False,False,True,False,False,-22,True,False,4,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+1390,init_xstate_size,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+1397,xstate_calculate_size,False,False,True,False,False,-7,True,False,1,load,verifier_limit: The sequence of # jumps is too complex.,xstate_calculate_size
+1398,paranoid_xstate_size_valid,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+1404,get_xsave_addr,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,get_xsave_addr
+1405,__raw_xsave_addr,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (mem),__raw_xsave_addr
+1408,__copy_xstate_to_uabi_buf,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+1410,copy_uabi_from_kernel_to_xstate,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+1411,copy_uabi_to_xstate,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,copy_uabi_to_xstate
+1412,copy_sigframe_from_user_to_xstate,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",copy_sigframe_from_user_to_xstate
+1418,xfd_enable_feature,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,xfd_enable_feature
+1420,fpu_xstate_prctl,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,fpu_xstate_prctl
+1429,ptrace_set_debugreg,False,False,True,False,False,-13,True,False,3,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",ptrace_set_debugreg
+1430,genregs_get,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+1434,ptrace_register_breakpoint,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+1435,ptrace_fill_bp_fields,False,False,True,True,True,0,True,False,1,load,admitted,
+1443,user_enable_single_step,False,False,True,True,True,0,True,False,1,load,admitted,
+1444,enable_step,False,False,True,False,False,-13,True,False,2,load,other: # cannot write into rdonly_untrusted_mem,enable_step
+1445,user_enable_block_step,False,False,True,True,True,0,True,False,1,load,admitted,
+1447,__initstub__kmod_i8237__162_80_i8237A_init_ops6,False,False,True,True,True,0,True,False,1,load,admitted,
+1453,cache_ap_register,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+1454,cache_ap_online,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+1460,cacheinfo_amd_init_llc_id,False,False,True,True,True,0,True,False,1,load,admitted,
+1467,populate_cache_leaves,False,False,True,False,False,-13,True,False,1,load,other: pointer store: destination is not writable,populate_cache_leaves
+1472,cache_aps_init,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+1476,get_topology_cpu_type_name,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (map_value),get_topology_cpu_type_name
+1478,parse_topology,False,False,True,False,False,-13,True,False,3,load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",
+1479,topo_set_ids,False,False,True,False,False,-13,True,False,1,load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",
+1507,default_init,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,default_init
+1509,get_cpu_cap,False,False,True,True,True,0,True,False,2,load,admitted,
+1514,early_identify_cpu,False,False,False,False,False,,True,False,8,native-boundary,native-boundary: outside original still lacks checked binding,
+1530,arch_smt_update,False,False,True,True,True,0,True,False,2,load,admitted,
+1534,x86_match_min_microcode_rev,False,False,True,True,True,0,True,False,1,load,admitted,
+1563,bpf_arch_ibpb,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+1565,arch_prctl_spec_ctrl_set,False,False,True,True,True,0,True,False,1,load,admitted,
+1571,update_stibp_msr,False,False,True,True,True,0,True,False,2,load,admitted,
+1645,bp_init_freq_invariance,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+1653,freq_invariance_set_perf_ratio,False,False,True,True,True,0,True,False,1,load,admitted,
+1658,arch_freq_get_on_cpu,False,False,True,True,True,0,True,False,1,load,admitted,
+1666,umwait_init,False,False,False,False,False,,True,False,8,native-boundary,native-boundary: outside original still lacks checked binding,
+1667,umwait_cpu_online,False,False,True,True,True,0,True,False,1,load,admitted,
+1670,max_time_store,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+1673,enable_c02_store,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+1674,umwait_syscore_resume,False,False,True,True,True,0,True,False,1,load,admitted,
+1676,topology_get_logical_id,False,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",topology_get_logical_id
+1682,topology_unit_count,False,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",topology_unit_count
+1691,c_next,False,False,True,True,True,0,True,False,1,load,admitted,
+1698,init_intel,False,False,True,False,False,-22,True,False,7,load,ownership: # must be referenced or trusted,init_intel
+1702,tsx_init,False,False,True,False,False,-13,True,False,6,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,tsx_init
+1722,amd_check_microcode,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+1723,zenbleed_check_cpu,False,False,True,True,True,0,True,False,1,load,admitted,
+1739,microcode_bsp_syscore_resume,False,False,True,True,True,0,True,False,1,load,admitted,
+1740,microcode_bsp_resume,False,False,True,False,False,-22,True,False,2,load,offset_bounds: value -# makes ptr_ pointer be out of bounds,microcode_bsp_resume
+1747,intel_collect_cpu_info,False,False,True,True,True,0,True,False,1,load,admitted,
+1750,save_builtin_microcode,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+1751,get_microcode_blob,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+1754,scan_microcode,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+1760,staging_available,False,False,True,True,True,0,True,False,2,load,admitted,
+1764,collect_cpu_info,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,collect_cpu_info
+1766,exit_amd_microcode,False,False,True,True,True,0,True,False,1,load,admitted,
+1767,cleanup,False,False,True,False,False,-13,True,False,2,load,memory_bounds: access beyond BTF type bounds,cleanup
+1770,save_microcode_in_initrd,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+1772,scan_containers,False,False,True,False,False,-13,True,False,3,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",scan_containers
+1788,finalize_late_load_amd,False,False,True,True,True,0,True,False,1,load,admitted,
+1829,acpi_register_gsi_ioapic,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,acpi_register_gsi_ioapic
+1830,acpi_unregister_gsi_ioapic,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,acpi_unregister_gsi_ioapic
+1835,acpi_parse_nmi_src,False,False,True,False,False,-13,True,False,1,load,other: # type=scalar expected=fp,acpi_parse_nmi_src
+1838,acpi_parse_sapic,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+1840,acpi_parse_lapic,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+1850,amd_get_highest_perf,False,False,True,True,True,0,True,False,1,load,admitted,
+1852,amd_detect_prefcore,False,False,True,True,True,0,True,False,1,load,admitted,
+1855,cpc_read_ffh,False,False,True,True,True,0,True,False,1,load,admitted,
+1856,cpc_write_ffh,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+1868,acpi_processor_ffh_play_dead,False,False,True,False,False,-22,True,False,1,load,instruction: last insn is not an exit or jmp,
+1869,acpi_processor_ffh_cstate_probe,False,False,True,False,False,-13,True,False,2,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",acpi_processor_ffh_cstate_probe
+1877,native_machine_shutdown,False,False,True,True,True,0,True,False,3,load,admitted,
+1887,nmi_shootdown_cpus,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+1889,run_crash_ipi_callback,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,run_crash_ipi_callback
+1890,nmi_panic_self_stop,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,nmi_panic_self_stop
+1894,arch_cpu_rescan_dead_smt_siblings,False,False,True,True,True,0,True,False,2,load,admitted,
+1898,sysvec_reschedule_ipi,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+1899,trace_reschedule_entry,False,False,True,False,False,-22,True,False,1,load,other: # is not a scalar,
+1900,trace_reschedule_exit,False,False,True,False,False,-22,True,False,1,load,other: # is not a scalar,
+1903,fred_sysvec_reschedule_ipi,False,False,True,True,True,0,True,False,2,load,admitted,
+1905,__sysvec_call_function,False,False,True,True,True,0,True,False,3,load,admitted,
+1914,cpu_init_udelay,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,cpu_init_udelay
+1917,set_cpu_sibling_map,False,False,True,False,False,-13,True,False,2,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",set_cpu_sibling_map
+1922,start_secondary,False,False,True,False,False,-22,True,False,16,load,instruction: last insn is not an exit or jmp,
+1923,arch_cpuhp_cleanup_kick_cpu,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+1945,native_cpu_disable,False,False,True,True,True,0,True,False,3,load,admitted,
+1952,start_sync_check_timer,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+2000,__initstub__kmod_apic__613_2679_lapic_insert_resource7,False,False,True,True,True,0,True,False,1,load,admitted,
+2004,lapic_update_tsc_freq,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+2005,__lapic_update_tsc_freq,False,False,True,True,True,0,True,False,1,load,admitted,
+2008,setup_APIC_timer,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+2017,lapic_timer_set_periodic,False,False,True,True,True,0,True,False,1,load,admitted,
+2018,lapic_timer_set_oneshot,False,False,True,True,True,0,True,False,1,load,admitted,
+2027,apic_soft_disable,False,False,True,True,True,0,True,False,1,load,admitted,
+2028,disable_local_APIC,False,False,True,True,True,0,True,False,1,load,admitted,
+2029,lapic_shutdown,False,False,True,True,True,0,True,False,1,load,admitted,
+2033,init_bsp_APIC,False,False,True,True,True,0,True,False,1,load,admitted,
+2048,__spurious_interrupt,False,False,True,True,True,0,True,False,1,load,admitted,
+2053,__sysvec_spurious_apic_interrupt,False,False,True,True,True,0,True,False,1,load,admitted,
+2081,apic_ipi_shorthand,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,apic_ipi_shorthand
+2105,print_local_APICs,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+2113,x86_fwspec_is_ioapic,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,x86_fwspec_is_ioapic
+2114,x86_fwspec_is_hpet,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,x86_fwspec_is_hpet
+2120,x86_vector_select,False,False,True,True,True,0,True,False,2,load,admitted,
+2121,x86_vector_alloc_irqs,False,False,True,False,False,-22,True,False,13,load,ownership: # must be referenced or trusted,x86_vector_alloc_irqs
+2122,x86_vector_free_irqs,False,False,True,False,False,-22,True,False,8,load,ownership: # must be referenced or trusted,x86_vector_free_irqs
+2124,x86_vector_deactivate,False,False,True,True,True,0,True,False,6,load,admitted,
+2126,clear_irq_vector,False,False,True,False,False,-13,True,False,2,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",clear_irq_vector
+2127,reserve_irq_vector_locked,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,reserve_irq_vector_locked
+2128,apic_update_irq_cfg,False,False,True,False,False,-13,True,False,1,load,other: # cannot write into rdonly_untrusted_mem,apic_update_irq_cfg
+2134,assign_irq_vector_any_locked,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,assign_irq_vector_any_locked
+2135,assign_managed_vector,False,False,True,False,False,-22,True,False,3,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+2137,chip_data_update,False,False,True,False,False,-13,True,False,3,load,other: # cannot write into rdonly_untrusted_mem,chip_data_update
+2139,assign_vector_locked,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,assign_vector_locked
+2145,apic_set_affinity,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,apic_set_affinity
+2165,nmi_cpu_backtrace_handler,False,False,True,True,True,0,True,False,1,load,admitted,
+2171,__initstub__kmod_io_apic__392_2342_ioapic_init_ops6,False,False,True,True,True,0,True,False,1,load,admitted,
+2172,ioapic_suspend,False,False,True,True,True,0,True,False,1,load,admitted,
+2173,ioapic_resume,False,False,True,False,False,-13,True,False,3,load,"other: # is ptr_<type> invalid variable offset: off=-#, var_off=(#; #)",ioapic_resume
+2185,mp_register_handler,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+2204,mp_map_gsi_to_irq,False,False,True,False,False,-13,True,False,3,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",mp_map_gsi_to_irq
+2206,mp_unmap_irq,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,mp_unmap_irq
+2248,mp_irqdomain_free,False,False,True,False,False,-13,True,False,3,load,pointer_provenance: # invalid mem access 'scalar',mp_irqdomain_free
+2261,ftrace_make_nop,False,False,True,False,False,-2,True,False,2,open,unresolved_symbol: unresolved extern or call binding,
+2266,ftrace_make_call,False,False,True,False,False,-22,True,False,2,load,other: kernel function ftrace_modify_code_direct args## pointer type INT char is not supported,ftrace_make_call
+2268,ftrace_update_ftrace_func,False,False,True,False,False,-2,True,False,2,open,unresolved_symbol: unresolved extern or call binding,
+2269,ftrace_replace_code,False,False,True,False,False,-22,True,False,9,load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,ftrace_replace_code
+2272,arch_ftrace_update_trampoline,False,False,False,False,False,,True,False,10,native-boundary,native-boundary: outside original still lacks checked binding,
+2275,prepare_ftrace_return,False,False,True,False,False,-2,True,False,1,open,unresolved_symbol: unresolved extern or call binding,
+2276,ftrace_graph_func,False,False,True,False,False,-2,True,False,1,open,unresolved_symbol: unresolved extern or call binding,
+2288,hpet_legacy_clockevent_register,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+2311,verify_insn,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,verify_insn
+2312,arch_uprobe_optimize,False,False,True,False,False,-22,True,False,13,load,ownership: # must be referenced or trusted,arch_uprobe_optimize
+2313,arch_uprobe_analyze_insn,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,arch_uprobe_analyze_insn
+2324,arch_uprobe_exception_notify,False,False,True,False,False,-13,True,False,1,load,other: pointer store: destination is not writable,arch_uprobe_exception_notify
+2360,init_memory_mapping,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+2361,split_mem_range,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+2370,devmem_is_allowed,False,False,True,True,True,0,True,False,2,load,admitted,
+2388,__set_pte_vaddr,False,False,True,True,True,0,True,False,3,load,admitted,
+2405,phys_pte_init,False,False,True,True,False,-22,True,False,3,load,ownership: # must be referenced or trusted,phys_pte_init.bounded.step
+2429,exc_page_fault,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+2430,trace_page_fault_user,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,trace_page_fault_user
+2431,trace_page_fault_kernel,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,trace_page_fault_kernel
+2432,do_kern_addr_fault,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,do_kern_addr_fault
+2433,do_user_addr_fault,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+2437,bad_area_nosemaphore,False,False,True,True,True,0,True,False,1,load,admitted,
+2439,kernelmode_fixup_or_oops,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+2440,do_sigbus,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+2442,__bad_area,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,__bad_area
+2446,spurious_kernel_fault,False,False,True,False,False,-13,True,False,1,load,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",spurious_kernel_fault
+2464,unxlate_dev_mem_ptr,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+2468,__early_set_fixmap,False,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",__early_set_fixmap
+2514,l1d_flush_evaluate,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+2524,flush_tlb_multi,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+2530,do_flush_tlb_all,False,False,True,True,True,0,True,False,1,load,admitted,
+2533,do_kernel_range_flush,False,False,True,True,True,0,True,False,1,load,admitted,
+2535,flush_tlb_one_kernel,False,False,True,True,True,0,True,False,1,load,admitted,
+2550,slow_virt_to_phys,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+2554,change_page_attr_set_clr,False,False,False,False,False,,True,False,8,native-boundary,native-boundary: outside original still lacks checked binding,
+2556,cpa_flush_all,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+2557,__cpa_flush_tlb,False,False,True,True,True,0,True,False,2,load,admitted,
+2560,__cpa_flush_all,False,False,True,True,True,0,True,False,1,load,admitted,
+2570,set_pages_uc,False,False,True,True,True,0,True,False,1,load,admitted,
+2572,set_pages_array_wc,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,set_pages_array_wc
+2575,set_pages_array_uc,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,set_pages_array_uc
+2581,lookup_address,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,lookup_address
+2589,lookup_address_in_pgd,False,False,True,False,False,-22,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+2605,set_memory_enc_stop_conversion,False,False,True,True,True,0,True,False,2,load,admitted,
+2613,kernel_page_present,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,kernel_page_present
+2614,kernel_map_pages_in_pgd,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,kernel_map_pages_in_pgd
+2615,kernel_unmap_pages_in_pgd,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,kernel_unmap_pages_in_pgd
+2627,pat_pfn_immune_to_uc_mtrr,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,pat_pfn_immune_to_uc_mtrr
+2628,pat_pagerange_is_ram,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+2637,pfnmap_track,False,False,True,False,False,-13,True,False,2,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",pfnmap_track
+2638,pfnmap_untrack,False,False,True,True,True,0,True,False,1,load,admitted,
+2641,__execute_only_pkey,False,False,True,True,True,0,True,False,1,load,admitted,
+2644,bpf_arch_text_poke,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+2647,arch_alloc_bpf_trampoline,False,False,True,False,False,-22,True,False,1,load,other: arg1 expected pointer to func,arch_alloc_bpf_trampoline
+2654,emit_store_stack_imm64,False,False,True,False,False,-22,True,False,1,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+2655,save_args,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',save_args
+2656,emit_mov_imm64,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,emit_mov_imm64
+2659,restore_regs,False,False,True,True,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,restore_regs.bounded.step
+2687,bpf_arch_poke_desc_update,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,bpf_arch_poke_desc_update
+2714,mmput_async,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+2716,__mmput,False,False,True,False,False,-13,True,False,7,load,other: pointer store: destination is not writable,__mmput
+2720,free_task,False,False,True,False,False,-22,True,False,5,load,other: kernel function kfree args## pointer type UNKNOWN  is not supported,free_task
+2721,__put_task_struct_rcu_cb,False,False,True,True,True,0,True,False,1,load,admitted,
+2722,__put_task_struct,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+2728,put_task_stack,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+2734,fork_init,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+2739,mm_init,False,False,True,False,False,-22,True,False,6,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+2749,pidfd_prepare,False,False,True,True,True,0,True,False,5,load,admitted,
+2757,ptrace_init_task,False,False,True,False,False,-13,True,False,1,load,other: pointer store: stored value is untrusted or expired,ptrace_init_task
+2760,free_signal_struct,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+2776,proc_caches_init,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+2782,__initstub__kmod_exec_domain__425_35_proc_execdomains_init6,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+2785,setup_panic_sys_info,False,False,True,True,True,0,True,False,1,load,admitted,
+2805,__initstub__kmod_panic__366_249_kernel_panic_sysfs_init7,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__initstub__kmod_panic__366_249_kernel_panic_sysfs_init7
+2816,oops_enter,False,False,True,False,False,-13,True,False,5,load,other: # cannot write into rdonly_mem,oops_enter
+2837,parallel_bringup_parse_param,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",parallel_bringup_parse_param
+2842,remove_cpu,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,remove_cpu
+2850,add_cpu,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,add_cpu
+2870,target_store,False,False,True,True,True,0,True,False,7,load,admitted,
+2873,_cpu_down,False,False,True,False,False,-22,True,False,8,load,other: # is not a scalar,
+2875,_cpu_up,False,False,True,False,False,-22,True,False,7,load,other: # is not a scalar,
+2880,control_store,False,False,True,False,False,-13,True,False,6,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",control_store
+2885,__cpuhp_state_add_instance,False,False,True,True,True,0,True,False,3,load,admitted,
+2891,__cpuhp_remove_state,False,False,True,True,True,0,True,False,3,load,admitted,
+2906,cpuhp_report_idle_dead,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+2930,put_task_struct_rcu_user,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+2934,__initstub__kmod_exit__717_124_kernel_exit_sysfs_init7,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__initstub__kmod_exit__717_124_kernel_exit_sysfs_init7
+2948,kernel_waitid_prepare,False,False,True,False,False,-22,True,False,3,load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),kernel_waitid_prepare
+2950,do_wait,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+2952,child_wait_callback,False,False,True,False,False,-13,True,False,2,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+2987,tasklet_unlock_wait,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+3003,spawn_ksoftirqd,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+3004,takeover_tasklets,False,False,True,False,False,-13,True,False,3,load,other: # cannot write into rdonly_untrusted_mem,takeover_tasklets
+3011,irq_enter,False,False,True,True,True,0,True,False,1,load,admitted,
+3013,irq_exit,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,irq_exit
+3018,softirq_init,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+3019,tasklet_action,False,False,True,True,True,0,True,False,2,load,admitted,
+3020,tasklet_hi_action,False,False,True,True,True,0,True,False,2,load,admitted,
+3021,tasklet_action_common,False,False,True,False,False,-13,True,False,4,load,other: cannot access ptr member head with moff # in struct tasklet_head with off # size #,tasklet_action_common
+3026,reserve_setup,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,reserve_setup
+3043,insert_resource,False,False,True,True,True,0,True,False,3,load,admitted,
+3044,find_resource_space,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,find_resource_space
+3047,devm_resource_release,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,devm_resource_release
+3048,devm_release_resource,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+3050,allocate_resource,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,allocate_resource
+3064,__devm_request_region,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+3066,__devm_release_region,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+3068,release_child_resources,False,False,True,True,True,0,True,False,3,load,admitted,
+3072,walk_system_ram_res_rev,False,False,True,False,False,-22,True,False,4,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+3076,insert_resource_conflict,False,False,True,False,False,-22,True,False,3,load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),insert_resource_conflict
+3078,__reserve_region_with_split,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,__reserve_region_with_split
+3083,iomem_is_exclusive,False,False,True,True,True,0,True,False,1,load,admitted,
+3118,has_capability_noaudit,False,False,True,True,True,0,True,False,1,load,admitted,
+3126,__x64_sys_capset,False,False,True,False,False,-13,True,False,7,load,other: # type=scalar expected=fp,__x64_sys_capset
+3131,__ptrace_unlink,False,False,True,False,False,-13,True,False,6,load,other: pointer store: stored value is untrusted or expired,__ptrace_unlink
+3135,exit_ptrace,False,False,True,False,False,-13,True,False,2,load,other: # is ptr_<type> invalid negative access: off=-#,exit_ptrace
+3138,ptrace_writedata,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,ptrace_writedata
+3140,generic_ptrace_peekdata,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,generic_ptrace_peekdata
+3143,generic_ptrace_pokedata,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,generic_ptrace_pokedata
+3144,__x64_sys_ptrace,False,False,False,False,False,,True,False,24,native-boundary,native-boundary: outside original still lacks checked binding,
+3162,setup_print_fatal_signals,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,setup_print_fatal_signals
+3169,recalc_sigpending,False,False,True,True,True,0,True,False,1,load,admitted,
+3175,send_signal_locked,False,False,True,False,False,-13,True,False,3,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",send_signal_locked
+3188,kill_pid,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,kill_pid
+3190,group_send_sig_info,False,False,True,True,True,0,True,False,2,load,admitted,
+3206,task_join_group_stop,False,False,True,False,False,-13,True,False,1,load,other: pointer store: destination is not writable,task_join_group_stop
+3212,kill_pid_info,False,False,True,True,True,0,True,False,1,load,admitted,
+3229,ptrace_notify,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,ptrace_notify
+3230,ptrace_do_notify,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,ptrace_do_notify
+3231,ptrace_stop,False,False,True,False,False,-13,True,False,13,load,other: pointer store: stored value is untrusted or expired,ptrace_stop
+3236,do_signal_stop,False,False,True,False,False,-13,True,False,12,load,other: pointer store: destination is not writable,do_signal_stop
+3237,do_jobctl_trap,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: Possibly NULL pointer passed to trusted arg3,do_jobctl_trap
+3239,ptrace_signal,False,False,True,False,False,-13,True,False,3,load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,ptrace_signal
+3253,__x64_sys_kill,False,False,True,False,False,-13,True,False,7,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,__x64_sys_kill
+3254,kill_proc_info,False,False,True,True,True,0,True,False,2,load,admitted,
+3255,__x64_sys_pidfd_send_signal,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__x64_sys_pidfd_send_signal
+3256,do_pidfd_send_signal,False,False,True,False,False,-22,True,False,6,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,do_pidfd_send_signal
+3257,__x64_sys_tgkill,False,False,True,True,True,0,True,False,1,load,admitted,
+3258,do_tkill,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,do_tkill
+3259,do_send_specific,False,False,True,False,False,-13,True,False,4,load,program_context: native call requires RCU critical section protection,do_send_specific
+3260,__x64_sys_tkill,False,False,True,True,True,0,True,False,1,load,admitted,
+3261,__x64_sys_rt_sigqueueinfo,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__x64_sys_rt_sigqueueinfo
+3263,__x64_sys_rt_tgsigqueueinfo,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__x64_sys_rt_tgsigqueueinfo
+3265,do_sigaction,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,do_sigaction
+3279,__x64_sys_setpriority,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+3280,set_one_prio,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,set_one_prio
+3283,__x64_sys_setregid,False,False,True,True,True,0,True,False,1,load,admitted,
+3285,__x64_sys_setgid,False,False,True,True,True,0,True,False,1,load,admitted,
+3286,__sys_setreuid,False,False,True,False,False,-22,True,False,8,load,ownership: # must be referenced or trusted,__sys_setreuid
+3289,__x64_sys_setreuid,False,False,True,True,True,0,True,False,1,load,admitted,
+3290,__sys_setuid,False,False,True,False,False,-22,True,False,8,load,ownership: # must be referenced or trusted,__sys_setuid
+3291,__x64_sys_setuid,False,False,True,True,True,0,True,False,1,load,admitted,
+3292,__sys_setresuid,False,False,True,False,False,-22,True,False,8,load,ownership: # must be referenced or trusted,__sys_setresuid
+3293,__x64_sys_setresuid,False,False,True,True,True,0,True,False,1,load,admitted,
+3296,__x64_sys_setresgid,False,False,True,True,True,0,True,False,1,load,admitted,
+3298,__sys_setfsuid,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,__sys_setfsuid
+3299,__x64_sys_setfsuid,False,False,True,True,True,0,True,False,1,load,admitted,
+3301,__x64_sys_setfsgid,False,False,True,True,True,0,True,False,1,load,admitted,
+3310,__x64_sys_setpgid,False,False,True,False,False,-22,True,False,7,load,ownership: # must be referenced or trusted,__x64_sys_setpgid
+3311,__x64_sys_getpgid,False,False,True,True,True,0,True,False,1,load,admitted,
+3313,__x64_sys_getpgrp,False,False,True,True,True,0,True,False,1,load,admitted,
+3315,ksys_setsid,False,False,True,False,False,-22,True,False,6,load,ownership: # must be referenced or trusted,ksys_setsid
+3316,__x64_sys_setsid,False,False,True,True,True,0,True,False,1,load,admitted,
+3321,__x64_sys_sethostname,False,False,True,False,False,-22,True,False,6,load,ownership: # must be referenced or trusted,__x64_sys_sethostname
+3323,__x64_sys_setdomainname,False,False,True,False,False,-22,True,False,6,load,ownership: # must be referenced or trusted,__x64_sys_setdomainname
+3350,call_usermodehelper_setup,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+3351,call_usermodehelper_exec_work,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+3386,alloc_unbound_pwq,False,False,True,False,False,-22,True,False,9,load,other: kernel function jhash args## pointer type UNKNOWN  is not supported,alloc_unbound_pwq
+3390,init_worker_pool,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+3392,put_unbound_pool,False,False,False,False,False,,True,False,14,native-boundary,native-boundary: outside original still lacks checked binding,
+3393,init_pwq,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+3394,pwq_release_workfn,False,False,False,False,False,,True,False,9,native-boundary,native-boundary: outside original still lacks checked binding,
+3396,pwq_activate_first_inactive,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,pwq_activate_first_inactive
+3400,__pwq_activate_work,False,False,True,False,False,-13,True,False,1,load,other: pointer store: destination is not writable,__pwq_activate_work
+3405,__cancel_work_sync,False,False,True,False,False,,True,False,3,compiled,pre-load: component_link,
+3408,__flush_work,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+3410,work_grab_pending,False,False,True,False,False,-22,True,False,5,load,memory_bounds: access beyond BTF type bounds,work_grab_pending
+3421,assign_work,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+3430,queue_work_on,False,False,True,True,True,0,True,False,1,load,admitted,
+3441,work_on_cpu_key,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+3443,work_busy,False,False,True,False,False,-22,True,False,3,load,other: math between trusted_ptr_ pointer and # is not allowed,work_busy
+3445,queue_work_node,False,False,True,True,True,0,True,False,1,load,admitted,
+3446,queue_rcu_work,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+3447,rcu_work_rcufn,False,False,True,False,False,-13,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+3449,__queue_delayed_work,False,False,True,True,True,0,True,False,5,load,admitted,
+3451,flush_work,False,False,True,True,True,0,True,False,1,load,admitted,
+3452,flush_rcu_work,False,False,True,True,True,0,True,False,2,load,admitted,
+3453,flush_delayed_work,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,flush_delayed_work
+3463,devm_alloc_workqueue_noprof,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+3475,workqueue_sysfs_register,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+3494,delayed_work_timer_fn,False,False,True,False,False,-13,True,False,1,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+3502,__initstub__kmod_workqueue__615_7555_wq_sysfs_init1,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__initstub__kmod_workqueue__615_7555_wq_sysfs_init1
+3507,cpumask_store,False,False,True,True,True,0,True,False,4,load,admitted,
+3513,workqueue_softirq_action,False,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",workqueue_softirq_action
+3515,workqueue_softirq_dead,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+3516,drain_dead_softirq_workfn,False,False,True,False,False,-13,True,False,5,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+3517,schedule_on_each_cpu,False,False,True,False,False,-13,True,False,6,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,schedule_on_each_cpu
+3530,workqueue_unbound_housekeeping_update,False,False,True,True,True,0,True,False,3,load,admitted,
+3538,workqueue_init_topology,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+3559,__initstub__kmod_pid__670_877_pid_namespace_sysctl_init4,False,False,True,True,True,0,True,False,1,load,admitted,
+3560,register_pidns_sysctls,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+3566,free_pid,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+3572,detach_pid,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,detach_pid
+3574,change_pid,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,change_pid
+3581,pidfd_get_task,False,False,True,False,False,-22,True,False,4,load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),pidfd_get_task
+3583,unregister_pidns_sysctls,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',unregister_pidns_sysctls
+3585,__x64_sys_pidfd_getfd,False,False,True,False,False,-13,True,False,9,load,pointer_provenance: # invalid mem access 'scalar',__x64_sys_pidfd_getfd
+3589,task_work_cancel_func,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+3591,task_work_cancel,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+3599,kernel_text_address,False,False,True,True,True,0,True,False,6,load,admitted,
+3601,param_set_ushort,False,False,True,False,False,-13,True,False,1,load,other: # type=scalar expected=fp,param_set_ushort
+3606,param_set_short,False,False,True,False,False,-13,True,False,1,load,other: # type=scalar expected=fp,param_set_short
+3608,param_set_invbool,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",param_set_invbool
+3615,param_set_bool_enable_only,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',param_set_bool_enable_only
+3616,param_set_bool,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",param_set_bool
+3617,param_set_bint,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",param_set_bint
+3629,param_free_charp,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,param_free_charp
+3643,add_sysfs_param,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+3673,kthread_queue_delayed_work,False,False,True,True,True,0,True,False,3,load,admitted,
+3678,kthread_mod_delayed_work,False,False,True,True,True,0,True,False,4,load,admitted,
+3682,kthread_flush_worker,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+3684,kthread_flush_work,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+3695,__kthread_cancel_work_sync,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,__kthread_cancel_work_sync
+3701,__initstub__kmod_kthread__604_956_kthreads_initearly,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+3714,kthreadd,False,False,False,False,False,,True,False,10,native-boundary,native-boundary: outside original still lacks checked binding,
+3908,deactivate_nsproxy,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,deactivate_nsproxy
+3910,create_new_namespaces,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,create_new_namespaces
+3918,__x64_sys_setns,False,False,True,False,False,-13,True,False,17,load,pointer_provenance: # invalid mem access 'scalar',__x64_sys_setns
+3926,__ns_tree_add_raw,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,__ns_tree_add_raw
+3930,ns_tree_lookup_rcu,False,False,True,False,False,-13,True,False,1,load,other: # is ptr_<type> invalid negative access: off=-#,ns_tree_lookup_rcu
+3967,raw_notifier_call_chain_robust,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+3974,blocking_notifier_call_chain_robust,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+3979,notify_die,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,notify_die
+4006,hw_protection_setup,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",hw_protection_setup
+4012,register_sys_off_handler,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+4016,register_platform_power_off,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+4031,devm_register_sys_off_handler,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+4033,devm_register_restart_handler,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+4034,devm_register_reboot_notifier,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+4036,devm_register_power_off_handler,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+4044,force_store,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,force_store
+4048,hw_protection_store,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,hw_protection_store
+4051,do_kernel_restart,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,do_kernel_restart
+4052,do_kernel_power_off,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+4054,__x64_sys_reboot,False,False,True,False,False,-13,True,False,9,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",__x64_sys_reboot
+4055,ctrl_alt_del,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,ctrl_alt_del
+4056,deferred_cad,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,deferred_cad
+4057,current_is_async,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+4065,__async_schedule_node_domain,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+4066,async_schedule_node,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+4087,user_namespace_sysctl_init,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,user_namespace_sysctl_init
+4092,retire_userns_sysctls,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',retire_userns_sysctls
+4104,regset_get_alloc,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,regset_get_alloc
+4106,regset_get,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+4110,set_current_groups,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,set_current_groups
+4313,select_task_rq,True,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",select_task_rq
+4330,__set_cpus_allowed_ptr_locked,True,False,True,False,False,-13,True,False,14,load,other: pointer store: stored value is untrusted or expired,__set_cpus_allowed_ptr_locked
+4332,migration_cpu_stop,True,False,True,False,False,-22,True,False,8,load,ownership: # must be referenced or trusted,migration_cpu_stop
+4336,__schedule,True,False,True,False,False,-22,True,False,19,load,ownership: # must be referenced or trusted,__schedule
+4347,preempt_schedule,True,False,True,True,True,0,True,False,1,load,admitted,
+4386,relax_compatible_cpus_allowed_ptr,True,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,relax_compatible_cpus_allowed_ptr
+4408,__balance_push_cpu_stop,True,False,True,False,False,-22,True,False,8,load,ownership: # must be referenced or trusted,__balance_push_cpu_stop
+4420,sched_tick,True,False,True,False,False,-22,True,False,12,load,ownership: # must be referenced or trusted,sched_tick
+4436,cpuset_cpumask_can_shrink,True,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,cpuset_cpumask_can_shrink
+4448,sched_init,True,False,False,False,False,,True,False,8,native-boundary,native-boundary: outside original still lacks checked binding,
+4456,entity_eligible,True,False,True,True,True,0,True,False,1,load,admitted,
+4464,enqueue_task_fair,True,False,True,False,False,-22,True,False,10,load,ownership: # must be referenced or trusted,enqueue_task_fair
+4466,yield_task_fair,True,False,True,False,False,-13,True,False,4,load,other: pointer store: destination is not writable,yield_task_fair
+4467,yield_to_task_fair,True,False,True,False,False,-13,True,False,1,load,btf_metadata: pointer store: stored value is not a BTF pointer,yield_to_task_fair
+4468,wakeup_preempt_fair,True,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+4475,set_cpus_allowed_fair,True,False,True,True,True,0,True,False,2,load,admitted,
+4485,reweight_task_fair,True,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+4490,update_deadline,True,False,True,True,True,0,True,False,1,load,admitted,
+4500,update_cfs_rq_load_avg,True,False,True,True,True,0,True,False,3,load,admitted,
+4503,dequeue_entities,True,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+4513,can_migrate_task,True,False,True,False,False,-13,True,False,1,load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",
+4518,pick_next_entity,True,False,True,False,False,-13,True,False,2,load,memory_bounds: access beyond BTF type bounds,pick_next_entity
+4522,requeue_delayed_entity,True,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+4523,place_entity,True,False,True,True,True,0,True,False,1,load,admitted,
+4531,fair_server_init,True,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+4539,yield_to,True,False,True,False,False,-22,True,False,6,load,ownership: # must be referenced or trusted,yield_to
+4540,yield,True,False,True,True,True,0,True,False,2,load,admitted,
+4546,__sched_setscheduler,True,False,True,False,False,-22,True,False,16,load,ownership: # must be referenced or trusted,__sched_setscheduler
+4557,play_idle_precise,True,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,play_idle_precise
+4560,default_idle_call,True,False,True,True,True,0,True,False,6,load,admitted,
+4573,sched_dl_do_global,True,False,True,False,False,-13,True,False,3,load,other: pointer store: destination is not writable,sched_dl_do_global
+4579,cpu_startup_entry,True,False,True,True,True,0,True,False,3,load,admitted,
+4585,rto_push_irq_work_func,True,False,True,False,False,-13,True,False,6,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+4586,push_rt_task,True,False,True,False,False,-22,True,False,13,load,ownership: # must be referenced or trusted,push_rt_task
+4589,find_lowest_rq,True,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+4591,find_lock_lowest_rq,True,False,True,False,False,-13,True,False,4,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",find_lock_lowest_rq
+4593,enqueue_task_rt,True,False,True,False,False,-22,True,False,4,load,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,enqueue_task_rt
+4594,dequeue_task_rt,True,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,dequeue_task_rt
+4595,yield_task_rt,True,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,yield_task_rt
+4596,wakeup_preempt_rt,True,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,wakeup_preempt_rt
+4597,balance_rt,True,False,True,True,True,0,True,False,1,load,admitted,
+4599,put_prev_task_rt,True,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,put_prev_task_rt
+4600,set_next_task_rt,True,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+4601,select_task_rq_rt,True,False,True,True,True,0,True,False,1,load,admitted,
+4603,rq_online_rt,True,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",rq_online_rt
+4605,task_tick_rt,True,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,task_tick_rt
+4606,switched_from_rt,True,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+4607,switched_to_rt,True,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+4608,prio_changed_rt,True,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+4611,pull_rt_task,True,False,True,False,False,-13,True,False,8,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",pull_rt_task
+4612,tell_cpu_to_push,True,False,True,False,False,-13,True,False,4,load,other: pointer store: destination is not writable,tell_cpu_to_push
+4621,dequeue_rt_stack,True,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',dequeue_rt_stack
+4626,cpudl_clear,True,False,True,False,False,-22,True,False,3,load,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,cpudl_clear
+4627,cpudl_heapify,True,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",cpudl_heapify
+4629,cpudl_set,True,False,True,False,False,-22,True,False,4,load,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,cpudl_set
+4641,dequeue_task_dl,True,False,True,True,True,0,True,False,3,load,admitted,
+4642,yield_task_dl,True,False,True,False,False,-13,True,False,2,load,other: pointer store: destination is not writable,yield_task_dl
+4644,balance_dl,True,False,True,True,True,0,True,False,1,load,admitted,
+4646,put_prev_task_dl,True,False,True,True,True,0,True,False,3,load,admitted,
+4647,set_next_task_dl,True,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+4648,select_task_rq_dl,True,False,True,True,True,0,True,False,1,load,admitted,
+4651,set_cpus_allowed_dl,True,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,set_cpus_allowed_dl
+4652,rq_online_dl,True,False,True,False,False,-13,True,False,2,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",rq_online_dl
+4653,rq_offline_dl,True,False,True,False,False,-13,True,False,1,load,other: pointer store: destination is not writable,rq_offline_dl
+4654,find_lock_later_rq,True,False,True,False,False,-13,True,False,4,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",find_lock_later_rq
+4655,task_tick_dl,True,False,True,True,True,0,True,False,2,load,admitted,
+4657,switched_from_dl,True,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+4658,switched_to_dl,True,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+4659,get_prio_dl,True,False,True,True,True,0,True,False,1,load,admitted,
+4660,prio_changed_dl,True,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+4667,dequeue_dl_entity,True,False,True,False,False,-13,True,False,6,load,other: # is ptr_<type> invalid negative access: off=-#,dequeue_dl_entity
+4672,pull_dl_task,True,False,True,False,False,-13,True,False,8,load,btf_metadata: pointer store: incompatible BTF pointee,pull_dl_task
+4675,push_dl_task,True,False,True,False,False,-22,True,False,9,load,other: arg1 expected pointer to func,push_dl_task
+4677,find_later_rq,True,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,find_later_rq
+4681,enqueue_dl_entity,True,False,False,False,False,,True,False,10,native-boundary,native-boundary: outside original still lacks checked binding,
+4688,account_system_time,True,False,True,True,True,0,True,False,1,load,admitted,
+4692,account_process_tick,True,False,True,True,True,0,True,False,1,load,admitted,
+4697,init_dl_rq,True,False,True,True,True,0,True,False,1,load,admitted,
+4710,dl_clear_root_domain_cpu,True,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,dl_clear_root_domain_cpu
+4711,__getparam_dl,True,False,True,True,True,0,True,False,5,load,admitted,
+4713,dl_task_timer,True,False,True,False,False,-13,True,False,17,load,other: # is ptr_<type> invalid negative access: off=-#,dl_task_timer
+4715,dl_task_offline_migration,True,False,True,False,False,-22,True,False,5,load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,dl_task_offline_migration
+4732,__x64_sys_sched_setscheduler,True,False,True,False,False,-13,True,False,1,load,other: # type=scalar expected=fp,__x64_sys_sched_setscheduler
+4735,__x64_sys_sched_setparam,True,False,True,False,False,-13,True,False,1,load,other: # type=scalar expected=fp,__x64_sys_sched_setparam
+4736,__x64_sys_sched_setattr,True,False,True,False,False,-13,True,False,6,load,program_context: native call requires RCU critical section protection,__x64_sys_sched_setattr
+4737,get_params,True,False,True,True,True,0,True,False,1,load,admitted,
+4742,__sched_setaffinity,True,False,True,False,False,-13,True,False,2,load,btf_metadata: pointer store: stored value is not a BTF pointer,__sched_setaffinity
+4743,sched_setaffinity,True,False,True,False,False,-13,True,False,8,load,program_context: native call requires RCU critical section protection,sched_setaffinity
+4744,__x64_sys_sched_setaffinity,True,False,True,False,False,-13,True,False,2,load,program_context: native call requires RCU critical section protection,__x64_sys_sched_setaffinity
+4747,__x64_sys_sched_yield,True,False,True,True,True,0,True,False,1,load,admitted,
+4780,wait_for_completion_io_timeout,True,False,True,True,True,0,True,False,1,load,admitted,
+4782,wait_for_completion_io,True,False,True,True,True,0,True,False,1,load,admitted,
+4800,out_of_line_wait_on_bit_timeout,True,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+4803,out_of_line_wait_on_bit_lock,True,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+4804,__wait_on_bit_lock,True,False,True,False,False,-13,True,False,2,load,other: # cannot write into rdonly_untrusted_mem,__wait_on_bit_lock
+4805,out_of_line_wait_on_bit,True,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+4846,sugov_exit,True,False,True,False,False,-22,True,False,6,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,sugov_exit
+4850,sugov_update_single_freq,True,False,True,False,False,-13,True,False,9,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+4851,sugov_update_shared,True,False,True,False,False,-13,True,False,9,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+4852,sugov_update_single_perf,True,False,True,False,False,-13,True,False,5,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+4856,sugov_get_util,True,False,True,False,False,-13,True,False,2,load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,sugov_get_util
+4898,cpupri_find,True,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg3,cpupri_find
+4910,init_rootdomain,True,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+4931,partition_sched_domains,True,False,True,False,False,-22,True,False,9,load,ownership: # must be referenced or trusted,partition_sched_domains
+4963,ww_mutex_trylock,False,False,True,False,False,-13,True,False,5,load,pointer_provenance: # bitwise operator |= on pointer prohibited,ww_mutex_trylock
+4965,__ww_mutex_check_waiters,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+4968,ww_mutex_lock_interruptible,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,ww_mutex_lock_interruptible
+4970,__ww_mutex_lock,False,False,False,False,False,,True,False,15,native-boundary,native-boundary: outside original still lacks checked binding,
+4975,ww_mutex_lock,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,ww_mutex_lock
+4979,__mutex_lock,False,False,True,False,False,-22,True,False,13,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+4989,up,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,up
+4997,down_killable,False,False,True,True,True,0,True,False,3,load,admitted,
+4999,down_interruptible,False,False,True,True,True,0,True,False,3,load,admitted,
+5006,rwsem_mark_wake,False,False,True,False,False,,True,False,2,compiled,pre-load: component_link,
+5011,rwsem_down_write_slowpath,False,False,False,False,False,,True,False,10,native-boundary,native-boundary: outside original still lacks checked binding,
+5024,percpu_free_rwsem,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,percpu_free_rwsem
+5027,percpu_rwsem_wait,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+5070,rt_mutex_slowunlock,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: # bitwise operator &= on pointer prohibited,rt_mutex_slowunlock
+5073,rt_mutex_slowtrylock,False,False,True,True,True,0,True,False,3,load,admitted,
+5074,__rt_mutex_slowtrylock,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,__rt_mutex_slowtrylock
+5077,rt_mutex_slowlock,False,False,False,False,False,,True,False,8,native-boundary,native-boundary: outside original still lacks checked binding,
+5080,rt_mutex_slowlock_block,False,False,True,False,False,-22,True,False,6,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+5082,rt_mutex_handle_deadlock,False,False,True,False,False,-22,True,False,3,load,other: # is not a scalar,
+5091,rt_mutex_futex_trylock,False,False,True,True,True,0,True,False,1,load,admitted,
+5092,__rt_mutex_futex_trylock,False,False,True,True,True,0,True,False,1,load,admitted,
+5093,__rt_mutex_futex_unlock,False,False,True,True,True,0,True,False,1,load,admitted,
+5094,rt_mutex_futex_unlock,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,rt_mutex_futex_unlock
+5098,__rt_mutex_start_proxy_lock,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+5099,rt_mutex_start_proxy_lock,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,rt_mutex_start_proxy_lock
+5101,rt_mutex_cleanup_proxy_lock,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: # bitwise operator &= on pointer prohibited,rt_mutex_cleanup_proxy_lock
+5107,freq_qos_update_request,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,freq_qos_update_request
+5108,pm_qos_update_target,False,False,True,False,False,-22,True,False,6,load,ownership: # must be referenced or trusted,pm_qos_update_target
+5110,freq_qos_remove_request,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,freq_qos_remove_request
+5112,freq_qos_add_request,False,False,True,False,False,-13,True,False,1,load,other: pointer store: stored value is untrusted or expired,freq_qos_add_request
+5114,cpu_latency_qos_update_request,False,False,True,True,True,0,True,False,2,load,admitted,
+5116,cpu_latency_qos_apply,False,False,True,False,False,-13,True,False,2,load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",
+5118,cpu_latency_qos_remove_request,False,False,True,False,False,-13,True,False,2,load,memory_bounds: access beyond the end of member prio (mend:#) in struct plist_node with off # size #,cpu_latency_qos_remove_request
+5120,cpu_latency_qos_add_request,False,False,True,True,True,0,True,False,2,load,admitted,
+5124,cpu_latency_qos_read,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,cpu_latency_qos_read
+5125,cpu_latency_qos_write,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,cpu_latency_qos_write
+5126,cpu_latency_qos_open,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,cpu_latency_qos_open
+5127,cpu_latency_qos_release,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,cpu_latency_qos_release
+5129,pm_qos_update_flags,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,pm_qos_update_flags
+5134,freq_qos_apply,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,freq_qos_apply
+5153,printk_get_console_flush_type,False,False,True,True,True,0,True,False,1,load,admitted,
+5154,vprintk_store,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+5158,wake_up_klogd_work_func,False,False,True,True,False,-13,True,False,3,load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,__ebpfos_storage_native___wake_up_common_lock
+5169,__down_trylock_console_sem,False,False,True,False,False,-22,True,False,1,load,other: # is not a scalar,
+5170,printk_sprint,False,False,True,False,False,-13,True,False,2,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",printk_sprint
+5173,unregister_console,False,False,True,True,True,0,True,False,3,load,admitted,
+5175,__pr_flush,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+5176,printk_kthreads_check_locked,False,False,True,False,False,-13,True,False,2,load,other: # is ptr_<type> invalid negative access: off=-#,printk_kthreads_check_locked
+5179,console_call_setup,False,False,True,True,True,0,True,False,2,load,admitted,
+5180,try_enable_preferred_console,False,False,True,False,False,-13,True,False,2,load,memory_bounds: access beyond BTF type bounds,try_enable_preferred_console
+5185,kmsg_dump_rewind,False,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",kmsg_dump_rewind
+5189,kmsg_dump_get_buffer,False,False,True,False,False,-13,True,False,3,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",kmsg_dump_get_buffer
+5196,console_resume,False,False,True,True,True,0,True,False,7,load,admitted,
+5206,console_cpu_notify,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,console_cpu_notify
+5208,printk_set_kthreads_ready,False,False,True,True,True,0,True,False,4,load,admitted,
+5209,printk_kthreads_shutdown,False,False,True,False,False,-13,True,False,5,load,other: # is ptr_<type> invalid negative access: off=-#,printk_kthreads_shutdown
+5210,devkmsg_sysctl_set_loglvl,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+5216,add_to_rb,False,False,True,False,False,-22,True,False,2,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+5220,__x64_sys_syslog,False,False,True,False,False,-13,True,False,1,load,other: # type=scalar expected=fp,__x64_sys_syslog
+5222,printk_legacy_allow_panic_sync,False,False,True,True,True,0,True,False,3,load,admitted,
+5223,defer_console_output,False,False,True,True,True,0,True,False,1,load,admitted,
+5224,wake_up_klogd,False,False,True,True,True,0,True,False,1,load,admitted,
+5228,console_resume_all,False,False,True,False,False,-13,True,False,7,load,other: # is ptr_<type> invalid negative access: off=-#,console_resume_all
+5234,console_device,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+5239,printk_trigger_flush,False,False,True,False,False,-22,True,False,7,load,ownership: # must be referenced or trusted,printk_trigger_flush
+5243,console_try_replay_all,False,False,True,False,False,-22,True,False,8,load,ownership: # must be referenced or trusted,console_try_replay_all
+5245,devkmsg_llseek,False,False,True,False,False,-13,True,False,2,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",devkmsg_llseek
+5247,devkmsg_write,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+5261,nbcon_reacquire_nobuf,False,False,True,True,True,0,True,False,1,load,admitted,
+5262,nbcon_context_try_acquire,False,False,True,False,False,-13,True,False,2,load,other: pointer store: destination is not writable,nbcon_context_try_acquire
+5265,__nbcon_context_update_unsafe,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+5266,nbcon_context_can_proceed,False,False,True,False,False,-22,True,False,1,load,other: # type=scalar expected=fp,
+5269,nbcon_device_try_acquire,False,False,True,False,False,-13,True,False,2,load,memory_bounds: access beyond the end of member spinwait_max_us (mend:#) in struct nbcon_context with off ,nbcon_device_try_acquire
+5270,nbcon_device_release,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+5271,printk_get_console_flush_type.5635,False,False,True,True,True,0,True,False,1,load,admitted,
+5272,__nbcon_atomic_flush_pending_con,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__nbcon_atomic_flush_pending_con
+5273,nbcon_get_default_prio,False,False,True,True,True,0,True,False,1,load,admitted,
+5276,nbcon_can_proceed,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+5284,nbcon_emit_one,False,False,True,False,False,-13,True,False,3,load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",
+5286,nbcon_legacy_emit_next_record,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,nbcon_legacy_emit_next_record
+5287,nbcon_atomic_flush_pending,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,nbcon_atomic_flush_pending
+5288,__nbcon_atomic_flush_pending,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+5289,nbcon_atomic_flush_unsafe,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,nbcon_atomic_flush_unsafe
+5290,nbcon_cpu_emergency_enter,False,False,True,False,False,-13,True,False,1,load,other: # cannot write into rdonly_mem,nbcon_cpu_emergency_enter
+5291,nbcon_cpu_emergency_exit,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+5295,nbcon_kdb_try_acquire,False,False,True,False,False,-13,True,False,2,load,memory_bounds: access beyond the end of member spinwait_max_us (mend:#) in struct nbcon_context with off ,nbcon_kdb_try_acquire
+5296,nbcon_kdb_release,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,nbcon_kdb_release
+5299,data_alloc,False,False,True,False,False,-13,True,False,1,load,other: # cannot write into rdonly_untrusted_mem,data_alloc
+5301,data_push_tail,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg3,data_push_tail
+5303,prb_commit,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,prb_commit
+5305,desc_make_final,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,desc_make_final
+5307,_prb_read_valid,False,False,True,False,False,-22,True,False,5,load,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,_prb_read_valid
+5308,desc_read_finalized_seq,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,desc_read_finalized_seq
+5309,prb_first_seq,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,prb_first_seq
+5310,prb_next_reserve_seq,False,False,True,False,False,-22,True,False,1,load,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,prb_next_reserve_seq
+5311,prb_reserve,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+5312,prb_final_commit,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,prb_final_commit
+5325,free_desc,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+5333,alloc_desc,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+5370,synchronize_irq,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,synchronize_irq
+5388,request_percpu_irq_affinity,False,False,True,False,False,-22,True,False,4,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+5395,irq_set_irq_wake,False,False,True,False,False,-13,True,False,3,load,other: pointer store: destination is not writable,irq_set_irq_wake
+5409,free_percpu_irq,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+5410,__free_percpu_irq,False,False,True,False,False,-22,True,False,4,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+5411,free_irq,False,False,True,False,False,-22,True,False,11,load,ownership: # must be referenced or trusted,free_irq
+5417,disable_irq,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,disable_irq
+5429,free_nmi,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,free_nmi
+5430,__cleanup_nmi,False,False,True,False,False,-13,True,False,4,load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",
+5431,request_nmi,False,False,True,False,False,-22,True,False,7,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+5432,enable_percpu_nmi,False,False,True,True,True,0,True,False,1,load,admitted,
+5433,disable_percpu_nmi,False,False,True,True,True,0,True,False,1,load,admitted,
+5434,free_percpu_nmi,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+5435,request_percpu_nmi,False,False,True,False,False,-22,True,False,6,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+5443,misrouted_irq,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,misrouted_irq
+5444,poll_spurious_irqs,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,poll_spurious_irqs
+5456,__irq_do_set_handler,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+5486,irq_can_handle_pm,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+5496,irq_set_msi_desc,False,False,True,True,True,0,True,False,1,load,admitted,
+5519,devm_irq_domain_instantiate,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+5520,devm_irq_domain_remove,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,devm_irq_domain_remove
+5521,devm_free_irq,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+5523,__devm_irq_alloc_descs,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+5548,irq_domain_push_irq,False,False,True,False,False,-22,True,False,7,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+5550,irq_domain_pop_irq,False,False,True,False,False,-22,True,False,7,load,ownership: # must be referenced or trusted,irq_domain_pop_irq
+5569,irq_dispose_mapping,False,False,True,False,False,-22,True,False,10,load,ownership: # must be referenced or trusted,irq_dispose_mapping
+5570,irq_create_of_mapping,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,irq_create_of_mapping
+5577,irq_create_mapping_affinity,False,False,True,False,False,-13,True,False,4,load,other: pointer store: destination is not writable,irq_create_mapping_affinity
+5580,irq_populate_fwspec_info,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access '<symbol>',irq_populate_fwspec_info
+5592,irq_affinity_list_proc_open,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+5596,irq_affinity_proc_open,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+5600,unregister_handler_proc,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',unregister_handler_proc
+5602,default_affinity_open,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+5613,irq_create_affinity_masks,False,False,True,False,False,-13,True,False,3,load,btf_metadata: pointer store: stored value is not a BTF pointer,irq_create_affinity_masks
+5657,irq_matrix_reserve_managed,False,False,True,False,False,-22,True,False,3,load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,irq_matrix_reserve_managed
+5660,irq_matrix_remove_managed,False,False,True,False,False,-22,True,False,2,load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,irq_matrix_remove_managed
+5662,irq_matrix_alloc_managed,False,False,True,False,False,-13,True,False,2,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",irq_matrix_alloc_managed
+5668,irq_matrix_remove_reserved,False,False,True,True,True,0,True,False,1,load,admitted,
+5670,irq_matrix_alloc,False,False,True,False,False,-22,True,False,2,load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,irq_matrix_alloc
+5694,rcu_tasks_invoke_cbs,False,False,True,False,False,-13,True,False,8,load,pointer_provenance: # invalid mem access 'scalar',rcu_tasks_invoke_cbs
+5696,call_rcu_tasks,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+5699,show_rcu_tasks_rude_gp_kthread,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,show_rcu_tasks_rude_gp_kthread
+5701,rcu_tasks_rude_wait_gp,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+5702,call_rcu_tasks_rude,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+5704,show_rcu_tasks_classic_gp_kthread,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,show_rcu_tasks_classic_gp_kthread
+5706,rcu_tasks_torture_stats_print,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,rcu_tasks_torture_stats_print
+5708,rcu_tasks_rude_torture_stats_print,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,rcu_tasks_rude_torture_stats_print
+5715,rcu_barrier_tasks,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+5726,rcu_spawn_tasks_kthread,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+5728,rcu_tasks_kthread,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+5731,rcu_tasks_pertask,False,False,True,False,False,-13,True,False,1,load,other: pointer store: destination is not writable,rcu_tasks_pertask
+5732,rcu_tasks_postscan,False,False,True,False,False,-22,True,False,5,load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,rcu_tasks_postscan
+5743,show_rcu_tasks_gp_kthreads,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,show_rcu_tasks_gp_kthreads
+5744,tasks_cblist_init_generic,False,False,True,True,True,0,True,False,1,load,admitted,
+5752,rcu_sync_exit,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+5753,rcu_sync_dtor,False,False,True,True,True,0,True,False,3,load,admitted,
+5757,srcu_gp_start_if_needed,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+5763,init_srcu_struct_fields,False,False,False,False,False,,True,False,7,native-boundary,native-boundary: outside original still lacks checked binding,
+5766,srcu_invoke_callbacks,False,False,True,False,False,-13,True,False,7,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+5776,srcu_expedite_current,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+5779,srcu_barrier,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+5780,srcu_barrier_one_cpu,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+5799,param_set_do_rcu_barrier,False,False,True,False,False,-13,True,False,3,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",param_set_do_rcu_barrier
+5801,rcu_barrier,False,False,False,False,False,,True,False,9,native-boundary,native-boundary: outside original still lacks checked binding,
+5802,rcu_barrier_entrain,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+5803,rcu_barrier_handler,False,False,True,False,False,-22,True,False,3,load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,rcu_barrier_handler
+5806,synchronize_rcu_expedited,False,False,False,False,False,,True,False,13,native-boundary,native-boundary: outside original still lacks checked binding,
+5809,synchronize_rcu_normal,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+5812,sync_rcu_exp_select_node_cpus,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+5817,rcu_exp_handler,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,rcu_exp_handler
+5828,rcu_accelerate_cbs_unlocked,False,False,True,True,True,0,True,False,5,load,admitted,
+5830,rcu_accelerate_cbs,False,False,True,True,True,0,True,False,2,load,admitted,
+5831,__note_gp_changes,False,False,True,True,True,0,True,False,3,load,admitted,
+5832,rcu_advance_cbs,False,False,True,True,True,0,True,False,2,load,admitted,
+5836,start_poll_synchronize_rcu_expedited_full,False,False,True,True,True,0,True,False,1,load,admitted,
+5875,__initstub__kmod_tree__726_70_kernel_rcu_stall_sysfs_init7,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,__initstub__kmod_tree__726_70_kernel_rcu_stall_sysfs_init7
+5880,rcu_gp_kthread,False,False,True,False,False,-22,True,False,6,load,ownership: # must be referenced or trusted,rcu_gp_kthread
+5894,rcu_watching_snap_save,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,rcu_watching_snap_save
+5900,rcu_sched_clock_irq,False,False,True,False,False,-13,True,False,10,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",rcu_sched_clock_irq
+5901,rcu_stall_kick_kthreads,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,rcu_stall_kick_kthreads
+5909,rcutree_prepare_cpu,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+5913,rcutree_report_cpu_starting,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,rcutree_report_cpu_starting
+5915,rcutree_migrate_callbacks,False,False,True,False,False,-22,True,False,8,load,ownership: # must be referenced or trusted,rcutree_migrate_callbacks
+5919,rcu_scheduler_starting,False,False,True,False,False,-22,True,False,1,load,offset_bounds: value -# makes ptr_ pointer be out of bounds,rcu_scheduler_starting
+5928,rcu_boot_init_percpu_data,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+6035,dmam_free_coherent,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6036,dmam_release,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,dmam_release
+6038,dma_free_attrs,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6040,dmam_alloc_attrs,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+6045,dma_unmap_sg_attrs,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,dma_unmap_sg_attrs
+6047,dma_unmap_resource,False,False,True,True,True,0,True,False,1,load,admitted,
+6048,dma_unmap_phys,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6050,dma_unmap_page_attrs,False,False,True,True,True,0,True,False,1,load,admitted,
+6051,dma_set_mask,False,False,True,False,False,-13,True,False,1,load,other: # cannot write into rdonly_untrusted_mem,dma_set_mask
+6052,dma_set_coherent_mask,False,False,True,True,True,0,True,False,1,load,admitted,
+6054,dma_opt_mapping_size,False,False,True,True,True,0,True,False,1,load,admitted,
+6057,dma_mmap_noncontiguous,False,False,True,True,True,0,True,False,1,load,admitted,
+6059,dma_max_mapping_size,False,False,True,True,True,0,True,False,1,load,admitted,
+6060,dma_map_sgtable,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,dma_map_sgtable
+6061,__dma_map_sg_attrs,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6064,dma_map_sg_attrs,False,False,True,True,True,0,True,False,1,load,admitted,
+6065,dma_map_resource,False,False,True,True,True,0,True,False,1,load,admitted,
+6066,dma_map_phys,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6068,dma_map_page_attrs,False,False,True,True,True,0,True,False,1,load,admitted,
+6070,dma_get_required_mask,False,False,True,True,True,0,True,False,1,load,admitted,
+6074,dma_free_noncontiguous,False,False,True,False,False,-22,True,False,4,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,dma_free_noncontiguous
+6079,dma_alloc_noncontiguous,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+6082,dma_addressing_limited,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6083,__dma_sync_single_for_device,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,__dma_sync_single_for_device
+6085,__dma_sync_single_for_cpu,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,__dma_sync_single_for_cpu
+6087,__dma_sync_sg_for_device,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,__dma_sync_sg_for_device
+6089,__dma_sync_sg_for_cpu,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,__dma_sync_sg_for_cpu
+6091,__dma_need_sync,False,False,True,True,True,0,True,False,1,load,admitted,
+6095,dma_direct_alloc,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+6096,__dma_direct_alloc_pages,False,False,True,False,False,-22,True,False,3,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+6098,dma_direct_alloc_pages,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+6100,dma_direct_sync_sg_for_device,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,dma_direct_sync_sg_for_device
+6101,dma_direct_sync_sg_for_cpu,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,dma_direct_sync_sg_for_cpu
+6102,dma_direct_unmap_sg,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6103,dma_direct_map_sg,False,False,True,False,False,-13,True,False,2,load,other: pointer store: destination is not writable,dma_direct_map_sg
+6104,dma_direct_get_sgtable,False,False,True,False,False,-13,True,False,1,load,other: pointer store: destination is not writable,dma_direct_get_sgtable
+6108,dma_direct_all_ram_mapped,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6110,dma_direct_max_mapping_size,False,False,True,True,True,0,True,False,1,load,admitted,
+6118,setup_io_tlb_npages,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,setup_io_tlb_npages
+6135,__swiotlb_tbl_unmap_single,False,False,True,False,False,-22,True,False,3,load,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,__swiotlb_tbl_unmap_single
+6136,__swiotlb_sync_single_for_device,False,False,True,True,True,0,True,False,1,load,admitted,
+6137,__swiotlb_sync_single_for_cpu,False,False,True,True,True,0,True,False,1,load,admitted,
+6138,swiotlb_map,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6150,irqentry_enter,False,False,True,True,True,0,True,False,1,load,admitted,
+6152,irqentry_exit,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+6156,irqentry_exit_to_kernel_mode_preempt,False,False,True,False,False,-22,True,False,1,load,other: # type=scalar expected=fp,
+6157,irqentry_nmi_enter,False,False,True,True,True,0,True,False,1,load,admitted,
+6158,irqentry_nmi_exit,False,False,True,True,True,0,True,False,1,load,admitted,
+6173,trace_syscall_enter,False,False,True,True,True,0,True,False,1,load,admitted,
+6186,unwind_deferred_task_exit,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6193,unwind_task_free,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6195,stack_trace_save_tsk,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6197,stack_trace_save,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6201,stack_trace_save_regs,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6202,stack_trace_save_user,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6221,get_old_timespec32,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,get_old_timespec32
+6223,get_old_itimerspec32,False,False,True,False,False,-13,True,False,1,load,other: # type=scalar expected=fp,get_old_itimerspec32
+6224,get_itimerspec64,False,False,True,False,False,-13,True,False,1,load,other: # type=scalar expected=fp,get_itimerspec64
+6229,__x64_sys_stime,False,False,True,True,True,0,True,False,2,load,admitted,
+6232,__x64_sys_settimeofday,False,False,True,True,True,0,True,False,2,load,admitted,
+6312,timer_shutdown,False,False,True,True,True,0,True,False,1,load,admitted,
+6315,__mod_timer,False,False,True,False,False,-22,True,False,8,load,ownership: # must be referenced or trusted,__mod_timer
+6318,internal_add_timer,False,False,True,True,True,0,True,False,2,load,admitted,
+6324,timer_delete,False,False,True,True,True,0,True,False,1,load,admitted,
+6331,add_timer_on,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,add_timer_on
+6339,timers_dead_cpu,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,timers_dead_cpu
+6350,__remove_hrtimer,False,False,True,False,False,-13,True,False,2,load,other: pointer store: destination is not writable,__remove_hrtimer
+6352,hrtimer_update_next_event,False,False,True,False,False,-13,True,False,1,load,other: pointer store: stored value is untrusted or expired,hrtimer_update_next_event
+6353,__hrtimer_get_next_event,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__hrtimer_get_next_event
+6355,retrigger_next_event,False,False,True,False,False,-22,True,False,4,load,other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,retrigger_next_event
+6356,hrtimer_start_range_ns,False,False,True,False,False,-13,True,False,12,load,other: pointer store: destination is not writable,hrtimer_start_range_ns
+6364,hrtimer_setup_sleeper_on_stack,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6367,__hrtimer_setup,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+6382,hrtimer_nanosleep,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6384,hrtimer_nanosleep_restart,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,hrtimer_nanosleep_restart
+6385,__x64_sys_nanosleep,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6388,hrtimers_cpu_dying,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+6389,hrtimers_init,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+6390,hrtimer_run_softirq,False,False,True,False,False,-22,True,False,6,load,other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,hrtimer_run_softirq
+6409,ktime_get_with_offset,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ktime_get_with_offset
+6411,ktime_get_ts64,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ktime_get_ts64
+6413,ktime_get_mono_fast_ns,False,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",ktime_get_mono_fast_ns
+6415,ktime_get_snapshot,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ktime_get_snapshot
+6418,ktime_get_real_ts64,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ktime_get_real_ts64
+6420,ktime_get_real_fast_ns,False,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",ktime_get_real_fast_ns
+6421,ktime_get_raw_ts64,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ktime_get_raw_ts64
+6422,ktime_get_raw_fast_ns,False,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",ktime_get_raw_fast_ns
+6423,ktime_get_raw,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ktime_get_raw
+6427,ktime_get_clock_ts64,False,False,True,True,True,0,True,False,3,load,admitted,
+6429,ktime_get,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ktime_get
+6431,get_device_system_crosststamp,False,False,True,False,False,-22,True,False,2,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+6432,adjust_historical_crosststamp,False,False,True,False,False,-7,True,False,1,load,verifier_limit: BPF program is too large. Processed # insn,adjust_historical_crosststamp
+6437,timekeeping_update_from_shadow,False,False,True,False,False,-22,True,False,3,load,other: # type=scalar expected=fp,
+6438,__initstub__kmod_timekeeping__393_2245_timekeeping_init_ops6,False,False,True,True,True,0,True,False,1,load,admitted,
+6439,timekeeping_syscore_suspend,False,False,True,True,True,0,True,False,1,load,admitted,
+6440,timekeeping_syscore_resume,False,False,True,True,True,0,True,False,1,load,admitted,
+6450,timekeeping_notify,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+6460,ktime_get_real_ts64_mg,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ktime_get_real_ts64_mg
+6461,do_timer,False,False,True,True,True,0,True,False,1,load,admitted,
+6462,ktime_get_update_offsets_now,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ktime_get_update_offsets_now
+6473,ntp_init,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6477,clocksource_unregister,False,False,True,True,True,0,True,False,3,load,admitted,
+6492,init_clocksource_sysfs,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,init_clocksource_sysfs
+6494,unbind_clocksource_store,False,False,True,False,False,-13,True,False,4,load,other: # is ptr_<type> invalid negative access: off=-#,unbind_clocksource_store
+6503,clocksource_stop_suspend_timing,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,clocksource_stop_suspend_timing
+6522,timer_list_start,False,False,True,False,False,-13,True,False,2,load,other: # cannot write into rdonly_untrusted_mem,timer_list_start
+6524,timer_list_next,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",timer_list_next
+6545,alarm_try_to_cancel,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,alarm_try_to_cancel
+6547,alarm_start_relative,False,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",alarm_start_relative
+6548,alarm_start,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,alarm_start
+6549,alarmtimer_enqueue,False,False,True,True,True,0,True,False,2,load,admitted,
+6551,alarm_restart,False,False,True,False,False,-22,True,False,4,load,ownership: # must be referenced or trusted,alarm_restart
+6552,alarm_init,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6553,alarmtimer_fired,False,False,True,False,False,-13,True,False,4,load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),
+6555,alarm_forward_now,False,False,True,False,False,-13,True,False,1,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",alarm_forward_now
+6558,alarm_cancel,False,False,True,True,True,0,True,False,1,load,admitted,
+6560,alarmtimer_init,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6566,__x64_sys_clock_settime,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,__x64_sys_clock_settime
+6569,__x64_sys_clock_nanosleep,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6570,clockevents_unbind_device,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+6571,__clockevents_unbind,False,False,True,False,False,-13,True,False,4,load,other: pointer store: destination is not writable,__clockevents_unbind
+6573,clockevents_config_and_register,False,False,True,True,True,0,True,False,2,load,admitted,
+6578,tick_init_sysfs,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+6579,tick_broadcast_init_sysfs,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,tick_broadcast_init_sysfs
+6580,unbind_device_store,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+6587,__clockevents_update_freq,False,False,True,True,True,0,True,False,2,load,admitted,
+6588,clockevents_update_freq,False,False,True,True,True,0,True,False,2,load,admitted,
+6598,tick_periodic,False,False,True,True,True,0,True,False,5,load,admitted,
+6599,tick_setup_periodic,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6601,tick_setup_device,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+6606,tick_shutdown,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6609,tick_suspend,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,tick_suspend
+6610,tick_resume,False,False,True,True,True,0,True,False,2,load,admitted,
+6616,tick_install_broadcast_device,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+6618,tick_broadcast_update_freq,False,False,True,True,True,0,True,False,3,load,admitted,
+6619,tick_device_uses_broadcast,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+6623,tick_set_periodic_handler,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+6638,futex_hash_get,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,futex_hash_get
+6640,futex_hash_put,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,futex_hash_put
+6641,futex_private_hash,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,futex_private_hash
+6642,futex_pivot_hash,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,futex_pivot_hash
+6643,__futex_pivot_hash,False,False,True,False,False,-22,True,False,7,load,ownership: # must be referenced or trusted,__futex_pivot_hash
+6646,futex_hash,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,futex_hash
+6649,fault_in_user_writeable,False,False,True,False,False,-22,True,False,6,load,ownership: # must be referenced or trusted,fault_in_user_writeable
+6656,futex_unqueue,False,False,True,False,False,-22,True,False,3,load,ownership: # must be referenced or trusted,futex_unqueue
+6658,futex_unqueue_pi,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,futex_unqueue_pi
+6664,exit_pi_state_list,False,False,True,False,False,-13,True,False,9,load,memory_bounds: access beyond BTF type bounds,exit_pi_state_list
+6669,futex_hash_allocate_default,False,False,True,True,True,0,True,False,1,load,admitted,
+6670,futex_hash_allocate,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+6671,futex_pivot_pending,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,futex_pivot_pending
+6672,futex_ref_rcu,False,False,False,False,False,,False,False,0,source-image-link,source-image-link: unresolved descriptor or CPU coordinate,
+6673,futex_hash_prctl,False,False,True,True,True,0,True,False,1,load,admitted,
+6676,do_futex,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
+6679,__x64_sys_futex_waitv,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+6682,__x64_sys_futex_wait,False,False,True,False,False,-13,True,False,3,load,other: # type=scalar expected=fp,__x64_sys_futex_wait
+6683,__x64_sys_futex_requeue,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6686,put_pi_state,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,put_pi_state
+6696,requeue_pi_wake_futex,False,False,True,False,False,-13,True,False,3,load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",
+6698,__futex_wake_mark,False,False,True,True,True,0,True,False,1,load,admitted,
+6699,futex_wake_mark,False,False,True,False,False,-13,True,False,3,load,other: pointer store: destination is not writable,futex_wake_mark
+6700,futex_wake,False,False,True,False,False,-13,True,False,6,load,other: # type=scalar expected=fp,futex_wake
+6703,futex_unqueue_multiple,False,False,True,True,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,futex_unqueue_multiple.bounded.step
+6705,futex_wait_multiple,False,False,True,False,False,-13,True,False,5,load,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",futex_wait_multiple
+6707,__futex_wait,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6708,futex_wait,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+6709,futex_wait_restart,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6726,nrcpus,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,nrcpus
+6728,maxcpus,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,maxcpus
+6731,wake_up_all_idle_cpus,False,False,True,True,True,0,True,False,1,load,admitted,
+6732,smp_call_on_cpu,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6740,__do_trace_ipi_send_cpu.7212,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+6743,smp_call_function_many,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+6746,__do_trace_ipi_send_cpumask,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+6747,smp_call_function_any,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+6748,smp_call_function,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+6749,on_each_cpu_cond_mask,False,False,True,False,False,-22,True,False,1,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+6750,kick_all_cpus_sync,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6770,s_start,False,False,True,False,False,-13,True,False,1,load,other: # type=scalar expected=fp,s_start
+6772,s_next,False,False,True,False,False,-13,True,False,1,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",s_next
+6777,bpf_iter_ksym_seq_stop,False,False,True,True,True,0,True,False,1,load,admitted,
+6778,bpf_iter_ksym_seq_show,False,False,True,True,True,0,True,False,1,load,admitted,
+6779,ksym_prog_seq_show,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',ksym_prog_seq_show
+6791,stop_machine,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+6794,multi_cpu_stop,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,multi_cpu_stop
+6795,queue_stop_cpus_work,False,False,False,False,False,,True,False,1,native-boundary,native-boundary: outside original still lacks checked binding,
+6803,cpu_stop_create,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,cpu_stop_create
+6807,stop_two_cpus,False,False,False,False,False,,True,False,6,native-boundary,native-boundary: outside original still lacks checked binding,
+6849,update_ftrace_function,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+6851,unregister_ftrace_direct,False,False,True,True,True,0,True,False,5,load,admitted,
+6859,__register_ftrace_function,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6863,register_ftrace_direct,False,False,False,False,False,,True,False,9,native-boundary,native-boundary: outside original still lacks checked binding,
+6866,add_ftrace_hash_entry_direct,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,add_ftrace_hash_entry_direct
+6870,modify_ftrace_direct_nolock,False,False,True,True,True,0,True,False,1,load,admitted,
+6872,modify_ftrace_direct,False,False,True,True,True,0,True,False,3,load,admitted,
+6873,ftrace_set_notrace,False,False,True,True,True,0,True,False,1,load,admitted,
+6874,ftrace_set_regex,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+6876,cache_mod,False,False,True,False,False,-13,True,False,6,load,memory_bounds: access beyond BTF type bounds,cache_mod
+6880,ftrace_location,False,False,True,True,True,0,True,False,2,load,admitted,
+6881,ftrace_hash_move_and_update_ops,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,ftrace_hash_move_and_update_ops
+6882,ftrace_hash_move_and_update_subops,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+6883,__ftrace_hash_move_and_update_ops,False,False,False,False,False,,True,False,5,native-boundary,native-boundary: outside original still lacks checked binding,
+6884,__ftrace_hash_move,False,False,True,False,False,-13,True,False,2,load,other: # cannot write into rdonly_untrusted_mem,__ftrace_hash_move
+6888,rebuild_hashes,False,False,True,False,False,-22,True,False,3,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,rebuild_hashes
+6889,ftrace_update_ops,False,False,True,False,False,-22,True,False,2,load,ownership: # must be referenced or trusted,ftrace_update_ops
+6891,add_first_hash,False,False,True,False,False,-22,True,False,2,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,add_first_hash
+6892,add_next_hash,False,False,True,False,False,-22,True,False,5,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,add_next_hash
+6895,enter_record,False,False,True,True,True,0,True,False,3,load,admitted,
+6897,ftrace_match,False,False,True,False,False,-13,True,False,7,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",ftrace_match
+6899,ftrace_set_global_notrace,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ftrace_set_global_notrace
+6900,ftrace_set_global_filter,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ftrace_set_global_filter
+6903,ftrace_set_filter,False,False,True,True,True,0,True,False,1,load,admitted,
+6909,ftrace_mod_callback,False,False,True,False,False,-13,True,False,5,load,other: # cannot write into rdonly_mem,ftrace_mod_callback
+6918,ftrace_text_reserved,False,False,True,True,True,0,True,False,1,load,admitted,
+6925,ftrace_update_record,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ftrace_update_record
+6926,ftrace_test_record,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ftrace_test_record
+6945,t_mod_start,False,False,True,False,False,-13,True,False,1,load,other: # cannot write into rdonly_untrusted_mem,t_mod_start
+6947,allocate_ftrace_func_mapper,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),allocate_ftrace_func_mapper
+6949,ftrace_func_mapper_add_ip,False,False,True,False,False,-22,True,False,3,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+6952,register_ftrace_function_probe,False,False,False,False,False,,True,False,13,native-boundary,native-boundary: outside original still lacks checked binding,
+6956,clear_ftrace_function_probes,False,False,True,False,False,-13,True,False,1,load,other: # is ptr_<type> invalid negative access: off=-#,clear_ftrace_function_probes
+6958,ftrace_filter_write,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,ftrace_filter_write
+6961,ftrace_notrace_write,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,ftrace_notrace_write
+6962,update_ftrace_direct_add,False,False,False,False,False,,True,False,9,native-boundary,native-boundary: outside original still lacks checked binding,
+6963,hash_add,False,False,True,False,False,-22,True,False,3,load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),hash_add
+6964,update_ftrace_direct_del,False,False,False,False,False,,True,False,10,native-boundary,native-boundary: outside original still lacks checked binding,
+6965,hash_sub,False,False,True,False,False,-13,True,False,3,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",hash_sub
+6967,ftrace_set_early_filter,False,False,True,False,False,-13,True,False,3,load,btf_metadata: pointer store: incompatible BTF pointee,ftrace_set_early_filter
+6969,ftrace_regex_release,False,False,False,False,False,,True,False,8,native-boundary,native-boundary: outside original still lacks checked binding,
+6970,ftrace_create_filter_files,False,False,True,False,False,-13,True,False,1,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",ftrace_create_filter_files
+6971,ftrace_notrace_open,False,False,True,True,True,0,True,False,1,load,admitted,
+6972,ftrace_filter_open,False,False,True,True,True,0,True,False,1,load,admitted,
+6987,ftrace_ops_get_func,False,False,False,False,False,,False,False,0,native-boundary,native-boundary: outside original still lacks checked binding,
+6988,ftrace_pid_follow_fork,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+6991,ftrace_clear_pids,False,False,True,True,True,0,True,False,3,load,admitted,
+6992,clear_ftrace_pids,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+6993,ftrace_filter_pid_sched_switch_probe,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ftrace_filter_pid_sched_switch_probe
+6994,ftrace_init_tracefs,False,False,True,False,False,-13,True,False,1,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",ftrace_init_tracefs
+6995,ftrace_no_pid_write,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',ftrace_no_pid_write
+6996,ftrace_no_pid_open,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,ftrace_no_pid_open
+6998,pid_open,False,False,True,False,False,-22,True,False,8,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,pid_open
+6999,ftrace_update_pid_func,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+7000,fnpid_start,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',fnpid_start
+7004,fpid_start,False,False,True,False,False,-13,True,False,2,load,pointer_provenance: # invalid mem access 'scalar',fpid_start
+7006,pid_write,False,False,False,False,False,,True,False,9,native-boundary,native-boundary: outside original still lacks checked binding,
+7007,ignore_task_cpu,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ignore_task_cpu
+7008,ftrace_pid_write,False,False,True,False,False,-13,True,False,1,load,pointer_provenance: # invalid mem access 'scalar',ftrace_pid_write
+7009,ftrace_pid_open,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,ftrace_pid_open
+7011,ftrace_init_dyn_tracefs,False,False,True,False,False,-13,True,False,1,load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",ftrace_init_dyn_tracefs
+7012,ftrace_graph_write,False,False,True,False,False,-13,True,False,4,load,pointer_provenance: # invalid mem access 'scalar',ftrace_graph_write
+7014,ftrace_graph_release,False,False,True,False,False,-13,True,False,8,load,pointer_provenance: # invalid mem access 'scalar',ftrace_graph_release
+7015,__ftrace_graph_open,False,False,True,False,False,-22,True,False,6,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+7016,g_start,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+7018,g_next,False,False,False,False,False,,True,False,0,native-boundary,native-boundary: source ABI differs from matching-image FUNC_PROTO,
+7027,ftrace_lookup_symbols,False,False,False,False,False,,True,False,3,native-boundary,native-boundary: outside original still lacks checked binding,
+7028,kallsyms_callback,False,False,True,False,False,-13,True,False,2,load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",kallsyms_callback
+7066,ring_buffer_read_page,False,False,True,False,False,-13,True,False,5,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",ring_buffer_read_page
+7069,rb_advance_reader,False,False,True,False,False,-13,True,False,2,load,other: pointer store: destination is not writable,rb_advance_reader
+7084,rb_iter_head_event,False,False,True,False,False,-22,True,False,1,load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),rb_iter_head_event
+7089,ring_buffer_free,False,False,True,False,False,-22,True,False,5,load,ownership: # must be referenced or trusted,ring_buffer_free
+7091,ring_buffer_event_length,False,False,True,False,False,-22,True,False,1,load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,ring_buffer_event_length
+7098,ring_buffer_discard_commit,False,False,True,False,False,-13,True,False,1,load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,ring_buffer_discard_commit
+7108,rb_flush_buffer_cb,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,rb_flush_buffer_cb
+7110,rb_validate_buffer,False,False,True,False,False,-22,True,False,1,load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",
+7116,ring_buffer_wait,False,False,True,False,False,-22,True,False,4,load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,
+7118,rb_watermark_hit,False,False,True,False,False,-13,True,False,4,load,other: # type=scalar expected=fp,rb_watermark_hit
+7138,ring_buffer_map,False,False,True,False,False,-13,True,False,12,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",ring_buffer_map
+7141,ring_buffer_map_dup,False,False,True,False,False,-13,True,False,3,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",ring_buffer_map_dup
+7142,ring_buffer_unmap,False,False,True,False,False,-13,True,False,7,load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",ring_buffer_unmap
+7144,trace_rb_cpu_prepare,False,False,False,False,False,,True,False,2,native-boundary,native-boundary: outside original still lacks checked binding,
+7161,tracing_on,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,tracing_on
+7162,tracing_off,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,tracing_off
+7168,ftrace_exports,False,False,True,False,False,-22,True,False,1,load,ownership: # must be referenced or trusted,ftrace_exports
+7170,__ftrace_trace_stack,False,False,False,False,False,,True,False,4,native-boundary,native-boundary: outside original still lacks checked binding,
