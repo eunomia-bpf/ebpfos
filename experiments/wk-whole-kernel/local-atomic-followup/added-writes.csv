@@ -1,0 +1,7 @@
+function,btf_id,offset,size,source_id
+rb_commit,70133,136,8,7031
+rb_commit,70133,168,8,7031
+perf_swevent_event,66497,176,8,10410
+perf_swevent_event,66497,536,8,10410
+task_clock_event_update,66497,176,8,10689
+cpu_clock_event_update,66497,176,8,10701

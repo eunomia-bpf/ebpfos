@@ -1,0 +1,49 @@
+load_id,root_function,arm,function,raw_function,subprogram,verdict,message,instruction
+0,__ns_common_init,before,__ns_common_init,__wk_btf_5f5f6e735f636f6d6d6f6e5f696e6974,1,rejected,pointer store: field authority missing for func#1 type=64856 off=176 size=8,17
+1,__ns_common_init,after,__ns_common_init,__wk_btf_5f5f6e735f636f6d6d6f6e5f696e6974,1,rejected,pointer store: field authority missing for func#1 type=64856 off=176 size=8,17
+2,__ns_ref_active_put,before,__ns_ref_active_put,__wk_btf_5f5f6e735f7265665f6163746976655f707574,1,rejected,pointer store: field authority missing for func#1 type=64856 off=104 size=4,12
+3,__ns_ref_active_put,after,__ns_ref_active_put,__wk_btf_5f5f6e735f7265665f6163746976655f707574,1,rejected,pointer store: field authority missing for func#1 type=64856 off=104 size=4,12
+4,__ns_ref_active_get,before,__ns_ref_active_get,__wk_btf_5f5f6e735f7265665f6163746976655f676574,1,rejected,pointer store: field authority missing for func#1 type=64856 off=104 size=4,11
+5,__ns_ref_active_get,after,__ns_ref_active_get,__wk_btf_5f5f6e735f7265665f6163746976655f676574,1,rejected,pointer store: field authority missing for func#1 type=64856 off=104 size=4,11
+6,__wait_rcu_gp,before,__wait_rcu_gp,__wk_btf_5f5f776169745f7263755f6770,1,rejected,pointer store: field authority missing for func#1 type=69491 off=32 size=8,64
+7,__wait_rcu_gp,after,__wait_rcu_gp,__wk_btf_5f5f776169745f7263755f6770,1,rejected,pointer store: field authority missing for func#1 type=69491 off=32 size=8,64
+8,timers_prepare_cpu,before,timers_prepare_cpu,__wk_btf_74696d6572735f707265706172655f637075,1,rejected,pointer store: field authority missing for func#1 type=34212 off=95332 size=2,26
+9,timers_prepare_cpu,after,timers_prepare_cpu,__wk_btf_74696d6572735f707265706172655f637075,1,rejected,pointer store: field authority missing for func#1 type=34212 off=95332 size=2,26
+10,hrtimers_cpu_starting,before,hrtimers_cpu_starting,__wk_btf_687274696d6572735f6370755f7374617274696e67,1,rejected,pointer store: field authority missing for func#1 type=34212 off=100052 size=2,34
+11,hrtimers_cpu_starting,after,hrtimers_cpu_starting,__wk_btf_687274696d6572735f6370755f7374617274696e67,1,rejected,pointer store: field authority missing for func#1 type=34212 off=100052 size=2,34
+12,rb_commit,before,rb_commit,__wk_btf_72625f636f6d6d6974,1,rejected,pointer store: field authority missing for func#1 type=70133 off=136 size=8,13
+13,rb_commit,after,rb_commit,__wk_btf_72625f636f6d6d6974,1,rejected,pointer store: destination is not writable,162
+14,trace_event_buffer_lock_reserve,before,trace_event_buffer_lock_reserve,__wk_btf_74726163655f6576656e745f6275666665725f6c6f636b5f72657365727665,1,rejected,pointer store: field authority missing for func#1 type=70103 off=7 size=1,222
+15,trace_event_buffer_lock_reserve,after,trace_event_buffer_lock_reserve,__wk_btf_74726163655f6576656e745f6275666665725f6c6f636b5f72657365727665,1,rejected,pointer store: field authority missing for func#1 type=70103 off=7 size=1,222
+16,trace_buffer_lock_reserve,before,trace_buffer_lock_reserve,__wk_btf_74726163655f6275666665725f6c6f636b5f72657365727665,1,rejected,pointer store: field authority missing for func#1 type=70103 off=7 size=1,36
+17,trace_buffer_lock_reserve,after,trace_buffer_lock_reserve,__wk_btf_74726163655f6275666665725f6c6f636b5f72657365727665,1,rejected,pointer store: field authority missing for func#1 type=70103 off=7 size=1,36
+18,bpf_send_signal_common,before,bpf_send_signal_common,__wk_btf_6270665f73656e645f7369676e616c5f636f6d6d6f6e,1,rejected,pointer store: field authority missing for func#1 type=34212 off=137256 size=8,107
+19,bpf_send_signal_common,after,bpf_send_signal_common,__wk_btf_6270665f73656e645f7369676e616c5f636f6d6d6f6e,1,rejected,pointer store: field authority missing for func#1 type=34212 off=137256 size=8,107
+20,irq_work_single,before,irq_work_single,__wk_btf_6972715f776f726b5f73696e676c65,1,rejected,pointer store: field authority missing for func#1 type=62083 off=8 size=4,13
+21,irq_work_single,after,irq_work_single,__wk_btf_6972715f776f726b5f73696e676c65,1,rejected,pointer store: field authority missing for func#1 type=62083 off=8 size=4,13
+22,bpf_iter_init_hash_map,before,bpf_iter_init_hash_map,__wk_btf_6270665f697465725f696e69745f686173685f6d6170,1,rejected,pointer store: field authority missing for func#1 type=41643 off=16 size=8,27
+23,bpf_iter_init_hash_map,after,bpf_iter_init_hash_map,__wk_btf_6270665f697465725f696e69745f686173685f6d6170,1,rejected,pointer store: field authority missing for func#1 type=41643 off=16 size=8,27
+24,bpf_iter_init_array_map,before,bpf_iter_init_array_map,__wk_btf_6270665f697465725f696e69745f61727261795f6d6170,1,rejected,pointer store: field authority missing for func#1 type=41642 off=8 size=8,30
+25,bpf_iter_init_array_map,after,bpf_iter_init_array_map,__wk_btf_6270665f697465725f696e69745f61727261795f6d6170,1,rejected,pointer store: field authority missing for func#1 type=41642 off=8 size=8,30
+26,__initstub__kmod_trampoline__545_1424_init_trampolines7,before,__initstub__kmod_trampoline__545_1424_init_trampolines7,__wk_btf_5f5f696e6974737475625f5f6b6d6f645f7472616d706f6c696e655f5f3534355f313432345f696e69745f7472616d706f6c696e657337,1,rejected,pointer store: field authority missing for func#1 type=25877 off=0 size=1,6
+27,__initstub__kmod_trampoline__545_1424_init_trampolines7,after,__initstub__kmod_trampoline__545_1424_init_trampolines7,__wk_btf_5f5f696e6974737475625f5f6b6d6f645f7472616d706f6c696e655f5f3534355f313432345f696e69745f7472616d706f6c696e657337,1,rejected,pointer store: field authority missing for func#1 type=25877 off=0 size=1,6
+28,perf_swevent_event,before,perf_swevent_event,__wk_btf_706572665f73776576656e745f6576656e74,1,rejected,pointer store: field authority missing for func#1 type=66497 off=176 size=8,30
+29,perf_swevent_event,after,perf_swevent_event,__wk_btf_706572665f73776576656e745f6576656e74,1,admitted,,
+30,remote_function,before,remote_function,__wk_btf_72656d6f74655f66756e6374696f6e,1,rejected,pointer store: field authority missing for func#1 type=69842 off=24 size=4,16
+31,remote_function,after,remote_function,__wk_btf_72656d6f74655f66756e6374696f6e,1,rejected,pointer store: field authority missing for func#1 type=69842 off=24 size=4,16
+32,task_clock_event_update,before,task_clock_event_update,__wk_btf_7461736b5f636c6f636b5f6576656e745f757064617465,1,rejected,pointer store: field authority missing for func#1 type=66497 off=176 size=8,46
+33,task_clock_event_update,after,task_clock_event_update,__wk_btf_7461736b5f636c6f636b5f6576656e745f757064617465,1,admitted,,
+34,cpu_clock_event_update,before,cpu_clock_event_update,__wk_btf_6370755f636c6f636b5f6576656e745f757064617465,1,rejected,pointer store: field authority missing for func#1 type=66497 off=176 size=8,44
+35,cpu_clock_event_update,after,cpu_clock_event_update,__wk_btf_6370755f636c6f636b5f6576656e745f757064617465,1,admitted,,
+36,perf_output_skip,before,perf_output_skip,__wk_btf_706572665f6f75747075745f736b6970,1,rejected,pointer store: field authority missing for func#1 type=66705 off=40 size=8,23
+37,perf_output_skip,after,perf_output_skip,__wk_btf_706572665f6f75747075745f736b6970,1,rejected,pointer store: field authority missing for func#1 type=66705 off=40 size=8,23
+38,get_perf_callchain,before,get_perf_callchain,__wk_btf_6765745f706572665f63616c6c636861696e,1,rejected,pointer store: field authority missing for func#1 type=66471 off=8 size=8,84
+39,get_perf_callchain,after,get_perf_callchain,__wk_btf_6765745f706572665f63616c6c636861696e,1,rejected,pointer store: field authority missing for func#1 type=66471 off=8 size=8,84
+40,replace_page_cache_folio,before,replace_page_cache_folio,__wk_btf_7265706c6163655f706167655f63616368655f666f6c696f,1,rejected,pointer store: field authority missing for func#1 type=58580 off=24 size=8,33
+41,replace_page_cache_folio,after,replace_page_cache_folio,__wk_btf_7265706c6163655f706167655f63616368655f666f6c696f,1,rejected,pointer store: field authority missing for func#1 type=58580 off=24 size=8,33
+42,nr_running,before,nr_running,__wk_btf_6e725f72756e6e696e67,1,admitted,,
+43,nr_running,after,nr_running,__wk_btf_6e725f72756e6e696e67,1,admitted,,
+44,task_rq_unlock,before,task_rq_unlock,__wk_btf_7461736b5f72715f756e6c6f636b,1,rejected,R1 must be referenced or trusted,20
+45,task_rq_unlock,after,task_rq_unlock,__wk_btf_7461736b5f72715f756e6c6f636b,1,rejected,R1 must be referenced or trusted,20
+46,task_rq_unlock.4934,before,task_rq_unlock.4934,__wk_btf_7461736b5f72715f756e6c6f636b2e34393334,1,rejected,R1 must be referenced or trusted,20
+47,task_rq_unlock.4934,after,task_rq_unlock.4934,__wk_btf_7461736b5f72715f756e6c6f636b2e34393334,1,rejected,R1 must be referenced or trusted,20

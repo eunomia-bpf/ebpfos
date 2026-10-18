@@ -1,0 +1,24 @@
+scope,table,bytes,byte_identical
+paired source/bytecode and subprogram verdicts,causes.csv,578,True
+paired source/bytecode and subprogram verdicts,context.csv,553,True
+paired source/bytecode and subprogram verdicts,counts.csv,569,True
+paired source/bytecode and subprogram verdicts,functions.csv,20735,True
+paired source/bytecode and subprogram verdicts,pairs.csv,8273,True
+paired source/bytecode and subprogram verdicts,subprograms.csv,8720,True
+paired source/bytecode and subprogram verdicts,write_readback.csv,413,True
+native compiled failure rollback,arms.csv,497,True
+native compiled failure rollback,candidates.csv,337,True
+native compiled failure rollback,entry-bytes.csv,1843,True
+native compiled failure rollback,functions.csv,490,True
+native compiled failure rollback,journals.csv,1311,True
+native compiled failure rollback,modules.csv,135,True
+native compiled failure rollback,offer-receipts.csv,62,True
+native compiled failure rollback,progress.csv,85,True
+native compiled failure rollback,sampled-attachments.csv,197,True
+native compiled failure rollback,sampled-costs.csv,657,True
+native compiled failure rollback,sampled-differentials.csv,544,True
+native compiled failure rollback,sampled-entry-counts.csv,695,True
+native compiled failure rollback,sampled-exclusions.csv,85,True
+native compiled failure rollback,sampled-misses.csv,97,True
+native compiled failure rollback,workload-retirement.csv,249,True
+native compiled failure rollback,workload.csv,146,True

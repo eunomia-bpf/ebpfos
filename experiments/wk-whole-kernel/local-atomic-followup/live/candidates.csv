@@ -1,0 +1,2 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+perf_swevent_event,kernel/events/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,

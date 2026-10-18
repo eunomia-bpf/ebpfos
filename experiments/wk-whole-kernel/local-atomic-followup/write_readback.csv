@@ -1,0 +1,7 @@
+function,btf_id,offset,size,exact_generated_source_row,absent_from_baseline,owning_function_only,bytecode_unchanged
+rb_commit,70133,136,8,True,True,True,True
+rb_commit,70133,168,8,True,True,True,True
+perf_swevent_event,66497,176,8,True,True,True,True
+perf_swevent_event,66497,536,8,True,True,True,True
+task_clock_event_update,66497,176,8,True,True,True,True
+cpu_clock_event_update,66497,176,8,True,True,True,True

@@ -1,0 +1,6 @@
+arm,function,version,slot,rc
+native,perf_swevent_event,0,0,0
+compiled,perf_swevent_event,1,0,0
+compiled,perf_swevent_event,2,16,0
+failure,perf_swevent_event,1,0,0
+failure,perf_swevent_event,2,16,0
