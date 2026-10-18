@@ -1,0 +1,18 @@
+source,destination,bytes,sha256
+/workspaces/repository/.build/rt-task-domain-20261018-01/rebuild/entry/12811/component/component.o,__x64_sys_fallocate.o,10152,1077dc34076d032ea809c290744453d712d8b737554710a1698595890cde54e2
+/workspaces/repository/.build/rt-task-domain-20261018-01/rebuild/entry/12811/component/fields.tsv,__x64_sys_fallocate.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+/workspaces/repository/.build/rt-task-domain-20261018-01/rebuild/entry/12833/component/component.o,__x64_sys_fchown.o,10168,e93114fc60f6505d804d47288d19cb34185d1d1b2937e9e863ace271c3a13f2a
+/workspaces/repository/.build/rt-task-domain-20261018-01/rebuild/entry/12833/component/fields.tsv,__x64_sys_fchown.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+/workspaces/repository/.build/rt-task-domain-20261018-01/rebuild/entry/14217/component/component.o,__x64_sys_fdatasync.o,9544,aadc40cd585704d18880341d3cb30d63e296cf5a815c79474d78aedcf45a1da7
+/workspaces/repository/.build/rt-task-domain-20261018-01/rebuild/entry/14217/component/fields.tsv,__x64_sys_fdatasync.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+/workspaces/repository/.build/rt-task-domain-20261018-01/rebuild/entry/14215/component/component.o,__x64_sys_fsync.o,9528,6d4627acb5bcc7214800f53dc64e2e7527d4b3ef7235d572f017a6358ed844c9
+/workspaces/repository/.build/rt-task-domain-20261018-01/rebuild/entry/14215/component/fields.tsv,__x64_sys_fsync.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+/workspaces/repository/.build/rt-task-domain-20261018-01/rebuild/entry/12809/component/component.o,__x64_sys_ftruncate.o,10128,201592b69f6d6df3f04d2c5f4f293fc7f170da3923fa7171c1c33838b02fba05
+/workspaces/repository/.build/rt-task-domain-20261018-01/rebuild/entry/12809/component/fields.tsv,__x64_sys_ftruncate.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+/workspaces/repository/.build/rt-task-domain-20261018-01/rebuild/entry/14220/component/component.o,__x64_sys_sync_file_range.o,10248,e97bcab1677d659a3b9d63a9a9d144cd72e749a9deb881fa02b557788d9461bd
+/workspaces/repository/.build/rt-task-domain-20261018-01/rebuild/entry/14220/component/fields.tsv,__x64_sys_sync_file_range.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+/workspaces/repository/.build/rt-task-domain-20261018-01/controller/controller,function-link,7120760,ad34e63a14c964ed7bf9d4e8706cc4b8c4bea6e984d5bdb600a89fdd7b591ed0
+/workspaces/repository/.build/rt-task-domain-20261018-01/controller/function_entries.bpf.o,manager.o,15064,9f8274d13fbb3a76f8155ff217f4c7089dad23239477bfb7f2a66533d93dea34
+/workspaces/repository/.build/rt-task-domain-20261018-01/controller/task_views.bpf.o,task-manager.o,18480,e3bc34b272adcda1452674a249e8123165db791cd2ba3aab4683d8d11d4f8903
+/workspaces/repository/.build/rt-task-domain-20261018-01/sample-observer.o,observer.o,8928,72cd1ca4c626eb4b2b0e441a71114703d767ee8518d44ec22fe54a87da0674c5
+resident-evolution consumed-inputs.zip:build/function-measure,function-measure,4104560,fd1c99309dab5fbf39c9da43d906c9e98c10b9f55a7a66e35d3a929551f346bc

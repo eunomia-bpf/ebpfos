@@ -1,0 +1,2 @@
+check,tests,result,KVM_calls
+"linked coverage tests, including missing engagement and observer-only price negatives",24,pass,0

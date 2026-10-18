@@ -1,0 +1,17 @@
+arm,workload,variant,jobs,median_ns,min_ns,max_ns,scope
+counted,records,native,32,3162563.0,1919369,10446839,complete subprocess wall; probe-free pricing is a separate arm
+counted,records,compiled,16,2865668.0,2276555,4015490,complete subprocess wall; probe-free pricing is a separate arm
+counted,fsync,native,32,2444714.0,2017441,4823446,complete subprocess wall; probe-free pricing is a separate arm
+counted,fsync,compiled,16,2481559.0,2154953,7357377,complete subprocess wall; probe-free pricing is a separate arm
+native-after,records,native,32,1808912.0,1520331,4188035,complete subprocess wall; probe-free pricing is a separate arm
+native-after,records,compiled,16,1901508.5,1537381,3185215,complete subprocess wall; probe-free pricing is a separate arm
+native-after,fsync,native,32,1965305.0,1534381,4475271,complete subprocess wall; probe-free pricing is a separate arm
+native-after,fsync,compiled,16,1896349.0,1569062,3245086,complete subprocess wall; probe-free pricing is a separate arm
+native-before,records,native,32,2171795.5,1551933,10350997,complete subprocess wall; probe-free pricing is a separate arm
+native-before,records,compiled,16,1855509.0,1526482,4062235,complete subprocess wall; probe-free pricing is a separate arm
+native-before,fsync,native,32,2387960.0,1552312,9196053,complete subprocess wall; probe-free pricing is a separate arm
+native-before,fsync,compiled,16,1906100.0,1567973,5240380,complete subprocess wall; probe-free pricing is a separate arm
+priced,records,native,32,2972519.0,2421935,9946095,complete subprocess wall; probe-free pricing is a separate arm
+priced,records,compiled,16,3017799.0,2481986,3508101,complete subprocess wall; probe-free pricing is a separate arm
+priced,fsync,native,32,2265238.0,1963769,4135650,complete subprocess wall; probe-free pricing is a separate arm
+priced,fsync,compiled,16,2336489.0,2115991,8457423,complete subprocess wall; probe-free pricing is a separate arm

@@ -1,0 +1,2 @@
+check,linked,witnessed,ledger_SHA256,KVM_calls,result
+live ledger refresh after three raw deletions,3402,244,713ea6a5ce103046ef589a5e14c3539b8b36bbc67f051055c9e45a57298c45e1,0,unchanged named union; committed historical extracts sufficient

@@ -13,6 +13,10 @@ def run_plan(plan,base,work,out,arm=None,*,execution_directory='kvm'):
     files={name:(base/path).resolve()for name,path in plan['files'].items()}
     if 'function-measure'not in files:files['function-measure']=build_measurement(work,out)
     measurement=json.loads(files[plan['measurement']].read_text())
+    # Match the shared runtime plan: a task service consumes the task-view
+    # manager, while the global service consumes the native-entry manager.
+    # Legacy measurement plans already put their selected object in manager.
+    manager=plan.get('task_manager',plan['manager'])if measurement.get('scope')=='task'else plan['manager']
     # Preserve the exact first inputs across separately invoked arms. A later
     # build must not replace the executable behind an earlier timing claim.
     archive=out/'consumed-inputs.zip'
@@ -38,7 +42,7 @@ def run_plan(plan,base,work,out,arm=None,*,execution_directory='kvm'):
         if selected=='counted'and measurement.get('evolution'):env['RT_MEASURE_OBSERVED']='1'
         prefix=' '.join(key+'='+shlex.quote(str(value))for key,value in env.items())
         mode='native'if selected.startswith('native')else'resident'
-        argv=['/'+name for name in ['function-measure',plan['controller'],plan['catalog'],plan['manager']]]+['/output',mode,'/'+plan['measurement']]
+        argv=['/'+name for name in ['function-measure',plan['controller'],plan['catalog'],manager]]+['/output',mode,'/'+plan['measurement']]
         launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\n'+prefix+' '+shlex.join(argv)+' > /output/client.log 2>&1\necho $? > /output/controller.rc\n'
         begin=time.clock_gettime_ns(clockid)
         try:

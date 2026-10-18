@@ -1,0 +1,35 @@
+{
+  "scope": "task",
+  "resident_reuse": true,
+  "native_peer": true,
+  "functions": [
+    "__x64_sys_fallocate",
+    "__x64_sys_fchown",
+    "__x64_sys_fdatasync",
+    "__x64_sys_fsync",
+    "__x64_sys_ftruncate",
+    "__x64_sys_sync_file_range"
+  ],
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "rounds": 4,
+  "samples": 4,
+  "warmups": 1,
+  "workloads": [
+    {
+      "name": "records",
+      "argv": [
+        "/workload",
+        "records",
+        "@OUTPUT@"
+      ]
+    },
+    {
+      "name": "fsync",
+      "argv": [
+        "/workload",
+        "fsync",
+        "@OUTPUT@"
+      ]
+    }
+  ]
+}

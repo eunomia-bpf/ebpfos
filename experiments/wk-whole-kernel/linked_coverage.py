@@ -77,6 +77,18 @@ def named_file_call_cost(directory=None):
     ratios=[float(r['middle_vs_faster_native'])for r in priced]
     return f'3 file entries {min(ratios):.3f}–{max(ratios):.3f}× syscall windows; binding unmeasured'
 
+def successful_file_task_cost(directory=None):
+    directory=directory or ROOT/'experiments/eval/task-file-success-costs'
+    if not(directory/'summary.csv').exists():return None
+    summary=rows(directory/'summary.csv');assert len(summary)==1 and summary[0]['boots']=='4'
+    names={'__x64_sys_'+n for n in ['fallocate','fchown','fdatasync','fsync','ftruncate','sync_file_range']}
+    engaged=rows(directory/'engagement.csv')
+    assert {r['function']for r in engaged}==names
+    assert all(r['matches']=='1'and int(r['actual_compiled_entries'])==int(r['expected_compiled_entries'])>0 for r in engaged)
+    priced=[r for r in rows(directory/'window-contrasts.csv')if r['arm']=='priced'and r['role']=='selected'and r['workload']=='fsync'and r['window']=='elapsed_ns']
+    assert len(priced)==1 and int(priced[0]['paired_samples'])==16
+    return f'fsync task-view {float(priced[0]["middle_vs_faster_native"]):.3f}× syscall window (tmpfs); binding unmeasured'
+
 def checked_kernel_measurement(directory):
     """Named N/C/N measurement scope; no forced-failure or atomicity claim."""
     plan=json.loads((directory/'plan.json').read_text());names=set(plan['functions']);assert len(names)==1
@@ -164,8 +176,9 @@ def scoped_call_cost(label,directory=None):
         value=f'2 measured syscalls: {min(ratios):.2f}–{max(ratios):.2f}× (priority_max unstable); binding unmeasured'
         named_cost=named_measurement_call_cost()if label=='Whole image'and include_specialization else None
         leaf_cost=named_file_call_cost()if label=='Whole image'and include_specialization else None
+        success_cost=successful_file_task_cost()if label=='Whole image'and include_specialization else None
         kernel_cost=kernel_measurement_call_cost()if label=='Whole image'and include_specialization else None
-        return '; '.join(([kernel_cost]if kernel_cost else[])+[value]+([exec_cost]if exec_cost and label=='Whole image'else[])+([accounting_cost]if accounting_cost else[])+([file_cost]if file_cost and label=='Whole image'else[])+([direct_file_cost]if direct_file_cost and label=='Whole image'else[])+([named_cost]if named_cost else[])+([leaf_cost]if leaf_cost else[]))
+        return '; '.join(([kernel_cost]if kernel_cost else[])+[value]+([exec_cost]if exec_cost and label=='Whole image'else[])+([accounting_cost]if accounting_cost else[])+([file_cost]if file_cost and label=='Whole image'else[])+([direct_file_cost]if direct_file_cost and label=='Whole image'else[])+([named_cost]if named_cost else[])+([leaf_cost]if leaf_cost else[])+([success_cost]if success_cost else[]))
     return f'1 function: sched_yield {min(ratios):.2f}–{max(ratios):.2f}× syscall; binding unmeasured'
 
 def leading_classes(data,limit=8):
@@ -791,7 +804,11 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
     paths.append(p)
     marker='<!-- WK REAL ENTRY -->';end='<!-- END WK REAL ENTRY -->';status=ROOT/'experiments/wk-whole-kernel/STATUS.md';body=status.read_text();a=body.index(marker);b=body.index(end)+len(end)
     total_scope=next(r for r in data['scopes']if r['scope']=='Whole image')
-    table=marker+f'\n\n**Whole image: {total_scope["linked_in_place"]:,}/{total_scope["denominator"]:,} functions linked in place.** ≥{total_scope["observed_compiled_entries"]} witnessed at real entry across waves. Cost: {total_scope["per_call_cost_against_native"]}.\n\nSecondary cuts (intersections of the whole-image union):\n\n| Scope | Linked in place | Running at real entry | Per-call cost against native |\n|---|---:|---|---|\n'
+    # Keep the one-page headline readable; the complete scoped cost record
+    # remains in scopes.csv rather than accumulating every historical study.
+    representative=[v for v in total_scope['per_call_cost_against_native'].split('; ')if v.startswith(('PID getter ','fsync task-view '))]
+    cost='; '.join(representative)+'; binding unmeasured'if representative else total_scope['per_call_cost_against_native']
+    table=marker+f'\n\n**Whole image: {total_scope["linked_in_place"]:,}/{total_scope["denominator"]:,} functions linked in place.** ≥{total_scope["observed_compiled_entries"]} witnessed at real entry across waves. Cost: {cost}. [All scoped costs](linked-coverage/scopes.csv).\n\nSecondary cuts (intersections of the whole-image union):\n\n| Scope | Linked in place | Running at real entry | Per-call cost against native |\n|---|---:|---|---|\n'
     for r in data['scopes']:
         if r['scope']=='Whole image':continue
         table+=f'| {r["scope"]} | {r["linked_in_place"]:,}/{r["denominator"]:,} | ≥{r["observed_compiled_entries"]} witnessed (any wave) | {r["per_call_cost_against_native"]} |\n'

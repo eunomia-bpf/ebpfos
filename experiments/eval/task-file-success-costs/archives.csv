@@ -1,0 +1,5 @@
+archive,bytes,CRC,canonical_copies
+results/wk-task-file-success-costs-20261018T145832Z/consumed-inputs.zip,4925305,pass,0
+results/wk-task-file-success-costs-20261018T145832Z/task-manager/consumed-inputs.zip,4925305,pass,0
+results/wk-task-file-success-costs-20261018T145832Z/readers.zip,8988,pass,0
+results/wk-task-file-success-costs-20261018T145832Z/replay-inputs.zip,4916286,pass,0

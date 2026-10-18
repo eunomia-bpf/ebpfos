@@ -1,0 +1,2 @@
+KVM_boots,selected_jobs,peer_jobs,compiled_calls,peer_compiled_calls,controls,bytes_checked,selected_manager,global_manager_offered,measurement_source_SHA256,host_tests,scope
+1,6,6,8601,0,144,1572864,task-manager.o,manager.o,48940ffecf1e1af5c04ae4798b5394a2979d7ba9c48d68318b3d2fad4c67a640,7,diagnostic common-frontend repair; outside primary cost cohort; all six real bodies unchanged

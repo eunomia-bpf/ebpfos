@@ -1,0 +1,9 @@
+arm,kind,requests,median_ns,min_ns,max_ns,scope
+counted,native_noop,4,750569.5,724955,906229,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+counted,resident_select,4,59561.5,55161,73372,resident task-view selection plus IPC/journal; no fresh program load; not isolated pause
+counted,restore,5,810906,755766,838577,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+counted,verify_materialize_link,1,834759647,834759647,834759647,"first command including service initialization, verify/materialize/link and IPC/journal; not isolated verifier cost"
+priced,native_noop,4,712640.5,673599,805582,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced,resident_select,4,58526.0,52661,77941,resident task-view selection plus IPC/journal; no fresh program load; not isolated pause
+priced,restore,5,752061,736041,926264,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced,verify_materialize_link,1,1099790128,1099790128,1099790128,"first command including service initialization, verify/materialize/link and IPC/journal; not isolated verifier cost"

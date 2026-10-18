@@ -1,0 +1,6 @@
+question,result,limitation
+coverage,6 already linked named syscall bodies; 6 compiled/6 own admitted/6 complete objects,0 new names; actual native dependencies retained; all-eBPF closure unmeasured
+overhead,"fsync window1.033x native; successful record loop1.393x, complete job1.132x",probe-free medians with all sham controls/tails; no binding-only cost
+switching,6-function resident view selection58.526us API median,includes IPC/journal; isolated pause unmeasured; no migration claim
+safety,172020 compiled calls;0 peer hits;11520 controls;120MiB byte readback,bounded root tmpfs execution; not general equivalence/context proof
+usefulness,successful process-selected file workload; no measured benefit,unchanged original bodies; no specialization/agent proposal/keep decision; not disk durability

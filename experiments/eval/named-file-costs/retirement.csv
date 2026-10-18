@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z,published rebuildable owned build,1229,52449280,"allocated path bytes,not unique storage or net reclamation"

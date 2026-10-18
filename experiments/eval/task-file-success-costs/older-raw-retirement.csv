@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-framework-task-resident-evolution-20261018T133223Z,older pushed scoped raw; exact derived client already consumed in two retained newer runs,8541,48201728,"allocated path bytes,not unique storage or net reclamation"

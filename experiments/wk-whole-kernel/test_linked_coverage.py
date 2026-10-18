@@ -5,6 +5,22 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_successful_file_cost_requires_all_selected_bodies_and_probe_free_price(self):
+        source=coverage.ROOT/'experiments/eval/task-file-success-costs'
+        value=coverage.successful_file_task_cost(source)
+        self.assertIn('1.033× syscall window (tmpfs)',value)
+        with tempfile.TemporaryDirectory()as d:
+            root=Path(d)
+            for name in ['summary.csv','engagement.csv','window-contrasts.csv']:shutil.copyfile(source/name,root/name)
+            data=coverage.rows(root/'window-contrasts.csv')
+            for r in data:
+                if r['arm']=='counted':r['middle_vs_faster_native']='999'
+            coverage.write(root/'window-contrasts.csv',data)
+            self.assertEqual(coverage.successful_file_task_cost(root),value)
+            engaged=coverage.rows(root/'engagement.csv');engaged[0]['actual_compiled_entries']='0'
+            coverage.write(root/'engagement.csv',engaged)
+            with self.assertRaises(AssertionError):coverage.successful_file_task_cost(root)
+
     def test_file_cost_excludes_observer_prices_and_requires_all_three_witnesses(self):
         source=coverage.ROOT/'experiments/eval/named-file-costs'
         self.assertIn('1.009–1.052× syscall windows',coverage.named_file_call_cost(source))

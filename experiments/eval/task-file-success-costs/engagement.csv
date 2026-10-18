@@ -1,0 +1,7 @@
+function,actual_compiled_entries,expected_compiled_entries,matches
+__x64_sys_fallocate,1360,1360,1
+__x64_sys_fchown,1360,1360,1
+__x64_sys_fdatasync,1360,1360,1
+__x64_sys_fsync,165200,165200,1
+__x64_sys_ftruncate,1380,1380,1
+__x64_sys_sync_file_range,1360,1360,1

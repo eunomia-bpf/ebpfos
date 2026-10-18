@@ -19,6 +19,17 @@ class Measurement(unittest.TestCase):
   with patch('runtime.pipeline.guest',side_effect=self.guest):run_plan(self.plan,self.root,self.root/'work',self.root/'raw')
   self.assertEqual([name for name,_ in self.launches],['native-before','counted','priced','native-after'])
   self.assertEqual([name for name,launch in self.launches if 'RT_LINK_COUNT_PLAN='in launch],['counted'])
+ def test_both_manager_objects_follow_the_actual_execution_domain(self):
+  (self.root/'task-manager').write_text('task-view manager')
+  self.plan['files']['task-manager']='task-manager';self.plan['task_manager']='task-manager'
+  for scope,legacy,expected in [('task',False,'/task-manager'),('global',False,'/manager'),('task',True,'/manager')]:
+   with self.subTest(scope=scope,legacy=legacy):
+    path=self.root/'plan.json';plan=json.loads(path.read_text());plan['scope']=scope;path.write_text(json.dumps(plan))
+    session=dict(self.plan)
+    if legacy:session.pop('task_manager')
+    self.launches=[]
+    with patch('runtime.pipeline.guest',side_effect=self.guest):run_plan(session,self.root,self.root/'work',self.root/(scope+str(legacy)),'native-before')
+    self.assertIn('/function-measure /controller /catalog '+expected+' /output',self.launches[0][1])
  def test_evolution_counter_cannot_keep_a_pricing_proposal(self):
   path=self.root/'plan.json';plan=json.loads(path.read_text());plan['evolution']={'proposal':'changed'};path.write_text(json.dumps(plan))
   self.launches=[]
