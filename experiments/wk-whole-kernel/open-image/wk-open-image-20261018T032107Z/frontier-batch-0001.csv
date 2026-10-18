@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+4185,__probestub_sched_wake_idle_without_ipi,1,admitted,0,,,,
+4186,__traceiter_sched_wait_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4187,__probestub_sched_wait_task,1,admitted,0,,,,
+4188,__traceiter_sched_util_est_se_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,V
+4189,__probestub_sched_util_est_se_tp,1,admitted,0,,,,
+4190,__traceiter_sched_util_est_cfs_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,V
+4191,__probestub_sched_util_est_cfs_tp,1,admitted,0,,,,
+4192,__traceiter_sched_update_nr_running_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,34,34,V
+4193,__probestub_sched_update_nr_running_tp,1,admitted,0,,,,
+4194,__traceiter_sched_switch,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4195,__probestub_sched_switch,1,admitted,0,,,,
+4196,__traceiter_sched_stat_runtime,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+4197,__probestub_sched_stat_runtime,1,admitted,0,,,,
+4198,__traceiter_sched_set_state_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+4199,__probestub_sched_set_state_tp,1,admitted,0,,,,
+4200,__traceiter_sched_set_need_resched_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+4201,__probestub_sched_set_need_resched_tp,1,admitted,0,,,,
+4202,__traceiter_sched_process_wait,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4203,__probestub_sched_process_wait,1,admitted,0,,,,
+4204,__traceiter_sched_process_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4205,__probestub_sched_process_free,1,admitted,0,,,,
+4206,__traceiter_sched_process_fork,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+4207,__probestub_sched_process_fork,1,admitted,0,,,,
+4208,__traceiter_sched_process_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+4209,__probestub_sched_process_exit,1,admitted,0,,,,
+4210,__traceiter_sched_process_exec,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+4211,__probestub_sched_process_exec,1,admitted,0,,,,
+4212,__traceiter_sched_prepare_exec,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+4213,__probestub_sched_prepare_exec,1,admitted,0,,,,
+4214,__traceiter_sched_pi_setprio,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+4215,__probestub_sched_pi_setprio,1,admitted,0,,,,
+4216,__traceiter_sched_overutilized_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+4217,__probestub_sched_overutilized_tp,1,admitted,0,,,,
+4218,__traceiter_sched_migrate_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+4219,__probestub_sched_migrate_task,1,admitted,0,,,,
+4220,__traceiter_sched_kthread_work_queue_work,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+4221,__probestub_sched_kthread_work_queue_work,1,admitted,0,,,,
+4222,__traceiter_sched_kthread_work_execute_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,V
+4223,__probestub_sched_kthread_work_execute_start,1,admitted,0,,,,
+4224,__traceiter_sched_kthread_work_execute_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+4225,__probestub_sched_kthread_work_execute_end,1,admitted,0,,,,
+4226,__traceiter_sched_kthread_stop_ret,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+4227,__probestub_sched_kthread_stop_ret,1,admitted,0,,,,
+4228,__traceiter_sched_kthread_stop,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4229,__probestub_sched_kthread_stop,1,admitted,0,,,,
+4230,__traceiter_sched_exit_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4231,__probestub_sched_exit_tp,1,admitted,0,,,,
+4232,__traceiter_sched_entry_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4233,__probestub_sched_entry_tp,1,admitted,0,,,,
+4234,__traceiter_sched_dl_update_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,V
+4235,__probestub_sched_dl_update_tp,1,admitted,0,,,,
+4236,__traceiter_sched_dl_throttle_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,V
+4237,__probestub_sched_dl_throttle_tp,1,admitted,0,,,,
+4238,__traceiter_sched_dl_server_stop_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,V
+4239,__probestub_sched_dl_server_stop_tp,1,admitted,0,,,,
+4240,__traceiter_sched_dl_server_start_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,V
+4241,__probestub_sched_dl_server_start_tp,1,admitted,0,,,,
+4242,__traceiter_sched_dl_replenish_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,V
+4243,__probestub_sched_dl_replenish_tp,1,admitted,0,,,,
+4244,__traceiter_sched_cpu_capacity_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,V
+4245,__probestub_sched_cpu_capacity_tp,1,admitted,0,,,,
+4246,__traceiter_sched_compute_energy_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,62,62,V
+4247,__probestub_sched_compute_energy_tp,1,admitted,0,,,,
+4248,__traceiter_pelt_se_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,V
