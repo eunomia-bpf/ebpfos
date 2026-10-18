@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+9928,bpf_struct_ops_link_create,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9929,bpf_struct_ops_map_link_dealloc,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+9930,bpf_struct_ops_map_link_detach,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+9931,bpf_struct_ops_map_link_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9932,bpf_struct_ops_map_link_fill_link_info,1,admitted,0,,,,
+9933,bpf_struct_ops_map_link_update,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,6,V
+9934,bpf_struct_ops_map_link_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+9935,bpf_prog_assoc_struct_ops,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,17,17,V
+9936,bpf_prog_disassoc_struct_ops,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,16,16,V
+9937,bpf_map_struct_ops_info_fill,1,admitted,0,,,,
+9938,bpf_struct_ops_link_release,1,admitted,0,,,,
+9939,bpf_struct_ops_link_dealloc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,7,7,V
+9940,bpf_struct_ops_map_alloc_check,1,admitted,0,,,,
+9941,bpf_struct_ops_map_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9942,bpf_struct_ops_map_free,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9943,bpf_struct_ops_map_get_next_key,1,admitted,0,,,,
+9944,bpf_struct_ops_map_lookup_elem,1,admitted,0,,,,
+9945,bpf_struct_ops_map_update_elem,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9946,bpf_struct_ops_map_delete_elem,1,rejected,-13,memory_bounds: access beyond BTF type bounds,15,15,V
+9947,bpf_struct_ops_map_seq_show_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9948,bpf_struct_ops_map_mem_usage,1,admitted,0,,,,
+9949,check_zero_holes,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9950,bpf_struct_ops_map_free_ksyms,1,admitted,-22,,,69,
+9951,bpf_struct_ops_map_free_image,1,admitted,-22,,,62,
+9952,bpf_struct_ops_map_dissoc_progs,1,admitted,-13,,,61,
+9953,bpf_struct_ops_map_put_progs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9954,bpf_struct_ops_map_add_ksyms,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9955,__bpf_struct_ops_map_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9956,bpf_cpumask_acquire,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (mem),19,19,V
+9957,bpf_cpumask_and,1,admitted,0,,,,
+9958,bpf_cpumask_any_and_distribute,1,admitted,0,,,,
+9959,bpf_cpumask_any_distribute,1,admitted,0,,,,
+9960,bpf_cpumask_clear,1,admitted,0,,,,
+9961,bpf_cpumask_clear_cpu,1,admitted,0,,,,
+9962,bpf_cpumask_copy,1,admitted,0,,,,
+9963,bpf_cpumask_create,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9964,bpf_cpumask_empty,1,admitted,0,,,,
+9965,bpf_cpumask_equal,1,admitted,0,,,,
+9966,bpf_cpumask_first,1,admitted,0,,,,
+9967,bpf_cpumask_first_and,1,admitted,0,,,,
+9968,bpf_cpumask_first_zero,1,admitted,0,,,,
+9969,bpf_cpumask_full,1,admitted,0,,,,
+9970,bpf_cpumask_intersects,1,admitted,0,,,,
+9971,bpf_cpumask_or,1,admitted,0,,,,
+9972,bpf_cpumask_populate,1,admitted,-13,,,101,
+9973,bpf_cpumask_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9974,bpf_cpumask_release_dtor,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9975,bpf_cpumask_set_cpu,1,admitted,0,,,,
+9976,bpf_cpumask_setall,1,admitted,0,,,,
+9977,bpf_cpumask_subset,1,admitted,0,,,,
+9978,bpf_cpumask_test_and_clear_cpu,1,admitted,0,,,,
+9979,bpf_cpumask_test_and_set_cpu,1,admitted,0,,,,
+9980,bpf_cpumask_test_cpu,1,admitted,0,,,,
+9981,bpf_cpumask_weight,1,admitted,0,,,,
+9982,bpf_cpumask_xor,1,admitted,0,,,,
+9983,__initstub__kmod_cpumask__440_534_cpumask_kfunc_init7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9984,cpumask_kfunc_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9985,__bpf_core_types_are_compat,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9986,bpf_core_parse_spec,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9987,btf__resolve_size,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9988,is_flex_arr,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,67,67,U
+9989,bpf_core_patch_insn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9990,bpf_core_format_spec,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9991,core_relo_kind_str,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),67,67,V
