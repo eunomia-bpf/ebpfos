@@ -1,11 +1,11 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,1298,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,909,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,358,U
-compile,codegen: unsupported argument ABI,30,V
+compile,native-boundary: outside original function lacks a checked native binding,1315,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,914,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,371,U
+compile,codegen: unsupported argument ABI,32,V
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,12,V
-compile,codegen: BPF stack limit exceeded,6,U
+compile,codegen: BPF stack limit exceeded,7,U
 compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4,SC
 compile,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 compile,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
@@ -25,26 +25,26 @@ compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
 compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,365,V
 compiled load,ownership: # must be referenced or trusted,299,U
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,141,V
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,144,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",98,V
 compiled load,other: pointer store: destination is not writable,98,V
 compiled load,unresolved_symbol: unresolved extern or call binding,88,P
 compiled load,other: # type=scalar expected=fp,78,V
 compiled load,pointer_provenance: # invalid mem access 'scalar',72,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,60,V
-compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),55,V
+compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),56,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,41,V
+compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",33,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,32,U
-compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",32,V
+compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,31,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",31,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,30,V
-compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,29,V
-compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",28,V
+compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",29,V
 compiled load,memory_bounds: access beyond BTF type bounds,27,V
+compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,25,V
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",24,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,23,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),22,V
-compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,20,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 compiled load,other: pointer store: stored value is untrusted or expired,17,V
 compiled load,offset_bounds: value -# makes ptr_ pointer be out of bounds,15,V
@@ -84,6 +84,7 @@ compiled load,other: # pointer |= pointer prohibited,2,V
 compiled load,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
 compiled load,other: arg2 expected pointer to func,2,V
 compiled load,other: kernel function __ebpfos_native_unit_ae18ef8158aa___do_trace_contention_begin args## point,2,V
+compiled load,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,2,V
 compiled load,other: kernel function kstrtoint args## pointer type INT int is not supported,2,V
 compiled load,other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,2,V
 compiled load,other: kernel function kvfree args## pointer type UNKNOWN  is not supported,2,V
@@ -108,6 +109,7 @@ compiled load,memory_bounds: access beyond the end of member wd_cpu (mend:#) in 
 compiled load,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 compiled load,other: # cannot write into rdonly_mem,1,V
 compiled load,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,V
+compiled load,other: arg0 expected pointer to func,1,V
 compiled load,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 compiled load,other: cannot access ptr member head with moff # in struct rcu_cblist with off # size #,1,V
 compiled load,other: cannot access ptr member head with moff # in struct rcu_segcblist with off # size #,1,V
@@ -117,7 +119,6 @@ compiled load,other: kernel function __get_file_rcu args## pointer type PTR  is 
 compiled load,other: kernel function _find_next_bit args## pointer type INT unsigned long is not supported,1,V
 compiled load,other: kernel function bitmap_parselist args## pointer type INT unsigned long is not supported,1,V
 compiled load,other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsigned int is not sup,1,V
-compiled load,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,1,V
 compiled load,other: kernel function kstrtoll args## pointer type INT long long is not supported,1,V
 compiled load,other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,1,V
 compiled load,other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
