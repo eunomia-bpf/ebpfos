@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+9096,call_instance,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9097,analyze_subprog,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9098,cmp_instances,1,admitted,0,,,,
+9099,fmt_spis_mask,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9100,arg_join_imprecise,1,admitted,0,,,,
+9101,fill_from_stack,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9102,__arg_track_join,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9103,clear_stack_for_all_offs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9104,arg_track_eq,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,117,117,U
+9105,verbose_arg_track,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9106,arg_track_join,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9107,record_stack_access,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9108,record_imprecise,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9109,alloc_frame_masks,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",17,17,V
+9110,free_instance,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,16,V
+9111,arg_merge_offsets,1,rejected,-13,stack: invalid read from stack # off=# size=#,50,50,U
+9112,bpf_compute_live_registers,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9113,bpf_compute_const_regs,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9114,bpf_prune_dead_branches,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9115,bpf_iter_num_destroy,1,admitted,0,,,,
+9116,bpf_iter_num_new,1,admitted,0,,,,
+9117,bpf_iter_num_next,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (mem),13,13,V
+9118,bpf_iter_reg_target,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+9119,bpf_iter_unreg_target,1,rejected,-13,memory_bounds: access beyond BTF type bounds,30,30,V
+9120,bpf_iter_prog_supported,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9121,bpf_iter_get_func_proto,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,4,V
+9122,bpf_link_is_iter,1,admitted,0,,,,
+9123,bpf_iter_link_release,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",7,7,V
+9124,bpf_iter_link_dealloc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,7,7,V
+9125,bpf_iter_link_replace,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,98,98,V
+9126,bpf_iter_link_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9127,bpf_iter_link_fill_link_info,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9128,bpf_iter_link_attach,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9129,copy_from_bpfptr.9709,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+9130,bpf_iter_new_fd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9131,prepare_seq_file,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,10,V
+9132,bpf_seq_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9133,iter_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9134,iter_release,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,10,V
+9135,bpf_iter_get_info,1,admitted,0,,,,
+9136,bpf_iter_run_prog,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+9137,bpf_for_each_map_elem,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+9138,bpf_loop,1,rejected,-7,verifier_limit: BPF program is too large. Processed # insn,36,36,U
+9139,bpf_map_sum_elem_count,1,admitted,0,,,,
+9140,__initstub__kmod_map_iter__538_238_init_subsystem7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9141,__initstub__kmod_map_iter__534_203_bpf_map_iter_init7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9142,bpf_map_iter_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9143,bpf_iter_attach_map,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9144,bpf_iter_detach_map,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9145,bpf_iter_map_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9146,bpf_iter_map_fill_link_info,1,admitted,0,,,,
+9147,bpf_map_seq_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9148,bpf_map_seq_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9149,bpf_map_seq_next,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9150,bpf_map_seq_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9151,__bpf_map_seq_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9152,bpf_iter_bpf_map,1,admitted,0,,,,
+9153,bpf_iter_bpf_map_elem,1,admitted,0,,,,
+9154,bpf_iter_task_destroy,1,admitted,0,,,,
+9155,bpf_iter_task_new,1,admitted,0,,,,
+9156,bpf_iter_task_next,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,8,V
+9157,bpf_iter_task_vma_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9158,bpf_iter_task_vma_new,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9159,bpf_iter_task_vma_next,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

@@ -1,19 +1,19 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,2102,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1089,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,506,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,494,V
-ownership: # must be referenced or trusted,368,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,164,V
-pointer_provenance: # invalid mem access 'scalar',159,V
+native-boundary: outside original function lacks a checked native binding,2127,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1094,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,510,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,497,V
+ownership: # must be referenced or trusted,369,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,166,V
+pointer_provenance: # invalid mem access 'scalar',163,V
 other: pointer store: destination is not writable,118,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",116,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",117,V
 other: # type=scalar expected=fp,110,V
 unresolved_symbol: unresolved extern or call binding,96,P
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),77,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),76,V
-memory_bounds: access beyond BTF type bounds,70,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",65,V
+memory_bounds: access beyond BTF type bounds,71,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",66,V
 codegen: unsupported argument ABI,59,V
 other: # cannot write into rdonly_untrusted_mem,57,V
 btf_metadata: pointer store: stored value is not a BTF pointer,40,V
@@ -36,9 +36,9 @@ codegen: BPF stack limit exceeded,14,U
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,13,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,13,V
+verifier_limit: The sequence of # jumps is too complex.,13,U
 other: # is not a scalar,12,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,12,SC
-verifier_limit: The sequence of # jumps is too complex.,12,U
 other: arg1 expected pointer to func,11,V
 btf_metadata: pointer store: incompatible BTF pointee,9,V
 memory_alignment: misaligned access off (#; #)+# size #,7,V
@@ -77,6 +77,7 @@ other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not 
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
+return_abi: At subprogram exit the register # is not a scalar value (mem),3,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),3,V
 assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P
 assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
@@ -99,9 +100,9 @@ other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supp
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,2,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2,V
-return_abi: At subprogram exit the register # is not a scalar value (mem),2,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V
 stack: invalid write to stack # off=# size=#,2,U
+verifier_limit: BPF program is too large. Processed # insn,2,U
 assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P
 assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,P
 assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P
@@ -160,7 +161,7 @@ pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
 pointer_provenance: # tried to subtract pointer from scalar,1,V
 pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,1,V
 stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
+stack: invalid read from stack # off=# size=#,1,U
 stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,1,U
-verifier_limit: BPF program is too large. Processed # insn,1,U
 dependency not compiled,0,P/U/V/SC (callees)
 codegen: unimplemented opcode,0,U
