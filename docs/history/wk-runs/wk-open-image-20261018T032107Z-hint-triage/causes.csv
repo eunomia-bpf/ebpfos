@@ -1,15 +1,15 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,376,U,376,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',177,U,177,0
+hint-able,1,ownership: # must be referenced or trusted,377,U,377,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',179,U,179,0
 hint-able,3,other: pointer store: destination is not writable,118,U,118,0
 hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V,77,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",71,V,71,0
-hint-able,6,other: # cannot write into rdonly_untrusted_mem,60,U,60,0
+hint-able,6,other: # cannot write into rdonly_untrusted_mem,62,U,62,0
 hint-able,7,btf_metadata: pointer store: stored value is not a BTF pointer,43,U,43,0
 hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",43,V,0,43
 hint-able,9,field_authority: pointer store: field authority missing for func## type=# off=# size=#,40,U,40,0
 hint-able,10,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,U,39,0
-hint-able,11,pointer_provenance: # invalid mem access '<symbol>',21,V,21,0
+hint-able,11,pointer_provenance: # invalid mem access '<symbol>',22,V,22,0
 hint-able,12,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,16,V,16,0
 hint-able,13,offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V,16,0
 hint-able,14,pointer_provenance: Possibly NULL pointer passed to trusted arg#,10,V,10,0
@@ -39,14 +39,14 @@ hint-able,37,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, 
 hint-able,38,pointer_provenance: # invalid mem access 'mem_or_null',1,V,1,0
 hint-able,39,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1,V,1,0
 not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],299,P,299,0
-not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],151,P,0,151
+not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],156,P,0,156
 not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],137,P,137,0
 not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",125,U,125,0
 not hint-able,5,other: # type=scalar expected=fp,115,P/V,88,27
 not hint-able,6,unresolved_symbol: unresolved extern or call binding,96,P,0,96
 not hint-able,7,memory_bounds: access beyond BTF type bounds,74,U,74,0
 not hint-able,8,pointer_provenance: Possibly NULL pointer passed to trusted arg#,73,P/WK,73,0
-not hint-able,9,caller_contract: BTF object/offset requirement not met,65,WK/V,0,65
+not hint-able,9,caller_contract: BTF object/offset requirement not met,68,WK/V,0,68
 not hint-able,10,ownership: Unreleased reference id=# alloc_insn=#,43,U,43,0
 not hint-able,11,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,39,P,39,0
 not hint-able,12,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],34,P,0,34
@@ -75,14 +75,14 @@ not hint-able,34,native_argument: kernel function <symbol> args## pointer type I
 not hint-able,35,native_argument: kernel function <symbol> args## pointer type INT unsigned int is not supported,3,P,3,0
 not hint-able,36,native_argument: kernel function <symbol> args## pointer type INT unsigned long is not supported,3,P,3,0
 not hint-able,37,other: # pointer |= pointer prohibited,3,U,3,0
-not hint-able,38,pointer_provenance: # bitwise operator |= on pointer prohibited,3,U,3,0
-not hint-able,39,return_abi: At subprogram exit the register # is not a scalar value (mem),3,V,3,0
-not hint-able,40,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),3,V,3,0
-not hint-able,41,caller_contract: global signature exceeds argument ABI,2,U,0,2
-not hint-able,42,caller_contract: incompatible address space,2,WK/V,0,2
-not hint-able,43,instruction: last insn is not an exit or jmp,2,U,0,2
-not hint-able,44,native_argument: kernel function <symbol> args## pointer type INT unsigned long long is not supported,2,P,2,0
-not hint-able,45,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,2,P,0,2
+not hint-able,38,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,3,P,0,3
+not hint-able,39,pointer_provenance: # bitwise operator |= on pointer prohibited,3,U,3,0
+not hint-able,40,return_abi: At subprogram exit the register # is not a scalar value (mem),3,V,3,0
+not hint-able,41,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),3,V,3,0
+not hint-able,42,caller_contract: global signature exceeds argument ABI,2,U,0,2
+not hint-able,43,caller_contract: incompatible address space,2,WK/V,0,2
+not hint-able,44,instruction: last insn is not an exit or jmp,2,U,0,2
+not hint-able,45,native_argument: kernel function <symbol> args## pointer type INT unsigned long long is not supported,2,P,2,0
 not hint-able,46,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V,2,0
 not hint-able,47,stack: invalid write to stack # off=# size=#,2,U,2,0
 not hint-able,48,"typed_pointer_offset: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,U,2,0
@@ -104,7 +104,7 @@ not hint-able,63,pointer_provenance: # tried to subtract pointer from scalar,1,U
 not hint-able,64,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U,0,1
 not hint-able,65,stack: invalid read from stack # off=# size=#,1,U,1,0
 not hint-able,66,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,1,U,1,0
-unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],62,V,62,0
+unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],63,V,63,0
 unknown,2,other: pointer store: stored value is untrusted or expired,25,U,25,0
 unknown,3,caller_contract: ambiguous BTF type candidates,13,V,0,13
 unknown,4,btf_metadata: pointer store: incompatible BTF pointee,12,U,12,0
