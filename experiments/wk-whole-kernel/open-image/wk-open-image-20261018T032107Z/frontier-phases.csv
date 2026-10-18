@@ -1,7 +1,7 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,2638,P
+compile,native-boundary: outside original function lacks a checked native binding,2639,P
 compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1119,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,616,U
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,633,U
 compile,codegen: unsupported argument ABI,87,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,25,V
 compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,22,SC
@@ -39,15 +39,15 @@ compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and regi
 compiled load,memory_bounds: access beyond BTF type bounds,75,V
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",72,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,63,V
-compiled load,ownership: Unreleased reference id=# alloc_insn=#,44,U
+compiled load,ownership: Unreleased reference id=# alloc_insn=#,45,U
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,43,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",43,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,40,U
 compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,V
+compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,32,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,32,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,31,V
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",31,V
-compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,27,V
 compiled load,other: pointer store: stored value is untrusted or expired,25,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
 compiled load,pointer_provenance: # invalid mem access '<symbol>',22,V
