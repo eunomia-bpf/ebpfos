@@ -1,0 +1,59 @@
+# Original-source lists on the common runtime pipeline
+
+`python3 tools/rt.py source` (also `python3 -m runtime.source`) lowers an
+explicit list of original LLVM units, verifies them, offers every complete-load
+admission to the common entry compiler, and runs the emitted entries through
+RT's named link service. It shares the existing compiler passes, writer-table
+analysis, entry preparation, KVM transport and native differential workload.
+There is no additional linker or per-function runner.
+
+The JSON or gzipped JSON manifest is a list of records:
+
+```json
+[{"id": 4413, "function": "nr_running", "source": "units/4413.bc.gz", "module": "kernel/sched"}]
+```
+
+Paths are relative to the manifest. Only these selected units are staged;
+canonical whole-image IR, BTF and kernel images are borrowed in place.
+
+```sh
+python3 tools/rt.py source \
+  --manifest selection.json.gz \
+  --compiler-tools /path/to/compiler-tools \
+  --runtime-tools /path/to/entry-tools \
+  --btf /path/to/vmlinux --image /path/to/bzImage \
+  --native-set /path/to/native-set.def \
+  --native-units /path/to/native-units.json.gz \
+  --callsite-types /path/to/source-callsite-types.json \
+  --runtime-inputs /path/to/runtime-inputs.json \
+  --scheduler-load /path/to/scheduler-load \
+  --work /path/to/owned-work --out /path/to/raw-results
+```
+
+Use `--compiler-source` and `--runtime-source` to select retained orchestration
+sources with the selected tools. Preserve their relative Python dependencies.
+The runtime inputs have the same schema as `runtime.batch`: `sdk`, `libbpf`,
+`authority`, `authority_load` and `source`. Named command files use the existing
+RT service schema; `--commands` passes one through unchanged. Without one, the
+shared runner links the prepared set, unlinks it and exercises both rollback
+points, with a workload block at each point and a separate native boot.
+
+`--through compile|verify|prepare|run` stops after a stage;
+`--from-phase` resumes from the retained preceding receipts. Compile failures,
+loader failures, rejected bodies, complete-load refusals and entry refusals
+remain separate. Admission of a global body with a rejected caller does not
+create an entry offer. The writer authority is the union of the original and
+lowered units, and loader work is shared only when both object and authority
+bytes match.
+
+`--sample-size N` enables the existing removable entry counters for at most
+16 entries. `--runtime-out` retains a second measurement without overwriting
+the preceding run. Counts establish which compiled entries execute; they do
+not measure per-call latency. The shared runtime's timing tools remain the
+cost interface. Linking a set uses successive named switch points; it does
+not imply an atomic multi-function switch or reversal of workload data effects.
+
+The [22-function U replay](../experiments/u-imports/shared-pipeline-20261018/analysis.md)
+records real admission, entry refusals, two native comparisons and removable
+counts. The two host tests cover the observed original/lowered writer-table
+distinction and own-body/complete-load distinction; they claim no execution.

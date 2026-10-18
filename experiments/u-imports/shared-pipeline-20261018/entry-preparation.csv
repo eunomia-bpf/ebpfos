@@ -1,0 +1,17 @@
+function,status,reason,detail
+nr_running,emitted,,{}
+task_rq_unlock,native,native-entry: no_entry_trace_site,{}
+task_rq_unlock.4934,native,emit: 1,"{""source"":""closure-selection"",""refused"":[{""function"":""task_rq_unlock.4934"",""status"":""native_entry_dependency"",""dependencies"":[{""function"":""task_rq_unlock.4934"",""callee"":"""",""reason"":""native_entry_abi"",""status"":""missing_source_or_native_entry""}]}]}"
+do_sched_yield,emitted,,{}
+__x64_sys_sched_get_priority_max,emitted,,{}
+__x64_sys_sched_get_priority_min,emitted,,{}
+__icl_update_topdown_event,emitted,,{}
+perf_ibs_event_update,emitted,,{}
+__kthread_bind_mask,emitted,,{}
+apply_workqueue_attrs,emitted,,{}
+exit_to_user_mode_loop,native,native-entry: no_entry_trace_site,{}
+trace_syscall_exit,emitted,,{}
+__trace_event_discard_commit,native,emit: 1,"{""source"":""closure-selection"",""refused"":[{""function"":""__trace_event_discard_commit"",""status"":""native_entry_dependency"",""dependencies"":[{""function"":""__trace_event_discard_commit"",""callee"":"""",""reason"":""native_entry_abi"",""status"":""logical_argument_layout""}]}]}"
+task_clock_event_update,emitted,,{}
+cpu_clock_event_update,emitted,,{}
+pcpu_next_md_free_region,emitted,,{}

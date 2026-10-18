@@ -1,0 +1,62 @@
+"""Observed authority and own-body/complete-load distinctions survive orchestration."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+from runtime import source
+
+class SourcePipelineTests(unittest.TestCase):
+    def test_identical_objects_with_different_authority_load_separately(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);work=root/'work';out=root/'out';tools=root/'tools'
+            for directory in [work,out,tools]:directory.mkdir()
+            for name in ['loader','result-codec']:(tools/name).write_bytes(b'host test; not executed')
+            obj=root/'object';obj.write_bytes(b'identical host fixture; not an ELF')
+            rows=[]
+            for index,offset in enumerate([176,512]):
+                fields=root/('fields'+str(index));fields.write_text('function\tbtf_id\toffset\tsize\nf\t9\t'+str(offset)+'\t8\n')
+                rows.append(dict(id=index,function='f'+str(index),ready=True,object=str(obj),fields=str(fields)))
+            calls=[]
+            def guest(work,out,indices,label,cpus):
+                calls.append(indices)
+                return{index:dict(verifier_log='',libbpf_log='')for index in indices}
+            def verdict(row,value,verifier,libbpf):
+                # A checked global can still have a refused synthetic caller.
+                row.update(own_body_verdict='admitted',admitted=False)
+            wk=SimpleNamespace(guest=guest,apply_verdict=verdict)
+            args=SimpleNamespace(work=work,out=out,compiler_tools=tools,memory_mib=4096)
+            result=source.verify(wk,args,rows)
+            self.assertEqual(calls,[[1,2]])
+            self.assertEqual([r['load_index']for r in result],[1,2])
+            # Own-body admission must not become a common entry offer.
+            with patch.object(source,'execute',side_effect=AssertionError('must not prepare a refused load')):
+                self.assertEqual(source.prepare(args,result),[])
+
+    def test_original_and_lowered_source_writes_both_reach_admission(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);unit=root/'input.bc';unit.write_bytes(b'host source fixture')
+            args=SimpleNamespace(work=root/'work',out=root/'out',compiler_tools=root/'tools',
+                                 btf=root/'vmlinux',bpf_cpu='v4')
+            def lower(tools,source,work,logs,planned,complete):
+                terminal=work/'terminal.bc';terminal.write_bytes(b'host lowered fixture')
+                complete('terminal',terminal);return'compiled','',work/'unused.o'
+            wk=SimpleNamespace(stages=lambda *a:[('terminal',[], '')],lower=lower,
+                               final_lowered_unit=lambda work,planned:work/'terminal.bc')
+            commands=[]
+            def command(argv,**kwargs):
+                argv=list(map(str,argv));commands.append(argv)
+                if '--out'in argv:Path(argv[argv.index('--out')+1]).write_bytes(b'host driver fixture')
+                if '-o'in argv:Path(argv[argv.index('-o')+1]).write_bytes(b'host object fixture')
+                if '--load-table'in argv:
+                    output=Path(argv[argv.index('--load-table')+1]);offset=176 if output.name=='original.fields'else 512
+                    output.write_text('function\tbtf_id\toffset\tsize\nf\t9\t'+str(offset)+'\t8\n')
+                return SimpleNamespace(returncode=0,stdout=b'',stderr=b'')
+            with patch.object(source.subprocess,'run',side_effect=command):
+                row=source.compile_one(wk,args,dict(id=1,function='f',source=str(unit)))
+            self.assertTrue(row['ready'])
+            self.assertEqual(set(Path(row['fields']).read_text().splitlines()[1:]),{'f\t9\t176\t8','f\t9\t512\t8'})
+            self.assertTrue(any('--published-contracts'in c for c in commands))
+
+if __name__=='__main__':unittest.main()

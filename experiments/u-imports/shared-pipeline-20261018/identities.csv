@@ -1,0 +1,12 @@
+label,path,sha256,note
+source_frontend,/workspaces/repository/runtime/source.py,59f177a70e3369b99a51f7ca89a39393fe940d638638b1624040c9b4d66151b9,retained working inputs; shared RT files moved concurrently
+frontend_tests,/workspaces/repository/runtime/test_source.py,51bad7654041ab1a743e7ab945399278702190a6ddcd94476175b81209f530b3,retained working inputs; shared RT files moved concurrently
+shared_pipeline,/workspaces/repository/runtime/pipeline.py,f508baf9231e7c5030ff8234d136234c6caf5ee5c785101a69fc136e09af51e0,retained working inputs; shared RT files moved concurrently
+frozen_shared_batch,/workspaces/repository/.build/u-shared-pipeline-20261018/source-run/runtime/batch.py,544d4ea3dbcac3ef7124f1dfcea67ec96f46a0c99ff17239b63ed6ef58c64dad,retained working inputs; shared RT files moved concurrently
+frozen_shared_pipeline,/workspaces/repository/.build/u-shared-pipeline-20261018/source-run/runtime/pipeline.py,021d89496a2ce590184c9d4e34bb7392c93288549f69f69d7ec0bbff6ff43197,retained working inputs; shared RT files moved concurrently
+frozen_compat_wrapper,/workspaces/repository/.build/u-shared-pipeline-20261018/source-run/experiments/rt-live/ondemand_run.py,5fc69f5430c381d664dec6e288a565ac930fd5761bda9118823cf39a82cbf561,retained working inputs; shared RT files moved concurrently
+tables-final.so,/workspaces/repository/.build/u-shared-pipeline-20261018/tables-final.so,569deadd035d00010fba7843de21e6aefdac09d040ac25136989dd2e24ba01ba,retained compiler; no isolated compiler change in this replay
+types-final.so,/workspaces/repository/.build/u-shared-pipeline-20261018/types-final.so,1d6d7232a7a08520c9a64e4c73e8aa01290d00bc077520055580c9b118395b10,retained compiler; no isolated compiler change in this replay
+kernel-globals-final.so,/workspaces/repository/.build/u-shared-pipeline-20261018/kernel-globals-final.so,e5a70408107d985f8beb6760555795993978d1dacbef0f5e4009a2ef820238fb,retained compiler; no isolated compiler change in this replay
+field-tool-final,/workspaces/repository/.build/u-shared-pipeline-20261018/field-tool-final,20986cda0584ac2d4102fe038e842d17a556987e2eb6f936f76a8aa562732fa9,retained compiler; no isolated compiler change in this replay
+null-final.so,/workspaces/repository/.build/u-shared-pipeline-20261018/null-final.so,f5997c070eefd06a2890778785d1a31cb5018ed423259f6a5d4696145e24b8d7,retained compiler; no isolated compiler change in this replay

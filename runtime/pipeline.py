@@ -203,7 +203,7 @@ def main(arguments=None):
     arguments=list(sys.argv[1:]if arguments is None else arguments)
     commands={'source':('runtime.source',None),'compile':('ondemand_prepare',None),'batch':('runtime.batch',None),'build':('entry_build',None),'prepare':('ondemand_prepare',None)}
     if not arguments or arguments[0]in ['-h','--help']:
-        print('usage: python3 tools/rt.py {compile,prepare,build,run,check,batch,admit} ...\ncompile/prepare: compile an explicit retained-source manifest for entry admission\nrun: named global/task JSON-lines sessions and separate native differential\nbatch: snapshot compatibility front end to the same named service (use --interface named)')
+        print('usage: python3 tools/rt.py {source,compile,prepare,build,run,check,batch,admit} ...\nsource: lower and verify an explicit original-source list, then prepare and run named entries\ncompile/prepare: compile an explicit retained-source manifest for entry admission\nrun: named global/task JSON-lines sessions and separate native differential\nbatch: snapshot compatibility front end to the same named service (use --interface named)')
         return
     command,*rest=arguments
     sys.path.insert(0,str(ROOT/'experiments/rt-live'))
