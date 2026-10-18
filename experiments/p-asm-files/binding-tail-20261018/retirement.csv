@@ -1,0 +1,17 @@
+path,removed_paths,files,allocated_path_bytes,reason,evidence_commit
+.build/p-native-binding-bulk-20261014/binding-tail-20261018/aligned,1,1285,862748672,pushed rebuildable compiler intermediate,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+.build/p-native-binding-bulk-20261014/binding-tail-20261018/before,1,0,0,pushed rebuildable compiler intermediate,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+.build/p-native-binding-bulk-20261014/binding-tail-20261018/after,1,0,0,pushed rebuildable compiler intermediate,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+.build/p-native-binding-bulk-20261014/binding-tail-20261018/tools,1,37,27910144,pushed rebuildable compiler intermediate,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+.build/p-native-binding-bulk-20261014/binding-tail-20261018/sources,1,1,1155072,pushed rebuildable compiler intermediate,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+.build/p-native-binding-bulk-20261014/binding-tail-20261018/__pycache__,1,1,122880,pushed rebuildable compiler intermediate,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+.build/p-native-binding-bulk-20261014/binding-tail-20261018/entry/runtime,1,7,7004160,pushed rebuildable runtime intermediate,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+.build/p-native-binding-bulk-20261014/binding-tail-20261018/entry/tools,1,57,47058944,pushed rebuildable runtime intermediate,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+.build/p-native-binding-bulk-20261014/binding-tail-20261018/entry/prepared/* (except ready objects/fields),1000,1000,40062976,pushed rebuildable entry intermediate,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+".build/p-native-binding-bulk-20261014/binding-tail-20261018/entry/intake/*.{bc,o,ll,s}",105,105,34209792,pushed rebuildable intake object,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+.build/p-native-binding-bulk-20261014/binding-tail-20261018/definition-before,1,1,606208,pushed diagnostic executable/intermediate,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+.build/p-native-binding-bulk-20261014/binding-tail-20261018/definition-after,1,1,2605056,pushed diagnostic executable/intermediate,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+.build/p-native-binding-bulk-20261014/binding-tail-20261018/image-link,1,1,180224,pushed diagnostic executable/intermediate,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+.build/p-native-binding-bulk-20261014/binding-tail-20261018/field-relocate,1,1,69632,pushed diagnostic executable/intermediate,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+.build/p-native-binding-bulk-20261014/binding-tail-20261018/coverage-readback.py,1,1,69632,pushed diagnostic executable/intermediate,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
+results/p-binding-tail-20261018,1,65440,1627381760,pushed execution raw retired after final analysis and CSV,d34acce44f7305b0853fa18b5dbdfc0ff4269c73
