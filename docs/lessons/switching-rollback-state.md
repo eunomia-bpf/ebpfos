@@ -233,3 +233,18 @@ graph. A native test-only stale credential restoration makes both clients
 reject the next reply and the common named pipeline rejects the run. The
 kernel's native COW/reference machinery owns publication/lifetimes here; this
 does not establish compatibility of two compiled mutable writers or migration.
+
+
+## Recover an unusable cooperative manager, October19
+
+The [fresh-manager recovery run](../../experiments/rt-live/cooperative-recovery-20261019-01-analysis.md)
+finds that the low-level owner can retry rollback with another manager while
+the public cooperative wrapper exposes only its unusable stored manager. A
+frozen map therefore leaves that public owner permanently pending. Fresh cold
+transport preparation plus the existing rollback restores the pre-trial view;
+failed preparation/restoration retains the pending journal and both leases.
+Four actual frozen rollback/close failures and four acknowledged recoveries
+retain live mappings/connections in KVM. Application batches pause while pending;
+cold loading can itself issue syscalls, so both pinned versions must remain
+compatible with that work. This recovers code selection and preserves completed
+effects, not joint data undo or physical reclamation.

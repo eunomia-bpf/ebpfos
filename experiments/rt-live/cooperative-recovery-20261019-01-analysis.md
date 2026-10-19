@@ -146,6 +146,11 @@ execution credit. An earlier detached source launch ends without receipts;
 the foreground rerun supplies the real source checks reported above.
 
 ```sh
+unzip results/rt-sqlite-named-20261019-01/inputs.zip -d .
+unzip results/rt-cooperative-recovery-20261019-01/inputs.zip -d .
+unzip results/rt-groups-writers-20261019-01/inputs.zip -d .
+unzip results/rt-cooperative-recovery-20261019-01/outputs.zip -d .
+unzip results/rt-groups-writers-20261019-01/outputs.zip -d .
 python3 tools/rt.py run --plan .build/rt-distinct-components-image-20261018-01/sqlite-recovery/plan/plan.json \
   --work .build/rt-distinct-components-image-20261018-01/sqlite-recovery/replay \
   --out results/rt-cooperative-recovery-replay --guest-jobs 1
@@ -157,3 +162,13 @@ python3 experiments/rt-live/sqlite-named/recovery_analyze.py \
 
 Every key CSV is below1MB. Raw inputs/outputs are retained until analysis and
 extracts reach origin/main; completed owned build staging is then retired.
+
+After `110515ec0` and `915aef0b6` reached origin/main, CRC/SHA-checked
+archives retain both steps’ exact inputs and raw output. Retire **1,188 owned
+regular files,16 owned symlinks /191,851,495 logical bytes**, including the
+restored predecessor mmap inputs. Recreating replay inputs from those archives
+after retirement reproduces **21 recovery guest-data tables and12 callback
+tables byte-for-byte**, with zero compiler/KVM calls. Host-control and source-
+boot inventory CSVs remain separate. Both RT SDK roots remain763MiB/1.2GiB;
+completed groups-writers,sqlite-recovery and restored sqlite-named trees are
+gone. [Combined retirement](cooperative-recovery-20261019-01-data/retirement.csv).

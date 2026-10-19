@@ -63,3 +63,10 @@ python3 experiments/rt-live/groups-writers/analyze.py \
 This step runs two additional KVM boots. The seven predecessor source-check
 boots and two SQLite recovery boots are separate and are not counted again.
 CSV key data is below1MB; raw output stays until analysis and extracts are pushed.
+
+After both evidence commits are pushed, the combined retirement removes this
+step’s expanded build/raw files while retaining CRC/SHA-checked inputs.zip and
+outputs.zip. Restore them from the repository root for replay; borrowed frozen
+SDK/image inputs remain unchanged. All12 callback extract tables replay
+byte-for-byte after expanded-original retirement, without compiler/KVM calls.
+[Combined retirement/readback](cooperative-recovery-20261019-01-data/retirement.csv).
