@@ -3,7 +3,7 @@ import json
 
 def check_replies(commands,replies,*,require_bindings=False,scope="global"):
  if len(replies)!=len(commands):raise RuntimeError('missing named command reply')
- selected={};history=[];pending=False;recoveries=0;job=None;versions={};job_channel=False;job_views=0
+ selected={};history=[];pending=False;recoveries=0;job=None;versions={};job_channel=False;job_views=0;retired=set()
  def check_view(position,view):
   if type(position)is not int or position<0 or position>len(history)or view.get('history')!=position:
    raise RuntimeError('invalid inherited view history')
@@ -24,6 +24,9 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
   if reply.get('op')!=command['op']or reply.get('errno')!=expected:
    raise RuntimeError('named transition failed: '+json.dumps(reply))
   op=command['op']
+  if op=='retire'and scope!='task':
+   if reply.get('errno')!=-95:raise RuntimeError('retirement allowed outside task scope')
+   continue
   if command.get('require_all') is True and not reply.get('errno'):
    if reply.get('partial') or any(r.get('errno') for r in reply.get('functions',[])):
     raise RuntimeError('complete component accepted with refused members')
@@ -122,6 +125,19 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
      if op=='unlink':selected.pop(outcome['function'],None)
      else:selected[outcome['function']]=outcome.get('candidate')
    if before!=selected:history.append(before)
+  if op=='retire':
+   released=reply.get('retired',[])
+   if reply.get('errno')and(released or reply.get('detached_observers',0)):
+    raise RuntimeError('refused retirement dropped references')
+   for row in released:
+    name=row.get('function');candidate=row.get('candidate');key=(name,candidate)
+    if name not in command.get('functions',[])or type(candidate)is not int or candidate<0 or key in retired:
+     raise RuntimeError('invalid retired resident candidate')
+    if any(view.get(name)==candidate for view in [selected,*history]):
+     raise RuntimeError('retired a candidate required by selection or rollback')
+    retired.add(key)
+  if any((name,candidate)in retired for name,candidate in selected.items()):
+   raise RuntimeError('selected a retired resident candidate')
   if not after_pending and reply.get('selection_known',True)is not True:raise RuntimeError('settled selection reported unknown')
   if 'history_depth'in reply and reply['history_depth']!=len(history):raise RuntimeError('rollback history depth differs')
   pending=after_pending

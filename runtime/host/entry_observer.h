@@ -5,14 +5,16 @@
 #include "../../experiments/rt-live/function_entries_observe.h"
 struct RtSample {std::string name;unsigned slot,bits;bool scalar;};
 class RtObserver {
- struct Watch {bpf_object *object;std::vector<bpf_link *> links;};
+ struct Watch {bpf_object *object;std::vector<bpf_link *> links;std::string name;unsigned version;};
  struct Slot {std::string name;unsigned key,version;};
  std::vector<RtSample> plan;std::vector<Watch> watches;std::vector<Slot> slots;
  int samples=-1,starts=-1,records=-1,entryCounts=-1,pidCounts=-1,objectIdentities=-1,pidParents=-1;std::string path,directory="/output";bool countOnly=false;unsigned versionSlots=16;
 public:
  unsigned long long count=0,calls=0;
  bool open(const std::string &file,const std::string &object,bool countsOnly=false,const std::string &out="/output"){
-  directory=out;path=object;countOnly=countsOnly;if(countOnly)std::ofstream(directory+"/sample-maps.csv")<<"name,id,type,key_bytes,value_bytes,max_entries\n";if(file.empty())return true;auto input=llvm::MemoryBuffer::getFile(file);if(!input)return false;
+  directory=out;path=object;countOnly=countsOnly;
+  std::ofstream(directory+"/sample-misses.csv")<<"program_id,recursion_misses\n";
+  if(countOnly)std::ofstream(directory+"/sample-maps.csv")<<"name,id,type,key_bytes,value_bytes,max_entries\n";if(file.empty())return true;auto input=llvm::MemoryBuffer::getFile(file);if(!input)return false;
   auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed||!parsed->getAsArray())return false;
   for(auto &item:*parsed->getAsArray()){
    auto *r=item.getAsObject();if(!r)return false;auto name=r->getString("function");auto bits=r->getInteger("result_bits"),slot=r->getInteger("slot");auto scalar=r->getBoolean("scalar_differential");
@@ -28,7 +30,7 @@ public:
  }
  void attach(int fd,const std::string &name,unsigned version){
   for(auto &cfg:plan)if(cfg.name==name){
-   unsigned slot=cfg.slot+(version==2?versionSlots:0);auto *obj=bpf_object__open_file(path.c_str(),nullptr);int rc=libbpf_get_error(obj);Watch watch{obj,{}};
+   unsigned slot=cfg.slot+(version==2?versionSlots:0);auto *obj=bpf_object__open_file(path.c_str(),nullptr);int rc=libbpf_get_error(obj);Watch watch{obj,{},name,version};
    if(!rc){
     // A third resident copy (or native+compiled observation) must not alias
     // another version's counter. Resolve constant probe slots once, here.
@@ -106,10 +108,19 @@ public:
    rows.push_back(llvm::json::Object{{"function",slot.name},{"version",int64_t(slot.version)},{"calls",int64_t(total)}});
   }return 0;
  }
+ void release_watch(Watch &w){
+  if(!w.object)return;
+  std::ofstream misses(directory+"/sample-misses.csv",std::ios::app);
+  bpf_program *p;bpf_object__for_each_program(p,w.object){bpf_prog_info info{};unsigned size=sizeof(info);if(!bpf_obj_get_info_by_fd(bpf_program__fd(p),&info,&size))misses<<info.id<<','<<info.recursion_misses<<'\n';}
+  for(auto *link:w.links)bpf_link__destroy(link);w.links.clear();
+  bpf_object__close(w.object);w.object=nullptr;
+ }
+ unsigned detach(const std::string &name,unsigned version){
+  unsigned count=0;for(auto &w:watches)if(w.object&&w.name==name&&w.version==version){release_watch(w);++count;}
+  return count; // Cumulative counter maps/labels remain readable, with no reset.
+ }
  void finish(){
-  std::ofstream misses(directory+"/sample-misses.csv");misses<<"program_id,recursion_misses\n";
-  for(auto &w:watches){bpf_program *p;bpf_object__for_each_program(p,w.object){bpf_prog_info info{};unsigned size=sizeof(info);if(!bpf_obj_get_info_by_fd(bpf_program__fd(p),&info,&size))misses<<info.id<<','<<info.recursion_misses<<'\n';}
-   for(auto *link:w.links)bpf_link__destroy(link);bpf_object__close(w.object);}
+  for(auto &w:watches)release_watch(w);
   watches.clear();std::ofstream spans(directory+"/sampled-spans.csv");spans<<"function,version,cpu,entries,total,omitted,unpaired,migrated,switched,entry_lost,sample,ns\n";
   std::ofstream entries(directory+"/call-counts.csv");entries<<"function,version,cpu,calls\n";
   if(entryCounts>=0){std::vector<unsigned long long> values(libbpf_num_possible_cpus());for(auto &slot:slots){if(bpf_map_lookup_elem(entryCounts,&slot.key,values.data()))continue;

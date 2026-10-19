@@ -52,3 +52,5 @@ source explanations from observed task-work traces.
 [Third fault and mapping owner](px1-mapping-copy-third-fault.md),
 [work created by final release](px1-deferred-release-work.md),
 [callback identity](px1-work-callback-identity.md).
+
+The [October19 RT candidate retirement](../../experiments/rt-live/memory-release-20261019-01-analysis.md) observes four root program IDs still available immediately after workload join,including in a guest without probes. Closing the producer FDs and reaping children did not establish completed kernel reference release. A bounded cold status read observes all four IDs become ENOENT on its fifth read in both final compiled guests;two fresh reloads then retire too. Source inspection suggests deferred task/file/observer teardown,but does not isolate the holder of each delayed reference. Keep immediate readbacks,explicit probe ownership and later ID removal separate;ID removal is not a direct physical JIT-page reclamation measurement. No forced synchronous kernel release,per-call work or verifier rule is introduced. Raw:`results/rt-memory-release-20261019-01/`.

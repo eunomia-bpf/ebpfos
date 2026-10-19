@@ -1,0 +1,8 @@
+obligation,checked,limit
+representation,same live image and unchanged source object layouts;fresh current-image admissions,no layout migration
+synchronization and lock order,both writers remain held/retrying during controller history drain and retirement;native-equal tables,Linux/SQLite still implement VM and file locks;bounded schedule
+ownership and lifetimes,active/history retirement refuses;live groups pin four roots after resident FDs close;all six IDs become ENOENT after later drain/release,"ID removal observes reference exhaustion,not physical JIT-page reclamation"
+callbacks,removable observer references detached explicitly;final reports retained,queued compiled callback replacement untested
+in-flight calls,two process groups finish actual database work using inherited views after producer retirement,no deliberately suspended compiled kernel frame or remote retargeting
+migration,layouts unchanged,unexercised
+rollback,exact prior bindings protected;three controller rollbacks;fresh candidates get new handles;stale handles refuse,SQL shared-write undo remains native;runtime resource journal is bootstrap C

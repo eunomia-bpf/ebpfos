@@ -11,6 +11,7 @@ class RtTaskLinkService {
  struct Saved {int descriptor;Selection bindings;};
  const llvm::json::Array &catalog;btf *native;Loaded manager;std::string output,manager_path;
  std::vector<RtFunctionCandidate> candidates;Selection selected;
+ std::vector<unsigned> program_ids;
  rt_task_view_owner owner=RT_TASK_VIEW_OWNER_INITIALIZER;RtLinkWorkload workload;
  std::vector<Saved> history;RtObserver observer;bool observing=false;unsigned serial=0;
  std::ofstream journal,selection_times;
@@ -52,6 +53,8 @@ class RtTaskLinkService {
   rt_task_request r{};r.operation=1;r.count=1;r.generation=serial;r.sources[0]={unsigned(candidate.program.fd),unsigned(candidate.native_id),unsigned(candidate.compiled_id)};
   int fd=request_view(r,"prepare-"+name);if(fd<0){close(candidate.program);return refused(reason(fd),"cold_link",fd);}::close(fd);
   position=candidates.size();candidates.push_back(candidate);
+  bpf_prog_info info{};unsigned bytes=sizeof(info);
+  program_ids.push_back(bpf_obj_get_info_by_fd(candidate.program.fd,&info,&bytes)?0:info.id);
   if(observing)observer.attach(candidate.program.fd,name,version(position));
   return llvm::json::Object{{"function",name},{"reason","ready"},{"stage","current_image_verified"},{"errno",0},{"applied",false}};
  }
@@ -65,6 +68,65 @@ class RtTaskLinkService {
   int rc=timed_selection(control,next.empty()?"restore":"select",[&]{return rt_task_view_owner_choose(&owner,control,fd);});if(fd>=0)::close(fd);
   journal<<"select,"<<rc<<','<<owner.active<<','<<owner.current<<','<<next.size()<<'\n';journal.flush();return rc;
  }
+ std::string candidate_name(size_t index)const{
+  auto *type=btf__type_by_id(native,candidates[index].native_id);
+  return btf__name_by_offset(native,type->name_off);
+ }
+ bool protected_candidate(size_t index)const{
+  for(auto &[name,value]:selected)if(value==index)return true;
+  for(auto &saved:history)for(auto &[name,value]:saved.bindings)if(value==index)return true;
+  return false;
+ }
+ int retire(const llvm::json::Object &command,llvm::json::Array &outcomes,
+   llvm::json::Array &retired,unsigned &detached){
+  if(owner.active)return -EOWNERDEAD;
+  auto *list=command.getArray("functions");if(!list)return -EINVAL;
+  bool keep=false;
+  if(command.get("keep_observer")){auto value=command.getBoolean("keep_observer");if(!value)return -EINVAL;keep=*value;}
+  std::set<std::string> names;
+  for(auto &value:*list){auto name=value.getAsString();if(!name)return -EINVAL;names.insert(name->str());}
+  bool refused=false;
+  for(auto &name:names){
+   int error=btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC)>0?0:-ENOENT;
+   for(size_t i=0;i<candidates.size();++i)if(candidate_name(i)==name&&protected_candidate(i))error=-EBUSY;
+   outcomes.push_back(llvm::json::Object{{"function",name},{"errno",error},{"reason",error==-EBUSY?"candidate_in_use":error?"missing_native_entry":"ready"},{"stage","retirement"},{"applied",false}});
+   refused|=bool(error);
+  }
+  // Closing a candidate is irreversible for this resident handle. Check the
+  // entire request before dropping any FD or removable observer reference.
+  if(refused){
+   for(auto &row:outcomes)if(auto *item=row.getAsObject())if(item->getInteger("errno")==0){(*item)["errno"]=-ECANCELED;(*item)["reason"]="component_incomplete";}
+   return -ECANCELED;
+  }
+  for(auto &name:names){
+   bool changed=false;
+   for(size_t i=0;i<candidates.size();++i)if(candidate_name(i)==name){
+    if(!keep)detached+=observer.detach(name,version(i));
+    if(candidates[i].program.fd<0)continue;
+    close(candidates[i].program);changed=true;
+    retired.push_back(llvm::json::Object{{"function",name},{"candidate",int64_t(i)},{"version",int64_t(version(i))},{"program_id",int64_t(program_ids[i])}});
+   }
+   for(auto &row:outcomes)if(auto *item=row.getAsObject())if(item->getString("function")==name){(*item)["applied"]=changed;(*item)["reason"]=changed?"retired":"already_retired";}
+  }
+  return 0;
+ }
+ llvm::json::Array lifetimes(unsigned wait_ms,unsigned &polls)const{
+  auto now=[](){timespec t{};clock_gettime(CLOCK_MONOTONIC,&t);return uint64_t(t.tv_sec)*1000000000+t.tv_nsec;};
+  auto deadline=now()+uint64_t(wait_ms)*1000000;
+  for(;;){
+   llvm::json::Array rows;bool pending=false;++polls;
+   for(size_t i=0;i<candidates.size();++i){
+    int fd=program_ids[i]?bpf_prog_get_fd_by_id(program_ids[i]):-1;
+    int error=program_ids[i]?(fd<0?-errno:0):-ENODATA;if(fd>=0)::close(fd);
+    bool resident=candidates[i].program.fd>=0;pending|=!resident&&!error;
+    rows.push_back(llvm::json::Object{{"function",candidate_name(i)},{"candidate",int64_t(i)},{"version",int64_t(version(i))},{"program_id",int64_t(program_ids[i])},{"resident",resident},{"lookup_errno",error}});
+   }
+   // Diagnostic readback only: never force a lease drop or call this a drain.
+   // A timeout returns the still-present IDs, not a release acknowledgement.
+   if(!pending||!wait_ms||now()>=deadline)return rows;
+   usleep(10000);
+  }
+ }
 public:
  RtTaskLinkService(const llvm::json::Array &rows,btf *types,const char *path,const char *directory):catalog(rows),native(types),output(directory),manager_path(path),journal(output+"/task-journal.csv"),selection_times(output+"/selection-kernel-times.csv"){
   selection_times<<"operation,observed,control_result,sequence,descriptor,kernel_result,begin_ns,end_ns,clock_begin_ns,clock_end_ns,clock\n";
@@ -73,7 +135,7 @@ public:
  int initialize(){return manager.rc?manager.rc:rt_task_view_owner_init(&owner,manager.object);}
  bool observe(){auto *p=getenv("RT_LINK_COUNT_PLAN"),*o=getenv("RT_LINK_COUNT_OBJECT");if(!p&&!o)return true;if(!p||!o)return false;std::ofstream(output+"/sample-attachments.csv")<<"function,version,slot,rc\n";observing=observer.open(p,o,true,output);return observing;}
  llvm::json::Object execute(const llvm::json::Object &command){
-  std::string op=command.getString("op").value_or("").str();int error=0;bool partial=false;llvm::json::Array outcomes;
+  std::string op=command.getString("op").value_or("").str();int error=0;bool partial=false;llvm::json::Array outcomes,retired;unsigned detached=0;
   if(op=="join")return workload.join();
   if(op=="job_status")return workload.status();
   if(op=="offer_view"){
@@ -137,6 +199,7 @@ public:
    else if(history.empty())error=-ENOENT;
    else{auto &saved=history.back();error=timed_selection(transport.control,"resident_select",[&]{return rt_task_view_owner_choose(&owner,transport.control,saved.descriptor);});if(!error){selected=saved.bindings;if(saved.descriptor>=0)::close(saved.descriptor);history.pop_back();}}
   }else if(op=="status"){}
+  else if(op=="retire")error=retire(command,outcomes,retired,detached);
   else if(op=="link"||op=="unlink"||op=="link_all"){
    if(owner.active)error=-EOWNERDEAD;
    else{
@@ -159,7 +222,7 @@ public:
       size_t position=0;llvm::json::Object r;
       if(resident){
        auto index=resident->getInteger(name);
-       if(!index||*index<0||uint64_t(*index)>=candidates.size()||candidates[*index].native_id!=btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC))
+       if(!index||*index<0||uint64_t(*index)>=candidates.size()||candidates[*index].program.fd<0||candidates[*index].native_id!=btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC))
         r=llvm::json::Object{{"function",name},{"reason","invalid_resident_candidate"},{"stage","selection"},{"errno",-EINVAL},{"applied",false}};
        else{position=*index;r=llvm::json::Object{{"function",name},{"reason","ready"},{"stage","resident"},{"errno",0},{"applied",false}};}
       }else r=prepare(name,*offered.rows,offered.supplied(),position);
@@ -187,9 +250,18 @@ public:
    if(!enabled)error=-EINVAL;else if(*enabled)error=observer.counts_snapshot(counts);
   }
   llvm::json::Array active,bindings;for(auto &[name,index]:selected){active.push_back(name);bindings.push_back(llvm::json::Object{{"function",name},{"candidate",int64_t(index)},{"version",int64_t(version(index))}});}
+  if(!error&&op=="status"&&command.get("lifetimes")&&!command.getBoolean("lifetimes"))error=-EINVAL;
+  unsigned wait_ms=0;
+  if(!error&&op=="status"&&command.get("lifetime_wait_ms")){
+   auto value=command.getInteger("lifetime_wait_ms");
+   if(!command.getBoolean("lifetimes").value_or(false)||!value||*value<0||*value>5000)error=-EINVAL;
+   else wait_ms=unsigned(*value);
+  }
   auto result=llvm::json::Object{{"op",op},{"scope","task"},{"errno",error},{"reason",owner.active?"recovery_required":error?"runtime_refusal":partial?"partial":"complete"},
    {"recovery_pending",bool(owner.active)},{"selection_known",!owner.active},{"recovered_pending",recovering&&!error},{"history_depth",int64_t(history.size())},{"partial",partial&&!error},{"active",std::move(active)},{"bindings",std::move(bindings)},{"functions",std::move(outcomes)}};
   if(!error&&op=="status"&&command.getBoolean("counts").value_or(false))result["counts"]=std::move(counts);
+  if(!error&&op=="status"&&command.getBoolean("lifetimes").value_or(false)){unsigned polls=0;result["programs"]=lifetimes(wait_ms,polls);result["lifetime_polls"]=int64_t(polls);}
+  if(op=="retire"){result["retired"]=std::move(retired);result["detached_observers"]=int64_t(detached);}
   return result;
  }
  int finish(){int drained=workload.finish();int rc=owner.active?rt_task_view_trial_finish(&owner,manager.object,0):0;if(!rc)rc=rt_task_view_owner_close(&owner,manager.object);if(observing)observer.finish();for(auto &s:history)if(s.descriptor>=0)::close(s.descriptor);for(auto &c:candidates)close(c.program);close(manager);return rc?rc:drained;}

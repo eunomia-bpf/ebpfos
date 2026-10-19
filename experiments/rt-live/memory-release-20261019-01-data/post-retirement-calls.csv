@@ -1,0 +1,9 @@
+phase,function,version,after_retirement_calls
+immediate-observed,__x64_sys_mmap,1,71
+immediate-observed,__x64_sys_munmap,1,53
+immediate-observed,__x64_sys_mmap,2,34
+immediate-observed,__x64_sys_munmap,2,51
+observed,__x64_sys_mmap,1,71
+observed,__x64_sys_munmap,1,53
+observed,__x64_sys_mmap,2,34
+observed,__x64_sys_munmap,2,51

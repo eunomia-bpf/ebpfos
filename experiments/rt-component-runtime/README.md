@@ -3058,6 +3058,41 @@ The [held-writer controller unlink](../rt-live/memory-retirement-20261019-01-ana
 uses this command to witness calls after both controller bindings and history
 are empty. These instrumented observations supply no per-call timing claim.
 
+Task sessions can release unused loaded candidates through the same command:
+
+```json
+{"op":"retire","functions":["FUNCTION_A","FUNCTION_B"]}
+{"op":"status","lifetimes":true,"lifetime_wait_ms":5000}
+```
+
+`retire` checks the entire name list before dropping any reference. A candidate
+needed by the controller's current selection or rollback history refuses with
+`candidate_in_use`; the complete request returns `-ECANCELED` without releasing
+another member. Pending selection recovery also blocks retirement. Successful
+retirement closes the service's candidate descriptors and removable probes.
+Running tasks retain their own immutable view leases. Retired resident handles
+are tombstones: `link` cannot reuse them, and a fresh catalogue load receives
+new handles and the ordinary current-image verification. Retirement creates no
+rollback entry; existing binding rollback is preserved by its refusal check.
+Global entry retirement returns `-EOPNOTSUPP`: this task-lease operation does
+not establish arbitrary global-frame quiescence.
+
+For an instrumented control, `keep_observer:true` retains the existing probes
+after candidate retirement. A second ordinary `retire` detaches them; the reply
+reports `retired` candidates and `detached_observers` separately. Counter maps
+remain readable and are not reset. Retained probes are additional code owners,
+so use a separate run without observers to check task-only ownership.
+
+`status` with `lifetimes:true` reports actual kernel program IDs, whether each
+candidate is still resident in the service, and `lookup_errno` from a temporary
+`bpf_prog_get_fd_by_id` query. The query FD closes immediately. These IDs are
+diagnostics, never publication authority. Optional `lifetime_wait_ms` (0–5000)
+polls nonresident IDs on this cold path; a timeout returns their current state,
+not a release acknowledgement. ENOENT establishes ID removal, not physical
+JIT-page reclamation. The [memory retirement case](../rt-live/memory-release-20261019-01-analysis.md)
+retains immediate/deferred readbacks, a probe-free pair, stale-handle refusals
+and fresh reloads through `tools/rt.py run`.
+
 A running child retains its inherited immutable task view. A parent selection
 changes the parent and future descendants; it does not remotely replace the
 running child's view. The [in-flight service case](../rt-live/groups-inflight-20261019-01-analysis.md)

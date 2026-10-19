@@ -1,0 +1,29 @@
+phase,command,errno,retired,detached_observers
+immediate-observed,5,-125,[],0
+immediate-observed,8,-125,[],0
+immediate-observed,12,-125,[],0
+immediate-observed,14,0,"[{""candidate"": 0, ""function"": ""__x64_sys_mmap"", ""program_id"": 6, ""version"": 1}, {""candidate"": 2, ""function"": ""__x64_sys_mmap"", ""program_id"": 15, ""version"": 2}, {""candidate"": 1, ""function"": ""__x64_sys_munmap"", ""program_id"": 11, ""version"": 1}, {""candidate"": 3, ""function"": ""__x64_sys_munmap"", ""program_id"": 19, ""version"": 2}]",0
+immediate-observed,21,0,[],4
+immediate-observed,25,-125,[],0
+immediate-observed,27,0,"[{""candidate"": 4, ""function"": ""__x64_sys_mmap"", ""program_id"": 36, ""version"": 3}, {""candidate"": 5, ""function"": ""__x64_sys_munmap"", ""program_id"": 40, ""version"": 3}]",2
+immediate-bare,5,-125,[],0
+immediate-bare,8,-125,[],0
+immediate-bare,12,-125,[],0
+immediate-bare,14,0,"[{""candidate"": 0, ""function"": ""__x64_sys_mmap"", ""program_id"": 6, ""version"": 1}, {""candidate"": 2, ""function"": ""__x64_sys_mmap"", ""program_id"": 10, ""version"": 2}, {""candidate"": 1, ""function"": ""__x64_sys_munmap"", ""program_id"": 8, ""version"": 1}, {""candidate"": 3, ""function"": ""__x64_sys_munmap"", ""program_id"": 12, ""version"": 2}]",0
+immediate-bare,19,0,[],0
+immediate-bare,23,-125,[],0
+immediate-bare,25,0,"[{""candidate"": 4, ""function"": ""__x64_sys_mmap"", ""program_id"": 27, ""version"": 3}, {""candidate"": 5, ""function"": ""__x64_sys_munmap"", ""program_id"": 29, ""version"": 3}]",0
+observed,5,-125,[],0
+observed,8,-125,[],0
+observed,12,-125,[],0
+observed,14,0,"[{""candidate"": 0, ""function"": ""__x64_sys_mmap"", ""program_id"": 6, ""version"": 1}, {""candidate"": 2, ""function"": ""__x64_sys_mmap"", ""program_id"": 15, ""version"": 2}, {""candidate"": 1, ""function"": ""__x64_sys_munmap"", ""program_id"": 11, ""version"": 1}, {""candidate"": 3, ""function"": ""__x64_sys_munmap"", ""program_id"": 19, ""version"": 2}]",0
+observed,21,0,[],4
+observed,25,-125,[],0
+observed,27,0,"[{""candidate"": 4, ""function"": ""__x64_sys_mmap"", ""program_id"": 36, ""version"": 3}, {""candidate"": 5, ""function"": ""__x64_sys_munmap"", ""program_id"": 40, ""version"": 3}]",2
+bare,5,-125,[],0
+bare,8,-125,[],0
+bare,12,-125,[],0
+bare,14,0,"[{""candidate"": 0, ""function"": ""__x64_sys_mmap"", ""program_id"": 6, ""version"": 1}, {""candidate"": 2, ""function"": ""__x64_sys_mmap"", ""program_id"": 10, ""version"": 2}, {""candidate"": 1, ""function"": ""__x64_sys_munmap"", ""program_id"": 8, ""version"": 1}, {""candidate"": 3, ""function"": ""__x64_sys_munmap"", ""program_id"": 12, ""version"": 2}]",0
+bare,19,0,[],0
+bare,23,-125,[],0
+bare,25,0,"[{""candidate"": 4, ""function"": ""__x64_sys_mmap"", ""program_id"": 27, ""version"": 3}, {""candidate"": 5, ""function"": ""__x64_sys_munmap"", ""program_id"": 29, ""version"": 3}]",0

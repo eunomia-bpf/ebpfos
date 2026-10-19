@@ -11,6 +11,13 @@ with `--crash-writer --effect-trials --inverse-failures --memory-unmap` for the
 [recorded scoped case](../memory-retirement-20261019-01-analysis.md). This checks
 independent leases, not physical code reclamation or remote task retargeting.
 
+Add `--retire-candidates` to that command to release the controller's unused
+candidate programs, test active/history and stale-handle refusals, and reload
+fresh candidates. `--keep-retired-observer` counts calls after producer
+retirement until join; a separate `--no-observer` run checks kernel program-ID
+release without probe references. Both use the same workload binary and shared
+runtime. See [the scoped lifetime result](../memory-release-20261019-01-analysis.md).
+
 This is the active shared-interface port of the earlier policy-conflict client.
 It uses source-derived mmap wrappers and the existing Linux mapping primitive;
 it is not two independent compiled allocators. See [results and limits](../sqlite-named-20261019-01-analysis.md).

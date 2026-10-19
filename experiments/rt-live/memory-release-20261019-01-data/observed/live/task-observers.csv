@@ -1,0 +1,7 @@
+session,function,version,slot,rc
+0,__x64_sys_mmap,1,0,0
+0,__x64_sys_munmap,1,1,0
+0,__x64_sys_mmap,2,16,0
+0,__x64_sys_munmap,2,17,0
+0,__x64_sys_mmap,3,2,0
+0,__x64_sys_munmap,3,3,0
