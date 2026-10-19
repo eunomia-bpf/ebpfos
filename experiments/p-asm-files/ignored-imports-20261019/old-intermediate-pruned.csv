@@ -1,0 +1,2 @@
+path,bytes,sha256,analysis_push,extract_push,retained
+.build/p-native-permissions-20261019/value-imports/image-build/image/vmlinux.o,120165864,54354db6a517cad75a315094ad901a87b05e84fd869ba1991bddf015950b2fab,ceea8c923,cbcb4c151,old boot image and BTF; fresh native units and image remain active

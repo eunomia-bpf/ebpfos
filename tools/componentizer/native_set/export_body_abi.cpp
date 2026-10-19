@@ -527,6 +527,12 @@ int main(int argc, char **argv) {
       rows.push_back(json::Object{{"function", name}, {"status", "refused"}, {"reason", "no native body in member"}}); continue;
     }
     json::Object row{{"function", name}, {"native_body", binding->second}};
+    SmallVector<unsigned, 4> ignoredArguments;
+    // Only the successful, opt-in pure-body proof can establish this stock
+    // kfunc contract. Existing declared exports keep all their obligations.
+    if (scalarImports) for (Argument &argument : body->args())
+      if (ebpfos::native_set::scalarBoundaryUnusedPointer(argument))
+        ignoredArguments.push_back(argument.getArgNo());
     auto refuse = [&](StringRef reason) { row["status"] = "refused"; row["reason"] = reason.str(); };
     if (interfaces && (body->getSection().starts_with(".init") ||
         body->getSection().starts_with(".exit") || body->getSection().starts_with(".meminit") ||
@@ -685,7 +691,7 @@ int main(int argc, char **argv) {
       refuse("no complete live-formal mapping with supported erased inputs");
     else if (!abi || body->hasFnAttribute(Attribute::Naked)) refuse("unsupported physical C export ABI");
     else if (!contracts) refuse("erased or ambiguous contracted formal");
-    else if (fullC) {
+    else if (fullC && ignoredArguments.empty()) {
       // Recover the existing complete C interface when linked-image BTF
       // omitted it. Keep its body, calling convention and address; encode
       // the actual definition's source types, not a guessed declaration.
@@ -736,8 +742,12 @@ int main(int argc, char **argv) {
       for (Instruction &instruction : instructions(*entry)) instruction.setDebugLoc(location);
       SmallVector<Metadata *, 8> parameters;
       for (Argument &arg : entry->args()) {
-        auto *original = variables[arg.getArgNo()]; arg.setName(original->getName());
-        auto *variable = DILocalVariable::get(context, entryScope, original->getName(), scope->getFile(),
+        auto *original = variables[arg.getArgNo()];
+        std::string parameterName = original->getName().str();
+        if (llvm::is_contained(ignoredArguments, arg.getArgNo()) &&
+            !StringRef(parameterName).ends_with("__ign")) parameterName += "__ign";
+        arg.setName(parameterName);
+        auto *variable = DILocalVariable::get(context, entryScope, parameterName, scope->getFile(),
             scope->getLine(), cast<DIType>(types[arg.getArgNo() + 1]), arg.getArgNo() + 1,
             DINode::FlagArtificial, original->getAlignInBits(), original->getAnnotations());
         parameters.push_back(variable);
@@ -768,6 +778,11 @@ int main(int argc, char **argv) {
       row["scalar_record_registers"] = adapted && !pointerRecords;
       row["pointer_record_registers"] = pointerRecords;
       row["physical_arguments"] = body->arg_size(); row["source_arguments"] = signature.size() - 1; ++exported;
+      if (!ignoredArguments.empty()) {
+        json::Array indices;
+        for (unsigned index : ignoredArguments) indices.push_back(index);
+        row["ignored_arguments"] = std::move(indices);
+      }
     }
     rows.push_back(std::move(row));
   }

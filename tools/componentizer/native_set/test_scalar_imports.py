@@ -65,9 +65,22 @@ __attribute__((noinline,used)) unsigned address_space(unsigned x,void __attribut
  report=check('source-bodies',text,names,['identity','bounded','disjoint','branch','boolean','boolean_input','ignored_pointer','value_word','nested_word'])
  assert all(x['status']=='retained'for x in report['entries']if x['function']in['identity','bounded','disjoint','branch','boolean','boolean_input'])
  assert all(x['status']=='exported'for x in report['entries']if x['function']in['value_word','nested_word'])
+ assert all(x['status']=='exported'and x['ignored_arguments']==[1]
+            for x in report['entries']if x['function']in['ignored_pointer','value_word'])
+ projected=subprocess.check_output(['llvm-dis-18',d/'source-bodies/output.bc','-o','-'],text=True)
+ assert 'name: "opaque__ign"'in projected
+ # A declared C interface does not opt into inference. Its source pointer
+ # obligations survive even if this particular body has no pointer use.
+ ordinary=d/'ordinary';ordinary.mkdir();(ordinary/'registry.def').write_text('NATIVE_FUNCTION(ignored_pointer, ignored_pointer, KF_DESTRUCTIVE)\n')
+ (ordinary/'requests').write_text('ignored_pointer\n')
+ result=subprocess.run([a.tool.resolve(),d/'source.bc',ordinary/'registry.def','--interfaces='+str(ordinary/'requests'),ordinary/'output.bc',ordinary/'fragment.def'],capture_output=True,text=True)
+ assert result.returncode==0,result.stderr
+ assert json.loads(result.stdout)['entries'][0]['status']=='retained'
+ assert 'opaque__ign'not in subprocess.check_output(['llvm-dis-18',ordinary/'output.bc','-o','-'],text=True)
+ checks.append(dict(control='declared-pointer-contract-retained',accepted=1,refused=0,passed=True))
  # One family comparison checks the actual emitted C interfaces, including
- # both NULL and live unused pointers. This is a host diagnostic, not a claim
- # that a native entry may bypass its ordinary typed/non-NULL BTF checks.
+ # both NULL and live unused pointers. This is a host diagnostic; the scoped
+ # KVM caller run separately checks the stock ignored-argument contract.
  (d/'driver.c').write_text(r'''
 unsigned global; unsigned effect(unsigned x){return x+3;}
 struct word { unsigned long value; }; struct nested { struct word word; };

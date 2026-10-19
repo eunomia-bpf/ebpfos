@@ -1,0 +1,12 @@
+role,path,sha256
+before image,.build/p-native-permissions-20261019/value-imports/image-build/image/arch/x86/boot/bzImage,359566616c0a88a5b00cebfdb0286384b51039ce9461d7ab908056ab600e1414
+before BTF,.build/p-native-permissions-20261019/value-imports/image-build/image/vmlinux,ba550fbc80ce39f560099c0179986a98b569b91ac87280bba7390cfc5544f432
+before native definitions,.build/p-native-permissions-20261019/value-imports/image-build/image/kernel/ebpfos/native_inline.o,e38699e2ffe9e5e034137c632668db0b76fd516147d1f80949b5cdb10e6895ff
+after image,.build/p-native-permissions-20261019/ignored-imports/image/arch/x86/boot/bzImage,ff3d1f9c7882841ca84cdeaf6a537a3a6de9f6accb5982d15c768a5847438c1d
+after BTF,.build/p-native-permissions-20261019/ignored-imports/image/vmlinux,66808f35435101efff2b4ac71acad083cf799101a9240166437bb0ada6b0d128
+after native definitions,.build/p-native-permissions-20261019/ignored-imports/image/kernel/ebpfos/native_inline.o,a5042584d5e3d9e659e6efcfbfbb0aa30e1eea8c19adc4617b8bc6a7df35ff11
+tested frozen source,.build/p-native-permissions-20261019/ignored-imports/framework/tools/componentizer/native_set/scalar_boundary.h,22507c73a1c434b7f8bc8d074f445ccd0a9d2d4463e89d04a5d8041339827447
+image producer source,.build/p-native-permissions-20261019/value-imports/image-build/tools/componentizer/native_set/scalar_boundary.h,22507c73a1c434b7f8bc8d074f445ccd0a9d2d4463e89d04a5d8041339827447
+tested frozen source,.build/p-native-permissions-20261019/ignored-imports/framework/tools/componentizer/native_set/export_body_abi.cpp,f3a3c48a7c19e8444fa3563932ea67e6b47f8aa84f6f85dea6bc72995e5c6ff1
+image producer source,.build/p-native-permissions-20261019/value-imports/image-build/tools/componentizer/native_set/export_body_abi.cpp,f3a3c48a7c19e8444fa3563932ea67e6b47f8aa84f6f85dea6bc72995e5c6ff1
+tested frozen source,.build/p-native-permissions-20261019/ignored-imports/framework/tools/componentizer/native_set/test_scalar_imports.py,4278456a742776a4f2dfe06a3e014320b111151667eb22fb94fbcdeed4641dd3

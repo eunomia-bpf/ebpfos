@@ -1,0 +1,4 @@
+suite,controls,host_pairs,rc
+value-word contracts,42,16384,0
+scalar record results,35,16384,0
+existing register ABI,65,,0

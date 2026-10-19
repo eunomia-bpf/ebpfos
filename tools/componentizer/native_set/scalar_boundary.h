@@ -14,6 +14,10 @@
 #include <string>
 
 namespace ebpfos::native_set {
+inline bool scalarBoundaryUnusedPointer(llvm::Argument &argument) {
+  return argument.getType()->isPointerTy() && !argument.getType()->getPointerAddressSpace() &&
+      llvm::all_of(argument.users(),[](llvm::User *user){return llvm::isa<llvm::DbgInfoIntrinsic>(user);});
+}
 // A missing declaration is recoverable without guessing a native context
 // contract only for a total, finite integer computation. This does not bless
 // memory(none) calls: inspect every instruction, poison-producing flag and
@@ -29,10 +33,6 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = 
   if(f.getSection().starts_with(".init") || f.getSection().starts_with(".exit") ||
      f.getSection().starts_with(".meminit") || f.getSection().starts_with(".memexit") ||
      f.getSection().starts_with(".discard"))return "source body has an expiring lifetime";
-  auto unusedPointer=[](Argument &argument) {
-    return argument.getType()->isPointerTy() && !argument.getType()->getPointerAddressSpace() &&
-        llvm::all_of(argument.users(),[](User *user){return isa<DbgInfoIntrinsic>(user);});
-  };
   auto attrs=[](AttributeSet set,bool unusedPointer=false) {
     for(Attribute a:set)
       if(a.isStringAttribute() || !(a.hasAttribute(Attribute::NoUndef) ||
@@ -44,8 +44,8 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = 
   };
   if(!attrs(f.getAttributes().getRetAttrs()))return "result contract needs a declaration";
   for(auto &a:f.args())
-    if(!(scalar(a.getType()) || unusedPointer(a)) ||
-        !attrs(f.getAttributes().getParamAttrs(a.getArgNo()),unusedPointer(a)))
+    if(!(scalar(a.getType()) || scalarBoundaryUnusedPointer(a)) ||
+        !attrs(f.getAttributes().getParamAttrs(a.getArgNo()),scalarBoundaryUnusedPointer(a)))
       return "argument contract needs a declaration";
   auto *scope=f.getSubprogram();
   if(!scope || !scope->getAnnotations().empty())return "source context needs a declaration";

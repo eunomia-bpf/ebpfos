@@ -1,0 +1,8 @@
+function,argument,before_name,after_name,stock_ignored_contract,structural_type_unchanged
+pte_mkwrite,0,pte,pte,False,True
+pte_mkwrite,1,vma,vma,False,True
+__ebpfos_native_abi_pte_mkwrite,0,pte,pte,False,True
+__ebpfos_native_abi_pte_mkwrite,1,vma,vma__ign,True,True
+tnum_const,0,value,value,False,True
+__ebpfos_native_result_tnum_const,0,value,value,False,True
+__ebpfos_native_result_tnum_const,1,__result,__result,False,True

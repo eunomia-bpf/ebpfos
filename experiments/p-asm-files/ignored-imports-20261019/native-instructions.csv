@@ -1,0 +1,29 @@
+function,instruction,machine_instruction,is_call
+pte_mkwrite,1,endbr64,False
+pte_mkwrite,2,"nopl	(%rax,%rax)",False
+pte_mkwrite,3,"movabsq	$-0x400000000000003, %rax # imm = 0xFBFFFFFFFFFFFFFD",False
+pte_mkwrite,4,"andq	%rdi, %rax",False
+pte_mkwrite,5,"shrq	$0x34, %rdi",False
+pte_mkwrite,6,"andl	$0x40, %edi",False
+pte_mkwrite,7,"orq	%rdi, %rax",False
+pte_mkwrite,8,"orq	$0x2, %rax",False
+pte_mkwrite,9,retq,False
+__ebpfos_native_abi_pte_mkwrite,1,endbr64,False
+__ebpfos_native_abi_pte_mkwrite,2,"nopl	(%rax,%rax)",False
+__ebpfos_native_abi_pte_mkwrite,3,"movabsq	$-0x400000000000003, %rax # imm = 0xFBFFFFFFFFFFFFFD",False
+__ebpfos_native_abi_pte_mkwrite,4,"andq	%rdi, %rax",False
+__ebpfos_native_abi_pte_mkwrite,5,"shrq	$0x34, %rdi",False
+__ebpfos_native_abi_pte_mkwrite,6,"andl	$0x40, %edi",False
+__ebpfos_native_abi_pte_mkwrite,7,"orq	%rdi, %rax",False
+__ebpfos_native_abi_pte_mkwrite,8,"orq	$0x2, %rax",False
+__ebpfos_native_abi_pte_mkwrite,9,retq,False
+tnum_const,1,endbr64,False
+tnum_const,2,"nopl	(%rax,%rax)",False
+tnum_const,3,"movq	%rdi, %rax",False
+tnum_const,4,"xorl	%edx, %edx",False
+tnum_const,5,retq,False
+__ebpfos_native_result_tnum_const,1,endbr64,False
+__ebpfos_native_result_tnum_const,2,"nopl	(%rax,%rax)",False
+__ebpfos_native_result_tnum_const,3,"movq	%rdi, (%rsi)",False
+__ebpfos_native_result_tnum_const,4,"movq	$0x0, 0x8(%rsi)",False
+__ebpfos_native_result_tnum_const,5,retq,False
