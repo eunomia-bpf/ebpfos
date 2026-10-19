@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import resource
 import shutil
@@ -18,10 +19,16 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--build', type=Path, required=True)
     parser.add_argument('--fixture', choices=('rcu-read-side', 'srcu-read-side', 'user-memory'), required=True)
+    parser.add_argument('--type-btf', type=Path,
+                        help='Execution-image BTF for the production instruction bindings')
     args = parser.parse_args()
     canonical, out, build = (p.resolve() for p in (args.canonical, args.out, args.build))
     out.mkdir(parents=True, exist_ok=True)
     build.mkdir(parents=True, exist_ok=True)
+    if args.type_btf:
+        args.type_btf = args.type_btf.resolve()
+        if not args.type_btf.is_file():
+            parser.error(f'required instruction-binding BTF does not exist: {args.type_btf}')
     roots = {'rcu-read-side': ['bpf_rcu_read_lock', 'get_task_cred', 'bpf_rcu_read_unlock'],
              'srcu-read-side': ['__srcu_read_lock', '__srcu_read_unlock'],
              'user-memory': ['_copy_from_user', 'check_zeroed_user']}[args.fixture]
@@ -31,13 +38,16 @@ def main():
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     commands = []
 
-    def command(label, argv, allow_failure=False):
+    def command(label, argv, allow_failure=False, env=None):
         argv = list(map(str, argv))
         record = {'label': label, 'argv': argv}
+        if env:
+            record['env'] = env
         commands.append(record)
         (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         with (out / (label + '.log')).open('w') as log:
-            completed = subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+            completed = subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+                                       env={**os.environ, **env} if env else None)
         record['returncode'] = completed.returncode
         (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         if completed.returncode and not allow_failure:
@@ -116,6 +126,17 @@ def main():
             '-passes=ebpfos-user-pointer-clamp,verify', mc_input, '-o', out / 'clamped.bc'])
         command('clamped-ir', ['llvm-dis-18', out / 'clamped.bc', '-o', out / 'clamped.ll'])
         mc_input = out / 'clamped.bc'
+    if args.type_btf:
+        command('build-instruction-bindings', ['clang++-18', '-O2', '-shared', '-fPIC',
+            *flags('--cxxflags'), '-std=c++17', *includes,
+            ROOT / 'tools/componentizer/idioms/koperation_bindings.cpp',
+            *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes', 'mc', 'mcparser', 'x86'),
+            '-Wl,-z,defs', '-l:libbpf.so.1', '-o', build / 'koperation_bindings.so'])
+        command('bind-source-instructions', ['opt-18', '-load-pass-plugin', build / 'koperation_bindings.so',
+            '-passes=ebpfos-koperation-bindings,verify', mc_input, '-o', out / 'bound.bc'],
+            env={'EBPFOS_TYPE_BTF': str(args.type_btf)})
+        shutil.copy2(ROOT / 'tools/componentizer/idioms/koperation_bindings.cpp', out / 'koperation_bindings.cpp')
+        mc_input = out / 'bound.bc'
     lowered = command('lower-mc', ['opt-18', '-load-pass-plugin', build / 'closure_asm.so',
         '-passes=v-closure-asm,verify', mc_input, '-o', out / 'closure-bpf.bc'], True)
     # Native code generation is diagnostic only. It exposes assembly callees
@@ -130,9 +151,10 @@ def main():
     # scalar memory-loop lowering, preserving all original assembly/fixups.
     if args.fixture == 'user-memory':
         command('build-memory-loops', ['clang++-18', '-O2', '-shared', '-fPIC',
-            *flags('--cxxflags'), '-std=c++17', ROOT / 'tools/componentizer/idioms/memory_loops.cpp',
+            *flags('--cxxflags'), '-std=c++17', *includes,
+            ROOT / 'tools/componentizer/idioms/memory_loops.cpp',
             *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes', 'analysis', 'transformutils'),
-            '-Wl,-z,defs', '-o', build / 'memory_loops.so'])
+            '-Wl,-z,defs', '-l:libbpf.so.1', '-o', build / 'memory_loops.so'])
         command('lower-intrinsic-loops', ['opt-18', '-load-pass-plugin', build / 'memory_loops.so',
             '-passes=ebpfos-memory-loops,verify', out / 'closure.bc', '-o', out / 'intrinsic-loops.bc'])
         command('native-loops-codegen', ['llc-18', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj',
@@ -172,6 +194,8 @@ def main():
         'failed_stage': 'mc_lowering' if lowered else 'requires_complete_machine_closure_and_driver',
     }, indent=2) + '\n')
     paths = [canonical / name for name in ('linked-ir.bc', 'vmlinux.btf', 'kernel.config')]
+    if args.type_btf:
+        paths.append(args.type_btf)
     (out / 'input-identities.json').write_text(json.dumps(
         {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}, indent=2) + '\n')
     print((out / 'summary.json').read_text(), end='')

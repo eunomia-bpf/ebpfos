@@ -79,6 +79,31 @@ int main() {
     require(function.hasFnAttribute("no-builtins"),
             "full source builtin restriction lost");
   require(!verifyModule(*module, &errs()), "invalid normalized LLVM module");
+  // The production binder runs before this diagnostic. Preserve its actual
+  // proof-call bytes while still processing a source compiler barrier. The
+  // empty barrier stays as inline assembly to retain compiler ordering.
+  Module bound("bound source instruction", context);
+  auto *entry = Function::Create(FunctionType::get(Type::getInt64Ty(context),
+      false), GlobalValue::ExternalLinkage, "entry", bound);
+  IRBuilder<> builder(BasicBlock::Create(context, "entry", entry));
+  auto *operation = cast<CallInst>(koperation_data::emitKoperation(
+      builder, 91, 0, {}, 64));
+  auto *assembly = cast<InlineAsm>(operation->getCalledOperand());
+  std::string bytes = assembly->getAsmString();
+  auto *barrierType = FunctionType::get(builder.getVoidTy(), false);
+  builder.CreateCall(barrierType, InlineAsm::get(barrierType, "", "~{memory}", true));
+  builder.CreateRet(operation);
+  ClosureAsm().run(bound, manager);
+  unsigned remainingAssembly = 0;
+  for (Instruction &instruction : instructions(entry))
+    if (auto *call = dyn_cast<CallBase>(&instruction))
+      remainingAssembly += call->isInlineAsm();
+  require(remainingAssembly == 2 && operation->getParent() &&
+          ebpfos::koperationFunction(*operation) == 91 &&
+          cast<InlineAsm>(operation->getCalledOperand())->getAsmString() == bytes,
+          "bound proof call or source compiler barrier changed");
+  require(!verifyModule(bound, &errs()), "invalid bound instruction module");
   outs() << "PASS actual LLVM compatibility, source instructions/volatile/null "
-            "semantics, explicit noinline, conservative restrictions, idempotence\n";
+            "semantics, explicit noinline, conservative restrictions, idempotence, "
+            "bound instruction preservation\n";
 }

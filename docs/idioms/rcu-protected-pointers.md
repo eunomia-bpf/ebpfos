@@ -1,5 +1,13 @@
 # RCU-protected pointers
 
+The [October19 SRCU continuation](../../experiments/v-verifier/TYPE-CLOSURE-SRCU-20261019.md)
+uses the current production instruction binder: both reader bodies now emit
+BPF with both GS counter updates and both full barriers retained. The old
+two-site diagnostic was missing that pass. The real dynamic/static owners
+still expand to 5,065/5,064 source definitions with unresolved dependencies;
+input construction, typed current-CPU storage and admission remain open.
+There is no new read-side execution or lifetime claim.
+
 ## Verifier-native form
 
 Retain `__rcu` BTF tags, nullable types and the actual lifetime domain.

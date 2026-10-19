@@ -1,0 +1,7 @@
+check,defined_functions,declared_functions,storage_objects,external_storage,unsupported_sites,koperation_calls,full_fences,admissions,paired_cases,result
+old_diagnostic,2,0,0,0,2,0,2,0,0,stopped before emission
+production_instruction_bindings,2,0,0,0,0,2,2,0,0,BPF emitted; driver absent
+dynamic-owner,5065,221,6121,51,,,,0,0,dependency selection refused
+static-owner,5064,221,6121,51,,,,0,0,dependency selection refused
+unbound_source_controls,4,0,0,0,4,0,0,0,0,expected refusal; no output
+bound_instruction_context_control,1,0,0,0,0,1,0,0,0,passed; proof call unchanged

@@ -345,10 +345,10 @@ def main():
             build / "before-pointer-low-bits.bc", "-o", build / "final.bc"])
     if args.memory_loops:
         command("build-memory-loops", ["clang++-18", "-O2", "-shared", "-fPIC",
-            *llvm_flags("--cxxflags"), "-std=c++17",
+            *llvm_flags("--cxxflags"), "-std=c++17", *includes,
             ROOT / "tools/componentizer/idioms/memory_loops.cpp",
             *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "passes", "analysis", "transformutils"),
-            "-Wl,-z,defs", "-o", build / "memory_loops.so"])
+            "-Wl,-z,defs", "-l:libbpf.so.1", "-o", build / "memory_loops.so"])
         shutil.copy2(build / "final.bc", build / "before-memory-loops.bc")
         command("lower-memory-loops", ["opt-18", "-load-pass-plugin",
             build / "memory_loops.so", "-passes=ebpfos-memory-loops,verify",

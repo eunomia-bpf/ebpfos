@@ -1,5 +1,13 @@
 # A shared LLVM plugin needed position-independent libbpf objects
 
+The [October19 type-closure continuation](../../experiments/v-verifier/TYPE-CLOSURE-SRCU-20261019.md)
+finds another stale recipe: the current memory-loop pass includes BTF-backed
+buffer analysis, but its old pilot builder supplies neither libbpf headers
+nor the library. The first compile fails at `bpf/btf.h` before any user-copy
+admission. Both pilot recipes now supply the kernel tools include roots and
+link the shared `libbpf.so.1`; the corrected plugin builds. The original
+preparation failure is retained separately from unresolved source operations.
+
 A static libbpf archive suitable for a standalone executable is not automatically suitable for a shared LLVM plugin. Incompatible objects can stop host preparation before any BPF emission, verifier outcome or guest result. [Typed-store preparation record](../../experiments/u-imports/typed-pointer-stores-20261010.md).
 
 ## What happened

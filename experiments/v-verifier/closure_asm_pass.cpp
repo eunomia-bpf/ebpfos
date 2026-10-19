@@ -2,6 +2,7 @@
 // A diagnostic pipeline entry for the production LLVM MC instruction lifter.
 #include "../../tools/componentizer/plan/asm_lifter.h"
 #include "../../tools/componentizer/plan/mc_bit_update.h"
+#include "../../tools/componentizer/plan/koperation_result.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/ADT/StringSet.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -17,10 +18,17 @@ struct ClosureAsm : PassInfoMixin<ClosureAsm> {
         ++codegenAttributes;
       }
     SmallVector<CallBase *, 8> sites;
+    unsigned operations = 0;
     for (Function &function : module)
       for (Instruction &instruction : instructions(function))
         if (auto *call = dyn_cast<CallBase>(&instruction))
-          if (call->isInlineAsm()) sites.push_back(call);
+          if (call->isInlineAsm()) {
+            // Product lowering has already emitted this instruction's proof
+            // call. Its bytes and proof are still checked by the real loader;
+            // they are not another source x86 template to decode here.
+            if (ebpfos::koperationFunction(*call)) ++operations;
+            else sites.push_back(call);
+          }
     SmallPtrSet<const Instruction *, 16> privateAccesses;
     unsigned unsupported = 0;
     for (CallBase *call : sites) {
@@ -39,6 +47,7 @@ struct ClosureAsm : PassInfoMixin<ClosureAsm> {
       report_fatal_error("unsupported closure instructions; original unsupported asm retained; no object emitted");
     }
     errs() << "CLOSURE_ASM lifted=" << sites.size()
+           << " koperations=" << operations
            << " codegen_attributes=" << codegenAttributes << '\n';
     return sites.empty() && !codegenAttributes ? PreservedAnalyses::all()
                                              : PreservedAnalyses::none();
