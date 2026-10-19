@@ -1,0 +1,10 @@
+command,function,reason,stage,errno,applied,candidate
+0,ds_clear_cea,linked,current_image_verified,0,True,1
+0,cea_set_pte,entry_check,cold_link,-91,False,0
+0,__bpf_trace_dma_free_class,not_verified_current_image,catalog,-2,False,0
+0,__bpf_trace_dma_alloc_class,not_verified_current_image,catalog,-2,False,0
+0,__bpf_trace_kmem_cache_alloc,not_verified_current_image,catalog,-2,False,0
+0,__bpf_trace_xdp_redirect_template,not_verified_current_image,catalog,-2,False,0
+0,__bpf_trace_kmalloc,not_verified_current_image,catalog,-2,False,0
+1,cea_set_pte,not_owned,selection,0,False,0
+1,ds_clear_cea,unlinked,resident,0,True,0

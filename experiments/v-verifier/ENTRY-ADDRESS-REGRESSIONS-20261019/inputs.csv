@@ -1,0 +1,4 @@
+role,path,sha256
+epoch arg packets,.build/wk-whole-kernel/wk-open-image-20261019T033119Z/arg-packets.so,49a80092bf7e0c6bdbcd360840227ba5db306d61af2891546cad461858ef219d
+landed arg packets,.build/v-entry-contracts-20261019/current-arg-packets.so,ace534a5fa96286ca103c00c9cbead35ed1afa95f2681b677aba7eb09e266e51
+same image,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83

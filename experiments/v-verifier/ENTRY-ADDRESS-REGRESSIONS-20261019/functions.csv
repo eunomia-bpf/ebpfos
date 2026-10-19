@@ -1,0 +1,8 @@
+function,id,input_sha256,before,before_cause,before_complete,after,after_complete,new_complete,authority_unchanged,before_IR_null_checks,after_IR_null_checks
+ds_clear_cea,525,97ca329c5e4fe5426f8bba25a971a4234d201bc507eefe7e15c92739e089c5f6,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,verifier_failure,admitted,admitted,1,True,2,1
+cea_set_pte,2540,df7b6aa2212fb3e05f08fddc73594257b64497d6fc41d6250a270347309a08ec,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,verifier_failure,admitted,admitted,1,True,0,0
+__bpf_trace_dma_free_class,6032,4fb5e94e6b2a78b73b9d68a89ec17039513c36a4764915b31c5f79055e46b952,not_checked,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,verifier_failure,admitted,admitted,1,True,2,1
+__bpf_trace_dma_alloc_class,6033,489d8ad9aa5d683a13c1725e775a833ecd49770f20f781b827f1338f7d3cd0f3,not_checked,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,verifier_failure,admitted,admitted,1,True,2,1
+__bpf_trace_xdp_redirect_template,8314,7c0498275d39fea476ce0c0bf71b48515f5e3e41adab047a10529b6bae6027e4,not_checked,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,verifier_failure,admitted,admitted,1,True,2,1
+__bpf_trace_kmem_cache_alloc,11821,867412cafc189a107443427d7d561f9cf66d3258366b543aef8feb68cb89674b,not_checked,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,verifier_failure,admitted,admitted,1,True,2,1
+__bpf_trace_kmalloc,11822,63fd0722e99d856d73cd613a0592ec5b56a9a3f582f016bf684bec2272da3050,not_checked,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,verifier_failure,admitted,admitted,1,True,2,1

@@ -1,5 +1,14 @@
 # Different cohorts and recipes were compared as one compiler delta
 
+The [October19 V entry readback](../../experiments/v-verifier/ENTRY-ADDRESS-REGRESSIONS-20261019/analysis.md)
+finds all7 WK unsized-pointer regressions admit after fresh extraction,even
+with the old compiler. Those bytes differ from WK's incoming units. Resolve
+its per-function input_ir_hash in the shared compile cache and replay those
+selected bytes:all7 exact baselines reject and all7 landed-rule candidates
+admit. The run's units/*.bc.gz are terminal outputs,not incoming source.
+The fresh-extraction arm and withdrawn packet-type proposal supply no repair
+credit. Raw:`results/v-entry-address-20261019/`.
+
 The October14 [nested-loop comparison/CSV](../../experiments/u-imports/nested-source-loops-20261014/analysis.md)
 finds the recorded L1 directory changed in place: its image hash differs and
 `vmlinux` disappears during the paired compiler run. The BTF parse failures

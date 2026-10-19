@@ -1,0 +1,8 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+2540,cea_set_pte,,emitted,0,cold_link,entry_check,cold_link:entry_check,-91,candidate3.verifier.gz
+525,ds_clear_cea,,emitted,1,linked,linked,linked,0,
+6032,__bpf_trace_dma_free_class,,native,0,emit,needs_register_abi_lowering,source:emit,-2,
+6033,__bpf_trace_dma_alloc_class,,native,0,emit,needs_register_abi_lowering,source:emit,-2,
+11821,__bpf_trace_kmem_cache_alloc,,native,0,emit,needs_register_abi_lowering,source:emit,-2,
+8314,__bpf_trace_xdp_redirect_template,,native,0,emit,needs_register_abi_lowering,source:emit,-2,
+11822,__bpf_trace_kmalloc,,native,0,emit,needs_register_abi_lowering,source:emit,-2,

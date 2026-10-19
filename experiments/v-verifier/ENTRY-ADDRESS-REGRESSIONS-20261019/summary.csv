@@ -1,0 +1,18 @@
+metric,value
+WK regression group,7
+exact incoming hashes matched,7
+before complete admissions,0
+after complete admissions,7
+advanced,7
+lost,0
+prepared entries,2
+new links,1
+observed ds_clear_cea calls,0
+ds_clear_cea IR NULL checks,1
+native windows,1
+compiled windows,5
+prior whole-image union,3616
+named union,3617
+scheduler links,297
+new scheduler links,0
+whole-image batch started,0
