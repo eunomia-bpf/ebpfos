@@ -142,3 +142,18 @@ The step input archive retains its frozen framework,selected IR/objects,controll
 andworkload sources. Fresh compilation/execution still requires the identified
 retained compiler toolkit,SDK,native archive andimage;the bundle is not a complete
 standalone Linux build. The output archive supports the pure evidence replay.
+
+
+Runtime/source follow-up andextract are pushed in `5bc173cfa`. After36 core
+CSVs reproduce byte-for-byte from SHA/CRC-checked archives both before andafter
+expanded-original removal,retire3,660 own regular files/
+6 symlinks(155,902,995 logical bytes).
+The finished step's outputs.zip(4,110,962 bytes)is
+the largest eligible inactive output archive andis retired first. The next
+largest,late-offer outputs.zip(1,686,408 bytes),is also
+retired after22 exact reader-table readbacks. Inputs,committed analyses/CSVs
+andpublication receipts remain. The output-only replay commands above now
+require the retired bundles anddescribe the pre-retirement state;no complete
+historical output replay remains for either run. Both RT roots remain below3GB.
+No borrowed SDK,compiler,image orother lane's tree is removed.
+[Retirement](scheduler-arrivals-20261019-01-data/retirement.csv).

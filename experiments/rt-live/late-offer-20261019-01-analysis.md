@@ -110,3 +110,10 @@ prior live-delegation outputs.zip (4,775,160 bytes), was
 also retired after33 exact core CSV readbacks. Its inputs.zip,analysis and
 extract remain;complete prior raw-output replay is no longer available.
 [Retirement](late-offer-20261019-01-data/retirement.csv).
+
+
+After the scheduler/credential follow-up `5bc173cfa`,this run's pushed
+outputs.zip(1,686,408 bytes) is retired after22 core
+reader CSVs reproduce exactly. Its inputs.zip,analysis andextract remain;
+older full-output replay statements describe the state before retirement.
+[Receipt](scheduler-arrivals-20261019-01-data/retirement.csv).
