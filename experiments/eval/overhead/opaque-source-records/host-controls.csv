@@ -1,0 +1,20 @@
+case,accepted,message
+previous-unused,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=0 source=1
+unused,True,compiled_import provider
+ordinary-import-still-refuses,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=0 source=1
+compiled-import-still-refuses,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=0 source=1
+fast-source-import,True,"compiled_c_import provider calls=1
+compiled_import provider"
+observed-load,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=0 source=1
+observed-store,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=0 source=1
+observed-ordered-test,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=0 source=1
+observed-encode,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=0 source=1
+observed-forward,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=0 source=1
+identity-result,True,compiled_import provider
+global-identity,True,compiled_import provider
+different-source-record,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=0
+debug-source-type,True,compiled_import provider
+missing-source-type,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=0 source=0
+logical-arity,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=0 source=0
+forward-record-value,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=0 source=1
+other-address-space,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=0 source=1

@@ -1,0 +1,8 @@
+check,items,passed
+host-controls.csv,18,1
+source-outcomes.csv,32,1
+source-joins.csv,18,1
+differential.csv,8,1
+fixture-final-inputs.zip,130,1
+report-inputs.zip,27,1
+consumed binary/image identities,7,1

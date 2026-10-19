@@ -1,0 +1,8 @@
+role,path,sha256
+tested-linker,.build/u-overhead-unused-source-records-20261019/runtime-tools-identity/compiled-imports,5854c94bf759f2119ecc0a47f9b380fecf731447f5c1a4f2bb5674b0037ca8f0
+previous-linker,.build/u-overhead-source-closure-20261019/runtime-tools-current/compiled-imports,48f6dbb1c280cb98c6a9d0fa6dac8c3d94d538b631a680b88f5cd3a6d818092a
+argument-pass,.build/u-overhead-reg-not-init-20261019/compiler/arg-packets.so,81774a19dcfdd2f0d627fc51bc859aac376a3883bf7c962e7cda0c86c17fc41d
+image,.build/rt-distinct-components-image-20261018-01/image-imports71/arch/x86/boot/bzImage,fdc2a01f8a48d25aff4810d8987e2003edc977f1e6e41d0d5388905f6a269e13
+native,.build/u-overhead-unused-source-records-20261019/fixture-v7/native,9d8deb22c9e50a4d0d75244b759d9877e0c660a4e8b67a30e331fc25f7348a65
+compiled-loader,.build/u-overhead-unused-source-records-20261019/fixture-v7/compiled,4048848dca900df43a59852a4b32b5aeee960938a6ef573923a76f75bc761d5e
+bpf-object,.build/u-overhead-unused-source-records-20261019/fixture-v7/program.o,7da755cd4246e42c00d7878c0fa284fa528491026a09b7ecdb3e369b3c68cbfd

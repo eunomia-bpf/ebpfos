@@ -40,18 +40,67 @@ static bool sourceCRegisterABI(const Function &declaration,const Function &provi
  return true;
 }
 
+// An opaque C pointee needs no layout when the actual source definition only
+// compares its pointer identity, or ignores it. This is source composition
+// before ordinary lowering and complete verification, not a native or already
+// compiled pointer import.
+// Keep source type equality, register contracts and argument producers checked
+// by the surrounding import path. Do not use declaration memory attributes as
+// evidence of a layout-free use.
+static bool completeSourceArgumentRecords(const Function &declaration,
+                                         const Function &provider,
+                                         bool sourceClosure) {
+ if(completeArgumentRecords(declaration) && completeArgumentRecords(provider))return true;
+ if(!sourceClosure || provider.isDeclaration() ||
+    Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
+    Triple(provider.getParent()->getTargetTriple()).isBPF() ||
+    declaration.getFunctionType()!=provider.getFunctionType())return false;
+ auto unqualified=[](DIType *type){
+  while(auto *alias=dyn_cast_or_null<DIDerivedType>(type)) {
+   auto tag=alias->getTag();
+   if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+      tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+   type=alias->getBaseType();
+  }
+  return type;
+ };
+ for(const Function *function:{&declaration,&provider}) {
+  auto *signature=logicalSignature(*function);
+  if(!signature || signature->getTypeArray().size()!=function->arg_size()+1)return false;
+  auto types=signature->getTypeArray();
+  for(unsigned i=1;i<types.size();++i) {
+   auto *type=unqualified(dyn_cast_or_null<DIType>(types[i]));
+   auto *pointer=dyn_cast_or_null<DIDerivedType>(type);
+   bool indirect=pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type;
+   if(indirect)type=unqualified(pointer->getBaseType());
+   auto *record=dyn_cast_or_null<DICompositeType>(type);
+   if(!record || !record->isForwardDecl())continue;
+   auto *argument=provider.getArg(i-1);
+   if(!indirect || !argument->getType()->isPointerTy() ||
+      argument->getType()->getPointerAddressSpace()!=0)return false;
+   for(auto *user:argument->users()) {
+    if(isa<DbgInfoIntrinsic>(user))continue;
+    auto *compare=dyn_cast<ICmpInst>(user);
+    if(!compare || !compare->isEquality())return false;
+   }
+  }
+ }
+ return true;
+}
+
 // Fast is an optimizer-selected transport for the retained ordinary C source
 // signature. Resolve it to a real C export before LLVM coalesces the symbols.
 // Nothing executes between the caller and provider; no ABI facts are invented.
-static bool directSourceCImport(Function &declaration,const Function &provider) {
+static bool directSourceCImport(Function &declaration,const Function &provider,
+                                bool sourceClosure) {
  if(declaration.getCallingConv()!=CallingConv::Fast ||
     provider.getCallingConv()!=CallingConv::C || declaration.isVarArg() ||
     provider.isVarArg() || declaration.getFunctionType()!=provider.getFunctionType() ||
     declaration.getAddressSpace()!=provider.getAddressSpace() ||
     declaration.hasFnAttribute("ebpfos.scalar-tail") || provider.hasFnAttribute("ebpfos.scalar-tail") ||
     declaration.hasFnAttribute("ebpfos.varargs") || provider.hasFnAttribute("ebpfos.varargs") ||
-    !sourceCRegisterABI(declaration,provider) || !completeArgumentRecords(declaration) ||
-    !completeArgumentRecords(provider))return false;
+    !sourceCRegisterABI(declaration,provider) ||
+    !completeSourceArgumentRecords(declaration,provider,sourceClosure))return false;
  auto *projected=constantSourceCImport(declaration,provider);
  for(const Function *function:{static_cast<const Function *>(&declaration),&provider}) {
   auto *record=function->getMetadata("ebpfos.source.value-abi");
@@ -139,7 +188,7 @@ int main(int argc,char **argv)
    if(!candidate){errs()<<"incompatible compiled packet transport: "<<provider.getName()<<'\n';return 1;}
   }
   Function &function=*candidate;
-  if(function.getCallingConv()!=provider.getCallingConv())directSourceCImport(function,provider);
+  if(function.getCallingConv()!=provider.getCallingConv())directSourceCImport(function,provider,sourceClosure);
   // Ordinary C imports need the same one-way narrow-input reconciliation as
   // compiled-unit and packet joins. A real BPF definition normalizes its own
   // inputs; retain the caller's operands/promises and every result distinction.
@@ -152,12 +201,14 @@ int main(int argc,char **argv)
    normalizeArgumentExtensions(function,provider,replaceNative);
   bool discard=discardedResult(function,provider);
   bool unobserved=unusedPointerArguments(function,provider);
+  bool records=(completeArgumentRecords(function,packet) && completeArgumentRecords(provider,packet)) ||
+      (!packet && completeSourceArgumentRecords(function,provider,sourceClosure));
   if((function.getFunctionType()!=provider.getFunctionType() && !discard && !unobserved) || function.getCallingConv()!=provider.getCallingConv() ||
      function.getAddressSpace()!=provider.getAddressSpace() || !function.getSubprogram() || !provider.getSubprogram() ||
      function.getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail") ||
-     !sameRegisterABI(function,provider,discard) || !completeArgumentRecords(function,packet) || !completeArgumentRecords(provider,packet) ||
+     !sameRegisterABI(function,provider,discard) || !records ||
      !component_link::sameUnitSourceTypes(function,provider)){
-   errs()<<"incompatible logical source prototype: "<<function.getName()<<" physical="<<(function.getFunctionType()==provider.getFunctionType())<<" discarded="<<discard<<" registers="<<sameRegisterABI(function,provider,discard)<<" complete="<<(completeArgumentRecords(function)&&completeArgumentRecords(provider))<<" source="<<component_link::sameUnitSourceTypes(function,provider)<<'\n';return 1;
+   errs()<<"incompatible logical source prototype: "<<function.getName()<<" physical="<<(function.getFunctionType()==provider.getFunctionType())<<" discarded="<<discard<<" registers="<<sameRegisterABI(function,provider,discard)<<" complete="<<records<<" source="<<component_link::sameUnitSourceTypes(function,provider)<<'\n';return 1;
   }
   imports.emplace_back(&function,&provider);
   erased.push_back(discard);
