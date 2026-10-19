@@ -1,0 +1,13 @@
+role,path,sha256
+kernel both arms,kernel,7bd44b7b7660b0eb585e9580ba1c499aa7c06287
+before BTF,.build/p-native-permissions-20261019/entry-record-rollout/image-build/image/vmlinux,f286112dd656dc2f9235224dc5f245a9f198309af1896fa5d179046f0cefc96f
+before image,.build/p-native-permissions-20261019/entry-record-rollout/image-build/image/arch/x86/boot/bzImage,994f0021e4dae1e11fc039cd105d11f4065a98a05049979e84d620b3668dff24
+before inline definitions,.build/p-native-permissions-20261019/entry-record-rollout/image-build/image/kernel/ebpfos/native_inline.o,f8774ffd8dc7608b0d9494ea0efab4752fb7d59b7a677f0afc139b120362ecfa
+before registry,.build/p-native-permissions-20261019/entry-record-rollout/image-build/native-abi/native-set.def,d1d00c6cc32440b22c60cc7113766e88eb6a606a68a7004071c36b3cf8bfcea5
+bindings BTF,.build/p-native-permissions-20261019/rcu-field-duty/bindings-image/image/vmlinux,0d8859dd5e241fa93a844453cd7d5775faa8e7a77b3d99bdc4b99c0b0743b008
+bindings image,.build/p-native-permissions-20261019/rcu-field-duty/bindings-image/image/arch/x86/boot/bzImage,074ace886ea4681aa8bcdd438e5fc4005b1fd7aacf262777ac618356a819a6ac
+bindings inline definitions,.build/p-native-permissions-20261019/rcu-field-duty/bindings-image/image/kernel/ebpfos/native_inline.o,72c32ed2650afb04c00e118fc0c8715f400cdd175127ddb6065ea3607ffafbfb
+bindings registry,experiments/p-asm-files/rcu-field-duty-20261019/native-set.def,00acb249458d66fa8c29a5b340d0c2c9ec5c4eede36b74cb6f13b8c5d2fceec5
+actual source/catalog,kernel/kernel/bpf/verifier.c,4bbe801739022db49b54fa17fdb556596d5164de6d5075148b6ced6d54e3c517
+actual source/catalog,tools/componentizer/component_link/test_rcu_query_duties.py,de7f27fe24fd74fc0c615054e0bbd7142d7a6c37414ceed019506dd19d0ef5b6
+actual source/catalog,experiments/p-asm-files/native-common-catalog-20261015.def,9bdcc8f5b207f961998c6d1f145fe0ccb4d5b1bb54ec9b5d897434cb85cb07de

@@ -1,0 +1,5 @@
+function,version,slot,rc
+__native_set_fixmap,1,1,0
+native_set_fixmap,1,2,0
+update_per_cpu_data_slice_size,1,4,0
+vfsgid_in_group_p,1,7,0

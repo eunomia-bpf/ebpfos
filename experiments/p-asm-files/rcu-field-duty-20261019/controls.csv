@@ -1,0 +1,3 @@
+test,expected_rc,actual_rc,differences,duties_removed,duties_retained,pointer_state_pairs,unsafe_duties_removed,counterexample
+retained guard,0,0,0,0,2048,36864,0,
+unsafe duty-drop control,1,1,0,1152,896,36864,117,RCU_DUTY_COUNTEREXAMPLE flags=0 nullable=0 field_kind=0 explicit_rcu=0 lock=0 sleepable=0 inside=0 outside=8

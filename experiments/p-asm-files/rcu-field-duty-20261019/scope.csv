@@ -1,0 +1,23 @@
+function,role,prior_receipt
+__device_driver_unlock,execution_context refusal class,experiments/p-asm-files/inline-input-20261018/runtime-outcomes.csv
+__native_set_fixmap,prior linked control,experiments/p-asm-files/entry-record-rollout-20261019/live/functions.csv
+__perf_event_header__init_id,execution_context refusal class,experiments/p-asm-files/named-pipeline-20261018/functions.csv
+can_vma_merge_left,execution_context refusal class,experiments/p-asm-files/binding-next-20261018/live/refusals.csv;experiments/p-asm-files/binding-next-20261018/live/named-outcomes.csv
+can_vma_merge_right,execution_context refusal class,experiments/p-asm-files/binding-next-20261018/live/refusals.csv;experiments/p-asm-files/binding-next-20261018/live/named-outcomes.csv
+cpu_map_shared_cache,execution_context refusal class,experiments/p-asm-files/binding-final-20261018/live/refusals.csv;experiments/p-asm-files/binding-final-20261018/live/named-outcomes.csv
+cpufreq_generic_frequency_table_verify,execution_context refusal class,experiments/p-asm-files/binding-final-20261018/live/refusals.csv;experiments/p-asm-files/binding-final-20261018/live/named-outcomes.csv
+fixup_vdso_exception,execution_context refusal class,experiments/p-asm-files/entry-record-rollout-20261019/outcomes.csv;experiments/p-asm-files/entry-record-rollout-20261019/live/refusals.csv;experiments/p-asm-files/entry-record-rollout-20261019/live/named-outcomes.csv
+generic_llseek_cookie,execution_context refusal class,experiments/p-asm-files/pointer-transport-entry-20261019/source-baseline/live/refusals.csv;experiments/p-asm-files/pointer-transport-entry-20261019/source-baseline/live/named-outcomes.csv;experiments/p-asm-files/pointer-transport-entry-20261019/source-baseline/outcomes.csv;experiments/p-asm-files/pointer-transport-entry-20261019/live/refusals.csv;experiments/p-asm-files/pointer-transport-entry-20261019/live/named-outcomes.csv;experiments/p-asm-files/pointer-transport-entry-20261019/outcomes.csv
+in_egroup_p,execution_context refusal class,experiments/p-asm-files/entry-record-rollout-20261019/outcomes.csv;experiments/p-asm-files/entry-record-rollout-20261019/live/refusals.csv;experiments/p-asm-files/entry-record-rollout-20261019/live/named-outcomes.csv
+in_group_p,execution_context refusal class,experiments/p-asm-files/entry-record-rollout-20261019/outcomes.csv;experiments/p-asm-files/entry-record-rollout-20261019/live/refusals.csv;experiments/p-asm-files/entry-record-rollout-20261019/live/named-outcomes.csv
+native_set_fixmap,prior linked control,experiments/p-asm-files/entry-record-rollout-20261019/live/functions.csv
+perf_event_read_local,execution_context refusal class,experiments/p-asm-files/named-pipeline-20261018/functions.csv
+remap_pfn_range,prior linked control,experiments/p-asm-files/entry-record-rollout-20261019/live/functions.csv
+task_clock_event_add,execution_context refusal class,experiments/p-asm-files/named-pipeline-20261018/functions.csv
+task_clock_event_del,execution_context refusal class,experiments/p-asm-files/named-pipeline-20261018/functions.csv
+task_clock_event_read,execution_context refusal class,experiments/p-asm-files/named-pipeline-20261018/functions.csv
+task_clock_event_start,execution_context refusal class,experiments/p-asm-files/named-pipeline-20261018/functions.csv
+task_clock_event_stop,execution_context refusal class,experiments/p-asm-files/named-pipeline-20261018/functions.csv
+update_per_cpu_data_slice_size,execution_context refusal class,experiments/p-asm-files/binding-final-20261018/live/refusals.csv;experiments/p-asm-files/binding-final-20261018/live/named-outcomes.csv
+vfsgid_in_group_p,prior linked control,experiments/p-asm-files/entry-record-rollout-20261019/live/functions.csv
+vma_needs_dirty_tracking,execution_context refusal class,experiments/p-asm-files/binding-next-20261018/live/refusals.csv;experiments/p-asm-files/binding-next-20261018/live/named-outcomes.csv

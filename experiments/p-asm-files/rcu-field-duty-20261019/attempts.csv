@@ -1,0 +1,5 @@
+attempt,kernel,executed,compiled,admitted,linked,status
+RCU bookkeeping candidate,4b9fff395a011670a68a2f225fa51c2e929d0397,False,,,,withdrawn after117 counterfactual permission differences; candidate image never booted
+initial before run sample22,7bd44b7b7660b0eb585e9580ba1c499aa7c06287,False,,,,CLI rejects observer slot count22; final uses16
+matched before,7bd44b7b7660b0eb585e9580ba1c499aa7c06287,True,20,9,4,all RCU duties retained
+checked native bindings,7bd44b7b7660b0eb585e9580ba1c499aa7c06287,True,20,19,5,10 providers added; original verifier rebuilt; no kernel source change

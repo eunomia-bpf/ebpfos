@@ -1,0 +1,17 @@
+function,version,cpu,calls
+__native_set_fixmap,1,0,0
+__native_set_fixmap,1,1,0
+__native_set_fixmap,1,2,0
+__native_set_fixmap,1,3,0
+native_set_fixmap,1,0,0
+native_set_fixmap,1,1,0
+native_set_fixmap,1,2,0
+native_set_fixmap,1,3,0
+update_per_cpu_data_slice_size,1,0,0
+update_per_cpu_data_slice_size,1,1,0
+update_per_cpu_data_slice_size,1,2,0
+update_per_cpu_data_slice_size,1,3,4
+vfsgid_in_group_p,1,0,0
+vfsgid_in_group_p,1,1,0
+vfsgid_in_group_p,1,2,0
+vfsgid_in_group_p,1,3,0
