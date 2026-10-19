@@ -121,3 +121,19 @@ using unix-none would remove the concurrency obligation and is unsuitable here.
 The observed run is functional only. Existing read-only policy prices do not
 price this writable workload, and native SQLite/Linux still own the writers.
 [Evidence and limits](../mutable-cli-20261019-01-analysis.md).
+
+Add `--effect-trials` to `mutable_plan.py` to use the public
+[cooperative resource journal](../../../runtime/include/cooperative_effects.h)
+at each owner boundary. The plan still uses `tools/rt.py run`; combine it with
+`--crash-writer` for the retained writer-failure workload. Each trial duplicates
+the backing fd and creates two shared aliases. Abort releases those private
+resources before restoring the old code view. The first trial per group freezes
+the restoration transport, checks retained code leases and a reused fd number,
+then recovers through a fresh manager. A committed trial transfers its resources
+to the owner, which drains them explicitly. Native runs ordinary cleanup;
+transport-only controls are recorded with `exercised=0`.
+
+Use `crash_analyze.py --effect-trials` with the new raw/output paths to extract
+the resource checks as well. This is a native cold-bootstrap journal for
+explicitly owned resource creations. It does not journal ordinary component
+calls or undo writes to the shared inode.

@@ -1,0 +1,8 @@
+obligation,checked,limit
+representation,caller-supplied typed journal and unchanged view record; same inode/aliases,"native bootstrap journal, not an admitted runtime body"
+synchronization and lock order,single-owner cold boundary while SQL children hold/wait on native locks,does not quiesce arbitrary compiled frames
+ownership and lifetimes,trial duplicates and two mappings unwind in reverse; native pre-existing aliases survive; commit transfers resources,does not undo shared object writes
+callbacks,typed fd/map inverses only,no arbitrary callback undo
+in-flight work,children retain distinct code views while owners clean their private resource graphs,children are not retargeted
+migration,no existing record layout change,no migration
+rollback,20 mappings and10 fds reversed;2 failed restorations retain graph leases;reused-fd guards survive recovery,generic shared-state/effect inversion and code reclamation unaccepted

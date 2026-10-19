@@ -7,12 +7,13 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ['inputs','application','database','out']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--crash-writer',action='store_true',help='kill a spilled writer while the other version waits, then recover its hot journal')
+ p.add_argument('--effect-trials',action='store_true',help='journal trial-owned aliases/fds; recover a refused code restoration after resource undo')
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);inputs=a.inputs.resolve()
  catalogs=[inputs/(v+'.json.gz')for v in ['original','eager']]
  rows=[json.loads(gzip.decompress(path.read_bytes()))for path in catalogs]
  names=[sorted(r['function']for r in values)for values in rows];assert names[0]==names[1]
  commands=[dict(op='link',functions=names[0],catalog=str(path),require_all=True)for path in catalogs]
- argv=['/mutable-app']+(['--crash-writer']if a.crash_writer else[])
+ argv=['/mutable-app']+(['--crash-writer']if a.crash_writer else[])+(['--effect-trials']if a.effect_trials else[])
  commands.extend([dict(op='exec',argv=argv,inherit_views=[0,1,2],stdout='/output/workload.stdout'),dict(op='rollback'),dict(op='rollback')])
  command=a.out/'commands.jsonl';command.write_text(''.join(json.dumps(r)+'\n'for r in commands))
  files={name:str(inputs/name)for name in ['controller','manager.o','task-manager.o','ld.so','libsqlite3.so.0','libm.so.6','libc.so.6','sqlite3','libz.so.1','libreadline.so.8','libtinfo.so.6','observer.o']}
@@ -22,8 +23,10 @@ def main():
  tables=[dict(file=f'mutable-{g}.csv',columns=['group','round','check','errors'])for g in range(2)]
  tables.append(dict(file='locks.csv',columns=['round','holder','waiter','errors']))
  if a.crash_writer:tables.append(dict(file='crash.csv',columns=['check','errors']))
+ if a.effect_trials:tables.extend(dict(file=f'effects-{g}.csv',columns=['group','round','check','errors'])for g in range(2))
  checks=[dict(arm=arm,file=name,equals=dict(errors=0))for arm in ['native','compiled']for name in ['mutable-0.csv','mutable-1.csv','locks.csv','object-0.csv','object-1.csv']]
  if a.crash_writer:checks.extend(dict(arm=arm,file='crash.csv',equals=dict(errors=0))for arm in ['native','compiled'])
+ if a.effect_trials:checks.extend(dict(arm=arm,file=f'effects-{g}.csv',equals=dict(errors=0))for arm in ['native','compiled']for g in range(2))
  plan=dict(image=str(inputs/'bzImage'),controller='controller',manager='manager.o',task_manager='task-manager.o',files=files,
   sessions=[dict(scope='task',catalog=str(catalogs[0]),commands=str(command.resolve()),environment='RT_LINK_COUNT_PLAN=/sample.json RT_LINK_COUNT_OBJECT=/observer.o')],
   native=' '.join(argv)+' > /output/workload.stdout\n',compare=[dict(native='workload.stdout',compiled='workload.stdout')],

@@ -1,0 +1,8 @@
+session,function,version,tgid,pid,calls
+0,__x64_sys_mmap,1,62,62,18
+0,__x64_sys_mmap,1,61,61,2
+0,__x64_sys_mmap,1,67,67,36
+0,__x64_sys_mmap,2,61,61,20
+0,__x64_sys_mmap,2,62,62,4
+0,__x64_sys_mmap,2,63,63,40
+0,__x64_sys_mmap,1,64,64,41

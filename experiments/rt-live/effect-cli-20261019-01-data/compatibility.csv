@@ -1,0 +1,8 @@
+obligation,checked,limit
+representation,same current-image admitted objects and native layouts; both groups retain one inode,no layout migration
+synchronization and lock order,8 lock-owner checks and10 pending sleep snapshots; pending writer progresses after SIGKILL,native Linux/SQLite locks; bounded schedule
+ownership and lifetimes,killed CLI reaped with SIGKILL status; replacement inherits group0 version; aliases/fds and survivors drain,no physical code reclamation
+callbacks,unchanged synchronous mmap wrapper and checked native helper,queued compiled callbacks untested
+in-flight work,"10 compiled owner trials/rollbacks while held/pending writers live, including spilled journal case",no held compiled kernel frame
+migration,unchanged layouts,unexercised
+rollback,"actual uncommitted database bytes, valid journal header, SIGKILL, restored full zero blob and counters4/5/9; journal removed",SQLite performs native hot-journal undo; code rollback is not a generic effect inverse

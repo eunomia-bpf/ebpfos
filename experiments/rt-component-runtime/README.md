@@ -3298,3 +3298,25 @@ The existing SQLite plan's `--sqlite-cli PATH --retire-views` checks this throug
 the same shared runner: owners retire both offers, roll back and close while
 their packaged children continue querying under different versions, then drain.
 [Evidence and limits](../rt-live/cli-retirement-20261019-01-analysis.md).
+
+The public [cooperative_effects.h](../../runtime/include/cooperative_effects.h)
+adds a cold journal for trial-owned fd duplicates and fresh mappings. Supply a
+zero-initialized `rt_cooperative_effect_trial` plus an array of
+`rt_cooperative_resource` records to `rt_cooperative_effect_begin`; then create
+resources through `rt_cooperative_effect_dup` / `rt_cooperative_effect_map`.
+`rt_cooperative_effect_finish(keep=0)` reverses them before restoring the old
+view; keep1 transfers them to the caller. The caller serializes this at an idle
+boundary and must not independently close,unmap,replace or transfer journaled
+resources. MAP_FIXED refuses because this journal cannot restore overwritten
+mappings. Capacity refusal happens before creation. No per-call work is added.
+
+If an inverse fails,retry abort with the remaining journal. If code restoration
+fails after cleanup,`rt_cooperative_effect_recover` uses a fresh compatible
+manager;completed inverses are not repeated and both code leases remain pinned
+until acknowledgement. Use the same `tools/rt.py run --plan PLAN --work WORK
+--out RUN --guest-jobs 2` command. The SQLite `mutable_plan.py` command-data
+generator accepts `--crash-writer --effect-trials`;its resource/rollback KVM
+[evidence and limitations](../rt-live/effect-cli-20261019-01-analysis.md) retain
+an explicitly separate native baseline. This native bootstrap helper does not
+journal ordinary calls,undo shared object writes or constitute a newly verified
+eBPF runtime body.
