@@ -22,7 +22,7 @@ int main(void){
  if(rt_cooperative_retire(&state,0)!=-EINVAL)return 1;
  int fd=open("/dev/null",O_RDONLY|O_CLOEXEC);if(fd<0)return 2;
  int slots[]={fd,fd,-1};state.descriptors=slots;state.count=3;
- state.owner=(struct rt_task_view_owner){.current=dup(fd),.previous=dup(fd),.active=1,.initialized=syscall(SYS_gettid)};
+ state.owner=(struct rt_task_view_owner){.current=dup(fd),.previous=dup(fd),.active=1,.initialized=syscall(SYS_gettid),.record=&state.owner};
  if(state.owner.current<0||state.owner.previous<0)return 3;
  struct rt_task_view_owner saved=state.owner;
  char *stack=malloc(65536);if(!stack)return 4;

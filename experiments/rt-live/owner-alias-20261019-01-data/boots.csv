@@ -1,0 +1,5 @@
+phase,arm,scope,QEMU_rc,launch_rc
+before,native,failed diagnostic pair,,0
+before,compiled,failed diagnostic pair,,0
+after,native,accepted differential pair,,0
+after,compiled,accepted differential pair,,0

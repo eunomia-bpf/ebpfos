@@ -1,0 +1,27 @@
+group,kind,session,function,version,tgid,pid,calls
+1,worker/root diagnostics,0,__x64_sys_mmap,2,63,63,6
+1,CLI including loader,0,__x64_sys_munmap,3,72,72,100
+1,CLI including loader,0,__x64_sys_munmap,3,68,68,100
+0,CLI including loader,0,__x64_sys_mmap,3,74,74,42
+0,CLI including loader,0,__x64_sys_munmap,3,74,74,8
+1,CLI including loader,0,__x64_sys_munmap,4,75,75,100
+0,worker/root diagnostics,0,__x64_sys_munmap,1,62,62,6
+0,CLI including loader,0,__x64_sys_mmap,3,69,69,42
+1,worker/root diagnostics,0,__x64_sys_munmap,2,63,63,6
+0,worker/root diagnostics,0,__x64_sys_mmap,2,62,62,6
+1,worker/root diagnostics,0,__x64_sys_mmap,1,63,63,6
+,worker/root diagnostics,0,__x64_sys_munmap,2,60,60,2
+0,CLI including loader,0,__x64_sys_munmap,3,69,69,8
+0,worker/root diagnostics,0,__x64_sys_mmap,1,62,62,6
+1,CLI including loader,0,__x64_sys_mmap,4,71,71,134
+0,CLI including loader,0,__x64_sys_munmap,4,73,73,8
+1,CLI including loader,0,__x64_sys_mmap,3,72,72,134
+1,CLI including loader,0,__x64_sys_munmap,4,71,71,100
+,worker/root diagnostics,0,__x64_sys_mmap,2,60,60,22
+0,worker/root diagnostics,0,__x64_sys_munmap,2,62,62,6
+1,CLI including loader,0,__x64_sys_mmap,3,68,68,134
+1,CLI including loader,0,__x64_sys_mmap,4,75,75,134
+1,worker/root diagnostics,0,__x64_sys_munmap,1,63,63,6
+0,CLI including loader,0,__x64_sys_mmap,4,70,70,42
+0,CLI including loader,0,__x64_sys_munmap,4,70,70,8
+0,CLI including loader,0,__x64_sys_mmap,4,73,73,42

@@ -18,7 +18,7 @@ class Delegation(unittest.TestCase):
 int main(int argc,char**argv){
  int mode=atoi(argv[1]),wire[2],ack[2];if(pipe2(wire,O_CLOEXEC)||pipe2(ack,O_CLOEXEC))return 1;
  int fd=memfd_create("view-transport-control",MFD_CLOEXEC);if(fd<0||write(fd,"graph",5)!=5)return 2;
- struct rt_cooperative_views v={};v.owner=(struct rt_task_view_owner)RT_TASK_VIEW_OWNER_INITIALIZER;v.owner.initialized=syscall(SYS_gettid);
+ struct rt_cooperative_views v={};v.owner=(struct rt_task_view_owner)RT_TASK_VIEW_OWNER_INITIALIZER;v.owner.initialized=syscall(SYS_gettid);v.owner.record=&v.owner;
  v.descriptors=malloc(sizeof(int));v.descriptors[0]=fd;v.count=1;unsigned index=99;
  struct rt_cooperative_transfer t={};
  if(mode==0){

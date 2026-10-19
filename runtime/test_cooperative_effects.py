@@ -25,7 +25,7 @@ int main(void){
  void *original=mmap(NULL,4096,PROT_READ,MAP_SHARED,fd,0);if(original==MAP_FAILED)return 3;
  /* Supply only the view owner's host diagnostic state. Begin/select/restore
   * remain unexecuted; the separate KVM pair tests those paths. */
- struct rt_cooperative_views views={};views.owner.initialized=syscall(SYS_gettid);views.owner.active=views.owner.published=1;
+ struct rt_cooperative_views views={};views.owner.initialized=syscall(SYS_gettid);views.owner.record=&views.owner;views.owner.active=views.owner.published=1;
  struct rt_cooperative_resource records[3]={};
  struct rt_cooperative_effect_trial trial={.views=&views,.records=records,.capacity=3};
  void *refused=NULL,*a=NULL,*b=NULL;int duplicate=-1,extra=-1;

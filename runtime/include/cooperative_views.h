@@ -90,7 +90,9 @@ static inline int rt_cooperative_open(struct rt_cooperative_views *state,const c
   }
  }
  error=rt_task_view_owner_init(&prepared.owner,prepared.manager);if(error)goto fail;
- free(handoff);*state=prepared;return 0;
+ /* Publish the private temporary exactly once. No caller could use it while
+  * preparation was in progress; its final owner address is now stable. */
+ free(handoff);*state=prepared;state->owner.record=&state->owner;return 0;
 fail:
  /* All original flags were captured before the first mutation, including
   * aliased slots. A failed open never closes a borrowed handoff descriptor. */

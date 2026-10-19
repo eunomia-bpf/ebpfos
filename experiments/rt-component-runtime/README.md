@@ -3591,3 +3591,14 @@ python3 tools/rt.py run --plan PLAN/plan.json --work WORK --out RUN --guest-jobs
 It checks four real transfers to the two process groups, then runs the ordinary
 CLI workload through the same named service. The old-code reproduction remains
 a failed workload; successful cleanup does not turn it into a pass.
+
+Task-view journals also keep their initialized address until close. Same-thread
+copies return EXDEV before begin/commit/rollback/init/close can dispatch or release
+another owner's lease. Rebuild clients and initialize fresh private owners after
+the x86-64 record grows20→32 bytes;kernel state and wire layouts stay unchanged.
+`rt_cooperative_open` performs its one private preparation-to-publication move
+internally. [Real active-journal failure and KVM repair](../rt-live/owner-alias-20261019-01-analysis.md).
+The SQLite plan's `--owner-alias --live-offers --blocks 1` checks four actual
+journals through the same `tools/rt.py run --plan PLAN/plan.json` entry, then runs
+the ordinary two-group CLI workload. This is a cold ownership check,with no
+ordinary component-call operation or new per-call timing claim.

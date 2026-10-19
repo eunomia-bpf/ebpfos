@@ -1,0 +1,2 @@
+KVM_boots,diagnostic_boots,accepted_boots,old_alias_failures,actual_active_journals,journal_alias_checks,host_tests_run,host_passed,host_skipped,CLI_batches,query_results,compatibility_checks,unmap_checks,open_checks,overlapping_pairs,compiled_calls,CLI_calls,final_candidate_IDs_absent_per_compiled_guest,existing_runtime_exports,new_linked_names,per_call_cost,new_price,full_PoCs_5_6
+4,2,2,2,4,28,54,53,1,20,1080,64,36,64,10,1208,1136,8,2,0,unmeasured,False,unaccepted

@@ -103,3 +103,17 @@ No ordinary component-call instruction or kernel layout changes. Twenty actual
 transfer controls and the native/compiled SQLite pair pass;the old run remains
 failed despite successful drain/root release. This closes the observed handle
 alias bug,not arbitrary alias discovery,mutable VM ownership or full PoCs5/6.
+
+## Same-thread copies also alias the task rollback journal, October19
+
+The [active-journal KVM repair](../../experiments/rt-live/owner-alias-20261019-01-analysis.md)
+extends the preceding outgoing-transfer recurrence to the task owner itself.
+Its creator-TID-only check accepted a same-thread copy;committing that copy
+closed the original rollback pin. After real fd reuse,the original restore
+attempted to select an unrelated memfd and failed EINVAL. Bind the initialized
+private owner address before journal/descriptor operations;publish a prepared
+cooperative owner once at its final address. Rebuild/freshly initialize the
+private20→32-byte owner;do not treat this as live migration. Four active journals
+pass28 copy/original/stale-copy controls in KVM and the separate-native SQLite
+pair passes. The diagnostic pair remains failed. This fixes accidental journal
+copies,not arbitrary address reuse,shared-write inversion or full PoCs5/6.

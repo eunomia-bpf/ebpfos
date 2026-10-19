@@ -18,6 +18,7 @@
 #include "open_retry.h"
 #include "memory_unmap.h"
 #include "transfer_alias.h"
+#include "owner_alias.h"
 
 #define ROWS 16384U
 static const char *cells[]={"native","unchanged","eager","per-process","reverse"};
@@ -32,6 +33,7 @@ static int open_retry;
 static int live_offers;
 static int late_offer;
 static int transfer_alias;
+static int owner_alias;
 static int live_producer=-1;
 static int boundary(void){int rc=pthread_barrier_wait(worker_boundary);return rc&&rc!=PTHREAD_BARRIER_SERIAL_THREAD;}
 static uint64_t now(void){struct timespec t;if(clock_gettime(CLOCK_MONOTONIC_RAW,&t))_exit(80);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
@@ -217,16 +219,18 @@ static int worker(unsigned group,int backing,struct shared *state,struct channel
  struct sample warm=application(group,1,backing);if(warm.errors)return 88;
  char path[128];snprintf(path,sizeof(path),"/output/applications-%u.csv",group);FILE *out=fopen(path,"w");if(!out)return 89;
  fprintf(out,"block,cell,sequence,group,pid,pgrp,version,units,queries,begin_ns,end_ns,checksum,minor_faults,cpu,errors,tid,view_slot\n");
- unsigned slots[]={0,1,2},imports=0;FILE *offers=NULL;void *offer_alias=MAP_FAILED;unsigned char expected_offer[4096];
+ unsigned slots[]={0,1,2},imports=0;FILE *offers=NULL,*owner_audit=NULL;void *offer_alias=MAP_FAILED;unsigned char expected_offer[4096];
  if(live_offers){snprintf(path,sizeof(path),"/output/offers-%u.csv",group);offers=fopen(path,"w");if(!offers)return 99;fputs("group,pid,policy,index,errors\n",offers);offer_alias=mmap(NULL,4096,PROT_READ,MAP_SHARED,backing,4096);if(offer_alias==MAP_FAILED||pread(backing,expected_offer,4096,4096)!=4096||memcmp(offer_alias,expected_offer,4096))return 99;}
+ if(owner_alias&&compiled){snprintf(path,sizeof(path),"/output/owner-alias-%u.csv",group);owner_audit=fopen(path,"w");if(!owner_audit)return 99;fputs("group,policy,check,rc,expected,previous_live,current_live,errors\n",owner_audit);}
  if(token(channel->report[1],'R'))return 90;
  for(;;){char command;if(receive(channel->command[0],&command))return 90;if(command=='F')break;
   if(command=='I'&&live_offers){
    unsigned index=3+imports;if(imports>=2)return 99;
    if(compiled&&(rt_cooperative_import(&views,channel->delegation[0],channel->acknowledgement[1],live_producer,&index)||index!=3+imports))return 99;
+   if(compiled&&owner_alias&&choose(&views,1,compiled))return 99;
    if(compiled&&rt_cooperative_begin(&views,index))return 99;
    if(memcmp(offer_alias,expected_offer,4096))return 99;
-   if(compiled&&rt_cooperative_finish(&views,0))return 99;
+   if(compiled&&(owner_alias?owner_alias_checks(owner_audit,group,imports+1,&views):rt_cooperative_finish(&views,0)))return 99;
    if(memcmp(offer_alias,expected_offer,4096))return 99;
    slots[++imports]=index;fprintf(offers,"%u,%d,%u,%u,0\n",group,getpid(),imports,index);fflush(offers);
    if(token(channel->report[1],'I'))return 99;continue;
@@ -242,7 +246,7 @@ static int worker(unsigned group,int backing,struct shared *state,struct channel
   if(token(channel->report[1],'D'))return 92;
  }
  if(retire_views&&(errors+=retirement_controls(group,backing,&views,compiled)))return 97;
- if(compiled&&rt_cooperative_close(&views))return 93;if(offers)fclose(offers);if(live_offers){close(channel->delegation[0]);close(channel->acknowledgement[1]);close(live_producer);if(munmap(offer_alias,4096))return 99;}fclose(out);close(backing);return errors;
+ if(compiled&&rt_cooperative_close(&views))return 93;if(offers)fclose(offers);if(owner_audit)fclose(owner_audit);if(live_offers){close(channel->delegation[0]);close(channel->acknowledgement[1]);close(live_producer);if(munmap(offer_alias,4096))return 99;}fclose(out);close(backing);return errors;
 }
 struct thread_work {unsigned group;int backing;struct shared *state;struct channel *channels;int compiled;};
 static void *thread_worker(void *opaque){struct thread_work *w=opaque;return (void*)(intptr_t)worker(w->group,w->backing,w->state,w->channels,w->compiled);}
@@ -298,7 +302,7 @@ static int late_receive(struct rt_cooperative_views *root,int backing,int compil
 }
 int main(int argc,char **argv){
  if(argc<2||argc>9)return 2;int worker_threads=0;
- for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else if(!strcmp(argv[i],"--sqlite-cli"))sqlite_cli=1;else if(!strcmp(argv[i],"--retire-views"))retire_views=1;else if(!strcmp(argv[i],"--open-retry"))open_retry=1;else if(!strcmp(argv[i],"--live-offers"))live_offers=1;else if(!strcmp(argv[i],"--late-offer"))late_offer=live_offers=1;else if(!strcmp(argv[i],"--transfer-alias"))transfer_alias=live_offers=1;else return 2;}
+ for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else if(!strcmp(argv[i],"--sqlite-cli"))sqlite_cli=1;else if(!strcmp(argv[i],"--retire-views"))retire_views=1;else if(!strcmp(argv[i],"--open-retry"))open_retry=1;else if(!strcmp(argv[i],"--live-offers"))live_offers=1;else if(!strcmp(argv[i],"--late-offer"))late_offer=live_offers=1;else if(!strcmp(argv[i],"--owner-alias"))owner_alias=live_offers=1;else if(!strcmp(argv[i],"--transfer-alias"))transfer_alias=live_offers=1;else return 2;}
  if(sqlite_cli&&worker_threads)return 2; /* fork/exec from a single-threaded owner */
  if(retire_views&&!sqlite_cli)return 2;
  if(live_offers&&(!sqlite_cli||worker_threads))return 2;

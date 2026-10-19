@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--late-offer',action='store_true',help='consume a queued offer after real acknowledgement timeout,producer retirement and descriptor reuse')
     parser.add_argument('--live-offers',action='store_true',help='link fresh versions after workers start,delegate them at idle boundaries,and retire producer handles before application batches')
     parser.add_argument('--transfer-alias',action='store_true',help='check copied outgoing leases cannot close or acknowledge the original transfer,including descriptor reuse')
+    parser.add_argument("--owner-alias",action="store_true",help="check copied active task journals cannot commit,restore or release another owner")
     args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True)
     if not args.catalog_index and not(args.original and args.eager):parser.error('provide --catalog-index or both --original and --eager')
     catalogs=([dict(index=str(args.catalog_index.resolve()),version=v)for v in ['original','eager']]
@@ -39,12 +40,14 @@ def main():
         commands[2]['argv'].append('--sqlite-cli')
         files['sqlite3']=str(args.sqlite_cli.resolve())
         for library in ['libz.so.1','libreadline.so.8','libtinfo.so.6']:files[library]=str((Path('/lib/x86_64-linux-gnu')/library).resolve())
+    if args.owner_alias:args.live_offers=True
     if args.transfer_alias:args.live_offers=True
     if args.late_offer:args.live_offers=True
     if args.live_offers:
         if not args.sqlite_cli or args.worker_threads or args.retire_views:parser.error('--live-offers requires single-threaded CLI workers without --retire-views')
         commands[2]['op']='spawn';commands[2].update(ready=True,view_channel=True);commands[2]['argv'].append('--live-offers')
         commands=commands[:3]+[dict(op='link',functions=names,catalog=catalogs[0],require_all=True),dict(op='offer_view',history=3),dict(op='link',functions=names,catalog=catalogs[1],require_all=True),dict(op='offer_view',history=4),dict(op='unlink',functions=names,require_all=True),dict(op='commit'),dict(op='retire',functions=names,keep_observer=bool(args.observer)),dict(op='offer_view',history=0),dict(op='join'),dict(op='retire',functions=names),dict(op='status',lifetimes=True,lifetime_wait_ms=5000)]
+    if args.owner_alias:commands[2]['argv'].append('--owner-alias')
     if args.transfer_alias:commands[2]['argv'].append('--transfer-alias')
     if args.late_offer:
         if args.blocks!=1:parser.error('--late-offer is a one-block functional control')
@@ -63,13 +66,14 @@ def main():
     if args.retire_views:checks.extend(dict(arm=arm,file=f'retirement-{g}.csv',equals=dict(errors=0))for arm in ['native','compiled']for g in range(2))
     if args.open_retry:checks.extend(dict(arm=arm,file=f'open-{g}.csv',equals=dict(errors=0))for arm in ['native','compiled']for g in range(2))
     if args.live_offers:checks.extend(dict(arm=arm,file=f'offers-{g}.csv',equals=dict(errors=0))for arm in ['native','compiled']for g in range(2))
+    if args.owner_alias:checks.extend(dict(arm='compiled',file=f'owner-alias-{g}.csv',equals=dict(errors=0))for g in range(2))
     if args.transfer_alias:checks.append(dict(arm='compiled',file='transfer-alias.csv',equals=dict(errors=0)))
     if args.late_offer:checks.extend(dict(arm=arm,file='late-offer.csv',equals=dict(errors=0))for arm in ['native','compiled'])
     tables=[dict(file=f'applications-{g}.csv',columns=['block','cell','sequence','group','units','queries','checksum','errors'])for g in range(2)]
     comparisons=[dict(native='workload.stdout',compiled='workload.stdout')]
     comparisons.extend(dict(native=name,compiled=name)for name in ['database-before.sha256','database-after.sha256'])
     comparisons.append(dict(native='database-before.sha256',compiled='database-after.sha256'))
-    plan=dict(image=str(args.image.resolve()),controller='controller',manager='manager.o',task_manager='task-manager.o',files=files,sessions=[session],native=f'/sqlite-app {args.blocks}'+(' --open-retry'if args.open_retry else'')+(' --worker-threads'if args.worker_threads else'')+(' --recover-views'if args.recover_views else'')+(' --sqlite-cli'if args.sqlite_cli else'')+(' --retire-views'if args.retire_views else'')+(' --live-offers'if args.live_offers else'')+(' --late-offer'if args.late_offer else'')+(' --transfer-alias'if args.transfer_alias else'')+' > /output/workload.stdout\n',compare=comparisons,table_checks=checks,compare_tables=tables,memory_mib=4096,timeout_seconds=600,policy_oracle='Separate native Linux performs the same SQLite queries and mapping/error checks. MAP_POPULATE intentionally changes residency/resource work; equal application outputs are not unchanged-argument resource equivalence.')
+    plan=dict(image=str(args.image.resolve()),controller='controller',manager='manager.o',task_manager='task-manager.o',files=files,sessions=[session],native=f'/sqlite-app {args.blocks}'+(' --open-retry'if args.open_retry else'')+(' --worker-threads'if args.worker_threads else'')+(' --recover-views'if args.recover_views else'')+(' --sqlite-cli'if args.sqlite_cli else'')+(' --retire-views'if args.retire_views else'')+(' --live-offers'if args.live_offers else'')+(' --late-offer'if args.late_offer else'')+(' --owner-alias'if args.owner_alias else'')+(' --transfer-alias'if args.transfer_alias else'')+' > /output/workload.stdout\n',compare=comparisons,table_checks=checks,compare_tables=tables,memory_mib=4096,timeout_seconds=600,policy_oracle='Separate native Linux performs the same SQLite queries and mapping/error checks. MAP_POPULATE intentionally changes residency/resource work; equal application outputs are not unchanged-argument resource equivalence.')
     (args.out/'plan.json').write_text(json.dumps(plan,indent=2));print(args.out/'plan.json')
 
 if __name__=='__main__':main()

@@ -18,7 +18,7 @@ int main(void){
  struct rt_cooperative_views state={};
  if(rt_cooperative_recover(&state,"/no-rt-recovery-manager")!=-EINVAL)return 1;
  state.owner=(struct rt_task_view_owner)RT_TASK_VIEW_OWNER_INITIALIZER;
- state.owner.initialized=syscall(SYS_gettid);
+ state.owner.initialized=syscall(SYS_gettid);state.owner.record=&state.owner;
  if(rt_cooperative_recover(&state,"/no-rt-recovery-manager")!=-EINVAL)return 2;
  state.owner.active=state.owner.published=1;
  if(rt_cooperative_recover(&state,"/no-rt-recovery-manager")!=-EINVAL)return 3;
