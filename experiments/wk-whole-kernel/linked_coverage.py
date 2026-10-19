@@ -29,8 +29,8 @@ def rows(path,delimiter=','):
 def raw_reference(text):
     # Analyses also use descriptive labels such as "Raw commands, ... outputs:".
     # Read the cited run, rather than requiring one editorial label spelling.
-    match=re.search(r'\bRaw(?: [^:\n`]*)?(?::| is)\s*`([^`]+)`',text)
-    return match[1].rstrip('/')if match else None
+    match=re.search(r'\bRaw(?: [^:\n`]*)?(?::| is)\s*(?:`([^`]+)`|(results/[^\s`;,]+))',text)
+    return (match[1]or match[2]).rstrip('/.')if match else None
 
 def cohort_run(analysis,path,pending):
     try:run=raw_reference(analysis.read_text())

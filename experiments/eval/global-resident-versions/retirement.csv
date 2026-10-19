@@ -1,0 +1,10 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-global-resident-20261019T030441Z,completed;exact analysis/key CSV pushed;packed guest output andderived inputs retained,855,39067648,"allocated path bytes,not unique storage or net reclamation"
+results/wk-global-resident-20261019T030441Z/kvm/offer-counted,completed;exact analysis/key CSV pushed;packed guest output andderived inputs retained,485,1990656,"allocated path bytes,not unique storage or net reclamation"
+results/wk-global-resident-20261019T030441Z/kvm/offer-priced,completed;exact analysis/key CSV pushed;packed guest output andderived inputs retained,479,1966080,"allocated path bytes,not unique storage or net reclamation"
+results/wk-global-resident-20261019T030441Z/kvm/resident-counted,completed;exact analysis/key CSV pushed;packed guest output andderived inputs retained,437,1794048,"allocated path bytes,not unique storage or net reclamation"
+results/wk-global-resident-20261019T030441Z/kvm/resident-priced,completed;exact analysis/key CSV pushed;packed guest output andderived inputs retained,431,1769472,"allocated path bytes,not unique storage or net reclamation"
+results/wk-global-resident-20261019T030441Z/kvm/native-before,completed;exact analysis/key CSV pushed;packed guest output andderived inputs retained,412,1691648,"allocated path bytes,not unique storage or net reclamation"
+results/wk-global-resident-20261019T030441Z/kvm/native-after,completed;exact analysis/key CSV pushed;packed guest output andderived inputs retained,412,1691648,"allocated path bytes,not unique storage or net reclamation"
+results/wk-global-resident-20261019T030441Z/kvm/controls,completed;exact analysis/key CSV pushed;packed guest output andderived inputs retained,27,114688,"allocated path bytes,not unique storage or net reclamation"
+results/wk-global-resident-20261019T030441Z/kvm/old-control,completed;exact analysis/key CSV pushed;packed guest output andderived inputs retained,27,114688,"allocated path bytes,not unique storage or net reclamation"

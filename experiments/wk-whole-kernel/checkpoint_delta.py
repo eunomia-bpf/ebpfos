@@ -65,3 +65,79 @@ def compare(before,after,busybox=(),scheduler=()):
         record['first_PC_changed']=sum((r['before_own_PC'],r['before_load_PC'])!=(r['after_own_PC'],r['after_load_PC'])for r in population)
         summary.append(record)
     return joined,summary,advances
+
+
+"""Compare immutable published prefixes with the preceding completed epoch."""
+from pathlib import Path
+from collections import Counter
+import argparse,csv,gzip,json,os,sys,time
+
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).parent))
+from object_closure import published_rows
+from report import owner
+from scheduler_kinds import KINDS,kind
+from runtime.measurement import table
+from publication import locked,submit_locked
+
+
+def render(before,after):
+    prior,terminal=published_rows(before)
+    if terminal['counts']['pending']:
+        raise ValueError('baseline must be a completed census')
+    current,snapshot=published_rows(after)
+    busybox={r['function']for r in csv.DictReader((ROOT/'experiments/m2-busybox-set/canonical-executed.tsv').open(),delimiter='\t')}
+    scheduler={r['function']for r in csv.DictReader((ROOT/'experiments/wk-module-cut/large-members.csv').open())if r['module']=='kernel/sched'}
+    joined,counts,advances=compare(prior,current,busybox,scheduler)
+    out=ROOT/'experiments/wk-whole-kernel/open-image'/after.name/'delta'
+    out.mkdir(exist_ok=True)
+    raw=after/'delta';raw.mkdir(exist_ok=True)
+    causes=Counter()
+    for row in current:
+        cause=first_stop(row,'complete')
+        if cause.startswith(('assembly:','assembly_abi:','assembly_decode:')):cause='assembly: inline asm'
+        if cause:causes[cause]+=1
+    classes=[dict(cause=c,functions=causes[c],owner=owner(c,[]))for c in sorted(set(causes)|{'assembly: inline asm','codegen: unimplemented opcode','dependency not compiled'},key=lambda c:(-causes[c],c))]
+    kinds=[]
+    for label in KINDS:
+        selected=[r for r in joined if r['scheduler']and kind(r['function'])==label]
+        kinds.append(dict(kind=label,measured_functions=len(selected),own_gained=sum(not r['before_own']and r['after_own']for r in selected),own_lost=sum(r['before_own']and not r['after_own']for r in selected),complete_gained=sum(not r['before_complete']and r['after_complete']for r in selected),complete_lost=sum(r['before_complete']and not r['after_complete']for r in selected)))
+    # Batches are immutable. Freeze the exact prefix indices, not a later live view.
+    (raw/'input-prefixes.json.gz').write_bytes(gzip.compress(json.dumps(dict(before=str(before.relative_to(ROOT)),after=str(after.relative_to(ROOT)),baseline=terminal,current=snapshot)).encode(),mtime=0))
+    (raw/'reader.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
+    with locked(ROOT)as phase:
+        for name,rows in [('functions',joined),('counts',counts),('complete-first-causes',classes)]:table(out,name,rows)
+        table(out,'scheduler-kinds',kinds)
+        table(out,'admitted-past-class',advances,['scope','verdict','previous_cause','now_admitted','interpretation'])
+        c,b=counts[:2]
+        analysis=out/'analysis.md'
+        first='functions.csv'if(out/'functions.csv').exists()else'functions-01.csv'
+        analysis.write_text('# Matched published epoch prefix\n\nRaw comparison inputs: `'+str(raw.relative_to(ROOT))+'/input-prefixes.json.gz`;actual immutable verifier rows remain in both cited epochs\' `batches/NNNN/per-function.jsonl.gz`. This performs0 new compiler/KVM/link calls;it reads the existing receipts. Baseline `'+before.name+'` is complete;current `'+after.name+'` covers'+str(len(current))+'/20,965 originals. Suffix names remain pending,not losses. Recipes differ;movement isnot attributed to one compiler rule.\n\n[Counts](counts.csv),[every matched name,first cause andinstruction position]('+first+'),[admissions past prior classes](admitted-past-class.csv),[cause-only ranking](complete-first-causes.csv). Own-body admission andcomplete load remain separate;checked native imports do not establish source-equivalent all-eBPF closure. Inline asm,unimplemented opcode anddependency-not-compiled are explicit cause rows even atzero. Canonical inputs are borrowed;both epochs use the same runtime358 image,4CPU/4GiB,unchanged1M budget andinherited2048 subprogram cap versus upstream256.\n')
+        analysis.write_text(analysis.read_text()+'\nInitial host readback catches two CSV-helper details:small tables use the unsuffixed filename,andempty tables require an explicit schema. The reader now resolves the actual part andretains an empty advancement header. A fixed64-row host check also ran afterthe live prefix had advanced to128;qualified readback captures tables andprefix under the existing publication lock. These reporting corrections change no compiler/verifier flag. [Initial bounded readback](initial-readback.csv).\n')
+        status=ROOT/'experiments/wk-whole-kernel/STATUS.md';body=status.read_text();prefix='**Current epoch prefix:**'
+        line=(prefix+f' {len(current):,}/20,965 measured;{c["after_compiled"]:,} compiled/{c["after_own"]:,} own/{c["after_complete"]:,} complete loads. Matched own +{c["newly_own_admitted"]}/−{c["own_admission_lost"]},complete +{c["newly_complete_admitted"]}/−{c["complete_admission_lost"]};{c["first_PC_changed"]} position changes. BusyBox matched{b["common_functions"]}:own +{b["newly_own_admitted"]}/−{b["own_admission_lost"]},complete +{b["newly_complete_admitted"]}/−{b["complete_admission_lost"]}. [First stops andcrossed classes](open-image/'+after.name+'/delta/analysis.md).')
+        lines=body.splitlines();index=next((i for i,l in enumerate(lines)if l.startswith(prefix)),None)
+        if index is None:lines.extend(['',line])
+        else:lines[index]=line
+        status.write_text('\n'.join(lines)+'\n')
+        paths=[analysis,status,*out.glob('*.csv'),Path(__file__)]
+        submit_locked(ROOT,phase,[str(p.relative_to(ROOT))for p in paths],note='WK compares actual immutable published epoch prefixes by canonical name,own/load cause andinstruction position;pending suffix isnot a loss. Reporting only,0 new compiler/KVM/link calls.')
+    return snapshot
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('before',type=Path);p.add_argument('after',type=Path);p.add_argument('--watch',action='store_true');a=p.parse_args()
+    seen=None;loaded=Path(__file__).stat().st_mtime_ns
+    while True:
+        if a.watch and Path(__file__).stat().st_mtime_ns!=loaded:os.execv(sys.executable,sys.orig_argv)
+        publication=a.after/'stream-publication.json.gz'
+        if publication.exists():
+            state=json.loads(gzip.decompress(publication.read_bytes()))
+            if state['batch']!=seen:
+                result=render(a.before.resolve(),a.after.resolve());seen=result['batch'];print(json.dumps(result['counts']),flush=True)
+                if not result['counts']['pending']:return
+        if not a.watch:return
+        time.sleep(30)
+
+
+if __name__=='__main__':main()

@@ -5,6 +5,15 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_plain_raw_citations_retain_checked_lane_sources(self):
+        cases=[('Raw: results/u-source-effects-20261018/ (paired queries).','results/u-source-effects-20261018'),
+               ('Raw:results/u-storage-layout-20261019/;captured compiler.','results/u-storage-layout-20261019'),
+               ('Raw source/control commands and outputs: results/u-write-once-final-20261019/. Captured source.','results/u-write-once-final-20261019'),
+               ('Raw: `results/quoted/`.','results/quoted')]
+        for text,expected in cases:
+            with self.subTest(text=text):self.assertEqual(coverage.raw_reference(text),expected)
+        self.assertIsNone(coverage.raw_reference('An unrelated results/example/ path is not a raw citation.'))
+
     def test_context_repair_withdraws_historical_receipts_without_a_name_blacklist(self):
         withdrawals=coverage.context_source_withdrawals()
         affected={name for values in withdrawals.values()for name in values}

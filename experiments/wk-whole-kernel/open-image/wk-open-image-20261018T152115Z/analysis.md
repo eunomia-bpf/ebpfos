@@ -20,3 +20,5 @@ The files name the actual compressed final units, objects and linked write autho
 Per-batch verdicts are `batch-NNNN.csv`; cumulative counts/classes are adjacent CSVs.
 The remaining functions stay pending and are not counted as failures. This list refreshes after each batch;
 committed compiler changes trigger the next content-addressed refresh after the current census.
+
+After exact origin/main readback of 1002 analyses/key CSVs, [intermediate retirement](intermediate-retirement.csv) removes 4941160448 allocated regular-file path bytes of superseded lowered units/objects. No process holds these inputs. The current RT-offer source is retained. Compressed per-function verdicts, actual guest receipts and closure capsules remain; [post-removal counts](intermediate-retirement-readback.csv) reproduce all 20,965 original verdict rows with zero compiler/KVM calls. Retired units are rebuildable from the pinned inputs.

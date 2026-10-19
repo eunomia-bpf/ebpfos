@@ -1,0 +1,4 @@
+scope,originals,compiled,own_admitted,linked,compiled_with_uncompiled_source_callee,own_with_uncompiled_source_callee,linked_with_uncompiled_source_callee
+whole image,20965,11247,4672,3558,5182,1036,993
+kernel/sched,827,646,339,296,257,101,113
+BusyBox,1012,775,191,160,601,108,85

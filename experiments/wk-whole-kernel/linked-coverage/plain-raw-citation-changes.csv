@@ -1,0 +1,8 @@
+function,change,owner,reason,source
+char2uni,gained linked name,U,checked cohort citation was plain text;WK collector now reads it,U-write-once-final-20261019-live;U-write-once-final-20261019-uprobe-live
+inat_get_last_prefix_id,gained linked name,U,checked cohort citation was plain text;WK collector now reads it,U-write-once-final-20261019-live;U-write-once-final-20261019-uprobe-live
+inat_get_opcode_attribute,gained linked name,U,checked cohort citation was plain text;WK collector now reads it,U-write-once-final-20261019-live;U-write-once-final-20261019-uprobe-live
+index_update,gained linked name,U,checked cohort citation was plain text;WK collector now reads it,U-write-once-final-20261019-live;U-write-once-final-20261019-uprobe-live
+intlog2,gained linked name,U,checked cohort citation was plain text;WK collector now reads it,U-write-once-final-20261019-live;U-write-once-final-20261019-uprobe-live
+ktime_get_coarse_ts64,gained linked name,U,checked cohort citation was plain text;WK collector now reads it,U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-write-once-final-20261019-live
+perf_swevent_overflow,gained compiled witness,U,checked actual call receipt now included,U-array-access-20261018;U-global-spans-20261018;U-native-source-effects-20261018-live;U-ownership-class-20261018;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-fresh-live;U-scalar-linker-aliases-20261019-fresh-samples-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-store-widths-20261018;U-typed-words-20261018;U-union-pointer-writers-20261018-live

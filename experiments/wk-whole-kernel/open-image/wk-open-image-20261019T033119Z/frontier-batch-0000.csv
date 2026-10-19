@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+4121,trace_raw_output_sched_wakeup_template,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4122,trace_raw_output_sched_wake_idle_without_ipi,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4123,trace_raw_output_sched_process_template,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4124,trace_raw_output_sched_switch,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4125,trace_raw_output_sched_stat_runtime,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4126,trace_raw_output_sched_process_wait,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4127,trace_raw_output_sched_process_fork,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4128,trace_raw_output_sched_process_exit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4129,trace_raw_output_sched_process_exec,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4130,trace_raw_output_sched_prepare_exec,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4131,trace_raw_output_sched_pi_setprio,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4132,trace_raw_output_sched_migrate_task,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4133,trace_raw_output_sched_kthread_work_queue_work,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4134,trace_raw_output_sched_kthread_work_execute_start,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4135,trace_raw_output_sched_kthread_work_execute_end,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4136,trace_raw_output_sched_kthread_stop_ret,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4137,trace_raw_output_sched_kthread_stop,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4138,trace_raw_output_ipi_send_cpumask,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4139,trace_raw_output_ipi_send_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4140,trace_event_raw_event_sched_wakeup_template,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,40,40,V
+4141,perf_trace_sched_wakeup_template,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4142,trace_event_raw_event_sched_wake_idle_without_ipi,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,41,V
+4143,perf_trace_sched_wake_idle_without_ipi,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,33,33,V
+4144,trace_event_raw_event_sched_switch,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,V
+4145,perf_trace_sched_switch,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,42,42,V
+4146,trace_event_raw_event_sched_stat_runtime,1,rejected,-13,other: # type=scalar expected=fp,53,53,V
+4147,perf_trace_sched_stat_runtime,1,rejected,-13,other: # type=scalar expected=fp,38,38,V
+4148,trace_event_raw_event_sched_process_wait,1,rejected,-22,other: kernel function strlen args## pointer type INT char is not supported,49,49,V
+4149,perf_trace_sched_process_wait,1,rejected,-22,other: kernel function strlen args## pointer type INT char is not supported,35,35,V
+4150,trace_event_raw_event_sched_process_template,1,rejected,-13,other: # type=scalar expected=fp,49,49,V
+4151,perf_trace_sched_process_template,1,rejected,-13,other: # type=scalar expected=fp,34,34,V
+4152,trace_event_raw_event_sched_process_fork,1,rejected,-13,other: # type=scalar expected=fp,59,59,V
+4153,perf_trace_sched_process_fork,1,rejected,-13,other: # type=scalar expected=fp,43,43,V
+4154,trace_event_raw_event_sched_process_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4155,perf_trace_sched_process_exit,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,35,35,V
+4156,trace_event_raw_event_sched_process_exec,1,rejected,-13,other: # type=scalar expected=fp,67,67,V
+4157,perf_trace_sched_process_exec,1,rejected,-13,other: # type=scalar expected=fp,54,54,V
+4158,trace_event_raw_event_sched_prepare_exec,1,rejected,-13,other: # type=scalar expected=fp,69,69,V
+4159,perf_trace_sched_prepare_exec,1,rejected,-13,other: # type=scalar expected=fp,54,54,V
+4160,trace_event_raw_event_sched_pi_setprio,1,rejected,-13,other: # type=scalar expected=fp,52,52,V
+4161,perf_trace_sched_pi_setprio,1,rejected,-13,other: # type=scalar expected=fp,37,37,V
+4162,trace_event_raw_event_sched_migrate_task,1,rejected,-13,other: # type=scalar expected=fp,53,53,V
+4163,perf_trace_sched_migrate_task,1,rejected,-13,other: # type=scalar expected=fp,38,38,V
+4164,trace_event_raw_event_sched_kthread_work_queue_work,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,43,V
+4165,perf_trace_sched_kthread_work_queue_work,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,34,34,V
+4166,trace_event_raw_event_sched_kthread_work_execute_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,40,40,V
+4167,perf_trace_sched_kthread_work_execute_start,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,31,31,V
+4168,trace_event_raw_event_sched_kthread_work_execute_end,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+4169,perf_trace_sched_kthread_work_execute_end,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,38,38,V
+4170,trace_event_raw_event_sched_kthread_stop_ret,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,41,V
+4171,perf_trace_sched_kthread_stop_ret,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,33,33,V
+4172,trace_event_raw_event_sched_kthread_stop,1,rejected,-13,other: # type=scalar expected=fp,49,49,V
+4173,perf_trace_sched_kthread_stop,1,rejected,-13,other: # type=scalar expected=fp,34,34,V
+4174,trace_event_raw_event_ipi_send_cpumask,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+4175,perf_trace_ipi_send_cpumask,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+4176,trace_event_raw_event_ipi_send_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+4177,perf_trace_ipi_send_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+4178,__traceiter_sched_waking,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4179,__probestub_sched_waking,1,admitted,0,,,,
+4180,__traceiter_sched_wakeup_new,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4181,__probestub_sched_wakeup_new,1,admitted,0,,,,
+4182,__traceiter_sched_wakeup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4183,__probestub_sched_wakeup,1,admitted,0,,,,
+4184,__traceiter_sched_wake_idle_without_ipi,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V

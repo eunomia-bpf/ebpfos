@@ -1,0 +1,2 @@
+function,kind,before_own,after_own,before_complete,after_complete,same_original_IR,before_root_instructions,after_root_instructions,after_instruction,message,native_callee,current_argument,previous_argument,diagnostic_owner,linked_headline_loss,new_compiler_calls,new_KVM_calls
+__bpf_trace_sched_compute_energy_tp,trace-forwarding wrapper,admitted,rejected,admitted,rejected,1,17,34,45,R2 is not a scalar,__ebpfos_native_packet_bpf_trace_run5,"mem_or_null,size2368",scalar after raw64 read,P/V native packet argument contract;responsible compiler change not isolated,0,0,0

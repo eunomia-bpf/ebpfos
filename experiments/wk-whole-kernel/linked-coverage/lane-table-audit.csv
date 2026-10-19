@@ -83,8 +83,8 @@ experiments/u-imports/loop-pointer-origins-20261017/live-checked/functions.csv,l
 experiments/u-imports/mixed-storage-calls-20261017/live/compiled-linked.csv,linked,1,1,,
 experiments/u-imports/mixed-storage-calls-20261017/live/failure-linked.csv,linked,1,1,,
 experiments/u-imports/mixed-storage-calls-20261017/live-checked/functions.csv,linked,1,1,,
-experiments/u-imports/native-source-effects-20261018/live/live/functions.csv,linked,28,27,ktime_get_coarse_ts64,ktime_get_coarse_ts64
-experiments/u-imports/native-source-effects-20261018/live/outcomes.csv,linked,28,27,ktime_get_coarse_ts64,ktime_get_coarse_ts64
+experiments/u-imports/native-source-effects-20261018/live/live/functions.csv,linked,28,28,,
+experiments/u-imports/native-source-effects-20261018/live/outcomes.csv,linked,28,28,,
 experiments/u-imports/nominal-read-inputs-20261018/live/candidates.csv,linked,2,2,,
 experiments/u-imports/nominal-read-inputs-20261018/live/functions.csv,linked,2,2,,
 experiments/u-imports/null-iterator-exits-20261018/live/candidates.csv,linked,4,4,,
@@ -109,8 +109,8 @@ experiments/u-imports/scalar-linker-aliases-20261019/fresh-live/live/functions.c
 experiments/u-imports/scalar-linker-aliases-20261019/fresh-live/outcomes.csv,linked,1,1,,
 experiments/u-imports/scalar-linker-aliases-20261019/fresh-samples-live/live/functions.csv,linked,1,1,,
 experiments/u-imports/scalar-linker-aliases-20261019/fresh-samples-live/outcomes.csv,linked,1,1,,
-experiments/u-imports/scalar-linker-aliases-20261019/live/live/functions.csv,linked,27,26,ktime_get_coarse_ts64,ktime_get_coarse_ts64
-experiments/u-imports/scalar-linker-aliases-20261019/live/outcomes.csv,linked,27,26,ktime_get_coarse_ts64,ktime_get_coarse_ts64
+experiments/u-imports/scalar-linker-aliases-20261019/live/live/functions.csv,linked,27,27,,
+experiments/u-imports/scalar-linker-aliases-20261019/live/outcomes.csv,linked,27,27,,
 experiments/u-imports/scalar-observations-20261018/live/functions.csv,linked,15,15,,
 experiments/u-imports/scalar-observations-20261018/outcomes.csv,linked,15,15,,
 experiments/u-imports/sized-object-contracts-20261017/live/compiled-linked.csv,linked,3,3,,
@@ -128,10 +128,10 @@ experiments/u-imports/typed-words-20261018/outcomes.csv,linked,15,15,,
 experiments/u-imports/union-pointer-writers-20261018/live/live/functions.csv,linked,27,27,,
 experiments/u-imports/union-pointer-writers-20261018/live/outcomes.csv,linked,27,27,,
 experiments/u-imports/write-once-fields-20261018/live/functions.csv,linked,11,11,,
-experiments/u-imports/write-once-final-20261019/live/live/functions.csv,linked,33,27,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2;ktime_get_coarse_ts64,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2;ktime_get_coarse_ts64
-experiments/u-imports/write-once-final-20261019/live/outcomes.csv,linked,33,27,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2;ktime_get_coarse_ts64,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2;ktime_get_coarse_ts64
-experiments/u-imports/write-once-final-20261019/uprobe-live/live/functions.csv,linked,5,0,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2
-experiments/u-imports/write-once-final-20261019/uprobe-live/outcomes.csv,linked,5,0,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2
+experiments/u-imports/write-once-final-20261019/live/live/functions.csv,linked,33,33,,
+experiments/u-imports/write-once-final-20261019/live/outcomes.csv,linked,33,33,,
+experiments/u-imports/write-once-final-20261019/uprobe-live/live/functions.csv,linked,5,5,,
+experiments/u-imports/write-once-final-20261019/uprobe-live/outcomes.csv,linked,5,5,,
 experiments/u-imports/write-once-proof-20261018/live/functions.csv,linked,10,10,,
 experiments/sch-file-link/admitted-intake-20261016/arrivals.csv,linked_in_place,1,1,,
 experiments/sch-file-link/admitted-intake-20261016/functions.csv,linked_in_place,237,234,double_rq_lock;raw_spin_rq_lock_nested;raw_spin_rq_trylock,
