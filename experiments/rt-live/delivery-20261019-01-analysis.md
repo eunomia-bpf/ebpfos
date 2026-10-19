@@ -109,3 +109,5 @@ python3 experiments/rt-live/cooperative-delivery/analyze.py \
 After retirement restore this step's inputs.zip/outputs.zip from the repository
 root first. Build/start/result logs and final input hashes remain alongside
 those raw bundles; the referenced kernel/borrowed candidate inputs are retained.
+
+After `40aa854d4` and the extracts were pushed, retired 2,178 own build/raw files (26,165,890 logical bytes) under the five paths recorded in raw retirement.json.gz. Both ZIPs passed CRC and exact file/hash readback before removal. The two RT build roots remain below3GiB each; borrowed kernel/candidate inputs remain in place.
