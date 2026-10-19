@@ -1,0 +1,10 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources
+723,__native_tlb_flush_global,arch/x86/kernel,kernel-src/arch/x86/include/asm/tlbflush.h,False,False,False,False,P-entry-reservations-20261019
+15211,first_iovec_segment,lib,kernel-src/lib/iov_iter.c,False,False,False,False,P-entry-reservations-20261019
+801,get_si_code,arch/x86/kernel,kernel-src/arch/x86/include/asm/traps.h,False,False,False,False,P-entry-reservations-20261019
+6840,hash_contains_ip,kernel/trace,kernel-src/kernel/trace/ftrace.c,False,False,False,False,P-entry-reservations-20261019
+17279,io_idle,drivers/acpi,kernel-src/drivers/acpi/processor_idle.c,False,False,False,False,P-entry-reservations-20261019
+8253,irq_work_claim,kernel,kernel-src/kernel/irq_work.c,False,False,False,False,P-entry-reservations-20261019
+7061,rb_event_length,kernel/trace,kernel-src/kernel/trace/ring_buffer.c,False,False,False,False,P-entry-reservations-20261019
+7830,select_comparison_fn,kernel/trace,kernel-src/kernel/trace/trace_events_filter.c,False,False,False,False,P-entry-reservations-20261019
+13738,tree_contains_unbindable,fs,kernel-src/fs/namespace.c,False,True,False,False,P-entry-reservations-20261019
