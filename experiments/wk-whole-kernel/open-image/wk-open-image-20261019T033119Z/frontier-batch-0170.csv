@@ -22,8 +22,8 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 10908,kiocb_invalidate_post_direct_write,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
 10909,generic_file_readonly_mmap_prepare,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 10910,generic_file_mmap_prepare,1,rejected,-22,ownership: # must be referenced or trusted,32,32,U
-10911,filemap_fault,0,not_compiled,,types: error: checked NULL use: filemap_fault: undefined pointer requires a defined source operan,,,V
-10912,filemap_map_pages,0,not_compiled,,types: error: checked NULL use: filemap_map_pages: undefined pointer requires a defined source op,,,V
+10911,filemap_fault,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
+10912,filemap_map_pages,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 10913,filemap_page_mkwrite,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',20,20,V
 10914,next_uptodate_folio,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,26,V
 10915,__do_trace_mm_filemap_map_pages,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,76,76,V

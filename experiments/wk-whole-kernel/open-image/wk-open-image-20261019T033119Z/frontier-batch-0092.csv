@@ -1,7 +1,7 @@
 id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
 5894,rcu_watching_snap_save,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 5895,rcu_cleanup_dead_rnp,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
-5896,rcu_softirq_qs,0,not_compiled,,types: error: checked NULL use: rcu_softirq_qs: undefined pointer requires a defined source opera,,,V
+5896,rcu_softirq_qs,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 5897,rcu_watching_zero_in_eqs,1,admitted,0,,,,
 5898,rcu_needs_cpu,1,admitted,0,,,,
 5899,rcu_request_urgent_qs_task,1,admitted,0,,,,
@@ -19,7 +19,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 5911,rcu_cpu_beenfullyonline,1,admitted,0,,,,
 5912,rcutree_online_cpu,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
 5913,rcutree_report_cpu_starting,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
-5914,rcutree_report_cpu_dead,0,not_compiled,,types: error: checked NULL use: rcutree_report_cpu_dead: undefined pointer requires a defined sou,,,V
+5914,rcutree_report_cpu_dead,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 5915,rcutree_migrate_callbacks,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 5916,rcutree_dead_cpu,1,admitted,0,,,,
 5917,rcutree_dying_cpu,1,admitted,0,,,,

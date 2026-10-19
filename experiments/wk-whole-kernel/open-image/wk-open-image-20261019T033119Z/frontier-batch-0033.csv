@@ -32,7 +32,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 1318,arch_post_acpi_subsys_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
 1319,arch_align_stack,1,admitted,0,,,,
 1320,arch_randomize_brk,1,admitted,0,,,,
-1321,__get_wchan,0,not_compiled,,types: error: checked NULL use: __get_wchan: undefined pointer requires a defined source operand,,,V
+1321,__get_wchan,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 1322,__x64_sys_arch_prctl,1,admitted,0,,,,
 1323,__x64_sys_ni_syscall,1,admitted,0,,,,
 1324,fpu__init_cpu,0,not_compiled,,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,,,P

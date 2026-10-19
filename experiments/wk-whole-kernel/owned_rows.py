@@ -73,13 +73,13 @@ def commit_selected(root,paths,row_edits,message,*,patch_edits=None):
    p.unlink(missing_ok=True);p.with_name(p.name+'.lock').unlink(missing_ok=True)
   lock.unlink(missing_ok=True)
 
-def publish(root,paths,row_edits,note,*,pending_whole_files=(),patch_edits=None):
+def publish(root,paths,row_edits,note,*,pending_whole_files=(),patch_edits=None,coalesce_pending=False):
  priority=Path(root)/'.build/wk-whole-kernel/publication-owned.lock';priority.parent.mkdir(parents=True,exist_ok=True)
  with priority.open('a')as own:
   fcntl.flock(own,fcntl.LOCK_EX)
-  return _publish_reserved(root,paths,row_edits,note,pending_whole_files=pending_whole_files,patch_edits=patch_edits)
+  return _publish_reserved(root,paths,row_edits,note,pending_whole_files=pending_whole_files,patch_edits=patch_edits,coalesce_pending=coalesce_pending)
 
-def _publish_reserved(root,paths,row_edits,note,*,pending_whole_files=(),patch_edits=None):
+def _publish_reserved(root,paths,row_edits,note,*,pending_whole_files=(),patch_edits=None,coalesce_pending=False):
  """Honor the existing WK interval and pending-push recovery."""
  from publication import locked,save,state_path,last_publication,INTERVAL,_push,digest
  root=Path(root);patch_edits=patch_edits or{}
@@ -93,17 +93,32 @@ def _publish_reserved(root,paths,row_edits,note,*,pending_whole_files=(),patch_e
     # Otherwise the regular watcher can win every publication deadline.
     time.sleep(delay);now=time.time();delay=INTERVAL-(now-max(state.get('last',0),last_publication(root)))
    if delay<=0:
-    commit=commit_selected(root,paths,row_edits,'WK: publish checked usefulness evidence and owned status rows\n\n'+note,patch_edits=patch_edits)
+    selected=set(paths);rows=dict(row_edits);notes=[]
+    if coalesce_pending:
+     # Take the existing explicit queue in this same mutation phase. An owned
+     # document step must not postpone all census/headline tables another30min.
+     # Shared documents still use owned hunks;only declared whole-file owners
+     # may publish their complete current bytes. Preserve the normal digest
+     # refusal for every other queued path,including explicit deletions.
+     for name,expected in state.get('paths',{}).items():
+      if name in selected or name in patch_edits or(name in rows and name not in pending_whole_files):continue
+      source=root/name
+      if (expected is None and source.exists())or(expected is not None and(not source.is_file()or digest(source.read_bytes())!=expected)):
+       raise RuntimeError('WK pending publication changed before coalescing: '+name)
+      selected.add(name);rows.pop(name,None)
+     notes=list(state.get('notes',[]))
+    selected=sorted(selected)
+    commit=commit_selected(root,selected,rows,'WK: publish checked usefulness evidence and owned status rows\n\n'+note+(''if not notes else'\n\n'+'\n'.join(notes)),patch_edits=patch_edits)
     expected={}
-    for path in sorted(set(paths)|set(row_edits)|set(patch_edits)):
+    for path in sorted(set(selected)|set(rows)|set(patch_edits)):
      present=_git(root,'ls-tree','--name-only',commit,'--',path)
      expected[path]=digest(_git(root,'show',commit+':'+path))if present else None
-    for name in paths:state.setdefault('paths',{})[name]=expected[name]
-    for name in set(row_edits)|set(patch_edits):
+    for name in selected:state.setdefault('paths',{})[name]=expected[name]
+    for name in set(rows)|set(patch_edits):
      # A formerly queued shared document must not later publish foreign rows.
      # Explicit whole-file owners (e.g.the WK census status) retain their
      # newer outside-line data with its actual live hash.
      if name in pending_whole_files:state.setdefault('paths',{})[name]=digest((root/name).read_bytes())
      else:state.setdefault('paths',{}).pop(name,None)
-    state['committed']=dict(commit=commit,paths=expected,notes=[]);state['last']=now;save(phase,state);_push(root,phase,state,now);return commit
+    state['committed']=dict(commit=commit,paths=expected,notes=notes);state['last']=now;save(phase,state);_push(root,phase,state,now);return commit
   time.sleep(min(20,max(1,delay)))

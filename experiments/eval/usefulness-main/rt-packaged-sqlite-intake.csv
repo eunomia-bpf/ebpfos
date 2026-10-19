@@ -1,0 +1,3 @@
+run,native_gain_percent,best_uniform,best_uniform_gain_percent,native_paired_wins,samples,worst_mixed_native_ratio,worst_mixed_best_uniform_ratio,new_WK_KVM_calls,agent_decision,source
+priced-1,7.798926742763957,unchanged,7.045767727817765,31,32,1.0496649749313325,1.0796484326388647,0,not measured,experiments/rt-live/sqlite-cli-20261019-01-data/comparisons.csv
+priced-2,8.382383989700982,unchanged,7.35228166984262,29,32,7.037374065717295,7.068354223919593,0,not measured,experiments/rt-live/sqlite-cli-20261019-01-data/comparisons.csv

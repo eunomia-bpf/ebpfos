@@ -12,7 +12,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 10770,delayed_uprobe_remove,1,rejected,-13,memory_bounds: access beyond BTF type bounds,42,42,V
 10771,uprobe_free_srcu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 10772,uprobe_free_rcu_tasks_trace,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,9,9,V
-10773,install_breakpoint,0,not_compiled,,types: error: checked NULL use: install_breakpoint: undefined pointer requires a defined source o,,,V
+10773,install_breakpoint,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 10774,filter_chain,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,37,37,V
 10775,is_trap_insn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 10776,is_swbp_insn,1,admitted,0,,,,
@@ -21,7 +21,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 10779,uprobe_copy_from_page,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
 10780,uprobe_write_opcode,0,not_compiled,,codegen: unsupported argument ABI,,,V
 10781,verify_opcode,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
-10782,uprobe_write,0,not_compiled,,types: error: checked NULL use: uprobe_write: undefined pointer requires a defined source operand,,,V
+10782,uprobe_write,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 10783,update_ref_ctr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
 10784,valid_ref_ctr_vma,1,admitted,0,,,,
 10785,__update_ref_ctr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P

@@ -11,11 +11,11 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 12178,move_vma,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 12179,dontunmap_complete,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,14,V
 12180,__x64_sys_msync,1,rejected,-22,ownership: # must be referenced or trusted,48,48,U
-12181,page_vma_mapped_walk,0,not_compiled,,types: error: checked NULL use: page_vma_mapped_walk: undefined pointer requires a defined source,,,V
+12181,page_vma_mapped_walk,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 12182,walk_page_range_mm_unsafe,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,91,91,V
 12183,walk_page_test,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,8,V
 12184,__walk_page_range,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,8,V
-12185,walk_pgd_range,0,not_compiled,,types: error: checked NULL use: walk_pgd_range: undefined pointer requires a defined source opera,,,V
+12185,walk_pgd_range,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 12186,walk_pte_range_inner,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,10,V
 12187,walk_page_range,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,24,V
 12188,walk_kernel_page_table_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
@@ -25,7 +25,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 12192,walk_page_range_vma,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 12193,walk_page_vma,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,63,63,V
 12194,walk_page_mapping,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,105,105,V
-12195,folio_walk_start,0,not_compiled,,types: error: checked NULL use: folio_walk_start: undefined pointer requires a defined source ope,,,V
+12195,folio_walk_start,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 12196,pgd_clear_bad,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
 12197,p4d_clear_bad,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
 12198,pud_clear_bad,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P

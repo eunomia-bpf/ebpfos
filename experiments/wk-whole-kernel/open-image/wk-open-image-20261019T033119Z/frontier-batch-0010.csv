@@ -13,13 +13,13 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4772,wake_bit_function,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,15,15,V
 4773,wait_woken,1,admitted,0,,,,
 4774,wait_for_completion_timeout,1,admitted,0,,,,
-4775,wait_for_common,0,not_compiled,,types: error: checked NULL use: wait_for_common: undefined pointer requires a defined source oper,,,V
+4775,wait_for_common,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 4776,__finish_swait,1,rejected,-13,other: pointer store: destination is not writable,33,33,V
 4777,wait_for_completion_state,1,admitted,0,,,,
 4778,wait_for_completion_killable_timeout,1,admitted,0,,,,
 4779,wait_for_completion_killable,1,admitted,0,,,,
 4780,wait_for_completion_io_timeout,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
-4781,wait_for_common_io,0,not_compiled,,types: error: checked NULL use: wait_for_common_io: undefined pointer requires a defined source o,,,V
+4781,wait_for_common_io,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 4782,wait_for_completion_io,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 4783,wait_for_completion_interruptible_timeout,1,admitted,0,,,,
 4784,wait_for_completion_interruptible,1,admitted,0,,,,

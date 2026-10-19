@@ -60,6 +60,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 9218,bpf_fd_htab_map_lookup_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 9219,bpf_fd_htab_map_update_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 9220,htab_map_alloc_check,1,rejected,-22,ownership: # must be referenced or trusted,61,61,U
-9221,htab_map_alloc,0,not_compiled,,types: error: checked NULL use: htab_map_alloc: undefined pointer requires a defined source opera,,,V
+9221,htab_map_alloc,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 9222,htab_map_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 9223,htab_map_get_next_key,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

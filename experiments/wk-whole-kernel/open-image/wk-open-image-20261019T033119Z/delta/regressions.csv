@@ -84,3 +84,25 @@ handle_pte_marker,own,0,0,types: checked NULL use: undefined pointer requires a 
 handle_pte_marker,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
 remap_pfn_range_complete,own,0,0,ownership: # must be referenced or trusted,68,U
 remap_pfn_range_complete,complete,0,0,ownership: # must be referenced or trusted,68,U
+do_truncate,own,0,1,types: checked NULL use: undefined pointer requires a defined source operand,,V
+do_truncate,complete,0,1,types: checked NULL use: undefined pointer requires a defined source operand,,V
+d_lru_del,own,0,1,types: checked NULL use: undefined pointer requires a defined source operand,,V
+d_lru_del,complete,0,1,types: checked NULL use: undefined pointer requires a defined source operand,,V
+d_lru_add,own,0,1,types: checked NULL use: undefined pointer requires a defined source operand,,V
+d_lru_add,complete,0,1,types: checked NULL use: undefined pointer requires a defined source operand,,V
+__d_alloc,own,0,1,types: checked NULL use: undefined pointer requires a defined source operand,,V
+__d_alloc,complete,0,1,types: checked NULL use: undefined pointer requires a defined source operand,,V
+atime_needs_update,own,0,1,ownership: # must be referenced or trusted,103,U
+atime_needs_update,complete,0,1,ownership: # must be referenced or trusted,103,U
+iput,own,0,1,types: checked NULL use: undefined pointer requires a defined source operand,,V
+iput,complete,0,1,types: checked NULL use: undefined pointer requires a defined source operand,,V
+__inode_lru_list_add,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+__inode_lru_list_add,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+simple_write_begin,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+simple_write_begin,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+simple_inode_init_ts,own,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+simple_inode_init_ts,complete,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+__bpf_trace_balance_dirty_pages,own,0,0,other: # is not a scalar,73,P/V
+__bpf_trace_balance_dirty_pages,complete,0,0,other: # is not a scalar,73,P/V
+user_page_pipe_buf_try_steal,own,0,0,types: error: checked NULL use: user_page_pipe_buf_try_steal: undefined pointer requires a define,,V
+user_page_pipe_buf_try_steal,complete,0,0,types: error: checked NULL use: user_page_pipe_buf_try_steal: undefined pointer requires a define,,V

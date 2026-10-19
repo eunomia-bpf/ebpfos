@@ -32,8 +32,8 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 1446,user_disable_single_step,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,39,39,V
 1447,__initstub__kmod_i8237__162_80_i8237A_init_ops6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 1448,i8237A_resume,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
-1449,arch_stack_walk,0,not_compiled,,types: error: checked NULL use: arch_stack_walk: undefined pointer requires a defined source oper,,,U
-1450,arch_stack_walk_reliable,0,not_compiled,,types: error: checked NULL use: arch_stack_walk_reliable: undefined pointer requires a defined so,,,U
+1449,arch_stack_walk,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
+1450,arch_stack_walk_reliable,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 1451,arch_stack_walk_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
 1452,__initstub__kmod_cacheinfo__337_820_cache_ap_registerearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 1453,cache_ap_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

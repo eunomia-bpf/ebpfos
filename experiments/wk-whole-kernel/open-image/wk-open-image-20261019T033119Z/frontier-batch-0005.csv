@@ -2,7 +2,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4441,balance_push_set,1,admitted,0,,,,
 4442,sched_cpu_deactivate,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,147,147,V
 4443,sched_cpu_starting,1,admitted,0,,,,
-4444,sched_cpu_wait_empty,0,not_compiled,,types: error: checked NULL use: sched_cpu_wait_empty: undefined pointer requires a defined source,,,V
+4444,sched_cpu_wait_empty,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 4445,sched_cpu_dying,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
 4446,sched_init_smp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 4447,in_sched_functions,1,admitted,0,,,,
@@ -28,7 +28,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4467,yield_to_task_fair,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 4468,wakeup_preempt_fair,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 4469,pick_task_fair,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),34,34,V
-4470,pick_next_task_fair,0,not_compiled,,types: error: checked NULL use: pick_next_task_fair: undefined pointer requires a defined source ,,,V
+4470,pick_next_task_fair,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 4471,put_prev_task_fair,1,rejected,-22,ownership: # must be referenced or trusted,63,63,U
 4472,set_next_task_fair,1,rejected,-22,ownership: # must be referenced or trusted,83,83,U
 4473,select_task_rq_fair,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",75,75,V

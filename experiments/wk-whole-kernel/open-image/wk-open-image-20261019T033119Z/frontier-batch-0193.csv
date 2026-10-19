@@ -44,7 +44,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 12403,vms_complete_munmap_vmas,1,rejected,-13,other: pointer store: destination is not writable,18,18,V
 12404,reattach_vmas,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
 12405,__split_vma,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
-12406,do_vmi_munmap,0,not_compiled,,types: error: checked NULL use: do_vmi_munmap: undefined pointer requires a defined source operan,,,V
+12406,do_vmi_munmap,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 12407,mmap_write_unlock.13622,1,admitted,0,,,,
 12408,vma_modify_flags,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,68,68,V
 12409,vma_modify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

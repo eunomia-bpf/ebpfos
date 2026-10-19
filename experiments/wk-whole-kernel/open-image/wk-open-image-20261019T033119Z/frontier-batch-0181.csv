@@ -16,7 +16,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 11607,bdi_put,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 11608,bdi_dev_name,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),29,29,V
 11609,bdi_alloc,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
-11610,bdi_init,0,not_compiled,,types: error: checked NULL use: bdi_init: undefined pointer requires a defined source operand,,,V
+11610,bdi_init,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 11611,wb_update_bandwidth_workfn,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
 11612,__initstub__kmod_backing_dev__601_500_default_bdi_init4,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
 11613,__initstub__kmod_backing_dev__599_490_bdi_class_init2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

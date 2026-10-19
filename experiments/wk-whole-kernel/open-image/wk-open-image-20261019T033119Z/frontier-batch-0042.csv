@@ -13,7 +13,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 1877,native_machine_shutdown,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 1878,machine_power_off,1,admitted,0,,,,
 1879,native_machine_restart,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
-1880,native_machine_halt,0,not_compiled,,types: error: checked NULL use: native_machine_halt: undefined pointer requires a defined source ,,,V
+1880,native_machine_halt,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 1881,native_machine_power_off,1,rejected,-13,other: # pointer |= pointer prohibited,9,9,V
 1882,native_machine_emergency_restart,0,not_compiled,,assembly: opcode=INT3; memory instruction requires its lowering: INT3,,,P
 1883,machine_shutdown,1,admitted,0,,,,
@@ -26,10 +26,10 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 1890,nmi_panic_self_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 1891,nonmi_ipi_setup,1,admitted,0,,,,
 1892,native_stop_other_cpus,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
-1893,smp_stop_nmi_callback,0,not_compiled,,types: error: checked NULL use: smp_stop_nmi_callback: undefined pointer requires a defined sourc,,,V
+1893,smp_stop_nmi_callback,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 1894,arch_cpu_rescan_dead_smt_siblings,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 1895,sysvec_reboot,0,not_compiled,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,,P
-1896,__sysvec_reboot,0,not_compiled,,types: error: checked NULL use: __sysvec_reboot: undefined pointer requires a defined source oper,,,V
+1896,__sysvec_reboot,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 1897,fred_sysvec_reboot,0,not_compiled,,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,,P
 1898,sysvec_reschedule_ipi,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 1899,trace_reschedule_entry,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

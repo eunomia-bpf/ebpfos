@@ -23,7 +23,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 12126,special_mapping_fault,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,19,V
 12127,special_mapping_name,1,admitted,0,,,,
 12128,_install_special_mapping,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
-12129,mmap_init,0,not_compiled,,types: error: checked NULL use: mmap_init: undefined pointer requires a defined source operand,,,V
+12129,mmap_init,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 12130,mmap_read_lock_maybe_expand,1,admitted,0,,,,
 12131,dup_mmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 12132,tlb_flush_rmaps,1,rejected,-22,ownership: # must be referenced or trusted,35,35,U
@@ -45,7 +45,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 12148,tlb_gather_mmu_vma,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,15,V
 12149,tlb_finish_mmu,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,15,15,U
 12150,can_change_pte_writable,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,19,V
-12151,change_protection,0,not_compiled,,types: error: checked NULL use: change_protection: undefined pointer requires a defined source op,,,V
+12151,change_protection,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 12152,mprotect_folio_pte_batch,1,admitted,0,,,,
 12153,mprotect_fixup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 12154,prot_none_pte_entry,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

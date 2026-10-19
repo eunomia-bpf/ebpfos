@@ -3,7 +3,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 6791,stop_machine,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 6792,stop_machine_cpuslocked,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
 6793,stop_cpus,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
-6794,multi_cpu_stop,0,not_compiled,,types: error: checked NULL use: multi_cpu_stop: undefined pointer requires a defined source opera,,,V
+6794,multi_cpu_stop,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 6795,queue_stop_cpus_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 6796,cpu_stop_queue_work,1,rejected,-22,ownership: # must be referenced or trusted,73,73,U
 6797,stop_machine_yield,1,admitted,0,,,,

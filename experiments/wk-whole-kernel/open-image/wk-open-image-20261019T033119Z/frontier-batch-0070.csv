@@ -1,6 +1,6 @@
 id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
 3659,__do_trace_sched_kthread_work_execute_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
-3660,kthread_use_mm,0,not_compiled,,types: error: checked NULL use: kthread_use_mm: undefined pointer requires a defined source opera,,,V
+3660,kthread_use_mm,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 3661,kthread_unuse_mm,1,admitted,0,,,,
 3662,kthread_unpark,1,rejected,-22,ownership: # must be referenced or trusted,30,30,U
 3663,__kthread_bind_mask,1,admitted,0,,,,

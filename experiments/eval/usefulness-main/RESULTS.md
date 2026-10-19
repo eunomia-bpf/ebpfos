@@ -2,6 +2,14 @@
 
 The bounded memory loop is the positive result: an agent uses a measured 33-VMA peak to propose a 64-VMA merge policy, compiles and verifies it, switches it into the hook-free `is_mergeable_anon_vma` entry, measures an unchanged libsodium application, and keeps it for 5,000 actual jobs. Complete job wall falls **35.817%** against both native Linux and the unchanged compiled body, with 48/48 qualifying matched wins. This is a global guest policy on explicitly unlocked buffers; private per-process helper selection remains open.
 
+<!-- RT PACKAGED PROCESS SQLITE -->
+
+The published [packaged per-process SQLite study](../../rt-live/sqlite-cli-20261019-01-analysis.md) now adds a positive result on an unchanged third-party CLI. RT packaged SQLite mixed process-group policies gain **7.799%/8.382% against native** and**7.046%/7.352% against the fastest uniform policy** across two probe-free loads. This is catalogue usefulness,not an agent keep/payback result;worst paired mixed/native reaches7.037×. Six KVM boots pass1,300 CLI batches/70,200 exact checked queries,192 compatibility checks and12 stdout/database-hash comparisons;the separate counted arm attributes742 compiled real mmap entries,704 inCLI descendants. Both groups share the immutable RAM-backed database andselect atidle boundaries through the public runtime. Native mapping machinery still owns synchronization/lifetimes;independent mutable algorithms,isolated binding price andwhole pause remain unproved. No additional WK execution,new linked name oragent decision iscredited. Its100 fresh-connection indexed batches differ fromWK's one-connection serial indexed control,so the positive andnegative cohorts remain separate. [Intake numbers](rt-packaged-sqlite-intake.csv).
+
+<!-- END RT PACKAGED PROCESS SQLITE -->
+
+
+
 | Component and real application | Benefit over native | Decision and cost | Evidence |
 |---|---:|---|---|
 | Memory merge policy; libsodium secretbox/open, first 128-VMA proposal | 36.586% lower complete-job wall | Roll back: 47.147 s charged versus 31.604 s projected credit at a fixed 5,000-job horizon | [Both rounds](../agent-evolution-memory-20261018/analysis.md) |

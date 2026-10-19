@@ -60,6 +60,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 11971,print_bad_page_map,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
 11972,vmf_insert_pfn_prot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 11973,insert_pfn,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
-11974,get_locked_pte,0,not_compiled,,types: error: checked NULL use: get_locked_pte: undefined pointer requires a defined source opera,,,V
+11974,get_locked_pte,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 11975,walk_to_pmd,1,rejected,-13,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",40,40,V
 11976,__pte_alloc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,37,V

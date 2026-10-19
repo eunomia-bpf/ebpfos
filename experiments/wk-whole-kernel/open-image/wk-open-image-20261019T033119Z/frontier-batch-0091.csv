@@ -19,7 +19,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 5847,rcu_note_context_switch,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",16,16,V
 5848,__do_trace_rcu_utilization,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
 5849,rcu_qs,1,rejected,-22,ownership: # must be referenced or trusted,40,40,U
-5850,rcu_momentary_eqs,0,not_compiled,,types: error: checked NULL use: rcu_momentary_eqs: undefined pointer requires a defined source op,,,V
+5850,rcu_momentary_eqs,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 5851,rcu_preempt_deferred_qs,1,rejected,-22,ownership: # must be referenced or trusted,22,22,U
 5852,rcu_jiffies_till_stall_check,1,admitted,0,,,,
 5853,rcu_gp_slow_unregister,1,admitted,0,,,,
@@ -57,7 +57,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 5885,rcu_cpu_kthread,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",52,52,V
 5886,rcu_cpu_kthread_setup,1,admitted,0,,,,
 5887,rcu_cpu_kthread_park,1,admitted,0,,,,
-5888,rcu_core,0,not_compiled,,types: error: checked NULL use: rcu_core: undefined pointer requires a defined source operand,,,V
+5888,rcu_core,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 5889,rcu_gp_init,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
 5890,rcu_gp_fqs_loop,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
 5891,rcu_gp_cleanup,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U

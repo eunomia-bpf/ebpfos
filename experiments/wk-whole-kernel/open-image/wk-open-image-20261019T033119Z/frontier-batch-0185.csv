@@ -15,20 +15,20 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 11862,list_lru_isolate_move,1,rejected,-13,other: pointer store: destination is not writable,14,14,V
 11863,list_lru_isolate,1,rejected,-13,other: pointer store: destination is not writable,13,13,V
 11864,list_lru_destroy,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,10,10,V
-11865,list_lru_del_obj,0,not_compiled,,types: error: checked NULL use: list_lru_del_obj: undefined pointer requires a defined source ope,,,V
+11865,list_lru_del_obj,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 11866,list_lru_del,1,rejected,-22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,24,24,V
 11867,list_lru_count_one,1,admitted,0,,,,
 11868,list_lru_count_node,1,admitted,0,,,,
-11869,list_lru_add_obj,0,not_compiled,,types: error: checked NULL use: list_lru_add_obj: undefined pointer requires a defined source ope,,,V
+11869,list_lru_add_obj,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 11870,list_lru_add,1,rejected,-22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,24,24,V
 11871,__list_lru_init,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
 11872,list_lru_walk_one_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
 11873,__initstub__kmod_workingset__513_845_workingset_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 11874,workingset_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
-11875,count_shadow_nodes,0,not_compiled,,types: error: checked NULL use: count_shadow_nodes: undefined pointer requires a defined source o,,,V
+11875,count_shadow_nodes,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 11876,scan_shadow_nodes,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
 11877,shadow_lru_isolate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
-11878,workingset_update_node,0,not_compiled,,types: error: checked NULL use: workingset_update_node: undefined pointer requires a defined sour,,,V
+11878,workingset_update_node,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 11879,workingset_age_nonresident,1,admitted,0,,,,
 11880,workingset_eviction,1,admitted,0,,,,
 11881,workingset_test_recent,1,admitted,0,,,,
@@ -45,7 +45,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 11892,unpin_folio,1,admitted,0,,,,
 11893,pin_user_pages_unlocked,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,41,41,V
 11894,__gup_longterm_locked,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,155,155,V
-11895,__get_user_pages,0,not_compiled,,types: error: checked NULL use: __get_user_pages: undefined pointer requires a defined source ope,,,V
+11895,__get_user_pages,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 11896,gup_signal_pending,1,admitted,0,,,,
 11897,check_vma_flags,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 11898,gup_vma_lookup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P

@@ -3,7 +3,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 2508,arch_check_zapped_pmd,1,admitted,0,,,,
 2509,arch_check_zapped_pud,1,admitted,0,,,,
 2510,__virt_addr_valid,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
-2511,leave_mm,0,not_compiled,,types: error: checked NULL use: leave_mm: undefined pointer requires a defined source operand,,,V
+2511,leave_mm,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 2512,switch_mm_irqs_off,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
 2513,choose_new_asid,1,admitted,0,,,,
 2514,l1d_flush_evaluate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
@@ -11,13 +11,13 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 2516,l1d_flush_force_sigbus,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,20,20,V
 2517,__initstub__kmod_tlb__481_1815_create_tlb_single_page_flush_ceiling7,1,admitted,0,,,,
 2518,mm_free_global_asid,1,admitted,0,,,,
-2519,switch_mm,0,not_compiled,,types: error: checked NULL use: switch_mm: undefined pointer requires a defined source operand,,,V
+2519,switch_mm,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 2520,cr4_update_pce,1,admitted,0,,,,
-2521,use_temporary_mm,0,not_compiled,,types: error: checked NULL use: use_temporary_mm: undefined pointer requires a defined source ope,,,V
-2522,unuse_temporary_mm,0,not_compiled,,types: error: checked NULL use: unuse_temporary_mm: undefined pointer requires a defined source o,,,V
+2521,use_temporary_mm,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
+2522,unuse_temporary_mm,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 2523,initialize_tlbstate_and_flush,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
 2524,flush_tlb_multi,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
-2525,flush_tlb_func,0,not_compiled,,types: error: checked NULL use: flush_tlb_func: undefined pointer requires a defined source opera,,,V
+2525,flush_tlb_func,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 2526,should_flush_tlb,1,admitted,0,,,,
 2527,flush_tlb_one_user,1,admitted,0,,,,
 2528,flush_tlb_mm_range,0,not_compiled,,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,,,P

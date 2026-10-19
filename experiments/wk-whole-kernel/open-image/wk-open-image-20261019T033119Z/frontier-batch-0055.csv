@@ -39,7 +39,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 2736,free_vm_stack_cache,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,19,V
 2737,set_task_stack_end_magic,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,10,10,V
 2738,mm_alloc,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
-2739,mm_init,0,not_compiled,,types: error: checked NULL use: mm_init: undefined pointer requires a defined source operand,,,V
+2739,mm_init,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 2740,set_mm_exe_file,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',30,30,V
 2741,replace_mm_exe_file,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,70,70,V
 2742,get_task_exe_file,1,rejected,-22,ownership: # must be referenced or trusted,17,17,U

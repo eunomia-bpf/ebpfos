@@ -22,7 +22,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4333,move_queued_task,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),92,92,V
 4334,task_rq_unlock,1,admitted,0,,,,
 4335,schedule,1,admitted,0,,,,
-4336,__schedule,0,not_compiled,,types: error: checked NULL use: __schedule: undefined pointer requires a defined source operand,,,V
+4336,__schedule,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 4337,__do_trace_sched_entry_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,V
 4338,__schedule_bug,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
 4339,do_set_cpus_allowed,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,4,V

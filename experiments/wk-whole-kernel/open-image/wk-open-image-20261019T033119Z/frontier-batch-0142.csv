@@ -34,10 +34,10 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 9128,bpf_iter_link_attach,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 9129,copy_from_bpfptr.9709,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
 9130,bpf_iter_new_fd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
-9131,prepare_seq_file,0,not_compiled,,types: error: checked NULL use: prepare_seq_file: undefined pointer requires a defined source ope,,,V
+9131,prepare_seq_file,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 9132,bpf_seq_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
 9133,iter_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
-9134,iter_release,0,not_compiled,,types: error: checked NULL use: iter_release: undefined pointer requires a defined source operand,,,V
+9134,iter_release,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 9135,bpf_iter_get_info,1,admitted,0,,,,
 9136,bpf_iter_run_prog,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
 9137,bpf_for_each_map_elem,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V

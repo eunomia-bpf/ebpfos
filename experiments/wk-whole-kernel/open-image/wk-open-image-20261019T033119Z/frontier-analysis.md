@@ -1,6 +1,6 @@
 # Published own-body first stops
 
-**12,608 measured /7,033 compiled /3,285 own-body admitted /3,241 complete loads admitted;8,357 pending of20,965.**
+**14,400 measured /8,200 compiled /3,574 own-body admitted /3,526 complete loads admitted;6,565 pending of20,965.**
 [Counts](frontier-counts.csv), [cause-only ranking and owners](frontier-classes.csv).
 [Compiler and compiled-load classes/owners](frontier-phases.md) partition the same measured failures;load includes unchecked open/argument failures,not only verifier rejections.
 [Scheduler logic, trace-forwarding, generated tracing and initstub counts](frontier-kinds.csv)
@@ -12,14 +12,14 @@ The real-callee closed cuts remain separate. No placeholder body or verifier-bud
 
 The frozen census reporter misses the newer outside-original scope-guard spelling.
 Its earlier successful import pass's empty output, JSON progress or nonterminal inline warnings
-replaced 0 actual post-lowering boundary refusals. The saved structured list of
+replaced 9 actual post-lowering boundary refusals. The saved structured list of
 outside original BPF bodies restores the actual cause; [every correction](frontier-corrections-01.csv), continued in numbered parts.
 [Missing checked native targets](frontier-native-targets-01.csv) ranks these observed refusals by
 measured roots, not predicted admission gains or a claim that the native callee itself failed compilation.
 Dependency-not-compiled, inline assembly and unimplemented opcode remain explicit, including zero rows.
 
 Every `frontier-batch-NNNN.csv` retains the original named body instruction separately from
-`load_instruction`. 574 unchecked bodies have a real load/driver stop position;
+`load_instruction`. 713 unchecked bodies have a real load/driver stop position;
 those positions are not instructions verified in that body's own code.
 All compiled/admitted/whole-load flags are identical to the immutable published batch receipts.
 The original `batch-NNNN.csv` and frozen compiler/load artifacts are not rewritten.

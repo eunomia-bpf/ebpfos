@@ -1,0 +1,5 @@
+stage,cause,KVM_boots,application_jobs,source_verifier_refusal
+host build,missing relative common API function_views.h,0,0,0
+host launcher,Python conditional spacing syntax error,0,0,0
+first counted KVM pair,libelf indirect libzstd.so.1 dependency absent;native exit127 andcompiled exec wait32512,2,0,0
+second counted KVM pair,libzstd.so.1 staged atroot butindirect loader search stillfails;explicit /ld.so --library-path / resolves it,2,0,0

@@ -9,7 +9,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 6605,tick_cpu_dying,1,admitted,0,,,,
 6606,tick_shutdown,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 6607,tick_suspend_local,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
-6608,tick_resume_local,0,not_compiled,,types: error: checked NULL use: tick_resume_local: undefined pointer requires a defined source op,,,V
+6608,tick_resume_local,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 6609,tick_suspend,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 6610,tick_resume,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 6611,tick_init,1,admitted,0,,,,

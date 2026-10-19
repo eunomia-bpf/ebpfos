@@ -7,7 +7,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 12046,vma_pgtable_walk_begin,1,admitted,0,,,,
 12047,vma_pgtable_walk_end,1,admitted,0,,,,
 12048,__x64_sys_mincore,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
-12049,mincore_pte_range,0,not_compiled,,types: error: checked NULL use: mincore_pte_range: undefined pointer requires a defined source op,,,V
+12049,mincore_pte_range,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 12050,mincore_unmapped_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 12051,mincore_hugetlb,1,admitted,0,,,,
 12052,__mincore_unmapped_range,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",28,28,V
@@ -23,7 +23,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 12062,do_mlock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 12063,apply_vma_lock_flags,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 12064,mlock_fixup,1,rejected,-22,ownership: # must be referenced or trusted,154,154,U
-12065,mlock_pte_range,0,not_compiled,,types: error: checked NULL use: mlock_pte_range: undefined pointer requires a defined source oper,,,V
+12065,mlock_pte_range,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 12066,__x64_sys_mlock2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 12067,__x64_sys_munlock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 12068,__x64_sys_mlockall,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
@@ -53,7 +53,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 12092,__initstub__kmod_mmap__519_1619_init_admin_reserve4,1,admitted,0,,,,
 12093,__initstub__kmod_mmap__514_1598_init_user_reserve4,1,admitted,0,,,,
 12094,vma_set_page_prot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
-12095,__x64_sys_brk,0,not_compiled,,types: error: checked NULL use: __x64_sys_brk: undefined pointer requires a defined source operan,,,V
+12095,__x64_sys_brk,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 12096,check_brk_limits,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,16,16,V
 12097,mmap_write_unlock.13340,1,admitted,0,,,,
 12098,__get_unmapped_area,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC

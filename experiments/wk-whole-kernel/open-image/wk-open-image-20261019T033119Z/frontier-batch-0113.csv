@@ -23,7 +23,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 7260,buffer_subbuf_size_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
 7261,buffer_subbuf_size_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 7262,tracing_time_stamp_mode_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
-7263,tracing_single_release_tr,0,not_compiled,,types: error: checked NULL use: tracing_single_release_tr: undefined pointer requires a defined s,,,V
+7263,tracing_single_release_tr,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 7264,tracing_time_stamp_mode_show,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,51,51,V
 7265,tracing_clock_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 7266,tracing_clock_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
@@ -51,9 +51,9 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 7288,free_trace_iter_content,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,12,V
 7289,tracing_write_stub,1,admitted,0,,,,
 7290,tracing_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
-7291,tracing_release,0,not_compiled,,types: error: checked NULL use: tracing_release: undefined pointer requires a defined source oper,,,V
+7291,tracing_release,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 7292,tracing_reset_cpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
-7293,__tracing_open,0,not_compiled,,types: error: checked NULL use: __tracing_open: undefined pointer requires a defined source opera,,,V
+7293,__tracing_open,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 7294,tracing_iter_reset,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 7295,s_start.7590,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 7296,s_stop.7591,1,admitted,0,,,,

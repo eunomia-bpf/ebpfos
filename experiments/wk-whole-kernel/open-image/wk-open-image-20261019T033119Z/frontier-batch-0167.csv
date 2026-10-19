@@ -49,7 +49,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 10743,modify_user_hw_breakpoint_check,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
 10744,hw_breakpoint_parse,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 10745,bp_constraints_lock,1,rejected,-13,memory_bounds: access beyond BTF type bounds,15,15,V
-10746,toggle_bp_slot,0,not_compiled,,types: error: checked NULL use: toggle_bp_slot: undefined pointer requires a defined source opera,,,V
+10746,toggle_bp_slot,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 10747,__reserve_bp_slot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 10748,bp_constraints_unlock,1,rejected,-13,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",29,29,V
 10749,task_bp_pinned,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
@@ -61,5 +61,5 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 10755,dbg_release_bp_slot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 10756,register_perf_hw_breakpoint,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 10757,hw_breakpoint_is_used,1,admitted,0,,,,
-10758,init_hw_breakpoint,0,not_compiled,,types: error: checked NULL use: init_hw_breakpoint: undefined pointer requires a defined source o,,,V
+10758,init_hw_breakpoint,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 10759,hw_breakpoint_event_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

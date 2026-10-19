@@ -3,7 +3,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 10825,ct_kernel_enter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 10826,ct_kernel_enter_state,1,admitted,0,,,,
 10827,ct_idle_enter,1,admitted,0,,,,
-10828,ct_kernel_exit,0,not_compiled,,types: error: checked NULL use: ct_kernel_exit: undefined pointer requires a defined source opera,,,V
+10828,ct_kernel_exit,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 10829,ct_kernel_exit_state,1,admitted,0,,,,
 10830,ct_nmi_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 10831,ct_nmi_enter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
@@ -54,7 +54,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 10876,replace_page_cache_folio,1,rejected,-13,other: pointer store: stored value is untrusted or expired,33,33,V
 10877,read_cache_page_gfp,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,37,37,V
 10878,do_read_cache_page,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,31,V
-10879,do_read_cache_folio,0,not_compiled,,types: error: checked NULL use: do_read_cache_folio: undefined pointer requires a defined source ,,,V
+10879,do_read_cache_folio,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 10880,__filemap_get_folio_mpol,1,rejected,-13,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",57,57,V
 10881,filemap_add_folio,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 10882,folio_wait_bit_common,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

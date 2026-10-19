@@ -26,7 +26,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 221,perf_clear_dirty_counters,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,21,21,V
 222,perf_check_microcode,1,admitted,0,,,,
 223,arch_perf_update_userpage,1,admitted,0,,,,
-224,perf_callchain_kernel,0,not_compiled,,types: error: checked NULL use: perf_callchain_kernel: undefined pointer requires a defined sourc,,,V
+224,perf_callchain_kernel,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 225,perf_callchain_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
 226,perf_arch_instruction_pointer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
 227,perf_arch_guest_misc_flags,1,admitted,0,,,,

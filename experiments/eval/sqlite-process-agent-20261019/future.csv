@@ -1,0 +1,3 @@
+run,arm,pairs,CLI_jobs,selected_pairs,native_pairs,decision_scope
+counted-3,native,8,16,0,8,control
+counted-3,compiled,8,16,0,8,control

@@ -1,0 +1,2 @@
+control,tests,result,new_KVM_calls
+owned publisher actual local Git suite,8,"pass;includes checked census coalescing,foreign hunk preservation andstale-data refusal",0

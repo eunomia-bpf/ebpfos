@@ -1,0 +1,3 @@
+run,arm,CLI_jobs,scan_queries,indexed_queries,ordinary_cycles,ordinary_syscalls,errors
+counted-3,native,26,104,1300,2560,5120,0
+counted-3,compiled,26,104,1300,2560,5120,0

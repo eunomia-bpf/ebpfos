@@ -1,0 +1,2 @@
+image,sha256,matching_existing_images,restored_retired_derived_image,canonical_images_copied
+/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-process-agent-20261019T135043Z/restored-derived-image/bzImage,4822d9fa4783fecc8baa4e0321d28671fef3826ef89663912f81d99c36e8ad67,0,1,0

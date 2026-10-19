@@ -32,7 +32,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 11430,shmem_getattr,1,rejected,-22,ownership: # must be referenced or trusted,53,53,U
 11431,shmem_tmpfile,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,31,V
 11432,shmem_get_offset_ctx,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),29,29,V
-11433,shmem_get_link,0,not_compiled,,types: error: checked NULL use: shmem_get_link: undefined pointer requires a defined source opera,,,V
+11433,shmem_get_link,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 11434,shmem_setattr,1,rejected,-22,ownership: # must be referenced or trusted,104,104,U
 11435,shmem_reacct_size,1,rejected,-22,ownership: # must be referenced or trusted,42,42,U
 11436,shmem_put_link,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
@@ -54,9 +54,9 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 11452,shmem_parse_monolithic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 11453,shmem_get_tree,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 11454,shmem_reconfigure,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
-11455,shmem_fill_super,0,not_compiled,,types: error: checked NULL use: shmem_fill_super: undefined pointer requires a defined source ope,,,V
+11455,shmem_fill_super,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 11456,shmem_put_super,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
-11457,shmem_alloc_inode,0,not_compiled,,types: error: checked NULL use: shmem_alloc_inode: undefined pointer requires a defined source op,,,V
+11457,shmem_alloc_inode,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 11458,shmem_destroy_inode,1,rejected,-22,ownership: # must be referenced or trusted,33,33,U
 11459,shmem_free_in_core_inode,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,12,V
 11460,shmem_evict_inode,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,42,42,V

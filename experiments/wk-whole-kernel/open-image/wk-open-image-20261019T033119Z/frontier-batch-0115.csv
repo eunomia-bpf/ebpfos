@@ -23,7 +23,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 7388,trace_latency_header,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 7389,tracing_open_file_tr,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,40,40,V
 7390,tracing_release_file_tr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,10,V
-7391,tracing_single_release_file_tr,0,not_compiled,,types: error: checked NULL use: tracing_single_release_file_tr: undefined pointer requires a defi,,,V
+7391,tracing_single_release_file_tr,0,not_compiled,,types: checked NULL use: undefined pointer requires a defined source operand,,,V
 7392,trace_keep_overwrite,1,admitted,0,,,,
 7393,tracer_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
 7394,trace_adjust_address,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
