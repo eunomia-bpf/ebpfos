@@ -1,0 +1,18 @@
+function,compiled,own_body,complete_load,reason
+tsc_restore_sched_clock_state,1,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'sched_clock_stable' [5] section: -2
+knc_pmu_disable_event,1,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2
+p4_pmu_disable_event,1,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2
+p6_pmu_disable_event,1,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2
+disable_TSC,1,rejected,verifier_failure,calling kernel function native_save_fl is not allowed
+enable_lass,1,rejected,verifier_failure,calling kernel function native_save_fl is not allowed
+cr4_update_irqsoff,1,admitted,admitted,
+cr4_init,1,admitted,admitted,
+ap_starting,1,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'apic_ap_setup' [4] section: -2
+apic_is_x2apic_enabled,1,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'do_trace_read_msr' [13] section: -2
+unwind_deferred_request,1,rejected,verifier_failure,calling kernel function native_save_fl is not allowed
+kthread_unuse_mm,1,admitted,admitted,
+tracing_record_cmdline,1,admitted,admitted,
+perf_sample_event_took,1,admitted,admitted,
+__wrmsr_on_cpu,1,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'do_trace_write_msr' [26] section: -2
+get_therm_status,1,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'do_trace_read_msr' [23] section: -2
+set_power_ctl_ee_state,1,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'do_trace_read_msr' [16] section: -2

@@ -58,3 +58,9 @@ bounded distinct getgroups implementation result is unchanged. The next scoped
 class is the17 current runtime missing-registration refusals;no waiting on
 another lane or weakening an entry contract is a repair. Completed owned
 intermediates/raw retire after this analysis andits extracts are pushed.
+
+Publication:the pre-admission audit/shared tool builder is pushed in df61b10c1.
+Its expanded raw is packed intoresults/rt-text-class-20261019-01/completed.tar.gz
+with both real KVM pairs andall33 passing controls read back. Completed scratch
+andthe older pushed pipe raw retire;the actual native catalogue andactive
+compiler/SDK/images stay. [Retirement](text-class-20261019-01-data/retirement.csv).

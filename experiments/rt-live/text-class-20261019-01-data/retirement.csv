@@ -1,0 +1,6 @@
+kind,path,files,logical_bytes,archive_bytes,pushed_result
+build,.build/rt-signature-20261019-01/text-class/pipeline,167,12472661,0,df61b10c1
+build,.build/rt-signature-20261019-01/text-class/guarded,70,10793143,0,df61b10c1
+build,.build/rt-signature-20261019-01/text-class/audit-control,1,46448,0,df61b10c1
+old raw,results/rt-pipe-compiler-refresh-20261018-01,4972,22979864,0,e9685e23a/06a12da11
+expanded raw,results/rt-text-class-20261019-01,971,6060071,4728943,df61b10c1

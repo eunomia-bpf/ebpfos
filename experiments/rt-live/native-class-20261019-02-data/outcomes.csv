@@ -1,0 +1,18 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+4,tsc_restore_sched_clock_state,arch/x86/kernel,native,0,admission,libbpf: failed to find BTF for extern 'sched_clock_stable' [5] section: -2,source:missing_native_import,-2,
+1,knc_pmu_disable_event,arch/x86/events/intel,native,0,admission,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2,source:missing_native_import,-2,
+2,p4_pmu_disable_event,arch/x86/events/intel,native,0,admission,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2,source:missing_native_import,-2,
+3,p6_pmu_disable_event,arch/x86/events/intel,native,0,admission,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2,source:missing_native_import,-2,
+5,disable_TSC,arch/x86/kernel,native,0,admission,calling kernel function native_save_fl is not allowed,source:native_call_permission,-2,
+6,enable_lass,arch/x86/kernel/cpu,native,0,admission,calling kernel function native_save_fl is not allowed,source:native_call_permission,-2,
+7,cr4_update_irqsoff,arch/x86/kernel/cpu,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+8,cr4_init,arch/x86/kernel/cpu,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+9,ap_starting,arch/x86/kernel,native,0,admission,libbpf: failed to find BTF for extern 'apic_ap_setup' [4] section: -2,source:missing_native_import,-2,
+10,apic_is_x2apic_enabled,arch/x86/kernel/apic,native,0,admission,libbpf: failed to find BTF for extern 'do_trace_read_msr' [13] section: -2,source:missing_native_import,-2,
+12,unwind_deferred_request,kernel/unwind,native,0,admission,calling kernel function native_save_fl is not allowed,source:native_call_permission,-2,
+11,kthread_unuse_mm,kernel,emitted,0,program_load,sleepable global function kthread_unuse_mm() called in non-sleepable prog,program_load:program_context,-22,candidate1.verifier.gz
+13,tracing_record_cmdline,kernel/trace,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+14,perf_sample_event_took,kernel/events,emitted,1,linked,linked,linked,0,
+15,__wrmsr_on_cpu,arch/x86/lib,native,0,admission,libbpf: failed to find BTF for extern 'do_trace_write_msr' [26] section: -2,source:missing_native_import,-2,
+16,get_therm_status,drivers/thermal/intel,native,0,admission,libbpf: failed to find BTF for extern 'do_trace_read_msr' [23] section: -2,source:missing_native_import,-2,
+17,set_power_ctl_ee_state,drivers/cpufreq,native,0,admission,libbpf: failed to find BTF for extern 'do_trace_read_msr' [16] section: -2,source:missing_native_import,-2,
