@@ -29,6 +29,7 @@ static int sqlite_cli;
 static int retire_views;
 static int open_retry;
 static int live_offers;
+static int late_offer;
 static int live_producer=-1;
 static int boundary(void){int rc=pthread_barrier_wait(worker_boundary);return rc&&rc!=PTHREAD_BARRIER_SERIAL_THREAD;}
 static uint64_t now(void){struct timespec t;if(clock_gettime(CLOCK_MONOTONIC_RAW,&t))_exit(80);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
@@ -260,9 +261,42 @@ static int threaded_worker(unsigned group,int backing,struct shared *state,struc
  void *result=NULL;if(pthread_join(thread,&result))return 94;errors+=(int)(intptr_t)result;
  fclose(out);pthread_barrier_destroy(&barrier);worker_boundary=NULL;return errors;
 }
+/* Test coordination only: wait for the producer's ordinary flushed command
+ * replies before consuming its queued offer. No timeout shortening or injected
+ * return value;the real named offer must time out first. */
+static int late_receive(struct rt_cooperative_views *root,int backing,int compiled,unsigned *index){
+ FILE *out=fopen("/output/late-offer.csv","w");if(!out)return 99;
+ fputs("check,exercised,rc,expected,errors\n",out);int errors=0;
+#define LATE_CHECK(label,value,wanted) do{int rt_actual=(value),rt_expected=(wanted),rt_bad=rt_actual!=rt_expected;fprintf(out,"%s,%d,%d,%d,%d\n",label,compiled,rt_actual,rt_expected,rt_bad);fflush(out);errors+=rt_bad;}while(0)
+ if(compiled){
+  unsigned replies=0;for(unsigned attempt=0;attempt<30000;++attempt){
+   FILE *journal=fopen("/output/session-0/commands.jsonl","r");replies=0;
+   if(journal){int c;while((c=fgetc(journal))!=EOF)replies+=c=='\n';fclose(journal);}
+   if(replies>=13)break;usleep(1000);
+  }
+  LATE_CHECK("producer-finished-retirement-and-fd-reuse",replies>=13?0:-ETIMEDOUT,0);
+  int received=rt_cooperative_receive(root,index);
+  LATE_CHECK("late-receipt-loses-ack-only",received,-EPIPE);
+  LATE_CHECK("received-capability-appended",root->count==4&&*index==3?0:-EBADF,0);
+  if(errors){fclose(out);return 99;}
+  int rc=rt_cooperative_begin(root,*index);LATE_CHECK("late-view-selects",rc,0);if(rc){fclose(out);return 99;}
+ }
+ unsigned char expected=0;if(pread(backing,&expected,1,4096)!=1){fclose(out);return 99;}
+ void *alias=mmap(NULL,4096,PROT_READ,MAP_SHARED,backing,4096);
+ LATE_CHECK("original-policy-maps",alias==MAP_FAILED?-errno:0,0);
+ if(alias==MAP_FAILED){fclose(out);return 99;}
+ struct rusage before={},after={};getrusage(RUSAGE_SELF,&before);getrusage(RUSAGE_SELF,&after);
+ getrusage(RUSAGE_SELF,&before);unsigned char actual=*(volatile unsigned char*)alias;getrusage(RUSAGE_SELF,&after);
+ LATE_CHECK("correct-original-policy-fault",after.ru_minflt-before.ru_minflt,1);
+ LATE_CHECK("shared-file-byte",actual==expected?0:-EIO,0);
+ LATE_CHECK("late-mapping-released",munmap(alias,4096)?-errno:0,0);
+ LATE_CHECK("late-trial-restores-native",compiled?rt_cooperative_finish(root,0):0,0);
+ fclose(out);return errors?99:0;
+#undef LATE_CHECK
+}
 int main(int argc,char **argv){
- if(argc<2||argc>8)return 2;int worker_threads=0;
- for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else if(!strcmp(argv[i],"--sqlite-cli"))sqlite_cli=1;else if(!strcmp(argv[i],"--retire-views"))retire_views=1;else if(!strcmp(argv[i],"--open-retry"))open_retry=1;else if(!strcmp(argv[i],"--live-offers"))live_offers=1;else return 2;}
+ if(argc<2||argc>9)return 2;int worker_threads=0;
+ for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else if(!strcmp(argv[i],"--sqlite-cli"))sqlite_cli=1;else if(!strcmp(argv[i],"--retire-views"))retire_views=1;else if(!strcmp(argv[i],"--open-retry"))open_retry=1;else if(!strcmp(argv[i],"--live-offers"))live_offers=1;else if(!strcmp(argv[i],"--late-offer"))late_offer=live_offers=1;else return 2;}
  if(sqlite_cli&&worker_threads)return 2; /* fork/exec from a single-threaded owner */
  if(retire_views&&!sqlite_cli)return 2;
  if(live_offers&&(!sqlite_cli||worker_threads))return 2;
@@ -281,8 +315,9 @@ int main(int argc,char **argv){
    const char *text=getenv("RT_WORKLOAD_READY_FD");char *end=NULL;errno=0;long fd=text?strtol(text,&end,10):-1;int64_t pid=getpid();
    if(!text||errno||end==text||*end||fd<0||fd>INT_MAX||rt_view_write(fd,&pid,sizeof(pid))||close(fd))return 99;
   }
+  unsigned delayed=3;if(late_offer&&late_receive(&root,backing,compiled,&delayed))return 99;
   for(unsigned offer=0;offer<2;++offer){
-   unsigned index=0;if(compiled&&(rt_cooperative_receive(&root,&index)||index!=3+offer))return 99;
+   unsigned index=late_offer?(offer?2:delayed):0;if(!late_offer&&compiled&&(rt_cooperative_receive(&root,&index)||index!=3+offer))return 99;
    for(unsigned g=0;g<2;++g){
     struct rt_cooperative_transfer transfer={};
     if(token(channels[g].command[1],'I'))return 99;
@@ -291,7 +326,7 @@ int main(int argc,char **argv){
    }
   }
   // The producer retires its candidates before releasing application batches.
-  if(compiled){unsigned index=0;if(rt_cooperative_receive(&root,&index)||index!=5||root.descriptors[index]!=-1||rt_cooperative_close(&root))return 99;}
+  if(compiled){unsigned index=0;if((!late_offer&&(rt_cooperative_receive(&root,&index)||index!=5||root.descriptors[index]!=-1))||rt_cooperative_close(&root))return 99;}
   for(unsigned g=0;g<2;++g){close(channels[g].delegation[1]);close(channels[g].acknowledgement[0]);}close(live_producer);
  }
  FILE *pairs=fopen("/output/pairs.csv","w");if(!pairs)return 7;fprintf(pairs,"block,cell,sequence,begin_ns,end_ns,makespan_ns,overlap_ns,errors\n");unsigned sequence=0,errors=0;uint64_t checksums[2]={};

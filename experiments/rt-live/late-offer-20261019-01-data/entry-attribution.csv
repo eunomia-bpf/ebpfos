@@ -1,0 +1,29 @@
+kind,group,session,function,version,tgid,pid,calls
+CLI including loader,0,0,__x64_sys_munmap,2,70,70,8
+CLI including loader,0,0,__x64_sys_munmap,3,69,69,8
+CLI including loader,1,0,__x64_sys_munmap,3,73,73,100
+root,,0,__x64_sys_mmap,2,60,60,22
+worker,0,0,__x64_sys_munmap,1,62,62,6
+worker,0,0,__x64_sys_munmap,2,62,62,6
+CLI including loader,0,0,__x64_sys_munmap,2,72,72,8
+CLI including loader,0,0,__x64_sys_mmap,2,70,70,42
+CLI including loader,1,0,__x64_sys_munmap,3,68,68,100
+CLI including loader,0,0,__x64_sys_mmap,2,72,72,42
+CLI including loader,0,0,__x64_sys_mmap,3,74,74,42
+CLI including loader,1,0,__x64_sys_mmap,3,73,73,134
+CLI including loader,1,0,__x64_sys_mmap,2,71,71,134
+CLI including loader,1,0,__x64_sys_munmap,2,71,71,100
+CLI including loader,1,0,__x64_sys_munmap,2,75,75,100
+CLI including loader,1,0,__x64_sys_mmap,3,68,68,134
+worker,1,0,__x64_sys_munmap,1,63,63,6
+worker,1,0,__x64_sys_mmap,2,63,63,6
+CLI including loader,0,0,__x64_sys_mmap,3,69,69,42
+root,,0,__x64_sys_munmap,3,60,60,1
+worker,0,0,__x64_sys_mmap,1,62,62,6
+worker,1,0,__x64_sys_mmap,1,63,63,6
+CLI including loader,0,0,__x64_sys_munmap,3,74,74,8
+CLI including loader,1,0,__x64_sys_mmap,2,75,75,134
+worker,1,0,__x64_sys_munmap,2,63,63,6
+root,,0,__x64_sys_mmap,3,60,60,1
+root,,0,__x64_sys_munmap,2,60,60,2
+worker,0,0,__x64_sys_mmap,2,62,62,6

@@ -10,6 +10,7 @@
 class RtLinkWorkload {
  pid_t child=0;std::string output,directory,expected;bool compare_output=false;
  int view_channel=-1,view_ack=-1;unsigned offered_views=0;
+ std::vector<int> offer_pins;
  llvm::json::Object reap(const std::string &op,bool terminate=false){
   if(!child)return llvm::json::Object{{"op",op},{"errno",-ENOENT}};
   if(terminate)kill(-child,SIGKILL);
@@ -18,8 +19,11 @@ class RtLinkWorkload {
   auto record=[&](const char *event,pid_t pid,int value,int error){lifecycle<<event<<','<<pid<<','<<value<<','<<error<<'\n';lifecycle.flush();};
   record("leader-reaped",child,status,waited==child?0:errno);
   auto drain=rt_workload_drain(child,waited!=child||!WIFEXITED(status)||WEXITSTATUS(status),record);
+  unsigned released=0;
+  if(drain.complete){released=offer_pins.size();for(int fd:offer_pins)::close(fd);offer_pins.clear();}
   bool ok=waited==child&&WIFEXITED(status)&&!WEXITSTATUS(status)&&drain.complete&&!drain.failed;
   auto result=llvm::json::Object{{"op",op},{"errno",ok?0:-ECHILD},{"pid",int64_t(child)},{"wait_status",status},{"children_drained",drain.complete},{"stdout",output}};
+  result["released_offer_leases"]=int64_t(released);result["retained_offer_leases"]=int64_t(offer_pins.size());
   if(compare_output&&drain.complete){
    std::ifstream actual(output,std::ios::binary);
    std::string bytes((std::istreambuf_iterator<char>(actual)),{});
@@ -34,9 +38,15 @@ class RtLinkWorkload {
  }
 public:
  llvm::json::Object offer_view(int descriptor){
-  auto result=llvm::json::Object{{"op","offer_view"},{"errno",0},{"pid",int64_t(child)},{"delivered",false},{"acknowledged",false}};
+  auto result=llvm::json::Object{{"op","offer_view"},{"errno",0},{"pid",int64_t(child)},{"delivered",false},{"acknowledged",false},{"retained_offer_leases",int64_t(offer_pins.size())}};
   if(!child||view_channel<0){result["errno"]=-ENOTCONN;return result;}
-  int error=rt_view_send(view_channel,descriptor);
+  // The pipe carries an fd number, not a file reference. A receiver may read
+  // it after timeout, rollback and fd reuse. Keep a private CLOEXEC lease from
+  // before publication through acknowledgement, or through complete task drain.
+  int pin=descriptor<0?-1:fcntl(descriptor,F_DUPFD_CLOEXEC,0);
+  if(descriptor>=0&&pin<0){result["errno"]=-errno;return result;}
+  if(pin>=0)offer_pins.push_back(pin);
+  int error=rt_view_send(view_channel,pin);
   if(!error){
    result["delivered"]=true;pollfd wait{view_ack,POLLIN,0};int ready;
    do{ready=poll(&wait,1,10000);}while(ready<0&&errno==EINTR);
@@ -46,10 +56,12 @@ public:
    else if(count!=sizeof(ack)||ack.error>0||(!ack.error&&ack.index!=offered_views))error=-EPROTO;
    else if(ack.error)error=ack.error;
    else{result["acknowledged"]=true;result["view_index"]=int64_t(offered_views++);}
-   // A lost reply leaves worker ownership uncertain. Close this channel so a
-   // later handoff cannot be mistaken for the missing acknowledgement.
-   if(error){::close(view_channel);::close(view_ack);view_channel=view_ack=-1;}
   }
+  // A lost reply leaves worker ownership uncertain. Close this channel so a
+  // later handoff cannot be mistaken for the missing acknowledgement.
+  if(error){::close(view_channel);::close(view_ack);view_channel=view_ack=-1;}
+  else if(pin>=0){::close(pin);offer_pins.pop_back();}
+  result["retained_offer_leases"]=int64_t(offer_pins.size());
   result["errno"]=error;return result;
  }
  bool active()const{return child!=0;}
@@ -58,12 +70,13 @@ public:
   if(!child)return llvm::json::Object{{"op","job_status"},{"errno",-ENOENT}};
   siginfo_t info{};int rc;do{rc=waitid(P_PID,child,&info,WEXITED|WNOHANG|WNOWAIT);}while(rc<0&&errno==EINTR);
   timespec now{};clock_gettime(CLOCK_MONOTONIC_RAW,&now);
-  return llvm::json::Object{{"op","job_status"},{"errno",rc?-errno:0},{"pid",int64_t(child)},{"running",!rc&&!info.si_pid},{"checked_ns",int64_t(now.tv_sec)*1000000000+now.tv_nsec}};
+  return llvm::json::Object{{"op","job_status"},{"errno",rc?-errno:0},{"pid",int64_t(child)},{"running",!rc&&!info.si_pid},{"checked_ns",int64_t(now.tv_sec)*1000000000+now.tv_nsec},{"retained_offer_leases",int64_t(offer_pins.size())}};
  }
  llvm::json::Object start(const llvm::json::Object &command,const std::string &where,bool background,const std::vector<int> *views=nullptr){
   std::string op=background?"spawn":"exec";
   auto failure=[&](int error){return llvm::json::Object{{"op",op},{"errno",error}};};
   if(active())return failure(-EBUSY);
+  if(!offer_pins.empty())return failure(-EOWNERDEAD);
   if(command.get("inherit_views")&&!views)return failure(-EINVAL);
   if(command.get("view_channel")&&(!command.getBoolean("view_channel")||!views||!background))return failure(-EINVAL);
   bool channel=command.getBoolean("view_channel").value_or(false);
@@ -125,7 +138,7 @@ public:
   if(!background)return reap(op);
   return llvm::json::Object{{"op",op},{"errno",0},{"pid",int64_t(child)},{"ready",ready},{"view_channel",channel},{"children_drained",false},{"stdout",output}};
  }
- int finish(){if(!active())return 0;auto result=join();return result.getInteger("errno").value_or(-EIO);}
+ int finish(){if(!active())return offer_pins.empty()?0:-EOWNERDEAD;auto result=join();return result.getInteger("errno").value_or(-EIO);}
 };
 // Keep the synchronous global and existing clients on the same implementation.
 static llvm::json::Object rt_link_exec(const llvm::json::Object &command,const std::string &directory){

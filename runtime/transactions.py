@@ -3,7 +3,7 @@ import json
 
 def check_replies(commands,replies,*,require_bindings=False,scope="global"):
  if len(replies)!=len(commands):raise RuntimeError('missing named command reply')
- selected={};history=[];pending=False;recoveries=0;job=None;versions={};job_channel=False;job_views=0;retired=set()
+ selected={};history=[];pending=False;recoveries=0;job=None;versions={};job_channel=False;job_views=0;retired=set();offer_leases=None;uncertain_views=[]
  def check_view(position,view):
   if type(position)is not int or position<0 or position>len(history)or view.get('history')!=position:
    raise RuntimeError('invalid inherited view history')
@@ -44,6 +44,23 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
      check_view(position,view)
    elif 'inherit_views'in command and reply.get('pid'):
     raise RuntimeError('missing inherited view receipt')
+  if 'retained_offer_leases'in reply:
+   count=reply['retained_offer_leases']
+   if type(count)is not int or count<0:raise RuntimeError('invalid retained offer lease count')
+   if op=='offer_view':
+    before_leases=offer_leases or 0
+    if not before_leases<=count<=before_leases+1:raise RuntimeError('offer lost an unacknowledged source lease')
+    position=command.get('history')
+    if reply.get('delivered')and reply.get('errno')and type(position)is int and 0<=position<=len(history):
+     bound=selected if position==len(history)else history[position]
+     if bound and count!=before_leases+1:raise RuntimeError('failed delivered offer lost source lease')
+    if not reply.get('errno')and count!=before_leases:raise RuntimeError('acknowledged offer retained source lease')
+   elif op in ['join','exec','spawn']and reply.get('children_drained')is True:
+    if count or reply.get('released_offer_leases')!=(offer_leases or 0):raise RuntimeError('drained workload did not release source leases')
+   elif offer_leases is not None and count!=offer_leases:raise RuntimeError('source lease changed before workload drain')
+   offer_leases=count
+  elif offer_leases is not None and op in ['offer_view','join','job_status']and reply.get('pid'):
+   raise RuntimeError('missing offer lease receipt')
   if op=='offer_view':
    if scope!='task':
     if reply.get('errno')!=-95:raise RuntimeError('view handoff allowed outside task scope')
@@ -54,6 +71,11 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
     if type(reply.get('view_index'))is not int or reply['view_index']!=job_views:raise RuntimeError('worker view index differs')
     check_view(command.get('history'),reply.get('offered_view',{}));job_views+=1
    elif reply.get('acknowledged')or 'offered_view'in reply:raise RuntimeError('failed handoff claimed ownership')
+   elif reply.get('delivered'):
+    position=command.get('history')
+    if pending or job!=reply.get('pid')or type(position)is not int or not 0<=position<=len(history):raise RuntimeError('invalid uncertain offer history')
+    bound=selected if position==len(history)else history[position]
+    uncertain_views.append(dict(pid=job,bindings=[dict(function=n,candidate=c,version=versions[(n,c)])for n,c in bound.items()]))
    continue
   if op in ['spawn','join','job_status']:
    if scope!='task':
@@ -172,4 +194,4 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
      if name not in choices or actual.get(name)!=choices[name]:raise RuntimeError('requested resident candidate was not selected')
  if job is not None:raise RuntimeError("run ends with unjoined workload")
  if pending:raise RuntimeError("run ends with pending recovery")
- return dict(commands=len(replies),history_depth=len(history),active=selected,pending_recoveries=recoveries)
+ return dict(commands=len(replies),history_depth=len(history),active=selected,pending_recoveries=recoveries,uncertain_workload_views=uncertain_views)

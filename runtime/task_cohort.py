@@ -63,6 +63,16 @@ def checked_tables(directory):
                 active={r['function']:str(r['version'])if 'version'in r else None for r in reply['bindings']};selected.update(active)
                 verified.update(r['function']for r in reply.get('functions',[])
                                 if r.get('stage')=='current_image_verified'and r.get('applied')and not r['errno'])
+        # A lost ACK establishes no selection. A delivered capability can
+        # nevertheless be imported later. Permit its checked source version as
+        # possible ancestry attribution; only positive entry counters earn credit.
+        for offered in receipt['uncertain_workload_views']:
+            allowed=executing.get((session,offered['pid']))
+            if allowed is None:raise RuntimeError('uncertain offer has no workload')
+            for binding in offered['bindings']:
+                previous=allowed.get(binding['function'],set())
+                if not isinstance(previous,set):previous={previous}
+                allowed[binding['function']]=previous|{str(binding['version'])}
         if len(started)!=1:cooperative[session]=set()
         commands+=len(sequence)
     assert selected==names and names<=verified

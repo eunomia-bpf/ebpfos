@@ -1,0 +1,3 @@
+run,pid,delivered,acknowledged,offer_errno,retained_until_drain,released_after_drain
+observed,60,True,False,-110,1,1
+bare,60,True,False,-110,1,1

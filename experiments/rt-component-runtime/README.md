@@ -3548,3 +3548,27 @@ serialized producer and consumer; copied owners and pending trials refuse before
 sending/receiving. These cold operations introduce no component-call instruction,
 lookup or lock. The ordinary named `offer_view` remains the controller entry.
 [KVM application evidence](../rt-live/live-delegation-20261019-01-analysis.md).
+
+Named `offer_view` pins the source descriptor before publishing its number to
+an already running workload. A successful matching acknowledgement releases
+that private CLOEXEC lease. On send/acknowledgement failure or the real10-second
+acknowledgement timeout, the channel closes and the source lease remains until
+`join` drains the complete owned process tree, including adopted descendants.
+Controller `unlink`, `commit` and candidate `retire` can proceed meanwhile:
+a queued late receiver still imports the original capability, even if the
+controller's ordinary fd number was closed and reused. Late acknowledgement
+failure does not select a view or undo an already imported receiving lease.
+`offer_view`/`job_status` report `retained_offer_leases`; completed workload
+receipts also report `released_offer_leases`. An incomplete drain retains its
+pins and refuses a subsequent start. Historical receipts without these fields
+remain readable;new receipts are checked for premature release and drain leaks.
+
+The same `tools/rt.py run --plan PLAN --work WORK --out OUT --guest-jobs 1`
+entry point runs the bounded regression. Generate its data with
+`python3 experiments/rt-live/sqlite-named/plan.py --late-offer --blocks 1`
+and the existing required image/controller/manager/application/catalogue/CLI
+arguments. The fixture waits for ordinary flushed named replies, consumes the
+queued offer after producer retirement/reload, trials the original policy,
+then delegates original/eager views to both persistent SQLite groups.
+There is no timeout override or new call-path operation.
+[Old/fixed KVM comparison](../rt-live/late-offer-20261019-01-analysis.md).
