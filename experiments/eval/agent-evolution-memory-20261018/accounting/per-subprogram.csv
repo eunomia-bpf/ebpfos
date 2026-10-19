@@ -1,0 +1,15 @@
+id,function,global_subprogram,symbol_bytes,verdict,instruction,complete_load_admitted
+1,__x64_sys_getgroups.bounded.group1,0,120,not separately named,,1
+1,__x64_sys_getgroups.bounded.callback,0,856,not separately named,,1
+1,__x64_sys_getgroups,1,128,admitted,,1
+1,__ebpfos_read_32_a4,0,40,admitted,,1
+1,__ebpfos_read_64_a8,0,40,admitted,,1
+1,__wk_load_test,1,32,not separately named,,1
+2,__x64_sys_getgroups.bounded.group2,0,120,not separately named,,1
+2,__x64_sys_getgroups.bounded.callback,0,1440,not separately named,,1
+2,__x64_sys_getgroups.bounded.group1,0,120,not separately named,,1
+2,__x64_sys_getgroups,1,136,admitted,,1
+2,component_convert_gid,1,48,admitted,,1
+2,__ebpfos_read_32_a4,0,40,admitted,,1
+2,__ebpfos_read_64_a8,0,40,admitted,,1
+2,__wk_load_test,1,32,not separately named,,1

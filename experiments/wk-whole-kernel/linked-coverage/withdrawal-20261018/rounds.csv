@@ -1,0 +1,4 @@
+before_reference,after_reference,before_linked,after_linked,linked_gained,linked_lost,before_witnessed,after_witnessed,witnesses_gained,witnesses_lost
+0d3219f67,fdcf6003f,3526,3536,10,0,260,260,0,0
+825bcd7dc,0d3219f67,3572,3526,0,46,274,260,0,14
+02c936ace,825bcd7dc,3568,3572,4,0,271,274,3,0

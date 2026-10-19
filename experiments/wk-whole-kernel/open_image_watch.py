@@ -20,6 +20,8 @@ def write_packed(path,value):
 # These receipt/scheduling modules do not lower source,prepare load objects or
 # execute verification. Their edits must not create another compiler epoch.
 REPORTING_ONLY=frozenset({'experiments/wk-whole-kernel/linked_coverage.py',
+    'experiments/wk-whole-kernel/headline_changes.py',
+    'experiments/wk-whole-kernel/headline_attribution.py',
     'experiments/wk-whole-kernel/report.py',
     'experiments/wk-whole-kernel/checkpoint_delta.py',
     'experiments/wk-whole-kernel/hint_triage.py',

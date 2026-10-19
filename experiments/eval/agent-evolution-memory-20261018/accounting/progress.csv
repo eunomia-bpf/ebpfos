@@ -1,0 +1,2 @@
+component,stage,status,KVM_boots,application_speedup
+__x64_sys_getgroups,corrected entry preparation,two real body loads pass;both entries prepared;application reader pending,1,unmeasured

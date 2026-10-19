@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-context-readmission-20261018T230626Z,pushed readmission build; derived inputs and actual KVM outputs retained compressed,357,23752704,"allocated path bytes,not unique storage or net reclamation"

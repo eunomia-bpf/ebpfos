@@ -1,0 +1,6 @@
+interface,available,evidence,source,scope
+external kernel-module call harness,0,# CONFIG_MODULES is not set,/workspaces/canonical/wk-live-20261017/runtime358/image/.config,configuration inspection only;no module build/load attempted
+declared native boundary: is_mergeable_anon_vma,0,no exact name in this selected definition,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,selected definition only;not a query of every kernel registration
+declared native boundary: can_vma_merge_left,0,no exact name in this selected definition,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,selected definition only;not a query of every kernel registration
+declared native boundary: can_vma_merge_right,0,no exact name in this selected definition,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,selected definition only;not a query of every kernel registration
+declared native boundary: ktime_get_raw_fast_ns,1,"NATIVE_FUNCTION(""ktime_get_raw_fast_ns"", ""ktime_get_raw_fast_ns"", ""KF_DESTRUCTIVE"")",/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,selected definition only;not a query of every kernel registration

@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from publication import locked,submit_locked
 from scheduler_kinds import kind
+from headline_changes import published_history,recent_changes,status_line as headline_change_line
 
 OUT=ROOT/'experiments/wk-whole-kernel/linked-coverage'
 RAW=ROOT/'results/wk-open-image-20261017T055349Z'
@@ -839,9 +840,12 @@ def link_gap_summary(ledger):
 
 def render(data):
     OUT.mkdir(exist_ok=True);paths=[]
+    history=published_history(ROOT)
+    changes=recent_changes(data['ledger'],data['sources'],data['context_withdrawals'],history)
+    data['headline_changes']=changes
     retained={r['function']for r in data['ledger']}
     unresolved={r['function']for r in data['context_withdrawals']}-retained
-    context_line=('Context tightening: **'+str(len(unresolved))+' historical linked names withheld pending fresh body/entry readmission** '
+    context_line=('P/SC context tightening, WK recount: **'+str(len(unresolved))+' historical linked names withheld pending fresh body/entry readmission** '
         '([source receipts](linked-coverage/context-receipts-withheld.csv));this is an eligibility withdrawal,not '+str(len(unresolved))+' newly observed verifier rejections.\n\n')if unresolved else''
     for cohort,records in data['normalizations'].items():
         folder=OUT/'source-cohorts'/cohort;folder.mkdir(parents=True,exist_ok=True)
@@ -852,6 +856,12 @@ def render(data):
     total,scheduler,vfs,busybox=data['scopes'];rt=data['sources'][0];added=total['other_lane_unique_additions'];kinds=Counter(r['kind']for r in data['delta']if r['scheduler'])
     logic=kinds['scheduler logic and initialization'];wrappers=kinds['trace-forwarding wrappers']
     raw=raw_directory()
+    for name,key in [('headline-rounds','rounds'),('headline-changes','events'),('headline-loss-causes','losses')]:
+        p=OUT/(name+'.csv');write(p,changes[key]);paths.append(p)
+    (raw/'headline-change-inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+        ledger=data['ledger'],sources=data['sources'],withdrawals=data['context_withdrawals'],
+        history=history),sort_keys=True).encode(),mtime=0))
+    (raw/'headline-change-reader.py.gz').write_bytes(gzip.compress((Path(__file__).parent/'headline_changes.py').read_bytes(),mtime=0))
     gap_paths,gap_counts=render_scheduler_gap(data,raw);paths.extend(gap_paths)
     link_gap=link_gap_summary(data['ledger'])
     for name,key in [('link-gap-functions','functions'),('link-gap-classes','classes'),('link-gap-reasons','reasons'),('link-gap-caller-coverage','caller_coverage')]:
@@ -880,6 +890,8 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
 [Host regression controls](controls.csv) preserve the frozen RT2230/U32/P9 union and canonical scheduler ownership,then refuse duplicate names,partial rollback and a changed decoded target. These perform no KVM execution. The [component controls](component-controls.csv) retain two actual compiled exports/960 calls each,then refuse a substituted native-control PID,a changed count or a missing graph release. Their three host test methods pass;raw:`results/wk-open-image-20261017T055349Z/linked-component-tests.json.gz`. The [scheduler join controls](scheduler-controls.csv) retain the frozen RT-only390/86 versus full-union387/83 gap and restore the former on receipt withdrawal. Its four earlier host test methods pass;raw:`results/wk-open-image-20261017T055349Z/scheduler-link-gap-tests.json.gz`. No compiler/verifier verdict changes.
 '''
     analysis+='\n\n'+context_line.replace('linked-coverage/context-receipts-withheld.csv','context-receipts-withheld.csv')
+    analysis+='\n\n'+headline_change_line(changes).replace('linked-coverage/headline-rounds.csv','headline-rounds.csv')
+    analysis+='[Every named gain/loss](headline-changes.csv) and[loss causes/lanes](headline-loss-causes.csv) retain link and witness sets separately. Identical refreshes preserve the last distinct published value;equal totals do not hide churn. Context withdrawals are eligibility recounts,not claims of a newly executed unlink. Inputs/reader are compressed beside the current census as `headline-change-inputs.json.gz` and`headline-change-reader.py.gz`. No compiler/KVM calls are added.\n'
     analysis+='''\n\n[RT frozen offer outcomes andcurrent named links](link-gap-classes.csv) retain distinct scopes. The [1,735-name intake](../../rt-live/link-gap-analysis.md) originally linked394,with709 entry checks,338 missing native entries and294 runtime refusals. The [named join](link-gap-functions.csv) removes later checked links from the remaining gap without rewriting the original outcome. [Remaining normalized reasons](link-gap-reasons.csv) rank cause alone;no idiom cross-product is used. Missing-native-entry bodies remain separate. [RT static caller connections](link-gap-caller-coverage.csv) count7 names withlinked direct callers;inlined-body retention andexecution remain unestablished,andthese connections receive no independent link credit. This bookkeeping neither runs KVM norchanges an admission/refusal. Raw:`'''+str(raw.relative_to(ROOT))+'''/link-gap-current-join.json.gz`.
 
 The October18 refresh encountered a checked live CSV before its source analysis existed,stopping all cohort updates. `cohort_run` now records the incomplete analysis as pending while collecting the unrelated completed cohorts. The [regression control](link-gap-refresh-controls.csv) repeats this real collection with that analysis missing andretains the RT cohort. The original traceback andobserved host result are compressed under the current census raw root as `link-gap-missing-analysis-error.txt.gz` and`link-gap-refresh-controls.json.gz`. These are host reporting diagnostics,not a new KVM oradmission result.\n'''
@@ -893,6 +905,7 @@ The October18 refresh encountered a checked live CSV before its source analysis 
     representative=[v for v in total_scope['per_call_cost_against_native'].split('; ')if v.startswith(('PID getter ','fsync task-view '))]
     cost='; '.join(representative)+'; binding unmeasured'if representative else total_scope['per_call_cost_against_native']
     table=marker+f'\n\n**Whole image: {total_scope["linked_in_place"]:,}/{total_scope["denominator"]:,} functions linked in place.** ≥{total_scope["observed_compiled_entries"]} witnessed at real entry across waves. Cost: {cost}. [All scoped costs](linked-coverage/scopes.csv).\n\nSecondary cuts (intersections of the whole-image union):\n\n| Scope | Linked in place | Running at real entry | Per-call cost against native |\n|---|---:|---|---|\n'
+    table=table.replace('\n\nSecondary cuts','\n\n'+headline_change_line(changes)+'Secondary cuts',1)
     gap={r['cause']:r for r in link_gap['classes']}
     argument_zero=next((r['remaining_unlinked']for r in link_gap['reasons']if r['reason']=='native-entry: emitted_native_contract_argument_0'),0)
     callers=link_gap['caller_coverage'][0]['with_static_linked_direct_caller']
@@ -938,10 +951,11 @@ def refresh(commit=False):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--watch',action='store_true');p.add_argument('--commit',action='store_true');a=p.parse_args()
-    source=Path(__file__).stat();loaded=(source.st_mtime_ns,source.st_size)
+    readers=[Path(__file__),Path(__file__).with_name('headline_changes.py')]
+    def reader_version():return tuple((p.stat().st_mtime_ns,p.stat().st_size)for p in readers)
+    loaded=reader_version()
     while True:
-        source=Path(__file__).stat()
-        if a.watch and (source.st_mtime_ns,source.st_size)!=loaded:
+        if a.watch and reader_version()!=loaded:
             # A resident old reader must not undo newly supported lane receipts.
             # Refreshes have completed and released the publication lock here.
             os.execv(sys.executable,sys.orig_argv)

@@ -47,6 +47,8 @@ class Cadence(unittest.TestCase):
            row('experiments/wk-whole-kernel/checkpoint_delta.py',b'receipt-comparison')+
            row('experiments/wk-whole-kernel/object_closure.py',b'closure-reader')+
            row('experiments/wk-whole-kernel/full_detail.py',b'completed-data-reader')+
+           row('experiments/wk-whole-kernel/headline_changes.py',b'named-headline-delta-reader')+
+           row('experiments/wk-whole-kernel/headline_attribution.py',b'frozen-withdrawal-reader')+
            row('experiments/wk-whole-kernel/context_readmission.py',b'scoped-shared-pipeline-caller')+
            row('experiments/wk-whole-kernel/retire_open_intermediates.py',b'published-data-cleanup')+
            row('experiments/wk-whole-kernel/test_linked_coverage.py',b'test'))

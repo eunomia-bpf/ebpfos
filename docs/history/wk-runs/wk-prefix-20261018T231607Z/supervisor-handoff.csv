@@ -1,0 +1,2 @@
+previous_supervisor_pid,new_supervisor_pid,controller_still_active,adopted_original_epoch,epoch_started_unix,next_earliest_refresh_UTC,new_original_compiles,new_KVM_calls,compiler_rule_changes_still_invalidate
+1733097,2046714,False,results/wk-open-image-20261018T152115Z,1792336875.2463372,2026-10-19 03:21:15,0,0,True

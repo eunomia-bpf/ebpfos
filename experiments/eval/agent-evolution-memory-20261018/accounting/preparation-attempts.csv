@@ -1,0 +1,5 @@
+attempt,function,status,reason,object,original_source_compiles,new_KVM_calls,scope
+initial,__x64_sys_getgroups,emitted,,/workspaces/repository/.build/wk-whole-kernel/wk-agent-accounting-20261019T001555Z/source/entry/1/component/component.o,2,0,host entry preparation;initial duplicate-name cleanup deletes the other active version
+initial,__x64_sys_getgroups,native,emit: 1,,0,0,host entry preparation;initial duplicate-name cleanup deletes the other active version
+corrected,__x64_sys_getgroups,emitted,,/workspaces/repository/.build/wk-whole-kernel/wk-agent-accounting-20261019T001555Z/prepared-corrected/1/component/component.o,0,0,host entry preparation;initial duplicate-name cleanup deletes the other active version
+corrected,__x64_sys_getgroups,emitted,,/workspaces/repository/.build/wk-whole-kernel/wk-agent-accounting-20261019T001555Z/prepared-corrected/2/component/component.o,0,0,host entry preparation;initial duplicate-name cleanup deletes the other active version

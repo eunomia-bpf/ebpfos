@@ -1,0 +1,6 @@
+table,byte_identical,bytes,new_compiler_calls,new_KVM_calls
+changes.csv,True,19291,0,0
+coordinator-comparison.csv,True,184,0,0
+coordinator-named-changes.csv,True,19396,0,0
+loss-causes.csv,True,410,0,0
+rounds.csv,True,292,0,0

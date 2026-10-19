@@ -4,6 +4,19 @@ import argparse,csv,gzip,hashlib,io,json,os,re,shlex,subprocess,sys
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor,as_completed
 
+def completed_preparations(pending,work,discard=False):
+ # Multiple implementations may have the same native function name.
+ # A completed job owns its manifest ID, not another version's directory.
+ for future in as_completed(pending):
+  result=future.result()
+  if discard:
+   keep={'component.o','component-final.bc','fields.tsv','entry-sites.json','native-abi.json',
+         'native.def','manifest.json.gz','source-types.csv','original-fields.tsv','source-fields.tsv'}
+   for artifact in (work/pending[future]).rglob('*'):
+    if (artifact.is_file()or artifact.is_symlink())and artifact.name not in keep and not artifact.name.startswith('register-report-'):
+     artifact.unlink()
+  yield result
+
 def preflight_component(directory, source=None):
  # A missing Python dependency is one broken toolchain, not a source/body
  # refusal for every member of the class. Run the common entry before jobs.
@@ -147,19 +160,9 @@ def main():
    return result
  results=[]
  with ThreadPoolExecutor(max_workers=a.jobs)as pool:
-  pending=[pool.submit(prepare,row)for row in rows]
-  ids={row['function']:str(row['id'])for row in rows}
-  for future in as_completed(pending):
-   result=future.result();results.append(result)
-   if a.discard_intermediates:
-    # Children have exited and refusal_details has captured the actual
-    # diagnostic. Providers and live switches consume only final triples.
-    keep={'component.o','component-final.bc','fields.tsv','entry-sites.json','native-abi.json',
-          'native.def','manifest.json.gz','source-types.csv','original-fields.tsv','source-fields.tsv'}
-    build=w/ids[result['function']]
-    for artifact in build.rglob('*'):
-     if (artifact.is_file()or artifact.is_symlink())and artifact.name not in keep and not artifact.name.startswith('register-report-'):
-      artifact.unlink()
+  pending={pool.submit(prepare,row):str(row['id'])for row in rows}
+  for result in completed_preparations(pending,w,a.discard_intermediates):
+   results.append(result)
    # Publish an atomic snapshot as each independent unit finishes. A switch
    # can consume the ready prefix while other units continue compiling.
    temporary=w/'functions.json.tmp';temporary.write_text(json.dumps(results));temporary.replace(w/'functions.json')
