@@ -172,3 +172,19 @@ python3 tools/rt.py report-task \
 Only the long background phase has a concurrency obligation. All actual short
 control intervals are exported too, including nonoverlap. Without an explicit
 `--concurrent-phase`, the reader still requires every phase to overlap.
+
+To compare mixed selection with uniform policies, generate an ordinary
+`application_plan.py` wire plan with equal `--jobs` in every window, including
+the adaptive catalog. Run a separate observed pair and observer-free pair.
+Then add `--uniform-policy pairs --uniform-policy bulk --uniform-policy adaptive`
+to `application_analyze.py`. `uniform-comparisons.csv` retains every mixed and
+opposite window against every requested uniform window, with raw makespan and
+matched-native ratios. Optional `--uniform-policy copy --uniform-policy native`
+also retains the separately loaded first-algorithm copy and native-restored
+controls. These are chronological whole-workload comparisons; neither a ratio
+nor native normalization establishes a causal improvement or binding cost.
+
+The comparison refuses unequal request volumes, missing peers or controls,
+duplicate windows and non-overlap. In particular, the32-request controls from
+the in-flight experiment cannot price its16,384-request workload. Existing
+reports omit this optional comparison and retain their original extraction.

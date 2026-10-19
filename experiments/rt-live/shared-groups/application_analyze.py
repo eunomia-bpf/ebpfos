@@ -16,11 +16,51 @@ from runtime.pipeline import check_plan
 
 def read(path):return json.loads(gzip.decompress(path.read_bytes()))
 def rows(path):return list(csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode())))
+def uniform_comparisons(processes,overlap,run,policies):
+    """Compare complete equal-volume windows, retaining every uniform control.
+
+    These are chronological workload observations, not a causal policy proof.
+    A short control cannot price a longer mixed batch.
+    """
+    assert policies and len(set(policies))==len(policies)
+    windows={}
+    for window in overlap:
+        if window['run']!=run:continue
+        phase=window['phase'];arm=window['arm']
+        local=[x for x in processes if x['run']==run and x['arm']==arm and x['phase']==phase]
+        assert len(local)==2 and {int(x['group'])for x in local}=={0,1}
+        assert (arm,phase)not in windows
+        windows[arm,phase]=dict(window,volume=tuple(int(next(x for x in local if int(x['group'])==g)['jobs'])for g in range(2)))
+    output=[]
+    for policy in ['mixed','opposite']:
+        for phase in sorted(p for arm,p in windows if arm=='compiled'and p.endswith('-'+policy)):
+            mixed=windows['compiled',phase];native=windows['native',phase]
+            assert mixed['volume']==native['volume']
+            assert mixed['overlap_ns']>0 and native['overlap_ns']>0
+            for uniform in policies:
+                controls=sorted(p for arm,p in windows if arm=='compiled'and p.endswith('-'+uniform))
+                assert controls,('missing uniform policy',uniform)
+                for control in controls:
+                    c=windows['compiled',control];n=windows['native',control]
+                    assert mixed['volume']==c['volume']==n['volume'],('unequal request volume',phase,control)
+                    assert c['overlap_ns']>0 and n['overlap_ns']>0
+                    raw=mixed['makespan_ns']/c['makespan_ns']
+                    normalized=(mixed['makespan_ns']/native['makespan_ns'])/(c['makespan_ns']/n['makespan_ns'])
+                    output.append(dict(run=run,mixed_phase=phase,uniform_policy=uniform,uniform_phase=control,
+                        inventory_requests=mixed['volume'][0],authorization_requests=mixed['volume'][1],
+                        mixed_ns=mixed['makespan_ns'],uniform_ns=c['makespan_ns'],
+                        mixed_native_ns=native['makespan_ns'],uniform_native_ns=n['makespan_ns'],
+                        mixed_over_uniform=raw,matched_native_ratio=normalized,
+                        scope='whole concurrent equal-volume batches; every chronological control retained; no causal proof'))
+    assert output,'no mixed/opposite windows to compare'
+    return output
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     p.add_argument('--observed',default='observed-versions');p.add_argument('--cost',default='cost-versions')
     p.add_argument('--concurrent-phase',action='append',help='require overlap only in these workload phases; default: every phase')
+    p.add_argument('--uniform-policy',action='append',help='compare mixed/opposite batches with every window of this uniform policy; requires equal request volumes and concurrent clients')
     a=p.parse_args();raw=a.raw.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     jobs=[];processes=[];overlap=[];commands=[];counts=[];objects=[];attachments=[];checks=[];arms=[]
     states={};roots={};owners={};all_counts=Counter();used_counts=Counter();kinds={};expected_versions={}
@@ -134,6 +174,7 @@ def main():
     for name,data in [('jobs',jobs),('processes',processes),('overlap',overlap),('commands',commands),
                       ('counts',counts),('objects',objects),('attachments',attachments),('checks',checks),
                       ('arms',arms),('distributions',distributions),('contrasts',contrasts),('batch-contrasts',batches)]:table(out,name,data)
+    if a.uniform_policy:table(out,'uniform-comparisons',uniform_comparisons(processes,overlap,a.cost,a.uniform_policy))
     summary=dict(compiled_calls_attributed=sum(used_counts.values()),
         other_calls_excluded=sum(all_counts.values())-sum(used_counts.values()),shared_group_info_objects=1,
         workload_processes=len(processes),checked_jobs=len(jobs),compatibility_checks=sum(x['checks']for x in checks),
