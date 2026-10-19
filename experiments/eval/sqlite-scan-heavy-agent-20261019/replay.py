@@ -21,6 +21,9 @@ def main():
   with zipfile.ZipFile(raw/'frozen-readers.zip')as z:z.extractall(frozen)
   mirror=temp/'raw';mirror.mkdir()
   for p in raw.glob('*-exit.json.gz'):(mirror/p.name).symlink_to(p)
+  for name in s.get('interrupted_primary',[]):
+   dest=mirror/name;dest.mkdir()
+   for p in(raw/name).glob('*-command.json.gz'):(dest/p.name).symlink_to(p)
   for name in runs:
    dest=mirror/name;dest.mkdir()
    for p in(raw/name).iterdir():

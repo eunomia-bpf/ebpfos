@@ -13,7 +13,11 @@ def main(publish=True):
  state=json.loads(STATE.read_text());raw=Path(state['raw']);units=[state.get('scan_units',8),state.get('lookup_units',100)];attempts=[];decisions=[];functional=[];contrasts=[];ordinary=[];ordinary_contrasts=[];selections=[];selection_costs=[];futures=[];loads=[];allpairs=[]
  for run in ['counted','counted-2','counted-3','priced-1','priced-2','priced-3']:
   exitfile=raw/(run+'-exit.json.gz')
-  if not exitfile.exists():continue
+  if not exitfile.exists():
+   if run in state.get('interrupted_primary',[]):
+    root=raw/run;boots=sum((root/(a+'-command.json.gz')).exists()for a in ['native','compiled'])
+    attempts.append(dict(run=run,KVM_boots=boots,rc='incomplete: owner disappeared without exit receipt',host_wall_ns='',price_credit=0))
+   continue
   result=json.loads(gzip.decompress(exitfile.read_bytes()));root=raw/run;boots=sum((root/(a+'-command.json.gz')).exists()for a in ['native','compiled']);attempts.append(dict(run=run,KVM_boots=boots,rc=result['rc'],host_wall_ns=result['wall_ns'],price_credit=int(run.startswith('priced')and result['rc']==0)))
   if result['rc']:continue
   plan=json.loads(gzip.decompress((root/'plan.json.gz').read_bytes()));check_plan(plan,root);pilot=run.startswith('counted');blocks=1 if pilot else 32;future=8 if pilot else 10000

@@ -72,7 +72,11 @@ Observed body spans exclude the entry binding jump and include tracing disturban
         with question.open()as stream:reader=csv.DictReader(stream);fields=reader.fieldnames;questions=list(reader)
         item=next(r for r in questions if r['question']=='ordinary-call overhead')
         marker=';U broad published costs:'
-        item['answer']=item['answer'].split(marker)[0]+marker+f'{n}/{d} frozen common non-suspended body classes;current{current["input_matched"]}/{current["requested"]} body comparisons/{current["compiled_sampled"]} sampled/{current["active"]} active;ordinary application ratios retained separately'
+        cost_answer=marker+f'{n}/{d} frozen common non-suspended body classes;current{current["input_matched"]}/{current["requested"]} body comparisons/{current["compiled_sampled"]} sampled/{current["active"]} active;ordinary application ratios retained separately'
+        if marker in item['answer']:
+            item['answer'],changed=re.subn(re.escape(marker)+r'.*?;ordinary application ratios retained separately',lambda match:cost_answer,item['answer'],count=1)
+            assert changed==1,'unrecognized cost paragraph; preserve later application results'
+        else:item['answer']+=cost_answer
         evidence=';experiments/eval/overhead/scale-analysis.md'
         if evidence not in item['evidence']:item['evidence']+=evidence
         limit=';observed spans exclude binding jump;mutable objects/history not equated;scoped image/set union'
@@ -80,8 +84,9 @@ Observed body spans exclude the entry binding jump and include tracing disturban
         with question.open('w')as stream:
             writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(questions)
         status=ROOT/'experiments/wk-whole-kernel/STATUS.md';page=status.read_text()
-        headline=f'[U broad cost study](../eval/overhead/scale-analysis.md):{n}/{d} frozen,{current["input_matched"]}/{current["requested"]} current body comparisons;binding unmeasured. '
+        headline=f'[U body costs](../eval/overhead/scale-analysis.md):{current["input_matched"]}/{current["requested"]} current comparisons,scoped images/sets;binding unmeasured. '
         page=re.sub(r'\[U broad cost study\]\(\.\./eval/overhead/scale-analysis.md\):[^\n]*?binding unmeasured\. ', '',page)
+        page=re.sub(r'\[U body costs\]\(\.\./eval/overhead/scale-analysis.md\):[^\n]*?scoped images/sets(?:;binding unmeasured)?\. ', '',page)
         assert '**Costs and limits:** 'in page
         status.write_text(page.replace('**Costs and limits:** ','**Costs and limits:** '+headline,1))
         submit_locked(ROOT,phase,[HERE/'intake_costs.py',HERE/'overhead-intake.csv',target,question,status],

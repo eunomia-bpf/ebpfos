@@ -20,6 +20,7 @@ def main():
   end=time.monotonic_ns();s['charged_preparation_ns']=end-s['started_monotonic_ns'];s['pre_primary_monotonic_ns']=end;s['auxiliary_KVM_boots']=2;STATE.write_text(json.dumps(s))
   plan=json.loads((HERE/'plan.json').read_text());plan['charged_preparation_ns']=s['charged_preparation_ns'];plan['cost_scope']='whole current elapsed prefix once, including authoring, both native-default attempts, host failures, counted runtime pair, export and readback; preceding unmeasured inspection/historical construction remain excluded/unamortized';(HERE/'plan.json').write_text(json.dumps(plan,indent=2)+'\n');(raw/'charged-pre-primary-plan.json.gz').write_bytes(gzip.compress(json.dumps(plan).encode(),mtime=0));table(HERE,'charged-preparation',[dict(started_monotonic_ns=s['started_monotonic_ns'],pre_primary_monotonic_ns=end,charged_preparation_ns=s['charged_preparation_ns'],clock='CLOCK_MONOTONIC',scope=plan['cost_scope'])]);submit(ROOT,[HERE/'plan.json',HERE/'charged-preparation.csv'],note='WK32/100 SQLite prices charge whole observed current prefix once before any primary timings; includes source authoring/failed and passed controls, pilot/export/readback. No gate/horizon/workload changes; prior unmeasured inspection/historical construction unamortized.')
  for name in ['priced-1','priced-2','priced-3']:
+  if name in s.get('interrupted_primary',[]):continue
   done=raw/(name+'-exit.json.gz')
   if done.exists():assert json.loads(gzip.decompress(done.read_bytes()))['rc']==0,'preserve failed pair; never repeat'
   else:
@@ -28,7 +29,7 @@ def main():
    if time.time()>=calendar.timegm(deadline):raise RuntimeError('predeclared six-hour time box expired; preserve actual prefix')
    command(RUNNER/'run.py',name,'--directory',HERE,'--state',STATE)
   command(RUNNER/'report.py','--directory',HERE,'--state',STATE);command(HERE/'summarize.py')
- s=json.loads(STATE.read_text());s.update(phase='three primary pairs complete; packed replay pending',rc=0,completed_monotonic_ns=time.monotonic_ns());STATE.write_text(json.dumps(s));command(HERE/'complete.py')
+ s=json.loads(STATE.read_text());s.update(phase='available predeclared pairs complete; packed replay pending',rc=0,completed_monotonic_ns=time.monotonic_ns());STATE.write_text(json.dumps(s));command(HERE/'complete.py')
 
 if __name__=='__main__':
  try:main()

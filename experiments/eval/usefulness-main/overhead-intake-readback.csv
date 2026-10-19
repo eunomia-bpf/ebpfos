@@ -1,4 +1,4 @@
 file,sha256,byte_identical,new_compiler_calls,new_KVM_calls,scope
-overhead-intake.csv,66f7e9648cdc0a8eec24c2192f239bda22b00b25fe03a0713779f7a9bb7e8b88,1,0,0,repeated frozen published-CSV intake;not new execution
-RESULTS.md,397eef38e4a6d9faf8ab299775b224f7e4071a8f47736fae38007107736b1911,1,0,0,repeated frozen published-CSV intake;not new execution
-research-questions.csv,2e60061c4fdc9d609274ecda9e3492de643f0d1466f9ade41213befcf4aec475,1,0,0,repeated frozen published-CSV intake;not new execution
+overhead-intake.csv,cd70e1c53b8957c36af4ff4d2f23b81e2a90e55c284e5e7fe2d02f35f0cf6efd,1,0,0,repeated frozen 40c13eaa4 intake;later Git application clause preserved;not new execution
+RESULTS.md,904b5a3f0727add8b78da4065c0e4fb8d6b4686ee61fecd2d40cd00bc806bcf4,1,0,0,repeated frozen 40c13eaa4 intake;later Git application clause preserved;not new execution
+research-questions.csv,88019cada765fe9aeab4c200cb7794cba9f9cc8fcb1be6816879669ca8338c2a,1,0,0,repeated frozen 40c13eaa4 intake;later Git application clause preserved;not new execution

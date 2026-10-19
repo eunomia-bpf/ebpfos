@@ -21,39 +21,37 @@ Secondary cuts (intersections of the whole-image union):
 [One named union](linked-coverage/analysis.md):RT2,481 +1215 distinct scoped lane names;scheduler +27 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,481,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
-Open-boundary whole image: **490 own admitted /863 compiled /1,280 completed of20,965**;19,685 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261019T194106Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **775 own admitted /1,320 compiled /2,176 completed of20,965**;18,789 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261019T194106Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
-unverified: hint-able 117 / not hint-able 242 / unknown 14; hint ceiling 117 additional (conditional upper bound; later stops censored; 1,280/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261019T194106Z-hint-triage/analysis.md).
+unverified: hint-able 168 / not hint-able 352 / unknown 25; hint ceiling 168 additional (conditional upper bound; later stops censored; 2,176/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261019T194106Z-hint-triage/analysis.md).
 
 **Last full census:** 11,229 compiled / 4,643 own admitted / 4,570 complete loads; own +46/−75 and complete +53/−77 versus its predecessor. [All 20,965 matched verdicts and loss owners](open-image/wk-open-image-20261019T033119Z/delta/analysis.md).
 
 Current emitted closure: [completed 20,965-name census](open-image/wk-open-image-20261019T033119Z/closure-completed/analysis.md) establishes1,599 artifact closures;1,429 exact-receipt reuse/170 fresh audits. Source equivalence and linked-artifact closure remain unproved;0 new links.
 
-[P9 epoch delta](open-image/wk-open-image-20261019T194106Z/delta/analysis.md): **Current epoch prefix: 1,280/20,965;863 compiled/490 own/490 complete loads.** Matched compiled +0;own +1/−0,complete +2/−0;211 position changes. Scheduler logic +0/−0;trace wrappers +1/−0. [Losses/stops/owners](open-image/wk-open-image-20261019T194106Z/delta/regressions.csv). Recipes differ,not isolated rule effects. Same aa8331 image,4CPU/4GiB,1M budget;inherited2048 subprogram cap versus upstream256. 19,685 pending,excluded from losses. [P9 load use](open-image/wk-open-image-20261019T194106Z/delta/cache-use.csv):331 reused/532 fresh verdicts;0 stop before load.
+[P9 epoch delta](open-image/wk-open-image-20261019T194106Z/delta/analysis.md): **Current epoch prefix: 2,176/20,965;1,320 compiled/775 own/771 complete loads.** Matched compiled +0;own +2/−0,complete +3/−0;302 position changes. Scheduler logic +0/−0;trace wrappers +1/−0. [Losses/stops/owners](open-image/wk-open-image-20261019T194106Z/delta/regressions.csv). Recipes differ,not isolated rule effects. Same aa8331 image,4CPU/4GiB,1M budget;inherited2048 subprogram cap versus upstream256. 18,789 pending,excluded from losses. [P9 load use](open-image/wk-open-image-20261019T194106Z/delta/cache-use.csv):590 reused/730 fresh verdicts;0 stop before load.
 
-[Current complete-object first causes](open-image/wk-open-image-20261019T194106Z/delta/complete-first-causes.csv),790 measured failures;ranked by normalized cause;idioms only a breakdown:
+[Current complete-object first causes](open-image/wk-open-image-20261019T194106Z/delta/complete-first-causes.csv),1,405 measured failures;ranked by normalized cause;idioms only a breakdown:
 
 | Cause | Functions | Owner |
 |---|---:|---|
-| Missing checked outside-original binding | 223 | P |
-| Source/native FUNC_PROTO ABI mismatch | 129 | P |
-| Native pointee restriction | 98 | V |
-| Live allocation lacks kernel storage | 50 | U |
-| Reference/trust obligation | 41 | U |
-| other: # type=scalar expected=fp | 23 | V |
-| Inline asm | 6 | P |
+| Missing checked outside-original binding | 440 | P |
+| Source/native FUNC_PROTO ABI mismatch | 248 | P |
+| Native pointee restriction | 150 | V |
+| Live allocation lacks kernel storage | 117 | U |
+| Reference/trust obligation | 49 | U |
+| Inline asm | 37 | P |
 | Unimplemented opcode | 0 | U |
 | Dependency not compiled | 0 | P/U/V/SC (callees) |
 
-Dependency0 belongs tothe open-boundary recipe. [Current source-only blockers](../../docs/history/wk-runs/wk-source-dependencies-20261019T0336Z/analysis.md):queued_spin_lock_slowpath reaches4,765 compiled/571 BusyBox roots;source counts overlap anddo not predict admissions. [Emitted missing-body ranking](../../docs/history/wk-runs/wk-prefix-20261018T231607Z/missing-body-first-stops.csv):__outb17,MSR/CPUID/APIC7 each. [Compiled/unlinked scheduler join](../../docs/history/wk-runs/wk-prefix-20261018T231607Z/analysis.md):376 names;native pointees90(V),complete/no entry82(RT/P),trust33(U). Different artifacts remain distinct diagnoses. [Four-loss refresh](scheduler-loss-refresh/analysis.md):1/4 own admitted viaexact KVM reuse,trace wrapper+1/logic+0;entry register-limit refusal,0newlinks. [Current pipe cut](pipe-current-refresh/analysis.md): 40/44 compiled, 11 own, 2 closures; 0 new links.
+Dependency0 is the open-boundary recipe. [Source-only callee ranking](../../docs/history/wk-runs/wk-source-dependencies-20261019T0336Z/analysis.md): queued_spin_lock_slowpath blocks4,765 compiled/571 BusyBox roots;counts overlap,not predicted admissions. [Current scheduler gap](open-image/wk-open-image-20261019T194106Z/scheduler-current-gap/analysis.md):370 names;btf_prototype: native argument pointee must be scalar or a scalar-only struct 90(V),historical link refusal: entry_check 44(RT/P),ownership: # must be referenced or trusted 33(U). Prior link refusals/artifacts stay distinct. [Pipe cut](pipe-current-refresh/analysis.md):40/44 compiled,11 own,2 closures,0newlinks.
 
-**BusyBox:** 95/1,012 measured;80 compiled/33 own/33 complete loads,declared-native calls satisfied. **Own +0/−0;complete +0/−0.** Past classes: none;0 cause/34 position changes. [Each first stop](open-image/wk-open-image-20261019T194106Z/delta/functions.csv);[crossings](open-image/wk-open-image-20261019T194106Z/delta/admitted-past-class.csv). 80% target810;linked counts above;entry withdrawal remains separate.
+**BusyBox:** 117/1,012 measured;92 compiled/40 own/40 complete loads,declared-native calls satisfied. **Own +0/−0;complete +0/−0.** Past classes: none;0 cause/36 position changes. [Each first stop](open-image/wk-open-image-20261019T194106Z/delta/functions.csv);[crossings](open-image/wk-open-image-20261019T194106Z/delta/admitted-past-class.csv). 80% target810;linked counts above;entry withdrawal remains separate.
 
 **Main usefulness:** [Loop and all applications](../eval/usefulness-main/RESULTS.md): global memory policy35.817%,48/48 wins,kept5000;14.697s current charge/32.008s credit,61.844s bootstrap unrepaid. Packaged SQLite process loop6.754–9.213%,0/3keeps;30000 future pairs native;248.446–251.041s charge/21.673–28.905s credit. CPython accounting12.6–15.8%,0/3keeps;3072 future jobs native. Private inner-helper process selection andbroad profitable deployment remain open.
 
-**Latest application proposal:** [32scan/100lookup SQLite](../eval/sqlite-scan-heavy-agent-20261019/analysis.md): counted pair passes,8 CLI descendants/800 compiled mmap calls;46 native-default compatibility rows match after one failed auxiliary guest. Three primary pairs running;no price gain/keep claimed yet. Whole prefix779.467s charged before prices;10000futurepairs/copy fixed,0newtargets/names.
+**Latest application proposal:** [32scan/100lookup SQLite](../eval/sqlite-scan-heavy-agent-20261019/analysis.md): counted pair passes;first primary owner disappeared without exit,0price credit. Only untouched copies2/3 proceed;lost attempt/recovery fully charged before them. Fixed32blocks/10000futurepairs,0newtargets/names;no gain claimed.
 
-**Costs and limits:** [U broad cost study](../eval/overhead/scale-analysis.md):196/266 frozen,208/274 current body comparisons;binding unmeasured. [Matched mprotect path](../eval/mprotect-path-cost-20261019/analysis.md):6KVM/14.746M timed calls;unchanged/native1.068–1.177× unlocked,1.024–1.142× locked across3 copies;noop1.014–1.028×. Policy0.416–0.428× unlocked isintentional VMA work reduction,not application/binding gain. Accounting batch/native0.422–0.438× versus unchanged1.443–1.477× inordinary syscall loops;API0.500–0.559ms,not application/binding gain. API memory1.403–6.532ms;isolated binding/pause andprivate helper process selection remain open. [Earlier per-process SQLite](../eval/sqlite-agent-loop/analysis.md):scan5.710–6.927%,lookup24.52–25.03×;all4 trials reject atfixed256 horizon;separate e927 image.
+**Costs and limits:** [U body costs](../eval/overhead/scale-analysis.md):217/279 current comparisons,scoped images/sets;binding unmeasured. [Matched mprotect](../eval/mprotect-path-cost-20261019/analysis.md):unchanged/native1.068–1.177×;policy0.416–0.428× intentionally reduces VMA work. Accounting batch/native0.422–0.438×;API0.500–0.559ms. These are syscall-loop/API prices;isolated binding/pause andprivate inner-helper selection remain open. [All application trials and costs](../eval/usefulness-main/RESULTS.md).
 
-
-Disk: P9 cache 190/200 GB, collector active; two newest full raw corpora retained. Superseded [full raw](open-image/wk-open-image-20261018T152115Z/raw-retirement.csv) retired 811,028,480 allocated path bytes after pushed extracts/all20,965 verdict checks; [completed build](open-image/wk-open-image-20261019T033119Z/build-retirement.csv) retired 831,987,712. Finished [Git build](../eval/git-mmap-agent-20261019/build-retirement.csv) retired 370667520 allocated path bytes after exact consumed/derived archive checks; Git [raw retired](../eval/git-mmap-agent-20261019/raw-retirement.csv) 153,071,616 allocated path bytes after 43 exact pushed analysis/CSV readbacks; retirement receipt queued for next publication. Only active census build remains <3 GB; canonical assets borrowed.
+Disk: P9 cache about190/200 GB,collector active;two newest full raw corpora retained. Older [units/load objects](open-image/wk-open-image-20261019T033119Z/intermediate-retirement.csv) retired4,900,716,544 allocated path bytes after1,022 exact pushed extracts;all20,965 verdicts reproduce. Prior Git raw retired153,071,616 after43 pushed extracts. Two active builds:census/SQLite,each<3GB;canonical assets borrowed. Cleanup receipts publish next phase;allocated path bytes are not net reclamation.

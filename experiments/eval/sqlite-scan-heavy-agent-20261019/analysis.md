@@ -6,15 +6,9 @@ The unmodified packaged SQLite CLI andshared immutable RAM database retain the f
 
 [Image reuse](image-reuse.csv) borrows any surviving exact image;otherwise it restores the uniquely retired derived3MB image fromRT's archive,withno canonical image/BTF/IR copy. Existing real callee/native boundary contracts andverifier checks remain;4CPUs/4GiB,unchanged1M budget,inherited2048subprogram cap versusupstream256. Current common API headers are pinned separately fromretained runtime bytes ([inputs](inputs.csv)). Source equivalence/all-eBPF closure remain unproved.
 
-Known preparation charges measured current restoration andhost compilation. Historical source/compiler/kernel construction,untimed reasoning andarchive intake before this script remain unamortized;guest qualification isadded before decision. Full runtime/KVM/transport walls are reported separately after execution,not promoted toisolated switching cost ornet profit. All three future populations run regardless ofkeep. The ongoing whole-image controller isuntouched. No application result isclaimed before real KVM readback.
+Known preparation charges measured current restoration andhost compilation. Historical source/compiler/kernel construction,untimed reasoning andarchive intake before this script remain unamortized;guest qualification isadded before decision. Full runtime/KVM/transport walls are reported separately after execution,not promoted toisolated switching cost ornet profit. Each completed fixed copy runs its future population regardless ofkeep; the interrupted first copy remains incomplete. The ongoing whole-image controller isuntouched. No application result isclaimed before real KVM readback.
 
-<!-- CURRENT KVM READBACK -->
 
-Completed priced pairs:0/3;corrected counted pilot passes. Actual KVM boots:2. [Every attempt](attempts.csv),[decisions](decisions.csv),[functional totals](functional.csv),[real-body loads](loads.csv),[actual future choices](future.csv). Failed pilots receive0 application/price credit.
-
-Prices are complete paired application windows;[ordinary mapping cycles](ordinary-contrasts.csv) and[selection API walls](selection-api.csv) remain separate,all CLOCK_MONOTONIC_RAW. Ordinary rows contain128 cycles/256 syscalls,not128 syscalls. Counted-pilot prices are not primary estimates. All source/callee/native boundary limitations above remain.0 newlinked names;all-eBPF closure,private inner-helper process selection,isolated binding/pause andmutable algorithms remain unproved.
-
-<!-- END CURRENT KVM READBACK -->
 
 This is the separately predeclared32-scan population;the earlier eight-scan study andall its rejections remain unchanged. The counted KVM pair passes the runtime checks. [Parent-joined CLI entries](counted-CLI-entries.csv) identify8 actual CLI descendants and800 compiled mmap calls,withtwo descendants pergroup/version;worker/control calls stay outside this count. These are full child lifetimes,not query-only timed hits. No new source graph,target orlinked name iscredited.
 
@@ -29,11 +23,27 @@ The corrected native-default control passes: [46 table-row comparisons](legacy-d
 Before all primary prices,the [plan](plan.json) sets only the outer guest wall timeout to2400s for the longer fixed32-scan/10000-future-pair workload. The earlier8-scan runner default remains900s. This is a transport/workload deadline,not a verifier budget or repair for a rejection. All primary arms share2400s;4CPU/4GiB,1M instructions andinherited2048-subprogram limit remain unchanged. The six-hour study deadline,threecopies,10000futurepairs and5%/24wins remain fixed.
 
 The first frozen standalone replay omits the common pipeline checker's dynamic `runtime.transactions` import and raises ModuleNotFoundError,withzero compiler/KVM calls. Its actual compressed refusal isretained as `packed-table-replay-initial-missing-transactions.log.gz`. Including the exact existing transaction reader in the bundle reproduces [all11 pilot table parts](packed-replay.csv) fromthe two original packed runtime guest outputs. The checker andraw inputs areunchanged;this isreader dependency closure,not a weaker check.
-
 <!-- SCAN HEAVY SUMMARY -->
-Completed probe-free pairs: **0/3**. [Actual decisions](main-intake.csv), [all default/control attempts](setup-refusals.csv), [all query totals](functional.csv), [ordinary loops](ordinary-contrasts.csv), [worker API walls](selection-costs.csv), [future choices](future.csv). Total exported KVM boots: 4, including two native-default compatibility boots (one failed); pilots are not primary prices.
+Completed probe-free pairs: **0/3**. [Actual decisions](main-intake.csv), [all default/control attempts](setup-refusals.csv), [all query totals](functional.csv), [ordinary loops](ordinary-contrasts.csv), [worker API walls](selection-costs.csv), [future choices](future.csv). Observed KVM boots: 5, including two native-default compatibility boots (one failed) and 1 interrupted primary copies without exit/output receipts; pilots and interruptions are not primary prices.
 
 The 32-scan cohort is separate from the historical eight-scan population. No new source proposal, target or linked name is counted. Complete paired application wall, ordinary 128-cycle mmap/read/munmap loops and cooperative APIs retain separate CLOCK_MONOTONIC_RAW scopes; isolated binding/pause, private inner-helper selection, independent mutable algorithms and net research profit remain unproved.
 <!-- END SCAN HEAVY SUMMARY -->
 
-The known779.467s fee ends immediately before the first primary pair. Subsequent report/replay/reconstruction work isexcluded fromindividual decision fees andretained inwhole-study wall;there isno end-to-end net profit claim. The actual shared workload source andits build arguments remain compressed under `actual-workload-source.c.gz` and `build.json.gz`;the source-derived kernel graphs themselves areexisting unchanged objects.
+
+
+
+The original779.467s fee ends immediately before the interrupted first primary pair. The later interruption/recovery record supersedes it with2402.846s before the untouched copies;this includes intervening report work and the lost attempt once. Work after that new prefix remains excluded fromindividual decision fees andretained inwhole-study wall;there isno end-to-end net profit claim. The actual shared workload source andits build arguments remain compressed under `actual-workload-source.c.gz` and `build.json.gz`;the source-derived kernel graphs themselves areexisting unchanged objects.
+
+The durable driver watch observes a terminal stop: `driver disappeared with partial pair; no automatic repeat`. Actual prefix remains;no unexecuted suffix orrepeat iscredited.
+
+
+
+The first primary owner chain disappears before an exit receipt: [interruption evidence](owner-interruption.csv), raw `results/wk-sqlite-scan-heavy-agent-20261019T202539Z/owner-interruption.json.gz`. The driver/runtime/QEMU PIDs are absent, the partial serial contains only boot transport text, and cumulative cgroup OOM kills remain28/group kills0, as before. No matching exit/signal establishes a cause. This is1 observed KVM boot,0 completed priced pairs; no gain, rollback, future-job completion or verifier failure is inferred. The partial `priced-1` copy is never repeated. Only untouched predeclared `priced-2` and `priced-3` proceed under a detached owner. Their fixed inputs,32 blocks,5%/24-win gates,10000 actual future pairs,deadline and limits remain. Their known fee now charges the entire elapsed current prefix—including the lost attempt and recovery—once, 2402.846s before any of those timings;the original779.467s fee remains recorded. The result can at most report2/3 completed copies,never three.
+
+<!-- CURRENT KVM READBACK -->
+
+Completed priced pairs:0/3;corrected counted pilot passes. Runtime native/compiled KVM boots:3. [Every attempt](attempts.csv),[decisions](decisions.csv),[functional totals](functional.csv),[real-body loads](loads.csv),[actual future choices](future.csv). Auxiliary native-default controls have their own attempt tables. Failed pilots receive0 application/price credit.
+
+Prices are complete paired application windows;[ordinary mapping cycles](ordinary-contrasts.csv) and[selection API walls](selection-api.csv) remain separate,all CLOCK_MONOTONIC_RAW. Ordinary rows contain128 cycles/256 syscalls,not128 syscalls. Counted-pilot prices are not primary estimates. All source/callee/native boundary limitations above remain.0 newlinked names;all-eBPF closure,private inner-helper process selection,isolated binding/pause andmutable algorithms remain unproved.
+
+<!-- END CURRENT KVM READBACK -->

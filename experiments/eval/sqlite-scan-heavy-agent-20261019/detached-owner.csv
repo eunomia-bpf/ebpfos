@@ -1,0 +1,3 @@
+role,PID,PPID,SID,observed_UTC,phase,active,partial_repeated
+driver,3445272,1,3445272,2026-10-19T21:07:22Z,real KVM pair running;verdicts pending,priced-2,0
+watch,3445273,1,3445273,2026-10-19T21:07:22Z,real KVM pair running;verdicts pending,priced-2,0

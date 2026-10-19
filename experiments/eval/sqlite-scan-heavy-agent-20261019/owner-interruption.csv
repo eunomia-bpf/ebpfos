@@ -1,0 +1,2 @@
+observed_UTC,missing_PIDs,exit_receipt_observed,primary_pair,observed_KVM_boots,price_credit,cause,oom_kill,oom_group_kill,remaining_pre_primary_charge_ns,partial_repeated,remaining_predeclared
+2026-10-19T21:05:42Z,"3400914,3400916,3400917,3400994",0,priced-1,1,0,unknown; no matching process-exit evidence,28,0,2402846297777,0,priced-2;priced-3

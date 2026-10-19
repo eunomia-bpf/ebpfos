@@ -1,0 +1,828 @@
+function,compiled,own_body_admitted,complete_load_admitted,linked_in_named_union,compiled_but_unlinked,cause,owner,detail,source_scope
+trace_raw_output_sched_wakeup_template,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_wake_idle_without_ipi,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_process_template,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_switch,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_stat_runtime,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_process_wait,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_process_fork,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_process_exit,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_process_exec,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_prepare_exec,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_pi_setprio,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_migrate_task,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_kthread_work_queue_work,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_kthread_work_execute_start,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_kthread_work_execute_end,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_kthread_stop_ret,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_sched_kthread_stop,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_ipi_send_cpumask,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_raw_output_ipi_send_cpu,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_wakeup_template,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+perf_trace_sched_wakeup_template,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_wake_idle_without_ipi,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+perf_trace_sched_wake_idle_without_ipi,1,0,0,0,1,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_switch,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+perf_trace_sched_switch,1,0,0,0,1,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_stat_runtime,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+perf_trace_sched_stat_runtime,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_process_wait,1,0,0,0,1,other: kernel function strlen args## pointer type INT char is not supported,V,other: kernel function strlen args## pointer type INT char is not supported,current per-function verifier/artifact receipt
+perf_trace_sched_process_wait,1,0,0,0,1,other: kernel function strlen args## pointer type INT char is not supported,V,other: kernel function strlen args## pointer type INT char is not supported,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_process_template,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+perf_trace_sched_process_template,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_process_fork,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+perf_trace_sched_process_fork,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_process_exit,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+perf_trace_sched_process_exit,1,0,0,0,1,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_process_exec,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+perf_trace_sched_process_exec,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_prepare_exec,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+perf_trace_sched_prepare_exec,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_pi_setprio,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+perf_trace_sched_pi_setprio,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_migrate_task,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+perf_trace_sched_migrate_task,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_kthread_work_queue_work,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+perf_trace_sched_kthread_work_queue_work,1,0,0,0,1,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_kthread_work_execute_start,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+perf_trace_sched_kthread_work_execute_start,1,0,0,0,1,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_kthread_work_execute_end,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+perf_trace_sched_kthread_work_execute_end,1,0,0,0,1,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_kthread_stop_ret,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+perf_trace_sched_kthread_stop_ret,1,0,0,0,1,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,current per-function verifier/artifact receipt
+trace_event_raw_event_sched_kthread_stop,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+perf_trace_sched_kthread_stop,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+trace_event_raw_event_ipi_send_cpumask,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+perf_trace_ipi_send_cpumask,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+trace_event_raw_event_ipi_send_cpu,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+perf_trace_ipi_send_cpu,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+__traceiter_sched_waking,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_waking,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_wakeup_new,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_wakeup_new,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_wakeup,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_wakeup,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_wake_idle_without_ipi,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_wake_idle_without_ipi,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_wait_task,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_wait_task,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_util_est_se_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_util_est_se_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_util_est_cfs_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_util_est_cfs_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_update_nr_running_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_update_nr_running_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_switch,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_switch,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_stat_runtime,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_stat_runtime,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_set_state_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_set_state_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_set_need_resched_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_set_need_resched_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_process_wait,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_process_wait,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_process_free,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_process_free,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_process_fork,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_process_fork,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_process_exit,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_process_exit,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_process_exec,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_process_exec,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_prepare_exec,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_prepare_exec,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_pi_setprio,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_pi_setprio,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_overutilized_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_overutilized_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_migrate_task,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_migrate_task,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_kthread_work_queue_work,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_kthread_work_queue_work,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_kthread_work_execute_start,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_kthread_work_execute_start,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_kthread_work_execute_end,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+__probestub_sched_kthread_work_execute_end,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_kthread_stop_ret,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_kthread_stop_ret,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_kthread_stop,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_kthread_stop,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_exit_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_exit_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_entry_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_entry_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_dl_update_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_dl_update_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_dl_throttle_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_dl_throttle_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_dl_server_stop_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_dl_server_stop_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_dl_server_start_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_dl_server_start_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_dl_replenish_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_dl_replenish_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_cpu_capacity_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_cpu_capacity_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_sched_compute_energy_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_sched_compute_energy_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_pelt_se_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_pelt_se_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_pelt_rt_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_pelt_rt_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_pelt_irq_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_pelt_irq_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_pelt_hw_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_pelt_hw_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_pelt_dl_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_pelt_dl_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_pelt_cfs_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__probestub_pelt_cfs_tp,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_ipi_send_cpumask,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+__probestub_ipi_send_cpumask,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__traceiter_ipi_send_cpu,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+__probestub_ipi_send_cpu,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+setup_resched_latency_warn_ms,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+setup_proxy_exec,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__bpf_trace_sched_wakeup_template,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_wake_idle_without_ipi,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_process_template,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_util_est_se_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_util_est_cfs_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_update_nr_running_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_switch,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_stat_runtime,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_set_need_resched_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_process_wait,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_process_fork,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_process_exit,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_process_exec,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_prepare_exec,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_pi_setprio,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_overutilized_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_migrate_task,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_kthread_work_queue_work,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_kthread_work_execute_start,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_kthread_work_execute_end,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_kthread_stop_ret,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_kthread_stop,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_exit_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_entry_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_dl_update_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_dl_throttle_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_dl_server_stop_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_dl_server_start_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_dl_replenish_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_cpu_capacity_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_sched_compute_energy_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,emit: native_register_limit,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_pelt_se_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_pelt_rt_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_pelt_irq_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_pelt_hw_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_pelt_dl_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_pelt_cfs_tp,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_ipi_send_cpumask,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__bpf_trace_ipi_send_cpu,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+wake_up_process,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+try_to_wake_up,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__do_trace_sched_waking,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__do_trace_sched_wakeup,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+___task_rq_lock,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),current per-function verifier/artifact receipt
+update_rq_clock,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+wakeup_preempt,1,0,0,0,1,other: pointer store: stored value is untrusted or expired,V,other: pointer store: stored value is untrusted or expired,current per-function verifier/artifact receipt
+ttwu_queue_wakelist,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+select_task_rq,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+set_task_cpu,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+ttwu_do_activate,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+activate_task,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__do_trace_sched_migrate_task,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+select_fallback_rq,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+set_cpus_allowed_force,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+sched_change_begin,1,0,0,0,1,other: pointer store: stored value is untrusted or expired,V,other: pointer store: stored value is untrusted or expired,current per-function verifier/artifact receipt
+sched_change_end,1,0,0,0,1,pointer_provenance: # invalid mem access 'scalar',V,pointer_provenance: # invalid mem access 'scalar',current per-function verifier/artifact receipt
+__resched_curr,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+__do_trace_sched_set_need_resched_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__do_trace_ipi_send_cpu,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+__do_trace_sched_wake_idle_without_ipi,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+single_task_running,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+set_cpus_allowed_ptr,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__set_cpus_allowed_ptr,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+_task_rq_lock,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),current per-function verifier/artifact receipt
+__set_cpus_allowed_ptr_locked,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+push_cpu_stop,1,0,0,0,1,other: arg1 expected pointer to func,V,other: arg1 expected pointer to func,current per-function verifier/artifact receipt
+migration_cpu_stop,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+move_queued_task,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),current per-function verifier/artifact receipt
+task_rq_unlock,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,no_entry_trace_site,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+schedule,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__schedule,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__do_trace_sched_entry_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__schedule_bug,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+do_set_cpus_allowed,1,0,0,0,1,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",current per-function verifier/artifact receipt
+put_prev_set_next_task,1,0,0,0,1,other: pointer store: stored value is untrusted or expired,V,other: pointer store: stored value is untrusted or expired,current per-function verifier/artifact receipt
+__do_trace_sched_switch,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+finish_task_switch,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+__do_trace_sched_exit_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__migrate_task,1,0,0,0,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",current per-function verifier/artifact receipt
+sched_show_task,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+preempt_schedule_notrace,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+preempt_schedule,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+preempt_schedule_common,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+migrate_enable,1,1,1,0,1,historical link refusal: runtime_refusal,RT/P,Attaching tracing programs to function 'migrate_enable' is rejected.,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+___migrate_enable,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+migrate_disable,1,1,1,0,1,historical link refusal: runtime_refusal,RT/P,Attaching tracing programs to function 'migrate_disable' is rejected.,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+kick_process,1,0,0,0,1,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,pointer_provenance: Possibly NULL pointer passed to trusted arg2,current per-function verifier/artifact receipt
+io_schedule_timeout,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+io_schedule,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+default_wake_function,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__trace_set_need_resched,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__trace_set_current_state,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__do_trace_sched_set_state_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__initstub__kmod_core__1269_8858_migration_initearly,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,outside_live_core_text,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__cond_resched_rwlock_write,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__cond_resched_rwlock_read,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__cond_resched_lock,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+raw_spin_rq_lock_nested,1,1,1,0,1,complete load admitted; no checked link receipt,RT/P,,current load admission joined to historical named union; no link attempted here
+raw_spin_rq_trylock,1,1,1,0,1,complete load admitted; no checked link receipt,RT/P,,current load admission joined to historical named union; no link attempted here
+double_rq_lock,1,1,1,0,1,complete load admitted; no checked link receipt,RT/P,,current load admission joined to historical named union; no link attempted here
+wake_q_add,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+wake_q_add_safe,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+wake_up_q,1,0,0,0,1,other: pointer store: destination is not writable,V,other: pointer store: destination is not writable,current per-function verifier/artifact receipt
+resched_curr,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+resched_curr_lazy,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+resched_cpu,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+set_load_weight,1,0,0,0,1,memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,V,memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,current per-function verifier/artifact receipt
+sched_task_on_rq,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+get_wchan,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+enqueue_task,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+dequeue_task,1,1,1,0,1,complete load admitted; no checked link receipt,RT/P,,current load admission joined to historical named union; no link attempted here
+deactivate_task,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+task_curr,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+wait_task_inactive,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__do_trace_sched_wait_task,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+set_cpus_allowed_common,1,0,0,1,0,,,,current per-function verifier/artifact receipt
+dup_user_cpus_ptr,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+release_user_cpus_ptr,1,0,0,0,1,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,other: kernel function kfree args## pointer type UNKNOWN  is not supported,current per-function verifier/artifact receipt
+force_compatible_cpus_allowed_ptr,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+relax_compatible_cpus_allowed_ptr,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sched_set_stop_task,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+update_rq_avg_idle,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_ttwu_pending,1,0,0,0,1,other: # is ptr_<type> invalid negative access: off=-#,V,other: # is ptr_<type> invalid negative access: off=-#,current per-function verifier/artifact receipt
+call_function_single_prep_ipi,1,0,0,1,0,,,,current per-function verifier/artifact receipt
+wake_up_if_idle,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+cpus_equal_capacity,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+cpus_share_cache,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+cpus_share_resources,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+task_call_func,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+cpu_curr_snapshot,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),V,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),current per-function verifier/artifact receipt
+wake_up_state,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_fork,1,0,0,0,1,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,pointer_provenance: Possibly NULL pointer passed to trusted arg0,current per-function verifier/artifact receipt
+__sched_fork,1,0,0,0,1,other: # is not a scalar,V,other: # is not a scalar,current per-function verifier/artifact receipt
+sched_cgroup_fork,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_cancel_fork,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_post_fork,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+to_ratio,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+wake_up_new_task,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__do_trace_sched_wakeup_new,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+splice_balance_callbacks,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),current per-function verifier/artifact receipt
+balance_push,1,0,0,0,1,other: pointer store: destination is not writable,V,other: pointer store: destination is not writable,current per-function verifier/artifact receipt
+__balance_push_cpu_stop,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__balance_callbacks,1,0,0,0,1,other: pointer store: destination is not writable,V,other: pointer store: destination is not writable,current per-function verifier/artifact receipt
+balance_callbacks,1,0,0,0,1,other: pointer store: destination is not writable,V,other: pointer store: destination is not writable,current per-function verifier/artifact receipt
+_raw_spin_rq_lock_irqsave,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,no_entry_trace_site,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+schedule_tail,1,0,0,0,1,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,pointer_provenance: Possibly NULL pointer passed to trusted arg2,current per-function verifier/artifact receipt
+nr_running,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+nr_context_switches_cpu,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+nr_context_switches,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+nr_iowait_cpu,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+nr_iowait,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_exec,1,0,0,0,1,other: arg1 expected pointer to func,V,other: arg1 expected pointer to func,current per-function verifier/artifact receipt
+task_sched_runtime,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_tick,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+do_task_dead,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+schedule_idle,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+schedule_preempt_disabled,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+preempt_schedule_irq,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__setscheduler_class,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (ptr_),current per-function verifier/artifact receipt
+rt_mutex_pre_schedule,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+rt_mutex_schedule,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+rt_mutex_post_schedule,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+rt_mutex_setprio,1,0,0,0,1,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,V,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,current per-function verifier/artifact receipt
+__do_trace_sched_pi_setprio,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+preempt_model_str,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+io_schedule_prepare,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+io_schedule_finish,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+show_state_filter,1,0,0,0,1,memory_bounds: access beyond BTF type bounds,V,memory_bounds: access beyond BTF type bounds,current per-function verifier/artifact receipt
+init_idle,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+cpuset_cpumask_can_shrink,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+task_can_attach,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+set_rq_online,1,0,0,0,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",current per-function verifier/artifact receipt
+set_rq_offline,1,0,0,0,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",current per-function verifier/artifact receipt
+sched_cpu_activate,1,0,0,0,1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,pointer_provenance: Possibly NULL pointer passed to trusted arg1,current per-function verifier/artifact receipt
+balance_push_set,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_cpu_deactivate,1,0,0,0,1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,pointer_provenance: Possibly NULL pointer passed to trusted arg1,current per-function verifier/artifact receipt
+sched_cpu_starting,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_cpu_wait_empty,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sched_cpu_dying,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sched_init_smp,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+in_sched_functions,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_init,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+dump_cpu_task,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+call_trace_sched_update_nr_running,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__do_trace_sched_update_nr_running_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+setup_sched_thermal_decay_shift,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sched_init_granularity,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,outside_live_core_text,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+avg_vruntime,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+entity_eligible,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+vruntime_eligible,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__pick_root_entity,1,1,1,0,1,historical link refusal: runtime_refusal,RT/P,replacement requires a scalar or void result,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__pick_first_entity,1,1,1,0,1,historical link refusal: runtime_refusal,RT/P,replacement requires a scalar or void result,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__pick_last_entity,1,1,1,0,1,historical link refusal: runtime_refusal,RT/P,replacement requires a scalar or void result,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+sched_update_scaling,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+init_entity_runnable_average,1,0,0,0,1,memory_bounds: access beyond the end of member util_sum (mend:#) in struct sched_avg with off # size #,V,memory_bounds: access beyond the end of member util_sum (mend:#) in struct sched_avg with off # size #,current per-function verifier/artifact receipt
+post_init_entity_util_avg,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+enqueue_task_fair,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+dequeue_task_fair,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+yield_task_fair,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+yield_to_task_fair,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+wakeup_preempt_fair,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+pick_task_fair,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),current per-function verifier/artifact receipt
+pick_next_task_fair,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+put_prev_task_fair,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+set_next_task_fair,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+select_task_rq_fair,1,0,0,0,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",current per-function verifier/artifact receipt
+migrate_task_rq_fair,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+set_cpus_allowed_fair,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+rq_online_fair,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+rq_offline_fair,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+task_tick_fair,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+task_fork_fair,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+task_dead_fair,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+switching_from_fair,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+switched_from_fair,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+switched_to_fair,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+prio_changed_fair,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+reweight_task_fair,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+get_rr_interval_fair,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+update_curr_fair,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+update_curr,1,0,0,0,1,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),current per-function verifier/artifact receipt
+update_se,1,0,0,0,1,other: pointer store: destination is not writable,V,other: pointer store: destination is not writable,current per-function verifier/artifact receipt
+update_deadline,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+__do_trace_sched_stat_runtime,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+entity_lag,1,0,0,0,1,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,"memory_bounds: invalid access to map value, value_size=# off=# size=#",current per-function verifier/artifact receipt
+__dequeue_entity,1,0,0,0,1,other: pointer store: stored value is untrusted or expired,V,other: pointer store: stored value is untrusted or expired,current per-function verifier/artifact receipt
+__enqueue_entity,1,0,0,0,1,other: arg2 expected pointer to func,V,other: arg2 expected pointer to func,current per-function verifier/artifact receipt
+min_vruntime_cb_rotate,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+update_load_avg,1,0,0,0,1,memory_bounds: access beyond BTF type bounds,V,memory_bounds: access beyond BTF type bounds,current per-function verifier/artifact receipt
+attach_entity_load_avg,1,0,0,0,1,memory_bounds: access beyond BTF type bounds,V,memory_bounds: access beyond BTF type bounds,current per-function verifier/artifact receipt
+set_task_max_allowed_capacity,1,0,0,0,1,memory_bounds: access beyond BTF type bounds,V,memory_bounds: access beyond BTF type bounds,current per-function verifier/artifact receipt
+__do_trace_pelt_cfs_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+update_cfs_rq_load_avg,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+detach_entity_load_avg,1,0,0,0,1,memory_bounds: access beyond BTF type bounds,V,memory_bounds: access beyond BTF type bounds,current per-function verifier/artifact receipt
+__do_trace_sched_util_est_se_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+dequeue_entities,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+remove_entity_load_avg,1,0,0,0,1,other: # is ptr_<type> invalid negative access: off=-#,V,other: # is ptr_<type> invalid negative access: off=-#,current per-function verifier/artifact receipt
+sched_balance_find_dst_cpu,1,0,0,0,1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,pointer_provenance: Possibly NULL pointer passed to trusted arg1,current per-function verifier/artifact receipt
+choose_idle_cpu,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+select_idle_core,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_2,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+cpu_util,1,0,0,0,1,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,"memory_bounds: invalid access to map value, value_size=# off=# size=#",current per-function verifier/artifact receipt
+__sched_balance_update_blocked_averages,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+sched_balance_rq,1,0,0,0,1,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",current per-function verifier/artifact receipt
+update_group_capacity,1,0,0,0,1,other: pointer store: destination is not writable,V,other: pointer store: destination is not writable,current per-function verifier/artifact receipt
+sched_use_asym_prio,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+can_migrate_task,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+detach_task,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+need_active_balance,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+active_load_balance_cpu_stop,1,0,0,0,1,memory_bounds: access beyond BTF type bounds,V,memory_bounds: access beyond BTF type bounds,current per-function verifier/artifact receipt
+__do_trace_sched_cpu_capacity_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+pick_next_entity,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+set_preempt_buddy,1,0,0,0,1,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,"memory_bounds: invalid access to map value, value_size=# off=# size=#",current per-function verifier/artifact receipt
+update_protect_slice,1,0,0,0,1,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,"memory_bounds: invalid access to map value, value_size=# off=# size=#",current per-function verifier/artifact receipt
+__do_trace_sched_util_est_cfs_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+requeue_delayed_entity,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+place_entity,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+update_curr_common,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+__setparam_fair,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__update_idle_core,1,0,0,1,0,,,,current per-function verifier/artifact receipt
+cpu_util_cfs,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+cpu_util_cfs_boost,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+effective_cpu_util,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_cpu_util,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+fair_server_init,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+fair_server_pick_task,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+update_max_interval,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_balance_trigger,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+init_cfs_rq,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+print_cfs_stats,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+init_sched_fair_class,1,0,0,0,1,btf_metadata: pointer store: stored value is not a BTF pointer,V,btf_metadata: pointer store: stored value is not a BTF pointer,current per-function verifier/artifact receipt
+sched_balance_softirq,1,0,0,0,1,other: pointer store: destination is not writable,V,other: pointer store: destination is not writable,current per-function verifier/artifact receipt
+yield_to,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+yield,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+do_sched_yield,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+task_cputime_adjusted,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+cputime_adjust,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+set_user_nice,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_setattr_nocheck,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__sched_setscheduler,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__checkparam_dl,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+check_same_owner,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+task_rq_unlock.4934,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,native_symbol,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+sched_dl_overflow,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+__setparam_dl,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+dl_rq_change_utilization,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+sched_set_normal,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_set_fifo_low,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+_sched_setscheduler,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+sched_set_fifo,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+play_idle_precise,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+idle_inject_timer_fn,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+do_idle,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+default_idle_call,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+call_cpuidle,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+cpu_idle_poll,1,1,1,0,1,historical link refusal: entry_check,RT/P,emit: physical_result_register,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+arch_cpu_idle_exit,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+trace_cpu_idle,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,native_symbol,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__do_trace_cpu_idle,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+cond_tick_broadcast_enter,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+cond_tick_broadcast_exit,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,1,0,0,0,1,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",current per-function verifier/artifact receipt
+__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,1,0,0,0,1,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",current per-function verifier/artifact receipt
+sched_rt_handler,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sched_rr_handler,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sched_dl_global_validate,1,0,0,0,1,other: pointer store: destination is not writable,V,other: pointer store: destination is not writable,current per-function verifier/artifact receipt
+sched_dl_do_global,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+init_dl_rq_bw_ratio,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_idle_set_state,1,0,0,0,1,btf_metadata: pointer store: stored value is not a BTF pointer,V,btf_metadata: pointer store: stored value is not a BTF pointer,current per-function verifier/artifact receipt
+cpu_idle_poll_ctrl,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+arch_cpu_idle_prepare,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+cpu_in_idle,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+cpu_startup_entry,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+pick_task_idle,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),V,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),current per-function verifier/artifact receipt
+init_rt_rq,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+unregister_rt_sched_group,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+free_rt_sched_group,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+alloc_rt_sched_group,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+rto_push_irq_work_func,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+push_rt_task,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+rto_next_cpu,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+pick_next_pushable_task,1,1,1,0,1,historical link refusal: runtime_refusal,RT/P,replacement requires a scalar or void result,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+find_lowest_rq,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+get_push_task,1,0,0,0,1,other: pointer store: destination is not writable,V,other: pointer store: destination is not writable,current per-function verifier/artifact receipt
+find_lock_lowest_rq,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+rt_task_fits_capacity,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+enqueue_task_rt,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+dequeue_task_rt,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+yield_task_rt,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+wakeup_preempt_rt,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+balance_rt,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+pick_task_rt,1,1,1,0,1,historical link refusal: runtime_refusal,RT/P,replacement requires a scalar or void result,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+put_prev_task_rt,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+set_next_task_rt,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+select_task_rq_rt,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+task_woken_rt,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+rq_online_rt,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+rq_offline_rt,1,0,0,0,1,other: pointer store: destination is not writable,V,other: pointer store: destination is not writable,current per-function verifier/artifact receipt
+task_tick_rt,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+switched_from_rt,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+switched_to_rt,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+prio_changed_rt,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+get_rr_interval_rt,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+update_curr_rt,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+pull_rt_task,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+tell_cpu_to_push,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+move_queued_task_locked,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,no_entry_trace_site,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+update_rt_rq_load_avg,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+push_rt_tasks,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__accumulate_pelt_segments,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,native_symbol,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__do_trace_pelt_rt_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+requeue_task_rt,1,0,0,0,1,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,"memory_bounds: invalid access to map value, value_size=# off=# size=#",current per-function verifier/artifact receipt
+dequeue_pushable_task,1,0,0,0,1,other: # is ptr_<type> invalid negative access: off=-#,V,other: # is ptr_<type> invalid negative access: off=-#,current per-function verifier/artifact receipt
+enqueue_pushable_task,1,0,0,0,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",current per-function verifier/artifact receipt
+dequeue_rt_stack,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+enqueue_top_rt_rq,1,0,0,0,1,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),current per-function verifier/artifact receipt
+init_sched_rt_class,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,outside_live_core_text,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+print_rt_stats,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+cpudl_find,1,0,0,0,1,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",current per-function verifier/artifact receipt
+cpudl_clear,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+cpudl_heapify,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+cpudl_heapify_up,1,0,0,0,1,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,V,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,current per-function verifier/artifact receipt
+cpudl_set,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+cpudl_init,1,0,0,0,1,btf_metadata: pointer store: stored value is not a BTF pointer,V,btf_metadata: pointer store: stored value is not a BTF pointer,current per-function verifier/artifact receipt
+cpudl_cleanup,1,0,0,0,1,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,other: kernel function kfree args## pointer type UNKNOWN  is not supported,current per-function verifier/artifact receipt
+__update_load_avg_blocked_se,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__do_trace_pelt_se_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__update_load_avg_se,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__update_load_avg_cfs_rq,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__do_trace_pelt_cfs_tp.4967,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+update_dl_rq_load_avg,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__do_trace_pelt_dl_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+update_other_load_avgs,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+enqueue_task_dl,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+dequeue_task_dl,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+yield_task_dl,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+wakeup_preempt_dl,1,0,0,0,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",current per-function verifier/artifact receipt
+balance_dl,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+pick_task_dl,1,0,0,0,1,memory_bounds: access beyond BTF type bounds,V,memory_bounds: access beyond BTF type bounds,current per-function verifier/artifact receipt
+put_prev_task_dl,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+set_next_task_dl,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+select_task_rq_dl,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+migrate_task_rq_dl,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+task_woken_dl,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+set_cpus_allowed_dl,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+rq_online_dl,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+rq_offline_dl,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+find_lock_later_rq,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+task_tick_dl,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+task_fork_dl,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+switched_from_dl,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+switched_to_dl,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+get_prio_dl,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+prio_changed_dl,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+update_curr_dl,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+update_curr_dl_se,1,0,0,0,1,other: negative offset trusted_ptr_ ptr # off=-# disallowed,V,other: negative offset trusted_ptr_ ptr # off=-# disallowed,current per-function verifier/artifact receipt
+dl_scaled_delta_exec,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__do_trace_sched_dl_replenish_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+start_dl_timer,1,0,0,0,1,other: # is ptr_<type> invalid negative access: off=-#,V,other: # is ptr_<type> invalid negative access: off=-#,current per-function verifier/artifact receipt
+__do_trace_sched_dl_throttle_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+dequeue_dl_entity,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+dequeue_pushable_dl_task,1,0,0,0,1,other: pointer store: destination is not writable,V,other: pointer store: destination is not writable,current per-function verifier/artifact receipt
+replenish_dl_new_period,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,no_entry_trace_site,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__do_trace_sched_dl_update_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+task_non_contending,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+pull_dl_task,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+pick_earliest_pushable_dl_task,1,1,1,0,1,historical link refusal: runtime_refusal,RT/P,replacement requires a scalar or void result,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+push_dl_tasks,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+push_dl_task,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+pick_next_pushable_dl_task,1,1,1,0,1,historical link refusal: runtime_refusal,RT/P,replacement requires a scalar or void result,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+find_later_rq,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+enqueue_pushable_dl_task,1,0,0,0,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",current per-function verifier/artifact receipt
+dl_server_stop,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__do_trace_sched_dl_server_stop_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+enqueue_dl_entity,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+task_contending,1,0,0,0,1,other: # is ptr_<type> invalid negative access: off=-#,V,other: # is ptr_<type> invalid negative access: off=-#,current per-function verifier/artifact receipt
+replenish_dl_entity,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+setup_new_dl_entity,1,0,0,0,1,other: # is ptr_<type> invalid negative access: off=-#,V,other: # is ptr_<type> invalid negative access: off=-#,current per-function verifier/artifact receipt
+account_user_time,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+account_guest_time,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+account_system_index_time,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+account_system_time,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+account_steal_time,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+account_idle_time,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+thread_group_cputime,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+account_process_tick,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+account_idle_ticks,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+thread_group_cputime_adjusted,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+dl_bw_visited,1,0,0,1,0,,,,current per-function verifier/artifact receipt
+init_dl_bw,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+init_dl_rq,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+dl_server_update_idle,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+dl_server_update,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+dl_server_start,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+__do_trace_sched_dl_server_start_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+dl_server_init,1,0,0,0,1,btf_metadata: pointer store: stored value is not a BTF pointer,V,btf_metadata: pointer store: stored value is not a BTF pointer,current per-function verifier/artifact receipt
+sched_init_dl_servers,1,0,0,0,1,pointer_provenance: # tried to subtract pointer from scalar,V,pointer_provenance: # tried to subtract pointer from scalar,current per-function verifier/artifact receipt
+dl_server_apply_params,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+__dl_server_attach_root,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+dl_task_needs_bw_move,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+init_sched_dl_class,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,outside_live_core_text,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+dl_add_task_root_domain,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+dl_clear_root_domain,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+dl_clear_root_domain_cpu,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__getparam_dl,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+init_dl_entity,1,0,0,0,1,other: arg1 expected pointer to func,V,other: arg1 expected pointer to func,current per-function verifier/artifact receipt
+dl_task_timer,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+inactive_task_timer,1,0,0,0,1,other: # is ptr_<type> invalid negative access: off=-#,V,other: # is ptr_<type> invalid negative access: off=-#,current per-function verifier/artifact receipt
+dl_task_offline_migration,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+dl_param_changed,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+dl_cpuset_cpumask_can_shrink,1,0,0,0,1,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,current per-function verifier/artifact receipt
+dl_bw_deactivate,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+dl_bw_manage,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+dl_bw_alloc,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+dl_bw_free,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+print_dl_stats,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+can_nice,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+__x64_sys_nice,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+task_prio,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+idle_cpu,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+idle_task,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),V,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),current per-function verifier/artifact receipt
+sched_setscheduler,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+sched_setattr,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_setscheduler_nocheck,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+sched_set_fifo_secondary,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+__x64_sys_sched_setscheduler,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+do_sched_setscheduler,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+find_get_task,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),current per-function verifier/artifact receipt
+__x64_sys_sched_setparam,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__x64_sys_sched_setattr,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+get_params,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+__x64_sys_sched_getscheduler,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__x64_sys_sched_getparam,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__x64_sys_sched_getattr,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+dl_task_check_affinity,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__sched_setaffinity,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sched_setaffinity,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__x64_sys_sched_setaffinity,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sched_getaffinity,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__x64_sys_sched_getaffinity,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__x64_sys_sched_yield,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__x64_sys_sched_get_priority_max,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__x64_sys_sched_get_priority_min,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__x64_sys_sched_rr_get_interval,1,0,0,0,1,other: # type=scalar expected=fp,V,other: # type=scalar expected=fp,current per-function verifier/artifact receipt
+dequeue_task_idle,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+wakeup_preempt_idle,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+balance_idle,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+put_prev_task_idle,1,0,0,1,0,,,,current per-function verifier/artifact receipt
+set_next_task_idle,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+select_task_rq_idle,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+task_tick_idle,1,0,0,1,0,,,,current per-function verifier/artifact receipt
+switching_to_idle,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+prio_changed_idle,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+update_curr_idle,1,0,0,1,0,,,,current per-function verifier/artifact receipt
+setup_relax_domain_level,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sched_debug_setup,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,outside_live_core_text,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+housekeeping_nohz_full_setup,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+housekeeping_setup,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+housekeeping_isolcpus_setup,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+woken_wake_function,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+wake_up_var,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+__wake_up_bit,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+__wake_up_common_lock,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+__wake_up_common,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+wake_up_bit,1,0,0,0,1,pointer_provenance: # pointer arithmetic with <<= operator prohibited,V,pointer_provenance: # pointer arithmetic with <<= operator prohibited,current per-function verifier/artifact receipt
+wake_bit_function,1,0,0,0,1,other: # is ptr_<type> invalid negative access: off=-#,V,other: # is ptr_<type> invalid negative access: off=-#,current per-function verifier/artifact receipt
+wait_woken,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+wait_for_completion_timeout,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+wait_for_common,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__finish_swait,1,0,0,1,0,,,,current per-function verifier/artifact receipt
+wait_for_completion_state,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+wait_for_completion_killable_timeout,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+wait_for_completion_killable,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+wait_for_completion_io_timeout,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+wait_for_common_io,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+wait_for_completion_io,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+wait_for_completion_interruptible_timeout,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+wait_for_completion_interruptible,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+wait_for_completion,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+try_wait_for_completion,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+swake_up_one,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+swake_up_locked,1,0,0,0,1,other: # is ptr_<type> invalid negative access: off=-#,V,other: # is ptr_<type> invalid negative access: off=-#,current per-function verifier/artifact receipt
+swake_up_all,1,0,0,0,1,btf_metadata: pointer store: stored value is not a BTF pointer,V,btf_metadata: pointer store: stored value is not a BTF pointer,current per-function verifier/artifact receipt
+sched_clock_idle_wakeup_event,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_clock_tick,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_clock_idle_sleep_event,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_clock_cpu,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+remove_wait_queue,1,0,0,0,1,btf_metadata: pointer store: stored value is not a BTF pointer,V,btf_metadata: pointer store: stored value is not a BTF pointer,current per-function verifier/artifact receipt
+prepare_to_wait_exclusive,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+prepare_to_wait_event,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+prepare_to_wait,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+prepare_to_swait_exclusive,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+prepare_to_swait_event,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+out_of_line_wait_on_bit_timeout,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__wait_on_bit,1,1,1,0,1,historical link refusal: runtime_refusal,RT/P,Caller passes invalid args into func#1 ('__wait_on_bit'),"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+finish_wait,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+out_of_line_wait_on_bit_lock,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__wait_on_bit_lock,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+out_of_line_wait_on_bit,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+local_clock,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+local_clock_noinstr,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,no_entry_trace_site,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+init_wait_var_entry,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+var_wake_function,1,0,0,0,1,other: # is ptr_<type> invalid negative access: off=-#,V,other: # is ptr_<type> invalid negative access: off=-#,current per-function verifier/artifact receipt
+init_wait_entry,1,0,0,0,1,btf_metadata: pointer store: incompatible BTF pointee,V,btf_metadata: pointer store: incompatible BTF pointee,current per-function verifier/artifact receipt
+autoremove_wake_function,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+housekeeping_test_cpu,1,0,0,0,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",current per-function verifier/artifact receipt
+housekeeping_enabled,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+housekeeping_cpumask,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),current per-function verifier/artifact receipt
+housekeeping_any_cpu,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+housekeeping_affine,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+finish_swait,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+do_wait_intr_irq,1,0,0,1,0,,,,current per-function verifier/artifact receipt
+do_wait_intr,1,0,0,1,0,,,,current per-function verifier/artifact receipt
+cpufreq_remove_update_util_hook,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+cpufreq_add_update_util_hook,1,0,0,0,1,btf_metadata: pointer store: stored value is not a BTF pointer,V,btf_metadata: pointer store: stored value is not a BTF pointer,current per-function verifier/artifact receipt
+completion_done,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+complete_all,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+complete,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+complete_with_flags,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+bit_waitqueue,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (ptr_),current per-function verifier/artifact receipt
+bit_wait_timeout,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+bit_wait_io,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+bit_wait,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+add_wait_queue_priority_exclusive,1,0,0,1,0,,,,current per-function verifier/artifact receipt
+add_wait_queue_priority,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+add_wait_queue_exclusive,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+add_wait_queue,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__wake_up_sync_key,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+__wake_up_sync,1,0,0,0,1,pointer_provenance: Possibly NULL pointer passed to trusted arg4,V,pointer_provenance: Possibly NULL pointer passed to trusted arg4,current per-function verifier/artifact receipt
+__wake_up_locked_sync_key,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+__wake_up_locked_key,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+__wake_up_locked,1,0,0,0,1,pointer_provenance: Possibly NULL pointer passed to trusted arg4,V,pointer_provenance: Possibly NULL pointer passed to trusted arg4,current per-function verifier/artifact receipt
+__wake_up,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+__var_waitqueue,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (ptr_),current per-function verifier/artifact receipt
+__initstub__kmod_build_utility__844_641_sched_init_debug7,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sched_init_debug,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+update_sched_domain_debugfs,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__initstub__kmod_build_utility__840_950_schedutil_gov_init1,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,outside_live_core_text,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+sugov_init,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sugov_exit,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sugov_start,1,0,0,0,1,other: # cannot write into rdonly_untrusted_mem,V,other: # cannot write into rdonly_untrusted_mem,current per-function verifier/artifact receipt
+sugov_stop,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+sugov_limits,1,0,0,0,1,other: # cannot write into rdonly_untrusted_mem,V,other: # cannot write into rdonly_untrusted_mem,current per-function verifier/artifact receipt
+sugov_update_single_freq,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sugov_update_shared,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sugov_update_single_perf,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sugov_iowait_boost,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sugov_should_update_freq,1,0,0,0,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",current per-function verifier/artifact receipt
+sugov_iowait_apply,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sugov_get_util,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+get_next_freq,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+sugov_kthread_stop,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+sugov_work,1,0,0,0,1,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),current per-function verifier/artifact receipt
+sugov_irq_work,1,0,0,0,1,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),current per-function verifier/artifact receipt
+sugov_tunables_free,1,0,0,0,1,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),current per-function verifier/artifact receipt
+rate_limit_us_show,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+rate_limit_us_store,1,0,0,0,1,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),current per-function verifier/artifact receipt
+__initstub__kmod_build_utility__808_247_sched_clock_init_late7,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sched_clock_init_late,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__init_waitqueue_head,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__init_swait_queue_head,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_clock_stable,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+clear_sched_clock_stable,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+__sched_clock_work,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sched_clock_init,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,outside_live_core_text,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__sched_clock_gtod_offset,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_clock_tick_stable,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+running_clock,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,no_entry_trace_site,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+cpufreq_this_cpu_can_update,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sugov_effective_cpu_perf,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+cpufreq_default_governor,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (ptr_),current per-function verifier/artifact receipt
+sugov_is_governor,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+dirty_sched_domain_sysctl,1,0,0,0,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",current per-function verifier/artifact receipt
+print_cfs_rq,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+print_rt_rq,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+print_dl_rq,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+sysrq_sched_debug_show,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+proc_sched_show_task,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+proc_sched_set_task,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+resched_latency_warn,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+get_avenrun,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_0,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+calc_load_fold_active,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+calc_load_n,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+calc_global_load,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+calc_global_load_tick,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+complete_on_current_cpu,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+swake_up_all_locked,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+__prepare_to_swait,1,0,0,1,0,,,,current per-function verifier/artifact receipt
+wait_bit_init,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,outside_live_core_text,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__wake_up_on_current_cpu,1,0,0,0,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,current per-function verifier/artifact receipt
+__wake_up_pollfree,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+cpupri_find,0,0,0,1,0,,,,current per-function verifier/artifact receipt
+cpupri_find_fitness,1,0,0,0,1,verifier_limit: The sequence of # jumps is too complex.,U,verifier_limit: The sequence of # jumps is too complex.,current per-function verifier/artifact receipt
+cpupri_set,1,0,0,0,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",current per-function verifier/artifact receipt
+cpupri_init,1,0,0,0,1,btf_metadata: pointer store: stored value is not a BTF pointer,V,btf_metadata: pointer store: stored value is not a BTF pointer,current per-function verifier/artifact receipt
+cpupri_cleanup,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+sched_domains_mutex_lock,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_domains_mutex_unlock,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+rq_attach_root,1,0,0,0,1,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",current per-function verifier/artifact receipt
+free_rootdomain,1,0,0,0,1,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),current per-function verifier/artifact receipt
+sched_get_rd,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_put_rd,1,0,0,0,1,other: arg1 expected pointer to func,V,other: arg1 expected pointer to func,current per-function verifier/artifact receipt
+init_defrootdomain,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,outside_live_core_text,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+init_rootdomain,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+group_balance_cpu,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+sched_update_asym_prefer_cpu,1,0,0,0,1,other: pointer store: destination is not writable,V,other: pointer store: destination is not writable,current per-function verifier/artifact receipt
+cpu_smt_flags,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+tl_smt_mask,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (ptr_),current per-function verifier/artifact receipt
+cpu_cluster_flags,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+tl_cls_mask,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (ptr_),current per-function verifier/artifact receipt
+cpu_core_flags,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+tl_mc_mask,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (ptr_),current per-function verifier/artifact receipt
+tl_pkg_mask,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,return_abi: At subprogram exit the register # is not a scalar value (ptr_),current per-function verifier/artifact receipt
+set_sched_topology,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,outside_live_core_text,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+alloc_sched_domains,1,0,0,0,1,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),V,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),current per-function verifier/artifact receipt
+free_sched_domains,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+sched_init_domains,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+asym_cpu_capacity_scan,1,0,0,0,1,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,field_authority: pointer store: field authority missing for func## type=# off=# size=#,current per-function verifier/artifact receipt
+build_sched_domains,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+cpu_attach_domain,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+sd_degenerate,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+destroy_sched_domain,1,0,0,0,1,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",current per-function verifier/artifact receipt
+destroy_sched_domains_rcu,1,0,0,0,1,other: # is ptr_<type> invalid negative access: off=-#,V,other: # is ptr_<type> invalid negative access: off=-#,current per-function verifier/artifact receipt
+free_asym_cap_entry,1,0,0,0,1,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,btf_prototype: Caller passes invalid args into func## ('<symbol>'),current per-function verifier/artifact receipt
+partition_sched_domains,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+dattrs_equal,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
+housekeeping_update,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+housekeeping_init,0,0,0,0,0,,,,current per-function verifier/artifact receipt
+enqueue_task_stop,1,0,0,1,0,,,,current per-function verifier/artifact receipt
+dequeue_task_stop,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+yield_task_stop,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+wakeup_preempt_stop,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+balance_stop,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+pick_task_stop,1,1,1,0,1,historical link refusal: runtime_refusal,RT/P,replacement requires a scalar or void result,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+put_prev_task_stop,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
+set_next_task_stop,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+select_task_rq_stop,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+task_tick_stop,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+switching_to_stop,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+prio_changed_stop,1,1,1,1,0,,,,current per-function verifier/artifact receipt
+update_curr_stop,1,1,1,1,0,,,,current per-function verifier/artifact receipt

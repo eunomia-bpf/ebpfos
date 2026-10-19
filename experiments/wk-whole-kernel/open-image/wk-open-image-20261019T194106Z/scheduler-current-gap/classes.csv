@@ -1,0 +1,51 @@
+cause,functions,owner
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,90,V
+historical link refusal: entry_check,44,RT/P
+ownership: # must be referenced or trusted,33,U
+other: # type=scalar expected=fp,20,V
+historical link refusal: missing_native_entry,19,RT/P
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,18,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",12,V
+other: pointer store: destination is not writable,12,V
+historical link refusal: runtime_refusal,11,RT/P
+other: # is ptr_<type> invalid negative access: off=-#,11,V
+btf_metadata: pointer store: stored value is not a BTF pointer,8,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),8,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),8,V
+memory_bounds: access beyond BTF type bounds,7,V
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,7,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",5,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
+complete load admitted; no checked link receipt,4,RT/P
+other: arg1 expected pointer to func,4,V
+other: pointer store: stored value is untrusted or expired,4,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",3,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,3,V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,V
+other: # cannot write into rdonly_untrusted_mem,2,V
+other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,V
+other: kernel function strlen args## pointer type INT char is not supported,2,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,2,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
+btf_metadata: pointer store: incompatible BTF pointee,1,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,1,U
+memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,1,V
+memory_bounds: access beyond the end of member util_sum (mend:#) in struct sched_avg with off # size #,1,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",1,V
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,V
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,1,V
+other: # is not a scalar,1,V
+other: arg2 expected pointer to func,1,V
+other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
+other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
+pointer_provenance: # invalid mem access 'scalar',1,V
+pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
+pointer_provenance: # tried to subtract pointer from scalar,1,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,1,V
+return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,V
+verifier_limit: The sequence of # jumps is too complex.,1,U
+assembly: inline asm,0,P
+codegen: unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC

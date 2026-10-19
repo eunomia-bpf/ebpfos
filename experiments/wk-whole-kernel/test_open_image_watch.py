@@ -64,6 +64,7 @@ class Cadence(unittest.TestCase):
            row('experiments/wk-whole-kernel/publication.py',b'publication-only')+
            row('experiments/wk-whole-kernel/owned_rows.py',b'owned-git-hunks')+
            row('experiments/wk-whole-kernel/retire_eval_raw.py',b'recursive-data-retirement')+
+           row('experiments/wk-whole-kernel/scheduler_current_gap.py',b'saved-scheduler-link-join')+
            row('experiments/wk-whole-kernel/test_linked_coverage.py',b'test'))
   self.assertEqual(watch.compiler_entries(compiler+reports),watch.compiler_entries(compiler))
   self.assertNotEqual(watch.compiler_entries(compiler),watch.compiler_entries(row('tools/componentizer/native_set/native_pointer_contracts.h',b'changed')))
