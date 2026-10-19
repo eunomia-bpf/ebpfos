@@ -143,3 +143,16 @@ python3 tools/rt.py report-task \
   --run results/rt-file-oracle-20261019-01/mismatch --out LIVE
 python3 -m unittest runtime.test_native_oracle runtime.test_task_workload runtime.test_failure_rollback
 ```
+
+
+After evidence `78145d88b` was pushed, retirement removed **2,325 inactive
+owned files /22,327,041 logical bytes across34 paths**, largest first. This
+includes the new frozen build snapshot, duplicate staged plans, raw guest arms,
+serial/tar copies and oracle copies, plus the preceding pushed file-trial
+controller superseded by the new compatible controller. Active original
+objects/fields, application, observer, current controller, matching image/SDK,
+source archives, input/build/run receipts and original plan data remain. Both
+RT build roots remain below3GiB. The raw arm paths in the reproduction commands
+above are now historical; all33 host controls and both compact named execution
+readbacks still pass after cleanup. The committed CSVs retain every transaction,
+comparison byte and command/reply. [Retirement inventory](file-oracle-20261019-01-data/retirement.csv).
