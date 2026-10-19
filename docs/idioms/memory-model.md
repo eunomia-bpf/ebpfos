@@ -442,6 +442,14 @@ writer/nullability tables do not consume these width descriptions. The
 checks100 saved authority failures, advances5/admitted4/lost0 and links one new
 original, without strengthening a field read. The [complete source-write check/CSVs](../../experiments/u-imports/source-write-completion-20261014/analysis.md)
 records the original narrow-store repair and its remaining obligations.
+Short constant nonvolatile fills also retain known scalar boundaries before
+machine store selection. Only complete literal-zero union words whose every
+pointer alternative is fully covered become explicit representation stores;
+partial/packed pointer words stay opaque. This describes the source bytes,
+not a field-nullability or stored-pointer fact. Existing L1 value and per-function
+write checks still apply. [Bulk-initializer comparison/CSV](../../experiments/eval/overhead/typed-bulk-initializers/analysis.md)
+records matched0/2→2/2 body admissions and separate-native entry/workload checks;
+whole-image acceptance remains pending, with zero annotations.
 The [returned-storage check/CSVs](../../experiments/u-imports/source-return-storage-20261014/analysis.md)
 clears one additional write stop in that seven-function group, with zero new
 admissions: the original global function then rejects its typed pointer return.

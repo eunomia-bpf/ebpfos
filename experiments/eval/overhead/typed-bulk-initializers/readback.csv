@@ -1,0 +1,12 @@
+check,count,result
+paired same-field-tool source admissions,4,0/2 before;2/2 after
+scalar bulk initialization compiler controls,14,pass
+before/after native byte-state comparisons,7680,pass
+preceding scalar-width controls,20,pass
+source-defined union word authority additions,4,two exact zero words per function;zero removals
+correct-context differential KVM boots,4,pass
+correct-context workload windows,44,pass
+accepted/rejected BPF-load requests,1664,896 accepted;768 rejected;native equal
+source archive full read,1,pass
+consumed/derived archive CRC,5,pass
+source annotations added,0,unchanged

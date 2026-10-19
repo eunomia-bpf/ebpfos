@@ -1,0 +1,13 @@
+attempt,function,compile_ready,load_rc,load_instructions,reason
+verifier-source,mark_reg_invalid,1,-13,62,nullable write destination
+verifier-source,__mark_reg_unknown,1,-13,57,nullable write destination
+bulk-verifier,mark_reg_invalid,1,-13,62,access crosses native scalar member
+bulk-verifier,__mark_reg_unknown,1,-13,57,access crosses native scalar member
+width-before,__mark_reg_unknown,1,-13,57,nullable write destination
+width-before,mark_reg_invalid,1,-13,62,nullable write destination
+width-after,__mark_reg_unknown,1,-13,61,union representation authority missing
+width-after,mark_reg_invalid,1,-13,66,union representation authority missing
+width-before-v2,mark_reg_invalid,1,-13,62,nullable write destination
+width-before-v2,__mark_reg_unknown,1,-13,57,nullable write destination
+width-after-v2,__mark_reg_unknown,1,0,61,admitted
+width-after-v2,mark_reg_invalid,1,0,66,admitted

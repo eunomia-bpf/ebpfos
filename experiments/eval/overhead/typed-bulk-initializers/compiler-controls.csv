@@ -1,0 +1,15 @@
+function,changed,passed
+prefix,1,1
+whole,1,1
+partial,0,1
+same,0,1
+array,1,1
+unknown,0,1
+dynamic,0,1
+zero,0,1
+volatile_set,0,1
+atomic_pair,0,1
+symbol,1,1
+zero_value,1,1
+nonzero_value,1,1
+overlaid,1,1

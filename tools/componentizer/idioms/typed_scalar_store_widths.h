@@ -2,9 +2,12 @@
 #pragma once
 #include "source_argument_storage.h"
 #include "scalar_write_region.h"
+#include "union_representation_writes.h"
 #include "../native_set/global_storage_views.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/IntrinsicInst.h"
 
 namespace ebpfos {
 // Native VAR identity and exact physical layout locate scalar boundaries for
@@ -22,6 +25,78 @@ inline DenseMap<Value *,unsigned> scalarStoreSymbolRoots(Module &module,
     if(matches(global.getValueType(),root))roots[&global]=root;
   }
   return roots;
+}
+// A short memset normally becomes eight-byte target stores. Retain native
+// scalar field boundaries before that choice is made. Opaque parts keep the
+// original aligned transfer windows and still require ordinary verification;
+// this supplies no union, pointer, padding or write-authority permission.
+inline unsigned lowerTypedScalarBulkSets(Module &module,ImageTypes &types,
+    const DenseMap<Value *,unsigned> &storageRoots=DenseMap<Value *,unsigned>()) {
+  struct Piece {unsigned offset,bytes;bool scalar;};
+  unsigned count=0;
+  for(Function &function:module) {
+    DenseMap<Value *,unsigned> roots(storageRoots);
+    for(Argument &argument:function.args())
+      if(unsigned root=sourceArgumentStorage(argument,types,true))roots[&argument]=root;
+    SmallVector<MemSetInst *,8> sets;
+    for(Instruction &instruction:instructions(function))
+      if(auto *set=dyn_cast<MemSetInst>(&instruction))sets.push_back(set);
+    for(MemSetInst *set:sets) {
+      auto *length=dyn_cast<ConstantInt>(set->getLength());
+      if(set->isVolatile() || set->getDestAddressSpace() || !length ||
+          length->isZero() || length->getValue().ugt(128*8))continue;
+      int64_t offset=0;
+      Value *base=GetPointerBaseWithConstantOffset(set->getRawDest(),offset,types.layout);
+      unsigned root=roots.lookup(base),bytes=length->getZExtValue();
+      int64_t size=root ? btf__resolve_size(types.image.data,root):0;
+      if(offset<0 || size<=0 || uint64_t(offset)>uint64_t(size) ||
+          bytes>uint64_t(size)-offset)continue;
+      Align alignment=set->getDestAlign().valueOrOne();
+      SmallVector<Piece,16> pieces;bool split=false;
+      for(unsigned at=0;at<bytes;) {
+        unsigned original=8;
+        while(original>bytes-at || original>commonAlignment(alignment,at).value())original/=2;
+        unsigned width=original;
+        while(width) {
+          std::set<unsigned> active;
+          if(scalarWriteRegion(types.image,root,offset+at,width,active))break;
+          width/=2;
+        }
+        bool scalar=width!=0;
+        if(!width)width=original;
+        split|=width!=original;pieces.push_back({at,width,scalar});at+=width;
+      }
+      if(!split || pieces.size()>128)continue;
+      IRBuilder<> ir(set);ir.SetCurrentDebugLocation(set->getDebugLoc());
+      auto owner=set->getMetadata("ebpfos.source.write.function");
+      for(auto piece:pieces) {
+        Value *address=ir.CreateGEP(ir.getInt8Ty(),set->getRawDest(),ir.getInt64(piece.offset));
+        Instruction *write;
+        auto *byte=dyn_cast<ConstantInt>(set->getValue());
+        bool zeroWord=!piece.scalar && byte && byte->isZero() &&
+            piece.bytes==types.layout.getPointerSize(0) &&
+            unionRepresentationWrite(types.image,root,offset+piece.offset,piece.bytes) &&
+            completeZeroPointerWords(types.image,root,offset+piece.offset,piece.bytes);
+        if(piece.scalar || zeroWord) {
+          auto *type=ir.getIntNTy(piece.bytes*8);
+          uint64_t pattern=UINT64_MAX/255;
+          Value *value=ir.CreateZExtOrTrunc(set->getValue(),type);
+          if(piece.bytes>1)value=ir.CreateMul(value,ConstantInt::get(type,pattern));
+          auto *store=ir.CreateStore(value,address);
+          store->setAlignment(commonAlignment(alignment,piece.offset));
+          // Prevent subsequent store merging from recreating the crossed
+          // field access. The source bulk operation promised no scalar
+          // atomicity or particular transfer width. Every original byte
+          // is written once, including bytes left in opaque windows.
+          store->setVolatile(true);write=store;
+        } else write=ir.CreateMemSet(address,set->getValue(),piece.bytes,
+                                     commonAlignment(alignment,piece.offset),false);
+        if(owner)write->setMetadata("ebpfos.source.write.function",owner);
+      }
+      set->eraseFromParent();++count;
+    }
+  }
+  return count;
 }
 // Keep separate source stores when merging them would cross a native BTF
 // field boundary. Volatile here retains the existing access widths/counts;

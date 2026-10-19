@@ -29,7 +29,7 @@ def main():
     p.add_argument('--fixed-addresses', action='store_true', help='disable ASLR in workload children equally in both arms')
     p.add_argument('--domain', choices=['native-entry', 'task'], default='native-entry')
     p.add_argument('--only-job', choices=['files','pipes','processes','memory','syscalls','devices','perf','controls','serial-controls','serio','witnesses','percpu','timers','jit','faultreads','jitpack','balance'])
-    p.add_argument('--extra-job', choices=['controls','serial-controls','serio','witnesses','percpu','timers','faultreads','jitpack'], help='append a focused job to the ordinary workload suite')
+    p.add_argument('--extra-job', choices=['controls','serial-controls','serio','witnesses','percpu','timers','faultreads','jitpack','admission'], help='append a focused job to the ordinary workload suite')
     p.add_argument('--arm', action='append', choices=['native-plain', 'compiled-plain', 'native-observed', 'compiled-observed'])
     a = p.parse_args()
     for name, value in vars(a).items():
@@ -79,10 +79,13 @@ def main():
     files['controller'] = a.work/'controller'
     clients = [('scale-workload', HERE/'scale_workload.cpp'),
                ('scheduler-load', ROOT/'experiments/rt-live/scheduler_load.c')]
+    if a.extra_job == 'admission':
+        clients.append(('bpf-admission', ROOT/'experiments/rt-live/workloads/bpf-admission.c'))
     if a.domain == 'task': clients.append(('scale-task-calls', HERE/'scale_task_calls.cpp'))
     for label, source in clients:
         driver = 'clang++-18' if source.suffix == '.cpp' else 'gcc'
-        run(label+'-build', [driver, '-static', '-O2', source, '-o', a.work/label])
+        headers = ['-I'+str(ROOT/'kernel/tools/include/uapi')] if label == 'bpf-admission' else []
+        run(label+'-build', [driver, '-static', '-O2', *headers, source, '-o', a.work/label])
         files[label] = a.work/label
     for label, source in [('manager', ROOT/'experiments/rt-live'/('task_views.bpf.c' if a.domain == 'task' else 'function_entries.bpf.c')),
                           ('observer', HERE/'scale_observe.bpf.c')]:
@@ -95,6 +98,7 @@ def main():
     sources.update(HERE/name for name in ['scale_run.py', 'scale_observe.bpf.c', 'scale_observe.h', 'scale_workload.cpp'])
     if a.domain == 'task': sources.add(HERE/'scale_task_calls.cpp')
     sources.update([ROOT/'runtime/pipeline.py', ROOT/'tools/kvm_guest.py', files['workload'], ROOT/'experiments/rt-live/scheduler_load.c'])
+    sources.update(source for _, source in clients)
     with tarfile.open(a.out/'source.tar.gz', 'w:gz') as archive:
         for source in sorted(sources): archive.add(source, arcname=source.relative_to(ROOT), recursive=False)
     with zipfile.ZipFile(a.out/'inputs.zip', 'w', zipfile.ZIP_DEFLATED) as archive:

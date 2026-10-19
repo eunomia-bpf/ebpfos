@@ -17,7 +17,11 @@ int main(int argc,char **argv) {
   auto module=llvm::parseIRFile(argv[1],error,context);
   if(!module){error.print(argv[0],llvm::errs());return 2;}
   ebpfos::ImageTypes types(argv[2],module->getDataLayout());
-#ifdef EBPFOS_BEFORE_WIDTH_SYMBOLS
+#ifdef EBPFOS_TYPED_BULK_SETS
+  auto roots=ebpfos::scalarStoreSymbolRoots(*module,types,
+      [&](llvm::Type *type,unsigned id){return ebpfos::matchesStorage(types,type,id);});
+  auto count=ebpfos::lowerTypedScalarBulkSets(*module,types,roots);
+#elif defined(EBPFOS_BEFORE_WIDTH_SYMBOLS)
   auto count=ebpfos::preserveTypedScalarStoreWidths(*module,types);
 #else
   auto roots=ebpfos::scalarStoreSymbolRoots(*module,types,

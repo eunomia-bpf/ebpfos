@@ -1864,6 +1864,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     // those still pass through the ordinary storage and pre-load checks.
     auto storeRoots=objectModel ? ebpfos::scalarStoreSymbolRoots(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);}):DenseMap<Value *,unsigned>{};
+    unsigned bulkStoreWidths=objectModel ? ebpfos::lowerTypedScalarBulkSets(module,types,storeRoots):0;
+    if(bulkStoreWidths)outs()<<"{\"scalar_field_bulk_sets\":"<<bulkStoreWidths<<"}\n";
     unsigned fieldStoreWidths=objectModel ? ebpfos::preserveTypedScalarStoreWidths(module,types,storeRoots):0;
     if(fieldStoreWidths)outs()<<"{\"preserved_scalar_store_widths\":"<<fieldStoreWidths<<"}\n";
     unsigned globalReads=ebpfos::native_set::importNativeGlobalScalarReads(module,types,
@@ -1888,7 +1890,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned enums=completeForwardEnums(module,types,imported);
     ebpfos::markContainerArguments(module);
     unsigned containerArguments=ebpfos::describeContainerArguments(module,types);
-    bool changed=restoredNativeCalls!=0 || fieldStoreWidths!=0 || indexedObjects!=0 || enums!=0 || containerArguments!=0 || globalIdentities!=0 || globalReads!=0 || initializerWitnesses!=0;unsigned loopPointers=0;
+    bool changed=restoredNativeCalls!=0 || bulkStoreWidths!=0 || fieldStoreWidths!=0 || indexedObjects!=0 || enums!=0 || containerArguments!=0 || globalIdentities!=0 || globalReads!=0 || initializerWitnesses!=0;unsigned loopPointers=0;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     DenseMap<GlobalVariable *,Address> globalFacts;
     unsigned storageRoots=sourceStorageRoots(module,types,globalFacts);

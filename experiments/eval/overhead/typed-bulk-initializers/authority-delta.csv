@@ -1,0 +1,5 @@
+function,btf_id,offset,bytes,original_effect,permission
+__mark_reg_unknown,35010,16,8,literal zero fill of source prefix bytes 0..23,exact representation write; stored value still checked by L1
+__mark_reg_unknown,35010,8,8,literal zero fill of source prefix bytes 0..23,exact representation write; stored value still checked by L1
+mark_reg_invalid,35010,16,8,literal zero fill of source prefix bytes 0..23,exact representation write; stored value still checked by L1
+mark_reg_invalid,35010,8,8,literal zero fill of source prefix bytes 0..23,exact representation write; stored value still checked by L1
