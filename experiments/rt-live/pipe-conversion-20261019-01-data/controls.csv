@@ -1,0 +1,4 @@
+scope,checks,rc
+"shared source orchestration including nested joins,mismatch,cycle and prior-version retention",34,0
+"real frontend O0/O2/Os source signatures,unsupported tags,unchanged IR body and native instructions",3,0
+common named protocol/differential/history/recovery controls,22,0

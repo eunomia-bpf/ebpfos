@@ -1,0 +1,7 @@
+function,reason,stage,errno,applied,candidate
+u2k_pipe_maxsz,missing_native_entry,native_entry,-2,False,0
+round_pipe_size_ul,missing_native_entry,native_entry,-2,False,0
+proc_dopipe_max_size,not_verified_current_image,catalog,-2,False,0
+proc_uint_u2k_conv_uop,not_verified_current_image,catalog,-2,False,0
+proc_uint_conv,not_verified_current_image,catalog,-2,False,0
+proc_douintvec_conv,not_verified_current_image,catalog,-2,False,0

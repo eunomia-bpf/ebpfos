@@ -1,0 +1,11 @@
+command,function,reason,stage,errno,applied,candidate
+0,u2k_pipe_maxsz,missing_native_entry,native_entry,-2,False,0
+0,do_proc_uint_conv_pipe_maxsz,linked,current_image_verified,0,True,1
+0,round_pipe_size_ul,missing_native_entry,native_entry,-2,False,0
+0,proc_uint_k2u_conv,linked,current_image_verified,0,True,1
+0,proc_dopipe_max_size,not_verified_current_image,catalog,-2,False,0
+0,proc_uint_u2k_conv_uop,not_verified_current_image,catalog,-2,False,0
+0,proc_uint_conv,not_verified_current_image,catalog,-2,False,0
+0,proc_douintvec_conv,not_verified_current_image,catalog,-2,False,0
+1,do_proc_uint_conv_pipe_maxsz,unlinked,resident,0,True,0
+1,proc_uint_k2u_conv,unlinked,resident,0,True,0

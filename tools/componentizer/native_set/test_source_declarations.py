@@ -32,11 +32,16 @@ struct flexible { unsigned length; char data[]; };
 extern unsigned fixed_decl(struct flexible *, unsigned) __asm__("native_fixed");
 extern unsigned fixed_tagged(struct flexible *) __attribute__((btf_decl_tag("keep_fixed")));
 extern unsigned fixed_parameter(struct flexible * __attribute__((btf_decl_tag("keep_fixed_parameter"))));
+extern unsigned callback_decl(struct flexible *) __asm__("native_callback");
+extern unsigned callback_tagged(struct flexible *) __attribute__((btf_decl_tag("callback_obligation")));
+extern unsigned dispatch(unsigned (*)(struct flexible *), struct flexible *);
+unsigned (*callbacks[])(struct flexible *) = { callback_decl, callback_tagged };
 unsigned long f(void) {
  return record.count + counter + tagged + alias + unknown + defined +
   format_decl(&record,"%u",counter) + annotated("%u",counter) +
   annotated_parameter("%u",counter) + fixed_decl((struct flexible *)&record, counter) +
-  fixed_tagged((struct flexible *)&record) + fixed_parameter((struct flexible *)&record);
+  fixed_tagged((struct flexible *)&record) + fixed_parameter((struct flexible *)&record) +
+  dispatch(callback_decl, (struct flexible *)&record);
 }
 ''')
         roots = root / 'roots'
@@ -69,7 +74,9 @@ unsigned long f(void) {
             assert '!dbg ' in declaration and '!ebpfos.source.value-abi ' in declaration
             assert 'DISubprogram(name: "fixed_decl", linkageName: "native_fixed"' in refreshed
             assert '!DISubrange(count: -1)' in refreshed
-            for name in ['annotated', 'annotated_parameter', 'fixed_tagged', 'fixed_parameter']:
+            declaration = next(x for x in refreshed.splitlines() if x.startswith('declare ') and '@native_callback(' in x)
+            assert '!dbg ' in declaration and '!ebpfos.source.value-abi ' in declaration
+            for name in ['annotated', 'annotated_parameter', 'fixed_tagged', 'fixed_parameter', 'callback_tagged']:
                 declaration = next(x for x in refreshed.splitlines() if x.startswith('declare ') and '@'+name+'(' in x)
                 assert '!ebpfos.source.value-abi ' not in declaration
             def body(text):

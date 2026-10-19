@@ -26,8 +26,10 @@ public:
   if(seen.insert(variable->getCanonicalDecl()).second)variables.push_back(variable);
   return true;
  }
- bool VisitCallExpr(CallExpr *call) {
-  auto *function=call->getDirectCallee();
+ // Callback operands and table initializers need the same declared source
+ // prototype as direct calls. They may never occur as a CallExpr in this TU.
+ bool VisitDeclRefExpr(DeclRefExpr *reference) {
+  auto *function=dyn_cast<FunctionDecl>(reference->getDecl());
   if(!function || !function->hasPrototype() || function->getBuiltinID() || !function->getIdentifier() ||
      !function->hasExternalFormalLinkage() || function->getDefinition() ||
      function->hasAttr<AnnotateAttr>() || function->hasAttr<BTFDeclTagAttr>())return true;

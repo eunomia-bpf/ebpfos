@@ -1,0 +1,9 @@
+function,before_stage,before_admitted,before_source_imports,after_stage,after_admitted,after_source_imports,retained_stage,retained_admitted,retained_source_imports
+do_proc_uint_conv_pipe_maxsz,codegen,False,,codegen,False,,ready,True,proc_uint_conv;proc_uint_k2u_conv;proc_uint_u2k_conv_uop;round_pipe_size_ul;u2k_pipe_maxsz
+proc_dopipe_max_size,codegen,False,,codegen,False,,codegen,False,
+proc_douintvec_conv,native-boundary,False,,native-boundary,False,,native-boundary,False,
+proc_uint_conv,types,False,,types,False,,types,False,
+proc_uint_k2u_conv,ready,True,,ready,True,,ready,True,
+proc_uint_u2k_conv_uop,types,False,,types,False,,types,False,
+round_pipe_size_ul,ready,True,,ready,True,,ready,True,
+u2k_pipe_maxsz,ready,True,proc_uint_u2k_conv_uop;round_pipe_size_ul,ready,True,proc_uint_u2k_conv_uop;round_pipe_size_ul,ready,True,proc_uint_u2k_conv_uop;round_pipe_size_ul

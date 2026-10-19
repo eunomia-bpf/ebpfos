@@ -24,7 +24,8 @@ def link_source_providers(wk, args, rows):
     A callback-taking provider may compile only together with its real caller.
     These are source inputs, not admitted providers: the ordinary full compiler,
     field-authority extraction and complete load verifier still check each graph.
-    One finite wave uses the original selected sources, never another retry's IR.
+    One finite selected graph uses original sources and checked child joins,
+    never another compilation retry's lowered IR.
     Previously admitted graphs are left alone; failed compilations keep their
     prior diagnostic and retain the new attempt separately.
     """
@@ -38,11 +39,24 @@ def link_source_providers(wk, args, rows):
     current.out = args.out / 'source-providers'
     attempts = []
     candidates = []
-    for original in rows:
-        if admitted(original) or not original.get('source_provider') or original.get('source_error'):
-            continue
-        work = current.work / 'join' / str(original['id'])
-        out = current.out / 'join' / str(original['id'])
+    products = {}
+
+    def compose(original, active=()):
+        """Compose only this finite cut, checking leaves before their callers.
+
+        Every join still uses the source/physical ABI comparer. In particular,
+        do not pass an unchecked transitive module to LLVM's symbol coalescer.
+        A cycle or failed child retains the earlier product and its diagnostic.
+        """
+        ident = original['id']
+        if ident in active:
+            attempts.append(dict(function=original['function'], stage='source-cycle',
+                                 rc=1, cycle=[*active, ident]))
+            return None
+        if ident in products:
+            return products[ident]
+        work = current.work / 'join' / str(ident)
+        out = current.out / 'join' / str(ident)
         work.mkdir(parents=True, exist_ok=True)
         out.mkdir(parents=True, exist_ok=True)
         unit = Path(original['source_provider'])
@@ -52,26 +66,49 @@ def link_source_providers(wk, args, rows):
             stdout=result.stdout.decode(errors='replace'), stderr=result.stderr.decode(errors='replace')))
         if result.returncode:
             attempts.append(dict(function=original['function'], stage='undefined', rc=result.returncode))
-            continue
+            products[ident] = None
+            return None
         needed = sorted({line.split()[0] for line in result.stdout.decode().splitlines()
                          if line.split()} & (providers.keys() - {original['function']}))
         if not needed:
-            continue
+            products[ident] = (unit, [])
+            return products[ident]
+        dependencies = []
+        transitive = set()
+        for name in needed:
+            for provider in providers[name]:
+                product = compose(provider, (*active, ident))
+                if product is None:
+                    attempts.append(dict(function=original['function'], providers=needed,
+                                         stage='source-dependency', rc=1, dependency=provider['id']))
+                    products[ident] = None
+                    return None
+                dependencies.append(product[0])
+                transitive.update(product[1])
         joined = work / 'component.bc'
         command = list(map(str, [args.runtime_tools / 'compiled-imports', '--source-closure', unit, joined,
-            *[row['source_provider'] for name in needed for row in providers[name]]]))
+                                *dependencies]))
         result = subprocess.run(command, capture_output=True,
             env=dict(os.environ, EBPFOS_TYPE_BTF=str(args.btf.resolve())))
         packed(out / 'source-imports.json.gz', dict(argv=command, rc=result.returncode,
             stdout=result.stdout.decode(errors='replace'), stderr=result.stderr.decode(errors='replace')))
-        attempt = dict(function=original['function'], providers=needed, stage='source-imports', rc=result.returncode)
-        attempts.append(attempt)
+        attempts.append(dict(function=original['function'], providers=needed,
+                             stage='source-imports', rc=result.returncode))
         if result.returncode:
-            continue
+            products[ident] = None
+            return None
         imports = sorted({line.split()[1] for line in result.stdout.decode().splitlines()
                           if line.startswith('compiled_import ')})
-        if not imports:
+        products[ident] = (joined, sorted(set(imports) | transitive)) if imports else (unit, [])
+        return products[ident]
+
+    for original in rows:
+        if admitted(original) or not original.get('source_provider') or original.get('source_error'):
             continue
+        product = compose(original)
+        if product is None or not product[1]:
+            continue
+        joined, imports = product
         row = copy.deepcopy(original)
         for key in ['verdict', 'terminal', 'object', 'fields', 'diagnostic', 'component_imports']:
             row.pop(key, None)

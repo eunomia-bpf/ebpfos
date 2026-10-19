@@ -103,3 +103,22 @@ addresses unobservable. Raw failures and positive/negative controls are under
 `results/rt-live-20261015-01/` and the numbered preflight roots cited there.
 
 The October19 [automatic native scalar descriptions](../../experiments/u-imports/automatic-storage-20261019/analysis.md) separates the metadata encoder from executable imports. Removing declaration witnesses before -Os DCE also erases unused extern C types needed by the native encoder. Its metadata-only -O0 capture retains them;that code is never linked,and the scalar allocation/contract checks still decide which VARs qualify. A native description for an unused extern creates0 live imports in the control. The selected registration header must precede fallback source headers:a real32-bit-versus64-bit control catches the wrong search order. All80 reached missing-VAR cases disappear without retaining executable dead dependencies.
+
+
+## Referenced callback prototypes must survive too
+
+The [October 19 pipe-control cut](../../experiments/rt-live/pipe-conversion-20261019-01-analysis.md)
+finds the complementary problem: an extern used only as a callback address has
+an executable use but no retained source declaration type. The direct-call-only
+Clang witness collector missed it. Collecting actual function references,
+including table initializers, retains the declared prototype; the existing pass
+removes witnesses before lowering. Annotation exclusions and strict source/ABI
+checks remain. Real O0/O2/Os controls preserve executable IR and native code.
+Within the same eight-name cut, dependency-first checked source composition plus
+this retention gives3→4 complete KVM admissions and1→2 links, with192 actual
+callback calls and264 separate-native workload cases. The names were already
+counted, so whole-image gain is0. Preserve types for real source uses; do not
+retain dead executable dependencies or infer a callback prototype from opaque
+pointer registers. Native width conversion also matters: the fixture's initial
+assumed overflow refusal was wrong in both native phase-zero guests and is
+retained before the corrected native-equal replay.

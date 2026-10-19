@@ -1,0 +1,9 @@
+run,arm,checks,errors
+before-run,native,270,0
+before-run,compiled,1546,0
+after-run,native,278,0
+after-run,compiled,1526,0
+retained-run,native,286,0
+retained-run,compiled,1833,0
+callback-checked-run,native,32,0
+callback-checked-run,compiled,701,0

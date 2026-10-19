@@ -1,0 +1,3 @@
+arm,phase,rc,cause
+native,0,1,fixture wrongly expected 4294967296 to refuse; original Linux truncates then rounds
+compiled,0,1,fixture wrongly expected 4294967296 to refuse; original Linux truncates then rounds

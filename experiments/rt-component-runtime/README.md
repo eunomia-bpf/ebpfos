@@ -3127,3 +3127,20 @@ requested chronological alternative, preserving native matched windows and
 all request tails. The earlier group fixture retains its historical column
 labels through a thin wrapper. These are workload observations; they do not
 measure an isolated binding or prove a causal compiler speedup.
+
+
+The [nested pipe-source case](../rt-live/pipe-conversion-20261019-01-analysis.md)
+uses `source --component-closure` to compose selected providers dependency-first
+before full graph compilation/verification. Each source edge keeps the existing
+logical and physical ABI checks; failed dependencies and cycles retain refusals.
+The source declaration collector also retains real callback-address prototypes,
+without relaxing unsupported annotation handling. This path adds no per-call
+runtime operation. The eight-name scoped example and callback workload are in
+`experiments/rt-live/pipe-conversion/`; it does not implement per-process routing
+for an interior callback. Re-extract the committed evidence with:
+
+```sh
+python3 experiments/rt-live/pipe-conversion/analyze.py \
+  --raw results/rt-pipe-conversion-20261019-01 \
+  --out experiments/rt-live/pipe-conversion-20261019-01-data
+```

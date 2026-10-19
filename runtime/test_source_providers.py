@@ -75,6 +75,62 @@ class ProviderSelection(unittest.TestCase):
         self.assertNotEqual(result[0]['source'],rows[0]['source'])
         self.assertEqual([r['id']for r in result],[1,2,3])
 
+    def nested_source_replay(self, *, mismatch=False, cycle=False):
+        temporary = tempfile.TemporaryDirectory(); self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        rows = []
+        for ident, name in enumerate(['caller', 'provider', 'leaf'], 1):
+            unit = root / (name + '.bc'); unit.write_bytes(name.encode())
+            rows.append(dict(id=ident, function=name, source_provider=str(unit),
+                             source=str(unit), ready=False))
+        args = SimpleNamespace(work=root/'work', out=root/'out', btf=root/'image',
+                               runtime_tools=root/'tools', jobs=1)
+        joins = []
+        def command(argv, **kwargs):
+            if argv[0] == 'llvm-nm-18':
+                name = Path(argv[-1]).stem
+                dependency = {'caller': 'provider', 'provider': 'leaf',
+                              'leaf': 'caller' if cycle else ''}[name]
+                return SimpleNamespace(returncode=0, stdout=(dependency+' U\n').encode()
+                                       if dependency else b'', stderr=b'')
+            ident = Path(argv[3]).parent.name
+            joins.append(ident)
+            if ident == '1':
+                # The root must consume the checked provider graph, not its
+                # original unresolved source unit.
+                self.assertEqual(Path(argv[4]), args.work/'source-providers/join/2/component.bc')
+                self.assertEqual(Path(argv[4]).read_bytes(), b'checked leaf edge')
+            refused = mismatch and ident == '2'
+            if not refused: Path(argv[3]).write_bytes(b'checked leaf edge')
+            return SimpleNamespace(returncode=int(refused), stdout=(
+                'compiled_import '+('leaf' if ident == '2' else 'provider')+'\n').encode()
+                if not refused else b'', stderr=b'source mismatch' if refused else b'')
+        def compile(wk, args, row):
+            if row['id'] == 1:
+                self.assertEqual(row['source_component_imports'], ['leaf', 'provider'])
+            return dict(row, ready=True)
+        with patch.object(source_providers.subprocess, 'run', side_effect=command), \
+             patch.object(source, 'compile_one', side_effect=compile) as compiler, \
+             patch.object(source, 'verify', side_effect=lambda wk, args, rows: rows):
+            result = source_providers.link_source_providers(None, args, rows)
+        return root, rows, result, joins, compiler.call_count
+
+    def test_nested_source_edges_are_checked_before_caller_join(self):
+        root, rows, result, joins, compiles = self.nested_source_replay()
+        self.assertEqual((joins, compiles), (['2', '1'], 2))
+        self.assertTrue(result[0]['ready'])
+
+    def test_nested_source_mismatch_blocks_dependent_join(self):
+        root, rows, result, joins, compiles = self.nested_source_replay(mismatch=True)
+        self.assertEqual((result, joins, compiles), (rows, ['2'], 0))
+
+    def test_source_cycle_refuses_without_coalescing_unchecked_edges(self):
+        root, rows, result, joins, compiles = self.nested_source_replay(cycle=True)
+        self.assertEqual((result, joins, compiles), (rows, [], 0))
+        import gzip, json
+        attempts = json.load(gzip.open(root/'out/source-providers/attempts.json.gz', 'rt'))
+        self.assertTrue(any(row['stage'] == 'source-cycle' for row in attempts))
+
     def replay(self, provider_load, joined_load, caller_load=False):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

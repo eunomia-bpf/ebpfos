@@ -1,0 +1,10 @@
+role,path,sha256
+image,.build/rt-signature-20261019-01/registration-class/image72/arch/x86/boot/bzImage,5644db990a1a44a3b65cc1a3e7eca46c2f304df978f56dd121acc1465bcfc301
+vmlinux,.build/rt-signature-20261019-01/registration-class/image72/vmlinux,1f5abfd298310026ad7e89d27a9f8ef2a7ec1b685bbecf1e9e74237f2397a609
+source-declarations,.build/rt-signature-20261019-01/functional-provider-class/pipe-conversion/source-tools/source-declarations.so,4b461a0b39ff22a1360903a7dfea8549b11c302e69139cff4517dadbb0855c4e
+source-boundaries,.build/rt-signature-20261019-01/functional-provider-class/pipe-conversion/source-tools/source-boundaries.so,075206da8c795018fb50f6b3f80b321dce1767437a46523f57c240ffcc608d0c
+compiler,.build/rt-signature-20261019-01/functional-provider-class/source-closure/compiler/types.so,a4018449a7e8851a3786a915aa6f99cb32f0356f0e3271ad4f83340fb8438e34
+units,.build/rt-signature-20261019-01/functional-provider-class/source-closure/compiler/units,a3c720e2f101b98d2b191c385bbdb33fd5bb814cc2805e804f867dc0b4b727b6
+compiled-imports,.build/rt-signature-20261019-01/functional-provider-class/source-closure/runtime-tools/compiled-imports,5c97f9ef392dd497a34e429625b0d7dd1ee6d24f350bd8b431e064de190d9b81
+pipe-source,.build/rt-distinct-components-image-20261018-01/source/fs/pipe.c,5f676fe4c7900ee436172b057e88f486307785bf9096ee2c2e8bda2ca9e8ecf7
+sysctl-source,.build/rt-distinct-components-image-20261018-01/source/kernel/sysctl.c,754d1a7d60c5241f7b8487a42d583e0e5eaeb32b0c232d42b2677a2ecfb60242

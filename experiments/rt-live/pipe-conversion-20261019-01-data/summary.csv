@@ -1,0 +1,4 @@
+arm,selected,compiled,admitted,linked
+before,8,3,3,1
+after,8,3,3,1
+retained,8,4,4,2

@@ -1,0 +1,4 @@
+function,stage,rc,providers
+u2k_pipe_maxsz,source-imports,0,proc_uint_u2k_conv_uop;round_pipe_size_ul
+do_proc_uint_conv_pipe_maxsz,source-imports,1,proc_uint_conv;proc_uint_k2u_conv;u2k_pipe_maxsz
+proc_dopipe_max_size,source-dependency,1,do_proc_uint_conv_pipe_maxsz;proc_douintvec_conv
