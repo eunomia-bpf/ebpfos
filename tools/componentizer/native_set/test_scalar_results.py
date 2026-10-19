@@ -196,6 +196,8 @@ int main(void) { for(word i=0;i<8192;i++) {
     checks.append({'check':'8192 scalar input and complete record result host pairs','pairs':8192})
     check('inference refuses pointer-bearing input with scalar result',
           readonly_source.replace('word value, other;', 'word value; word *other;'),inferred=True)
+    check('inference refuses native input name contract',readonly_source.replace(
+          ' *input)', ' *input__ign)').replace('input->','input__ign->'),inferred=True)
     (work / 'checks.json').write_text(json.dumps(checks, indent=2) + '\n')
     print(f'{len(checks)} controls passed; 24576 host pairs; KVM execution remains separate')
 

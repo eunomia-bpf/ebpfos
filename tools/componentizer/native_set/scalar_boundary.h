@@ -80,7 +80,13 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = 
   for(auto &a:f.args())
     if(!sourceScalar(a.getType(),signature->getTypeArray()[a.getArgNo()+1]))
       return "source argument needs a declaration";
-  auto variable=[](DILocalVariable *v) { return v->getAnnotations().empty(); };
+  auto variable=[&](DILocalVariable *v) {
+    // Source parameter names can carry stock kfunc contracts (__ign, __sz,
+    // __nullable, ...). Inference cannot silently authorize those effects.
+    // Generated __ign names are added only after the unused-formal proof.
+    return v->getAnnotations().empty() &&
+        !(v->getArg() && v->getScope()==scope && v->getName().contains("__"));
+  };
   for(auto *node:scope->getRetainedNodes())
     if(auto *v=dyn_cast<DILocalVariable>(node);v && !variable(v))
       return "source argument needs a declaration";

@@ -16,6 +16,10 @@ __attribute__((noinline,used)) unsigned disjoint(unsigned x){return (x & 15)|((x
 __attribute__((noinline,used)) unsigned branch(unsigned x){return x>100?x^15:x&31;}
 __attribute__((noinline,used)) unsigned read_global(unsigned x){return global+x;}
 __attribute__((noinline,used)) unsigned read_pointer(unsigned *x){return *x;}
+__attribute__((noinline,used)) unsigned named_ignore(unsigned *p__ign){return *p__ign;}
+__attribute__((noinline,used)) unsigned named_nullable(unsigned *p__nullable){return *p__nullable;}
+__attribute__((noinline,used)) unsigned named_uninit(unsigned *p__uninit){return *p__uninit;}
+__attribute__((noinline,used)) unsigned named_size(unsigned *p,unsigned n__sz){return *p^n__sz;}
 __attribute__((noinline,used)) unsigned *pointer_result(unsigned *x){return x;}
 __attribute__((noinline,used)) unsigned call(unsigned x){return effect(x);}
 __attribute__((noinline,used)) unsigned divide(unsigned x,unsigned y){return x/(y|1);}
@@ -70,7 +74,7 @@ __attribute__((noinline,used)) unsigned address_space(unsigned x,void __attribut
    subprocess.run(['llvm-diff-18',folder/'input.ll',folder/'output.bc',name],check=True,capture_output=True)
   checks.append(dict(control=label,accepted=len(accepted),refused=len(names)-len(accepted),passed=True))
   return report
- names=['identity','bounded','disjoint','branch','read_global','read_pointer','pointer_result','call','divide','overflow','shift','assembly','boolean','boolean_input','six',
+ names=['identity','bounded','disjoint','branch','read_global','read_pointer','named_ignore','named_nullable','named_uninit','named_size','pointer_result','call','divide','overflow','shift','assembly','boolean','boolean_input','six',
         'read_record','read_capability','read_volatile','read_atomic','read_boolean','write_pointer','read_variable','read_outside',
         'ignored_pointer','tested_pointer','contracted_pointer','value_word','nested_word','padded_word','pointer_word','boolean_word','tagged_word','address_space']
  report=check('source-bodies',text,names,['identity','bounded','disjoint','branch','boolean','boolean_input','ignored_pointer','value_word','nested_word','read_pointer','read_record'])

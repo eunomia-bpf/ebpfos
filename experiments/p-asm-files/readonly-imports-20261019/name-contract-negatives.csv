@@ -1,0 +1,6 @@
+control,prior_status,guarded_status,guarded_reason,host_only
+named_ignore,retained,refused,source argument needs a declaration,True
+named_nullable,retained,refused,source argument needs a declaration,True
+named_uninit,retained,refused,source argument needs a declaration,True
+named_size,retained,refused,source argument needs a declaration,True
+two-word-result input__ign,exported,refused,source argument needs a declaration,True
