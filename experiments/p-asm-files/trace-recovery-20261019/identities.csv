@@ -1,0 +1,8 @@
+role,path,sha256
+old arg packets,/workspaces/repository/.build/p-native-permissions-20261019/entry-record-rollout/regressions/before-compiler/arg-packets.so,49a80092bf7e0c6bdbcd360840227ba5db306d61af2891546cad461858ef219d
+landed arg packets,/workspaces/repository/.build/p-native-permissions-20261019/entry-record-rollout/compiler/arg-packets.so,557646cb2b041dd7a87b28dceccd23883784ce4f40e78851977b62e59a61531c
+same boot,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+same native ELF,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+tested source,runtime/source.py,8853389964067d7d06dfbdda9cf0833e15731ec4dc68ac96b4faaa79a263828f
+tested source,runtime/test_source.py,7b6b3a41e10846e251bc94f8326e323dd6e901f258d12cb6c9a9b3c44eb963eb
+tested source,tools/componentizer/idioms/numeric_address_uses.h,3aa596809082aca7f7b057c6d2334c2aef2f94d7f9fe1d4802cf0ac9e364a0ef

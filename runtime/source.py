@@ -5,6 +5,7 @@ All transformations, admission, entry preparation and switching use the existing
 compiler/runtime tools. This orchestrator never extracts a whole-image batch.
 """
 import argparse,csv,gzip,hashlib,importlib.util,json,os,shutil,subprocess,sys
+from contextlib import contextmanager
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -139,15 +140,33 @@ def configure(args):
         wk.NATIVE_UNITS=DeclaredUnits(args.native_set)
     return wk
 
+@contextmanager
+def source_input(path):
+    """Borrow plain IR; expose compressed scoped IR without a disk duplicate."""
+    path=Path(path);data=path.read_bytes()
+    if path.suffix!='.gz':
+        yield path,hashlib.sha256(data).hexdigest()
+        return
+    data=gzip.decompress(data)
+    descriptor=os.memfd_create('ebpfos-source')
+    try:
+        with os.fdopen(descriptor,'wb',closefd=False)as stream:stream.write(data)
+        # Compiler children open the parent's descriptor through procfs. No
+        # inherited descriptor or change to their ordinary file parsers is needed.
+        yield Path('/proc')/str(os.getpid())/'fd'/str(descriptor),hashlib.sha256(data).hexdigest()
+    finally:os.close(descriptor)
+
 def compile_one(wk,args,row):
+    if row.get('source_error'):return compile_input(wk,args,row,None,None)
+    with source_input(row['source'])as(source,digest):
+        return compile_input(wk,args,row,source,digest)
+
+def compile_input(wk,args,row,source,digest):
     ident=str(row['id']);work=args.work/'compile'/ident;logs=args.out/'compile'/ident
     work.mkdir(parents=True,exist_ok=True);logs.mkdir(parents=True,exist_ok=True)
     if row.get('source_error'):
         return dict(row,ready=False,stage='source-intake',diagnostic=row['source_error'])
-    source=args.work/'units'/(ident+'.bc');source.parent.mkdir(parents=True,exist_ok=True)
-    data=Path(row['source']).read_bytes()
-    source.write_bytes(gzip.decompress(data)if row['source'].endswith('.gz')else data)
-    result=dict(row,source=str(source),source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),ready=False)
+    result=dict(row,source_sha256=digest,ready=False)
     def command(label,argv):
         argv=list(map(str,argv));p=subprocess.run(argv,capture_output=True,
             env=dict(os.environ,EBPFOS_TYPE_BTF=str(args.btf.resolve())))
@@ -187,6 +206,12 @@ def compile_one(wk,args,row):
 
 def load_unit(args,result,source,terminal,work,logs,command,authorities=()):
     """Build one complete load using the same driver and actual source fields."""
+    if Path(source).suffix=='.gz':
+        with source_input(source)as(borrowed,_):
+            return load_input(args,result,borrowed,terminal,work,logs,command,authorities)
+    return load_input(args,result,source,terminal,work,logs,command,authorities)
+
+def load_input(args,result,source,terminal,work,logs,command,authorities=()):
     tools=args.compiler_tools.resolve()
     # Bytecode validity does not restore native alternatives erased during
     # lowering. Apply the existing entry audit before offering such a body

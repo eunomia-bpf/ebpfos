@@ -3,12 +3,32 @@ import json
 import os
 import tempfile
 import unittest
+import gzip
+import hashlib
+import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 from runtime import source
 
 class SourcePipelineTests(unittest.TestCase):
+    def test_borrowed_and_compressed_inputs_keep_exact_bytes_without_disk_copies(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);data=b'scoped compiler input\x00'*10000
+            plain=root/'input.bc';plain.write_bytes(data)
+            compressed=root/'input.bc.gz';compressed.write_bytes(gzip.compress(data))
+            for path in [plain,compressed]:
+                with source.source_input(path)as(borrowed,digest):
+                    self.assertEqual(digest,hashlib.sha256(data).hexdigest())
+                    child=subprocess.run([sys.executable,'-c',
+                        'import pathlib,sys;sys.stdout.buffer.write(pathlib.Path(sys.argv[1]).read_bytes())',
+                        str(borrowed)],capture_output=True,check=True)
+                    self.assertEqual(child.stdout,data)
+                    if path==plain:self.assertEqual(borrowed,plain)
+                if path==compressed:self.assertFalse(borrowed.exists())
+            self.assertEqual({p.name for p in root.iterdir()},{'input.bc','input.bc.gz'})
+
     def test_erased_native_text_stops_before_load_driver(self):
         with tempfile.TemporaryDirectory()as temporary:
             root=Path(temporary);original=root/'original.bc'
