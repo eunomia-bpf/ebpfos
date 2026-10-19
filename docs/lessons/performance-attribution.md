@@ -828,3 +828,12 @@ pairs. All98,304 new requests pass; the earlier roughly6.7% latency gain is
 not confirmed. Keep request/IPC costs and joint completion separate from
 per-call binding costs; shared immutable state and positive version counters
 do not establish conflicting best policies or a mixed-assignment benefit.
+
+The [conversion-inline follow-up](../../experiments/rt-live/groups-inline-20261019-01-analysis.md)
+then inspects actual code: the forced helper is not an identity, because it
+checks invalid GIDs andreads overflowgid. Inlining retains that logic and
+removes4,097 dynamic helper calls per successful query;the callback grows
+702→783 bytes. Two cost pairs show14–21% shorter paired-service requests,
+including with a different scalar peer active,but no mixed win over uniform
+paired. Keep duplicate observed evidence counted once andall native outliers;
+static call removal alone does not establish a general speed guarantee.

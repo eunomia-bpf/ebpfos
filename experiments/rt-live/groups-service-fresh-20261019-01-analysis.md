@@ -108,3 +108,10 @@ serials. Current fresh raw,source/component/controller inputs and native images
 remain. [Retirement summary](groups-service-fresh-20261019-01-data/build-retirement.csv);
 full inventory is raw fresh-retirement.json.gz. Logical bytes are not net disk
 savings;the retained archive has9168020 bytes.
+
+After its pushed extract is retained,the duplicate fresh-extract/jobs-*.csv
+files are retired. Original compressed per-arm request samples remain andthe
+common reader regenerates full extracts. [Retirement record](groups-inline-20261019-01-data/sample-retirement.csv).
+The [conversion-inline follow-up](groups-inline-20261019-01-analysis.md) now
+shows a repeated per-service benefit with unchanged buffer-poison validation;
+it does not establish conflicting best policies or mixed beats uniform.

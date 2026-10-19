@@ -109,3 +109,43 @@ Re-extract through application_analyze.py --raw results/rt-groups-inline-2026101
 All request rows remain raw;the committed CSVs keep key tables and all quantiles
 below1MB each. Disk:two RT roots below3GiB;no new raw retired before publication.
 The preceding2,230-file/18,505,823-logical-byte retirement is pushed f7eb6250b.
+
+## Independent cost-pair repeat
+
+After25da4486c is pushed,the identical plan/component/controller/application
+is loaded into two more separate native/compiled KVM boots,cost-repeat. The
+same strict reader reuses the original observed pair only for its version and
+shared-object witness. It does not establish another observed-call population.
+Six distinct workload boots now pass **147,456 requests,1,152 compatibility
+checks and72 native-equal output comparisons**;the18,558 witnessed compiled
+calls are counted once. [Unique-run accounting](groups-inline-20261019-01-data/unique-runs.csv).
+The complete source-verification KVM receipt remains separate from these
+application-boot counts.
+
+Repeat uniform-paired request median ratios are0.85868/0.85736 (14.1%/14.3%
+shorter). Under simultaneous different implementations,the paired inventory
+service is0.83593 and,with assignments reversed,paired authorization0.82232
+(16.4%/17.8% shorter). Scalar peer ratios remain1.33626/1.28492. Uniform-paired
+joint completion is0.85334/0.87097 (14.7%/12.9% shorter). Thus the paired-service
+benefit appears again,including while scalar is active on the shared object.
+This is bounded repeat evidence,not a production performance guarantee.
+[Repeat distributions](groups-inline-20261019-01-data/repeat/distributions.csv),
+[repeat ratios](groups-inline-20261019-01-data/repeat/contrasts.csv),
+[all joint intervals](groups-inline-20261019-01-data/repeat/batch-contrasts.csv).
+
+Mixed repeat joint ratios reverse direction:0.69786/1.30766;opposite
+0.71462/1.29686. The favorable first ratios accompany native joint windows
+of163.48/159.35ms,versus native86–88ms in the later matching assignments.
+Keep those outliers andboth directions. The actual compiled mixed windows
+remain113–115ms,versus74ms for uniform paired;this establishes no mixed-policy
+win over the uniform choice. Native shams0.99063/0.85354/0.95811 also retain
+variation. Both clients still favor the same algorithm. Full usefulness2,
+mutable PoC6 andcomplete pipe/allocation replacement remain open,new names0.
+
+Disk:after25da4486c andfc1ef1fc5 are confirmed pushed,retire19 duplicate expanded
+jobs CSVs totaling17,588,121 logical bytes. Original compressed per-arm request
+rows andall current component/source/controller inputs remain;the common reader
+can regenerate these derived extracts. Do not treat a repeated extraction as
+another guest or observation. [Retirement](groups-inline-20261019-01-data/sample-retirement.csv);
+full path/hash inventory is raw sample-retirement.json.gz. Two RT roots remain
+below3GiB each.

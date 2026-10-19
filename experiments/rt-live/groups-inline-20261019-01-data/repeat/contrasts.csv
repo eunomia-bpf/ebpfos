@@ -1,0 +1,9 @@
+group,policy,windows,median_matched_native_ratio,min_ratio,max_ratio,scope
+0,scalar,2,1.3964707599451875,1.3837207711357697,1.4092207487546056,"whole credential-service request; two chronological windows, not a causal benefit proof"
+0,pairs,2,0.8586813816805932,0.8352808240204307,0.8820819393407557,"whole credential-service request; two chronological windows, not a causal benefit proof"
+0,mixed,2,0.8359277330469854,0.8328063036209533,0.8390491624730174,"whole credential-service request; two chronological windows, not a causal benefit proof"
+0,opposite,2,1.2849204757484263,1.2474902671335177,1.3223506843633348,"whole credential-service request; two chronological windows, not a causal benefit proof"
+1,scalar,2,1.442294768691231,1.440342986437825,1.444246550944637,"whole credential-service request; two chronological windows, not a causal benefit proof"
+1,pairs,2,0.85735784780593,0.832312768020407,0.882402927591453,"whole credential-service request; two chronological windows, not a causal benefit proof"
+1,mixed,2,1.3362639336870994,1.3330443278357587,1.3394835395384403,"whole credential-service request; two chronological windows, not a causal benefit proof"
+1,opposite,2,0.822317880352438,0.8112462466251167,0.8333895140797594,"whole credential-service request; two chronological windows, not a causal benefit proof"

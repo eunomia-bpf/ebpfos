@@ -1,0 +1,4 @@
+run,kvm_boots,requests,compatibility_checks,output_comparisons,observed_compiled_calls,scope
+observed,2,49152,384,24,18558,one native/compiled pair; no repeated observation credit
+cost,2,49152,384,24,,one native/compiled pair; no repeated observation credit
+cost-repeat,2,49152,384,24,,one native/compiled pair; no repeated observation credit
