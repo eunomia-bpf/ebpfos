@@ -1,0 +1,77 @@
+"""Reserve native entry instructions before Linux's ordinary native link."""
+import gzip
+import json
+import shlex
+import subprocess
+from pathlib import Path
+
+
+def reservation_sources(functions, base, source):
+    from runtime.source_names import source_manifest
+    names = [name.strip() for name in Path(functions).read_text().splitlines()
+             if name.strip() and not name.lstrip().startswith('#')]
+    return source_manifest(names, base, source)
+
+
+def source_member(row):
+    command = Path(row['source_command'])
+    return command.parent / command.name.removeprefix('.').removesuffix('.cmd')
+
+
+def aggregate_members(members, replacements, selected, aggregate):
+    """Replace selected TUs once; retain their unmerged initcall-order inputs."""
+    current = dict(item.split('=', 1) for item in replacements)
+    unknown = set(selected) - set(members)
+    if unknown:
+        raise ValueError('entry source absent from native archive: ' + str(sorted(unknown)))
+    ordered = [current.get(member, member) for member in members]
+    combined = []
+    inserted = False
+    for original, member in zip(members, ordered):
+        if original in selected:
+            if not inserted:
+                combined.append(str(aggregate))
+                inserted = True
+        else:
+            combined.append(member)
+    return combined, ordered
+
+
+def reserve_archive(*, rows, base, archive, replacements, work, out, helper, run):
+    """Use the existing C++ reservation/ABI proof on the configured source cut.
+
+    Linux's initcall selector is derived from separate TUs, before aggregation.
+    The native link still runs its ordinary LTO, objtool, BTF and boot packaging.
+    Reservation supplies space only; it cannot authorize a compiled entry.
+    """
+    selected = {str(base / source_member(row)) for row in rows
+                if not row.get('source_error')}
+    if not selected:
+        raise ValueError('no configured C entry sources')
+    work.mkdir(parents=True, exist_ok=True)
+    members = subprocess.check_output(['llvm-ar-18', 't', archive], text=True).splitlines()
+    if len(members) != len(set(members)):
+        raise ValueError('duplicate native archive members')
+    current = dict(item.split('=', 1) for item in replacements)
+    inputs = [current.get(member, member) for member in members if member in selected]
+    merged, reserved = work / 'selected.bc', work / 'reserved.bc'
+    run('entry-source-link', ['llvm-link-18', *inputs, '-o', merged])
+    names = work / 'functions'
+    names.write_text(''.join(row['function'] + '\n' for row in rows
+                             if not row.get('source_error')))
+    flags = shlex.split(subprocess.check_output(
+        ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', '--system-libs'], text=True))
+    tool = work / 'reserve-entry-slots'
+    run('entry-reservation-tool', ['clang++-18', '-O1', *flags, '-std=c++17',
+        '-fexceptions', helper / 'reserve_entry_slots.cpp', '-o', tool])
+    report = json.loads(run('entry-reservations', [tool, merged, names, reserved]))
+    (out / 'native-entry-reservations.json.gz').write_bytes(gzip.compress(json.dumps(
+        dict(intake=rows, reservations=report)).encode()))
+    combined, ordered = aggregate_members(members, replacements, selected, reserved)
+    native_archive, order_archive = work / 'native.a', work / 'initcalls.a'
+    run('entry-native-archive', ['llvm-ar-18', 'cDPrST', native_archive, *combined])
+    run('entry-initcall-archive', ['llvm-ar-18', 'cDPrST', order_archive, *ordered])
+    # Every archive-member replacement is already incorporated above. Separate
+    # link objects (Linux's version timestamp) still need their normal mapping.
+    remaining = [item for item in replacements if item.split('=', 1)[0] not in members]
+    return native_archive, order_archive, remaining

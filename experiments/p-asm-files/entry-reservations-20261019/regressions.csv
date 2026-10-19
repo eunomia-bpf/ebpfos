@@ -1,0 +1,14 @@
+function,current_rows,recovery,new_regression
+__bpf_trace_balance_dirty_pages,2,experiments/p-asm-files/cap-regression-20261019/analysis.md,False
+__bpf_trace_cap_capable,2,experiments/p-asm-files/cap-regression-20261019/analysis.md,False
+__bpf_trace_dma_alloc_sgt,2,experiments/p-asm-files/cap-regression-20261019/analysis.md,False
+__bpf_trace_dma_map,2,experiments/p-asm-files/cap-regression-20261019/analysis.md,False
+__bpf_trace_dma_map_sg,2,experiments/p-asm-files/cap-regression-20261019/analysis.md,False
+__bpf_trace_dma_map_sg_err,2,experiments/p-asm-files/cap-regression-20261019/analysis.md,False
+__bpf_trace_dma_unmap,2,experiments/p-asm-files/cap-regression-20261019/analysis.md,False
+__bpf_trace_dma_unmap_sg,2,experiments/p-asm-files/cap-regression-20261019/analysis.md,False
+__bpf_trace_mm_page_alloc_extfrag,2,experiments/p-asm-files/cap-regression-20261019/analysis.md,False
+__bpf_trace_reclaim_retry_zone,2,experiments/p-asm-files/cap-regression-20261019/analysis.md,False
+__bpf_trace_sched_compute_energy_tp,2,experiments/p-asm-files/cap-regression-20261019/analysis.md,False
+__bpf_trace_signal_generate,2,experiments/p-asm-files/cap-regression-20261019/analysis.md,False
+__bpf_trace_xdp_devmap_xmit,2,experiments/p-asm-files/cap-regression-20261019/analysis.md,False

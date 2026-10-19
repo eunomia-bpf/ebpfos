@@ -1,0 +1,4 @@
+stage,failure,correction,evidence
+framework snapshot,copytree followed kernel source symlink,owned partial snapshot removed; retry preserves symlinks,"{""failure"": ""source snapshot followed the kernel symlink"", ""partial_paths"": 68979, ""allocated_path_bytes"": 762122240, ""execution"": false}"
+host initcall control,absolute archive path prefixed with objtree,relative archive path with matching cwd and objtree,initial host test failed; corrected four tests pass in native-entry-controls.log.gz
+receipt extraction,plain JSON catalog reader given compressed prepared receipt,read exact runtime snapshot0.json catalog,UnicodeDecodeError before any extract claim; successful checked live tables retained

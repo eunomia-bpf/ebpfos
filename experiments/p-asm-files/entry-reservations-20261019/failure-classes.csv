@@ -1,0 +1,5 @@
+stage,reason,functions
+catalog,not_verified_current_image,47
+native_entry,missing_native_entry,8
+cold_link,execution_context,2
+program_load,not_verified_current_image,1

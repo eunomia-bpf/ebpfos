@@ -46,6 +46,7 @@ def main():
  p.add_argument('--abi-catalog',type=Path,help='Original C boundary declarations; export checked register ABIs together in their owning native units')
  p.add_argument('--scalar-import-objects',type=Path,action='append',default=[],help='Scoped compiled receipts; derive declarations for total memory-free integer providers from their original native bodies')
  p.add_argument('--scalar-import-image',type=Path,help='Current ELF identifying native function imports separately from data')
+ p.add_argument('--entry-functions',type=Path,help='Named C functions requiring reserved native entry instructions; callable contracts remain checked separately')
  p.add_argument('--import-image',type=Path,help='Current native image providing the existing checked callees')
  p.add_argument('--image-output',type=Path,help='Fresh destination for the linked image; permits resuming native objects while retaining the current image')
  p.add_argument('--support-unit',action='append',default=[],help='Additional landed L1 C unit,without .c; reuse its saved recipe or the configured native-set recipe')
@@ -104,6 +105,12 @@ def main():
  objects.update(str(Path(s).relative_to(base).with_suffix(''))for s in members
                 if Path(s).parent==base/'kernel/ebpfos')
  objects.update(a.support_unit)
+ entry_rows=[]
+ if a.entry_functions:
+  from runtime.native_entries import reservation_sources,source_member
+  entry_rows=reservation_sources(a.entry_functions,base,ROOT/'kernel')
+  objects.update(str(source_member(row).with_suffix(''))for row in entry_rows if not row.get('source_error'))
+  (o/'native-entry-intake.json.gz').write_bytes(gzip.compress(json.dumps(entry_rows).encode()))
  for stem in a.support_unit:
   if not(source/(stem+'.c')).is_file():raise RuntimeError('missing frozen support source: '+stem)
  dependencies={};round_number=0
@@ -177,12 +184,18 @@ def main():
       image=a.scalar_import_image.resolve(),base=base,source=source,work=w/'scalar-imports',out=o,
       helper=helper,replacements=replacements,run=run)
  elif a.scalar_import_image:p.error('--scalar-import-image requires --scalar-import-objects')
+ link_archive=order_archive=archive
+ if a.entry_functions:
+  from runtime.native_entries import reserve_archive
+  link_archive,order_archive,replacements=reserve_archive(rows=entry_rows,base=base,
+      archive=archive,replacements=replacements,work=w/'entry-reservations',out=o,
+      helper=helper,run=run)
  tool_hashes={str(path.relative_to(tool_root)):hashlib.sha256(path.read_bytes()).hexdigest()
               for path in tool_root.rglob('*') if path.is_file()}
- record=dict(kernel=pin,parent=parent,tools=tool_hashes,base=str(base),archive=str(archive),native_set=str(native),declarations=str(a.native_set.resolve()),replacements=replacements,extra_objects=list(map(str,extras)),canonical_inputs_copied=False)
+ record=dict(kernel=pin,parent=parent,tools=tool_hashes,base=str(base),archive=str(link_archive),initcall_archive=str(order_archive),native_set=str(native),declarations=str(a.native_set.resolve()),replacements=replacements,extra_objects=list(map(str,extras)),canonical_inputs_copied=False)
  (o/'source-context.json.gz').write_bytes(gzip.compress(json.dumps(record,indent=2).encode()))
  image_output=a.image_output.resolve() if a.image_output else w/'image'
- args=['python3',helper/'relink_registered_image.py','--base',base,'--source',source,'--archive',archive,'--initcall-archive',archive,'--native-set',native,'--typed-globals','--output',image_output,'--raw',o/'image','--pahole',a.pahole.resolve()]
+ args=['python3',helper/'relink_registered_image.py','--base',base,'--source',source,'--archive',link_archive,'--initcall-archive',order_archive,'--native-set',native,'--typed-globals','--output',image_output,'--raw',o/'image','--pahole',a.pahole.resolve()]
  for replacement in replacements:args+=['--replacement',replacement]
  for extra in extras:args+=['--extra-object',extra]
  run('relink',args,cwd=ROOT)
