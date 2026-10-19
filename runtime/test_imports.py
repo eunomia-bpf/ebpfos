@@ -4,6 +4,30 @@ from pathlib import Path
 from runtime.imports import compiled_imports,select_imports
 class Imports(unittest.TestCase):
  def failures(self,*names):return [[dict(function='caller',reason="libbpf: failed to find BTF for extern '"+name+"' [8] section: -2")for name in names]]
+ def test_quoted_compiler_catalog_produces_kernel_macro_tokens(self):
+  catalog=('NATIVE_FUNCTION("copy", "checked_copy", "KF_SLEEPABLE | KF_RET_NULL")\n'
+           'NATIVE_ARG("copy", "0", "arg:sz:1")\n'
+           'NATIVE_POINTEE_TAG("checked_copy", "0", "user")\n'
+           'NATIVE_ALIAS("copy", "checked_copy")\n'
+           'NATIVE_PROTOTYPE("copy")\n')
+  result,rows=select_imports('',catalog,self.failures('copy'),{'checked_copy'})
+  self.assertEqual(rows[0]['status'],'selected')
+  self.assertIn('NATIVE_FUNCTION(copy, checked_copy, KF_SLEEPABLE | KF_RET_NULL)',result)
+  self.assertIn('NATIVE_ARG(copy, 0, "arg:sz:1")',result)
+  self.assertIn('NATIVE_POINTEE_TAG(checked_copy, 0, "user")',result)
+  self.assertIn('NATIVE_ALIAS(copy, checked_copy)',result)
+  self.assertIn('NATIVE_PROTOTYPE(copy)',result)
+  # The actual failure was a kernel macro token-paste error,not a compiler
+  # reader error. Exercise that C preprocessor operation too.
+  with tempfile.TemporaryDirectory()as directory:
+   source=Path(directory)/'catalog.c'
+   source.write_text('enum { KF_SLEEPABLE = 1, KF_RET_NULL = 2 };\n'
+                     '#define NATIVE_FUNCTION(s,n,f) int binding_##n = f;\n'
+                     '#define NATIVE_ARG(n,i,t) const char *tag_##n##_##i = t;\n'
+                     '#define NATIVE_POINTEE_TAG(n,i,t) const char *pointee_##n##_##i = t;\n'
+                     '#define NATIVE_ALIAS(s,n)\n#define NATIVE_PROTOTYPE(s)\n'+result)
+   subprocess.run(['clang-18','-Werror','-fsyntax-only',str(source)],capture_output=True,check=True)
+
  def test_whole_contract_is_retained_with_existing_provider(self):
   base='NATIVE_FUNCTION(old, old, 0)\n';catalog='NATIVE_FUNCTION(copy, checked_copy, KF_SLEEPABLE | KF_RET_NULL)\nNATIVE_ARG(copy, 0, "arg:sz:1")\nNATIVE_ARG(checked_copy, 0, "arg:readonly")\nNATIVE_POINTEE_TAG(copy, 0, "user")\nNATIVE_ALIAS(copy, checked_copy)\nNATIVE_FUNCTION(other, other, 0)\nNATIVE_ARG(other, 0, "arg:trusted")\n'
   result,rows=select_imports(base,catalog,self.failures('copy'),{'checked_copy'})

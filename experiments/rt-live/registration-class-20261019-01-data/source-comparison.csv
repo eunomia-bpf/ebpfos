@@ -1,0 +1,18 @@
+function,before_verdict,after_verdict,before_message,after_message
+tsc_restore_sched_clock_state,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'sched_clock_stable' [5] section: -2,libbpf: failed to find BTF for extern 'sched_clock_stable' [5] section: -2
+knc_pmu_disable_event,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2
+p6_pmu_disable_event,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2
+p4_pmu_disable_event,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2
+enable_lass,verifier_failure,verifier_failure,calling kernel function native_save_fl is not allowed,calling kernel function cr4_update_irqsoff is not allowed
+cr4_update_irqsoff,admitted,admitted,,
+cr4_init,admitted,admitted,,
+disable_TSC,verifier_failure,verifier_failure,calling kernel function native_save_fl is not allowed,calling kernel function cr4_update_irqsoff is not allowed
+ap_starting,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'apic_ap_setup' [4] section: -2,libbpf: failed to find BTF for extern 'apic_ap_setup' [4] section: -2
+apic_is_x2apic_enabled,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'do_trace_read_msr' [13] section: -2,libbpf: failed to find BTF for extern 'do_trace_read_msr' [13] section: -2
+kthread_unuse_mm,admitted,admitted,,
+unwind_deferred_request,verifier_failure,admitted,calling kernel function native_save_fl is not allowed,
+__wrmsr_on_cpu,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'do_trace_write_msr' [26] section: -2,libbpf: failed to find BTF for extern 'do_trace_write_msr' [26] section: -2
+perf_sample_event_took,admitted,admitted,,
+get_therm_status,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'do_trace_read_msr' [27] section: -2,libbpf: failed to find BTF for extern 'do_trace_read_msr' [27] section: -2
+tracing_record_cmdline,admitted,admitted,,
+set_power_ctl_ee_state,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'do_trace_read_msr' [20] section: -2,libbpf: failed to find BTF for extern 'do_trace_read_msr' [20] section: -2

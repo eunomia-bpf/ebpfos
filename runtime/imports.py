@@ -8,6 +8,25 @@ from collections import defaultdict
 from pathlib import Path
 
 REGISTRATIONS={'NATIVE_FUNCTION','NATIVE_INLINE_FUNCTION','NATIVE_STATIC_CALL'}
+def kernel_directive(line,kind):
+ """Compiler catalogs quote tokens; the kernel's token-pasting macros cannot.
+
+ Keep annotation string literals verbatim. Only identifiers, indices and flag
+ expressions change spelling; no declaration or contract value is changed.
+ """
+ inner=line[line.index('(')+1:line.rindex(')')]
+ arguments=re.split(r',(?=(?:[^"\\]|\\.|"(?:[^"\\]|\\.)*")*$)',inner)
+ changed=False
+ for index,value in enumerate(arguments):
+  value=value.strip()
+  if kind in {'NATIVE_ARG','NATIVE_POINTEE_TAG'}and index==2:continue
+  if value.startswith('"'):
+   token=json.loads(value)
+   if not isinstance(token,str)or not re.fullmatch(r'[A-Za-z_0-9| \t]+',token):
+    raise ValueError('invalid kernel declaration token: '+value)
+   arguments[index]=token;changed=True
+ return kind+'('+', '.join(value.strip()for value in arguments)+')'if changed else line
+
 def records(text):
  for line in text.splitlines():
   match=re.fullmatch(r'\s*(NATIVE_\w+)\((.*)\)\s*',line)
@@ -42,10 +61,10 @@ def select_imports(base,catalog,failures,defined,object_imports=None,component_m
  additions=[]
  for line,kind,parts in parsed:
   if kind in REGISTRATIONS:
-   if parts[0]in selected:additions.append(line)
+   if parts[0]in selected:additions.append(kernel_directive(line,kind))
   elif kind=='NATIVE_ALIAS':
-   if parts[1]in selected.values():additions.append(line)
-  elif parts[0]in set(selected)|set(selected.values()):additions.append(line)
+   if parts[1]in selected.values():additions.append(kernel_directive(line,kind))
+  elif parts[0]in set(selected)|set(selected.values()):additions.append(kernel_directive(line,kind))
  return base.rstrip()+'\n\n'+'\n'.join(additions)+'\n',report
 
 def compiled_imports(receipts,base,catalog,out):

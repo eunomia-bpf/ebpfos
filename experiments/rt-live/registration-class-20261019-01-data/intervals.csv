@@ -1,0 +1,6 @@
+stage,seconds,rc
+image initial,0.673846,1
+image source,238.794284,1
+image fixed,256.799809,0
+old image KVM,33.611369,0
+new image source+KVM,98.905184,0

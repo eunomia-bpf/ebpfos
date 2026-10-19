@@ -61,6 +61,9 @@ declared imports. No prototype or provider is invented. The selected list is
 `imports/native-set.def`; use it when rerunning the scoped source cut. Each
 compiled candidate still receives ordinary current-image verification and the
 named linker's entry/context checks.
+Quoted compiler-catalog identifiers and flag expressions are serialized as C
+tokens for the kernel's token-pasting macros. Annotation string literals stay
+quoted; their values and all selected flags remain unchanged.
 When resuming native objects while the previous image is still an active input,
 set `--resume --image-output BUILD/image-next`. The destination must be fresh;
 the builder preserves the old image and reports the new boot-image path in
@@ -199,6 +202,15 @@ requires its exported `background.rc` to be zero before accepting the run.
 Its own output remains in `background.log` alongside any application check
 tables. This adds no ordinary-call routing operation. The foreground native
 comparisons, per-entry quiescence and rollback checks still run normally.
+For process/CPU flag-state traffic, build
+`gcc -O2 -static experiments/rt-live/workloads/process-tsc.c -o BUILD/process-tsc`,
+then use `--background-workload experiments/rt-live/workloads/process-tsc.sh`
+and `--workload-file BUILD/process-tsc` with the same `source` or `batch`
+command. Two processes share CPU1: one toggles `PR_SET_TSC`, while the other
+keeps timestamp access enabled. They check task flags and actual instruction
+faults across context switches. Timestamp values are discarded; this workload
+collects no timing spans. An unexpected fault or failed state check rejects
+the run through the common background-workload status check.
 Reports parse verifier diagnostics for actual admission refusals;later native
 entry/link refusals retain their acknowledged stage,reason and errno. A
 successful candidate verifier log is not a link-failure explanation. Source

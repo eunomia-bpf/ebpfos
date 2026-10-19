@@ -1,0 +1,5 @@
+category,functions
+source:missing_native_import,9
+source:emit,3
+source:native_call_permission,2
+program_load:program_context,1

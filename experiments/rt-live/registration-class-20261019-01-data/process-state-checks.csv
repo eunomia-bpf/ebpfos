@@ -1,0 +1,9 @@
+replay,arm,role,iterations,correct,phases
+baseline,native,background-checks,8481,8481,0
+baseline,native,tsc-reader-checks,8479,8479,0
+baseline,compiled,background-checks,41926,41926,"0,1,2,3,4"
+baseline,compiled,tsc-reader-checks,41924,41924,"0,1,2,3,4"
+registered,native,background-checks,8553,8553,0
+registered,native,tsc-reader-checks,8549,8549,0
+registered,compiled,background-checks,46579,46579,"0,1,2,3,4"
+registered,compiled,tsc-reader-checks,46564,46564,"0,1,2,3,4"

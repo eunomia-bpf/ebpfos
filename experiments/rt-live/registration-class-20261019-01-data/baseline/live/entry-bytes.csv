@@ -1,0 +1,6 @@
+phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix
+link_all-perf_sample_event_took,kernel/events,perf_sample_event_took,1,18446744071582777428,388233289858658281,1135053650391122988,18446744072098939400,1,/output/candidate2
+unlink-perf_sample_event_took,kernel/events,perf_sample_event_took,0,18446744071582777428,388233157725658895,1135053650391122988,0,1,
+recover-perf_sample_event_took,kernel/events,perf_sample_event_took,1,18446744071582777428,388233289858658281,1135053650391122988,18446744072098939400,1,/output/candidate2
+recover-perf_sample_event_took,kernel/events,perf_sample_event_took,0,18446744071582777428,388233157725658895,1135053650391122988,0,1,
+shutdown-perf_sample_event_took,kernel/events,perf_sample_event_took,0,18446744071582777428,388233157725658895,1135053650391122988,0,1,
