@@ -1219,3 +1219,15 @@ no policy call enters the service.
 ### Destructive typed dispatch (SC, 2026-10-16)
 
 The [complete effect class/CSVs](../experiments/sc-static-calls/DISPATCH-EFFECTS-20261016.md) generates separate `__ebpfos_checked_destructive_status_p...` entries for all1,085 registered status providers. Each [entry choice and flags](../experiments/sc-static-calls/DISPATCH-EFFECTS-20261016-providers.csv) uses typed L1 dispatch:stock bpf_loop has a BPF callback ABI and bpf_tail_call does not return,so neither supplies the arbitrary native prototype. Existing KF_DESTRUCTIVE provides CAP_SYS_BOOT admission;pointer results retain KF_RET_NULL. Plain entries and other effects keep their restrictions. The [coherent8,459-ID native image and KVM receipt](../experiments/sc-static-calls/L1-DISPATCH-REFRESH-20261016.md) now build/register all1,085 entries and preserve all7,374 prior contracts. P/WK must coalesce the frozen7bdb guard delta with newer L1 changes,then remeasure the scheduler cut;runtime publication remains required. No new KOperation.
+
+### Per-process memory component boundary (RT, 2026-10-19)
+
+The [two-export memory component](../experiments/rt-live/memory-component-20261019-01-analysis.md)
+adds the original `__vm_munmap(unsigned long,size_t,bool)->int` to its scoped
+native registration input with `KF_SLEEPABLE | KF_DESTRUCTIVE`. Stock BPF
+helpers provide no equivalent operation on the calling process's VMAs. The
+existing original-body/native-ABI builder retains the exact C body and prototype;
+this is a declared native dependency,not a new KOperation or compiled writer.
+The existing ksys_mmap_pgoff scalar-tail boundary remains. Both syscall wrappers
+are freshly checked on the resulting image;full VMA ownership logic remains
+native. [Declaration input](../experiments/rt-live/memory-component/native-abi.def).

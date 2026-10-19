@@ -1,0 +1,12 @@
+phase,function,compiled,verifier_attempted,driver_admitted,entry_status,reason,load_instructions
+source,vm_munmap,True,False,False,native,libbpf: failed to find BTF for extern '__vm_munmap' [11] section: -2,0
+source,__x64_sys_munmap,True,False,False,native,libbpf: failed to find BTF for extern '__vm_munmap' [26] section: -2,0
+source,__vm_munmap,False,False,False,native,current_task: live allocation is not bound to kernel storage,0
+source-after,vm_munmap,True,False,False,native,libbpf: failed to find BTF for extern '__vm_munmap' [11] section: -2,0
+source-after,__x64_sys_munmap,True,False,False,native,libbpf: failed to find BTF for extern '__vm_munmap' [26] section: -2,0
+source-after,__vm_munmap,False,False,False,native,current_task: live allocation is not bound to kernel storage,0
+source-fresh,vm_munmap,True,True,True,emitted,,11
+source-fresh,__x64_sys_munmap,True,True,True,emitted,,14
+source-fresh,__vm_munmap,False,False,False,native,current_task: live allocation is not bound to kernel storage,0
+original-fresh,__x64_sys_mmap,True,True,True,emitted,,25
+eager-fresh,__x64_sys_mmap,True,True,True,emitted,,30

@@ -3348,3 +3348,16 @@ owner setup and adds no ordinary component-call operation. The SQLite plan's
 `--open-retry` option exercises setup refusals before both CLI process groups
 run through the same `tools/rt.py run` interface.
 [Actual C/KVM evidence](../rt-live/owner-open-20261019-01-analysis.md).
+
+Whole per-process version catalogues use `runtime.catalogs.component_names` to
+select every named export,including refused members,with `require_all:true`.
+The SQLite read-only/writable plan generators share this helper and require
+matching,nonempty,unambiguous membership across offered versions. They do not
+hardcode one syscall or silently omit additional catalogue rows. Observer slots
+are assigned per export;the common report attributes each executed function.
+The same `tools/rt.py run` command performs actual current-image checks,
+selection,workload and rollback. [Two-export KVM evidence](../rt-live/memory-component-20261019-01-analysis.md)
+keeps a stale-image-ID refusal and its unchanged empty selection alongside the
+successful whole-catalogue run. Source-derived objects must be rebuilt for a
+changed image when their compiled call IDs/extern classification require it;
+the live loader's refusal remains authoritative.

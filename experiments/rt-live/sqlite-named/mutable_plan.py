@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Command data for contended packaged SQLite writers on the shared runner."""
-import argparse,gzip,json
+import argparse,json,sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+from runtime.catalogs import component_names
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
@@ -11,15 +13,14 @@ def main():
  p.add_argument('--inverse-failures',action='store_true',help='retry a real middle-unmap failure under a temporarily lowered guest VMA limit')
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);inputs=a.inputs.resolve()
  catalogs=[inputs/(v+'.json.gz')for v in ['original','eager']]
- rows=[json.loads(gzip.decompress(path.read_bytes()))for path in catalogs]
- names=[sorted(r['function']for r in values)for values in rows];assert names[0]==names[1]
- commands=[dict(op='link',functions=names[0],catalog=str(path),require_all=True)for path in catalogs]
+ names=component_names(catalogs)
+ commands=[dict(op='link',functions=names,catalog=str(path),require_all=True)for path in catalogs]
  argv=['/mutable-app']+(['--crash-writer']if a.crash_writer else[])+(['--effect-trials']if a.effect_trials else[])+(['--inverse-failures']if a.inverse_failures else[])
  commands.extend([dict(op='exec',argv=argv,inherit_views=[0,1,2],stdout='/output/workload.stdout'),dict(op='rollback'),dict(op='rollback')])
  command=a.out/'commands.jsonl';command.write_text(''.join(json.dumps(r)+'\n'for r in commands))
  files={name:str(inputs/name)for name in ['controller','manager.o','task-manager.o','ld.so','libsqlite3.so.0','libm.so.6','libc.so.6','sqlite3','libz.so.1','libreadline.so.8','libtinfo.so.6','observer.o']}
  files.update({'mutable-app':str(a.application.resolve()),'shared.db':str(a.database.resolve())})
- sample=a.out/'sample.json';sample.write_text(json.dumps([dict(function=name,slot=index,result_bits=64,scalar_differential=False)for index,name in enumerate(names[0])]))
+ sample=a.out/'sample.json';sample.write_text(json.dumps([dict(function=name,slot=index,result_bits=64,scalar_differential=False)for index,name in enumerate(names)]))
  files['sample.json']=str(sample.resolve())
  tables=[dict(file=f'mutable-{g}.csv',columns=['group','round','check','errors'])for g in range(2)]
  tables.append(dict(file='locks.csv',columns=['round','holder','waiter','errors']))

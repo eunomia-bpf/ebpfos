@@ -1,0 +1,10 @@
+phase,arm,boots,workload_credit,image_sha256
+source,source admission,1,False,
+source-after,source admission,1,False,
+source-fresh,source admission,1,False,
+original-fresh,source admission,1,False,
+eager-fresh,source admission,1,False,
+stale-image,native,1,False,512afa4a3379da2035b6012aaa76c3a1e0b6529b956d6a96bfa6a8e7e6eacf96
+stale-image,compiled,1,False,512afa4a3379da2035b6012aaa76c3a1e0b6529b956d6a96bfa6a8e7e6eacf96
+observed,native,1,True,512afa4a3379da2035b6012aaa76c3a1e0b6529b956d6a96bfa6a8e7e6eacf96
+observed,compiled,1,True,512afa4a3379da2035b6012aaa76c3a1e0b6529b956d6a96bfa6a8e7e6eacf96

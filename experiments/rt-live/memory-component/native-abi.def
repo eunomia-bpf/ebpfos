@@ -1,0 +1,2 @@
+NATIVE_FUNCTION(ksys_mmap_pgoff, ksys_mmap_pgoff, KF_SLEEPABLE | KF_DESTRUCTIVE)
+NATIVE_FUNCTION(__vm_munmap, __vm_munmap, KF_SLEEPABLE | KF_DESTRUCTIVE)

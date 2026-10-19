@@ -63,8 +63,13 @@ def main():
   group=workers.get(parents.get(r['tgid'],''))
   kind='CLI descendant including dynamic loader'if group is not None else'worker diagnostics'if r['tgid']in workers else'root setup'
   calls.append(dict(kind=kind,group=group if group is not None else workers.get(r['tgid'],''),**r))
- cli=[r for r in calls if r['kind'].startswith('CLI')];assert len(cli)==(12 if retiring else 8)
- assert {(r['group'],r['version'])for r in cli}=={(g,v)for g in ['0','1']for v in ['1','2']}
+ cli=[r for r in calls if r['kind'].startswith('CLI')]
+ names={r['function']for r in rows(a.out/'live/functions.csv')}
+ for name in names:
+  function_calls=[r for r in cli if r['function']==name]
+  assert len(function_calls)==(12 if retiring else 8)
+  assert {(r['group'],r['version'])for r in function_calls}=={(g,v)for g in ['0','1']for v in ['1','2']}
+ assert {r['function']for r in cli}==names
  assert sum(int(r['calls'])for r in calls)==metrics['positive_compiled_calls']
  retired_children=[]
  if retiring:
@@ -74,8 +79,9 @@ def main():
     pid=records[prefix+'-child-after-owner-close']['child_pid']
     assert records[prefix+'-child-drained']['child_pid']==pid
     observed=[r for r in cli if r['tgid']==pid]
-    assert len(observed)==1 and observed[0]['group']==group and observed[0]['version']==version and int(observed[0]['calls'])>0
-    retired_children.append(dict(group=group,role=prefix,version=version,pid=pid,calls=int(observed[0]['calls']),scope='whole child lifetime,including loader;not phase-specific call counts'))
+    assert len(observed)==len(names)and {r['function']for r in observed}==names
+    assert all(r['group']==group and r['version']==version and int(r['calls'])>0 for r in observed)
+    retired_children.append(dict(group=group,role=prefix,version=version,pid=pid,calls=sum(int(r['calls'])for r in observed),scope='whole child lifetime,including loader;not phase-specific call counts'))
  comparisons=[];summaries=[];distributions=[]
  for run in runs:
   for arm in ['native','compiled']:
@@ -95,6 +101,18 @@ def main():
    m=statistics.median(int(r['makespan_ns'])for r in mixed);b=statistics.median(int(r['makespan_ns'])for r in baseline)
    comparisons.append(dict(run=run,uniform=uniform,matched_blocks=32,mixed_median_ns=m,uniform_median_ns=b,gain_percent=100*(1-m/b),paired_ratio_median=statistics.median(ratios),paired_bootstrap_low=low,paired_bootstrap_high=high,paired_wins=sum(v<1 for v in ratios),worst_paired_ratio=max(ratios),median_win=m<b,interval_below_parity=high<1))
  summary=dict(KVM_boots=2*len(runs),measured_CLI_batches=len(applications),checked_SQL_queries=sum(int(r['queries'])for r in applications),compatibility_checks=len(checks),stdout_hash_comparisons=len(diffs),nonoverlapping_pairs=sum(int(r['overlap_ns'])<=0 for r in pairs),compiled_calls=metrics['positive_compiled_calls'],CLI_descendant_calls=sum(int(r['calls'])for r in cli),new_linked_names=0,independent_mutable_algorithms='unaccepted',per_call_cost='unmeasured',all_uniform_medians_beaten=bool(comparisons)and all(r['median_win']for r in comparisons),all_paired_intervals_below_parity=bool(comparisons)and all(r['interval_below_parity']for r in comparisons))
+ unmaps=[]
+ for run in runs:
+  for group in range(2):
+   root=a.raw/run
+   if not(root/'native'/f'unmap-{group}.csv.gz').exists():continue
+   native=table(root,'native',f'unmap-{group}.csv');compiled=table(root,'compiled',f'unmap-{group}.csv')
+   expected={(str(v),label)for v in range(3)for label in ['zero-length-unmap','unaligned-unmap','middle-unmap-retains-neighbors']}
+   assert native==compiled and len(native)==9
+   assert {(r['version'],r['check'])for r in native}==expected and all(r['group']==str(group)and r['errors']=='0'for r in native)
+   unmaps.extend(dict(run=run,arm=arm,**r)for arm,data in [('native',native),('compiled',compiled)]for r in data)
+ if unmaps:
+  summary.update(unmap_state_checks=len(unmaps));write(a.out/'unmap-state.csv',unmaps)
  if '--open-retry'in observed_plan['native']:
   import csv,io
   opening=[]

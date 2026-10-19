@@ -122,3 +122,14 @@ The [October18 final118-caller binding comparison/CSVs](../../experiments/p-asm-
 ## Compiled-provider failure forwarding, 2026-10-19
 
 The [RT pipe/allocation replay](../../experiments/rt-live/functional-provider-class-20261019-01-analysis.md) clears five actual source-interface refusals by matching BTF integral and Clang character debug encodings at unchanged width/signedness. All five joined graphs still fail stock load on later native interfaces or pointer/argument contracts; admissions stay12 and new links0. The orchestrator initially retained each old refused caller, masking the new graph stop behind an earlier native-call diagnosis. It now forwards a refused joined graph's actual verdict while retaining an admitted caller after a failed speculative join. The regression and fresh KVM replay preserve all prior admissions. A type-representation repair alone supplies no pointer trust or whole-component acceptance.
+
+The [October19 memory-component replay](../../experiments/rt-live/memory-component-20261019-01-analysis.md)
+first misread `failed to find BTF for extern ... section:-2` as missing kernel
+BTF. Both actual native ELFs contain __vm_munmap;libbpf stops while locating the
+BPF object's extern section,before kernel symbol resolution or verification.
+Registering the original boundary requires fresh source classification too;
+rechecking an old object retains its real refusal. A later whole-component
+trial refuses an old mmap object's fixed BTF call ID on the new image and leaves
+all bindings/history empty. Fresh per-version compilation then passes. Neither
+an earlier open failure nor a stale-ID rejection is a verifier-body regression,
+and neither can be repaired by relabeling the object current.

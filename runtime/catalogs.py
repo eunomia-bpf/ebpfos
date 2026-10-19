@@ -2,6 +2,30 @@
 import gzip,json
 from pathlib import Path
 
+def component_names(catalogs):
+    """One named selection covers every member of each offered version.
+
+    Keep refused rows: only the live loader decides eligibility. Matching
+    membership prevents a policy experiment from silently testing different
+    components or omitting additional exports from a multi-function catalogue.
+    """
+    previous=None
+    for path in catalogs:
+        path=Path(path);payload=path.read_bytes()
+        rows=json.loads(gzip.decompress(payload)if path.suffix=='.gz'else payload)
+        if not isinstance(rows,list)or not rows:raise ValueError('empty component catalogue')
+        names=[]
+        for row in rows:
+            name=row.get('function')if isinstance(row,dict)else None
+            if not isinstance(name,str)or not name:raise ValueError('component member needs a function name')
+            if name in names:raise ValueError('duplicate component member: '+name)
+            names.append(name)
+        names=sorted(names)
+        if previous is not None and names!=previous:raise ValueError('component versions have different function sets')
+        previous=names
+    if previous is None:raise ValueError('no component catalogues')
+    return previous
+
 def stage_sessions(sessions,base,work,files):
     def resolve(value,parent=base):return (parent/value).resolve()
     for i,job in enumerate(sessions):

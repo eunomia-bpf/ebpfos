@@ -16,6 +16,7 @@
 #include "../../../runtime/include/cooperative_views.h"
 #include "cli_process.h"
 #include "open_retry.h"
+#include "memory_unmap.h"
 
 #define ROWS 16384U
 static const char *cells[]={"native","unchanged","eager","per-process","reverse"};
@@ -138,6 +139,7 @@ static struct sample application(unsigned group,unsigned units,int fd){
 static int controls(unsigned group,int backing,struct rt_cooperative_views *views,int compiled){
  char path[128];snprintf(path,sizeof(path),"/output/checks-%u.csv",group);FILE *out=fopen(path,"w");if(!out)return 82;
  fprintf(out,"group,version,check,errors\n");int errors=0;unsigned char expected[8192];
+ char unmap_path[128];snprintf(unmap_path,sizeof(unmap_path),"/output/unmap-%u.csv",group);FILE *unmaps=fopen(unmap_path,"w");if(!unmaps)return 82;fputs("group,version,check,errors\n",unmaps);
  if(pread(backing,expected,sizeof(expected),4096)!=sizeof(expected))return 83;
  struct stat inherited,named;if(fstat(backing,&inherited)||stat("/shared.db",&named))return 83;
  char object_path[128];snprintf(object_path,sizeof(object_path),"/output/object-%u.csv",group);FILE *object=fopen(object_path,"w");if(!object)return 83;fprintf(object,"group,device,inode,bytes,access\n%u,%llu,%llu,%llu,%d\n",group,(unsigned long long)inherited.st_dev,(unsigned long long)inherited.st_ino,(unsigned long long)inherited.st_size,fcntl(backing,F_GETFL)&O_ACCMODE);fclose(object);
@@ -147,6 +149,7 @@ static int controls(unsigned group,int backing,struct rt_cooperative_views *view
   if(choose(views,v,compiled))return 84;
   void *alias=(void*)syscall(SYS_mmap,0UL,(unsigned long)sizeof(expected),(unsigned long)PROT_READ,(unsigned long)MAP_SHARED,(unsigned long)backing,4096UL);int bad=alias==MAP_FAILED||memcmp(alias,expected,sizeof(expected));
   fprintf(out,"%u,%u,nonzero-file-offset,%d\n",group,v,bad);errors+=bad;
+  if(alias!=MAP_FAILED)errors+=memory_unmap_checks(unmaps,group,v,backing,alias);
   errno=0;void *invalid=(void*)syscall(SYS_mmap,0UL,4096UL,(unsigned long)PROT_READ,(unsigned long)MAP_SHARED,(unsigned long)backing,1UL);bad=invalid!=MAP_FAILED||errno!=EINVAL;
   if(invalid!=MAP_FAILED)munmap(invalid,4096);fprintf(out,"%u,%u,unaligned-offset,%d\n",group,v,bad);errors+=bad;
   errno=0;invalid=(void*)syscall(SYS_mmap,0UL,4096UL,(unsigned long)PROT_READ,(unsigned long)MAP_SHARED,~0UL,0UL);bad=invalid!=MAP_FAILED||errno!=EBADF;
@@ -160,7 +163,7 @@ static int controls(unsigned group,int backing,struct rt_cooperative_views *view
   if(alias!=MAP_FAILED)bad|=munmap(alias,sizeof(expected))!=0;
   fprintf(out,"%u,%u,live-alias-and-connection-after-switch,%d\n",group,v,bad);errors+=bad;
  }
- if(choose(views,0,compiled))return 84;fclose(out);return errors;
+ if(choose(views,0,compiled))return 84;fclose(unmaps);fclose(out);return errors;
 }
 static int recovery_controls(unsigned group,int backing,struct rt_cooperative_views *views,int compiled){
  char path[128];snprintf(path,sizeof(path),"/output/recovery-%u.csv",group);FILE *out=fopen(path,"w");if(!out)return 95;

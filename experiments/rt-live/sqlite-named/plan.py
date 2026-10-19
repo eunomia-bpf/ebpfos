@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Data-only common-runtime plan for the retained SQLite policy catalogue."""
-import argparse,json
+import argparse,json,sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+from runtime.catalogs import component_names
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -17,8 +19,8 @@ def main():
     args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True)
     files={'controller':str(args.controller.resolve()),'manager.o':str(args.manager.resolve()),'task-manager.o':str(args.task_manager.resolve()),'sqlite-app':str(args.application.resolve()),'shared.db':str(args.database.resolve())}
     for name,host in [('ld.so','/lib64/ld-linux-x86-64.so.2'),('libsqlite3.so.0','/usr/lib/x86_64-linux-gnu/libsqlite3.so.0'),('libm.so.6','/lib/x86_64-linux-gnu/libm.so.6'),('libc.so.6','/lib/x86_64-linux-gnu/libc.so.6')]:files[name]=str(Path(host).resolve())
-    name='__x64_sys_mmap'
-    commands=[dict(op='link',functions=[name],catalog=str(args.original.resolve()),require_all=True),dict(op='link',functions=[name],catalog=str(args.eager.resolve()),require_all=True),dict(op='exec',argv=['/sqlite-app',str(args.blocks)],inherit_views=[0,1,2],stdout='/output/workload.stdout'),dict(op='rollback'),dict(op='rollback')]
+    names=component_names([args.original,args.eager])
+    commands=[dict(op='link',functions=names,catalog=str(args.original.resolve()),require_all=True),dict(op='link',functions=names,catalog=str(args.eager.resolve()),require_all=True),dict(op='exec',argv=['/sqlite-app',str(args.blocks)],inherit_views=[0,1,2],stdout='/output/workload.stdout'),dict(op='rollback'),dict(op='rollback')]
     if args.open_retry:commands[2]['argv'].append('--open-retry')
     if args.worker_threads:commands[2]['argv'].append('--worker-threads')
     if args.recover_views:commands[2]['argv'].append('--recover-views')
@@ -33,7 +35,7 @@ def main():
     path=args.out/'commands.jsonl';path.write_text(''.join(json.dumps(row)+'\n'for row in commands))
     session=dict(scope='task',catalog=str(args.original.resolve()),commands=str(path.resolve()))
     if args.observer:
-        sample=args.out/'sample.json';sample.write_text(json.dumps([dict(function=name,slot=0,result_bits=64,scalar_differential=False)]))
+        sample=args.out/'sample.json';sample.write_text(json.dumps([dict(function=name,slot=slot,result_bits=64,scalar_differential=False)for slot,name in enumerate(names)]))
         files.update({'sample.json':str(sample.resolve()),'observer.o':str(args.observer.resolve())})
         session['environment']='RT_LINK_COUNT_PLAN=/sample.json RT_LINK_COUNT_OBJECT=/observer.o'
     checks=[dict(arm=arm,file=f'applications-{g}.csv',equals=dict(errors=0,units=100 if g else 8,queries=100 if g else 8))for arm in ['native','compiled']for g in range(2)]
