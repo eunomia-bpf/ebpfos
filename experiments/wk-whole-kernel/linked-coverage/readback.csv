@@ -511,6 +511,13 @@ U-entry-sites-20261019-combined,controller_errors,0
 U-entry-sites-20261019-combined,normal_restored,17
 U-entry-sites-20261019-combined,named_workload_windows,6
 U-entry-sites-20261019-combined,forced_failure_guests,0
+U-entry-spans-20261019-after,functions,17
+U-entry-spans-20261019-after,entry_byte_checks,85
+U-entry-spans-20261019-after,decoded_nonzero_targets,34
+U-entry-spans-20261019-after,controller_errors,0
+U-entry-spans-20261019-after,normal_restored,17
+U-entry-spans-20261019-after,named_workload_windows,6
+U-entry-spans-20261019-after,forced_failure_guests,0
 U-entry-spans-20261019-before,functions,17
 U-entry-spans-20261019-before,entry_byte_checks,85
 U-entry-spans-20261019-before,decoded_nonzero_targets,34
@@ -823,6 +830,13 @@ WK-ready-scheduler,decoded_nonzero_targets,8
 WK-ready-scheduler,controller_errors,0
 WK-ready-scheduler,normal_restored,1
 WK-ready-scheduler,failure_restored,1
+P-argzero-current-20261019,functions,1
+P-argzero-current-20261019,entry_byte_checks,5
+P-argzero-current-20261019,decoded_nonzero_targets,2
+P-argzero-current-20261019,controller_errors,0
+P-argzero-current-20261019,normal_restored,1
+P-argzero-current-20261019,named_workload_windows,6
+P-argzero-current-20261019,forced_failure_guests,0
 P-binding-class-20261018,functions,143
 P-binding-class-20261018,entry_byte_checks,1430
 P-binding-class-20261018,decoded_nonzero_targets,1144

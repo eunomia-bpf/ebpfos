@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+5062,_raw_read_lock_bh,1,admitted,0,,,,
+5063,_raw_read_lock,1,admitted,0,,,,
+5064,osq_lock,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,69,69,V
+5065,osq_unlock,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+5066,queued_spin_lock_slowpath,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5067,__do_trace_contention_begin.5500,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+5068,__do_trace_contention_end.5501,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+5069,rt_mutex_unlock,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+5070,rt_mutex_slowunlock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5071,mark_wakeup_next_waiter,1,rejected,-13,memory_bounds: access beyond BTF type bounds,22,22,V
+5072,rt_mutex_trylock,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+5073,rt_mutex_slowtrylock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5074,__rt_mutex_slowtrylock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5075,try_to_take_rt_mutex,1,rejected,-13,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",14,14,V
+5076,rt_mutex_lock_killable,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+5077,rt_mutex_slowlock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5078,__do_trace_contention_begin.5507,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+5079,task_blocks_on_rt_mutex,0,not_compiled,,codegen: unsupported argument ABI,,,V
+5080,rt_mutex_slowlock_block,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5081,remove_waiter,0,not_compiled,,codegen: unsupported argument ABI,,,V
+5082,rt_mutex_handle_deadlock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5083,__do_trace_contention_end.5508,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+5084,rt_mutex_adjust_prio_chain,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5085,rb_erase_cached,1,rejected,-13,other: pointer store: stored value is untrusted or expired,42,42,V
+5086,rt_mutex_lock_interruptible,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+5087,rt_mutex_lock,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+5088,rt_mutex_base_init,1,admitted,0,,,,
+5089,__rt_mutex_init,1,admitted,0,,,,
+5090,__initstub__kmod_rtmutex_api__315_32_init_rtmutex_sysctl4,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+5091,rt_mutex_futex_trylock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5092,__rt_mutex_futex_trylock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5093,__rt_mutex_futex_unlock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5094,rt_mutex_futex_unlock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5095,rt_mutex_postunlock,1,admitted,0,,,,
+5096,rt_mutex_init_proxy_locked,1,rejected,-13,pointer_provenance: # bitwise operator |= on pointer prohibited,18,18,V
+5097,rt_mutex_proxy_unlock,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,12,12,V
+5098,__rt_mutex_start_proxy_lock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5099,rt_mutex_start_proxy_lock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5100,rt_mutex_wait_proxy_lock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5101,rt_mutex_cleanup_proxy_lock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5102,rt_mutex_adjust_pi,0,not_compiled,,codegen: unsupported argument ABI,,,V
+5103,queued_write_lock_slowpath,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,12,12,V
+5104,__do_trace_contention_begin.5522,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+5105,__do_trace_contention_end.5523,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+5106,queued_read_lock_slowpath,1,rejected,-22,other: kernel function __ebpfos_native_unit_524ff505bb9b___do_trace_contention_begin args## point,29,29,V
+5107,freq_qos_update_request,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5108,pm_qos_update_target,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5109,__do_trace_pm_qos_update_target,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+5110,freq_qos_remove_request,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5111,freq_qos_remove_notifier,1,rejected,-22,ownership: # must be referenced or trusted,28,28,U
+5112,freq_qos_add_request,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5113,freq_qos_add_notifier,1,rejected,-22,ownership: # must be referenced or trusted,29,29,U
+5114,cpu_latency_qos_update_request,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5115,__do_trace_pm_qos_update_request,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+5116,cpu_latency_qos_apply,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5117,cpu_latency_qos_request_active,1,admitted,0,,,,
+5118,cpu_latency_qos_remove_request,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5119,__do_trace_pm_qos_remove_request,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+5120,cpu_latency_qos_add_request,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5121,__do_trace_pm_qos_add_request,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+5122,__initstub__kmod_qos__547_540_cpu_latency_qos_init7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5123,cpu_latency_qos_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5124,cpu_latency_qos_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5125,cpu_latency_qos_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

@@ -74,6 +74,7 @@ U-entry-registers-20261019-live-after,U,results/u-entry-registers-20261019,exper
 U-entry-registers-20261019-live-before,U,results/u-entry-registers-20261019,experiments/u-imports/entry-registers-20261019/live-before/live/functions.csv,experiments/u-imports/entry-registers-20261019/analysis.md,6,0,6,6,0,1,0,0,0
 U-entry-sites-20261019-class,U,results/u-entry-sites-20261019,experiments/u-imports/entry-sites-20261019/class/live/functions.csv,experiments/u-imports/entry-sites-20261019/analysis.md,9,0,9,0,9,0,0,0,0
 U-entry-sites-20261019-combined,U,results/u-entry-sites-20261019,experiments/u-imports/entry-sites-20261019/combined/live/functions.csv,experiments/u-imports/entry-sites-20261019/analysis.md,17,0,17,17,0,1,1,0,0
+U-entry-spans-20261019-after,U,results/u-entry-spans-20261019,experiments/u-imports/entry-spans-20261019/after/live/functions.csv,experiments/u-imports/entry-spans-20261019/analysis.md,17,0,17,17,0,1,1,0,0
 U-entry-spans-20261019-before,U,results/u-entry-spans-20261019,experiments/u-imports/entry-spans-20261019/before/live/functions.csv,experiments/u-imports/entry-spans-20261019/analysis.md,17,0,17,17,0,1,1,0,0
 U-entry-storage-20261018,U,results/u-entry-storage-20261018,experiments/u-imports/entry-storage-20261018/live/functions.csv,experiments/u-imports/entry-storage-20261018/analysis.md,5,0,5,5,0,2,0,2,0
 U-field-storage-layout-20261017,U,results/u-field-layout-20261017,experiments/u-imports/field-storage-layout-20261017/live/functions.csv,experiments/u-imports/field-storage-layout-20261017/analysis.md,32,0,32,32,0,0,0,0,0
@@ -123,6 +124,7 @@ WK-ready-entry-round5,WK,results/wk-ready-entry-round5-20261017T205536Z,experime
 WK-ready-entry-round7,WK,results/wk-ready-entry-round7-20261017T213730Z,experiments/wk-whole-kernel/ready-entry-round7/live/functions.csv,experiments/wk-whole-kernel/ready-entry-round7/analysis.md,2,0,2,0,2,0,2,0,0
 WK-ready-mm,WK,results/wk-ready-mm-20261017T172339Z,experiments/wk-whole-kernel/ready-mm/live/functions.csv,experiments/wk-whole-kernel/ready-mm/analysis.md,9,0,9,9,0,0,0,0,0
 WK-ready-scheduler,WK,results/wk-ready-scheduler-20261017T153719Z,experiments/wk-whole-kernel/ready-scheduler/live/functions.csv,experiments/wk-whole-kernel/ready-scheduler/analysis.md,1,0,1,1,0,0,0,1,0
+P-argzero-current-20261019,P,results/p-argzero-current-20261019,experiments/p-asm-files/argzero-current-20261019/live/functions.csv,experiments/p-asm-files/argzero-current-20261019/analysis.md,1,0,1,0,1,0,0,0,0
 P-binding-class-20261018,P,results/p-binding-class-20261018,experiments/p-asm-files/binding-class-20261018/live/functions.csv,experiments/p-asm-files/binding-class-20261018/analysis.md,143,0,143,143,0,10,0,8,0
 P-binding-final-20261018,P,results/p-binding-final-20261018,experiments/p-asm-files/binding-final-20261018/live/functions.csv,experiments/p-asm-files/binding-final-20261018/analysis.md,14,0,14,14,0,0,0,0,0
 P-binding-latest-20261018,P,results/p-binding-latest-20261018,experiments/p-asm-files/binding-latest-20261018/live/functions.csv,experiments/p-asm-files/binding-latest-20261018/analysis.md,22,0,22,22,0,0,0,0,0

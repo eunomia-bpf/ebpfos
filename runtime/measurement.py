@@ -237,6 +237,25 @@ def report_kernel_selection(raw,out,plan):
     costs.append(dict(arm=arm,operation=op,window=field,samples=len(values),median_ns=statistics.median(values),p95_ns=values[min(len(values)-1,(95*len(values)+99)//100-1)],min_ns=min(values),max_ns=max(values),clock=pop[0]['clock'],scope='cold in-kernel view-selection kfunc bracket or separate clock-pair control; includes measurement overhead; not a global pause or ordinary-call price'))
  table(out,'measurement-kernel-selection-costs',costs)
 
+def task_observed_versions(boot,plan):
+ """New services name each offered execution version; old receipts omit it."""
+ offered=[p for p in plan.get('phases',[])if 'catalog'in p]
+ if not offered:return {}
+ replies=[json.loads(line)for line in gzip.decompress((boot/'command-replies.jsonl.gz').read_bytes()).decode().splitlines()]
+ selected=[replies[2*i]for i in range(len(offered))]
+ bindings=[b for r in selected for b in r.get('bindings',[])]
+ if not any('version'in b for b in bindings):return {}
+ assert all('version'in b for b in bindings)
+ versions={}
+ for phase,reply in zip(offered,selected):
+  assert reply['op']=='link'and reply['errno']==0
+  current={b['function']:int(b['version'])for b in reply['bindings']}
+  assert set(current)==set(plan['functions'])and all(v>0 for v in current.values())
+  assert len(current)==len(reply['bindings'])
+  if phase['name']in versions:assert current==versions[phase['name']]
+  versions[phase['name']]=current
+ return versions
+
 def checked_task_measurement_boot(boot,plan):
  """Join real service descendants and unselected peer PIDs to removable counts."""
  jobs=rows(boot/'measurement-jobs.csv.gz');clock=plan.get('clock','CLOCK_MONOTONIC_RAW')
@@ -247,7 +266,9 @@ def checked_task_measurement_boot(boot,plan):
   replies=[json.loads(line)for line in gzip.decompress((boot/'workload-replies.jsonl.gz').read_bytes()).decode().splitlines()]
   assert len(replies)==len(jobs)
   for job,reply in zip(jobs,replies):assert reply['op']=='exec'and reply['errno']==0 and reply['pid']==int(job['pid'])and reply['wait_status']==0 and reply['children_drained']
- counts={};names=set(plan['functions'])
+ counts={};version_counts={};names=set(plan['functions'])
+ versions=task_observed_versions(boot,plan)if counted and not native else {}
+ allowed={(function,str(version))for values in versions.values()for function,version in values.items()}
  if counted:
   from collections import Counter
   aggregate=Counter();by_pid=Counter();seen=set()
@@ -255,9 +276,10 @@ def checked_task_measurement_boot(boot,plan):
   assert all(r['rc']=='0'for r in rows(boot/'server/sample-attachments.csv.gz'))
   assert all(r['recursion_misses']=='0'for r in rows(boot/'server/sample-misses.csv.gz'))
   for r in rows(boot/'server/call-counts-pid.csv.gz'):
-   assert r['function']in names and r['version']=='1'and int(r['tgid'])>0 and int(r['pid'])>0 and int(r['calls'])>=0
-   key=(r['function'],int(r['pid']));assert key not in seen;seen.add(key)
+   assert r['function']in names and ((r['function'],r['version'])in allowed if versions else r['version']=='1')and int(r['tgid'])>0 and int(r['pid'])>0 and int(r['calls'])>=0
+   key=(r['function'],r['version'],int(r['pid']));assert key not in seen;seen.add(key)
    group=(r['function'],int(r['tgid']));counts[group]=counts.get(group,0)+int(r['calls']);by_pid[r['function'],r['version']]+=int(r['calls'])
+   if int(r['calls']):version_counts.setdefault(group,set()).add(int(r['version']))
   assert aggregate==by_pid and sum(aggregate.values())>0
  engagement=[];peers=[]
  for job in jobs:
@@ -272,8 +294,13 @@ def checked_task_measurement_boot(boot,plan):
    peer_hits=counts.get((function,int(peer['pid'])),0)if counted and peer else''
    if counted:
     if job['linked']=='0':assert hits==0
+    elif versions:
+     expected=versions[job['variant']][function]
+     assert version_counts.get((function,int(job['pid'])),set())<={expected}
     if peer:assert peer_hits==0
-   engagement.append(dict(job=job['job'],round=job['round'],variant=job['variant'],workload=job['workload'],linked=job['linked'],function=function,pid=job['pid'],compiled_entries=hits,peer_pid=peer['pid']if peer else'',peer_compiled_entries=peer_hits,scope='counted process-group/TGID membership; probe-free rows have no counters'))
+   record=dict(job=job['job'],round=job['round'],variant=job['variant'],workload=job['workload'],linked=job['linked'],function=function,pid=job['pid'],compiled_entries=hits,peer_pid=peer['pid']if peer else'',peer_compiled_entries=peer_hits,scope='counted process-group/TGID membership; probe-free rows have no counters')
+   if versions:record['execution_version']=versions[job['variant']][function]if job['linked']=='1'else''
+   engagement.append(record)
  return dict(engagement=engagement,peers=peers)
 
 def main():

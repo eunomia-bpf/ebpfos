@@ -98,7 +98,7 @@ rootwait_setup,missing_native_entry,native_entry_report,outside_live_core_text,,
 readwrite,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 readonly,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 tick_nohz_user_enter_prepare,linked,KVM_link,linked,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,1
-fixup_vdso_exception,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+fixup_vdso_exception,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 __bpf_trace_emulate_vsyscall,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-04,experiments/rt-live/link-gap-data/reserved-04/link-outcomes.csv,prepared,,0
 emulate_vsyscall_gp,entry_check,preparation,native-text-variants: 1,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
 native_read_msr,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
