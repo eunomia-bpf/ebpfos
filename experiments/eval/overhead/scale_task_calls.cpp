@@ -32,6 +32,9 @@ int main() {
  int file = open("/tmp/scale-task-file",O_RDWR|O_CREAT|O_TRUNC,0600);
  if (file < 0 || ftruncate(file,4096) || dup2(file,200) != 200) return 3;
  if (file != 200) close(file);
+ // The host's older libc headers omit mseal; the image's x86-64 syscall table
+ // assigns 462. Invalid flags reject before changing the fixed mapping.
+ constexpr long mseal_number = 462;
  const Case cases[] = {
   {"__x64_sys_setfsgid","root_noop",SYS_setfsgid,{0},0,0},
   {"__x64_sys_setfsuid","root_noop",SYS_setfsuid,{0},0,0},
@@ -54,7 +57,10 @@ int main() {
   {"__x64_sys_fdatasync","ramfs_file",SYS_fdatasync,{200},0,0},
   {"__x64_sys_fallocate","invalid_fd",SYS_fallocate,{-1,0,0,4096},-1,EBADF},
   {"__x64_sys_readahead","invalid_fd",SYS_readahead,{-1,0,4096},-1,EBADF},
-  {"__x64_sys_sync_file_range","invalid_fd",SYS_sync_file_range,{-1,0,4096,0},-1,EBADF}
+  {"__x64_sys_sync_file_range","invalid_fd",SYS_sync_file_range,{-1,0,4096,0},-1,EBADF},
+  {"__x64_sys_dup3","invalid_fd",SYS_dup3,{-1,201,0},-1,EBADF},
+  {"__x64_sys_mseal","invalid_flags_no_mapping_change",mseal_number,{address,4096,1},-1,EINVAL},
+  {"__x64_sys_munmap","unaligned_address_no_mapping_change",SYS_munmap,{address+1,4096},-1,EINVAL}
  };
  FILE *out = fopen("/output/syscall-windows.csv","a"); if (!out) return 4;
  if (ftell(out) == 0) fputs("window,function,fixture,batch,calls,begin_ns,end_ns,empty_begin_ns,empty_end_ns,arg0,arg1,arg2,arg3,arg4,arg5,result,errno,errors\n",out);

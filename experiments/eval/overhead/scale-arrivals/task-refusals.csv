@@ -1,0 +1,4 @@
+function,prepared,load_rc,active,controller_rc,reason,raw
+__x64_sys_dup3,1,-13,0,7,calling kernel function ksys_dup3 is not allowed,results/u-overhead-arrivals-20261019/task-pilot/repeat-00/compiled-plain
+__x64_sys_mseal,1,-13,0,7,calling kernel function do_mseal is not allowed,results/u-overhead-arrivals-20261019/task-refusal-__x64_sys_mseal/repeat-00/compiled-plain
+__x64_sys_munmap,1,-13,0,7,calling kernel function __vm_munmap is not allowed,results/u-overhead-arrivals-20261019/task-refusal-__x64_sys_munmap/repeat-00/compiled-plain

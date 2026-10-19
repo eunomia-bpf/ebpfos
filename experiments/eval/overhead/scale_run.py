@@ -122,7 +122,10 @@ def main():
             guest(a.work/f'repeat-{repeat:02d}', out, a.image, files, launch, arm,
                   memory_mib=4096, timeout_seconds=900, retire_staging=True)
             rc = int(gzip.decompress((out/arm/'controller.rc.gz').read_bytes()))
-            summary = json.loads(gzip.decompress((out/arm/'summary.json.gz').read_bytes()))
+            summary_path = out/arm/'summary.json.gz'
+            if not summary_path.is_file():
+                raise RuntimeError(f'controller exited {rc} before its workload summary; retain {out/arm}')
+            summary = json.loads(gzip.decompress(summary_path.read_bytes()))
             print(json.dumps(dict(repeat=repeat, arm=arm, rc=rc, **summary)), flush=True)
             if rc or summary['errors']: raise RuntimeError('retain failed '+arm+' guest')
 

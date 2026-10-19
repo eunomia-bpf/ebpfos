@@ -1,7 +1,7 @@
 # RQ2: call costs across the witnessed functions
 
-**Current coverage: 166/266 functions have common sampled input classes,
-and 172 have completed compiled-call samples. RQ2 remains incomplete.**
+**Current coverage: 185/266 functions have common sampled input classes,
+and 191 have completed compiled-call samples. RQ2 remains incomplete.**
 [All 266 names and the observation protocols](scale-coverage.csv),
 [coverage counts](scale-coverage-summary.csv). Prices from different observation
 protocols remain separate; no faster copy or protocol is selected for a pooled
@@ -9,6 +9,19 @@ headline. The earlier 145 use scalar/NULL-state classes. The additional 21
 use actual syscall words and checked fixed user-page contents; arbitrary mutable
 kernel objects remain unmatched. These descriptive body/callee spans do not
 establish a causal compiler tax for every source input.
+
+The [newly available body comparison](scale-arrivals/analysis.md) adds 19
+file, pipe and memory functions from 29 new retained WK bodies. All 23 emitted
+versions activate and restore; eight KVM boots pass 192 windows and retain 54,347
+call samples with zero observer recursion losses. Ordinary file ratios are
+1.038–1.392, pipe 1.102–1.243 and process creation 1.138–1.237, across the two
+run orders. These 23-function replacements form a separate protocol from the
+162-function runs below. Native/JIT counts for the largest 12 gaps retain checks,
+per-CPU address helpers and real callees; their stateful work remains unisolated.
+The union is now 205 active/191 sampled/185 with common classes, leaving 81
+unpriced: 61 inactive, 14 active without completed samples and six with unmatched
+samples. Main comparison/diagnostic studies total 40 KVM boots/852 checked windows;
+pilots, admission and refused attempts remain separate. Source annotations +0.
 
 The [task-context extension](scale-task-analysis.md) adds 21 real-entry functions
 on an existing image with the required native helper registrations. Eight new

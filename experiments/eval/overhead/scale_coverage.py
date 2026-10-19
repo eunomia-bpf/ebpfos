@@ -17,20 +17,23 @@ def main():
     p.add_argument('--supplement', type=Path, required=True)
     p.add_argument('--controls', type=Path)
     p.add_argument('--task', type=Path)
+    p.add_argument('--arrivals', type=Path)
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args()
     tables = [{r['function']:r for r in read(path/'scale-functions.csv')} for path in [a.primary,a.supplement]]
     controls = {r['function']:r for r in read(a.controls/'scale-functions.csv')} if a.controls else {}
     tasks = {r['function']:r for r in read(a.task/'scale-functions.csv')} if a.task else {}
+    arrivals = {r['function']:r for r in read(a.arrivals/'scale-functions.csv')} if a.arrivals else {}
     scope = read(HERE/'scale-scope.csv')
     values = []
     for original in scope:
         name = original['function']; first, second = (t[name] for t in tables)
         control = controls.get(name,{})
         task = tasks.get(name,{})
-        matched = any(int(r.get('matched_classes',0)) > 0 for r in [first,second,control,task])
-        sampled = any(int(r.get('compiled_retained',0)) > 0 for r in [first,second,control,task])
-        active = any(r.get('active') == '1' for r in [first,second,control,task])
+        arrival = arrivals.get(name,{})
+        matched = any(int(r.get('matched_classes',0)) > 0 for r in [first,second,control,task,arrival])
+        sampled = any(int(r.get('compiled_retained',0)) > 0 for r in [first,second,control,task,arrival])
+        active = any(r.get('active') == '1' for r in [first,second,control,task,arrival])
         status = ('common sampled input classes' if matched else 'sampled inputs do not match' if sampled else
                   'active but no completed call sample' if active else 'not active in these runs')
         values.append(dict(function=name,module=original['module'],status=status,
@@ -41,7 +44,9 @@ def main():
             controls_classes=control.get('matched_classes',''),controls_native_ns=control.get('native_class_median_ns',''),
             controls_compiled_ns=control.get('compiled_class_median_ns',''),
             task_classes=task.get('matched_classes',''),task_native_ns=task.get('native_class_median_ns',''),
-            task_compiled_ns=task.get('compiled_class_median_ns','')))
+            task_compiled_ns=task.get('compiled_class_median_ns',''),
+            arrivals_classes=arrival.get('matched_classes',''),arrivals_native_ns=arrival.get('native_class_median_ns',''),
+            arrivals_compiled_ns=arrival.get('compiled_class_median_ns','')))
     a.out.mkdir(parents=True,exist_ok=True)
     with (a.out/'scale-coverage.csv').open('w') as stream:
         writer=csv.DictWriter(stream,list(values[0]),lineterminator='\n');writer.writeheader();writer.writerows(values)
