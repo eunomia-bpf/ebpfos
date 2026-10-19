@@ -4,6 +4,7 @@
 // memory capability or executable adapter. Packet arguments remain distinct.
 #include "../btf_object_layout.h"
 #include "opaque_address.h"
+#include "native_pointer_transport.h"
 #include "native_scalar_record_registers.h"
 #include "native_register_prefix.h"
 #include <llvm/IR/IntrinsicInst.h>
@@ -83,7 +84,9 @@ int main(int argc,char **argv) {
           ebpfos::component_link::addressIdentityOnly(argument);
       bool unusedObject=argument.getType()->isIntegerTy(64)&&unused(argument)&&
           ebpfos::component_link::unusedObjectAddressLayout(types,nativeId,original);
-      if(!btf_is_ptr(native) || !(identityAddress||unusedObject)){
+      bool pointerTransport=ebpfos::component_link::nativePointerTransportLayout(
+          types,nativeId,original,argument);
+      if(!btf_is_ptr(native) || !(identityAddress||unusedObject||pointerTransport)){
        reason="logical_argument_layout";break;
       }
       if(unusedObject)++unread;

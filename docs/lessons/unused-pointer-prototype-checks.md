@@ -183,3 +183,10 @@ six BusyBox windows. The newly restored bad_inode_rename2 has zero observed
 calls; linking is not an execution witness or a cost measurement. The earlier
 six-name delivery applies an already-landed suffix rule and is reported
 separately from this one-name compiler delta.
+
+
+## A stored pointer needed identity but no pointee extent, October19
+
+The [P full entry-layout cut and CSVs](../../experiments/p-asm-files/pointer-transport-entry-20261019/analysis.md) finds tty_port_link_wq copying its incoming workqueue pointer into a typed field. Native BTF retains only a forward declaration; requiring the complete pointee layout blocks that valid ABI. The read-only auditor now checks nominal identity only after the complete use graph proves pointer-value stores, equality and representation-preserving copies. Dereferences, arithmetic, calls, returns, qualifiers, nominal conflicts and special ABI arguments still refuse; ordinary stored-value verification and cold argument contracts remain unchanged. No IR, tag or field permission is rewritten.
+
+All33 compiled bodies in the complete44-name cut receive paired audits: layout refusals9→8, compatible23→24, five earlier entry objects/authorities identical. KVM adds one scoped link with5 matching byte checks and6 equal BusyBox windows; observed tty calls0. One userspace native-backend ABI family passes4096 state pairs in each window, separately from BPF body execution. The first family attempt omitted the explicit workload.sh input and stopped before switching; its failed receipts remain under results/p-entry-layouts-20261019/transport-after/runtime/, while family-runtime/ holds the corrected accepted run.

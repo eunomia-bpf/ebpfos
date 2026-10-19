@@ -1,0 +1,45 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+1,cpu_idle_poll,kernel/sched,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_unit_1ba232f83f37_trace_cpu_idle: missing or ambiguous matching-image FUNC,source:native-boundary,-2,/workspaces/repository/results/p-entry-layouts-20261019/transport-after/verified.json.gz#function=cpu_idle_poll
+2,bpf_mark_reg_unknown_imprecise,kernel/bpf,native,0,admission,R1 invalid mem access 'trusted_ptr_or_null_',source:pointer_provenance,-2,
+3,init_func_state,kernel/bpf,native,0,admission,libbpf: failed to find BTF for extern 'tnum_const' [165] section: -2,source:missing_native_import,-2,
+4,coerce_reg_to_size_sx,kernel/bpf,native,0,admission,libbpf: failed to find BTF for extern 'tnum_const' [43] section: -2,source:missing_native_import,-2,
+5,coerce_subreg_to_size_sx,kernel/bpf,native,0,codegen,"/workspaces/repository/kernel/kernel/bpf/verifier.c:6479:18: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported",source:codegen,-2,/workspaces/repository/results/p-entry-layouts-20261019/transport-after/verified.json.gz#function=coerce_subreg_to_size_sx
+6,zext_32_to_64,kernel/bpf,native,0,codegen,/workspaces/repository/kernel/kernel/bpf/verifier.c:6308:17: in function zext_32_to_64 void (ptr): only small returns supported,source:codegen,-2,/workspaces/repository/results/p-entry-layouts-20261019/transport-after/verified.json.gz#function=zext_32_to_64
+7,regs_refine_cond_op,kernel/bpf,native,0,codegen,"/workspaces/repository/kernel/kernel/bpf/verifier.c:17247:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported",source:codegen,-2,/workspaces/repository/results/p-entry-layouts-20261019/transport-after/verified.json.gz#function=regs_refine_cond_op
+8,mark_ptr_not_null_reg,kernel/bpf,native,0,admission,R1 invalid mem access 'scalar',source:pointer_provenance,-2,
+9,__mark_reg_unknown,kernel/bpf,native,0,admission,R2 invalid mem access 'trusted_ptr_or_null_',source:pointer_provenance,-2,
+10,mark_reg_invalid,kernel/bpf,native,0,admission,R2 invalid mem access 'trusted_ptr_or_null_',source:pointer_provenance,-2,
+11,set_user_ringbuf_callback_state,kernel/bpf,native,0,admission,libbpf: failed to find BTF for extern 'tnum_const' [166] section: -2,source:missing_native_import,-2,
+13,__reg_deduce_bounds,kernel/bpf,native,0,codegen,/workspaces/repository/kernel/kernel/bpf/verifier.c:2327:18: in function __reg_deduce_bounds void (ptr): only small returns supported,source:codegen,-2,/workspaces/repository/results/p-entry-layouts-20261019/transport-after/verified.json.gz#function=__reg_deduce_bounds
+12,set_callee_state,kernel/bpf,native,0,admission,pointer store: field authority missing for func#1 type=33754 off=120 size=1,source:field_authority,-2,
+14,__update_reg32_bounds,kernel/bpf,native,0,codegen,/workspaces/repository/kernel/kernel/bpf/verifier.c:1952:26: in function __update_reg32_bounds void (ptr): only small returns supported,source:codegen,-2,/workspaces/repository/results/p-entry-layouts-20261019/transport-after/verified.json.gz#function=__update_reg32_bounds
+15,perf_mux_hrtimer_restart,kernel/events,native,0,admission,libbpf: failed to find BTF for extern 'hrtimer_cb_get_time' [84] section: -2,source:missing_native_import,-2,
+16,shmem_writeout,mm,native,0,admission,calling kernel function folio_mark_dirty is not allowed,source:native_call_permission,-2,
+18,generic_setlease,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,/workspaces/repository/results/p-entry-layouts-20261019/transport-after/verified.json.gz#function=generic_setlease
+17,shmem_file_open,mm,native,0,admission,libbpf: failed to find BTF for extern 'generic_file_open' [732] section: -2,source:missing_native_import,-2,
+19,shmem_create,mm,native,0,admission,calling kernel function shmem_mknod is not allowed,source:native_call_permission,-2,
+20,memfd_get_seals,mm,native,0,admission,libbpf: failed to find BTF for extern 'shmem_mapping' [116] section: -2,source:missing_native_import,-2,
+21,memfd_check_seals_mmap,mm,native,0,admission,libbpf: failed to find BTF for extern 'shmem_mapping' [119] section: -2,source:missing_native_import,-2,
+22,finish_no_open,fs,native,0,admission,pointer store: field authority missing for func#2 type=42118 off=72 size=8,source:field_authority,-2,
+24,__check_sticky,fs,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,/workspaces/repository/results/p-entry-layouts-20261019/transport-after/verified.json.gz#function=__check_sticky
+23,generic_llseek_cookie,fs,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate1.verifier.gz
+25,generic_permission,fs,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,/workspaces/repository/results/p-entry-layouts-20261019/transport-after/verified.json.gz#function=generic_permission
+27,may_create_dentry,fs,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,/workspaces/repository/results/p-entry-layouts-20261019/transport-after/verified.json.gz#function=may_create_dentry
+26,vfs_symlink,fs,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,/workspaces/repository/results/p-entry-layouts-20261019/transport-after/verified.json.gz#function=vfs_symlink
+29,mode_strip_sgid,fs,native,0,admission,libbpf: failed to find BTF for extern 'make_vfsgid' [215] section: -2,source:missing_native_import,-2,
+28,lookup_one_common,fs,native,0,admission,calling kernel function lookup_noperm_common is not allowed,source:native_call_permission,-2,
+30,in_group_or_capable,fs,native,0,admission,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [127] section: -2,source:missing_native_import,-2,
+31,setattr_should_drop_sgid,fs,native,0,admission,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,source:missing_native_import,-2,
+32,simple_setattr,fs,native,0,admission,calling kernel function setattr_prepare is not allowed,source:native_call_permission,-2,
+33,offset_dir_llseek,fs,native,0,admission,libbpf: failed to find BTF for extern 'vfs_setpos' [134] section: -2,source:missing_native_import,-2,
+34,pagemap_open,fs/proc,native,0,admission,calling kernel function proc_mem_open is not allowed,source:native_call_permission,-2,
+35,mem_open,fs/proc,native,0,admission,calling kernel function proc_mem_open is not allowed,source:native_call_permission,-2,
+36,auxv_open,fs/proc,native,0,admission,calling kernel function proc_mem_open is not allowed,source:native_call_permission,-2,
+37,environ_open,fs/proc,native,0,admission,calling kernel function proc_mem_open is not allowed,source:native_call_permission,-2,
+38,zstd_reset_dstream,lib/zstd,native,0,admission,libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2,source:missing_native_import,-2,
+39,tty_port_link_wq,drivers/tty,emitted,1,linked,linked,linked,0,
+40,ptm_unix98_lookup,drivers/tty,native,0,emit,native-entry: replacement_result_not_scalar_or_void,source:emit,-2,
+41,atkbd_reset_state,drivers/input/keyboard,emitted,0,program_load,sleepable global function atkbd_reset_state() called in non-sleepable prog,program_load:program_context,-22,candidate5.verifier.gz
+42,atkbd_set_leds,drivers/input/keyboard,emitted,0,program_load,sleepable global function atkbd_set_leds() called in non-sleepable prog,program_load:program_context,-22,candidate6.verifier.gz
+43,trackpoint_sync,drivers/input/mouse,emitted,0,program_load,sleepable global function trackpoint_sync() called in non-sleepable prog,program_load:program_context,-22,candidate7.verifier.gz
+44,trackpoint_update_bit,drivers/input/mouse,emitted,0,program_load,sleepable global function trackpoint_update_bit() called in non-sleepable prog,program_load:program_context,-22,candidate8.verifier.gz

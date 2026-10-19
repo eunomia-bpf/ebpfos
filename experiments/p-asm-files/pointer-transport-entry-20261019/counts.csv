@@ -1,0 +1,2 @@
+selected,compiled,complete_admitted,before_abi_compatible,after_abi_compatible,before_logical_layout_refusals,after_logical_layout_refusals,advanced,new_body_admissions,lost_body_admissions,before_prepared,after_prepared,newly_linked,lost_previous_entries,unchanged_existing_entry_objects,observed_tty_calls,per_call_cost
+44,33,7,23,24,9,8,1,0,0,5,6,1,0,5,0,not measured

@@ -1,0 +1,4 @@
+control,checks,rc,result
+read-only pointer use graph,17,0,pointer transport: 17 read-only use-graph controls pass
+configured C ABI retention,60,0,"60 host controls pass: constant-call ABI, numeric input domain, absent selection, named private roots, native/named union, discarded-result recovery, untouched body, idempotence; O2/Os and LTO"
+native/complete source ABI family,20,0,4096 matching independent native return/state pairs

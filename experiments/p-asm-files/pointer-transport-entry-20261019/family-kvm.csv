@@ -1,0 +1,7 @@
+arm,window,pairs,differences,scope
+native,workload-0.log.gz,4096,0,native-backend userspace ABI family; not tty BPF call execution
+compiled,workload-0.log.gz,4096,0,native-backend userspace ABI family; not tty BPF call execution
+compiled,workload-1.log.gz,4096,0,native-backend userspace ABI family; not tty BPF call execution
+compiled,workload-2.log.gz,4096,0,native-backend userspace ABI family; not tty BPF call execution
+compiled,workload-3.log.gz,4096,0,native-backend userspace ABI family; not tty BPF call execution
+compiled,workload-4.log.gz,4096,0,native-backend userspace ABI family; not tty BPF call execution

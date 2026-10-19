@@ -1,0 +1,4 @@
+attempt,linked,status,evidence
+configured source baseline,0,completed,results/p-entry-layouts-20261019/runtime
+initial family runtime,0,failed before switching: missing /workload.sh; no execution credit,results/p-entry-layouts-20261019/transport-after/runtime
+corrected shared family runtime,1,completed; exact standard workload file supplied,results/p-entry-layouts-20261019/transport-after/family-runtime
