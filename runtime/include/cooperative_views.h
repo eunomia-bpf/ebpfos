@@ -30,6 +30,19 @@ static inline int rt_cooperative_manager_shape(struct bpf_object *manager)
  struct bpf_map *map=bpf_object__find_map_by_name(manager,"task_requests");
  return map&&bpf_map__value_size(map)==sizeof(struct rt_task_request)?0:-EPROTOTYPE;
 }
+static inline int rt_cooperative_load_manager(const char *path,struct bpf_object **result)
+{
+ struct bpf_object *manager=bpf_object__open_file(path,NULL);
+ int error=libbpf_get_error(manager);if(error)return error;
+ error=rt_cooperative_manager_shape(manager);
+ struct bpf_program *program;
+ if(!error){
+  bpf_object__for_each_program(program,manager)bpf_program__set_flags(program,BPF_F_SLEEPABLE);
+  error=bpf_object__load(manager);
+ }
+ if(error){bpf_object__close(manager);return error;}
+ *result=manager;return 0;
+}
 static inline int rt_cooperative_open(struct rt_cooperative_views *state,const char *manager_path)
 {
  if(state->manager||state->descriptors||state->owner.initialized)return -EBUSY;
@@ -57,13 +70,7 @@ static inline int rt_cooperative_open(struct rt_cooperative_views *state,const c
    *slots[i]=fd+1;p=end+1;
   }
  }
- state->manager=bpf_object__open_file(manager_path,NULL);
- int error=libbpf_get_error(state->manager);
- if(error){state->manager=NULL;return error;}
- error=rt_cooperative_manager_shape(state->manager);if(error)return error;
- struct bpf_program *program;
- bpf_object__for_each_program(program,state->manager)bpf_program__set_flags(program,BPF_F_SLEEPABLE);
- error=bpf_object__load(state->manager);
+ int error=rt_cooperative_load_manager(manager_path,&state->manager);
  if(!error)error=rt_task_view_owner_init(&state->owner,state->manager);
  return error;
 }
@@ -74,6 +81,23 @@ static inline int rt_cooperative_begin(struct rt_cooperative_views *state,unsign
 }
 static inline int rt_cooperative_finish(struct rt_cooperative_views *state,int keep)
 {return rt_task_view_trial_finish(&state->owner,state->manager,keep);}
+/* Recover an unacknowledged begin/rollback/close with a fresh cold transport.
+ * The worker pauses application batches while selection is uncertain.
+ * Loading the cold transport can itself issue ordinary syscalls; both pinned
+ * versions must remain compatible with those calls, as during trial setup.
+ * Failed preparation/restoration keeps the old manager and BOTH graph leases;
+ * success restores the pre-trial selection and keeps the owner reusable.
+ * No completed component effect is inverted. */
+static inline int rt_cooperative_recover(struct rt_cooperative_views *state,const char *manager_path)
+{
+ int error=rt_task_view_owner_check(&state->owner);if(error)return error;
+ if(!state->owner.active||state->owner.published)return -EINVAL;
+ struct bpf_object *manager=NULL;
+ error=rt_cooperative_load_manager(manager_path,&manager);if(error)return error;
+ error=rt_task_view_trial_finish(&state->owner,manager,0);
+ if(error){bpf_object__close(manager);return error;}
+ bpf_object__close(state->manager);state->manager=manager;return 0;
+}
 /* Receive at the worker's idle boundary. The existing selection and journal
  * stay untouched. Acknowledgement confirms ownership only; begin/finish perform
  * the later switch. On a lost acknowledgement, the appended lease stays owned

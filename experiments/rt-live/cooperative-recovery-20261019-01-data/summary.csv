@@ -1,0 +1,2 @@
+workload_kvm_boots,source_check_boot_logs,sqlite_requests,ordinary_compatibility_checks,recovery_observations,actual_frozen_failures,successful_worker_recoveries,compiled_worker_calls,compiled_setup_calls,compiled_leader_calls,exact_output_hash_comparisons,overlapping_workload_pairs,new_linked_names,per_call_cost,independent_stateful_algorithms,price_credit
+2,7,1080,64,48,4,4,462,18,0,4,10,0,unmeasured,False,False

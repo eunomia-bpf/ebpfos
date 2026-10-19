@@ -1,0 +1,8 @@
+path,bytes,sha256,admission_only
+results/rt-groups-writers-20261019-01/providers-source/providers/1/verify/kvm/named-source-list.serial.gz,1104,c9f1ad6fd9121a6c3da2211ade67db8eea1c2219e3e7e57212642e46bd904c30,True
+results/rt-groups-writers-20261019-01/providers-source/verify/kvm/named-source-list.serial.gz,2844,9e770d000e31c9776b708e2b3bd05a1ec88334847ccd10380c349a417967bad1,True
+results/rt-groups-writers-20261019-01/providers-source/source-providers/verify/kvm/named-source-list.serial.gz,9247,0b73aaddea719c275eb44b638be26a1e8cfbda5d6d7fec176f440325dbe74ea5,True
+results/rt-groups-writers-20261019-01/catalog-source/providers/1/verify/kvm/named-source-list.serial.gz,1108,a4ed5b4fa3ab8badad6fd40a4f42414112c17e73486658c7f98178fd00976d4c,True
+results/rt-groups-writers-20261019-01/catalog-source/verify/kvm/named-source-list.serial.gz,2847,d1a070a7d6fc0e98990e3cf06b9ea58757539c57e435330af2ffed468f9d9541,True
+results/rt-groups-writers-20261019-01/catalog-source/source-providers/verify/kvm/named-source-list.serial.gz,1111,bbefcfcf263a9e54e8a35ee619a2be24aa67fcc3d55d0605e89451484fadbf6b,True
+results/rt-groups-writers-20261019-01/source/verify/kvm/named-source-list.serial.gz,1190,b21fe1dc566fb72c30513246505f1ab062e1152978f699f622764fd97d07f09c,True

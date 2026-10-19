@@ -21,6 +21,7 @@ struct sample {uint64_t begin,end,checksum;long faults;unsigned queries,errors;i
 struct shared {struct sample result[2];unsigned sequence,cell,block;};
 struct channel {int command[2],start[2],report[2];};
 static pthread_barrier_t *worker_boundary;
+static int recover_views;
 static int boundary(void){int rc=pthread_barrier_wait(worker_boundary);return rc&&rc!=PTHREAD_BARRIER_SERIAL_THREAD;}
 static uint64_t now(void){struct timespec t;if(clock_gettime(CLOCK_MONOTONIC_RAW,&t))_exit(80);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
 static int token(int fd,char value){ssize_t n;do{n=write(fd,&value,1);}while(n<0&&errno==EINTR);return n!=1;}
@@ -77,12 +78,47 @@ static int controls(unsigned group,int backing,struct rt_cooperative_views *view
  }
  if(choose(views,0,compiled))return 84;fclose(out);return errors;
 }
+static int recovery_controls(unsigned group,int backing,struct rt_cooperative_views *views,int compiled){
+ char path[128];snprintf(path,sizeof(path),"/output/recovery-%u.csv",group);FILE *out=fopen(path,"w");if(!out)return 95;
+ fprintf(out,"group,check,rc,expected,active,published,errors\n");int errors=0;
+#define RECOVERY_CHECK(label,rc,wanted,valid) do{int rt_check_rc=(rc),rt_check_expected=(wanted),rt_check_bad=rt_check_rc!=rt_check_expected||!(valid);fprintf(out,"%u,%s,%d,%d,%d,%d,%d\n",group,label,rt_check_rc,rt_check_expected,compiled?views->owner.active:0,compiled?views->owner.published:0,rt_check_bad);fflush(out);errors+=rt_check_bad;}while(0)
+ RECOVERY_CHECK("healthy-owner-refuses-recovery",compiled?rt_cooperative_recover(views,"/task-manager.o"):0,compiled?-EINVAL:0,1);
+ if(choose(views,1,compiled))return 95;
+ unsigned char expected[4096];if(pread(backing,expected,sizeof(expected),4096)!=sizeof(expected))return 95;
+ void *alias=mmap(NULL,sizeof(expected),PROT_READ,MAP_SHARED,backing,4096);
+ sqlite3 *db=open_database(backing);uint64_t sum=0;
+ RECOVERY_CHECK("live-objects-before-trial",0,0,alias!=MAP_FAILED&&!memcmp(alias,expected,sizeof(expected))&&db&&!query(db,group,37,&sum));
+ if(compiled&&rt_cooperative_begin(views,2))return 95;
+ if(compiled){
+  struct bpf_object *original=views->manager;int current=views->owner.current,previous=views->owner.previous;
+  if(bpf_map_freeze(bpf_object__find_map_fd_by_name(views->manager,"task_requests")))return 95;
+  RECOVERY_CHECK("frozen-rollback",rt_cooperative_finish(views,0),-EPERM,views->owner.active&&!views->owner.published);
+  RECOVERY_CHECK("pending-commit-refuses",rt_cooperative_finish(views,1),-EOWNERDEAD,views->owner.active);
+  RECOVERY_CHECK("pending-begin-refuses",rt_cooperative_begin(views,0),-EBUSY,views->owner.active);
+  RECOVERY_CHECK("pending-close-retains-leases",rt_cooperative_close(views),-EBUSY,views->owner.current==current&&views->owner.previous==previous);
+  RECOVERY_CHECK("missing-manager-retains-leases",rt_cooperative_recover(views,"/missing-task-manager.o"),-ENOENT,views->manager==original&&views->owner.current==current&&views->owner.previous==previous&&fcntl(current,F_GETFD)>=0&&fcntl(previous,F_GETFD)>=0);
+  RECOVERY_CHECK("wrong-manager-retains-leases",rt_cooperative_recover(views,"/manager.o"),-EPROTOTYPE,views->manager==original&&views->owner.current==current&&views->owner.previous==previous&&fcntl(current,F_GETFD)>=0&&fcntl(previous,F_GETFD)>=0);
+  RECOVERY_CHECK("fresh-manager-restores-prior-view",rt_cooperative_recover(views,"/task-manager.o"),0,views->manager!=original&&!views->owner.active&&!views->owner.published&&views->owner.current==previous&&views->owner.previous==-1&&fcntl(previous,F_GETFD)>=0&&fcntl(current,F_GETFD)==-1);
+  if(bpf_map_freeze(bpf_object__find_map_fd_by_name(views->manager,"task_requests")))return 95;
+  RECOVERY_CHECK("frozen-close-retains-prior-view",rt_cooperative_close(views),-EPERM,views->owner.active&&!views->owner.published&&views->owner.current==-1&&views->owner.previous==previous&&fcntl(previous,F_GETFD)>=0);
+  RECOVERY_CHECK("recover-failed-close",rt_cooperative_recover(views,"/task-manager.o"),0,!views->owner.active&&views->owner.current==previous&&views->owner.previous==-1&&fcntl(previous,F_GETFD)>=0);
+ }else{
+  const char *labels[]={"frozen-rollback","pending-commit-refuses","pending-begin-refuses","pending-close-retains-leases","missing-manager-retains-leases","wrong-manager-retains-leases","fresh-manager-restores-prior-view","frozen-close-retains-prior-view","recover-failed-close"};
+  for(unsigned i=0;i<sizeof(labels)/sizeof(labels[0]);++i)RECOVERY_CHECK(labels[i],0,0,1);
+ }
+ RECOVERY_CHECK("live-objects-after-recovery",0,0,alias!=MAP_FAILED&&!memcmp(alias,expected,sizeof(expected))&&db&&!query(db,group,37,&sum));
+ if(db&&sqlite3_close(db)!=SQLITE_OK)errors++;
+ if(alias!=MAP_FAILED&&munmap(alias,sizeof(expected)))errors++;
+ if(choose(views,0,compiled))return 95;fclose(out);return errors;
+#undef RECOVERY_CHECK
+}
 static int worker(unsigned group,int backing,struct shared *state,struct channel *channels,int compiled){
  if(setpgid(0,0))return 85;
  for(unsigned g=0;g<2;++g){close(channels[g].command[1]);close(channels[g].start[1]);close(channels[g].report[0]);if(g!=group){close(channels[g].command[0]);close(channels[g].start[0]);close(channels[g].report[1]);}}
  struct channel *channel=&channels[group];struct rt_cooperative_views views={};
  if(compiled&&rt_cooperative_open(&views,"/task-manager.o"))return 86;
  int errors=controls(group,backing,&views,compiled);if(errors)return 87;
+ if(recover_views&&(errors=recovery_controls(group,backing,&views,compiled)))return 95;
  struct sample warm=application(group,1,backing);if(warm.errors)return 88;
  char path[128];snprintf(path,sizeof(path),"/output/applications-%u.csv",group);FILE *out=fopen(path,"w");if(!out)return 89;
  fprintf(out,"block,cell,sequence,group,pid,pgrp,version,units,queries,begin_ns,end_ns,checksum,minor_faults,cpu,errors,tid\n");
@@ -119,13 +155,15 @@ static int threaded_worker(unsigned group,int backing,struct shared *state,struc
  fclose(out);pthread_barrier_destroy(&barrier);worker_boundary=NULL;return errors;
 }
 int main(int argc,char **argv){
- if(argc<2||argc>3||(argc==3&&strcmp(argv[2],"--worker-threads")))return 2;unsigned blocks=strtoul(argv[1],NULL,10);if(!blocks||blocks>32)return 2;
+ if(argc<2||argc>4)return 2;int worker_threads=0;
+ for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else return 2;}
+ unsigned blocks=strtoul(argv[1],NULL,10);if(!blocks||blocks>32)return 2;
  int compiled=getenv("RT_WORKLOAD_VIEW_FDS")!=NULL;struct rt_cooperative_views root={};
  if(compiled&&rt_cooperative_open(&root,"/task-manager.o"))return 3;
  if(file_hash("/output/database-before.sha256"))return 3;
  int backing=open("/shared.db",O_RDONLY);if(backing<0)return 4;struct shared *state=mmap(NULL,4096,PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0);if(state==MAP_FAILED)return 4;
  struct channel channels[2];for(unsigned g=0;g<2;++g)if(pipe2(channels[g].command,O_CLOEXEC)||pipe2(channels[g].start,O_CLOEXEC)||pipe2(channels[g].report,O_CLOEXEC))return 4;
- pid_t pids[2];for(unsigned g=0;g<2;++g){pids[g]=fork();if(pids[g]<0)return 5;if(!pids[g])_exit(argc==3?threaded_worker(g,backing,state,channels,compiled,blocks):worker(g,backing,state,channels,compiled));}
+ pid_t pids[2];for(unsigned g=0;g<2;++g){pids[g]=fork();if(pids[g]<0)return 5;if(!pids[g])_exit(worker_threads?threaded_worker(g,backing,state,channels,compiled,blocks):worker(g,backing,state,channels,compiled));}
  for(unsigned g=0;g<2;++g){close(channels[g].command[0]);close(channels[g].start[0]);close(channels[g].report[1]);if(expect(channels[g].report[0],'R'))return 6;}
  FILE *pairs=fopen("/output/pairs.csv","w");if(!pairs)return 7;fprintf(pairs,"block,cell,sequence,begin_ns,end_ns,makespan_ns,overlap_ns,errors\n");unsigned sequence=0,errors=0;uint64_t checksums[2]={};
  for(unsigned block=0;block<blocks;++block)for(unsigned order=0;order<5;++order){state->block=block;state->cell=(order+block)%5;state->sequence=++sequence;

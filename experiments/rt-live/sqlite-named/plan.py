@@ -10,12 +10,14 @@ def main():
     parser.add_argument('--observer',type=Path)
     parser.add_argument('--blocks',type=int,choices=[1,32],default=32)
     parser.add_argument('--worker-threads',action='store_true')
+    parser.add_argument('--recover-views',action='store_true')
     args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True)
     files={'controller':str(args.controller.resolve()),'manager.o':str(args.manager.resolve()),'task-manager.o':str(args.task_manager.resolve()),'sqlite-app':str(args.application.resolve()),'shared.db':str(args.database.resolve())}
     for name,host in [('ld.so','/lib64/ld-linux-x86-64.so.2'),('libsqlite3.so.0','/usr/lib/x86_64-linux-gnu/libsqlite3.so.0'),('libm.so.6','/lib/x86_64-linux-gnu/libm.so.6'),('libc.so.6','/lib/x86_64-linux-gnu/libc.so.6')]:files[name]=str(Path(host).resolve())
     name='__x64_sys_mmap'
     commands=[dict(op='link',functions=[name],catalog=str(args.original.resolve()),require_all=True),dict(op='link',functions=[name],catalog=str(args.eager.resolve()),require_all=True),dict(op='exec',argv=['/sqlite-app',str(args.blocks)],inherit_views=[0,1,2],stdout='/output/workload.stdout'),dict(op='rollback'),dict(op='rollback')]
     if args.worker_threads:commands[2]['argv'].append('--worker-threads')
+    if args.recover_views:commands[2]['argv'].append('--recover-views')
     path=args.out/'commands.jsonl';path.write_text(''.join(json.dumps(row)+'\n'for row in commands))
     session=dict(scope='task',catalog=str(args.original.resolve()),commands=str(path.resolve()))
     if args.observer:
@@ -25,11 +27,12 @@ def main():
     checks=[dict(arm=arm,file=f'applications-{g}.csv',equals=dict(errors=0,units=100 if g else 8,queries=100 if g else 8))for arm in ['native','compiled']for g in range(2)]
     checks.extend(dict(arm=arm,file=f'checks-{g}.csv',equals=dict(errors=0))for arm in ['native','compiled']for g in range(2))
     if args.worker_threads:checks.extend(dict(arm=arm,file=f'leaders-{g}.csv',equals=dict(errors=0,calls=8))for arm in ['native','compiled']for g in range(2))
+    if args.recover_views:checks.extend(dict(arm=arm,file=f'recovery-{g}.csv',equals=dict(errors=0))for arm in ['native','compiled']for g in range(2))
     tables=[dict(file=f'applications-{g}.csv',columns=['block','cell','sequence','group','units','queries','checksum','errors'])for g in range(2)]
     comparisons=[dict(native='workload.stdout',compiled='workload.stdout')]
     comparisons.extend(dict(native=name,compiled=name)for name in ['database-before.sha256','database-after.sha256'])
     comparisons.append(dict(native='database-before.sha256',compiled='database-after.sha256'))
-    plan=dict(image=str(args.image.resolve()),controller='controller',manager='manager.o',task_manager='task-manager.o',files=files,sessions=[session],native=f'/sqlite-app {args.blocks}'+(' --worker-threads'if args.worker_threads else'')+' > /output/workload.stdout\n',compare=comparisons,table_checks=checks,compare_tables=tables,memory_mib=4096,timeout_seconds=600,policy_oracle='Separate native Linux performs the same SQLite queries and mapping/error checks. MAP_POPULATE intentionally changes residency/resource work; equal application outputs are not unchanged-argument resource equivalence.')
+    plan=dict(image=str(args.image.resolve()),controller='controller',manager='manager.o',task_manager='task-manager.o',files=files,sessions=[session],native=f'/sqlite-app {args.blocks}'+(' --worker-threads'if args.worker_threads else'')+(' --recover-views'if args.recover_views else'')+' > /output/workload.stdout\n',compare=comparisons,table_checks=checks,compare_tables=tables,memory_mib=4096,timeout_seconds=600,policy_oracle='Separate native Linux performs the same SQLite queries and mapping/error checks. MAP_POPULATE intentionally changes residency/resource work; equal application outputs are not unchanged-argument resource equivalence.')
     (args.out/'plan.json').write_text(json.dumps(plan,indent=2));print(args.out/'plan.json')
 
 if __name__=='__main__':main()

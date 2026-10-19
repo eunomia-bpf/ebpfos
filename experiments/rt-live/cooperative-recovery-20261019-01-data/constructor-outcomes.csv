@@ -1,0 +1,27 @@
+arm,function,compiled,compiler_stage,admitted,verifier_attempted,verifier_stage,entry_status,diagnostic
+source,__x64_sys_setgroups,False,assembly-requirements,False,False,,native,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_setgroups.bounded.callback at line 2157706740
+source,set_current_groups,True,ready,False,False,open,native,libbpf: failed to find BTF for extern 'prepare_creds' [20] section: -2
+source,set_groups,True,ready,False,False,open,native,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [52] section: -2
+source,groups_sort,True,ready,False,False,open,native,libbpf: failed to find BTF for extern 'gid_cmp' [21] section: -2
+catalog-source,__x64_sys_setgroups,False,assembly-requirements,False,False,,native,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_setgroups.bounded.callback at line 2157706740
+catalog-source,set_current_groups,True,ready,False,False,open,native,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [61] section: -2
+catalog-source,set_groups,True,ready,False,False,open,native,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [52] section: -2
+catalog-source,groups_sort,True,ready,False,False,open,native,libbpf: failed to find BTF for extern 'sort' [32] section: -2
+catalog-source,gid_cmp,True,ready,True,True,load,emitted,
+providers-source,__x64_sys_setgroups,False,assembly-requirements,False,False,,native,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_setgroups.bounded.callback at line 2157706740
+providers-source,set_current_groups,True,ready,False,False,open,native,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [61] section: -2
+providers-source,set_groups,True,ready,False,False,open,native,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [52] section: -2
+providers-source,groups_sort,True,ready,False,True,load,native,math between mem pointer and register with unbounded min value is not allowed
+providers-source,refcount_warn_saturate,False,source-intake,False,False,,native,configured C source absent from selected tree
+providers-source,sort,False,types,False,False,,native,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in do_swap: void (ptr, ptr, i32) line=140
+unresolved indirect call in do_swap: void (ptr, ptr, i32, ptr) line=151
+unresolved indirect call in sort: i32 (ptr, ptr) line=159
+unresolved indirect call in sort: i32 (ptr, ptr) line=159
+unresolved indirect call in sort: i32 (ptr, ptr) line=159
+unresolved indirect call in sort: i32 (ptr, ptr) line=159
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":4,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+providers-source,gid_cmp,True,ready,True,True,load,emitted,

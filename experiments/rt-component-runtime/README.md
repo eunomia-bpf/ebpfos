@@ -90,6 +90,17 @@ process ancestry. It still requires that session's actual exec receipt and
 offered versions; a known TID cannot supply missing process ancestry.
 [Threaded SQLite execution and native sibling control](../rt-live/sqlite-threads-20261019-01-analysis.md).
 
+After an unacknowledged cooperative begin, rollback or close, use
+`rt_cooperative_recover(&views, MANAGER_PATH)` at the same calling task's idle
+boundary. It loads a fresh ordinary task manager and retries restoration of the
+pre-trial view. Failed manager preparation or restoration preserves the pending
+owner and both graph leases. Success replaces the unusable manager and leaves
+the owner reusable; normal close then restores native. Application batches pause
+until recovery succeeds. Cold manager loading may issue ordinary syscalls, so
+both leased versions must remain compatible with that transport work. Recovery
+changes code selection and preserves completed effects; it does not undo data.
+[KVM recovery with live SQLite objects](../rt-live/cooperative-recovery-20261019-01-analysis.md).
+
 This is the common entry point for global batches and caller-task versions.
 `source --through run` hands switching to this same `tools/rt.py batch` entry.
 Its `--memory-mib` setting also applies to both runtime guests (default4096),

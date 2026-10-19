@@ -26,6 +26,14 @@ python3 experiments/rt-live/sqlite-named/thread_analyze.py \
   --raw results/rt-sqlite-threads-20261019-01 --out THREAD_DATA
 ```
 
+Add `--recover-views` for the frozen-manager recovery control. The worker retains
+a mapping and SQLite connection, starts a trial, freezes its manager request
+map and observes a real failed rollback. Missing/wrong-layout recovery managers
+retain both leases; `rt_cooperative_recover(&views, "/task-manager.o")` restores
+the pre-trial selection with a fresh manager. A second frozen close is recovered
+before normal batches resume. These controls are separate from priced runs.
+[Recovery evidence and remaining constructor blockers](../cooperative-recovery-20261019-01-analysis.md).
+
 Generate command data and use the same runner as other components:
 
 ```sh
