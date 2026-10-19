@@ -1,0 +1,8 @@
+phase,errno,history_depth,active,bindings
+original,0,1,"[""__x64_sys_mmap"", ""__x64_sys_munmap""]","[{""candidate"": 0, ""function"": ""__x64_sys_mmap"", ""version"": 1}, {""candidate"": 1, ""function"": ""__x64_sys_munmap"", ""version"": 1}]"
+eager,0,2,"[""__x64_sys_mmap"", ""__x64_sys_munmap""]","[{""candidate"": 2, ""function"": ""__x64_sys_mmap"", ""version"": 2}, {""candidate"": 3, ""function"": ""__x64_sys_munmap"", ""version"": 2}]"
+refused expansion,-125,2,"[""__x64_sys_mmap"", ""__x64_sys_munmap""]","[{""candidate"": 2, ""function"": ""__x64_sys_mmap"", ""version"": 2}, {""candidate"": 3, ""function"": ""__x64_sys_munmap"", ""version"": 2}]"
+status,0,2,"[""__x64_sys_mmap"", ""__x64_sys_munmap""]","[{""candidate"": 2, ""function"": ""__x64_sys_mmap"", ""version"": 2}, {""candidate"": 3, ""function"": ""__x64_sys_munmap"", ""version"": 2}]"
+workload,0,,[],[]
+rollback original,0,1,"[""__x64_sys_mmap"", ""__x64_sys_munmap""]","[{""candidate"": 0, ""function"": ""__x64_sys_mmap"", ""version"": 1}, {""candidate"": 1, ""function"": ""__x64_sys_munmap"", ""version"": 1}]"
+rollback native,0,0,[],[]

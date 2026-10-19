@@ -1,0 +1,9 @@
+phase,arm,receipt
+stale,source intake,stale/verify/kvm/named-source-list.serial.gz
+matching,source intake,matching/verify/kvm/named-source-list.serial.gz
+observed,native,observed/native-command.json.gz
+observed,compiled,observed/compiled-command.json.gz
+priced-1,native,priced-1/native-command.json.gz
+priced-1,compiled,priced-1/compiled-command.json.gz
+priced-2,native,priced-2/native-command.json.gz
+priced-2,compiled,priced-2/compiled-command.json.gz

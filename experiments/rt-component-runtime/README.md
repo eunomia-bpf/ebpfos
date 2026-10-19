@@ -3378,3 +3378,21 @@ ENOENT (`task_entry_unavailable`,stage `cold_link`). The latter preserves the
 actual kernel errno and can mean a found internal function is outside the
 current syscall-table routing substrate. Neither label grants execution or
 linked-caller coverage. [KVM distinction and unchanged rollback workload](../rt-live/task-route-reason-20261019-01-analysis.md).
+
+The complete two-export memory-policy demonstration now prices both `mmap` and
+`munmap` in each selected view:[result and replay](../rt-live/memory-source-20261019-01-analysis.md).
+The shared command stream also tries a refused expanded catalogue while that
+component is active. `require_all:true` leaves the previous bindings and history
+intact;the same workload runs afterwards and ordinary rollback restores native.
+An equivalent catalogue-wide request uses the existing general command:
+
+```json
+{"op":"link_all","catalog":"expanded.json.gz","require_all":true}
+```
+
+For original-C intake,use the retained running image's source headers with its
+generated build configuration via `--source-tree`;a saved `.cmd` tree can have
+an older `task_struct` even when sizeof is unchanged. The existing complete
+layout check catches this case. Matching source headers clear the diagnostic
+without waiving initializer,field or pointer obligations;source compilation
+still does not imply boundary availability,admission or task-entry eligibility.

@@ -1188,3 +1188,15 @@ The [October19 shared source-intake replay/CSVs](../../experiments/v-verifier/EN
 The [RT writable two-export memory step](../../experiments/rt-live/memory-helper-20261019-01-analysis.md) repeats configured-native drift:the newer image was rebuilt from the older FILE_LOCKING=n base,so the first writable SQLite native read fails despite the preceding read-only component passing. Rebuild the private native base with the retained one-setting configuration repair,then regenerate the image and all source-derived candidates against that image. Keep both failed boots;the repaired configuration is a new boot baseline,not a live layout migration. The same step first borrows an extractor lacking --direct-call-closure;its host intake failure stays separate from the subsequent three source-admission boots.
 
 The [October19 field-layout build/CSVs](../../experiments/v-verifier/ENTRY-FIELD-LAYOUT-20261019/analysis.md) initially includes the shared audit under `ebpfos::component_link` in the type pass. That nested namespace shadows existing global `::component_link` helpers in later headers,six build diagnostics rather than a verifier rejection. Put the shared proof in the existing `ebpfos` idiom namespace and its native-call comparison in `native_set`;both producer and entry consumers then rebuild from one captured header closure. The forwarding regression test also initially selects a baseline already containing that rule;its unexpected accepted positive is a control-identity error,not a new compiler gain. Retain failed commands and exact before/after binary hashes. Raw:`results/v-entry-layout-proof-20261019/`;key data in `retained-stops.csv` and the dependency tables.
+
+
+RT's [complete memory-policy replay](../../experiments/rt-live/memory-source-20261019-01-analysis.md)
+finds a second header source in the runtime intake:the saved native `.cmd`
+source tree can predate the running image's task-view substrate. Its task record
+has 176 members versus 178 in image BTF,although both occupy 2368 bytes because two
+new fields use tail padding. Rebuilding the compiler does not repair this.
+Replay unchanged C with the retained image's source headers andgenerated
+configuration;the ordinary full-layout check andchecked read producer then
+work without granting storage rights. The matched two-helper cut compiles 1→2
+but admits 0:missing checked native imports remain. Keep that boundary result
+separate from the six-boot, two-export application-benefit measurement.

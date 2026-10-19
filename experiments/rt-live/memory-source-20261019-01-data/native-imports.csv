@@ -1,0 +1,8 @@
+function,roots,affected,status,entry,flags
+__mmap_lock_do_trace_start_locking,__vm_munmap,1,missing_checked_declaration,,
+do_vmi_munmap,__vm_munmap,1,checked_provider_not_in_current_image,__ebpfos_native_packet_do_vmi_munmap,KF_DESTRUCTIVE | KF_SLEEPABLE
+down_write_killable,__vm_munmap,1,selected,down_write_killable,KF_DESTRUCTIVE | KF_SLEEPABLE
+fget,ksys_mmap_pgoff,1,missing_checked_declaration,,
+fput,ksys_mmap_pgoff,1,selected,fput,KF_DESTRUCTIVE | KF_SLEEPABLE
+up_write,__vm_munmap,1,selected,up_write,KF_DESTRUCTIVE
+vm_mmap_pgoff,ksys_mmap_pgoff,1,checked_provider_not_in_current_image,__ebpfos_native_packet_vm_mmap_pgoff,KF_DESTRUCTIVE | KF_SLEEPABLE

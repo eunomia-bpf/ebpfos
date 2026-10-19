@@ -1,0 +1,7 @@
+phase,function,compiled,compile_stage,stock_verifier_attempted,admitted,load_stage,reason,entry_status
+own,__vm_munmap,False,kernel-globals,False,False,not loaded,current_task: live allocation is not bound to kernel storage,native
+closure,__vm_munmap,False,kernel-globals,False,False,not loaded,current_task: live allocation is not bound to kernel storage,native
+stale,__vm_munmap,False,kernel-globals,False,False,not loaded,current_task: live allocation is not bound to kernel storage,native
+stale,ksys_mmap_pgoff,True,ready,False,False,open,libbpf: failed to find BTF for extern 'fget' [9] section: -2,native
+matching,__vm_munmap,True,ready,False,False,open,libbpf: failed to find BTF for extern '__mmap_lock_do_trace_start_locking' [110] section: -2,native
+matching,ksys_mmap_pgoff,True,ready,False,False,open,libbpf: failed to find BTF for extern 'fget' [9] section: -2,native
