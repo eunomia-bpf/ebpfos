@@ -1,0 +1,2 @@
+pushed_analysis_commit,removed_expanded_paths,expanded_logical_path_bytes,old_archives,old_archive_bytes,old_pushed_evidence_checks,archive,archive_sha256,readback
+be29517ef4d1e5a9668de2aed7cde64eb5d0471a,15238,690238874,17,155358307,376,/workspaces/repository/.build/p-native-permissions-20261019/receipts.tar.gz,1c64e88c78ff3efb03fed38eede84e94e04005f45a68279f603d6251d2282e1e,23 verdicts per arm;8/12 admissions;4 sleepable entry refusals;0 active;26+19 host checks;all members
