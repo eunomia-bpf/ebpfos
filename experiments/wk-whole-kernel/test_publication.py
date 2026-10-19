@@ -59,6 +59,35 @@ class Publication(unittest.TestCase):
         self.assertFalse(publication.submit(self.root,[a],now=self.previous+1799))
         self.assertEqual(self.count(),1)
 
+    def test_absolute_selected_paths_use_the_same_relative_git_object_name(self):
+        name=self.write('nested/data.csv','first')
+        publication.submit(self.root,[self.root/name],now=self.previous+1)
+        path=publication.state_path(self.root);state=json.loads(path.read_text())
+        state['paths'][str(self.root/name)]=state['paths'].pop(name)
+        path.write_text(json.dumps(state))
+        self.write(name,'verified')
+        publication.submit(self.root,[name],now=self.previous+2)
+        state=json.loads(publication.state_path(self.root).read_text())
+        self.assertEqual(list(state['paths']),[name])
+        self.assertTrue(publication.flush(self.root,now=self.previous+1800))
+        self.assertEqual(self.command('show','origin/main:'+name),b'verified')
+
+    def test_legacy_absolute_committed_receipt_retries_without_another_commit(self):
+        name=self.write('lesson.md','verified text')
+        actual=publication.git
+        def fail(root,*args):
+            if args[0]=='push':raise RuntimeError('remote unavailable')
+            return actual(root,*args)
+        with patch.object(publication,'git',side_effect=fail):
+            publication.submit(self.root,[name],now=self.previous+1800)
+        path=publication.state_path(self.root);state=json.loads(path.read_text())
+        for selection in [state['paths'],state['committed']['paths']]:
+            selection[str(self.root/name)]=selection.pop(name)
+        path.write_text(json.dumps(state))
+        self.assertTrue(publication.flush(self.root,now=self.previous+1801))
+        self.assertEqual(self.count(),2)
+        self.assertEqual(self.command('show','origin/main:'+name),b'verified text')
+
     def test_phase_notes_accumulate_without_an_extra_commit(self):
         a=self.write('api.md','verified API')
         b=self.write('retirement.csv','pushed old raw retired')

@@ -3,14 +3,14 @@ entry_check,native-entry: emitted_native_contract_argument_0,208
 missing_native_entry,outside_live_core_text,196
 runtime_refusal,replacement requires a scalar or void result,88
 missing_native_entry,native_symbol,79
-missing_native_entry,no_entry_trace_site,62
+missing_native_entry,no_entry_trace_site,54
 entry_check,emit: native_register_limit,43
 entry_check,native-entry: emitted_native_contract_argument_2,42
 entry_check,native-entry: emitted_native_contract_result,32
 entry_check,emit: native_omits_used_formal,30
-entry_check,replacement_result_not_scalar_or_void,29
 entry_check,emit: logical_argument_layout,28
 entry_check,emit: poison_control,28
+entry_check,replacement_result_not_scalar_or_void,28
 entry_check,emit: source_prototype_layout,25
 entry_check,native-entry: emitted_native_contract_argument_1,15
 entry_check,native-text-variants: 1,15

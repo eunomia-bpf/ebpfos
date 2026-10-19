@@ -1,0 +1,5 @@
+function,compiled,own_body_admitted,complete_load_admitted,closure_complete,first_stop,instruction,new_linked_names
+__bpf_trace_sched_compute_energy_tp,True,True,True,False,admitted,,0
+fair_server_pick_task,False,False,False,False,undefined source pointer at checked native boundary,,0
+pick_next_task_fair,False,False,False,False,source/native FUNC_PROTO ABI mismatch,,0
+sched_cpu_wait_empty,False,False,False,False,undefined source pointer at checked native boundary,,0

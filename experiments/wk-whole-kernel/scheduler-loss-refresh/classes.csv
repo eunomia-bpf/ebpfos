@@ -1,0 +1,6 @@
+cause,functions,owner
+undefined source pointer at checked native boundary,2,U/V
+source/native FUNC_PROTO ABI mismatch,1,P
+dependency not compiled,0,U/V
+inline assembly,0,P
+unimplemented opcode,0,U/V

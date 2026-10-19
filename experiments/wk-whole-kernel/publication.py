@@ -27,6 +27,11 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def relative_name(root, name):
+    name=Path(name)
+    return str(name.relative_to(Path(root).absolute())) if name.is_absolute() else str(name)
+
+
 def state_path(root):
     return root/'.build/wk-whole-kernel/publication.json'
 
@@ -55,6 +60,7 @@ def last_publication(root):
 
 def published(root, paths, revision='origin/main'):
     for path, expected in paths.items():
+        path=relative_name(root,path)
         if expected is None:
             if git(root, 'ls-tree', '--name-only', revision, '--', path):
                 return False
@@ -164,7 +170,8 @@ def submit_locked(root, path, paths, *, completed_run=None, now=None, note=None,
     state = json.loads(path.read_text()) if path.exists() else dict(paths={})
     requested = {}
     for name in removed:
-        name = str(name)
+        name = relative_name(root,name)
+        state.setdefault('paths',{}).pop(str(root.absolute()/name),None)
         if (root/name).exists():
             raise ValueError('WK explicitly retired path still exists: '+name)
         # The writer explicitly reports a superseded extract. Tracked extracts
@@ -174,7 +181,8 @@ def submit_locked(root, path, paths, *, completed_run=None, now=None, note=None,
         else:
             state.setdefault('paths', {}).pop(name, None)
     for name in paths:
-        name = str(name)
+        name = relative_name(root,name)
+        state.setdefault('paths',{}).pop(str(root.absolute()/name),None)
         source = root/name
         if source.suffix == '.csv' and source.stat().st_size > 1_000_000:
             raise ValueError('WK evidence CSV exceeds 1 MB: '+name)

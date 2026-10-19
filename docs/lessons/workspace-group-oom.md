@@ -1,5 +1,7 @@
 # One process OOM killed the whole Workspace
 
+The [October19 finished-diagnostic cleanup](../../experiments/wk-whole-kernel/scheduler-loss-refresh/analysis.md) distinguishes another process-loss scope: the prior managed exec session is no longer registered and its worker is absent at the next continuation, before the queued publication deadline. No retirement occurred, and no exit/OOM evidence identifies the cause. The replacement uses Popen with start_new_session=True, null stdin and a durable append log; independent subsequent commands observe PPID1 and its own session. [Process observations](../../experiments/wk-whole-kernel/scheduler-loss-refresh/cleanup-worker.csv). Do not turn this housekeeping loss into a compiler/verifier failure or assume a managed interactive session proves cross-turn survival. The sole census was never restarted.
+
 A memory-heavy LLVM or guest process can destroy every lane’s session if the Workspace cgroup is configured to kill the entire group on OOM.
 
 ## What happened

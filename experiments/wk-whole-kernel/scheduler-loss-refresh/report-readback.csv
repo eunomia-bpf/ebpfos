@@ -1,0 +1,8 @@
+table,byte_identical,sha256,new_compiler_calls,new_KVM_calls
+functions.csv,1,4efd64ad496493bbf5576d45501c215076a3cb954aa5492f1fe2f2c1e6b45d10,0,0
+subprograms.csv,1,86778043292bc8b87a26c4bdf3f7512b0d7a0463f77dae8504ee309cae72d822,0,0
+classes.csv,1,1f4db52efb18d05d6970c43c066bad8d5ed31e0507c6ff4ea6e9be932d3e6c23,0,0
+counts.csv,1,5e0507789b9142deae44f172bc92cfcf49debf09a6c08549f10c756b9fa77bf7,0,0
+entry-gap.csv,1,2b57cad2fe05bd5ae2992f3b503dd0570ed2cddb59c2a6a4f9b01315d0602f1e,0,0
+blocking-callees.csv,1,d4ed4447227f5d0ca84e4c61965f20946a78cb35cbddc81fc7218dc4e8a64e78,0,0
+uncompiled-callees.csv,1,94b68c1d96a909145c9343733608776a36b550b80c482cfddba1d6348de9a587,0,0

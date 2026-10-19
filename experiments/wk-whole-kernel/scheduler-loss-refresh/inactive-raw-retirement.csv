@@ -1,0 +1,3 @@
+study,raw,allocated_regular_file_path_bytes,pushed_analysis_and_CSVs,active_readers,new_compiler_calls,new_KVM_calls
+agent-applications-20261019,results/wk-agent-applications-20261019T051054Z,13205504,23,0,0,0
+mprotect-path-cost-20261019,results/wk-mprotect-cost-20261019T053854Z,12140544,23,0,0,0

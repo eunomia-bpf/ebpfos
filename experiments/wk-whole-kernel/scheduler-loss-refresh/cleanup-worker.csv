@@ -1,0 +1,3 @@
+worker,pid,present,parent,session,observation
+prior managed exec cleanup,3038121,0,,,absent at continuation;tool session19348 no longer registered;exit cause unknown;no retirement orKVM credit
+detached cleanup,3048730,1,1,3048730,"observed inindependent subsequent commands;null stdin,append log,start_new_session=True;waiting for pushed data"

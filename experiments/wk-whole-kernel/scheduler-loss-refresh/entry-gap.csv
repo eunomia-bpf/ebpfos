@@ -1,0 +1,2 @@
+function,classification,stage,reason_class,batch,reason_extract,native_entry_status,native_obligations,currently_linked
+__bpf_trace_sched_compute_energy_tp,entry_check,preparation,emit: native_register_limit,reserved-04,experiments/rt-live/link-gap-data/reserved-04/link-outcomes.csv,prepared,,0

@@ -1,0 +1,2 @@
+callee,source_roots_blocked_upper_bound,compiled,own_body_admitted,cause,scope
+switch_mm_irqs_off,1,False,False,LLVM ERROR: live Linux allocation lacks real kernel storage,"source-body closure;overlapping call reach,not current checked-native dependency failure"
