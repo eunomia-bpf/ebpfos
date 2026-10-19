@@ -1,0 +1,5 @@
+order,arm,function,rc,diagnostic,raw,raw_sha256
+1,before,privileged_wrt_inode_uidgid,-2,arg#1 reference type('FWD mnt_idmap') has no matches,results/v-nominal-regression-20261019/ordered/ordered/before-3122.verifier.gz,7b9444eedaa312d3c9cdf8d1dbf3bc38f479bd57ad69c4274394555ae042f336
+1,after,privileged_wrt_inode_uidgid,0,,results/v-nominal-regression-20261019/ordered/ordered/after-3122.verifier.gz,043a4e782c353423acdae0d469663ea1118c06a8615b7285da5e0a97be31d958
+2,before,capable_wrt_inode_uidgid,-2,arg#0 reference type('STRUCT mnt_idmap') has no matches,results/v-nominal-regression-20261019/ordered/ordered/before-3121.verifier.gz,1c28d472ea141f8a28d9ee72e079e59529b486dec828fc67f299211cf11ee27d
+2,after,capable_wrt_inode_uidgid,0,,results/v-nominal-regression-20261019/ordered/ordered/after-3121.verifier.gz,74386d09b0b14e36f8159870087d292c3deac6f6e66ffb2d344088c5e0de9d76

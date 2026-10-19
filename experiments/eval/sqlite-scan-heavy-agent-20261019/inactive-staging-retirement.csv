@@ -1,0 +1,4 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-sqlite-scan-heavy-agent-20261019T202539Z/default-control,finished diagnostic orinterrupted staging;all source analysis/key data pushed;actual scripts compressed;retained input binaries unchanged,20,96690176,"allocated path bytes,not unique storage or net reclamation"
+.build/wk-whole-kernel/wk-sqlite-scan-heavy-agent-20261019T202539Z/default-control-2,finished diagnostic orinterrupted staging;all source analysis/key data pushed;actual scripts compressed;retained input binaries unchanged,20,96690176,"allocated path bytes,not unique storage or net reclamation"
+.build/wk-whole-kernel/wk-sqlite-scan-heavy-agent-20261019T202539Z/priced-1-runtime,finished diagnostic orinterrupted staging;all source analysis/key data pushed;actual scripts compressed;retained input binaries unchanged,29,93822976,"allocated path bytes,not unique storage or net reclamation"

@@ -1,0 +1,5 @@
+cause,functions,scope
+exception-entry dependency retained,705,closure audit first stop; not a new compiler/verifier rejection
+non-subprogram call retained,106,closure audit first stop; not a new compiler/verifier rejection
+dependency not compiled,85,closure audit first stop; not a new compiler/verifier rejection
+callee not a global subprogram,11,closure audit first stop; not a new compiler/verifier rejection

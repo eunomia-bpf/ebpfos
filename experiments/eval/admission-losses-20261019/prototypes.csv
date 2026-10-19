@@ -1,0 +1,13 @@
+phase,function,argument,argument_name,type_chain
+before,capable_wrt_inode_uidgid,0,inode,"[{""id"": 1, ""kind"": 2, ""name"": """", ""value"": 2, ""vlen"": 0}, {""id"": 2, ""kind"": 10, ""name"": """", ""value"": 3, ""vlen"": 0}, {""id"": 3, ""kind"": 4, ""name"": ""inode"", ""value"": 504, ""vlen"": 45}]"
+before,capable_wrt_inode_uidgid,1,cap,"[{""id"": 42, ""kind"": 1, ""name"": ""int"", ""value"": 4, ""vlen"": 0}]"
+before,capable_wrt_inode_uidgid,2,ebpfos_memory_arg3,"[{""id"": 102, ""kind"": 2, ""name"": """", ""value"": 0, ""vlen"": 0}]"
+before,privileged_wrt_inode_uidgid,0,address_bits0,"[{""id"": 103, ""kind"": 1, ""name"": ""__ebpfos_unused_argument"", ""value"": 8, ""vlen"": 0}]"
+before,privileged_wrt_inode_uidgid,1,inode,"[{""id"": 1, ""kind"": 2, ""name"": """", ""value"": 2, ""vlen"": 0}, {""id"": 2, ""kind"": 10, ""name"": """", ""value"": 3, ""vlen"": 0}, {""id"": 3, ""kind"": 4, ""name"": ""inode"", ""value"": 504, ""vlen"": 45}]"
+before,privileged_wrt_inode_uidgid,2,ebpfos_memory_arg3,"[{""id"": 102, ""kind"": 2, ""name"": """", ""value"": 0, ""vlen"": 0}]"
+after,capable_wrt_inode_uidgid,0,idmap,"[{""id"": 1, ""kind"": 2, ""name"": """", ""value"": 2, ""vlen"": 0}, {""id"": 2, ""kind"": 4, ""name"": ""mnt_idmap"", ""value"": 136, ""vlen"": 3}]"
+after,capable_wrt_inode_uidgid,1,inode,"[{""id"": 19, ""kind"": 2, ""name"": """", ""value"": 20, ""vlen"": 0}, {""id"": 20, ""kind"": 10, ""name"": """", ""value"": 21, ""vlen"": 0}, {""id"": 21, ""kind"": 4, ""name"": ""inode"", ""value"": 504, ""vlen"": 45}]"
+after,capable_wrt_inode_uidgid,2,cap,"[{""id"": 18, ""kind"": 1, ""name"": ""int"", ""value"": 4, ""vlen"": 0}]"
+after,privileged_wrt_inode_uidgid,0,address_bits0,"[{""id"": 105, ""kind"": 1, ""name"": ""__ebpfos_unused_argument"", ""value"": 8, ""vlen"": 0}]"
+after,privileged_wrt_inode_uidgid,1,idmap,"[{""id"": 1, ""kind"": 2, ""name"": """", ""value"": 2, ""vlen"": 0}, {""id"": 2, ""kind"": 7, ""name"": ""mnt_idmap"", ""value"": 0, ""vlen"": 0}]"
+after,privileged_wrt_inode_uidgid,2,inode,"[{""id"": 3, ""kind"": 2, ""name"": """", ""value"": 4, ""vlen"": 0}, {""id"": 4, ""kind"": 10, ""name"": """", ""value"": 5, ""vlen"": 0}, {""id"": 5, ""kind"": 4, ""name"": ""inode"", ""value"": 504, ""vlen"": 45}]"

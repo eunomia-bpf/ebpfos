@@ -402,3 +402,5 @@ kernel/sched/build_utility.c,not a nonexistent standalone wait.o recipe.
 Borrow canonical images/BTF/IR in place;retain the small compatible frontend
 bundle needed by an active scoped run rather than depending on another lane's
 rebuildable tree. The actual mixed frontend/backend identities remain scoped.
+
+The [October19 inode metadata readback](../../experiments/eval/admission-losses-20261019/host-refusals.csv) repeats an input-path assumption:it asks for kernel-build/vmlinux.btf,butthe measured runner’s image_btf() selects kernel-build/vmlinux. The absent-file host parse stops before any guest;the failed reader andexception summary remain under results/wk-open-image-20261019T194106Z/idmap-entry-loss-readback/,whilefull initial stderr wasnot retained. Reading the actual pipeline-selected ELF repairs only metadata inspection;the image isborrowed directly,with0canonical copies/compiler/KVM calls. Do not infer BTF corruption oradmission failure froman invented filename.

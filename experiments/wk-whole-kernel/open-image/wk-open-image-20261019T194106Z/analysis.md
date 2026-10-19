@@ -1,7 +1,7 @@
 # Whole-image independent-body open boundary
 
-**1,306 own-body admitted / 2,330 compiled / 4,096 completed of20,965; 16,869 pending.**
-1,298 complete objects admit. Entry execution and per-call cost are unmeasured in this census.
+**1,618 own-body admitted / 2,916 compiled / 4,928 completed of20,965; 16,037 pending.**
+1,607 complete objects admit. Entry execution and per-call cost are unmeasured in this census.
 Compiler `6d05236c6479e21f4c52bbb7d2548ac6862e1adb`, image `aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83`;4 CPUs,4,096MiB,unchanged limits.
 The inherited L1 subprogram cap is2048 versus upstream256; no budget was changed for this run.
 
@@ -12,7 +12,7 @@ This open boundary does not establish an all-eBPF closure or admission on an unm
 
 Raw `results/wk-open-image-20261019T194106Z/`: compressed compiler receipts/real final units and objects; each `batches/NNNN/`
 contains actual KVM archives, exact verdict-cache keys and independently replayed receipt audit.
-Latest batch audit: `{'complete_triplets': 35, 'exact_receipts': 35, 'kvm_calls': 0, 'own_body_evidence_matches': True}`. P9 terminal compile, preparation and object/image/protocol verdict caches are used.
+Latest batch audit: `{'complete_triplets': 37, 'exact_receipts': 37, 'kvm_calls': 0, 'own_body_evidence_matches': True}`. P9 terminal compile, preparation and object/image/protocol verdict caches are used.
 Cached verdicts retain their actual preceding KVM receipts; no host build is counted as verification.
 
 RT: consume every `rt-admitted-NNNN.csv` here immediately, using `complete_load_admitted` to distinguish whole-object readiness.

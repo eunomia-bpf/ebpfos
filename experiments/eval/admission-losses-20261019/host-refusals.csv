@@ -1,0 +1,2 @@
+stage,initial_path,outcome,actual_pipeline_path,new_compiler_calls,new_KVM_calls,scope
+image BTF metadata path,kernel-build/vmlinux.btf,host parse failed;path absent,kernel-build/vmlinux,0,0,failed source andexception summary retained;full stderr not retained

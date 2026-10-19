@@ -41,6 +41,18 @@ def main():
         source=base+'scale-current-coverage-summary.csv')for k,v in current.items())
     output.append(dict(kind='published source',metric='commit',value=pin,repeat='',native_ns='',compiled_ns='',
         scope='all intake rows read from this one committed tree; live uncommitted U edits excluded',source='git commit'))
+    shmem=''
+    shmem_base=base+'scale-shmem/'
+    if subprocess.check_output(['git','ls-tree','--name-only',pin,'--',shmem_base+'per-input-body.csv'],cwd=ROOT):
+        inputs=rows(shmem_base+'per-input-body.csv')
+        for r in inputs:
+            output.append(dict(kind='shmem body input class',metric=r['job'],value=float(r['compiled_class_median_ns'])/float(r['native_class_median_ns']),repeat=r['repeat'],native_ns=r['native_class_median_ns'],compiled_ns=r['compiled_class_median_ns'],scope='pointer NULL states '+','.join(r['arg'+str(i)]for i in range(3))+';mode '+r['arg3']+';exclusive '+r['arg4']+';'+r['matched_windows']+' matched windows;'+r['native_samples']+'/'+r['compiled_samples']+' retained calls;mutable contents/history not equated;body span excludes binding',source=shmem_base+'per-input-body.csv'))
+        for r in rows(shmem_base+'scale-workload-ratios.csv'):
+            if r['observation']=='plain':
+                output.append(dict(kind='ordinary workload shmem cohort',metric=r['job'],value=r['ratio'],repeat=r['repeat'],native_ns=r['native_median_ns'],compiled_ns=r['compiled_median_ns'],scope='probe-free full workload;separate boot/order;not body orbinding cost;all reversals retained',source=shmem_base+'scale-workload-ratios.csv'))
+        def dedicated(job):
+            return '/'.join(f"{float(r['native_class_median_ns']):.0f}→{float(r['compiled_class_median_ns']):.0f}ns"for r in inputs if r['job']==job and r['arg3']=='33152')
+        shmem=f"\nThe published [shared-memory file-creation price](../overhead/scale-shmem/analysis.md) adds the219th body comparison: dedicated mode0600 file classes read {dedicated('files')}, and exclusive classes {dedicated('tmpfs')}. The equally weighted class statistic, which also includes sparse controller-log creates, instead reads1980→3465ns and2040→2610ns. Both weightings, actual samples andall probe-free workload reversals remain in the intake; no causal compiler/binding cost is assigned to the larger aggregate.\n"
     with(HERE/'overhead-intake.csv').open('w')as stream:
         writer=csv.DictWriter(stream,fieldnames=list(output[0]),lineterminator='\n')
         writer.writeheader();writer.writerows(output)
@@ -50,9 +62,10 @@ def main():
         return f'{min(values):.3f}–{max(values):.3f}×'
     text=f'''<!-- WK BROAD COST INTAKE -->
 
-U's [published broad cost study](../overhead/scale-analysis.md) answers a wider part of RQ2: **{n}/{d} functions have common observed body classes without suspension**, with {summary['compiled_sampled']} functions sampled and {summary['active']} active bindings across separate images/sets. {summary['suspended_only_matched']} additional functions have matched suspended wall spans, kept separate. Its {boots} primary/diagnostic KVM boots pass {windows} workload windows; these are U's executions, not additional WK runs or new linked names. The newest probe-free workload ratios are files {span('files')}, pipes {span('pipes')}, process creation {span('processes')} and BusyBox {span('busybox')} native. [Intake of coverage and each ordinary workload/copy](overhead-intake.csv).
+U's [published broad cost study](../overhead/scale-analysis.md) answers a wider part of RQ2: **{n}/{d} functions have common observed body classes without suspension**, with {summary['compiled_sampled']} functions sampled and {summary['active']} active bindings across separate images/sets. {summary['suspended_only_matched']} additional functions have matched suspended wall spans, kept separate. Its {boots} primary/diagnostic KVM boots pass {windows} workload windows; these are U's executions, not additional WK runs or new linked names. The retained arrivals-cohort probe-free workload ratios are files {span('files')}, pipes {span('pipes')}, process creation {span('processes')} and BusyBox {span('busybox')} native. [Intake of coverage and each ordinary workload/copy](overhead-intake.csv).
 
 The published current cohort has **{current['input_matched']}/{current['requested']} body comparisons**, {current['compiled_sampled']} sampled and {current['active']} active bindings; {current['suspended_only_matched']} suspended-only comparisons stay separate. This intake reads one committed tree `{pin[:12]}`, not the live lane's drafts.
+{shmem}
 
 Observed body spans exclude the entry binding jump and include tracing disturbance; ordinary workload ratios include complete application/kernel work. Joins match scalar inputs and pointer NULL state, not all mutable object contents or allocation histories. These are descriptive prices,not a causal compiler tax,isolated binding cost or application optimization. They do not replace the memory/accounting matched loop costs or the agent keep/rollback decisions. RQ2 remains incomplete.
 

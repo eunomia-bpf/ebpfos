@@ -1,0 +1,5 @@
+cause,functions,owner,scope
+btf_prototype: Caller passes invalid args into root,2,V/P,fixed current epoch first stop;before root body
+inline asm,0,P,fixed current epoch first stop
+unimplemented opcode,0,U,fixed current epoch first stop
+dependency not compiled,0,P/U/V/SC,fixed current epoch first stop

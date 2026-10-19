@@ -1,0 +1,2 @@
+original_functions,unchanged_source_IR_hashes,before_compiled,after_compiled,before_own_admitted,after_own_admitted,before_complete_loads,after_complete_loads,after_body_checks_reached,changed_emitted_root_interfaces,live_links_removed_by_this_readback,new_compiler_calls,new_KVM_calls
+2,2,2,2,2,0,2,0,0,2,0,0,0

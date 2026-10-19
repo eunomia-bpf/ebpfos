@@ -1,4 +1,4 @@
 file,sha256,byte_identical,new_compiler_calls,new_KVM_calls,scope
-overhead-intake.csv,443b8987737998fb08bce991daa417163cd9c8a7e691bc6124bc2431ef49e21f,1,0,0,repeated fixed cc26e08df intake;payback section andlater Git clause preserved;not new execution
-RESULTS.md,d82dbbe2209609afa7e9e7f28559456e77d265cc95b7dc7f445a6f606371d80d,1,0,0,repeated fixed cc26e08df intake;payback section andlater Git clause preserved;not new execution
-research-questions.csv,ccf2104d52d4e67af82e52357be4d9d0921c2a84c79cb785abbe083a6269de50,1,0,0,repeated fixed cc26e08df intake;payback section andlater Git clause preserved;not new execution
+overhead-intake.csv,1a2e99b8d725a1419145e90ffbb669d6d68c9dab57e716f997b03896599d7b63,1,0,0,repeated fixed ec07af8a4 intake;first-price/payback blocks andlater Git clause preserved;not new execution
+RESULTS.md,ed944ac07f0fa35bdbc906e0def95854b6be5d5793ab24d5927213147ecfd253,1,0,0,repeated fixed ec07af8a4 intake;first-price/payback blocks andlater Git clause preserved;not new execution
+research-questions.csv,83d2de1ec6b513fb65b3bc54d17be8f3fdbed4e8e6c13429caf98c9517940bd3,1,0,0,repeated fixed ec07af8a4 intake;first-price/payback blocks andlater Git clause preserved;not new execution
