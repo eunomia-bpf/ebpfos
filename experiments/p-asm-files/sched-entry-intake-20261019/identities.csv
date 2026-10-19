@@ -1,0 +1,73 @@
+path,sha256
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/identity.json,3e6920eb393e6120a778d5089302e517f07a18e28c58aa333d6b3386e9ea2558
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/runtime-inputs.json,7807b8ce11e6cf0580850f7eb30c47a0317a36e75cdd6cc182ccff12d6d22f7d
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/catalog.json,91529bf96723c01462dea6f22421342f7dad39cb0b056a4b8a8b9ab80e56bbe1
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/context-controls,aacf342dc9d2ecefd062811e89db42584e086192627e376f8db446336f4eda11
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/runtime-tools/compiled-imports,6a135694066965d7df038a95a258afe952a64d43de7a78157ac40575f0680ac6
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/runtime-tools/component-driver-current,bcf7b5280f30ca4257bad52c5000d230eb2d4b61cfb9608cede545a9d4d0f55b
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/runtime-tools/constant-text-variants,39192d7d043f02a53c48b6fffd70f1bc6b8dfd8401c532d6dc1c8d4e8ff2be3a
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/runtime-tools/entry-abi,92dc870adcaff17a875d8c02809d90523f160393ec32b7a48f42a329a08c542e
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/runtime-tools/entry-points-emitted,f43f2fe088ebd583b243ee99a7a840edb2027ea7d92e4524861f98b9f1b636a8
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/runtime-tools/export-abi,9453bcf5d071e3cc9253c649a4930c5342f87d1e6ce081f49dc130e16ef959c0
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/runtime-tools/field-relocate-allocated,98a2294e4d57a975b96ac42e5eaedbe047930bf66c491a37beccb7b4801eaf9d
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/runtime-tools/field-tool-published,68193fadcc3a1293a894e2e6e543e0cf65ea47561edb2df585806428134bbc14
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/runtime-tools/image-link-allocated,d337622cd409718ec0e4a49be43a1eb9ddca105a800f3c57d536bd458d8c1936
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/runtime-tools/library-audit-dispatch,27e5f99689954f2410538e78988460b3d993fcfb4bce39ba42d053caf2cf66c4
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/runtime-tools/prepare.so,0971ef004fa07d31af1233aa13fa3bd759e8eefbdd8958060f287ac43b3ca6af
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/runtime-tools/publication-current.so,c92612c7626aba0168fc2aa4d3ad483adcb5670857cc8e0d197c6fa1eb2a6c34
+/workspaces/repository/.build/p-native-permissions-20261019/sched-entry-intake/runtime-tools/register-entry-tested,62bbbbc9cc084e6725d1b18e45ff9c53c640993b43e3a8bf6a7a0cf6244cc8a3
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/abi.so,4674fe1b93a6608ecf4f8d23d320e5570fafd695c5f3853658326fcd088756a2
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/arg-packets.so,557646cb2b041dd7a87b28dceccd23883784ce4f40e78851977b62e59a61531c
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/asm-files.so,8de36b296b748f7118ab206151ef952a7cbc3124239bae2411631419055a8353
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/assembly.so,68a0e66bcf7694bd2960592640b86d0d961d2f3e5bb0c9fd3220f00d76948ed5
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/bindings.so,4540b90503c091d1a057ca486aea64343196488c766acbc9965d8939afdd59fe
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/boundary-source-units,97b69e9f6a03c9123e8047e076e55f45b0151c0f0164c43335be7c2d64e9fe8f
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/bpf-codegen,7af8b7ce51f5a91cb5f31d89004bde200f48cb31810faf56ce8abdeb44882e65
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/cttz.so,14fc79d0f93745866d9374beb841692b8bc0e430bdd0bbfa93e972dd5f9769f5
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/driver,bcf7b5280f30ca4257bad52c5000d230eb2d4b61cfb9608cede545a9d4d0f55b
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/fences.so,29cfe6fc67be10a76c295f50b5a771be613d4c3dbbf7d668ec8d7eece724f0bd
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/field-tool,66f039e905a66522063e052b1497fa1708948b961962ad6341260f17559a3e00
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/global-bounds.so,57bcef4323a33672ac6b10cf9ad8570e69e55ada53fb46e5ddfdaa929821203a
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/image-link,d337622cd409718ec0e4a49be43a1eb9ddca105a800f3c57d536bd458d8c1936
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/kernel-globals.so,4a7a81917a3bc9551505f65d69b2eb830a1d4fc1c0d96f1dae84796653ea10bd
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/kop-bindings.so,f13b4efd0f1f44d0b0128d3610af30c8ed0ac678b7297997148758ba5c5898a3
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/loop-counts.so,48eec94f418a2d012beab8c3bca68b751ccfa6fb7967dbc489a34ab0faf05699
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/memory.so,2aac277237beec94d7cd3756f8beb3dde8342acb79f70445b275ac1f61f94529
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/null-checks.so,44610378396648255e2faa459ea5700d0cd287c9be1a10c06579f44fafbb9320
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/percpu-bounds.so,4ba7337fa73a182310e2c33c7722840c1b26c54ed767974c248477c80fa581c9
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/result-codec,1a0ddf89047813e7cf769be7ed0e79dc48fbd2f83fdcb22e887489c5e83cc7ea
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/returns.so,b135c2936bb6dc817b2c3a3f8e624588d93af426739a4089b421e02137746634
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/source-boundaries.so,075206da8c795018fb50f6b3f80b321dce1767437a46523f57c240ffcc608d0c
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/source-context.so,bedc52eba930a38be1ed91edc9efd0a80196000727c2e2d148a47838c495c0e7
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/source-control.so,352dadc56b7d2742d46379c6a0f366b4f55fa24d85bac0c7537c77c1e92c5b15
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/source-declarations.so,90f2d3dc7f614b1d620920e564444083a8d38d2e39007c949508ae7d7d154a08
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/stack-records.so,b864d7c31030f9413cb86dca312ba1667412150285cf52a86ae6482096c502c0
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/subprograms.so,8e7f8b3efe54bfe968067cdc5b94d6fe362d3b343c551d729e163e01601c75f6
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/tables.so,b7b8a6fd1d8383a78e8a70c8752eb69ad8c568197f009f7f857f8be1f7576852
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/types-executed.so,3aa26aba3c2291199c054118717d81175c2a309c66dd9eca36001bef274b7e81
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/types.so,3c55b43119f00f4b2cc9ce3f0de3de5faf7cecc2667f464379186c2218af598f
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/units,c4c26bb3a8dba5a5482117cff48d9e116d6d1b19db7764a98fb06eb98358f13e
+/workspaces/repository/.build/p-native-permissions-20261019/entry-record-callers/coherent-after-compiler/wide-integers.so,5a40192ed6fe0d0cef5c0745765106f106d176c06824f15bc959e09b3ddf22cf
+WK retained raw_spin_rq_lock_nested terminal,cd0b9f4a368dc98cf70b3fc49fbd87a6028c581d6b9acb2a63f9ec848a7c9d55
+WK retained raw_spin_rq_lock_nested elf,9342ab48c8624dc0c23c2ee6892105289f50126ba3e2eabaa9b4b96c27a913b4
+WK retained raw_spin_rq_lock_nested authority,015817ca4fb61bcfbbb972351c8775c28ba2ead30e0388fee0429f9c5637dde1
+WK retained raw_spin_rq_trylock terminal,1d001bd7bf0d511bea19b161ef49e047cf9b50ec360d9bbb6db5824611863487
+WK retained raw_spin_rq_trylock elf,98c071954a4affa9d4a243d63c039bf208b429057f2993380a5b75f8b2f2f62f
+WK retained raw_spin_rq_trylock authority,f1720aa542b6fa481efeb2ec4d2710468b1c5fb3817b9e870e3a0b4e4009f8a3
+WK retained double_rq_lock terminal,998816b11084339f9eeb91d4d7cc11845984ec4eef65cb1c7a2a0b1e6e6df190
+WK retained double_rq_lock elf,afdcca42b15bd3b66c9fcd20f134e8eb8b7093847187e09df2e15f7c0260fccd
+WK retained double_rq_lock authority,7eceacbbafa19e405d463be611ff9076dd00ab8d942858e1153c6bc67b615630
+WK retained dequeue_task terminal,dde459c6b71a2ecb08cd3de9664bae4285cd4de4386a668636ac5176bd24a4af
+WK retained dequeue_task elf,2062f33ce2aaf2e64a1ffd89e87ea734792b52d11e12cd9e2858912cb7881d57
+WK retained dequeue_task authority,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743

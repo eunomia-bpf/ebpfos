@@ -1,0 +1,4 @@
+attempt,result,repair,credit
+entry tool relative include,entry-points host build initially missing kernel/kernel/ebpfos/entry_slot_instruction.h,borrow pinned kernel with framework/kernel symlink; build succeeds,none
+retained terminal treated as source,all4 stop at source-image: instruction disagrees with source binding,use exact WK load objects for from-phase verify; prepare retained terminal against its actual image,no compile/verifier regression
+context host control include path,SDK kernel include shadows userspace BTF headers; asm/bug.h missing,kernel/tools/include/uapi and tools/lib headers;270 parity controls pass,host controls only

@@ -1,0 +1,6 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+4365,raw_spin_rq_trylock,kernel/sched,native,0,emit,native-entry: emitted_native_contract_context_contract,source:emit,-2,
+4364,raw_spin_rq_lock_nested,kernel/sched,native,0,emit,native-entry: emitted_native_contract_context_contract,source:emit,-2,
+4377,dequeue_task,kernel/sched,native,0,emit,runtime_targets_unestablished,source:emit,-2,
+4366,double_rq_lock,kernel/sched,native,0,emit,native-entry: emitted_native_contract_context_contract,source:emit,-2,
+99999,select_idle_core,kernel/sched,emitted,1,linked,linked,linked,0,

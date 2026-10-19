@@ -1,0 +1,5 @@
+function,obligation,stage,reason,dependency
+dequeue_task,runtime target-set coverage unestablished,emit,emit: missing_compiled_dependency,"{""source"":""closure-selection"",""refused"":[{""function"":""dequeue_task"",""status"":""missing_compiled_dependency"",""dependencies"":[{""callee"":""__ebpfos_checked_destructive_status_p4963"",""function"":""dequeue_task"",""reason"":""native_dispatch_target_set"",""status"":""runtime_targets_unestablished""}]}]}"
+double_rq_lock,context effect cannot be discharged by matching declarations,emit,native-entry: emitted_native_contract_context_contract,{}
+raw_spin_rq_lock_nested,context effect cannot be discharged by matching declarations,emit,native-entry: emitted_native_contract_context_contract,{}
+raw_spin_rq_trylock,context effect cannot be discharged by matching declarations,emit,native-entry: emitted_native_contract_context_contract,{}

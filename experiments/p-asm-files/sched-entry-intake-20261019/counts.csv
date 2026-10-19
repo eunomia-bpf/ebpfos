@@ -1,0 +1,17 @@
+metric,value
+class_functions,4
+fresh_C_selected,5
+fresh_C_compiled,4
+fresh_C_complete_admitted,3
+retained_WK_reverified,4
+retained_WK_complete_admitted,4
+retained_entry_context_refused,3
+retained_entry_dispatch_refused,1
+retained_entries_prepared,0
+previous_control_linked,1
+new_whole_image_links,0
+new_scheduler_links,0
+new_admission_credit,0
+prior_control_lost,0
+entry_byte_checks,5
+host_context_parity_controls,270

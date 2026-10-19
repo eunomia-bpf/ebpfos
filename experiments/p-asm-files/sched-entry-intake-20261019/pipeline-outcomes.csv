@@ -1,0 +1,10 @@
+function,recipe,compiled,own_body,complete_load,entry,entry_reason
+raw_spin_rq_lock_nested,fresh configured C,1,admitted,admitted,native,native-entry: emitted_native_contract_context_contract
+raw_spin_rq_trylock,fresh configured C,1,admitted,admitted,native,native-entry: emitted_native_contract_context_contract
+dequeue_task,fresh configured C,0,not_compiled,,native,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+double_rq_lock,fresh configured C,1,not_checked,libbpf_failure,native,libbpf: failed to find BTF for extern 'raw_spin_rq_lock_nested' [706] section: -2
+get_si_code,fresh configured C,1,admitted,admitted,native,native-entry: no_entry_trace_site
+raw_spin_rq_lock_nested,WK retained,not rerun; retained WK object,admitted,admitted,native,native-entry: emitted_native_contract_context_contract
+raw_spin_rq_trylock,WK retained,not rerun; retained WK object,admitted,admitted,native,native-entry: emitted_native_contract_context_contract
+double_rq_lock,WK retained,not rerun; retained WK object,admitted,admitted,native,native-entry: emitted_native_contract_context_contract
+dequeue_task,WK retained,not rerun; retained WK object,admitted,admitted,native,emit: missing_compiled_dependency

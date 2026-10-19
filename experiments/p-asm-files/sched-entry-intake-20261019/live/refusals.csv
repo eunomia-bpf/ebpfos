@@ -1,0 +1,5 @@
+function,reason,stage,errno,applied,candidate,preparation_reason,preparation_stage
+raw_spin_rq_trylock,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_context_contract,emit
+raw_spin_rq_lock_nested,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_context_contract,emit
+dequeue_task,not_verified_current_image,catalog,-2,False,0,emit: missing_compiled_dependency,emit
+double_rq_lock,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_context_contract,emit

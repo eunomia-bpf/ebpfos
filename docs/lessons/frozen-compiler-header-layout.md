@@ -1222,3 +1222,6 @@ The [October19 entry-argument replay/CSVs](../../experiments/p-asm-files/entry-a
 
 
 October19 [scalar-store composition/CSVs](../../experiments/p-asm-files/entry-record-callers-20261019/analysis.md): copying a graph concurrently with compilation yields a missing btf_image_types.h;mixing a current width header with frozen dependencies leaves completeZeroPointerWords undefined. Finish the graph before starting consumers. Final matched compiler graphs differ only in the owned width header;both use the same rebuilt field tool. Earlier failed builds andstale-tool replays receive no rule/admission credit.
+
+
+October19 [scheduler entry intake/setup.csv](../../experiments/p-asm-files/sched-entry-intake-20261019/setup.csv):entry_points.cpp reaches kernel/kernel/ebpfos/entry_slot_instruction.h through a relative include;borrow the actual pinned kernel at framework/kernel. The host context-parity test needs userspace tools/include/uapi andtools/lib headers,not SDK kernel/include,which shadows BTF headers andfails on asm/bug.h. Both host failures precede the corrected270 parity controls andsupply no verifier outcome.

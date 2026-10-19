@@ -1,0 +1,5 @@
+function,compiled,own_body_admitted,complete_load_admitted,linked_in_named_union,compiled_but_unlinked,cause,owner,detail,source_scope
+raw_spin_rq_lock_nested,1,1,1,0,1,complete load admitted; no checked link receipt,RT/P,,current load admission joined to historical named union; no link attempted here
+raw_spin_rq_trylock,1,1,1,0,1,complete load admitted; no checked link receipt,RT/P,,current load admission joined to historical named union; no link attempted here
+double_rq_lock,1,1,1,0,1,complete load admitted; no checked link receipt,RT/P,,current load admission joined to historical named union; no link attempted here
+dequeue_task,1,1,1,0,1,complete load admitted; no checked link receipt,RT/P,,current load admission joined to historical named union; no link attempted here

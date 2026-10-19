@@ -1,0 +1,7 @@
+command,function,reason,stage,errno,applied,candidate,preparation_reason,preparation_stage
+0,raw_spin_rq_trylock,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_context_contract,emit
+0,raw_spin_rq_lock_nested,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_context_contract,emit
+0,dequeue_task,not_verified_current_image,catalog,-2,False,0,emit: missing_compiled_dependency,emit
+0,double_rq_lock,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_context_contract,emit
+0,select_idle_core,linked,current_image_verified,0,True,1,,
+1,select_idle_core,unlinked,resident,0,True,0,,
