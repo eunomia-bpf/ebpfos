@@ -1,0 +1,7 @@
+arm,workload,variant,jobs,median_ns,min_ns,max_ns,scope
+counted,sign-small,native,48,17475935.0,16281036,127261849,complete subprocess wall; probe-free pricing is a separate arm
+counted,sign-small,original,16,17366348.0,16360148,21070522,complete subprocess wall; probe-free pricing is a separate arm
+counted,sign-small,proposal,16,17069772.0,16389138,19089722,complete subprocess wall; probe-free pricing is a separate arm
+priced,sign-small,native,48,16803918.5,16086169,35131758,complete subprocess wall; probe-free pricing is a separate arm
+priced,sign-small,original,16,17113408.5,16158520,28382629,complete subprocess wall; probe-free pricing is a separate arm
+priced,sign-small,proposal,16,16985842.0,16107169,19560159,complete subprocess wall; probe-free pricing is a separate arm

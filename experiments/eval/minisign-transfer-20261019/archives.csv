@@ -1,0 +1,4 @@
+archive,bytes,CRC,canonical_copies
+results/wk-minisign-20261019T060905Z/readers.zip,12495,pass,0
+results/wk-minisign-20261019T060905Z/consumed-inputs.zip,6423495,pass,0
+results/wk-minisign-20261019T060905Z/derived-build.zip,6440060,pass,0

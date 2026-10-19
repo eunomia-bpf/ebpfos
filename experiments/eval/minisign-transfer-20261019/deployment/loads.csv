@@ -1,0 +1,9 @@
+boot,file,attempt,log_level,log_capacity,log_bytes,load_rc,program_fd,retry
+counted,journal4.load-attempts.csv.gz,0,1,16777216,101,0,32,0
+counted,journal2.load-attempts.csv.gz,0,1,16777216,101,0,15,0
+counted,candidate3.load-attempts.csv.gz,0,1,16777216,187,0,28,0
+counted,candidate1.load-attempts.csv.gz,0,1,16777216,187,0,11,0
+priced,journal4.load-attempts.csv.gz,0,1,16777216,101,0,24,0
+priced,journal2.load-attempts.csv.gz,0,1,16777216,101,0,15,0
+priced,candidate3.load-attempts.csv.gz,0,1,16777216,187,0,20,0
+priced,candidate1.load-attempts.csv.gz,0,1,16777216,187,0,11,0

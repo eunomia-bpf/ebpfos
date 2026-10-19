@@ -1,0 +1,3 @@
+arm,proposal,reference,workload,wins,samples,median_gain,future_jobs,projected_credit_ns,known_cost_ns,predecision_guest_ns,charged_cost_ns,keep,native,observed,clock
+counted,proposal,original,sign-small,4,16,-0.0120269,256,0,74085564415,4915949358,79001513773,0,0,1,CLOCK_MONOTONIC
+priced,proposal,original,sign-small,0,16,-0.0436506,256,0,74085564415,3844399951,77929964366,0,0,0,CLOCK_MONOTONIC

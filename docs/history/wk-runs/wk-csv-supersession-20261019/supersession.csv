@@ -1,0 +1,2 @@
+old_path,old_queued_sha256,old_queued_rows,old_queued_bytes,replacement_parts,replacement_rows,max_part_bytes,exact_old_prefix,tracked_old_path,new_compiler_calls,new_KVM_calls
+experiments/wk-whole-kernel/open-image/wk-open-image-20261019T033119Z/delta/functions.csv,a7aa95a551af82580ceb62da84362ee3553313e55bf44f646054f04cf21c849f,3904,996837,2,4160,999651,byte-identical,True,0,0

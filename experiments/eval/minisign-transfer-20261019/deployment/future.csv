@@ -1,0 +1,3 @@
+boot,jobs,variant,linked_jobs,command_failures,compiled_calls,scope
+counted,256,native,0,0,0,actual future signing jobs after shared-controller rollback;counted control separate frompricing
+priced,256,native,0,0,not measured,actual future signing jobs after shared-controller rollback;counted control separate frompricing

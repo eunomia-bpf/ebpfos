@@ -1,0 +1,9 @@
+workload,bracket,probe_free_boots,matched_pairs,min_boot_median_gain,max_boot_median_gain,wins_at_least_5pct,scope
+sign-small,application-batch,3,48,-0.03282310296567892,-0.002094233001348811,0,three independent actual loaded copies;no new proposal oragent keep decision
+sign-small,complete-harness-job,3,48,-0.033829586532328926,-0.00312603080313556,1,three independent actual loaded copies;no new proposal oragent keep decision
+sign-large,application-batch,3,48,-0.01985270899848557,-0.008610913215020166,0,three independent actual loaded copies;no new proposal oragent keep decision
+sign-large,complete-harness-job,3,48,-0.035577726589991476,-0.017052994673919408,2,three independent actual loaded copies;no new proposal oragent keep decision
+verify-small,application-batch,3,48,-0.028646745779552285,-0.017260161399249463,0,three independent actual loaded copies;no new proposal oragent keep decision
+verify-small,complete-harness-job,3,48,-0.05996382433582248,-0.018448592246036233,2,three independent actual loaded copies;no new proposal oragent keep decision
+verify-large,application-batch,3,48,-0.021799154852841673,-0.014056165321036374,0,three independent actual loaded copies;no new proposal oragent keep decision
+verify-large,complete-harness-job,3,48,-0.048265230883764665,-0.014176240962927689,1,three independent actual loaded copies;no new proposal oragent keep decision

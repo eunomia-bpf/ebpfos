@@ -131,6 +131,65 @@ class Publication(unittest.TestCase):
         self.assertEqual(self.count(),1)
         self.assertTrue(publication.submit(self.root,[a],now=self.previous+1800))
 
+    def test_tracked_extract_becoming_parts_commits_deletion_and_all_rows(self):
+        old=self.write('functions.csv','function\na\n')
+        self.command('add','--',old);self.command('commit','-m','existing table')
+        self.command('push','origin','main')
+        publication.submit(self.root,[old],now=self.previous+1)
+        (self.root/old).unlink()
+        a=self.write('functions-01.csv','function\na\n')
+        b=self.write('functions-02.csv','function\nb\n')
+        self.assertFalse(publication.submit(self.root,[a,b],removed=[old],now=self.previous+2))
+        self.assertIsNone(json.loads(publication.state_path(self.root).read_text())['paths'][old])
+        self.assertTrue(publication.flush(self.root,now=self.previous+1800))
+        self.assertTrue(publication.published(self.root,{old:None}))
+        self.assertEqual(self.command('show','origin/main:'+a),b'function\na\n')
+        self.assertEqual(self.command('show','origin/main:'+b),b'function\nb\n')
+
+    def test_untracked_superseded_extract_does_not_leave_missing_pathspec(self):
+        old=self.write('functions.csv','function\na\n')
+        publication.submit(self.root,[old],now=self.previous+1)
+        (self.root/old).unlink()
+        a=self.write('functions-01.csv','function\na\nb\n')
+        self.assertFalse(publication.submit(self.root,[a],removed=[old],now=self.previous+2))
+        self.assertNotIn(old,json.loads(publication.state_path(self.root).read_text())['paths'])
+        self.assertTrue(publication.flush(self.root,now=self.previous+1800))
+        self.assertEqual(self.command('show','origin/main:'+a),b'function\na\nb\n')
+
+    def test_missing_queued_file_requires_explicit_retirement(self):
+        a=self.write('data.csv','value\n1\n')
+        publication.submit(self.root,[a],now=self.previous+1)
+        (self.root/a).unlink()
+        with self.assertRaisesRegex(RuntimeError,'changed before batching'):
+            publication.flush(self.root,now=self.previous+1800)
+        self.assertIn(a,json.loads(publication.state_path(self.root).read_text())['paths'])
+        self.assertEqual(self.count(),1)
+
+    def test_recreated_retired_path_stops_before_commit(self):
+        # Explicit retirement cannot silently discard a still present file.
+        with self.assertRaisesRegex(ValueError,'still exists'):
+            publication.submit(self.root,[],removed=['initial'],now=self.previous+1)
+        (self.root/'initial').unlink()
+        publication.submit(self.root,[],removed=['initial'],now=self.previous+1)
+        self.write('initial','concurrent replacement')
+        with self.assertRaisesRegex(RuntimeError,'changed before batching'):
+            publication.flush(self.root,now=self.previous+1800)
+        self.assertEqual((self.root/'initial').read_text(),'concurrent replacement')
+        self.assertEqual(self.count(),1)
+
+    def test_failed_deletion_push_retries_the_same_commit(self):
+        (self.root/'initial').unlink()
+        actual=publication.git
+        def fail(root,*args):
+            if args[0]=='push':raise RuntimeError('offline')
+            return actual(root,*args)
+        with patch.object(publication,'git',side_effect=fail):
+            self.assertFalse(publication.submit(self.root,[],removed=['initial'],now=self.previous+1800))
+        self.assertEqual(self.count(),2)
+        self.assertTrue(publication.flush(self.root,now=self.previous+1801))
+        self.assertEqual(self.count(),2)
+        self.assertTrue(publication.published(self.root,{'initial':None}))
+
     def test_completed_full_run_also_waits_for_shared_interval(self):
         a=self.write('status.md','completed counts')
         run=self.root/'results/wk-full';run.mkdir(parents=True)

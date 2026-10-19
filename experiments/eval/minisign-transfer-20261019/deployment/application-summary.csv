@@ -1,0 +1,5 @@
+boot,workload,bracket,pairs,median_gain,wins_at_least_5pct,original_over_native,proposal_over_native,native_median_ns,scope
+counted,sign-small,application-batch,16,-0.02688643545649516,3,1.0263609855520737,1.026886435456495,7373942.5,faster corresponding native phase andunchanged compiled body;native-only phase labels are shams
+counted,sign-small,complete-harness-job,16,-0.012026887772500383,4,1.0150879017834955,1.0120268877725005,16775851.0,faster corresponding native phase andunchanged compiled body;native-only phase labels are shams
+priced,sign-small,application-batch,16,-0.026763520118517792,0,1.021335318509192,1.026763520118518,7200587.0,faster corresponding native phase andunchanged compiled body;native-only phase labels are shams
+priced,sign-small,complete-harness-job,16,-0.043650572453300285,0,1.048443708870174,1.0436505724533003,16339519.0,faster corresponding native phase andunchanged compiled body;native-only phase labels are shams

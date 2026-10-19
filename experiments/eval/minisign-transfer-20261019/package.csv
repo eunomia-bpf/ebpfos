@@ -1,0 +1,2 @@
+package,version,architecture,archive,archive_sha256,binary_sha256,binary_unchanged,keys,memory
+minisign,0.11-1,amd64,minisign_0.11-1_amd64.deb,854c5f9dddaa99a02915f8cacd41e03442cb6cda25f7bbc53c0a3d297bcd064f,fd190d37f0305e02f55542f1882a4cb2482f904a804a351eda8e4c628bf1f6b6,True,generated disposable experimental Ed25519 key;normal -W unencrypted key mode,unchanged application andlibrary defaults;no unlock override

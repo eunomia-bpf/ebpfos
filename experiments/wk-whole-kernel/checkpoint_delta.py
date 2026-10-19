@@ -112,6 +112,7 @@ def render(before,after):
     (raw/'input-prefixes.json.gz').write_bytes(gzip.compress(json.dumps(dict(before=str(before.relative_to(ROOT)),after=str(after.relative_to(ROOT)),baseline=terminal,current=snapshot)).encode(),mtime=0))
     (raw/'reader.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
     with locked(ROOT)as phase:
+        previous_tables=set(out.glob('*.csv'))
         for name,rows in [('functions',joined),('counts',counts),('complete-first-causes',classes)]:table(out,name,rows)
         table(out,'scheduler-kinds',kinds)
         table(out,'regressions',regressions,['function','verdict','scheduler','BusyBox','cause','first_PC','owner'])
@@ -133,7 +134,7 @@ def render(before,after):
         else:lines[index]=line
         status.write_text('\n'.join(lines)+'\n')
         paths=[analysis,status,*out.glob('*.csv'),Path(__file__)]
-        submit_locked(ROOT,phase,[str(p.relative_to(ROOT))for p in paths],note='WK compares actual immutable published epoch prefixes by canonical name,own/load cause andinstruction position;pending suffix isnot a loss. Reporting only,0 new compiler/KVM/link calls.')
+        submit_locked(ROOT,phase,[str(p.relative_to(ROOT))for p in paths],removed=[str(p.relative_to(ROOT))for p in previous_tables-set(out.glob('*.csv'))],note='WK compares actual immutable published epoch prefixes by canonical name,own/load cause andinstruction position;pending suffix isnot a loss. Reporting only,0 new compiler/KVM/link calls.')
     return snapshot
 
 

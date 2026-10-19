@@ -53,10 +53,14 @@ def last_publication(root):
                 if row.split(' ', 1)[1].lower().startswith('wk:')), default=0)
 
 
-def published(root, paths):
+def published(root, paths, revision='origin/main'):
     for path, expected in paths.items():
+        if expected is None:
+            if git(root, 'ls-tree', '--name-only', revision, '--', path):
+                return False
+            continue
         try:
-            actual = git(root, 'show', 'origin/main:'+path)
+            actual = git(root, 'show', revision+':'+path)
         except RuntimeError:
             return False
         if digest(actual) != expected:
@@ -76,10 +80,10 @@ def _push(root, path, state, now):
             raise error
     git(root, 'merge-base', '--is-ancestor', receipt['commit'], 'origin/main')
     for name, expected in receipt['paths'].items():
-        if digest(git(root, 'show', receipt['commit']+':'+name)) != expected:
+        if not published(root, {name:expected}, receipt['commit']):
             raise RuntimeError('WK committed phase differs from selected evidence: '+name)
         if state['paths'].get(name) == expected:
-            state['paths'].pop(name)
+            state['paths'].pop(name, None)
     for note in receipt.get('notes', []):
         if note in state.get('notes', []):
             state['notes'].remove(note)
@@ -104,7 +108,12 @@ def _flush(root, path, state, now, completed_run=None):
         return False
     # A changed shared file must be submitted again; never overwrite its edits.
     for name, expected in paths.items():
-        if digest((root/name).read_bytes()) != expected:
+        source = root/name
+        if expected is None:
+            unchanged = not source.exists()
+        else:
+            unchanged = source.is_file() and digest(source.read_bytes()) == expected
+        if not unchanged:
             raise RuntimeError('WK pending publication changed before batching: '+name)
     selected = sorted(paths)
     git(root, 'add', '--', *selected)
@@ -141,11 +150,21 @@ def _flush(root, path, state, now, completed_run=None):
     return True
 
 
-def submit_locked(root, path, paths, *, completed_run=None, now=None, note=None):
-    """Submit while holding locked(root), including shared report edits."""
+def submit_locked(root, path, paths, *, completed_run=None, now=None, note=None, removed=()):
+    """Submit under locked(root); explicitly name extracts retired by the writer."""
     root = Path(root)
     state = json.loads(path.read_text()) if path.exists() else dict(paths={})
     requested = {}
+    for name in removed:
+        name = str(name)
+        if (root/name).exists():
+            raise ValueError('WK explicitly retired path still exists: '+name)
+        # The writer explicitly reports a superseded extract. Tracked extracts
+        # need a committed deletion; unpublished queued names need no pathspec.
+        if git(root, 'ls-files', '--', name):
+            requested[name] = None
+        else:
+            state.setdefault('paths', {}).pop(name, None)
     for name in paths:
         name = str(name)
         source = root/name
@@ -170,11 +189,11 @@ def submit_locked(root, path, paths, *, completed_run=None, now=None, note=None)
         return False
 
 
-def submit(root, paths, *, completed_run=None, now=None, note=None):
+def submit(root, paths, *, completed_run=None, now=None, note=None, removed=()):
     """Queue exact selected paths; defer without stopping compilation or KVM."""
     root = Path(root)
     with locked(root) as path:
-        return submit_locked(root, path, paths, completed_run=completed_run, now=now, note=note)
+        return submit_locked(root, path, paths, completed_run=completed_run, now=now, note=note, removed=removed)
 
 
 def flush(root, now=None):
@@ -188,11 +207,16 @@ def flush(root, now=None):
 
 def main():
     import argparse
+    import os
+    import sys
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--watch', action='store_true')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
+    loaded = Path(__file__).stat().st_mtime_ns
     while True:
+        if args.watch and Path(__file__).stat().st_mtime_ns != loaded:
+            os.execv(sys.executable, sys.orig_argv)
         try:
             if flush(root):
                 print('WK phase publication flushed', flush=True)

@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+3083,iomem_is_exclusive,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3084,proc_doulongvec_minmax,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+3085,proc_doulongvec_minmax_conv,0,not_compiled,,codegen: unsupported argument ABI,,,V
+3086,proc_first_pos_non_zero_ignore,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3087,proc_get_long,0,not_compiled,,codegen: unsupported argument ABI,,,V
+3088,proc_put_long,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3089,proc_douintvec_minmax,0,not_compiled,,codegen: unsupported argument ABI,,,V
+3090,do_proc_uint_conv_minmax,1,admitted,0,,,,
+3091,do_proc_douintvec,0,not_compiled,,codegen: unsupported argument ABI,,,V
+3092,do_proc_uint_conv,1,admitted,0,,,,
+3093,proc_uint_k2u_conv,1,admitted,0,,,,
+3094,proc_douintvec,0,not_compiled,,codegen: unsupported argument ABI,,,V
+3095,proc_dou8vec_minmax,0,not_compiled,,codegen: unsupported argument ABI,,,V
+3096,proc_dostring,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+3097,proc_dointvec_minmax,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3098,do_proc_int_conv_minmax,1,admitted,0,,,,
+3099,do_proc_dointvec,0,not_compiled,,codegen: unsupported argument ABI,,,V
+3100,do_proc_int_conv,1,admitted,0,,,,
+3101,proc_dointvec,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3102,proc_dobool,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3103,proc_do_large_bitmap,0,not_compiled,,codegen: unsupported argument ABI,,,V
+3104,proc_uint_u2k_conv_uop,1,admitted,0,,,,
+3105,proc_uint_conv,1,admitted,0,,,,
+3106,proc_int_k2u_conv_kop,1,admitted,0,,,,
+3107,proc_int_u2k_conv_uop,1,admitted,0,,,,
+3108,proc_int_conv,1,admitted,0,,,,
+3109,proc_douintvec_conv,0,not_compiled,,codegen: unsupported argument ABI,,,V
+3110,proc_dointvec_conv,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3111,proc_do_static_key,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3112,sysctl_init_bases,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+3113,file_caps_disable,1,admitted,0,,,,
+3114,ns_capable_setid,1,admitted,0,,,,
+3115,ns_capable_common,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3116,ns_capable_noaudit,1,admitted,0,,,,
+3117,ns_capable,1,admitted,0,,,,
+3118,has_capability_noaudit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3119,has_ns_capability_noaudit,1,rejected,-22,ownership: # must be referenced or trusted,33,33,U
+3120,file_ns_capable,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,19,V
+3121,capable_wrt_inode_uidgid,1,admitted,0,,,,
+3122,privileged_wrt_inode_uidgid,1,admitted,0,,,,
+3123,capable,1,admitted,0,,,,
+3124,__x64_sys_capget,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+3125,cap_validate_magic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3126,__x64_sys_capset,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3127,has_ns_capability,1,rejected,-22,ownership: # must be referenced or trusted,33,33,U
+3128,ptracer_capable,1,rejected,-22,ownership: # must be referenced or trusted,29,29,U
+3129,ptrace_access_vm,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+3130,__ptrace_link,1,rejected,-13,other: pointer store: destination is not writable,22,22,V
+3131,__ptrace_unlink,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3132,ptrace_may_access,1,admitted,0,,,,
+3133,__ptrace_may_access,1,rejected,-22,ownership: # must be referenced or trusted,86,86,U
+3134,ptrace_has_cap,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+3135,exit_ptrace,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3136,__ptrace_detach,1,rejected,-13,other: # type=scalar expected=fp,35,35,V
+3137,ptrace_readdata,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+3138,ptrace_writedata,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3139,ptrace_request,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+3140,generic_ptrace_peekdata,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3141,ptrace_setsiginfo,1,rejected,-13,other: pointer store: destination is not writable,20,20,V
+3142,ptrace_regset,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+3143,generic_ptrace_pokedata,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3144,__x64_sys_ptrace,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3145,ptrace_link,1,rejected,-13,other: pointer store: destination is not writable,26,26,V
+3146,free_uid,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U

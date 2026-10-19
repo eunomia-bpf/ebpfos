@@ -1,0 +1,8 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-mprotect-cost-20261019T053854Z,completed;exact analysis/key CSV pushed;actual derived inputs andoriginal packed outputs retained,121,15835136,"allocated path bytes,not unique storage or net reclamation"
+results/wk-mprotect-cost-20261019T053854Z/kvm/counted,completed;exact analysis/key CSV pushed;actual derived inputs andoriginal packed outputs retained,637,2617344,"allocated path bytes,not unique storage or net reclamation"
+results/wk-mprotect-cost-20261019T053854Z/kvm/priced-2,completed;exact analysis/key CSV pushed;actual derived inputs andoriginal packed outputs retained,631,2592768,"allocated path bytes,not unique storage or net reclamation"
+results/wk-mprotect-cost-20261019T053854Z/kvm/priced-3,completed;exact analysis/key CSV pushed;actual derived inputs andoriginal packed outputs retained,631,2592768,"allocated path bytes,not unique storage or net reclamation"
+results/wk-mprotect-cost-20261019T053854Z/kvm/priced,completed;exact analysis/key CSV pushed;actual derived inputs andoriginal packed outputs retained,631,2592768,"allocated path bytes,not unique storage or net reclamation"
+results/wk-mprotect-cost-20261019T053854Z/kvm/native-after,completed;exact analysis/key CSV pushed;actual derived inputs andoriginal packed outputs retained,612,2514944,"allocated path bytes,not unique storage or net reclamation"
+results/wk-mprotect-cost-20261019T053854Z/kvm/native-before,completed;exact analysis/key CSV pushed;actual derived inputs andoriginal packed outputs retained,612,2514944,"allocated path bytes,not unique storage or net reclamation"

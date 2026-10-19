@@ -74,6 +74,7 @@ U-entry-registers-20261019-live-after,U,results/u-entry-registers-20261019,exper
 U-entry-registers-20261019-live-before,U,results/u-entry-registers-20261019,experiments/u-imports/entry-registers-20261019/live-before/live/functions.csv,experiments/u-imports/entry-registers-20261019/analysis.md,6,0,6,6,0,1,0,0,0
 U-entry-sites-20261019-class,U,results/u-entry-sites-20261019,experiments/u-imports/entry-sites-20261019/class/live/functions.csv,experiments/u-imports/entry-sites-20261019/analysis.md,9,0,9,0,9,0,0,0,0
 U-entry-sites-20261019-combined,U,results/u-entry-sites-20261019,experiments/u-imports/entry-sites-20261019/combined/live/functions.csv,experiments/u-imports/entry-sites-20261019/analysis.md,17,0,17,17,0,1,1,0,0
+U-entry-spans-20261019-before,U,results/u-entry-spans-20261019,experiments/u-imports/entry-spans-20261019/before/live/functions.csv,experiments/u-imports/entry-spans-20261019/analysis.md,17,0,17,17,0,1,1,0,0
 U-entry-storage-20261018,U,results/u-entry-storage-20261018,experiments/u-imports/entry-storage-20261018/live/functions.csv,experiments/u-imports/entry-storage-20261018/analysis.md,5,0,5,5,0,2,0,2,0
 U-field-storage-layout-20261017,U,results/u-field-layout-20261017,experiments/u-imports/field-storage-layout-20261017/live/functions.csv,experiments/u-imports/field-storage-layout-20261017/analysis.md,32,0,32,32,0,0,0,0,0
 U-global-spans-20261018,U,results/u-global-spans-20261018,experiments/u-imports/global-spans-20261018/live/functions.csv,experiments/u-imports/global-spans-20261018/analysis.md,25,0,25,10,15,0,0,0,0

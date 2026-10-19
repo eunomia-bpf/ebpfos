@@ -1,0 +1,64 @@
+{
+  "functions": [
+    "is_mergeable_anon_vma"
+  ],
+  "clock": "CLOCK_MONOTONIC",
+  "rounds": 4,
+  "samples": 4,
+  "warmups": 1,
+  "reverse_rounds": true,
+  "resident_versions": true,
+  "phases": [
+    {
+      "name": "native"
+    },
+    {
+      "name": "original",
+      "catalog": "/catalog-v0.json"
+    },
+    {
+      "name": "native"
+    },
+    {
+      "name": "proposal",
+      "catalog": "/catalog-v1.json"
+    },
+    {
+      "name": "native"
+    }
+  ],
+  "workloads": [
+    {
+      "name": "sign-small",
+      "argv": [
+        "/application",
+        "@OUTPUT@",
+        "sign-small"
+      ]
+    },
+    {
+      "name": "sign-large",
+      "argv": [
+        "/application",
+        "@OUTPUT@",
+        "sign-large"
+      ]
+    },
+    {
+      "name": "verify-small",
+      "argv": [
+        "/application",
+        "@OUTPUT@",
+        "verify-small"
+      ]
+    },
+    {
+      "name": "verify-large",
+      "argv": [
+        "/application",
+        "@OUTPUT@",
+        "verify-large"
+      ]
+    }
+  ]
+}

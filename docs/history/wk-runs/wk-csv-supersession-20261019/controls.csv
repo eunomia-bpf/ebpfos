@@ -1,0 +1,3 @@
+suite,tests,passed,compiler_calls,KVM_calls,scope
+actual local-Git publication,18,18,0,0,tracked deletion;untracked supersession;unannounced missing file;recreated-path preservation;exact-commit push retry;existing cooldown/foreign staged controls
+named-prefix comparison,5,5,0,0,same-name own/load cause andPC accounting;pending suffix exclusion

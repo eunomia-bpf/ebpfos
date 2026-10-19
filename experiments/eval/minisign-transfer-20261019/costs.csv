@@ -1,0 +1,5 @@
+boot,warm_requests,warm_api_median_ns,all_API_wall_ns,full_client_round_ns,target_loads,scope
+counted,8,1348167.0,2099051797,8627466975,2,"API includesIPC,journal,readback;round includesall400 jobs andfunctional readbacks;neither isbinding-only cost orisolated switching pause"
+priced,8,1472505.0,3367490923,10233941793,2,"API includesIPC,journal,readback;round includesall400 jobs andfunctional readbacks;neither isbinding-only cost orisolated switching pause"
+priced-2,8,1507346.0,2334037223,9201582153,2,"API includesIPC,journal,readback;round includesall400 jobs andfunctional readbacks;neither isbinding-only cost orisolated switching pause"
+priced-3,8,1361562.5,1759191079,8153082722,2,"API includesIPC,journal,readback;round includesall400 jobs andfunctional readbacks;neither isbinding-only cost orisolated switching pause"

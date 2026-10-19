@@ -26,3 +26,5 @@ switch_mm,own,0,0,types: checked NULL use: undefined pointer requires a defined 
 switch_mm,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
 cea_set_pte,own,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
 cea_set_pte,complete,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,8,V
+__bpf_trace_signal_generate,own,0,0,other: # is not a scalar,48,P/V
+__bpf_trace_signal_generate,complete,0,0,other: # is not a scalar,48,P/V

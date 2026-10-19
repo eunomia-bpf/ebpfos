@@ -103,8 +103,8 @@ __probestub_pm_qos_update_flags,8107,kernel-src/include/trace/events/power.h,Fal
 __probestub_pm_qos_update_request,8105,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
 __probestub_pm_qos_update_target,8103,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
 __probestub_reclaim_retry_zone,11012,kernel-src/include/trace/events/oom.h,False,False,False,other module,P-context-transfer-20261018;P-semantic-entry-20261018;P-unused-tail-20261018
-__probestub_sched_compute_energy_tp,4241,kernel-src/include/trace/events/sched.h,True,False,False,tracepoint/perf instrumentation,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before;U-entry-sites-20261019-combined
-__probestub_signal_generate,3153,kernel-src/include/trace/events/signal.h,False,False,False,other module,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before;U-entry-sites-20261019-combined
+__probestub_sched_compute_energy_tp,4241,kernel-src/include/trace/events/sched.h,True,False,False,tracepoint/perf instrumentation,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
+__probestub_signal_generate,3153,kernel-src/include/trace/events/signal.h,False,False,False,other module,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
 __probestub_suspend_resume,8099,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
 __probestub_task_prctl_unknown,2701,kernel-src/include/trace/events/task.h,False,False,False,other module,P-context-transfer-20261018;P-semantic-entry-20261018;P-unused-tail-20261018
 __probestub_vector_clear,871,kernel-src/arch/x86/include/asm/trace/irq_vectors.h,False,False,False,other module,P-context-transfer-20261018;P-semantic-entry-20261018;P-unused-tail-20261018
@@ -113,10 +113,10 @@ __probestub_wakeup_source_activate,8097,kernel-src/include/trace/events/power.h,
 __probestub_wakeup_source_deactivate,8095,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
 __probestub_xdp_bulk_tx,8299,kernel-src/include/trace/events/xdp.h,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
 __probestub_xdp_cpumap_kthread,8295,kernel-src/include/trace/events/xdp.h,False,False,False,other module,P-context-transfer-20261018;P-semantic-entry-20261018;P-unused-tail-20261018
-__probestub_xdp_devmap_xmit,8293,kernel-src/include/trace/events/xdp.h,False,False,False,other module,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before;U-entry-sites-20261019-combined
+__probestub_xdp_devmap_xmit,8293,kernel-src/include/trace/events/xdp.h,False,False,False,other module,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
 __probestub_xdp_exception,8291,kernel-src/include/trace/events/xdp.h,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
-__probestub_xdp_redirect,8289,kernel-src/include/trace/events/xdp.h,False,False,False,other module,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before;U-entry-sites-20261019-combined
-__probestub_xdp_redirect_err,8287,kernel-src/include/trace/events/xdp.h,False,False,False,other module,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before;U-entry-sites-20261019-combined
+__probestub_xdp_redirect,8289,kernel-src/include/trace/events/xdp.h,False,False,False,other module,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
+__probestub_xdp_redirect_err,8287,kernel-src/include/trace/events/xdp.h,False,False,False,other module,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
 __remove_shared_vm_struct,12388,kernel-src/mm/vma.c,False,False,True,other module,P-native-conditional-20261017
 __rt_mutex_futex_trylock,5086,kernel-src/kernel/locking/rtmutex_api.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 __sched_clock_gtod_offset,4866,kernel-src/kernel/sched/clock.c,True,False,False,scheduler logic and initialization,P-boundary-composition
@@ -172,15 +172,15 @@ __x64_sys_tkill,3254,kernel-src/kernel/signal.c,False,False,False,other module,R
 __x86_return_thunk,1611,kernel-src/arch/x86/include/asm/nospec-branch.h,False,False,False,other module,RT-gap-reserved-01
 _bcd2bin,15103,kernel-src/lib/bcd.c,False,False,False,other module,RT-gap-reserved-01
 _bin2bcd,15102,kernel-src/lib/bcd.c,False,False,False,other module,RT-gap-reserved-01
-_find_first_and_and_bit,15269,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined
-_find_first_and_bit,15268,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined
-_find_first_andnot_bit,15267,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined
+_find_first_and_and_bit,15269,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
+_find_first_and_bit,15268,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
+_find_first_andnot_bit,15267,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
 _find_last_bit,15264,kernel-src/lib/find_bit.c,False,False,False,other module,RT-gap-reserved-01
-_find_next_and_bit,15263,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined
-_find_next_andnot_bit,15262,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined
-_find_next_bit,15259,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined
-_find_next_or_bit,15261,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined
-_find_next_zero_bit,15260,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined
+_find_next_and_bit,15263,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
+_find_next_andnot_bit,15262,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
+_find_next_bit,15259,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
+_find_next_or_bit,15261,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
+_find_next_zero_bit,15260,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
 _kstrtol,15434,kernel-src/lib/kstrtox.c,False,False,False,other module,RT-gap-reserved-01
 _kstrtoul,15433,kernel-src/lib/kstrtox.c,False,False,False,other module,RT-gap-reserved-01
 _parse_integer_limit,15414,kernel-src/lib/kstrtox.c,False,False,False,other module,RT-gap-reserved-01
@@ -255,7 +255,7 @@ bad_chained_irq,5455,kernel-src/kernel/irq/chip.c,False,False,False,other module
 bad_file_open,13544,kernel-src/fs/bad_inode.c,False,True,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
 bad_inode_atomic_open,13563,kernel-src/fs/bad_inode.c,False,True,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
 bad_inode_readlink,13549,kernel-src/fs/bad_inode.c,False,True,False,other module,WK-caller-input-replay
-bad_inode_rename2,13557,kernel-src/fs/bad_inode.c,False,True,False,other module,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-sites-20261019-combined
+bad_inode_rename2,13557,kernel-src/fs/bad_inode.c,False,True,False,other module,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
 bad_inode_tmpfile,13564,kernel-src/fs/bad_inode.c,False,True,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
 bdi_set_max_bytes,11101,kernel-src/mm/page-writeback.c,False,False,False,other module,P-binding-tail-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 bdi_set_max_ratio,11075,kernel-src/mm/page-writeback.c,False,False,False,other module,P-binding-tail-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -646,7 +646,7 @@ lock_device_hotplug,18640,kernel-src/drivers/base/core.c,False,False,False,other
 lock_device_hotplug_sysfs,18492,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-04
 lock_vector_lock,2103,kernel-src/arch/x86/kernel/apic/vector.c,False,False,False,other module,RT-gap-batch-04
 lockref_mark_dead,15098,kernel-src/lib/lockref.c,False,False,False,other module,RT-gap-reserved-02
-lruvec_lru_size,11353,kernel-src/mm/vmscan.c,False,False,False,other module,U-entry-address-words-20261019-after;U-entry-address-words-20261019-combined;U-entry-sites-20261019-combined
+lruvec_lru_size,11353,kernel-src/mm/vmscan.c,False,False,False,other module,U-entry-address-words-20261019-after;U-entry-address-words-20261019-combined;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
 m_stop,13768,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
 make_vfsgid,14351,kernel-src/fs/mnt_idmapping.c,False,True,False,other module,P-integer-record-entry-20261019;P-record-results-20261018
 make_vfsuid,14350,kernel-src/fs/mnt_idmapping.c,False,True,False,other module,P-integer-record-entry-20261019;P-record-results-20261018
@@ -672,7 +672,7 @@ msr_event_del,333,kernel-src/arch/x86/events/msr.c,False,False,False,other modul
 msr_event_init,331,kernel-src/arch/x86/events/msr.c,False,False,False,other module,U-array-access-20261018;U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 msr_event_stop,335,kernel-src/arch/x86/events/msr.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 msr_set_bit,15824,kernel-src/arch/x86/lib/msr.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data
-n_null_read,17833,kernel-src/drivers/tty/n_null.c,False,False,False,other module,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before;U-entry-sites-20261019-combined
+n_null_read,17833,kernel-src/drivers/tty/n_null.c,False,False,False,other module,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
 n_null_write,17834,kernel-src/drivers/tty/n_null.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 native_apic_mem_read,2248,kernel-src/arch/x86/include/asm/apic.h,False,False,False,other module,RT-gap-reserved-02
 native_cpu_disable,1940,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -900,7 +900,7 @@ set_cpuid_faulting,1302,kernel-src/arch/x86/kernel/process.c,False,False,False,o
 set_named_trigger_data,7879,kernel-src/kernel/trace/trace_events_trigger.c,False,False,False,other module,RT-gap-reserved-03
 set_origin,17997,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-gap-batch-05
 sg_miter_stop,15164,kernel-src/lib/scatterlist.c,False,False,False,other module,RT-gap-reserved-03
-sg_nents_for_dma,15171,kernel-src/lib/scatterlist.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined
+sg_nents_for_dma,15171,kernel-src/lib/scatterlist.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-before
 sha224,15468,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 sha224_final,15467,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 sha256,15465,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial

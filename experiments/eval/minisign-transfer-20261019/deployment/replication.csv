@@ -1,0 +1,3 @@
+workload,bracket,probe_free_boots,matched_pairs,min_boot_median_gain,max_boot_median_gain,wins_at_least_5pct,scope
+sign-small,application-batch,1,16,-0.026763520118517792,-0.026763520118517792,0,deployment qualification copy
+sign-small,complete-harness-job,1,16,-0.043650572453300285,-0.043650572453300285,0,deployment qualification copy

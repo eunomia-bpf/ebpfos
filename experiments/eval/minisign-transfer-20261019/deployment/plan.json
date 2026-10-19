@@ -1,0 +1,49 @@
+{
+  "functions": [
+    "is_mergeable_anon_vma"
+  ],
+  "clock": "CLOCK_MONOTONIC",
+  "rounds": 4,
+  "samples": 4,
+  "warmups": 1,
+  "reverse_rounds": true,
+  "resident_versions": true,
+  "phases": [
+    {
+      "name": "native"
+    },
+    {
+      "name": "original",
+      "catalog": "/catalog-v0.json"
+    },
+    {
+      "name": "native"
+    },
+    {
+      "name": "proposal",
+      "catalog": "/catalog-v1.json"
+    },
+    {
+      "name": "native"
+    }
+  ],
+  "workloads": [
+    {
+      "name": "sign-small",
+      "argv": [
+        "/application",
+        "@OUTPUT@",
+        "sign-small"
+      ]
+    }
+  ],
+  "evolution": {
+    "proposal": "proposal",
+    "reference": "original",
+    "workload": "sign-small",
+    "future_jobs": 256,
+    "known_cost_file": "/known-cost-ns",
+    "minimum_gain": 0.05,
+    "minimum_win_fraction": 0.75
+  }
+}

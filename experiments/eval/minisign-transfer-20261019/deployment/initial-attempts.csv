@@ -1,0 +1,3 @@
+boot,jobs,controller_rc,recorded_observed,expected_observed,keep,future_native_jobs,guest_round_ns,scope
+counted,356,0,0,1,0,256,14030819772,"initial counted decision omittedRT_MEASURE_OBSERVED;common reader refused;both actual pilots retained andcharged,not pooled withpriced final result"
+priced,356,0,0,0,0,256,10226614758,"initial counted decision omittedRT_MEASURE_OBSERVED;common reader refused;both actual pilots retained andcharged,not pooled withpriced final result"

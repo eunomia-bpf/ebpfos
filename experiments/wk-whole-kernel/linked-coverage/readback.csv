@@ -511,6 +511,13 @@ U-entry-sites-20261019-combined,controller_errors,0
 U-entry-sites-20261019-combined,normal_restored,17
 U-entry-sites-20261019-combined,named_workload_windows,6
 U-entry-sites-20261019-combined,forced_failure_guests,0
+U-entry-spans-20261019-before,functions,17
+U-entry-spans-20261019-before,entry_byte_checks,85
+U-entry-spans-20261019-before,decoded_nonzero_targets,34
+U-entry-spans-20261019-before,controller_errors,0
+U-entry-spans-20261019-before,normal_restored,17
+U-entry-spans-20261019-before,named_workload_windows,6
+U-entry-spans-20261019-before,forced_failure_guests,0
 U-entry-storage-20261018,functions,5
 U-entry-storage-20261018,entry_byte_checks,50
 U-entry-storage-20261018,decoded_nonzero_targets,40
