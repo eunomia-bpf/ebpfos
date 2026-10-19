@@ -1,0 +1,7 @@
+function,reason,stage,errno,applied,candidate
+task_rq_unlock,missing_native_entry,native_entry,-2,False,0
+replenish_dl_new_period,not_verified_current_image,catalog,-2,False,0
+_raw_spin_rq_lock_irqsave,not_verified_current_image,catalog,-2,False,0
+move_queued_task_locked,not_verified_current_image,catalog,-2,False,0
+running_clock,not_verified_current_image,catalog,-2,False,0
+local_clock_noinstr,not_verified_current_image,catalog,-2,False,0

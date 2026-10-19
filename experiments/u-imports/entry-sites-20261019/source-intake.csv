@@ -1,0 +1,16 @@
+id,function,source,source_command,source_error
+1,task_rq_unlock,,,ambiguous configured C source recipes
+2,_raw_spin_rq_lock_irqsave,/workspaces/repository/.build/u-entry-sites-20261019/kernel-source/kernel/sched/core.c,kernel/sched/.core.o.cmd,
+3,move_queued_task_locked,/workspaces/repository/.build/u-entry-sites-20261019/kernel-source/kernel/sched/build_policy.c,kernel/sched/.build_policy.o.cmd,
+4,replenish_dl_new_period,/workspaces/repository/.build/u-entry-sites-20261019/kernel-source/kernel/sched/build_policy.c,kernel/sched/.build_policy.o.cmd,
+5,local_clock_noinstr,/workspaces/repository/.build/u-entry-sites-20261019/kernel-source/kernel/sched/build_utility.c,kernel/sched/.build_utility.o.cmd,
+6,running_clock,/workspaces/repository/.build/u-entry-sites-20261019/kernel-source/kernel/sched/build_utility.c,kernel/sched/.build_utility.o.cmd,
+7,sg_nents_for_dma,/workspaces/repository/.build/u-entry-sites-20261019/kernel-source/lib/scatterlist.c,lib/.scatterlist.o.cmd,
+8,_find_next_bit,/workspaces/repository/.build/u-entry-sites-20261019/kernel-source/lib/find_bit.c,lib/.find_bit.o.cmd,
+9,_find_next_zero_bit,/workspaces/repository/.build/u-entry-sites-20261019/kernel-source/lib/find_bit.c,lib/.find_bit.o.cmd,
+10,_find_next_or_bit,/workspaces/repository/.build/u-entry-sites-20261019/kernel-source/lib/find_bit.c,lib/.find_bit.o.cmd,
+11,_find_next_andnot_bit,/workspaces/repository/.build/u-entry-sites-20261019/kernel-source/lib/find_bit.c,lib/.find_bit.o.cmd,
+12,_find_next_and_bit,/workspaces/repository/.build/u-entry-sites-20261019/kernel-source/lib/find_bit.c,lib/.find_bit.o.cmd,
+13,_find_first_andnot_bit,/workspaces/repository/.build/u-entry-sites-20261019/kernel-source/lib/find_bit.c,lib/.find_bit.o.cmd,
+14,_find_first_and_bit,/workspaces/repository/.build/u-entry-sites-20261019/kernel-source/lib/find_bit.c,lib/.find_bit.o.cmd,
+15,_find_first_and_and_bit,/workspaces/repository/.build/u-entry-sites-20261019/kernel-source/lib/find_bit.c,lib/.find_bit.o.cmd,

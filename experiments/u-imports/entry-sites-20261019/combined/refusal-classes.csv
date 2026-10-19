@@ -1,0 +1,5 @@
+category,functions
+source:native_call_permission,2
+source:missing_native_import,2
+source:source-intake,1
+source:btf_prototype,1

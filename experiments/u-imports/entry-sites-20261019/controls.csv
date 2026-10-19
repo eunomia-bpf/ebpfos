@@ -1,0 +1,6 @@
+suite,cases,passed
+native-entry CLI/pass,35,True
+host comparisons,21092,True
+shared ledger reader,28,True
+reservation selection,4,True
+entry padding,73,True

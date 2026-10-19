@@ -1,0 +1,9 @@
+path,bytes,sha256
+.build/u-entry-sites-20261019/image-boot/vmlinux,71991416,227233ed1587f38ec35b01fe4dda9b870df0944e2fed5bed7dae443fbb7ddb23
+.build/u-entry-sites-20261019/image-boot/arch/x86/boot/bzImage,3060736,20ae7468833e3c0b56af36ee39674babcd8bbb7c0096136bc9175d0918868ae5
+.build/u-entry-sites-20261019/image-final/vmlinux.o,120916888,f88e2b611ecfc1233136da26759b336dc3b6982946a8dbea293d1545a5b55dc8
+.build/u-entry-sites-20261019/native/reserved.bc,3878124,e7d8d42eea44f08eccf7006b2e22a807729d95f26a71774af4ef11074d926257
+.build/u-entry-sites-20261019/native/original.bc,3984360,b0d044a06f625156141a9a0dae9413b5088437bdcacd4db66609a0b6ad1620a5
+.build/u-entry-sites-20261019/reserve-entry-slots,76192,63e84e39b0d7fde076e3ce9780b08287f44dcfccfe1f6b96601a286cfc3adbc4
+.build/u-entry-sites-20261019/runtime-tools/register-entry-tested,315664,a8d60bb78166bb2a1941c6208919fc54786934b827a50c8218abb1427a2d3651
+.build/u-entry-sites-20261019/compiler/driver,2630248,d837434c42cc5ed8c150d771aee025c55ecbd4196ed110e6567ccbc30badff99

@@ -1,0 +1,16 @@
+function,classification,stage,reason_class,batch,reason_extract,native_entry_status,native_obligations,currently_linked
+task_rq_unlock,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
+_raw_spin_rq_lock_irqsave,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
+move_queued_task_locked,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
+replenish_dl_new_period,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
+local_clock_noinstr,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
+running_clock,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
+sg_nents_for_dma,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,0
+_find_next_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+_find_next_zero_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+_find_next_or_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+_find_next_andnot_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+_find_next_and_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+_find_first_andnot_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+_find_first_and_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+_find_first_and_and_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0

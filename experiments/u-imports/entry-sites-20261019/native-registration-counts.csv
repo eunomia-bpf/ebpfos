@@ -1,0 +1,4 @@
+image,native_id_set_count,symbol_address,file_offset
+/workspaces/canonical/u-storage-declarations-20261019/after/vmlinux,71,0xffffffff81a0a684,12625540
+/workspaces/canonical/u-entry-registers-20261019/image/vmlinux,133,0xffffffff81a0f684,12646020
+.build/u-entry-sites-20261019/image-boot/vmlinux,71,0xffffffff81a3b684,12826244
