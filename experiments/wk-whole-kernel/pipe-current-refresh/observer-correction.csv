@@ -1,0 +1,6 @@
+metric,before,after,compiler_calls,KVM_calls
+ranked_callees,599,1,0,0
+compiled,40,40,0,0
+own_body_admitted,11,11,0,0
+complete_load_admitted,9,9,0,0
+closure_complete,2,2,0,0

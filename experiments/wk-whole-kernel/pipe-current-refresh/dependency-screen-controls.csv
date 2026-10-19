@@ -1,0 +1,2 @@
+host_tests,passed,failed,real_BPF_objects_replayed,observed_missing_body_callers,new_KVM_calls,scope
+11,11,0,40,2,0,host metadata screen; real prior KVM libbpf failures retained; no bytecode/verifier change

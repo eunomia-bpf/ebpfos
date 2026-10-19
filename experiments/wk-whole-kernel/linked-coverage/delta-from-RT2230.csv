@@ -277,7 +277,7 @@ addition,amd_pmu_brs_sched_task,False,False,False,RT-gap-reserved-01,former RT22
 addition,amd_pmu_disable_all,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,amd_pmu_enable_all,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,amd_pmu_enable_event,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
-addition,amd_pmu_lbr_hw_config,False,False,False,V-ENTRY-EXACT-STATE-20261019-runtime;WK-open-entry-wave,former RT2230 headline
+addition,amd_pmu_lbr_hw_config,False,False,False,V-ENTRY-EXACT-STATE-20261019-runtime;V-ENTRY-LOOP-BOUNDS-20261019-runtime;WK-open-entry-wave,former RT2230 headline
 addition,amd_pmu_lbr_sched_task,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,amd_pmu_limit_period,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,amd_pmu_test_overflow_topbit,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
@@ -863,6 +863,7 @@ addition,lock_device_hotplug,False,False,False,RT-gap-batch-04,former RT2230 hea
 addition,lock_device_hotplug_sysfs,False,False,False,RT-gap-batch-04,former RT2230 headline
 addition,lock_vector_lock,False,False,False,RT-gap-batch-04,former RT2230 headline
 addition,lockref_mark_dead,False,False,False,RT-gap-reserved-02,former RT2230 headline
+addition,lookup_one_common,False,True,False,V-ENTRY-PROTOTYPES-20261019-after,former RT2230 headline
 addition,lru_add_drain_all,False,False,False,RT-batch-38;WK-ready-mm,former RT2230 headline
 addition,lru_add_drain_per_cpu,False,False,False,RT-batch-38;WK-ready-mm,former RT2230 headline
 addition,lru_cache_disable,False,False,False,RT-batch-38;WK-ready-mm,former RT2230 headline
@@ -1218,6 +1219,7 @@ addition,sha224,False,False,False,P-binding-latest-20261018;RT-named-guest-throu
 addition,sha224_final,False,False,False,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,sha256,False,False,False,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,sha256_final,False,False,False,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
+addition,shmem_create,False,False,False,V-ENTRY-PROTOTYPES-20261019-after,former RT2230 headline
 addition,shmem_mapping,False,False,False,RT-batch-38;WK-ready-mm,former RT2230 headline
 addition,shmem_match,False,False,False,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback,former RT2230 headline
 addition,shmem_show_options,False,False,False,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
@@ -1230,6 +1232,7 @@ addition,simple_offset_destroy,False,True,False,WK-ready-entry-round4,former RT2
 addition,simple_offset_init,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,simple_open,False,True,False,P-entry-rest-20261019,former RT2230 headline
 addition,simple_rmdir,False,True,False,P-live-prototype-bulk-20261018,former RT2230 headline
+addition,simple_setattr,False,True,True,V-ENTRY-PROTOTYPES-20261019-after,former RT2230 headline
 addition,simple_statfs,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,simple_transaction_release,False,True,False,P-entry-rest-20261019,former RT2230 headline
 addition,slub_cpu_dead,False,False,False,RT-batch-38;WK-ready-entry-round3,former RT2230 headline
@@ -1374,7 +1377,7 @@ addition,tty_lock_slave,False,False,False,RT-batch-38,former RT2230 headline
 addition,tty_port_link_wq,False,False,False,P-pointer-transport-entry-20261019,former RT2230 headline
 addition,tty_port_shutdown,False,False,False,RT-batch-38,former RT2230 headline
 addition,tty_set_termios_ldisc,False,False,False,RT-batch-38,former RT2230 headline
-addition,tty_termios_encode_baud_rate,False,False,False,P-entry-pointee-20261018;P-entry-tags-20261018;P-entry-writer-20261018;RT-named-entry-contract-20261018-01-data,former RT2230 headline
+addition,tty_termios_encode_baud_rate,False,False,False,P-entry-pointee-20261018;P-entry-tags-20261018;P-entry-writer-20261018;RT-named-entry-contract-20261018-01-data;V-ENTRY-LOOP-BOUNDS-20261019-runtime,former RT2230 headline
 addition,tty_throttle_safe,False,False,False,RT-batch-38,former RT2230 headline
 addition,tty_unlock,False,False,False,RT-batch-38,former RT2230 headline
 addition,tty_unlock_slave,False,False,False,RT-batch-38,former RT2230 headline

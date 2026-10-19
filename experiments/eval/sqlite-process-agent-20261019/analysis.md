@@ -1,4 +1,4 @@
-# Packaged per-process SQLite: deployment decision pending
+# Packaged per-process SQLite: three priced decisions complete
 
 Raw:`results/wk-sqlite-process-agent-20261019T135043Z/`. The fixed [plan](plan.json) reuses RT's real source-derived mmap versions through the public runtime. An agent offers eager mapping to the scan group andunchanged mapping to the lookup group;native Linux andall uniform policies are priced before a keep/rollback decision and10,000 actual future job pairs. Three probe-free native/compiled pairs andone separate counted pilot are predeclared. No new source target orlinked name isclaimed.
 

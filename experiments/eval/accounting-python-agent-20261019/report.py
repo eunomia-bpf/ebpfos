@@ -124,6 +124,9 @@ def readback(raw, out, *, publish=True):
     paragraph+='\nNo additional target or linked name is credited. CLOCK_MONOTONIC prices include interpreter allocation and full-vector validation; ordinary and API walls do not isolate binding or whole-machine pause. Primary futures are observed deployment choices, not matched counterfactual savings.\n<!-- END ACTUAL INTERPRETER READBACK -->\n'
     with (locked(ROOT) if publish else nullcontext(None)) as phase:
         path=out/'analysis.md'; text=path.read_text()
+        if len(prices)==3:
+            text=text.replace('Preparation only; no application benefit or keep is claimed.',
+                              'All three priced copies are complete; the actual decisions, costs and future choices are reported below.')
         a,b='<!-- ACTUAL INTERPRETER READBACK -->','<!-- END ACTUAL INTERPRETER READBACK -->'
         if a in text:
             before,rest=text.split(a,1); _,after=rest.split(b,1); text=before.rstrip()+paragraph+after

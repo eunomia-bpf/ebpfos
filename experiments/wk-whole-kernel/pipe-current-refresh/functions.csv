@@ -1,0 +1,45 @@
+function,compiled,own_body_verdict,own_body_admitted,complete_load_admitted,closure_complete,cause,instruction,load_first_stop,load_instruction,owner,dependency_status,new_linked_names
+__do_pipe_flags,True,rejected,False,False,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,66,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",66,V,,0
+__initstub__kmod_pipe__467_1552_init_pipe_fs5,True,admitted,True,False,False,admitted,,R1 must be referenced or trusted,18,,,0
+__x64_sys_pipe,True,not_checked,False,False,False,dependency not compiled,,libbpf: failed to find BTF for extern 'do_pipe2' [23] section: -2,,U,dependency not compiled,0
+__x64_sys_pipe2,True,not_checked,False,False,False,dependency not compiled,,libbpf: failed to find BTF for extern 'do_pipe2' [23] section: -2,,U,dependency not compiled,0
+account_pipe_buffers,True,admitted,True,True,False,admitted,,,,,,0
+alloc_pipe_info,True,rejected,False,False,False,other: pointer store: destination is not writable,17,pointer store: destination is not writable,17,V,,0
+anon_pipe_buf_release,True,rejected,False,False,False,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",10,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",10,V,,0
+anon_pipe_buf_try_steal,True,rejected,False,False,False,pointer_provenance: # invalid mem access 'scalar',26,R1 invalid mem access 'scalar',26,V,,0
+anon_pipe_put_page,True,rejected,False,False,False,pointer_provenance: # invalid mem access 'scalar',18,R4 invalid mem access 'scalar',18,V,,0
+anon_pipe_read,True,rejected,False,False,False,other: # cannot write into rdonly_untrusted_mem,30,R1 cannot write into rdonly_untrusted_mem,30,V,,0
+anon_pipe_write,True,rejected,False,False,False,other: # cannot write into rdonly_untrusted_mem,30,R1 cannot write into rdonly_untrusted_mem,30,V,,0
+create_pipe_files,True,rejected,False,False,False,ownership: # must be referenced or trusted,17,R1 must be referenced or trusted,17,U,,0
+do_pipe2,False,not_compiled,False,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,U,,0
+do_pipe_flags,True,rejected,False,False,False,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",13,"invalid access to memory, mem_size=4 off=0 size=8",13,V,,0
+do_proc_uint_conv_pipe_maxsz,True,admitted,True,True,False,admitted,,,,,,0
+fifo_open,True,rejected,False,False,False,other: pointer store: destination is not writable,45,pointer store: destination is not writable,45,V,,0
+fifo_pipe_read,True,rejected,False,False,False,"other: # type=mem_or_null expected=ptr_, trusted_ptr_, rcu_ptr_",7,"R1 type=mem_or_null expected=ptr_, trusted_ptr_, rcu_ptr_",7,V,,0
+fifo_pipe_write,True,rejected,False,False,False,"other: # type=mem_or_null expected=ptr_, trusted_ptr_, rcu_ptr_",8,"R1 type=mem_or_null expected=ptr_, trusted_ptr_, rcu_ptr_",8,V,,0
+free_pipe_info,True,rejected,False,False,False,other: pointer store: destination is not writable,16,pointer store: destination is not writable,16,V,,0
+generic_pipe_buf_get,True,rejected,False,False,False,pointer_provenance: # invalid mem access 'scalar',24,R6 invalid mem access 'scalar',24,V,,0
+generic_pipe_buf_release,True,rejected,False,False,False,pointer_provenance: # invalid mem access 'scalar',26,R1 invalid mem access 'scalar',26,V,,0
+generic_pipe_buf_try_steal,True,rejected,False,False,False,pointer_provenance: # invalid mem access 'scalar',26,R1 invalid mem access 'scalar',26,V,,0
+get_pipe_info,True,admitted,True,True,False,admitted,,,,,,0
+init_pipe_fs,True,rejected,False,False,False,ownership: # must be referenced or trusted,18,R1 must be referenced or trusted,16,U,,0
+pipe_double_lock,True,admitted,True,True,False,admitted,,,,,,0
+pipe_fasync,False,not_compiled,False,False,False,native-boundary: outside original function lacks a checked native binding,,,,P,,0
+pipe_fcntl,True,rejected,False,False,False,memory_alignment: misaligned access off (#; #)+# size #,28,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,28,V,,0
+pipe_ioctl,True,rejected,False,False,False,memory_alignment: misaligned access off (#; #)+# size #,88,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,88,V,,0
+pipe_is_unprivileged_user,True,rejected,False,False,False,ownership: # must be referenced or trusted,14,R1 must be referenced or trusted,14,U,,0
+pipe_lock,True,admitted,True,True,False,admitted,,,,,,0
+pipe_poll,False,not_compiled,False,False,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,,SC,,0
+pipe_release,True,rejected,False,False,False,memory_alignment: misaligned access off (#; #)+# size #,38,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,38,V,,0
+pipe_resize_ring,True,rejected,False,False,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,166,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",166,V,,0
+pipe_unlock,True,admitted,True,True,False,admitted,,,,,,0
+pipe_wait_readable,True,rejected,False,False,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar",44,V,,0
+pipe_wait_writable,True,rejected,False,False,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar",47,V,,0
+pipefs_dname,True,rejected,False,False,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,"arg#3 pointer type STRUCT __va_list_tag must point to scalar, or struct with scalar",41,V,,0
+pipefs_init_fs_context,True,rejected,False,False,False,other: cannot access ptr member alloc_inode with moff # in struct super_operations with off # siz,11,cannot access ptr member alloc_inode with moff 0 in struct super_operations with off 0 size 1,11,V,,0
+proc_dopipe_max_size,False,not_compiled,False,False,False,native-boundary: outside original function lacks a checked native binding,,,,P,,0
+put_pipe_info,True,admitted,True,False,False,admitted,,pointer store: destination is not writable,62,,,0
+round_pipe_size,True,admitted,True,True,False,admitted,,,,,,0
+too_many_pipe_buffers_hard,True,admitted,True,True,True,admitted,,,,,,0
+too_many_pipe_buffers_soft,True,admitted,True,True,True,admitted,,,,,,0
+wait_for_partner,True,rejected,False,False,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar",42,V,,0

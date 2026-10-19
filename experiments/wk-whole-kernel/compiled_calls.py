@@ -4,10 +4,45 @@ import gzip
 import hashlib
 import io
 import json
+import struct
 from pathlib import Path
 import tempfile
 
 from retention import RawDirectory
+
+
+def unresolved_direct_calls(obj):
+    """Read executable BPF call relocations, excluding event-entry metadata."""
+    if obj[:6] != b'\x7fELF\x02\x01':
+        raise ValueError('expected little-endian ELF64 BPF object')
+    header = struct.unpack_from('<16sHHIQQQIHHHHHH', obj)
+    if header[1:3] != (1, 247) or header[11] != 64:
+        raise ValueError('expected relocatable BPF section table')
+    sections = [struct.unpack_from('<IIQQQQIIQQ', obj, header[6]+i*64)
+                for i in range(header[12])]
+    targets = set()
+    for rel in sections:
+        if rel[1] not in (4, 9):  # SHT_RELA / SHT_REL
+            continue
+        code, symbols = sections[rel[7]], sections[rel[6]]
+        if not code[2] & 4:  # SHF_EXECINSTR
+            continue
+        strings = sections[symbols[6]]
+        if rel[9] not in (16, 24) or symbols[9] != 24:
+            raise ValueError('invalid BPF relocation/symbol entry size')
+        for at in range(rel[4], rel[4]+rel[5], rel[9]):
+            offset, info = struct.unpack_from('<QQ', obj, at)
+            if info & 0xffffffff != 10:  # R_BPF_64_32
+                continue
+            if offset+8 > code[5] or obj[code[4]+offset] != 0x85:
+                raise ValueError('call relocation does not name a BPF call')
+            name, _, _, defined, _, _ = struct.unpack_from(
+                '<IBBHQQ', obj, symbols[4]+(info >> 32)*24)
+            if defined:
+                continue
+            start = strings[4]+name
+            targets.add(obj[start:obj.index(b'\0', start)].decode())
+    return targets
 
 
 def join(inventory, calls, native_calls=None):
@@ -34,12 +69,14 @@ def refuse_missing_calls(inventory, rows, calls, object_bytes):
         if not missing:
             continue
         obj = object_bytes(index)
-        # The frozen call reader also records hardware event-entry obligations.
-        # Those do not necessarily stop BPF_PROG_LOAD. Keep this conservative:
-        # a source exception dependency may block closure after body admission.
-        # A .ksyms import may instead bind to a registered native prototype.
+        # Event-entry metadata alone does not stop BPF_PROG_LOAD, but the same
+        # object may also contain a genuine unresolved source call. Native
+        # edges were already excluded by the per-caller native contract above.
         if b'.ebpfos.exceptions\0' in obj or b'.ksyms\0' in obj:
-            continue
+            direct = unresolved_direct_calls(obj)
+            missing = [name for name in missing if name in direct]
+            if not missing:
+                continue
         row.update(verification='dependency_not_compiled', own_body_verdict='not_checked',
                    dependency_status='dependency not compiled', verifier_class='uncompiled_callee',
                    verifier_message='', stock_verifier_attempted=False,

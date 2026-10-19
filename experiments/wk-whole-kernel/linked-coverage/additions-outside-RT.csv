@@ -231,7 +231,7 @@ amd_pmu_brs_sched_task,251,kernel-src/arch/x86/events/amd/../perf_event.h,False,
 amd_pmu_disable_all,262,kernel-src/arch/x86/events/amd/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 amd_pmu_enable_all,263,kernel-src/arch/x86/events/amd/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 amd_pmu_enable_event,264,kernel-src/arch/x86/events/amd/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-amd_pmu_lbr_hw_config,286,kernel-src/arch/x86/events/amd/lbr.c,False,False,False,other module,V-ENTRY-EXACT-STATE-20261019-runtime;WK-open-entry-wave
+amd_pmu_lbr_hw_config,286,kernel-src/arch/x86/events/amd/lbr.c,False,False,False,other module,V-ENTRY-EXACT-STATE-20261019-runtime;V-ENTRY-LOOP-BOUNDS-20261019-runtime;WK-open-entry-wave
 amd_pmu_lbr_sched_task,290,kernel-src/arch/x86/events/amd/lbr.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 amd_pmu_v2_disable_all,242,kernel-src/arch/x86/events/amd/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 amd_pstate_set_driver,20003,kernel-src/drivers/cpufreq/amd-pstate.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -716,6 +716,7 @@ lock_device_hotplug,18640,kernel-src/drivers/base/core.c,False,False,False,other
 lock_device_hotplug_sysfs,18492,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-04
 lock_vector_lock,2103,kernel-src/arch/x86/kernel/apic/vector.c,False,False,False,other module,RT-gap-batch-04
 lockref_mark_dead,15098,kernel-src/lib/lockref.c,False,False,False,other module,RT-gap-reserved-02
+lookup_one_common,13184,kernel-src/fs/namei.c,False,True,False,other module,V-ENTRY-PROTOTYPES-20261019-after
 lruvec_lru_size,11353,kernel-src/mm/vmscan.c,False,False,False,other module,U-entry-address-words-20261019-after;U-entry-address-words-20261019-combined;U-entry-sites-20261019-combined;U-entry-spans-20261019-after;U-entry-spans-20261019-before
 m_stop,13768,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
 make_vfsgid,14351,kernel-src/fs/mnt_idmapping.c,False,True,False,other module,P-integer-record-entry-20261019;P-record-results-20261018
@@ -991,6 +992,7 @@ sha224,15468,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-bin
 sha224_final,15467,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 sha256,15465,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 sha256_final,15464,kernel-src/lib/crypto/sha256.c,False,False,False,other module,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
+shmem_create,11414,kernel-src/mm/shmem.c,False,False,False,other module,V-ENTRY-PROTOTYPES-20261019-after
 shmem_match,11458,kernel-src/mm/shmem.c,False,False,False,other module,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback
 shmem_show_options,11454,kernel-src/mm/shmem.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 shrinker_register,11370,kernel-src/mm/shrinker.c,False,False,False,other module,P-variadic-bulk-20261018
@@ -1001,6 +1003,7 @@ simple_offset_destroy,13960,kernel-src/fs/libfs.c,False,True,False,other module,
 simple_offset_init,13955,kernel-src/fs/libfs.c,False,True,False,other module,WK-ready-entry-round4
 simple_open,13913,kernel-src/fs/libfs.c,False,True,False,other module,P-entry-rest-20261019
 simple_rmdir,13901,kernel-src/fs/libfs.c,False,True,False,other module,P-live-prototype-bulk-20261018
+simple_setattr,13900,kernel-src/fs/libfs.c,False,True,True,other module,V-ENTRY-PROTOTYPES-20261019-after
 simple_statfs,13898,kernel-src/fs/libfs.c,False,True,False,other module,WK-ready-entry-round4
 simple_transaction_release,13893,kernel-src/fs/libfs.c,False,True,False,other module,P-entry-rest-20261019
 smp_kick_mwait_play_dead,1943,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -1118,7 +1121,7 @@ tsx_disable,1702,kernel-src/arch/x86/kernel/cpu/tsx.c,False,False,False,other mo
 tsx_enable,1703,kernel-src/arch/x86/kernel/cpu/tsx.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data
 tty_hung_up_p,17644,kernel-src/drivers/tty/tty_io.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data-logical
 tty_port_link_wq,17784,kernel-src/drivers/tty/tty_port.c,False,False,False,other module,P-pointer-transport-entry-20261019
-tty_termios_encode_baud_rate,17817,kernel-src/drivers/tty/tty_baudrate.c,False,False,False,other module,P-entry-pointee-20261018;P-entry-tags-20261018;P-entry-writer-20261018;RT-named-entry-contract-20261018-01-data
+tty_termios_encode_baud_rate,17817,kernel-src/drivers/tty/tty_baudrate.c,False,False,False,other module,P-entry-pointee-20261018;P-entry-tags-20261018;P-entry-writer-20261018;RT-named-entry-contract-20261018-01-data;V-ENTRY-LOOP-BOUNDS-20261019-runtime
 uart_add_one_port,18234,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,other module,RT-gap-batch-06
 uart_change_port,18174,kernel-src/drivers/tty/serial/serial_core.c,False,False,False,other module,RT-gap-batch-06
 uart_read_and_validate_port_properties,18233,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,other module,RT-gap-batch-06

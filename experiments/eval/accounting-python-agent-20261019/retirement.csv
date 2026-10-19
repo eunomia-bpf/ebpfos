@@ -1,0 +1,3 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-accounting-python-20261019T162343Z,finished rebuildable scratch; execution analysis andall30 primary/control CSV parts pushed686f8a67d; raw retained forpending metadata,2549,38506496,"allocated path bytes,not unique storage or net reclamation"
+results/wk-accounting-python-20261019T162343Z,finished scoped interpreter study; exact analysis/key CSV/source pushed; no active readers,22933,126226432,"allocated path bytes,not unique storage or net reclamation"

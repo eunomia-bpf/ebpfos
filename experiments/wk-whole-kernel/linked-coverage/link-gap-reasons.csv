@@ -8,9 +8,9 @@ entry_check,emit: native_register_limit,43
 entry_check,native-entry: emitted_native_contract_argument_2,42
 entry_check,native-entry: emitted_native_contract_result,32
 entry_check,emit: native_omits_used_formal,30
-entry_check,emit: logical_argument_layout,28
 entry_check,emit: poison_control,28
 entry_check,replacement_result_not_scalar_or_void,28
+entry_check,emit: logical_argument_layout,25
 entry_check,emit: source_prototype_layout,25
 entry_check,native-entry: emitted_native_contract_argument_1,15
 entry_check,native-text-variants: 1,15

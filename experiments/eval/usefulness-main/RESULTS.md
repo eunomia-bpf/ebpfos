@@ -51,7 +51,7 @@ Costs use their actual scopes. The memory round decision charges proposal compil
 
 <!-- WK BROAD COST INTAKE -->
 
-U's [published broad cost study](../overhead/scale-analysis.md) answers a wider part of RQ2: **191/266 functions have common observed body classes without suspension**, with 196 functions sampled and 207 active bindings across separate images/sets. 2 additional functions have matched suspended wall spans, kept separate. Its 68 primary/diagnostic KVM boots pass 1116 workload windows; these are U's executions, not additional WK runs or new linked names. The newest probe-free workload ratios are files 1.038–1.392×, pipes 1.102–1.243×, process creation 1.138–1.237× and BusyBox 1.004–1.053× native. [Intake of coverage and each ordinary workload/copy](overhead-intake.csv).
+U's [published broad cost study](../overhead/scale-analysis.md) now retains **196/266 common observed body classes without suspension**, 200 sampled functions and 207 active bindings in the frozen scope. The current 274-name scope has **198 body comparisons, 202 sampled functions and 209 active bindings** across separate images/sets; two further names have suspended wall spans. Its 116 comparison/diagnostic KVM boots pass 1,956 workload windows; these are U's executions, not additional WK runs or new linked names. Current [small count intake](overhead-current-intake.csv) pins `f1ecc7805`; the [earlier workload/copy intake](overhead-intake.csv) remains historical. Probe-free workload ratios are files 1.038–1.392×, pipes 1.102–1.243×, process creation 1.138–1.237× and BusyBox 1.004–1.053× native. Body spans and binding cost remain distinct.
 
 Observed body spans exclude the entry binding jump and include tracing disturbance; ordinary workload ratios include complete application/kernel work. Joins match scalar inputs and pointer NULL state, not all mutable object contents or allocation histories. These are descriptive prices,not a causal compiler tax,isolated binding cost or application optimization. They do not replace the memory/accounting matched loop costs or the agent keep/rollback decisions. RQ2 remains incomplete.
 
@@ -106,3 +106,11 @@ Matched ordinary 512-call loops measure proposal/native 0.422–0.435×; warm co
 Measured setup plus all complete KVM/control/future/export rounds totals 665.572s as a lower bound; [study costs](../accounting-python-agent-20261019/study-costs.csv) separate this from guest qualification and decision charge. Untimed authoring/reader repairs and historical construction remain excluded.
 
 <!-- END WK INTERPRETER ACCOUNTING -->
+
+<!-- WK APPLICATION PRICES FIGURE -->
+
+![Application speedups, fixed consistency gates and deployment costs](application-prices.svg)
+
+[All six prices and scope](application-price-figure.md), [small data extract](application-price-figure.csv), [plot source](application_prices.py). Each study retains its own clock, conservative decision reference and fixed future horizon. All three copies of both workloads roll back; projected savings remain distinct from measured charge. This export adds no execution.
+
+<!-- END WK APPLICATION PRICES FIGURE -->

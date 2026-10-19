@@ -56,10 +56,11 @@ class MissingCalls(unittest.TestCase):
         self.assertEqual(self.screen(), [])
         self.assertEqual(self.screen(targets=('external',)), [])
 
-    def test_exception_and_native_import_objects_keep_load_path(self):
+    def test_invalid_elf_markers_do_not_supply_call_evidence(self):
         for marker in (b'.ebpfos.exceptions\0', b'.ksyms\0'):
             with self.subTest(marker=marker):
-                self.assertEqual(self.screen(obj=b'ELF'+marker), [])
+                with self.assertRaises(ValueError):
+                    self.screen(obj=b'ELF'+marker)
                 self.assertEqual(self.rows[0]['verification'], 'pending')
 
     def test_terminal_state_is_not_overwritten(self):
@@ -105,6 +106,37 @@ class EmittedObjects(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
+
+    def test_real_call_survives_event_metadata_but_event_only_keeps_load(self):
+        for direct in (False, True):
+            with self.subTest(direct=direct), tempfile.TemporaryDirectory(dir=self.root) as folder:
+                work=Path(folder);source=work/'events.c';obj=work/'events.o'
+                source.write_text('extern int missing(int);\n'
+                    'const char events[] __attribute__((section(".ebpfos.exceptions"),used))="missing\\n";\n'
+                    'int caller(int x) { return '+('missing(x)' if direct else 'x')+'; }\n')
+                subprocess.run(['clang-18','-target','bpf','-O2','-g','-c',source,'-o',obj],check=True)
+                manifest=work/'objects.tsv';table=work/'calls.tsv'
+                manifest.write_text('0\tevents.o\n')
+                subprocess.run([self.build/'compiled-calls',manifest,table],check=True)
+                with table.open() as stream:
+                    records=list(csv.DictReader(stream,delimiter='\t'))
+                self.assertEqual(records,[dict(id='0',callees='missing',native_callees='')])
+                self.setUp()
+                refused=refuse_missing_calls(self.inventory,self.rows,{0:{'missing'}},lambda index:obj.read_bytes())
+                self.assertEqual(len(refused),int(direct))
+                self.assertEqual(self.rows[0]['verification'],'dependency_not_compiled' if direct else 'pending')
+
+    def test_unrelated_ksym_import_does_not_hide_missing_ordinary_call(self):
+        with tempfile.TemporaryDirectory(dir=self.root) as folder:
+            work=Path(folder);source=work/'mixed.c';obj=work/'mixed.o'
+            source.write_text('extern int missing(int);\n'
+                'extern int native(int) __attribute__((section(".ksyms")));\n'
+                'int caller(int x) { return missing(x)+native(x); }\n')
+            subprocess.run(['clang-18','-target','bpf','-O2','-g','-c',source,'-o',obj],check=True)
+            self.setUp()
+            self.inventory[0]['native_callees']='native'
+            refused=refuse_missing_calls(self.inventory,self.rows,{0:{'missing','native'}},lambda index:obj.read_bytes())
+            self.assertEqual(refused[0]['callees'],['missing'])
 
     def test_actual_kfunc_edge_keeps_ordinary_same_name_source_body(self):
         from native_dependencies import available_compiled_members

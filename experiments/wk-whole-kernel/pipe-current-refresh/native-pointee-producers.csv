@@ -1,0 +1,7 @@
+function,load_id,archive,native_callee,argument,instruction,producer_class,argument_register_state,actual_diagnostic,new_compiler_calls,new_KVM_calls
+__do_pipe_flags,11156,0.tar.gz,fput,0,66,scalar where kernel object pointer is required,66: R1=scalar(umin=1) R6=mem(sz=8) R10=fp0 fp-8=mmmmpppp,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",0,0
+pipe_resize_ring,11163,0.tar.gz,kfree,0,166,scalar where kernel object pointer is required,166: frame2: R1=scalar(umin=1) R10=fp0 fp-104=fp[0]-168 cb,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",0,0
+pipe_wait_readable,11160,0.tar.gz,prepare_to_wait_event,1,44,stack wait_queue_entry,41: (07) r2 += -40                    ; R2=fp-40,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar",0,0
+pipe_wait_writable,11161,0.tar.gz,prepare_to_wait_event,1,47,stack wait_queue_entry,44: (07) r2 += -40                    ; R2=fp-40,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar",0,0
+pipefs_dname,11134,0.tar.gz,__ebpfos_native_string_2_vsnprintf,3,41,stack __va_list_tag,37: (07) r4 += -32                    ; R4=fp-32,"arg#3 pointer type STRUCT __va_list_tag must point to scalar, or struct with scalar",0,0
+wait_for_partner,11151,0.tar.gz,prepare_to_wait,1,42,stack wait_queue_entry,39: (07) r2 += -40                    ; R2=fp-40,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar",0,0

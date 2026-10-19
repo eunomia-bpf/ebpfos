@@ -1,0 +1,2 @@
+callee,functions_blocked,blocked_roots,compiled,first_stop,scope
+do_pipe2,2,__x64_sys_pipe;__x64_sys_pipe2,False,LLVM ERROR: live Linux allocation lacks real kernel storage,observed unresolved load symbol with uncompiled real source body; excludes source reach

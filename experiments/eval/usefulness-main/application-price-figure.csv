@@ -1,0 +1,7 @@
+application,copy,native_gain_percent,qualifying_wins,samples,keep,future_horizon,horizon_unit,charged_seconds,projected_credit_seconds,source
+CPython credential client,priced,14.230466404389809,31,32,0,1024,jobs,69.728033421,9.25186,experiments/eval/accounting-python-agent-20261019/application-summary.csv
+CPython credential client,priced-2,15.778700938211898,29,32,0,1024,jobs,67.204488702,10.3903,experiments/eval/accounting-python-agent-20261019/application-summary.csv
+CPython credential client,priced-3,12.592217195256872,31,32,0,1024,jobs,66.109332278,8.06608,experiments/eval/accounting-python-agent-20261019/application-summary.csv
+Packaged SQLite CLI pair,priced-1,6.9527270322105705,22,32,0,10000,pairs,249.027048123,23.47652,experiments/eval/sqlite-process-agent-20261019/main-intake.csv
+Packaged SQLite CLI pair,priced-2,6.753936325296451,18,32,0,10000,pairs,251.041283242,21.67268,experiments/eval/sqlite-process-agent-20261019/main-intake.csv
+Packaged SQLite CLI pair,priced-3,9.212814602574792,22,32,0,10000,pairs,248.446400794,28.90453,experiments/eval/sqlite-process-agent-20261019/main-intake.csv

@@ -61,6 +61,14 @@ def main():
                 future_jobs=1024,charged_seconds=r['charged_seconds'],projected_credit_seconds=r['projected_credit_seconds'],
                 scope='full packaged-interpreter provided-client job;native gain '+r['native_gain_percent']+'%;failed counter bootstrap charged;not new source target/name ornet profit',source=source))
         table(MAIN,'results',existing)
+        questions=table_rows(MAIN,'research-questions')
+        tag=' CPython accounting transfer:'
+        for row in questions:
+            if row['question'] in {'usefulness without hooks','agent evolution'}:
+                row['answer']=row['answer'].split(tag)[0]+tag+statement
+                limitation=' Provided interpreter client; existing source variant/name; no profitable keep or per-process necessity claim.'
+                row['limit']=row['limit'].split(limitation)[0]+limitation
+        table(MAIN,'research-questions',questions)
         status=ROOT/'experiments/wk-whole-kernel/STATUS.md'; lines=status.read_text().splitlines()
         for i,line in enumerate(lines):
             if line.startswith('**Main usefulness:**'):
@@ -74,7 +82,7 @@ def main():
             if not line.endswith(' |'):line+=' |'
             line=line[:-2]+tag+statement+' [Data](../experiments/eval/accounting-python-agent-20261019/analysis.md). |'
             lines[i]=line;path.write_text('\n'.join(lines)+'\n');row_edits[str(path.relative_to(ROOT))]=(prefix,line)
-        paths=[MAIN/'RESULTS.md',MAIN/'results.csv',status,Path(__file__)]+[
+        paths=[MAIN/'RESULTS.md',MAIN/'results.csv',MAIN/'research-questions.csv',status,Path(__file__)]+[
             p for p in HERE.rglob('*') if p.is_file() and p.suffix in {'.py','.csv','.md','.json'}]
         submit_locked(ROOT,phase,paths,note='WK completes measured interpreter accounting transfer. '+statement+' Fixed gates/negative controls retained;provided client,0newsource targets/names;ordinary/API scope distinct.')
     if '--publish' in sys.argv:

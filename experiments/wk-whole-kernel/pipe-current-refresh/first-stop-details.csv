@@ -1,0 +1,34 @@
+function,normalized_cause,compiler_stage,compiler_message,verifier_message
+__do_pipe_flags,btf_prototype: native argument pointee must be scalar or a scalar-only struct,compiled,,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar"
+__x64_sys_pipe,dependency not compiled,compiled,,libbpf: failed to find BTF for extern 'do_pipe2' [23] section: -2
+__x64_sys_pipe2,dependency not compiled,compiled,,libbpf: failed to find BTF for extern 'do_pipe2' [23] section: -2
+alloc_pipe_info,other: pointer store: destination is not writable,compiled,,pointer store: destination is not writable
+anon_pipe_buf_release,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",compiled,,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+anon_pipe_buf_try_steal,pointer_provenance: # invalid mem access 'scalar',compiled,,R1 invalid mem access 'scalar'
+anon_pipe_put_page,pointer_provenance: # invalid mem access 'scalar',compiled,,R4 invalid mem access 'scalar'
+anon_pipe_read,other: # cannot write into rdonly_untrusted_mem,compiled,,R1 cannot write into rdonly_untrusted_mem
+anon_pipe_write,other: # cannot write into rdonly_untrusted_mem,compiled,,R1 cannot write into rdonly_untrusted_mem
+create_pipe_files,ownership: # must be referenced or trusted,compiled,,R1 must be referenced or trusted
+do_pipe2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,
+do_pipe_flags,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",compiled,,"invalid access to memory, mem_size=4 off=0 size=8"
+fifo_open,other: pointer store: destination is not writable,compiled,,pointer store: destination is not writable
+fifo_pipe_read,"other: # type=mem_or_null expected=ptr_, trusted_ptr_, rcu_ptr_",compiled,,"R1 type=mem_or_null expected=ptr_, trusted_ptr_, rcu_ptr_"
+fifo_pipe_write,"other: # type=mem_or_null expected=ptr_, trusted_ptr_, rcu_ptr_",compiled,,"R1 type=mem_or_null expected=ptr_, trusted_ptr_, rcu_ptr_"
+free_pipe_info,other: pointer store: destination is not writable,compiled,,pointer store: destination is not writable
+generic_pipe_buf_get,pointer_provenance: # invalid mem access 'scalar',compiled,,R6 invalid mem access 'scalar'
+generic_pipe_buf_release,pointer_provenance: # invalid mem access 'scalar',compiled,,R1 invalid mem access 'scalar'
+generic_pipe_buf_try_steal,pointer_provenance: # invalid mem access 'scalar',compiled,,R1 invalid mem access 'scalar'
+init_pipe_fs,ownership: # must be referenced or trusted,compiled,,R1 must be referenced or trusted
+pipe_fasync,native-boundary: outside original function lacks a checked native binding,native-boundary,"outside original functions cannot become BPF support: fasync_helper, fasync_remove_entry",
+pipe_fcntl,memory_alignment: misaligned access off (#; #)+# size #,compiled,,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+pipe_ioctl,memory_alignment: misaligned access off (#; #)+# size #,compiled,,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+pipe_is_unprivileged_user,ownership: # must be referenced or trusted,compiled,,R1 must be referenced or trusted
+pipe_poll,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,
+pipe_release,memory_alignment: misaligned access off (#; #)+# size #,compiled,,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+pipe_resize_ring,btf_prototype: native argument pointee must be scalar or a scalar-only struct,compiled,,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+pipe_wait_readable,btf_prototype: native argument pointee must be scalar or a scalar-only struct,compiled,,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar"
+pipe_wait_writable,btf_prototype: native argument pointee must be scalar or a scalar-only struct,compiled,,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar"
+pipefs_dname,btf_prototype: native argument pointee must be scalar or a scalar-only struct,compiled,,"arg#3 pointer type STRUCT __va_list_tag must point to scalar, or struct with scalar"
+pipefs_init_fs_context,other: cannot access ptr member alloc_inode with moff # in struct super_operations with off # siz,compiled,,cannot access ptr member alloc_inode with moff 0 in struct super_operations with off 0 size 1
+proc_dopipe_max_size,native-boundary: outside original function lacks a checked native binding,native-boundary,outside original functions cannot become BPF support: __ebpfos_constant_args_do_proc_douintvec_5_12,
+wait_for_partner,btf_prototype: native argument pointee must be scalar or a scalar-only struct,compiled,,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar"

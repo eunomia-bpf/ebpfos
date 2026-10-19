@@ -953,7 +953,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 262,amd_pmu_disable_all,arch/x86/events/amd,kernel-src/arch/x86/events/amd/core.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 263,amd_pmu_enable_all,arch/x86/events/amd,kernel-src/arch/x86/events/amd/core.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 264,amd_pmu_enable_event,arch/x86/events/amd,kernel-src/arch/x86/events/amd/core.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-286,amd_pmu_lbr_hw_config,arch/x86/events/amd,kernel-src/arch/x86/events/amd/lbr.c,False,False,False,False,V-ENTRY-EXACT-STATE-20261019-runtime;WK-open-entry-wave
+286,amd_pmu_lbr_hw_config,arch/x86/events/amd,kernel-src/arch/x86/events/amd/lbr.c,False,False,False,False,V-ENTRY-EXACT-STATE-20261019-runtime;V-ENTRY-LOOP-BOUNDS-20261019-runtime;WK-open-entry-wave
 290,amd_pmu_lbr_sched_task,arch/x86/events/amd,kernel-src/arch/x86/events/amd/lbr.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 252,amd_pmu_limit_period,arch/x86/events/amd,kernel-src/arch/x86/events/amd/core.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
 245,amd_pmu_test_overflow_status,arch/x86/events/amd,kernel-src/arch/x86/events/amd/core.c,False,False,False,False,RT-batch-38
@@ -2373,6 +2373,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2837,lockdep_assert_cpus_held,kernel,kernel-src/kernel/cpu.c,False,False,False,False,RT-batch-38
 15098,lockref_mark_dead,lib,kernel-src/lib/lockref.c,False,False,False,False,RT-gap-reserved-02
 5207,log_buf_len_get,kernel/printk,kernel-src/kernel/printk/printk.c,False,False,False,False,RT-batch-38
+13184,lookup_one_common,fs,kernel-src/fs/namei.c,False,True,False,False,V-ENTRY-PROTOTYPES-20261019-after
 16427,lpit_read_residency_count_address,drivers/acpi,kernel-src/drivers/acpi/acpi_lpit.c,False,False,False,False,RT-batch-38
 11190,lru_add_drain,mm,kernel-src/mm/swap.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 11204,lru_add_drain_all,mm,kernel-src/mm/swap.c,False,False,False,False,RT-batch-38;WK-ready-mm
@@ -3128,6 +3129,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 15464,sha256_final,lib/crypto,kernel-src/lib/crypto/sha256.c,False,False,False,False,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 15459,sha256_finup_2x_is_optimized,lib/crypto,kernel-src/lib/crypto/sha256.c,False,False,False,False,RT-batch-38
 15458,sha256_init,lib/crypto,kernel-src/lib/crypto/sha256.c,False,False,False,False,RT-batch-38
+11414,shmem_create,mm,kernel-src/mm/shmem.c,False,False,False,True,V-ENTRY-PROTOTYPES-20261019-after
 11390,shmem_error_remove_folio,mm,kernel-src/mm/shmem.c,False,False,False,False,RT-batch-38
 11393,shmem_mapping,mm,kernel-src/mm/shmem.c,False,False,False,False,RT-batch-38;WK-ready-mm
 11458,shmem_match,mm,kernel-src/mm/shmem.c,False,False,False,False,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback
@@ -3150,6 +3152,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 13955,simple_offset_init,fs,kernel-src/fs/libfs.c,False,True,False,False,WK-ready-entry-round4
 13913,simple_open,fs,kernel-src/fs/libfs.c,False,True,False,False,P-entry-rest-20261019
 13901,simple_rmdir,fs,kernel-src/fs/libfs.c,False,True,False,False,P-live-prototype-bulk-20261018
+13900,simple_setattr,fs,kernel-src/fs/libfs.c,False,True,True,False,V-ENTRY-PROTOTYPES-20261019-after
 13898,simple_statfs,fs,kernel-src/fs/libfs.c,False,True,False,False,WK-ready-entry-round4
 13893,simple_transaction_release,fs,kernel-src/fs/libfs.c,False,True,False,False,P-entry-rest-20261019
 13890,simple_unlink,fs,kernel-src/fs/libfs.c,False,True,False,False,RT-batch-38
@@ -3431,7 +3434,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 17731,tty_set_termios_ldisc,drivers/tty,kernel-src/drivers/tty/tty_ldisc.c,False,False,False,False,RT-batch-38
 17818,tty_termios_baud_rate,drivers/tty,kernel-src/drivers/tty/tty_baudrate.c,False,False,False,False,RT-batch-38
 17707,tty_termios_copy_hw,drivers/tty,kernel-src/drivers/tty/tty_ioctl.c,False,False,False,False,RT-batch-38
-17817,tty_termios_encode_baud_rate,kernel-src/drivers/tty,kernel-src/drivers/tty/tty_baudrate.c,False,False,False,False,P-entry-pointee-20261018;P-entry-tags-20261018;P-entry-writer-20261018;RT-named-entry-contract-20261018-01-data
+17817,tty_termios_encode_baud_rate,kernel-src/drivers/tty,kernel-src/drivers/tty/tty_baudrate.c,False,False,False,True,P-entry-pointee-20261018;P-entry-tags-20261018;P-entry-writer-20261018;RT-named-entry-contract-20261018-01-data;V-ENTRY-LOOP-BOUNDS-20261019-runtime
 17706,tty_termios_hw_change,drivers/tty,kernel-src/drivers/tty/tty_ioctl.c,False,False,False,False,RT-batch-38
 17816,tty_termios_input_baud_rate,drivers/tty,kernel-src/drivers/tty/tty_baudrate.c,False,False,False,False,RT-batch-38
 17725,tty_throttle_safe,drivers/tty,kernel-src/drivers/tty/tty_ioctl.c,False,False,False,False,RT-batch-38

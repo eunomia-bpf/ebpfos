@@ -66,6 +66,8 @@ def main():
    if rows:table(HERE,name,rows)
   complete=[r for r in decisions if r['run'].startswith('priced')and r['arm']=='compiled'];pilot_complete=any(r['run']=='counted-3'for r in decisions)
   marker='<!-- CURRENT KVM READBACK -->';end='<!-- END CURRENT KVM READBACK -->';p=HERE/'analysis.md';text=p.read_text()
+  if len(complete)==3:text=text.replace('# Packaged per-process SQLite: deployment decision pending',
+                                      '# Packaged per-process SQLite: three priced decisions complete')
   if marker in text:text=text[:text.index(marker)]+text[text.index(end)+len(end):]
   text=text.rstrip()+'\n\n'+marker+'\n\nCompleted priced pairs:'+str(len(complete))+'/3;corrected counted pilot '+('passes'if pilot_complete else'pending')+'. Actual KVM boots:'+str(sum(int(r['KVM_boots'])for r in attempts))+'. [Every attempt](attempts.csv),[decisions](decisions.csv),[functional totals](functional.csv),[real-body loads](loads.csv),[actual future choices](future.csv). Failed pilots receive0 application/price credit.\n'
   for r in complete:text+='\n'+r['run']+':gain '+r['gain_percent']+'%;'+r['wins']+'/32 conservative5%-wins;'+('keep'if r['keep']=='1'else'rollback')+';charged '+f'{int(r["charged_ns"])/1e9:.3f}'+'s /credit '+f'{int(r["projected_credit_ns"])/1e9:.3f}'+'s.\n'

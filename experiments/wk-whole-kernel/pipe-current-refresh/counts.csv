@@ -1,0 +1,16 @@
+metric,value
+roots,44
+compiled,40
+own_body_admitted,11
+complete_load_admitted,9
+closure_complete,2
+own_gained,1
+own_lost,0
+compiled_gained,8
+compiled_lost,0
+root_verdicts_fresh,39
+root_verdicts_reused,1
+actual_KVM_attempts,1
+audited_complete_triplets,40
+metadata_audit_KVM_calls,0
+new_linked_names,0

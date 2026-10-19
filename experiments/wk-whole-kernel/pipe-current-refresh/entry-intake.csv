@@ -1,0 +1,12 @@
+function,own_body_admitted,complete_load_admitted,already_in_linked_union,new_entry_attempts,new_linked_names,entry_state,reason,source
+__initstub__kmod_pipe__467_1552_init_pipe_fs5,True,False,False,0,0,init-text source stub; no live application switch measured,"native ELF symbol is in .init.text; own admission is from another load, individual full load fails",borrowed aa8331 native image ELF sections/symbols
+account_pipe_buffers,True,True,True,0,0,already linked,existing named union,experiments/wk-whole-kernel/linked-coverage/functions.csv
+do_proc_uint_conv_pipe_maxsz,True,True,True,0,0,already linked,existing named union,experiments/wk-whole-kernel/linked-coverage/functions.csv
+get_pipe_info,True,True,False,0,0,prior RT entry refusal; current switch unmeasured,replacement_result_not_scalar_or_void,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv
+pipe_double_lock,True,True,True,0,0,already linked,existing named union,experiments/wk-whole-kernel/linked-coverage/functions.csv
+pipe_lock,True,True,True,0,0,already linked,existing named union,experiments/wk-whole-kernel/linked-coverage/functions.csv
+pipe_unlock,True,True,True,0,0,already linked,existing named union,experiments/wk-whole-kernel/linked-coverage/functions.csv
+put_pipe_info,True,False,True,0,0,already linked,existing named union,experiments/wk-whole-kernel/linked-coverage/functions.csv
+round_pipe_size,True,True,True,0,0,already linked,existing named union,experiments/wk-whole-kernel/linked-coverage/functions.csv
+too_many_pipe_buffers_hard,True,True,True,0,0,already linked,existing named union,experiments/wk-whole-kernel/linked-coverage/functions.csv
+too_many_pipe_buffers_soft,True,True,True,0,0,already linked,existing named union,experiments/wk-whole-kernel/linked-coverage/functions.csv
