@@ -2,6 +2,16 @@
 
 An admitted BPF object may lack a usable execution method on the configured guest. Load success followed by an unsupported test-run is not a function execution result.
 
+The [October19 address-word entry application](../../experiments/v-verifier/ENTRY-ADDRESS-OFFSETS-20261019/analysis.md)
+adds 3 checked links but records 0 new-target calls. Address-based disassembly,
+including aliases,finds 0 direct calls/jumps to the retained RCU/Intel entries
+and 3 to page validation;indirect calls are outside that count. Source-level
+references therefore do not establish an exercised out-of-line native entry.
+The existing VT control separately records 130 compiled calls and 384 matching
+state checks. [Per-function counts](../../experiments/v-verifier/ENTRY-ADDRESS-OFFSETS-20261019/functions.csv)
+keep that representative ABI differential separate from the three unexecuted
+bodies. Raw:`results/v-entry-offsets-20261019/`.
+
 ## What happened
 
 The 2026-10-05 [explicit-relocation archive](../history/2026-10-10-p-planner-kop-opcodes-rounds.md), raw `results/q-kop-explicit-reloc-20261005/`, records canonical/development comparison: syscall test-run returned `-524` with CONFIG_NET=n after admission. The [inline archive](../history/2026-10-10-p-inline-asm-rounds.md) and [U history](../history/2026-10-10-u-imports-rounds.md) retain later canonical load successes and alternate matching-L1 execution attempts without reclassifying the unsupported result.

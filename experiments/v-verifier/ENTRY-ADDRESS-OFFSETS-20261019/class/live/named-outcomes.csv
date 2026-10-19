@@ -1,0 +1,7 @@
+command,function,reason,stage,errno,applied,candidate
+0,rcu_segcblist_get_seglen,linked,current_image_verified,0,True,1
+0,intel_pt_validate_cap,linked,current_image_verified,0,True,1
+0,validate_page_before_insert,linked,current_image_verified,0,True,1
+1,intel_pt_validate_cap,unlinked,resident,0,True,0
+1,rcu_segcblist_get_seglen,unlinked,resident,0,True,0
+1,validate_page_before_insert,unlinked,resident,0,True,0

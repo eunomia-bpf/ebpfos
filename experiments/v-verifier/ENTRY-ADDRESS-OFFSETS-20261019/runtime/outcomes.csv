@@ -1,0 +1,5 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+5938,rcu_segcblist_get_seglen,,emitted,1,linked,linked,linked,0,
+689,intel_pt_validate_cap,,emitted,1,linked,linked,linked,0,
+11984,validate_page_before_insert,,emitted,1,linked,linked,linked,0,
+15892,vga_set_palette,,emitted,1,linked,linked,linked,0,

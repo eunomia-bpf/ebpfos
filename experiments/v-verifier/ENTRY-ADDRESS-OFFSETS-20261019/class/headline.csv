@@ -1,0 +1,2 @@
+previous_union,new_count,new_names,linked_union,offered,prepared,linked_here,refused,scope
+3619,3,intel_pt_validate_cap;rcu_segcblist_get_seglen;validate_page_before_insert,3622,3,3,3,0,checked named-cohort union; not simultaneous whole-image activation

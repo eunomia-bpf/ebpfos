@@ -1,0 +1,4 @@
+function,version,slot,rc
+rcu_segcblist_get_seglen,1,1,0
+intel_pt_validate_cap,1,0,0
+validate_page_before_insert,1,2,0

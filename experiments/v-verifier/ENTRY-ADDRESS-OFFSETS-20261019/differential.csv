@@ -1,0 +1,2 @@
+control,variant,function,original_class_member,previously_linked,compiled_calls,native_windows,compiled_windows,cases_per_window,total_state_checks,differences,null_checks_including_private_readers,scope
+existing VT ioctl workload through native Linux callers,landed address-word entry ABI beff0a7e0,vga_set_palette,0,1,130,1,5,64,384,0,6,VT state readback; hardware DAC is not observed

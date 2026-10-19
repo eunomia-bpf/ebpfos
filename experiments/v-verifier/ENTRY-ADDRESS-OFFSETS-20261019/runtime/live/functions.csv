@@ -1,0 +1,5 @@
+function,module,linked,first_target,trace_address,jit_version,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns
+intel_pt_validate_cap,,1,18446744072098941812,18446744071582859460,1,0,not measured,,
+rcu_segcblist_get_seglen,,1,18446744072098939360,18446744071583120788,1,0,not measured,,
+validate_page_before_insert,,1,18446744072098944728,18446744071582684544,1,0,not measured,,
+vga_set_palette,,1,18446744072098947988,18446744071584728288,1,130,not measured,,

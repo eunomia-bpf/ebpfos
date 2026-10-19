@@ -1,0 +1,4 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+5938,rcu_segcblist_get_seglen,,emitted,0,program_load,math between mem pointer and register with unbounded min value is not allowed,program_load:offset_bounds,-22,candidate1.verifier.gz
+689,intel_pt_validate_cap,,emitted,0,program_load,math between mem pointer and register with unbounded min value is not allowed,program_load:offset_bounds,-22,candidate2.verifier.gz
+11984,validate_page_before_insert,,emitted,0,program_load,math between mem pointer and register with unbounded min value is not allowed,program_load:offset_bounds,-22,candidate3.verifier.gz
