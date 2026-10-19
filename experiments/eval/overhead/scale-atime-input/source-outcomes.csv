@@ -1,0 +1,3 @@
+function,compiled,admitted,prepared,stage,reason,source
+atime_needs_update,1,1,emitted,ready,,original atime plus original make_vfsuid and make_vfsgid
+input_seq_stop,1,1,emitted,ready,,unchanged prepared original from catalog study

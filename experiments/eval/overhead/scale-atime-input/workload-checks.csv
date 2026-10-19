@@ -1,0 +1,9 @@
+repeat,arm,passing_windows,strict_atime_reads,complete_input_listing_reads,exclusive_tmpfs_creates,observed_entry_calls,retained,read_failed,unpaired,migrated
+repeat-00,compiled-observed,39,192,390,192,10800,2400,0,0,0
+repeat-00,compiled-plain,39,192,390,192,0,0,0,0,0
+repeat-00,native-observed,39,192,390,192,10798,2400,0,0,0
+repeat-00,native-plain,39,192,390,192,0,0,0,0,0
+repeat-01,compiled-observed,39,192,390,192,10800,2400,0,0,0
+repeat-01,compiled-plain,39,192,390,192,0,0,0,0,0
+repeat-01,native-observed,39,192,390,192,10799,2400,0,0,0
+repeat-01,native-plain,39,192,390,192,0,0,0,0,0

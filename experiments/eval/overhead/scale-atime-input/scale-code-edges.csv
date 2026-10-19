@@ -1,0 +1,41 @@
+function,repeat,arm,form,address,instruction,target,native_boundary,loop_check,outlined_loop_group
+atime_needs_update,repeat-00,compiled-observed,native,0xffffffff812adbe2,call   ffffffff8125d0e0 <current_time>,current_time,0,0,0
+atime_needs_update,repeat-00,compiled-observed,compiled,0xffffffffa00001b5,call   0xffffffffa0000408,__ebpfos_read_64_a8,0,0,0
+atime_needs_update,repeat-00,compiled-observed,compiled,0xffffffffa00001e5,call   0xffffffffa000048c,__ebpfos_read_64_a8_volatile,0,0,0
+atime_needs_update,repeat-00,compiled-observed,compiled,0xffffffffa00002c0,call   0xffffffffa0000514,__ebpfos_read_32_a8,0,0,0
+atime_needs_update,repeat-00,compiled-observed,compiled,0xffffffffa000030a,call   0xffffffff8134d120,__ebpfos_native_result_current_time,1,0,0
+atime_needs_update,repeat-00,compiled-observed,compiled,0xffffffffa000031e,call   0xffffffffa0000514,__ebpfos_read_32_a8,0,0,0
+atime_needs_update,repeat-00,compiled-plain,native,0xffffffff812adbe2,call   ffffffff8125d0e0 <current_time>,current_time,0,0,0
+atime_needs_update,repeat-00,compiled-plain,compiled,0xffffffffa0000289,call   0xffffffffa00004ec,__ebpfos_read_64_a8,0,0,0
+atime_needs_update,repeat-00,compiled-plain,compiled,0xffffffffa00002b9,call   0xffffffffa0000550,__ebpfos_read_64_a8_volatile,0,0,0
+atime_needs_update,repeat-00,compiled-plain,compiled,0xffffffffa0000394,call   0xffffffffa00005d8,__ebpfos_read_32_a8,0,0,0
+atime_needs_update,repeat-00,compiled-plain,compiled,0xffffffffa00003de,call   0xffffffff8134d120,__ebpfos_native_result_current_time,1,0,0
+atime_needs_update,repeat-00,compiled-plain,compiled,0xffffffffa00003f2,call   0xffffffffa00005d8,__ebpfos_read_32_a8,0,0,0
+atime_needs_update,repeat-01,compiled-observed,native,0xffffffff812adbe2,call   ffffffff8125d0e0 <current_time>,current_time,0,0,0
+atime_needs_update,repeat-01,compiled-observed,compiled,0xffffffffa000030d,call   0xffffffffa0000558,__ebpfos_read_64_a8,0,0,0
+atime_needs_update,repeat-01,compiled-observed,compiled,0xffffffffa000033d,call   0xffffffffa00005c8,__ebpfos_read_64_a8_volatile,0,0,0
+atime_needs_update,repeat-01,compiled-observed,compiled,0xffffffffa0000418,call   0xffffffffa0000664,__ebpfos_read_32_a8,0,0,0
+atime_needs_update,repeat-01,compiled-observed,compiled,0xffffffffa0000462,call   0xffffffff8134d120,__ebpfos_native_result_current_time,1,0,0
+atime_needs_update,repeat-01,compiled-observed,compiled,0xffffffffa0000476,call   0xffffffffa0000664,__ebpfos_read_32_a8,0,0,0
+atime_needs_update,repeat-01,compiled-plain,native,0xffffffff812adbe2,call   ffffffff8125d0e0 <current_time>,current_time,0,0,0
+atime_needs_update,repeat-01,compiled-plain,compiled,0xffffffffa0000315,call   0xffffffffa000054c,__ebpfos_read_64_a8,0,0,0
+atime_needs_update,repeat-01,compiled-plain,compiled,0xffffffffa0000345,call   0xffffffffa00005d0,__ebpfos_read_64_a8_volatile,0,0,0
+atime_needs_update,repeat-01,compiled-plain,compiled,0xffffffffa0000420,call   0xffffffffa0000660,__ebpfos_read_32_a8,0,0,0
+atime_needs_update,repeat-01,compiled-plain,compiled,0xffffffffa000046a,call   0xffffffff8134d120,__ebpfos_native_result_current_time,1,0,0
+atime_needs_update,repeat-01,compiled-plain,compiled,0xffffffffa000047e,call   0xffffffffa0000660,__ebpfos_read_32_a8,0,0,0
+input_seq_stop,repeat-00,compiled-observed,native,0xffffffff8154cbd1,jmp    ffffffff8162d680 <__mutex_unlock_slowpath>,__mutex_unlock_slowpath,0,0,0
+input_seq_stop,repeat-00,compiled-observed,compiled,0xffffffffa0001447,call   0xffffffffa0001494,__ebpfos_read_64_a8,0,0,0
+input_seq_stop,repeat-00,compiled-observed,compiled,0xffffffffa000145a,call   0xffffffffa000150c,__ebpfos_read_8_a2,0,0,0
+input_seq_stop,repeat-00,compiled-observed,compiled,0xffffffffa0001471,call   0xffffffffa0001598,__ebpfos_native_member_mutex_unlock,0,0,0
+input_seq_stop,repeat-00,compiled-plain,native,0xffffffff8154cbd1,jmp    ffffffff8162d680 <__mutex_unlock_slowpath>,__mutex_unlock_slowpath,0,0,0
+input_seq_stop,repeat-00,compiled-plain,compiled,0xffffffffa00009c7,call   0xffffffffa0000a18,__ebpfos_read_64_a8,0,0,0
+input_seq_stop,repeat-00,compiled-plain,compiled,0xffffffffa00009da,call   0xffffffffa0000a8c,__ebpfos_read_8_a2,0,0,0
+input_seq_stop,repeat-00,compiled-plain,compiled,0xffffffffa00009f1,call   0xffffffffa0000b1c,__ebpfos_native_member_mutex_unlock,0,0,0
+input_seq_stop,repeat-01,compiled-observed,native,0xffffffff8154cbd1,jmp    ffffffff8162d680 <__mutex_unlock_slowpath>,__mutex_unlock_slowpath,0,0,0
+input_seq_stop,repeat-01,compiled-observed,compiled,0xffffffffa000148b,call   0xffffffffa00014ec,__ebpfos_read_64_a8,0,0,0
+input_seq_stop,repeat-01,compiled-observed,compiled,0xffffffffa000149e,call   0xffffffffa0001548,__ebpfos_read_8_a2,0,0,0
+input_seq_stop,repeat-01,compiled-observed,compiled,0xffffffffa00014b5,call   0xffffffffa000010c,__ebpfos_native_member_mutex_unlock,0,0,0
+input_seq_stop,repeat-01,compiled-plain,native,0xffffffff8154cbd1,jmp    ffffffff8162d680 <__mutex_unlock_slowpath>,__mutex_unlock_slowpath,0,0,0
+input_seq_stop,repeat-01,compiled-plain,compiled,0xffffffffa00000e7,call   0xffffffffa0000a10,__ebpfos_read_64_a8,0,0,0
+input_seq_stop,repeat-01,compiled-plain,compiled,0xffffffffa00000fa,call   0xffffffffa0000a90,__ebpfos_read_8_a2,0,0,0
+input_seq_stop,repeat-01,compiled-plain,compiled,0xffffffffa0000111,call   0xffffffffa0000b10,__ebpfos_native_member_mutex_unlock,0,0,0

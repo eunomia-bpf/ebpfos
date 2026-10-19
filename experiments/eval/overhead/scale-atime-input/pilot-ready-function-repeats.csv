@@ -1,0 +1,2 @@
+repeat,function,matched_classes,native_samples,compiled_samples,native_class_median_ns,compiled_class_median_ns,delta_ns,ratio
+repeat-00,input_seq_stop,1,128,128,30.0,40.0,10.0,1.3333333333333333

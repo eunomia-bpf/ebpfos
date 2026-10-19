@@ -30,7 +30,7 @@ def main():
     p.add_argument('--argument-role-tool', type=Path, help='derive observation classes from original and prepared IR; native entries only')
     p.add_argument('--domain', choices=['native-entry', 'task'], default='native-entry')
     p.add_argument('--only-job', choices=['files','pipes','processes','memory','syscalls','devices','perf','controls','serial-controls','serio','witnesses','percpu','timers','jit','faultreads','jitpack','balance','signals'])
-    p.add_argument('--extra-job', action='append', default=[], choices=['controls','serial-controls','serio','witnesses','percpu','timers','faultreads','jitpack','admission','signals','tmpfs','taskcalls'], help='append a focused job; repeat for separate windows')
+    p.add_argument('--extra-job', action='append', default=[], choices=['controls','serial-controls','serio','witnesses','percpu','timers','faultreads','jitpack','admission','signals','tmpfs','taskcalls','input-listings','atime'], help='append a focused job; repeat for separate windows')
     p.add_argument('--arm', action='append', choices=['native-plain', 'compiled-plain', 'native-observed', 'compiled-observed'])
     a = p.parse_args()
     if a.argument_role_tool and a.domain != 'native-entry':

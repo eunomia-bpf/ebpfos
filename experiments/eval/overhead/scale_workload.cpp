@@ -108,6 +108,62 @@ static int tmpfs_files() {
  if(!errors)puts("tmpfs 64 exclusive creates; contents, size, mode, link count, close, unlink and unmount checked");
  return errors?1:0;
 }
+static bool read_listing(const char *path, size_t chunk, std::string &contents) {
+ int fd=open(path,O_RDONLY);
+ if(fd<0)return false;
+ contents.clear();
+ char buffer[4096];
+ bool valid=true;
+ for(;;) {
+  ssize_t n=read(fd,buffer,chunk);
+  if(n<0 && errno==EINTR)continue;
+  if(n<0) {valid=false;break;}
+  if(!n)break;
+  contents.append(buffer,size_t(n));
+ }
+ return close(fd)==0 && valid;
+}
+static int input_listings() {
+ uint64_t digest=UINT64_C(14695981039346656037);
+ size_t bytes=0;
+ for(const char *path:{"/proc/bus/input/devices","/proc/bus/input/handlers"}) {
+  std::string reference,actual;
+  if(!read_listing(path,4096,reference) || reference.empty())return 1;
+  for(unsigned i=0;i<64;++i) {
+   if(!read_listing(path,i%2?17:4096,actual) || actual!=reference)return 1;
+  }
+  for(unsigned char c:reference) {digest^=c;digest*=UINT64_C(1099511628211);}
+  bytes+=reference.size();
+ }
+ printf("input listings 130 complete reads; 17/4096-byte chunks, contents and EOF checked; bytes=%zu digest=%016llx\n",
+        bytes,(unsigned long long)digest);
+ return 0;
+}
+static int access_times() {
+ const char *directory="/tmp/scale-atime", *path="/tmp/scale-atime/value";
+ if(mkdir(directory,0700) && errno!=EEXIST)return 1;
+ if(mount("none",directory,"tmpfs",MS_STRICTATIME,"size=16m"))return 1;
+ int fd=open(path,O_CREAT|O_EXCL|O_RDWR,0600);
+ uint64_t expected=UINT64_C(0x13579bdf2468ace0),actual=0;
+ unsigned errors=fd<0;
+ if(!errors)errors+=write(fd,&expected,sizeof(expected))!=sizeof(expected);
+ for(unsigned i=0;i<64 && !errors;++i) {
+  timespec old[2]={{946684800,0},{946684800,0}};
+  struct stat before{},after{};
+  errors+=futimens(fd,old)!=0 || fstat(fd,&before)!=0 ||
+      before.st_atim.tv_sec!=old[0].tv_sec || before.st_atim.tv_nsec!=0 ||
+      pread(fd,&actual,sizeof(actual),0)!=sizeof(actual) || actual!=expected ||
+      fstat(fd,&after)!=0 || after.st_atim.tv_sec<=old[0].tv_sec ||
+      after.st_mtim.tv_sec!=old[1].tv_sec || after.st_mtim.tv_nsec!=0 ||
+      after.st_size!=sizeof(expected) || (after.st_mode&0777)!=0600;
+ }
+ if(fd>=0)errors+=close(fd)!=0;
+ errors+=unlink(path)!=0;
+ errors+=umount2(directory,0)!=0;
+ errors+=rmdir(directory)!=0;
+ if(!errors)puts("atime 64 strict-access-time reads; old timestamp, content, updated access time, unchanged modification time, mode, size and cleanup checked");
+ return errors?1:0;
+}
 static int pipes() {
  int fds[2]; if (pipe(fds)) return 1;
  pid_t p = fork(); if (p < 0) return 1;
@@ -550,6 +606,8 @@ int main(int argc, char **argv) {
  if (argc != 2) return 2;
  if (!strcmp(argv[1], "files")) return files();
  if (!strcmp(argv[1], "tmpfs")) return tmpfs_files();
+ if (!strcmp(argv[1], "input-listings")) return input_listings();
+ if (!strcmp(argv[1], "atime")) return access_times();
  if (!strcmp(argv[1], "signals")) return signals();
  if (!strcmp(argv[1], "pipes")) return pipes();
  if (!strcmp(argv[1], "processes")) return processes();

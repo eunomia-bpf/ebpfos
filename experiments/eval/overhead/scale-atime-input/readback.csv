@@ -1,0 +1,12 @@
+check,count,result
+main report byte replay,14,pass
+actual native/JIT root code records byte replay,16,pass
+all exported JIT functions and reachable graphs replay,44,pass
+source workload and dedicated input results replay,7,pass
+both distinct pilot reports replay,4,pass
+all attribution rows equal source repeats,102,pass
+remaining-name protocol rows replay,292,pass
+missing names retain outcomes,54,pass
+current coverage tables replay,2,pass
+five consumed derived/report archives CRC,5,pass
+observation and borrowed compiler source archives full read,5,pass

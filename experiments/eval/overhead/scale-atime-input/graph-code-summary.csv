@@ -1,0 +1,9 @@
+entry,repeat,arm,reachable_functions,instructions,bytes,native_boundary_edges
+atime_needs_update,repeat-00,compiled-observed,4,222,757,1
+input_seq_stop,repeat-00,compiled-observed,4,73,238,1
+atime_needs_update,repeat-00,compiled-plain,4,222,757,1
+input_seq_stop,repeat-00,compiled-plain,4,73,238,1
+atime_needs_update,repeat-01,compiled-observed,4,222,757,1
+input_seq_stop,repeat-01,compiled-observed,4,73,238,1
+atime_needs_update,repeat-01,compiled-plain,4,222,757,1
+input_seq_stop,repeat-01,compiled-plain,4,73,238,1
