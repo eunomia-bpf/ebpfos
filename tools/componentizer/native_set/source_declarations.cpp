@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Preserve the actual C types of extern objects,which Clang omits from DWARF.
+// Preserve actual extern C types which Clang omits from DWARF.
 // The LLVM source pass consumes these compile-time witnesses before lowering.
 #include "clang/AST/Attr.h"
 #include "clang/AST/RecursiveASTVisitor.h"
@@ -12,6 +12,8 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
  CompilerInstance &compiler;
  std::set<VarDecl *> seen;
  std::vector<VarDecl *> variables;
+ std::set<FunctionDecl *> seenFunctions;
+ std::vector<FunctionDecl *> functions;
 public:
  explicit Consumer(CompilerInstance &c):compiler(c){}
  bool VisitVarDecl(VarDecl *variable) {
@@ -20,6 +22,18 @@ public:
      !variable->getIdentifier() || variable->getType()->isIncompleteType() ||
      variable->hasAttr<AnnotateAttr>() || variable->getDefinition())return true;
   if(seen.insert(variable->getCanonicalDecl()).second)variables.push_back(variable);
+  return true;
+ }
+ bool VisitCallExpr(CallExpr *call) {
+  auto *function=call->getDirectCallee();
+  if(!function || !function->isVariadic() || !function->getIdentifier() ||
+     !function->hasExternalFormalLinkage() || function->getDefinition() ||
+     function->hasAttr<AnnotateAttr>() || function->hasAttr<BTFDeclTagAttr>())return true;
+  // A pointer-type witness has no parameter declaration-tag slots. Keep
+  // annotated declarations refused rather than silently losing obligations.
+  for(auto *parameter:function->parameters())
+   if(parameter->hasAttr<AnnotateAttr>() || parameter->hasAttr<BTFDeclTagAttr>())return true;
+  if(seenFunctions.insert(function->getCanonicalDecl()).second)functions.push_back(function);
   return true;
  }
  void HandleTranslationUnit(ASTContext &context)override {
@@ -40,6 +54,20 @@ public:
    context.getTranslationUnitDecl()->addDecl(witness);
    compiler.getASTConsumer().HandleTopLevelDecl(DeclGroupRef(witness));
   }
+  for(auto *function:functions) {
+   auto location=function->getLocation();
+   auto type=context.getPointerType(function->getType());
+   auto *reference=DeclRefExpr::Create(context,{}, {},function,false,location,
+       function->getType(),VK_LValue);
+   auto *address=UnaryOperator::Create(context,reference,UO_AddrOf,type,VK_PRValue,
+       OK_Ordinary,location,false,FPOptionsOverride());
+   auto name="__ebpfos_source_decl_"+function->getNameAsString();
+   auto *witness=VarDecl::Create(context,context.getTranslationUnitDecl(),location,
+       location,&context.Idents.get(name),type,context.getTrivialTypeSourceInfo(type),SC_Static);
+   witness->setInit(address);witness->addAttr(UsedAttr::CreateImplicit(context));
+   context.getTranslationUnitDecl()->addDecl(witness);
+   compiler.getASTConsumer().HandleTopLevelDecl(DeclGroupRef(witness));
+  }
  }
 };
 class Action:public PluginASTAction {
@@ -51,4 +79,4 @@ class Action:public PluginASTAction {
 };
 }
 static FrontendPluginRegistry::Add<Action> registration("ebpfos-source-declarations",
- "retain source extern object declaration types without allocating objects");
+ "retain source extern declaration types without allocating objects");

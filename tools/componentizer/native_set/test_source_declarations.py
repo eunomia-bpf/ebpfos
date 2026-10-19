@@ -25,7 +25,14 @@ extern unsigned alias __asm__("native_alias");
 extern unsigned unknown __attribute__((annotate("unsupported")));
 extern unsigned defined_alias __asm__("defined");
 unsigned defined __attribute__((btf_decl_tag("definition_tag"))) = 9;
-unsigned long f(void) { return record.count + counter + tagged + alias + unknown + defined; }
+extern unsigned long format_decl(struct object *, const char *, ...) __asm__("native_format");
+extern unsigned long annotated(const char *, ...) __attribute__((btf_decl_tag("keep_function")));
+extern unsigned long annotated_parameter(const char * __attribute__((btf_decl_tag("keep_parameter"))), ...);
+unsigned long f(void) {
+ return record.count + counter + tagged + alias + unknown + defined +
+  format_decl(&record,"%u",counter) + annotated("%u",counter) +
+  annotated_parameter("%u",counter);
+}
 ''')
         roots = root / 'roots'
         roots.write_text('f\n')
@@ -50,6 +57,12 @@ unsigned long f(void) { return record.count + counter + tagged + alias + unknown
             unknown = next(x for x in refreshed.splitlines() if x.startswith('@unknown ='))
             assert '!dbg ' not in unknown
             assert not any(x.startswith('@__ebpfos_source_decl_') for x in refreshed.splitlines())
+            declaration = next(x for x in refreshed.splitlines() if x.startswith('declare ') and '@native_format(' in x)
+            assert '!dbg ' in declaration and '!ebpfos.source.value-abi ' in declaration
+            assert 'DISubprogram(name: "format_decl", linkageName: "native_format"' in refreshed
+            for name in ['annotated', 'annotated_parameter']:
+                declaration = next(x for x in refreshed.splitlines() if x.startswith('declare ') and '@'+name+'(' in x)
+                assert '!ebpfos.source.value-abi ' not in declaration
             def body(text):
                 value = re.search(r'define [^\n]*@f\([^\n]*\) [^\n]*\{(.*?)^}', text, re.S | re.M)[1]
                 return re.sub(r', ![a-z_]+ !\d+', '', value)

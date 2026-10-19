@@ -1,0 +1,6 @@
+own_body_verdict,verification,functions,saved_census
+rejected,verifier_failure,5382,results/wk-open-image-20261018T152115Z/object-closure/wk-prefix-20261018T231607Z/full-comparison-inputs.json.gz
+not_checked,not_checked,1056,results/wk-open-image-20261018T152115Z/object-closure/wk-prefix-20261018T231607Z/full-comparison-inputs.json.gz
+not_checked,libbpf_failure,134,results/wk-open-image-20261018T152115Z/object-closure/wk-prefix-20261018T231607Z/full-comparison-inputs.json.gz
+not_checked,link_failure,2,results/wk-open-image-20261018T152115Z/object-closure/wk-prefix-20261018T231607Z/full-comparison-inputs.json.gz
+not_checked,not_global,1,results/wk-open-image-20261018T152115Z/object-closure/wk-prefix-20261018T231607Z/full-comparison-inputs.json.gz

@@ -1,0 +1,5 @@
+function,member,original,exported,instruction_diff_rc
+seq_printf,fs/seq_file.o,/workspaces/repository/.build/p-native-permissions-20261019/variadic-bulk/image-build/objects/fs/seq_file.o,/workspaces/repository/.build/p-native-permissions-20261019/variadic-bulk/image-build/variadic/0.o,0
+_printk,kernel/printk/printk.o,/workspaces/repository/.build/p-native-permissions-20261019/variadic-bulk/image-build/objects/kernel/printk/printk.o,/workspaces/repository/.build/p-native-permissions-20261019/variadic-bulk/image-build/variadic/2.o,0
+_printk_deferred,kernel/printk/printk.o,/workspaces/repository/.build/p-native-permissions-20261019/variadic-bulk/image-build/objects/kernel/printk/printk.o,/workspaces/repository/.build/p-native-permissions-20261019/variadic-bulk/image-build/variadic/2.o,0
+trace_event_printf,kernel/trace/trace_output.o,/workspaces/repository/.build/p-native-permissions-20261019/variadic-bulk/image-build/objects/kernel/trace/trace_output.o,/workspaces/repository/.build/p-native-permissions-20261019/variadic-bulk/image-build/variadic/3.o,0

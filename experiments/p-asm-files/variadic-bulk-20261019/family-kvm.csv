@@ -1,0 +1,19 @@
+arm,guest,phase,rc,result_store_pairs,differences,scope
+baseline,native,0,0,12288,0,native userspace ABI family;source-BPF execution separate
+baseline,compiled,0,0,12288,0,native userspace ABI family;source-BPF execution separate
+baseline,compiled,1,0,12288,0,native userspace ABI family;source-BPF execution separate
+baseline,compiled,2,0,12288,0,native userspace ABI family;source-BPF execution separate
+baseline,compiled,3,0,12288,0,native userspace ABI family;source-BPF execution separate
+baseline,compiled,4,0,12288,0,native userspace ABI family;source-BPF execution separate
+baseline2,native,0,0,12288,0,native userspace ABI family;source-BPF execution separate
+baseline2,compiled,0,0,12288,0,native userspace ABI family;source-BPF execution separate
+baseline2,compiled,1,0,12288,0,native userspace ABI family;source-BPF execution separate
+baseline2,compiled,2,0,12288,0,native userspace ABI family;source-BPF execution separate
+baseline2,compiled,3,0,12288,0,native userspace ABI family;source-BPF execution separate
+baseline2,compiled,4,0,12288,0,native userspace ABI family;source-BPF execution separate
+after2,native,0,0,12288,0,native userspace ABI family;source-BPF execution separate
+after2,compiled,0,0,12288,0,native userspace ABI family;source-BPF execution separate
+after2,compiled,1,0,12288,0,native userspace ABI family;source-BPF execution separate
+after2,compiled,2,0,12288,0,native userspace ABI family;source-BPF execution separate
+after2,compiled,3,0,12288,0,native userspace ABI family;source-BPF execution separate
+after2,compiled,4,0,12288,0,native userspace ABI family;source-BPF execution separate

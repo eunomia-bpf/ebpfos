@@ -1,0 +1,3 @@
+function,version,slot,rc
+print_rt_rq,1,1,0
+print_dl_rq,1,0,0

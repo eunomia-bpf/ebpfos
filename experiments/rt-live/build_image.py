@@ -41,6 +41,8 @@ def main():
  p.add_argument('--import-refusals',type=Path,action='append',default=[],help='Prepared-function receipts whose missing native imports form the scoped registration cut')
  p.add_argument('--import-objects',type=Path,action='append',default=[],help='Source-result receipts; select all catalogued imports in their compiled ELF objects, not just the first missing extern')
  p.add_argument('--native-catalog',type=Path,help='Existing checked declarations for scoped import selection; all metadata is retained')
+ p.add_argument('--variadic-profiles',type=Path,help='Checked literal variadic profiles; export all eligible interfaces in their owning native units')
+ p.add_argument('--variadic-catalog',type=Path,help='Existing native declarations/effects for variadic originals')
  p.add_argument('--import-image',type=Path,help='Current native image providing the existing checked callees')
  p.add_argument('--image-output',type=Path,help='Fresh destination for the linked image; permits resuming native objects while retaining the current image')
  p.add_argument('--support-unit',action='append',default=[],help='Additional landed L1 C unit,without .c; reuse its saved recipe or the configured native-set recipe')
@@ -153,6 +155,13 @@ def main():
   data=run('freeze-linker-tree',['git','-C',ROOT,'archive',parent,'tools/componentizer'])
   with tarfile.open(fileobj=io.BytesIO(data)) as t:t.extractall(w,filter='data')
  helper=tool_root/'componentizer/native_set'
+ if a.variadic_profiles:
+  if not a.variadic_catalog:p.error('--variadic-profiles requires --variadic-catalog')
+  from runtime.native_variadic import export_interfaces
+  native,replacements=export_interfaces(profiles=a.variadic_profiles,registry=native,
+      catalog=a.variadic_catalog,base=base,source=source,work=w/'variadic',out=o,
+      helper=helper,replacements=replacements,run=run)
+ elif a.variadic_catalog:p.error('--variadic-catalog requires --variadic-profiles')
  tool_hashes={str(path.relative_to(tool_root)):hashlib.sha256(path.read_bytes()).hexdigest()
               for path in tool_root.rglob('*') if path.is_file()}
  record=dict(kernel=pin,parent=parent,tools=tool_hashes,base=str(base),archive=str(archive),native_set=str(native),declarations=str(a.native_set.resolve()),replacements=replacements,extra_objects=list(map(str,extras)),canonical_inputs_copied=False)

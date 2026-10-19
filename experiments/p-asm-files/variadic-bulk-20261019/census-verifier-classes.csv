@@ -1,0 +1,26 @@
+cause,functions,owner,source
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,1114,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+ownership: # must be referenced or trusted,923,U,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,461,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+pointer_provenance: # invalid mem access 'scalar',397,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),289,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+other: pointer store: destination is not writable,257,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+other: # type=scalar expected=fp,225,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",213,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",196,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+memory_bounds: access beyond BTF type bounds,164,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,154,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+other: # cannot write into rdonly_untrusted_mem,134,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+btf_metadata: pointer store: stored value is not a BTF pointer,132,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+unresolved_symbol: unresolved extern or call binding,128,P,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",107,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",105,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,92,U,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",86,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+other: # is ptr_<type> invalid negative access: off=-#,84,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,81,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+pointer_provenance: # invalid mem access '<symbol>',51,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,51,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+verifier_limit: The sequence of # jumps is too complex.,51,U,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),42,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv
+other: kernel function kfree args## pointer type UNKNOWN  is not supported,41,V,docs/history/wk-runs/wk-prefix-20261018T231607Z/full-complete-first-causes.csv

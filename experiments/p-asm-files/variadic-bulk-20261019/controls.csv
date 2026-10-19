@@ -1,0 +1,8 @@
+control,cases,verdict
+bulk literal ABI family,14,pass
+source declaration retention and unchanged machine body,3,pass
+all fresh scheduler source instructions unchanged,59,pass
+actual native originals unchanged,4,pass
+"all actual export bodies inlined,no SIMD/no forwarding edge",62,pass
+existing source retention O2/Os/LTO controls,60,pass
+defined variadic family source passes frontend declaration plugin,1,pass

@@ -40,6 +40,41 @@ def main():
         rows = json.loads(result.read_text()); assert len(rows) == expected, rows
         assert all(x['native'].startswith('__ebpfos_native_literal_words_') for x in rows)
         fragments.append(fragment); source = output
+    # The production boundary planner exports the complete profile set in
+    # one invocation, retaining each original's effect flags and code body.
+    registry = w / 'registry.def'
+    registry.write_text('NATIVE_FUNCTION(collect, collect, KF_DESTRUCTIVE)\n'
+                        'NATIVE_FUNCTION(collect_prefix, collect_prefix, KF_DESTRUCTIVE | KF_SLEEPABLE)\n'
+                        'NATIVE_ARG(collect_prefix, 1, "arg:max:9")\n')
+    bulk = w / 'bulk.bc'; fragment = w / 'bulk.def'; report = w / 'bulk.json'
+    run('bulk', [a.tool, 'export-all-literal', legacy / 'body.bc', w / 'profiles.json',
+                 registry, bulk, fragment, report])
+    rows = json.loads(report.read_text())['entries']
+    assert len(rows) == 9 and all(x['status'] == 'selected' for x in rows), rows
+    singles = [row for name in ['collect', 'collect_prefix']
+               for row in json.loads((w / (name + '.json')).read_text())]
+    assert {x['native'] for x in rows} == {x['native'] for x in singles}
+    assert all(x['flags'] == ('KF_DESTRUCTIVE | KF_SLEEPABLE' if x['source'].startswith(
+        '__ebpfos_direct_varargs_collect_prefix.') else 'KF_DESTRUCTIVE') for x in rows)
+    assert fragment.read_text().count('"arg:max:9"') == 3
+    # Removing the literal format cannot discard a contract on that formal.
+    removed = w / 'removed-format.def'
+    removed.write_text(registry.read_text() + 'NATIVE_ARG(collect, 0, "arg:nonnull")\n')
+    run('removed-format-contract', [a.tool, 'export-all-literal', legacy / 'body.bc',
+        w / 'profiles.json', removed, w / 'removed-format.bc',
+        w / 'removed-format-fragment.def', w / 'removed-format.json'])
+    refused = json.loads((w / 'removed-format.json').read_text())
+    assert any(x['function'] == 'collect' and x['status'] == 'refused' and
+               x['reason'] == 'original contract has no fixed formal mapping'
+               for x in refused['targets'])
+    assert len(refused['entries']) == 3
+    full = w / 'bulk-full.def'; full.write_bytes(registry.read_bytes() + fragment.read_bytes())
+    run('bulk-repeat', [a.tool, 'export-all-literal', bulk, w / 'profiles.json', full,
+                       w / 'bulk-repeat.bc', w / 'bulk-repeat.def', w / 'bulk-repeat.json'])
+    repeated = json.loads((w / 'bulk-repeat.json').read_text())['entries']
+    assert len(repeated) == 9 and all(x['status'] == 'existing' for x in repeated), repeated
+    run('bulk-unchanged', ['llvm-diff-18', bulk, w / 'bulk-repeat.bc'])
+    source = bulk; fragments = [fragment]
     (w / 'native.def').write_bytes((legacy / 'native.def').read_bytes() + b''.join(p.read_bytes() for p in fragments))
     rewritten = w / 'rewritten.bc'
     assert run('rewrite', [a.tool, 'rewrite', legacy / 'units/entry.bc', w / 'native.def', rewritten]).strip() == '8'
@@ -118,7 +153,7 @@ int main(void){before_reset_sink();reset_sink();
     run('family', ['clang-18', '-O2', '-static', linked, w / 'oracle.o', w / 'driver.c', '-o', w / 'family'])
     output = run('host', [w / 'family']); assert output == 'result_store_pairs,12288\ndifferences,0\n', output
     result = dict(entries=9, projected_calls=9, host_result_store_pairs=12288, differences=0,
-                  controls=8, repeat_changes=0, KVM=False)
+                  controls=14, repeat_changes=0, bulk_entries=9, KVM=False)
     (w / 'summary.json').write_text(json.dumps(result, indent=2)); print(json.dumps(result))
 
 

@@ -1,0 +1,9 @@
+function,version,cpu,calls
+print_rt_rq,1,0,0
+print_rt_rq,1,1,0
+print_rt_rq,1,2,0
+print_rt_rq,1,3,0
+print_dl_rq,1,0,0
+print_dl_rq,1,1,0
+print_dl_rq,1,2,0
+print_dl_rq,1,3,0

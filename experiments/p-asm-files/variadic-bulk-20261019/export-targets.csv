@@ -1,0 +1,8 @@
+member,existing,function,selected,status,reason
+fs/seq_file.o,0,seq_printf,15,processed,
+kernel/kthread.o,,kthread_create_on_node,,refused,formatted entry requires a final char format and integer or void return
+kernel/printk/printk.o,0,_printk,43,processed,
+kernel/printk/printk.o,0,_printk_deferred,2,processed,
+kernel/trace/trace_output.o,0,trace_event_printf,2,processed,
+lib/vsprintf.o,,snprintf,,refused,char-pointer prefix requires its source buffer contract
+lib/vsprintf.o,,sprintf,,refused,char-pointer prefix requires its source buffer contract

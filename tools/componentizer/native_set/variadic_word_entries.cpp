@@ -228,7 +228,8 @@ int main(int argc, char **argv) {
     unsigned count = bindVariadicWordCalls(*module, list); save(*module, argv[4]);
     outs() << count << '\n'; return 0;
   }
-  if(argc==8 && StringRef(argv[1])=="export-all") {
+  if(argc==8 && (StringRef(argv[1])=="export-all" || StringRef(argv[1])=="export-all-literal")) {
+    bool literal=StringRef(argv[1])=="export-all-literal";
     LLVMContext context;auto module=load(argv[2],context);auto registry=read(argv[4],false);
     // A registry can retain alternate source ABIs. Export against the actual
     // original native identity; do not choose an alternative by list order.
@@ -257,19 +258,22 @@ int main(int argc, char **argv) {
       if(why.empty() && (entry==registry.entries.end() || entry->second.macro!="NATIVE_FUNCTION"))why="original has no registered native effect contract";
       if(why.empty())for(auto &contract:registry.contracts)if(contract.arguments[0]==name) {
         unsigned index=0;
-        if(StringRef(contract.arguments[1]).getAsInteger(10,index) || index>=module->getFunction(name)->arg_size()) {
+        if(StringRef(contract.arguments[1]).getAsInteger(10,index) ||
+            index>=module->getFunction(name)->arg_size() ||
+            (literal && index+1==module->getFunction(name)->arg_size())) {
           why="original contract has no fixed formal mapping";break;
         }
       }
       if(!why.empty()){targets.push_back(json::Object{{"function",name},{"status","refused"},{"reason",why}});continue;}
-      auto entries=appendEntries(module.get(),source,name,*parsed->getAsArray(),false,fragment,&existing);
+      auto entries=appendEntries(module.get(),source,name,*parsed->getAsArray(),literal,fragment,&existing);
       unsigned selected=0,retained=0;
       for(auto &row:entries){selected+=row.getAsObject()->getString("status")=="selected";retained+=row.getAsObject()->getString("status")=="existing";rows.push_back(std::move(row));}
       targets.push_back(json::Object{{"function",name},{"status","processed"},{"selected",selected},{"existing",retained}});
     }
-    fragment.flush();inlineVariadicEntries(*module,read(argv[6],false));save(*module,argv[5]);
+    fragment.flush();auto inlining=inlineVariadicEntries(*module,read(argv[6],false));save(*module,argv[5]);
     std::error_code error;raw_fd_ostream output(argv[7],error);if(error)report_fatal_error(Twine(error.message()));
-    output<<formatv("{0:2}\n",json::Value(json::Object{{"targets",std::move(targets)},{"entries",std::move(rows)}}));return 0;
+    output<<formatv("{0:2}\n",json::Value(json::Object{{"targets",std::move(targets)},
+        {"entries",std::move(rows)},{"inlining",std::move(inlining)}}));return 0;
   }
   bool literal = argc == 9 && StringRef(argv[1]) == "export-literal";
   if (argc != 9 || (!literal && StringRef(argv[1]) != "export")) {
@@ -277,7 +281,7 @@ int main(int argc, char **argv) {
               "  inventory-module INPUT JSON\n"
               "  prepare ORIGINAL OUTPUT\n"
               "  rewrite INPUT DEF OUTPUT\n"
-              "  export-all NATIVE_IR PROFILES_JSON REGISTRY OUTPUT FRAGMENT RESULTS\n"
+              "  export-all|export-all-literal NATIVE_IR PROFILES_JSON REGISTRY OUTPUT FRAGMENT RESULTS\n"
               "  export MEMBER SOURCE ORIGINAL PROFILES_JSON OUTPUT FRAGMENT RESULTS\n"
               "  export-literal MEMBER SOURCE ORIGINAL PROFILES_JSON OUTPUT FRAGMENT RESULTS\n";
     return 2;

@@ -1,0 +1,121 @@
+member,arguments,flags,format,native,profile,source,status
+fs/seq_file.o,2,KF_DESTRUCTIVE,"
+",__ebpfos_native_literal_words_2_none_bi_seq_printf,,__ebpfos_direct_varargs_seq_printf.native_words_2_none_68b329da9893e34099c7d8ad5cb9c940.literal-format,selected
+fs/seq_file.o,2,KF_DESTRUCTIVE,"-------------------------------------------------------------------
+",__ebpfos_native_literal_words_2_none_fuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuwqu_seq_printf,,__ebpfos_direct_varargs_seq_printf.native_words_2_none_9e4699a0266d1d547c5accf2a681651f.literal-format,selected
+fs/seq_file.o,4,KF_DESTRUCTIVE,"  .%-30s: %Lu
+",__ebpfos_native_literal_words_2_sw_eaqc4jjngmyhgoraevghkcq_seq_printf,sw,__ebpfos_direct_varargs_seq_printf.native_words_2_sw_8d1f17f256466fbe21d80bd12bd517f1.literal-format,selected
+fs/seq_file.o,4,KF_DESTRUCTIVE,"  .%-30s: %d
+",__ebpfos_native_literal_words_2_sw_eaqc4jjngmyhgoraevsau_seq_printf,sw,__ebpfos_direct_varargs_seq_printf.native_words_2_sw_3a4c77758d60a2ddfa25dbe1e911c062.literal-format,selected
+fs/seq_file.o,4,KF_DESTRUCTIVE,"  .%-30s: %ld
+",__ebpfos_native_literal_words_2_sw_eaqc4jjngmyhgoraevwgicq_seq_printf,sw,__ebpfos_direct_varargs_seq_printf.native_words_2_sw_317f07ebadaffc8a41d48f02b750b219.literal-format,selected
+fs/seq_file.o,4,KF_DESTRUCTIVE,"  .%-30s: %lld
+",__ebpfos_native_literal_words_2_sw_eaqc4jjngmyhgoraevwgyzak_seq_printf,sw,__ebpfos_direct_varargs_seq_printf.native_words_2_sw_7f7bb5207a0c573cf7f5a3fa626642f2.literal-format,selected
+fs/seq_file.o,4,KF_DESTRUCTIVE,"  .%-30s: %lu
+",__ebpfos_native_literal_words_2_sw_eaqc4jjngmyhgoraevwhkcq_seq_printf,sw,__ebpfos_direct_varargs_seq_printf.native_words_2_sw_b1f83d7a5ddfdd8c320891c404dc250e.literal-format,selected
+fs/seq_file.o,4,KF_DESTRUCTIVE,"  .%-30s: %u
+",__ebpfos_native_literal_words_2_sw_eaqc4jjngmyhgoraev2qu_seq_printf,sw,__ebpfos_direct_varargs_seq_printf.native_words_2_sw_6ca7b084fceb6d0faec4a61b58487ece.literal-format,selected
+fs/seq_file.o,4,KF_DESTRUCTIVE,"%-45s:%21Ld
+",__ebpfos_native_literal_words_2_sw_euwtinlthistemkmmqfa_seq_printf,sw,__ebpfos_direct_varargs_seq_printf.native_words_2_sw_60e9f052a7c54aef18b2df17f0fbae2c.literal-format,selected
+fs/seq_file.o,5,KF_DESTRUCTIVE,"  .%-30s: %Ld (%d bits)
+",__ebpfos_native_literal_words_2_sww_eaqc4jjngmyhgoraevggiibievscaytjorzsscq_seq_printf,sww,__ebpfos_direct_varargs_seq_printf.native_words_2_sww_40af34ac8e4737da4d892b7f8d38c5ac.literal-format,selected
+fs/seq_file.o,5,KF_DESTRUCTIVE,"  .%-30s: %Ld.%06ld
+",__ebpfos_native_literal_words_2_sww_eaqc4jjngmyhgoraevggilrfga3gyzak_seq_printf,sww,__ebpfos_direct_varargs_seq_printf.native_words_2_sww_a131b15d557a4744e30d8125b998bf1a.literal-format,selected
+fs/seq_file.o,5,KF_DESTRUCTIVE,"%-45s:%14Ld.%06ld
+",__ebpfos_native_literal_words_2_sww_euwtinlthistcncmmqxckmbwnrsau_seq_printf,sww,__ebpfos_direct_varargs_seq_printf.native_words_2_sww_373277f16c337ab567cee62b17ce0346.literal-format,selected
+fs/seq_file.o,3,KF_DESTRUCTIVE,"cfs_rq[%d]:
+",__ebpfos_native_literal_words_2_w_mnthgx3sofnskzc5hifa_seq_printf,w,__ebpfos_direct_varargs_seq_printf.native_words_2_w_2e6c33020b363e72c4c1034f4e1f225e.literal-format,selected
+fs/seq_file.o,3,KF_DESTRUCTIVE,"dl_rq[%d]:
+",__ebpfos_native_literal_words_2_w_mrwf64trlmswixj2bi_seq_printf,w,__ebpfos_direct_varargs_seq_printf.native_words_2_w_fc3e24d297b933b5e5e590c1b807adc7.literal-format,selected
+fs/seq_file.o,3,KF_DESTRUCTIVE,"rt_rq[%d]:
+",__ebpfos_native_literal_words_2_w_oj2f64trlmswixj2bi_seq_printf,w,__ebpfos_direct_varargs_seq_printf.native_words_2_w_fe340bcb1d933e8340855461e25da34f.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"3BUG: arch topology borken
+",__ebpfos_native_literal_words_1_none_aezuevkhhiqgc4tdnaqhi33qn5wg6z3zebrg64tlmvxau__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_bd3b7264046831381fffaf5c414b4014.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"3ERROR: domain->groups does not match domain->child
+",__ebpfos_native_literal_words_1_none_aezukussj5jduiden5wwc2lofu7go4tpovyhgiden5sxgidon52ca3lborrwqiden5wwc2lofu7gg2djnrsau__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_e1e3d48ef0770a2006008149680a5a9d.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"3ERROR: groups don't span domain->span
+",__ebpfos_native_literal_words_1_none_aezukussj5jduidhojxxk4dtebsg63rhoqqhg4dbnyqgi33nmfuw4lj6onygc3qk__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_420e07b025437775d7da2505d0ef0ce8.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"3ERROR: parent span is not a superset of domain->span
+",__ebpfos_native_literal_words_1_none_aezukussj5jduidqmfzgk3tuebzxayloebuxgidon52cayjaon2xazlsonsxiidpmyqgi33nmfuw4lj6onygc3qk__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_54a5c29fb18fd977b17b39f4fe071f1b.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"3bad: scheduling from the idle thread!
+",__ebpfos_native_literal_words_1_none_aezweylehiqhgy3imvshk3djnztsaztsn5wsa5dimuqgszdmmuqhi2dsmvqwiiik__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_c94b24f05c1f8192f83afec94540364a.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"4CONFIG_SCHED_PROXY_EXEC=n, so it cannot be enabled or disabled at boot time
+",__ebpfos_native_literal_words_1_none_ae2egt2oizeuox2tineekrc7kbje6wczl5cvqrkdhvxcyidtn4qgs5bamnqw43tpoqqgezjamvxgcytmmvsca33sebsgs43bmjwgkzbamf2caytpn52ca5djnvsqu__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_7ca82d6c4cd4ca65f0a39a441f1a0c78.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"4Housekeeping: nohz unsupported. Build with CONFIG_NO_HZ_FULL
+",__ebpfos_native_literal_words_1_none_ae2eq33vonswwzlfobuw4zz2ebxg62d2eb2w443vobyg64tumvsc4iccovuwyzbao5uxi2bainhu4rsji5pu4t27jbnf6rsvjrgau__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_f9d68bcc3715fa2e4c89bfc6d0bc9e7a.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"4Housekeeping: nohz_full= must match isolcpus=
+",__ebpfos_native_literal_words_1_none_ae2eq33vonswwzlfobuw4zz2ebxg62d2l5thk3dmhuqg25ltoqqg2ylumnuca2ltn5wgg4dvom6qu__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_fc898731ea4baa757c3ecea3dffc3d06.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"4Housekeeping: nohz_full= or isolcpus= incorrect CPU range
+",__ebpfos_native_literal_words_1_none_ae2eq33vonswwzlfobuw4zz2ebxg62d2l5thk3dmhuqg64ranfzw63ddob2xgpjanfxgg33sojswg5bainifkidsmfxgozik__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_a424b6c5e69a47c1335c3c1fd80f445a.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"4Ignoring the deprecated sched_thermal_decay_shift= option
+",__ebpfos_native_literal_words_1_none_ae2esz3on5zgs3theb2gqzjamrsxa4tfmnqxizleebzwg2dfmrpxi2dfojwwc3c7mrswgylzl5zwq2lgoq6sa33qoruw63qk__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_ebd19a3a04b85ab2ded02ea8a4e42f29.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"4TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+",__ebpfos_native_literal_words_1_none_ae2fiu2debtg65lomqqhk3ttorqwe3dfebqwm5dfoiqge33poqwca3lpon2ca3djnnswy6jamr2wkidun4qge4tpnnsw4iccjfhvglrakvzwkibhorzwgplvnzzxiylcnrssolqk__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_1831cbfbf5487437372289db55815c7c.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"4Unable to set relax_domain_level
+",__ebpfos_native_literal_words_1_none_ae2fk3tbmjwgkidun4qhgzluebzgk3dbpbpwi33nmfuw4x3mmv3gk3ak__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_dd6cdb081962e29500348195816170a1.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"4Unable to set resched_latency_warn_ms
+",__ebpfos_native_literal_words_1_none_ae2fk3tbmjwgkidun4qhgzluebzgk43dnbswix3mmf2gk3tdpfpxoylsnzpw24yk__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_a262dbd9ec732f82b12d576172aef584.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"c
+",__ebpfos_native_literal_words_1_none_afrqu__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_ce8d7851e25e16c56f70b7b94e6cfecc.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,c  running task    ,__ebpfos_native_literal_words_1_none_afrsaidsovxg42lom4qhiyltnmqcaiba__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_7a93aa2e4390290740db904cc5b441ef.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,c },__ebpfos_native_literal_words_1_none_afrsa7i__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_383620dcf564b4ba38baced2ab942851.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"c,",__ebpfos_native_literal_words_1_none_afrsy__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_8e4a9fab122269c618144a0aae80355a.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"c-------------------------------------------------------------------
+",__ebpfos_native_literal_words_1_none_afrs2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2lik__printk,,__ebpfos_direct_varargs__printk.native_words_1_none_eff4b17d391d58af7518b46057e829a9.literal-format,selected
+kernel/printk/printk.o,2,KF_DESTRUCTIVE,"4%s: failed to set SCHED_DEADLINE
+",__ebpfos_native_literal_words_1_s_ae2ck4z2ebtgc2lmmvsca5dpebzwk5baknbuqrkel5cekqkejreu4rik__printk,s,__ebpfos_direct_varargs__printk.native_words_1_s_b57125622c9ba9741d83de2d2999132f.literal-format,selected
+kernel/printk/printk.o,3,KF_DESTRUCTIVE,"c  .%-30s: %Lu
+",__ebpfos_native_literal_words_1_sw_afrsaiboeuwtgmdthiqcktdvbi__printk,sw,__ebpfos_direct_varargs__printk.native_words_1_sw_670f1cd3c768b15be813f184ac4731c6.literal-format,selected
+kernel/printk/printk.o,3,KF_DESTRUCTIVE,"c  .%-30s: %d
+",__ebpfos_native_literal_words_1_sw_afrsaiboeuwtgmdthiqckzak__printk,sw,__ebpfos_direct_varargs__printk.native_words_1_sw_cf48c2e843c2f6fc3761e9a326b6f0c3.literal-format,selected
+kernel/printk/printk.o,3,KF_DESTRUCTIVE,"c  .%-30s: %ld
+",__ebpfos_native_literal_words_1_sw_afrsaiboeuwtgmdthiqck3debi__printk,sw,__ebpfos_direct_varargs__printk.native_words_1_sw_bca09131eba9677273c4c8bdd780c2ce.literal-format,selected
+kernel/printk/printk.o,3,KF_DESTRUCTIVE,"c  .%-30s: %lld
+",__ebpfos_native_literal_words_1_sw_afrsaiboeuwtgmdthiqck3dmmqfa__printk,sw,__ebpfos_direct_varargs__printk.native_words_1_sw_45cb7e561c8e24d6ad29f20b8b46c784.literal-format,selected
+kernel/printk/printk.o,3,KF_DESTRUCTIVE,"c  .%-30s: %lu
+",__ebpfos_native_literal_words_1_sw_afrsaiboeuwtgmdthiqck3dvbi__printk,sw,__ebpfos_direct_varargs__printk.native_words_1_sw_35f905b8f8a55cc9f9e30b68323653cf.literal-format,selected
+kernel/printk/printk.o,3,KF_DESTRUCTIVE,"c  .%-30s: %u
+",__ebpfos_native_literal_words_1_sw_afrsaiboeuwtgmdthiqck5ik__printk,sw,__ebpfos_direct_varargs__printk.native_words_1_sw_fc0912d22040b316d753aa0bb87e3d20.literal-format,selected
+kernel/printk/printk.o,3,KF_DESTRUCTIVE,"c%-45s:%21Ld
+",__ebpfos_native_literal_words_1_sw_afrskljugvztujjsgfggicq__printk,sw,__ebpfos_direct_varargs__printk.native_words_1_sw_3d69b9fe2a098efbc5464c60f850fcaa.literal-format,selected
+kernel/printk/printk.o,4,KF_DESTRUCTIVE,"c  .%-30s: %Ld (%d bits)
+",__ebpfos_native_literal_words_1_sww_afrsaiboeuwtgmdthiqcktdeeauckzbamjuxi4zjbi__printk,sww,__ebpfos_direct_varargs__printk.native_words_1_sww_c2fbff5fb9285f314f1d1bc674d305a5.literal-format,selected
+kernel/printk/printk.o,4,KF_DESTRUCTIVE,"c  .%-30s: %Ld.%06ld
+",__ebpfos_native_literal_words_1_sww_afrsaiboeuwtgmdthiqcktdefystantmmqfa__printk,sww,__ebpfos_direct_varargs__printk.native_words_1_sww_3454d7c4713d3b8493680bdf94e8628e.literal-format,selected
+kernel/printk/printk.o,4,KF_DESTRUCTIVE,"c%-45s:%14Ld.%06ld
+",__ebpfos_native_literal_words_1_sww_afrskljugvztujjrgrggilrfga3gyzak__printk,sww,__ebpfos_direct_varargs__printk.native_words_1_sww_6998b958d319208c960cf69b11b9c2cc.literal-format,selected
+kernel/printk/printk.o,4,KF_DESTRUCTIVE,"%sCPU%d enqueued tasks (%u total):
+",__ebpfos_native_literal_words_1_sww_evzugucvevscazloof2wk5lfmqqhiyltnnzsakbfouqhi33umfwcsoqk__printk,sww,__ebpfos_direct_varargs__printk.native_words_1_sww_b6ba69d2f588d188873699331e442cf1.literal-format,selected
+kernel/printk/printk.o,2,KF_DESTRUCTIVE,"3ERROR: domain->groups does not contain CPU%d
+",__ebpfos_native_literal_words_1_w_aezukussj5jduiden5wwc2lofu7go4tpovyhgiden5sxgidon52cay3pnz2gc2loebbvavjfmqfa__printk,w,__ebpfos_direct_varargs__printk.native_words_1_w_f6fc6f4e5a1371267e3f3bb539e4e425.literal-format,selected
+kernel/printk/printk.o,2,KF_DESTRUCTIVE,"3ERROR: domain->span does not contain CPU%d
+",__ebpfos_native_literal_words_1_w_aezukussj5jduiden5wwc2lofu7hg4dbnyqgi33fomqg433uebrw63tumfuw4icdkbkskzak__printk,w,__ebpfos_direct_varargs__printk.native_words_1_w_dd738584b6f2c38d4bb1744c159e8482.literal-format,selected
+kernel/printk/printk.o,2,KF_DESTRUCTIVE,"3initialization failed (error %d)
+",__ebpfos_native_literal_words_1_w_aezws3tjoruwc3djpjqxi2lpnyqgmyljnrswiibimvzhe33seaswikik__printk,w,__ebpfos_direct_varargs__printk.native_words_1_w_75a6b009545921525969c889f6879712.literal-format,selected
+kernel/printk/printk.o,2,KF_DESTRUCTIVE,"4Housekeeping: must include one present CPU, using boot CPU:%d
+",__ebpfos_native_literal_words_1_w_ae2eq33vonswwzlfobuw4zz2ebwxk43uebuw4y3movsgkidpnzssa4dsmvzwk3tuebbvavjmeb2xg2lom4qge33poqqegucvhiswicq__printk,w,__ebpfos_direct_varargs__printk.native_words_1_w_8117391fc8c4ecb78a649ad147d6bfb4.literal-format,selected
+kernel/printk/printk.o,2,KF_DESTRUCTIVE,"7CPU%d attaching NULL sched-domain.
+",__ebpfos_native_literal_words_1_w_ae3ugucvevscayluorqwg2djnztsatsvjrgca43dnbswillen5wwc2lofyfa__printk,w,__ebpfos_direct_varargs__printk.native_words_1_w_ebeb33e4587bde1f56d960f43b6f152f.literal-format,selected
+kernel/printk/printk.o,2,KF_DESTRUCTIVE,"7CPU%d attaching sched-domain(s):
+",__ebpfos_native_literal_words_1_w_ae3ugucvevscayluorqwg2djnztsa43dnbswillen5wwc2lofbzssoqk__printk,w,__ebpfos_direct_varargs__printk.native_words_1_w_cc44950d3e94ce34d3be8881284fa48a.literal-format,selected
+kernel/printk/printk.o,2,KF_DESTRUCTIVE,c cap=%lu,__ebpfos_native_literal_words_1_w_afrsay3boa6sk3dv__printk,w,__ebpfos_direct_varargs__printk.native_words_1_w_744a6353e82e73e46df53ab709ba7361.literal-format,selected
+kernel/printk/printk.o,2,KF_DESTRUCTIVE,"ccfs_rq[%d]:
+",__ebpfos_native_literal_words_1_w_afrwgzttl5zhcwzfmrotucq__printk,w,__ebpfos_direct_varargs__printk.native_words_1_w_285c5b93cf3ac5f7367af3ebde48d28b.literal-format,selected
+kernel/printk/printk.o,2,KF_DESTRUCTIVE,"cdl_rq[%d]:
+",__ebpfos_native_literal_words_1_w_afrwi3c7ojyvwjlelu5au__printk,w,__ebpfos_direct_varargs__printk.native_words_1_w_9ac73eb5014426d9715ae3d8b40b3bd8.literal-format,selected
+kernel/printk/printk.o,2,KF_DESTRUCTIVE,"crt_rq[%d]:
+",__ebpfos_native_literal_words_1_w_afrxe5c7ojyvwjlelu5au__printk,w,__ebpfos_direct_varargs__printk.native_words_1_w_45ddce79d1fbdbdb5803b21003c57305.literal-format,selected
+kernel/printk/printk.o,4,KF_DESTRUCTIVE,"3sched: CPU %d need_resched set for > %llu ns (%d ticks) without schedule
+",__ebpfos_native_literal_words_1_www_aezxgy3imvsduicdkbksajleebxgkzlel5zgk43dnbswiidtmv2caztpoiqd4ibfnrwhkidoomqcqjleeb2gsy3lomusa53jorug65luebzwg2dfmr2wyzik__printk,www,__ebpfos_direct_varargs__printk.native_words_1_www_560b470c551a8848d634abf978728676.literal-format,selected
+kernel/printk/printk.o,5,KF_DESTRUCTIVE,"6sched_clock: Marking stable (%lld, %lld)->(%lld, %lld)
+",__ebpfos_native_literal_words_1_wwww_ae3hgy3imvsf6y3mn5rwworajvqxe23jnztsa43umfrgyzjafaswy3defqqck3dmmqus2prievwgyzbmeaswy3defefa__printk,wwww,__ebpfos_direct_varargs__printk.native_words_1_wwww_7f107eb1d7fed4d5c75d94514424e4c7.literal-format,selected
+kernel/printk/printk.o,5,KF_DESTRUCTIVE,"6sched_clock: Marking unstable (%lld, %lld)<-(%lld, %lld)
+",__ebpfos_native_literal_words_1_wwww_ae3hgy3imvsf6y3mn5rwworajvqxe23jnztsa5loon2gcytmmuqcqjlmnrscyibfnrwgikj4fuuck3dmmqwcajlmnrscscq__printk,wwww,__ebpfos_direct_varargs__printk.native_words_1_wwww_af24b5628e9eab1971cfb0a1b20d4636.literal-format,selected
+kernel/printk/printk.o,1,KF_DESTRUCTIVE,"sched: DL replenish lagged too much
+",__ebpfos_native_literal_words_1_none_onrwqzlehiqeitbaojsxa3dfnzuxg2banrqwoz3fmqqhi33pebwxky3ibi__printk_deferred,,__ebpfos_direct_varargs__printk_deferred.native_words_1_none_dcee5d2559d8e9b1f827b9db816b8689.literal-format,selected
+kernel/printk/printk.o,2,KF_DESTRUCTIVE,"sched: DL de-boosted task PID %d: REPLENISH flag missing
+",__ebpfos_native_literal_words_1_w_onrwqzlehiqeitbamrss2ytpn5zxizleeb2gc43lebiesrbaevsduicsivieyrkojfjuqidgnrqwoidnnfzxg2lom4fa__printk_deferred,w,__ebpfos_direct_varargs__printk_deferred.native_words_1_w_59bf7f1f633012e73e56ebc3a5ed223d.literal-format,selected
+kernel/trace/trace_output.o,3,KF_DESTRUCTIVE,"cpu=%d
+",__ebpfos_native_literal_words_2_w_mnyhkpjfmqfa_trace_event_printf,w,__ebpfos_direct_varargs_trace_event_printf.native_words_2_w_44d9a9f153c89107a317069da36ecde4.literal-format,selected
+kernel/trace/trace_output.o,3,KF_DESTRUCTIVE,"ret=%d
+",__ebpfos_native_literal_words_2_w_ojsxipjfmqfa_trace_event_printf,w,__ebpfos_direct_varargs_trace_event_printf.native_words_2_w_f8f6b90257880e7bc9e60376c947f66d.literal-format,selected

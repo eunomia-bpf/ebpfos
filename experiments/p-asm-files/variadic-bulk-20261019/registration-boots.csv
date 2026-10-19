@@ -1,0 +1,7 @@
+arm,guest,functions,registration_rc,replacement_rc
+baseline,native,52,0,0
+baseline,compiled,52,0,0
+baseline2,native,52,0,0
+baseline2,compiled,52,0,0
+after2,native,114,0,0
+after2,compiled,114,0,0

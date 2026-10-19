@@ -14,16 +14,34 @@ inline unsigned sourceDeclarationDebug(llvm::Module &module) {
  if(witnesses.empty())return 0;
  DIBuilder debug(module,true);SmallPtrSet<Metadata *,16> removed;
  for(auto *witness:witnesses) {
-  auto *object=witness->hasInitializer() ?
-      dyn_cast<GlobalVariable>(witness->getInitializer()->stripPointerCasts()):nullptr;
+  auto *target=witness->hasInitializer() ? witness->getInitializer()->stripPointerCasts():nullptr;
+  auto *object=dyn_cast_or_null<GlobalVariable>(target);
+  auto *function=dyn_cast_or_null<Function>(target);
   SmallVector<DIGlobalVariableExpression *,2> descriptions;witness->getDebugInfo(descriptions);
-  if(!object || descriptions.size()!=1)
+  if((!object && !function) || descriptions.size()!=1)
    report_fatal_error("invalid source extern declaration witness");
   auto *value=descriptions[0];auto *variable=value->getVariable();
   auto *pointer=dyn_cast_or_null<DIDerivedType>(variable->getType());
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
      !pointer->getBaseType() || value->getExpression()->getNumElements())
    report_fatal_error("invalid source extern declaration type");
+  if(function) {
+   auto *signature=dyn_cast<DISubroutineType>(pointer->getBaseType());
+   if(!signature || !function->isVarArg())
+    report_fatal_error("invalid source variadic declaration type");
+   if(function->isDeclaration()) {
+    if(!function->getSubprogram()) {
+     auto *scope=debug.createFunction(variable->getScope(),
+        witness->getName().drop_front(StringRef("__ebpfos_source_decl_").size()),
+        function->getName(),variable->getFile(),variable->getLine(),signature,
+        variable->getLine(),DINode::FlagPrototyped,DISubprogram::SPFlagZero);
+     function->setSubprogram(scope);
+    }
+    if(!function->getMetadata("ebpfos.source.value-abi"))
+     function->setMetadata("ebpfos.source.value-abi",MDNode::get(module.getContext(),
+         {function->getSubprogram()->getType()}));
+   }
+  } else {
   SmallVector<DIGlobalVariableExpression *,2> existing;object->getDebugInfo(existing);
   // A differently named extern can have the same assembler symbol as a
   // definition in this TU. Its genuine definition remains authoritative.
@@ -32,6 +50,7 @@ inline unsigned sourceDeclarationDebug(llvm::Module &module) {
        object->getName(),variable->getFile(),variable->getLine(),pointer->getBaseType(),
        false,false,nullptr,nullptr,nullptr,0,variable->getAnnotations());
    object->addDebugInfo(decl);
+  }
   }
   removed.insert(value);
   removeFromUsedLists(module,[&](Constant *entry){return entry->stripPointerCasts()==witness;});
