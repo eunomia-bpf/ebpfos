@@ -1,0 +1,12 @@
+category,functions
+source:ownership,21
+source:indirect_target_set,12
+source:emit,12
+source:missing_native_import,8
+source:pointer_provenance,4
+program_load:btf_prototype,4
+source:other,3
+source:unbound_native_storage,3
+source:native-boundary,2
+source:btf_metadata,1
+program_load:return_abi,1

@@ -1,0 +1,16 @@
+function,before_slots,after_slots,before_admitted,after_admitted
+init_cpu_worker_pool,491,107,0,0
+bpf_compute_postorder,2794,352,0,0
+bpf_compute_scc,2932,480,0,0
+char2uni,1308,34,1,1
+bpf_insn_successors,2594,153,0,0
+crc32_be,1470,193,1,1
+crc32_le,1469,192,1,1
+crc32c,1469,192,1,1
+inat_get_last_prefix_id,1290,16,1,1
+inat_get_opcode_attribute,1286,12,1,1
+index_update,1517,236,1,1
+insn_get_prefixes,4140,306,0,0
+intlog2,2672,124,1,1
+p4_pmu_schedule_events,638,379,0,0
+ps2pp_detect,469,345,0,0

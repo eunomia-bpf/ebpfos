@@ -1,0 +1,6 @@
+input,path,bytes,sha256
+original IR,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+prepared IR,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261018T152115Z/native.bc,141270120,dd3307f813d55ef207e4cdf29d1fde6889c1ed89ec9acea541dced1d6a2b9017
+image,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+census source,/workspaces/repository/experiments/u-imports/write-once-final-20261019/closed-const-fields.cpp,5481,4e50943686e93f507e9394b2c4ac4b064d81850585ec7153f580f6cf905246d6
+matching census,/workspaces/repository/experiments/u-imports/write-once-final-20261019/constant-read-shapes.cpp,1158,1014859430b60ca1ff4311d5b1615694bb56599e2f50bb3e5b425a53ff96fc1c

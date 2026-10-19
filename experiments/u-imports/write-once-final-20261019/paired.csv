@@ -1,0 +1,179 @@
+id,function,group,before_compiled,after_compiled,before_admitted,after_admitted,new_scalar_projections,code_changed,before_slots,after_slots,before_stop,after_stop,before_pc,after_pc,before_own,after_own
+4316,__resched_curr,scheduler control,0,0,0,0,0,0,,,"truction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":4,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","truction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":4,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+",,,not_compiled,not_compiled
+4503,__sched_balance_update_blocked_averages,scheduler control,0,0,0,0,0,0,,,"truction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","truction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+",,,not_compiled,not_compiled
+4699,__dl_server_attach_root,scheduler control,1,1,0,0,0,0,154,154,R1 must be referenced or trusted,R1 must be referenced or trusted,27,27,rejected,rejected
+4508,detach_task,scheduler control,0,0,0,0,0,0,,,"truction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":9,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","truction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":9,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+",,,not_compiled,not_compiled
+4717,can_nice,scheduler control,1,1,0,0,0,0,44,44,R1 must be referenced or trusted,R1 must be referenced or trusted,29,29,rejected,rejected
+4718,__x64_sys_nice,scheduler control,1,1,0,0,0,0,72,72,R1 must be referenced or trusted,R1 must be referenced or trusted,45,45,rejected,rejected
+4546,dl_rq_change_utilization,scheduler control,0,0,0,0,0,0,,,"ruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":13,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","ruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":13,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+",,,not_compiled,not_compiled
+4702,dl_add_task_root_domain,scheduler control,1,1,0,0,0,0,193,193,R1 must be referenced or trusted,R1 must be referenced or trusted,123,123,rejected,rejected
+4713,dl_bw_manage,scheduler control,1,1,0,0,0,0,494,494,R1 must be referenced or trusted,R1 must be referenced or trusted,40,40,rejected,rejected
+4694,dl_server_start,scheduler control,0,0,0,0,0,0,,,"ruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":20,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","ruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":20,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+",,,not_compiled,not_compiled
+4698,dl_server_apply_params,scheduler control,1,1,0,0,0,0,469,469,R1 must be referenced or trusted,R1 must be referenced or trusted,59,59,rejected,rejected
+4693,dl_server_update,scheduler control,1,1,0,0,0,0,25,25,R1 must be referenced or trusted,R1 must be referenced or trusted,21,21,rejected,rejected
+4692,dl_server_update_idle,scheduler control,1,1,0,0,0,0,28,28,R1 must be referenced or trusted,R1 must be referenced or trusted,24,24,rejected,rejected
+4443,dump_cpu_task,scheduler control,1,1,0,0,0,0,42,42,R1 must be referenced or trusted,R1 must be referenced or trusted,42,42,rejected,rejected
+4377,dup_user_cpus_ptr,scheduler control,1,1,0,0,0,0,61,61,R1 must be referenced or trusted,R1 must be referenced or trusted,25,25,rejected,rejected
+4336,finish_task_switch,scheduler control,0,0,0,0,0,0,,,"ruction_reader_contracts"":0,""integer_pointer_values"":1,""koperation_pointer_results"":3,""loop_pointer_values"":1,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":20,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","ruction_reader_contracts"":0,""integer_pointer_values"":1,""koperation_pointer_results"":3,""loop_pointer_values"":1,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":20,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+",,,not_compiled,not_compiled
+4809,housekeeping_any_cpu,scheduler control,1,1,0,0,0,0,85,85,R1 must be referenced or trusted,R1 must be referenced or trusted,76,76,rejected,rejected
+4851,get_next_freq,scheduler control,1,1,0,0,0,0,50,50,R1 must be referenced or trusted,R1 must be referenced or trusted,37,37,rejected,rejected
+4927,housekeeping_update,scheduler control,1,1,0,0,0,0,110,110,R1 must be referenced or trusted,R1 must be referenced or trusted,13,13,rejected,rejected
+4465,put_prev_task_fair,scheduler control,0,0,0,0,0,0,,,"truction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":9,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","truction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":9,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+",,,not_compiled,not_compiled
+4643,migrate_task_rq_dl,scheduler control,0,0,0,0,0,0,,,"ruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":19,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","ruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":19,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+",,,not_compiled,not_compiled
+4917,sched_init_domains,scheduler control,1,1,0,0,0,0,63,63,R1 must be referenced or trusted,R1 must be referenced or trusted,29,29,rejected,rejected
+4935,put_prev_task_stop,scheduler control,1,1,0,0,0,0,23,23,R2 must be referenced or trusted,R2 must be referenced or trusted,19,19,rejected,rejected
+4544,sched_dl_overflow,scheduler control,1,1,0,0,0,0,521,521,R1 must be referenced or trusted,R1 must be referenced or trusted,51,51,rejected,rejected
+4466,set_next_task_fair,scheduler control,0,0,0,0,0,0,,,"ruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":53,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","ruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":53,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+",,,not_compiled,not_compiled
+4476,switched_from_fair,scheduler control,0,0,0,0,0,0,,,"truction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":8,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","truction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":8,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+",,,not_compiled,not_compiled
+4852,sugov_kthread_stop,scheduler control,1,1,0,0,0,0,23,23,R1 must be referenced or trusted,R1 must be referenced or trusted,18,18,rejected,rejected
+4665,task_non_contending,scheduler control,0,0,0,0,0,0,,,"ruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":43,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","ruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":43,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+",,,not_compiled,not_compiled
+4472,task_tick_fair,scheduler control,0,0,0,0,0,0,,,"ruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":20,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","ruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":20,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+",,,not_compiled,not_compiled
+4688,thread_group_cputime_adjusted,scheduler control,1,1,0,0,0,0,39,39,R2 must be referenced or trusted,R2 must be referenced or trusted,33,33,rejected,rejected
+4518,update_curr_common,scheduler control,1,1,0,0,0,0,16,16,R2 must be referenced or trusted,R2 must be referenced or trusted,12,12,rejected,rejected
+4655,update_curr_dl,scheduler control,1,1,0,0,0,0,29,29,R2 must be referenced or trusted,R2 must be referenced or trusted,21,21,rejected,rejected
+16163,acpi_device_add,bounded immutable scalar table,0,0,0,0,0,0,,,"ool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005b92f578f411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000076f883a201ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000076f883a2028b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005b92f577c705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","ool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00006016179f2411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007462d86af1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007462d86af28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00006016179df705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+",,,not_compiled,not_compiled
+9089,analyze_subprog,bounded immutable scalar table,0,0,0,0,0,0,,,"ool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000058c5d3e00411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000073b543df81ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000073b543df828b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000058c5d3ded705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","ool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000607f7e3b1411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000074859877b1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000074859877b28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000607f7e39e705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+",,,not_compiled,not_compiled
+4604,update_curr_rt,scheduler control,1,1,0,0,0,0,21,21,R2 must be referenced or trusted,R2 must be referenced or trusted,17,17,rejected,rejected
+3527,init_cpu_worker_pool,bounded immutable scalar table,1,1,0,0,1,1,491,107,pointer store: destination is not writable,pointer store: destination is not writable,421,38,rejected,rejected
+9104,bpf_compute_live_registers,bounded immutable scalar table,0,0,0,0,2,0,,,"ool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000570a60034411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000072d22239c1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000072d22239c28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000570a60021705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","ool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005710acb33411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007617dee041ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007617dee0428b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005710acb20705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+",,,not_compiled,not_compiled
+2307,arch_uprobe_analyze_insn,bounded immutable scalar table,1,1,0,0,1,1,0,0,libbpf: failed to find BTF for extern 'insn_rip_relative' [64] section: -2,libbpf: failed to find BTF for extern 'insn_rip_relative' [64] section: -2,,,not_checked,not_checked
+9105,bpf_compute_const_regs,bounded immutable scalar table,1,1,0,0,2,1,0,0,libbpf: failed to find BTF for extern 'bpf_find_containing_subprog' [297] section: -2,libbpf: failed to find BTF for extern 'bpf_find_containing_subprog' [297] section: -2,,,not_checked,not_checked
+9506,bpf_compute_postorder,bounded immutable scalar table,1,1,0,0,2,1,2794,352,R0 invalid mem access 'scalar_or_null',R0 invalid mem access 'scalar_or_null',79,79,rejected,rejected
+9507,bpf_compute_scc,bounded immutable scalar table,1,1,0,0,2,1,2932,480,"R2 pointer arithmetic on scalar_or_null prohibited, null-check it first","R2 pointer arithmetic on scalar_or_null prohibited, null-check it first",68,68,rejected,rejected
+9599,btf_ctx_access,bounded immutable scalar table,0,0,0,0,1,0,,,"ool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000582111907411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007323d45c61ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007323d45c628b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005821118f4705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","ool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005da23cab9411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000707cac5421ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000707cac54228b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005da23caa6705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+",,,not_compiled,not_compiled
+15008,char2uni,bounded immutable scalar table,1,1,1,1,1,1,1308,34,,,,,admitted,admitted
+9081,bpf_insn_successors,bounded immutable scalar table,1,1,0,0,2,1,2594,153,R9 invalid mem access 'scalar',R6 invalid mem access 'scalar',16,16,rejected,rejected
+15447,crc32_be,bounded immutable scalar table,1,1,1,1,1,1,1470,193,,,,,admitted,admitted
+15446,crc32_le,bounded immutable scalar table,1,1,1,1,1,1,1469,192,,,,,admitted,admitted
+15445,crc32c,bounded immutable scalar table,1,1,1,1,1,1,1469,192,,,,,admitted,admitted
+20936,get_seg_base_limit,bounded immutable scalar table,1,1,0,0,1,1,0,0,libbpf: failed to find BTF for extern 'is_string_insn' [47] section: -2,libbpf: failed to find BTF for extern 'is_string_insn' [47] section: -2,,,not_checked,not_checked
+20921,inat_get_last_prefix_id,bounded immutable scalar table,1,1,1,1,1,1,1290,16,,,,,admitted,admitted
+20920,inat_get_opcode_attribute,bounded immutable scalar table,1,1,1,1,1,1,1286,12,,,,,admitted,admitted
+20949,insn_get_opcode,bounded immutable scalar table,0,0,0,0,3,0,,,"ool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005c88aff8a411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007a49f14dd1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007a49f14dd28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005c88aff77705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","ool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005f775b635411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000072b4aac091ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000072b4aac0928b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005f775b622705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+",,,not_compiled,not_compiled
+15737,index_update,bounded immutable scalar table,1,1,1,1,1,1,1517,236,,,,,admitted,admitted
+20950,insn_get_modrm,bounded immutable scalar table,1,1,0,0,1,1,0,0,libbpf: failed to find BTF for extern 'inat_get_group_attribute' [43] section: -2,libbpf: failed to find BTF for extern 'inat_get_group_attribute' [43] section: -2,,,not_checked,not_checked
+20948,insn_get_prefixes,bounded immutable scalar table,1,1,0,0,3,1,4140,306,pointer store: stored value is not a BTF pointer,pointer store: stored value is not a BTF pointer,1412,135,rejected,rejected
+15439,intlog2,bounded immutable scalar table,1,1,1,1,2,1,2672,124,,,,,admitted,admitted
+627,p4_pmu_schedule_events,bounded immutable scalar table,1,1,0,0,1,1,638,379,"R2 is ptr___btf_global_storage_4495 invalid variable offset: off=4, var_off=(0x0; 0x7fc)","R2 is ptr___btf_global_storage_4495 invalid variable offset: off=4, var_off=(0x0; 0x7fc)",121,121,rejected,rejected
+626,p4_hw_config,bounded immutable scalar table,1,1,0,0,1,1,0,0,libbpf: failed to find BTF for extern 'x86_setup_perfctr' [420] section: -2,libbpf: failed to find BTF for extern 'x86_setup_perfctr' [420] section: -2,,,not_checked,not_checked
+19605,ps2pp_detect,bounded immutable scalar table,1,1,0,0,1,1,469,345,Possibly NULL pointer passed to trusted arg1,Possibly NULL pointer passed to trusted arg1,22,22,rejected,rejected
+15734,xz_dec_run,bounded immutable scalar table,1,1,0,0,7,1,0,0,libbpf: failed to find BTF for extern 'dec_vli' [83] section: -2,libbpf: failed to find BTF for extern 'dec_vli' [83] section: -2,,,not_checked,not_checked
+443,__icl_update_topdown_event,prior complete admission,1,1,1,1,0,0,112,112,,,,,admitted,admitted
+11528,__mod_zone_page_state,hub control,1,1,0,0,0,0,112,112,"R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_","R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",23,23,rejected,rejected
+3929,__ns_common_init,prior complete admission,1,1,1,1,0,0,68,68,,,,,admitted,admitted
+5301,_prb_read_valid,hub control,1,1,0,0,0,0,0,0,libbpf: failed to find BTF for extern 'desc_read_finalized_seq' [42] section: -2,libbpf: failed to find BTF for extern 'desc_read_finalized_seq' [42] section: -2,,,not_checked,not_checked
+1796,acpi_unmap_cpu,prior complete admission,1,1,1,1,0,0,2626,2626,,,,,admitted,admitted
+2916,boot_cpu_hotplug_init,prior complete admission,1,1,1,1,0,0,36,36,,,,,admitted,admitted
+2915,boot_cpu_init,prior complete admission,1,1,1,1,0,0,62,62,,,,,admitted,admitted
+10141,bpf_ebpfos_effect_cpu_feature,prior complete admission,1,1,1,1,0,0,86,86,,,,,admitted,admitted
+1452,cache_ap_offline,prior complete admission,1,1,1,1,0,0,21,21,,,,,admitted,admitted
+10693,cpu_clock_event_update,prior complete admission,1,1,1,1,0,0,48,48,,,,,admitted,admitted
+2861,cpuhp_kick_ap,prior complete admission,1,1,1,1,0,0,126,126,,,,,admitted,admitted
+1267,detect_art,prior complete admission,1,1,1,1,0,0,77,77,,,,,admitted,admitted
+2257,ftrace_call_replace,prior complete admission,1,1,1,1,0,0,35,35,,,,,admitted,admitted
+16296,ec_parse_io_ports,prior complete admission,1,1,1,1,0,0,39,39,,,,,admitted,admitted
+601,intel_pmu_lbr_init_core,prior complete admission,1,1,1,1,0,0,10,10,,,,,admitted,admitted
+565,intel_perf_event_update_pmc,prior complete admission,1,1,1,1,0,0,37,37,,,,,admitted,admitted
+6419,ktime_get_coarse_ts64,prior complete admission,1,1,1,1,0,0,51,51,,,,,admitted,admitted
+6466,ntp_adjtimex,prior complete admission,1,1,1,1,0,0,501,501,,,,,admitted,admitted
+331,msr_event_init,prior complete admission,1,1,1,1,0,0,55,55,,,,,admitted,admitted
+2904,notify_cpu_starting,prior complete admission,1,1,1,1,0,0,37,37,,,,,admitted,admitted
+6460,ntp_clear,prior complete admission,1,1,1,1,0,0,41,41,,,,,admitted,admitted
+11698,pcpu_next_md_free_region,prior complete admission,1,1,1,1,0,0,294,294,,,,,admitted,admitted
+11697,pcpu_chunk_refresh_hint,hub control,1,1,0,0,0,0,0,0,libbpf: failed to find BTF for extern 'pcpu_block_update' [37] section: -2,libbpf: failed to find BTF for extern 'pcpu_block_update' [37] section: -2,,,not_checked,not_checked
+2350,pgprot2cachemode,prior complete admission,1,1,1,1,0,0,40,40,,,,,admitted,admitted
+13094,put_pipe_info,prior complete admission,1,1,1,1,0,0,52,52,,,,,admitted,admitted
+10402,perf_swevent_event,prior complete admission,1,1,1,1,0,0,84,84,,,,,admitted,admitted
+1787,release_evntsel_nmi,prior complete admission,1,1,1,1,0,0,58,58,,,,,admitted,admitted
+1786,release_perfctr_nmi,prior complete admission,1,1,1,1,0,0,58,58,,,,,admitted,admitted
+1785,reserve_evntsel_nmi,prior complete admission,1,1,1,1,0,0,63,63,,,,,admitted,admitted
+1784,reserve_perfctr_nmi,prior complete admission,1,1,1,1,0,0,63,63,,,,,admitted,admitted
+2913,set_cpu_online,prior complete admission,1,1,1,1,0,0,49,49,,,,,admitted,admitted
+2914,set_cpu_possible,prior complete admission,1,1,1,1,0,0,47,47,,,,,admitted,admitted
+13344,select_collect2,prior complete admission,1,1,1,1,0,0,50,50,,,,,admitted,admitted
+10681,task_clock_event_update,prior complete admission,1,1,1,1,0,0,50,50,,,,,admitted,admitted
+4328,task_rq_unlock,prior complete admission,1,1,1,1,0,0,32,32,,,,,admitted,admitted
+15764,task_current_syscall,prior complete admission,1,1,1,1,0,0,50,50,,,,,admitted,admitted
+4543,task_rq_unlock.4934,prior complete admission,1,1,1,1,0,0,32,32,,,,,admitted,admitted
+6596,tick_check_replacement,prior complete admission,1,1,1,1,0,0,539,539,,,,,admitted,admitted
+1682,topology_hotunplug_apic,prior complete admission,1,1,1,1,0,0,2626,2626,,,,,admitted,admitted
+17819,tty_encode_baud_rate,prior complete admission,1,1,1,1,0,0,16,16,,,,,admitted,admitted
+2370,update_cache_mode_entry,prior complete admission,1,1,1,1,0,0,106,106,,,,,admitted,admitted
+11871,workingset_eviction,prior complete admission,1,1,1,1,0,0,47,47,,,,,admitted,admitted
+11872,workingset_test_recent,prior complete admission,1,1,1,1,0,0,82,82,,,,,admitted,admitted
+1843,x86_default_set_root_pointer,prior complete admission,1,1,1,1,0,0,30,30,,,,,admitted,admitted
+2349,x86_has_pat_wp,prior complete admission,1,1,1,1,0,0,39,39,,,,,admitted,admitted

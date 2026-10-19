@@ -1,0 +1,11 @@
+command,function,reason,stage,errno,applied,candidate
+0,char2uni,linked,current_image_verified,0,True,1
+0,inat_get_last_prefix_id,linked,current_image_verified,0,True,1
+0,inat_get_opcode_attribute,linked,current_image_verified,0,True,1
+0,intlog2,linked,current_image_verified,0,True,1
+0,index_update,linked,current_image_verified,0,True,1
+1,char2uni,unlinked,resident,0,True,0
+1,inat_get_last_prefix_id,unlinked,resident,0,True,0
+1,inat_get_opcode_attribute,unlinked,resident,0,True,0
+1,index_update,unlinked,resident,0,True,0
+1,intlog2,unlinked,resident,0,True,0

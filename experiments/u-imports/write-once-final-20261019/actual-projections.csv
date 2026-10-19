@@ -1,0 +1,27 @@
+function,before_scalar_lookups,after_scalar_lookups,new_scalar_projections,complete_output
+acpi_device_add,not reached,not reached,0,0
+analyze_subprog,not reached,not reached,0,0
+init_cpu_worker_pool,0,1,1,1
+bpf_compute_live_registers,0,2,2,0
+arch_uprobe_analyze_insn,0,1,1,1
+bpf_compute_const_regs,0,2,2,1
+bpf_compute_postorder,0,2,2,1
+bpf_compute_scc,0,2,2,1
+btf_ctx_access,1,2,1,0
+char2uni,0,1,1,1
+bpf_insn_successors,0,2,2,1
+crc32_be,0,1,1,1
+crc32_le,0,1,1,1
+crc32c,0,1,1,1
+get_seg_base_limit,0,1,1,1
+inat_get_last_prefix_id,0,1,1,1
+inat_get_opcode_attribute,0,1,1,1
+insn_get_opcode,0,3,3,0
+index_update,0,1,1,1
+insn_get_modrm,0,1,1,1
+insn_get_prefixes,2,5,3,1
+intlog2,0,2,2,1
+p4_pmu_schedule_events,0,1,1,1
+p4_hw_config,0,1,1,1
+ps2pp_detect,0,1,1,1
+xz_dec_run,0,7,7,1

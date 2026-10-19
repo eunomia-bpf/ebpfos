@@ -46,7 +46,7 @@ struct Table {
 // Project one exact data field, rather than flattening the other fields or
 // padding of a record. The shared matcher preserves defined modular addresses.
 std::optional<Table> fieldTable(LoadInst &load) {
-  auto read = ebpfos::finiteGlobalRead(load, false, true);
+  auto read = ebpfos::finiteGlobalRead(load, false, true, true);
   if (!read || !read->global->isConstant()) return std::nullopt;
   Table result{nullptr, isPowerOf2_64(read->stride) ? read->stride : 1,
       {}, {}, {}, false};
@@ -190,7 +190,10 @@ std::optional<Table> table(LoadInst &load, const DataLayout &layout) {
       64 / type->getIntegerBitWidth() : 1;
   bool nested = dimensions.size() > 1;
   unsigned limit = nested && type->isPointerTy() ? 128 : 32;
-  if (divideCeil(count, uint64_t(cells)) > limit) return std::nullopt;
+  if (divideCeil(count, uint64_t(cells)) > limit &&
+      (!type->isIntegerTy() || dimensions.size()!=1 ||
+       !ebpfos::boundedConstantArrayIndex(address->getOperand(2),count,load)))
+    return std::nullopt;
   auto stride = layout.getTypeAllocSize(type);
   if (stride.isScalable() || !isPowerOf2_64(stride.getFixedValue()) ||
       stride.getFixedValue() > 8) return std::nullopt;
@@ -434,11 +437,13 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
               extension && (isa<SExtInst>(extension) || isa<ZExtInst>(extension))) {
             signedIndex=isa<SExtInst>(extension);key=extension->getOperand(0);
           }
+          bool sourceBounded=ebpfos::boundedConstantArrayIndex(
+              source->terms.front().first,source->values.size(),*load);
           auto known=computeKnownBits(key,layout,0,nullptr,load);
           auto *limit=ConstantInt::get(key->getType(),source->values.size());
-          bool bounded=known.getMaxValue().getLimitedValue()<source->values.size() ||
+          bool bounded=sourceBounded || known.getMaxValue().getLimitedValue()<source->values.size() ||
               isImpliedByDomCondition(CmpInst::ICMP_ULT,key,limit,load,layout).value_or(false);
-          if (signedIndex && !known.isNonNegative() &&
+          if (!sourceBounded && signedIndex && !known.isNonNegative() &&
               !isUIntN(key->getType()->getIntegerBitWidth()-1,source->values.size()-1))
             bounded=false; // A narrow GEP index is sign-extended.
           if (bounded) {

@@ -1,0 +1,3 @@
+group,functions,before_compiled,after_compiled,before_complete_admitted,after_complete_admitted,newly_admitted,lost,new_scalar_projections
+all selected,104,87,87,50,50,0,0,40
+bounded immutable scalar table,26,21,21,8,8,0,0,40

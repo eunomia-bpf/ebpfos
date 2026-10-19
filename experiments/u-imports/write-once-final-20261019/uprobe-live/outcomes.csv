@@ -1,0 +1,6 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+15008,char2uni,,emitted,1,linked,linked,linked,0,
+20921,inat_get_last_prefix_id,,emitted,1,linked,linked,linked,0,
+20920,inat_get_opcode_attribute,,emitted,1,linked,linked,linked,0,
+15737,index_update,,emitted,1,linked,linked,linked,0,
+15439,intlog2,,emitted,1,linked,linked,linked,0,

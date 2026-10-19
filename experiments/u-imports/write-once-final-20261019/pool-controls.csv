@@ -1,0 +1,12 @@
+case,changed,source_range_proved,extra_runtime_check
+bounded,1,1,0
+guarded,1,1,0
+bit_bounded_field,1,1,0
+mutable,0,0,0
+weak,0,0,0
+late,0,0,0
+unbounded,0,0,0
+volatile,0,0,0
+atomic,0,0,0
+truncated_guard,0,0,0
+inclusive_guard,0,0,0

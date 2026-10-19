@@ -1,0 +1,7 @@
+arm,phase,replacements_active,uprobe_registrations,exact_user_results,observed_uprobe_events
+native,0,0,16,16,16
+compiled,0,0,16,16,16
+compiled,1,1,16,16,16
+compiled,2,0,16,16,16
+compiled,3,1,16,16,16
+compiled,4,0,16,16,16

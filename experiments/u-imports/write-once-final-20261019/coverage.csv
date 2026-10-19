@@ -1,0 +1,4 @@
+scope,prior_checked_union,new_linked_names,linked_union,source_admission_gain,note
+Whole image,3551,5,3556,0,"frozen WK3550 plus previous U ktime1;five already-admitted names now linked;scoped union,not simultaneous whole-image activation"
+Scheduler,296,0,296,0,827-member target;selected35 scheduler bodies only
+BusyBox,160,0,160,0,1012-member executed set;none of the five new names is in it

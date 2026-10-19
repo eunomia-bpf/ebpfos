@@ -15,6 +15,20 @@
 #include "llvm/Transforms/Utils/Local.h"
 
 namespace ebpfos {
+// A source guard or the index's actual bits can bound an immutable lookup.
+// This is a local address proof, not an invariant about a mutable field.
+inline bool boundedConstantArrayIndex(llvm::Value *index,uint64_t count,
+                                     llvm::LoadInst &load) {
+  using namespace llvm;
+  if(!index->getType()->isIntegerTy() || index->getType()->getIntegerBitWidth()>64)
+    return false;
+  const auto &layout=load.getModule()->getDataLayout();
+  auto known=computeKnownBits(index,layout,0,nullptr,&load);
+  if(known.isNonNegative() && known.getMaxValue().zextOrTrunc(64).ult(count))return true;
+  auto range=writerIndexRange(index,load);
+  return !range.isEmptySet() && !range.isFullSet() && !range.getSignedMin().isNegative() &&
+      range.getSignedMax().zextOrTrunc(64).ult(count);
+}
 // A fixed scalar field of the actual array allocation, with a row address
 // whose modular arithmetic cannot reach a different field.
 struct FiniteGlobalRead {
@@ -28,7 +42,8 @@ struct FiniteGlobalRead {
 };
 inline std::optional<FiniteGlobalRead> finiteGlobalRead(llvm::LoadInst &read,
                                                      bool local = false,
-                                                     bool pointerFields = false) {
+                                                     bool pointerFields = false,
+                                                     bool immutablePool = false) {
   using namespace llvm;
   auto *load = &read;
   const auto &layout = load->getModule()->getDataLayout();
@@ -68,9 +83,15 @@ inline std::optional<FiniteGlobalRead> finiteGlobalRead(llvm::LoadInst &read,
           !cast<ConstantInt>(stack->getArraySize())->isOne() :
           !global || !global->hasDefinitiveInitializer() || global->isThreadLocal()) ||
       address->getPointerAddressSpace() ||
-      !array->getNumElements() || array->getNumElements() > 32 ||
+      !array->getNumElements() ||
       isa<Constant>(index) || !index->getType()->isIntegerTy() ||
       index->getType()->getIntegerBitWidth() > 64) return std::nullopt;
+  // Large immutable scalar fields use a compiler literal pool, not one
+  // branch per source row. Keep the old limit for pointers and real loads.
+  if(array->getNumElements()>32 &&
+      (!immutablePool || local || pointer || !global->isConstant() ||
+       array->getNumElements()>2048 ||
+       !boundedConstantArrayIndex(index,array->getNumElements(),read)))return std::nullopt;
   auto width = layout.getTypeAllocSize(load->getType());
   auto stride = layout.getTypeAllocSize(array->getElementType());
   if (width.isScalable() || width.getFixedValue() != bits / 8 ||

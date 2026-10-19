@@ -1,0 +1,2 @@
+function,start,bytes,calls_in_disassembled_body,referenced_table,table_address,scope
+insn_get_prefixes,0xffffffff81292440,771,0,inat_primary_table,0xffffffff819afd10,one retained native caller body; direct indexed table loads; not an all-caller proof

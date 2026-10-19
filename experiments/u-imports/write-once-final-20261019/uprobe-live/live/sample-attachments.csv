@@ -1,0 +1,6 @@
+function,version,slot,rc
+char2uni,1,0,0
+inat_get_last_prefix_id,1,1,0
+inat_get_opcode_attribute,1,2,0
+intlog2,1,4,0
+index_update,1,3,0

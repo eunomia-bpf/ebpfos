@@ -1,0 +1,105 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+4316,__resched_curr,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=__resched_curr
+4503,__sched_balance_update_blocked_averages,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=__sched_balance_update_blocked_averages
+4699,__dl_server_attach_root,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4508,detach_task,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=detach_task
+4717,can_nice,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4718,__x64_sys_nice,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4546,dl_rq_change_utilization,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=dl_rq_change_utilization
+4702,dl_add_task_root_domain,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4713,dl_bw_manage,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4694,dl_server_start,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=dl_server_start
+4698,dl_server_apply_params,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4693,dl_server_update,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4692,dl_server_update_idle,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4443,dump_cpu_task,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4377,dup_user_cpus_ptr,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4336,finish_task_switch,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=finish_task_switch
+4809,housekeeping_any_cpu,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4851,get_next_freq,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4927,housekeeping_update,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4465,put_prev_task_fair,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=put_prev_task_fair
+4643,migrate_task_rq_dl,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=migrate_task_rq_dl
+4917,sched_init_domains,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4935,put_prev_task_stop,,native,0,admission,R2 must be referenced or trusted,source:ownership,-2,
+4544,sched_dl_overflow,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4466,set_next_task_fair,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=set_next_task_fair
+4476,switched_from_fair,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=switched_from_fair
+4852,sugov_kthread_stop,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4665,task_non_contending,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=task_non_contending
+4472,task_tick_fair,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=task_tick_fair
+4688,thread_group_cputime_adjusted,,native,0,admission,R2 must be referenced or trusted,source:ownership,-2,
+4518,update_curr_common,,native,0,admission,R2 must be referenced or trusted,source:ownership,-2,
+4655,update_curr_dl,,native,0,admission,R2 must be referenced or trusted,source:ownership,-2,
+16163,acpi_device_add,,native,0,native-boundary,LLVM ERROR: native-set _dev_err: source ABI differs from matching-image FUNC_PROTO,source:native-boundary,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=acpi_device_add
+9089,analyze_subprog,,native,0,native-boundary,LLVM ERROR: native-set snprintf: source ABI differs from matching-image FUNC_PROTO,source:native-boundary,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=analyze_subprog
+4604,update_curr_rt,,native,0,admission,R2 must be referenced or trusted,source:ownership,-2,
+3527,init_cpu_worker_pool,,native,0,admission,pointer store: destination is not writable,source:other,-2,
+9104,bpf_compute_live_registers,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=bpf_compute_live_registers
+2307,arch_uprobe_analyze_insn,,native,0,admission,libbpf: failed to find BTF for extern 'insn_rip_relative' [64] section: -2,source:missing_native_import,-2,
+9105,bpf_compute_const_regs,,native,0,admission,libbpf: failed to find BTF for extern 'bpf_find_containing_subprog' [297] section: -2,source:missing_native_import,-2,
+9506,bpf_compute_postorder,,native,0,admission,R0 invalid mem access 'scalar_or_null',source:pointer_provenance,-2,
+9507,bpf_compute_scc,,native,0,admission,"R2 pointer arithmetic on scalar_or_null prohibited, null-check it first",source:pointer_provenance,-2,
+9599,btf_ctx_access,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=btf_ctx_access
+15008,char2uni,,emitted,1,linked,linked,linked,0,
+9081,bpf_insn_successors,,native,0,admission,R6 invalid mem access 'scalar',source:pointer_provenance,-2,
+15447,crc32_be,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate1.verifier.gz
+15446,crc32_le,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate4.verifier.gz
+15445,crc32c,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate5.verifier.gz
+20921,inat_get_last_prefix_id,,emitted,1,linked,linked,linked,0,
+20936,get_seg_base_limit,,native,0,admission,libbpf: failed to find BTF for extern 'is_string_insn' [47] section: -2,source:missing_native_import,-2,
+20920,inat_get_opcode_attribute,,emitted,1,linked,linked,linked,0,
+20949,insn_get_opcode,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-write-once-final-20261019/after/verified.json.gz#function=insn_get_opcode
+15737,index_update,,emitted,1,linked,linked,linked,0,
+20950,insn_get_modrm,,native,0,admission,libbpf: failed to find BTF for extern 'inat_get_group_attribute' [43] section: -2,source:missing_native_import,-2,
+20948,insn_get_prefixes,,native,0,admission,pointer store: stored value is not a BTF pointer,source:btf_metadata,-2,
+15439,intlog2,,emitted,1,linked,linked,linked,0,
+627,p4_pmu_schedule_events,,native,0,admission,"R2 is ptr___btf_global_storage_4495 invalid variable offset: off=4, var_off=(0x0; 0x7fc)",source:other,-2,
+626,p4_hw_config,,native,0,admission,libbpf: failed to find BTF for extern 'x86_setup_perfctr' [420] section: -2,source:missing_native_import,-2,
+19605,ps2pp_detect,,native,0,admission,Possibly NULL pointer passed to trusted arg1,source:pointer_provenance,-2,
+15734,xz_dec_run,,native,0,admission,libbpf: failed to find BTF for extern 'dec_vli' [83] section: -2,source:missing_native_import,-2,
+443,__icl_update_topdown_event,,emitted,1,linked,linked,linked,0,
+11528,__mod_zone_page_state,,native,0,admission,"R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",source:other,-2,
+3929,__ns_common_init,,emitted,1,linked,linked,linked,0,
+5301,_prb_read_valid,,native,0,admission,libbpf: failed to find BTF for extern 'desc_read_finalized_seq' [42] section: -2,source:missing_native_import,-2,
+1796,acpi_unmap_cpu,,emitted,1,linked,linked,linked,0,
+2916,boot_cpu_hotplug_init,,native,0,emit,native-entry: outside_live_core_text,source:emit,-2,
+2915,boot_cpu_init,,native,0,emit,native-entry: outside_live_core_text,source:emit,-2,
+10141,bpf_ebpfos_effect_cpu_feature,,native,0,emit,missing_source_or_native_entry,source:emit,-2,
+1452,cache_ap_offline,,emitted,1,linked,linked,linked,0,
+1267,detect_art,,native,0,emit,native-entry: outside_live_core_text,source:emit,-2,
+2861,cpuhp_kick_ap,,emitted,1,linked,linked,linked,0,
+10693,cpu_clock_event_update,,emitted,1,linked,linked,linked,0,
+2257,ftrace_call_replace,,native,0,emit,physical_result_register,source:emit,-2,
+16296,ec_parse_io_ports,,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+565,intel_perf_event_update_pmc,,emitted,1,linked,linked,linked,0,
+601,intel_pmu_lbr_init_core,,native,0,emit,native-entry: outside_live_core_text,source:emit,-2,
+6419,ktime_get_coarse_ts64,,emitted,1,linked,linked,linked,0,
+331,msr_event_init,,emitted,1,linked,linked,linked,0,
+6466,ntp_adjtimex,,emitted,1,linked,linked,linked,0,
+2904,notify_cpu_starting,,emitted,1,linked,linked,linked,0,
+6460,ntp_clear,,emitted,1,linked,linked,linked,0,
+11697,pcpu_chunk_refresh_hint,,native,0,admission,libbpf: failed to find BTF for extern 'pcpu_block_update' [37] section: -2,source:missing_native_import,-2,
+11698,pcpu_next_md_free_region,,emitted,1,linked,linked,linked,0,
+2350,pgprot2cachemode,,emitted,0,program_load,replacement requires a scalar or void result,program_load:return_abi,-22,candidate40.verifier.gz
+10402,perf_swevent_event,,emitted,1,linked,linked,linked,0,
+13094,put_pipe_info,,emitted,1,linked,linked,linked,0,
+1787,release_evntsel_nmi,,emitted,1,linked,linked,linked,0,
+1786,release_perfctr_nmi,,emitted,1,linked,linked,linked,0,
+1785,reserve_evntsel_nmi,,emitted,1,linked,linked,linked,0,
+1784,reserve_perfctr_nmi,,emitted,1,linked,linked,linked,0,
+2913,set_cpu_online,,emitted,1,linked,linked,linked,0,
+13344,select_collect2,,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+2914,set_cpu_possible,,emitted,1,linked,linked,linked,0,
+10681,task_clock_event_update,,emitted,1,linked,linked,linked,0,
+4328,task_rq_unlock,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15764,task_current_syscall,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+4543,task_rq_unlock.4934,,native,0,emit,missing_source_or_native_entry,source:emit,-2,
+6596,tick_check_replacement,,emitted,1,linked,linked,linked,0,
+1682,topology_hotunplug_apic,,emitted,1,linked,linked,linked,0,
+17819,tty_encode_baud_rate,,emitted,1,linked,linked,linked,0,
+2370,update_cache_mode_entry,,emitted,1,linked,linked,linked,0,
+11871,workingset_eviction,,native,0,emit,native-entry: replacement_result_not_scalar_or_void,source:emit,-2,
+11872,workingset_test_recent,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate67.verifier.gz
+1843,x86_default_set_root_pointer,,emitted,1,linked,linked,linked,0,
+2349,x86_has_pat_wp,,emitted,1,linked,linked,linked,0,
