@@ -87,7 +87,10 @@ decisions are also compared. Each batch includes one client fork and drain;
 per-request latency includes the request/response transport and validation.
 This provided local-service workload replaces per-job BusyBox process creation;
 it is not a benchmark of an isolated syscall or a third-party production server.
-The paired server improves request latency in the observed windows, but the
-unchanged scalar server regresses and the mixed choice loses jointly. Uniform
-paired selection wins for both clients, so conflicting-policy acceptance stays
-open. The verifier and all compatibility obligations remain unchanged.
+The [stricter repeat](../groups-service-fresh-20261019-01-analysis.md) poisons
+the output before every request syscall so a missing copy cannot reuse a
+previous good response. It passes the same shared-object, version, compatibility
+and rollback checks, but does not confirm the earlier request speedup. Paired
+request medians are near native; the scalar peer regresses and mixed assignments
+lose jointly. Measured-benefit and conflicting-policy acceptance remain open.
+The verifier and all compatibility obligations remain unchanged.

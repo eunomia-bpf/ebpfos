@@ -1,0 +1,3 @@
+run,rc,seconds,qualification
+observed-service-fresh,0,24.763014,poisoned output before every service syscall; complete KVM pair
+cost-service-fresh,0,26.261992,poisoned output before every service syscall; complete KVM pair

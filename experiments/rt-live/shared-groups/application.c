@@ -159,6 +159,8 @@ static uint64_t service_jobs(FILE *table,unsigned count,unsigned jobs,unsigned g
  for(unsigned i=0;i<jobs;++i){
   struct request request;
   if(exchange(input[0],&request,sizeof(request),0))abort();
+  /* A missing/partial kernel copy must not pass on a previous good response. */
+  memset(ids,0xa5,count*sizeof(*ids));
   okay=request.serial==i&&syscall(SYS_getgroups,count,ids)==count;
   struct response response={count,0,0,0,0};
   response.digest=group_digest(ids,count,&okay);

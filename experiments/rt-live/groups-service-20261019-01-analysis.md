@@ -115,3 +115,12 @@ there is no per-experiment runtime. CSVs are split below1MB each,with all
 98,304 request rows retained. Raw remains until this analysis/extract is pushed.
 Disk:two RT build roots are748MiB/877MiB. The preceding1,728,036,495-byte
 retirement is already pushed in6262169ec;no new raw is removed before this step.
+
+## Later validation correction
+
+The [poisoned-buffer repeat](groups-service-fresh-20261019-01-analysis.md) finds
+that this checkpoint reused a previously good user output array. Its new
+client poisons every response before the syscall, passes both complete KVM
+pairs, and does not confirm the roughly6.7% request benefit reported above.
+Use that stricter repeat for current copy-validation and benefit acceptance;
+this checkpoint remains the record of the earlier actual runs.
