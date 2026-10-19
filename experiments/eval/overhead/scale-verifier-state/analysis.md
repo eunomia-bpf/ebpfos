@@ -31,7 +31,7 @@ initialization bytes more widely. Neither compiled root calls a native helper,
 contains a saved loop context or uses a loop-check site. This identifies
 inserted checks and code expansion without assigning a causal timing charge
 per check or store. These observed spans include probe work and exclude the
-entry binding jump. [Actual decoded copies](scale-code-counts.csv), [edges](scale-code-edges.csv).
+entry binding jump. [Actual decoded copies](scale-code-counts.csv).
 
 Probe-free admission-command ratios reverse **1.020→0.888**, while BusyBox is
 0.926→0.969, files0.925→1.066, pipes1.030→1.045 and processes0.920→0.962.
