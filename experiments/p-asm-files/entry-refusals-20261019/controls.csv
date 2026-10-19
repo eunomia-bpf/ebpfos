@@ -1,0 +1,5 @@
+control,rc,result
+source-declarations,0,"-O0,declaration_types_tags_and_unchanged_body,pass
+-O2,declaration_types_tags_and_unchanged_body,pass
+-Os,declaration_types_tags_and_unchanged_body,pass"
+source-retention,0,"60 host controls pass: constant-call ABI, numeric input domain, absent selection, named private roots, native/named union, discarded-result recovery, untouched body, idempotence; O2/Os and LTO"

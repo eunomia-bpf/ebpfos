@@ -1,0 +1,10 @@
+category,functions
+source:native_call_permission,186
+program_load:memory_bounds,9
+source:unbound_native_storage,4
+source:missing_native_import,3
+source:assembly-requirements,2
+source:emit,2
+source:indirect_target_set,1
+program_load:verifier_limit,1
+source:memory_bounds,1

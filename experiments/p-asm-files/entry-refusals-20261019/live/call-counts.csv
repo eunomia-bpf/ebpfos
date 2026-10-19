@@ -1,0 +1,5 @@
+function,version,cpu,calls
+maximum_alignment,1,0,0
+maximum_alignment,1,1,0
+maximum_alignment,1,2,0
+maximum_alignment,1,3,0
