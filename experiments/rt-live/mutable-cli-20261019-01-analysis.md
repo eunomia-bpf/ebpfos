@@ -118,3 +118,8 @@ compressed outputs remain for replay; borrowed SDK/source trees stay intact.
 After c640bef31 and dc6d1a5a5 reached origin/main, retired17,945 regular files/1,548,418,923 logical bytes and62 own symlinks. All22 evidence CSVs reproduce byte for byte from the CRC/SHA-checked output archive after expanded-original removal,with0 new compiler/KVM calls. inputs.zip retains the executed kernels,component/controller/CLI bytes,source snapshots and configuration/command inputs;5,279 rebuildable native build files are discarded instead of archived. The native base can be rebuilt from the retained configured source and captured commands/configuration. Both RT roots remain below3GB;borrowed SDK/source trees and prior result archives are unchanged. [Retirement/readback](mutable-cli-20261019-01-data/retirement.csv).
 
 Restore outputs.zip at the repository root before offline extraction. Restore inputs.zip with unzip,which preserves executable/symlink modes,for a fresh runtime replay;use a new work/output directory with the captured final plan. Rebuilding an image requires rebuilding its native base,not relinking the discarded thin-archive members.
+
+The completed outputs.zip was retired after its analysis/CSVs were pushed,
+during the [two-export component cleanup](memory-component-20261019-01-analysis.md).
+Committed tables and the input archive remain;complete historical output replay
+is no longer retained. This changes no prior execution or measured result.

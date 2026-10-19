@@ -124,6 +124,31 @@ python3 experiments/rt-live/memory-component/analyze.py \
   --out experiments/rt-live/memory-component-20261019-01-data
 ```
 
-The26 core CSVs are below1MB each. Completed owned build/expanded raw outputs
-retire after this analysis and its extracts are pushed;compressed replay
-inputs and output receipts remain.
+Landed component/planner/native-boundary evidence: `6b322a923`. After that
+commit reached origin/main,retired14,014 own regular files and47 symlinks,
+900,610,738 logical bytes from this completed step's nested build and expanded
+raw outputs. Both remaining RT roots are below3GB;canonical/native base and
+borrowed compiler inputs are untouched. [Step retirement](memory-component-20261019-01-data/retirement.csv).
+
+Largest inactive older outputs retire separately after their analyses/extracts
+are confirmed pushed:the original SQLite-named and mutable-CLI outputs.zip
+files,total155,962,913 bytes. Their committed analyses,CSVs and input archives
+remain;their complete historical output replay is retired. Current component
+receipts and the preceding single-export control's active readback remain.
+[Older outputs](memory-component-20261019-01-data/older-output-retirement.csv).
+Combined removal is14,016 regular files/47 symlinks and1,056,573,651 logical
+bytes,not a claim of net physical disk space freed.
+
+This step's `inputs.zip` retains the exact images,candidate graphs,managers,
+client,database,plans,scoped build/source material and symlink records;
+`outputs.zip` retains all nine actual boot receipts and source/failure outputs.
+All CRCs and manifest member SHA256s pass. All26 core CSVs reproduce byte for
+byte from extracted outputs,before and after expanded-original retirement,
+with zero compiler/KVM invocations. The earlier single-export21 core CSVs also
+reproduce exactly with the new reader. Separate retirement CSVs describe cleanup
+and are outside the26 core count. Manifests/counts remain in `archives.json.gz`
+and `retirement.json.gz`. Extract outputs into a temporary repository-shaped
+root and point the report command at its raw directory for offline readback.
+For fresh KVM replay,restore input paths with Unix executable modes and actual
+symlinks from the ZIP attributes;the retained canonical native base and compiler
+SDK remain required for source/image rebuilding.

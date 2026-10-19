@@ -178,3 +178,8 @@ python3 experiments/rt-live/sqlite-named/analyze.py \
 ```
 
 After `3988abc98` and all extracted tables reached origin/main, retired 16,811 own build/raw files and 55 owned symlinks (1,216,195,447 logical bytes), largest files first. The redundant 399,891,151-byte intermediate archive was also retired. Kept inputs.zip is a 42,652,803-byte runtime replay bundle with the final native ELF, component/source graphs and byte-identical consumed libraries; outputs.zip keeps original execution and failure records. Unexecuted build-intermediate hashes remain in retired-intermediate-inputs.json.gz. Both ZIPs passed CRC/member SHA256 readback, and all 27 CSVs reproduce byte-identically after expanded-output retirement, with zero compiler/KVM calls. Replay-only plans rebase library paths to the archived identical bytes; actual executed plans remain unchanged in raw. Borrowed canonical inputs are untouched, and the two RT build roots remain below 3 GiB.
+
+The completed outputs.zip was retired after its analysis/CSVs were pushed,
+during the [two-export component cleanup](memory-component-20261019-01-analysis.md).
+Committed tables and the input archive remain;complete historical output replay
+is no longer retained. This changes no prior execution or measured result.
