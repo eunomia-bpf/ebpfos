@@ -156,3 +156,11 @@ The step delivers a common asynchronous task-workload protocol and checked
 birth-version attribution. It leaves the stronger usefulness-over-all-uniform-
 choices criterion and full mutable PoCs5/6 open. Entry-refusal classes remain
 the secondary task; no refusal-class or whole-image headline gain is claimed.
+
+After evidence commit `d2b252e42` reached origin/main, inactive owned outputs
+were retired largest first: **900 files / 14,761,652 bytes**
+across20 paths. Compact final/intermediate counts,refusals and
+distributions were pushed first. Final controller/application, prepared
+component objects, matching image/SDK, source snapshot and command/build/input
+receipts remain;both retained RT roots stay below3GiB. Raw workload output
+paths above are now historical. [Inventory](groups-inflight-20261019-01-data/retirement.csv).

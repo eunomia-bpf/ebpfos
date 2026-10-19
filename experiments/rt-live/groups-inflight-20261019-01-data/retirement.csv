@@ -1,0 +1,21 @@
+path,files,bytes,reason
+results/rt-groups-inflight-20261019-01/extract,22,9467549,pushed inactive owned workload/analysis staging
+results/rt-groups-inflight-20261019-01/cost-resident,153,1139963,pushed inactive owned workload/analysis staging
+results/rt-groups-inflight-20261019-01/cost-final,153,1138308,pushed inactive owned workload/analysis staging
+.build/rt-distinct-components-image-20261018-01/groups-demo/inflight/application,1,855768,pushed inactive owned workload/analysis staging
+results/rt-groups-inflight-20261019-01/observed-final,167,682607,pushed inactive owned workload/analysis staging
+results/rt-groups-inflight-20261019-01/observed,153,656175,pushed inactive owned workload/analysis staging
+results/rt-groups-inflight-20261019-01/observed-resident,167,643714,pushed inactive owned workload/analysis staging
+results/rt-groups-inflight-20261019-01/final-live,8,27650,pushed inactive owned workload/analysis staging
+results/rt-groups-inflight-20261019-01/resident-live,8,27312,pushed inactive owned workload/analysis staging
+.build/rt-distinct-components-image-20261018-01/groups-demo/inflight/observed-final-plan,4,18465,pushed inactive owned workload/analysis staging
+.build/rt-distinct-components-image-20261018-01/groups-demo/inflight/observed-resident-plan,4,18450,pushed inactive owned workload/analysis staging
+.build/rt-distinct-components-image-20261018-01/groups-demo/inflight/cost-final-plan,3,17929,pushed inactive owned workload/analysis staging
+.build/rt-distinct-components-image-20261018-01/groups-demo/inflight/cost-resident-plan,3,17911,pushed inactive owned workload/analysis staging
+.build/rt-distinct-components-image-20261018-01/groups-demo/inflight/observed-plan,4,16178,pushed inactive owned workload/analysis staging
+.build/rt-distinct-components-image-20261018-01/groups-demo/inflight/cost-resident,10,6842,pushed inactive owned workload/analysis staging
+.build/rt-distinct-components-image-20261018-01/groups-demo/inflight/cost-final,10,6842,pushed inactive owned workload/analysis staging
+.build/rt-distinct-components-image-20261018-01/groups-demo/inflight/observed-final,10,6840,pushed inactive owned workload/analysis staging
+.build/rt-distinct-components-image-20261018-01/groups-demo/inflight/observed-resident,10,6840,pushed inactive owned workload/analysis staging
+.build/rt-distinct-components-image-20261018-01/groups-demo/inflight/observed,10,6309,pushed inactive owned workload/analysis staging
+results/rt-groups-inflight-20261019-01/all-phase-negative,0,0,pushed inactive owned workload/analysis staging
