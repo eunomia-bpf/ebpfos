@@ -1,0 +1,6 @@
+case,result
+three scalar words,pass
+two-word record plus scalar; third word retained,pass
+one-word record plus scalar,pass
+two two-word records plus scalar; all five words retained,pass
+narrow scalar plus pointer plus scalar,pass

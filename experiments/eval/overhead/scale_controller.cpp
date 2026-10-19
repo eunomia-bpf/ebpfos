@@ -10,38 +10,8 @@
 struct ScaleWatch { bpf_object *object = nullptr; std::vector<bpf_link *> links; int control = -1, buckets = -1; };
 struct ScaleFunction { Candidate c; Loaded manager; rt_entry_request request{}; ScaleWatch watch; std::vector<std::pair<std::string, ScaleWatch>> children; bool active = false; int load_rc = 0, link_rc = 0, watch_rc = 0; };
 static unsigned long long mono_ns() { timespec t{}; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1000000000ULL + t.tv_nsec; }
-static scale_config signature(const btf *types, const std::string &name, const btf *compiled = nullptr) {
- scale_config cfg{}; cfg.period = 8;
- int id = btf__find_by_name_kind(types, name.c_str(), BTF_KIND_FUNC);
- if (id <= 0) return cfg;
- auto *func = btf__type_by_id(types, id); auto *proto = btf__type_by_id(types, func->type);
- cfg.argc = std::min(5u, unsigned(btf_vlen(proto)));
- auto *params = btf_params(proto);
- int physical_id = compiled ? btf__find_by_name_kind(compiled, name.c_str(), BTF_KIND_FUNC) : 0;
- auto *physical_func = physical_id > 0 ? btf__type_by_id(compiled, physical_id) : nullptr;
- auto *physical = physical_func ? btf__type_by_id(compiled, physical_func->type) : nullptr;
- for (unsigned i = 0; i < cfg.argc; ++i) {
-  int resolved = btf__resolve_type(types, params[i].type);
-  auto *type = resolved > 0 ? btf__type_by_id(types, resolved) : nullptr;
-  if (type && btf_is_ptr(type)) cfg.pointers |= 1u << i;
-  // A compiler address word consumes all pointer bits, without dereferencing
-  // them. Match those bits in both arms using its existing physical BTF type.
-  if (physical && btf_is_func_proto(physical) && i < btf_vlen(physical)) {
-   int id = btf__resolve_type(compiled, btf_params(physical)[i].type);
-   auto *word = id > 0 ? btf__type_by_id(compiled, id) : nullptr;
-   if (word && btf_is_int(word) && word->size == 8 &&
-       !strcmp(btf__name_by_offset(compiled, word->name_off), "__ebpfos_address_bits"))
-    cfg.pointers &= ~(1u << i);
-  }
-  long size = btf__resolve_size(types, params[i].type);
-  cfg.masks[i] = size > 0 && size < 8 ? (1ULL << (size * 8)) - 1 : ~0ULL;
- }
- int result = btf__resolve_type(types, proto->type);
- if (result > 0) cfg.result_pointer = btf_is_ptr(btf__type_by_id(types, result));
- long result_size = proto->type ? btf__resolve_size(types, proto->type) : 0;
- cfg.result_mask = !proto->type ? 0 : result_size > 0 && result_size < 8 ? (1ULL << (result_size * 8)) - 1 : ~0ULL;
- return cfg;
-}
+#include "scale_signature.h"
+
 static int observe(ScaleWatch &w, int fd, const std::string &name, scale_config cfg, ScaleWatch *parent = nullptr) {
  w.object = bpf_object__open_file("/observer.o", nullptr);
  int rc = libbpf_get_error(w.object); if (rc) { w.object = nullptr; return rc; }

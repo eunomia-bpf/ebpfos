@@ -1,0 +1,6 @@
+attempt,result,reason
+signature-build,1,host build missing SDK bpf/btf.h include path
+signature-build-sdk,1,host build missing SDK bpf/btf.h include path
+signature-build-complete-sdk,0,complete frozen SDK headers included
+signature-controls,0,five controls pass
+old-signature-counterexample,-6,old signature loses third record argument word

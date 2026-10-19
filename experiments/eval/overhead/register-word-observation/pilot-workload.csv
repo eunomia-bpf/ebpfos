@@ -1,0 +1,5 @@
+arm,passing_windows,tnum_step_entries,retained,read_failed,argument_register_words,third_word_mask,admission_log
+compiled-observed,11,7584,128,0,3,18446744073709551615,bpf-admission checks=416 accepted=224 rejected=192
+compiled-plain,11,0,0,0,3,18446744073709551615,bpf-admission checks=416 accepted=224 rejected=192
+native-observed,11,7584,128,0,3,18446744073709551615,bpf-admission checks=416 accepted=224 rejected=192
+native-plain,11,0,0,0,3,18446744073709551615,bpf-admission checks=416 accepted=224 rejected=192

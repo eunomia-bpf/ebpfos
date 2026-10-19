@@ -119,7 +119,7 @@ def main():
     packed(a.out/'method.json.gz', json.dumps(dict(argv=sys.argv, functions=len(rows), domain=a.domain,
         clock='CLOCK_MONOTONIC / bpf_ktime_get_ns; actual TSC clocksource checked by shared KVM transport',
         input_classes=('first five x86-64 syscall words read from actual BTF pt_regs offsets; fixture mapping and bytes checked separately' if a.domain == 'task' else
-                       ('first five formals; unused in both IRs ignored; memory/NULL-only pointers use NULL state; numerical or unresolved addresses retain full words; pointer contents not equated' if a.argument_role_tool else
+                       ('up to five actual argument register words; unused in both IRs ignored; memory/NULL-only pointers use NULL state; numerical or unresolved addresses retain full words; pointer contents not equated' if a.argument_role_tool else
                         'exact first five scalar or compiler address words; other pointers normalized to NULL/non-NULL; pointer contents not equated')),
         samples_per_cpu_window=128, sampling=('every task entry, then uniform completed-call reservoir' if a.domain == 'task' else
                                              'per-function manifest period (default eight), then uniform completed-call reservoir'),

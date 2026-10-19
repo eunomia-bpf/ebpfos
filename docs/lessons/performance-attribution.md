@@ -1043,3 +1043,19 @@ KVM boots/48 checked windows pass. Pointer contents remain unmatched, and
 neither rounded equality nor the coarser pointer class proves a universal
 compiler tax. The pilot's older descriptive method sentence is retained beside
 its actual role/configuration tables; the main metadata states the new policy.
+
+2026-10-19 default-harness recurrence: making the existing SQLite scan/index
+counts configurable changes the default host binary text by16 bytes, even
+though the requested counts remain8/100. The initial byte-identity assertion
+fails. [Actual binary shapes and separate native compatibility control](../../experiments/eval/sqlite-scan-heavy-agent-20261019/analysis.md)
+retain the failure and functional evidence. Do not describe a source refactor
+as byte-identical preservation or infer performance from that assertion. The
+actual kernel candidate objects remain unchanged; the new32/100 population
+is a separate cohort, and neither verifier semantics nor price criteria change.
+
+The auxiliary default-control wrapper also rejects its JSON image string at
+the Path-based guest API before GuestProcess starts. Its compressed traceback
+and zero-KVM refusal remain in the same study; converting the argument does
+not justify counting a guest for the failed host attempt.
+
+The [record-argument observation repair](../../experiments/eval/overhead/register-word-observation/analysis.md) catches a measurement error after the existing INTEGER-record ABI admits tnum_step on the newer image. Two C formals occupy three integer argument registers. Counting formals drops the final scalar word and joins different calls. Reuse the existing checked ABI classifier for observation positions; the old reader fails the two-word-record host control, while five corrected controls and a separate native/compiled four-KVM pilot pass with all three words retained. A named source parameter count is not the machine argument-word count; this repair grants no entry permission or pointer fact.
