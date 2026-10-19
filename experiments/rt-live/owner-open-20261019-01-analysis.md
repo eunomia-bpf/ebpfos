@@ -88,5 +88,20 @@ python3 experiments/rt-live/sqlite-named/cli_analyze.py \
   --out experiments/rt-live/owner-open-20261019-01-data --observed-only
 ```
 
-Completed owned build/expanded outputs retire after this analysis and CSVs
-are pushed;compressed inputs,outputs and exact readback receipts remain.
+Landed repair and KVM evidence: `6cbcd4d8a`. After it reached origin/main,
+retired131 own regular files,89,104,007 logical bytes,no symlinks. This removes
+the completed nested build and expanded run receipts;it is not a net disk-space
+claim. Both remaining RT roots are below3GB. Borrowed SDK/libbpf/compiler inputs
+are untouched. [Retirement](owner-open-20261019-01-data/retirement.csv).
+
+`inputs.zip` retains this step's exact configured image,candidates,managers,
+client,database and plan;`outputs.zip` retains the raw receipts,source snapshots
+and original failed host control. All archive CRCs and manifest member SHA256s
+pass. All21 core CSVs reproduce byte for byte from extracted outputs before
+and after retirement,with zero additional compiler or KVM calls. The manifest
+and counts remain as `archives.json.gz` and `retirement.json.gz`. For offline
+readback,extract outputs.zip into a temporary repository-shaped directory and
+point the command above at its extracted raw run. For a fresh KVM replay,
+restore inputs at their archived repository-relative paths and restore Unix
+executable modes from ZIP attributes;the existing repository tools and retained
+SDK/libbpf are required to rebuild changed clients.
