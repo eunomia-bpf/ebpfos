@@ -37,10 +37,11 @@ public:
   timespec now{};clock_gettime(CLOCK_MONOTONIC_RAW,&now);
   return llvm::json::Object{{"op","job_status"},{"errno",rc?-errno:0},{"pid",int64_t(child)},{"running",!rc&&!info.si_pid},{"checked_ns",int64_t(now.tv_sec)*1000000000+now.tv_nsec}};
  }
- llvm::json::Object start(const llvm::json::Object &command,const std::string &where,bool background){
+ llvm::json::Object start(const llvm::json::Object &command,const std::string &where,bool background,const std::vector<int> *views=nullptr){
   std::string op=background?"spawn":"exec";
   auto failure=[&](int error){return llvm::json::Object{{"op",op},{"errno",error}};};
   if(active())return failure(-EBUSY);
+  if(command.get("inherit_views")&&!views)return failure(-EINVAL);
   compare_output=false;expected.clear();
   if(command.get("expected_stdout")){
    auto reference=command.getString("expected_stdout");
@@ -64,6 +65,14 @@ public:
    if(ready){::close(pipefd[0]);if(fcntl(pipefd[1],F_SETFD,0))_exit(126);
     auto fd=std::to_string(pipefd[1]);if(setenv("RT_WORKLOAD_READY_FD",fd.c_str(),1))_exit(126);
    }else unsetenv("RT_WORKLOAD_READY_FD");
+   if(views){
+    std::string descriptors;
+    for(int fd:*views){
+     if(fd>=0){int flags=fcntl(fd,F_GETFD);if(flags<0||fcntl(fd,F_SETFD,flags&~FD_CLOEXEC))_exit(126);}
+     if(!descriptors.empty())descriptors+=',';descriptors+=std::to_string(fd);
+    }
+    if(setenv("RT_WORKLOAD_VIEW_FDS",descriptors.c_str(),1))_exit(126);
+   }else unsetenv("RT_WORKLOAD_VIEW_FDS");
    std::vector<char*> argv;for(auto &s:arguments)argv.push_back(s.data());argv.push_back(nullptr);execvp(argv[0],argv.data());_exit(127);
   }
   rc=errno;::close(destination);

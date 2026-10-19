@@ -3,7 +3,7 @@ import json
 
 def check_replies(commands,replies,*,require_bindings=False,scope="global"):
  if len(replies)!=len(commands):raise RuntimeError('missing named command reply')
- selected={};history=[];pending=False;recoveries=0;job=None
+ selected={};history=[];pending=False;recoveries=0;job=None;versions={}
  for command,reply in zip(commands,replies):
   expected=command.get('expect_errno',0)
   if 'allow_empty_history'in command:
@@ -22,6 +22,23 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
    active=set(reply.get('active',[]))
    if (op=='link' and not requested<=active) or (op=='unlink' and requested&active):
     raise RuntimeError('complete component selection is incomplete')
+  if op in ['exec','spawn']:
+   inherited=reply.get('inherited_views')
+   if inherited is not None:
+    positions=command.get('inherit_views')
+    if scope!='task'or not reply.get('pid')or not isinstance(positions,list)or not positions or not isinstance(inherited,list)or len(inherited)!=len(positions):
+     raise RuntimeError('invalid inherited view receipt')
+    for position,view in zip(positions,inherited):
+     if type(position)is not int or position<0 or position>len(history)or view.get('history')!=position:
+      raise RuntimeError('invalid inherited view history')
+     expected_view=selected if position==len(history)else history[position]
+     exports=view.get('bindings',[])
+     if not isinstance(exports,list)or {r['function']:r['candidate']for r in exports}!=expected_view or len(exports)!=len(expected_view):
+      raise RuntimeError('inherited view differs from checked history')
+     if any(versions.get((r['function'],r['candidate']))!=r.get('version')for r in exports):
+      raise RuntimeError('inherited view version differs')
+   elif 'inherit_views'in command and reply.get('pid'):
+    raise RuntimeError('missing inherited view receipt')
   if op in ['spawn','join','job_status']:
    if scope!='task':
     if reply.get('errno')!=-95:raise RuntimeError('background workload allowed outside task scope')
@@ -100,6 +117,11 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
    declared={row['function']:row['candidate']for row in reply['bindings']}
    if len(declared)!=len(reply['bindings']):raise RuntimeError('duplicate selected binding')
    if declared!=selected:raise RuntimeError('named versions differ from applied transition history')
+   for row in reply['bindings']:
+    if 'version'in row:
+     key=(row['function'],row['candidate'])
+     if key in versions and versions[key]!=row['version']:raise RuntimeError('unstable candidate version')
+     versions[key]=row['version']
   if not reply.get('errno')and 'candidates'in command:
    choices=command['candidates']
    if op!='link'or not isinstance(choices,dict):raise RuntimeError('unsupported resident selector acknowledged')

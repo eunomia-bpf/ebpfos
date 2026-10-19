@@ -1,0 +1,3 @@
+path,files,bytes,sha256,readback
+results/rt-cooperative-20261019-01/inputs.zip,2030,10031936,c9433b80f521005b51f1b4f144fa2e4248dc62ec169709aa04b541ba080e62bf,CRC pass
+results/rt-cooperative-20261019-01/outputs.zip,336,366050,131fb8bdbad75fe8f53fbc6e0b3953a98fed72853c688461eda80e69a3caa08f,CRC pass

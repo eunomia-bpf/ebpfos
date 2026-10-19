@@ -1,0 +1,9 @@
+run,arm,launch_rc,requests,checks,errors,clock_before,clock_after,acceptance_credit
+run,native,0,1152,34,0,tsc,tsc,False
+run,compiled,0,1152,34,0,tsc,tsc,False
+final,native,0,1152,34,0,tsc,tsc,False
+final,compiled,0,1152,34,0,tsc,tsc,False
+overlap,native,0,1152,40,0,tsc,tsc,False
+overlap,compiled,0,1152,40,0,tsc,tsc,False
+settled,native,0,1152,40,0,tsc,tsc,True
+settled,compiled,0,1152,40,0,tsc,tsc,True

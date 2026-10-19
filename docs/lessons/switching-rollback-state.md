@@ -193,3 +193,20 @@ Completed shared-file sequence/data changes remain, and no data inverse or
 physical code-retirement proof is inferred. Four KVM boots pass16,384 file
 transactions/340,096 checks,with36,864 observed compiled calls on three existing
 same-source entries;distinct mutable-policy usefulness remains open.
+
+
+## Persistent workers own their own switch journal
+
+The [October19 cooperative-worker run](../../experiments/rt-live/cooperative-20261019-01-analysis.md)
+extends the earlier parent-only in-flight test. Export immutable,previously
+verified history views to each worker and keep its manager/journal private.
+The same two service PIDs execute both copy algorithms on one immutable group
+object; four trial rollbacks preserve preceding selection and completed user
+copies.2,304 IPC requests and800 compiled calls pass separate-native KVM checks.
+Selection happens after synchronous calls return,at the worker's explicit batch
+boundary. Parent view changes are not remote child switches; code rollback does
+not undo replies. The common reader checks exact exported history andversions
+before accepting same-PID observations from multiple versions. Default32 and
+short8 request-map layouts receive actual ELF checks to prevent a short client
+buffer being read as a larger BPF map value. These bounded lifetime/state checks
+add no per-call operation and do not close mutable-writer or usefulness acceptance.

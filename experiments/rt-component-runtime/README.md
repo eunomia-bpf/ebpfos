@@ -3145,3 +3145,36 @@ python3 experiments/rt-live/pipe-conversion/analyze.py \
   --raw results/rt-pipe-conversion-20261019-01 \
   --out experiments/rt-live/pipe-conversion-20261019-01-data
 ```
+
+
+Persistent cooperative workers can consume verified history views through the
+same task-scoped `exec`/`spawn` command:
+
+```json
+{"op":"exec","argv":["/service"],"inherit_views":[1,2,0]}
+```
+
+The array selects positions in the current rollback history,followed by the
+current view at position `history_depth`. The exported order becomes the
+worker's local index order. The reply's `inherited_views` records actual checked
+bindings. Invalid types/positions refuse before fork; global workloads cannot
+invent task-view exports. The worker receives `RT_WORKLOAD_VIEW_FDS`; the parent
+retains its flags,journal and selection. These are immutable snapshot capabilities,
+not remote updates of an existing worker.
+
+Use [cooperative_views.h](../../runtime/include/cooperative_views.h) with the
+same SDK/libbpf as the manager. Initialize `struct rt_cooperative_views` to zero;
+open with the task-manager ELF path,then call `rt_cooperative_begin(index)` and
+`rt_cooperative_finish(keep)` at an idle batch boundary. Keep0 rolls back,keep1
+commits. `rt_cooperative_close` restores native before releasing the consumed
+handoff. Reopening requires a new handoff. A worker owns its manager/journal;
+signal-handler/concurrent selection,cancellation and fork-owner reuse are not
+supported. The default request layout matches the builder's32 exports; an ELF
+map-size mismatch refuses before dispatch. Ordinary component calls gain no
+new operation. Application cooperation is required; this is not forced remote
+replacement of a running kernel frame.
+
+The [persistent-service evidence](../rt-live/cooperative-20261019-01-analysis.md)
+uses two existing algorithms with actual IPC and shared credentials. Its plan
+is data for `tools/rt.py run`; its reader uses `report-task`. This extends
+lifetime/switching evidence; previous negative usefulness results remain.

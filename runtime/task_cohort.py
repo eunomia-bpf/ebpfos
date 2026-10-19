@@ -23,6 +23,12 @@ def checked_tables(directory):
                 if not reply['errno']or(request['op']=='exec'and reply.get('pid')and reply.get('children_drained')is True):
                     pid=int(reply['pid']);assert reply['children_drained']==(request['op']=='exec')
                     assert pid not in executing;executing[pid]=dict(active)
+                    if 'inherited_views'in reply:
+                        allowed={name:{value}for name,value in active.items()}
+                        for view in reply['inherited_views']:
+                            for binding in view['bindings']:
+                                allowed.setdefault(binding['function'],set()).add(str(binding['version']))
+                        executing[pid]=allowed
                     workload_failures+=int(bool(reply['errno']))
                 undo=reply.get('failure_rollback')
                 if undo:active={r['function']:str(r['version'])if 'version'in r else None for r in undo['bindings']}
@@ -41,7 +47,8 @@ def checked_tables(directory):
         if calls:
             pid=int(r['pid']);assert int(r['tgid'])==pid and r['function']in executing[pid]
             expected=executing[pid][r['function']]
-            if expected is not None:assert r['version']==expected
+            if isinstance(expected,set):assert r['version']in expected
+            elif expected is not None:assert r['version']==expected
             hits[r['function']]+=calls
     for r in functions:assert r['linked']=='1'and int(r['execution_hits'])==hits[r['function']]>0
     differentials=rows(directory/'task-differentials.csv');assert differentials

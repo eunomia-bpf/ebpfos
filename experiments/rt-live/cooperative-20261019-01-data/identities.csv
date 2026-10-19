@@ -1,0 +1,13 @@
+role,path,sha256
+image,.build/rt-distinct-components-image-20261018-01/image-imports71/arch/x86/boot/bzImage,fdc2a01f8a48d25aff4810d8987e2003edc977f1e6e41d0d5388905f6a269e13
+controller,.build/rt-distinct-components-image-20261018-01/cooperative/controller/controller,79cd02d8a7ddabd959fbb546f5cfb5fd4a783cd69bc46bb682c7b69b19454f73
+application,.build/rt-distinct-components-image-20261018-01/cooperative/application,333046b48d8616641aa5eab29a0c66ce745f4a894c1e2e4d1b4a62c6857c22fe
+function_manager,.build/rt-distinct-components-image-20261018-01/cooperative/controller/function_entries.bpf.o,7a8414bf7ce22de94d36ea100e4094ae314306d415b11b89a8ca3705291a17ed
+task_manager,.build/rt-distinct-components-image-20261018-01/cooperative/controller/task_views.bpf.o,0879a7ff5f5ff6a20c58325d34466e9167daeca3f053ad3bbfc201c1d259f982
+observer,.build/rt-distinct-components-image-20261018-01/groups-demo/observer.o,b3b502bb926915d14d53fd0a90591d78ba5f3dde283c0cb59f7369756e94f33e
+pairs_source,experiments/rt-live/shared-groups/pairs.c,77ac1416254da774bff95cf2d16ed5f787cc9f0dbc03197ef9415000761d1f8b
+bulk_source,experiments/rt-live/shared-groups/batched.c,038926564bb819892f3e700c70b7c2af85825c0b67fe1c95d727c2a205a297bc
+pairs_object,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/inline/pairs/entry/1/component/component.o,400ee3b2fe6f85d7279a4d3ddc8692f1ae81cd6ed1497c467b5aed805b3e1bc0
+pairs_fields,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/inline/pairs/entry/1/component/fields.tsv,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+bulk_object,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/bulk/source-private-tail/entry/1/component/component.o,5e965a98bd0bfd160645069a8b06a8345baf5a79e67af089b63d2bb2880bb870
+bulk_fields,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/bulk/source-private-tail/entry/1/component/fields.tsv,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743

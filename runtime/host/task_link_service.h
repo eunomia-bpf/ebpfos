@@ -74,7 +74,24 @@ public:
    return llvm::json::Object{{"op",op},{"errno",-EINVAL},{"reason","rollback_requires_synchronous_exec"}};
   if(op=="exec"||op=="spawn"){
    if(owner.active)return llvm::json::Object{{"op",op},{"errno",-EOWNERDEAD},{"reason","recovery_required"},{"recovery_pending",true},{"selection_known",false}};
-   auto result=workload.start(command,output,op=="spawn");
+   std::vector<int> descriptors;llvm::json::Array inherited;
+   if(command.get("inherit_views")){
+    auto *positions=command.getArray("inherit_views");
+    if(!positions||positions->empty())return llvm::json::Object{{"op",op},{"errno",-EINVAL}};
+    for(auto &value:*positions){
+     auto position=value.getAsInteger();
+     if(!position||*position<0||uint64_t(*position)>history.size())
+      return llvm::json::Object{{"op",op},{"errno",-EINVAL}};
+     bool current=uint64_t(*position)==history.size();
+     auto &bindings=current?selected:history[*position].bindings;
+     descriptors.push_back(current?owner.current:history[*position].descriptor);
+     llvm::json::Array exports;
+     for(auto &[name,index]:bindings)exports.push_back(llvm::json::Object{{"function",name},{"candidate",int64_t(index)},{"version",int64_t(version(index))}});
+     inherited.push_back(llvm::json::Object{{"history",*position},{"bindings",std::move(exports)}});
+    }
+   }
+   auto result=workload.start(command,output,op=="spawn",command.get("inherit_views")?&descriptors:nullptr);
+   if(result.get("pid")&&!descriptors.empty())result["inherited_views"]=std::move(inherited);
    // The workload owns all descendants until drain. Only then restore the
    // preceding immutable view at the existing native bpf selection boundary.
    // A failed restoration remains an ordinary pending journal, never success.

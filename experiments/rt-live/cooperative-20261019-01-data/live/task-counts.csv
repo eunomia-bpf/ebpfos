@@ -1,0 +1,5 @@
+session,function,version,tgid,pid,calls
+0,__x64_sys_getgroups,2,65,65,272
+0,__x64_sys_getgroups,1,65,65,128
+1,__x64_sys_getgroups,1,64,64,256
+1,__x64_sys_getgroups,2,64,64,144

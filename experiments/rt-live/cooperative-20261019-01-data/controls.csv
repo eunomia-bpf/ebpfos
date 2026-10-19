@@ -1,0 +1,3 @@
+scope,tests,result
+"shared source/task protocol,real process fd transfer,receipt counterfactuals,rollback,native oracle and request ABI",47,pass
+real manager ELF shape under default32 versus short8 client,2,pass;included in one unittest
