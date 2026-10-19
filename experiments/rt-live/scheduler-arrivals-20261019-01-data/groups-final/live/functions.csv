@@ -1,0 +1,3 @@
+function,module,linked,first_target,trace_address,jit_version,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns
+__accumulate_pelt_segments,kernel/sched,1,18446744072098940620,18446744071581583536,1,5797,not measured,,
+groups_search,kernel,1,18446744072098942932,18446744071581501044,1,0,not measured,,

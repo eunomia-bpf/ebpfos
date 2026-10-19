@@ -1,0 +1,14 @@
+command,function,reason,stage,errno,applied,candidate,preparation_reason,preparation_stage
+0,__set_task_blocked,not_verified_current_image,catalog,-2,False,0,source-fields: 6,source-fields
+0,choose_new_asid,not_verified_current_image,catalog,-2,False,0,native-text-variants: 1,native-text-variants
+0,in_group_p,execution_context,cold_link,-95,False,0,,
+0,mm_free_global_asid,not_verified_current_image,catalog,-2,False,0,native-text-variants: 1,native-text-variants
+0,set_user_sigmask,not_verified_current_image,catalog,-2,False,0,source-fields: 6,source-fields
+0,sigprocmask,not_verified_current_image,catalog,-2,False,0,image-link: 7,image-link
+0,__accumulate_pelt_segments,linked,current_image_verified,0,True,1,,
+0,in_egroup_p,execution_context,cold_link,-95,False,0,,
+0,groups_search,linked,current_image_verified,0,True,1,,
+1,__accumulate_pelt_segments,unlinked,resident,0,True,0,,
+1,groups_search,unlinked,resident,0,True,0,,
+1,in_egroup_p,not_owned,selection,0,False,0,,
+1,in_group_p,not_owned,selection,0,False,0,,

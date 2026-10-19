@@ -3602,3 +3602,13 @@ The SQLite plan's `--owner-alias --live-offers --blocks 1` checks four actual
 journals through the same `tools/rt.py run --plan PLAN/plan.json` entry, then runs
 the ordinary two-group CLI workload. This is a cold ownership check,with no
 ordinary component-call operation or new per-call timing claim.
+
+A fresh original-source receipt can replace an earlier stale-image refusal in
+a caller's next catalog. Keep one explicitly selected row per function in a
+global snapshot;two rows with the same name are a real ambiguous_candidate
+refusal,even if one is an old preparation failure. Separate component-version
+catalogs remain explicit. The [credential/PELT arrival replay](../rt-live/scheduler-arrivals-20261019-01-analysis.md)
+uses the same `source`, `intake`, `compile` and `batch --interface named` entries.
+Complete source admission does not discharge an implicit BPF-runner RCU scope
+for an ordinary native caller;current cold execution_context refusals stay
+native. Aggregate workload equality cannot supply missing function-entry hits.

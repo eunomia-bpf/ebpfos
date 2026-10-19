@@ -58,3 +58,87 @@ The next credential-source check is active separately and earns no result in
 this publication. This global scheduler arrival supplies no new per-process
 algorithm,usefulness price,layout migration or effect inversion. The prior
 bounded two-group application benefit stays separate;full PoCs5/6 remain open.
+
+## Fresh original credential component and actual remaining context refusal
+
+The PELT step above landed as `2692bec35`. The follow-up resolves a plain list
+of in_group_p,in_egroup_p andgroups_search through the same `tools/rt.py source`
+entry. It compiles the original configured kernel/groups.c,retains the real direct
+callee closures,anduses the matching newer source/header tree. All3 compile,
+all3 complete objects admit in one KVM guest,andall3 prepare. The C file is byte
+identical to kernel bb9c7a44d's original;its SHA256 is
+4e7fb3087276596753cd95a1f0e1a27df1a3750165b719d535d4047fed7b0dd0.
+The table's selected-unit hashes name individual extracted LLVM units,not that
+shared C file. This repairs the stale final-unit image binding for the source
+attempt;it is not a matched compiler-rule admission delta.
+[Source outcomes](scheduler-arrivals-20261019-01-data/credential-sources.csv).
+
+The initial source command names a retired optional native-registry path;LLVM
+refuses that missing input before codegen. The existing source command resumes
+at compilation without that optional override anduses the declared native set.
+No prototype,provider or field contract is invented. The first combined runtime
+catalogue then contains both the old in_group_p refusal andthe fresh source
+candidate. The named service correctly refuses that ambiguous name. This is
+an invalid experiment catalog,not an eligibility repair. A generic name-keyed
+merge replaces the stale row with the expressly selected fresh source row.
+The shared reader initially catches the duplicate andthen a missing synthetic
+manifest id;the corrected9-name reporting manifest changes no executable or
+KVM receipt. All diagnostic outputs remain raw.
+[Source attempts](scheduler-arrivals-20261019-01-data/credential-attempts.csv).
+
+The corrected native/compiled pair offers every member of that9-name catalog.
+It revalidates andlinks groups_search plus the earlier PELT entry together,
+then unlinks,rolls back andrestores2→0→2→0. All10 entry-byte checks match andall
+six foreground windows equal native. **No further new names**:groups_search was
+already counted. PELT records5,797 calls;groups_search records0. Native LTO
+inlining is a possible reason for the absent groups_search calls,butthis run
+cannot establish that attribution. No caller de-inlining or test-entry call is
+introduced to manufacture coverage.
+[Readback](scheduler-arrivals-20261019-01-data/groups-final/live/readback.csv),
+[actual calls/cost status](scheduler-arrivals-20261019-01-data/groups-final/live/functions.csv).
+
+Both newly prepared current-credential functions actually load andverify in the
+replacement guest,but their cold binding returns EOPNOTSUPP/execution_context.
+They stay native andreceive0 compiled-entry credit. Source inspection identifies
+an implicit-RCU obligation:the verifier records a native-entry duty when a
+non-sleepable BPF program queries its runner-provided RCU scope,andthe cold
+binder rejects such an unprotected entry. The guest reply exposes no finer
+subreason,so this is a code-based attribution rather than an observed auxiliary
+flag. The early probe-helper hypothesis is not retained:the final read helper
+contains a direct BPF load,not a probe_read_kernel call. No helper exception,
+RCU waiver,extra per-call scope wrapper or verifier change is made.
+[Every corrected refusal](scheduler-arrivals-20261019-01-data/groups-final/outcomes.csv).
+
+An ordinary static launcher creates three files with primary,supplementary and
+denied group permissions. The launcher starts two unprivileged BusyBox shells before waiting for either;
+they inherit the parent's supplementary group vector and use different UIDs. They check
+read access,actual cat output,denied reads,permitted/refused chgrp andretained
+owned-file contents;the corrected workload also reads /proc/sys/kernel/pid_max.
+All12,020 checks pass in the final pair(1,140 native,10,880 compiled). An earlier
+pair passes13,248 checks without the extra procfs path. These are real filesystem
+permission operations,notindividual replacement-function differentials;the two
+new credential functions remain native. This does not extend the per-process
+algorithm or usefulness claim. [Checks](scheduler-arrivals-20261019-01-data/credential-checks.csv).
+
+There are7 KVM boots in this complete step:the first PELT pair,one3-object source
+admission boot,the initial partial-catalog pair andthe corrected pair. All source
+andruntime guards stay intact. Total new names remain1;scheduler298→299 and
+BusyBox163→164 relative to the frozen WK baseline. Per-call distribution remains
+unmeasured,andfull PoCs5/6 remain unaccepted. The next substantive credential
+barrier is a checked native invocation/lifetime scope,not another wrapper or an
+unverified claim that source admission implies safe ordinary-entry execution.
+[Summary](scheduler-arrivals-20261019-01-data/summary.csv),
+[boot census](scheduler-arrivals-20261019-01-data/boots.csv).
+
+Replay the entire extract without new compiler or KVM calls:
+
+```sh
+python3 experiments/rt-live/scheduler_arrivals_analyze.py \
+  --raw results/rt-scheduler-arrivals-20261019-01 \
+  --out /tmp/rt-scheduler-arrivals-readback
+```
+
+The step input archive retains its frozen framework,selected IR/objects,controllers
+andworkload sources. Fresh compilation/execution still requires the identified
+retained compiler toolkit,SDK,native archive andimage;the bundle is not a complete
+standalone Linux build. The output archive supports the pure evidence replay.

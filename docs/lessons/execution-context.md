@@ -196,3 +196,15 @@ The [October19 checked-import continuation/CSVs](../../experiments/p-asm-files/p
 
 
 The [October19 cpumask public-API differential/CSVs](../../experiments/v-verifier/ENTRY-RECORD-BOUNDS-20261019/analysis.md) first refuses BPF workload loading because forward-only record declarations do not match the image kfunc prototypes in the retained libbpf. Dumping every image type instead reaches malformed unrelated generated dispatcher declarations. The shared workload helper now emits only requested genuine BTF types through libbpf into the compiler stream;no fake descriptors or canonical BTF copy is needed. BPF_PROG_TYPE_SYSCALL test-run also rejects a nonzero repeat field:use its normal zero default and repeat calls in the driver. Retain these setup refusals separately from the final24 matching KVM workload windows;only the sampled repeat establishes544 calls to each new compiled body.
+
+The [RT original-credential follow-up](../../experiments/rt-live/scheduler-arrivals-20261019-01-analysis.md)
+loads andverifies3 original credential graphs,butin_group_p/in_egroup_p refuse
+native cold binding with EOPNOTSUPP/execution_context. Source inspection finds
+the implicit-RCU duty recorded when stock non-sleepable verification queries
+the BPF runner's scope;the guest reply does not expose the finer auxiliary
+flag,so retain that distinction. The final read helper contains a direct load,
+not the initially suspected probe_read_kernel call. Do not add a helper
+exception orerase a scope obligation based on the coarse errno. Corrected
+native/compiled permission traffic passes12020 checks while these functions
+stay native;that output is not their compiled execution. Source admission,
+context eligibility andpositive original-entry hits remain separate.

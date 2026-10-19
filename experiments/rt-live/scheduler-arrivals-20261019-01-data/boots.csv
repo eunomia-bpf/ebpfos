@@ -1,0 +1,8 @@
+run,arm,KVM,scope
+run,native,True,completed named workload pair
+run,compiled,True,completed named workload pair
+groups-run,native,True,completed named workload pair
+groups-run,compiled,True,completed named workload pair
+groups-final-run,native,True,completed named workload pair
+groups-final-run,compiled,True,completed named workload pair
+groups-retry,source admission,True,three complete objects admitted;no native-entry execution credit

@@ -1,0 +1,10 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+0,__set_task_blocked,kernel,native,0,source-fields,source-fields: 6,source:source-fields,-2,
+1,choose_new_asid,arch/x86/mm,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+2,in_group_p,kernel,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate1.verifier.gz
+3,mm_free_global_asid,arch/x86/mm,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+4,set_user_sigmask,kernel,native,0,source-fields,source-fields: 6,source:source-fields,-2,
+5,sigprocmask,kernel,native,0,image-link,image-link: 7,source:image-link,-2,
+6,__accumulate_pelt_segments,kernel/sched,emitted,1,linked,linked,linked,0,
+7,in_egroup_p,kernel,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate5.verifier.gz
+8,groups_search,kernel,emitted,1,linked,linked,linked,0,
