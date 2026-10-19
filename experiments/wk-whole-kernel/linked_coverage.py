@@ -633,7 +633,7 @@ def collect():
         normalizations[parent.name]=records
         add('U-'+parent.name,'U',path.parent/'compiled-linked.csv',analysis,records['source'][0]['source_run'],ff,mm,[r['function']for r in ff if r['execution_hits']>0])
     # Scoped applications use the same checked runtime receipts in every lane.
-    for lane,prefix in [('wk-whole-kernel','WK'),('p-asm-files','P'),('eval','WK-EV')]:
+    for lane,prefix in [('wk-whole-kernel','WK'),('p-asm-files','P'),('v-verifier','V'),('eval','WK-EV')]:
         for name,path,analysis in named_lane_sources(ROOT/'experiments'/lane):
             try:ff,mm=checked_cohort(path.parent)
             except (OSError,ValueError,KeyError,AssertionError)as e:

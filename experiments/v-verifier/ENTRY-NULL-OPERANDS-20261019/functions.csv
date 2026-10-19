@@ -1,0 +1,31 @@
+function,id,before_compile,after_compile,advanced,before_admitted,after_admitted,before_checks,after_checks,after_verdict,after_cause,authority_unchanged,object_unchanged
+fair_server_pick_task,4532,types,ready,1,0,0,,3,rejected,R1 must be referenced or trusted,,
+pick_next_task_fair,4470,types,ready,1,0,0,,6,not_checked,libbpf: failed to find BTF for extern '__msecs_to_jiffies' [685] section: -2,,
+__d_alloc,13385,types,types,0,0,0,,,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,,
+sched_cpu_wait_empty,4444,ready,ready,0,0,0,3,6,not_checked,libbpf: failed to find BTF for extern '__trace_set_current_state' [254] section: -2,True,False
+__get_wchan,1321,ready,ready,0,0,0,1,1,not_checked,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [338] section: -2,True,False
+__inode_lru_list_add,13481,ready,ready,0,0,0,2,2,not_checked,libbpf: failed to find BTF for extern 'list_lru_add_obj' [111] section: -2,True,False
+__rhltable_init_noprof,15347,types,ready,1,0,1,,3,admitted,,,
+__sysvec_reboot,1896,ready,ready,0,0,0,0,0,rejected,Possibly NULL pointer passed to trusted arg0,True,True
+count_shadow_nodes,11875,ready,ready,0,0,0,1,1,rejected,R1 must be referenced or trusted,True,True
+d_lru_add,13363,ready,ready,0,0,0,2,2,not_checked,libbpf: failed to find BTF for extern 'list_lru_add_obj' [81] section: -2,True,False
+d_lru_del,13341,ready,ready,0,0,0,2,2,not_checked,libbpf: failed to find BTF for extern 'list_lru_del_obj' [81] section: -2,True,False
+get_locked_pte,11974,ready,ready,0,0,0,2,2,rejected,"arg#3 pointer type PTR  must point to scalar, or struct with scalar",True,True
+handle_pte_marker,12014,ready,ready,0,0,0,5,5,rejected,R1 must be referenced or trusted,True,True
+hrtimers_resume_local,6378,types,ready,1,0,0,,0,rejected,Possibly NULL pointer passed to trusted arg0,,
+iput,13480,types,types,0,0,0,,,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,,
+kthread_use_mm,3660,ready,ready,0,0,0,3,3,rejected,R1 must be referenced or trusted,True,True
+list_lru_add_obj,11869,types,ready,1,0,0,,2,rejected,Possibly NULL pointer passed to trusted arg3,,
+leave_mm,2511,ready,ready,0,0,0,0,0,not_checked,libbpf: failed to find BTF for extern 'switch_mm' [355] section: -2,True,True
+list_lru_del_obj,11865,types,ready,1,0,0,,2,rejected,Possibly NULL pointer passed to trusted arg3,,
+pagecache_get_page,11132,ready,ready,0,0,0,2,2,rejected,Possibly NULL pointer passed to trusted arg4,True,True
+proc_alloc_inode,14529,ready,ready,0,0,0,2,2,rejected,R1 must be referenced or trusted,True,False
+rcu_momentary_eqs,5850,types,ready,1,0,0,,2,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,
+rcu_softirq_qs,5896,types,ready,1,0,1,,3,admitted,,,
+rcutree_report_cpu_dead,5914,types,ready,1,0,0,,3,rejected,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,
+smp_stop_nmi_callback,1893,ready,ready,0,0,0,0,0,rejected,Possibly NULL pointer passed to trusted arg0,True,True
+shmem_alloc_inode,11457,ready,ready,0,0,0,3,3,rejected,R1 must be referenced or trusted,True,True
+switch_mm,2519,types,ready,1,0,0,,2,rejected,Possibly NULL pointer passed to trusted arg0,,
+tracefs_alloc_inode,15040,ready,ready,0,0,0,3,3,rejected,R1 must be referenced or trusted,True,False
+workingset_update_node,11878,kernel-globals,kernel-globals,0,0,0,,,not_compiled,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":26078,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":76156,""var"":76995},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":26078,""storage_view"":true,""symbol"":""page_offset_base"",""value"":76156,""var"":65202},{""status"":""typed kernel symbol"",""storage"":63174,""storage_view"":false,""symbol"":""shadow_nodes"",""value"":63174,""var"":71270}],""native_kernel_storage"":true}",,
+user_page_pipe_buf_try_steal,14199,ready,ready,0,1,1,2,2,admitted,,True,True

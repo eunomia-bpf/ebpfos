@@ -1,0 +1,3 @@
+function,version,slot,rc
+rcu_softirq_qs,1,1,0
+user_page_pipe_buf_try_steal,1,0,0

@@ -1,0 +1,9 @@
+function,version,cpu,calls
+rcu_softirq_qs,1,0,203
+rcu_softirq_qs,1,1,0
+rcu_softirq_qs,1,2,0
+rcu_softirq_qs,1,3,0
+user_page_pipe_buf_try_steal,1,0,0
+user_page_pipe_buf_try_steal,1,1,0
+user_page_pipe_buf_try_steal,1,2,0
+user_page_pipe_buf_try_steal,1,3,0

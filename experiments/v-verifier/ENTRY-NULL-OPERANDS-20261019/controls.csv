@@ -1,0 +1,18 @@
+control,outcome,scope
+control reproduces poison in the unused pointer slot,pass,host
+native call preserves both original defined operands,pass,host
+native calls are opaque while stored addresses retain their actual body,pass,host
+source signature remains available to the checked importer,pass,host
+requested replacement retains its actual body,pass,host
+address producers retain their source definition,pass,host
+LLVM aliases retain their required definition,pass,host
+annotated definitions retain their declaration obligations,pass,host
+unlisted source bodies remain compiled,pass,host
+opaque source calls reach the ordinary checked native importer,pass,host
+missing current native selection refuses,pass,host
+checked image/source prototype does not depend on extra metadata,pass,host
+incompatible native ABI still refuses,pass,host
+4096 host return and complete-state comparisons,pass,host
+linked coverage reader suite,29 passed,host
+baseline existing native import suite,fails same void_inline_frame_controls bitcode-idempotence assertion,host; retained raw
+candidate existing native import suite,fails same void_inline_frame_controls bitcode-idempotence assertion,host; retained raw

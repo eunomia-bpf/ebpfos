@@ -6,6 +6,7 @@
 #include "native_set/call_witness.h"
 #include "native_set/bound_cpu_nulls.h"
 #include "native_set/call_sites.h"
+#include "native_set/source_boundary_calls.h"
 #include "whole_kernel/btf_function_names.h"
 #include "btf_object_layout.h"
 #include "debug_linkage.h"
@@ -714,6 +715,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     const char *listPath=std::getenv("EBPFOS_NATIVE_SET");
     if (!listPath)return PreservedAnalyses::all();
     auto list=ebpfos::native_set::read(listPath);
+    ebpfos::native_set::selectSourceBoundaries(module,list);
     // A listed native symbol may already have a definition even when the
     // source-facing mapping uses another name. Its original body is declared
     // native too, and must not survive as an executable .ksyms definition.

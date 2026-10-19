@@ -1,0 +1,8 @@
+path,bytes,sha256
+.build/v-entry-refusals-20261019/source-boundaries-v2.so,127504,733e1fe679e87b7c74a96bd1a55c70a50014e7c050b39ea349ff6d72dac9a067
+.build/v-entry-refusals-20261019/types-v2.so,2469488,f2ab833c37a9c7c4407a52a48ee2923c3e92edc6afa9bdaf81d919a1370b6b26
+.build/wk-whole-kernel/wk-open-image-20261019T033119Z/types.so,2429416,ff8e58e59c677aa37e1f78bd3bfca53536e994109dcfa9f8fea1700442a44e7d
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,846100,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562
+.build/p-native-permissions-20261019/binding-followup/compiler/source-boundaries.so,134072,066bebfec28ed2c59f20ecc63ac0d0401fdf44e12809d6b9aa6f06b0863f0cbb

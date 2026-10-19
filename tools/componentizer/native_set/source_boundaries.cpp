@@ -6,9 +6,11 @@
 #include "declarations.h"
 #include "source_scope_calls.h"
 #include "source_declaration_debug.h"
+#include "source_boundary_calls.h"
 #include "../btf_image.h"
 #include "llvm/IR/Attributes.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/DIBuilder.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/raw_ostream.h"
@@ -29,7 +31,7 @@ struct NativeSourceBoundaries : PassInfoMixin<NativeSourceBoundaries> {
     const char *roots = std::getenv("EBPFOS_SOURCE_ROOTS");
     if (!path && !roots)
       return declarations?PreservedAnalyses::none():PreservedAnalyses::all();
-    std::set<std::string> selected, native;
+    std::set<std::string> selected, native, requested;
     if (path) {
       // A census candidate is not necessarily a callable image boundary.
       // Forcing an absent inline helper out of line manufactures an extern
@@ -57,10 +59,14 @@ struct NativeSourceBoundaries : PassInfoMixin<NativeSourceBoundaries> {
       SmallVector<StringRef, 16> names;
       input.get()->getBuffer().split(names, '\n');
       for (auto name : names)
-        if (!name.trim().empty()) selected.insert(name.trim().str());
+        if (!name.trim().empty()) {
+          selected.insert(name.trim().str());
+          requested.insert(name.trim().str());
+        }
     }
     unsigned scopes = ebpfos::native_set::lowerStockSourceScopes(module);
-    unsigned retained = 0;
+    unsigned retained = 0, opaque = 0;
+    DIBuilder debug(module, true);
     SmallPtrSet<GlobalValue *, 16> used;
     SmallVector<GlobalValue *, 16> existing;
     collectUsedGlobalVariables(module, existing, true);
@@ -69,6 +75,8 @@ struct NativeSourceBoundaries : PassInfoMixin<NativeSourceBoundaries> {
       auto *function = module.getFunction(name);
       if (!function || function->isDeclaration())
         continue;
+      if (native.count(name) && !requested.count(name))
+        opaque += ebpfos::native_set::opaqueSourceCalls(*function, debug);
       bool changed = false;
       if (native.count(name)) {
         changed = function->hasFnAttribute(Attribute::AlwaysInline) ||
@@ -88,10 +96,11 @@ struct NativeSourceBoundaries : PassInfoMixin<NativeSourceBoundaries> {
       }
       retained += changed;
     }
-    if (!retained && !scopes && !declarations)
+    debug.finalize();
+    if (!retained && !opaque && !scopes && !declarations)
       return PreservedAnalyses::all();
     errs() << "ebpfos-native-source: retained " << retained
-           << " original definitions\n";
+           << " original definitions; opaque native boundaries " << opaque << '\n';
     return PreservedAnalyses::none();
   }
 };

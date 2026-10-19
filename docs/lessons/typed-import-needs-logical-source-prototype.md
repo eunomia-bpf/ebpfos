@@ -1,5 +1,17 @@
 # Equal physical arguments did not supply a typed source import
 
+The [October19 native-boundary repair](../../experiments/v-verifier/ENTRY-NULL-OPERANDS-20261019/analysis.md)
+confirms that retaining a definition's address still lets IPO poison unused
+native call operands. Make direct native calls opaque before IPO, preserving
+their actual source operands and prototype; retain original bodies and stored
+addresses. Named extraction cuts arbitrary function metadata, so an extra
+marker alone left10 emitted callers unresolved. Deterministic source names
+resolve only through the current native selection and ordinary image/prototype
+checks. Converting a definition's debug scope to a declaration must clear
+DIFlagAllCallsDescribed; otherwise LLVM drops invalid debug information.
+The final30-root check advances10,admits2,lost0;shared RT adds one actual RCU
+link with203 compiled invocations. Raw:`results/v-entry-refusals-20261019/`.
+
 The [October16 scheduler intake](../../experiments/sch-file-link/admitted-intake-20261016/analysis.md)
 finds the same issue after constant specialization: `wait_for_common_io` has
 two physical arguments but three original source formals, including its fixed

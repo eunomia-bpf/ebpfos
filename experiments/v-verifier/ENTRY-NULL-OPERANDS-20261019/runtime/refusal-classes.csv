@@ -1,0 +1,9 @@
+category,functions
+source:ownership,7
+source:missing_native_import,7
+source:pointer_provenance,7
+source:indirect_target_set,2
+source:offset_bounds,2
+source:emit,1
+source:btf_prototype,1
+source:unbound_native_storage,1
