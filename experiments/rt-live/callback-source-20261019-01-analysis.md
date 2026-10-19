@@ -64,3 +64,10 @@ remaining dependencies through the same strict pipeline.
 Raw retains actual guest output,frontend/compiler/load refusals and typed joins.
 All key CSVs are below1MB. Two RT build roots remain below3GiB each. No raw is
 retired before the corresponding analysis/extract push.
+
+After566f9f193 andthe predecessor analysis/CSVs are confirmed pushed,retire
+2858 own inactive predecessor build/raw files/90,315,443 logical bytes.
+Keep its76-root C manifest,verdicts,selection,typed-join failures andcallback
+metadata diagnostic,plus the full current run/build. No foreign output is
+removed. [Retirement](callback-source-20261019-01-data/retirement.csv);full
+path/hash inventory is raw retirement.json.gz.
