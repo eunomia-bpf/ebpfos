@@ -1,5 +1,5 @@
 cause,reason,remaining_unlinked
-entry_check,native-entry: emitted_native_contract_argument_0,210
+entry_check,native-entry: emitted_native_contract_argument_0,209
 missing_native_entry,outside_live_core_text,196
 runtime_refusal,replacement requires a scalar or void result,89
 missing_native_entry,native_symbol,79

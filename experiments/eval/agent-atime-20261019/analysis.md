@@ -1,0 +1,3 @@
+# Bounded file-policy agent loop
+
+Raw: `results/wk-agent-atime-20261019T041236Z/`. Preparation ispending;no application benefit,admission,live selection orkeep decision isclaimed. Agent proposes deferring atime onthe already linked andwitnessed atime_needs_update. File contents,mtime andpermissions remain checked;atime isintentionally different. Native Linux relatime andnative noatime are separate controls. GNU tar andGNU grep are unchanged binaries. Their complete fork/exec application wall uses CLOCK_MONOTONIC;metadata reset andvalidation are outside that inner interval butcharged inthe complete common-client workflow/round. The fixed5,000-job horizon,5% gain and75% win fraction precede measurements. Global guest scope only.

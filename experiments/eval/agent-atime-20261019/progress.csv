@@ -1,0 +1,2 @@
+stage,KVM_boots,status,new_linked_names
+native-pilot real KVM complete;readback pending,1,actual KVM;counts/decisions require readback,0

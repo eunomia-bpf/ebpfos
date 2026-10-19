@@ -1,0 +1,6 @@
+component,application,proposal,gain_percent,qualifying_wins,matched_samples,decision,future_jobs,charged_seconds,projected_credit_seconds,scope,source
+is_mergeable_anon_vma,libsodium secretbox/open,128 VMA cap,36.5859,48,48,rollback,5000,47.147129952,31.6041,global unlocked buffers;complete job wall,experiments/eval/agent-evolution-memory-20261018/agent-loop.csv
+is_mergeable_anon_vma,libsodium secretbox/open,64 VMA cap,35.8168,48,48,keep,5000,14.696744767,32.0082,global unlocked buffers;incremental cost;bootstrap unamortized,experiments/eval/agent-evolution-memory-20261018/agent-loop.csv
+__x64_sys_getgroups,BusyBox id -G,per-task namespace proposal,-19.260,7,48,rollback,5000,,,per-task whole application;native future horizon,experiments/eval/agent-evolution-memory-20261018/accounting/analysis.md
+pipe capacity,dd and cmp,native capacity tuning,8.006,,,,,,,native tuning only;replacement benefit unmeasured,experiments/eval/agent-pipe-capacity/analysis.md
+atime_needs_update,GNU tar and GNU grep,defer atime,,,,pending,5000,,,global guest;native noatime policy control required,experiments/eval/agent-atime-20261019/analysis.md

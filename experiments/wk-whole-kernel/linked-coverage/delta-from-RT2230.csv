@@ -792,6 +792,7 @@ addition,mask_8259A_irq,False,False,False,RT-gap-batch-04,former RT2230 headline
 addition,mask_and_ack_8259A,False,False,False,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,match_u64,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,match_uint,False,False,False,RT-gap-reserved-02,former RT2230 headline
+addition,maximum_alignment,False,True,False,P-entry-refusals-20261019;P-native-scalar-alias-20261019,former RT2230 headline
 addition,may_open_dev,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,may_write_xattr,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,mem_is_visible,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline

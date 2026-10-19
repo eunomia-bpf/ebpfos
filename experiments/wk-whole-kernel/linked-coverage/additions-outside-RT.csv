@@ -640,6 +640,7 @@ mask_8259A_irq,1031,kernel-src/arch/x86/kernel/i8259.c,False,False,False,other m
 mask_and_ack_8259A,1044,kernel-src/arch/x86/kernel/i8259.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 match_u64,15112,kernel-src/lib/parser.c,False,False,False,other module,RT-gap-reserved-02
 match_uint,15111,kernel-src/lib/parser.c,False,False,False,other module,RT-gap-reserved-02
+maximum_alignment,14451,kernel-src/fs/binfmt_elf.c,False,True,False,other module,P-entry-refusals-20261019;P-native-scalar-alias-20261019
 may_open_dev,13246,kernel-src/fs/namei.c,False,True,False,other module,WK-ready-entry-round4
 may_write_xattr,13827,kernel-src/fs/xattr.c,False,True,False,other module,WK-ready-entry-round4
 mem_lseek,14541,kernel-src/fs/proc/base.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data-logical

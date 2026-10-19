@@ -1353,7 +1353,7 @@ refcount_inc_not_zero.15343,missing_native_entry,native_entry_report,native_symb
 pidfs_put_data,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
 pidfs_encode_fh,runtime_refusal,KVM_link,R6 min value is outside of the allowed memory range,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
 __initstub__kmod_binfmt_script__300_156_init_script_binfmt1,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
-maximum_alignment,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
+maximum_alignment,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 __initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 show_map,entry_check,preparation,native-entry: emitted_native_contract_argument_1,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
 smaps_page_accumulate,missing_native_entry,native_entry_report,native_symbol,,raw/native-sites-reserved629.json.gz,native_symbol,,0

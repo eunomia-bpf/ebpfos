@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+133,fixup_vdso_exception,1,admitted,0,,,,
+134,__initstub__kmod_vdso64_image__119_569_init_vdso64_image4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+135,trace_raw_output_emulate_vsyscall,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+136,trace_event_raw_event_emulate_vsyscall,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,41,V
+137,perf_trace_emulate_vsyscall,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,33,33,V
+138,__traceiter_emulate_vsyscall,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+139,__probestub_emulate_vsyscall,1,admitted,0,,,,
+140,vsyscall_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+141,__bpf_trace_emulate_vsyscall,1,admitted,0,,,,
+142,emulate_vsyscall_pf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+143,warn_bad_vsyscall,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+144,__emulate_vsyscall,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+145,__do_trace_emulate_vsyscall,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+146,write_ok_or_segv,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+147,emulate_vsyscall_gp,1,admitted,0,,,,
+148,get_gate_vma,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),12,12,V
+149,gate_vma_name,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),7,7,V
+150,in_gate_area,1,admitted,0,,,,
+151,in_gate_area_no_mm,1,admitted,0,,,,
+152,set_vsyscall_pgtable_user_bits,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',31,31,V
+153,map_vsyscall,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+154,perf_assign_events,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',69,69,V
+155,events_sysfs_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+156,events_hybrid_sysfs_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+157,__initstub__kmod_core__493_2280_init_hw_perf_eventsearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+158,init_hw_perf_events,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+159,pmu_check_apic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+160,check_hw_exists,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+161,x86_pmu_show_pmu_cap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+162,_x86_pmu_read,1,admitted,0,,,,
+163,x86_perf_event_set_period,1,rejected,-22,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,45,45,V
+164,x86_perf_event_update,0,not_compiled,,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,,,P
+165,x86_pmu_prepare_cpu,1,admitted,0,,,,
+166,x86_pmu_dead_cpu,1,admitted,0,,,,
+167,x86_pmu_starting_cpu,1,admitted,0,,,,
+168,x86_pmu_dying_cpu,1,admitted,0,,,,
+169,x86_pmu_online_cpu,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,12,V
+170,is_visible,1,admitted,0,,,,
+171,perf_event_nmi_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+172,x86_pmu_enable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+173,x86_pmu_disable,1,admitted,0,,,,
+174,x86_pmu_event_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+175,x86_pmu_event_mapped,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+176,x86_pmu_event_unmapped,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+177,x86_pmu_add,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+178,x86_pmu_del,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+179,x86_pmu_start,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,31,31,V
+180,x86_pmu_stop,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,23,23,V
+181,x86_pmu_read,1,admitted,0,,,,
+182,x86_pmu_start_txn,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',31,31,V
+183,x86_pmu_commit_txn,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+184,x86_pmu_cancel_txn,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',96,96,V
+185,x86_pmu_event_idx,1,admitted,0,,,,
+186,x86_pmu_sched_task,1,admitted,0,,,,
+187,x86_pmu_aux_output_match,1,admitted,0,,,,
+188,x86_pmu_filter,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+189,x86_pmu_check_period,1,admitted,0,,,,
+190,collect_events,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+191,collect_event,1,rejected,-22,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,42,42,V
+192,x86_reserve_hardware,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+193,hw_perf_event_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+194,allocate_fake_cpuc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+195,x86_release_hardware,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+196,max_precise_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P

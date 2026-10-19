@@ -2316,6 +2316,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1913,match_smt,arch/x86/kernel,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,False,RT-batch-38
 15112,match_u64,lib,kernel-src/lib/parser.c,False,False,False,False,RT-gap-reserved-02
 15111,match_uint,lib,kernel-src/lib/parser.c,False,False,False,False,RT-gap-reserved-02
+14451,maximum_alignment,fs,kernel-src/fs/binfmt_elf.c,False,True,False,False,P-entry-refusals-20261019;P-native-scalar-alias-20261019
 13246,may_open_dev,fs,kernel-src/fs/namei.c,False,True,False,False,WK-ready-entry-round4
 13827,may_write_xattr,fs,kernel-src/fs/xattr.c,False,True,False,False,WK-ready-entry-round4
 3389,mayday_cursor_func,kernel,kernel-src/kernel/workqueue.c,False,False,False,False,RT-batch-38

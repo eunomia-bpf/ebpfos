@@ -798,6 +798,13 @@ P-entry-pointee-20261018,controller_errors,0
 P-entry-pointee-20261018,normal_restored,4
 P-entry-pointee-20261018,named_workload_windows,6
 P-entry-pointee-20261018,forced_failure_guests,0
+P-entry-refusals-20261019,functions,1
+P-entry-refusals-20261019,entry_byte_checks,5
+P-entry-refusals-20261019,decoded_nonzero_targets,2
+P-entry-refusals-20261019,controller_errors,0
+P-entry-refusals-20261019,normal_restored,1
+P-entry-refusals-20261019,named_workload_windows,6
+P-entry-refusals-20261019,forced_failure_guests,0
 P-entry-tags-20261018,functions,4
 P-entry-tags-20261018,entry_byte_checks,20
 P-entry-tags-20261018,decoded_nonzero_targets,8
@@ -838,6 +845,13 @@ P-native-conditional-20261017,decoded_nonzero_targets,24
 P-native-conditional-20261017,controller_errors,0
 P-native-conditional-20261017,normal_restored,4
 P-native-conditional-20261017,failure_restored,4
+P-native-scalar-alias-20261019,functions,1
+P-native-scalar-alias-20261019,entry_byte_checks,5
+P-native-scalar-alias-20261019,decoded_nonzero_targets,2
+P-native-scalar-alias-20261019,controller_errors,0
+P-native-scalar-alias-20261019,normal_restored,1
+P-native-scalar-alias-20261019,named_workload_windows,6
+P-native-scalar-alias-20261019,forced_failure_guests,0
 P-record-registers-20261018,functions,4
 P-record-registers-20261018,entry_byte_checks,20
 P-record-registers-20261018,decoded_nonzero_targets,8

@@ -1,33 +1,65 @@
 cause,functions,owner
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,65,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,29,P
-other: # type=scalar expected=fp,16,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,9,V
-native-boundary: outside original function lacks a checked native binding,8,P
-offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,7,V
-other: pointer store: destination is not writable,5,V
-other: pointer store: stored value is untrusted or expired,4,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",3,V
-ownership: # must be referenced or trusted,3,U
-return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),3,V
+native-boundary: outside original function lacks a checked native binding,139,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,108,P
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,98,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,46,U
+ownership: # must be referenced or trusted,37,U
+other: # type=scalar expected=fp,23,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,22,V
+other: pointer store: destination is not writable,21,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",12,V
+other: # is ptr_<type> invalid negative access: off=-#,11,V
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,10,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),9,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),9,V
+other: pointer store: stored value is untrusted or expired,8,V
+btf_metadata: pointer store: stored value is not a BTF pointer,7,V
+memory_bounds: access beyond BTF type bounds,7,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",5,V
+pointer_provenance: # invalid mem access 'scalar',5,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
+other: arg1 expected pointer to func,4,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",3,V
+other: # cannot write into rdonly_untrusted_mem,3,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",3,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,3,V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
 assembly: pointer exchange requires source alignment and typed pointer storage,2,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,V
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2,V
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,2,V
 other: # is not a scalar,2,V
-other: arg1 expected pointer to func,2,V
+other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function strlen args## pointer type INT char is not supported,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,2,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1,U
-memory_bounds: access beyond BTF type bounds,1,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
+unresolved_symbol: unresolved extern or call binding,2,P
+assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,1,P
+btf_metadata: pointer store: incompatible BTF pointee,1,V
+codegen: unsupported argument ABI,1,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,1,U
 memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,1,V
-other: # is ptr_<type> invalid negative access: off=-#,1,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,V
+memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
+no_diagnostic,1,V
+offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,1,V
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,1,V
+other: arg2 expected pointer to func,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
-other: kernel function kfree args## pointer type UNKNOWN  is not supported,1,V
-pointer_provenance: # invalid mem access 'scalar',1,V
+other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,1,V
+other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
+"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V
+pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
+pointer_provenance: # tried to subtract pointer from scalar,1,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,1,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg1,1,V
-return_abi: At subprogram exit the register # is not a scalar value (ptr_),1,V
-return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,V
-return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),1,V
+return_abi: At subprogram exit the register # is not a scalar value (map_value),1,V
+return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,V
 types: error: checked NULL use: __schedule: undefined pointer requires a defined source operand,1,V
+types: error: checked NULL use: fair_server_pick_task: undefined pointer requires a defined sourc,1,V
+types: error: checked NULL use: pick_next_task_fair: undefined pointer requires a defined source ,1,V
+types: error: checked NULL use: sched_cpu_wait_empty: undefined pointer requires a defined source,1,V
+types: error: checked NULL use: wait_for_common: undefined pointer requires a defined source oper,1,V
+types: error: checked NULL use: wait_for_common_io: undefined pointer requires a defined source o,1,V
+verifier_limit: The sequence of # jumps is too complex.,1,U
 dependency not compiled,0,P/U/V/SC (callees)
 codegen: unimplemented opcode,0,U
