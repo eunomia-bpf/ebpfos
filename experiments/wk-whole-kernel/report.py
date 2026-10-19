@@ -143,6 +143,12 @@ def complete_functions(rows, graph):
 
 
 def normalize_cause_label(value):
+    # Saved display labels clipped after the root's name, splitting one NULL
+    # guard refusal by both spelling and name length. This exact compiler
+    # diagnostic has one cause; retain individual roots in the function CSV.
+    null_use=re.fullmatch(r'([^:]+): (?:error: )?checked NULL use: [^:]+: (.*)',value)
+    if null_use and null_use[2].startswith('undefined pointer requires a defined sour'):
+        return null_use[1]+': checked NULL use: undefined pointer requires a defined source operand'
     # Older codegen records use this label for LLVM's unsupported operation
     # diagnostic. The mandatory opcode row must count those real failures.
     if value == 'codegen: unsupported LLVM opcode':
@@ -201,6 +207,8 @@ def cause(row):
                 if 'requires RCU critical section protection' in text else
                 'sleepable global called from non-sleepable program')
     elif stage == 'native_catalog': text = 'referenced kernel BTF ID is not a function'
+    elif re.search(r'checked NULL use: [^:]+: undefined pointer requires a defined source operand',text):
+        text = 'checked NULL use: undefined pointer requires a defined source operand'
     elif stage == 'btf_prototype' and 'must point to scalar, or struct with scalar' in text:
         text = 'native argument pointee must be scalar or a scalar-only struct'
     elif re.fullmatch(r'(?:LLVM ERROR: )?native-set \S+: '

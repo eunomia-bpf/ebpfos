@@ -104,7 +104,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 3669,__probestub_pelt_irq_tp,1,admitted,0,,,,,True,True
 3667,__probestub_pelt_rt_tp,1,admitted,0,,,,,True,True
 3665,__probestub_pelt_se_tp,1,admitted,0,,,,,True,True
-3663,__probestub_sched_compute_energy_tp,1,admitted,0,,,,,False,False
+3663,__probestub_sched_compute_energy_tp,1,admitted,0,,,,,True,False
 3661,__probestub_sched_cpu_capacity_tp,1,admitted,0,,,,,True,True
 3659,__probestub_sched_dl_replenish_tp,1,admitted,0,,,,,True,True
 3657,__probestub_sched_dl_server_start_tp,1,admitted,0,,,,,True,True

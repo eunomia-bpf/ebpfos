@@ -333,6 +333,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 11772,__probestub_rss_stat,mm,kernel-src/include/trace/events/kmem.h,False,False,False,False,RT-batch-38;RT-named-distinct-components-20261018-01-data
 14067,__probestub_sb_clear_inode_writeback,include/trace/events,kernel-src/include/trace/events/writeback.h,False,True,False,False,RT-batch-38
 14065,__probestub_sb_mark_inode_writeback,include/trace/events,kernel-src/include/trace/events/writeback.h,False,True,False,False,RT-batch-38
+4241,__probestub_sched_compute_energy_tp,kernel/sched,kernel-src/include/trace/events/sched.h,True,False,False,False,U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
 4239,__probestub_sched_cpu_capacity_tp,kernel/sched,kernel-src/include/trace/events/sched.h,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4237,__probestub_sched_dl_replenish_tp,kernel/sched,kernel-src/include/trace/events/sched.h,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4235,__probestub_sched_dl_server_start_tp,kernel/sched,kernel-src/include/trace/events/sched.h,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
@@ -369,6 +370,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4173,__probestub_sched_waking,kernel/sched,kernel-src/include/trace/events/sched.h,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 12206,__probestub_set_migration_pte,mm,kernel-src/include/trace/events/migrate.h,False,False,False,False,RT-batch-38
 3155,__probestub_signal_deliver,include/trace/events,kernel-src/include/trace/events/signal.h,False,False,False,False,RT-batch-38
+3153,__probestub_signal_generate,kernel,kernel-src/include/trace/events/signal.h,False,False,False,False,U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
 11010,__probestub_skip_task_reaping,mm,kernel-src/include/trace/events/oom.h,False,False,False,False,RT-batch-38
 2972,__probestub_softirq_entry,include/trace/events,kernel-src/include/trace/events/irq.h,False,False,False,False,RT-batch-38
 2970,__probestub_softirq_exit,include/trace/events,kernel-src/include/trace/events/irq.h,False,False,False,False,RT-batch-38
@@ -450,7 +452,10 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 8299,__probestub_xdp_bulk_tx,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
 8297,__probestub_xdp_cpumap_enqueue,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,RT-batch-38
 8295,__probestub_xdp_cpumap_kthread,open-boundary,kernel-src/include/trace/events/xdp.h,False,False,False,False,P-context-transfer-20261018;P-semantic-entry-20261018;P-unused-tail-20261018
+8293,__probestub_xdp_devmap_xmit,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
 8291,__probestub_xdp_exception,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
+8289,__probestub_xdp_redirect,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
+8287,__probestub_xdp_redirect_err,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
 3009,__raise_softirq_irqoff,kernel,kernel-src/kernel/softirq.c,False,False,False,False,RT-batch-38
 13058,__register_binfmt,fs,kernel-src/fs/exec.c,False,True,False,False,RT-batch-38
 12388,__remove_shared_vm_struct,mm,kernel-src/mm/vma.c,False,False,True,True,P-native-conditional-20261017
@@ -1056,6 +1061,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 13556,bad_inode_mknod,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-38
 13547,bad_inode_permission,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-38
 13549,bad_inode_readlink,fs,kernel-src/fs/bad_inode.c,False,True,False,False,WK-caller-input-replay
+13557,bad_inode_rename2,fs,kernel-src/fs/bad_inode.c,False,True,False,False,U-entry-registers-20261019-live-after
 13555,bad_inode_rmdir,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-38
 13565,bad_inode_set_acl,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-38
 13558,bad_inode_setattr,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-38
@@ -2380,6 +2386,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4979,mutex_is_locked,kernel/locking,kernel-src/kernel/locking/mutex.c,False,False,False,False,RT-batch-38
 4971,mutex_lock_killable,kernel/locking,kernel-src/kernel/locking/mutex.c,False,False,False,False,RT-batch-38
 4966,mutex_spin_on_owner,kernel/locking,kernel-src/kernel/locking/mutex.c,False,False,False,False,RT-batch-38
+17833,n_null_read,drivers/tty,kernel-src/drivers/tty/n_null.c,False,False,False,False,U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
 17834,n_null_write,drivers/tty,kernel-src/drivers/tty/n_null.c,False,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 14722,name_to_int,fs/proc,kernel-src/fs/proc/util.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 1997,native_apic_icr_read,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,False,RT-batch-38
@@ -3310,6 +3317,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 17803,tty_lock_interruptible,drivers/tty,kernel-src/drivers/tty/tty_mutex.c,False,False,False,True,RT-batch-38
 17804,tty_lock_slave,drivers/tty,kernel-src/drivers/tty/tty_mutex.c,False,False,False,False,RT-batch-38
 17790,tty_port_default_wakeup,drivers/tty,kernel-src/drivers/tty/tty_port.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+17784,tty_port_link_wq,drivers/tty,kernel-src/drivers/tty/tty_port.c,False,False,False,False,P-pointer-transport-entry-20261019
 17792,tty_port_shutdown,drivers/tty,kernel-src/drivers/tty/tty_port.c,False,False,False,False,RT-batch-38
 17772,tty_port_unregister_device,drivers/tty,kernel-src/drivers/tty/tty_port.c,False,False,False,False,RT-batch-38
 17806,tty_set_lock_subclass,drivers/tty,kernel-src/drivers/tty/tty_mutex.c,False,False,False,False,RT-batch-38

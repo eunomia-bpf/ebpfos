@@ -1,0 +1,7 @@
+arm,workload,variant,jobs,median_ns,min_ns,max_ns,scope
+native-noatime,tar,native,48,10665687.0,9982102,18009091,complete subprocess wall; probe-free pricing is a separate arm
+native-noatime,tar,original,16,10585686.0,9975822,15929444,complete subprocess wall; probe-free pricing is a separate arm
+native-noatime,tar,proposal,16,10883472.5,10160266,13037850,complete subprocess wall; probe-free pricing is a separate arm
+native-noatime,grep,native,48,4521015.5,4106411,6674188,complete subprocess wall; probe-free pricing is a separate arm
+native-noatime,grep,original,16,4735200.0,4371178,16352254,complete subprocess wall; probe-free pricing is a separate arm
+native-noatime,grep,proposal,16,4635173.0,4321126,5585754,complete subprocess wall; probe-free pricing is a separate arm

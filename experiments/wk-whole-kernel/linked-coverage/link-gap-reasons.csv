@@ -4,9 +4,9 @@ missing_native_entry,outside_live_core_text,196
 runtime_refusal,replacement requires a scalar or void result,89
 missing_native_entry,native_symbol,79
 missing_native_entry,no_entry_trace_site,62
-entry_check,emit: native_register_limit,50
+entry_check,emit: native_register_limit,43
 entry_check,native-entry: emitted_native_contract_argument_2,42
-entry_check,emit: logical_argument_layout,38
+entry_check,emit: logical_argument_layout,37
 entry_check,native-entry: emitted_native_contract_result,34
 entry_check,emit: source_prototype_layout,31
 entry_check,emit: native_omits_used_formal,30

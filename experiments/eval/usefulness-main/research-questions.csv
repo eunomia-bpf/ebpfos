@@ -1,0 +1,7 @@
+question,answer,evidence,limit
+coverage,one whole-image named in-place union;module/BusyBox secondary,experiments/wk-whole-kernel/STATUS.md,historical source-scoped union;not all functions concurrent onone image
+ordinary-call overhead,target-specific ordinary-call binding price remains unmeasured,experiments/eval/usefulness-main/RESULTS.md,API walls andinstrumented spans are separate measurements
+switching,real verify/select/rollback;file warm version API median1.573ms,experiments/eval/agent-atime-20261019/measurement/measurement-command-costs.csv,IPC/journaling included;not isolated whole pause
+safety,keep verifier/resource/caller refusals andnative functional checks,experiments/eval/agent-atime-20261019/failures.csv,bounded observations;source equivalence isnot proved
+usefulness without hooks,memory gain35.817%;accounting minus19.260%;tar0.049%;grep minus2.188%,experiments/eval/usefulness-main/results.csv,memory global/unlocked;file intentionally changesatime like native noatime;no sched_ext hook
+agent evolution,two memory proposals:rollback thenkeep5000;accounting andfile rollback5000,experiments/eval/usefulness-main/RESULTS.md,memory bootstrap unamortized;file initial diagnostic wall partly unmeasured;private memory/file process selection open

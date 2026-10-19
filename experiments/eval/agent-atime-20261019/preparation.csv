@@ -1,2 +1,2 @@
 stage,elapsed_ns,clock,new_KVM_calls,canonical_inputs_copied,root_function
-complete current host preparation,796447374204,CLOCK_MONOTONIC,0,0,atime_needs_update
+complete current host preparation,1131127635350,CLOCK_MONOTONIC,0,0,atime_needs_update

@@ -1,0 +1,13 @@
+arm,workload,variant,jobs,median_ns,min_ns,max_ns,scope
+counted-pilot,tar,native,3,31227309,14753088,147590498,complete subprocess wall; probe-free pricing is a separate arm
+counted-pilot,tar,original,1,10620297,10620297,10620297,complete subprocess wall; probe-free pricing is a separate arm
+counted-pilot,tar,proposal,1,10597357,10597357,10597357,complete subprocess wall; probe-free pricing is a separate arm
+counted-pilot,grep,native,3,5793983,4690671,7162520,complete subprocess wall; probe-free pricing is a separate arm
+counted-pilot,grep,original,1,4579569,4579569,4579569,complete subprocess wall; probe-free pricing is a separate arm
+counted-pilot,grep,proposal,1,4691812,4691812,4691812,complete subprocess wall; probe-free pricing is a separate arm
+native-pilot,tar,native,3,14093594,13610610,369109007,complete subprocess wall; probe-free pricing is a separate arm
+native-pilot,tar,original,1,14781624,14781624,14781624,complete subprocess wall; probe-free pricing is a separate arm
+native-pilot,tar,proposal,1,10293035,10293035,10293035,complete subprocess wall; probe-free pricing is a separate arm
+native-pilot,grep,native,3,7303589,4915531,7538326,complete subprocess wall; probe-free pricing is a separate arm
+native-pilot,grep,original,1,4800108,4800108,4800108,complete subprocess wall; probe-free pricing is a separate arm
+native-pilot,grep,proposal,1,4443918,4443918,4443918,complete subprocess wall; probe-free pricing is a separate arm

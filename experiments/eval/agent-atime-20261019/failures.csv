@@ -1,0 +1,3 @@
+execution,arm,stage,controller_rc,stop,receipt
+pilot,counted-pilot,actual program load,4,R8 invalid mem access 'scalar',pilot/kvm/counted-pilot/server/candidate1.verifier.gz
+pilot-retained,counted-pilot,actual program load,4,arg#0 reference type('FWD path') size cannot be determined: -22,pilot-retained/kvm/counted-pilot/server/candidate3.verifier.gz

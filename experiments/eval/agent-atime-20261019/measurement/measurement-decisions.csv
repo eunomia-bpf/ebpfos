@@ -1,0 +1,5 @@
+arm,proposal,reference,workload,wins,samples,median_gain,future_jobs,projected_credit_ns,known_cost_ns,predecision_guest_ns,charged_cost_ns,keep,native,observed,clock
+counted,proposal,original,tar,0,16,-0.0293621,5000,0,1252448921558,3533904335,1255982825893,0,0,1,CLOCK_MONOTONIC
+native-after,proposal,original,tar,0,16,-0.0470472,5000,0,1252448921558,1861427015,1254310348573,0,1,0,CLOCK_MONOTONIC
+native-before,proposal,original,tar,1,16,-0.0696174,5000,0,1252448921558,1976655165,1254425576723,0,1,0,CLOCK_MONOTONIC
+priced,proposal,original,tar,0,16,0.000490435,5000,9.62275e+07,1252448921558,3534384890,1255983306448,0,0,0,CLOCK_MONOTONIC

@@ -1,0 +1,12 @@
+tool,source,bytes,sha256,version
+clang-18,host executable,140592,8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45,Ubuntu clang version 18.1.3 (1ubuntu1)
+opt-18,host executable,251368,67ebe8635087b5ebe22d8f085d5e5857e431f86be9ed76576e59b86b9743c0fb,Ubuntu LLVM version 18.1.3
+llc-18,host executable,164560,1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181,Ubuntu LLVM version 18.1.3
+llvm-config-18,host executable,604584,43b8868ed347c026baf0151c21adc1d55d0bd1b010c22f1b0a8976c0aa282ae2,18.1.3
+census-sdk/kop-bindings.so,frozen SDK95c4f4e871d4,529024,f13b4efd0f1f44d0b0128d3610af30c8ed0ac678b7297997148758ba5c5898a3,LLVM18.1.3/BPFv4;actual archived plugin
+census-sdk/assembly.so,frozen SDK95c4f4e871d4,1892224,895ba967657c053ecc5099b7dba7d59ab7dbcfe875aa35a826542a350bb33109,LLVM18.1.3/BPFv4;actual archived plugin
+census-sdk/types.so,frozen SDK95c4f4e871d4,2406536,d365276aac89bb007dc5c7a30d8833b3bc8bde253f8363b7908e41a2805b7708,LLVM18.1.3/BPFv4;actual archived plugin
+census-sdk/kernel-globals.so,frozen SDK95c4f4e871d4,795816,2e006b1678a1cb889c20576f67940c0077aea7aa796ef4512c2a918ce45fc254,LLVM18.1.3/BPFv4;actual archived plugin
+census-sdk/null-checks.so,frozen SDK95c4f4e871d4,337144,99894c29face8e6eaa4c99467f2e337296233be01a11f66f1b4ac964db877145,LLVM18.1.3/BPFv4;actual archived plugin
+census-sdk/global-bounds.so,frozen SDK95c4f4e871d4,131552,57bcef4323a33672ac6b10cf9ad8570e69e55ada53fb46e5ddfdaa929821203a,LLVM18.1.3/BPFv4;actual archived plugin
+census-sdk/percpu-bounds.so,frozen SDK95c4f4e871d4,161792,4ba7337fa73a182310e2c33c7722840c1b26c54ed767974c248477c80fa581c9,LLVM18.1.3/BPFv4;actual archived plugin

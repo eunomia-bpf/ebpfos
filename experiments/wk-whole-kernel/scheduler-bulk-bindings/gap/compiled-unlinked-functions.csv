@@ -86,7 +86,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 3875,__pick_first_entity,1,admitted,0,,,,,runtime: replacement result not scalar or void,RT,results/wk-ready-scheduler-20261017T153719Z/runtime/compiled
 3876,__pick_last_entity,1,admitted,0,,,,,runtime: replacement result not scalar or void,RT,results/wk-ready-scheduler-20261017T153719Z/runtime/compiled
 3874,__pick_root_entity,1,admitted,0,,,,,runtime: replacement result not scalar or void,RT,results/wk-ready-scheduler-20261017T153719Z/runtime/compiled
-3663,__probestub_sched_compute_energy_tp,1,admitted,0,,,,,,,
 3738,__resched_curr,1,rejected,-13,other: pointer store: destination is not writable,52,52,U / V,,,
 3925,__sched_balance_update_blocked_averages,1,rejected,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,8,8,U / V,,,
 4286,__sched_clock_work,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,138,138,P / V,,,

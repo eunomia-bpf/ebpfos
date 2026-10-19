@@ -58,3 +58,5 @@ bare codegen retains `FENTRY_CALL` and aborts. ABI debug cleanup alone does not
 remove it. Including the existing instruction stage emits `__next_mem_range`
 and its actual helper without another rule. This is scoped host emission,
 with no original admission or KVM claim; failed and corrected stages remain raw.
+
+The [October 19 file-policy preparation](../../experiments/eval/agent-atime-20261019/analysis.md) repeats the omitted-prefix trap: extracting `atime_needs_update` from the linked image leaves `fentry-call=true`; LLVM 18 rejects MCInst26. Reusing the census's existing matching-image KOperation binding and `p-x86-lower` prefix removes native instrumentation and emits the body. An attempted text-assembly detour was diagnostic only and was removed; MCInst26 here was not evidence that inline KOperation bytes required another backend. Raw `results/wk-agent-atime-20261019T041236Z/prepared-v0-5/13456/component/codegen.log.gz` and later `retarget*.json.gz` retain the distinction. Fresh current-image verification then independently rejects a scalar path-pointer load at PC39; host emission is not admission. No product attribute rule or verifier change follows.

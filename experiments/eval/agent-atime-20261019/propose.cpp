@@ -22,6 +22,8 @@ int main(int argc,char **argv) {
  if(debug)b.SetCurrentDebugLocation(DILocation::get(c,debug->getLine(),0,debug));
  SmallVector<Value*,8> args;for(auto &a:root->args())args.push_back(&a);
  auto *call=b.CreateCall(policy,args);b.CreateRet(call);
+ policy->setLinkage(GlobalValue::InternalLinkage);
+ policy->addFnAttr(Attribute::AlwaysInline);
  if(verifyModule(*m,&errs()))return 6;
  std::error_code ec;raw_fd_ostream out(argv[5],ec,sys::fs::OF_None);
  if(ec)return 7;WriteBitcodeToFile(*m,out);return 0;

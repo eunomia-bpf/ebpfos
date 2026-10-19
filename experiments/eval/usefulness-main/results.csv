@@ -3,4 +3,4 @@ is_mergeable_anon_vma,libsodium secretbox/open,128 VMA cap,36.5859,48,48,rollbac
 is_mergeable_anon_vma,libsodium secretbox/open,64 VMA cap,35.8168,48,48,keep,5000,14.696744767,32.0082,global unlocked buffers;incremental cost;bootstrap unamortized,experiments/eval/agent-evolution-memory-20261018/agent-loop.csv
 __x64_sys_getgroups,BusyBox id -G,per-task namespace proposal,-19.260,7,48,rollback,5000,,,per-task whole application;native future horizon,experiments/eval/agent-evolution-memory-20261018/accounting/analysis.md
 pipe capacity,dd and cmp,native capacity tuning,8.006,,,,,,,native tuning only;replacement benefit unmeasured,experiments/eval/agent-pipe-capacity/analysis.md
-atime_needs_update,GNU tar and GNU grep,defer atime,,,,pending,5000,,,global guest;native noatime policy control required,experiments/eval/agent-atime-20261019/analysis.md
+atime_needs_update,GNU tar archive and verify,defer atime,0.0490435,0,16,rollback,5000,1255.983306448,0.0962275,global GNU tar complete workflow;measured cost lower bound;native noatime separate,experiments/eval/agent-atime-20261019/analysis.md

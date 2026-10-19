@@ -1,0 +1,4 @@
+arm,kind,requests,median_ns,min_ns,max_ns,scope
+counted-pilot,resident_entry_select,2,1420177.5,1418887,1421468,select an already owned verified function version through its entry journal plus IPC/readback; no fresh program load; not isolated pause orordinary-call price
+counted-pilot,restore_or_native_noop,5,69913583,35191,176412440,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+counted-pilot,verify_materialize_link,2,417008427.5,30100457,803916398,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause

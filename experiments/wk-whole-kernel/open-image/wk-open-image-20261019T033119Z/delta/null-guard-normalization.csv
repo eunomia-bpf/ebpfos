@@ -1,0 +1,8 @@
+function,before_cause,after_cause,compiled,own_body_verdict,load_rc,first_PC,load_PC,verdict_or_PC_changed
+__schedule,types: error: checked NULL use: __schedule: undefined pointer requires a defined source operand,types: checked NULL use: undefined pointer requires a defined source operand,0,not_compiled,,,,0
+sched_cpu_wait_empty,types: error: checked NULL use: sched_cpu_wait_empty: undefined pointer requires a defined source,types: checked NULL use: undefined pointer requires a defined source operand,0,not_compiled,,,,0
+pick_next_task_fair,types: error: checked NULL use: pick_next_task_fair: undefined pointer requires a defined source ,types: checked NULL use: undefined pointer requires a defined source operand,0,not_compiled,,,,0
+fair_server_pick_task,types: error: checked NULL use: fair_server_pick_task: undefined pointer requires a defined sourc,types: checked NULL use: undefined pointer requires a defined source operand,0,not_compiled,,,,0
+wait_for_common,types: error: checked NULL use: wait_for_common: undefined pointer requires a defined source oper,types: checked NULL use: undefined pointer requires a defined source operand,0,not_compiled,,,,0
+wait_for_common_io,types: error: checked NULL use: wait_for_common_io: undefined pointer requires a defined source o,types: checked NULL use: undefined pointer requires a defined source operand,0,not_compiled,,,,0
+perf_callchain_kernel,types: error: checked NULL use: perf_callchain_kernel: undefined pointer requires a defined sourc,types: checked NULL use: undefined pointer requires a defined source operand,0,not_compiled,,,,0

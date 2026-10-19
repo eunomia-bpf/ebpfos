@@ -1,0 +1,2 @@
+arm,errors,native,jobs,round_ns,clock
+native-noatime,0,1,200,2059855833,CLOCK_MONOTONIC

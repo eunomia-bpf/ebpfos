@@ -39,11 +39,6 @@ def main():
   if meta.split()[0]in {b'100644',b'100755'}and(Path(name).suffix in {'.py','.cpp','.cc','.c','.h','.hpp','.sh','.def','.inc'}or Path(name).name in {'Makefile','CMakeLists.txt'}):selected.append(name)
  archive=subprocess.check_output(['git','archive',revision,'--',*selected],cwd=ROOT)
  with tarfile.open(fileobj=io.BytesIO(archive))as t:t.extractall(source,filter='data')
- # The only source override is this lane's paired matching-image binding fix.
- override='experiments/rt-live/component.py'
- (source/override).write_bytes((ROOT/override).read_bytes())
- state['source_override']=dict(path=override,sha256=hashlib.sha256((source/override).read_bytes()).hexdigest())
- state_path.write_text(json.dumps(state))
  if not(source/'kernel').exists():(source/'kernel').symlink_to(ROOT/'kernel',target_is_directory=True)
  with zipfile.ZipFile(ROOT/'results/wk-agent-evolution-memory-20261018T212833Z/derived-inputs.zip')as z:
   for n in z.namelist():
@@ -66,6 +61,9 @@ def main():
  llvm=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','linker','bitwriter'],text=True))
  command('proposal-tool',['clang++-18',HERE/'propose.cpp',*llvm,'-O2','-o',work/'propose'])
  proposal_units=work/'proposal';proposal_units.mkdir(exist_ok=True);command('propose',[work/'propose',unit,work/'policy.bc','atime_needs_update','agent_atime_policy',proposal_units/f'{number}.bc'])
+ optimized=work/'proposal-optimized.bc'
+ command('optimize-proposal',['opt-18','-passes=default<O2>,verify',proposal_units/f'{number}.bc','-o',optimized])
+ (proposal_units/f'{number}.bc').write_bytes(optimized.read_bytes())
  prior=json.loads(gzip.decompress((ROOT/'results/wk-agent-evolution-memory-20261018T212833Z/prepare-v0.json.gz').read_bytes()).split(b'\n',1)[0])['argv'];image=Path('/workspaces/canonical/wk-live-20261017/runtime358/image')
  for v,units in [('v0',work/'units'),('v1',proposal_units)]:
   manifest=work/('manifest-'+v+'.json.gz');row=dict(id=number,function='atime_needs_update',module='fs',status='retained',ir_sha256=hashlib.sha256((units/f'{number}.bc').read_bytes()).hexdigest(),source_btf=str(image/'vmlinux'),source_authority=str(ROOT/'results/wk-open-image-20261018T152115Z/field-authority.tsv.gz'))

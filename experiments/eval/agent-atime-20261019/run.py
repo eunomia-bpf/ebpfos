@@ -15,6 +15,10 @@ def main():
  spec=importlib.util.spec_from_file_location('atime_frozen_transport',work/'source/runtime/pipeline.py')
  transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
  files={n:Path(p)for n,p in state['files'].items()}
+ retained='--retained-baseline'in sys.argv
+ if retained:
+  assert state.get('retained_baseline')
+  files.update({'catalog-v0.json':work/'retained-catalog-v0.json','retained-v0.o':work/'retained-v0.o','retained-fields-v0.tsv':work/'retained-fields-v0.tsv'})
  sample=work/'sample-plan.json'
  sample.write_text(json.dumps([dict(function='atime_needs_update',slot=0,result_bits=0,scalar_differential=False)]))
  files['sample-plan.json']=sample
@@ -26,8 +30,16 @@ def main():
  if pilot:
   plan.update(rounds=1,samples=1,warmups=0);plan.pop('evolution',None)
  if noatime:plan.pop('evolution',None)
- execution=raw/('native-noatime'if noatime else 'pilot'if pilot else 'measurement')
+ execution=raw/('native-noatime'if noatime else 'pilot-retained'if pilot and retained else 'pilot'if pilot else 'measurement')
+ attempt=next((a.split('=',1)[1]for a in sys.argv if a.startswith('--attempt=')),None)
+ if attempt:execution=execution.with_name(execution.name+'-'+attempt)
  execution.mkdir(exist_ok=True)
+ if not pilot and not noatime:
+  # Freeze one charged cost for all matched boots, including measured pilot
+  # and repair wall. Initial unmeasured diagnostic wall remains explicit.
+  known=work/'measurement-known-cost.ns'
+  if not known.exists():known.write_text(str(time.monotonic_ns()-state['host_begin_ns']+state['prior_command_ns'])+'\n')
+  files['known-cost.ns']=known
  actual_plan=work/('noatime-plan.json'if noatime else 'pilot-plan.json'if pilot else 'measurement-plan.json')
  actual_plan.write_text(json.dumps(plan));files['plan.json']=actual_plan
  # Capture the exact frozen source and derived SDK tools consumed. Canonical

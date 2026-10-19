@@ -28,6 +28,20 @@ class SavedReportClock(unittest.TestCase):
 
 
 class LinkedCompilerCauses(unittest.TestCase):
+    def test_undefined_null_guard_roots_share_the_actual_cause(self):
+        expected='types: checked NULL use: undefined pointer requires a defined source operand'
+        rows=[dict(compiled=False,compiler_stage='types',compiler_message=
+              'error: checked NULL use: '+name+': undefined pointer requires a defined source operand')
+              for name in ['sched_cpu_wait_empty','fair_server_pick_task','long_'*30]]
+        saved=copy.deepcopy(rows)
+        self.assertEqual({cause(r)for r in rows},{expected})
+        for label in ['types: error: checked NULL use: pick_next_task_fair: undefined pointer requires a defined source ',
+                      'types: error: checked NULL use: fair_server_pick_task: undefined pointer requires a defined sourc']:
+            self.assertEqual(report.normalize_cause_label(label),expected)
+        other=dict(rows[0],compiler_message='error: checked NULL use: root: NULL conflicts with native source operation')
+        self.assertNotEqual(cause(other),expected)
+        self.assertEqual(rows,saved)
+
     def test_legacy_unsupported_opcode_is_not_displayed_as_resolved(self):
         rows=[dict(function='caller'+str(i),compiled=False,admitted=False,
                    compiler_cause=label,idiom_candidates=[])

@@ -43,6 +43,8 @@ experiments/p-asm-files/native-context-contracts-20261017/entries.csv,linked_in_
 experiments/p-asm-files/native-entry-coalesce-20261017/functions.csv,scoped_linked,8,8,,
 experiments/p-asm-files/native-rcu-contracts-20261017/entries.csv,linked_in_place,10,10,,
 experiments/p-asm-files/native-scalar-alias-20261019/live/functions.csv,linked,1,1,,
+experiments/p-asm-files/pointer-transport-entry-20261019/live/functions.csv,linked,1,1,,
+experiments/p-asm-files/pointer-transport-entry-20261019/outcomes.csv,linked,1,1,,
 experiments/p-asm-files/rcu-call-composition-20261017/scheduler-links.csv,linked_together,9,9,,
 experiments/p-asm-files/record-registers-20261018/entry-outcomes.csv,linked,4,4,,
 experiments/p-asm-files/record-registers-20261018/live/functions.csv,linked,4,4,,
@@ -74,6 +76,10 @@ experiments/u-imports/automatic-storage-20261019/live/live/functions.csv,linked,
 experiments/u-imports/automatic-storage-20261019/live/outcomes.csv,linked,20,18,pgprot2cachemode;valid_phys_addr_range,pgprot2cachemode;valid_phys_addr_range
 experiments/u-imports/automatic-storage-20261019/new-links/live/functions.csv,linked,2,0,pgprot2cachemode;valid_phys_addr_range,pgprot2cachemode;valid_phys_addr_range
 experiments/u-imports/automatic-storage-20261019/new-links/outcomes.csv,linked,2,0,pgprot2cachemode;valid_phys_addr_range,pgprot2cachemode;valid_phys_addr_range
+experiments/u-imports/entry-registers-20261019/live-after/live/functions.csv,linked,7,7,,
+experiments/u-imports/entry-registers-20261019/live-after/outcomes.csv,linked,7,7,,
+experiments/u-imports/entry-registers-20261019/live-before/live/functions.csv,linked,6,6,,
+experiments/u-imports/entry-registers-20261019/live-before/outcomes.csv,linked,6,6,,
 experiments/u-imports/entry-storage-20261018/live/candidates.csv,linked,5,5,,
 experiments/u-imports/entry-storage-20261018/live/functions.csv,linked,5,5,,
 experiments/u-imports/field-storage-layout-20261017/live/candidates.csv,linked,32,32,,
