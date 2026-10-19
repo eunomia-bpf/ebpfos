@@ -1,0 +1,40 @@
+function,before,before_reason,after,after_reason,advanced,source_own_admitted,source_complete_admitted,linked,newly_admitted
+acr_mask_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+any_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+branch_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+cccr_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+cnt_ctl_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+cyc_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+cyc_thresh_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+eq_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+escr_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+fast_mix,native,native-entry: emitted_native_contract_argument_0,emitted,,1,1,1,0,0
+frontend_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+fup_on_ptw_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+generic_encode_ino32_fh,native,Caller passes invalid args into func#2 ('__wk_btf_67656e657269635f656e636f64655f696e6f33325f6668'),native,Caller passes invalid args into func#2 ('__wk_btf_67656e657269635f656e636f64655f696e6f33325f6668'),0,0,0,0,0
+get_avenrun,native,native-entry: emitted_native_contract_argument_0,emitted,,1,1,1,0,0
+getconsxy,native,native-entry: emitted_native_contract_argument_1,emitted,,1,1,1,0,0
+ht_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+in_tx_cp_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+in_tx_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+ldlat_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+metrics_clear_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+mtc_period_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+mtc_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+noretcomp_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+notnt_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+offcore_rsp_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+param_get_event_clearing,native,native-entry: emitted_native_contract_argument_0,emitted,,1,1,1,0,0
+param_get_trace_state,native,native-entry: emitted_native_contract_argument_0,emitted,,1,1,1,0,0
+pat_get_cache_mode,native,native-entry: emitted_native_contract_argument_1,native,native-entry: emitted_native_contract_argument_requirement_0,0,1,1,0,0
+pnp_eisa_id_to_string,native,native-entry: emitted_native_contract_argument_1,emitted,,1,1,1,0,0
+psb_period_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+pt_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+ptw_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+pwr_evt_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+rand_en_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+ref_ctr_offset_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+retprobe_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+snoop_rsp_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+swfilt_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0
+tsc_show,native,native-entry: emitted_native_contract_argument_2,emitted,,1,1,1,0,0

@@ -6,8 +6,8 @@
 #include <llvm/IR/DIBuilder.h>
 
 namespace component_link {
-// Lowered memory graphs can erase native record formals to void or generated
-// writer buffers. Recover only the record already shared by the saved source
+// Lowered memory graphs can erase concrete pointees to void or generated
+// writer buffers. Recover only the type already shared by the saved source
 // signature and actual native prototype. Preserve every supported argument tag
 // and reverify normally; no instruction or writer row is added.
 inline unsigned restoreNativePointees(llvm::Function &function,
@@ -64,7 +64,9 @@ inline unsigned restoreNativePointees(llvm::Function &function,
     auto *pointer=types.image.type(types.image.strip(nativeId));
     auto *record=pointer && btf_is_ptr(pointer) ?
         types.image.type(types.image.strip(pointer->type)):nullptr;
-    if (!record || !btf_is_struct(record) || !record->size ||
+    bool concrete=record && (btf_is_struct(record) || btf_is_int(record) ||
+        btf_is_enum(record) || btf_is_enum64(record));
+    if (!concrete || !record->size ||
         !ebpfos::objectParameterLayout(types,nativeId,source))continue;
     bool described=false,conflict=false;
     auto inspect=[&](DILocalVariable *variable) {

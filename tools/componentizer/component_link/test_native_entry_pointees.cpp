@@ -113,5 +113,76 @@ int main(int argc,char **argv) {
     assert(component_link::restoreNativePointees(*function,types)==0);
     assert(!verifyModule(module,&errs()));++checks;
   }
+  for(unsigned variant=0;variant<20;++variant) {
+    LLVMContext context;Module module("scalar-entry-pointee",context);
+    module.setDataLayout("e-p:64:64");module.setTargetTriple("bpfel");
+    auto *image=btf__new_empty();unsigned bits=variant==1?16:32;
+    assert(btf__add_int(image,"unsigned long",8,0)>0);
+    int scalar=variant==2?btf__add_enum(image,"choice",4):
+        variant==3?btf__add_enum64(image,"wide_choice",8,false):
+        btf__add_int(image,"word",bits/8,variant==1?BTF_INT_SIGNED:0);
+    if(variant==2)assert(!btf__add_enum_value(image,"zero",0));
+    if(variant==3){assert(!btf__add_enum64_value(image,"zero",0));bits=64;}
+    unsigned target=scalar;
+    if(variant==4)target=btf__add_const(image,scalar);
+    if(variant==5)target=btf__add_typedef(image,"word_alias",scalar);
+    if(variant==10)target=0;
+    if(variant==11)target=btf__add_ptr(image,scalar);
+    if(variant==12){target=btf__add_union(image,"overlap",4);btf__add_field(image,"word",scalar,0,0);}
+    if(variant==13)target=btf__add_float(image,"real",4);
+    if(variant==17)target=btf__add_array(image,scalar,scalar,2);
+    int pointer=btf__add_ptr(image,target),prototype=btf__add_func_proto(image,scalar);
+    assert(!btf__add_func_param(image,"input",pointer));
+    assert(btf__add_func(image,"scalar_entry",BTF_FUNC_GLOBAL,prototype)>0);
+    __u32 bytes=0;const void *raw=btf__raw_data(image,&bytes);
+    auto path=std::string(argv[1])+"/scalar-"+std::to_string(variant)+".btf";
+    {std::ofstream stream(path,std::ios::binary);stream.write((const char *)raw,bytes);}btf__free(image);
+    DIBuilder debug(module);auto *file=debug.createFile("input.c","/");
+    debug.createCompileUnit(dwarf::DW_LANG_C11,file,"scalar control",false,"",0);
+    DIType *leaf=debug.createBasicType("word",variant==8?64:bits,
+        variant==1||variant==9?dwarf::DW_ATE_signed:dwarf::DW_ATE_unsigned);
+    if(variant==2||variant==3)leaf=debug.createEnumerationType(file,variant==2?"choice":"wide_choice",file,1,bits,bits,
+        debug.getOrCreateArray({debug.createEnumerator("zero",0,variant==3)}),leaf);
+    if(variant==4)leaf=debug.createQualifiedType(dwarf::DW_TAG_const_type,leaf);
+    if(variant==5)leaf=debug.createTypedef(leaf,"word_alias",file,1,file);
+    auto *logical=debug.createPointerType(leaf,64);
+    DIType *view=debug.createPointerType(nullptr,64);
+    bool writer=variant==6||variant==7||variant==19;
+    auto *address=PointerType::get(context,variant==18?1:0);
+    auto *function=Function::Create(FunctionType::get(Type::getInt32Ty(context),{address},false),
+        GlobalValue::ExternalLinkage,"scalar_entry",module);
+    if(writer){
+      unsigned extent=variant==7?16:4;
+      auto *byte=debug.createBasicType("unsigned char",8,dwarf::DW_ATE_unsigned_char);
+      view=debug.createPointerType(debug.createArrayType(extent*8,8,byte,
+          debug.getOrCreateArray({debug.getOrCreateSubrange(0,extent)})),64);
+      function->addParamAttr(0,Attribute::get(context,"ebpfos.byte.writer.extent",std::to_string(extent)));
+    }
+    auto *result=debug.createBasicType("unsigned int",32,dwarf::DW_ATE_unsigned);
+    auto *scope=debug.createFunction(file,"scalar_entry","scalar_entry",file,1,
+        debug.createSubroutineType(debug.getOrCreateTypeArray({result,view})),1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+    function->setSubprogram(scope);
+    function->setMetadata("ebpfos.source.value-abi",MDNode::get(context,{
+        debug.createSubroutineType(debug.getOrCreateTypeArray({result,logical}))}));
+    SmallVector<Metadata *,3> tags;
+    auto tag=[&](StringRef value){tags.push_back(MDTuple::get(context,{MDString::get(context,"btf_decl_tag"),MDString::get(context,value)}));};
+    if(variant!=15)tag(variant==14?"arg:trusted":writer?"arg:nonnull":"arg:untrusted");
+    if(variant==16)tag("arg:mem_size:4");
+    if(variant==19)tag("arg:ctx");
+    auto *parameter=debug.createParameterVariable(scope,"input",1,file,1,view,true,DINode::FlagZero,debug.getOrCreateArray(tags));
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",function));auto *ret=builder.CreateRet(builder.getInt32(0));
+    debug.insertDbgValueIntrinsic(function->getArg(0),parameter,debug.createExpression(),DILocation::get(context,1,0,scope),ret);debug.finalize();
+    auto attrs=function->getAttributes();auto *saved=function->getMetadata("ebpfos.source.value-abi");
+    unsigned before=function->getInstructionCount();ebpfos::ImageTypes types(path.c_str(),module.getDataLayout());
+    unsigned changed=component_link::restoreNativePointees(*function,types);
+    bool expected=variant<8;
+    if(changed!=unsigned(expected))std::fprintf(stderr,"scalar variant %u changed %u expected %u\n",variant,changed,unsigned(expected));
+    assert(changed==unsigned(expected));assert(function->getInstructionCount()==before);
+    assert(function->getAttributes()==attrs && function->getMetadata("ebpfos.source.value-abi")==saved);
+    if(expected)for(DINode *node:function->getSubprogram()->getRetainedNodes())
+      if(auto *variable=dyn_cast<DILocalVariable>(node);variable&&variable->getArg()==1)
+        assert(variable->getAnnotations().get()==parameter->getAnnotations().get());
+    assert(!component_link::restoreNativePointees(*function,types));assert(!verifyModule(module,&errs()));++checks;
+  }
   std::printf("native entry pointee family: %u controls, instructions/roles unchanged, repeat0 (host only)\n",checks);
 }

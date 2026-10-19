@@ -1,0 +1,4 @@
+check,cases,rc
+exact scalar/enum/qualifier/negative family,20,0
+existing record/contract family,35,0
+identical executable and authority pairs,37,0

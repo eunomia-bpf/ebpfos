@@ -1,0 +1,5 @@
+attempt,result,KVM
+raw-BTF diagnostic fixture,pointer size unknown without fundamental unsigned long8;host abort retained,0
+corrected55 controls,all pass;no product width/layout guard changed,0
+39-source cut,39 compile/38 own+complete admissions;unchanged by entry-only rule,1
+named actual-image class,37 actual entry objects fail bounds;0 active;6 native-equal windows,2

@@ -1,0 +1,7 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Restore exact scalar/enum pointees while preserving all argument contracts | Advanced37 to actual entry verification;newly admitted0;linked0;lost0 eligible entries | Shared RT/native:0 active throughout;37 real bounds refusals;6 equal workload windows |
+
+Raw:`results/p-scalar-pointees-20261019/`. Read-only audit of571 saved entry refusals selects[all39 affected functions](scope.csv). Common source cut:39 compile/38 own+complete admissions,before the entry-only rule. Preparation0→37;[all37 actual entry loads reject for bounds](entry-stops.csv),so there is no compiled execution,individual differential equivalence,cost or headline gain. One prior BTF caller refusal and one additional argument requirement remain. [Every outcome](outcomes.csv),[shared receipts](live/readback.csv). PoCs2/4 remain unaccepted.
+
+The saved source/native type must agree exactly;nullability,trust,size tags,attributes and executable instructions remain. Scalar or enum identity supplies its own size,not a buffer extent:char1 cannot justify source writes at+9/+13,and unsigned long8 cannot justify the second load/store at+8. All37 executable/authority pairs match;55 host controls pass. Native caller buffer-size obligations remain open. No kernel/verifier/budget change,new KOperation,whole-image batch or timing study. [Tool/image identities](identities.csv),[setup failure](attempts.csv). Raw remains until analysis and extracts are pushed.
