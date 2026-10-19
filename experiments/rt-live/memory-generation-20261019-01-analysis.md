@@ -143,3 +143,13 @@ python3 experiments/rt-live/memory-generation/analyze.py \
 
 For the separate observed pair replace `--no-observer` with
 `--keep-retired-observer`. The41 core CSVs total110,408 bytes, each below1MB.
+
+Landed evidence: `a804e09a5`. After push, retired 3,758 own
+regular files/1 symlinks (67,018,462 logical bytes).
+All41 core CSVs reproduce byte-for-byte from member-SHA/CRC-checked outputs.zip
+before and after deletion, with zero new compiler/KVM calls. Both input/output
+archives remain. Two RT roots remain, each below3GB. The largest inactive RT
+output archive, prior unused-entry outputs.zip (2,598,454
+bytes), was also retired after25 core CSVs reproduced exactly. Its analysis,
+extract and inputs.zip remain;complete old output replay is no longer available.
+[Retirement](memory-generation-20261019-01-data/retirement.csv).
