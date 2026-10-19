@@ -36,6 +36,15 @@ def main():
                     preparation_status=row.get('entry_status',row.get('prepared')),
                     preparation_stage=row['stage'], preparation_reason=row['reason'],
                     load_errnos='', cold_errnos='', observer_errnos=''))
+    for study in ['opaque-source-records', 'source-callees']:
+        for row in read(args.root/study/'source-outcomes.csv'):
+            name = row['function']
+            if name in missing:
+                values.append(dict(coverage_status=missing[name]['status'],
+                    protocol=study+'-'+row['protocol'], function=name,
+                    preparation_status='compiled' if row['compiled']=='1' else 'native',
+                    preparation_stage=row['stage'], preparation_reason=row['reason'],
+                    load_errnos='', cold_errnos='', observer_errnos=''))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open('w') as stream:
         writer = csv.DictWriter(stream, list(values[0]), lineterminator='\n')

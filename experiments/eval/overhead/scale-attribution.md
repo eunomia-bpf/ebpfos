@@ -81,7 +81,7 @@ and exact source tables are frozen in
 `results/u-overhead-source-closure-20261019/comparison-inputs.zip`, which passes CRC.
 No canonical whole IR, BTF or image is copied. Source annotations added: **0**.
 
-The [remaining-name table](scale-current-stops.csv) retains 296 recorded protocol
+The [remaining-name table](scale-current-stops.csv) retains 312 recorded protocol
 and source outcomes for all 61 names lacking a body price: 51 never activate in
 these runs, six activate without completed samples and four have no common
 non-suspended class. Two of those four have separate suspended wall comparisons.
@@ -89,4 +89,6 @@ These are recorded outcomes on the existing images, not a new compiler replay
 or an assertion that every earlier diagnostic is the latest compiler failure.
 Missing registered callees, native entry/layout constraints and absent matching
 inputs remain explicit. [The collector](scale_remaining.py) replays byte for byte;
-its exact source tables are `results/u-overhead-source-closure-20261019/comparison-inputs.zip`.
+the preceding source tables remain in `results/u-overhead-source-closure-20261019/comparison-inputs.zip`;
+the latest opaque-source/callee tables and collector are frozen in
+`results/u-overhead-source-next-20261019/report-inputs.zip`.

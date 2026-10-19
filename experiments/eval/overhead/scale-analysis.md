@@ -13,8 +13,11 @@ in the current task scope lack a body price.
 [The attribution summary](scale-attribution.md) and [90 repeat/code rows](scale-attribution.csv)
 put the largest differences beside actual checks, calls, loop state and code
 growth, with separate protocol/compiler versions and explicit causal limits.
-[Recorded stops and observation gaps](scale-current-stops.csv) retain 296 rows covering every one
+[Recorded stops and observation gaps](scale-current-stops.csv) retain 312 rows covering every one
 of the 61 remaining names, retaining source and protocol distinctions.
+The latest [source-callee replay](source-callees/analysis.md) admits the original
+coarse-time helper but leaves atime blocked at its fine-time clock reader;
+it supplies no new body price.
 Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.

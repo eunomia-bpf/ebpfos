@@ -1,0 +1,15 @@
+protocol,function,compiled,admitted,stage,reason
+source,ktime_get_coarse_real_ts64_mg,1,0,open,libbpf: failed to find BTF for extern 'ns_to_timespec64' [16] section: -2
+source,autoremove_wake_function,1,0,open,libbpf: failed to find BTF for extern 'default_wake_function' [26] section: -2
+source,copy_fs_struct,1,0,open,libbpf: failed to find BTF for extern 'kmem_cache_alloc_noprof' [74] section: -2
+source,ptrace_may_access,1,0,open,libbpf: failed to find BTF for extern 'ns_capable_noaudit' [445] section: -2
+timespec,ns_to_timespec64,1,1,load,
+real-time,ktime_get_real_ts64,0,0,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in ktime_get_real_ts64: i64 (ptr) line=299
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":1,""wide_products"":1,""wide_shifts"":1}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""field_memory_operations"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+joined-source,ktime_get_coarse_real_ts64_mg,1,1,load,
+joined-source,atime_needs_update,1,0,open,libbpf: failed to find BTF for extern 'ktime_get_real_ts64' [139] section: -2
