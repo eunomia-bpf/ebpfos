@@ -220,9 +220,16 @@ public:
    }
   }else error=-EINVAL;
   if(error&&outcomes.empty()&&command.get("catalog")&&(op=="link"||op=="link_all"))outcomes=rt_catalog_request_refusals(command,error);
-  return llvm::json::Object{{"op",op},{"errno",error},{"recovery_errno",recovery},{"partial",refused&&!error},{"recovery_pending",!pending.empty()},{"recovery_function",pending.empty()?"":pending.back().name},
+  llvm::json::Array counts;
+  if(!error&&op=="status"&&command.get("counts")){
+   auto enabled=command.getBoolean("counts");
+   if(!enabled)error=-EINVAL;else if(*enabled)error=observer.counts_snapshot(counts);
+  }
+  auto result=llvm::json::Object{{"op",op},{"errno",error},{"recovery_errno",recovery},{"partial",refused&&!error},{"recovery_pending",!pending.empty()},{"recovery_function",pending.empty()?"":pending.back().name},
    {"reason",error?(error==-EOWNERDEAD?"recovery_required":op=="rollback"&&error==-ENOENT?"no_transaction":"runtime_refusal"):refused?"partial":"complete"},
    {"active",active()},{"bindings",bindings()},{"functions",std::move(outcomes)}};
+  if(!error&&op=="status"&&command.getBoolean("counts").value_or(false))result["counts"]=std::move(counts);
+  return result;
  }
  int finish(){int rc=pending.empty()?0:recover();
   for(auto &[name,m]:members){int error=change(*m,0,"shutdown-"+name);if(error&&!rc)rc=error;

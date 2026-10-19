@@ -1,0 +1,2 @@
+scope,before,after,observer_all,workload,excluded
+host readback only; no new guest,all observer counters compared with workload-only PID counters,all counters match final per-CPU export;workload and excluded PID totals remain separate,322,306,16

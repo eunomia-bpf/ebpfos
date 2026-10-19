@@ -1029,3 +1029,5 @@ The unused second source formal has an incidental native register value, so
 the workload establishes its fixed helper request independently. Generated JIT
 memory guards can remain when source-IR check counts are zero; inspect actual
 machine code before attributing code growth or assigning a cost per check.
+
+The [October19 RT controller-unlink reader](../../experiments/rt-live/memory-retirement-20261019-01-analysis.md) initially compared all322 observer calls with306 workload-only PID calls and failed readback. Sixteen controller setup calls belong to the excluded PID set. Compare cumulative snapshots with the full per-CPU export, then keep workload/excluded totals separate; use an explicit idle boundary for phase deltas. The corrected209-call post-history-drain delta receives no timing credit. The failed reader is retained;no guest reruns or new identity gate. Raw: `results/rt-memory-retirement-20261019-01/`.

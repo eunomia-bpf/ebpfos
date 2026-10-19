@@ -1,0 +1,17 @@
+arm,check,exercised,errors
+native,root-native-before-controller-unlink,0,0
+native,waiter-blocked-before-controller-unlink,0,0
+native,ready-handoff,0,0
+native,native-view-after-controller-history-drain,0,0
+native,root-offers-retired,0,0
+native,root-owner-closed,0,0
+native,writer-lock-survives-controller-history-drain,0,0
+native,waiter-blocked-after-controller-history-drain,0,0
+compiled,root-native-before-controller-unlink,1,0
+compiled,waiter-blocked-before-controller-unlink,1,0
+compiled,ready-handoff,1,0
+compiled,native-view-after-controller-history-drain,1,0
+compiled,root-offers-retired,1,0
+compiled,root-owner-closed,1,0
+compiled,writer-lock-survives-controller-history-drain,1,0
+compiled,waiter-blocked-after-controller-history-drain,1,0

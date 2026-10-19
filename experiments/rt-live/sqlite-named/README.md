@@ -1,5 +1,16 @@
 # SQLite policy catalogue on the common runtime
 
+For the writable-inode control, `mutable_plan.py --controller-unlink` uses the
+same `tools/rt.py run` command. It waits for both selected groups and a held
+writer/waiter conflict, unlinks both controller exports, rolls back all three
+controller history entries, reads counters, then hands the workload a native
+view and joins it. The groups keep their own views and finish the existing
+transaction, alias, inverse-failure and hot-journal checks. A second status read
+witnesses calls after the history drain. Use `--catalog-index VERSIONS.json.gz`
+with `--crash-writer --effect-trials --inverse-failures --memory-unmap` for the
+[recorded scoped case](../memory-retirement-20261019-01-analysis.md). This checks
+independent leases, not physical code reclamation or remote task retargeting.
+
 This is the active shared-interface port of the earlier policy-conflict client.
 It uses source-derived mmap wrappers and the existing Linux mapping primitive;
 it is not two independent compiled allocators. See [results and limits](../sqlite-named-20261019-01-analysis.md).

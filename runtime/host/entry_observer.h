@@ -93,6 +93,19 @@ public:
    for(auto count:values)value+=count;found=true;
   }return found;
  }
+ // Sequential, non-resetting reads of the existing removable counters. This
+ // is not an atomic snapshot or a quiescence detector; use a workload's idle
+ // boundary when attributing a delta to a particular phase.
+ int counts_snapshot(llvm::json::Array &rows){
+  if(!countOnly||entryCounts<0)return -EOPNOTSUPP;
+  int cpus=libbpf_num_possible_cpus();if(cpus<=0)return cpus?cpus:-EINVAL;
+  std::vector<unsigned long long> values(cpus);
+  for(auto &slot:slots){
+   if(bpf_map_lookup_elem(entryCounts,&slot.key,values.data()))return -errno;
+   unsigned long long total=0;for(auto value:values)total+=value;
+   rows.push_back(llvm::json::Object{{"function",slot.name},{"version",int64_t(slot.version)},{"calls",int64_t(total)}});
+  }return 0;
+ }
  void finish(){
   std::ofstream misses(directory+"/sample-misses.csv");misses<<"program_id,recursion_misses\n";
   for(auto &w:watches){bpf_program *p;bpf_object__for_each_program(p,w.object){bpf_prog_info info{};unsigned size=sizeof(info);if(!bpf_obj_get_info_by_fd(bpf_program__fd(p),&info,&size))misses<<info.id<<','<<info.recursion_misses<<'\n';}

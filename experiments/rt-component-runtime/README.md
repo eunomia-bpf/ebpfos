@@ -3047,6 +3047,17 @@ reports the owned leader's liveness without reaping it and records a cold
 CLOCK_MONOTONIC_RAW check time. These are workload-control operations, with
 nothing added to ordinary component calls.
 
+With the existing removable count observer configured, either scope also accepts
+`{"op":"status","counts":true}`. Its reply adds `counts`, containing the current
+`function`, numeric resident `version` and cumulative `calls` for every attached
+counter. Reads do not reset counters or change selection/history. They are
+sequential reads, not an atomic snapshot or a quiescence detector; bracket a
+workload's explicit idle boundary to attribute a delta. Before counters exist,
+the request returns `-EOPNOTSUPP`; `counts:false` keeps ordinary status behavior.
+The [held-writer controller unlink](../rt-live/memory-retirement-20261019-01-analysis.md)
+uses this command to witness calls after both controller bindings and history
+are empty. These instrumented observations supply no per-call timing claim.
+
 A running child retains its inherited immutable task view. A parent selection
 changes the parent and future descendants; it does not remotely replace the
 running child's view. The [in-flight service case](../rt-live/groups-inflight-20261019-01-analysis.md)

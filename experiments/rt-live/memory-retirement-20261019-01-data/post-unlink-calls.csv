@@ -1,0 +1,5 @@
+function,version,before,after,post_controller_unlink_calls
+__x64_sys_mmap,1,47,118,71
+__x64_sys_mmap,2,54,88,34
+__x64_sys_munmap,1,6,59,53
+__x64_sys_munmap,2,6,57,51

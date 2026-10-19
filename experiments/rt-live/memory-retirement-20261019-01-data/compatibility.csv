@@ -1,0 +1,9 @@
+obligation,checked,limit
+representation,unchanged native layouts and existing resource/view records; one live inode,"native bootstrap journal, no new admitted runtime body"
+synchronization and lock order,serial owner boundary; brief guest VMA-limit pressure while SQL writers are held/waiting,no arbitrary kernel-frame quiescence or shared-writer algorithm proof
+ownership and lifetimes,failed middle unmaps keep remaining mapping/fd and both code leases; retry preserves neighboring aliases and reused addresses,producer journals retain graphs; no physical reclamation
+callbacks,typed mapping/fd inverses only,queued compiled callbacks untested
+in-flight work,children retain selected versions throughout owner trials and code restoration,no deliberately held compiled mmap kernel frame
+migration,no data-layout change,migration unexercised
+rollback,24 mappings/12 fds reversed;2 partial inverse refusals/retries;SQL undo remains native,generic shared-object effect inversion unaccepted
+controller unlink and history drain,both named exports unlinked;all three controller journals rolled back;held lock/waiter survive;four version/function counters advance afterward,immutable task leases;service still owns resident programs;no physical reclamation or remote retargeting

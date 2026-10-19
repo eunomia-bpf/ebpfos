@@ -181,9 +181,16 @@ public:
    }
   }else error=-EINVAL;
   if(error&&outcomes.empty()&&command.get("catalog")&&(op=="link"||op=="link_all"))outcomes=rt_catalog_request_refusals(command,error);
+  llvm::json::Array counts;
+  if(!error&&op=="status"&&command.get("counts")){
+   auto enabled=command.getBoolean("counts");
+   if(!enabled)error=-EINVAL;else if(*enabled)error=observer.counts_snapshot(counts);
+  }
   llvm::json::Array active,bindings;for(auto &[name,index]:selected){active.push_back(name);bindings.push_back(llvm::json::Object{{"function",name},{"candidate",int64_t(index)},{"version",int64_t(version(index))}});}
-  return llvm::json::Object{{"op",op},{"scope","task"},{"errno",error},{"reason",owner.active?"recovery_required":error?"runtime_refusal":partial?"partial":"complete"},
+  auto result=llvm::json::Object{{"op",op},{"scope","task"},{"errno",error},{"reason",owner.active?"recovery_required":error?"runtime_refusal":partial?"partial":"complete"},
    {"recovery_pending",bool(owner.active)},{"selection_known",!owner.active},{"recovered_pending",recovering&&!error},{"history_depth",int64_t(history.size())},{"partial",partial&&!error},{"active",std::move(active)},{"bindings",std::move(bindings)},{"functions",std::move(outcomes)}};
+  if(!error&&op=="status"&&command.getBoolean("counts").value_or(false))result["counts"]=std::move(counts);
+  return result;
  }
  int finish(){int drained=workload.finish();int rc=owner.active?rt_task_view_trial_finish(&owner,manager.object,0):0;if(!rc)rc=rt_task_view_owner_close(&owner,manager.object);if(observing)observer.finish();for(auto &s:history)if(s.descriptor>=0)::close(s.descriptor);for(auto &c:candidates)close(c.program);close(manager);return rc?rc:drained;}
 };

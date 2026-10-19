@@ -17,6 +17,7 @@ static int crash_writer;
 static int effect_trials;
 static int inverse_failures;
 static int memory_unmap;
+static int controller_unlink;
 struct channels {int command[2],reply[2];};
 static int byte(int fd,char *value,int sending){
  ssize_t n;do{n=sending?write(fd,value,1):read(fd,value,1);}while(n<0&&errno==EINTR);return n!=1;
@@ -117,8 +118,31 @@ static int worker(unsigned group,int fd,struct channels channels[2],int compiled
 #undef CHECK
 }
 static int request(struct channels *channel,char op){char answer;return byte(channel->command[1],&op,1)||byte(channel->reply[0],&answer,0)||answer!='D';}
+/* The existing ready/offer protocol holds this application at a real lock
+ * conflict. Controller unlink/rollback affects its own task, while these two
+ * already selected process groups keep independent immutable view leases. */
+static int released_controller(int fd,pid_t holder,pid_t waiter,int compiled){
+ FILE *out=fopen("/output/controller-unlink.csv","w");if(!out)return 1;
+ fprintf(out,"check,exercised,errors\n");int errors=0;
+#define RELEASE_CHECK(name,expression) do{int bad=!!(expression);fprintf(out,"%s,%d,%d\n",name,compiled,bad);fflush(out);if(bad){errors=1;goto done;}}while(0)
+ struct rt_cooperative_views views={};unsigned index=0;long observed=-1;
+ RELEASE_CHECK("root-native-before-controller-unlink",compiled&&(rt_cooperative_open(&views,"/task-manager.o")||select_view(&views,0,1)));
+ RELEASE_CHECK("waiter-blocked-before-controller-unlink",sleeping_retry(waiter,&observed));
+ const char *text=getenv("RT_WORKLOAD_READY_FD");char *end=NULL;errno=0;
+ long ready=text?strtol(text,&end,10):-1;int64_t pid=getpid();
+ RELEASE_CHECK("ready-handoff",compiled&&(!text||errno||end==text||*end||ready<0||ready>INT_MAX||rt_view_write(ready,&pid,sizeof(pid))||close(ready)));
+ RELEASE_CHECK("native-view-after-controller-history-drain",compiled&&(rt_cooperative_receive(&views,&index)||index!=3||views.descriptors[index]!=-1));
+ RELEASE_CHECK("root-offers-retired",compiled&&(rt_cooperative_retire(&views,1)||rt_cooperative_retire(&views,2)));
+ RELEASE_CHECK("root-owner-closed",compiled&&rt_cooperative_close(&views));
+ struct flock lock={.l_type=F_WRLCK,.l_whence=SEEK_SET,.l_start=0x40000001,.l_len=1};
+ RELEASE_CHECK("writer-lock-survives-controller-history-drain",fcntl(fd,F_GETLK,&lock)||lock.l_type!=F_WRLCK||lock.l_pid!=holder);
+ RELEASE_CHECK("waiter-blocked-after-controller-history-drain",sleeping_retry(waiter,&observed));
+done:
+ fclose(out);return errors;
+#undef RELEASE_CHECK
+}
 int main(int argc,char **argv){
- for(int i=1;i<argc;++i){if(!strcmp(argv[i],"--crash-writer"))crash_writer=1;else if(!strcmp(argv[i],"--effect-trials"))effect_trials=1;else if(!strcmp(argv[i],"--inverse-failures"))inverse_failures=1;else if(!strcmp(argv[i],"--memory-unmap"))memory_unmap=1;else return 1;}
+ for(int i=1;i<argc;++i){if(!strcmp(argv[i],"--crash-writer"))crash_writer=1;else if(!strcmp(argv[i],"--effect-trials"))effect_trials=1;else if(!strcmp(argv[i],"--inverse-failures"))inverse_failures=1;else if(!strcmp(argv[i],"--memory-unmap"))memory_unmap=1;else if(!strcmp(argv[i],"--controller-unlink"))controller_unlink=1;else return 1;}
  int fd=open("/shared.db",O_RDWR|O_CLOEXEC);if(fd<0)return 1;
  struct channels channels[2];pid_t owners[2],children[2];for(unsigned g=0;g<2;++g)if(pipe2(channels[g].command,O_CLOEXEC)||pipe2(channels[g].reply,O_CLOEXEC))return 2;
  int compiled=getenv("RT_WORKLOAD_VIEW_FDS")!=NULL;
@@ -132,6 +156,7 @@ int main(int argc,char **argv){
   if(fcntl(fd,F_GETLK,&lock)||lock.l_type!=F_WRLCK)return 7;
   pid_t child=children[holding];
   fprintf(locks,"%u,%u,%u,%d,%d,%d\n",round,holding,pending,lock.l_pid,child,lock.l_pid!=child);fflush(locks);if(lock.l_pid!=child)return 7;
+  if(controller_unlink&&!round&&released_controller(fd,child,children[pending],compiled))return 26;
   for(unsigned g=0;g<2;++g)if(request(&channels[g],'S'))return 8;
   if(request(&channels[holding],'C')||request(&channels[pending],'D'))return 8;
   for(unsigned g=0;g<2;++g)if(request(&channels[g],'A')||request(&channels[g],'V'))return 8;
