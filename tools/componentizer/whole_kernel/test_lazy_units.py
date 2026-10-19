@@ -50,6 +50,7 @@ word data_root(word n) { return data_alias[n & 1]; }
                  ('shard', 'source.bc', ['--shard=1', '--shards=2', '--start=1', '--count=4']),
                  ('inventory', 'source.bc', ['--inventory']),
                  ('prepare', 'source.bc', ['--prepare']),
+                 ('closure', 'source.bc', ['--select-function=root,recursive', '--direct-call-closure']),
                  ('aliases', 'aliases.bc', ['--select=5,6']),
                  ('data aliases', 'data.bc', ['--select=0,5']),
                  ('text', 'source.ll', ['--select=0,4'])]

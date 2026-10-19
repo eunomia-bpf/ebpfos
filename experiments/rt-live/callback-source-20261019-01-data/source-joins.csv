@@ -1,0 +1,27 @@
+arm,round,function,rc,result
+before,1,fifo_open,0,"compiled_import pipe_lock
+compiled_import pipe_unlock
+unused_pointer_import stream_open calls=1
+compiled_import stream_open"
+before,1,pipe_double_lock,0,compiled_import pipe_lock
+before,1,pipe_wait_readable,0,"compiled_import pipe_lock
+compiled_import pipe_unlock"
+before,1,pipe_wait_writable,0,"compiled_import pipe_lock
+compiled_import pipe_unlock"
+before,1,wait_for_partner,0,"compiled_import pipe_lock
+compiled_import pipe_unlock"
+before,1,u2k_pipe_maxsz,1,incompatible logical source prototype: round_pipe_size_ul physical=1 discarded=0 registers=1 complete=0 source=1
+after,1,create_pipe_files,0,"unused_pointer_import stream_open calls=2
+compiled_import stream_open"
+after,1,fifo_open,0,"compiled_import pipe_unlock
+compiled_import pipe_lock
+unused_pointer_import stream_open calls=1
+compiled_import stream_open"
+after,1,pipe_double_lock,0,compiled_import pipe_lock
+after,1,pipe_wait_readable,0,"compiled_import pipe_unlock
+compiled_import pipe_lock"
+after,1,pipe_wait_writable,0,"compiled_import pipe_unlock
+compiled_import pipe_lock"
+after,1,wait_for_partner,0,"compiled_import pipe_unlock
+compiled_import pipe_lock"
+after,1,u2k_pipe_maxsz,0,compiled_import round_pipe_size_ul

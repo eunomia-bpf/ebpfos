@@ -135,8 +135,10 @@ entry switch stages. The added names and callers are recorded in
 remain refusals; there is no recursive whole-image expansion or native fallback.
 
 For a functional component, add `source --component-closure`. The source
-importer prepares the configured TU, then standard `llvm-extract --recursive`
-keeps each selected root and its actual direct callees. After independent load
+importer prepares the configured TU, then `units --direct-call-closure`
+keeps each selected root and its actual direct callees. The same source-aware
+extractor retains original C prototypes on remaining callback declarations;
+unavailable externs gain no invented source contract. After independent load
 verification, the shared pipeline resolves imports to completely admitted
 providers from the same named cut and current image. The existing C++
 `compiled-imports --replace-native --link` tool checks source and physical ABIs

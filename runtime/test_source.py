@@ -108,6 +108,35 @@ class SourcePipelineTests(unittest.TestCase):
             self.assertEqual(seen,[None,None,str(profiles[1]),str(profiles[1])])
             self.assertEqual(source.read(args.out/'source-scopes-input.json.gz'),dict(aliases=[]))
 
+    def test_component_extraction_uses_source_aware_closure_inventory(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary)
+            args=SimpleNamespace(manifest=root/'manifest.json',source_scopes=None,
+                source_plugin=root/'source-boundaries.so',native_set=root/'native.def',
+                btf=root/'image',compiler_tools=root/'tools',work=root/'work',
+                out=root/'out',component_closure=True)
+            row=dict(id=99,function='member',source=str(root/'source.c'),
+                source_build=str(root),source_command='source.cmd')
+            commands=[]
+            def preserve(build,command,output,plugin,run,**kwargs):
+                output.write_bytes(b'host-only fixture')
+            def command(argv,**kwargs):
+                argv=list(map(str,argv));commands.append(argv)
+                out=Path(argv[argv.index('--out')+1]);out.mkdir(exist_ok=True)
+                if '--prepare'in argv:(out/'linked.bc').write_bytes(b'host-only prepared fixture')
+                else:
+                    ident='7'if '--direct-call-closure'in argv else'1'
+                    (out/'functions-0.tsv').write_text('id\tfunction\tnative_entry\n'+ident+'\tmember\t0\n')
+                    (out/(ident+'.bc')).write_bytes(b'host-only extracted fixture')
+                return SimpleNamespace(returncode=0,stdout=b'',stderr=b'')
+            with patch('tools.componentizer.native_set.compile_original_unit.preserve_source',side_effect=preserve),\
+                 patch.object(source.subprocess,'run',side_effect=command):
+                result=source.prepare_sources(args,[row])
+            self.assertNotIn('source_error',result[0])
+            self.assertEqual(Path(result[0]['source']),args.work/'frontend/0/component-units/7.bc')
+            self.assertEqual(sum('--direct-call-closure'in c for c in commands),1)
+            self.assertTrue(result[0]['component_closure'])
+
     def test_explicit_inline_input_survives_both_pipeline_phases(self):
         with tempfile.TemporaryDirectory()as temporary:
             path=Path(temporary)/'inline.bc';path.write_bytes(b'fixture')

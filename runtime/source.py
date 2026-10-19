@@ -74,20 +74,27 @@ def prepare_sources(args,rows):
                 inventory={row['function']:row for row in csv.DictReader(stream,delimiter='\t')}
             component=None
             if getattr(args,'component_closure',False):
-                # Standard LLVM extraction retains real direct callees from
-                # this configured TU. No native stub or adapter replaces them.
+                # Retain real direct callees and the original source contracts
+                # of callback declarations using the source-aware extractor.
                 whole=work/'component-source'
                 command_run('prepare-component-source',[args.compiler_tools/'units','--input',unit,
                     '--out',whole,'--native-set',args.native_set,'--prepare'])
-                component=whole/'linked.bc'
+                component=work/'component-units'
+                command_run('extract-component-sources',[args.compiler_tools/'units',
+                    '--input',whole/'linked.bc','--out',component,'--native-set',args.native_set,
+                    '--direct-call-closure','--select-function',','.join(row['function']for row in selected)])
+                with(component/'functions-0.tsv').open()as stream:
+                    component_inventory={row['function']:row for row in csv.DictReader(stream,delimiter='\t')}
             for row in selected:
                 match=inventory.get(row['function'])
                 if not match or match.get('native_entry')not in ('','0',None):
                     row['source_error']='configured source has no retained definition: '+row['function'];continue
                 target=extracted/(match['id']+'.bc')
                 if component is not None:
-                    command_run('extract-component-'+str(row['id']),['llvm-extract-18','--recursive',
-                        '--func='+row['function'],component,'-o',target])
+                    closure=component_inventory.get(row['function'])
+                    if not closure:
+                        row['source_error']='prepared source has no retained definition: '+row['function'];continue
+                    target=component/(closure['id']+'.bc')
                     row['component_closure']=True
                 row.update(source_c=row['source'],source=str(target))
         except (OSError,RuntimeError,ValueError,subprocess.TimeoutExpired)as error:

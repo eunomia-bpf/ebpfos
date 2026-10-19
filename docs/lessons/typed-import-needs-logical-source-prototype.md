@@ -238,3 +238,16 @@ The same evidence finds physical debug replacement in the canonical input,not ro
 The [October18 P remaining-prototype paired run/CSVs](../../experiments/p-asm-files/prototype-tail-20261018/analysis.md) exposes the other side of requested-root retention: forcing noinline on every retained helper adds unavailable calls to sibling roots in the same C unit. Keep compiler.used and the complete source ABI for all requested definitions;force noinline only for declared native boundaries. The old plugin fails the strengthened existing control;40 candidate host controls pass. On all97 roots,the same-source comparison changes unresolved externs61→28,advances33,admits0 and loses0 complete loads (109 actual verdicts replay). The newly exposed42 software-node/ACPI table prototype stops remain checked. The2 source-intake admissions must not be attributed to this retention delta.
 
 The [October18 memory-policy continuation](../../experiments/eval/agent-evolution-memory-20261018/analysis.md) encounters the same two-byte wchar_size link boundary;the first failed link and-fshort-wchar repair are retained. Its current source root takes a scalar flag andtransport packet,while the native vma_merge_struct pointer isrecovered inside that packet. The proposal transform uses the actual typed GEP base rather than native argument position0. Native-BTF header dumping also needs mm_struct explicitly: dumping a containing pointer leaves only its forward declaration. Both corrected policy variants prepare through the common entry pipeline;stock/KVM/application verdicts remain separate from these host facts. [Exact host refusals](../../experiments/eval/agent-evolution-memory-20261018/host-refusals.csv).
+
+
+The [October19 RT callback extraction replay](../../experiments/rt-live/callback-source-20261019-01-analysis.md)
+finds a real-source variant: stock recursive extraction retains direct bodies
+but drops the source prototype when a function-address callback becomes a
+declaration. The existing source-aware extractor now retains both actual C
+prototype and physical ABI while cloning direct-callee closures. The strict
+round_pipe_size_ul join then passes and exposes the next missing registered
+callee;it does not establish that callee's permission or complete component
+admission. On the same76 roots,47→48 compile,13 complete admissions retain and
+6 existing entries revalidate under KVM;new linked names0. Unknown externs still
+gain no invented source contract. Keep prototype loss separate from genuine
+source mismatch and from later registration/verifier stops.

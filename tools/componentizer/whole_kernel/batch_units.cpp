@@ -34,6 +34,7 @@
 #include "../native_set/extracted_declarations.h"
 #include "../native_set/call_witness.h"
 #include "../native_set/forward_varargs.h"
+#include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DebugInfo.h"
@@ -65,6 +66,8 @@ static cl::list<std::string> SelectFunctions("select-function", cl::CommaSeparat
     cl::desc("Extract only these function names from this input module"));
 static cl::opt<bool> Inventory("inventory", cl::init(false));
 static cl::opt<bool> Prepare("prepare", cl::init(false));
+static cl::opt<bool> DirectCallClosure("direct-call-closure", cl::init(false),
+    cl::desc("Retain available direct callees and source contracts on remaining declarations"));
 static cl::opt<bool> PreserveSourceBodies("preserve-source-bodies", cl::init(false),
     cl::desc("Prepare metadata without interprocedural ABI inlining/specialization; import outside calls per root"));
 static cl::opt<bool> LazyInput("lazy-input", cl::init(true),
@@ -400,16 +403,38 @@ int main(int argc, char **argv) {
       for (MDNode *node : flags->operands()) unit->getOrInsertNamedMetadata("llvm.module.flags")->addOperand(node);
     if (auto *count = source->getNamedMetadata("ebpfos.cpu.instances"))
       for (MDNode *node : count->operands()) unit->getOrInsertNamedMetadata("ebpfos.cpu.instances")->addOperand(node);
+    // Match recursive direct-call extraction while using the same source-aware
+    // materializer as individual units. Function values passed as callbacks
+    // remain declarations, with their actual source prototypes intact. They
+    // still need a separately compiled/verified provider at the import boundary.
+    SmallVector<Function *, 16> bodies{&root};
+    SmallPtrSet<Function *, 16> seen{&root};
+    if (DirectCallClosure)
+      for (size_t n = 0; n < bodies.size(); ++n) {
+        materializeBody(*bodies[n]);
+        for (Instruction &instruction : instructions(*bodies[n]))
+          if (auto *call = dyn_cast<CallBase>(&instruction))
+            if (auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases()))
+              if (!callee->isDeclaration() && !callee->isIntrinsic() && seen.insert(callee).second)
+                bodies.push_back(callee);
+      }
     ValueToValueMapTy mapping; References references(*unit);
-    auto *copy = cast<Function>(references.materialize(&root)); mapping[&root] = copy;
-    // CloneFunctionInto supplies the root's definition scope; the materializer
-    // above supplies declaration scopes only for its callable references.
-    copy->setSubprogram(nullptr);
-    auto dest = copy->arg_begin();
-    for (const Argument &arg : root.args()) { dest->setName(arg.getName()); mapping[&arg] = &*dest++; }
-    SmallVector<ReturnInst *, 8> returns;
-    CloneFunctionInto(copy, &root, mapping, CloneFunctionChangeType::DifferentModule,
-        returns, "", nullptr, nullptr, &references);
+    for (Function *body : bodies) {
+      auto *cloned = cast<Function>(references.materialize(body));
+      mapping[body] = cloned;
+      if (body != &root) cloned->setLinkage(body->getLinkage());
+      // CloneFunctionInto supplies each definition's scope; References supplies
+      // declaration scopes only for callable references outside this closure.
+      cloned->setSubprogram(nullptr);
+      auto dest = cloned->arg_begin();
+      for (const Argument &arg : body->args()) { dest->setName(arg.getName()); mapping[&arg] = &*dest++; }
+    }
+    for (Function *body : bodies) {
+      SmallVector<ReturnInst *, 8> returns;
+      CloneFunctionInto(cast<Function>(mapping[body]), body, mapping,
+          CloneFunctionChangeType::DifferentModule, returns, "", nullptr, nullptr, &references);
+    }
+    auto *copy = cast<Function>(mapping[&root]);
     for (size_t n = 0; n < references.globals.size(); ++n) {
       auto *original = references.globals[n].first;
       auto *global = cast<GlobalVariable>(references.globals[n].second);
@@ -425,9 +450,10 @@ int main(int argc, char **argv) {
     // present in the source module, after cleanup and before assembly lowering.
     // The ordinary lifter still checks convention, relocation and live state;
     // no implementation or prototype is synthesized for an unknown symbol.
-    for (const auto &name:assemblyDeclarations.forFunction(*copy))
-      if (!unit->getNamedValue(name))
-        if (auto *callee=source->getFunction(name))references.materialize(callee);
+    for (Function *body : bodies)
+      for (const auto &name:assemblyDeclarations.forFunction(*cast<Function>(mapping[body])))
+        if (!unit->getNamedValue(name))
+          if (auto *callee=source->getFunction(name))references.materialize(callee);
     // GlobalDCE drops constants used only by metadata, even when their
     // referenced functions survive. Attach source contracts after its cleanup
     // so an aggregate initializer cannot silently become null.

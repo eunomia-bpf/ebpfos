@@ -1,0 +1,16 @@
+category,functions
+source:native-boundary,18
+source:missing_native_import,14
+source:native_call_permission,9
+source:indirect_target_set,6
+source:emit,5
+source:pointer_provenance,4
+source:btf_prototype,3
+source:codegen,2
+source:other,2
+source:btf_metadata,2
+source:unbound_native_storage,1
+program_load:program_context,1
+source:assembly-requirements,1
+cold_link:execution_context,1
+source:ownership,1

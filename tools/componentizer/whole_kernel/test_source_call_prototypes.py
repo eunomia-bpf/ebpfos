@@ -16,8 +16,10 @@ def main():
         (w/'source.c').write_text('''
 struct payload { long values[2]; };
 extern long unavailable(struct payload *);
+extern long invoke(long (*)(struct payload *), struct payload *);
 __attribute__((noinline)) long provider(struct payload *p) { return p->values[1]; }
-long root(struct payload *p) { return provider(p) + unavailable(p); }
+__attribute__((noinline)) static long callback(struct payload *p) { return p->values[0]; }
+long root(struct payload *p) { return provider(p) + unavailable(p) + invoke(callback,p); }
 ''')
         subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',w/'source.c','-o',w/'source.bc'],check=True)
         subprocess.run([a.units.resolve(),'--input',w/'source.bc','--out',w/'cut','--select-function=root'],check=True,capture_output=True)
@@ -31,6 +33,18 @@ long root(struct payload *p) { return provider(p) + unavailable(p); }
         assert 'DW_TAG_array_type' in text and 'DW_TAG_member, name: "values"' in text
         subprocess.run(['opt-18','-passes=verify',units[0],'-disable-output'],check=True)
         print('real provider retains original array/record prototype; unavailable extern gains no source fact PASS')
+        subprocess.run([a.units.resolve(),'--input',w/'source.bc','--out',w/'closure',
+                        '--select-function=root','--direct-call-closure'],check=True,capture_output=True)
+        closure = next((w/'closure').glob('*.bc'))
+        text = subprocess.check_output(['llvm-dis-18',closure,'-o','-'],text=True)
+        assert any(x.startswith('define ') and '@provider(' in x for x in text.splitlines())
+        callback = next(x for x in text.splitlines() if x.startswith('declare ') and '@callback(' in x)
+        assert '!ebpfos.source.value-abi' in callback and '!dbg' in callback
+        for name in ('unavailable','invoke'):
+            declaration = next(x for x in text.splitlines() if x.startswith('declare ') and '@'+name+'(' in x)
+            assert '!ebpfos.source.value-abi' not in declaration
+        subprocess.run(['opt-18','-passes=verify',closure,'-disable-output'],check=True)
+        print('direct closure retains source callback declaration without inventing extern contracts PASS')
 
 
 if __name__ == '__main__':
