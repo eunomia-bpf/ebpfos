@@ -28,6 +28,7 @@
 #include "idioms/writable_source_record_arguments.h"
 #include "idioms/container_argument_contracts.h"
 #include "idioms/typed_scalar_store_widths.h"
+#include "idioms/typed_memory_fields.h"
 #include "idioms/percpu_store_footprint.h"
 #include "idioms/percpu_symbol_types.h"
 #include "idioms/optional_record_writers.h"
@@ -1883,6 +1884,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     auto *file=debug.createFile("matching-image-btf",".");
     DebugTypes imported(types,debug,file), declarations(types,debug,file,true);
     DICompileUnit *unit=nullptr;unsigned recovered=0,imports=0,values=0,fields=0,containers=0,integerPointers=0,koperationReturns=0;
+    unsigned fieldMemoryOperations=0;
     unsigned enums=completeForwardEnums(module,types,imported);
     ebpfos::markContainerArguments(module);
     unsigned containerArguments=ebpfos::describeContainerArguments(module,types);
@@ -2094,6 +2096,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
           facts[&instruction]=*fact;progress=true;
         }
       }
+      if(objectModel)fieldMemoryOperations+=ebpfos::lowerFieldMemoryCopies(function,types,
+          [&](Value *value){return constantAddress(types,value,facts);});
       for (Argument &arg:function.args()) {
         auto found=facts.find(&arg);
         if (found==facts.end()) {
@@ -2183,12 +2187,14 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     globalArguments+=ebpfos::native_set::importGlobalNativeObjects(module,types,path);
     unsigned boundConsumers=ebpfos::native_set::forwardBoundObjectConsumers(module,types,path);
     changed |= globalReads!=0 || globalArguments!=0 || boundConsumers!=0;
+    changed |= fieldMemoryOperations!=0;
     if ((recovered || imports) && !module.getModuleFlag("Debug Info Version"))
       module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
     if (verifyModule(module,&errs()))report_fatal_error("BTF recovery produced invalid LLVM debug information");
     outs()<<json::Value(json::Object{{"prototypes",recovered},{"import_prototypes",imports},{"global_storage_roots",storageRoots},{"pointer_values",values},
         {"integer_pointer_values",integerPointers},{"loop_pointer_values",loopPointers},
         {"field_accesses",fields},{"container_relations",containers},
+        {"field_memory_operations",fieldMemoryOperations},
         {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
         {"instruction_reader_contracts",instructionReaders},
         {"container_argument_contracts",containerArguments},

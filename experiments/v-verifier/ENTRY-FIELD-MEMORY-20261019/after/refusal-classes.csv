@@ -1,0 +1,12 @@
+category,functions
+source:memory_bounds,17
+source:pointer_provenance,17
+source:missing_native_import,9
+source:indirect_target_set,8
+source:other,5
+source:field_authority,3
+source:offset_bounds,2
+source:btf_prototype,2
+source:source-intake,1
+source:unbound_native_storage,1
+source:btf_metadata,1

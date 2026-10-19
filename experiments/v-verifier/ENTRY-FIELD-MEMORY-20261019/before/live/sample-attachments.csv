@@ -1,0 +1,6 @@
+function,version,slot,rc
+range_tree_init,1,3,0
+nsfs_get_root,1,0,0
+pidfs_get_root,1,1,0
+bpf_mark_reg_not_init,1,2,0
+set_loop_callback_state,1,4,0

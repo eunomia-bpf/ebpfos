@@ -1,0 +1,6 @@
+function,module,linked,first_target,trace_address,jit_version,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns
+bpf_mark_reg_not_init,kernel/bpf,1,18446744072098946452,18446744071583338964,1,9216,not measured,,
+nsfs_get_root,fs,1,18446744072098941456,18446744071583880804,1,0,not measured,,
+pidfs_get_root,fs,1,18446744072098943896,18446744071583891556,1,0,not measured,,
+range_tree_init,kernel/bpf,1,18446744072098939168,18446744071583499188,1,0,not measured,,
+set_loop_callback_state,kernel/bpf,1,18446744072098949292,18446744071583350660,1,0,not measured,,

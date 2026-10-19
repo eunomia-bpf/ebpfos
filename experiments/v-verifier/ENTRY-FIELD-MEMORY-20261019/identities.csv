@@ -1,0 +1,30 @@
+role,path,sha256
+frozen source revision,git,51232297b0e77a37878247aef95904a8d573414d
+tested source or binary,/workspaces/repository/tools/componentizer/idioms/typed_memory_fields.h,314b3889c53ba6a1d9c2bc2762ab182127f2fc4e42f3c0a971e766b225e1b6f0
+tested source or binary,/workspaces/repository/tools/componentizer/idioms/test_typed_memory_fields.cpp,afad96f8418c57b0eccbd4deb617d131803c143d6d0aa9843189c5de400bfa6c
+tested source or binary,/workspaces/repository/tools/componentizer/idioms/test_typed_memory_fields.py,5451853d10014941eeb95b09503642a2cab9584e99f8b749f401f378e3629ba9
+tested source or binary,/workspaces/repository/experiments/rt-live/workloads/terminal-speeds.c,878466778ef2aea49ad4f9e851455189b2365edaa2bea3c73cb68862eb85db72
+tested source or binary,/workspaces/repository/.build/v-entry-field-memory-20261019/after-code/btf_type_pass.cpp,8977161102d4f9cbb29447b315f68b6a51bf42cda18a698912c0f6e81b25704e
+tested source or binary,/workspaces/repository/.build/v-entry-field-memory-20261019/types-fields.so,669ebac193eabdb4fb0f7111c8ab3029d540c974d01277ca7b823f9c1ed605a1
+tested source or binary,/workspaces/repository/.build/v-entry-field-memory-20261019/field-memory-test,ff5e4f0d701b1775470b9d898c7f09dcb68b60def1582ebd70b0d330d6f99897
+tested source or binary,/workspaces/repository/.build/v-entry-field-memory-20261019/extended-workload/terminal-speeds,0c41307d7d298d9d8b7b1ee74f8b876184c87dfc783cc743603100c13eb9b98f
+tested source or binary,/workspaces/repository/.build/v-entry-field-memory-20261019/extended-workload/bpf-admission,d29bba791c65d85fb9af75c7f73fca92033eedf20523089e321a176e9a38bda7
+tested source or binary,/workspaces/repository/.build/v-entry-field-memory-20261019/workload.sh,34ae5013eeddde4f5b45bebbf801d0b1435d158a740662b3ee1bbce4fad08da3
+borrowed canonical input,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+borrowed canonical input,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+borrowed canonical input,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562
+pipeline manifest,/workspaces/repository/results/v-entry-field-memory-20261019/pipeline/source-selection.json.gz,0d71ea0659e2103b934d78d7c57b4dfe7db525d1b6cf59749a2a9d322c4060f6
+pipeline manifest,/workspaces/repository/results/v-entry-field-memory-20261019/pipeline/verified.json.gz,6486db7d6558b48a7fc00e32a768b4390de2b2c400be10ccb6ac17988b2f0df6
+pipeline manifest,/workspaces/repository/results/v-entry-field-memory-20261019/pipeline/prepared.json.gz,9a5b339ef1f5888382c26c76349f861672c5aa51d59af77fb7fe8fb0e0bdd20c
+after manifest,/workspaces/repository/results/v-entry-field-memory-20261019/after/source-selection.json.gz,4619c6b89e09bb62ac44e21fc7efacbd262972904fd6c90a06082606bc7f374b
+after manifest,/workspaces/repository/results/v-entry-field-memory-20261019/after/verified.json.gz,b24b95936c07af562e4d973054867c1cabcecac3c9c5c62517c053a5d4f7d2f0
+after manifest,/workspaces/repository/results/v-entry-field-memory-20261019/after/prepared.json.gz,77091a6339061d4f4a073605c85e59c5562fd102996114858e55dc2b31f8fd76
+wk-before manifest,/workspaces/repository/results/v-entry-field-memory-20261019/wk-before/source-selection.json.gz,d308201f13e20406f989831ec09f869fe2fa7fb4ed3c1e44f817e6b18daa1abc
+wk-before manifest,/workspaces/repository/results/v-entry-field-memory-20261019/wk-before/verified.json.gz,5f647abd415e32b55fd6c1218113b6e9f598b46e3c9307bb16df453203420f51
+wk-before manifest,/workspaces/repository/results/v-entry-field-memory-20261019/wk-before/prepared.json.gz,b4c0be781423a1ca333719ab7a80b852b89fd6f9a5e0a42d21f9ebdb5a896c6e
+wk-after manifest,/workspaces/repository/results/v-entry-field-memory-20261019/wk-after/source-selection.json.gz,cfc0c89d6b2241af51b1006768d9ea0e8233a12178f818c0ac004a5edad086b5
+wk-after manifest,/workspaces/repository/results/v-entry-field-memory-20261019/wk-after/verified.json.gz,1d5958028c8ac1008853c493a2c16d8089f9fd8543316597a174a0454fc94afc
+wk-after manifest,/workspaces/repository/results/v-entry-field-memory-20261019/wk-after/prepared.json.gz,f8d918ec26adf38f7853dc287cbc2b36b5a43c32eca325bf33c6da741c01f8c9
+regressions manifest,/workspaces/repository/results/v-entry-field-memory-20261019/regressions/source-selection.json.gz,ff017359bff327427a8013a7753ba8641f146a0b108d13e05afffba671c7b316
+regressions manifest,/workspaces/repository/results/v-entry-field-memory-20261019/regressions/verified.json.gz,9f762c8e17b127a71cad6af94be3b8223075b0f613be0c2a8a4bb84a08819fd4
+regressions manifest,/workspaces/repository/results/v-entry-field-memory-20261019/regressions/prepared.json.gz,19fa9be77aa1e427c220eb33ffc34534210c83bd0ec09b87e388ff6863272c08

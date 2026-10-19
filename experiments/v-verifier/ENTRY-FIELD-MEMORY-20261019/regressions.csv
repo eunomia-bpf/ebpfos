@@ -1,0 +1,60 @@
+function,new_since_prior,saved_stop,fresh_complete,result,entry,saved_input_sha256,fresh_input_sha256
+__bpf_trace_dma_alloc_class,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,prior pushed scoped recovery; no new claim,,,
+__bpf_trace_dma_free_class,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,prior pushed scoped recovery; no new claim,,,
+__bpf_trace_kmalloc,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,prior pushed scoped recovery; no new claim,,,
+__bpf_trace_kmem_cache_alloc,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,prior pushed scoped recovery; no new claim,,,
+__bpf_trace_xdp_redirect_template,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,prior pushed scoped recovery; no new claim,,,
+__d_alloc,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+__get_wchan,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+__inode_lru_list_add,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+__rhltable_init_noprof,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+__sysvec_reboot,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+amd_pmu_lbr_hw_config,0,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,prior pushed scoped recovery; no new claim,,,
+cea_set_pte,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,prior pushed scoped recovery; no new claim,,,
+count_shadow_nodes,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+d_lru_add,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+d_lru_del,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+device_pm_move_to_tail,0,types: checked NULL use: undefined pointer requires a defined source operand,,unmodified C clears NULL diagnostic; missing __srcu_read_lock export; not admitted,,,
+do_truncate,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+ds_clear_cea,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,prior pushed scoped recovery; no new claim,,,
+fair_server_pick_task,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+faux_bus_init,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+get_locked_pte,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+handle_pte_marker,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+hrtimers_resume_local,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+iput,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+kthread_use_mm,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+leave_mm,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+list_lru_add_obj,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+list_lru_del_obj,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+pagecache_get_page,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+pick_next_task_fair,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+proc_alloc_inode,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+rcu_momentary_eqs,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+rcu_softirq_qs,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+rcutree_report_cpu_dead,0,types: error: checked NULL use: rcutree_report_cpu_dead: undefined pointer requires a defined sou,,prior pushed scoped recovery; no new claim,,,
+sched_cpu_wait_empty,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+shmem_alloc_inode,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+simple_inode_init_ts,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,prior pushed scoped recovery; no new claim,,,
+simple_write_begin,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+smp_stop_nmi_callback,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+switch_mm,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+tracefs_alloc_inode,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+tty_termios_encode_baud_rate,0,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,prior pushed scoped recovery; no new claim,,,
+user_page_pipe_buf_try_steal,0,types: error: checked NULL use: user_page_pipe_buf_try_steal: undefined pointer requires a define,,prior pushed scoped recovery; no new claim,,,
+workingset_update_node,0,types: checked NULL use: undefined pointer requires a defined source operand,,prior pushed scoped recovery; no new claim,,,
+__bpf_trace_signal_generate,1,R3 is not a scalar,1,existing source/argument recipe restores complete admission,emit: address_field_layout,489d7c182d5cc0743950ef199ab674a3374597ea59f2dc406cc7ec75287bb39d,dc1a4822768147c7da6138e89d8a4ef2f7511c2d96d6f306a65722f320287b71
+__bpf_trace_sched_compute_energy_tp,1,R2 is not a scalar,1,existing source/argument recipe restores complete admission,emit: address_field_layout,c7967b8a9013349f392f3df55d07ebf69e7fd1de7f41dc7508722dbb2eed8f55,1e92c262a6941d43a144e20f96048b87edb75b5f5140b2a2515ff504f4a1835e
+__bpf_trace_dma_unmap_sg,1,R2 is not a scalar,1,existing source/argument recipe restores complete admission,emit: native_register_limit,bc014a37ba57c43e9d191be76831cc53b1f5b46e46d5eb2a99e3b8278e85ee53,c86111c9e52b96a47130b56c7f5a9a259d68b0507135ac70c96f4c0ed41e18d2
+__bpf_trace_dma_unmap,1,R2 is not a scalar,1,existing source/argument recipe restores complete admission,emit: native_register_limit,d0ab7966e9ab239bc3112285b09dd9acf1213eacb784a7eeddbf1e6b2a41ae61,952939c538d7ae1c02288c620b6d2b1964524ed01310554d2411243c61773fa2
+__bpf_trace_dma_map_sg_err,1,R2 is not a scalar,1,existing source/argument recipe restores complete admission,emit: native_register_limit,d499c325c01dd91139beca2237f4e81fac4850024a3554b340d3545bb6acbce6,00f552421935484a7a4b18f7bf14a82d4c0d0e065b5dcb36b5c6a03ed20aa58e
+__bpf_trace_dma_map_sg,1,R2 is not a scalar,1,existing source/argument recipe restores complete admission,emit: native_register_limit,886c5965dcb536dcec2623d5acc407f0412c630050af676a19f45bcc8d5f9567,d2b7b6446c37023b64f7daf2e63e62fd30d4a82739cda2d1a86f31665258d1b7
+__bpf_trace_dma_map,1,R2 is not a scalar,1,existing source/argument recipe restores complete admission,emit: native_register_limit,0301c583fcc1933dc79cb072173151944707de9a47488149d354ad0b01630b0f,45baf277c4a3ab3b039fbeb040e59c5d5789f3f8953c63be47c36340f3dcf25c
+__bpf_trace_dma_alloc_sgt,1,R2 is not a scalar,1,existing source/argument recipe restores complete admission,emit: native_register_limit,104c2ce5bc921ed6a6ed587781025a84c5f36d1568f7939b97d5b23c252c9d68,74a86eca40822ababb37416a2bff4f2e176c423b8c2a04c1d460220387163e3c
+__bpf_trace_xdp_devmap_xmit,1,R2 is not a scalar,1,existing source/argument recipe restores complete admission,emit: native_register_limit,a0cb868f6043e5f3272fa41bddc0d3e1aadb4bf9f5e0681ad007bde3b26ce703,8d6303ac1448033da318894370706c0876423954aaabd8734921d2e6bb4603e8
+__bpf_trace_reclaim_retry_zone,1,R2 is not a scalar,1,existing source/argument recipe restores complete admission,emit: native_register_limit,28493cde4848f15dfef40303e44a4dc72423d3916253ccc65567d8dd95260bc2,7c61c46fd0500f627db6a02dbf6529c80aeef231f7d595194584112305d60313
+__bpf_trace_mm_page_alloc_extfrag,1,R2 is not a scalar,1,existing source/argument recipe restores complete admission,emit: native_register_limit,8dff95103754559fa1d54ad89a0e35f23c92b6f853cb6ff35b14fb98dcf41df4,9c07b4566c655f489b0845267bd03cf452d3a90fda49d64bd9723db3eea2f571
+__bpf_trace_balance_dirty_pages,1,R2 is not a scalar,1,existing source/argument recipe restores complete admission,emit: native_register_limit,8e0420d303d7d30e1f995f57fad1a6189ab20552d18a7622cd9ed78c45c6b799,2471d3dd83b5e391adc5a1865e976c9906eb4ecd8358e52809db9201f5ba0443
+__bpf_trace_cap_capable,1,R2 is not a scalar,1,existing source/argument recipe restores complete admission,emit: native_register_limit,db6eca7dcf4dad79c2beb9b5d7716aa052a6443f24dd46680e375b5d8c118b73,bc248685b74fd381e812a94b0d0614d5c9ce10bfc24eda5f83c3e75d0dc49567
+fprop_global_init,1,error: checked NULL use: fprop_global_init: undefined pointer requires a defined source operand,0,fresh source restores key operand; real global VAR binding missing,"{""bindings"":[{""status"":""missing or ambiguous image VAR"",""symbol"":""fprop_global_init.__key""}],""native_kernel_storage"":true}",23e33a563d6d89843ce0e31011bec672c227e2ffc96b5c43549855a40a63ef47,94bb610722221f354e02053cfe1214ea780db4b3b459943c8f9f0263bc9ab2ea
+fprop_local_init_percpu,1,error: checked NULL use: fprop_local_init_percpu: undefined pointer requires a defined source operand,0,fresh source restores key operand; real global VAR binding missing,"{""bindings"":[{""status"":""missing or ambiguous image VAR"",""symbol"":""fprop_local_init_percpu.__key""}],""native_kernel_storage"":true}",92fa075ebcc6af9b81e1de5232e96a9706b67346696ee99560d7aa6cda4a5d01,cd1591d3cc9bf60f1b1d54617bc243d4fac2a0c3c56c4af478a83fbf38323294
