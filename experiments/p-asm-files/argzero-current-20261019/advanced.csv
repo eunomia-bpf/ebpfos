@@ -1,0 +1,14 @@
+function,previous_class,new_preparation,new_reason,linked
+__range_it_augment_rotate,native-entry: emitted_native_contract_argument_0,emitted,,False
+__region_intersects,native-entry: emitted_native_contract_argument_0,emitted,,False
+bpf_insn_array_release,native-entry: emitted_native_contract_argument_0,emitted,,False
+count_strings_kernel,native-entry: emitted_native_contract_argument_0,emitted,,False
+fast_mix,native-entry: emitted_native_contract_argument_0,emitted,,False
+fixup_vdso_exception,native-entry: emitted_native_contract_argument_0,emitted,,True
+get_avenrun,native-entry: emitted_native_contract_argument_0,emitted,,False
+lockref_put_return,native-entry: emitted_native_contract_argument_0,native,native-entry: no_entry_trace_site,False
+min_vruntime_cb_rotate,native-entry: emitted_native_contract_argument_0,emitted,,False
+param_get_event_clearing,native-entry: emitted_native_contract_argument_0,emitted,,False
+param_get_trace_state,native-entry: emitted_native_contract_argument_0,emitted,,False
+set_tracefs_inode_owner,native-entry: emitted_native_contract_argument_0,emitted,,False
+tracefs_drop_inode,native-entry: emitted_native_contract_argument_0,emitted,,False

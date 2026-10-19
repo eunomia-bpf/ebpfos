@@ -1,0 +1,2 @@
+function,functions,entry_byte_checks,source,run,checked
+fixup_vdso_exception,1,5,experiments/p-asm-files/argzero-current-20261019/live/functions.csv,results/p-argzero-current-20261019,True

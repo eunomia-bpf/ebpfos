@@ -1,0 +1,2 @@
+id,function,module,regression_control,compiled,complete_admitted,prepared,first_reason,cold_abi_compatible,advanced_argument_zero,linked,execution_hits
+106,__bpf_trace_sched_compute_energy_tp,kernel/sched,True,True,True,native,emit: 1,False,False,False,not measured

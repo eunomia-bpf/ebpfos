@@ -1,0 +1,6 @@
+phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix
+link_all-fixup_vdso_exception,arch/x86/entry/vdso,fixup_vdso_exception,1,18446744071582791860,5216667134977396713,4720368139167401099,18446744072098939144,1,/output/candidate8
+unlink-fixup_vdso_exception,arch/x86/entry/vdso,fixup_vdso_exception,0,18446744071582791860,5216667002848157455,4720368139167401099,0,1,
+recover-fixup_vdso_exception,arch/x86/entry/vdso,fixup_vdso_exception,1,18446744071582791860,5216667134977396713,4720368139167401099,18446744072098939144,1,/output/candidate8
+recover-fixup_vdso_exception,arch/x86/entry/vdso,fixup_vdso_exception,0,18446744071582791860,5216667002848157455,4720368139167401099,0,1,
+shutdown-fixup_vdso_exception,arch/x86/entry/vdso,fixup_vdso_exception,0,18446744071582791860,5216667002848157455,4720368139167401099,0,1,

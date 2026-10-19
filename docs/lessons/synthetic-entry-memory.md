@@ -691,3 +691,15 @@ The October19 [scalar-alias regression recovery](../../experiments/u-imports/sca
 
 
 The October19 [P complete argument-zero replay/CSVs](../../experiments/p-asm-files/entry-refusals-20261019/analysis.md) recovers maximum_alignment by recompiling its configured original C with the existing named-root retention. The historical optimized interface added arg:max:65535,which the native entry did not promise. Removing that tag from the old optimized body would be unsound;the fresh body retains the full integer domain andpasses unchanged cold checks. All210 remaining names are offered through the shared factory;one newly links,withzero observed calls. Its133-entry native catalog differs from WK runtime358,so181 missing trace-call permissions are scoped refusals,not new census regressions.
+
+The [October19 complete argument-zero cut/CSVs](../../experiments/p-asm-files/argzero-current-20261019/analysis.md)
+uses the matching WK runtime358 registrations rather than the earlier
+native133 recipe: 209 compile and 205 complete loads pass, but175 actual
+native-entry checks still refuse. Of these,167 require a96-byte
+`bpf_raw_tp_link *` where the native prototype declares `void *`;141 also
+lack a patch site and26 have one. A successful driver load cannot prove the
+native callback’s data type, construction, lifetime or RCU context. Preserve
+the refusal rather than retagging the incoming pointer. Thirteen other
+argument-zero checks clear, and only fixup_vdso_exception actually links.
+Raw: `results/p-argzero-current-20261019/`; no new original-body admission
+credit or per-function execution/equivalence follows.

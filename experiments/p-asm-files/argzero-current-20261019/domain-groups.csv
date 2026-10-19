@@ -1,0 +1,11 @@
+native_pointee,compiled_pointee,compiled_kind,compiled_bytes,has_patch_site,functions
+void,bpf_raw_tp_link,4,96,False,141
+void,bpf_raw_tp_link,4,96,True,26
+void,,3,8,False,1
+void,task_struct,4,2368,True,1
+void,,3,8,True,1
+void,msr_info,4,32,True,1
+void,perf_cpu_pmu_context,4,256,True,1
+void,pid,4,128,True,1
+void,sys_off_handler,4,64,True,1
+void,workqueue_struct,4,320,True,1
