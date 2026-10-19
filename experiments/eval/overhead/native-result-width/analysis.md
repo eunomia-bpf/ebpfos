@@ -53,8 +53,9 @@ Linux's drvctl sysfs interface; the serial console stays available.
 Raw: `results/u-overhead-serio-20261019/{pilot,diagnostic,fixed-pilot}/`, plus
 compiler build/control/integration logs, manifests and `compiler-source.tar.gz`
 in the parent. Sources and inputs consumed by each boot are frozen with it.
-The new eight-graph candidate is under `affected-pilot/`; its unfinished results
-are not claimed here. Prepared source IR and authority remain in the earlier
+The eight-graph candidate passes all 44 pilot windows under `affected-pilot/`.
+Its [two-order comparison](../scale-serio/analysis.md) then passes 264 windows
+and refreshes seven common-class prices; prb_next_seq has no broad-job samples. Prepared source IR and authority remain in the earlier
 scale/kernfs/arrivals archives. Canonical whole IR, BTF and images are referenced
 in place. These are partial-kernel checks, not an internal-state proof or a
 completed eBPF-kernel measurement.

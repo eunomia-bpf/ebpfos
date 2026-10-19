@@ -1,0 +1,9 @@
+function,preparation_status,preparation_stage,preparation_reason,load_errnos,cold_errnos,observer_errnos
+arch_align_stack,emitted,,,,,
+dput,emitted,,,,,
+inode_update_time,emitted,,,,,
+io_serial_in,emitted,,,,,
+kernfs_activate_one,emitted,,,,,
+need_active_balance,emitted,,,,,
+prb_next_seq,emitted,,,,,
+uprobe_munmap,emitted,,,,,

@@ -1,15 +1,15 @@
 # RQ2: call costs across the witnessed functions
 
-**195/266 functions have common body classes without task suspension; two
+**196/266 functions have common body classes without task suspension; two
 further functions have matched wall spans across suspension. Compiled call
-samples cover 199 functions and active bindings cover 207. RQ2 remains
+samples cover 200 functions and active bindings cover 207. RQ2 remains
 incomplete.** [All 266 names and separate protocol prices](scale-coverage.csv),
 [counts](scale-coverage-summary.csv). Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.
 
-The main comparisons and helper diagnostics comprise **92 real KVM boots and
-1,404 passing workload windows**, with native Linux booted separately for each
+The main comparisons and helper diagnostics comprise **100 real KVM boots and
+1,668 passing workload windows**, with native Linux booted separately for each
 comparison. Pilots, admissions and refused attempts are additional, excluded
 records. Both forms use one monotonic clock, checked against the TSC clocksource
 before and after each boot. Ordinary workload boots have no call probes;
@@ -32,6 +32,7 @@ source input. Prices from different protocols are never pooled.
 | Newly available file/pipe/memory bodies | 8 | 192 | [19 additional functions](scale-arrivals/analysis.md) |
 | Larger per-CPU allocations | 8 | 24 | [1 additional function](scale-percpu/analysis.md) |
 | Unchanged sysfs permissions | 8 | 24 | [1 additional function](scale-kernfs/analysis.md) |
+| Corrected narrow-result calls and new sysfs nodes | 8 | 264 | [1 additional function; 7 refreshed comparisons](scale-serio/analysis.md) |
 | Concurrent BPF code allocations | 8 | 24 | [1 additional function](scale-jitpack/analysis.md) |
 | Isolated scheduler bodies and expanded CPU/program-load work | 8 | 240 | [2 additional functions](scale-isolated-core/analysis.md) |
 | Absolute monotonic timer requests | 8 | 24 | [1 additional function](scale-timers/analysis.md) |
@@ -57,13 +58,13 @@ late wakes stay explicit. Converter medians reverse 280/410→260/240 ns despite
 identical code; the two added JIT loop checks cannot be assigned the entire gap.
 The timer job's near-equal duration largely consists of waiting, not CPU work.
 
-Seventy-one functions lack common body prices without suspension: 59 inactive,
-eight without completed samples and four without common non-suspended classes.
+Seventy functions lack common body prices without suspension: 59 inactive,
+seven without completed samples and four without common non-suspended classes.
 Two of those four have [15 matched suspended classes](scale-suspended/analysis.md)
 for cpuhp_kick_ap and preempt_schedule_irq. Their wall latencies include waiting
-and other tasks' execution; they are kept separate from body prices. Thus 197
-functions have some matching observed span, while 69 lack even that comparison.
-[Every remaining name's actual per-protocol stops](scale-jitpack/remaining-stops.csv)
+and other tasks' execution; they are kept separate from body prices. Thus 198
+functions have some matching observed span, while 68 lack even that comparison.
+[Every remaining name's actual per-protocol stops](scale-serio/remaining-stops.csv)
 retains entry-layout/argument/site refusals, missing native helper registrations
 and load failures. The three syscall wrappers that lack native-entry calls also
 refuse on the task image because their real native callees are unregistered in
@@ -80,6 +81,15 @@ CR4-write call sites; the compiled form adds interrupt-helper boundaries. Body
 medians reverse 26,663/26,738.5→26,610.5/25,847.75 ns. Sparse scheduler classes,
 mutable state and privileged flush work prevent a causal nanosecond cost per
 inserted check or helper.
+
+Creating new sysfs nodes exposed a second correctness defect: a native boolean
+returned in AL was tested through EAX, so leftover pointer bits made false appear
+true and left nodes inactive. The [generic late narrow-result repair](native-result-width/analysis.md)
+materializes the defined bool/byte/short result bits; 20 compiler controls and
+four original-source pilot boots pass. Eight affected graphs then pass 264
+windows, with seven fresh common-class prices and one new kernfs_activate_one
+comparison. Old compiler prices remain historical columns, not measurements of
+the repair. Containing WK acceptance is pending; source annotations added: zero.
 
 The task study exposed an unsound trap on a legal NULL source call. Its
 [generic compiler repair](task-null-contract/analysis.md) preserves the NULL

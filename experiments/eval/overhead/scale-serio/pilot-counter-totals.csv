@@ -1,0 +1,17 @@
+repeat,arm,function,entries,exits,selected,completed,overwritten,unpaired,migrated,read_failed,omitted,retained
+repeat-00,compiled-observed,arch_align_stack,788,788,181,181,0,0,0,0,0,181
+repeat-00,compiled-observed,dput,15414,15414,3915,3915,0,0,0,0,3307,608
+repeat-00,compiled-observed,inode_update_time,226,226,64,64,0,0,0,0,0,64
+repeat-00,compiled-observed,io_serial_in,4,4,0,0,0,0,0,0,0,0
+repeat-00,compiled-observed,kernfs_activate_one,300,300,83,83,0,0,0,0,0,83
+repeat-00,compiled-observed,need_active_balance,33,33,5,5,0,0,0,0,0,5
+repeat-00,compiled-observed,prb_next_seq,0,0,0,0,0,0,0,0,0,0
+repeat-00,compiled-observed,uprobe_munmap,4932,4932,1247,1247,0,0,0,0,815,432
+repeat-00,native-observed,arch_align_stack,788,788,222,222,0,0,0,0,0,222
+repeat-00,native-observed,dput,15420,15420,3775,3775,0,0,0,0,3166,609
+repeat-00,native-observed,inode_update_time,213,213,58,58,0,0,0,0,0,58
+repeat-00,native-observed,io_serial_in,10,10,2,2,0,0,0,0,0,2
+repeat-00,native-observed,kernfs_activate_one,300,300,67,67,0,0,0,0,0,67
+repeat-00,native-observed,need_active_balance,10,10,3,3,0,0,0,0,0,3
+repeat-00,native-observed,prb_next_seq,0,0,0,0,0,0,0,0,0,0
+repeat-00,native-observed,uprobe_munmap,4932,4932,1216,1216,0,0,0,0,768,448

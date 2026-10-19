@@ -1,0 +1,15 @@
+repeat,function,matched_classes,native_samples,compiled_samples,native_class_median_ns,compiled_class_median_ns,delta_ns,ratio
+repeat-00,arch_align_stack,37,542,606,30,30.0,0.0,1.0
+repeat-00,dput,61,1804,1797,40,40,0,1.0
+repeat-00,inode_update_time,21,167,146,130,190,60,1.4615384615384615
+repeat-00,io_serial_in,4,6,5,18295.25,16540.0,-1755.25,0.9040597969418291
+repeat-00,kernfs_activate_one,9,217,242,30,30,0,1.0
+repeat-00,need_active_balance,2,7,3,505.0,897.5,392.5,1.7772277227722773
+repeat-00,uprobe_munmap,123,1197,1189,30,30.0,0.0,1.0
+repeat-01,arch_align_stack,34,582,600,30.0,32.5,2.5,1.0833333333333333
+repeat-01,dput,58,1785,1796,30.0,40.0,10.0,1.3333333333333333
+repeat-01,inode_update_time,21,135,147,125.0,190,65.0,1.52
+repeat-01,io_serial_in,2,5,2,17320.25,18365.5,1045.25,1.060348436079156
+repeat-01,kernfs_activate_one,9,230,233,30,30,0,1.0
+repeat-01,need_active_balance,2,3,6,920.0,1505.0,585.0,1.6358695652173914
+repeat-01,uprobe_munmap,130,1215,1216,30.0,30.0,0.0,1.0

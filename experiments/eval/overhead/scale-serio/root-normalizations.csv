@@ -1,0 +1,9 @@
+function,root_masks,result_widths,masks,native_callees
+arch_align_stack,1,16,65535,get_random_u16
+dput,1,1,1,fast_dput
+inode_update_time,1,1,1,inode_maybe_inc_iversion
+io_serial_in,1,8,255,__inb
+kernfs_activate_one,1,1,1,kernfs_active
+need_active_balance,2,1;1,1;1,__ebpfos_native_loads_sched_use_asym_prio;__ebpfos_native_loads_sched_use_asym_prio
+prb_next_seq,1,1,1,_prb_read_valid
+uprobe_munmap,1,1,1,vma_has_uprobes

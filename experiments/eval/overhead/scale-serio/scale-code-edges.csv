@@ -1,0 +1,129 @@
+function,repeat,arm,form,address,instruction,target,native_boundary,loop_check,outlined_loop_group
+need_active_balance,repeat-00,compiled-observed,native,0xffffffff8134000f,call   ffffffff8133fd40 <sched_use_asym_prio>,sched_use_asym_prio,0,0,0
+need_active_balance,repeat-00,compiled-observed,native,0xffffffff8134004a,call   ffffffff8133fd40 <sched_use_asym_prio>,sched_use_asym_prio,0,0,0
+need_active_balance,repeat-00,compiled-observed,compiled,0xffffffffa00051fb,call   0xffffffff8137f4d0,__ebpfos_native_loads_sched_use_asym_prio,1,0,0
+need_active_balance,repeat-00,compiled-observed,compiled,0xffffffffa000526c,call   0xffffffff8144e1b0,bpf_per_cpu_ptr,1,0,0
+need_active_balance,repeat-00,compiled-observed,compiled,0xffffffffa00052b1,call   0xffffffff8144e1b0,bpf_per_cpu_ptr,1,0,0
+need_active_balance,repeat-00,compiled-observed,compiled,0xffffffffa000534d,call   0xffffffff8137f4d0,__ebpfos_native_loads_sched_use_asym_prio,1,0,0
+need_active_balance,repeat-00,compiled-observed,compiled,0xffffffffa00055b3,call   0xffffffff8144e1b0,bpf_per_cpu_ptr,1,0,0
+need_active_balance,repeat-00,compiled-observed,compiled,0xffffffffa0005621,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+need_active_balance,repeat-00,compiled-observed,compiled,0xffffffffa000565b,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+need_active_balance,repeat-00,compiled-plain,native,0xffffffff8134000f,call   ffffffff8133fd40 <sched_use_asym_prio>,sched_use_asym_prio,0,0,0
+need_active_balance,repeat-00,compiled-plain,native,0xffffffff8134004a,call   ffffffff8133fd40 <sched_use_asym_prio>,sched_use_asym_prio,0,0,0
+need_active_balance,repeat-00,compiled-plain,compiled,0xffffffffa0001b4b,call   0xffffffff8137f4d0,__ebpfos_native_loads_sched_use_asym_prio,1,0,0
+need_active_balance,repeat-00,compiled-plain,compiled,0xffffffffa0001bbc,call   0xffffffff8144e1b0,bpf_per_cpu_ptr,1,0,0
+need_active_balance,repeat-00,compiled-plain,compiled,0xffffffffa0001c01,call   0xffffffff8144e1b0,bpf_per_cpu_ptr,1,0,0
+need_active_balance,repeat-00,compiled-plain,compiled,0xffffffffa0001c9d,call   0xffffffff8137f4d0,__ebpfos_native_loads_sched_use_asym_prio,1,0,0
+need_active_balance,repeat-00,compiled-plain,compiled,0xffffffffa0001f03,call   0xffffffff8144e1b0,bpf_per_cpu_ptr,1,0,0
+need_active_balance,repeat-00,compiled-plain,compiled,0xffffffffa0001f71,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+need_active_balance,repeat-00,compiled-plain,compiled,0xffffffffa0001fab,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+need_active_balance,repeat-01,compiled-observed,native,0xffffffff8134000f,call   ffffffff8133fd40 <sched_use_asym_prio>,sched_use_asym_prio,0,0,0
+need_active_balance,repeat-01,compiled-observed,native,0xffffffff8134004a,call   ffffffff8133fd40 <sched_use_asym_prio>,sched_use_asym_prio,0,0,0
+need_active_balance,repeat-01,compiled-observed,compiled,0xffffffffa00052bb,call   0xffffffff8137f4d0,__ebpfos_native_loads_sched_use_asym_prio,1,0,0
+need_active_balance,repeat-01,compiled-observed,compiled,0xffffffffa000532c,call   0xffffffff8144e1b0,bpf_per_cpu_ptr,1,0,0
+need_active_balance,repeat-01,compiled-observed,compiled,0xffffffffa0005371,call   0xffffffff8144e1b0,bpf_per_cpu_ptr,1,0,0
+need_active_balance,repeat-01,compiled-observed,compiled,0xffffffffa000540d,call   0xffffffff8137f4d0,__ebpfos_native_loads_sched_use_asym_prio,1,0,0
+need_active_balance,repeat-01,compiled-observed,compiled,0xffffffffa0005673,call   0xffffffff8144e1b0,bpf_per_cpu_ptr,1,0,0
+need_active_balance,repeat-01,compiled-observed,compiled,0xffffffffa00056e1,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+need_active_balance,repeat-01,compiled-observed,compiled,0xffffffffa000571b,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+need_active_balance,repeat-01,compiled-plain,native,0xffffffff8134000f,call   ffffffff8133fd40 <sched_use_asym_prio>,sched_use_asym_prio,0,0,0
+need_active_balance,repeat-01,compiled-plain,native,0xffffffff8134004a,call   ffffffff8133fd40 <sched_use_asym_prio>,sched_use_asym_prio,0,0,0
+need_active_balance,repeat-01,compiled-plain,compiled,0xffffffffa0001b2f,call   0xffffffff8137f4d0,__ebpfos_native_loads_sched_use_asym_prio,1,0,0
+need_active_balance,repeat-01,compiled-plain,compiled,0xffffffffa0001ba0,call   0xffffffff8144e1b0,bpf_per_cpu_ptr,1,0,0
+need_active_balance,repeat-01,compiled-plain,compiled,0xffffffffa0001be5,call   0xffffffff8144e1b0,bpf_per_cpu_ptr,1,0,0
+need_active_balance,repeat-01,compiled-plain,compiled,0xffffffffa0001c81,call   0xffffffff8137f4d0,__ebpfos_native_loads_sched_use_asym_prio,1,0,0
+need_active_balance,repeat-01,compiled-plain,compiled,0xffffffffa0001ee7,call   0xffffffff8144e1b0,bpf_per_cpu_ptr,1,0,0
+need_active_balance,repeat-01,compiled-plain,compiled,0xffffffffa0001f55,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+need_active_balance,repeat-01,compiled-plain,compiled,0xffffffffa0001f8f,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+inode_update_time,repeat-00,compiled-observed,native,0xffffffff8125d213,call   ffffffff8125d0e0 <current_time>,current_time,0,0,0
+inode_update_time,repeat-00,compiled-observed,native,0xffffffff8125d247,jmp    ffffffff8125d2ff <inode_update_time+0x11f>,0xffffffff8125d2ff,0,0,0
+inode_update_time,repeat-00,compiled-observed,native,0xffffffff8125d261,call   ffffffff8125d330 <inode_set_ctime_current>,inode_set_ctime_current,0,0,0
+inode_update_time,repeat-00,compiled-observed,native,0xffffffff8125d2d6,call   ffffffff8125d480 <inode_maybe_inc_iversion>,inode_maybe_inc_iversion,0,0,0
+inode_update_time,repeat-00,compiled-observed,compiled,0xffffffffa00020fc,call   0xffffffff8134d120,__ebpfos_native_result_current_time,1,0,0
+inode_update_time,repeat-00,compiled-observed,compiled,0xffffffffa0002179,call   0xffffffff8134d13b,__ebpfos_native_result_inode_set_ctime_current,1,0,0
+inode_update_time,repeat-00,compiled-observed,compiled,0xffffffffa0002276,jmp    0xffffffffa0002340,0xffffffffa0002340,0,0,0
+inode_update_time,repeat-00,compiled-observed,compiled,0xffffffffa00022ff,call   0xffffffff8125d480,inode_maybe_inc_iversion,1,0,0
+inode_update_time,repeat-00,compiled-plain,native,0xffffffff8125d213,call   ffffffff8125d0e0 <current_time>,current_time,0,0,0
+inode_update_time,repeat-00,compiled-plain,native,0xffffffff8125d247,jmp    ffffffff8125d2ff <inode_update_time+0x11f>,0xffffffff8125d2ff,0,0,0
+inode_update_time,repeat-00,compiled-plain,native,0xffffffff8125d261,call   ffffffff8125d330 <inode_set_ctime_current>,inode_set_ctime_current,0,0,0
+inode_update_time,repeat-00,compiled-plain,native,0xffffffff8125d2d6,call   ffffffff8125d480 <inode_maybe_inc_iversion>,inode_maybe_inc_iversion,0,0,0
+inode_update_time,repeat-00,compiled-plain,compiled,0xffffffffa0000b04,call   0xffffffff8134d120,__ebpfos_native_result_current_time,1,0,0
+inode_update_time,repeat-00,compiled-plain,compiled,0xffffffffa0000b81,call   0xffffffff8134d13b,__ebpfos_native_result_inode_set_ctime_current,1,0,0
+inode_update_time,repeat-00,compiled-plain,compiled,0xffffffffa0000c7e,jmp    0xffffffffa0000d48,0xffffffffa0000d48,0,0,0
+inode_update_time,repeat-00,compiled-plain,compiled,0xffffffffa0000d07,call   0xffffffff8125d480,inode_maybe_inc_iversion,1,0,0
+inode_update_time,repeat-01,compiled-observed,native,0xffffffff8125d213,call   ffffffff8125d0e0 <current_time>,current_time,0,0,0
+inode_update_time,repeat-01,compiled-observed,native,0xffffffff8125d247,jmp    ffffffff8125d2ff <inode_update_time+0x11f>,0xffffffff8125d2ff,0,0,0
+inode_update_time,repeat-01,compiled-observed,native,0xffffffff8125d261,call   ffffffff8125d330 <inode_set_ctime_current>,inode_set_ctime_current,0,0,0
+inode_update_time,repeat-01,compiled-observed,native,0xffffffff8125d2d6,call   ffffffff8125d480 <inode_maybe_inc_iversion>,inode_maybe_inc_iversion,0,0,0
+inode_update_time,repeat-01,compiled-observed,compiled,0xffffffffa0002108,call   0xffffffff8134d120,__ebpfos_native_result_current_time,1,0,0
+inode_update_time,repeat-01,compiled-observed,compiled,0xffffffffa0002185,call   0xffffffff8134d13b,__ebpfos_native_result_inode_set_ctime_current,1,0,0
+inode_update_time,repeat-01,compiled-observed,compiled,0xffffffffa0002282,jmp    0xffffffffa000234c,0xffffffffa000234c,0,0,0
+inode_update_time,repeat-01,compiled-observed,compiled,0xffffffffa000230b,call   0xffffffff8125d480,inode_maybe_inc_iversion,1,0,0
+inode_update_time,repeat-01,compiled-plain,native,0xffffffff8125d213,call   ffffffff8125d0e0 <current_time>,current_time,0,0,0
+inode_update_time,repeat-01,compiled-plain,native,0xffffffff8125d247,jmp    ffffffff8125d2ff <inode_update_time+0x11f>,0xffffffff8125d2ff,0,0,0
+inode_update_time,repeat-01,compiled-plain,native,0xffffffff8125d261,call   ffffffff8125d330 <inode_set_ctime_current>,inode_set_ctime_current,0,0,0
+inode_update_time,repeat-01,compiled-plain,native,0xffffffff8125d2d6,call   ffffffff8125d480 <inode_maybe_inc_iversion>,inode_maybe_inc_iversion,0,0,0
+inode_update_time,repeat-01,compiled-plain,compiled,0xffffffffa0000b48,call   0xffffffff8134d120,__ebpfos_native_result_current_time,1,0,0
+inode_update_time,repeat-01,compiled-plain,compiled,0xffffffffa0000bc5,call   0xffffffff8134d13b,__ebpfos_native_result_inode_set_ctime_current,1,0,0
+inode_update_time,repeat-01,compiled-plain,compiled,0xffffffffa0000cc2,jmp    0xffffffffa0000d8c,0xffffffffa0000d8c,0,0,0
+inode_update_time,repeat-01,compiled-plain,compiled,0xffffffffa0000d4b,call   0xffffffff8125d480,inode_maybe_inc_iversion,1,0,0
+arch_align_stack,repeat-00,compiled-observed,native,0xffffffff813da508,call   ffffffff8153c570 <get_random_u16>,get_random_u16,0,0,0
+arch_align_stack,repeat-00,compiled-observed,compiled,0xffffffffa00001b1,call   0xffffffff8153c570,get_random_u16,1,0,0
+arch_align_stack,repeat-00,compiled-plain,native,0xffffffff813da508,call   ffffffff8153c570 <get_random_u16>,get_random_u16,0,0,0
+arch_align_stack,repeat-00,compiled-plain,compiled,0xffffffffa0000241,call   0xffffffff8153c570,get_random_u16,1,0,0
+arch_align_stack,repeat-01,compiled-observed,native,0xffffffff813da508,call   ffffffff8153c570 <get_random_u16>,get_random_u16,0,0,0
+arch_align_stack,repeat-01,compiled-observed,compiled,0xffffffffa0000231,call   0xffffffff8153c570,get_random_u16,1,0,0
+arch_align_stack,repeat-01,compiled-plain,native,0xffffffff813da508,call   ffffffff8153c570 <get_random_u16>,get_random_u16,0,0,0
+arch_align_stack,repeat-01,compiled-plain,compiled,0xffffffffa0000249,call   0xffffffff8153c570,get_random_u16,1,0,0
+dput,repeat-00,compiled-observed,native,0xffffffff8124d459,call   ffffffff81254b60 <fast_dput>,fast_dput,0,0,0
+dput,repeat-00,compiled-observed,native,0xffffffff8124d471,jmp    ffffffff812594a0 <finish_dput>,finish_dput,0,0,0
+dput,repeat-00,compiled-observed,native,0xffffffff8124d476,call   ffffffff81202120 <preempt_schedule_thunk>,preempt_schedule_thunk,0,0,0
+dput,repeat-00,compiled-observed,compiled,0xffffffffa000105a,call   0xffffffff81254b60,fast_dput,1,0,0
+dput,repeat-00,compiled-observed,compiled,0xffffffffa0001096,call   0xffffffff81202120,preempt_schedule_thunk,1,0,0
+dput,repeat-00,compiled-observed,compiled,0xffffffffa00010a0,call   0xffffffff812594a0,finish_dput,1,0,0
+dput,repeat-00,compiled-plain,native,0xffffffff8124d459,call   ffffffff81254b60 <fast_dput>,fast_dput,0,0,0
+dput,repeat-00,compiled-plain,native,0xffffffff8124d471,jmp    ffffffff812594a0 <finish_dput>,finish_dput,0,0,0
+dput,repeat-00,compiled-plain,native,0xffffffff8124d476,call   ffffffff81202120 <preempt_schedule_thunk>,preempt_schedule_thunk,0,0,0
+dput,repeat-00,compiled-plain,compiled,0xffffffffa00000d6,call   0xffffffff81254b60,fast_dput,1,0,0
+dput,repeat-00,compiled-plain,compiled,0xffffffffa0000112,call   0xffffffff81202120,preempt_schedule_thunk,1,0,0
+dput,repeat-00,compiled-plain,compiled,0xffffffffa000011c,call   0xffffffff812594a0,finish_dput,1,0,0
+dput,repeat-01,compiled-observed,native,0xffffffff8124d459,call   ffffffff81254b60 <fast_dput>,fast_dput,0,0,0
+dput,repeat-01,compiled-observed,native,0xffffffff8124d471,jmp    ffffffff812594a0 <finish_dput>,finish_dput,0,0,0
+dput,repeat-01,compiled-observed,native,0xffffffff8124d476,call   ffffffff81202120 <preempt_schedule_thunk>,preempt_schedule_thunk,0,0,0
+dput,repeat-01,compiled-observed,compiled,0xffffffffa000104e,call   0xffffffff81254b60,fast_dput,1,0,0
+dput,repeat-01,compiled-observed,compiled,0xffffffffa000108a,call   0xffffffff81202120,preempt_schedule_thunk,1,0,0
+dput,repeat-01,compiled-observed,compiled,0xffffffffa0001094,call   0xffffffff812594a0,finish_dput,1,0,0
+dput,repeat-01,compiled-plain,native,0xffffffff8124d459,call   ffffffff81254b60 <fast_dput>,fast_dput,0,0,0
+dput,repeat-01,compiled-plain,native,0xffffffff8124d471,jmp    ffffffff812594a0 <finish_dput>,finish_dput,0,0,0
+dput,repeat-01,compiled-plain,native,0xffffffff8124d476,call   ffffffff81202120 <preempt_schedule_thunk>,preempt_schedule_thunk,0,0,0
+dput,repeat-01,compiled-plain,compiled,0xffffffffa00000e6,call   0xffffffff81254b60,fast_dput,1,0,0
+dput,repeat-01,compiled-plain,compiled,0xffffffffa0000122,call   0xffffffff81202120,preempt_schedule_thunk,1,0,0
+dput,repeat-01,compiled-plain,compiled,0xffffffffa000012c,call   0xffffffff812594a0,finish_dput,1,0,0
+kernfs_activate_one,repeat-00,compiled-observed,native,0xffffffff812e17b8,call   ffffffff8125ad30 <kernfs_active>,kernfs_active,0,0,0
+kernfs_activate_one,repeat-00,compiled-observed,native,0xffffffff812e17d8,call   ffffffff81202120 <preempt_schedule_thunk>,preempt_schedule_thunk,0,0,0
+kernfs_activate_one,repeat-00,compiled-observed,compiled,0xffffffffa000425a,call   0xffffffff81202120,preempt_schedule_thunk,1,0,0
+kernfs_activate_one,repeat-00,compiled-observed,compiled,0xffffffffa0004271,call   0xffffffff8125ad30,kernfs_active,1,0,0
+kernfs_activate_one,repeat-00,compiled-plain,native,0xffffffff812e17b8,call   ffffffff8125ad30 <kernfs_active>,kernfs_active,0,0,0
+kernfs_activate_one,repeat-00,compiled-plain,native,0xffffffff812e17d8,call   ffffffff81202120 <preempt_schedule_thunk>,preempt_schedule_thunk,0,0,0
+kernfs_activate_one,repeat-00,compiled-plain,compiled,0xffffffffa000164a,call   0xffffffff81202120,preempt_schedule_thunk,1,0,0
+kernfs_activate_one,repeat-00,compiled-plain,compiled,0xffffffffa0001661,call   0xffffffff8125ad30,kernfs_active,1,0,0
+kernfs_activate_one,repeat-01,compiled-observed,native,0xffffffff812e17b8,call   ffffffff8125ad30 <kernfs_active>,kernfs_active,0,0,0
+kernfs_activate_one,repeat-01,compiled-observed,native,0xffffffff812e17d8,call   ffffffff81202120 <preempt_schedule_thunk>,preempt_schedule_thunk,0,0,0
+kernfs_activate_one,repeat-01,compiled-observed,compiled,0xffffffffa0004326,call   0xffffffff81202120,preempt_schedule_thunk,1,0,0
+kernfs_activate_one,repeat-01,compiled-observed,compiled,0xffffffffa000433d,call   0xffffffff8125ad30,kernfs_active,1,0,0
+kernfs_activate_one,repeat-01,compiled-plain,native,0xffffffff812e17b8,call   ffffffff8125ad30 <kernfs_active>,kernfs_active,0,0,0
+kernfs_activate_one,repeat-01,compiled-plain,native,0xffffffff812e17d8,call   ffffffff81202120 <preempt_schedule_thunk>,preempt_schedule_thunk,0,0,0
+kernfs_activate_one,repeat-01,compiled-plain,compiled,0xffffffffa0001646,call   0xffffffff81202120,preempt_schedule_thunk,1,0,0
+kernfs_activate_one,repeat-01,compiled-plain,compiled,0xffffffffa000165d,call   0xffffffff8125ad30,kernfs_active,1,0,0
+uprobe_munmap,repeat-00,compiled-observed,native,0xffffffff812528a2,call   ffffffff81252da0 <vma_has_uprobes>,vma_has_uprobes,0,0,0
+uprobe_munmap,repeat-00,compiled-observed,compiled,0xffffffffa0007522,call   0xffffffff81252da0,vma_has_uprobes,1,0,0
+uprobe_munmap,repeat-00,compiled-plain,native,0xffffffff812528a2,call   ffffffff81252da0 <vma_has_uprobes>,vma_has_uprobes,0,0,0
+uprobe_munmap,repeat-00,compiled-plain,compiled,0xffffffffa0002aa6,call   0xffffffff81252da0,vma_has_uprobes,1,0,0
+uprobe_munmap,repeat-01,compiled-observed,native,0xffffffff812528a2,call   ffffffff81252da0 <vma_has_uprobes>,vma_has_uprobes,0,0,0
+uprobe_munmap,repeat-01,compiled-observed,compiled,0xffffffffa000751a,call   0xffffffff81252da0,vma_has_uprobes,1,0,0
+uprobe_munmap,repeat-01,compiled-plain,native,0xffffffff812528a2,call   ffffffff81252da0 <vma_has_uprobes>,vma_has_uprobes,0,0,0
+uprobe_munmap,repeat-01,compiled-plain,compiled,0xffffffffa0002ad6,call   0xffffffff81252da0,vma_has_uprobes,1,0,0
+io_serial_in,repeat-00,compiled-observed,compiled,0xffffffffa000335a,call   0xffffffff81628cb0,__inb,1,0,0
+io_serial_in,repeat-00,compiled-plain,compiled,0xffffffffa00011ca,call   0xffffffff81628cb0,__inb,1,0,0
+io_serial_in,repeat-01,compiled-observed,compiled,0xffffffffa000335e,call   0xffffffff81628cb0,__inb,1,0,0
+io_serial_in,repeat-01,compiled-plain,compiled,0xffffffffa0001212,call   0xffffffff81628cb0,__inb,1,0,0
