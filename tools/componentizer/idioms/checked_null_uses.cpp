@@ -235,6 +235,40 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       sunk[&function]=sinkSingleUseAddresses(function);
       sunkTotal+=sunk[&function];
     }
+    // A bulk operation consumes its addresses before later scalar uses do.
+    // In particular, a guard at the first GEP must not follow an unguarded
+    // leading memset. Zero bytes consume neither address, including NULL.
+    // Keep dynamic zero-length operations on their original no-access path;
+    // only the positive-length path needs the ordinary pointer guards below.
+    DenseMap<Function *,unsigned> lengthGuards;
+    unsigned lengthGuardTotal=0;
+    SmallVector<AnyMemIntrinsic *,16> memory;
+    for (Function &function:module)for (Instruction &instruction:instructions(function))
+      if(auto *operation=dyn_cast<AnyMemIntrinsic>(&instruction))memory.push_back(operation);
+    for(auto *operation:memory) {
+      Value *length=operation->getLength();
+      if(isa<ConstantInt>(length))continue;
+      DominatorTree tree(*operation->getFunction());
+      if(!tree.isReachableFromEntry(operation->getParent()) ||
+          unreachableByConstantBranch(*operation,tree))continue;
+      auto needsGuard=[&](Value *pointer) {
+        return !pointer->getType()->getPointerAddressSpace() &&
+            !sourceNonnull(pointer,*operation,tree);
+      };
+      bool required=needsGuard(operation->getRawDest());
+      if(auto *transfer=dyn_cast<AnyMemTransferInst>(operation))
+        required|=needsGuard(transfer->getRawSource());
+      if(!required || isKnownNonZero(length,module.getDataLayout(),0,nullptr,operation,&tree))continue;
+      if(isa<UndefValue>(length)) {
+        module.getContext().emitError("checked NULL use: undefined memory length requires a defined source operand");
+        continue;
+      }
+      IRBuilder<> before(operation);
+      auto *positive=before.CreateICmpNE(length,ConstantInt::get(length->getType(),0),"memory.nonempty");
+      auto *end=SplitBlockAndInsertIfThen(positive,operation,false);
+      operation->moveBefore(end);
+      ++lengthGuards[operation->getFunction()];++lengthGuardTotal;
+    }
     struct RequiredUse { Instruction *instruction;Value *pointer;bool contract=false; };
     SmallVector<RequiredUse,32> uses;
     for (Function &function:module)for (Instruction &instruction:instructions(function)) {
@@ -255,6 +289,13 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
         for (Value *operand:operation->operands())
           if (auto *cast=dyn_cast<PtrToIntInst>(operand))
             uses.push_back({operation,cast->getPointerOperand()});
+      } else if(auto *operation=dyn_cast<AnyMemIntrinsic>(&instruction)) {
+        auto *length=dyn_cast<ConstantInt>(operation->getLength());
+        if(!length || !length->isZero()) {
+          uses.push_back({operation,operation->getRawDest()});
+          if(auto *transfer=dyn_cast<AnyMemTransferInst>(operation))
+            uses.push_back({operation,transfer->getRawSource()});
+        }
       } else if (auto *call=dyn_cast<CallBase>(&instruction))
         for (unsigned index=0;index<call->arg_size();++index) {
           Value *actual=call->getArgOperand(index);
@@ -385,6 +426,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
     for (Function &function:module)if (!function.isDeclaration()) {
       unsigned checks=inserted.lookup(&function);
       functions.push_back(json::Object{{"function",function.getName()},
+          {"memory_length_guards",lengthGuards.lookup(&function)},
           {"sunk_address_computations",sunk.lookup(&function)},
           {"address_dependencies",addressDependencies.lookup(&function)},
           {"inserted_checks",checks},{"proven_nonnull_uses",proven.lookup(&function)},
@@ -392,17 +434,18 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
           {"argument_checks_before_scopes",scopeGuards.lookup(&function)},
           {"iterator_failure_releases",releases.lookup(&function)},
           {"unresolved_iterator_failures",unresolved.lookup(&function)},
-          {"added_ir_comparisons",comparisons.lookup(&function)},
-          {"added_ir_conditional_branches",checks},
+          {"added_ir_comparisons",comparisons.lookup(&function)+lengthGuards.lookup(&function)},
+          {"added_ir_conditional_branches",checks+lengthGuards.lookup(&function)},
           {"added_ir_terminal_calls",checks},{"runtime_cycles",nullptr}});
     }
     outs()<<json::Value(json::Object{{"checked_null_uses",count},
+        {"memory_length_guards",lengthGuardTotal},
         {"iterator_failure_releases",releaseTotal},
         {"unresolved_iterator_failures",unresolvedTotal},
         {"sunk_address_computations",sunkTotal},
         {"address_dependencies",dependencyTotal},
         {"null_contract_conflicts",conflicts},{"functions",std::move(functions)}})<<'\n';
-    return count || sunkTotal || dependencyTotal ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    return count || lengthGuardTotal || sunkTotal || dependencyTotal ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 }

@@ -1,0 +1,13 @@
+function,before_NULL_guards,after_NULL_guards,after_length_guards
+bulk_atomic,0,1,0
+bulk_copy,0,2,0
+bulk_dynamic,0,2,1
+bulk_dynamic_null,0,1,1
+bulk_guarded,0,0,0
+bulk_inline,0,2,0
+bulk_move,0,1,0
+bulk_null,0,1,0
+bulk_set,0,1,0
+bulk_stack,0,0,0
+bulk_then_scalar,1,1,0
+bulk_zero,0,0,0

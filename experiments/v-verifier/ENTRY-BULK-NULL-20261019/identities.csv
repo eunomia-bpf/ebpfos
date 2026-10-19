@@ -1,0 +1,17 @@
+role,path,sha256
+frozen source pin,git,aa461de22433e9036387d0b9db06966cc99749fc
+tested product or binary,/workspaces/repository/tools/componentizer/idioms/checked_null_uses.cpp,d55de6680deb8650508fb856352cfcb18d05bad10b6219fbcf49a564bbe96c76
+tested product or binary,/workspaces/repository/tools/componentizer/idioms/test_checked_null_memory.py,70e73f9acacc173d9726dce3204749aa81aa8baca00c13f22d4a37c1eb13cecd
+tested product or binary,/workspaces/repository/.build/v-entry-bulk-null-20261019/null-checks.so,cb5de922c0613492dede064042cc2d6f9b5f36f376e327c526339ed88cc0a8d7
+tested product or binary,/workspaces/repository/.build/v-entry-bulk-null-20261019/null-checks-after.so,a7c664ba46f845aa3280b2c1b6465146fadcde28f2092b1493730ca3e01a7d52
+tested product or binary,/workspaces/repository/.build/v-entry-bulk-null-20261019/extended-workload/bpf-admission,65e64ac3d58742d47a33e1db01537971abdd27609c4fda2e6a39ce48191085a3
+tested product or binary,/workspaces/repository/.build/v-entry-bulk-null-20261019/workload.sh,b8d670bbbff7f9396aeed14a465bdd5030ce3b72d68070d2ba886e38d3d147a4
+borrowed canonical input,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+borrowed canonical input,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+borrowed canonical input,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562
+pipeline manifest,/workspaces/repository/results/v-entry-bulk-null-20261019/pipeline/source-selection.json.gz,f330aaadb8e7321a574def628bad18ff44b62dba754ee56401446d7fd034a098
+pipeline manifest,/workspaces/repository/results/v-entry-bulk-null-20261019/pipeline/verified.json.gz,80195cfacbdaec2a6e6c0cfa573dbc9e45b5c5fb2554daeff7ec2e9b4d5195c5
+pipeline manifest,/workspaces/repository/results/v-entry-bulk-null-20261019/pipeline/prepared.json.gz,f2a324967feec797eeb0acac21c8adfcb69e7bcff9c09a2e2a44e6fda8e36b29
+after manifest,/workspaces/repository/results/v-entry-bulk-null-20261019/after/source-selection.json.gz,d1e521f90e7b2bc874028b8b10ac1e606b49919b210bef46392752fef2560367
+after manifest,/workspaces/repository/results/v-entry-bulk-null-20261019/after/verified.json.gz,0ff1cc6b7be91f0706956432a34295767aa032a99c68d6b84ca531c61086dffc
+after manifest,/workspaces/repository/results/v-entry-bulk-null-20261019/after/prepared.json.gz,e1d5911c5a012e5bb6a8a65aa85b3b339dcff6c71fa3772da259b7928a5c972f

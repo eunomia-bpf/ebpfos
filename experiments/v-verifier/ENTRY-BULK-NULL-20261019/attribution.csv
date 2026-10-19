@@ -1,0 +1,6 @@
+function,mechanism,new_complete_admission,new_link_in_run,compiled_calls,individual_differential
+bpf_mark_reg_not_init,apply previously landed entry ABI proof,0,1,9216,not measured
+nsfs_get_root,bulk NULL guard,1,1,0,not measured
+pidfs_get_root,bulk NULL guard,1,1,0,not measured
+range_tree_init,bulk NULL guard,1,1,0,not measured
+set_loop_callback_state,apply previously landed entry ABI proof,0,1,0,not measured

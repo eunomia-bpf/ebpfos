@@ -1,0 +1,4 @@
+run,result,raw
+initial compiler control,P seed terminal descriptor differs from actual image; repeated on current WK seed,memory-controls/guards.log.gz
+file-handle workloads in both compiler arms,native name_to_handle_at returns ENOSYS; canonical CONFIG_FHANDLE is disabled; no execution credit,after/runtime-filehandles-unavailable/native/workload-0.log.gz
+successful public BPF workload,9216 compiled core calls;0 new NULL-rule entry calls; workload differential only,after/runtime/compiled/call-counts.csv.gz

@@ -1,0 +1,8 @@
+group,passed
+bulk intrinsic cases including undefined lengths,14
+existing NULL controls,26
+existing scope controls,5
+existing iterator controls,8
+existing undefined refusals,6
+existing unobserved controls,2
+repeat insertion count,0

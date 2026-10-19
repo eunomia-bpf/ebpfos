@@ -1561,3 +1561,5 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 The [native observer/direct-entry coexistence lesson](lessons/observer-occupies-direct-entry.md) retains the October17 WK switch refusals and unchanged-image lifecycle repair;the call-span analysis and adjacent CSVs preserve all failed and corrected attempts.
 
 - [Userspace kernel-log input policy](lessons/devkmsg-native-input-policy.md) — Native `/dev/kmsg` rewrites a zero userspace facility to LOG_USER and rate-limits records by default; preserve failed native controls before comparing compiled behavior.
+
+- [Bulk-memory NULL guards must precede the operation](lessons/bulk-memory-null-guard-order.md) — Leading intrinsics escaped later scalar checks;dynamic zero-byte operations must preserve their no-access path.

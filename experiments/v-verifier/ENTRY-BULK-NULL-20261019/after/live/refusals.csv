@@ -1,0 +1,183 @@
+function,reason,stage,errno,applied,candidate,preparation_reason,preparation_stage
+tracing_open_generic,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+pe_prog_convert_ctx_access,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+__bpf_trace_xdp_exception,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_xdp_bulk_tx,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+bpf_jit_binary_pack_hdr,not_verified_current_image,catalog,-2,False,0,native-entry: replacement_result_not_scalar_or_void,emit
+bpf_jit_get_prog_name,not_verified_current_image,catalog,-2,False,0,native-entry: replacement_result_not_scalar_or_void,emit
+bpf_explored_state,not_verified_current_image,catalog,-2,False,0,native-entry: replacement_result_not_scalar_or_void,emit
+bpf_find_containing_subprog,not_verified_current_image,catalog,-2,False,0,emit: source_prototype_layout,emit
+bpf_prog_get_target_btf,not_verified_current_image,catalog,-2,False,0,native-entry: replacement_result_not_scalar_or_void,emit
+bpf_prog_get_assoc_struct_ops,not_verified_current_image,catalog,-2,False,0,native-entry: replacement_result_not_scalar_or_void,emit
+ebpfos_binding_prog,not_verified_current_image,catalog,-2,False,0,native-entry: replacement_result_not_scalar_or_void,emit
+perf_get_event,not_verified_current_image,catalog,-2,False,0,native-entry: replacement_result_not_scalar_or_void,emit
+__bpf_trace_file_check_and_advance_wb_err,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+shmem_writeout,not_verified_current_image,catalog,-2,False,0,emit: logical_argument_layout,emit
+backing_file_user_path,not_verified_current_image,catalog,-2,False,0,native-entry: replacement_result_not_scalar_or_void,emit
+get_pipe_info,not_verified_current_image,catalog,-2,False,0,native-entry: replacement_result_not_scalar_or_void,emit
+pidfd_pid,not_verified_current_image,catalog,-2,False,0,native-entry: replacement_result_not_scalar_or_void,emit
+tgid_pidfd_to_pid,not_verified_current_image,catalog,-2,False,0,native-entry: replacement_result_not_scalar_or_void,emit
+ptm_unix98_lookup,not_verified_current_image,catalog,-2,False,0,native-entry: replacement_result_not_scalar_or_void,emit
+bpf_prog_mark_insn_arrays_ready,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'bpf_insn_array_ready' [109] section: -2,admission
+map_set_for_each_callback_args,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'tnum_const' [49] section: -2,admission
+init_func_state,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'tnum_const' [163] section: -2,admission
+coerce_subreg_to_size_sx,not_verified_current_image,catalog,-2,False,0,"/workspaces/repository/kernel/kernel/bpf/verifier.c:6434:17: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:6479:18: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported",codegen
+coerce_reg_to_size_sx,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'tnum_const' [42] section: -2,admission
+zext_32_to_64,not_verified_current_image,catalog,-2,False,0,/workspaces/repository/kernel/kernel/bpf/verifier.c:6308:17: in function zext_32_to_64 void (ptr): only small returns supported,codegen
+regs_refine_cond_op,not_verified_current_image,catalog,-2,False,0,"/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17340:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17337:17: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17337:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17338:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17323:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17320:16: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17320:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17321:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17258:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:23: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:51: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17246:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17247:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported",codegen
+set_timer_callback_state,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'tnum_const' [48] section: -2,admission
+set_user_ringbuf_callback_state,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'tnum_const' [164] section: -2,admission
+set_task_work_schedule_callback_state,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'tnum_const' [48] section: -2,admission
+__reg_deduce_bounds,not_verified_current_image,catalog,-2,False,0,/workspaces/repository/kernel/kernel/bpf/verifier.c:2327:18: in function __reg_deduce_bounds void (ptr): only small returns supported,codegen
+__update_reg32_bounds,not_verified_current_image,catalog,-2,False,0,/workspaces/repository/kernel/kernel/bpf/verifier.c:1952:26: in function __update_reg32_bounds void (ptr): only small returns supported,codegen
+generic_setlease,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+shmem_file_open,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'generic_file_open' [731] section: -2,admission
+memfd_get_seals,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'shmem_mapping' [115] section: -2,admission
+memfd_check_seals_mmap,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'shmem_mapping' [118] section: -2,admission
+do_truncate,not_verified_current_image,catalog,-2,False,0,"arg#2 pointer type STRUCT iattr must point to scalar, or struct with scalar",admission
+__check_sticky,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'make_vfsuid' [441] section: -2,admission
+generic_permission,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'make_vfsuid' [213] section: -2,admission
+vfs_symlink,not_verified_current_image,catalog,-2,False,0,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in vfs_symlink: i32 (ptr, ptr, ptr, ptr) line=5657
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",types
+may_create_dentry,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'from_vfsuid' [470] section: -2,admission
+mode_strip_sgid,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'make_vfsgid' [215] section: -2,admission
+in_group_or_capable,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [127] section: -2,admission
+setattr_should_drop_sgid,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,admission
+offset_dir_llseek,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'vfs_setpos' [133] section: -2,admission
+zstd_reset_dstream,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2,admission
+pts_unix98_lookup,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'devpts_get_priv' [138] section: -2,admission
+init_irq_alloc_info,not_verified_current_image,catalog,-2,False,0,pointer store: field authority missing for func#1 type=61856 off=64 size=8,admission
+copy_irq_alloc_info,not_verified_current_image,catalog,-2,False,0,pointer store: field authority missing for func#1 type=61856 off=64 size=8,admission
+__unwind_start,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern '__kernel_text_address' [501] section: -2,admission
+ioapic_set_alloc_attr,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'init_irq_alloc_info' [42] section: -2,admission
+__find_resource_space,not_verified_current_image,catalog,-2,False,0,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in __find_resource_space: i64 (ptr, ptr, ptr, i64, i64) line=761
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":10,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":9,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",types
+groups_alloc,not_verified_current_image,catalog,-2,False,0,R0 invalid mem access 'scalar_or_null',admission
+up_read,not_verified_current_image,catalog,-2,False,0,R1 invalid mem access 'trusted_ptr_or_null_',admission
+downgrade_write,not_verified_current_image,catalog,-2,False,0,R1 invalid mem access 'trusted_ptr_or_null_',admission
+down_read_killable,not_verified_current_image,catalog,-2,False,0,R1 invalid mem access 'trusted_ptr_or_null_',admission
+down_read_interruptible,not_verified_current_image,catalog,-2,False,0,R1 invalid mem access 'trusted_ptr_or_null_',admission
+down_read,not_verified_current_image,catalog,-2,False,0,R1 invalid mem access 'trusted_ptr_or_null_',admission
+irq_alloc_matrix,not_verified_current_image,catalog,-2,False,0,"R2 pointer arithmetic on scalar_or_null prohibited, null-check it first",admission
+dma_common_contiguous_remap,not_verified_current_image,catalog,-2,False,0,"R4 pointer arithmetic on scalar_or_null prohibited, null-check it first",admission
+unwind_deferred_init,not_verified_current_image,catalog,-2,False,0,access beyond the end of member bit (mend:28) in struct unwind_work with off 24 size 8,admission
+fwnode_graph_parse_endpoint,not_verified_current_image,catalog,-2,False,0,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in fwnode_graph_parse_endpoint: i32 (ptr, ptr) line=1345
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":2,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":4,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",types
+trace_parser_get_init,not_verified_current_image,catalog,-2,False,0,access beyond the end of member idx (mend:20) in struct trace_parser with off 16 size 8,admission
+dynevent_arg_init,not_verified_current_image,catalog,-2,False,0,access beyond the end of member separator (mend:9) in struct dynevent_arg with off 8 size 8,admission
+dynevent_arg_pair_init,not_verified_current_image,catalog,-2,False,0,access beyond the end of member operator (mend:17) in struct dynevent_arg_pair with off 16 size 8,admission
+make_file_dynptr,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'freader_init_from_file' [156] section: -2,admission
+bpf_dynptr_set_null,not_verified_current_image,catalog,-2,False,0,access beyond the end of member size (mend:12) in struct bpf_dynptr_kern with off 8 size 8,admission
+__bpf_stream_push_str,not_verified_current_image,catalog,-2,False,0,R7 invalid mem access 'scalar_or_null',admission
+bpf_compute_postorder,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'bpf_insn_successors' [299] section: -2,admission
+compat_set_desc_from_vma,not_verified_current_image,catalog,-2,False,0,entry not prepared,admission
+lruvec_init,not_verified_current_image,catalog,-2,False,0,entry not prepared,admission
+lock_mm_and_find_vma,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'find_vma' [300] section: -2,admission
+find_extend_vma_locked,not_verified_current_image,catalog,-2,False,0,R7 invalid mem access 'scalar_or_null',admission
+kmem_cache_prefill_sheaf,not_verified_current_image,catalog,-2,False,0,R1 invalid mem access 'scalar_or_null',admission
+cdev_init,not_verified_current_image,catalog,-2,False,0,access beyond the end of member dev (mend:100) in struct cdev with off 96 size 8,admission
+init_once,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+inode_init_once,not_verified_current_image,catalog,-2,False,0,"{""bindings"":[{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.38""},{""status"":""missing or ambiguous image VAR"",""symbol"":""__address_space_init_once.__key""}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""__address_space_init_once.__key""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/v-entry-bulk-null-20261019/after-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/v-entry-bulk-null-20261019/after/compile/78/constant-data.bc -o /workspaces/repository/.build/v-entry-bulk-null-20261019/after/compile/78/kernel-globals.bc
+ #0 0x00007a2a850fd3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007a2a850fb4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007a2a850fdb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007a2a83f07330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007a2a83f60b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007a2a83f0727e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007a2a83eea8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007a2a850550c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007a2a85054efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007a2a81a387aa (/workspaces/repository/.build/v-entry-bulk-null-20261019/after-tools/kernel-globals.so+0x307aa)
+#10 0x00007a2a85285261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000629e9f3f3a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000629e9f400411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007a2a83eec1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007a2a83eec28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000629e9f3ed705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",kernel-globals
+simple_xattr_alloc,not_verified_current_image,catalog,-2,False,0,R1 invalid mem access 'scalar_or_null',admission
+copy_mnt_idmap,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'kmemdup_array' [28] section: -2,admission
+proc_exe_link,not_verified_current_image,catalog,-2,False,0,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",admission
+__sg_alloc_table,not_verified_current_image,catalog,-2,False,0,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in __sg_alloc_table: ptr (i32, i32) line=324
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""preserved_scalar_store_widths"":4}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":7,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",types
+proc_fd_link,not_verified_current_image,catalog,-2,False,0,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",admission
+dup_iter,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'kmemdup_noprof' [42] section: -2,admission
+acpi_get_table_header,not_verified_current_image,catalog,-2,False,0,R0 invalid mem access 'scalar_or_null',admission
+tty_get_icount,not_verified_current_image,catalog,-2,False,0,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in tty_get_icount: i32 (ptr, ptr) line=2593
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":2,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":4,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",types
+tty_default_fops,not_verified_current_image,catalog,-2,False,0,access beyond the end of member fop_flags (mend:12) in struct file_operations with off 8 size 8,admission
+n_tty_inherit_ops,not_verified_current_image,catalog,-2,False,0,pointer store: stored value is not a BTF pointer,admission
+ldsem_down_read,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [298] section: -2,admission
+ldsem_up_read,not_verified_current_image,catalog,-2,False,0,R1 invalid mem access 'trusted_ptr_or_null_',admission
+ldsem_up_write,not_verified_current_image,catalog,-2,False,0,R1 invalid mem access 'trusted_ptr_or_null_',admission

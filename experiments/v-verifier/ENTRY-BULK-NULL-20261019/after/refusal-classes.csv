@@ -1,0 +1,13 @@
+category,functions
+source:missing_native_import,27
+source:emit,19
+source:pointer_provenance,15
+source:memory_bounds,7
+source:codegen,5
+source:indirect_target_set,5
+source:btf_prototype,3
+source:source-intake,2
+source:field_authority,2
+source:other,2
+source:unbound_native_storage,1
+source:btf_metadata,1
