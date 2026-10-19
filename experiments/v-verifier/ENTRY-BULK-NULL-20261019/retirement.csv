@@ -1,0 +1,3 @@
+root,regular_files,symlinks,logical_path_bytes,allocated_path_bytes,pushed_commit
+.build/v-entry-bulk-null-20261019,3772,146,237921418,247762944,20c0f128e5240a7b45f5f3e3ddca7da59dcba7eb
+results/v-entry-bulk-null-20261019,7116,0,289645928,316125184,20c0f128e5240a7b45f5f3e3ddca7da59dcba7eb

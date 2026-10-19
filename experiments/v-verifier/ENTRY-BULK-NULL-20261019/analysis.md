@@ -12,3 +12,5 @@ All12 successful before/after native/compiled workload windows have identical ou
 Regressions first:WK still has the same44 distinct V loss names,no new name;the previous source-replay recovery/remaining export refusal is retained. [Readback](regressions.csv). Raw:`results/v-entry-bulk-null-20261019/`. Canonical inputs borrowed;raw compressed. Hints stay paused(0/0/0 inferred/source/proposed). No kernel,verifier,budget,KOperation orper-CPU change.
 
 Landed `01cd741f3`. WK’s per-function linked table independently records all five names at3,693,with only the core verifier entry witnessed;[readback](headline-readback.csv). The regression CSV contains44 distinct names(the earlier prose count43 was stale).
+
+After01cd741f3/20c0f128e and all47 report artifacts matched origin/main,retired the completed owned build/raw roots: 10888 regular files,146 symlinks,563888128 allocated path bytes(not net free space). No active reader or canonical input removed;owned build roots0. [Retirement](retirement.csv),[pushed readback](retirement-readback.csv).
