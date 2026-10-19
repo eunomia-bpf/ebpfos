@@ -3,10 +3,10 @@
 [The CSV](scale-attribution.csv) places actual repeat costs beside decoded
 native/JIT instruction counts, checked reads/writes, NULL guards, native calls,
 loop checks and loop-state sizes. It selects up to three largest reported body
-differences within each of sixteen protocols, retaining both repeats and count
+differences within each of seventeen protocols, retaining both repeats and count
 ranges across both actual code copies per form. Smaller protocols retain zero
 or negative differences too. Prices are not combined across workloads, images
-or compiler versions; no faster copy is selected. All 66 rows equal their source
+or compiler versions; no faster copy is selected. All 72 rows equal their source
 repeat tables. [Readback](scale-attribution-readback.csv).
 
 Examples show both the additional work and its attribution limits. Times are
@@ -55,17 +55,17 @@ removed for an ablation. Whole-workload tables retain their separate probe-free
 native runs; these body differences are not a completed eBPF-kernel overhead.
 
 This reads existing real KVM results, with **zero new executions**. Totals stay
-140 boots/2,460 checked windows and 205/274 body comparisons. [The reader](scale_attribution.py)
+148 boots/2,724 checked windows and 208/274 body comparisons. [The reader](scale_attribution.py)
 and exact source tables are frozen in
-`results/u-overhead-identities-20261019/comparison-inputs.zip`, which passes CRC.
+`results/u-overhead-file-core-20261019/comparison-inputs.zip`, which passes CRC.
 No canonical whole IR, BTF or image is copied. Source annotations added: **0**.
 
-The [remaining-name table](scale-current-stops.csv) retains 308 recorded protocol
-and source outcomes for all 69 names lacking a body price: 59 never activate in
-these runs, six activate without completed samples and four have no common
+The [remaining-name table](scale-current-stops.csv) retains 298 recorded protocol
+and source outcomes for all 66 names lacking a body price: 55 never activate in
+these runs, six activate without completed samples and five have no common
 non-suspended class. Two of those four have separate suspended wall comparisons.
 These are recorded outcomes on the existing images, not a new compiler replay
 or an assertion that every earlier diagnostic is the latest compiler failure.
 Missing registered callees, native entry/layout constraints and absent matching
 inputs remain explicit. [The collector](scale_remaining.py) replays byte for byte;
-its exact source tables are `results/u-overhead-identities-20261019/comparison-inputs.zip`.
+its exact source tables are `results/u-overhead-file-core-20261019/comparison-inputs.zip`.

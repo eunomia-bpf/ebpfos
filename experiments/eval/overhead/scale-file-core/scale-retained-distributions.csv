@@ -1,0 +1,17 @@
+repeat,function,form,context_switched,retained,median_ns,p95_ns,p99_ns,min_ns,max_ns
+repeat-00,generic_file_rw_checks,compiled,0,28,40.0,100,330,30,330
+repeat-00,generic_file_rw_checks,native,0,24,30.0,30,230,20,230
+repeat-00,is_valid_gup_args,compiled,0,275,40,110,120,20,210
+repeat-00,is_valid_gup_args,native,0,277,30,150,190,20,560
+repeat-00,rw_verify_area,compiled,0,1317,30,140,170,20,780
+repeat-00,rw_verify_area,native,0,1396,30.0,90,130,20,910
+repeat-00,umount_check,compiled,0,10,95.0,490,490,60,490
+repeat-00,umount_check,native,0,9,100,110,110,50,110
+repeat-01,generic_file_rw_checks,compiled,0,29,40,50,520,30,520
+repeat-01,generic_file_rw_checks,native,0,24,30.0,40,680,20,680
+repeat-01,is_valid_gup_args,compiled,0,286,40.0,120,150,20,260
+repeat-01,is_valid_gup_args,native,0,313,40,120,120,20,140
+repeat-01,rw_verify_area,compiled,0,1347,30,140,160,20,670
+repeat-01,rw_verify_area,native,0,1396,30.0,110,130,20,220
+repeat-01,umount_check,compiled,0,15,110,160,160,70,160
+repeat-01,umount_check,native,0,13,70,120,120,50,120

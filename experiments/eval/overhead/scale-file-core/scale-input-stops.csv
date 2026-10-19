@@ -1,0 +1,5 @@
+function,preparation_status,preparation_stage,preparation_reason,load_errnos,cold_errnos,observer_errnos
+generic_file_rw_checks,emitted,,,,,
+rw_verify_area,emitted,,,,,
+umount_check,emitted,,,,,
+is_valid_gup_args,emitted,,,,,

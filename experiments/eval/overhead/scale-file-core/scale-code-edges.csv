@@ -1,0 +1,9 @@
+function,repeat,arm,form,address,instruction,target,native_boundary,loop_check,outlined_loop_group
+rw_verify_area,repeat-00,compiled-observed,compiled,0xffffffffa000139b,call   0xffffffffa0001518,__ebpfos_read_64_a8,0,0,0
+rw_verify_area,repeat-00,compiled-plain,compiled,0xffffffffa000090b,call   0xffffffffa00000ec,__ebpfos_read_64_a8,0,0,0
+rw_verify_area,repeat-01,compiled-observed,compiled,0xffffffffa0001393,call   0xffffffffa0001510,__ebpfos_read_64_a8,0,0,0
+rw_verify_area,repeat-01,compiled-plain,compiled,0xffffffffa000090f,call   0xffffffffa00000cc,__ebpfos_read_64_a8,0,0,0
+is_valid_gup_args,repeat-00,compiled-observed,compiled,0xffffffffa00033a8,call   0xffffffffa0003460,__ebpfos_read_32_a4,0,0,0
+is_valid_gup_args,repeat-00,compiled-plain,compiled,0xffffffffa0001388,call   0xffffffffa0001468,__ebpfos_read_32_a4,0,0,0
+is_valid_gup_args,repeat-01,compiled-observed,compiled,0xffffffffa00033b0,call   0xffffffffa000346c,__ebpfos_read_32_a4,0,0,0
+is_valid_gup_args,repeat-01,compiled-plain,compiled,0xffffffffa00013b0,call   0xffffffffa0001458,__ebpfos_read_32_a4,0,0,0

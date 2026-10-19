@@ -1,0 +1,11 @@
+function,compiled,admitted,prepared,stage,reason
+rw_verify_area,1,1,emitted,prepared,
+generic_file_rw_checks,1,1,emitted,prepared,
+is_valid_gup_args,1,1,emitted,prepared,
+umount_check,1,1,emitted,prepared,
+__file_ref_put,1,0,native,admission,libbpf: failed to find BTF for extern '__file_ref_put_badval' [20] section: -2
+atime_needs_update,1,0,native,admission,libbpf: failed to find BTF for extern 'make_vfsuid' [192] section: -2
+can_vma_merge_left,1,0,native,admission,libbpf: failed to find BTF for extern 'is_mergeable_anon_vma' [42] section: -2
+can_vma_merge_right,1,0,native,admission,libbpf: failed to find BTF for extern 'is_mergeable_anon_vma' [42] section: -2
+has_pid_permissions,1,0,native,admission,libbpf: failed to find BTF for extern 'in_group_p' [252] section: -2
+complete_with_flags,1,0,native,admission,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2

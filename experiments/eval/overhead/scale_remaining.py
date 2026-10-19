@@ -27,7 +27,7 @@ def main():
                     protocol=table.parent.name, **row))
     # Later source refreshes can reveal an earlier dependency or layout stop;
     # retain these beside the original protocol, rather than replacing history.
-    for study in ['nofault', 'identities']:
+    for study in ['nofault', 'identities', 'file-core']:
         for row in read(args.root/('scale-'+study)/'source-outcomes.csv'):
             name = row['function']
             if name in missing:

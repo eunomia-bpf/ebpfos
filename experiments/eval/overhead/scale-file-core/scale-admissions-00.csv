@@ -1,0 +1,17 @@
+repeat,arm,function,prepared,load_rc,cold_rc,switch_rc,observer_rc,active
+repeat-00,compiled-observed,generic_file_rw_checks,1,0,0,0,0,1
+repeat-00,compiled-observed,rw_verify_area,1,0,0,0,0,1
+repeat-00,compiled-observed,umount_check,1,0,0,0,0,1
+repeat-00,compiled-observed,is_valid_gup_args,1,0,0,0,0,1
+repeat-00,compiled-plain,generic_file_rw_checks,1,0,0,0,0,1
+repeat-00,compiled-plain,rw_verify_area,1,0,0,0,0,1
+repeat-00,compiled-plain,umount_check,1,0,0,0,0,1
+repeat-00,compiled-plain,is_valid_gup_args,1,0,0,0,0,1
+repeat-01,compiled-observed,generic_file_rw_checks,1,0,0,0,0,1
+repeat-01,compiled-observed,rw_verify_area,1,0,0,0,0,1
+repeat-01,compiled-observed,umount_check,1,0,0,0,0,1
+repeat-01,compiled-observed,is_valid_gup_args,1,0,0,0,0,1
+repeat-01,compiled-plain,generic_file_rw_checks,1,0,0,0,0,1
+repeat-01,compiled-plain,rw_verify_area,1,0,0,0,0,1
+repeat-01,compiled-plain,umount_check,1,0,0,0,0,1
+repeat-01,compiled-plain,is_valid_gup_args,1,0,0,0,0,1

@@ -1,0 +1,5 @@
+function,source_equal,load_object_equal,authority_equal,prepared_object_equal,old_entry_loaded,current_entry_loaded
+generic_file_rw_checks,1,1,1,1,1,1
+is_valid_gup_args,1,1,1,1,1,1
+rw_verify_area,1,1,1,1,1,1
+umount_check,1,1,1,0,0,1

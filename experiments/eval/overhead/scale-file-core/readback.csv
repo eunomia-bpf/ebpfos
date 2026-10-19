@@ -1,0 +1,9 @@
+check,count,result
+main report byte replay,14,pass
+actual native/JIT root copies,24,pass
+report control invocations (22 distinct),49,pass
+attribution rows replay and equal source repeats,72,pass
+remaining-name rows replay,298,pass
+missing names retain recorded outcomes,66,pass
+consumed/derived/report archive CRC,4,pass
+tool/source/control archive member readback,1,pass

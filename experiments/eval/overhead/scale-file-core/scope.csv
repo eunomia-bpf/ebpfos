@@ -1,0 +1,11 @@
+id,function,module,source,evidence_sources
+13590,__file_ref_put,fs,kernel-src/fs/file.c,P-binding-next-20261018;P-live-prototype-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
+13447,atime_needs_update,fs,kernel-src/fs/inode.c,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+12382,can_vma_merge_left,mm,kernel-src/mm/vma.c,WK-EV-agent-evolution-memory-20261018-callers
+12383,can_vma_merge_right,mm,kernel-src/mm/vma.c,WK-EV-agent-evolution-memory-20261018-callers
+4819,complete_with_flags,kernel/sched,kernel-src/kernel/sched/completion.c,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+12845,generic_file_rw_checks,fs,kernel-src/fs/read_write.c,RT-named-file-abi-data
+14546,has_pid_permissions,fs/proc,kernel-src/fs/proc/base.c,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+11894,is_valid_gup_args,mm,kernel-src/mm/gup.c,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+12839,rw_verify_area,fs,kernel-src/fs/read_write.c,RT-named-entry-classes-20261018-02-data
+13414,umount_check,fs,kernel-src/fs/dcache.c,RT-named-register-refresh-20261019-01-data;RT-named-unused-entry-20261019-01-data-after

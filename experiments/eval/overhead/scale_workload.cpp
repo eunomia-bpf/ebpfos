@@ -45,7 +45,21 @@ static int files() {
       fsync(fd) || ftruncate(fd, 17) || fstat(fd, &st) || st.st_size != 17 || close(fd) ||
       rename("/tmp/scale-file", "/tmp/scale-renamed") || unlink("/tmp/scale-renamed")) return 1;
  }
- puts("files 256 4096-byte roundtrips; contents, lengths, rename, unlink checked"); return 0;
+ int input = open("/tmp/scale-copy-in",O_RDWR|O_CREAT|O_TRUNC,0600);
+ int output = open("/tmp/scale-copy-out",O_RDWR|O_CREAT|O_TRUNC,0600);
+ if(input<0 || output<0 || write(input,expected,sizeof(expected))!=sizeof(expected))return 1;
+ for(unsigned i=0;i<64;++i) {
+  off_t from=0,to=0;struct stat st{};
+  if(ftruncate(output,0) ||
+     syscall(SYS_copy_file_range,input,&from,output,&to,sizeof(expected),0)!=sizeof(expected) ||
+     from!=sizeof(expected) || to!=sizeof(expected) ||
+     lseek(input,0,SEEK_CUR)!=sizeof(expected) || lseek(output,0,SEEK_CUR)!=0 ||
+     fstat(output,&st) || st.st_size!=sizeof(expected) ||
+     pread(output,actual,sizeof(actual),0)!=sizeof(actual) ||
+     memcmp(expected,actual,sizeof(actual)))return 1;
+ }
+ if(close(input) || close(output) || unlink("/tmp/scale-copy-in") || unlink("/tmp/scale-copy-out"))return 1;
+ puts("files 256 4096-byte roundtrips and 64 kernel copies; contents, lengths, offsets, rename, unlink checked"); return 0;
 }
 static int pipes() {
  int fds[2]; if (pipe(fds)) return 1;

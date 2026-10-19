@@ -65,3 +65,9 @@ queries,3,repeat-00,__x64_sys_getcpu,3,384,384,30.0,30.0,0.0,1.0,1,0,scale-queri
 queries,3,repeat-01,__x64_sys_getcpu,3,384,384,30.0,30.0,0.0,1.0,1,0,scale-queries/scale-code-counts.csv,2,24,24,76,76,2,2,0,0,0,0,,,,,,,,,,,2,58,58,199,199,2,2,2,2,0,0,0,0,0,0,1,1,0,0,0,0
 identities,1,repeat-00,__x64_sys_personality,27,408,408,40,40,0,1.0,1,0,scale-identities/scale-code-counts.csv,2,9,9,39,39,0,0,0,0,0,0,,,,,,,,,,,2,29,29,103,103,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0
 identities,1,repeat-01,__x64_sys_personality,27,408,408,40,40,0,1.0,1,0,scale-identities/scale-code-counts.csv,2,9,9,39,39,0,0,0,0,0,0,,,,,,,,,,,2,29,29,103,103,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0
+file-core,1,repeat-00,rw_verify_area,4,9,16,30.0,70.0,40.0,2.3333333333333335,1,0,scale-file-core/scale-code-counts.csv,2,30,30,89,89,0,0,0,0,0,0,,,,,,,,,,,2,96,96,331,331,1,1,0,0,0,0,1,1,0,0,4,4,0,0,0,0
+file-core,1,repeat-01,rw_verify_area,5,13,21,40,40,0,1.0,1,0,scale-file-core/scale-code-counts.csv,2,30,30,89,89,0,0,0,0,0,0,,,,,,,,,,,2,96,96,331,331,1,1,0,0,0,0,1,1,0,0,4,4,0,0,0,0
+file-core,2,repeat-00,generic_file_rw_checks,3,24,28,30,40.0,10.0,1.3333333333333333,1,0,scale-file-core/scale-code-counts.csv,2,31,31,114,114,0,0,0,0,0,0,,,,,,,,,,,2,113,113,443,443,0,0,0,0,0,0,0,0,0,0,4,4,0,0,0,0
+file-core,2,repeat-01,generic_file_rw_checks,3,24,29,30,40,10,1.3333333333333333,1,0,scale-file-core/scale-code-counts.csv,2,31,31,114,114,0,0,0,0,0,0,,,,,,,,,,,2,113,113,443,443,0,0,0,0,0,0,0,0,0,0,4,4,0,0,0,0
+file-core,3,repeat-00,is_valid_gup_args,19,71,59,30.0,30.0,0.0,1.0,1,0,scale-file-core/scale-code-counts.csv,2,36,36,111,111,0,0,0,0,0,0,,,,,,,,,,,2,59,59,186,186,1,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0
+file-core,3,repeat-01,is_valid_gup_args,8,13,11,37.5,35.0,-2.5,0.9333333333333333,1,0,scale-file-core/scale-code-counts.csv,2,36,36,111,111,0,0,0,0,0,0,,,,,,,,,,,2,59,59,186,186,1,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0
