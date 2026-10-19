@@ -167,3 +167,15 @@ same-source mutable-file evidence; it does not close that stronger requirement
 or add new whole-image names. Verified caller closure beyond thin syscall
 wrappers remains the next component boundary; entry-refusal classes remain
 secondary with P.
+
+
+After evidence `85e179646` and complete status/receipt extracts `907c56314`
+were pushed, retirement removed **3,494 inactive owned files and one symlink /
+23,768,553 logical path bytes across86 paths**, largest first. Source/runtime
+snapshots, commands, input/build/admission receipts, the active three-entry
+catalog and its real objects/fields, controller/application and matching image/SDK
+remain. Both RT build roots are below3GiB. Raw guest-arm and intermediate build
+paths above are now historical. Replaying the pushed named tables after cleanup
+still yields3 functions/4,608 compiled calls/one observed failed workload; all
+four final session histories restore native, and all10,240 transaction rows and
+212,608 checks remain readable. [Inventory](file-trial-20261019-01-data/retirement.csv).
