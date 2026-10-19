@@ -1167,3 +1167,14 @@ The [October 19 alias-contract comparison](../../experiments/u-imports/checked-a
 
 
 The [RT SQLite named-interface port](../../experiments/rt-live/sqlite-named-20261019-01-analysis.md) first rebuilds fork callers but omits four landed support units absent from its old base archive, so final linking refuses ebpfos_task_view_fork/free. Reuse the prior explicit checked_dispatch/function_entries/function_views/task_views list. The next resume needs a fresh image-output destination; the old directory is intentionally refused. The system pahole then lacks the required BTF option, while the previously published 1.31 encoder succeeds. The source launcher subsequently assumes a flat bzImage path and refuses before boot; the builder actually emits arch/x86/boot/bzImage. Preserve these distinct host failures instead of counting them as verifier or execution results. The corrected frozen image admits both source versions and runs the shared SQLite workload; no kernel source, verifier or budget change is required.
+
+The [RQ2 syscall-source retry](../../experiments/eval/overhead/scale-syscall-more/analysis.md)
+repeats the sibling-layout failure: copying source-boundaries.so alone loses
+source-declarations.so, which configured C intake locates beside it. The coherent
+frontend set repairs this shared setup failure; the five source/storage refusals
+then remain real. A separate old-catalog run selected an inline module without
+get_current's retained definition. Supplying the matching inline module admits
+all five on their original image, with identical object/field pairs under the
+frozen and current type passes. No new compiler rule caused that recovery.
+Four identity-query ELF symbols still have no native BTF FUNC, so their actual
+entry refusals cannot be called another header failure or assigned a call price.

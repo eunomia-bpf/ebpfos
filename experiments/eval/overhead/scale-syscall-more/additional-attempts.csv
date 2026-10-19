@@ -1,0 +1,36 @@
+recipe,function,compiled,admitted,prepared,stage,reason
+same-image,__x64_sys_getegid,0,0,native,native-boundary,LLVM ERROR: invalid native set at byte 493795 in /workspaces/repository/.build/u-overhead-syscall-more-20261019/same-image/compile/3302/native-set.def
+same-image,__x64_sys_geteuid,0,0,native,native-boundary,LLVM ERROR: invalid native set at byte 493795 in /workspaces/repository/.build/u-overhead-syscall-more-20261019/same-image/compile/3300/native-set.def
+same-image,__x64_sys_getgid,0,0,native,native-boundary,LLVM ERROR: invalid native set at byte 493795 in /workspaces/repository/.build/u-overhead-syscall-more-20261019/same-image/compile/3301/native-set.def
+same-image,__x64_sys_getuid,0,0,native,native-boundary,LLVM ERROR: invalid native set at byte 493795 in /workspaces/repository/.build/u-overhead-syscall-more-20261019/same-image/compile/3299/native-set.def
+same-image,__x64_sys_personality,0,0,native,native-boundary,LLVM ERROR: invalid native set at byte 493795 in /workspaces/repository/.build/u-overhead-syscall-more-20261019/same-image/compile/2778/native-set.def
+same-image-supported,__x64_sys_getegid,0,0,native,native-boundary,LLVM ERROR: native inline get_current: original body is not a single fixed-argument scalar or void boundary
+same-image-supported,__x64_sys_geteuid,0,0,native,native-boundary,LLVM ERROR: native inline get_current: original body is not a single fixed-argument scalar or void boundary
+same-image-supported,__x64_sys_getgid,0,0,native,native-boundary,LLVM ERROR: native inline get_current: original body is not a single fixed-argument scalar or void boundary
+same-image-supported,__x64_sys_getuid,0,0,native,native-boundary,LLVM ERROR: native inline get_current: original body is not a single fixed-argument scalar or void boundary
+same-image-supported,__x64_sys_personality,0,0,native,native-boundary,LLVM ERROR: native inline get_current: original body is not a single fixed-argument scalar or void boundary
+same-image-current,__x64_sys_geteuid,0,0,native,native-boundary,LLVM ERROR: native inline get_current: original body is not a single fixed-argument scalar or void boundary
+same-image-current,__x64_sys_getegid,0,0,native,native-boundary,LLVM ERROR: native inline get_current: original body is not a single fixed-argument scalar or void boundary
+same-image-current,__x64_sys_getgid,0,0,native,native-boundary,LLVM ERROR: native inline get_current: original body is not a single fixed-argument scalar or void boundary
+same-image-current,__x64_sys_getuid,0,0,native,native-boundary,LLVM ERROR: native inline get_current: original body is not a single fixed-argument scalar or void boundary
+same-image-current,__x64_sys_personality,0,0,native,native-boundary,LLVM ERROR: native inline get_current: original body is not a single fixed-argument scalar or void boundary
+same-image-inline,__x64_sys_geteuid,1,1,native,emit,emit: 1
+same-image-inline,__x64_sys_getegid,1,1,native,emit,emit: 1
+same-image-inline,__x64_sys_getgid,1,1,native,emit,emit: 1
+same-image-inline,__x64_sys_getuid,1,1,native,emit,emit: 1
+same-image-inline,__x64_sys_personality,1,1,emitted,ready,
+same-image-inline-frozen,__x64_sys_geteuid,1,1,native,emit,emit: 1
+same-image-inline-frozen,__x64_sys_getegid,1,1,native,emit,emit: 1
+same-image-inline-frozen,__x64_sys_getgid,1,1,native,emit,emit: 1
+same-image-inline-frozen,__x64_sys_getuid,1,1,native,emit,emit: 1
+same-image-inline-frozen,__x64_sys_personality,1,1,emitted,ready,
+configured-source,__x64_sys_getuid,0,0,native,source-intake,error: unable to load plugin '/workspaces/repository/.build/u-overhead-syscall-more-20261019/source-declarations.so': '/workspaces/repository/.build/u-overhead-syscall-more-20261019/source-declarations.so: cannot open shared object file: No such file or directory'
+configured-source,__x64_sys_geteuid,0,0,native,source-intake,error: unable to load plugin '/workspaces/repository/.build/u-overhead-syscall-more-20261019/source-declarations.so': '/workspaces/repository/.build/u-overhead-syscall-more-20261019/source-declarations.so: cannot open shared object file: No such file or directory'
+configured-source,__x64_sys_getgid,0,0,native,source-intake,error: unable to load plugin '/workspaces/repository/.build/u-overhead-syscall-more-20261019/source-declarations.so': '/workspaces/repository/.build/u-overhead-syscall-more-20261019/source-declarations.so: cannot open shared object file: No such file or directory'
+configured-source,__x64_sys_getegid,0,0,native,source-intake,error: unable to load plugin '/workspaces/repository/.build/u-overhead-syscall-more-20261019/source-declarations.so': '/workspaces/repository/.build/u-overhead-syscall-more-20261019/source-declarations.so: cannot open shared object file: No such file or directory'
+configured-source,__x64_sys_personality,0,0,native,source-intake,error: unable to load plugin '/workspaces/repository/.build/u-overhead-syscall-more-20261019/source-declarations.so': '/workspaces/repository/.build/u-overhead-syscall-more-20261019/source-declarations.so: cannot open shared object file: No such file or directory'
+configured-source-complete,__x64_sys_getuid,0,0,native,kernel-globals,Per-CPU original symbols: 0 matching storage layouts
+configured-source-complete,__x64_sys_geteuid,0,0,native,kernel-globals,Per-CPU original symbols: 0 matching storage layouts
+configured-source-complete,__x64_sys_getgid,0,0,native,kernel-globals,Per-CPU original symbols: 0 matching storage layouts
+configured-source-complete,__x64_sys_getegid,0,0,native,kernel-globals,Per-CPU original symbols: 0 matching storage layouts
+configured-source-complete,__x64_sys_personality,0,0,native,kernel-globals,Per-CPU original symbols: 0 matching storage layouts

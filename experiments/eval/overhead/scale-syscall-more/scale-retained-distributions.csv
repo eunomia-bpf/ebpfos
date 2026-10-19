@@ -1,0 +1,17 @@
+repeat,function,form,context_switched,retained,median_ns,p95_ns,p99_ns,min_ns,max_ns
+repeat-00,__x64_sys_ioperm,compiled,0,384,30.0,30,40,20,340
+repeat-00,__x64_sys_ioperm,native,0,384,30.0,30,40,20,410
+repeat-00,__x64_sys_iopl,compiled,0,384,30.0,30,30,20,420
+repeat-00,__x64_sys_iopl,native,0,384,30.0,30,30,20,140
+repeat-00,__x64_sys_sched_get_priority_max,compiled,0,384,30.0,30,30,20,320
+repeat-00,__x64_sys_sched_get_priority_max,native,0,384,30.0,30,30,20,31
+repeat-00,__x64_sys_sched_get_priority_min,compiled,0,384,30.0,30,30,20,30
+repeat-00,__x64_sys_sched_get_priority_min,native,0,384,30.0,30,30,20,40
+repeat-01,__x64_sys_ioperm,compiled,0,384,30.0,30,30,20,30
+repeat-01,__x64_sys_ioperm,native,0,384,30.0,30,30,20,30
+repeat-01,__x64_sys_iopl,compiled,0,384,30.0,30,40,20,250
+repeat-01,__x64_sys_iopl,native,0,384,30.0,40,40,20,410
+repeat-01,__x64_sys_sched_get_priority_max,compiled,0,384,30.0,30,30,20,31
+repeat-01,__x64_sys_sched_get_priority_max,native,0,384,30.0,30,30,20,30
+repeat-01,__x64_sys_sched_get_priority_min,compiled,0,384,30.0,30,40,20,40
+repeat-01,__x64_sys_sched_get_priority_min,native,0,384,30.0,30,30,20,30

@@ -1,0 +1,5 @@
+check,count,result
+report CSV byte replay,21,pass
+native/JIT counts CSV byte replay,1,pass
+empty native/JIT call-edge tables agree,1,pass
+derived archives CRC,2,pass

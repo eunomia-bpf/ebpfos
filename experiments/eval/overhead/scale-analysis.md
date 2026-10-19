@@ -1,15 +1,15 @@
 # RQ2: call costs across the witnessed functions
 
-**187/266 functions have common body classes without task suspension; two
+**191/266 functions have common body classes without task suspension; two
 further functions have matched wall spans across suspension. Compiled call
-samples cover 192 functions and active bindings cover 207. RQ2 remains
+samples cover 196 functions and active bindings cover 207. RQ2 remains
 incomplete.** [All 266 names and separate protocol prices](scale-coverage.csv),
 [counts](scale-coverage-summary.csv). Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.
 
-The main comparisons and helper diagnostics comprise **60 real KVM boots and
-996 passing workload windows**, with native Linux booted separately for each
+The main comparisons and helper diagnostics comprise **68 real KVM boots and
+1,116 passing workload windows**, with native Linux booted separately for each
 comparison. Pilots, admissions and refused attempts are additional, excluded
 records. Both forms use one monotonic clock, checked against the TSC clocksource
 before and after each boot. Ordinary workload boots have no call probes;
@@ -28,6 +28,7 @@ source input. Prices from different protocols are never pooled.
 | Expanded devices/performance work | 8 | 192 | [142 common functions](scale-supplement/scale-functions.csv) |
 | Pipe-limit/kernel-log controls | 4 | 12 | [2 additional functions](scale-controls/scale-functions.csv) |
 | Explicit task-context syscalls | 8 | 120 | [21 additional functions](scale-task-analysis.md) |
+| Additional syscall wrappers | 8 | 120 | [4 additional functions](scale-syscall-more/analysis.md) |
 | Newly available file/pipe/memory bodies | 8 | 192 | [19 additional functions](scale-arrivals/analysis.md) |
 | Larger per-CPU allocations | 8 | 24 | [1 additional function](scale-percpu/analysis.md) |
 | Unchanged sysfs permissions | 8 | 24 | [1 additional function](scale-kernfs/analysis.md) |
@@ -45,12 +46,12 @@ work from unexplained delays; neither a small root nor subtracting a traced
 callee isolates ordinary binding cost. Each linked report gives the actual
 counts and the limits of its attribution.
 
-Seventy-nine functions lack common body prices without suspension: 59 inactive,
-15 without completed samples and five without common non-suspended classes.
+Seventy-five functions lack common body prices without suspension: 59 inactive,
+11 without completed samples and five without common non-suspended classes.
 Two of those five have [15 matched suspended classes](scale-suspended/analysis.md)
 for cpuhp_kick_ap and preempt_schedule_irq. Their wall latencies include waiting
-and other tasks' execution; they are kept separate from body prices. Thus 189
-functions have some matching observed span, while 77 lack even that comparison.
+and other tasks' execution; they are kept separate from body prices. Thus 193
+functions have some matching observed span, while 73 lack even that comparison.
 [Every remaining name's actual per-protocol stops](scale-kernfs/remaining-stops.csv)
 retains entry-layout/argument/site refusals, missing native helper registrations
 and load failures. The three syscall wrappers that lack native-entry calls also

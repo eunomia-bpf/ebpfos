@@ -1,0 +1,11 @@
+image,function,native_func_candidates,native_btf_id,argument_count
+wk,__x64_sys_getuid,0,,
+wk,__x64_sys_geteuid,0,,
+wk,__x64_sys_getgid,0,,
+wk,__x64_sys_getegid,0,,
+wk,__x64_sys_personality,1,36632,1
+task,__x64_sys_getuid,0,,
+task,__x64_sys_geteuid,0,,
+task,__x64_sys_getgid,0,,
+task,__x64_sys_getegid,0,,
+task,__x64_sys_personality,1,29262,1

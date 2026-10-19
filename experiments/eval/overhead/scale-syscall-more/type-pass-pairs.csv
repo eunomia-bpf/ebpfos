@@ -1,0 +1,6 @@
+function,objects_equal,fields_equal
+__x64_sys_geteuid,1,1
+__x64_sys_getegid,1,1
+__x64_sys_getgid,1,1
+__x64_sys_getuid,1,1
+__x64_sys_personality,1,1
