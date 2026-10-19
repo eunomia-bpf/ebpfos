@@ -128,3 +128,13 @@ The input archive retains compiled candidates, current source overlays, image,
 controller, application, native DB, dynamic libraries, build headers/authority
 objects and the static libbpf archive. The output archive retains the actual
 KVM commands, serials, replies, state tables and failed/corrected readback.
+
+Landed evidence: `7ffa3113e`. After push, retired 3,562 own
+regular files/1 symlinks (60,103,910 logical bytes).
+All36 core CSVs reproduce byte-for-byte from member-SHA/CRC-checked outputs.zip
+before and after deletion, with zero new compiler/KVM calls. Both input/output
+archives remain. Two RT roots remain, each below3GB. The largest inactive RT
+output archive, prior pipe-conversion outputs.zip (3,067,069
+bytes), was also retired after44 core CSVs reproduced exactly. Its analysis,
+extract and inputs.zip remain;complete old output replay is no longer available.
+[Retirement](memory-retirement-20261019-01-data/retirement.csv).

@@ -120,3 +120,10 @@ top-level logs/commands/publication records remain. Restore outputs.zip from
 the repository root before re-extraction; inputs.zip retains the selected
 source/build products. [Archives](pipe-conversion-20261019-01-data/archives.csv),
 [retirement](pipe-conversion-20261019-01-data/retirement.csv).
+
+On the subsequent controller-unlink step `7ffa3113e`, retired this run's
+pushed outputs.zip (3,067,069 bytes), the largest inactive
+RT output archive, after44 core reader CSVs reproduced byte-for-byte. inputs.zip,
+analysis and committed extracts remain;earlier full output-replay statements
+describe the pre-retirement state. See the later
+[retirement receipt](memory-retirement-20261019-01-data/retirement.csv).
