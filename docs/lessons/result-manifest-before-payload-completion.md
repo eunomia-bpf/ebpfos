@@ -35,3 +35,5 @@ started scoped compilation while its baseline library was still building.
 The missing-library failure precedes the type check. Waiting for successful
 build completion repairs that sequencing error; the initial log and final
 frozen-baseline checks remain in `results/v-union-root-20261012/raw.tar.gz`.
+
+The [October19 full entry-domain check/CSVs](../../experiments/v-verifier/ENTRY-DOMAINS-20261019/analysis.md) repeats this race at the shared source pipeline:compiled.json.gz was a progressive checkpoint,so verification started with45 of57 roots while compilation was still running. The owned guest was stopped and contributes0 verdicts;its serial and interrupted receipts remain separate. Publish progress as compile-progress.json.gz and publish compiled.json.gz only after every worker returns. A worker failure retains progress without advertising a completed cut. Both success/failure controls fail against the old runner;the repaired shared suite passes27 tests. This changes orchestration,not a source contract or verifier rule.

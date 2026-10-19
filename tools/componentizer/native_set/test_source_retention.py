@@ -71,7 +71,11 @@ int untouched(unsigned int value) { return value * 13 + 17; }
                 run([*command, "-fpass-plugin=" + str(plugin), "-o", retained], selected_environment)
                 ir = run(["llvm-dis-18", retained, "-o", "-"], environment).decode()
                 assert re.search(r"define .*i32 @native_selected\(i32 [^,]*, ptr [^)]*\)", ir), ir
-                assert re.search(r"call .*i32 @native_selected\(i32 [^,]*7, ptr [^)]*null\)", ir), ir
+                # Non-root native calls stay opaque to IPO; their original
+                # bodies remain addressable for stored callbacks. The checked
+                # importer resolves this declaration against the image later.
+                assert re.search(r"call .*i32 @native_selected\.source-native-boundary\(i32 [^,]*7, ptr [^)]*null\)", ir), ir
+                assert re.search(r"^declare .* !ebpfos.source.value-abi !\d+ i32 @native_selected\.source-native-boundary\(i32[^,]*, ptr[^)]*\)", ir, re.M), ir
                 assert "@llvm.compiler.used" in ir
                 before = run(["llvm-dis-18", baseline, "-o", "-"], environment).decode()
                 assert not re.search(r"define [^\n]*@requested\(", before)

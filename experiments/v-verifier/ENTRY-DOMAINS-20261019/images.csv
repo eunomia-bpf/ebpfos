@@ -1,0 +1,5 @@
+arm,path,sha256,kernel_revision
+before,/workspaces/repository/.build/p-native-permissions-20261019/readonly-imports/image-build/image/vmlinux,65a34bafc4f985b37c18202648153b4d0a72531fca0f7e477b21827057f71392,7bd44b7b7660b0eb585e9580ba1c499aa7c06287
+before,/workspaces/repository/.build/p-native-permissions-20261019/readonly-imports/image-build/image/arch/x86/boot/bzImage,ca4acdd2869396dd097628fa5012e1349d12ebde788ed105b340a45f5e1734eb,7bd44b7b7660b0eb585e9580ba1c499aa7c06287
+after,/workspaces/repository/.build/v-entry-domains-20261019/nullable-image/image/vmlinux,ef0f682a03c73ed5de3828b522e116b89a3080f5a09e901d876772fc189e25f3,7bd44b7b7660b0eb585e9580ba1c499aa7c06287
+after,/workspaces/repository/.build/v-entry-domains-20261019/nullable-image/image/arch/x86/boot/bzImage,ed1243864d782e86e6d22e6ed669cfc5fcf1723407ae44b107fc2a43493a75ab,7bd44b7b7660b0eb585e9580ba1c499aa7c06287

@@ -1,0 +1,6 @@
+suite,checks,result,scope
+shared source runner,27,pass,host;both checkpoint controls fail with old runner
+source retention,60,pass,host;old direct-call assertion fails against current opaque pass
+opaque boundary/import,14,pass,host;4096 return/state pairs
+native entry restoration,23,pass,host;25220 return/state pairs
+checked-address writers,10,pass,host;3 exact spans/7 refusals

@@ -415,9 +415,12 @@ def main():
         with ThreadPoolExecutor(max_workers=args.jobs)as pool:
             futures=[pool.submit(compile_one,wk,args,row)for row in rows]
             for future in as_completed(futures):
-                row=future.result();completed.append(row);packed(args.out/'compiled.json.gz',completed)
+                row=future.result();completed.append(row);packed(args.out/'compile-progress.json.gz',completed)
                 print(row['function'],row['stage'],flush=True)
         rows=completed
+        # Verification resumes from this name. A progress checkpoint can omit
+        # still-running roots and must not advertise a completed source cut.
+        packed(args.out/'compiled.json.gz',rows)
     else:rows=read(args.out/('compiled.json.gz'if first==1 else'verified.json.gz'))
     if first<=1<=last:
         rows=verify(wk,args,rows)

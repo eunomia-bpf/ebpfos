@@ -1,0 +1,14 @@
+metric,value
+frozen_whole_image_linked_before,3681
+frozen_whole_image_linked_after,3683
+scheduler_linked_before_and_after,297
+nullable_matched_body_admissions_before_and_after,2
+nullable_link_pattern,2->0->2->0
+nullable_entry_byte_checks,10
+new_linked_names,_find_first_bit;_find_first_zero_bit
+observed_compiled_body_calls,unmeasured;reserved entries excluded from observation
+surviving_native_direct_callers_of_nullable_targets,0
+native_LTO_body_equivalence,C++ reservation proof preserves IR instruction payloads
+added_runtime_checks_for_delivery,0
+per_call_cost,unmeasured
+new_KOperations_or_kernel_changes,0

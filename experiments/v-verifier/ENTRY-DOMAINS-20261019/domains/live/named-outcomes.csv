@@ -1,0 +1,135 @@
+command,function,reason,stage,errno,applied,candidate,preparation_reason,preparation_stage
+0,select_idle_core,not_verified_current_image,catalog,-2,False,0,image-link: 7,image-link
+0,cnt_ctl_show,not_verified_current_image,program_load,-13,False,0,,
+0,swfilt_show,not_verified_current_image,program_load,-13,False,0,,
+0,rand_en_show,not_verified_current_image,program_load,-13,False,0,,
+0,acr_mask_show,not_verified_current_image,program_load,-13,False,0,,
+0,metrics_clear_show,not_verified_current_image,program_load,-13,False,0,,
+0,eq_show,not_verified_current_image,program_load,-13,False,0,,
+0,snoop_rsp_show,not_verified_current_image,program_load,-13,False,0,,
+0,frontend_show,not_verified_current_image,program_load,-13,False,0,,
+0,ldlat_show,not_verified_current_image,program_load,-13,False,0,,
+0,offcore_rsp_show,not_verified_current_image,program_load,-13,False,0,,
+0,in_tx_cp_show,not_verified_current_image,program_load,-13,False,0,,
+0,in_tx_show,not_verified_current_image,program_load,-13,False,0,,
+0,any_show,not_verified_current_image,program_load,-13,False,0,,
+0,ht_show,not_verified_current_image,program_load,-13,False,0,,
+0,escr_show,not_verified_current_image,program_load,-13,False,0,,
+0,cccr_show,not_verified_current_image,program_load,-13,False,0,,
+0,psb_period_show,not_verified_current_image,program_load,-13,False,0,,
+0,cyc_thresh_show,not_verified_current_image,program_load,-13,False,0,,
+0,mtc_period_show,not_verified_current_image,program_load,-13,False,0,,
+0,branch_show,not_verified_current_image,program_load,-13,False,0,,
+0,ptw_show,not_verified_current_image,program_load,-13,False,0,,
+0,noretcomp_show,not_verified_current_image,program_load,-13,False,0,,
+0,tsc_show,not_verified_current_image,program_load,-13,False,0,,
+0,mtc_show,not_verified_current_image,program_load,-13,False,0,,
+0,fup_on_ptw_show,not_verified_current_image,program_load,-13,False,0,,
+0,notnt_show,not_verified_current_image,program_load,-13,False,0,,
+0,pwr_evt_show,not_verified_current_image,program_load,-13,False,0,,
+0,cyc_show,not_verified_current_image,program_load,-13,False,0,,
+0,pt_show,not_verified_current_image,program_load,-13,False,0,,
+0,ident_pmd_init,not_verified_current_image,program_load,-13,False,0,,
+0,pagerange_is_ram_callback,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_2,emit
+0,ex_handler_bpf,not_verified_current_image,program_load,-13,False,0,,
+0,event_release,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+0,bpf_array_get_next_key,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_2,emit
+0,bpf_cpumask_clear_cpu,not_verified_current_image,program_load,-13,False,0,,
+0,bpf_struct_ops_map_get_next_key,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_2,emit
+0,bpf_cpumask_set_cpu,not_verified_current_image,program_load,-13,False,0,,
+0,ref_ctr_offset_show,not_verified_current_image,program_load,-13,False,0,,
+0,retprobe_show,not_verified_current_image,program_load,-13,False,0,,
+0,generic_encode_ino32_fh,not_verified_current_image,program_load,-13,False,0,,
+0,show_map,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+0,acpi_check_serial_bus_slave,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+0,acpi_platform_resource_count,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+0,ec_parse_io_ports,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+0,acpi_ns_get_max_depth,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_2,emit
+0,pnpacpi_count_resources,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+0,getconsxy,not_verified_current_image,program_load,-13,False,0,,
+0,cmask_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+0,inv_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+0,edge_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+0,umask_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+0,event_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+0,pc_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+0,__set_task_blocked,not_verified_current_image,catalog,-2,False,0,"LLVM ERROR: native-set retarget_shared_pending.source-native-boundary: source ABI differs from matching-image FUNC_PROTO
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/v-entry-domains-20261019/tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/v-entry-domains-20261019/pipeline/compile/40/source-control.bc -o /workspaces/repository/.build/v-entry-domains-20261019/pipeline/compile/40/native-boundary.bc
+ #0 0x00007f0ba63ab3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007f0ba63a94f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007f0ba63abb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007f0ba51b5330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007f0ba520eb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007f0ba51b527e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007f0ba51988ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007f0ba63030c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007f0ba2a7ad93 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007f0ba2a65bdd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007f0ba6533261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005e2dc1c23a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005e2dc1c30411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007f0ba519a1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007f0ba519a28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005e2dc1c1d705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",native-boundary
+0,exact_lock,not_verified_current_image,catalog,-2,False,0,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,admission
+0,pnp_eisa_id_to_string,not_verified_current_image,catalog,-2,False,0,"{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""hex_asc""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/v-entry-domains-20261019/tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/v-entry-domains-20261019/pipeline/compile/55/constant-data.bc -o /workspaces/repository/.build/v-entry-domains-20261019/pipeline/compile/55/kernel-globals.bc
+ #0 0x00007f943f2c83bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007f943f2c64f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007f943f2c8b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007f943e0d2330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007f943e12bb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007f943e0d227e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007f943e0b58ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007f943f2200c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007f943f21fefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007f943bc037aa (/workspaces/repository/.build/v-entry-domains-20261019/tools/kernel-globals.so+0x307aa)
+#10 0x00007f943f450261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00006144373dfa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00006144373ec411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007f943e0b71ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007f943e0b728b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00006144373d9705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",kernel-globals
+1,acr_mask_show,not_owned,selection,0,False,0,,
+1,any_show,not_owned,selection,0,False,0,,
+1,bpf_cpumask_clear_cpu,not_owned,selection,0,False,0,,
+1,bpf_cpumask_set_cpu,not_owned,selection,0,False,0,,
+1,branch_show,not_owned,selection,0,False,0,,
+1,cccr_show,not_owned,selection,0,False,0,,
+1,cnt_ctl_show,not_owned,selection,0,False,0,,
+1,cyc_show,not_owned,selection,0,False,0,,
+1,cyc_thresh_show,not_owned,selection,0,False,0,,
+1,eq_show,not_owned,selection,0,False,0,,
+1,escr_show,not_owned,selection,0,False,0,,
+1,ex_handler_bpf,not_owned,selection,0,False,0,,
+1,frontend_show,not_owned,selection,0,False,0,,
+1,fup_on_ptw_show,not_owned,selection,0,False,0,,
+1,generic_encode_ino32_fh,not_owned,selection,0,False,0,,
+1,getconsxy,not_owned,selection,0,False,0,,
+1,ht_show,not_owned,selection,0,False,0,,
+1,ident_pmd_init,not_owned,selection,0,False,0,,
+1,in_tx_cp_show,not_owned,selection,0,False,0,,
+1,in_tx_show,not_owned,selection,0,False,0,,
+1,ldlat_show,not_owned,selection,0,False,0,,
+1,metrics_clear_show,not_owned,selection,0,False,0,,
+1,mtc_period_show,not_owned,selection,0,False,0,,
+1,mtc_show,not_owned,selection,0,False,0,,
+1,noretcomp_show,not_owned,selection,0,False,0,,
+1,notnt_show,not_owned,selection,0,False,0,,
+1,offcore_rsp_show,not_owned,selection,0,False,0,,
+1,psb_period_show,not_owned,selection,0,False,0,,
+1,pt_show,not_owned,selection,0,False,0,,
+1,ptw_show,not_owned,selection,0,False,0,,
+1,pwr_evt_show,not_owned,selection,0,False,0,,
+1,rand_en_show,not_owned,selection,0,False,0,,
+1,ref_ctr_offset_show,not_owned,selection,0,False,0,,
+1,retprobe_show,not_owned,selection,0,False,0,,
+1,snoop_rsp_show,not_owned,selection,0,False,0,,
+1,swfilt_show,not_owned,selection,0,False,0,,
+1,tsc_show,not_owned,selection,0,False,0,,

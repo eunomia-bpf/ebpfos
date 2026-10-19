@@ -1,0 +1,3 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+2,_find_first_bit,lib,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+1,_find_first_zero_bit,lib,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,

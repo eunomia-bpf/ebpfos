@@ -1,0 +1,3 @@
+function,reason,stage,errno,applied,candidate,preparation_reason,preparation_stage
+_find_first_zero_bit,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+_find_first_bit,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit

@@ -13,6 +13,37 @@ from unittest.mock import patch
 from runtime import source
 
 class SourcePipelineTests(unittest.TestCase):
+    def test_compile_resume_manifest_is_published_after_all_roots_finish(self):
+        for fail_last in [False,True]:
+            with self.subTest(fail_last=fail_last),tempfile.TemporaryDirectory()as temporary:
+                root=Path(temporary);out=root/'out';manifest=root/'manifest.json'
+                rows=[dict(id=i,function='member'+str(i),source='input.bc')for i in [1,2]]
+                manifest.write_text(json.dumps(rows))
+                argv=['source','--manifest',str(manifest),'--work',str(root/'work'),
+                      '--out',str(out),'--compiler-tools',str(root/'tools'),
+                      '--runtime-tools',str(root/'tools'),'--btf',str(root/'vmlinux'),
+                      '--image',str(root/'bzImage'),'--native-set',str(root/'native.def'),
+                      '--through','compile']
+                def compile(wk,args,row):
+                    if fail_last and row['id']==2:raise RuntimeError('observed worker failure')
+                    return dict(row,ready=True,stage='ready')
+                def completion(futures):
+                    yield futures[0]
+                    self.assertEqual(len(source.read(out/'compile-progress.json.gz')),1)
+                    self.assertFalse((out/'compiled.json.gz').exists())
+                    yield futures[1]
+                with patch('sys.argv',argv),\
+                     patch.object(source,'configure',return_value=SimpleNamespace(NATIVE_UNITS=None)),\
+                     patch('runtime.source_completion.native_text_tool',return_value=root/'audit'),\
+                     patch.object(source,'prepare_sources',side_effect=lambda args,rows:rows),\
+                     patch.object(source,'compile_one',side_effect=compile),\
+                     patch.object(source,'as_completed',side_effect=completion):
+                    if fail_last:
+                        with self.assertRaisesRegex(RuntimeError,'observed worker failure'):source.main()
+                    else:source.main()
+                self.assertEqual((out/'compiled.json.gz').exists(),not fail_last)
+                if not fail_last:self.assertEqual(len(source.read(out/'compiled.json.gz')),2)
+
     def test_source_plugin_symlink_keeps_selected_frontend_siblings(self):
         with tempfile.TemporaryDirectory()as temporary:
             root=Path(temporary);toolkit=root/'toolkit';storage=root/'binary-storage'

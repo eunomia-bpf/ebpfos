@@ -1,0 +1,6 @@
+attempt,status,credited_verdicts,evidence
+premature verify,stopped,0,incomplete-verify/kvm/named-source-list.serial.gz;incomplete-verify-console.log.gz
+old retention assertion,corrected,0,retention-controls.json.gz;retention-controls-fixed.log.gz
+combined guest loader records,three missing records;individual retries completed,0,"pipeline/verify/kvm/named-source-list.missing.json.gz;named-source-retry-{2,37,38}.tar.gz"
+native-builder kernel source link,corrected,0,nullable-image-setup/;nullable-image-setup-console.log.gz
+initial tracefs child retirement observation,both native/inactive workloads fail;wait is not sched_process_free;freeze corrected script before all accepted windows,0,nullable-before/runtime-initial/;nullable-before-run-initial-console.log.gz;trace-pid-fork.sh.gz

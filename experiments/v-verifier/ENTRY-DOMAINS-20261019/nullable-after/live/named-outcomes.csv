@@ -1,0 +1,5 @@
+command,function,reason,stage,errno,applied,candidate
+0,_find_first_zero_bit,linked,current_image_verified,0,True,1
+0,_find_first_bit,linked,current_image_verified,0,True,1
+1,_find_first_bit,unlinked,resident,0,True,0
+1,_find_first_zero_bit,unlinked,resident,0,True,0
