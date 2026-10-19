@@ -1,5 +1,14 @@
 # An early stock checkpoint was not a whole-image delta
 
+The [October19 STATUS cohort readback](../../experiments/wk-whole-kernel/open-image/wk-open-image-20261019T033119Z/delta/status-refresh-analysis.md)
+finds the current prefix and its own/load delta beside the previous completed
+cohort's normalized-cause table and BusyBox totals. Refresh those sections from
+the same published rows: BusyBox183 own/181 complete replaces191/189, while the
+prefix's missing suffix stays pending rather than becoming a regression. Keep
+historical emitted closures explicitly dated until the new audit completes.
+The adjacent CSV and compressed before/after text retain the reporting repair;
+no compiler, KVM, admission or linked-name gain follows from changing the page.
+
 The [October18 U storage comparison](../../experiments/u-imports/opaque-storage-20261018/analysis.md)
 retains an early launch made while selected-source extraction was still running.
 It fails on the missing manifest before any compiler pass or guest; it is not

@@ -1,0 +1,3 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z,finished accounting exploration;exact recursive analysis/key CSV push checked;no active readers,2618,46870528,"allocated path bytes,not unique storage or net reclamation"
+results/wk-group-search-agent-20261019T180640Z,finished accounting exploration;exact recursive analysis/key CSV push checked;no active readers,23164,227430400,"allocated path bytes,not unique storage or net reclamation"

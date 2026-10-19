@@ -86,6 +86,13 @@ def render(before,after):
     if terminal['counts']['pending']:
         raise ValueError('baseline must be a completed census')
     current,snapshot=published_rows(after)
+    compiled=[r for r in current if r['compiled']]
+    loaded=[r for r in compiled if r.get('verdict_cache_key')]
+    reused=sum(r.get('verdict_cached')is True for r in loaded)
+    cache_use=dict(published_originals=len(current),compiled_functions=len(compiled),
+                   reused_verdicts=reused,fresh_verdicts=len(loaded)-reused,
+                   stopped_before_load=len(compiled)-len(loaded),
+                   scope='same published prefix;per original load verdicts,not KVM boots')
     busybox={r['function']for r in csv.DictReader((ROOT/'experiments/m2-busybox-set/canonical-executed.tsv').open(),delimiter='\t')}
     scheduler={r['function']for r in csv.DictReader((ROOT/'experiments/wk-module-cut/large-members.csv').open())if r['module']=='kernel/sched'}
     joined,counts,advances=compare(prior,current,busybox,scheduler)
@@ -115,6 +122,7 @@ def render(before,after):
         previous_tables=set(out.glob('*.csv'))
         for name,rows in [('functions',joined),('counts',counts),('complete-first-causes',classes)]:table(out,name,rows)
         table(out,'scheduler-kinds',kinds)
+        table(out,'cache-use',[cache_use])
         table(out,'regressions',regressions,['function','verdict','scheduler','BusyBox','cause','first_PC','owner'])
         table(out,'admitted-past-class',advances,['scope','verdict','previous_cause','now_admitted','interpretation'])
         c,b=counts[:2]
@@ -124,33 +132,50 @@ def render(before,after):
         analysis.write_text(analysis.read_text()+'\nInitial host readback catches two CSV-helper details:small tables use the unsuffixed filename,andempty tables require an explicit schema. The reader now resolves the actual part andretains an empty advancement header. A fixed64-row host check also ran afterthe live prefix had advanced to128;qualified readback captures tables andprefix under the existing publication lock. These reporting corrections change no compiler/verifier flag. [Initial bounded readback](initial-readback.csv).\n')
         if(out/'null-guard-normalization.csv').exists():
             analysis.write_text(analysis.read_text()+'\n[NULL-guard cause normalization](null-guard-normalization-counts.csv) merges root-name/clipping variants of the exact undefined-source refusal;[every affected name](null-guard-normalization.csv) retains unchanged verdicts andinstruction positions. This reporting correction supplies0 admissions and0 compiler/KVM calls.\n')
-        status=ROOT/'experiments/wk-whole-kernel/STATUS.md';body=status.read_text();prefix='**Current epoch prefix:**'
-        line=(prefix+f' {len(current):,}/20,965 measured;{c["after_compiled"]:,} compiled/{c["after_own"]:,} own/{c["after_complete"]:,} complete loads. Matched own +{c["newly_own_admitted"]}/−{c["own_admission_lost"]},complete +{c["newly_complete_admitted"]}/−{c["complete_admission_lost"]};{c["first_PC_changed"]} position changes. BusyBox matched{b["common_functions"]}:own +{b["newly_own_admitted"]}/−{b["own_admission_lost"]},complete +{b["newly_complete_admitted"]}/−{b["complete_admission_lost"]}. [First stops andcrossed classes](open-image/'+after.name+'/delta/analysis.md).')
-        logic=next(r for r in kinds if r['kind']=='scheduler logic and initialization')
-        wrappers=next(r for r in kinds if r['kind']=='trace-forwarding wrappers')
-        line+=f' Scheduler logic +{logic["own_gained"]}/−{logic["own_lost"]};trace wrappers +{wrappers["own_gained"]}/−{wrappers["own_lost"]}. [Losses, stops andowners](open-image/'+after.name+'/delta/regressions.csv).'
-        lines=body.splitlines();index=next((i for i,l in enumerate(lines)if l.startswith(prefix)),None)
-        if index is None:lines.extend(['',line])
-        else:lines[index]=line
-        status.write_text('\n'.join(lines)+'\n')
-        paths=[analysis,status,*out.glob('*.csv'),Path(__file__)]
+        if(out/'status-refresh.csv').exists():
+            analysis.write_text(analysis.read_text()+'\n[STATUS cohort readback](status-refresh-analysis.md) replaces the preceding cohort\'s ranked causes andBusyBox totals alongside the current prefix delta. The actual published rows,stops andlimits are unchanged;this supplies0 admissions and0 compiler/KVM/link calls.\n')
+        analysis.write_text(analysis.read_text()+'\n[P9 load reuse](cache-use.csv) counts the same published originals:an explicit cached verdict reuses its existing exact object/image/protocol receipt;a load key without that cache-hit flag records a fresh verdict. Compiled roots without a load key stop during preparation,not at the verifier. Counts are per-original verdicts,not guest boots. Changed recipes re-run affected preparation/lowering stages;unchanged backend/object/verdict entries remain reusable.\n')
+        from epoch_status import refresh
+        (raw/'epoch_status.py.gz').write_bytes(gzip.compress(Path(__file__).with_name('epoch_status.py').read_bytes(),mtime=0))
+        status=ROOT/'experiments/wk-whole-kernel/STATUS.md'
+        status.write_text(refresh(status.read_text(),after.name,snapshot,counts,classes,kinds,advances,first,cache_use))
+        paths=[analysis,status,*out.glob('*.csv'),Path(__file__),Path(__file__).with_name('epoch_status.py')]
         submit_locked(ROOT,phase,[str(p.relative_to(ROOT))for p in paths],removed=[str(p.relative_to(ROOT))for p in previous_tables-set(out.glob('*.csv'))],note='WK compares actual immutable published epoch prefixes by canonical name,own/load cause andinstruction position;pending suffix isnot a loss. Reporting only,0 new compiler/KVM/link calls.')
     return snapshot
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('before',type=Path);p.add_argument('after',type=Path);p.add_argument('--watch',action='store_true');a=p.parse_args()
-    seen=None;loaded=Path(__file__).stat().st_mtime_ns
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('before',type=Path);p.add_argument('after',type=Path);p.add_argument('--watch',action='store_true');p.add_argument('--follow-current',action='store_true');a=p.parse_args()
+    def reader_stamp():
+        return tuple(p.stat().st_mtime_ns for p in [Path(__file__),Path(__file__).with_name('epoch_status.py')])
+    seen=None;loaded=reader_stamp()
     while True:
-        if a.watch and Path(__file__).stat().st_mtime_ns!=loaded:os.execv(sys.executable,sys.orig_argv)
-        publication=a.after/'stream-publication.json.gz'
+        if a.watch and reader_stamp()!=loaded:os.execv(sys.executable,sys.orig_argv)
+        before,after=comparison_sources(a.before.resolve(),a.after.resolve(),a.follow_current)
+        publication=after/'stream-publication.json.gz'
         if publication.exists():
             state=json.loads(gzip.decompress(publication.read_bytes()))
-            if state['batch']!=seen:
-                result=render(a.before.resolve(),a.after.resolve());seen=result['batch'];print(json.dumps(result['counts']),flush=True)
-                if not result['counts']['pending']:return
+            cursor=(str(before),str(after),state['batch'])
+            if cursor!=seen:
+                result=render(before,after);seen=(str(before),str(after),result['batch']);print(json.dumps(result['counts']),flush=True)
+                if not result['counts']['pending']and not a.follow_current:return
         if not a.watch:return
         time.sleep(30)
+
+
+def comparison_sources(before,after,follow_current=False):
+    if not follow_current:return before,after
+    from open_image_watch import published_run
+    current=published_run(after)
+    # Keep the prior terminal epoch as baseline even when the new controller
+    # exists but has not published a batch. Batch numbers repeat across epochs.
+    candidates=[]
+    for raw in current.parent.glob('wk-open-image-*'):
+        terminal=raw/'result.json.gz'
+        if raw.name<current.name and terminal.is_file():
+            if json.loads(gzip.decompress(terminal.read_bytes())).get('pending')==0:
+                candidates.append(raw)
+    return (max(candidates,key=lambda raw:raw.name)if candidates else before),current
 
 
 if __name__=='__main__':main()

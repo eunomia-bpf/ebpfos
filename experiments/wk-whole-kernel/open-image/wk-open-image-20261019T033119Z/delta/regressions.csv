@@ -145,3 +145,9 @@ is_software_node,own,0,0,native-boundary: source ABI differs from matching-image
 is_software_node,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
 faux_bus_init,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
 faux_bus_init,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+fprop_global_init,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+fprop_global_init,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+fprop_local_init_percpu,own,0,0,types: error: checked NULL use: fprop_local_init_percpu: undefined pointer requires a defined sou,,V
+fprop_local_init_percpu,complete,0,0,types: error: checked NULL use: fprop_local_init_percpu: undefined pointer requires a defined sou,,V
+fprop_fraction_percpu,own,0,0,ownership: # must be referenced or trusted,33,U
+fprop_fraction_percpu,complete,0,0,ownership: # must be referenced or trusted,33,U

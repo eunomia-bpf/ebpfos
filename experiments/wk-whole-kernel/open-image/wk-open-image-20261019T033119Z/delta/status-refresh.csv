@@ -1,0 +1,15 @@
+metric,preceding_completed_cohort_value,current_published_prefix_value,interpretation
+BusyBox compiled,775,757,reporting cohort refresh;not a compiler/admission gain
+BusyBox own,191,183,reporting cohort refresh;not a compiler/admission gain
+BusyBox complete loads,189,181,reporting cohort refresh;not a compiler/admission gain
+measured originals,,20288,reporting cohort refresh;not a compiler/admission gain
+pending originals,,677,reporting cohort refresh;not a compiler/admission gain
+native-boundary: outside original function lacks a checked native binding,,5623,same current normalized-cause table;P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,,2214,same current normalized-cause table;P
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,,1087,same current normalized-cause table;V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1549,1058,same current normalized-cause table;U
+ownership: # must be referenced or trusted,,921,same current normalized-cause table;U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,441,same current normalized-cause table;V
+assembly: inline asm,,106,same current normalized-cause table;P
+codegen: unimplemented opcode,,4,same current normalized-cause table;U
+dependency not compiled,,0,same current normalized-cause table;P/U/V/SC (callees)

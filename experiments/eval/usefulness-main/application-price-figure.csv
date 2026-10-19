@@ -5,3 +5,6 @@ CPython credential client,priced-3,12.592217195256872,31,32,0,1024,jobs,66.10933
 Packaged SQLite CLI pair,priced-1,6.9527270322105705,22,32,0,10000,pairs,249.027048123,23.47652,experiments/eval/sqlite-process-agent-20261019/main-intake.csv
 Packaged SQLite CLI pair,priced-2,6.753936325296451,18,32,0,10000,pairs,251.041283242,21.67268,experiments/eval/sqlite-process-agent-20261019/main-intake.csv
 Packaged SQLite CLI pair,priced-3,9.212814602574792,22,32,0,10000,pairs,248.446400794,28.90453,experiments/eval/sqlite-process-agent-20261019/main-intake.csv
+Packaged GNU id CLI,priced,-57.97797045155613,4,32,0,1024,jobs,150.471148059,0.0,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv
+Packaged GNU id CLI,priced-2,-45.82899299017758,0,32,0,1024,jobs,146.642133037,0.0,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv
+Packaged GNU id CLI,priced-3,-6.88264440765426,8,32,0,1024,jobs,146.888319513,0.0,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv

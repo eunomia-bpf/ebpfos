@@ -54,6 +54,7 @@ class Cadence(unittest.TestCase):
   reports=(row('experiments/wk-whole-kernel/linked_coverage.py',b'report')+
            row('experiments/wk-whole-kernel/report.py',b'cause-normalizer')+
            row('experiments/wk-whole-kernel/checkpoint_delta.py',b'receipt-comparison')+
+           row('experiments/wk-whole-kernel/epoch_status.py',b'same-cohort-status')+
            row('experiments/wk-whole-kernel/object_closure.py',b'closure-reader')+
            row('experiments/wk-whole-kernel/full_detail.py',b'completed-data-reader')+
            row('experiments/wk-whole-kernel/headline_changes.py',b'named-headline-delta-reader')+

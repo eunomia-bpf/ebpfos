@@ -20,3 +20,4 @@ acpi_ex_opcode_1A_0T_1R,16698,types: error: checked NULL use: acpi_ex_opcode_1A_
 acpi_ex_opcode_2A_1T_1R,16701,types: error: checked NULL use: acpi_ex_opcode_2A_1T_1R: undefined pointer requires a defined sou,types: checked NULL use: undefined pointer requires a defined source operand,
 acpi_ex_resolve_node_to_value,16713,types: error: checked NULL use: acpi_ex_resolve_node_to_value: undefined pointer requires a defin,types: checked NULL use: undefined pointer requires a defined source operand,
 acpi_ex_resolve_to_value,16714,types: error: checked NULL use: acpi_ex_resolve_to_value: undefined pointer requires a defined so,types: checked NULL use: undefined pointer requires a defined source operand,
+fprop_local_init_percpu,20501,types: error: checked NULL use: fprop_local_init_percpu: undefined pointer requires a defined sou,types: checked NULL use: undefined pointer requires a defined source operand,

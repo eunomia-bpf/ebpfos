@@ -1,6 +1,8 @@
 """Real own-body positives must not erase a rejected helper/load stop."""
-import copy,unittest
-from checkpoint_delta import compare,first_stop
+import copy,gzip,json,tempfile,unittest
+from pathlib import Path
+from unittest.mock import patch
+from checkpoint_delta import compare,first_stop,comparison_sources
 
 
 class CheckpointDelta(unittest.TestCase):
@@ -37,6 +39,26 @@ class CheckpointDelta(unittest.TestCase):
     def test_missing_and_duplicate_names_refuse_comparison(self):
         with self.assertRaisesRegex(ValueError,'duplicate'):compare([self.row(),self.row()],[self.row()])
         with self.assertRaisesRegex(ValueError,'unmatched'):compare([],[self.row()])
+    def test_explicit_replay_never_follows_live_state(self):
+        before,after=Path('/before'),Path('/after')
+        self.assertEqual(comparison_sources(before,after),(before,after))
+    def test_follow_uses_previous_completed_epoch_not_pending_or_future_run(self):
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory)
+            def epoch(name,pending):
+                raw=root/name;raw.mkdir()
+                (raw/'result.json.gz').write_bytes(gzip.compress(json.dumps(dict(pending=pending)).encode()))
+                return raw
+            older=epoch('wk-open-image-01',0);previous=epoch('wk-open-image-02',0)
+            epoch('wk-open-image-03',7);current=epoch('wk-open-image-04',0)
+            epoch('wk-open-image-05',0)
+            with patch('open_image_watch.published_run',return_value=current):
+                self.assertEqual(comparison_sources(older,previous,True),(previous,current))
+    def test_follow_keeps_existing_baseline_when_no_other_completed_corpus_exists(self):
+        with tempfile.TemporaryDirectory()as directory:
+            current=Path(directory)/'wk-open-image-02';current.mkdir();before=Path('/retained-baseline')
+            with patch('open_image_watch.published_run',return_value=current):
+                self.assertEqual(comparison_sources(before,current,True),(before,current))
 
 
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-plot-deps,rebuildable plotting dependency tree;SVG inspected andall9 source price/cost/win rows exact;no active readers,3385,171757568,"allocated path bytes,not unique storage or net reclamation"

@@ -113,7 +113,7 @@ Measured setup plus all complete KVM/control/future/export rounds totals 665.572
 
 ![Application speedups, fixed consistency gates and deployment costs](application-prices.svg)
 
-[All six prices and scope](application-price-figure.md), [small data extract](application-price-figure.csv), [plot source](application_prices.py). Each study retains its own clock, conservative decision reference and fixed future horizon. All three copies of both workloads roll back; projected savings remain distinct from measured charge. This export adds no execution.
+[All nine prices and scope](application-price-figure.md), [small data extract](application-price-figure.csv), [plot source](application_prices.py). The CPython client,packaged SQLite pair andGNU id CLI retain their own clocks,conservative references andfixed horizons. All nine decisions roll back;the negative GNU id application results remain visible beside faster syscall-loop results. Projected savings stay distinct from charged cost,including GNU id's explicitly labeled initial54s filesystem bound. This export adds no execution.
 
 <!-- END WK APPLICATION PRICES FIGURE -->
 <!-- WK GNU ID TRANSFER -->
