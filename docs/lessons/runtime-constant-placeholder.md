@@ -1,5 +1,17 @@
 # A boot-patched immediate is not its assembly placeholder
 
+The [October19 source-closure retry](../../experiments/v-verifier/TYPE-CLOSURE-USER-MEMORY-20261019.md)
+finds an extraction precursor: runtime patch sections name storage absent
+from LLVM operands. The MC dependency decoder now retains that source object
+and its initializer dependencies without changing the instruction. The
+repaired reader still refuses emission because `USER_PTR_MAX` is mutable BSS
+initialized to zero and its boot capture is outside the selected closure.
+Storage discovery supplies neither the frozen value nor user-memory access
+authority; preserve that later refusal. Three positive, two unrelated-section
+and two missing-storage controls pass, with no new original admission or
+execution. The earlier boot-capture implementation remains distinct from
+retaining its actual producer in a complete pilot.
+
 WK's actual user-copy verifier trace loads `0x123456789abcdef` into R8 at instruction 13, then uses it in the source pointer clamp. This is the `runtime_const_ptr` placeholder, rather than the running kernel's captured `USER_PTR_MAX`. [Scoped result/CSV](../history/wk-runs/wk-hubs-20261012T135813951166Z.md), [lane analysis/CSV](../../experiments/v-verifier/REGISTER-COPY-20261012.md); the actual P9 verifier payload is retained as `results/v-copy-roles-20261012/wk-user-verifier.gz`. The hub was not executed.
 
 Linux patches the immediate using the `runtime_ptr_USER_PTR_MAX` relocation record after boot chooses its limit (`arch/x86/kernel/cpu/common.c`). The source variable is mutable; the instruction captures its value once. Reading that variable later is not equivalent. The existing MC runtime-constant decoder deliberately accepts global reads only for `.ro_after_init` variables and does not solve this case.

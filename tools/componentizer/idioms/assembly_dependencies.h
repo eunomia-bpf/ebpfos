@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 // MC-discovered source dependencies. This does not bind or lower a call ABI.
+#include "llvm/BinaryFormat/ELF.h"
 #include "llvm/MC/MCAsmInfo.h"
 #include "llvm/MC/MCContext.h"
 #include "llvm/MC/MCExpr.h"
@@ -10,6 +11,7 @@
 #include "llvm/MC/MCParser/MCAsmParser.h"
 #include "llvm/MC/MCParser/MCTargetAsmParser.h"
 #include "llvm/MC/MCRegisterInfo.h"
+#include "llvm/MC/MCSectionELF.h"
 #include "llvm/MC/MCStreamer.h"
 #include "llvm/MC/MCSubtargetInfo.h"
 #include "llvm/MC/MCSymbol.h"
@@ -31,6 +33,7 @@ struct Transfer {
 };
 struct Decoded {
   std::vector<Transfer> transfers;
+  std::set<std::string> runtimeStorage;
   bool failed = false;
   unsigned diagnostics = 0, instructions = 0, dataEmissions = 0;
 };
@@ -39,6 +42,19 @@ struct Streamer final : MCStreamer {
   Decoded result;
   std::set<std::string> labels;
   Streamer(MCContext &context, const MCInstrInfo &info) : MCStreamer(context), opcodes(info) {}
+  void changeSection(MCSection *section, const MCExpr *subsection) override {
+    MCStreamer::changeSection(section, subsection);
+    auto *elf = dyn_cast_or_null<MCSectionELF>(section);
+    if (!elf || elf->getFlags() != ELF::SHF_ALLOC ||
+        elf->getType() != ELF::SHT_PROGBITS) return;
+    StringRef name = elf->getName();
+    if ((name.consume_front("runtime_ptr_") ||
+         name.consume_front("runtime_shift_")) && !name.empty())
+      result.runtimeStorage.insert(name.str());
+    // This is conservative dependency discovery, including partially parsed
+    // operand templates. The runtime-constant lowering separately checks the
+    // instruction, patch record and relocation before replacing anything.
+  }
   bool emitSymbolAttribute(MCSymbol *, MCSymbolAttr) override { return true; }
   void emitCommonSymbol(MCSymbol *, uint64_t, Align) override { ++result.dataEmissions; }
   void emitZerofill(MCSection *, MCSymbol *, uint64_t, Align, SMLoc) override { ++result.dataEmissions; }

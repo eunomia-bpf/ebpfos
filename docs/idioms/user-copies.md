@@ -1,5 +1,12 @@
 # User copies with fault results
 
+The [October19 continuation](../../experiments/v-verifier/TYPE-CLOSURE-USER-MEMORY-20261019.md)
+repairs source storage selection for MC-discovered runtime-constant sections.
+Both original user-memory functions now retain `USER_PTR_MAX`; its mutable
+zero initializer still cannot replace the original boot capture. The smaller
+reader refuses that unbound value, while the copy closure also lacks its
+assembly callee. No new admission or paired user-memory execution is claimed.
+
 ## Verifier-native form
 
 User addresses retain their user-memory kind (`MEM_USER` where supported),

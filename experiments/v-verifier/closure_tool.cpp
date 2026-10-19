@@ -129,6 +129,12 @@ int main(int argc, char **argv) {
               auto found = assemblyCache.find(key);
               if (found == assemblyCache.end())
                 found = assemblyCache.emplace(key, decoder->decode(key.first, key.second)).first;
+              for (const auto &name : found->second.runtimeStorage) {
+                graph << function->getName().str() << '\t' << name << "\truntime_storage\n";
+                auto *storage = source->getGlobalVariable(name, true);
+                if (!storage) reject(Twine("missing runtime constant storage: ") + name);
+                else add(storage);
+              }
               for (const auto &transfer : found->second.transfers) {
                 if (transfer.local) continue;
                 if (transfer.target.empty()) {

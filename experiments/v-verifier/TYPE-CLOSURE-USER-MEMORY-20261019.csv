@@ -1,0 +1,8 @@
+check,source_definitions,source_storage,unlowered_sites,new_admissions,paired_cases,result
+original_diagnostic,2,0,11,0,0,stops before BPF emission; no CPU profile
+configured_production_lowering_before_storage_fix,2,0,3,0,0,two runtime constants and one assembly call remain
+whole_source_selection_after_storage_fix,2,1,,0,0,retains USER_PTR_MAX; missing rep_movs_alternative
+check_zeroed_user_after_storage_fix,1,1,1,0,0,requires original boot-captured USER_PTR_MAX; no usable BPF emitted
+runtime_storage_positive_controls,3,,,0,0,three selections pass; pointer initializer closure retained
+irrelevant_section_controls,2,0,,0,0,no invented storage dependency
+missing_storage_controls,2,,,0,0,two refusals; no selected output

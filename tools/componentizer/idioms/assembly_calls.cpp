@@ -19,7 +19,8 @@ namespace {
 json::Object decode(assembly_dependencies::Decoder &decoder, StringRef text,
                     unsigned dialect, bool inlineTemplate) {
   auto decoded = decoder.decode(text, dialect);
-  json::Array calls, branches;
+  json::Array calls, branches, storage;
+  for (const auto &name : decoded.runtimeStorage) storage.push_back(name);
   for (const auto &transfer : decoded.transfers) {
     json::Object item{{"kind", transfer.kind}, {"opcode", transfer.opcode},
         {"symbol", transfer.target}, {"expression", transfer.expression},
@@ -32,6 +33,7 @@ json::Object decode(assembly_dependencies::Decoder &decoder, StringRef text,
       {"diagnostics", decoded.diagnostics},
       {"unexpanded_template", inlineTemplate && text.contains('$')},
       {"instruction_count", decoded.instructions}, {"data_emissions", decoded.dataEmissions},
+      {"runtime_storage", std::move(storage)},
       {"calls", std::move(calls)}, {"branches", std::move(branches)}};
 }
 } // namespace
