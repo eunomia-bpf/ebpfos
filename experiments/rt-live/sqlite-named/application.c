@@ -22,6 +22,7 @@ struct shared {struct sample result[2];unsigned sequence,cell,block;};
 struct channel {int command[2],start[2],report[2];};
 static pthread_barrier_t *worker_boundary;
 static int recover_views;
+static int sqlite_cli;
 static int boundary(void){int rc=pthread_barrier_wait(worker_boundary);return rc&&rc!=PTHREAD_BARRIER_SERIAL_THREAD;}
 static uint64_t now(void){struct timespec t;if(clock_gettime(CLOCK_MONOTONIC_RAW,&t))_exit(80);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
 static int token(int fd,char value){ssize_t n;do{n=write(fd,&value,1);}while(n<0&&errno==EINTR);return n!=1;}
@@ -44,10 +45,52 @@ static int query(sqlite3 *db,unsigned group,unsigned key,uint64_t *checksum){
   errors+=value!=(sqlite3_int64)wanted;if(!group)errors+=sqlite3_column_int64(statement,1)!=ROWS;*checksum+=(uint64_t)value;}
  errors+=sqlite3_step(statement)!=SQLITE_DONE;errors+=sqlite3_finalize(statement)!=SQLITE_OK;return errors;
 }
+/* Run the packaged CLI unchanged. One subprocess consumes the whole batch;
+ * each .open deliberately creates the same fresh connection as the library
+ * workload. The child inherits only the calling worker's selected task view.
+ * Scripts are prepared outside the priced window, stdout is checked inside. */
+static int cli_script(unsigned group,unsigned units,char *path,size_t length){
+ snprintf(path,length,"/tmp/sqlite-%u-%u.sql",group,units);
+ FILE *script=fopen(path,"w");if(!script)return 1;
+ fputs(".bail on\n",script);
+ for(unsigned i=0;i<units;++i){
+  fputs(".open --readonly 'file:/shared.db?immutable=1&vfs=unix-none'\nPRAGMA cache_size=-64;\nPRAGMA mmap_size=1073741824;\n",script);
+  if(group)fprintf(script,"SELECT v FROM data WHERE id=%u;\n",(i*7919U+37U)%ROWS);
+  else fputs("SELECT sum(v),count(*) FROM data;\n",script);
+ }
+ return fclose(script)!=0;
+}
+static int cli_batch(unsigned group,unsigned units,struct sample *result){
+ char path[128];snprintf(path,sizeof(path),"/tmp/sqlite-%u-%u.sql",group,units);
+ int input=open(path,O_RDONLY|O_CLOEXEC),output[2];if(input<0||pipe2(output,O_CLOEXEC))return 1;
+ pid_t child=fork();if(child<0){close(input);close(output[0]);close(output[1]);return 1;}
+ if(!child){
+  if(dup2(input,0)<0||dup2(output[1],1)<0)_exit(126);
+  close(input);close(output[0]);close(output[1]);
+  execl("/ld.so","/ld.so","--library-path","/","/sqlite3","-batch",NULL);_exit(127);
+ }
+ close(input);close(output[1]);FILE *stream=fdopen(output[0],"r");int errors=!stream;
+ if(stream){
+  char *line=NULL;size_t capacity=0;
+  for(unsigned i=0;i<units;++i){
+   if(getline(&line,&capacity,stream)<0||strcmp(line,"1073741824\n")){errors++;break;}
+   char expected[128];uint64_t wanted=group?(uint64_t)((i*7919U+37U)%ROWS)*17+3:(uint64_t)ROWS*(ROWS-1)/2*17+(uint64_t)ROWS*3;
+   if(group)snprintf(expected,sizeof(expected),"%llu\n",(unsigned long long)wanted);
+   else snprintf(expected,sizeof(expected),"%llu|%u\n",(unsigned long long)wanted,ROWS);
+   if(getline(&line,&capacity,stream)<0||strcmp(line,expected)){errors++;break;}
+   result->checksum+=wanted;result->queries++;
+  }
+  /* Drain even on mismatch so a diagnostic child cannot block in write. */
+  int extra=0;while(getline(&line,&capacity,stream)>=0)extra=1;
+  errors+=extra||ferror(stream);free(line);errors+=fclose(stream)!=0;
+ }else close(output[0]);
+ int status=0;errors+=waitpid(child,&status,0)!=child||status!=0;return errors;
+}
 static struct sample application(unsigned group,unsigned units,int fd){
  struct sample result={};struct rusage before,after;if(getrusage(RUSAGE_SELF,&before))_exit(81);
  result.cpu=sched_getcpu();result.begin=now();
- for(unsigned i=0;i<units;++i){sqlite3 *db=open_database(fd);if(!db){result.errors++;break;}
+ if(sqlite_cli)result.errors+=cli_batch(group,units,&result);
+ else for(unsigned i=0;i<units;++i){sqlite3 *db=open_database(fd);if(!db){result.errors++;break;}
   result.errors+=query(db,group,(i*7919U+37U)%ROWS,&result.checksum);result.errors+=sqlite3_close(db)!=SQLITE_OK;result.queries++;}
  result.end=now();result.errors+=sched_getcpu()!=result.cpu;if(getrusage(RUSAGE_SELF,&after))_exit(81);result.faults=after.ru_minflt-before.ru_minflt;return result;
 }
@@ -119,6 +162,7 @@ static int worker(unsigned group,int backing,struct shared *state,struct channel
  if(compiled&&rt_cooperative_open(&views,"/task-manager.o"))return 86;
  int errors=controls(group,backing,&views,compiled);if(errors)return 87;
  if(recover_views&&(errors=recovery_controls(group,backing,&views,compiled)))return 95;
+ if(sqlite_cli){char path[128];if(cli_script(group,1,path,sizeof(path))||cli_script(group,group?100:8,path,sizeof(path)))return 96;}
  struct sample warm=application(group,1,backing);if(warm.errors)return 88;
  char path[128];snprintf(path,sizeof(path),"/output/applications-%u.csv",group);FILE *out=fopen(path,"w");if(!out)return 89;
  fprintf(out,"block,cell,sequence,group,pid,pgrp,version,units,queries,begin_ns,end_ns,checksum,minor_faults,cpu,errors,tid\n");
@@ -155,8 +199,9 @@ static int threaded_worker(unsigned group,int backing,struct shared *state,struc
  fclose(out);pthread_barrier_destroy(&barrier);worker_boundary=NULL;return errors;
 }
 int main(int argc,char **argv){
- if(argc<2||argc>4)return 2;int worker_threads=0;
- for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else return 2;}
+ if(argc<2||argc>5)return 2;int worker_threads=0;
+ for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else if(!strcmp(argv[i],"--sqlite-cli"))sqlite_cli=1;else return 2;}
+ if(sqlite_cli&&worker_threads)return 2; /* fork/exec from a single-threaded owner */
  unsigned blocks=strtoul(argv[1],NULL,10);if(!blocks||blocks>32)return 2;
  int compiled=getenv("RT_WORKLOAD_VIEW_FDS")!=NULL;struct rt_cooperative_views root={};
  if(compiled&&rt_cooperative_open(&root,"/task-manager.o"))return 3;

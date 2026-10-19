@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Check packaged CLI pairs, actual descendant entry counts and fixed policies."""
+import argparse,gzip,json,statistics,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+from runtime.pipeline import check_plan
+from runtime.task_cohort import collect
+from runtime.named_cohort import write,rows
+from analyze import table,bootstrap
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--observed-only',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ runs=['observed']if a.observed_only else['observed','priced-1','priced-2'];pairs=[];applications=[];checks=[];objects=[];diffs=[];clocks=[];inputs=[]
+ for run in runs:
+  root=a.raw/run;plan=json.loads(gzip.decompress((root/'plan.json.gz').read_bytes()));check_plan(plan,root)
+  assert ('observer.o'in plan['files'])==(run=='observed') and '--sqlite-cli'in plan['native']
+  count=1 if run=='observed'else 32
+  for arm in ['native','compiled']:
+   local=table(root,arm,'pairs.csv');assert len(local)==count*5;groups=[];ids=set()
+   for i,r in enumerate(local):
+    assert r['sequence']==str(i+1)and r['block']==str(i//5)and r['errors']=='0'
+    assert r['cell']==['native','unchanged','eager','per-process','reverse'][(i%5+i//5)%5]
+    assert int(r['end_ns'])-int(r['begin_ns'])==int(r['makespan_ns'])>0
+    pairs.append(dict(run=run,arm=arm,**r))
+   for group in range(2):
+    data=table(root,arm,f'applications-{group}.csv');groups.append(data);assert len(data)==len(local)
+    assert len({r['pid']for r in data})==1
+    for r,pair in zip(data,local):
+     assert r['group']==str(group)and r['pid']==r['pgrp']and r['errors']=='0'
+     assert int(r['units'])==int(r['queries'])==(100 if group else 8)
+     assert r['sequence']==pair['sequence']and r['cell']==pair['cell']and r['block']==pair['block']
+     assert int(r['cpu'])==1+((group+int(r['block']))%2)
+     assert int(pair['begin_ns'])<=int(r['begin_ns'])<int(r['end_ns'])<=int(pair['end_ns'])
+     version={'native':0,'unchanged':1,'eager':2,'per-process':1 if group else 2,'reverse':2 if group else 1}[r['cell']]
+     assert int(r['version'])==(version if arm=='compiled'else 0)
+     applications.append(dict(run=run,arm=arm,**r))
+    control=table(root,arm,f'checks-{group}.csv');assert len(control)==16 and all(r['errors']=='0'for r in control);checks.extend(dict(run=run,arm=arm,**r)for r in control)
+    obj=table(root,arm,f'object-{group}.csv');assert len(obj)==1 and obj[0]['access']=='0'and obj[0]['bytes']=='67268608'
+    ids.add((obj[0]['device'],obj[0]['inode']));objects.extend(dict(run=run,arm=arm,**r)for r in obj)
+   assert len(ids)==1 and groups[0][0]['pid']!=groups[1][0]['pid']
+   for left,right,pair in zip(*groups,local):assert min(int(left['end_ns']),int(right['end_ns']))-max(int(left['begin_ns']),int(right['begin_ns']))==int(pair['overlap_ns'])
+   scalar=lambda name:gzip.decompress((root/arm/(name+'.gz')).read_bytes()).decode().strip()
+   assert scalar('clock-before')==scalar('clock-after')=='tsc'and scalar('database-before.sha256')==scalar('database-after.sha256')
+   clocks.append(dict(run=run,arm=arm,clock='tsc',kernel=scalar('version'),sqlite_library=scalar('sqlite-version.txt'),database_sha256=scalar('database-after.sha256').split()[0]))
+  diffs.extend(dict(run=run,**r)for r in json.loads(gzip.decompress((root/'differential.json.gz').read_bytes())))
+  inputs.extend(dict(run=run,**r)for r in json.loads(gzip.decompress((a.raw/(run+'-inputs.json.gz')).read_bytes())))
+ common=set.intersection(*({r['name']for r in inputs if r['run']==run}for run in runs))
+ assert all(len({r['sha256']for r in inputs if r['name']==name})==1 for name in common)
+ _,metrics=collect(a.raw/'observed',a.out/'live')
+ workers={r['pid']:r['group']for r in applications if r['run']=='observed'and r['arm']=='compiled'}
+ parents={r['pid']:r['parent']for r in rows(a.out/'live/task-parents.csv')};calls=[]
+ for r in rows(a.out/'live/task-counts.csv'):
+  group=workers.get(parents.get(r['tgid'],''))
+  kind='CLI descendant including dynamic loader'if group is not None else'worker diagnostics'if r['tgid']in workers else'root setup'
+  calls.append(dict(kind=kind,group=group if group is not None else workers.get(r['tgid'],''),**r))
+ cli=[r for r in calls if r['kind'].startswith('CLI')];assert len(cli)==8
+ assert {(r['group'],r['version'])for r in cli}=={(g,v)for g in ['0','1']for v in ['1','2']}
+ assert sum(int(r['calls'])for r in calls)==metrics['positive_compiled_calls']
+ comparisons=[];summaries=[];distributions=[]
+ for run in runs:
+  for arm in ['native','compiled']:
+   for cell in ['native','unchanged','eager','per-process','reverse']:
+    values=[int(r['makespan_ns'])for r in pairs if r['run']==run and r['arm']==arm and r['cell']==cell]
+    summaries.append(dict(run=run,arm=arm,cell=cell,pairs=len(values),median_ns=statistics.median(values),min_ns=min(values),max_ns=max(values),price_credit=run!='observed'))
+  if run=='observed':continue
+  for g in ['0','1']:
+   for cell in ['native','unchanged','eager','per-process','reverse']:
+    values=sorted(int(r['end_ns'])-int(r['begin_ns'])for r in applications if r['run']==run and r['arm']=='compiled'and r['group']==g and r['cell']==cell)
+    distributions.append(dict(run=run,group=g,cell=cell,batches=len(values),median_ns=statistics.median(values),p95_ns=values[30],p99_ns=values[-1],max_ns=values[-1]))
+  mixed=[r for r in pairs if r['run']==run and r['arm']=='compiled'and r['cell']=='per-process']
+  for uniform in ['native','unchanged','eager']:
+   baseline=[r for r in pairs if r['run']==run and r['arm']=='compiled'and r['cell']==uniform]
+   assert [r['block']for r in mixed]==[r['block']for r in baseline]
+   ratios=[int(x['makespan_ns'])/int(y['makespan_ns'])for x,y in zip(mixed,baseline)];low,high=bootstrap(ratios)
+   m=statistics.median(int(r['makespan_ns'])for r in mixed);b=statistics.median(int(r['makespan_ns'])for r in baseline)
+   comparisons.append(dict(run=run,uniform=uniform,matched_blocks=32,mixed_median_ns=m,uniform_median_ns=b,gain_percent=100*(1-m/b),paired_ratio_median=statistics.median(ratios),paired_bootstrap_low=low,paired_bootstrap_high=high,paired_wins=sum(v<1 for v in ratios),worst_paired_ratio=max(ratios),median_win=m<b,interval_below_parity=high<1))
+ summary=dict(KVM_boots=2*len(runs),measured_CLI_batches=len(applications),checked_SQL_queries=sum(int(r['queries'])for r in applications),compatibility_checks=len(checks),stdout_hash_comparisons=len(diffs),nonoverlapping_pairs=sum(int(r['overlap_ns'])<=0 for r in pairs),compiled_calls=metrics['positive_compiled_calls'],CLI_descendant_calls=sum(int(r['calls'])for r in cli),new_linked_names=0,independent_mutable_algorithms='unaccepted',per_call_cost='unmeasured',all_uniform_medians_beaten=bool(comparisons)and all(r['median_win']for r in comparisons),all_paired_intervals_below_parity=bool(comparisons)and all(r['interval_below_parity']for r in comparisons))
+ for name,data in [('applications',applications),('pairs',pairs),('checks',checks),('objects',objects),('differentials',diffs),('clocks',clocks),('entry-attribution',calls),('summary',summaries),('acceptance',[summary]),('inputs',inputs)]:write(a.out/(name+'.csv'),data)
+ if comparisons:write(a.out/'comparisons.csv',comparisons)
+ if distributions:write(a.out/'application-distributions.csv',distributions)
+ print(json.dumps(summary))
+if __name__=='__main__':main()

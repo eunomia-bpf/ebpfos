@@ -3277,3 +3277,15 @@ The [SQLite named-interface example](../rt-live/sqlite-named-20261019-01-analysi
 uses the same source, image, named link/switch, cooperative selection and native
 differential commands. Its client receives immutable views; it loads no private
 component catalogue or per-experiment runtime.
+
+# Packaged SQLite process groups through the shared entry
+
+The existing SQLite plan's `--sqlite-cli PATH` runs the unchanged packaged CLI
+in two co-running process groups using public cooperative selection and the
+same `tools/rt.py run --plan PLAN/plan.json --work BUILD --out RUN` interface.
+Fork/exec children inherit each selected view; owners wait before switching and
+the common producer journals roll back after descendant drain. See the
+[six-boot results](../rt-live/sqlite-cli-20261019-01-analysis.md): mixed mappings
+beat the declared uniform catalogue by7.05%/7.35% median with all losing tails
+retained. Existing real entries1/new names0; per-call cost and independent
+compiled mutable-algorithm PoC6 remain unaccepted.

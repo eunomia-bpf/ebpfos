@@ -55,3 +55,20 @@ checked_dispatch/function_entries/function_views/task_views support units.
 The builder's image path is `IMAGE/arch/x86/boot/bzImage`; resumed builds need a
 fresh image-output destination. These details and the failed attempts are in
 the retained command records, not extra runtime gates.
+# Packaged CLI process groups
+
+The same application/plan accept `--sqlite-cli PATH_TO_UNCHANGED_SQLITE3`
+(the application receives `--sqlite-cli`). Each selected, single-threaded
+process-group owner forks and executes the packaged CLI through the staged
+dynamic loader. Each CLI batch reopens the shared immutable database for each
+of eight scans or100 indexed lookups. Scripts are prepared before timing;
+fork/exec, CLI parsing, every query, stdout validation and wait are inside the
+application window. Selection uses the existing public cooperative API and
+`tools/rt.py run`; no separate loader or switch runner is introduced.
+
+Keep the observed one-block pair separate from the two fixed32-block,
+probe-free pairs. Extract their complete results with
+`python3 experiments/rt-live/sqlite-named/cli_analyze.py --raw RUN --out DATA`.
+`--observed-only` extracts the functional pair without benefit credit. This
+read-only mapping policy case does not establish two independent compiled
+mutable allocation algorithms. [Evidence](../sqlite-cli-20261019-01-analysis.md).

@@ -1,0 +1,14 @@
+kind,group,session,function,version,tgid,pid,calls
+CLI descendant including dynamic loader,0,0,__x64_sys_mmap,1,68,68,42
+CLI descendant including dynamic loader,0,0,__x64_sys_mmap,1,74,74,42
+worker diagnostics,0,0,__x64_sys_mmap,2,62,62,5
+root setup,,0,__x64_sys_mmap,2,60,60,18
+CLI descendant including dynamic loader,1,0,__x64_sys_mmap,1,73,73,134
+worker diagnostics,1,0,__x64_sys_mmap,2,63,63,5
+CLI descendant including dynamic loader,1,0,__x64_sys_mmap,1,69,69,134
+worker diagnostics,1,0,__x64_sys_mmap,1,63,63,5
+CLI descendant including dynamic loader,1,0,__x64_sys_mmap,2,75,75,134
+CLI descendant including dynamic loader,0,0,__x64_sys_mmap,2,72,72,42
+CLI descendant including dynamic loader,0,0,__x64_sys_mmap,2,70,70,42
+CLI descendant including dynamic loader,1,0,__x64_sys_mmap,2,71,71,134
+worker diagnostics,0,0,__x64_sys_mmap,1,62,62,5

@@ -1,0 +1,2 @@
+KVM_boots,measured_CLI_batches,checked_SQL_queries,compatibility_checks,stdout_hash_comparisons,nonoverlapping_pairs,compiled_calls,CLI_descendant_calls,new_linked_names,independent_mutable_algorithms,per_call_cost,all_uniform_medians_beaten,all_paired_intervals_below_parity
+6,1300,70200,192,12,0,742,704,0,unaccepted,unmeasured,True,True
