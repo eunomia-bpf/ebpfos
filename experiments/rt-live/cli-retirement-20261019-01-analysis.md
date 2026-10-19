@@ -101,3 +101,7 @@ python3 experiments/rt-live/sqlite-named/cli_analyze.py \
 Raw inputs/outputs stay until this analysis and its small CSV extracts are
 pushed. Completed restored/staging trees then retire; exact compressed replay
 inputs/outputs and member readbacks remain.
+
+After a0a7a0b16 reached origin/main, retired115 new expanded files/3,101,809 logical bytes plus149 exact prior-file duplicates/277,802,636 logical bytes and1 own symlinks. The prior duplicate bytes match the earlier member manifest before deletion. Current input/output ZIPs pass every member CRC/SHA readback; all21 new CSVs reproduce byte-for-byte after expanded-original retirement, with0 new compiler/KVM calls. Prior replay ZIPs and the two borrowed SDK/tool roots remain unchanged,each below3GB. [Retirement/readback](cli-retirement-20261019-01-data/retirement.csv).
+
+Restore `results/rt-sqlite-cli-20261019-01/inputs.zip` first,then this run's inputs.zip and outputs.zip at the repository root using `unzip` to retain executable/symlink modes. The prior source-derived catalogues are retained with the preceding SQLite/recovery replay inputs. Rebase the plan's three extra CLI library paths to the captured prior external-inputs copies if necessary,and use a fresh work/output directory. The recorded current plan and source snapshots retain the actual experiment configuration.
