@@ -3320,3 +3320,14 @@ generator accepts `--crash-writer --effect-trials`;its resource/rollback KVM
 an explicitly separate native baseline. This native bootstrap helper does not
 journal ordinary calls,undo shared object writes or constitute a newly verified
 eBPF runtime body.
+
+The same resource-journal interface also handles an inverse that fails before
+code restoration. [Actual KVM inverse refusals](../rt-live/inverse-cli-20261019-01-analysis.md)
+retain the remaining mapping/fd and both graph leases after a middle unmap
+returns ENOMEM under guest VMA pressure. Retry
+`rt_cooperative_effect_finish(&trial,0)` after repairing the resource limit.
+`rt_cooperative_effect_recover` returns EBUSY while inverse records remain;
+transport replacement cannot finish resource cleanup. The SQLite command-data
+generator/extractor accepts `--inverse-failures` alongside the existing flags.
+The shared `tools/rt.py run` command remains unchanged. These are native cold
+bootstrap resource checks,not shared-write undo or a new admitted runtime body.

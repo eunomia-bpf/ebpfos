@@ -137,3 +137,16 @@ Use `crash_analyze.py --effect-trials` with the new raw/output paths to extract
 the resource checks as well. This is a native cold-bootstrap journal for
 explicitly owned resource creations. It does not journal ordinary component
 calls or undo writes to the shared inode.
+
+Add `--inverse-failures` to the plan generator and extractor to test an inverse
+that itself fails. At the existing serial owner boundary, a trial mapping fills
+a gap between two native aliases of the same file. The observed merged VMA
+requires a split to unmap the trial's middle page. The workload temporarily
+sets the guest's `vm.max_map_count` to1, attempts abort and immediately restores
+the previous setting through a pre-opened fd. Linux returns `ENOMEM` after a
+later-created alias has already been removed. The remaining journal and code
+leases stay live; commit and premature transport recovery refuse. Retry after
+repair preserves a deliberately reused address and the native neighboring
+aliases. The native baseline executes the same Linux resource-limit failure
+and ordinary cleanup. This changes only the isolated guest's resource limit;
+no verifier limit or kernel code changes.

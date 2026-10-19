@@ -12,13 +12,14 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--effect-trials',action='store_true',help='extract the additional public trial-owned resource journal controls')
+ p.add_argument('--inverse-failures',action='store_true',help='extract partial inverse failures and retries under the guest VMA resource limit')
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);run=a.raw/'final'
  check_plan(read(run/'plan.json.gz'),run);_,metrics=collect(run,a.out/'live')
- checks=[];objects=[];locks=[];waits=[];crashes=[];arms=[];effects=[]
+ checks=[];objects=[];locks=[];waits=[];crashes=[];arms=[];effects=[];inverse=[]
  for arm in ['native','compiled']:
   identities=[]
   for group in range(2):
-   values=table(run,arm,f'mutable-{group}.csv');assert len(values)==[54,51][group]+(5 if a.effect_trials else 0)
+   values=table(run,arm,f'mutable-{group}.csv');assert len(values)==[54,51][group]+(5 if a.effect_trials else 0)+(1 if a.inverse_failures else 0)
    assert all(r['errors']=='0'and r['group']==str(group)and r['pid']==r['pgrp']for r in values)
    assert len({r['pid']for r in values})==1
    assert {r['version']for r in values}=={str(group+1)if arm=='compiled'else'0'}
@@ -42,6 +43,21 @@ def main():
      assert all(r['rc']==(rc if arm=='compiled'else'0')for r in selected)
     assert all(r['exercised']=='1'for r in resources if arm=='compiled')
     effects.extend(dict(arm=arm,**r)for r in resources)
+   if a.inverse_failures:
+    assert sum(r['check']=='resource-inverse-refusal'for r in values)==1
+    local=table(run,arm,f'inverse-{group}.csv')
+    labels=['left-native-alias','right-native-alias','middle-gap','begin','owned-duplicate','middle-journaled-alias','merged-vma-observed','last-journaled-alias','real-unmap-refusal','partial-inverse-keeps-live-graph','pending-commit-refused','pending-resource-refused','transport-recovery-too-early','completed-inverse-address-reused','retry-inverse-and-view-restore','retry-preserves-external-aliases-and-reused-address','external-owner-drains']
+    assert [r['check']for r in local]==labels
+    assert all(r['group']==str(group)and r['errors']=='0'and r['rc']==r['expected']for r in local)
+    by_name={r['check']:r for r in local}
+    assert by_name['real-unmap-refusal']['rc']=='-12'
+    if arm=='compiled':
+     assert all(r['exercised']=='1'for r in local)
+     for label,rc in [('pending-commit-refused','-130'),('pending-resource-refused','-130'),('transport-recovery-too-early','-16')]:assert by_name[label]['rc']==rc
+     for label in ['real-unmap-refusal','partial-inverse-keeps-live-graph','transport-recovery-too-early']:
+      assert all(by_name[label][key]==value for key,value in [('remaining','2'),('active','1'),('published','1')])
+     assert all(by_name['retry-inverse-and-view-restore'][key]=='0'for key in ['remaining','active','published'])
+    inverse.extend(dict(arm=arm,**r)for r in local)
    local=table(run,arm,f'waits-{group}.csv');assert len(local)==[2,3][group]
    assert all(r['syscall']in ['35','230']and r['child_pid']==values[0]['child_pid']for r in local)
    waits.extend(dict(arm=arm,**r)for r in local)
@@ -54,7 +70,7 @@ def main():
   local=table(run,arm,'crash.csv');assert [r['check']for r in local]==['journal-exists-and-has-pages','synced-journal-header','uncommitted-database-page-differs','hot-journal-removed']
   assert all(r['errors']=='0'for r in local);crashes.extend(dict(arm=arm,**r)for r in local)
   command=read(run/(arm+'-command.json.gz'));assert '-enable-kvm'in command['argv']
-  arms.append(dict(arm=arm,image_sha256=command['image_sha256'],worker_checks=115 if a.effect_trials else 105,crash_checks=4,commits=9,SQL_aborts=8,killed_writers=1,final_counter_sum=18))
+  arms.append(dict(arm=arm,image_sha256=command['image_sha256'],worker_checks=105+(10 if a.effect_trials else 0)+(2 if a.inverse_failures else 0),crash_checks=4,commits=9,SQL_aborts=8,killed_writers=1,final_counter_sum=18))
  assert len({r['image_sha256']for r in arms})==1
  parents={r['pid']:r['parent']for r in rows(a.out/'live/task-parents.csv')}
  children={r['child_pid']:(r['group'],r['pid'])for r in checks if r['arm']=='compiled'}
@@ -68,7 +84,7 @@ def main():
  cli=[r for r in attribution if r['kind'].startswith('packaged')];assert len(cli)==3 and all(int(r['calls'])>0 for r in cli)
  assert sum(int(r['calls'])for r in attribution)==metrics['positive_compiled_calls']
  attempts=[]
- for phase in (['final']if a.effect_trials else['failed-journal-observation','detail','final']):
+ for phase in (['final']if a.effect_trials or a.inverse_failures else['failed-journal-observation','detail','final']):
   for arm in ['native','compiled']:
    command=read(a.raw/phase/(arm+'-command.json.gz'));assert '-enable-kvm'in command['argv']
    attempts.append(dict(phase=phase,arm=arm,launch_rc=gzip.decompress((a.raw/phase/arm/'launch.rc.gz').read_bytes()).decode().strip(),accepted=phase=='final',observation_errors=sum(int(r['errors'])for r in table(a.raw/phase,arm,'crash.csv'))))
@@ -92,6 +108,13 @@ def main():
   summary.update(KVM_boots=2,failed_observation_boots=0,compiled_owner_rollbacks=20,resource_rows=len(effects),resource_checks_exercised=sum(r['exercised']=='1'for r in effects),compiled_resource_rollbacks=inverses,compiled_maps_reversed=2*inverses,compiled_fds_reversed=inverses,compiled_commit_transfers=sum(r['check']=='commit-transfers-resource-ownership'for r in compiled),compiled_restoration_refusals=sum(r['check']=='abort'and r['rc']=='-1'for r in compiled))
   resources=[('representation','caller-supplied typed journal and unchanged view record; same inode/aliases','native bootstrap journal, not an admitted runtime body'),('synchronization and lock order','single-owner cold boundary while SQL children hold/wait on native locks','does not quiesce arbitrary compiled frames'),('ownership and lifetimes','trial duplicates and two mappings unwind in reverse; native pre-existing aliases survive; commit transfers resources','does not undo shared object writes'),('callbacks','typed fd/map inverses only','no arbitrary callback undo'),('in-flight work','children retain distinct code views while owners clean their private resource graphs','children are not retargeted'),('migration','no existing record layout change','no migration'),('rollback','20 mappings and10 fds reversed;2 failed restorations retain graph leases;reused-fd guards survive recovery','generic shared-state/effect inversion and code reclamation unaccepted')]
   write(a.out/'resource-compatibility.csv',[dict(obligation=k,checked=e,limit=l)for k,e,l in resources])
+ if a.inverse_failures:
+  write(a.out/'inverse.csv',inverse)
+  write(a.out/'inverse-check-coverage.csv',[dict(arm=arm,exercised=exercised,rows=sum(r['arm']==arm and r['exercised']==str(exercised)for r in inverse))for arm in ['native','compiled']for exercised in [0,1]])
+  summary.update(KVM_boots=2,failed_observation_boots=0,compiled_owner_rollbacks=10+(10 if a.effect_trials else 0)+2,compiled_resource_rollbacks=2+(10 if a.effect_trials else 0),inverse_rows=len(inverse),real_inverse_refusals=sum(r['check']=='real-unmap-refusal'for r in inverse),compiled_partial_inverse_refusals=2,compiled_retries=2,compiled_maps_reversed=4+(20 if a.effect_trials else 0),compiled_fds_reversed=2+(10 if a.effect_trials else 0))
+  obligations=[('representation','unchanged native layouts and existing resource/view records; one live inode','native bootstrap journal, no new admitted runtime body'),('synchronization and lock order','serial owner boundary; brief guest VMA-limit pressure while SQL writers are held/waiting','no arbitrary kernel-frame quiescence or shared-writer algorithm proof'),('ownership and lifetimes','failed middle unmaps keep remaining mapping/fd and both code leases; retry preserves neighboring aliases and reused addresses','producer journals retain graphs; no physical reclamation'),('callbacks','typed mapping/fd inverses only','queued compiled callbacks untested'),('in-flight work','children retain selected versions throughout owner trials and code restoration','no deliberately held compiled mmap kernel frame'),('migration','no data-layout change','migration unexercised'),('rollback',str(summary['compiled_maps_reversed'])+' mappings/'+str(summary['compiled_fds_reversed'])+' fds reversed;2 partial inverse refusals/retries;SQL undo remains native','generic shared-object effect inversion unaccepted')]
+  write(a.out/'compatibility.csv',[dict(obligation=k,checked=e,limit=l)for k,e,l in obligations])
+  if a.effect_trials:write(a.out/'resource-compatibility.csv',[dict(obligation=k,checked=e,limit=l)for k,e,l in obligations])
  write(a.out/'summary.csv',[summary]);print(json.dumps(summary))
 
 if __name__=='__main__':main()
