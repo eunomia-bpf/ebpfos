@@ -1,0 +1,2 @@
+archive,archive_bytes,archive_sha256,members_checked,removed_files,removed_logical_bytes,retained_live_raw
+/workspaces/repository/.build/p-native-permissions-20261019/entry-refusals/completed-receipts.tar.gz,166573922,04a39411508765a6d62d93da78db6d43a86f4d21dbd46da8e2d9e848d40fef4e,14758,12189,438290749,runtime and alias-family-runtime standard named receipts; prepared/verified catalog and summary

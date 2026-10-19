@@ -1,0 +1,67 @@
+path,files,logical_bytes,reason
+.build/p-native-permissions-20261019/entry-refusals/pipeline/compile,625,60564256,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/pipeline/frontend,350,33859617,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/pipeline/units,210,33837880,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/scalar-after-compiler,41,27482032,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/scalar-before-compiler,41,27481960,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/wk-scalar-after-compiler,41,26837664,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/wk-scalar-before-compiler,41,26837592,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/class-before-compiler,41,26837592,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/framework-before,2369,18051644,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/class-before,92,16029028,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/regression-original.bc,1,10108208,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/exact-after,15,5503584,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/scalar-before,4,1304088,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/scalar-after,4,1304088,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/wk-scalar-before,4,1304088,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/wk-scalar-after,4,1304088,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/exact-before,4,1094712,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/regression-intake,2,633960,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/numeric-family,7,83933,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/alias-family-build.json.gz,1,761,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/alias-family-console.log.gz,1,123,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/class-after,707,3682493,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/class-before,684,3684394,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/compile,5560,1751514,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/compile-command.json.gz,1,451,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/compile-console.log.gz,1,1977,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/compiled.json.gz,1,29026,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/entry,418,113680,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/entry-offers.json.gz,1,1107,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/exact-after,42,132840,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/exact-before,42,132834,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/frontend,210,27291879,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/independent-verified.json.gz,1,234408,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/native-scalar-build.json.gz,1,317,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/native-scalar-controls.json.gz,1,107,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/native-scalar-fixed-controls.json.gz,1,107,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/numeric-family.json.gz,1,464,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/packet-before-build.json.gz,1,373,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/packet-build-first.json.gz,1,370,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/packet-build.json.gz,1,370,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/prefix-numeric-audit.json.gz,1,148,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/prefix-replay.json.gz,1,1266,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/prepare-command.json.gz,1,567,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/prepare-console.log.gz,1,61,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/refine-binding-audit.json.gz,1,875,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/refine-binding-audit.log.gz,1,197158,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/run-console.log.gz,1,123,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/scalar-after,42,119565,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/scalar-before,42,119591,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/selection.json.gz,1,3702,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/source-boundaries-build.json.gz,1,370,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/source-declarations-build.json.gz,1,355,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/source-declarations-controls.json.gz,1,266,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/source-retention-controls.json.gz,1,324,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/source-selection.json.gz,1,4678,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/verify,409,9365254,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/verify-command.json.gz,1,463,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/verify-console.log.gz,1,61,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/wk-scalar-after,42,119676,completed pushed scope; hash-checked archive retained
+results/p-entry-refusals-20261019/wk-scalar-before,42,119697,completed pushed scope; hash-checked archive retained
+.build/p-native-permissions-20261019/entry-refusals/pipeline/runtime,10,7411206,pushed disposable staging; exact source recipe and raw receipts retained
+.build/p-native-permissions-20261019/entry-refusals/pipeline/alias-family-runtime,10,7411254,pushed disposable staging; exact source recipe and raw receipts retained
+/tmp/p-entry-regression-original.ll,1,49996505,generated diagnostic text; selected binary sources and commands archived
+/tmp/p-entry-regression.ll,1,1973694,generated diagnostic text; selected binary sources and commands archived
+/tmp/p-entry-exact.ll,1,1955741,generated diagnostic text; selected binary sources and commands archived
+/tmp/p-entry-prefix.ll,1,1968540,generated diagnostic text; selected binary sources and commands archived
