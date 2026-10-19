@@ -1,0 +1,40 @@
+function,providers,join_rc,compiled,stage,load,reason
+__initstub__kmod_pipe__467_1552_init_pipe_fs5,pipefs_init_fs_context;proc_dopipe_max_size,0,0,native-boundary,not_compiled,LLVM ERROR: native-set __ebpfos_native_live___register_sysctl_init: missing or ambiguous matching-image FUNC
+alloc_pipe_info,capable,0,0,native-boundary,not_compiled,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+__do_pipe_flags,anon_pipe_read;anon_pipe_write;capable;fifo_open;get_unused_fd_flags;pipe_fasync;pipe_ioctl;pipe_poll;pipe_release;simple_inode_init_ts;stream_open,0,0,native-boundary,not_compiled,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_pipe,anon_pipe_read;anon_pipe_write;capable;fifo_open;get_unused_fd_flags;pipe_fasync;pipe_ioctl;pipe_poll;pipe_release;simple_inode_init_ts;stream_open,0,0,native-boundary,not_compiled,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_pipe2,anon_pipe_read;anon_pipe_write;capable;fifo_open;get_unused_fd_flags;pipe_fasync;pipe_ioctl;pipe_poll;pipe_release;simple_inode_init_ts;stream_open,0,0,native-boundary,not_compiled,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+anon_pipe_write,anon_pipe_buf_release;anon_pipe_buf_try_steal;generic_pipe_buf_get;init_wait_entry,0,0,types,not_compiled,LLVM ERROR: unresolved indirect call target set before BPF code generation
+anon_pipe_read,init_wait_entry,0,0,types,not_compiled,LLVM ERROR: unresolved indirect call target set before BPF code generation
+do_pipe2,anon_pipe_read;anon_pipe_write;capable;fifo_open;get_unused_fd_flags;pipe_fasync;pipe_ioctl;pipe_poll;pipe_release;simple_inode_init_ts;stream_open,0,0,native-boundary,not_compiled,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+do_proc_uint_conv_pipe_maxsz,u2k_pipe_maxsz,0,0,codegen,not_compiled,"/workspaces/repository/.build/rt-signature-20261019-01/registration-class/image-work-final/source/fs/pipe.c:1497:9: in function do_proc_uint_conv_pipe_maxsz i32 (ptr, ptr, i32, ptr): 0x6058ab72ec90: i64 = GlobalAddress<ptr @proc_uint_conv> 0, /workspaces/repository/.build/rt-signature-20261019-01/registration-class/image-work-final/source/fs/pipe.c:1497:9 too many arguments
+
+"
+create_pipe_files,anon_pipe_read;anon_pipe_write;capable;fifo_open;pipe_fasync;pipe_ioctl;pipe_poll;pipe_release;simple_inode_init_ts;stream_open,0,0,native-boundary,not_compiled,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+fifo_pipe_read,init_wait_entry,0,0,types,not_compiled,LLVM ERROR: unresolved indirect call target set before BPF code generation
+do_pipe_flags,anon_pipe_read;anon_pipe_write;capable;fifo_open;get_unused_fd_flags;pipe_fasync;pipe_ioctl;pipe_poll;pipe_release;simple_inode_init_ts;stream_open,0,0,native-boundary,not_compiled,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+fifo_pipe_write,anon_pipe_buf_release;anon_pipe_buf_try_steal;generic_pipe_buf_get;init_wait_entry,0,0,types,not_compiled,LLVM ERROR: unresolved indirect call target set before BPF code generation
+fifo_open,__wake_up;anon_pipe_read;anon_pipe_write;capable;pipe_fasync;pipe_ioctl;pipe_poll;pipe_release;stream_open,0,0,native-boundary,not_compiled,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+init_pipe_fs,pipefs_init_fs_context;proc_dopipe_max_size,0,0,native-boundary,not_compiled,LLVM ERROR: native-set __ebpfos_native_live___register_sysctl_init: missing or ambiguous matching-image FUNC
+generic_pipe_buf_try_steal,__folio_lock,0,1,ready,verifier_failure,R1 invalid mem access 'scalar'
+pipe_fasync,fasync_helper,0,1,ready,verifier_failure,"arg#0 pointer type STRUCT mutex must point to scalar, or struct with scalar"
+pipe_is_unprivileged_user,capable,0,0,native-boundary,not_compiled,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+pipe_release,__wake_up,0,1,ready,verifier_failure,"arg#0 pointer type STRUCT mutex must point to scalar, or struct with scalar"
+pipe_fcntl,__wake_up;anon_pipe_read;anon_pipe_write;capable;fifo_open;fifo_pipe_read;fifo_pipe_write;pipe_fasync;pipe_ioctl;pipe_poll;pipe_release,0,0,native-boundary,not_compiled,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+pipe_resize_ring,__wake_up,0,1,ready,verifier_failure,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+proc_dopipe_max_size,do_proc_uint_conv_pipe_maxsz,0,0,codegen,not_compiled,"/workspaces/repository/.build/rt-signature-20261019-01/registration-class/image-work-final/source/fs/pipe.c:1505:9: in function proc_dopipe_max_size i32 (ptr, i32, ptr, ptr, ptr): 0x64d29cd7f650: i64 = GlobalAddress<ptr @proc_douintvec_conv> 0, /workspaces/repository/.build/rt-signature-20261019-01/registration-class/image-work-final/source/fs/pipe.c:1505:9 too many arguments
+
+/workspaces/reposito"
+pipe_wait_readable,init_wait_entry,0,1,ready,verifier_failure,calling kernel function pipe_unlock is not allowed
+pipe_wait_writable,init_wait_entry,0,1,ready,verifier_failure,calling kernel function pipe_unlock is not allowed
+pipefs_init_fs_context,pipefs_dname,0,0,native-boundary,not_compiled,LLVM ERROR: native-set dynamic_dname: source ABI differs from matching-image FUNC_PROTO
+u2k_pipe_maxsz,proc_uint_u2k_conv_uop;round_pipe_size_ul,0,0,types,not_compiled,LLVM ERROR: unresolved indirect call target set before BPF code generation
+kmem_cache_alloc_bulk_noprof,__alloc_frozen_pages_noprof;alloc_frozen_pages_nolock_noprof;free_frozen_pages;gfp_pfmemalloc_allowed,0,0,native-boundary,not_compiled,LLVM ERROR: native-set __SCT__tp_func_mm_page_alloc: missing or ambiguous matching-image FUNC
+slab_alloc_node,__alloc_frozen_pages_noprof;alloc_frozen_pages_nolock_noprof;free_frozen_pages;gfp_pfmemalloc_allowed,0,0,native-boundary,not_compiled,LLVM ERROR: native-set __SCT__tp_func_mm_page_alloc: missing or ambiguous matching-image FUNC
+__free_slab,free_frozen_pages,0,0,native-boundary,not_compiled,LLVM ERROR: native-set __SCT__tp_func_mm_page_free: missing or ambiguous matching-image FUNC
+__folio_lock,__trace_set_current_state,0,0,native-boundary,not_compiled,LLVM ERROR: native-set __SCT__tp_func_sched_set_state_tp: missing or ambiguous matching-image FUNC
+fasync_helper,kmem_cache_alloc_noprof,1,0,source-imports,not_compiled,
+get_unused_fd_flags,__wake_up;init_wait_entry,0,1,ready,verifier_failure,calling kernel function alloc_fd is not allowed
+kmem_cache_alloc_noprof,__alloc_frozen_pages_noprof;alloc_frozen_pages_nolock_noprof;free_frozen_pages;gfp_pfmemalloc_allowed,0,0,native-boundary,not_compiled,LLVM ERROR: native-set __SCT__tp_func_kmem_cache_alloc: missing or ambiguous matching-image FUNC
+alloc_fd,__wake_up;init_wait_entry,0,1,ready,verifier_failure,R1 must be referenced or trusted
+folio_wait_bit_common,__trace_set_current_state,0,0,native-boundary,not_compiled,LLVM ERROR: native-set __SCT__tp_func_sched_set_state_tp: missing or ambiguous matching-image FUNC

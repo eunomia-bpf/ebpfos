@@ -251,3 +251,15 @@ admission. On the same76 roots,47→48 compile,13 complete admissions retain and
 6 existing entries revalidate under KVM;new linked names0. Unknown externs still
 gain no invented source contract. Keep prototype loss separate from genuine
 source mismatch and from later registration/verifier stops.
+
+
+The [October19 RT source-provider closure/CSVs](../../experiments/rt-live/source-closure-20261019-01-analysis.md)
+shows why independently admitting a callback-taking helper can be insufficient:
+its real source caller supplies the concrete callback. A source-checked join
+before lowering plus local imported implementations lets ordinary optimization
+close that graph,while shared data stays external andall complete-load checks
+remain.34 typed joins emit8→9 graphs;u2k_pipe_maxsz newly passes the real KVM
+load,but lacks its own native image symbol andgains no entry link or established
+linked-caller coverage. Do not promote source composition orcomplete graph
+admission to native-entry execution. The incomplete-record source join still
+refuses equal physical registers.

@@ -68,6 +68,8 @@ static cl::opt<bool> Inventory("inventory", cl::init(false));
 static cl::opt<bool> Prepare("prepare", cl::init(false));
 static cl::opt<bool> DirectCallClosure("direct-call-closure", cl::init(false),
     cl::desc("Retain available direct callees and source contracts on remaining declarations"));
+static cl::opt<bool> PreserveRootInlining("preserve-root-inlining", cl::init(false),
+    cl::desc("Keep the source root's actual inlining attributes for source-provider composition"));
 static cl::opt<bool> PreserveSourceBodies("preserve-source-bodies", cl::init(false),
     cl::desc("Prepare metadata without interprocedural ABI inlining/specialization; import outside calls per root"));
 static cl::opt<bool> LazyInput("lazy-input", cl::init(true),
@@ -441,7 +443,9 @@ int main(int argc, char **argv) {
       if (original->hasInitializer())
         global->setInitializer(cast<Constant>(MapValue(original->getInitializer(), mapping, RF_None, nullptr, &references)));
     }
-    copy->removeFnAttr(Attribute::AlwaysInline); copy->addFnAttr(Attribute::NoInline);
+    if (!PreserveRootInlining) {
+      copy->removeFnAttr(Attribute::AlwaysInline); copy->addFnAttr(Attribute::NoInline);
+    }
     ebpfos::normalizeDebugLinkage(*copy);
     ModuleAnalysisManager analyses;
     // GlobalDCE itself needs no registered analyses.

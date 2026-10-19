@@ -1,0 +1,80 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+1,__initstub__kmod_pipe__467_1552_init_pipe_fs5,fs,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_live___register_sysctl_init: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=__initstub__kmod_pipe__467_1552_init_pipe_fs5
+4,alloc_pipe_info,fs,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=alloc_pipe_info
+2,__do_pipe_flags,fs,native,0,admission,libbpf: failed to find BTF for extern 'get_unused_fd_flags' [149] section: -2,source:missing_native_import,-2,
+3,__x64_sys_pipe,fs,native,0,admission,calling kernel function __do_pipe_flags is not allowed,source:native_call_permission,-2,
+6,account_pipe_buffers,fs,emitted,1,linked,linked,linked,0,
+5,__x64_sys_pipe2,fs,native,0,admission,calling kernel function __do_pipe_flags is not allowed,source:native_call_permission,-2,
+8,anon_pipe_write,fs,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=anon_pipe_write
+10,anon_pipe_read,fs,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=anon_pipe_read
+7,anon_pipe_buf_try_steal,fs,native,0,admission,R1 invalid mem access 'scalar',source:pointer_provenance,-2,
+9,anon_pipe_buf_release,fs,native,0,admission,calling kernel function anon_pipe_put_page is not allowed,source:native_call_permission,-2,
+12,do_pipe2,fs,native,0,admission,calling kernel function __do_pipe_flags is not allowed,source:native_call_permission,-2,
+14,do_proc_uint_conv_pipe_maxsz,fs,native,0,codegen,"/workspaces/repository/.build/rt-signature-20261019-01/registration-class/image-work-final/source/fs/pipe.c:1497:9: in function do_proc_uint_conv_pipe_maxsz i32 (ptr, ptr, i32, ptr): 0x5a08d59d3330: i64 = GlobalAddress<ptr @proc_uint_conv> 0, /workspaces/repository/.build/rt-signature-20261019-01/registration-class/image-work-final/source/fs/pipe.c:1497:9 too many arguments",source:codegen,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=do_proc_uint_conv_pipe_maxsz
+11,create_pipe_files,fs,native,0,admission,libbpf: failed to find BTF for extern 'simple_inode_init_ts' [373] section: -2,source:missing_native_import,-2,
+13,anon_pipe_put_page,fs,native,0,admission,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",source:pointer_provenance,-2,
+17,fifo_pipe_read,fs,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=fifo_pipe_read
+15,do_pipe_flags,fs,native,0,admission,calling kernel function __do_pipe_flags is not allowed,source:native_call_permission,-2,
+18,fifo_pipe_write,fs,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=fifo_pipe_write
+19,free_pipe_info,fs,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=free_pipe_info
+16,fifo_open,fs,native,0,admission,libbpf: failed to find BTF for extern '__wake_up' [440] section: -2,source:missing_native_import,-2,
+23,init_pipe_fs,fs,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_live___register_sysctl_init: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=init_pipe_fs
+20,generic_pipe_buf_get,fs,native,0,admission,R6 invalid mem access 'scalar',source:pointer_provenance,-2,
+21,generic_pipe_buf_release,fs,native,0,admission,R6 invalid mem access 'scalar',source:pointer_provenance,-2,
+22,generic_pipe_buf_try_steal,fs,native,0,admission,R1 invalid mem access 'scalar',source:pointer_provenance,-2,
+24,get_pipe_info,fs,native,0,emit,native-entry: replacement_result_not_scalar_or_void,source:emit,-2,
+25,pipe_double_lock,fs,native,0,admission,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",source:other,-2,
+26,pipe_fasync,fs,native,0,admission,"arg#0 pointer type STRUCT mutex must point to scalar, or struct with scalar",source:btf_prototype,-2,
+28,pipe_is_unprivileged_user,fs,native,0,admission,libbpf: failed to find BTF for extern 'capable' [7] section: -2,source:missing_native_import,-2,
+27,pipe_ioctl,fs,native,0,admission,"arg#0 pointer type STRUCT mutex must point to scalar, or struct with scalar",source:btf_prototype,-2,
+29,pipe_poll,fs,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=pipe_poll
+31,pipe_release,fs,native,0,admission,"arg#0 pointer type STRUCT mutex must point to scalar, or struct with scalar",source:btf_prototype,-2,
+30,pipe_fcntl,fs,native,0,admission,libbpf: failed to find BTF for extern 'capable' [105] section: -2,source:missing_native_import,-2,
+32,pipe_lock,fs,emitted,0,program_load,sleepable global function pipe_lock() called in non-sleepable prog,program_load:program_context,-22,candidate5.verifier.gz
+35,pipefs_dname,fs,native,0,native-boundary,LLVM ERROR: native-set dynamic_dname: source ABI differs from matching-image FUNC_PROTO,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=pipefs_dname
+33,pipe_resize_ring,fs,native,0,admission,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",source:btf_prototype,-2,
+38,proc_dopipe_max_size,fs,native,0,codegen,"/workspaces/repository/.build/rt-signature-20261019-01/registration-class/image-work-final/source/fs/pipe.c:1505:9: in function proc_dopipe_max_size i32 (ptr, i32, ptr, ptr, ptr): 0x5a723c9613c0: i64 = GlobalAddress<ptr @proc_douintvec_conv> 0, /workspaces/repository/.build/rt-signature-20261019-01/registration-class/image-work-final/source/fs/pipe.c:1505:9 too many arguments",source:codegen,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=proc_dopipe_max_size
+34,pipe_unlock,fs,emitted,1,linked,linked,linked,0,
+36,pipe_wait_readable,fs,native,0,admission,calling kernel function pipe_unlock is not allowed,source:native_call_permission,-2,
+37,pipe_wait_writable,fs,native,0,admission,calling kernel function pipe_unlock is not allowed,source:native_call_permission,-2,
+41,round_pipe_size,fs,emitted,1,linked,linked,linked,0,
+42,round_pipe_size_ul,fs,native,0,emit,missing_source_or_native_entry,source:emit,-2,
+39,put_pipe_info,fs,native,0,admission,calling kernel function free_pipe_info is not allowed,source:native_call_permission,-2,
+40,pipefs_init_fs_context,fs,native,0,admission,cannot access ptr member d_revalidate with moff 0 in struct dentry_operations with off 0 size 1,source:other,-2,
+43,too_many_pipe_buffers_hard,fs,emitted,1,linked,linked,linked,0,
+44,too_many_pipe_buffers_soft,fs,emitted,1,linked,linked,linked,0,
+47,perf_trace_rss_stat,mm,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_packet___ebpfos_native_null_128_perf_trace_run_bpf_submit: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=perf_trace_rss_stat
+46,u2k_pipe_maxsz,fs,native,0,emit,missing_source_or_native_entry,source:emit,-2,
+50,__alloc_pages_slowpath,mm,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_mm_page_alloc_extfrag: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=__alloc_pages_slowpath
+49,__alloc_frozen_pages_noprof,mm,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_mm_page_alloc: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=__alloc_frozen_pages_noprof
+45,wait_for_partner,fs,native,0,admission,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar",source:btf_prototype,-2,
+51,__alloc_pages_may_oom,mm,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_mm_page_alloc_extfrag: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=__alloc_pages_may_oom
+52,__alloc_pages_direct_reclaim,mm,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_mm_page_alloc_extfrag: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=__alloc_pages_direct_reclaim
+48,trace_event_raw_event_rss_stat,mm,native,0,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in trace_event_raw_event_rss_stat at line 2148256648,source:assembly-requirements,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=trace_event_raw_event_rss_stat
+54,bad_page,mm,native,0,native-boundary,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=bad_page
+55,alloc_frozen_pages_nolock_noprof,mm,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_mm_page_alloc: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=alloc_frozen_pages_nolock_noprof
+56,alloc_pages_bulk_noprof,mm,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_mm_page_alloc: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=alloc_pages_bulk_noprof
+53,__gfp_pfmemalloc_flags,mm,native,0,emit,missing_source_or_native_entry,source:emit,-2,
+60,warn_alloc,mm,native,0,native-boundary,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=warn_alloc
+57,gfp_pfmemalloc_allowed,mm,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate12.verifier.gz
+61,should_reclaim_retry,mm,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_reclaim_retry_zone: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=should_reclaim_retry
+58,post_alloc_hook,mm,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+59,prep_new_page,mm,native,0,admission,pointer store: stored value is not a BTF pointer,source:btf_metadata,-2,
+64,kmem_cache_alloc_bulk_noprof,mm,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_abi____slab_alloc: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=kmem_cache_alloc_bulk_noprof
+65,slab_alloc_node,mm,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_abi____slab_alloc: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=slab_alloc_node
+62,warn_alloc_show_mem,mm,native,0,emit,missing_source_or_native_entry,source:emit,-2,
+68,capable,kernel,native,0,native-boundary,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=capable
+63,__free_slab,mm,native,0,admission,libbpf: failed to find BTF for extern 'free_frozen_pages' [67] section: -2,source:missing_native_import,-2,
+67,__wake_up,kernel/sched,native,0,admission,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,source:btf_prototype,-2,
+70,free_frozen_pages,mm,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_mm_page_free: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=free_frozen_pages
+66,__folio_lock,mm,native,0,admission,calling kernel function folio_wait_bit_common is not allowed,source:native_call_permission,-2,
+69,fasync_helper,fs,native,0,admission,calling kernel function kmem_cache_alloc_noprof is not allowed,source:native_call_permission,-2,
+71,get_unused_fd_flags,fs,native,0,admission,calling kernel function alloc_fd is not allowed,source:native_call_permission,-2,
+72,init_wait_entry,kernel/sched,native,0,admission,pointer store: stored value is not a BTF pointer,source:btf_metadata,-2,
+73,stream_open,fs,emitted,1,linked,linked,linked,0,
+76,kmem_cache_alloc_noprof,mm,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_kmem_cache_alloc: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=kmem_cache_alloc_noprof
+77,__trace_set_current_state,kernel/sched,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_sched_set_state_tp: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=__trace_set_current_state
+79,simple_inode_init_ts,fs,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_result_inode_set_ctime_current: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=simple_inode_init_ts
+78,proc_uint_u2k_conv_uop,kernel,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/rt-source-closure-20261019-01/after-pipeline/verified.json.gz#function=proc_uint_u2k_conv_uop
+74,alloc_fd,fs,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+75,folio_wait_bit_common,mm,native,0,admission,libbpf: failed to find BTF for extern '__trace_set_current_state' [162] section: -2,source:missing_native_import,-2,

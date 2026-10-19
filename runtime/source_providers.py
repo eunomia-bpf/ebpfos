@@ -1,13 +1,14 @@
 """Resolve component imports with the existing checked LLVM linker.
 
-This is component closure, not WK's independent own-body measurement. Every
-provider has a complete admission on this run's image; every joined graph
-returns through the ordinary load driver and verifier before entry preparation.
+This is component closure, not WK's independent own-body measurement. BPF joins
+use completely admitted providers. Original-C joins recompile the whole graph;
+both paths require a fresh complete load before entry preparation.
 """
 import copy
 import hashlib
 import os
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 
@@ -15,6 +16,78 @@ def admitted(row):
     verdict = row.get('verdict', {})
     return bool(row.get('ready') and verdict.get('admitted') and
                 verdict.get('load_verification') == 'admitted')
+
+
+def link_source_providers(wk, args, rows):
+    """Retry refused graphs with actual C providers before BPF lowering.
+
+    A callback-taking provider may compile only together with its real caller.
+    These are source inputs, not admitted providers: the ordinary full compiler,
+    field-authority extraction and complete load verifier still check each graph.
+    One finite wave uses the original selected sources, never another retry's IR.
+    Previously admitted graphs are left alone; failed compilations keep their
+    prior diagnostic and retain the new attempt separately.
+    """
+    from runtime.source import compile_one, packed, verify
+    providers = {}
+    for row in rows:
+        if row.get('source_provider') and not row.get('source_error'):
+            providers.setdefault(row['function'], []).append(row)
+    current = copy.copy(args)
+    current.work = args.work / 'source-providers'
+    current.out = args.out / 'source-providers'
+    attempts = []
+    candidates = []
+    for original in rows:
+        if admitted(original) or not original.get('source_provider') or original.get('source_error'):
+            continue
+        work = current.work / 'join' / str(original['id'])
+        out = current.out / 'join' / str(original['id'])
+        work.mkdir(parents=True, exist_ok=True)
+        out.mkdir(parents=True, exist_ok=True)
+        unit = Path(original['source_provider'])
+        command = ['llvm-nm-18', '--undefined-only', '--format=posix', str(unit)]
+        result = subprocess.run(command, capture_output=True)
+        packed(out / 'undefined.json.gz', dict(argv=command, rc=result.returncode,
+            stdout=result.stdout.decode(errors='replace'), stderr=result.stderr.decode(errors='replace')))
+        if result.returncode:
+            attempts.append(dict(function=original['function'], stage='undefined', rc=result.returncode))
+            continue
+        needed = sorted({line.split()[0] for line in result.stdout.decode().splitlines()
+                         if line.split()} & (providers.keys() - {original['function']}))
+        if not needed:
+            continue
+        joined = work / 'component.bc'
+        command = list(map(str, [args.runtime_tools / 'compiled-imports', '--source-closure', unit, joined,
+            *[row['source_provider'] for name in needed for row in providers[name]]]))
+        result = subprocess.run(command, capture_output=True,
+            env=dict(os.environ, EBPFOS_TYPE_BTF=str(args.btf.resolve())))
+        packed(out / 'source-imports.json.gz', dict(argv=command, rc=result.returncode,
+            stdout=result.stdout.decode(errors='replace'), stderr=result.stderr.decode(errors='replace')))
+        attempt = dict(function=original['function'], providers=needed, stage='source-imports', rc=result.returncode)
+        attempts.append(attempt)
+        if result.returncode:
+            continue
+        imports = sorted({line.split()[1] for line in result.stdout.decode().splitlines()
+                          if line.startswith('compiled_import ')})
+        if not imports:
+            continue
+        row = copy.deepcopy(original)
+        for key in ['verdict', 'terminal', 'object', 'fields', 'diagnostic', 'component_imports']:
+            row.pop(key, None)
+        row.update(source=str(joined), ready=False, source_component_imports=imports,
+                   component_imports=imports)
+        candidates.append(row)
+    packed(current.out / 'attempts.json.gz', attempts)
+    if not candidates:
+        return rows
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        compiled = list(pool.map(lambda row: compile_one(wk, current, row), candidates))
+    packed(current.out / 'compiled.json.gz', compiled)
+    checked = verify(wk, current, compiled)
+    packed(current.out / 'verified.json.gz', checked)
+    updates = {row['id']: row for row in checked if row.get('ready')}
+    return [updates.get(row['id'], row) for row in rows]
 
 
 def link_verified_providers(wk, args, rows):

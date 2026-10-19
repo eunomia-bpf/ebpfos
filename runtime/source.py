@@ -85,6 +85,11 @@ def prepare_sources(args,rows):
                     '--direct-call-closure','--select-function',','.join(row['function']for row in selected)])
                 with(component/'functions-0.tsv').open()as stream:
                     component_inventory={row['function']:row for row in csv.DictReader(stream,delimiter='\t')}
+                provider_units=work/'source-provider-units'
+                command_run('extract-source-providers',[args.compiler_tools/'units',
+                    '--input',whole/'linked.bc','--out',provider_units,'--native-set',args.native_set,
+                    '--direct-call-closure','--preserve-root-inlining',
+                    '--select-function',','.join(row['function']for row in selected)])
             for row in selected:
                 match=inventory.get(row['function'])
                 if not match or match.get('native_entry')not in ('','0',None):
@@ -96,6 +101,7 @@ def prepare_sources(args,rows):
                         row['source_error']='prepared source has no retained definition: '+row['function'];continue
                     target=component/(closure['id']+'.bc')
                     row['component_closure']=True
+                    row['source_provider']=str(provider_units/(closure['id']+'.bc'))
                 row.update(source_c=row['source'],source=str(target))
         except (OSError,RuntimeError,ValueError,subprocess.TimeoutExpired)as error:
             for row in selected:row['source_error']=str(error)
@@ -373,10 +379,11 @@ def main():
         rows=verify(wk,args,rows)
         packed(args.out/'independent-verified.json.gz',rows)
         if args.component_closure:
-            from runtime.source_providers import link_verified_providers
+            from runtime.source_providers import link_verified_providers, link_source_providers
             from runtime.source_completion import native_text_tool
             args.native_text_tool=native_text_tool(args.runtime_tools,args.work,args.out)
             rows=link_verified_providers(wk,args,rows)
+            rows=link_source_providers(wk,args,rows)
         packed(args.out/'verified.json.gz',rows)
     if first<=2<=last:prepared=runtime_catalog(prepare(args,rows),rows);packed(args.out/'prepared.json.gz',prepared)
     runtime_summary=None

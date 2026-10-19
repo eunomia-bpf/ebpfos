@@ -1,0 +1,2 @@
+function,source_imports,load,entry_status,entry_reason,native_ELF_symbol_present,linked_caller_coverage_established,new_linked_names
+u2k_pipe_maxsz,proc_uint_u2k_conv_uop;round_pipe_size_ul,admitted,native,"{""source"":""closure-selection"",""refused"":[{""function"":""u2k_pipe_maxsz"",""status"":""native_entry_dependency"",""dependencies"":[{""function"":""u2k_pipe_maxsz"",""callee"":"""",""reason"":""native_entry_abi"",""status"":""missing_source_or_native_entry""}]}]}",0,0,0

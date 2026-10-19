@@ -153,6 +153,20 @@ without an eligible compiled provider still need a registered native boundary.
 Indirect target sets and complete unit selection remain obligations. The default
 source mode retains the existing independent original-body scope.
 
+For refused C members of that cut, the component path also tries one finite
+source-provider wave. `source-providers/` records typed joins of the selected
+original C units before BPF lowering, using `compiled-imports --source-closure`.
+Only newly imported function definitions become local implementations of that
+graph; caller exports and shared data linkage remain intact. Their actual source inlining attributes
+are retained so a caller's concrete callback can become visible to ordinary
+optimization. The existing source/physical ABI comparer checks these joins;
+unknown imports and ambiguous providers still refuse. These source providers
+have no admission credit on their own: every composed graph runs the full
+compiler, field-authority extraction and complete load verifier. Existing
+admitted members are left alone, failed compilations keep the prior product,
+and new complete-graph failures remain in the attempt receipts. No native
+registration or call permission is added by source composition.
+
 The source-interface comparer treats DWARF signed/unsigned character encodings
 as the corresponding integral encoding used by BTF reconstruction, while
 retaining width, signedness, layout, annotations and calling-convention checks.

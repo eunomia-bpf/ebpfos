@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Keep real C caller interfaces through extraction; invent none for externs."""
 import argparse
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -45,6 +46,18 @@ long root(struct payload *p) { return provider(p) + unavailable(p) + invoke(call
             assert '!ebpfos.source.value-abi' not in declaration
         subprocess.run(['opt-18','-passes=verify',closure,'-disable-output'],check=True)
         print('direct closure retains source callback declaration without inventing extern contracts PASS')
+        subprocess.run([a.units.resolve(),'--input',w/'source.bc','--out',w/'source-providers',
+                        '--select-function=root,provider','--direct-call-closure',
+                        '--preserve-root-inlining'],check=True,capture_output=True)
+        for unit in (w/'source-providers').glob('*.bc'):
+            text=subprocess.check_output(['llvm-dis-18',unit,'-o','-'],text=True)
+            for name in ['root','provider']:
+                definition=next((x for x in text.splitlines()if x.startswith('define ')and '@'+name+'('in x),None)
+                if not definition:continue
+                group=re.search(r'#(\d+)',definition)
+                attrs=next(x for x in text.splitlines()if x.startswith('attributes #'+group[1]+' ='))
+                assert ('noinline'in attrs)==(name=='provider')
+        print('source-provider extraction preserves source inline and explicit noinline attributes PASS')
 
 
 if __name__ == '__main__':

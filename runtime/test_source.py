@@ -134,7 +134,9 @@ class SourcePipelineTests(unittest.TestCase):
                 result=source.prepare_sources(args,[row])
             self.assertNotIn('source_error',result[0])
             self.assertEqual(Path(result[0]['source']),args.work/'frontend/0/component-units/7.bc')
-            self.assertEqual(sum('--direct-call-closure'in c for c in commands),1)
+            self.assertEqual(sum('--direct-call-closure'in c for c in commands),2)
+            self.assertEqual(sum('--preserve-root-inlining'in c for c in commands),1)
+            self.assertEqual(Path(result[0]['source_provider']),args.work/'frontend/0/source-provider-units/7.bc')
             self.assertTrue(result[0]['component_closure'])
 
     def test_explicit_inline_input_survives_both_pipeline_phases(self):

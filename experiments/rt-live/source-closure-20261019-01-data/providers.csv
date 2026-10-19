@@ -1,0 +1,4 @@
+function,callers,standalone_compiled,standalone_stage,source_recipe,note
+__trace_set_current_state,folio_wait_bit_common,False,native-boundary,kernel/sched/.core.o.cmd,standalone refusal;source graph admissions are separate
+proc_uint_u2k_conv_uop,u2k_pipe_maxsz,False,types,kernel/.sysctl.o.cmd,standalone refusal;source graph admissions are separate
+simple_inode_init_ts,create_pipe_files,False,native-boundary,fs/.libfs.o.cmd,standalone refusal;source graph admissions are separate

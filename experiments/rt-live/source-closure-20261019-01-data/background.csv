@@ -1,0 +1,5 @@
+arm,guest,checks,failures
+before,native,285,0
+before,compiled,2663,0
+after,native,288,0
+after,compiled,2684,0

@@ -1,0 +1,6 @@
+scope,checks,rc
+"source prototypes,callback declarations andoriginal inline/noinline",3,0
+lazy/eager/recursive extraction andaliases,9,0
+"shared orchestration,failed joins/admissions andexplicit version retention",43,0
+host return/shared-state pairs withclosed callback,1025,0
+"default linker bitcode identical,source mismatch refused,shared data external",3,0

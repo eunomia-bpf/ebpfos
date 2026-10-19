@@ -92,14 +92,15 @@ static bool directSourceCImport(Function &declaration,const Function &provider) 
 
 int main(int argc,char **argv)
 {
- unsigned first=1;bool replaceNative=false,join=false;
+ unsigned first=1;bool replaceNative=false,join=false,sourceClosure=false;
  while(first<unsigned(argc)) {
   if(StringRef(argv[first])=="--replace-native")replaceNative=true;
   else if(StringRef(argv[first])=="--link")join=true;
+  else if(StringRef(argv[first])=="--source-closure"){sourceClosure=true;join=true;}
   else break;
   ++first;
  }
- if(unsigned(argc)<first+3){errs()<<"usage: compiled-imports [--replace-native] [--link] CALLER.bc OUTPUT.bc PROVIDER.bc ...\n";return 2;}
+ if(unsigned(argc)<first+3){errs()<<"usage: compiled-imports [--replace-native] [--link] [--source-closure] CALLER.bc OUTPUT.bc PROVIDER.bc ...\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;
  auto caller=parseIRFile(argv[first],diagnostic,context);
  if(!caller){diagnostic.print(argv[0],errs());return 1;}
@@ -207,9 +208,26 @@ int main(int argc,char **argv)
   };
   if(!uniqueImplementations(*caller))return 1;
   for(auto &provider:providers)if(!uniqueImplementations(*provider))return 1;
+  std::set<std::string> originalDefinitions;
+  if(sourceClosure)
+   for(Function &function:*caller)
+    if(!function.isDeclaration())originalDefinitions.insert(function.getName().str());
   Linker linker(*caller);
   for(auto &provider:providers)
    if(linker.linkInModule(std::move(provider),Linker::Flags::LinkOnlyNeeded))return 1;
+  // These are implementations inside one original-source graph, not separate
+  // callable exports. Ordinary optimization may specialize their real callback
+  // operands and remove unused definitions. Keep all caller definitions and
+  // shared data linkage; escaping function values remain actual uses.
+  if(sourceClosure)
+   for(Function &function:*caller)
+    if(!function.isDeclaration() && !function.hasLocalLinkage() &&
+       !originalDefinitions.count(function.getName().str())) {
+     function.setLinkage(GlobalValue::InternalLinkage);
+     function.setVisibility(GlobalValue::DefaultVisibility);
+     function.setDLLStorageClass(GlobalValue::DefaultStorageClass);
+     function.setComdat(nullptr);
+    }
  }
  if(verifyModule(*caller,&errs()))return 1;
  std::error_code error;raw_fd_ostream output(argv[first+1],error,sys::fs::OF_None);
