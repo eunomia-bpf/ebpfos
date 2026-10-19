@@ -1,6 +1,6 @@
 """Promote only checked six-boot application results to WK's main synthesis."""
 from pathlib import Path
-import json,subprocess,sys
+import json,re,subprocess,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent;MAIN=ROOT/'experiments/eval/usefulness-main'
 sys.path.insert(0,str(ROOT));from runtime.measurement import table,table_rows
 sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,submit_locked,save
@@ -41,7 +41,7 @@ Matched ordinary syscall-loop ratios are proposal/native **{prices}×**, unchang
   data=table_rows(MAIN,'research-questions')
   for r in data:
    if r['question']in ['usefulness without hooks','agent evolution']:
-    base=r['answer'].split(';credential-service joint/native ')[0].split(';credential-service agent:')[0];r['answer']=base+';credential-service joint/native '+joint_price+'x;credential-service agent:'+gain+' in3 priced copies,'+str(kept)+' actual future selected/'+str(native)+' native'
+    base=re.sub(r';credential-service joint/native [^;]+;credential-service agent:[^;]+|;credential-service agent:[^;]+','',r['answer']);r['answer']=base+';credential-service joint/native '+joint_price+'x;credential-service agent:'+gain+' in3 priced copies,'+str(kept)+' actual future selected/'+str(native)+' native'
     if 'service charge'not in r['limit']:r['limit']+=';service charge includes1994.864s failed/control preparation;provided fixture,not packaged application ornew source target;per-process necessity remains unproved'
   table(MAIN,'research-questions',data)
   status=ROOT/'experiments/wk-whole-kernel/STATUS.md';s=status.read_text();marker=' [Service agent]('
