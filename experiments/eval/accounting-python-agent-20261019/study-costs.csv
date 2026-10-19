@@ -1,0 +1,2 @@
+current_setup_and_failed_control_ns,eligible_KVM_host_wall_ns,measured_study_wall_lower_bound_ns,clock,scope
+40930434485,624641254201,665571688686,CLOCK_MONOTONIC,measured setup/rebuild/failed boot once plus all eligible complete boot/qualification/future/export rounds; excludes untimed source/reader work and historical RT construction; not time-to-decision or isolated switch cost

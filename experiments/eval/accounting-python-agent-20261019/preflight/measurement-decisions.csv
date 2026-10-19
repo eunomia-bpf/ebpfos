@@ -1,0 +1,2 @@
+arm,proposal,reference,workload,wins,samples,median_gain,future_jobs,projected_credit_ns,known_cost_ns,predecision_guest_ns,charged_cost_ns,keep,native,observed,clock
+counted,proposal,original,python-credentials,1,1,0.156399,8,7.48258e+07,40930434485,2512537604,43442972089,0,0,1,CLOCK_MONOTONIC

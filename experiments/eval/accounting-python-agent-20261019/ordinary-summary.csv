@@ -1,0 +1,7 @@
+group,boot,pairs,unchanged_over_native,proposal_over_native,scope
+preflight,counted,1,1.4590655329002535,0.4518467158495108,matched 512-call aligned ordinary loop including syscall path and user loop; not binding-only cost
+main,native-after,32,1.0179168288852884,1.0065491989310478,matched 512-call aligned ordinary loop including syscall path and user loop; not binding-only cost
+main,native-before,32,1.0076767864642613,1.0049542633613777,matched 512-call aligned ordinary loop including syscall path and user loop; not binding-only cost
+main,priced,32,1.474899022658744,0.4341918780880487,matched 512-call aligned ordinary loop including syscall path and user loop; not binding-only cost
+main,priced-2,32,1.4860018059512106,0.4222084230363251,matched 512-call aligned ordinary loop including syscall path and user loop; not binding-only cost
+main,priced-3,32,1.4457476566060397,0.4349711161530669,matched 512-call aligned ordinary loop including syscall path and user loop; not binding-only cost

@@ -1,0 +1,2 @@
+error,cause,repair,compiler_calls,KVM_calls
+packed replay assertion: loads.csv order differs,normalized filesystem candidate2/candidate7 order versus archive candidate7/candidate2 order,sort candidate receipt paths before exporting; all original load rows preserved,0,0

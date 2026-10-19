@@ -1,0 +1,6 @@
+boot,native_gain_percent,conservative_gain_percent,wins,samples,keep,charged_seconds,projected_credit_seconds,scope
+native-after,-0.48322738607573523,-0.48322699999999996,0,32,0,66.80961583,0.0,"full CPython provided-client job, native/unchanged comparisons; native-only arms are shams"
+native-before,-2.4846308484270163,-5.35954,1,32,0,66.210076404,0.0,"full CPython provided-client job, native/unchanged comparisons; native-only arms are shams"
+priced,14.230466404389809,14.2305,31,32,0,69.728033421,9.25186,"full CPython provided-client job, native/unchanged comparisons; native-only arms are shams"
+priced-2,15.778700938211898,15.7787,29,32,0,67.204488702,10.3903,"full CPython provided-client job, native/unchanged comparisons; native-only arms are shams"
+priced-3,12.592217195256872,12.5922,31,32,0,66.109332278,8.06608,"full CPython provided-client job, native/unchanged comparisons; native-only arms are shams"

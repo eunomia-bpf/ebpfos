@@ -1,0 +1,2 @@
+elapsed_ns,clock,scope,host_client_control,kernel_source_recompiles,new_source_variants
+6554148872,CLOCK_MONOTONIC,"current prepared graph intake, shared client and application packaging; historical RT source/kernel work unamortized",1,0,0

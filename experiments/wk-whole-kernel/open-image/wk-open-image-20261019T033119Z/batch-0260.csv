@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+16656,acpi_ex_convert_to_ascii,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,31,31,V
+16657,acpi_ex_convert_to_target_type,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16658,acpi_ex_create_alias,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",10,10,V
+16659,acpi_ex_create_event,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",11,11,V
+16660,acpi_ex_create_mutex,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",15,15,V
+16661,acpi_ex_create_region,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16662,acpi_ex_create_processor,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",14,14,V
+16663,acpi_ex_create_power_resource,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",14,14,V
+16664,acpi_ex_create_method,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",19,19,V
+16665,acpi_ex_do_debug_object,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16666,acpi_ex_dump_operand,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16667,acpi_ex_dump_operands,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16668,acpi_ex_dump_namespace_node,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16669,acpi_ex_dump_object,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16670,acpi_ex_dump_package_obj,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16671,acpi_ex_dump_reference_obj,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16672,acpi_ex_dump_object_descriptor,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16673,acpi_ex_get_protocol_buffer_length,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16674,acpi_ex_read_data_from_field,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16675,acpi_ex_write_data_to_field,0,not_compiled,,types: error: checked NULL use: acpi_ex_write_data_to_field: undefined pointer requires a defined,,,V
+16676,acpi_ex_access_region,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16677,acpi_ex_write_with_update_rule,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16678,acpi_ex_field_datum_io,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16679,acpi_ex_register_overflow,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16680,acpi_ex_insert_into_field,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",30,30,V
+16681,acpi_ex_extract_from_field,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16682,acpi_ex_get_object_reference,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16683,acpi_ex_do_math_op,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,19,19,V
+16684,acpi_ex_do_logical_numeric_op,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16685,acpi_ex_do_logical_op,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16686,acpi_ex_unlink_mutex,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,11,V
+16687,acpi_ex_acquire_mutex_object,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",22,22,V
+16688,acpi_ex_acquire_mutex,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16689,acpi_ex_release_mutex_object,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",11,11,V
+16690,acpi_ex_release_mutex,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16691,acpi_ex_release_all_mutexes,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16692,acpi_ex_get_name_string,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16693,acpi_ex_allocate_name_string,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16694,acpi_ex_name_segment,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16695,acpi_ex_opcode_0A_0T_1R,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16696,acpi_ex_opcode_1A_0T_0R,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16697,acpi_ex_opcode_1A_1T_1R,0,not_compiled,,types: error: checked NULL use: acpi_ex_opcode_1A_1T_1R: undefined pointer requires a defined sou,,,V
+16698,acpi_ex_opcode_1A_0T_1R,0,not_compiled,,types: error: checked NULL use: acpi_ex_opcode_1A_0T_1R: undefined pointer requires a defined sou,,,V
+16699,acpi_ex_opcode_2A_0T_0R,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16700,acpi_ex_opcode_2A_2T_1R,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16701,acpi_ex_opcode_2A_1T_1R,0,not_compiled,,types: error: checked NULL use: acpi_ex_opcode_2A_1T_1R: undefined pointer requires a defined sou,,,V
+16702,acpi_ex_opcode_2A_0T_1R,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16703,acpi_ex_opcode_3A_0T_0R,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16704,acpi_ex_opcode_3A_1T_1R,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16705,acpi_ex_opcode_6A_0T_1R,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16706,acpi_ex_do_match,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,63,63,V
+16707,acpi_ex_prep_common_field_object,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16708,acpi_ex_prep_field_value,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16709,acpi_ex_system_memory_space_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16710,acpi_ex_system_io_space_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16711,acpi_ex_cmos_space_handler,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,39,V
+16712,acpi_ex_data_table_space_handler,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",83,83,V
+16713,acpi_ex_resolve_node_to_value,0,not_compiled,,types: error: checked NULL use: acpi_ex_resolve_node_to_value: undefined pointer requires a defin,,,V
+16714,acpi_ex_resolve_to_value,0,not_compiled,,types: error: checked NULL use: acpi_ex_resolve_to_value: undefined pointer requires a defined so,,,V
+16715,acpi_ex_resolve_multiple,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16716,acpi_ex_resolve_operands,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16717,acpi_ex_check_object_type,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16718,acpi_ex_read_gpio,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16719,acpi_ex_write_gpio,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

@@ -114,3 +114,17 @@ __bpf_trace_cap_capable,own,0,0,other: # is not a scalar,47,P/V
 __bpf_trace_cap_capable,complete,0,0,other: # is not a scalar,47,P/V
 __rhltable_init_noprof,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
 __rhltable_init_noprof,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+is_acpi_device_node,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+is_acpi_device_node,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+acpi_fwnode_device_is_available,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+acpi_fwnode_device_is_available,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+acpi_fwnode_device_dma_supported,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+acpi_fwnode_device_dma_supported,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+acpi_fwnode_device_get_dma_attr,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+acpi_fwnode_device_get_dma_attr,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+acpi_node_get_parent,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+acpi_node_get_parent,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+acpi_fwnode_get_parent,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+acpi_fwnode_get_parent,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+is_acpi_data_node,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+is_acpi_data_node,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P

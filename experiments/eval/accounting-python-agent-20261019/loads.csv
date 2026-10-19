@@ -1,0 +1,9 @@
+group,boot,file,attempt,log_level,log_capacity,log_bytes,load_rc,program_fd,retry
+preflight,counted,candidate2.load-attempts.csv.gz,0,1,16777216,179,0,14,0
+preflight,counted,candidate7.load-attempts.csv.gz,0,1,16777216,182,0,28,0
+main,priced,candidate2.load-attempts.csv.gz,0,1,16777216,179,0,14,0
+main,priced,candidate7.load-attempts.csv.gz,0,1,16777216,182,0,18,0
+main,priced-2,candidate2.load-attempts.csv.gz,0,1,16777216,179,0,14,0
+main,priced-2,candidate7.load-attempts.csv.gz,0,1,16777216,182,0,18,0
+main,priced-3,candidate2.load-attempts.csv.gz,0,1,16777216,179,0,14,0
+main,priced-3,candidate7.load-attempts.csv.gz,0,1,16777216,182,0,18,0

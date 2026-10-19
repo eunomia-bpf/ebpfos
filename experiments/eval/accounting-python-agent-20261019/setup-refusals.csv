@@ -1,0 +1,2 @@
+attempt,actual_KVM_boots,controller_rc,application_jobs,missing_sample_map_ID_export,host_elapsed_ns,repair_elapsed_ns,charged_to_all_trials_ns,scope
+failed-preflight-0/counted,1,5,0,1,24227413887,10148871726,34376285613,both graph loads succeed; old controller has no producer map-ID export; no application timing credit

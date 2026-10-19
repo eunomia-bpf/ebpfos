@@ -1,0 +1,6 @@
+arm,proposal,reference,workload,wins,samples,median_gain,future_jobs,projected_credit_ns,known_cost_ns,predecision_guest_ns,charged_cost_ns,keep,native,observed,clock
+native-after,proposal,original,python-credentials,0,32,-0.00483227,1024,0,43929168857,22880446973,66809615830,0,1,0,CLOCK_MONOTONIC
+native-before,proposal,original,python-credentials,1,32,-0.0535954,1024,0,43929168857,22280907547,66210076404,0,1,0,CLOCK_MONOTONIC
+priced,proposal,original,python-credentials,31,32,0.142305,1024,9.25186e+09,43929168857,25798864564,69728033421,0,0,0,CLOCK_MONOTONIC
+priced-2,proposal,original,python-credentials,29,32,0.157787,1024,1.03903e+10,43929168857,23275319845,67204488702,0,0,0,CLOCK_MONOTONIC
+priced-3,proposal,original,python-credentials,31,32,0.125922,1024,8.06608e+09,43929168857,22180163421,66109332278,0,0,0,CLOCK_MONOTONIC

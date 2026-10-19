@@ -1,0 +1,2 @@
+packed_KVM_outputs,failed_initial_KVM,tables,normalized_member_readbacks,compiler_calls,KVM_calls,scope
+6,1,30,22842,0,0,six eligible guest exports; failed initial boot retained separately without application credit

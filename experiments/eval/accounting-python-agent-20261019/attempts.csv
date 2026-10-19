@@ -1,0 +1,7 @@
+group,boot,eligible,actual_KVM_boots,host_elapsed_ns,clock,scope
+preflight,counted,1,1,18728872905,CLOCK_MONOTONIC,complete guest/boot/transport wall; not isolated switch time or decision charge
+main,native-after,1,1,124293469637,CLOCK_MONOTONIC,complete guest/boot/transport wall; not isolated switch time or decision charge
+main,native-before,1,1,124744156913,CLOCK_MONOTONIC,complete guest/boot/transport wall; not isolated switch time or decision charge
+main,priced,1,1,125454307508,CLOCK_MONOTONIC,complete guest/boot/transport wall; not isolated switch time or decision charge
+main,priced-2,1,1,118388901198,CLOCK_MONOTONIC,complete guest/boot/transport wall; not isolated switch time or decision charge
+main,priced-3,1,1,113031546040,CLOCK_MONOTONIC,complete guest/boot/transport wall; not isolated switch time or decision charge

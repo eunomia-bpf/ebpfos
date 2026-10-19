@@ -1,0 +1,67 @@
+{
+  "scope": "task",
+  "resident_versions": true,
+  "native_peer": true,
+  "job_counts": true,
+  "functions": [
+    "__x64_sys_getgroups"
+  ],
+  "clock": "CLOCK_MONOTONIC",
+  "rounds": 4,
+  "samples": 8,
+  "warmups": 1,
+  "reverse_rounds": true,
+  "phases": [
+    {
+      "name": "native"
+    },
+    {
+      "name": "original",
+      "catalog": "/catalog-v0.json"
+    },
+    {
+      "name": "native"
+    },
+    {
+      "name": "proposal",
+      "catalog": "/catalog-v1.json"
+    },
+    {
+      "name": "native"
+    }
+  ],
+  "workloads": [
+    {
+      "name": "python-credentials",
+      "argv": [
+        "/bin/busybox",
+        "env",
+        "PYTHONHOME=/",
+        "PYTHONPATH=/python-stdlib.zip",
+        "/ld.so",
+        "--library-path",
+        "/",
+        "/python3",
+        "-S",
+        "/credential_client.py",
+        "256"
+      ]
+    },
+    {
+      "name": "ordinary-getgroups",
+      "argv": [
+        "/getgroups-cost",
+        "@OUTPUT@"
+      ]
+    }
+  ],
+  "evolution": {
+    "proposal": "proposal",
+    "reference": "original",
+    "workload": "python-credentials",
+    "future_jobs": 1024,
+    "minimum_gain": 0.05,
+    "minimum_win_fraction": 0.75,
+    "known_cost_file": "/known-cost.ns"
+  }
+}

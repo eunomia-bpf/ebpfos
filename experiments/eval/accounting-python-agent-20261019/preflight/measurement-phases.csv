@@ -1,0 +1,7 @@
+arm,workload,variant,jobs,median_ns,min_ns,max_ns,scope
+counted,python-credentials,native,3,60236640,59803751,60690789,complete subprocess wall; probe-free pricing is a separate arm
+counted,python-credentials,original,1,67434326,67434326,67434326,complete subprocess wall; probe-free pricing is a separate arm
+counted,python-credentials,proposal,1,50450530,50450530,50450530,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-getgroups,native,3,35779880,35756650,36735360,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-getgroups,original,1,51592964,51592964,51592964,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-getgroups,proposal,1,17192011,17192011,17192011,complete subprocess wall; probe-free pricing is a separate arm

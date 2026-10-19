@@ -1,0 +1,2 @@
+arm,workload,round,sample,native_ns,reference_ns,proposal_ns,gain,scope
+counted,python-credentials,0,0,59803751,67434326,50450530,0.15639856770857063,matched full subprocess windows; faster native phase and unchanged candidate required

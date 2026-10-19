@@ -1,0 +1,2 @@
+current_preparation_ns,counted_guest_round_ns,charged_known_ns,counted_host_round_ns,clock,scope
+40930434485,2998734372,43929168857,19952359556,CLOCK_MONOTONIC,host boot/transport and historical RT source/kernel work excluded from decision charge; no net-profit claim

@@ -1,0 +1,3 @@
+error,actual_completed_primary_boots,new_KVM_calls_for_repair,new_compiler_calls,repair
+"ValueError(""invalid literal for int() with base 10: '9.25186e+09'"")",2,0,0,parse emitted numeric credit as floating-point seconds; preserve original controller text and decision
+"TypeError(""'PosixPath' object is not iterable"")",2,0,0,use load_attempts for candidate receipt paths; attempts remains a list of execution rows

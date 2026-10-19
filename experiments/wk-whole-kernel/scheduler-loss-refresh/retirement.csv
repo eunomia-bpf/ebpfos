@@ -1,0 +1,3 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-scheduler-loss-refresh-20261019T152255Z,"finished four-name diagnostic;source,analysis andall key CSVs exactly pushed",1510,723279872,"allocated path bytes,not unique storage or net reclamation"
+results/wk-scheduler-loss-refresh-20261019T152255Z,"finished four-name diagnostic;source,analysis andall key CSVs exactly pushed",230,21880832,"allocated path bytes,not unique storage or net reclamation"
