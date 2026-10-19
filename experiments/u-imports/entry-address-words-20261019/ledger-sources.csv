@@ -1,0 +1,5 @@
+source_id,lane,source_run,function_table,analysis,historical_linked_functions,context_receipts_withheld,linked_functions,overlap_prior,added_to_union,scheduler_functions,VFS_functions,BusyBox_functions,new_KVM_calls
+U-entry-address-words-20261019-after,U,results/u-loop-entry-20261019,experiments/u-imports/entry-address-words-20261019/after/live/functions.csv,experiments/u-imports/entry-address-words-20261019/analysis.md,1,0,1,0,1,0,0,0,0
+U-entry-address-words-20261019-before,U,results/u-loop-entry-20261019,experiments/u-imports/entry-address-words-20261019/before/live/functions.csv,experiments/u-imports/entry-address-words-20261019/analysis.md,0,0,0,0,0,0,0,0,0
+U-entry-address-words-20261019-combined,U,results/u-loop-entry-20261019,experiments/u-imports/entry-address-words-20261019/combined/live/functions.csv,experiments/u-imports/entry-address-words-20261019/analysis.md,8,0,8,1,7,1,1,0,0
+U-entry-address-words-20261019-current-base,U,results/u-loop-entry-20261019,experiments/u-imports/entry-address-words-20261019/current-base/live/functions.csv,experiments/u-imports/entry-address-words-20261019/analysis.md,0,0,0,0,0,0,0,0,0
