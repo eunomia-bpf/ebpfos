@@ -68,3 +68,16 @@ The unmodified Ubuntu SQLite3.45.1 CLI reads the same67,268,608-byte generated i
 This reuses the existing bounded MAP_POPULATE policy andadds0 original source targets orlinked names. Linux's checked native mapping backend andvalidation remain;all-eBPF closure/source equivalence remain unproved. On fdc2,the fresh wrapper cannot resolve its native mapping export;on aa8331,the body/global route pass butthe task manager API isabsent. Neither refusal is a policy verifier rejection. The separately frozen global plan supplies no private per-process result. Both refused routes are retained andcharged. Image aa8331 uses4CPUs/4GiB,unchanged1M instruction budget andinherited2048-subprogram cap versusupstream256. [All priced contrasts andcosts](../sqlite-cli-agent-20261019/measurement-readback/application-summary.csv),[actual decisions](../sqlite-cli-agent-20261019/measurement-readback/measurement-decisions.csv),[all future choices](../sqlite-cli-agent-20261019/measurement-readback/future.csv).
 
 <!-- END PACKAGED SQLITE CLI -->
+
+<!-- WK PACKAGED PROCESS DEPLOYMENT -->
+
+The [new packaged per-process deployment](../sqlite-process-agent-20261019/analysis.md) nowadds an actual agent decision after verification,live task selection andmeasurement onthe unchanged SQLite CLI. **WK packaged-process deployment:2/3 priced pairs complete;native gain6.754–6.953%,0keeps;future 0 selected/20000 native pairs.** Each future pair comprises two CLI jobs. The shared public runtime rechecks both real mmap graphs andselects eager scan/unchanged indexed process groups;all fixed criteria and10,000 future pairs percopy remain. This reuses an existing proposal,not a newsource target orlinked name.
+
+| Copy | Native gain | Best uniform gain | Conservative gain /5%-wins | Decision | Charged /credit |
+|---|---:|---:|---:|---|---:|
+|priced-1|6.953%|6.303%|5.543% /22/32|rollback|249.027s /23.477s|
+|priced-2|6.754%|5.439%|5.057% /18/32|rollback|251.041s /21.673s|
+
+All application,ordinary-cycle andworker selection prices use CLOCK_MONOTONIC_RAW. Current setup/pilot fees use host CLOCK_MONOTONIC andremain separate measured durations. The known231.182s charge includes missing-header repair andboth refused two-boot dynamic-library pilots,plus the successful counted pair;historical source/compiler/kernel cost isexcluded/unamortized. The counted pilot completes52CLIjobs/2,808queries/5,120ordinarycycles andobserves2,807compiled mmap entries,704 inCLI descendants;its times receive0 price credit. [All prices/decisions](../sqlite-process-agent-20261019/main-intake.csv),[ordinary batch ratios](../sqlite-process-agent-20261019/ordinary-contrasts.csv),[worker API walls](../sqlite-process-agent-20261019/selection-costs.csv),[actual future choices](../sqlite-process-agent-20261019/future.csv). Ordinary rows are128mmap/read/munmap cycles,256syscalls;two measured blocks perworker/copy,not an isolated binding cost. API walls arecooperative idle-boundary requests,not a whole-machine pause. All-eBPF closure,private inner-helper selection andindependent mutable allocators remain unproved. This is a newmeasurement onRT's distinct4822d9fa image,not a causal rerun ofWK's global aa8331 cohort.
+
+<!-- END WK PACKAGED PROCESS DEPLOYMENT -->

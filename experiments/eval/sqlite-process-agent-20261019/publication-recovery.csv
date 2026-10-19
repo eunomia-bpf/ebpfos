@@ -1,0 +1,3 @@
+commit,stage,result,recovery,new_KVM_calls
+26dc7da14,initial push,remote temporary pack path unavailable;index-pack failed,existing durable committed-push receipt;normal publisher retry succeeded,0
+26dc7da14,exact final readback,ancestor oforigin/main;selected evidence exact;onlyWK/PoC8 shared rows changed,no second commit andno data orguest rerun,0

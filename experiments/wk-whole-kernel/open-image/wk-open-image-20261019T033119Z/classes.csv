@@ -1,76 +1,81 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,3540,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1400,P
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,924,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,866,U
-ownership: # must be referenced or trusted,661,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,323,V
-pointer_provenance: # invalid mem access 'scalar',263,V
-other: pointer store: destination is not writable,191,V
-other: # type=scalar expected=fp,176,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),148,V
-offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,145,V
-codegen: unsupported argument ABI,117,V
+native-boundary: outside original function lacks a checked native binding,3741,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1462,P
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,966,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,892,U
+ownership: # must be referenced or trusted,714,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,336,V
+pointer_provenance: # invalid mem access 'scalar',290,V
+other: pointer store: destination is not writable,195,V
+other: # type=scalar expected=fp,182,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),162,V
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,146,V
+codegen: unsupported argument ABI,125,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",116,V
-unresolved_symbol: unresolved extern or call binding,115,P
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",103,V
-memory_bounds: access beyond BTF type bounds,102,V
-other: # cannot write into rdonly_untrusted_mem,81,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",80,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",72,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",62,V
-btf_metadata: pointer store: stored value is not a BTF pointer,59,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg1,56,V
-other: # is ptr_<type> invalid negative access: off=-#,47,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,41,U
-pointer_provenance: Possibly NULL pointer passed to trusted arg0,41,V
-pointer_provenance: # invalid mem access '<symbol>',34,V
+unresolved_symbol: unresolved extern or call binding,116,P
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",111,V
+memory_bounds: access beyond BTF type bounds,104,V
+other: # cannot write into rdonly_untrusted_mem,87,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",82,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",81,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",75,V
+btf_metadata: pointer store: stored value is not a BTF pointer,64,V
+other: # is ptr_<type> invalid negative access: off=-#,58,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,57,V
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,45,SC
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,43,U
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,43,V
+pointer_provenance: # invalid mem access '<symbol>',36,V
 assembly: pointer exchange requires source alignment and typed pointer storage,33,V
 other: pointer store: stored value is untrusted or expired,33,V
-types: LLVM ERROR: unresolved indirect call target set before BPF code generation,32,SC
-other: # is not a scalar,31,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),33,V
+other: # is not a scalar,32,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),30,V
-return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),30,V
-verifier_limit: The sequence of # jumps is too complex.,27,U
+verifier_limit: The sequence of # jumps is too complex.,28,U
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",25,V
-codegen: BPF stack limit exceeded,23,U
-pointer_provenance: Possibly NULL pointer passed to trusted arg2,22,V
+codegen: BPF stack limit exceeded,24,U
+lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,24,U
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,23,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,21,P
-lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,20,U
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,20,V
 btf_metadata: pointer store: incompatible BTF pointee,19,V
+memory_alignment: misaligned access off (#; #)+# size #,19,V
+pointer_provenance: # bitwise operator &= on pointer prohibited,19,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,18,V
-memory_alignment: misaligned access off (#; #)+# size #,17,V
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,17,V
-pointer_provenance: # bitwise operator &= on pointer prohibited,17,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),17,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg4,14,V
-return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),14,V
-native-reconcile: unresolved compiler packet ABI at native boundary,13,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg4,16,V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),15,V
+native-reconcile: unresolved compiler packet ABI at native boundary,14,V
+other: math between trusted_ptr_ pointer and # is not allowed,14,V
 other: arg1 expected pointer to func,12,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",12,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),12,V
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,11,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",11,V
-other: math between trusted_ptr_ pointer and # is not allowed,11,V
-offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,10,V
+btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,10,V
+"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",10,V
+offset_bounds: math between mem pointer and register with unbounded min value is not allowed,10,V
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,10,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",10,V
 other: pointer store: immediate is not a nullable null pointer,10,V
-btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,9,V
-offset_bounds: math between mem pointer and register with unbounded min value is not allowed,9,V
-offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,9,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg3,10,V
 offset_bounds: value -# makes mem pointer be out of bounds,9,V
 verifier_limit: BPF program is too large. Processed # insn,9,U
-pointer_provenance: Possibly NULL pointer passed to trusted arg3,8,V
+return_abi: At subprogram exit the register # is not a scalar value (mem),8,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),8,V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),8,V
 assembly: typed CPU/context storage binding required,7,U
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,7,V
-return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),7,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),7,V
+call_structure: recursive call,6,SC
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",6,V
-return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),6,V
 no_diagnostic,5,V
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,5,V
+other: # cannot write into rdonly_mem,5,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",5,V
+other: cannot access ptr member d_revalidate with moff # in struct dentry_operations with off # s,5,V
 other: cannot access ptr member module with moff # in struct (anon) with off # size #,5,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,5,V
 other: math between mem pointer and # is not allowed,5,V
@@ -79,23 +84,19 @@ return_abi: At subprogram exit the register # is not a scalar value (rdonly_untr
 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,4,P
 assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,4,P
 codegen: unimplemented opcode,4,U
-other: cannot access ptr member d_revalidate with moff # in struct dentry_operations with off # s,4,V
 other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,4,V
 other: kernel function path_from_stashed args## pointer type PTR  is not supported,4,V
 other: kernel function sized_strscpy args## pointer type INT char is not supported,4,V
 other: kernel function strlen args## pointer type INT char is not supported,4,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,4,V
 pointer_provenance: nonzero byte count requires a non-NULL buffer,4,V
-return_abi: At subprogram exit the register # is not a scalar value (mem),4,V
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,3,P
 btf_prototype: arg## has invalid combination of tags,3,V
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
-call_structure: recursive call,3,SC
 codegen: only small returns supported,3,V
 lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,3,U
-other: # cannot write into rdonly_mem,3,V
 other: # pointer |= pointer prohibited,3,V
 other: kernel function kstrtouint args## pointer type INT unsigned int is not supported,3,V
 other: kernel function kvfree args## pointer type UNKNOWN  is not supported,3,V
@@ -112,12 +113,13 @@ assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 "assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2,P
 btf_prototype: Arg## type UNION in <function>() is not supported yet.,2,V
 btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,2,V
+codegen: aggregate returns are not supported,2,V
 loop_bound: infinite loop detected at insn #,2,U
 memory_bounds: access beyond the end of member cntr (mend:#) in struct p4_event_bind with off # size #,2,V
-"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,V
 "offset_bounds: # unbounded memory access, make sure to bounds check any such access",2,V
 "offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",2,V
 other: arg2 expected pointer to func,2,V
+other: cannot access ptr member lookup with moff # in struct inode_operations with off # size #,2,V
 other: cannot access ptr member next with moff # in struct callback_head with off # size #,2,V
 other: cannot access ptr member owner with moff # in struct file_operations with off # size #,2,V
 other: cannot access ptr member prev with moff # in struct list_head with off # size #,2,V
@@ -126,6 +128,7 @@ other: kernel function bcmp args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function full_name_hash args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function kstrtoint args## pointer type INT int is not supported,2,V
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,2,V
+other: kernel function simple_release_fs args## pointer type PTR  is not supported,2,V
 other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
 other: variable percpu_ptr_ access var_off=(#; #) disallowed,2,V
@@ -142,7 +145,6 @@ assembly: opcode=OUT8ir; function reads incoming state not bound by its caller A
 "assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
 "assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,P
 btf_prototype: arg## fixed memory cannot erase typed write authority,1,V
-codegen: aggregate returns are not supported,1,V
 "component_link: br i1 %#, label %scalar_allowed, label %scalar_outside, !dbg !#",1,SC
 component_link: native_storage_input	#	init_fs	#	#	#,1,SC
 global_linkage: callback function not static,1,V
@@ -168,14 +170,17 @@ offset_bounds: math between fp pointer and register with unbounded min value is 
 offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V
 "other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,V
 other: arg0 expected pointer to func,1,V
+other: cannot access ptr member alloc_inode with moff # in struct super_operations with off # siz,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 other: cannot access ptr member first with moff # in struct hlist_head with off # size #,1,V
+other: cannot access ptr member free with moff # in struct fs_context_operations with off # size ,1,V
 other: cannot access ptr member head with moff # in struct rcu_cblist with off # size #,1,V
 other: cannot access ptr member head with moff # in struct rcu_segcblist with off # size #,1,V
 other: cannot access ptr member heap_default with moff # in struct perf_cpu_context with off # si,1,V
-other: cannot access ptr member lookup with moff # in struct inode_operations with off # size #,1,V
 other: cannot access ptr member next with moff # in struct llist_node with off # size #,1,V
 other: cannot access ptr member open with moff # in struct vm_operations_struct with off # size #,1,V
+other: cannot access ptr member procname with moff # in struct ctl_table with off # size #,1,V
+other: cannot access ptr member rb_left with moff # in struct rb_node with off # size #,1,V
 other: invalid size of register spill,1,V
 other: kernel function __bitmap_set args## pointer type INT unsigned long is not supported,1,V
 other: kernel function __do_once_start args## pointer type INT _Bool is not supported,1,V
@@ -198,6 +203,7 @@ other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not s
 other: kernel function perf_event_ksymbol args## pointer type INT char is not supported,1,V
 other: kernel function prepare_to_wait args## expected pointer to STRUCT wait_queue_head but # ha,1,V
 other: kernel function strcmp args## pointer type INT char is not supported,1,V
+other: kernel function strnchr args## pointer type INT char is not supported,1,V
 other: kernel function strstr args## pointer type INT char is not supported,1,V
 other: kernel function text_poke_copy args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,1,V
@@ -229,12 +235,14 @@ types: error: checked NULL use: bdi_init: undefined pointer requires a defined s
 types: error: checked NULL use: change_protection: undefined pointer requires a defined source op,1,V
 types: error: checked NULL use: chmod_common: undefined pointer requires a defined source operand,1,V
 types: error: checked NULL use: chown_common: undefined pointer requires a defined source operand,1,V
+types: error: checked NULL use: clear_refs_pte_range: undefined pointer requires a defined source,1,V
 types: error: checked NULL use: copy_page_range: undefined pointer requires a defined source oper,1,V
 types: error: checked NULL use: count_shadow_nodes: undefined pointer requires a defined source o,1,V
 types: error: checked NULL use: ct_kernel_exit: undefined pointer requires a defined source opera,1,V
 types: error: checked NULL use: d_lru_add: undefined pointer requires a defined source operand,1,V
 types: error: checked NULL use: d_lru_del: undefined pointer requires a defined source operand,1,V
 types: error: checked NULL use: dentry_create: undefined pointer requires a defined source operan,1,V
+types: error: checked NULL use: do_maps_open: undefined pointer requires a defined source operand,1,V
 types: error: checked NULL use: do_read_cache_folio: undefined pointer requires a defined source ,1,V
 types: error: checked NULL use: do_remap_pfn_range: undefined pointer requires a defined source o,1,V
 types: error: checked NULL use: do_truncate: undefined pointer requires a defined source operand,1,V
@@ -263,6 +271,7 @@ types: error: checked NULL use: insert_pages: undefined pointer requires a defin
 types: error: checked NULL use: install_breakpoint: undefined pointer requires a defined source o,1,V
 types: error: checked NULL use: iput: undefined pointer requires a defined source operand,1,V
 types: error: checked NULL use: iter_release: undefined pointer requires a defined source operand,1,V
+types: error: checked NULL use: kernfs_iop_listxattr: undefined pointer requires a defined source,1,V
 types: error: checked NULL use: kthread_use_mm: undefined pointer requires a defined source opera,1,V
 types: error: checked NULL use: leave_mm: undefined pointer requires a defined source operand,1,V
 types: error: checked NULL use: list_lru_add_obj: undefined pointer requires a defined source ope,1,V
@@ -271,17 +280,25 @@ types: error: checked NULL use: mincore_pte_range: undefined pointer requires a 
 types: error: checked NULL use: mlock_pte_range: undefined pointer requires a defined source oper,1,V
 types: error: checked NULL use: mm_init: undefined pointer requires a defined source operand,1,V
 types: error: checked NULL use: mmap_init: undefined pointer requires a defined source operand,1,V
+types: error: checked NULL use: mounts_release: undefined pointer requires a defined source opera,1,V
 types: error: checked NULL use: multi_cpu_stop: undefined pointer requires a defined source opera,1,V
 types: error: checked NULL use: native_machine_halt: undefined pointer requires a defined source ,1,V
 types: error: checked NULL use: page_vma_mapped_walk: undefined pointer requires a defined source,1,V
 types: error: checked NULL use: page_writeback_init: undefined pointer requires a defined source ,1,V
 types: error: checked NULL use: pagecache_get_page: undefined pointer requires a defined source o,1,V
 types: error: checked NULL use: pagecache_isize_extended: undefined pointer requires a defined so,1,V
+types: error: checked NULL use: pagemap_pmd_range: undefined pointer requires a defined source op,1,V
+types: error: checked NULL use: pagemap_scan_pmd_entry: undefined pointer requires a defined sour,1,V
 types: error: checked NULL use: perf_callchain_kernel: undefined pointer requires a defined sourc,1,V
 types: error: checked NULL use: pick_next_task_fair: undefined pointer requires a defined source ,1,V
 types: error: checked NULL use: pidfs_add_pid: undefined pointer requires a defined source operan,1,V
 types: error: checked NULL use: pidfs_listxattr: undefined pointer requires a defined source oper,1,V
 types: error: checked NULL use: prepare_seq_file: undefined pointer requires a defined source ope,1,V
+types: error: checked NULL use: proc_alloc_inode: undefined pointer requires a defined source ope,1,V
+types: error: checked NULL use: proc_map_release: undefined pointer requires a defined source ope,1,V
+types: error: checked NULL use: proc_pid_lookup: undefined pointer requires a defined source oper,1,V
+types: error: checked NULL use: proc_seq_release: undefined pointer requires a defined source ope,1,V
+types: error: checked NULL use: proc_task_lookup: undefined pointer requires a defined source ope,1,V
 types: error: checked NULL use: rcu_core: undefined pointer requires a defined source operand,1,V
 types: error: checked NULL use: rcu_momentary_eqs: undefined pointer requires a defined source op,1,V
 types: error: checked NULL use: rcu_softirq_qs: undefined pointer requires a defined source opera,1,V
@@ -294,12 +311,16 @@ types: error: checked NULL use: simple_write_begin: undefined pointer requires a
 types: error: checked NULL use: simple_xattr_add: undefined pointer requires a defined source ope,1,V
 types: error: checked NULL use: simple_xattr_set: undefined pointer requires a defined source ope,1,V
 types: error: checked NULL use: simple_xattrs_lazy_alloc: undefined pointer requires a defined so,1,V
+types: error: checked NULL use: smaps_pte_range: undefined pointer requires a defined source oper,1,V
+types: error: checked NULL use: smaps_rollup_open: undefined pointer requires a defined source op,1,V
+types: error: checked NULL use: smaps_rollup_release: undefined pointer requires a defined source,1,V
 types: error: checked NULL use: smp_stop_nmi_callback: undefined pointer requires a defined sourc,1,V
 types: error: checked NULL use: super_cache_count: undefined pointer requires a defined source op,1,V
 types: error: checked NULL use: super_cache_scan: undefined pointer requires a defined source ope,1,V
 types: error: checked NULL use: switch_mm: undefined pointer requires a defined source operand,1,V
 types: error: checked NULL use: tick_resume_local: undefined pointer requires a defined source op,1,V
 types: error: checked NULL use: toggle_bp_slot: undefined pointer requires a defined source opera,1,V
+types: error: checked NULL use: tracefs_alloc_inode: undefined pointer requires a defined source ,1,V
 types: error: checked NULL use: tracing_release: undefined pointer requires a defined source oper,1,V
 types: error: checked NULL use: tracing_single_release_file_tr: undefined pointer requires a defi,1,V
 types: error: checked NULL use: tracing_single_release_tr: undefined pointer requires a defined s,1,V

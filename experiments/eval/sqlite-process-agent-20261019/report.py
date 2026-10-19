@@ -1,6 +1,6 @@
 """Read complete real KVM pairs;keep controls,declines andprices distinct."""
 from pathlib import Path
-import csv,gzip,io,json,statistics,sys
+import csv,gzip,io,json,statistics,subprocess,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));from runtime.measurement import table
 from runtime.pipeline import check_plan
@@ -9,7 +9,7 @@ STATE=ROOT/'.build/wk-whole-kernel/sqlite-process-agent-current.json'
 def read(root,arm,name):return list(csv.DictReader(io.StringIO(gzip.decompress((root/arm/(name+'.csv.gz')).read_bytes()).decode())))
 def upper(v):return sorted(v)[len(v)//2]
 def main():
- state=json.loads(STATE.read_text());raw=Path(state['raw']);attempts=[];decisions=[];functional=[];contrasts=[];ordinary=[];selections=[];futures=[];loads=[];allpairs=[]
+ state=json.loads(STATE.read_text());raw=Path(state['raw']);attempts=[];decisions=[];functional=[];contrasts=[];ordinary=[];ordinary_contrasts=[];selections=[];selection_costs=[];futures=[];loads=[];allpairs=[]
  for run in ['counted','counted-2','counted-3','priced-1','priced-2','priced-3']:
   exitfile=raw/(run+'-exit.json.gz')
   if not exitfile.exists():continue
@@ -35,8 +35,16 @@ def main():
     versions={'native':0,'unchanged':1,'eager':2,'per-process':1 if group else 2,'reverse':2 if group else 1}
     assert all(int(r['version'])==(versions[r['cell']]if arm=='compiled'else 0)for r in local+calls)
     expected_checksum=128*83;assert all(int(r['checksum'])==expected_checksum for r in calls)
-    for row in api:selections.append(dict(run=run,arm=arm,**row))
+    previous=0;request_kinds={}
+    for row in api:
+     requested=int(row['requested_version']);changed=requested!=previous
+     kind='native control'if arm=='native'else'same-version request'if not changed else'native-to-compiled request'if previous==0 else'compiled-to-native request'if requested==0 else'compiled-version request'
+     duration=int(row['end_ns'])-int(row['begin_ns']);selections.append(dict(run=run,arm=arm,kind=kind,duration_ns=duration,**row));request_kinds.setdefault(kind,[]).append(duration);previous=requested
+    for kind,durations in request_kinds.items():selection_costs.append(dict(run=run,arm=arm,group=group,kind=kind,requests=len(durations),median_ns=statistics.median(durations),max_ns=max(durations),scope='complete worker API wall;not isolated global pause'))
     for row in calls:ordinary.append(dict(run=run,arm=arm,cycles=128,syscalls=256,**row))
+    for cell in ['unchanged','eager','per-process','reverse']:
+     base={r['block']:int(r['end_ns'])-int(r['begin_ns'])for r in calls if r['cell']=='native'};values=[(int(r['end_ns'])-int(r['begin_ns']))/base[r['block']]for r in calls if r['cell']==cell]
+     assert len(base)==len(values)==2;ordinary_contrasts.append(dict(run=run,arm=arm,group=group,cell=cell,matched_blocks=2,median_batch_ratio=statistics.median(values),min_ratio=min(values),max_ratio=max(values),scope='128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only'))
     cycle_count+=128*len(calls);jobs.extend(local)
    assert len(jobs)==2*(blocks*5+future)
    functional.append(dict(run=run,arm=arm,CLI_jobs=len(jobs),scan_queries=8*(blocks*5+future),indexed_queries=100*(blocks*5+future),ordinary_cycles=cycle_count,ordinary_syscalls=2*cycle_count,errors=0))
@@ -49,7 +57,11 @@ def main():
   for index in [0,1]:
    reply=replies[index];assert reply['errno']==0 and all(f['applied']for f in reply['functions']);loads.append(dict(run=run,version=index+1,function='__x64_sys_mmap',status='current_image_verified andlinked',real_compiled_root=1,declared_native_mapping_boundary=1,new_linked_name=0))
  with locked(ROOT)as phase:
-  tables={'attempts':attempts,'decisions':decisions,'functional':functional,'application-contrasts':contrasts,'ordinary':ordinary,'selection-api':selections,'future':futures,'loads':loads,'pairs':allpairs}
+  # Paginated exports replace the former flat CSV. Retire its explicit queue
+  # entry too;otherwise a later flush refuses that now-missing old path.
+  queued=json.loads(phase.read_text()).get('paths',{})
+  tracked=subprocess.check_output(['git','ls-files','--',str(HERE.relative_to(ROOT))],cwd=ROOT,text=True).splitlines()
+  tables={'attempts':attempts,'decisions':decisions,'functional':functional,'application-contrasts':contrasts,'ordinary':ordinary,'ordinary-contrasts':ordinary_contrasts,'selection-api':selections,'selection-costs':selection_costs,'future':futures,'loads':loads,'pairs':allpairs}
   for name,rows in tables.items():
    if rows:table(HERE,name,rows)
   complete=[r for r in decisions if r['run'].startswith('priced')and r['arm']=='compiled'];pilot_complete=any(r['run']=='counted-3'for r in decisions)
@@ -59,7 +71,10 @@ def main():
   for r in complete:text+='\n'+r['run']+':gain '+r['gain_percent']+'%;'+r['wins']+'/32 conservative5%-wins;'+('keep'if r['keep']=='1'else'rollback')+';charged '+f'{int(r["charged_ns"])/1e9:.3f}'+'s /credit '+f'{int(r["projected_credit_ns"])/1e9:.3f}'+'s.\n'
   ordinary_file=next(iter(sorted(HERE.glob('ordinary*.csv'))),Path('ordinary.csv')).name;api_file=next(iter(sorted(HERE.glob('selection-api*.csv'))),Path('selection-api.csv')).name
   text+='\nPrices are complete paired application windows;[ordinary mapping cycles]('+ordinary_file+') and[selection API walls]('+api_file+') remain separate,all CLOCK_MONOTONIC_RAW. Ordinary rows contain128 cycles/256 syscalls,not128 syscalls. Counted-pilot prices are not primary estimates. All source/callee/native boundary limitations above remain.0 newlinked names;all-eBPF closure,private inner-helper process selection,isolated binding/pause andmutable algorithms remain unproved.\n\n'+end+'\n';p.write_text(text)
+  removed=sorted(n for n in set(tracked)|set(queued)if n.startswith(str(HERE.relative_to(ROOT))+'/')and n.endswith('.csv')and not(ROOT/n).exists())
+  if removed:table(HERE,'paginated-retirements',[dict(path=n,cause='flat CSV replaced by <=1MB paginated extracts',new_compiler_calls=0,new_KVM_calls=0)for n in removed])
   paths=[str(p.relative_to(ROOT))for p in HERE.rglob('*')if p.is_file()and'__pycache__'not in p.parts]
-  submit_locked(ROOT,phase,paths,note='WK packaged-process deployment real KVM readback:priced pairs '+str(len(complete))+'/3;corrected counted pilot '+str(pilot_complete)+';every failed boot,real-body load,query/cycle count,future choice anddistinct cost scope retained.0newnames;no absent result credited.')
+  submit_locked(ROOT,phase,paths,removed=removed,note='WK packaged-process deployment real KVM readback:priced pairs '+str(len(complete))+'/3;corrected counted pilot '+str(pilot_complete)+';every failed boot,real-body load,query/cycle count,future choice anddistinct cost scope retained.0newnames;no absent result credited. Explicit retired flat CSV pathspecs preserve pagination/publication.')
  print('priced',len(complete),'/3;pilot',pilot_complete,flush=True)
+ if complete:subprocess.run([sys.executable,str(HERE/'integrate.py')],cwd=ROOT,check=True)
 if __name__=='__main__':main()

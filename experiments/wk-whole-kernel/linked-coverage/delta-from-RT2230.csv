@@ -266,7 +266,7 @@ addition,amd_pmu_brs_sched_task,False,False,False,RT-gap-reserved-01,former RT22
 addition,amd_pmu_disable_all,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,amd_pmu_enable_all,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,amd_pmu_enable_event,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
-addition,amd_pmu_lbr_hw_config,False,False,False,WK-open-entry-wave,former RT2230 headline
+addition,amd_pmu_lbr_hw_config,False,False,False,V-ENTRY-EXACT-STATE-20261019-runtime;WK-open-entry-wave,former RT2230 headline
 addition,amd_pmu_lbr_sched_task,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,amd_pmu_limit_period,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
 addition,amd_pmu_test_overflow_topbit,False,False,False,RT-batch-38;U-field-storage-layout-20261017,former RT2230 headline
@@ -1328,6 +1328,7 @@ addition,uart_read_port_properties,False,False,False,RT-gap-batch-06,former RT22
 addition,uart_remove_one_port,False,False,False,RT-gap-batch-06,former RT2230 headline
 addition,uart_update_timeout,False,False,False,RT-gap-batch-06,former RT2230 headline
 addition,uart_xchar_out,False,False,False,RT-gap-batch-06,former RT2230 headline
+addition,umount_check,False,True,False,RT-named-unused-entry-20261019-01-data-after,former RT2230 headline
 addition,umwait_cpu_offline,False,False,False,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data,former RT2230 headline
 addition,umwait_update_control_msr,False,False,False,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data,former RT2230 headline
 addition,unlock_device_hotplug,False,False,False,RT-gap-batch-06,former RT2230 headline

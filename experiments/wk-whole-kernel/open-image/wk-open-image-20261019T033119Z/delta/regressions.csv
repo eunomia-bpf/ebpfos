@@ -106,3 +106,9 @@ __bpf_trace_balance_dirty_pages,own,0,0,other: # is not a scalar,73,P/V
 __bpf_trace_balance_dirty_pages,complete,0,0,other: # is not a scalar,73,P/V
 user_page_pipe_buf_try_steal,own,0,0,types: error: checked NULL use: user_page_pipe_buf_try_steal: undefined pointer requires a define,,V
 user_page_pipe_buf_try_steal,complete,0,0,types: error: checked NULL use: user_page_pipe_buf_try_steal: undefined pointer requires a define,,V
+proc_alloc_inode,own,0,1,types: checked NULL use: undefined pointer requires a defined source operand,,V
+proc_alloc_inode,complete,0,1,types: checked NULL use: undefined pointer requires a defined source operand,,V
+tracefs_alloc_inode,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+tracefs_alloc_inode,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+__bpf_trace_cap_capable,own,0,0,other: # is not a scalar,47,P/V
+__bpf_trace_cap_capable,complete,0,0,other: # is not a scalar,47,P/V

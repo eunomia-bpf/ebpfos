@@ -18,10 +18,22 @@ Before the first priced pair,[charged preparation](charged-preparation.csv) adds
 
 The corrected counted pilot observes2,807 compiled real mmap entries;[PID/parent attribution](pilot-entry-attribution.csv) separates CLI descendants fromworker diagnostics/ordinary loops androot setup. Counts include loader mappings anddo not establish policy-predicate engagement orper-call timing.
 
+
+
+After the combined26dc7da14 publication,the [inactive raw retirement](inactive-raw-retirement.csv) removes 105811968 allocated regular-file path bytes fromthe older memory,accounting andresident-version studies,largest first. Every recursive analysis/key CSV isexactly onorigin/main before removal;no active readers. Their source analyses nowmark compressed raw/replay inputs historical/unavailable. This active deployment andthe latest two full census corpora remain.
+
+
+
+[Publication recovery](publication-recovery.csv) retains the combined26dc7da14 commit's actual remote temporary-pack unpack refusal andthe existing durable-push retry's success. The same commit isonorigin/main;no guest,source ordata was rerun. [Pagination retirement](paginated-retirements.csv) explicitly removes the former flat pairs/selection CSVs as the first full pair creates<=1MB parts. This changes onlyexport/publication,not any measurement. Host setup/pilot fees use CLOCK_MONOTONIC;guest application,ordinary-cycle andAPI windows alluse CLOCK_MONOTONIC_RAW.
+
 <!-- CURRENT KVM READBACK -->
 
-Completed priced pairs:0/3;corrected counted pilot passes. Actual KVM boots:6. [Every attempt](attempts.csv),[decisions](decisions.csv),[functional totals](functional.csv),[real-body loads](loads.csv),[actual future choices](future.csv). Failed pilots receive0 application/price credit.
+Completed priced pairs:2/3;corrected counted pilot passes. Actual KVM boots:10. [Every attempt](attempts.csv),[decisions](decisions.csv),[functional totals](functional.csv),[real-body loads](loads.csv),[actual future choices](future.csv). Failed pilots receive0 application/price credit.
 
-Prices are complete paired application windows;[ordinary mapping cycles](ordinary.csv) and[selection API walls](selection-api.csv) remain separate,all CLOCK_MONOTONIC_RAW. Ordinary rows contain128 cycles/256 syscalls,not128 syscalls. Counted-pilot prices are not primary estimates. All source/callee/native boundary limitations above remain.0 newlinked names;all-eBPF closure,private inner-helper process selection,isolated binding/pause andmutable algorithms remain unproved.
+priced-1:gain 5.542610387957%;22/32 conservative5%-wins;rollback;charged 249.027s /credit 23.477s.
+
+priced-2:gain 5.057002190599%;18/32 conservative5%-wins;rollback;charged 251.041s /credit 21.673s.
+
+Prices are complete paired application windows;[ordinary mapping cycles](ordinary-contrasts.csv) and[selection API walls](selection-api-01.csv) remain separate,all CLOCK_MONOTONIC_RAW. Ordinary rows contain128 cycles/256 syscalls,not128 syscalls. Counted-pilot prices are not primary estimates. All source/callee/native boundary limitations above remain.0 newlinked names;all-eBPF closure,private inner-helper process selection,isolated binding/pause andmutable algorithms remain unproved.
 
 <!-- END CURRENT KVM READBACK -->

@@ -192,6 +192,8 @@ experiments/v-verifier/ENTRY-ADDRESS-OFFSETS-20261019/runtime/live/functions.csv
 experiments/v-verifier/ENTRY-ADDRESS-OFFSETS-20261019/runtime/outcomes.csv,linked,4,4,,
 experiments/v-verifier/ENTRY-ADDRESS-REGRESSIONS-20261019/runtime/live/functions.csv,linked,1,1,,
 experiments/v-verifier/ENTRY-ADDRESS-REGRESSIONS-20261019/runtime/outcomes.csv,linked,1,1,,
+experiments/v-verifier/ENTRY-EXACT-STATE-20261019/runtime/live/functions.csv,linked,1,1,,
+experiments/v-verifier/ENTRY-EXACT-STATE-20261019/runtime/outcomes.csv,linked,1,1,,
 experiments/v-verifier/ENTRY-NULL-DEPENDENCIES-20261019/runtime/live/functions.csv,linked,2,2,,
 experiments/v-verifier/ENTRY-NULL-DEPENDENCIES-20261019/runtime/outcomes.csv,linked,2,2,,
 experiments/v-verifier/ENTRY-NULL-OPERANDS-20261019/runtime/live/functions.csv,linked,2,2,,

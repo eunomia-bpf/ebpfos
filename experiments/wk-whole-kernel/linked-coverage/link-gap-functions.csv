@@ -1276,7 +1276,7 @@ lookup_one_common,entry_check,preparation,emit: logical_argument_layout,batch-04
 d_lru_del,entry_check,preparation,emit: poison_control,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 d_lru_add,entry_check,preparation,emit: poison_control,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 __d_alloc,entry_check,preparation,emit: poison_control,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-umount_check,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
+umount_check,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,1
 __bpf_trace_ctime,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,0
 __bpf_trace_fill_mg_cmtime,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-04,experiments/rt-live/link-gap-data/reserved-04/link-outcomes.csv,prepared,,0
 __bpf_trace_ctime_ns_xchg,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,0

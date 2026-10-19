@@ -1,0 +1,2 @@
+pushed_analysis_and_CSVs,raw_directory,active_readers,new_compiler_calls,new_KVM_calls,scope
+32,results/wk-global-resident-20261019T030441Z,0,0,0,exact origin/main byte readback before deletion;historical packed replay data remains committed;raw replay now unavailable

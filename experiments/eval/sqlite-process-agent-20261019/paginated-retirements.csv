@@ -1,0 +1,3 @@
+path,cause,new_compiler_calls,new_KVM_calls
+experiments/eval/sqlite-process-agent-20261019/pairs.csv,flat CSV replaced by <=1MB paginated extracts,0,0
+experiments/eval/sqlite-process-agent-20261019/selection-api.csv,flat CSV replaced by <=1MB paginated extracts,0,0

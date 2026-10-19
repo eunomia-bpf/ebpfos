@@ -18,5 +18,7 @@
   "image_sha256": "4822d9fa4783fecc8baa4e0321d28671fef3826ef89663912f81d99c36e8ad67",
   "proposal": "reuse source-derived eager mmap version for scan group,unchanged version for lookup group;deployment choice,not a new source proposal",
   "charged_preparation_ns": 231181692829,
-  "pilot_charge": "all three actual pilot native/compiled pair walls added before first priced pair;failed routes retained"
+  "pilot_charge": "all three actual pilot native/compiled pair walls added before first priced pair;failed routes retained",
+  "host_preparation_clock": "CLOCK_MONOTONIC",
+  "guest_application_ordinary_API_clock": "CLOCK_MONOTONIC_RAW"
 }

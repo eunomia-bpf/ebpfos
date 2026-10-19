@@ -1,3 +1,7 @@
 run,arm,CLI_jobs,scan_queries,indexed_queries,ordinary_cycles,ordinary_syscalls,errors
 counted-3,native,26,104,1300,2560,5120,0
 counted-3,compiled,26,104,1300,2560,5120,0
+priced-1,native,20320,81280,1016000,2560,5120,0
+priced-1,compiled,20320,81280,1016000,2560,5120,0
+priced-2,native,20320,81280,1016000,2560,5120,0
+priced-2,compiled,20320,81280,1016000,2560,5120,0

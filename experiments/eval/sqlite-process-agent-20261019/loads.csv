@@ -1,3 +1,7 @@
 run,version,function,status,real_compiled_root,declared_native_mapping_boundary,new_linked_name
 counted-3,1,__x64_sys_mmap,current_image_verified andlinked,1,1,0
 counted-3,2,__x64_sys_mmap,current_image_verified andlinked,1,1,0
+priced-1,1,__x64_sys_mmap,current_image_verified andlinked,1,1,0
+priced-1,2,__x64_sys_mmap,current_image_verified andlinked,1,1,0
+priced-2,1,__x64_sys_mmap,current_image_verified andlinked,1,1,0
+priced-2,2,__x64_sys_mmap,current_image_verified andlinked,1,1,0

@@ -942,7 +942,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 262,amd_pmu_disable_all,arch/x86/events/amd,kernel-src/arch/x86/events/amd/core.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 263,amd_pmu_enable_all,arch/x86/events/amd,kernel-src/arch/x86/events/amd/core.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 264,amd_pmu_enable_event,arch/x86/events/amd,kernel-src/arch/x86/events/amd/core.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-286,amd_pmu_lbr_hw_config,arch/x86/events/amd,kernel-src/arch/x86/events/amd/lbr.c,False,False,False,False,WK-open-entry-wave
+286,amd_pmu_lbr_hw_config,arch/x86/events/amd,kernel-src/arch/x86/events/amd/lbr.c,False,False,False,False,V-ENTRY-EXACT-STATE-20261019-runtime;WK-open-entry-wave
 290,amd_pmu_lbr_sched_task,arch/x86/events/amd,kernel-src/arch/x86/events/amd/lbr.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 252,amd_pmu_limit_period,arch/x86/events/amd,kernel-src/arch/x86/events/amd/core.c,False,False,False,False,RT-batch-38;U-field-storage-layout-20261017
 245,amd_pmu_test_overflow_status,arch/x86/events/amd,kernel-src/arch/x86/events/amd/core.c,False,False,False,False,RT-batch-38
@@ -3397,6 +3397,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 18125,uart_xchar_out,drivers/tty/serial,kernel-src/drivers/tty/serial/serial_core.c,False,False,False,False,RT-gap-batch-06
 18123,ucs_recompose,drivers/tty/vt,kernel-src/drivers/tty/vt/ucs.c,False,False,False,False,RT-batch-38
 3646,uevent_filter,kernel,kernel-src/kernel/params.c,False,False,False,False,RT-batch-38
+13414,umount_check,fs,kernel-src/fs/dcache.c,False,True,False,True,RT-named-unused-entry-20261019-01-data-after
 1665,umwait_cpu_offline,kernel-src/arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/umwait.c,False,False,False,False,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data
 1668,umwait_update_control_msr,kernel-src/arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/umwait.c,False,False,False,False,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data
 3203,unhandled_signal,kernel,kernel-src/kernel/signal.c,False,False,False,False,RT-batch-38
