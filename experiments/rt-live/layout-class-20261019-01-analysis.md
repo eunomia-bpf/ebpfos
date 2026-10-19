@@ -121,3 +121,7 @@ quoted.tar.gz(8,190,254 bytes). Readback retainsall71 results,64 compilations,
 18 complete admissions,4 commands,2 links,final restoration andpassing controls.
 Two RT roots remain236MiB/698MiB;active compiler,SDK andimage inputs stay.
 [Final retirement](layout-class-20261019-01-data/quoted-retirement.csv).
+
+The two completed raw archives are retired after their analyses/extracts
+are pushed andfull gzip readback succeeds. Current source/objects andshared
+images remain active. [Archive retirement](native-class-20261019-02-data/old-raw-retirement.csv).

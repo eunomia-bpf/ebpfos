@@ -1,0 +1,10 @@
+function,provider,undefined_in_actual_component_source,image_elf_definition,actual_load_failure
+tsc_restore_sched_clock_state,sched_clock_stable,1,1,libbpf: failed to find BTF for extern 'sched_clock_stable' [5] section: -2
+knc_pmu_disable_event,do_trace_write_msr,1,1,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2
+p6_pmu_disable_event,do_trace_write_msr,1,1,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2
+p4_pmu_disable_event,do_trace_write_msr,1,1,libbpf: failed to find BTF for extern 'do_trace_write_msr' [13] section: -2
+ap_starting,apic_ap_setup,1,1,libbpf: failed to find BTF for extern 'apic_ap_setup' [4] section: -2
+apic_is_x2apic_enabled,do_trace_read_msr,1,1,libbpf: failed to find BTF for extern 'do_trace_read_msr' [13] section: -2
+__wrmsr_on_cpu,do_trace_write_msr,1,1,libbpf: failed to find BTF for extern 'do_trace_write_msr' [26] section: -2
+get_therm_status,do_trace_read_msr,1,1,libbpf: failed to find BTF for extern 'do_trace_read_msr' [27] section: -2
+set_power_ctl_ee_state,do_trace_read_msr,1,1,libbpf: failed to find BTF for extern 'do_trace_read_msr' [20] section: -2

@@ -62,3 +62,40 @@ pipe raw files(22,979,864 bytes),andpacks971 expanded text-class raw files
 (6,060,071 bytes)into4,728,943 bytes. The pipe's actual native catalogue remains,
 as do active compiler/SDK/image inputs. Two RT roots remain below3GiB.
 [Retirement](text-class-20261019-01-data/retirement.csv).
+
+## Complete configured-source callee-closure follow-up
+
+After the1-name gain is pushed in59e998bb8,the same17-name class is replayed
+with the existing public source --component-closure option. The shared reader
+independently computes the starting union3,550;no prior link is counted again.
+All17 source rows retain actual configured-TU callee closures. All17 still
+compile andthe same5 completely admit;no admission is gained or lost. The
+same2 entries emit andonlyperf_sample_event_took links,again1→0→1→0 with5
+matching byte checks,6 separate-native-equal windows and0 controller errors.
+All16 refusals remain;headline gain0,union3,550/260 witnessed unchanged.
+[Comparison](native-class-20261019-02-data/closure/source-comparison.csv),
+[Readback](native-class-20261019-02-data/closure/live/readback.csv).
+
+The nine missing imports are real extern declarations in the selected C
+units,not erased inline definitions recoverable inside those units. They
+namefour providers:do_trace_read_msr,do_trace_write_msr,sched_clock_stable and
+apic_ap_setup. Each has an actual image ELF symbol,butthe actual loaders lack
+its BTF function binding. The original symbols/prototypes must be retained and
+registered correctly;the similarly named __do_trace implementations cannot
+replace the original trace-enable semantics. No wrapper,prototype,permission
+or native forwarding body is invented. This follow-up records the limit of
+TU-local closure retention rather than claiming that it repairs these externs.
+[Actual sources/symbols/refusals](native-class-20261019-02-data/closure/missing-providers.csv).
+
+Both guests continue process-census traffic through all command phases. The
+new entry againhas0 observed calls,so individual differential,NMI behavior and
+per-call cost remain unmeasured. Complete mutable compatibility andcomplete
+pipe/allocation units remain open. Raw isretained under the same run's closure/
+directory until the analysis/extracts are pushed.
+[Background](native-class-20261019-02-data/closure/background.csv).
+
+Disk:the obsolete pushed layout-class raw archivescompleted.tar.gz and
+quoted.tar.gz are retired largest first(30,625,891 bytes),afterfull gzip
+readback andchecking their analyses/extracts are ancestors oforigin/main.
+Active current-class source/objects,compiler,SDK andshared images remain;
+no new RT build root iscreated. [Retirement](native-class-20261019-02-data/old-raw-retirement.csv).
