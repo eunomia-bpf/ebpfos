@@ -1,0 +1,27 @@
+run,function,verdict,scheduler,BusyBox,cause,first_PC,owner
+wk-open-image-20261019T033119Z,is_acpi_device_node,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,is_acpi_device_node,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,acpi_fwnode_device_is_available,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,acpi_fwnode_device_is_available,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,acpi_fwnode_device_dma_supported,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,acpi_fwnode_device_dma_supported,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,acpi_fwnode_device_get_dma_attr,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,acpi_fwnode_device_get_dma_attr,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,acpi_node_get_parent,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,acpi_node_get_parent,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,acpi_fwnode_get_parent,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,acpi_fwnode_get_parent,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,is_acpi_data_node,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,is_acpi_data_node,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,device_match_acpi_handle,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,device_match_acpi_handle,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,device_match_acpi_dev,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,device_match_acpi_dev,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,to_software_node,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,to_software_node,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,software_node_get_name,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,software_node_get_name,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,software_node_unregister,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,software_node_unregister,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,is_software_node,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+wk-open-image-20261019T033119Z,is_software_node,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P

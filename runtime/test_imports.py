@@ -3,6 +3,16 @@ import gzip,json,subprocess,tempfile,unittest
 from pathlib import Path
 from runtime.imports import compiled_imports,prepare_imports,select_imports
 class Imports(unittest.TestCase):
+ def test_unmodeled_source_contract_withholds_source_or_adapter_without_rewriting_base(self):
+  base='NATIVE_FUNCTION(existing, existing, KF_SLEEPABLE)\n'
+  catalog=('NATIVE_FUNCTION(lock, checked_lock, KF_SLEEPABLE)\n'
+           'NATIVE_ARG(checked_lock, 0, "arg:nonnull")\n'
+           'NATIVE_FUNCTION(unlock, checked_unlock, KF_DESTRUCTIVE)\n'
+           'NATIVE_FUNCTION(ordinary, ordinary, KF_SLEEPABLE)\n')
+  result,rows=select_imports(base,catalog,self.failures('lock','unlock','ordinary','existing'),
+      {'checked_lock','checked_unlock','ordinary','existing'},pending_contracts={'lock','checked_unlock','existing'})
+  self.assertEqual({r['function']:r['status']for r in rows},dict(existing='already_declared',lock='source_context_contract_pending',ordinary='selected',unlock='source_context_contract_pending'))
+  self.assertEqual(result,base+'\nNATIVE_FUNCTION(ordinary, ordinary, KF_SLEEPABLE)\n')
  def test_image_functions_expose_uncatalogued_later_calls_without_data_or_contracts(self):
   with tempfile.TemporaryDirectory()as directory:
    root=Path(directory);source=root/'caller.c';obj=root/'caller.o';native=root/'native.c';image=root/'native.o'
@@ -23,6 +33,12 @@ class Imports(unittest.TestCase):
    self.assertIn('KF_SLEEPABLE',selected.read_text())
    self.assertNotIn('hidden_later',selected.read_text())
    self.assertNotIn('data',selected.read_text())
+   context=root/'contexts.json.gz';context.write_bytes(gzip.compress(json.dumps(dict(pending_native_contracts=[dict(function='first',registration_permitted=False)])).encode()))
+   checked=prepare_imports(base,catalog,[failures],image,root/'checked',[receipt],[context])
+   self.assertNotIn('NATIVE_FUNCTION',checked.read_text())
+   with(root/'checked/refusals.csv').open()as stream:pending={row['function']:row for row in csv.DictReader(stream)}
+   self.assertEqual(pending['first']['status'],'source_context_contract_pending')
+   self.assertEqual(pending['hidden_later']['status'],'missing_checked_declaration')
  def failures(self,*names):return [[dict(function='caller',reason="libbpf: failed to find BTF for extern '"+name+"' [8] section: -2")for name in names]]
  def test_quoted_compiler_catalog_produces_kernel_macro_tokens(self):
   catalog=('NATIVE_FUNCTION("copy", "checked_copy", "KF_SLEEPABLE | KF_RET_NULL")\n'
@@ -59,6 +75,10 @@ class Imports(unittest.TestCase):
  def test_already_declared_is_not_replaced_or_relaxed(self):
   base='NATIVE_FUNCTION(copy, copy, KF_SLEEPABLE)\n';result,rows=select_imports(base,'NATIVE_FUNCTION(copy, copy, 0)\n',self.failures('copy'),{'copy'})
   self.assertIn('KF_SLEEPABLE',result);self.assertNotIn(', 0)',result);self.assertEqual(rows[0]['status'],'already_declared')
+ def test_import_of_an_existing_physical_adapter_retains_its_original_contract(self):
+  base='NATIVE_FUNCTION(source, checked_source, KF_SLEEPABLE)\nNATIVE_ARG(checked_source, 0, "arg:nonnull")\n'
+  result,rows=select_imports(base,'',self.failures('checked_source'),{'checked_source'})
+  self.assertEqual(rows[0]['status'],'already_declared');self.assertEqual(result.strip(),base.strip())
  def test_verifier_registration_refusals_keep_contracts_and_existing_restrictions(self):
   base='NATIVE_FUNCTION(restricted, restricted, KF_SLEEPABLE)\n'
   catalog=('NATIVE_FUNCTION(ps2_command, ps2_command, KF_DESTRUCTIVE | KF_SLEEPABLE)\n'

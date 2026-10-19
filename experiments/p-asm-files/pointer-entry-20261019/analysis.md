@@ -1,0 +1,10 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Select checked imports with source-derived context restrictions | Advanced 8; admitted 7; newly linked 0; lost 0 | 24 matched original-C callers; 12 selector and 53 source-context host controls |
+| Refuse unproved native-callable pointer results | 0; existing 11 links preserved and restored | 21 compiler/L1 ABI controls; 319,488 KVM record pairs match |
+
+Raw: `results/p-pointer-entry-20261019/`. The shared source→verify→entry→named-switch pipeline compiles all24 callers in both arms. Fourteen imports retain complete contracts,including2 new stock sleepability flags;2 source-matched acquire/release obligations remain withheld. All15 retained/derived sleepability flags are read back from the image. [Outcomes](outcomes.csv), [imports](binding-selection-checked.csv), [source duties](source-contracts.csv), [flags](registration-flags.csv), [live readback](live/readback.csv), [family](family.csv), [identities](identities.csv), [tested code](tested-code.csv), [regressions](regressions.csv).
+
+All7 new admissions still refuse native entry on argument contracts; newly linked/whole-image headline delta is0. Individual replacement-root execution and per-call cost are unmeasured;PoCs2/4 remain unaccepted. The 137-name pointer-result class remains refused:stock global exits prove scalar results only. The fentry proposal and conditional-sleep exploration were withdrawn before candidate execution/publication. [Attempts](setup-failures.csv), [withdrawn controls](withdrawn-context-controls.csv). Retained objects initially fail local .ksyms BTF before kernel resolution;the fresh paired rebuild is the valid comparison. Canonical inputs were borrowed. The superseded unexecuted121-registration build scratch was removed;raw is retained until push.
+
+RT/WK: image `.build/p-native-binding-bulk-20261014/native-callable-image-20261019/image-checked/`,registry [native-set.def](native-set.def) (119 functions). Recompile callers with the registry;reusing their old ELF does not create its missing local extern records. No verifier/filter/budget or new KOperation change.

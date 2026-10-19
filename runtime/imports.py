@@ -32,7 +32,7 @@ def records(text):
   match=re.fullmatch(r'\s*(NATIVE_\w+)\((.*)\)\s*',line)
   if match:yield line,match[1],[v.strip().strip('"')for v in match[2].split(',')]
 
-def select_imports(base,catalog,failures,defined,object_imports=None,component_members=()):
+def select_imports(base,catalog,failures,defined,object_imports=None,component_members=(),pending_contracts=()):
  """Keep full metadata and refuse missing/ambiguous declarations or providers."""
  wanted=defaultdict(set)
  for name,roots in (object_imports or {}).items():wanted[name].update(roots)
@@ -45,7 +45,7 @@ def select_imports(base,catalog,failures,defined,object_imports=None,component_m
    for pattern in [r"failed to find BTF for extern '([^']+)'",
                    r"calling kernel function ([A-Za-z_][A-Za-z_0-9.]*) is not allowed"]:
     for match in re.finditer(pattern,reason):wanted[match[1]].add(row['function'])
- entries=defaultdict(list);parsed=list(records(catalog));already={p[0]for _,k,p in records(base)if k in REGISTRATIONS}
+ entries=defaultdict(list);parsed=list(records(catalog));already={n for _,k,p in records(base)if k in REGISTRATIONS for n in p[:2]}
  for line,kind,parts in parsed:
   if kind in REGISTRATIONS:entries[parts[0]].append((line,kind,parts))
  selected={};report=[]
@@ -56,6 +56,7 @@ def select_imports(base,catalog,failures,defined,object_imports=None,component_m
   elif len(declarations)!=1:row['status']='missing_checked_declaration'if not declarations else'ambiguous_checked_declaration'
   else:
    _,_,parts=declarations[0];row.update(entry=parts[1],flags=parts[-1]);row['status']='selected'if parts[1]in defined else'checked_provider_not_in_current_image'
+   if name in pending_contracts or parts[1]in pending_contracts:row['status']='source_context_contract_pending'
    if row['status']=='selected':selected[name]=parts[1]
   report.append(row)
  additions=[]
@@ -77,7 +78,7 @@ def compiled_imports(receipts,base,catalog,out,native_functions=()):
  Data imports do not become function dependencies through this discovery.
  """
  known={p[0]for _,k,p in records(catalog)if k in REGISTRATIONS}|set(native_functions)
- already={p[0]for _,k,p in records(base)if k in REGISTRATIONS}
+ already={n for _,k,p in records(base)if k in REGISTRATIONS for n in p[:2]}
  wanted=defaultdict(set);commands=[];members=set()
  for path in receipts:
   path=Path(path);data=path.read_bytes();rows=json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
@@ -97,7 +98,7 @@ def compiled_imports(receipts,base,catalog,out,native_functions=()):
      wanted[fields[0]].add(row['function'])
  return wanted,members
 
-def prepare_imports(base,catalog,receipts,image,out,objects=()):
+def prepare_imports(base,catalog,receipts,image,out,objects=(),context_reports=()):
  base,catalog,image,out=map(Path,[base,catalog,image,out]);out.mkdir(parents=True,exist_ok=True)
  failures=[]
  for path in receipts:
@@ -109,10 +110,15 @@ def prepare_imports(base,catalog,receipts,image,out,objects=()):
  functions={v.split()[0]for v in nm.splitlines()if len(v.split())>=2 and v.split()[1]in {'t','T','w','W'}}
  base_text,catalog_text=base.read_text(),catalog.read_text()
  imports,members=compiled_imports(objects,base_text,catalog_text,out,functions)if objects else (None,set())
- text,report=select_imports(base_text,catalog_text,failures,defined,imports,members)
+ pending=set()
+ for path in context_reports:
+  path=Path(path);data=path.read_bytes();context=json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
+  for row in context['pending_native_contracts']:
+   if row['registration_permitted'] is False:pending.add(row['function'])
+ text,report=select_imports(base_text,catalog_text,failures,defined,imports,members,pending)
  target=out/'native-set.def';target.write_text(text)
  with(out/'refusals.csv').open('w')as stream:
   fields=['function','roots','affected','status','entry','flags'];writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(report)
  # Preserve the selected input text and the actual source of every request.
- (out/'inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(base=str(base),catalog=str(catalog),image=str(image),receipts=list(map(str,receipts)),objects=list(map(str,objects)),selected=sum(r['status']=='selected'for r in report))).encode()))
+ (out/'inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(base=str(base),catalog=str(catalog),image=str(image),receipts=list(map(str,receipts)),objects=list(map(str,objects)),context_reports=list(map(str,context_reports)),selected=sum(r['status']=='selected'for r in report))).encode()))
  return target

@@ -1,0 +1,25 @@
+function,before,after,scope
+__bpf_trace_file_check_and_advance_wb_err,bpf_trace_run2:local_section,bpf_trace_run2:local_section,old object local BTF section missing;no kernel registration delta measured
+__bpf_trace_xdp_bulk_tx,bpf_trace_run4:local_section,bpf_trace_run4:local_section,old object local BTF section missing;no kernel registration delta measured
+__bpf_trace_xdp_exception,bpf_trace_run3:local_section,bpf_trace_run3:local_section,old object local BTF section missing;no kernel registration delta measured
+__check_sticky,make_vfsuid:local_section,make_vfsuid:local_section,old object local BTF section missing;no kernel registration delta measured
+__reg_deduce_bounds,tnum_range:local_section,tnum_range:local_section,old object local BTF section missing;no kernel registration delta measured
+bpf_prog_mark_insn_arrays_ready,bpf_insn_array_ready:local_section,bpf_insn_array_ready:local_section,old object local BTF section missing;no kernel registration delta measured
+coerce_reg_to_size_sx,tnum_range:local_section,tnum_range:local_section,old object local BTF section missing;no kernel registration delta measured
+coerce_subreg_to_size_sx,tnum_range:local_section,tnum_range:local_section,old object local BTF section missing;no kernel registration delta measured
+do_truncate,dentry_needs_remove_privs:local_section,dentry_needs_remove_privs:local_section,old object local BTF section missing;no kernel registration delta measured
+generic_permission,make_vfsuid:local_section,make_vfsuid:local_section,old object local BTF section missing;no kernel registration delta measured
+in_group_or_capable,vfsgid_in_group_p:local_section,vfsgid_in_group_p:local_section,old object local BTF section missing;no kernel registration delta measured
+lookup_one_common,lookup_noperm_common:local_section,lookup_noperm_common:local_section,old object local BTF section missing;no kernel registration delta measured
+may_create_dentry,from_vfsuid:local_section,from_vfsuid:local_section,old object local BTF section missing;no kernel registration delta measured
+memfd_check_seals_mmap,shmem_mapping:local_section,shmem_mapping:local_section,old object local BTF section missing;no kernel registration delta measured
+memfd_get_seals,shmem_mapping:local_section,shmem_mapping:local_section,old object local BTF section missing;no kernel registration delta measured
+mode_strip_sgid,make_vfsgid:local_section,make_vfsgid:local_section,old object local BTF section missing;no kernel registration delta measured
+offset_dir_llseek,vfs_setpos:local_section,vfs_setpos:local_section,old object local BTF section missing;no kernel registration delta measured
+pts_unix98_lookup,devpts_get_priv:local_section,devpts_get_priv:local_section,old object local BTF section missing;no kernel registration delta measured
+setattr_should_drop_sgid,make_vfsgid:local_section,make_vfsgid:local_section,old object local BTF section missing;no kernel registration delta measured
+shmem_create,shmem_mknod:local_section,shmem_mknod:local_section,old object local BTF section missing;no kernel registration delta measured
+shmem_file_open,generic_file_open:local_section,generic_file_open:local_section,old object local BTF section missing;no kernel registration delta measured
+shmem_writeout,folio_mark_dirty:local_section,folio_mark_dirty:local_section,old object local BTF section missing;no kernel registration delta measured
+simple_setattr,setattr_prepare:local_section,setattr_prepare:local_section,old object local BTF section missing;no kernel registration delta measured
+zstd_reset_dstream,ZSTD_DCtx_reset:local_section,ZSTD_DCtx_reset:local_section,old object local BTF section missing;no kernel registration delta measured

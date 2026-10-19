@@ -1,0 +1,7 @@
+attempt,result,evidence
+withdrawn_fentry_container,withdrawn before publication or candidate guest,withdrawn-context-controls.csv;kernel check_global_subprog_return_code requires SCALAR_VALUE
+host_comparator_setup,missing helper include path;duplicate u64 typedef;corrected before21 finalcontrols,result-contract-host*.log.gz
+context_host_setup,missing apply-context-flags tool;built and reran53controls,contexts/context-host-controls.log.gz
+conditional_sleep_exploration,withdrawn;0 change to real16 providers;original conditional rule retained,contexts/conditional-contracts.log.gz
+registry_byte_equality,blank line normalized by existing composer;all parsed directives equal,native-set.def
+retained_binding_objects,24 local .ksyms section failures persist before kernel resolution;fresh paired rebuild corrects the experiment,retained-object-diagnostics.csv

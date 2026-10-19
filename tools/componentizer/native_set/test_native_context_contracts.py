@@ -93,6 +93,16 @@ names=['source_fault','source_forward','source_sleep','source_atomic','source_co
 def infer(label,definition=w/'base.def',facts=w/'source.json',expected=4):
  args=[a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',definition,w/'native.bc',w/(label+'.def'),w/(label+'.json'),facts];run(args);r=json.loads((w/(label+'.json')).read_text());check(label,r['added_sleepable']==expected);return r
 r=infer('inferred');check('source call chain propagates duty',{x['function']for x in r['functions']if x['add_sleepable']}=={'source_fault','source_forward','source_sleep','source_implicit_sleep'})
+pending_names={x['function']for x in r['pending_native_contracts']}
+check('unmodeled locking and conditional effects stay pending at matched native boundaries',{'source_locked','source_conditional','source_rcu_conditional'}<=pending_names and 'source_atomic'not in pending_names)
+(w/'pending-alias.def').write_text('NATIVE_FUNCTION(source_locked, native_sleep_copy, KF_DESTRUCTIVE)\n')
+run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',w/'pending-alias.def','-',w/'pending-alias-out.def',w/'pending-alias.json',w/'source.json'])
+check('unmodeled source duty follows a checked physical ABI alias',{x['function']for x in json.loads((w/'pending-alias.json').read_text())['pending_native_contracts']}=={'native_sleep_copy'})
+stale=json.loads((w/'source.json').read_text())
+for fact in stale:fact['source_md5']='0'*32
+(w/'pending-stale.json').write_text(json.dumps(stale))
+run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',w/'pending-alias.def','-',w/'pending-stale-out.def',w/'pending-stale-report.json',w/'pending-stale.json'])
+check('a mismatched source scope supplies no pending contract',not json.loads((w/'pending-stale-report.json').read_text())['pending_native_contracts'])
 (w/'alias.def').write_text('NATIVE_FUNCTION(source_sleep, native_sleep_copy, KF_DESTRUCTIVE)\nNATIVE_FUNCTION(native_rcu_copy, native_rcu_copy, KF_DESTRUCTIVE)\nNATIVE_ALIAS(source_rcu, native_rcu_copy)\n')
 run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',w/'alias.def','-',w/'alias-out.def',w/'alias.json',w/'source.json'])
 alias=json.loads((w/'alias.json').read_text())

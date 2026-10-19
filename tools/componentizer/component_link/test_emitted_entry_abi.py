@@ -16,6 +16,8 @@ def main():
 #include <string.h>
 #include <bpf/btf.h>
 typedef __u32 u32;
+#define U32_MAX ((__u32)-1)
+#define IS_ENABLED(x) 1
 #define btf_type_by_id btf__type_by_id
 #define btf_name_by_offset btf__name_by_offset
 #define btf_type_vlen btf_vlen
@@ -30,6 +32,7 @@ static const struct btf_type *skip(struct btf *b, u32 id, u32 *unused) {
 }
 #define btf_type_skip_modifiers skip
 '''
+    native += '#include "function_scalar_record_abi.h"\n#include "function_scalar_span.h"\n'
     native += comparator
     native += r'''
 int kernel_register_type(struct btf *a, unsigned ai, struct btf *b, unsigned bi, int input) {
@@ -65,7 +68,7 @@ Description make(unsigned variant) {
  if (variant == 12) input = btf__add_ptr(b, btf__add_array(b, word, byte, 16));
  if (variant == 13) input = word;
  if (variant == 17) input = btf__add_ptr(b, btf__add_const(b, record));
- int result = variant == 14 ? word : variant == 16 ? btf__add_ptr(b, 0) : object;
+ int result = variant == 14 ? word : variant == 16 ? btf__add_ptr(b, 0) : variant == 19 ? object : i32;
  int proto = btf__add_func_proto(b, result);
  btf__add_func_param(b, "object", input);
  btf__add_func_param(b, "count", variant == 15 ? i32 : word);
@@ -76,7 +79,7 @@ int main() {
  const char *names[] = {"equal", "callback_result", "callback_arity", "callback_argument",
   "const", "record_size", "field_offset", "field_signedness", "volatile", "type_tag",
   "parameter_name", "callback_varargs", "byte_window", "erased_scalar_input",
-  "erased_pointer_result", "scalar_width", "unknown_pointer_result", "root_const", "typedef"};
+  "result_width", "scalar_width", "unknown_pointer_result", "root_const", "typedef"};
  auto a = make(0);
  for (unsigned i = 0; i < sizeof(names)/sizeof(names[0]); ++i) {
   auto b = make(i);
@@ -91,6 +94,17 @@ int main() {
   if (emitted != expected || emitted != kernel) return 1;
   btf__free(b.types);
  }
+ // Equal pointer declarations are not a verifier-proven return capability.
+ for (unsigned variant : {16u, 19u}) {
+  auto p = make(variant), q = make(variant);
+  auto *x = btf__type_by_id(p.types,btf__type_by_id(p.types,p.function)->type);
+  auto *y = btf__type_by_id(q.types,btf__type_by_id(q.types,q.function)->type);
+  bool kernel = kernel_register_type(p.types,x->type,q.types,y->type,false);
+  bool emitted = ebpfos::component_link::entryTypeRefusal(p.types,p.function,q.types,q.function).empty();
+  std::printf("equal_pointer_result_%u,%u,%u,0\n",variant,emitted,kernel);
+  if (kernel || emitted) return 1;
+  btf__free(p.types);btf__free(q.types);
+ }
  btf__free(a.types);
 }
 '''
@@ -100,7 +114,8 @@ int main() {
         (folder / 'test.cpp').write_text(harness)
         includes = ['-I', str(ROOT / 'kernel/tools/lib'),
                     '-I', str(ROOT / 'kernel/tools/include'),
-                    '-I', str(ROOT / 'tools/componentizer/component_link')]
+                    '-I', str(ROOT / 'tools/componentizer/component_link'),
+                    '-I', str(ROOT / 'kernel/kernel/ebpfos')]
         subprocess.run(['clang-18', '-O2', *includes, '-c', folder / 'kernel.c',
                         '-o', folder / 'kernel.o'], check=True)
         subprocess.run(['clang++-18', '-O2', '-std=c++17', *includes,

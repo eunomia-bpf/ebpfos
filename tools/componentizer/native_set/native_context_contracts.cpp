@@ -91,12 +91,15 @@ int main(int argc,char **argv) {
  if(!native){error.print(argv[0],errs());return 3;}
  ebpfos::BTF image(argv[2]);if(!image.data)return 3;
  auto registry=read(argv[3],false);std::set<Function *> maySleep,requiresRcu;
- auto marked=[&](DISubprogram *scope,bool rcu) {
-  if(!scope || !scope->getFile())return false;
-  auto found=sources.find(scope->getName().str());if(found==sources.end())return false;
+ auto matchedSource=[&](DISubprogram *scope)->Source * {
+  if(!scope || !scope->getFile())return nullptr;
+  auto found=sources.find(scope->getName().str());if(found==sources.end())return nullptr;
   auto &s=found->second;auto checksum=scope->getFile()->getChecksum();
-  return !s.ambiguous && (rcu?s.requiresRcu:s.maySleep) && s.line==scope->getLine() &&
-      checksum && checksum->Kind==DIFile::CSK_MD5 && checksum->Value==s.digest;
+  return !s.ambiguous && s.line==scope->getLine() && checksum &&
+      checksum->Kind==DIFile::CSK_MD5 && checksum->Value==s.digest?&s:nullptr;
+ };
+ auto marked=[&](DISubprogram *scope,bool rcu) {
+  auto *s=matchedSource(scope);return s && (rcu?s->requiresRcu:s->maySleep);
  };
  for(Function &f:*native)if(!f.isDeclaration()) {
   bool positive=marked(f.getSubprogram(),false),rcu=marked(f.getSubprogram(),true);
@@ -166,10 +169,18 @@ int main(int argc,char **argv) {
    auto *record=call->getMetadata("ebpfos.native.entry");
    ++sites[cast<MDString>(record->getOperand(1))->getString().str()];
   }
- json::Array entries,requiredContexts,linked,unmodeled,pending;unsigned added=0,addedRcu=0,addedRelease=0,deferredSleep=0;
+ json::Array entries,requiredContexts,linked,unmodeled,pending,pendingContracts;unsigned added=0,addedRcu=0,addedRelease=0,deferredSleep=0;
  std::set<std::string> sleepableNames;
  for(auto &[name,row]:registry.entries) {
   auto *f=native->getFunction(name);bool positive=(f && maySleep.count(f)) || sleepBindings.count(name);
+  std::set<Source *> matched;
+  if(f)if(auto *s=matchedSource(f->getSubprogram()))matched.insert(s);
+  for(auto *source:sourceFunctions[name])
+   if(auto *s=matchedSource(source->getSubprogram()))matched.insert(s);
+  for(auto *s:matched)if(!s->obligations.empty())pendingContracts.push_back(json::Object{
+      {"function",name},{"source_function",s->name},{"file",s->file},
+      {"line",s->line},{"source_md5",s->digest},{"registration_permitted",false},
+      {"obligations",json::Array(s->obligations)}});
   bool sourceRcu=rcuBindings.count(name);
   for(auto *source:sourceFunctions[name]) {
    positive |= maySleep.count(source);
@@ -255,6 +266,7 @@ int main(int argc,char **argv) {
      {"required_contexts",std::move(requiredContexts)},
      {"linked_boundaries",std::move(linked)},{"compiled_contexts",std::move(compiledContexts)},
      {"pending_interfaces",std::move(pending)},
+     {"pending_native_contracts",std::move(pendingContracts)},
      {"unmodeled_source_obligations",std::move(unmodeled)}})<<'\n';
  outs()<<"added_sleepable="<<added<<" added_rcu_protected="<<addedRcu<<'\n';
 }

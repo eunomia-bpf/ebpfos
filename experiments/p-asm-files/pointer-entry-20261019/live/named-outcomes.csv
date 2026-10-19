@@ -1,0 +1,49 @@
+command,function,reason,stage,errno,applied,candidate,preparation_reason,preparation_stage
+0,__native_tlb_flush_global,linked,current_image_verified,0,True,1,,
+0,__update_reg32_bounds,linked,current_image_verified,0,True,1,,
+0,first_iovec_segment,linked,current_image_verified,0,True,1,,
+0,get_si_code,linked,current_image_verified,0,True,1,,
+0,hash_contains_ip,linked,current_image_verified,0,True,1,,
+0,io_idle,linked,current_image_verified,0,True,1,,
+0,irq_work_claim,linked,current_image_verified,0,True,1,,
+0,pe_prog_convert_ctx_access,not_verified_current_image,program_load,-13,False,0,,
+0,rb_event_length,linked,current_image_verified,0,True,1,,
+0,select_comparison_fn,linked,current_image_verified,0,True,1,,
+0,tree_contains_unbindable,linked,current_image_verified,0,True,1,,
+0,zext_32_to_64,linked,current_image_verified,0,True,1,,
+0,__bpf_trace_file_check_and_advance_wb_err,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+0,__bpf_trace_xdp_bulk_tx,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+0,lookup_one_common,not_verified_current_image,catalog,-2,False,0,emit: 1,emit
+0,__bpf_trace_xdp_exception,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+0,shmem_create,not_verified_current_image,catalog,-2,False,0,emit: 1,emit
+0,shmem_writeout,not_verified_current_image,catalog,-2,False,0,emit: 1,emit
+0,simple_setattr,not_verified_current_image,catalog,-2,False,0,emit: 1,emit
+0,__check_sticky,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'make_vfsuid' [214] section: -2,admission
+0,__reg_deduce_bounds,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'tnum_range' [43] section: -2,admission
+0,bpf_prog_mark_insn_arrays_ready,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'bpf_insn_array_ready' [109] section: -2,admission
+0,coerce_reg_to_size_sx,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,admission
+0,coerce_subreg_to_size_sx,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,admission
+0,do_truncate,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'down_write_killable': -2,admission
+0,generic_permission,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'make_vfsuid' [213] section: -2,admission
+0,in_group_or_capable,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [127] section: -2,admission
+0,may_create_dentry,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'from_vfsuid' [243] section: -2,admission
+0,memfd_check_seals_mmap,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'shmem_mapping' [119] section: -2,admission
+0,memfd_get_seals,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'shmem_mapping' [116] section: -2,admission
+0,mode_strip_sgid,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'make_vfsgid' [215] section: -2,admission
+0,offset_dir_llseek,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'vfs_setpos' [134] section: -2,admission
+0,pts_unix98_lookup,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'devpts_get_priv' [138] section: -2,admission
+0,setattr_should_drop_sgid,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,admission
+0,shmem_file_open,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'generic_file_open' [732] section: -2,admission
+0,zstd_reset_dstream,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2,admission
+1,__native_tlb_flush_global,unlinked,resident,0,True,0,,
+1,__update_reg32_bounds,unlinked,resident,0,True,0,,
+1,first_iovec_segment,unlinked,resident,0,True,0,,
+1,get_si_code,unlinked,resident,0,True,0,,
+1,hash_contains_ip,unlinked,resident,0,True,0,,
+1,io_idle,unlinked,resident,0,True,0,,
+1,irq_work_claim,unlinked,resident,0,True,0,,
+1,pe_prog_convert_ctx_access,not_owned,selection,0,False,0,,
+1,rb_event_length,unlinked,resident,0,True,0,,
+1,select_comparison_fn,unlinked,resident,0,True,0,,
+1,tree_contains_unbindable,unlinked,resident,0,True,0,,
+1,zext_32_to_64,unlinked,resident,0,True,0,,

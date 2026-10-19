@@ -1,0 +1,16 @@
+after_flags,before_flags,function,native_btf_id
+100,100,__filemap_get_folio_mpol,25521
+96,96,__mmdrop,26146
+96,96,__mutex_lock_slowpath,26180
+96,96,__pte_alloc,26955
+96,96,__rhashtable_init_noprof,27029
+96,96,generic_pipe_buf_try_steal,43466
+100,100,kmem_cache_alloc_lru_noprof,46457
+96,96,mutex_lock,48229
+96,96,partition_sched_domains,49214
+96,96,ps2_command,52337
+96,96,sched_domains_mutex_lock,54266
+96,96,shmem_mknod,55112
+96,96,trackpoint_update_bit,59211
+96,96,truncate_setsize,59297
+100,100,walk_to_pmd,61011

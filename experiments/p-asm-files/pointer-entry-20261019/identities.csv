@@ -1,0 +1,10 @@
+path,sha256
+.build/p-native-binding-bulk-20261014/native-callable-image-20261019/image-checked/vmlinux,ad796a0580223b79907246c2589be257992feaf718e97946d629519e06524c46
+.build/p-native-binding-bulk-20261014/native-callable-image-20261019/image-checked/arch/x86/boot/bzImage,0c8a09b0dde3cb4699548b64f54ce0e211a20ec6631f6ef52fb6cc1c1f671aa5
+.build/p-native-binding-bulk-20261014/native-callable-image-20261019/image-checked/kernel/ebpfos/native_inline.o,684e2196f7ca239e66cb082cdd03f98b9802f16f30c1ec92b42a44f0d7ff1cf4
+.build/p-native-binding-bulk-20261014/native-callable-image-20261019/scalar-imports/native-set.def,26b807916cb7765e1926f28c37d5203c142a690f1446da147ac0e8a95df82264
+.build/p-native-permissions-20261019/pointer-entry/catalog.json,2d21da8c3a315bbcffd7bc5b78d64c27c1702aabdbb0a627832768031fae6713
+.build/p-native-permissions-20261019/pointer-entry/entry-points,f43f2fe088ebd583b243ee99a7a840edb2027ea7d92e4524861f98b9f1b636a8
+.build/p-native-permissions-20261019/pointer-entry/contexts/native-context-contracts,86e933bbb61bb1ec0b8fbbe051061b4402c0fafc59b28ba5283d2eac5ccbeeab
+.build/p-native-permissions-20261019/pointer-entry/live/runtime-build/controller,b479346e8747c3972d77e36b34555ba65803b7af5ec30625fd496b711604b810
+.build/p-native-permissions-20261019/pointer-entry/live/runtime-build/function_entries.bpf.o,a34fda6ac7805163957ac99e33ebcbf45815fb5931bb507001c6f6c8e9b528dc

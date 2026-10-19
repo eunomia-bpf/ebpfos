@@ -117,6 +117,9 @@ inline bool entryRegisterType(const btf *native, unsigned a,
   const auto *x = entryUnqualified(native, a), *y = entryUnqualified(compiled, b);
   if (!x || !y) return false;
   if (btf_is_ptr(x)) {
+    // Global subprogram verification establishes scalar results only. Matching
+    // pointer BTF cannot supply a return capability to an unchecked C caller.
+    if (!input) return false;
     // A verified scalar input acquires no pointer capability from the address.
     if (input && btf_is_int(y) && y->size == sizeof(void *)) return true;
     return btf_is_ptr(y) && (entryLayout(native, x->type, compiled, y->type) ||

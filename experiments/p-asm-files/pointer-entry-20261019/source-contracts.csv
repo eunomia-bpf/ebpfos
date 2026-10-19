@@ -1,0 +1,6 @@
+function,obligation,source,line,source_md5,detail,registration
+down_write_killable,unmodeled,/workspaces/repository/kernel/kernel/locking/rwsem.c,1633,540ae6fed86e7f7ef6ad1c0d41e804e3,"[{""annotation"": ""context_try_acquire:0:sem"", ""effect"": ""source_context_annotation"", ""enforced"": false}]",withheld
+up_write,unmodeled,/workspaces/repository/kernel/kernel/locking/rwsem.c,1678,540ae6fed86e7f7ef6ad1c0d41e804e3,"[{""annotation"": ""context_release:sem"", ""effect"": ""source_context_annotation"", ""enforced"": false}]",withheld
+down_write_killable,KF_SLEEPABLE,,,,positive source duty; stock verifier check,withheld
+shmem_mknod,KF_SLEEPABLE,,,,positive source duty; stock verifier check,selected
+truncate_setsize,KF_SLEEPABLE,,,,positive source duty; stock verifier check,selected

@@ -40,6 +40,7 @@ def main():
  p.add_argument('--needed-native-set',type=Path,help='Select required registrations while retaining their full declaration metadata')
  p.add_argument('--import-refusals',type=Path,action='append',default=[],help='Prepared-function receipts whose missing native imports form the scoped registration cut')
  p.add_argument('--import-objects',type=Path,action='append',default=[],help='Source-result receipts; report catalogued and native-image function imports together, selecting only checked declarations')
+ p.add_argument('--import-context-reports',type=Path,action='append',default=[],help='Source-contract reports; withhold new imports with unresolved native context obligations')
  p.add_argument('--native-catalog',type=Path,help='Existing checked declarations for scoped import selection; all metadata is retained')
  p.add_argument('--variadic-profiles',type=Path,help='Checked literal variadic profiles; export all eligible interfaces in their owning native units')
  p.add_argument('--variadic-catalog',type=Path,help='Existing native declarations/effects for variadic originals')
@@ -61,8 +62,8 @@ def main():
  if a.import_refusals or a.import_objects:
   if not a.native_catalog or not a.import_image:p.error('--import-refusals/--import-objects requires --native-catalog and --import-image')
   from runtime.imports import prepare_imports
-  native=prepare_imports(native,a.native_catalog,a.import_refusals,a.import_image,o/'imports',a.import_objects)
- elif a.native_catalog or a.import_image:p.error('--native-catalog and --import-image require --import-refusals or --import-objects')
+  native=prepare_imports(native,a.native_catalog,a.import_refusals,a.import_image,o/'imports',a.import_objects,a.import_context_reports)
+ elif a.native_catalog or a.import_image or a.import_context_reports:p.error('--native-catalog, --import-image and --import-context-reports require --import-refusals or --import-objects')
  if a.needed_native_set:
   def records(text):
    for line in text.splitlines():

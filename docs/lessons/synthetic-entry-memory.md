@@ -710,3 +710,6 @@ final loads pass, ten reject on bounds/complexity, and one cold boundary
 still refuses. Only one links. [Native BTF/source protocol readback](../../experiments/p-asm-files/argzero-current-20261019/callback-protocol.csv)
 agrees on raw-link data; this declaration/source diagnostic does not close
 registration, lifetime or invocation proofs. Keep those stages distinct.
+
+
+The [October19 native-callable result controls/CSVs](../../experiments/p-asm-files/pointer-entry-20261019/analysis.md) find that stock check_global_subprog_return_code requires SCALAR_VALUE for nonvoid global exits,including pointer-spelled BTF returns. Equal pointer prototypes therefore do not prove a return capability for an unchecked native caller. The proposed fentry container was withdrawn before publication or candidate execution;its30 host controls grant no execution/admission credit. The common host/L1 matcher now refuses these unsupported results,including owned callbacks. Twenty-one type controls pass;all11 prior native entries still link andrestore. The137-name result class stays refused rather than acquiring pointer authority from metadata.

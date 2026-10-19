@@ -1,0 +1,3 @@
+path,sha256,status
+.build/p-native-binding-bulk-20261014/native-callable-image-20261019/image/vmlinux,24a8e5f643a1dacc1daa136989c301a32dc81446ca0ec98780764b029631cb08,unexecuted superseded121-registration image;source-context checks required119 instead
+.build/p-native-binding-bulk-20261014/native-callable-image-20261019/image/arch/x86/boot/bzImage,86be828d812f7b1d1b461572faceff182baad806d1ad1fdb013d945dde93b72e,unexecuted superseded121-registration image;source-context checks required119 instead
