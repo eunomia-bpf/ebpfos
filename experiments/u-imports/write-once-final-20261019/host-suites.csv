@@ -4,4 +4,4 @@ fields,host,0,"{""projected_fields"": 3, ""exclusions"": 14, ""host_pairs"": 36,
 nested,host,0,
 selected,host,0,"{""host_pairs"": 191, ""excluded"": 18}"
 pool,host,0,"{""positive_cases"": 3, ""refusal_cases"": 2, ""shared_readonly_pools"": 1, ""host_pairs"": 768, ""idempotent"": true, ""source_address_preserved"": true}"
-large immutable fields,host,0,"{""shape_controls"": 11, ""host_pairs"": 2116, ""idempotent"": true, ""no_extra_runtime_checks"": true}"
+large immutable fields,host,0,"{""shape_controls"": 12, ""host_pairs"": 2372, ""idempotent"": true, ""no_extra_runtime_checks"": true}"

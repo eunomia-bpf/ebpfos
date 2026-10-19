@@ -59,6 +59,8 @@ define i32 @bit_bounded_field(i32 %n) {
   if bounded:index='%i'
   suffix=' monotonic,align 4'if name=='atomic'else''
   ir+='define i32 @keep_'+name+'(i64 %n) {\n'+bounded+test+' %p=getelementptr [40 x %row],ptr @keep_'+name+',i64 0,i64 '+index+',i32 1\n %v='+op+',ptr %p'+suffix+'\n ret i32 %v\n'+('exit:\n ret i32 123\n'if test else'')+'}\n'
+ ir+='@odd_words = internal constant [256 x i3] ['+', '.join('i3 '+str((i*5+3)&7)for i in range(256))+']\n'
+ ir+='define i32 @odd_width(i32 %n) {\n %small=and i32 %n,255\n %i=zext i32 %small to i64\n %p=getelementptr [256 x i3],ptr @odd_words,i64 0,i64 %i\n %v=load i3,ptr %p\n %answer=zext i3 %v to i32\n ret i32 %answer\n}\n'
  (a.out/'input.ll').write_text(ir);run('assemble',['llvm-as-18',a.out/'input.ll','-o',a.out/'input.bc'])
  for arm,plugin in [('before',a.before),('after',a.after)]:
   run(arm,['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-constant-table-loads,verify','-S',a.out/'input.bc','-o',a.out/(arm+'.ll')])
@@ -73,7 +75,10 @@ define i32 @bit_bounded_field(i32 %n) {
   body=lambda text:re.search(r'define [^\n]*@keep_'+n+r'\([^\n]*\).*?^}',text,re.M|re.S)[0]
   normalize=lambda text:re.sub(r'!\d+','!N',text)
   assert normalize(body(before))==normalize(body(after)),n
-  checks.append(dict(case=n,changed=0,source_range_proved=0,extra_runtime_check=0))
+  checks.append(dict(case=n,changed=0,source_range_proved=int(n in ['mutable','weak','late','volatile','atomic']),extra_runtime_check=0))
+ odd=lambda text:re.search(r'define [^\n]*@odd_width\([^\n]*\).*?^}',text,re.M|re.S)[0]
+ assert odd(before)==odd(after),'odd scalar widths must keep their original load'
+ checks.append(dict(case='odd_scalar_width',changed=0,source_range_proved=1,extra_runtime_check=0))
  assert 'inttoptr'not in after and 'ptrtoint'not in after
  run('again',['opt-18','-load-pass-plugin='+str(a.after.resolve()),'-passes=ebpfos-constant-table-loads,verify','-S',a.out/'after.ll','-o',a.out/'again.ll'])
  assert after.split('\n',1)[1]==(a.out/'again.ll').read_text().split('\n',1)[1]
@@ -81,10 +86,10 @@ define i32 @bit_bounded_field(i32 %n) {
  for arm,text in [('before',before),('after',after)]:
   host=text.replace('target triple = "bpf"','target triple = "x86_64-pc-linux-gnu"');(a.out/(arm+'-host.ll')).write_text(host);run(arm+'-host',['clang-18','-O2','-shared','-fPIC',a.out/(arm+'-host.ll'),'-o',a.out/(arm+'.so')]);libs.append(ctypes.CDLL(str((a.out/(arm+'.so')).resolve())))
  pairs=0
- for n,width,inputs in [('bounded',ctypes.c_uint32,list(range(1024))+[0xffffffff]),('guarded',ctypes.c_uint64,list(range(64))+[1<<32,0xffffffffffffffff]),('bit_bounded_field',ctypes.c_uint32,list(range(1024))+[0xffffffff])]:
+ for n,width,inputs in [('bounded',ctypes.c_uint32,list(range(1024))+[0xffffffff]),('guarded',ctypes.c_uint64,list(range(64))+[1<<32,0xffffffffffffffff]),('bit_bounded_field',ctypes.c_uint32,list(range(1024))+[0xffffffff]),('odd_width',ctypes.c_uint32,list(range(256)))]:
   for lib in libs:getattr(lib,n).argtypes=[width];getattr(lib,n).restype=ctypes.c_uint32
   for value in inputs:
-   expected=values[value&255]if n=='bounded'else rows[value]if n=='guarded'and value<40 else 123 if n=='guarded'else rows[value&31]
+   expected=((value*5+3)&7)if n=='odd_width'else values[value&255]if n=='bounded'else rows[value]if n=='guarded'and value<40 else 123 if n=='guarded'else rows[value&31]
    assert [getattr(lib,n)(value)for lib in libs]==[expected,expected],(n,value)
    pairs+=1
  (a.out/'checks.json').write_text(json.dumps(checks));(a.out/'summary.json').write_text(json.dumps(dict(shape_controls=len(checks),host_pairs=pairs,idempotent=True,no_extra_runtime_checks=True)));print(json.dumps(dict(shape_controls=len(checks),host_pairs=pairs)))

@@ -191,7 +191,8 @@ std::optional<Table> table(LoadInst &load, const DataLayout &layout) {
   bool nested = dimensions.size() > 1;
   unsigned limit = nested && type->isPointerTy() ? 128 : 32;
   if (divideCeil(count, uint64_t(cells)) > limit &&
-      (!type->isIntegerTy() || dimensions.size()!=1 ||
+      (!type->isIntegerTy() || !isPowerOf2_32(type->getIntegerBitWidth()) ||
+       type->getIntegerBitWidth()<8 || dimensions.size()!=1 ||
        !ebpfos::boundedConstantArrayIndex(address->getOperand(2),count,load)))
     return std::nullopt;
   auto stride = layout.getTypeAllocSize(type);
