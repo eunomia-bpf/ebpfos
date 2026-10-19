@@ -1,0 +1,36 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+4316,__resched_curr,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-source-effects-20261018/after/verified.json.gz#function=__resched_curr
+4328,task_rq_unlock,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+4336,finish_task_switch,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-source-effects-20261018/after/verified.json.gz#function=finish_task_switch
+4377,dup_user_cpus_ptr,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4443,dump_cpu_task,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4465,put_prev_task_fair,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-source-effects-20261018/after/verified.json.gz#function=put_prev_task_fair
+4472,task_tick_fair,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-source-effects-20261018/after/verified.json.gz#function=task_tick_fair
+4466,set_next_task_fair,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-source-effects-20261018/after/verified.json.gz#function=set_next_task_fair
+4476,switched_from_fair,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-source-effects-20261018/after/verified.json.gz#function=switched_from_fair
+4503,__sched_balance_update_blocked_averages,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-source-effects-20261018/after/verified.json.gz#function=__sched_balance_update_blocked_averages
+4508,detach_task,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-source-effects-20261018/after/verified.json.gz#function=detach_task
+4518,update_curr_common,,native,0,admission,R2 must be referenced or trusted,source:ownership,-2,
+4543,task_rq_unlock.4934,,native,0,emit,missing_source_or_native_entry,source:emit,-2,
+4546,dl_rq_change_utilization,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-source-effects-20261018/after/verified.json.gz#function=dl_rq_change_utilization
+4544,sched_dl_overflow,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4643,migrate_task_rq_dl,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-source-effects-20261018/after/verified.json.gz#function=migrate_task_rq_dl
+4604,update_curr_rt,,native,0,admission,R2 must be referenced or trusted,source:ownership,-2,
+4655,update_curr_dl,,native,0,admission,R2 must be referenced or trusted,source:ownership,-2,
+4665,task_non_contending,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-source-effects-20261018/after/verified.json.gz#function=task_non_contending
+4688,thread_group_cputime_adjusted,,native,0,admission,R2 must be referenced or trusted,source:ownership,-2,
+4692,dl_server_update_idle,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4694,dl_server_start,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-source-effects-20261018/after/verified.json.gz#function=dl_server_start
+4693,dl_server_update,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4698,dl_server_apply_params,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4699,__dl_server_attach_root,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4702,dl_add_task_root_domain,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4713,dl_bw_manage,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4809,housekeeping_any_cpu,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4717,can_nice,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4851,get_next_freq,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4718,__x64_sys_nice,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4852,sugov_kthread_stop,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4917,sched_init_domains,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4927,housekeeping_update,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4935,put_prev_task_stop,,native,0,admission,R2 must be referenced or trusted,source:ownership,-2,

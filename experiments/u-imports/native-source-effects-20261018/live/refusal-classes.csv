@@ -1,0 +1,11 @@
+category,functions
+source:ownership,793
+source:indirect_target_set,103
+source:unbound_native_storage,18
+source:emit,12
+source:assembly-requirements,2
+program_load:return_abi,1
+cold_link:entry_check,1
+program_load:btf_prototype,1
+source:btf_prototype,1
+source:missing_native_import,1

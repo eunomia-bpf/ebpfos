@@ -4,8 +4,12 @@ import argparse,csv,gzip,hashlib,io,json
 from collections import Counter
 from pathlib import Path
 TRUE={'1','True','true'}
+CSV_LIMIT=1_000_000
 
 def rows(path):
+ # A complete command receipt can exceed Python's default 128 KiB field cap.
+ # Keep the reader consistent with the existing complete-table size limit.
+ csv.field_size_limit(max(csv.field_size_limit(),CSV_LIMIT))
  with path.open()as stream:return list(csv.DictReader(stream))
 
 def write(path,data,columns=None):
@@ -16,7 +20,7 @@ def write(path,data,columns=None):
  columns+=sorted({key for row in data for key in row}-set(columns))
  with path.open('w')as stream:
   writer=csv.DictWriter(stream,fieldnames=columns,lineterminator='\n');writer.writeheader();writer.writerows(data)
- if path.stat().st_size>1_000_000:raise ValueError('split the complete named evidence table: '+str(path))
+ if path.stat().st_size>CSV_LIMIT:raise ValueError('split the complete named evidence table: '+str(path))
 
 def verified_publication(outcomes,name):
  """A resident publication needs an earlier matching cold-preparation receipt."""

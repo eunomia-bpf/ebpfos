@@ -4,6 +4,13 @@ from pathlib import Path
 from runtime.named_cohort import checked_tables,rows,write
 SOURCE=Path(__file__).resolve().parents[1]/'experiments/p-asm-files/binding-next-20261018/live'
 class NamedCohort(unittest.TestCase):
+ def test_large_command_receipt_round_trips_within_table_limit(self):
+  data=[dict(command='0',reply='{"outcomes":"'+'x'*200_000+'"}')]
+  with tempfile.TemporaryDirectory()as temporary:
+   path=Path(temporary)/'commands.csv';write(path,data)
+   self.assertLess(path.stat().st_size,1_000_000)
+   self.assertEqual(rows(path),data)
+   with self.assertRaises(ValueError):write(path,[dict(reply='x'*1_000_000)])
  def test_multiple_loaded_copies_require_actual_export_and_load_receipts(self):
   source=SOURCE.parents[2]/'eval/agent-evolution-memory-20261018/callers/live'
   functions,metrics=checked_tables(source)

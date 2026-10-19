@@ -1,0 +1,962 @@
+id,function,group,compiled,admitted,stage,cause,instruction,stop
+4316,__resched_curr,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4328,task_rq_unlock,prior admission,1,1,ready,ready,,ready
+4336,finish_task_switch,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4377,dup_user_cpus_ptr,ownership class,1,0,ready,ownership,25,R1 must be referenced or trusted
+4443,dump_cpu_task,ownership class,1,0,ready,ownership,42,R1 must be referenced or trusted
+4465,put_prev_task_fair,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4472,task_tick_fair,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4466,set_next_task_fair,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4476,switched_from_fair,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4503,__sched_balance_update_blocked_averages,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4508,detach_task,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4518,update_curr_common,ownership class,1,0,ready,ownership,12,R2 must be referenced or trusted
+4543,task_rq_unlock.4934,prior admission,1,1,ready,ready,,ready
+4546,dl_rq_change_utilization,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4544,sched_dl_overflow,ownership class,1,0,ready,ownership,51,R1 must be referenced or trusted
+4643,migrate_task_rq_dl,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4604,update_curr_rt,ownership class,1,0,ready,ownership,17,R2 must be referenced or trusted
+4655,update_curr_dl,ownership class,1,0,ready,ownership,21,R2 must be referenced or trusted
+4665,task_non_contending,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4688,thread_group_cputime_adjusted,ownership class,1,0,ready,ownership,33,R2 must be referenced or trusted
+4692,dl_server_update_idle,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+4694,dl_server_start,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4693,dl_server_update,ownership class,1,0,ready,ownership,21,R1 must be referenced or trusted
+4698,dl_server_apply_params,ownership class,1,0,ready,ownership,59,R1 must be referenced or trusted
+4699,__dl_server_attach_root,ownership class,1,0,ready,ownership,27,R1 must be referenced or trusted
+4702,dl_add_task_root_domain,ownership class,1,0,ready,ownership,123,R1 must be referenced or trusted
+4713,dl_bw_manage,ownership class,1,0,ready,ownership,40,R1 must be referenced or trusted
+4809,housekeeping_any_cpu,ownership class,1,0,ready,ownership,76,R1 must be referenced or trusted
+4717,can_nice,ownership class,1,0,ready,ownership,29,R1 must be referenced or trusted
+4851,get_next_freq,ownership class,1,0,ready,ownership,37,R1 must be referenced or trusted
+4718,__x64_sys_nice,ownership class,1,0,ready,ownership,45,R1 must be referenced or trusted
+4852,sugov_kthread_stop,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+4917,sched_init_domains,ownership class,1,0,ready,ownership,29,R1 must be referenced or trusted
+4927,housekeeping_update,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+4935,put_prev_task_stop,ownership class,1,0,ready,ownership,19,R2 must be referenced or trusted
+82,rootfs_init_fs_context,ownership class,1,0,ready,ownership,21,R1 must be referenced or trusted
+131,arch_setup_additional_pages,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+126,map_vdso_once,ownership class,1,0,ready,ownership,36,R1 must be referenced or trusted
+127,map_vdso,ownership class,1,0,ready,ownership,25,R1 must be referenced or trusted
+217,x86_pmu_handle_irq,ownership class,1,0,ready,ownership,145,R1 must be referenced or trusted
+274,amd_pmu_cpu_prepare,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+331,msr_event_init,prior admission,1,1,ready,ready,,ready
+351,intel_cpuc_prepare,ownership class,1,0,ready,ownership,32,R1 must be referenced or trusted
+443,__icl_update_topdown_event,prior admission,1,1,ready,ready,,ready
+436,perf_allow_cpu,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+601,intel_pmu_lbr_init_core,prior admission,1,1,ready,ready,,ready
+565,intel_perf_event_update_pmc,prior admission,1,1,ready,ready,,ready
+947,timer_interrupt,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+811,load_current_idt,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+818,idt_invalidate,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+978,unregister_nmi_handler,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+979,__register_nmi_handler,ownership class,1,0,ready,ownership,22,R1 must be referenced or trusted
+1221,flush_ptrace_hw_breakpoint,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+1267,detect_art,prior admission,1,1,ready,ready,,ready
+1071,arch_get_unmapped_area,ownership class,1,0,ready,ownership,91,R1 must be referenced or trusted
+1349,fpu_reset_from_exception_fixup,ownership class,1,0,ready,ownership,6,R1 must be referenced or trusted
+1452,cache_ap_offline,prior admission,1,1,ready,ready,,ready
+1445,i8237A_resume,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+1294,flush_thread,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+1731,mc_cpu_down_prep,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+1682,topology_hotunplug_apic,prior admission,1,1,ready,ready,,ready
+1691,init_ia32_feat_ctl,ownership class,1,0,ready,ownership,30,R1 must be referenced or trusted
+1784,reserve_perfctr_nmi,prior admission,1,1,ready,ready,,ready
+1785,reserve_evntsel_nmi,prior admission,1,1,ready,ready,,ready
+1786,release_perfctr_nmi,prior admission,1,1,ready,ready,,ready
+1787,release_evntsel_nmi,prior admission,1,1,ready,ready,,ready
+1796,acpi_unmap_cpu,prior admission,1,1,ready,ready,,ready
+1843,x86_default_set_root_pointer,prior admission,1,1,ready,ready,,ready
+2090,default_send_IPI_single,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+2079,apic_send_IPI_allbutself,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+2127,apic_free_vector,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+2111,lapic_assign_legacy_vector,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+2107,irq_cfg,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+2148,vector_cleanup_callback,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+2151,lapic_offline,ownership class,1,0,ready,ownership,22,R1 must be referenced or trusted
+2156,update_static_calls,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+2150,lapic_online,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+2209,ioapic_set_affinity,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+2179,mp_check_pin_attr,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+2257,ftrace_call_replace,prior admission,1,1,ready,ready,,ready
+2315,arch_uprobe_pre_xol,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+2317,arch_uprobe_post_xol,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+2349,x86_has_pat_wp,prior admission,1,1,ready,ready,,ready
+2350,pgprot2cachemode,prior admission,1,1,ready,ready,,ready
+2370,update_cache_mode_entry,prior admission,1,1,ready,ready,,ready
+2552,collapse_large_pages,ownership class,1,0,ready,ownership,115,R1 must be referenced or trusted
+2363,poking_init,ownership class,1,0,ready,ownership,47,R1 must be referenced or trusted
+2581,update_page_count,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+2709,mmput_async_fn,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+2717,mmdrop_async_fn,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+2736,get_task_exe_file,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+2732,mm_alloc,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+2741,__cleanup_sighand,ownership class,1,0,ready,ownership,26,R1 must be referenced or trusted
+2745,dup_task_struct,ownership class,0,0,assembly-requirements,assembly-requirements,,assembly-requirements
+2737,mm_access,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+2747,copy_fs,ownership class,1,0,ready,ownership,22,R1 must be referenced or trusted
+2749,copy_signal,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+2847,cpu_smt_sysfs_init,ownership class,1,0,ready,ownership,4,R1 must be referenced or trusted
+2850,cpuhp_kick_ap_alive,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+2773,unshare_fd,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+2772,ksys_unshare,ownership class,1,0,ready,ownership,72,R1 must be referenced or trusted
+2854,take_cpu_down,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+2861,cpuhp_kick_ap,prior admission,1,1,ready,ready,,ready
+2862,__cpuhp_kick_ap,ownership class,1,0,ready,ownership,25,R1 must be referenced or trusted
+2891,cpus_write_unlock,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+2876,cpuhp_smt_disable,ownership class,1,0,ready,ownership,130,R1 must be referenced or trusted
+2898,cpuhp_thread_fun,ownership class,1,0,ready,ownership,55,R4 must be referenced or trusted
+2899,clear_tasks_mm_cpumask,ownership class,1,0,ready,ownership,36,R1 must be referenced or trusted
+2904,notify_cpu_starting,prior admission,1,1,ready,ready,,ready
+2913,set_cpu_online,prior admission,1,1,ready,ready,,ready
+2905,cpuhp_online_idle,ownership class,1,0,ready,ownership,33,R1 must be referenced or trusted
+2914,set_cpu_possible,prior admission,1,1,ready,ready,,ready
+2915,boot_cpu_init,prior admission,1,1,ready,ready,,ready
+2916,boot_cpu_hotplug_init,prior admission,1,1,ready,ready,,ready
+2917,rcuwait_wake_up,ownership class,1,0,ready,ownership,43,R1 must be referenced or trusted
+2938,__wake_up_parent,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+2935,do_group_exit,ownership class,1,0,ready,ownership,26,R1 must be referenced or trusted
+2988,__tasklet_schedule,ownership class,1,0,ready,ownership,13,R2 must be referenced or trusted
+2991,__tasklet_hi_schedule,ownership class,1,0,ready,ownership,13,R2 must be referenced or trusted
+2940,wait_consider_task,ownership class,1,0,ready,ownership,1289,R1 must be referenced or trusted
+3006,irq_exit_rcu,ownership class,1,0,ready,ownership,78,R1 must be referenced or trusted
+3008,raise_softirq_irqoff,ownership class,1,0,ready,ownership,46,R1 must be referenced or trusted
+3010,raise_softirq,ownership class,1,0,ready,ownership,49,R1 must be referenced or trusted
+3031,region_intersects_soft_reserve,ownership class,1,0,ready,ownership,22,R1 must be referenced or trusted
+3033,region_intersects,ownership class,1,0,ready,ownership,30,R1 must be referenced or trusted
+3034,page_is_ram,ownership class,1,0,ready,ownership,27,R1 must be referenced or trusted
+3059,devm_region_release,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+3113,has_ns_capability_noaudit,ownership class,1,0,ready,ownership,33,R1 must be referenced or trusted
+3121,has_ns_capability,ownership class,1,0,ready,ownership,33,R1 must be referenced or trusted
+3122,ptracer_capable,ownership class,1,0,ready,ownership,29,R1 must be referenced or trusted
+3140,free_uid,ownership class,1,0,ready,ownership,13,R2 must be referenced or trusted
+3127,__ptrace_may_access,ownership class,1,0,ready,ownership,86,R1 must be referenced or trusted
+3167,do_send_sig_info,ownership class,1,0,ready,ownership,42,R1 must be referenced or trusted
+3128,ptrace_has_cap,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+3178,__sigqueue_free,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+3188,kernel_sigaction,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+3190,force_sig_info_to_task,ownership class,1,0,ready,ownership,28,R1 must be referenced or trusted
+3191,flush_signals,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+3197,calculate_sigpending,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+3221,do_notify_pidfd,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+3222,do_notify_parent,ownership class,1,0,ready,ownership,25,R1 must be referenced or trusted
+3232,do_freezer_trap,ownership class,1,0,ready,ownership,33,R1 must be referenced or trusted
+3235,exit_signals,ownership class,1,0,ready,ownership,31,R1 must be referenced or trusted
+3242,do_sigpending,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+3246,__x64_sys_rt_sigtimedwait,ownership class,1,0,ready,ownership,85,R1 must be referenced or trusted
+3276,__sys_setregid,ownership class,1,0,ready,ownership,35,R1 must be referenced or trusted
+3278,__sys_setgid,ownership class,1,0,ready,ownership,25,R1 must be referenced or trusted
+3289,__sys_setresgid,ownership class,1,0,ready,ownership,88,R1 must be referenced or trusted
+3298,__x64_sys_getppid,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+3294,__sys_setfsgid,ownership class,1,0,ready,ownership,39,R1 must be referenced or trusted
+3319,do_prlimit,ownership class,1,0,ready,ownership,51,R1 must be referenced or trusted
+3323,getrusage,ownership class,1,0,ready,ownership,201,R1 must be referenced or trusted
+3342,usermodehelper_read_trylock,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+3335,prctl_set_thp_disable,ownership class,1,0,ready,ownership,47,R1 must be referenced or trusted
+3343,usermodehelper_read_lock_wait,ownership class,1,0,ready,ownership,29,R1 must be referenced or trusted
+3353,__usermodehelper_disable,ownership class,1,0,ready,ownership,38,R1 must be referenced or trusted
+3382,put_pwq_unlocked,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+3397,detach_dying_workers,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+3391,kick_pool,ownership class,1,0,ready,ownership,161,R1 must be referenced or trusted
+3400,rcu_free_pool,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+3412,worker_thread,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+3410,alloc_worker,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+3467,apply_workqueue_attrs_locked,ownership class,1,0,ready,ownership,14,R3 must be referenced or trusted
+3479,wq_sysfs_prep_attrs,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+3508,bh_worker,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+3485,apply_wqattrs_prepare,ownership class,1,0,ready,ownership,31,R1 must be referenced or trusted
+3413,worker_attach_to_pool,ownership class,1,0,ready,ownership,83,R1 must be referenced or trusted
+3513,alloc_workqueue_attrs_noprof,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+3528,bh_pool_kick_normal,ownership class,1,0,ready,ownership,42,R1 must be referenced or trusted
+3523,workqueue_offline_cpu,ownership class,1,0,ready,ownership,41,R1 must be referenced or trusted
+3529,bh_pool_kick_highpri,ownership class,1,0,ready,ownership,42,R1 must be referenced or trusted
+3561,delayed_put_pid,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+3607,maybe_kfree_parameter,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+3564,disable_pid_allocation,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+3656,kthread_unpark,ownership class,1,0,ready,ownership,30,R2 must be referenced or trusted
+3679,kthread_destroy_worker,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+3563,alloc_pid,ownership class,1,0,ready,ownership,66,R1 must be referenced or trusted
+3682,kthread_create_worker_on_node,ownership class,1,0,ready,ownership,49,R1 must be referenced or trusted
+3691,kthread_bind,ownership class,1,0,ready,ownership,22,R2 must be referenced or trusted
+3699,set_kthread_struct,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+3908,switch_cred_namespaces,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+3692,kthread_affine_preferred,ownership class,1,0,ready,ownership,28,R1 must be referenced or trusted
+3905,unshare_nsproxy_namespaces,ownership class,1,0,ready,ownership,30,R1 must be referenced or trusted
+3914,__ns_tree_remove,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+3918,ns_tree_node_add,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+3911,exec_task_namespaces,ownership class,1,0,ready,ownership,33,R3 must be referenced or trusted
+3929,__ns_common_init,prior admission,1,1,ready,ready,,ready
+3985,prepare_kernel_cred,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+3987,__put_cred,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+3989,prepare_creds,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+3994,cred_alloc_blank,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+3992,commit_creds,ownership class,1,0,ready,ownership,86,R1 must be referenced or trusted
+3997,set_cred_ucounts,ownership class,1,0,ready,ownership,21,R1 must be referenced or trusted
+4005,unregister_platform_power_off,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+4012,orderly_reboot,ownership class,1,0,ready,ownership,11,R2 must be referenced or trusted
+4016,kernel_restart_prepare,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+4018,orderly_poweroff,ownership class,1,0,ready,ownership,19,R2 must be referenced or trusted
+4029,devm_unregister_reboot_notifier,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+4034,cpu_store,ownership class,1,0,ready,ownership,26,R1 must be referenced or trusted
+4054,async_synchronize_cookie_domain,ownership class,1,0,ready,ownership,31,R1 must be referenced or trusted
+4040,mode_store,ownership class,1,0,ready,ownership,26,R1 must be referenced or trusted
+4055,lowest_in_progress,ownership class,1,0,ready,ownership,7,R1 must be referenced or trusted
+4089,put_ucounts,ownership class,1,0,ready,ownership,60,R1 must be referenced or trusted
+4077,smpboot_create_threads,ownership class,1,0,ready,ownership,35,R1 must be referenced or trusted
+4102,kallsyms_show_value,ownership class,1,0,ready,ownership,20,R2 must be referenced or trusted
+4085,set_permissions,ownership class,1,0,ready,ownership,23,R1 must be referenced or trusted
+5105,freq_qos_remove_notifier,ownership class,1,0,ready,ownership,28,R1 must be referenced or trusted
+5107,freq_qos_add_notifier,ownership class,1,0,ready,ownership,29,R1 must be referenced or trusted
+5178,kmsg_dump_unregister,ownership class,1,0,ready,ownership,6,R1 must be referenced or trusted
+4113,may_setgroups,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+5184,find_first_fitting_seq,ownership class,1,0,ready,ownership,51,R1 must be referenced or trusted
+5180,kmsg_dump_register,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+5194,__printk_ratelimit,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+5227,__console_rewind_all,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+5272,nbcon_seq_force,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+5275,nbcon_kthread_stop,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+5287,nbcon_irq_work,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+5243,devkmsg_open,ownership class,1,0,ready,ownership,34,R1 must be referenced or trusted
+5288,nbcon_free,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+5307,prb_read_valid,ownership class,1,0,ready,ownership,15,R3 must be referenced or trusted
+5321,generic_handle_irq_safe,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+5322,generic_handle_irq,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+5347,__irq_get_desc_lock,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+5340,irq_to_desc,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+5346,irq_get_next_irq,ownership class,1,0,ready,ownership,25,R1 must be referenced or trusted
+5349,irq_set_percpu_devid,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+5350,kstat_incr_irq_this_cpu,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+5351,kstat_irqs_cpu,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+5352,kstat_irqs_usr,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+5366,__synchronize_hardirq,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+5356,__irq_wake_thread,ownership class,1,0,ready,ownership,31,R1 must be referenced or trusted
+5367,synchronize_hardirq,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+5385,irq_wake_thread,ownership class,1,0,ready,ownership,21,R1 must be referenced or trusted
+5387,irq_set_parent,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+5388,irq_set_irqchip_state,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+5390,set_irq_wake_real,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+5391,irq_set_affinity_notifier,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+5400,irq_get_irqchip_state,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+5394,__irq_set_affinity,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+5399,irq_has_action,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+5402,irq_check_status_bit,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+5442,check_irq_resend,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+5414,irq_can_set_affinity,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+5415,irq_can_set_affinity_usr,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+5448,irq_set_chip,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+5483,handle_nested_irq,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+5457,irq_modify_status,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+5458,irq_get_irq_data,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+5519,machine_kexec_mask_interrupts,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+5551,irq_domain_get_irq_data,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+5521,probe_irq_off,ownership class,1,0,ready,ownership,70,R1 must be referenced or trusted
+5553,irq_domain_free_irqs_common,ownership class,1,0,ready,ownership,22,R1 must be referenced or trusted
+5522,probe_irq_mask,ownership class,1,0,ready,ownership,53,R1 must be referenced or trusted
+5554,irq_domain_free_irqs_parent,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+5556,irq_domain_free_irq_data,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+5558,irq_domain_disconnect_hierarchy,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+5577,irq_domain_deactivate_irq,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+5555,irq_domain_free_irqs,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+5601,irq_force_complete_move,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+5578,register_handler_proc,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+5606,irq_affinity_online_cpu,ownership class,1,0,ready,ownership,28,R1 must be referenced or trusted
+5753,srcu_schedule_cbs_sdp,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+5750,check_init_srcu_struct,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+5752,raw_spin_lock_irqsave_sdp_contention,ownership class,1,0,ready,ownership,32,R1 must be referenced or trusted
+5765,srcu_reschedule,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+5755,raw_spin_lock_irqsave_ssp_contention,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+5764,try_check_zero,ownership class,1,0,ready,ownership,28,R1 must be referenced or trusted
+5799,rcu_sr_normal_gp_cleanup_work,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+5801,rcu_poll_gp_seq_start_unlocked,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+5816,rcu_start_this_gp,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+5802,rcu_poll_gp_seq_end_unlocked,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+5812,rcu_report_exp_cpu_mult,ownership class,1,0,ready,ownership,145,R1 must be referenced or trusted
+5815,start_poll_synchronize_rcu_common,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+5821,note_gp_changes,ownership class,1,0,ready,ownership,22,R1 must be referenced or trusted
+5823,rcu_force_quiescent_state,ownership class,1,0,ready,ownership,27,R1 must be referenced or trusted
+5831,start_poll_synchronize_rcu_expedited,ownership class,1,0,ready,ownership,27,R1 must be referenced or trusted
+5820,invoke_rcu_core,ownership class,1,0,ready,ownership,62,R1 must be referenced or trusted
+5839,rcu_report_qs_rdp,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+5840,rcu_report_qs_rnp,ownership class,1,0,ready,ownership,50,R1 must be referenced or trusted
+5843,rcu_qs,ownership class,1,0,ready,ownership,40,R1 must be referenced or trusted
+5845,rcu_preempt_deferred_qs,ownership class,1,0,ready,ownership,22,R1 must be referenced or trusted
+5883,rcu_gp_init,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+5885,rcu_gp_cleanup,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+5906,rcutree_online_cpu,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+5889,rcu_cleanup_dead_rnp,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+5912,rcutree_offline_cpu,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+6336,run_timer_softirq,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+6179,unwind_user_faultable,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+6303,lock_timer_base,ownership class,1,0,ready,ownership,25,R1 must be referenced or trusted
+6341,hrtimer_try_to_cancel,ownership class,1,0,ready,ownership,57,R1 must be referenced or trusted
+6343,lock_hrtimer_base,ownership class,1,0,ready,ownership,21,R1 must be referenced or trusted
+6398,random_get_entropy_fallback,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+6368,__hrtimer_get_remaining,ownership class,1,0,ready,ownership,30,R1 must be referenced or trusted
+6370,clock_was_set_delayed,ownership class,1,0,ready,ownership,11,R2 must be referenced or trusted
+6399,pvclock_gtod_unregister_notifier,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+6400,pvclock_gtod_register_notifier,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+6419,ktime_get_coarse_ts64,ownership class,1,1,ready,ready,,ready
+6438,timekeeper_lock_irqsave,ownership class,1,0,ready,ownership,5,R1 must be referenced or trusted
+6439,timekeeper_unlock_irqrestore,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+6460,ntp_clear,prior admission,1,1,ready,ready,,ready
+6464,ntp_notify_cmos_timer,ownership class,1,0,ready,ownership,38,R2 must be referenced or trusted
+6466,ntp_adjtimex,prior admission,1,1,ready,ready,,ready
+6478,watchdog_check_skew,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+6468,sync_timer_callback,ownership class,1,0,ready,ownership,13,R2 must be referenced or trusted
+6527,timecounter_read,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+6495,clocksource_mark_unstable,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+6594,tick_install_replacement,ownership class,1,0,ready,ownership,25,R1 must be referenced or trusted
+6596,tick_check_replacement,prior admission,1,1,ready,ready,,ready
+6597,tick_check_new_device,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+6601,tick_suspend_local,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+6602,tick_resume_local,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+6616,tick_receive_broadcast,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+6622,tick_resume_broadcast,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+6620,tick_suspend_broadcast,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+6627,vdso_update_begin,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+6628,vdso_update_end,ownership class,1,0,ready,ownership,21,R1 must be referenced or trusted
+6646,__futex_unqueue,ownership class,1,0,ready,ownership,14,R2 must be referenced or trusted
+6681,pi_state_update_owner,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+6678,refill_pi_state_cache,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+6790,cpu_stop_queue_work,ownership class,1,0,ready,ownership,73,R1 must be referenced or trusted
+6794,cpu_stop_init,ownership class,1,0,ready,ownership,87,R1 must be referenced or trusted
+6803,stop_machine_park,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+6804,stop_machine_unpark,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+6806,__initstub__kmod_utsname_sysctl__82_144_utsname_sysctl_init6,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+6846,ftrace_free_filter,ownership class,1,0,ready,ownership,33,R1 must be referenced or trusted
+6861,register_ftrace_direct_cb,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+6858,alloc_ftrace_hash,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+6878,ftrace_hash_rec_update_modify,ownership class,1,0,ready,ownership,34,R1 must be referenced or trusted
+6880,__free_ftrace_hash_rcu,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+6914,ftrace_find_tramp_ops_any,ownership class,1,0,ready,ownership,20,R2 must be referenced or trusted
+6920,ftrace_find_unique_ops,ownership class,1,0,ready,ownership,19,R2 must be referenced or trusted
+6982,ftrace_pid_follow_sched_process_fork,ownership class,1,0,ready,ownership,33,R1 must be referenced or trusted
+6983,ftrace_pid_follow_sched_process_exit,ownership class,1,0,ready,ownership,27,R1 must be referenced or trusted
+7063,ring_buffer_read_finish,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+7073,ring_buffer_iter_reset,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+7074,ring_buffer_iter_peek,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+7164,trace_dump_stack,ownership class,1,0,ready,ownership,31,R1 must be referenced or trusted
+7076,rb_inc_iter,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+7080,ring_buffer_iter_advance,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+7167,__trace_array_put,ownership class,1,0,ready,ownership,20,R2 must be referenced or trusted
+7346,ftrace_now,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+7278,__find_next_entry,ownership class,1,0,ready,ownership,83,R1 must be referenced or trusted
+7215,__tracing_resize_ring_buffer,ownership class,1,0,ready,ownership,30,R1 must be referenced or trusted
+7373,__trace_stack,ownership class,1,0,ready,ownership,26,R2 must be referenced or trusted
+7666,ftrace_graph_init_idle_task,ownership class,1,0,ready,ownership,33,R1 must be referenced or trusted
+7667,ftrace_graph_init_task,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+7668,ftrace_graph_exit_task,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+7672,fgraph_cpu_init,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+7686,__put_system_dir,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+7685,remove_event_file_dir,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+7687,event_file_put,ownership class,1,0,ready,ownership,31,R1 must be referenced or trusted
+7700,trace_define_field,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+7701,__trace_define_field,ownership class,1,0,ready,ownership,67,R1 must be referenced or trusted
+7705,__trace_add_new_event,ownership class,1,0,ready,ownership,31,R1 must be referenced or trusted
+7741,event_filter_pid_sched_process_fork,ownership class,1,0,ready,ownership,33,R1 must be referenced or trusted
+7742,event_filter_pid_sched_process_exit,ownership class,1,0,ready,ownership,27,R1 must be referenced or trusted
+7758,event_filter_pid_sched_switch_probe_pre,ownership class,1,0,ready,ownership,26,R1 must be referenced or trusted
+7801,free_probe_data,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+7809,perf_trace_destroy,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+7811,perf_uprobe_destroy,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+7812,perf_trace_add,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+7813,perf_trace_del,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+7822,__free_filter,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+7839,free_filter_list_work,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+7827,create_filter_start,ownership class,1,0,ready,ownership,29,R1 must be referenced or trusted
+7842,ftrace_profile_free_filter,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+7981,bpf_get_trace_printk_proto,ownership class,1,0,ready,ownership,10,R2 must be referenced or trusted
+7984,bpf_get_trace_vprintk_proto,ownership class,1,0,ready,ownership,10,R2 must be referenced or trusted
+8033,bpf_probe_unregister,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+8203,trace_probe_add_file,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+8341,bpf_ksym_del,ownership class,1,0,ready,ownership,7,R1 must be referenced or trusted
+8343,bpf_ksym_add,ownership class,1,0,ready,ownership,7,R1 must be referenced or trusted
+8460,bpf_link_free_id,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+8358,bpf_jit_charge_modmem,ownership class,1,0,ready,ownership,27,R1 must be referenced or trusted
+8442,bpf_map_free_id,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+8467,bpf_link_by_id,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+8509,bpf_prog_alloc_id,ownership class,1,0,ready,ownership,27,R1 must be referenced or trusted
+8474,bpf_link_settle,ownership class,1,0,ready,ownership,6,R1 must be referenced or trusted
+8522,bpf_map_alloc_id,ownership class,1,0,ready,ownership,26,R1 must be referenced or trusted
+8528,bpf_prog_free_id,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+8551,bpf_map_free_record,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+8573,bpf_map_get_curr_or_next,ownership class,1,0,ready,ownership,7,R1 must be referenced or trusted
+8575,bpf_link_get_curr_or_next,ownership class,1,0,ready,ownership,7,R1 must be referenced or trusted
+8825,bpf_init_fs_context,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+8897,bpf_rbtree_remove,ownership class,1,0,ready,ownership,48,R1 must be referenced or trusted
+8832,bpf_get_inode,ownership class,1,0,ready,ownership,66,R1 must be referenced or trusted
+8847,bpffs_map_open,ownership class,1,0,ready,ownership,33,R1 must be referenced or trusted
+9167,task_seq_get_next,ownership class,1,0,ready,ownership,138,R1 must be referenced or trusted
+9238,htab_dtor_ctx_free,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+9110,bpf_iter_reg_target,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+9212,htab_map_alloc_check,ownership class,1,0,ready,ownership,61,R1 must be referenced or trusted
+9443,bpf_selem_unlink_storage_nolock,ownership class,1,0,ready,ownership,48,R2 must be referenced or trusted
+9653,btf_alloc_id,ownership class,1,0,ready,ownership,26,R1 must be referenced or trusted
+9592,btf_free,ownership class,1,0,ready,ownership,46,R1 must be referenced or trusted
+9363,bpf_map_meta_free,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+10052,ebpfos_executor_root_retire_rcu,ownership class,1,0,ready,ownership,16,R2 must be referenced or trusted
+10028,ebpfos_admission_alloc,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+9888,stack_map_get_build_id_offset,ownership class,1,0,ready,ownership,59,R1 must be referenced or trusted
+10020,ebpfos_admission_get_from_fd,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+10141,bpf_ebpfos_effect_cpu_feature,prior admission,1,1,ready,ready,,ready
+10062,ebpfos_open,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+10411,__perf_event_overflow,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+10402,perf_swevent_event,prior admission,1,1,ready,ready,,ready
+10207,bpf_ebpfos_import_fget,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+10412,perf_swevent_overflow,prior admission,1,1,ready,ready,,ready
+10414,__perf_event_account_interrupt,ownership class,1,0,ready,ownership,53,R1 must be referenced or trusted
+10425,perf_event_throttle_group,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+10450,__perf_event_stop,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+10436,perf_event_free_bpf_prog,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+10443,ring_buffer_attach,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+10460,perf_output_read,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+10440,_free_event,ownership class,1,0,ready,ownership,160,R2 must be referenced or trusted
+10456,free_filters_list,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+10465,event_function.11313,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+10462,perf_event_wakeup,ownership class,1,0,ready,ownership,35,R1 must be referenced or trusted
+10469,__perf_event_enable,ownership class,1,0,ready,ownership,92,R2 must be referenced or trusted
+10487,group_sched_out,ownership class,1,0,ready,ownership,34,R1 must be referenced or trusted
+10512,__perf_pmu_install_event,ownership class,1,0,ready,ownership,55,R1 must be referenced or trusted
+10539,perf_lock_task_context,ownership class,1,0,ready,ownership,29,R1 must be referenced or trusted
+10555,perf_event_addr_filters_sync,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+10540,alloc_perf_context,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+10517,__perf_install_in_context,ownership class,1,0,ready,ownership,25,R1 must be referenced or trusted
+10556,perf_allow_kernel,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+10568,perf_pmu_resched,ownership class,1,0,ready,ownership,23,R1 must be referenced or trusted
+10581,perf_event_task_tick,ownership class,1,0,ready,ownership,65,R1 must be referenced or trusted
+10629,perf_check_permission,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+10645,perf_mmap_calc_limits,ownership class,1,0,ready,ownership,85,R1 must be referenced or trusted
+10662,perf_event_get,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+10665,perf_event_init_task,ownership class,1,0,ready,ownership,57,R1 must be referenced or trusted
+10668,perf_event_init_cpu,ownership class,1,0,ready,ownership,34,R1 must be referenced or trusted
+10681,task_clock_event_update,prior admission,1,1,ready,ready,,ready
+10686,perf_swevent_destroy_hrtimer,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+10693,cpu_clock_event_update,prior admission,1,1,ready,ready,,ready
+10790,uprobe_free_utask,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+10759,register_for_each_vma,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+10699,swevent_hlist_put_cpu,ownership class,1,0,ready,ownership,35,R1 must be referenced or trusted
+10896,generic_perform_write,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+10902,generic_file_mmap_prepare,ownership class,1,0,ready,ownership,32,R1 must be referenced or trusted
+11033,oom_badness,ownership class,1,0,ready,ownership,84,R1 must be referenced or trusted
+10956,filemap_remove_folio,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+11076,__bdi_set_max_ratio,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+11081,__wb_calc_thresh,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+11095,__bdi_set_min_ratio,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+11089,folio_account_cleaned,ownership class,1,0,ready,ownership,32,R1 must be referenced or trusted
+11102,bdi_set_strict_limit,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+11116,do_writepages,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+11198,lru_note_cost_refault,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+11212,truncate_pagecache,ownership class,1,0,ready,ownership,43,R1 must be referenced or trusted
+11217,truncate_pagecache_range,ownership class,1,0,ready,ownership,54,R1 must be referenced or trusted
+11355,__acct_reclaim_writeback,ownership class,1,0,ready,ownership,44,R1 must be referenced or trusted
+11373,shrinker_alloc,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+11368,kswapd_stop,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+11358,folio_isolate_lru,ownership class,1,0,ready,ownership,49,R1 must be referenced or trusted
+11381,shmem_get_partial_folio,ownership class,1,0,ready,ownership,36,R1 must be referenced or trusted
+11392,shmem_read_folio_gfp,ownership class,1,0,ready,ownership,43,R1 must be referenced or trusted
+11398,shmem_file_read_iter,ownership class,1,0,ready,ownership,49,R1 must be referenced or trusted
+11399,shmem_file_write_iter,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+11395,__shmem_file_setup,ownership class,1,0,ready,ownership,64,R1 must be referenced or trusted
+11405,shmem_mmap_prepare,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+11406,shmem_fault,ownership class,1,0,ready,ownership,30,R2 must be referenced or trusted
+11415,shmem_link,ownership class,1,0,ready,ownership,41,R1 must be referenced or trusted
+11422,shmem_getattr,ownership class,1,0,ready,ownership,53,R1 must be referenced or trusted
+11426,shmem_setattr,ownership class,1,0,ready,ownership,104,R1 must be referenced or trusted
+11434,shmem_charge,ownership class,1,0,ready,ownership,44,R1 must be referenced or trusted
+11427,shmem_reacct_size,ownership class,1,0,ready,ownership,42,R1 must be referenced or trusted
+11441,shmem_init_fs_context,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+11447,shmem_fill_super,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+11450,shmem_destroy_inode,ownership class,1,0,ready,ownership,33,R1 must be referenced or trusted
+11455,shmem_encode_fh,ownership class,1,0,ready,ownership,44,R1 must be referenced or trusted
+11551,vmstat_flush_workqueue,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+11469,vm_mmap_pgoff,ownership class,1,0,ready,ownership,56,R1 must be referenced or trusted
+11574,vmstat_update,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+11568,vmstat_start,ownership class,1,0,ready,ownership,22,R1 must be referenced or trusted
+11575,vmstat_shepherd,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+11494,account_locked_vm,ownership class,1,0,ready,ownership,71,R1 must be referenced or trusted
+11600,bdi_alloc,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+11605,bdi_get_by_id,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+11698,pcpu_next_md_free_region,prior admission,1,1,ready,ready,,ready
+11577,bdi_unregister,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+11862,__list_lru_init,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+11871,workingset_eviction,prior admission,1,1,ready,ready,,ready
+11872,workingset_test_recent,prior admission,1,1,ready,ready,,ready
+11902,get_user_pages_unlocked,ownership class,1,0,ready,ownership,44,R1 must be referenced or trusted
+11906,get_user_pages,ownership class,1,0,ready,ownership,46,R1 must be referenced or trusted
+11952,vm_area_alloc,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+11916,__mm_populate,ownership class,1,0,ready,ownership,46,R1 must be referenced or trusted
+11953,vm_area_dup,ownership class,1,0,ready,ownership,23,R1 must be referenced or trusted
+11954,vm_area_free,ownership class,1,0,ready,ownership,22,R1 must be referenced or trusted
+11996,__vmf_anon_prepare,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+12012,follow_pfnmap_end,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+12049,mlock_folio,ownership class,1,0,ready,ownership,63,R1 must be referenced or trusted
+12044,can_do_mlock,ownership class,1,0,ready,ownership,25,R1 must be referenced or trusted
+12050,mlock_new_folio,ownership class,1,0,ready,ownership,51,R1 must be referenced or trusted
+12022,free_pgtables,ownership class,1,0,ready,ownership,52,R1 must be referenced or trusted
+12063,user_shm_unlock,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+12062,user_shm_lock,ownership class,1,0,ready,ownership,27,R1 must be referenced or trusted
+12090,mlock_future_ok,ownership class,1,0,ready,ownership,42,R1 must be referenced or trusted
+12123,tlb_flush_rmaps,ownership class,1,0,ready,ownership,35,R1 must be referenced or trusted
+12092,ksys_mmap_pgoff,ownership class,1,0,ready,ownership,66,R1 must be referenced or trusted
+12171,__x64_sys_msync,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+12191,ptep_clear_flush,ownership class,1,0,ready,ownership,56,R1 must be referenced or trusted
+12152,__x64_sys_pkey_free,ownership class,1,0,ready,ownership,22,R1 must be referenced or trusted
+12172,page_vma_mapped_walk,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+12227,__put_anon_vma,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+12225,rmap_walk_file,ownership class,1,0,ready,ownership,27,R2 must be referenced or trusted
+12228,anon_vma_clone,ownership class,1,0,ready,ownership,52,R1 must be referenced or trusted
+12229,anon_vma_fork,ownership class,1,0,ready,ownership,32,R1 must be referenced or trusted
+12230,unlink_anon_vmas,ownership class,1,0,ready,ownership,30,R1 must be referenced or trusted
+12407,unlink_file_vma_batch_process,ownership class,1,0,ready,ownership,58,R1 must be referenced or trusted
+12411,vma_link_file,ownership class,1,0,ready,ownership,31,R1 must be referenced or trusted
+12384,vma_expand,ownership class,1,0,ready,ownership,42,R1 must be referenced or trusted
+12642,rcu_free_slab,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+12525,__build_all_zonelists,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+12426,__vm_munmap,ownership class,1,0,ready,ownership,47,R1 must be referenced or trusted
+12703,bootstrap,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+12427,insert_vm_struct,ownership class,1,0,ready,ownership,55,R1 must be referenced or trusted
+12776,vfs_truncate,ownership class,1,0,ready,ownership,35,R1 must be referenced or trusted
+12714,dma_pool_create_node,ownership class,1,0,ready,ownership,99,R1 must be referenced or trusted
+12857,generic_write_checks_count,ownership class,1,0,ready,ownership,55,R1 must be referenced or trusted
+12835,__x64_sys_vhangup,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+12897,____fput,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+12925,deactivate_locked_super,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+12926,kill_super_notify,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+12948,generic_shutdown_super,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+12946,retire_super,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+12959,drop_super_exclusive,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+12960,drop_super,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+12962,put_super,ownership class,1,0,ready,ownership,7,R1 must be referenced or trusted
+12966,user_get_super,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+12967,reconfigure_super,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+12963,mount_capable,ownership class,1,0,ready,ownership,32,R1 must be referenced or trusted
+12985,cdev_purge,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+12986,cdev_device_del,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+12991,cdev_del,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+12992,cdev_alloc,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+12999,cd_forget,ownership class,1,0,ready,ownership,28,R1 must be referenced or trusted
+13042,get_arg_page,ownership class,1,0,ready,ownership,31,R1 must be referenced or trusted
+13038,setup_new_exec,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+13047,finalize_exec,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+13044,acct_arg_size,ownership class,1,0,ready,ownership,26,R1 must be referenced or trusted
+13053,unshare_sighand,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+13081,init_pipe_fs,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+13090,pipe_is_unprivileged_user,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+13052,exec_mmap,ownership class,1,0,ready,ownership,34,R2 must be referenced or trusted
+13094,put_pipe_info,prior admission,1,1,ready,ready,,ready
+13104,anon_pipe_buf_release,ownership class,1,0,ready,ownership,13,R2 must be referenced or trusted
+13093,create_pipe_files,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+13120,may_delete_dentry,ownership class,1,0,ready,ownership,94,R3 must be referenced or trusted
+13150,__traverse_mounts,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+13141,__legitimize_path,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+13153,path_put,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+13167,vfs_mknod,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+13169,end_dirop,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+13172,vfs_create,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+13175,getname_long,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+13194,start_removing_dentry,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+13201,start_creating_dentry,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+13181,unlock_rename,ownership class,1,0,ready,ownership,22,R1 must be referenced or trusted
+13218,may_open,ownership class,1,0,ready,ownership,106,R2 must be referenced or trusted
+13222,follow_up,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+13223,follow_down_one,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+13226,end_creating_path,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+13238,dismiss_delayed_filename,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+13278,file_f_owner_allocate,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+13292,fasync_alloc,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+13241,may_linkat,ownership class,1,0,ready,ownership,54,R2 must be referenced or trusted
+13240,nd_jump_link,ownership class,1,0,ready,ownership,36,R1 must be referenced or trusted
+13293,fasync_free,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+13294,fiemap_prep,ownership class,1,0,ready,ownership,71,R1 must be referenced or trusted
+13328,shrink_dentry_list,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+13311,poll_freewait,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+13331,__dentry_kill,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+13336,__d_free,ownership class,0,0,assembly-requirements,assembly-requirements,,assembly-requirements
+13350,is_subdir,ownership class,1,0,ready,ownership,70,R1 must be referenced or trusted
+13349,path_check_mount,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+13355,dget_parent,ownership class,1,0,ready,ownership,25,R1 must be referenced or trusted
+13344,select_collect2,prior admission,1,1,ready,ready,,ready
+13375,d_find_any_alias,ownership class,1,0,ready,ownership,37,R1 must be referenced or trusted
+13364,__d_move,ownership class,1,0,ready,ownership,104,R1 must be referenced or trusted
+13374,__d_obtain_alias,ownership class,1,0,ready,ownership,43,R1 must be referenced or trusted
+13378,d_move,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+13380,d_mark_dontcache,ownership class,1,0,ready,ownership,50,R1 must be referenced or trusted
+13389,d_find_alias,ownership class,1,0,ready,ownership,42,R1 must be referenced or trusted
+13381,d_make_root,ownership class,1,0,ready,ownership,32,R1 must be referenced or trusted
+13390,d_exchange,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+13397,d_alloc,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+13411,d_set_mounted,ownership class,1,0,ready,ownership,7,R1 must be referenced or trusted
+13412,shrink_dcache_for_umount,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+13393,d_alloc_parallel,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+13446,touch_atime,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+13415,d_alloc_cursor,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+13458,new_inode,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+13469,iunique,ownership class,1,0,ready,ownership,31,R1 must be referenced or trusted
+13473,evict,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+13475,__remove_inode_hash,ownership class,1,0,ready,ownership,28,R1 must be referenced or trusted
+13485,inode_sb_list_add,ownership class,1,0,ready,ownership,34,R1 must be referenced or trusted
+13509,free_inode_nonrcu,ownership class,1,0,ready,ownership,33,R1 must be referenced or trusted
+13486,inode_owner_or_capable,ownership class,1,0,ready,ownership,73,R1 must be referenced or trusted
+13536,setattr_should_drop_suidgid,ownership class,1,0,ready,ownership,53,R1 must be referenced or trusted
+13569,alloc_fd,ownership class,1,0,ready,ownership,23,R1 must be referenced or trusted
+13571,put_unused_fd,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+13538,setattr_prepare,ownership class,1,0,ready,ownership,85,R1 must be referenced or trusted
+13573,fd_install_slowpath,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+13575,alloc_fdtable,ownership class,1,0,ready,ownership,28,R1 must be referenced or trusted
+13576,free_fdtable_rcu,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+13584,fget_raw,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+13586,fget,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+13595,exit_files,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+13588,close_fd,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+13598,file_close_fd,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+13600,fget_task,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+13597,__x64_sys_close_range,ownership class,1,0,ready,ownership,44,R1 must be referenced or trusted
+13601,fdget_raw,ownership class,1,0,ready,ownership,36,R1 must be referenced or trusted
+13605,set_close_on_exec,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+13611,ksys_dup3,ownership class,1,0,ready,ownership,42,R1 must be referenced or trusted
+13612,__x64_sys_dup2,ownership class,1,0,ready,ownership,35,R1 must be referenced or trusted
+13614,__x64_sys_dup,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+13630,fc_mount,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+13635,path_is_mountpoint,ownership class,1,0,ready,ownership,45,R1 must be referenced or trusted
+13634,path_is_under,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+13641,put_mnt_ns,ownership class,1,0,ready,ownership,27,R1 must be referenced or trusted
+13654,delayed_free_vfsmnt,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+13648,maybe_free_mountpoint,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+13638,alloc_mnt_ns,ownership class,1,0,ready,ownership,31,R1 must be referenced or trusted
+13667,mnt_set_expiry,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+13671,may_umount_tree,ownership class,1,0,ready,load_entry,,Caller passes invalid args into func#1 ('__wk_btf_6d61795f756d6f756e745f74726565')
+13672,may_umount,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+13673,mark_mounts_for_expiry,ownership class,1,0,ready,ownership,23,R1 must be referenced or trusted
+13687,sb_prepare_remount_readonly,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+13689,lookup_mnt,ownership class,1,0,ready,ownership,38,R1 must be referenced or trusted
+13695,mnt_clone_internal,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+13696,__detach_mounts,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+13710,has_locked_children,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+13698,may_mount,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+13734,mount_too_revealing,ownership class,1,0,ready,ownership,58,R1 must be referenced or trusted
+13737,can_move_mount_beneath,ownership class,1,0,ready,ownership,44,R1 must be referenced or trusted
+13759,grab_requested_root,ownership class,1,0,ready,ownership,102,R1 must be referenced or trusted
+13747,path_pivot_root,ownership class,1,0,ready,ownership,29,R1 must be referenced or trusted
+13752,wants_mount_setattr,ownership class,1,0,ready,ownership,38,R1 must be referenced or trusted
+13765,current_chrooted,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+13777,seq_open,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+13878,simple_xattrs_lazy_alloc,ownership class,1,0,ready,ownership,37,R1 must be referenced or trusted
+13887,simple_xattr_cache_cleanup,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+13884,simple_xattr_list,ownership class,1,0,ready,ownership,26,R1 must be referenced or trusted
+13896,simple_transaction_get,ownership class,1,0,ready,ownership,23,R1 must be referenced or trusted
+13904,simple_rename_timestamp,ownership class,1,0,ready,ownership,79,R1 must be referenced or trusted
+13910,simple_release_fs,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+13912,simple_pin_fs,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+13917,simple_getattr,ownership class,1,0,ready,ownership,30,R1 must be referenced or trusted
+13927,scan_positives,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+13934,simple_attr_open,ownership class,1,0,ready,ownership,25,R1 must be referenced or trusted
+13943,init_pseudo,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+14113,__mark_inode_dirty,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+14094,wb_wait_for_completion,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+13952,direct_write_fallback,ownership class,1,0,ready,ownership,34,R1 must be referenced or trusted
+14117,wb_wakeup_delayed,ownership class,1,0,ready,ownership,34,R2 must be referenced or trusted
+14123,wb_wakeup,ownership class,1,0,ready,ownership,25,R2 must be referenced or trusted
+14125,inode_io_list_del,ownership class,1,0,ready,ownership,43,R1 must be referenced or trusted
+14127,start_dirtytime_writeback,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+14120,sync_inodes_sb,ownership class,1,0,ready,ownership,37,R1 must be referenced or trusted
+14145,move_expired_inodes,ownership class,1,0,ready,ownership,43,R1 must be referenced or trusted
+14152,change_mnt_propagation,ownership class,1,0,ready,ownership,56,R2 must be referenced or trusted
+14150,wakeup_flusher_threads,ownership class,1,0,ready,ownership,28,R1 must be referenced or trusted
+14157,propagate_mount_busy,ownership class,1,0,ready,ownership,53,R1 must be referenced or trusted
+14188,pipe_to_user,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+14234,unshare_fs_struct,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+14235,copy_fs_struct,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+14236,free_fs_struct,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+14240,exit_fs,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+14251,pin_remove,ownership class,1,0,ready,ownership,7,R1 must be referenced or trusted
+14252,pin_insert,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+14291,put_fs_context,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+14280,nsproxy_ns_active_get,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+14281,nsproxy_ns_active_put,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+14295,alloc_fs_context,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+14297,fs_context_for_reconfigure,ownership class,1,0,ready,ownership,21,R1 must be referenced or trusted
+14317,fscontext_alloc_log,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+14298,fc_drop_locked,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+14379,pidfs_exit,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+14380,pidfs_register_pid,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+14388,pidfs_getattr,ownership class,1,0,ready,ownership,29,R1 must be referenced or trusted
+14394,pidfs_fh_to_dentry,ownership class,1,0,ready,ownership,117,R1 must be referenced or trusted
+14396,pidfs_export_open,ownership class,1,0,ready,ownership,22,R3 must be referenced or trusted
+14432,anon_inode_getattr,ownership class,1,0,ready,ownership,29,R1 must be referenced or trusted
+14462,task_statm,ownership class,1,0,ready,ownership,37,R1 must be referenced or trusted
+14460,task_mem,ownership class,1,0,ready,ownership,27,R1 must be referenced or trusted
+14458,drop_pagecache_sb,ownership class,1,0,ready,ownership,23,R1 must be referenced or trusted
+14480,smap_gather_stats,ownership class,1,0,ready,ownership,68,R4 must be referenced or trusted
+14483,smaps_pte_hole,ownership class,1,0,ready,ownership,34,R1 must be referenced or trusted
+14503,pagemap_pte_hole,ownership class,1,0,ready,ownership,31,R1 must be referenced or trusted
+14527,proc_init_fs_context,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+14537,proc_root_getattr,ownership class,1,0,ready,ownership,29,R1 must be referenced or trusted
+14543,proc_pid_evict_inode,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+14539,proc_nochmod_setattr,ownership class,1,0,ready,ownership,28,R1 must be referenced or trusted
+14553,proc_pident_instantiate,ownership class,1,0,ready,ownership,21,R1 must be referenced or trusted
+14558,proc_cwd_link,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+14559,proc_root_link,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+14573,lock_trace,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+14610,proc_pident_lookup,ownership class,1,0,ready,ownership,36,R1 must be referenced or trusted
+14738,unregister_sysctl_table,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+14678,proc_fdinfo_instantiate,ownership class,1,0,ready,ownership,28,R1 must be referenced or trusted
+14746,register_sysctl_sz,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+14752,register_sysctl_mount_point,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+14754,proc_sys_evict_inode,ownership class,1,0,ready,ownership,32,R1 must be referenced or trusted
+14760,sysctl_head_grab,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+14764,sysctl_head_finish,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+14665,do_task_stat,ownership class,1,0,ready,ownership,29,R1 must be referenced or trusted
+14778,sysctl_follow_link,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+14765,proc_sys_make_inode,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+14776,proc_sys_setattr,ownership class,1,0,ready,ownership,28,R1 must be referenced or trusted
+14812,kernfs_lock_init,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+14815,kernfs_setattr,ownership class,1,0,ready,ownership,44,R1 must be referenced or trusted
+14840,kernfs_get_parent,ownership class,1,0,ready,ownership,42,R1 must be referenced or trusted
+14936,sysfs_create_dir_ns,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+14861,kernfs_unlink_sibling,ownership class,1,0,ready,ownership,49,R1 must be referenced or trusted
+14937,sysfs_remove_dir,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+14969,init_devpts_fs,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+14981,devpts_release,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+14970,devpts_init_fs_context,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+14988,ramfs_init_fs_context,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+14991,ramfs_parse_param,ownership class,1,0,ready,ownership,20,R2 must be referenced or trusted
+15006,unregister_nls,ownership class,1,0,ready,ownership,7,R1 must be referenced or trusted
+15011,load_nls,ownership class,1,0,ready,ownership,7,R1 must be referenced or trusted
+15012,__register_nls,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+15014,tracefs_start_creating,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+14994,ramfs_get_inode,ownership class,1,0,ready,ownership,51,R1 must be referenced or trusted
+15022,tracefs_init_fs_context,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+15024,tracefs_parse_param,ownership class,1,0,ready,ownership,17,R2 must be referenced or trusted
+15071,cap_capable,ownership class,1,0,ready,ownership,84,R3 must be referenced or trusted
+15027,tracefs_fill_super,ownership class,1,0,ready,ownership,13,R3 must be referenced or trusted
+15073,cap_settime,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+15077,cap_capset,ownership class,1,0,ready,ownership,28,R1 must be referenced or trusted
+15082,get_vfs_caps_from_disk,ownership class,1,0,ready,ownership,37,R1 must be referenced or trusted
+15091,cap_task_prctl,ownership class,1,0,ready,ownership,78,R1 must be referenced or trusted
+15092,cap_vm_enough_memory,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+15314,percpu_ref_is_zero,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+15093,cap_mmap_addr,ownership class,1,0,ready,ownership,21,R1 must be referenced or trusted
+15322,rhashtable_walk_stop,ownership class,1,0,ready,unresolved_symbol,,libbpf: failed to find BTF for extern 'bucket_table_free_rcu' [44] section: -2
+15316,percpu_ref_init,ownership class,1,0,ready,ownership,37,R1 must be referenced or trusted
+15323,bucket_table_free_rcu,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+15327,rhashtable_walk_start_check,ownership class,1,0,ready,ownership,24,R1 must be referenced or trusted
+15346,__do_once_start,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+15331,rhashtable_walk_exit,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+15329,__rhashtable_walk_find_next,ownership class,1,0,ready,ownership,29,R1 must be referenced or trusted
+15368,__genradix_ptr_alloc,ownership class,1,0,ready,ownership,48,R1 must be referenced or trusted
+15750,xz_dec_bcj_create,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+15757,__percpu_counter_init_many,ownership class,1,0,ready,ownership,126,R1 must be referenced or trusted
+15490,vdso_install_vvar_mapping,ownership class,1,0,ready,ownership,29,R5 must be referenced or trusted
+15762,percpu_counter_cpu_dead,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+15918,acpi_os_wait_events_complete,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+15953,acpi_queue_hotplug_work,ownership class,1,0,ready,ownership,30,R2 must be referenced or trusted
+15764,task_current_syscall,ownership class,1,1,ready,ready,,ready
+16008,acpi_nvs_register,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+16046,modalias_show,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+16076,acpi_driver_match_device,ownership class,1,0,ready,ownership,48,R1 must be referenced or trusted
+16081,acpi_dev_for_one_check,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+16077,acpi_device_get_match_data,ownership class,1,0,ready,ownership,27,R2 must be referenced or trusted
+16201,acpi_match_madt,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+16083,acpi_device_uevent,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+16296,ec_parse_io_ports,prior admission,1,1,ready,ready,,ready
+16343,acpi_notifier_call_chain,ownership class,1,0,ready,ownership,43,R1 must be referenced or trusted
+16131,acpi_scan_drop_device,ownership class,1,0,ready,ownership,34,R2 must be referenced or trusted
+16392,acpi_get_next_present_subnode,ownership class,1,0,ready,ownership,15,R2 must be referenced or trusted
+16411,acpi_dev_get_property,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+16413,acpi_data_add_props,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+16580,acpi_ev_sci_dispatch,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+16435,pcc_rx_callback,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+16589,acpi_release_global_lock,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+16855,acpi_ns_repair_TSS,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+16597,acpi_acquire_global_lock,ownership class,1,0,ready,ownership,22,R2 must be referenced or trusted
+17009,acpi_get_table,ownership class,1,0,ready,ownership,122,R1 must be referenced or trusted
+17286,acpi_processor_throttling_fn,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+17181,acpi_decode_pld_buffer,ownership class,1,0,ready,ownership,42,R1 must be referenced or trusted
+17212,acpi_button_notify,ownership class,1,0,ready,ownership,30,R1 must be referenced or trusted
+17292,acpi_processor_get_throttling_fadt,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+17456,__initstub__kmod_pnp__339_218_pnp_init4,ownership class,1,0,ready,ownership,4,R1 must be referenced or trusted
+17326,acpi_thermal_exit,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+17496,pnp_add_id,ownership class,1,0,ready,ownership,23,R1 must be referenced or trusted
+17505,pnp_build_option,ownership class,1,0,ready,ownership,23,R1 must be referenced or trusted
+17510,pnp_check_port,ownership class,1,0,ready,ownership,46,R1 must be referenced or trusted
+17511,pnp_check_mem,ownership class,1,0,ready,ownership,46,R1 must be referenced or trusted
+17517,pnp_new_resource,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+17587,redirected_tty_write,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+17594,tty_unregister_device,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+17593,free_tty_struct,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+17606,tty_save_termios,ownership class,1,0,ready,ownership,29,R1 must be referenced or trusted
+17645,tty_hangup,ownership class,1,0,ready,ownership,14,R2 must be referenced or trusted
+17653,do_SAK,ownership class,1,0,ready,ownership,13,R2 must be referenced or trusted
+17654,__tty_alloc_driver,ownership class,1,0,ready,ownership,26,R1 must be referenced or trusted
+17656,tty_alloc_file,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+17698,n_tty_packet_mode_flush,ownership class,1,0,ready,ownership,30,R1 must be referenced or trusted
+17743,tty_ldisc_kill,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+17747,tty_ldisc_deinit,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+17789,tty_port_default_lookahead_buf,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+17769,tty_buffer_restart_work,ownership class,1,0,ready,ownership,16,R2 must be referenced or trusted
+17774,tty_port_tty_set,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+17756,tty_buffer_unlock_exclusive,ownership class,1,0,ready,ownership,39,R2 must be referenced or trusted
+17819,tty_encode_baud_rate,prior admission,1,1,ready,ready,,ready
+17800,__tty_port_tty_hangup,ownership class,1,0,ready,ownership,37,R2 must be referenced or trusted
+17824,proc_clear_tty,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+17823,get_current_tty,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+17848,pty_set_termios,ownership class,1,0,ready,ownership,70,R1 must be referenced or trusted
+17849,pty_unthrottle,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+17826,__proc_set_tty,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+17829,disassociate_ctty,ownership class,1,0,ready,ownership,72,R1 must be referenced or trusted
+17850,pty_stop,ownership class,1,0,ready,ownership,32,R1 must be referenced or trusted
+17851,pty_start,ownership class,1,0,ready,ownership,32,R1 must be referenced or trusted
+17866,vt_event_post,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+17860,pty_signal,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+17856,pty_resize,ownership class,1,0,ready,ownership,62,R1 must be referenced or trusted
+17869,__vt_event_wait,ownership class,1,0,ready,ownership,25,R1 must be referenced or trusted
+17884,vcs_remove_sysfs,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+17902,vt_get_leds,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+17891,vcs_release,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+17940,fn_show_ptregs,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+17948,fn_scroll_forw,ownership class,1,0,ready,ownership,22,R2 must be referenced or trusted
+17962,setledstate,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+17964,vt_kbd_con_start,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+17949,fn_scroll_back,ownership class,1,0,ready,ownership,22,R2 must be referenced or trusted
+17965,vt_kbd_con_stop,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+17978,vt_reset_unicode,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+17969,vt_do_kdskbmeta,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+17980,vt_reset_keyboard,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+17982,vt_set_kbd_mode_bit,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+17983,vt_clr_kbd_mode_bit,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+18002,do_unregister_con_driver,ownership class,1,0,ready,ownership,46,R2 must be referenced or trusted
+18037,schedule_console_callback,ownership class,1,0,ready,ownership,11,R2 must be referenced or trusted
+18046,scrollback,ownership class,1,0,ready,ownership,22,R2 must be referenced or trusted
+18047,scrollfront,ownership class,1,0,ready,ownership,26,R2 must be referenced or trusted
+18104,con_allocate_new,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+18101,set_inverse_trans_unicode,ownership class,1,0,ready,ownership,63,R1 must be referenced or trusted
+18131,uart_set_options,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18133,uart_change_line_settings,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18136,uart_update_mctrl,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18187,uart_handle_cts_change,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18186,uart_handle_dcd_change,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18181,uart_port_unlock_irqrestore,ownership class,1,0,ready,ownership,23,R1 must be referenced or trusted
+18211,serial_base_exit,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+18213,__initstub__kmod_serial_base__323_279_serial_base_init3,ownership class,1,0,ready,ownership,6,R1 must be referenced or trusted
+18222,serial_base_port_device_remove,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+18236,serial_base_port_set_tx,ownership class,1,0,ready,ownership,30,R1 must be referenced or trusted
+18317,serial8250_modem_status,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18319,uart_handle_break,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18314,serial8250_handle_irq,ownership class,1,0,ready,ownership,31,R1 must be referenced or trusted
+18271,serial8250_exit,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+18351,serial8250_do_set_ldisc,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18369,serial8250_console_setup,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18425,execute_with_initialized_rng,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18360,serial8250_em485_destroy,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+18403,crng_reseed,ownership class,1,0,ready,ownership,31,R2 must be referenced or trusted
+18531,device_initialize,ownership class,1,0,ready,ownership,15,R2 must be referenced or trusted
+18554,devices_kset_move_last,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+18483,cleanup_glue_dir,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+18540,fw_devlink_link_device,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+18564,devices_kset_move_after,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+18574,device_link_wait_removal,ownership class,1,0,ready,ownership,8,R1 must be referenced or trusted
+18565,devices_kset_move_before,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+18585,device_create_file,ownership class,1,0,ready,ownership,11,R2 must be referenced or trusted
+18653,bus_to_subsys,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+18604,device_links_supplier_sync_state_resume,ownership class,1,0,ready,ownership,50,R1 must be referenced or trusted
+18616,fw_devlink_pickup_dangling_consumers,ownership class,1,0,ready,ownership,27,R1 must be referenced or trusted
+18655,bus_unregister,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+18666,add_probe_files,ownership class,1,0,ready,ownership,9,R2 must be referenced or trusted
+18672,subsys_interface_unregister,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18667,remove_probe_files,ownership class,1,0,ready,ownership,10,R2 must be referenced or trusted
+18673,subsys_interface_register,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18674,driver_find,ownership class,1,0,ready,ownership,19,R1 must be referenced or trusted
+18688,bus_probe_device,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18699,bus_notify,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+18729,device_release_driver_internal,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18718,driver_deferred_probe_trigger,ownership class,1,0,ready,ownership,70,R2 must be referenced or trusted
+18731,device_driver_attach,ownership class,1,0,ready,ownership,14,R2 must be referenced or trusted
+18743,deferred_probe_extend_timeout,ownership class,1,0,ready,ownership,21,R2 must be referenced or trusted
+18745,device_initial_probe,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+18751,driver_unregister,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+18757,driver_create_file,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+18758,driver_add_groups,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+18759,driver_remove_groups,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+18762,class_to_subsys,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+18772,class_interface_unregister,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18775,class_dev_iter_exit,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+18776,class_interface_register,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18780,class_create_file_ns,ownership class,1,0,ready,ownership,23,R2 must be referenced or trusted
+18783,class_compat_unregister,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+18785,class_compat_register,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+18790,platform_get_irq_affinity,ownership class,1,0,ready,ownership,180,R1 must be referenced or trusted
+18866,kobj_map_init,ownership class,1,0,ready,ownership,18,R1 must be referenced or trusted
+18951,cpu_capacity_sysctl_add,ownership class,1,0,ready,ownership,35,R1 must be referenced or trusted
+18955,topology_add_dev,ownership class,1,0,ready,ownership,36,R1 must be referenced or trusted
+18986,fwnode_property_read_bool,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18956,topology_remove_dev,ownership class,1,0,ready,ownership,35,R1 must be referenced or trusted
+18987,fwnode_property_present,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+18990,fwnode_property_get_reference_args,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+19009,fwnode_get_next_child_node,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+19022,device_property_read_u8_array,ownership class,1,0,ready,ownership,23,R1 must be referenced or trusted
+19023,device_property_read_u64_array,ownership class,1,0,ready,ownership,23,R1 must be referenced or trusted
+19024,device_property_read_u32_array,ownership class,1,0,ready,ownership,23,R1 must be referenced or trusted
+19025,device_property_read_u16_array,ownership class,1,0,ready,ownership,23,R1 must be referenced or trusted
+19034,device_get_match_data,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+19029,device_property_present,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+19032,device_get_next_child_node,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+19071,software_node_put,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+19086,software_node_to_swnode,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+19087,swnode_graph_find_next_port,ownership class,1,0,ready,ownership,15,R2 must be referenced or trusted
+19098,software_node_find_by_name,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+19132,auxiliary_bus_init,ownership class,1,0,ready,ownership,5,R1 must be referenced or trusted
+19103,device_remove_software_node,ownership class,1,0,ready,ownership,39,R1 must be referenced or trusted
+19139,devtmpfs_get_tree,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+19158,serio_exit,ownership class,1,0,ready,ownership,5,R1 must be referenced or trusted
+19163,serio_reconnect_subtree,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+19164,serio_remove_duplicate_events,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+19165,serio_destroy_port,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+19166,serio_remove_pending_events,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+19212,i8042_command,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+19225,i8042_start,ownership class,1,0,ready,ownership,11,R1 must be referenced or trusted
+19226,i8042_stop,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+19232,i8042_remove_filter,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+19255,ps2_do_sendbyte,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+19254,__ps2_command,ownership class,1,0,ready,ownership,28,R1 must be referenced or trusted
+19256,ps2_adjust_timeout,ownership class,1,0,ready,ownership,26,R1 must be referenced or trusted
+19241,serport_ldisc_open,ownership class,1,0,ready,ownership,15,R1 must be referenced or trusted
+19257,ps2_sendbyte,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+19269,input_unregister_handler,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+19378,input_dev_poller_queue_work,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+19272,devm_input_device_unregister,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+19310,devm_input_device_release,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+19384,input_dev_poller_start,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+19469,psmouse_set_state,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+19396,input_ff_destroy,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+19599,byd_reset_touchpad,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+19642,mc146818_set_time,ownership class,1,0,ready,ownership,38,R1 must be referenced or trusted
+19651,power_supply_changed,ownership class,1,0,ready,ownership,23,R2 must be referenced or trusted
+19676,power_supply_powers,ownership class,1,0,ready,ownership,16,R1 must be referenced or trusted
+19615,trackpoint_disconnect,ownership class,1,0,ready,ownership,17,R1 must be referenced or trusted
+19743,thermal_zone_device_set_polling,ownership class,0,0,kernel-globals,kernel-globals,,LLVM ERROR: live Linux allocation lacks real kernel storage
+19911,cpufreq_notifier_min,ownership class,1,0,ready,ownership,20,R2 must be referenced or trusted
+19912,cpufreq_notifier_max,ownership class,1,0,ready,ownership,20,R2 must be referenced or trusted
+19863,thermal_throttle_offline,ownership class,1,0,ready,ownership,58,R1 must be referenced or trusted
+19969,cpufreq_core_init,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+20235,cpuidle_remove_interface,ownership class,1,0,ready,ownership,9,R2 must be referenced or trusted
+20230,cpuidle_add_interface,ownership class,1,0,ready,ownership,4,R1 must be referenced or trusted
+20225,cpuidle_driver_state_disabled,ownership class,1,0,ready,ownership,31,R1 must be referenced or trusted
+20253,cpuidle_remove_device_sysfs,ownership class,1,0,ready,ownership,70,R1 must be referenced or trusted
+20242,store_state_disable,ownership class,1,0,ready,ownership,26,R1 must be referenced or trusted
+20255,cpuidle_sysfs_release,ownership class,1,0,ready,ownership,9,R1 must be referenced or trusted
+20258,cpuidle_remove_sysfs,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+20496,idr_find,ownership class,1,0,ready,ownership,13,R1 must be referenced or trusted
+20500,ida_free,ownership class,1,0,ready,ownership,20,R1 must be referenced or trusted
+20422,freader_fetch,ownership class,1,0,ready,ownership,45,R1 must be referenced or trusted
+20508,klist_prev,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20510,klist_next,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20505,klist_remove,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+20513,klist_iter_exit,ownership class,1,0,ready,ownership,10,R1 must be referenced or trusted
+20521,kobject_del,ownership class,1,0,ready,ownership,14,R1 must be referenced or trusted
+20524,kobj_kset_leave,ownership class,1,0,ready,ownership,12,R1 must be referenced or trusted
+20528,kobject_namespace,ownership class,0,0,types,types,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20589,mas_nomem,ownership class,1,0,ready,ownership,22,R1 must be referenced or trusted
+20680,__radix_tree_preload,ownership class,1,0,ready,ownership,63,R1 must be referenced or trusted
+20687,radix_tree_iter_delete,ownership class,1,0,ready,ownership,39,R2 must be referenced or trusted
+20691,radix_tree_node_alloc,ownership class,1,0,ready,ownership,80,R1 must be referenced or trusted
+20700,radix_tree_iter_tag_clear,ownership class,1,0,ready,ownership,41,R2 must be referenced or trusted

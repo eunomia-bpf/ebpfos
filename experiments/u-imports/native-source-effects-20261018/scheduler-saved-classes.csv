@@ -1,0 +1,15 @@
+cause,functions,scope
+native argument pointee restriction,90,saved compiled-unlinked scheduler rows; not a fresh 827-root run
+"complete admitted, no checked link receipt",79,saved compiled-unlinked scheduler rows; not a fresh 827-root run
+other,77,saved compiled-unlinked scheduler rows; not a fresh 827-root run
+ownership,33,saved compiled-unlinked scheduler rows; not a fresh 827-root run
+btf_prototype,26,saved compiled-unlinked scheduler rows; not a fresh 827-root run
+return_abi,19,saved compiled-unlinked scheduler rows; not a fresh 827-root run
+memory_bounds,16,saved compiled-unlinked scheduler rows; not a fresh 827-root run
+pointer_provenance,10,saved compiled-unlinked scheduler rows; not a fresh 827-root run
+offset_bounds,9,saved compiled-unlinked scheduler rows; not a fresh 827-root run
+btf_metadata,9,saved compiled-unlinked scheduler rows; not a fresh 827-root run
+memory_write_authority,2,saved compiled-unlinked scheduler rows; not a fresh 827-root run
+no_diagnostic,1,saved compiled-unlinked scheduler rows; not a fresh 827-root run
+verifier_limit,1,saved compiled-unlinked scheduler rows; not a fresh 827-root run
+field_authority,1,saved compiled-unlinked scheduler rows; not a fresh 827-root run

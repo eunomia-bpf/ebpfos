@@ -1,2 +1,3 @@
 files_linked,duplicate_logical_path_bytes,build_allocated_before,build_allocated_after,contents_changed,scope
 17829,878354306,2573021184,1726566400,0,completed inputs and immutable captured code; concurrent compilation can grow the build
+812,460203772,2550423552,2088153088,0,additional completed immutable inputs during scoped verification

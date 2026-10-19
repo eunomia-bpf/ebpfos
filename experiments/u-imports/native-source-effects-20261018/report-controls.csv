@@ -1,0 +1,4 @@
+control,result,value
+default reader on actual 961-root receipt,refused field larger than 131072,139995
+shared reader regression suite,5 tests pass; exact large-field roundtrip; oversized table rejected,5
+actual shared collector readback,pass,140
