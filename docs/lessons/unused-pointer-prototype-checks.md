@@ -163,3 +163,23 @@ BusyBox calls to each new function.27 positive/41 excluded argument cases and
 The shared reporter also keeps successful candidate-verifier transcripts
 separate from a later cold-link errno;the previous no_diagnostic labels for
 these3 refusals were an attribution bug,not a verifier failure.
+
+## Packet restoration checked an unused address before suffix removal, October19
+
+The [complete50-name entry replay](../../experiments/u-imports/entry-registers-20261019/analysis.md)
+finds the same unused-address case inside native packet restoration. Its
+early logical-layout check rejected an incomplete mnt_idmap before reaching
+the existing physical-register and dead-suffix checks. Apply the same nominal
+address rule there only for an integer64 physical register with no executable
+uses. Keep the later argument annotations, native binding and ordinary cold
+load checks. This grants no object access or new field authority.
+
+The before tool reproduces the refusal. The repaired CLI/pass passes25
+controls and16,835 host return/state pairs; used-word variants remain refused
+without mutation. The complete paired cut advances one entry and preserves
+all six earlier entry objects and authority tables byte for byte. Actual KVM
+switching links seven, restores all seven, checks35 entry words and matches
+six BusyBox windows. The newly restored bad_inode_rename2 has zero observed
+calls; linking is not an execution witness or a cost measurement. The earlier
+six-name delivery applies an already-landed suffix rule and is reported
+separately from this one-name compiler delta.

@@ -96,6 +96,18 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  for(unsigned i=0;i<=count;++i)
   if(!ebpfos::objectParameterLayout(types,i?btf_params(prototype)[i-1].type:prototype->type,
       dyn_cast_or_null<DIType>(logical->getTypeArray()[i]))) {
+   auto position=i?llvm::find(plan.registers,i-1):plan.registers.end();
+   bool unusedAddress=position!=plan.registers.end() &&
+       source.getArg(position-plan.registers.begin())->getType()->isIntegerTy(64) &&
+       component_link::unusedNativeArgument(*source.getArg(position-plan.registers.begin())) &&
+       (ebpfos::component_link::opaqueAddressLayout(types,btf_params(prototype)[i-1].type,
+           dyn_cast_or_null<DIType>(logical->getTypeArray()[i])) ||
+        ebpfos::component_link::unusedObjectAddressLayout(types,btf_params(prototype)[i-1].type,
+           dyn_cast_or_null<DIType>(logical->getTypeArray()[i])));
+   // An erased, unobserved register carries no object capability. Use the
+   // same nominal address rule as entry-abi; the register-type and argument
+   // contract checks below still reject used words and additional tags.
+   if(unusedAddress)continue;
    if(i && llvm::is_contained(plan.indices,i-1) &&
       ebpfos::component_link::opaqueAddressLayout(types,btf_params(prototype)[i-1].type,
           dyn_cast_or_null<DIType>(logical->getTypeArray()[i])))opaque[i-1]=true;

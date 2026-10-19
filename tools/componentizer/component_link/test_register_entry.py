@@ -102,20 +102,67 @@ int main(void){for(long v=-64;v<=64;v++)for(long d=-16;d<=16;d++){struct object 
  run('sized-object',['llc-18','-mtriple=bpf','-filetype=obj',result,'-o',o/'sized.o']);types=btf_types(o/'sized.o');functions={i:t['name']for i,t in types.items()if t['kind']==12};tags={(functions.get(t['target']),t['name'],struct.unpack('<i',t['payload'])[0])for t in types.values()if t['kind']==17}
  assert ('root','arg:sz:1',0)in tags and ('root','arg:sz:0',0)not in tags,tags
  transform('count-in-packet',sized.replace('!"arg:sz:0"','!"arg:sz:2"'),'packet_size_contract',o/'sized-native')
+ # Packet restoration must apply the same unused-address rule as the cold
+ # entry audit. Neither an incomplete pointee nor unobserved nested field
+ # layout grants a capability to a wholly unused integer register.
+ for kind in ['opaque','record']:
+  native_record='struct hidden;' if kind=='opaque' else 'struct hidden {long a,b;};'
+  source_record='struct hidden;' if kind=='opaque' else 'struct hidden {long b,a;};'
+  native_source=native_record+'\nlong root(struct hidden *ignored,long a,long b,long c,long d,long unused){return a+b+c+d;}\nint main(void){return 0;}\n'
+  (o/(kind+'-native.c')).write_text(native_source)
+  run(kind+'-native',['clang-18','-g','-O1','-fno-eliminate-unused-debug-types','-fno-pie','-no-pie',o/(kind+'-native.c'),'-o',o/(kind+'-native')])
+  run(kind+'-native-btf',['pahole','-J',o/(kind+'-native')])
+  packet_source=source_record+'\nstruct frame {unsigned long first,second;};\nlong logical(struct hidden *ignored,long a,long b,long c,long d,long unused){return a+b+c+d;}\nlong root(unsigned long ignored,long a,long b,long c,const struct frame *p){return a+b+c+p->first;}\n'
+  (o/(kind+'-packet.c')).write_text(packet_source)
+  run(kind+'-packet',['clang-18','-g','-O1','-fno-eliminate-unused-debug-types','-emit-llvm','-c',o/(kind+'-packet.c'),'-o',o/(kind+'-packet.bc')])
+  source=run(kind+'-packet-ir',['llvm-dis-18',o/(kind+'-packet.bc'),'-o','-']).decode()
+  definition=next(line for line in source.splitlines()if line.startswith('define ')and'@logical('in line)
+  ident=re.search(r'!dbg !(\d+)',definition)[1]
+  node=next(line for line in source.splitlines()if line.startswith('!'+ident+' ='))
+  signature=re.search(r'type: !(\d+)',node)[1]
+  source='\n'.join(line.replace(' !dbg',' "ebpfos.scalar-tail"="r0,1,2,3,;4:i64;5:i64;" !dbg').replace(' {',' !ebpfos.source.value-abi !99999 {')if line.startswith('define ')and'@root('in line else line for line in source.splitlines())+'\n!99999 = !{!'+signature+'}\n'
+  lowered=transform('unused-'+kind+'-register',source,'registers_restored',o/(kind+'-native'))
+  native_ir=run(kind+'-lowered-ir',['llvm-dis-18',lowered,'-o','-']).decode()
+  header=next(line for line in native_ir.splitlines()if line.startswith('define ')and'@root('in line)
+  assert header.count(',')==4 and 'ptr 'in header,header
+  (o/(kind+'-driver.c')).write_text('''#include <stdio.h>
+struct hidden;extern long root(struct hidden*,long,long,long,long,long);
+int main(void){for(long i=0;i<4096;++i)printf("%ld\\n",root(0,i%31-15,i%37-18,i%41-20,i%43-21,i));return 0;}
+''')
+  run(kind+'-oracle-object',['clang-18','-O2','-c',o/(kind+'-native.c'),'-Dmain=unused_main','-o',o/(kind+'-oracle.o')])
+  run(kind+'-oracle-link',['clang-18','-O2',o/(kind+'-oracle.o'),o/(kind+'-driver.c'),'-o',o/(kind+'-oracle')])
+  run(kind+'-restored-link',['clang-18','-O2',lowered,o/(kind+'-driver.c'),'-o',o/(kind+'-restored')])
+  assert run(kind+'-oracle-run',[o/(kind+'-oracle')])==run(kind+'-restored-run',[o/(kind+'-restored')])
+  # A live word with that source pointer spelling must keep refusing.
+  header=next(line for line in source.splitlines()if line.startswith('define ')and'@root('in line)
+  ignored=re.search(r'@root\(i64[^%,]*(%[0-9A-Za-z_.]+),',header)[1]
+  start=source.index(header);end=source.index('\n}',start);body=source[start:end]
+  ret=re.search(r'ret i64 (%[0-9A-Za-z_.]+)',body)
+  body=body[:ret.start()]+f'%observed.address = add i64 {ret[1]}, {ignored}\n  ret i64 %observed.address'+body[ret.end():]
+  refused=transform('used-'+kind+'-register',source[:start]+body+source[end:],'source_prototype_layout',o/(kind+'-native'))
+  before_ir=run(kind+'-refused-before',['llvm-dis-18',o/('used-'+kind+'-register.bc'),'-o','-']).decode()
+  after_ir=run(kind+'-refused-after',['llvm-dis-18',refused,'-o','-']).decode()
+  assert before_ir.splitlines()[1:]==after_ir.splitlines()[1:]
  if a.plugin:
   import os
   # The automatic producer applies the identical checked restoration and
   # refuses an existing packed caller without publishing a partial draft.
-  for label in ['positive','retained-contracts','permuted-size-contract','existing-caller']:
+  for label in ['positive','retained-contracts','permuted-size-contract','existing-caller',
+                'unused-opaque-register','used-opaque-register',
+                'unused-record-register','used-record-register']:
    image=o/('sized-native'if label=='permuted-size-contract'else'native')
+   if label.endswith('-register'):image=o/(label.split('-')[1]+'-native')
+   refused=label=='existing-caller' or label.startswith('used-')
    output=o/(label+'-plugin.bc');command=['opt-18','-mtriple=bpf','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-native-register-arguments,verify',str(o/(label+'.bc')),'-o',str(output)]
    process=subprocess.run(command,env={**os.environ,'EBPFOS_TYPE_BTF':str(image)},capture_output=True)
    (o/(label+'-plugin.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command,rc=process.returncode)).encode()+b'\n'+process.stdout+process.stderr));assert process.returncode==0,process.stderr.decode()
-   report=json.loads(process.stdout);assert report['native_register_arguments']==(0 if label=='existing-caller'else 1),report
+   report=json.loads(process.stdout);assert report['native_register_arguments']==(0 if refused else 1),report
    actual=run(label+'-plugin-ir',['llvm-dis-18',output,'-o','-']).decode()
    assert ('@root.packed('not in actual)
-   if label=='existing-caller':assert 'ebpfos.scalar-tail'in actual and '@caller('in actual
+   if refused:
+    assert 'ebpfos.scalar-tail'in actual
+    if label=='existing-caller':assert '@caller('in actual
    else:assert 'ebpfos.scalar-tail'not in next(line for line in actual.splitlines()if line.startswith('define ')and'@root('in line)
-   checks.append(dict(control=label+'-automatic',status='refused_without_mutation'if label=='existing-caller'else'registers_restored'))
- result=dict(controls=checks,host_state_pairs=2*129*33+129,return_and_state_match=True,eliminated_control_packet_allocas_after=0,eliminated_control_packet_casts_after=0,eliminated_control_extra_calls_after=0,retained_control_packet_allocas_after=retained_report['packet_allocas_remaining'],kvm=False);(o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(result))
+   checks.append(dict(control=label+'-automatic',status='refused_without_mutation'if refused else'registers_restored'))
+ result=dict(controls=checks,host_state_pairs=2*129*33+129+2*4096,return_and_state_match=True,eliminated_control_packet_allocas_after=0,eliminated_control_packet_casts_after=0,eliminated_control_extra_calls_after=0,retained_control_packet_allocas_after=retained_report['packet_allocas_remaining'],kvm=False);(o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(result))
 if __name__=='__main__':main()

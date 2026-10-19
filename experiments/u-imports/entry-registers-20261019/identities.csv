@@ -3,3 +3,7 @@ native image,/workspaces/repository/.build/p-native-permissions-20261019/variadi
 boot image,/workspaces/repository/.build/p-native-permissions-20261019/variadic-bulk/binding-image-fixed/arch/x86/boot/bzImage,3027968,b07a2f4c9a72cc2ccb29eb6de11832cc1411fbd26058a6b8cd9e9a24b04fe9e7
 native selector,/workspaces/repository/.build/u-entry-registers-20261019/native-set.def,1210433,707f4d6d14724222a195b5e6ed2d8303a7a9b39103211296d01214e3d2ab93f7
 before entry restoration,/workspaces/repository/.build/u-entry-registers-20261019/runtime-tools/register-entry,349128,07ff76610fb47bd87cc4662c606db48a11b3a3291d01c252bef74908387853b9
+after entry restoration,/workspaces/repository/.build/u-entry-registers-20261019/register-entry-after,311312,92c65322cf145770636b2ec1b29ce5689755d2fb08f97c664df34def82a89837
+after automatic pass,/workspaces/repository/.build/u-entry-registers-20261019/register-arguments-after.so,362360,4c6d9f983453a3b06d99ff220123139713ada2a4388e7e2cd68824b47a3b84fd
+after compiler source,/workspaces/repository/tools/componentizer/component_link/register_entry.cpp,22375,3b45fd3833ff5d21eb61152d968d8f1e3c8398b9e12f68a3d0d99f2834b2ae67
+after controls source,/workspaces/repository/tools/componentizer/component_link/test_register_entry.py,19759,2613f2e0a06068e47b20c12ed848a3d99a313ececf49966fd5932219f9a06b8a
