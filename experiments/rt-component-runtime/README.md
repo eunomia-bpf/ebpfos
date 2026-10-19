@@ -3371,3 +3371,10 @@ require_all request refuses without partially publishing either valid syscall
 export. Global function linking has a different entry mechanism;this task
 refusal must not be counted as absent-body or linked-caller coverage. The
 accepted two-export component keeps require_all and uses this same interface.
+
+In task scope,the service now distinguishes an absent native BTF FUNC
+(`missing_native_entry`,stage `native_entry`) from a later cold task-routing
+ENOENT (`task_entry_unavailable`,stage `cold_link`). The latter preserves the
+actual kernel errno and can mean a found internal function is outside the
+current syscall-table routing substrate. Neither label grants execution or
+linked-caller coverage. [KVM distinction and unchanged rollback workload](../rt-live/task-route-reason-20261019-01-analysis.md).

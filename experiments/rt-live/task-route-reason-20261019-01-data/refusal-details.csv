@@ -1,0 +1,5 @@
+command,applied,errno,function,reason,stage,candidate
+5,False,-2,rt_absent_native_entry_control,missing_native_entry,native_entry,
+6,False,-125,__x64_sys_mmap,component_incomplete,current_image_verified,4
+6,False,-125,__x64_sys_munmap,component_incomplete,current_image_verified,5
+6,False,-2,vm_munmap,task_entry_unavailable,cold_link,

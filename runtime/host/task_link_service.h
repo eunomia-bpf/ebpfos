@@ -31,7 +31,10 @@ class RtTaskLinkService {
   }
   return rc;
  }
- static const char *reason(int rc){return rc==-ENOENT?"missing_native_entry":rc==-EPROTOTYPE||rc==-EINVAL||rc==-ENOTUNIQ?"entry_check":rc==-EOPNOTSUPP?"execution_context":"runtime_refusal";}
+ // The BTF FUNC was already found before cold preparation. ENOENT here
+ // means this task routing substrate has no usable entry (for example a
+ // non-syscall), not that the function's native body is absent.
+ static const char *reason(int rc){return rc==-ENOENT?"task_entry_unavailable":rc==-EPROTOTYPE||rc==-EINVAL||rc==-ENOTUNIQ?"entry_check":rc==-EOPNOTSUPP?"execution_context":"runtime_refusal";}
  int request_view(rt_task_request &r,const std::string &label){int rc=rt_task_view_request(manager.object,&r);journal<<label<<','<<rc<<','<<owner.active<<','<<owner.current<<','<<selected.size()<<'\n';journal.flush();return rc;}
  llvm::json::Object prepare(const std::string &name,const llvm::json::Array &offers,bool refresh,size_t &position){
   auto found=selected.find(name);

@@ -1,0 +1,5 @@
+role,path,sha256
+old executed controller,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/task-route-reason/inputs/controller-before,3470ce60879b9b1322f23fdbbd9785abf5e518be16e66d8cb82a8ff59214af07
+new executed controller,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/task-route-reason/inputs/controller,c7cd6097613ecfc00096b3ea105c0f3ff51cec933729007f8b82cdcf390c4156
+native image,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/task-route-reason/inputs/bzImage,3384ad26e22e7534c2a82ebe4d516aabd9c7bf94fc906fe6de7020d593aa9e40
+tested source,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/task-route-reason/source/runtime/host/task_link_service.h,8f77fa2e591e826c00c5d323dbe461e4527b2bc667489dd86e0747536de2669f

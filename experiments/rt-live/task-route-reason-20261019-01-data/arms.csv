@@ -1,0 +1,3 @@
+arm,image_sha256,worker_checks,crash_checks,commits,SQL_aborts,killed_writers,final_counter_sum
+native,3384ad26e22e7534c2a82ebe4d516aabd9c7bf94fc906fe6de7020d593aa9e40,127,4,9,8,1,18
+compiled,3384ad26e22e7534c2a82ebe4d516aabd9c7bf94fc906fe6de7020d593aa9e40,127,4,9,8,1,18

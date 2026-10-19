@@ -1,0 +1,3 @@
+arm,scope,applied,errno,function,reason,stage
+before,task,False,-2,vm_munmap,missing_native_entry,cold_link
+after,task,False,-2,vm_munmap,task_entry_unavailable,cold_link

@@ -426,3 +426,5 @@ failure for the root. The shared live interface carries the preparation strings
 while retaining the same eligibility refusal and errno. Four KVM boots retain
 43 refused names,one already-linked control and zero new coverage;better failure
 reporting is not an admission gain. Seventeen generated CSVs replay exactly.
+
+The [RT task-route reason check](../../experiments/rt-live/task-route-reason-20261019-01-analysis.md) exposes a phase/scope collision:vm_munmap has an ELF body and a found BTF FUNC,but the current per-task substrate accepts only actual syscall-table entries. Its later ENOENT was labeled missing_native_entry,which could incorrectly suggest an absent/inlined body eligible for caller coverage. Keep absent-BTF lookup separate from cold task-route availability. The shared host service now reports task_entry_unavailable for the latter without changing errno or any admission/publication check. The real absent-function control retains missing_native_entry;two valid entries still execute302 calls and roll back in KVM. Global-function classification and new-link counts are unchanged.
