@@ -1,0 +1,22 @@
+function,affected,compiled_before,compiled_after,complete_before,complete_after,before_reason,after_reason,entry_before,entry_after,entry_after_reason,linked_before,linked_after,newly_linked,execution_hits
+__native_set_fixmap,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+amd_fill_cpuid4_info,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+bpf_allow_tail_call_in_subprogs,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+bpf_verifier_inlines_helper_call,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+cacheinfo_hygon_init_llc_id,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+coerce_reg_to_size_sx,True,True,True,False,False,libbpf: failed to find BTF for extern 'tnum_const' [43] section: -2,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,native,native,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,False,False,False,not measured
+cpu_detect_tlb_amd,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+cpu_detect_tlb_hygon,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+init_func_state,True,True,True,False,False,libbpf: failed to find BTF for extern 'tnum_const' [165] section: -2,pointer store: field authority missing for func#1 type=33692 off=1248 size=8,native,native,pointer store: field authority missing for func#1 type=33692 off=1248 size=8,False,False,False,not measured
+init_scattered_cpuid_features,False,True,True,True,True,,,emitted,emitted,,True,True,False,2
+intel_get_platform_id,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+intel_unlock_cpuid_leafs,False,True,True,True,True,,,emitted,emitted,,True,True,False,2
+map_set_for_each_callback_args,True,True,True,False,False,libbpf: failed to find BTF for extern 'tnum_const' [165] section: -2,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,native,native,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,False,False,False,not measured
+native_set_fixmap,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+remap_pfn_range,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+set_task_work_schedule_callback_state,True,True,True,False,False,libbpf: failed to find BTF for extern 'tnum_const' [165] section: -2,pointer store: field authority missing for func#1 type=33692 off=123 size=1,native,native,pointer store: field authority missing for func#1 type=33692 off=123 size=1,False,False,False,not measured
+set_timer_callback_state,True,True,True,False,False,libbpf: failed to find BTF for extern 'tnum_const' [165] section: -2,pointer store: field authority missing for func#1 type=33692 off=123 size=1,native,native,pointer store: field authority missing for func#1 type=33692 off=123 size=1,False,False,False,not measured
+set_user_ringbuf_callback_state,True,True,True,False,False,libbpf: failed to find BTF for extern 'tnum_const' [166] section: -2,R6 invalid mem access 'trusted_ptr_or_null_',native,native,R6 invalid mem access 'trusted_ptr_or_null_',False,False,False,not measured
+update_per_cpu_data_slice_size,False,True,True,True,True,,,emitted,emitted,,True,True,False,4
+vfsgid_in_group_p,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+xfeature_size,False,True,True,True,True,,,emitted,emitted,,True,True,False,0

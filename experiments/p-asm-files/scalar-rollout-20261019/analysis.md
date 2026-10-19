@@ -11,3 +11,5 @@ Captured JIT has plain direct native calls to both new helpers ([all caller call
 Before this build, two previously pushed P receipt archives were retired (495,404,069 bytes); their analyses and extracts remain, while those historical archive members are no longer available ([retirement](old-archive-retired.csv)). Current raw outputs were retired after this analysis and its extracts were pushed; the checked compressed archive remains.
 
 After 2111f0912 analysis/CSV push, retired 16733 owned raw/build paths (642,068,480 allocated path bytes, not a net freed-space measurement); 2851 retained source/payload hashes and the 15-entry/75-byte-check readback pass. Both KVM arms remain in one checked compressed archive; two P roots remain below 3 GB. [Retirement](retirement.csv), [archive](retained-archive.csv), [readback](retirement-readback.csv).
+
+After both evidence and retirement extracts were pushed, the compressed raw archive was retired to fit the next ABI-class step. The analysis/CSVs and reusable image/payloads remain; these historical raw members are no longer available. [Retirement](../record-imports-20261019/old-archive-retired.csv).

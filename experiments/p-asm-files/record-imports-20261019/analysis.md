@@ -1,0 +1,9 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Infer complete, memory-free scalar-record native contracts; compose the existing typed-result adapter | **Advanced 6, admitted 0, newly linked 0, lost 0** in matched 21 | Shared KVM 15→0→15→0; 75 byte checks, six native-equal BusyBox windows; 35 result-family controls / 16,384 host ABI pairs |
+
+Raw: `results/p-record-imports-20261019/`. The complete [222-object census](saved-objects.csv) finds [65 missing imports](native-import-audit.csv): one qualifies, `tnum_const`; 64 retain explicit refusals. The [catalog](registry-parity.csv) grows 91→92 records without loss. Its original native body [compares unchanged](body-parity.csv). Both result words must be defined through every returned/extracted PHI/select path; [partial/undefined controls](result-controls.csv) refuse.
+
+All six [former entry refusals](original-entry-classes.csv) pass the missing binding, then stop at one later import, three write-authority checks, one member-boundary access and one nullable access ([outcomes](outcomes.csv)). All 15 linked controls retain; frozen historical union stays 3,614, not simultaneous residency. [Readback](live/readback.csv), [counts](counts.csv), [host suites](test-suites.csv). Individual differentials and costs for the six refused bodies remain unmeasured; PoCs 2/4 remain unaccepted.
+
+The actual [native adapter](native-instructions.csv) has two result stores and no nested call; both bodies have five instructions through return. Final tested/frozen/image-producing [identities](identities.csv) are retained. Kernel7bd, verifier/context semantics and budgets are unchanged; no new KOperation or whole-image eBPF batch. Concurrent packet-ABI edits are excluded from this frozen producer and commit. A previously pushed raw archive was [retired](old-archive-retired.csv); current raw stays compressed until this analysis/CSV push.

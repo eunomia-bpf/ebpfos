@@ -2,6 +2,8 @@
 // Retain a native C body's complete two-register scalar result in checked
 // caller-owned storage. No pointer capability enters this representation.
 #include "declarations.h"
+#include "scalar_result_layout.h"
+#include "scalar_boundary.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
@@ -16,24 +18,9 @@
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include <fstream>
 using namespace llvm;
+using ebpfos::native_set::scalarResultInteger;
+using ebpfos::native_set::scalarResultRecord;
 
-static DIType *unqualified(DIType *type) {
-  std::set<DIType *> seen;
-  while (auto *derived = dyn_cast_or_null<DIDerivedType>(type)) {
-    if (!seen.insert(type).second || !derived->getAnnotations().empty() ||
-        (derived->getTag() != dwarf::DW_TAG_typedef &&
-         derived->getTag() != dwarf::DW_TAG_const_type &&
-         derived->getTag() != dwarf::DW_TAG_volatile_type)) return nullptr;
-    type = derived->getBaseType();
-  }
-  return type;
-}
-static bool scalar(DIType *source, Type *physical) {
-  auto *basic = dyn_cast_or_null<DIBasicType>(unqualified(source));
-  return basic && physical->isIntegerTy(basic->getSizeInBits()) &&
-      (basic->getEncoding() == dwarf::DW_ATE_signed ||
-       basic->getEncoding() == dwarf::DW_ATE_unsigned);
-}
 static bool pointer(DIType *source, Type *physical, const DataLayout &layout) {
   std::set<DIType *> seen;
   while (auto *type = dyn_cast_or_null<DIDerivedType>(source)) {
@@ -48,25 +35,6 @@ static bool pointer(DIType *source, Type *physical, const DataLayout &layout) {
   }
   return false;
 }
-static DICompositeType *resultRecord(DIType *source, Type *physical,
-                                     const DataLayout &layout) {
-  auto *record = dyn_cast_or_null<DICompositeType>(unqualified(source));
-  auto *storage = dyn_cast<StructType>(physical);
-  if (!record || record->isForwardDecl() || !record->getAnnotations().empty() ||
-      record->getTag() != dwarf::DW_TAG_structure_type || record->getSizeInBits() != 128 ||
-      !storage || storage->isOpaque() || storage->isPacked() || storage->getNumElements() != 2 ||
-      layout.getTypeAllocSize(storage) != 16 || record->getElements().size() != 2) return nullptr;
-  for (unsigned i = 0; i < 2; ++i) {
-    auto *member = dyn_cast<DIDerivedType>(record->getElements()[i]);
-    if (!member || member->getTag() != dwarf::DW_TAG_member || member->isStaticMember() ||
-        member->isBitField() || !member->getAnnotations().empty() ||
-        member->getOffsetInBits() != i * 64 || member->getSizeInBits() != 64 ||
-        !storage->getElementType(i)->isIntegerTy(64) ||
-        !scalar(member->getBaseType(), storage->getElementType(i))) return nullptr;
-  }
-  return record;
-}
-
 // Clang can materialize a by-value record from separate integer formals.
 // Debug scope identifies the source parameter; actual entry stores establish
 // its complete representation. No omitted word or pointer is reconstructed.
@@ -97,7 +65,7 @@ static bool argumentDescriptions(Function &body, DITypeRefArray signature,
           value->getExpression()->getNumElements()) continue;
       auto *type = dyn_cast_or_null<DIType>(signature[variable->getArg()]);
       if (variable->getType() != type ||
-          (!pointer(type, argument->getType(), layout) && !scalar(type, argument->getType()))) continue;
+          (!pointer(type, argument->getType(), layout) && !scalarResultInteger(type, argument->getType()))) continue;
       if (!assign(argument, variable, type)) return false;
     }
     DILocalVariable *variable = nullptr; Value *address = nullptr;
@@ -117,7 +85,7 @@ static bool argumentDescriptions(Function &body, DITypeRefArray signature,
         variable->getName().ends_with("__szk") || allocation->isArrayAllocation()) continue;
     auto *type = dyn_cast_or_null<DIType>(signature[variable->getArg()]);
     auto *record = variable->getType() == type ?
-        resultRecord(type, allocation->getAllocatedType(), layout) : nullptr;
+        scalarResultRecord(type, allocation->getAllocatedType(), layout) : nullptr;
     if (!record) continue;
     if (split.count(variable->getArg() - 1)) return false;
     StoreInst *stores[2] = {}; Argument *words[2] = {};
@@ -166,11 +134,23 @@ int main(int argc, char **argv) {
   auto module = parseIRFile(argv[1], error, context);
   if (!module) { error.print(argv[0], errs()); return 1; }
   auto list = ebpfos::native_set::read(argv[2]);
-  std::ifstream requests(argv[3]); std::ofstream fragment(argv[5]);
+  StringRef selection(argv[3]);
+  bool inferred=selection.consume_front("--scalar-interfaces=");
+  std::ifstream requests(selection.str()); std::ofstream fragment(argv[5]);
   if (!requests || !fragment) return 1;
   DIBuilder debug(*module, true); json::Array rows; unsigned exported = 0; std::string name;
   while (std::getline(requests, name)) {
     if (name.empty()) continue;
+    if(inferred) {
+      auto *candidate=module->getFunction(name);
+      std::string reason=list.sources.count(name)?"already declared; retain its existing contracts":
+          !candidate?"no native source body":ebpfos::native_set::scalarBoundaryRefusal(*candidate,true);
+      if(!reason.empty()) {
+        rows.push_back(json::Object{{"function",name},{"status","refused"},{"reason",reason}});continue;
+      }
+      list.sources[name]=name;
+      list.entries.emplace(name,ebpfos::native_set::Row{"NATIVE_FUNCTION",{name,name,"KF_DESTRUCTIVE"}});
+    }
     auto mapping = list.sources.find(name);
     auto *body = mapping == list.sources.end() ? nullptr : module->getFunction(mapping->second);
     auto *scope = body ? body->getSubprogram() : nullptr;
@@ -181,7 +161,7 @@ int main(int argc, char **argv) {
     else if (body->getCallingConv() != CallingConv::C || body->isVarArg() || count > 4 ||
         body->hasFnAttribute(Attribute::Naked) || !signature.size() ||
         !scope->getAnnotations().empty()) reason = "requires complete ordinary C argument ABI";
-    auto *record = reason.empty() ? resultRecord(signature[0], body->getReturnType(), module->getDataLayout()) : nullptr;
+    auto *record = reason.empty() ? scalarResultRecord(signature[0], body->getReturnType(), module->getDataLayout()) : nullptr;
     if (reason.empty() && !record) reason = "requires complete two-word scalar result";
     SmallVector<DILocalVariable *, 4> variables(count, nullptr);
     SmallVector<DIType *, 4> parameterDescriptions(count, nullptr);

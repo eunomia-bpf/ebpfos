@@ -1,0 +1,11 @@
+function,instruction,mnemonic,operands,scope,executed
+tnum_const,0,endbr64,,final image through return; padding excluded,False
+tnum_const,1,nopl,"(%rax,%rax)",final image through return; padding excluded,False
+tnum_const,2,movq,"%rdi, %rax",final image through return; padding excluded,False
+tnum_const,3,xorl,"%edx, %edx",final image through return; padding excluded,False
+tnum_const,4,retq,,final image through return; padding excluded,False
+__ebpfos_native_result_tnum_const,0,endbr64,,final image through return; padding excluded,False
+__ebpfos_native_result_tnum_const,1,nopl,"(%rax,%rax)",final image through return; padding excluded,False
+__ebpfos_native_result_tnum_const,2,movq,"%rdi, (%rsi)",final image through return; padding excluded,False
+__ebpfos_native_result_tnum_const,3,movq,"$0x0, 0x8(%rsi)",final image through return; padding excluded,False
+__ebpfos_native_result_tnum_const,4,retq,,final image through return; padding excluded,False

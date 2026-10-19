@@ -24,14 +24,15 @@ __attribute__((noinline)) struct result original(word x) {
  return (struct result){(long)(x ^ 0x8000000000000000UL), x * 0x9e3779b97f4a7c15UL + 17};
 }
 '''
-    def check(label, text=source, definition='NATIVE_FUNCTION(original, original, KF_DESTRUCTIVE)\n', exported=False):
+    def check(label, text=source, definition='NATIVE_FUNCTION(original, original, KF_DESTRUCTIVE)\n', exported=False, inferred=False):
         (work / 'source.c').write_text(text)
         subprocess.run(['clang-18', '-O1', '-g', '-fshort-wchar', '-fno-pie', '-fno-pic', '-emit-llvm', '-c',
                         work / 'source.c', '-o', work / 'source.bc'], check=True, capture_output=True)
-        (work / 'native.def').write_text(definition)
+        (work / 'native.def').write_text('' if inferred else definition)
         (work / 'names').write_text('original\n')
         (work / 'output.bc').unlink(missing_ok=True)
-        p = subprocess.run([tool, work / 'source.bc', work / 'native.def', work / 'names',
+        selection = '--scalar-interfaces='+str(work/'names') if inferred else work/'names'
+        p = subprocess.run([tool, work / 'source.bc', work / 'native.def', selection,
                             work / 'output.bc', work / 'fragment.def'], check=True, capture_output=True)
         report = json.loads(p.stdout)
         assert report['exported'] == int(exported), (label, report)
@@ -133,6 +134,44 @@ int main(void) { for(word i=0;i<8192;i++) {
     declared=subprocess.check_output(['llvm-dis-18',work/'record-declare.bc','-o','-'],text=True)
     assert 'llvm.dbg.declare' in declared
     check_record_ir('whole-address declaration marker supported',declared,True)
+    check('infer complete memory-free record result', exported=True, inferred=True)
+    inferred_ir=subprocess.check_output(['llvm-dis-18',work/'source.bc','-o','-'],text=True)
+    check('inference rejects native shared memory',
+          source.replace('struct result original(word x)', 'struct result original(word x)').replace(
+              ' return (struct result)', ' extern word shared; x += shared; return (struct result)'), inferred=True)
+    check('inference rejects pointer result field',source.replace('long first;', 'long *first;').replace(
+          '(long)(x ^ 0x8000000000000000UL)', '(long *)x'),inferred=True)
+    # Retain the configured source/debug prototype while varying the actual
+    # aggregate flow. Definedness is required on every returned/extracted word.
+    start=inferred_ir.index('define ');begin=inferred_ir.index('{',inferred_ir.index('!dbg ',start))
+    end=inferred_ir.index('\n}',begin)
+    debug_input=next(line for line in inferred_ir[begin:end].splitlines() if '@llvm.dbg.value(metadata i64 %0,' in line)
+    def inferred_body(label,body,accept=False):
+        (work/'flow.ll').write_text(inferred_ir[:begin+1]+'\n'+debug_input+'\n'+body+'\n'+inferred_ir[end:])
+        (work/'native.def').write_text('')
+        p=subprocess.run([tool,work/'flow.ll',work/'native.def','--scalar-interfaces='+str(work/'names'),
+                          work/'flow.bc',work/'flow.def'],check=True,capture_output=True)
+        report=json.loads(p.stdout)
+        assert report['exported']==int(accept),(label,report)
+        checks.append({'check':label,'exported':accept,'report':report})
+    complete='%a = insertvalue { i64, i64 } poison, i64 %0, 0\n%b = insertvalue { i64, i64 } %a, i64 0, 1\n'
+    inferred_body('complete overwritten poison base',complete+'ret { i64, i64 } %b',True)
+    inferred_body('partial result refuses','%a = insertvalue { i64, i64 } poison, i64 %0, 0\nret { i64, i64 } %a')
+    inferred_body('undefined inserted scalar refuses','%a = insertvalue { i64, i64 } zeroinitializer, i64 undef, 0\nret { i64, i64 } %a')
+    flow=complete+'''%c = icmp eq i64 %0, 0
+br i1 %c, label %left, label %right
+left:
+br label %join
+right:
+br label %join
+join:
+%result = phi { i64, i64 } [ %b, %left ], [ OTHER, %right ]
+ret { i64, i64 } %result'''
+    inferred_body('all PHI paths define both words',flow.replace('OTHER','zeroinitializer'),True)
+    inferred_body('one PHI path leaves undefined word',flow.replace('OTHER','%a'))
+    inferred_body('undefined extracted word refuses','%a = insertvalue { i64, i64 } poison, i64 %0, 0\n%x = extractvalue { i64, i64 } %a, 1\n%b = insertvalue { i64, i64 } %a, i64 %x, 1\nret { i64, i64 } %b')
+    inferred_body('defined extraction retained',complete+'%x = extractvalue { i64, i64 } %a, 0\n%c = insertvalue { i64, i64 } %b, i64 %x, 1\nret { i64, i64 } %c',True)
+    inferred_body('record select requires both alternatives',complete+'%c = icmp eq i64 %0, 0\n%s = select i1 %c, { i64, i64 } %a, { i64, i64 } %b\nret { i64, i64 } %s')
     (work / 'checks.json').write_text(json.dumps(checks, indent=2) + '\n')
     print(f'{len(checks)} controls passed; 16384 host pairs; KVM execution remains separate')
 

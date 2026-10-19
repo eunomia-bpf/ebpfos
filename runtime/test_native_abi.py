@@ -15,6 +15,8 @@ __attribute__((noinline)) unsigned first(unsigned x){return (x&255)+15;}
 __attribute__((noinline)) unsigned later(unsigned x){return x>>3;}
 __attribute__((noinline)) unsigned known(unsigned x){return x^15;}
 __attribute__((noinline)) unsigned effectful(unsigned x){return native_data+x;}
+struct pair { unsigned long a,b; };
+__attribute__((noinline)) struct pair record(unsigned x){return (struct pair){x,x^17};}
 ''')
    unit=base/'provider.o'
    subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',code,'-o',unit],check=True,capture_output=True)
@@ -22,7 +24,7 @@ __attribute__((noinline)) unsigned effectful(unsigned x){return native_data+x;}
    subprocess.run(['llvm-ar-18','cDPrST',base/'vmlinux.a',unit],check=True,capture_output=True)
    image=root/'image'
    subprocess.run(['clang-18','-O2','-nostdlib','-static','-Wl,-e,first',code,'-o',image],check=True,capture_output=True)
-   caller=root/'caller.c';caller.write_text('extern unsigned first(unsigned),later(unsigned),known(unsigned),effectful(unsigned),native_data; unsigned caller(unsigned x){return first(x)+later(x)+known(x)+effectful(x)+native_data;}')
+   caller=root/'caller.c';caller.write_text('struct pair { unsigned long a,b; }; extern struct pair record(unsigned); extern unsigned first(unsigned),later(unsigned),known(unsigned),effectful(unsigned),native_data; unsigned caller(unsigned x){return first(x)+later(x)+known(x)+effectful(x)+native_data+record(x).b;}')
    obj=root/'caller.o';subprocess.run(['clang-18','-O2','-c',caller,'-o',obj],check=True,capture_output=True)
    receipt=root/'compiled.json';receipt.write_text(json.dumps([dict(id=1,function='caller',ready=True,object=str(obj))]))
    registry=root/'old.def';registry.write_text('NATIVE_FUNCTION(known, known, KF_SLEEPABLE)\nNATIVE_ARG(known, 0, "arg:max:7")\nNATIVE_PROTOTYPE(known)\n')
@@ -31,16 +33,18 @@ __attribute__((noinline)) unsigned effectful(unsigned x){return native_data+x;}
    native,replacements=export_scalar_imports(receipts=[receipt],registry=registry,image=image,
        base=base,source=source,work=root/'scalar',out=out,helper=helper,replacements=[],run=run)
    text=native.read_text()
-   self.assertEqual(text.count('NATIVE_FUNCTION('),3,
+   self.assertEqual(text.count('NATIVE_FUNCTION('),4,
        json.load(gzip.open(out/'scalar-import-interfaces.json.gz','rt')))
    for line in registry.read_text().splitlines():self.assertIn(line,text)
    self.assertIn('NATIVE_FUNCTION(first, first, KF_DESTRUCTIVE)',text)
    self.assertIn('NATIVE_FUNCTION(later, later, KF_DESTRUCTIVE)',text)
+   self.assertIn('NATIVE_FUNCTION(record, __ebpfos_native_result_record, KF_DESTRUCTIVE)',text)
    self.assertNotIn('NATIVE_FUNCTION(effectful',text)
    requests=json.load(gzip.open(out/'scalar-import-requests.json.gz','rt'))
-   self.assertEqual({v['function']for v in requests},{'first','later','effectful'})
+   self.assertEqual({v['function']for v in requests},{'first','later','effectful','record'})
    rows=json.load(gzip.open(out/'scalar-import-interfaces.json.gz','rt'))
    self.assertEqual({v['function']for v in rows if v['status']=='retained'},{'first','later'})
+   self.assertEqual({v['function']for v in rows if v['status']=='exported'},{'record'})
    self.assertEqual(len(replacements),1)
    written=Path(replacements[0].split('=',1)[1])
    ir=subprocess.check_output(['llvm-dis-18',written,'-o','-'],text=True)

@@ -1,0 +1,36 @@
+control,exported,host_pairs,passed
+complete signed/unsigned scalar result,True,,True
+8192 complete host result comparisons,,8192,True
+preserve prefix contract,True,,True
+pointer-bearing result refuses,False,,True
+floating result refuses,False,,True
+short record refuses,False,,True
+union result refuses,False,,True
+result bitfield refuses,False,,True
+three-word result refuses,False,,True
+more than four input registers refuses,False,,True
+out-of-range contract cannot be dropped,False,,True
+missing native definition refuses,False,,True
+ordinary source for attribute control,True,,True
+special register attribute refuses,False,,True
+complete record argument entry stores,True,,True
+8192 complete record argument/result host pairs,,8192,True
+record input cannot erase a contract,False,,True
+record input size-name contract refuses,False,,True
+direct prefix contract retained with record input,True,,True
+whole-address assignment marker supported,True,,True
+missing whole-record address marker refuses,False,,True
+reversed source record word order refuses,False,,True
+record observed before complete initialization refuses,False,,True
+whole-address declaration marker supported,True,,True
+infer complete memory-free record result,True,,True
+inference rejects native shared memory,False,,True
+inference rejects pointer result field,False,,True
+complete overwritten poison base,True,,True
+partial result refuses,False,,True
+undefined inserted scalar refuses,False,,True
+all PHI paths define both words,True,,True
+one PHI path leaves undefined word,False,,True
+undefined extracted word refuses,False,,True
+defined extraction retained,True,,True
+record select requires both alternatives,False,,True

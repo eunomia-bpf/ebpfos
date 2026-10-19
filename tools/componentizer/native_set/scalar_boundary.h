@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "native_entry_convention.h"
+#include "scalar_result_layout.h"
 #include <llvm/Analysis/ValueTracking.h>
 #include <llvm/Analysis/InstructionSimplify.h>
 #include <llvm/IR/CFG.h>
@@ -8,6 +9,7 @@
 #include <llvm/IR/Module.h>
 #include <llvm/Support/KnownBits.h>
 #include <set>
+#include <map>
 #include <string>
 
 namespace ebpfos::native_set {
@@ -16,11 +18,15 @@ namespace ebpfos::native_set {
 // memory(none) calls: inspect every instruction, poison-producing flag and
 // source annotation, then let the ordinary ABI exporter and verifier check
 // the actual interface. No source body is rewritten here.
-inline std::string scalarBoundaryRefusal(llvm::Function &f) {
+inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = false) {
   using namespace llvm;
   auto scalar=[](Type *t) { return t->isIntegerTy(1) || t->isIntegerTy(8) || t->isIntegerTy(16) || t->isIntegerTy(32) || t->isIntegerTy(64); };
   if(f.isDeclaration() || f.isVarArg() || f.hasFnAttribute(Attribute::NoReturn) || f.arg_size()>5 ||
-     !scalar(f.getReturnType()))return "not a scalar register interface";
+     !(recordResult ? isa<StructType>(f.getReturnType()) && f.arg_size()<=4 : scalar(f.getReturnType())))
+    return "not a scalar register interface";
+  if(f.getSection().starts_with(".init") || f.getSection().starts_with(".exit") ||
+     f.getSection().starts_with(".meminit") || f.getSection().starts_with(".memexit") ||
+     f.getSection().starts_with(".discard"))return "source body has an expiring lifetime";
   auto attrs=[](AttributeSet set) {
     for(Attribute a:set)
       if(a.isStringAttribute() || !(a.hasAttribute(Attribute::NoUndef) ||
@@ -48,7 +54,9 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f) {
     auto *record=dyn_cast_or_null<DICompositeType>(type);
     return !record || record->getAnnotations().empty();
   };
-  if(!sourceScalar(f.getReturnType(),signature->getTypeArray()[0]))
+  if(recordResult ? !scalarResultRecord(dyn_cast_or_null<DIType>(signature->getTypeArray()[0]),
+          f.getReturnType(), f.getParent()->getDataLayout()) :
+      !sourceScalar(f.getReturnType(),signature->getTypeArray()[0]))
     return "source result needs a declaration";
   for(auto &a:f.args())
     if(!sourceScalar(a.getType(),signature->getTypeArray()[a.getArgNo()+1]))
@@ -68,6 +76,30 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f) {
   if(!finite(&f.getEntryBlock(),finite) || done.size()!=f.size())return "cyclic or unreachable control flow";
   const auto &dl=f.getParent()->getDataLayout();
   SimplifyQuery query(dl);
+  // An insertvalue may start from poison only when every escaping word is
+  // overwritten. Prove each word through all PHI/select alternatives; never
+  // turn a partial record into a defined native result.
+  std::map<std::pair<Value *,unsigned>,bool> definedWords;
+  std::set<std::pair<Value *,unsigned>> activeWords;
+  auto wordDefined=[&](Value *value,unsigned word,auto &&self)->bool {
+    auto key=std::make_pair(value,word);
+    if(auto prior=definedWords.find(key);prior!=definedWords.end())return prior->second;
+    if(!activeWords.insert(key).second)return false;
+    bool defined=false;
+    if(auto *insert=dyn_cast<InsertValueInst>(value)) {
+      defined=insert->getNumIndices()==1 &&
+          (*insert->idx_begin()==word || self(insert->getAggregateOperand(),word,self));
+    } else if(auto *phi=dyn_cast<PHINode>(value)) {
+      defined=true;
+      for(auto &incoming:phi->incoming_values())defined &= self(incoming,word,self);
+    } else if(auto *select=dyn_cast<SelectInst>(value)) {
+      defined=self(select->getTrueValue(),word,self) && self(select->getFalseValue(),word,self);
+    } else if(auto *constant=dyn_cast<Constant>(value)) {
+      defined=isa_and_nonnull<ConstantInt>(constant->getAggregateElement(word));
+    }
+    activeWords.erase(key);definedWords[key]=defined;
+    return defined;
+  };
   for(auto &b:f)for(auto &i:b) {
     for(auto *location=i.getDebugLoc().get();location;location=location->getInlinedAt())
       if(auto *parent=location->getScope()->getSubprogram();parent && !parent->getAnnotations().empty())
@@ -79,10 +111,36 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f) {
     if(isa<DbgInfoIntrinsic>(i))continue;
     for(auto &record:i.getDbgValueRange())
       if(!variable(record.getVariable()))return "source argument needs a declaration";
-    for(const Use &u:i.operands())
-      if(!(isa<ConstantInt>(u) || isa<Argument>(u) || isa<Instruction>(u) || isa<BasicBlock>(u)))
+    for(unsigned index=0;index<i.getNumOperands();++index) {
+      const Value *u=i.getOperand(index);
+      bool base=recordResult && isa<InsertValueInst>(i) && index==0;
+      bool recordConstant=recordResult && u->getType()==f.getReturnType() &&
+          isa<Constant>(u) && !isa<UndefValue>(u) && !isa<PoisonValue>(u);
+      if(!(isa<ConstantInt>(u) || isa<Argument>(u) || isa<Instruction>(u) || isa<BasicBlock>(u) ||
+           recordConstant || (base && (isa<PoisonValue>(u) || isa<UndefValue>(u)))))
         return "noninteger or undefined operand";
+    }
+    if(auto *ret=dyn_cast<ReturnInst>(&i);ret && recordResult) {
+      for(unsigned word=0;word<2;++word)
+        if(!wordDefined(ret->getReturnValue(),word,wordDefined))return "undefined scalar result word";
+    }
     if(isa<ReturnInst>(i) || isa<BranchInst>(i) || isa<SwitchInst>(i))continue;
+    if(recordResult && i.getType()==f.getReturnType()) {
+      if(auto *insert=dyn_cast<InsertValueInst>(&i)) {
+        if(insert->getNumIndices()!=1 || *insert->idx_begin()>=2 ||
+            !insert->getInsertedValueOperand()->getType()->isIntegerTy(64))
+          return "unsupported scalar result construction";
+        continue;
+      }
+      if(isa<PHINode>(i) || isa<SelectInst>(i))continue;
+    }
+    if(auto *extract=dyn_cast<ExtractValueInst>(&i);extract && recordResult &&
+        extract->getAggregateOperand()->getType()==f.getReturnType()) {
+      if(extract->getNumIndices()!=1 || *extract->idx_begin()>=2 ||
+          !wordDefined(extract->getAggregateOperand(),*extract->idx_begin(),wordDefined))
+        return "undefined scalar result word";
+      continue;
+    }
     if(!i.getType()->isIntegerTy() || i.getType()->getIntegerBitWidth()>64)
       return "memory, pointer or aggregate operation";
     if(auto *extend=dyn_cast<ZExtInst>(&i)) {

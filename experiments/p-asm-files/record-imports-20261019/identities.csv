@@ -1,0 +1,17 @@
+role,path,sha256
+before image,.build/p-native-permissions-20261019/scalar-rollout/image-build/image/arch/x86/boot/bzImage,eeb1c3197a2fa08210e91f999ffef5a84700bd31ddb949993d2d29fbfad1714b
+before BTF,.build/p-native-permissions-20261019/scalar-rollout/image-build/image/vmlinux,ca42571aa57f1721c6c6859f1d0047a3d389073a9a22bc45fc9a9c3a551f85a6
+before native definitions,.build/p-native-permissions-20261019/scalar-rollout/image-build/image/kernel/ebpfos/native_inline.o,fcb03578d5c0dd3f3ba936bc5181292ad9693665d77834b70fdbc914834d0b5b
+after image,.build/p-native-permissions-20261019/record-imports/image-build/image/arch/x86/boot/bzImage,8102914581ee2654a0f82874f915fc725a30a55903ef8a07bebd9d55edccb11f
+after BTF,.build/p-native-permissions-20261019/record-imports/image-build/image/vmlinux,ffdf4ffbbda11b9c5d36cc9de9cd276f763925ea8b4f0553b69c472fd28db862
+after native definitions,.build/p-native-permissions-20261019/record-imports/image-build/image/kernel/ebpfos/native_inline.o,3c214dd1f700a66a2df6952a16c5d35e23de45454924f7eed8be386d01a454a9
+tested frozen source,.build/p-native-permissions-20261019/record-imports/framework/runtime/native_abi.py,2e118f31f62a430460de7fdac3915fe41841eb776982d8a804ee90d27d1d2f92
+tested frozen source,.build/p-native-permissions-20261019/record-imports/framework/runtime/test_native_abi.py,a89c3dbffe34ab3b109e0ed89a8e13be5045b1015a22f0d63db8f1c486c7f74d
+tested frozen source,.build/p-native-permissions-20261019/record-imports/framework/tools/componentizer/native_set/export_scalar_results.cpp,6ded225ff5aa5b96edc37e8caefbdddf52de16264960c99888835f273451b6e4
+image producer source,.build/p-native-permissions-20261019/record-imports/image-build/tools/componentizer/native_set/export_scalar_results.cpp,6ded225ff5aa5b96edc37e8caefbdddf52de16264960c99888835f273451b6e4
+tested frozen source,.build/p-native-permissions-20261019/record-imports/framework/tools/componentizer/native_set/scalar_boundary.h,5e6c91b0f3f792fb505f4fa48090a740969ead0079c22b24651469a4b4afdb09
+image producer source,.build/p-native-permissions-20261019/record-imports/image-build/tools/componentizer/native_set/scalar_boundary.h,5e6c91b0f3f792fb505f4fa48090a740969ead0079c22b24651469a4b4afdb09
+tested frozen source,.build/p-native-permissions-20261019/record-imports/framework/tools/componentizer/native_set/scalar_result_layout.h,879976f508fcddf99272467a212302ff81b2de69d9e05048eb823ee1038b4954
+image producer source,.build/p-native-permissions-20261019/record-imports/image-build/tools/componentizer/native_set/scalar_result_layout.h,879976f508fcddf99272467a212302ff81b2de69d9e05048eb823ee1038b4954
+tested frozen source,.build/p-native-permissions-20261019/record-imports/framework/tools/componentizer/native_set/test_scalar_results.py,57ebaa20f233f1b13fd7111a4fc2155a9e1295a8eb8eaa64a1066866afd2ce18
+image producer source,.build/p-native-permissions-20261019/record-imports/image-build/tools/componentizer/native_set/test_scalar_results.py,57ebaa20f233f1b13fd7111a4fc2155a9e1295a8eb8eaa64a1066866afd2ce18
