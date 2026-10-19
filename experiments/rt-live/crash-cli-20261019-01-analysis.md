@@ -92,3 +92,26 @@ separate,including its recorded losing tails. Whole-image headline gain0.
 Completed owned builds and expanded raw outputs retire after this analysis
 and its CSVs are pushed; exact runtime inputs and all attempts are retained
 in the raw archive.
+
+After evidence commit `ab21ff11d` reached origin/main,retired290 owned regular
+files,zero symlinks and58,748,765 logical bytes from the completed build and
+expanded raw tree. Logical bytes are not a net physical disk saving claim.
+`inputs.zip` keeps exact executable inputs,component objects/catalogues,plan,
+database and the failed-attempt binaries; `outputs.zip` keeps all six guest
+outputs,host setup records,build commands and source snapshots.
+`archives.json.gz` records member SHA/length/type;CRC and every member are
+checked. All21 core CSVs replay byte-exact both before and after retirement,
+with zero compiler/KVM calls. The adjacent retirement CSV is additional.
+The two retained RT build roots remain763MiB and about1.2GiB;this step's
+nested build is gone. [Retirement](crash-cli-20261019-01-data/retirement.csv).
+
+Restore runtime inputs with `unzip results/rt-crash-cli-20261019-01/inputs.zip`
+from the repository root;it preserves executable and symlink modes. Use a
+fresh `--work` directory when replaying the archived plan. For offline evidence
+extraction,unpack `outputs.zip` into a temporary directory and pass its
+`results/rt-crash-cli-20261019-01` to the analyzer. The inherited image uses
+previously disclosed unchanged verifier settings,including the2,048-subprogram
+cap versus upstream256. Its refreshed L1 objects are pinned at28f4a530b0;the
+native base comes from retained configured source as recorded in the prior
+writable analysis. Neither the image nor these bounded checks becomes a new
+stock-kernel or full-source closure claim.
