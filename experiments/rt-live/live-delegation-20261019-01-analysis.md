@@ -157,3 +157,13 @@ python3 experiments/rt-live/live-delegation/analyze.py \
 The33 core CSVs total242,136 bytes; each is below1MB. Native protocol rows
 are marked separately: the twelve actual compiled delegations are not added to
 the twelve native baseline protocol rows as execution credit.
+
+Landed evidence: `a04382c38`. After push, retired 3,882 own
+regular files/1 symlinks (136,467,572 logical bytes).
+All33 core CSVs reproduce byte-for-byte from member-SHA/CRC-checked outputs.zip
+before and after deletion, with zero new compiler/KVM calls. Both input/output
+archives remain. Two RT roots remain, each below3GB. The largest inactive RT
+output archive, prior memory-versions outputs.zip (2,177,255
+bytes), was also retired after58 core CSVs reproduced exactly. Its analysis,
+extract and inputs.zip remain;complete old output replay is no longer available.
+[Retirement](live-delegation-20261019-01-data/retirement.csv).

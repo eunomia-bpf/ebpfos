@@ -179,3 +179,10 @@ Its inputs.zip and source-versions.zip remain;complete old output replay is no
 longer available. The next __vm trust/callback diagnostic receipts are retained
 as explicitly older next-step inputs in this run. The earlier memory-source
 archive still reproduces all 31 core CSVs exactly.
+
+On the subsequent live-worker step `a04382c38`, retired this run's
+pushed outputs.zip (2,177,255 bytes), the largest inactive
+RT output archive, after58 core reader CSVs reproduced byte-for-byte. inputs.zip,
+analysis and committed extracts remain;earlier full output-replay statements
+describe the pre-retirement state. See the later
+[retirement receipt](live-delegation-20261019-01-data/retirement.csv).
