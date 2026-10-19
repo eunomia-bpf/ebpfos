@@ -1,0 +1,3 @@
+path,regular_files,symlinks,logical_path_bytes,allocated_path_bytes,active_readers,evidence_commit
+.build/v-entry-caller-inputs-20261019,5551,175,93646225,106983424,0,404183141cfc7e8544d465add9d7750d43de0e10
+results/v-entry-caller-inputs-20261019,5039,0,15331333,34254848,0,404183141cfc7e8544d465add9d7750d43de0e10
