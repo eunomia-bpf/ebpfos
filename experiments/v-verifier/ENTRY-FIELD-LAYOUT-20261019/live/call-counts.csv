@@ -1,0 +1,9 @@
+function,version,cpu,calls
+mark_reg_invalid,1,0,384
+mark_reg_invalid,1,1,0
+mark_reg_invalid,1,2,0
+mark_reg_invalid,1,3,0
+__mark_reg_unknown,1,0,64
+__mark_reg_unknown,1,1,0
+__mark_reg_unknown,1,2,0
+__mark_reg_unknown,1,3,0

@@ -5,6 +5,7 @@
 #include "../btf_object_layout.h"
 #include "opaque_address.h"
 #include "native_pointer_transport.h"
+#include "../idioms/native_used_fields.h"
 #include "native_scalar_record_registers.h"
 #include "native_register_prefix.h"
 #include <llvm/IR/IntrinsicInst.h>
@@ -71,7 +72,7 @@ int main(int argc,char **argv) {
        !physicalResult->isIntegerTy() || (physicalResult->getIntegerBitWidth()!=nativeResult->size*8 &&
        !(btf_is_int(nativeResult) && (btf_int_encoding(nativeResult)&BTF_INT_BOOL) && physicalResult->isIntegerTy(1))))
      reason="physical_result_register";
-    unsigned changed=0,dropped=0,opaque=0,identity=0,unread=0;
+    unsigned changed=0,dropped=0,opaque=0,identity=0,unread=0,fields=0;
     for(Argument &argument:source.args()) {
      unsigned index=argument.getArgNo();
      if(index>=count){if(!unused(argument))reason="native_omits_used_formal";else ++dropped;continue;}
@@ -86,10 +87,13 @@ int main(int argc,char **argv) {
           ebpfos::component_link::unusedObjectAddressLayout(types,nativeId,original);
       bool pointerTransport=ebpfos::component_link::nativePointerTransportLayout(
           types,nativeId,original,argument);
-      if(!btf_is_ptr(native) || !(identityAddress||unusedObject||pointerTransport)){
+      bool usedFields=!pointerTransport && ebpfos::nativeUsedFieldLayout(
+          types,nativeId,original,argument);
+      if(!btf_is_ptr(native) || !(identityAddress||unusedObject||pointerTransport||usedFields)){
        reason="logical_argument_layout";break;
       }
-      if(unusedObject)++unread;
+      if(usedFields && !pointerTransport)++fields;
+      else if(unusedObject)++unread;
       else {++opaque;if(!unused(argument))++identity;}
      }
      Type *physical=argument.getType();
@@ -116,6 +120,7 @@ int main(int argc,char **argv) {
      if(argument.hasByValAttr()||argument.hasStructRetAttr()||argument.hasInAllocaAttr()||argument.hasPreallocatedAttr())reason="aggregate_argument";
     }
     row["unused_object_address_formals"]=int(unread);
+    row["used_field_layout_formals"]=int(fields);
     row["erased_address_formals"]=int(changed);row["erased_trailing_formals"]=int(dropped);
     row["opaque_unused_address_formals"]=int(opaque-identity);
     row["opaque_identity_address_formals"]=int(identity);

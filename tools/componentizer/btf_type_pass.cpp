@@ -12,6 +12,7 @@
 #include "debug_linkage.h"
 #include "component_link/promoted_pointer_debug.h"
 #include "component_link/transport_abi.h"
+#include "idioms/native_used_fields.h"
 #include "idioms/readonly_source_types.h"
 #include "idioms/readonly_argument_contracts.h"
 #include "idioms/readonly_record_views.h"
@@ -1182,8 +1183,10 @@ static const btf_type *nativeDefinitionParameters(ImageTypes &types,Function &fu
   if (description.size()!=function.arg_size()+1)return nullptr;
   for (Argument &arg:function.args()) {
     unsigned id=btf_params(proto)[arg.getArgNo()].type;
-    if (!matches(types,arg.getType(),id) || !types.describesParameter(id,
-        dyn_cast_or_null<DIType>(description[arg.getArgNo()+1])))return nullptr;
+    auto *source=dyn_cast_or_null<DIType>(description[arg.getArgNo()+1]);
+    if (!matches(types,arg.getType(),id))return nullptr;
+    if (!types.describesParameter(id,source) &&
+        !(arg.onlyReadsMemory() && ebpfos::nativeUsedFieldLayout(types,id,source,arg)))return nullptr;
   }
   return proto;
 }
@@ -1532,6 +1535,14 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
       // source/layout walk closes; every caller, access and returned value
       // still has to satisfy its own verifier contract.
       bool closed=objectParameterUses(types,*argument,id,source,publication,writer);
+      // A source/image difference in an unused child does not erase the
+      // native read interface. This independent complete use walk proves
+      // every embedded scalar access against the unchanged native fields;
+      // it grants no pointer load, publication, write or extra extent.
+      if(!closed && argument->onlyReadsMemory() &&
+          ebpfos::nativeUsedFieldLayout(types,id,source,*argument)) {
+        closed=true;publication=false;writer=false;
+      }
       if((!closed && !nativeWriter) ||
           (writer && (!proto || !ebpfos::native_set::nativeStorageHasPointer(types,target)))) {
         retained.push_back(node);continue;

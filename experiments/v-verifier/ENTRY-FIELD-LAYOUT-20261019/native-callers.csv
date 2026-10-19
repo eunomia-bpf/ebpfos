@@ -1,0 +1,12 @@
+caller,line
+do_check,ffffffff815eb693:      	callq	0xffffffff815f59d0 <__mark_reg_unknown>
+check_helper_call,ffffffff815f3026:      	callq	0xffffffff815f7d40 <mark_reg_invalid>
+check_helper_call,ffffffff815f30a4:      	callq	0xffffffff815f7d40 <mark_reg_invalid>
+release_reference,ffffffff815f7e17:      	callq	0xffffffff815f7d40 <mark_reg_invalid>
+release_reference,ffffffff815f7e62:      	callq	0xffffffff815f7d40 <mark_reg_invalid>
+clear_all_pkt_pointers,ffffffff815f8d79:      	callq	0xffffffff815f7d40 <mark_reg_invalid>
+clear_all_pkt_pointers,ffffffff815f8de4:      	callq	0xffffffff815f7d40 <mark_reg_invalid>
+destroy_if_dynptr_stack_slot,ffffffff815fa48e:      	callq	0xffffffff815f7d40 <mark_reg_invalid>
+destroy_if_dynptr_stack_slot,ffffffff815fa4e6:      	callq	0xffffffff815f7d40 <mark_reg_invalid>
+invalidate_non_owning_refs,ffffffff815fa7e2:      	callq	0xffffffff815f7d40 <mark_reg_invalid>
+invalidate_non_owning_refs,ffffffff815fa834:      	callq	0xffffffff815f7d40 <mark_reg_invalid>

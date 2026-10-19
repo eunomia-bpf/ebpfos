@@ -1,0 +1,147 @@
+function,WK_reason,compiled,before_admitted,after_admitted,before_entry,after_entry,source_sha256,elf_sha256,authority_sha256,first_stop
+init_func_state,emit: logical_argument_layout,1,0,0,native:libbpf: failed to find BTF for extern 'tnum_const' [163] section: -2,native:libbpf: failed to find BTF for extern 'tnum_const' [163] section: -2,d190052510957b9061d22e5a2470bdf52491680e9fce0141407a0c2897714ee7,eebddbdfed0add124da1562faeab2787b027cb3878eb2656fc88c2bfbb20b805,66891a5661e6c0186d2578c7121e25d8cac512dc1b0fa7bb869e2304277e15a2,libbpf: failed to find BTF for extern 'tnum_const' [163] section: -2
+coerce_reg_to_size_sx,emit: logical_argument_layout,1,0,0,native:libbpf: failed to find BTF for extern 'tnum_const' [42] section: -2,native:libbpf: failed to find BTF for extern 'tnum_const' [42] section: -2,66451b4a39c827f0969771f67948b58a9c7d71600ce95cdda93e17a516a0cb19,a964a889c86d1b282f448352a4f2b314572dcdf1bb32624ed5c423abe17ec034,8bcb84707d0865f6a38a87bec34896d91a0c6de292bc348b775cdd2dbaa8911e,libbpf: failed to find BTF for extern 'tnum_const' [42] section: -2
+coerce_subreg_to_size_sx,emit: logical_argument_layout,0,0,0,"native:/workspaces/repository/kernel/kernel/bpf/verifier.c:6434:17: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:6479:18: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported","native:/workspaces/repository/kernel/kernel/bpf/verifier.c:6434:17: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:6479:18: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported",3f752dd4b9ea357190521820777644edf00440a37d6d2fd93381b7cdddadbdd3,,,"/workspaces/repository/kernel/kernel/bpf/verifier.c:6434:17: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:6479:18: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported
+
+"
+zext_32_to_64,emit: logical_argument_layout,0,0,0,native:/workspaces/repository/kernel/kernel/bpf/verifier.c:6308:17: in function zext_32_to_64 void (ptr): only small returns supported,native:/workspaces/repository/kernel/kernel/bpf/verifier.c:6308:17: in function zext_32_to_64 void (ptr): only small returns supported,f3f1fe01bb35e3e35ed4d36fa67b244754bc46fe18da0037cccaa429417e8be2,,,"/workspaces/repository/kernel/kernel/bpf/verifier.c:6308:17: in function zext_32_to_64 void (ptr): only small returns supported
+
+"
+regs_refine_cond_op,emit: logical_argument_layout,0,0,0,"native:/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17340:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17337:17: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17337:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17338:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17323:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17320:16: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17320:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17321:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17258:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:23: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:51: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17246:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17247:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported","native:/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17340:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17337:17: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17337:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17338:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17323:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17320:16: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17320:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17321:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17258:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:23: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:51: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17246:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17247:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported",c65899b7a7e2c8f52eae61955505f3bcd7685be041c038148bf84bc649e5baf1,,,"/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:43"
+__mark_reg_unknown,emit: logical_argument_layout,1,1,1,native:emit: source_prototype_layout,emitted:,4752b99f0c866285e0cd7b1ce0e312ee6183aded1802fbf66d4ac9899591b770,881bfae298595a4f65b962ef659d9cbf6e05b0c5ad59f4df0fdb1765466cd80c,fe1159733c04329b953903d710117ed9925c057b6061d3279fb2e8325ab55d49,
+mark_reg_invalid,emit: logical_argument_layout,1,1,1,native:emit: source_prototype_layout,emitted:,6b383aecb9338663bb8a58decdff68232af40b3d9e4cda1d400b945b6f8a01a4,fce535c5ab416c35bcd06caecc13fb1d1000364cc62e5154bf46de1c48ecd53d,095347246a97420e736bec6412e0afe2d359b32c815735e31fa6e50e76f83ca7,
+set_user_ringbuf_callback_state,emit: logical_argument_layout,1,0,0,native:libbpf: failed to find BTF for extern 'tnum_const' [164] section: -2,native:libbpf: failed to find BTF for extern 'tnum_const' [164] section: -2,4be475388bb54c1c149585209a86bda3ae17ad3448b523ef2340721f66acc8c4,789afe61f2f59342a50133eb81dea8d2930a5ea7b032e75f31c7cf685f471c27,570f8b3bffd58c24719f0cbc71432bf214eb64f4d5e3ce09e4e02cd9231e3038,libbpf: failed to find BTF for extern 'tnum_const' [164] section: -2
+__reg_deduce_bounds,emit: logical_argument_layout,0,0,0,native:/workspaces/repository/kernel/kernel/bpf/verifier.c:2327:18: in function __reg_deduce_bounds void (ptr): only small returns supported,native:/workspaces/repository/kernel/kernel/bpf/verifier.c:2327:18: in function __reg_deduce_bounds void (ptr): only small returns supported,02a5e0b91ecc0c619367a97a89ce979d696f41f5fe1c1391f6ca5be8a2d03378,,,"/workspaces/repository/kernel/kernel/bpf/verifier.c:2327:18: in function __reg_deduce_bounds void (ptr): only small returns supported
+
+"
+__update_reg32_bounds,emit: logical_argument_layout,0,0,0,native:/workspaces/repository/kernel/kernel/bpf/verifier.c:1952:26: in function __update_reg32_bounds void (ptr): only small returns supported,native:/workspaces/repository/kernel/kernel/bpf/verifier.c:1952:26: in function __update_reg32_bounds void (ptr): only small returns supported,0a6822a97cb764cdbd574ce65415979cd815428551dc0ebb146647efea56bed5,,,"/workspaces/repository/kernel/kernel/bpf/verifier.c:1952:26: in function __update_reg32_bounds void (ptr): only small returns supported
+
+"
+shmem_writeout,emit: logical_argument_layout,1,1,1,native:emit: logical_argument_layout,native:emit: logical_argument_layout,9c113dba420841d02e753ef94668864e8e557b3e7b928dc5d3fdfedb5b7de883,46f22b504203dec61e57f6019a40d0ae2e1aaacf7b16917a77d0720f797b5921,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,
+shmem_file_open,emit: logical_argument_layout,1,0,0,native:libbpf: failed to find BTF for extern 'generic_file_open' [731] section: -2,native:libbpf: failed to find BTF for extern 'generic_file_open' [731] section: -2,767aa88328dbe12035312a869412ef84f0c898adc65adcab94f0af0eba350901,db5b2787ecafc067171c7ea85ef3f030eb5852745d6f36eef09ec3d06348b1b5,06bef11735862136c404911a228dd0d57bc1d9af50613109195d5757492400f6,libbpf: failed to find BTF for extern 'generic_file_open' [731] section: -2
+generic_setlease,emit: logical_argument_layout,0,0,0,native:ambiguous configured C source recipes,native:ambiguous configured C source recipes,,,,ambiguous configured C source recipes
+memfd_get_seals,emit: logical_argument_layout,1,0,0,native:libbpf: failed to find BTF for extern 'shmem_mapping' [115] section: -2,native:libbpf: failed to find BTF for extern 'shmem_mapping' [115] section: -2,0f91d297e97a139736b0b26f16299b8e88782666626450a8b126d0d231fd5833,558b88ddbe22979881b4178966473cb367abe92337dbca24a902f3ac0fc830b1,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,libbpf: failed to find BTF for extern 'shmem_mapping' [115] section: -2
+memfd_check_seals_mmap,emit: logical_argument_layout,1,0,0,native:libbpf: failed to find BTF for extern 'shmem_mapping' [118] section: -2,native:libbpf: failed to find BTF for extern 'shmem_mapping' [118] section: -2,89e3dfb031ae44e2aed010d97dfc20224767794733427ef473f56445f8820b62,ae9b6ddb7565f246fb0c5edb0d6768e2e3c73979026e792c968607b69ddb41ba,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,libbpf: failed to find BTF for extern 'shmem_mapping' [118] section: -2
+__check_sticky,emit: logical_argument_layout,1,0,0,native:libbpf: failed to find BTF for extern 'make_vfsuid' [441] section: -2,native:libbpf: failed to find BTF for extern 'make_vfsuid' [441] section: -2,1e97169e64fd623b6d865859259bc6830be82bb48abe9a6f394cdf10a965f8c1,0df7ffff7775499f3829da9b6229e6f78e9fcc1d4b4853ada381c91879814be5,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,libbpf: failed to find BTF for extern 'make_vfsuid' [441] section: -2
+generic_permission,emit: logical_argument_layout,1,0,0,native:libbpf: failed to find BTF for extern 'make_vfsuid' [213] section: -2,native:libbpf: failed to find BTF for extern 'make_vfsuid' [213] section: -2,5466ba5b2bbeedfbd0980286fb47b6ae61f6c9b419dbeaea1899f2af1d42bdaa,620530c8b8f2877825ecbfbbf63ab2304ca0743d7694d25370b715c11e80e228,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,libbpf: failed to find BTF for extern 'make_vfsuid' [213] section: -2
+vfs_symlink,emit: logical_argument_layout,0,0,0,"native:bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in vfs_symlink: i32 (ptr, ptr, ptr, ptr) line=5657
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}","native:bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in vfs_symlink: i32 (ptr, ptr, ptr, ptr) line=5657
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",a5b334b62b2edbf9620b1c20c6566b71a3bbf06bec545bf6406c1b0dccd5b41e,,,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in vfs_symlink: i32 (ptr, ptr, ptr, ptr) line=5657
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_"
+may_create_dentry,emit: logical_argument_layout,1,0,0,native:libbpf: failed to find BTF for extern 'from_vfsuid' [470] section: -2,native:libbpf: failed to find BTF for extern 'from_vfsuid' [470] section: -2,54a8815b372f96c4ee196116f1ffc10de12b5673982231003fe037298a47e00c,ddf362ae65ed9fae7a6a49405ebe2b4c472607cb9f2362467282048362e968c5,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,libbpf: failed to find BTF for extern 'from_vfsuid' [470] section: -2
+mode_strip_sgid,emit: logical_argument_layout,1,0,0,native:libbpf: failed to find BTF for extern 'make_vfsgid' [215] section: -2,native:libbpf: failed to find BTF for extern 'make_vfsgid' [215] section: -2,6ce46748810a6841476db1ba91ccf3da8171f77c47a47c72e907d1bb7f6832d9,ad8699d32b21637211aaeb75a74ba7f9c147f3c6c8696436a68a4e739f2254fb,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,libbpf: failed to find BTF for extern 'make_vfsgid' [215] section: -2
+in_group_or_capable,emit: logical_argument_layout,1,0,0,native:libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [127] section: -2,native:libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [127] section: -2,bed3c5def836396bc9ab57c7b15cdb7dba5877cbbe460075ad8b5b497b1c8e5d,5d3e5eed4c87eb23afc428d01d46eeee6f7f1376050dbe95fd9dd43b47c8f6a7,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [127] section: -2
+setattr_should_drop_sgid,emit: logical_argument_layout,1,0,0,native:libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,native:libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,42abb7d0e1e88320e6bea470750034edbecebe53ee3dfe7ff2b0e9cecd865631,e0dba0e3a0cac915b309ea085e23c24dc4d5c25a9b32c1a5b022c6f5686ad6ab,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2
+offset_dir_llseek,emit: logical_argument_layout,1,0,0,native:libbpf: failed to find BTF for extern 'vfs_setpos' [133] section: -2,native:libbpf: failed to find BTF for extern 'vfs_setpos' [133] section: -2,23ede33f36c906e8c1e9621370135419f1c176b98812c66b9c22ed919482b1fa,6e35b320e54fa08c048eefb343bb7e8813bbad4ef098f61ecc007e52cf544bac,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,libbpf: failed to find BTF for extern 'vfs_setpos' [133] section: -2
+zstd_reset_dstream,emit: logical_argument_layout,1,0,0,native:libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2,native:libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2,c7057085435d6d21324efcd4ef4a2f38a47082c9176df0d6aab52c236e61754d,106203b03592576f1a022452ad698ba1db6bfb77e0dc5535cd23b08c56edda82,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2
+ptm_unix98_lookup,emit: logical_argument_layout,1,1,1,native:native-entry: replacement_result_not_scalar_or_void,native:native-entry: replacement_result_not_scalar_or_void,2c02e95f2a0084f755d1a8237373a93b98eb0fbc566e578087ca42a42900aebb,916fc8218ac4f5f2985374b42b0b3a2a9d442fcbd6aeefe2256dc30407271cf0,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,

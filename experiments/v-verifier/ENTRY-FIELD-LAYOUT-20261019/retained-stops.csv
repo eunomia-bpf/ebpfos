@@ -1,0 +1,7 @@
+phase,result,raw
+typed-only trial,no new core interface; native env has two incompatible named records,after-typed-only/compiled.json.gz
+namespace build,nested component_link namespace shadowed global helpers; shared proof moved to idioms/native_set,types-fields-build.json.gz
+early contract test,volatile read has no LLVM readonly attribute; correct expected unchanged contract,final-controls/volatile-read-object-contract.json.gz
+forwarding control setup,selected baseline already contained forwarding rule; rerun uses pre-rule audit,forwarding-final-controls/direct-before.json.gz
+arithmetic-only KVM,2 links; zero target calls; no target differential credit,after/runtime-arithmetic-only/compiled/call-counts.csv.gz
+new regression frozen input,CPU descriptor needs symbolic source emission; fresh C advances to missing __srcu_read_lock export,regression/verified.json.gz

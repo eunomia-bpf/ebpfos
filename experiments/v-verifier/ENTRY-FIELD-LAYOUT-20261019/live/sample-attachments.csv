@@ -1,0 +1,3 @@
+function,version,slot,rc
+mark_reg_invalid,1,1,0
+__mark_reg_unknown,1,0,0

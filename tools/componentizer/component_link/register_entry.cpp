@@ -5,6 +5,7 @@
 #include "../btf_object_layout.h"
 #include "packet_layout.h"
 #include "opaque_address.h"
+#include "../idioms/native_used_fields.h"
 #include "native_entry_pointees.h"
 #include "unused_native_tail.h"
 #include "native_entry_abi.h"
@@ -105,7 +106,7 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
    if(!native || !btf_is_ptr(native) || plan.widths[slot]!=64 || !plan.flags[slot].empty())return "packet_address_descriptor";
    addressWords[n]=true;
   }
- SmallVector<bool,5> opaque(count,false);
+ SmallVector<bool,5> opaque(count,false),fieldWords(count,false);
  for(unsigned i=0;i<=count;++i)
   if(!ebpfos::objectParameterLayout(types,i?btf_params(prototype)[i-1].type:prototype->type,
       dyn_cast_or_null<DIType>(logical->getTypeArray()[i]))) {
@@ -121,6 +122,15 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
    // same nominal address rule as entry-abi; the register-type and argument
    // contract checks below still reject used words and additional tags.
    if(unusedAddress)continue;
+   // Reconstruct the existing scalar address ABI before auditing its use
+   // graph. Its native pointee is not a new capability: the final word must
+   // prove every actual field offset, including through defined read bodies.
+   // A failed draft is never published, and ordinary verification follows.
+   if(i && addressWords[i-1] && ebpfos::objectParameterLayout(types,
+       btf_params(prototype)[i-1].type,
+       dyn_cast_or_null<DIType>(logical->getTypeArray()[i]),true)) {
+    fieldWords[i-1]=true;continue;
+   }
    if(i && llvm::is_contained(plan.indices,i-1) &&
       ebpfos::component_link::opaqueAddressLayout(types,btf_params(prototype)[i-1].type,
           dyn_cast_or_null<DIType>(logical->getTypeArray()[i])))opaque[i-1]=true;
@@ -277,6 +287,14 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
   ++opaqueCount;
  }
  row["opaque_identity_formals"]=int(opaqueCount);
+ unsigned fieldCount=0;
+ for(unsigned i=0;i<count;++i)if(fieldWords[i]) {
+  if(!ebpfos::nativeUsedFieldLayout(types,btf_params(prototype)[i].type,
+      dyn_cast_or_null<DIType>(logical->getTypeArray()[i+1]),*entry->getArg(i)))
+   return "address_field_layout";
+  ++fieldCount;
+ }
+ row["address_field_layout_formals"]=int(fieldCount);
  unsigned slots=0;
  for(auto &instruction:instructions(entry))if(isa<AllocaInst>(instruction)&&instruction.getName().starts_with(frameName))++slots;
  // Synchronous callbacks or opaque readonly consumers can keep the private

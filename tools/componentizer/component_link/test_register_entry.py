@@ -91,6 +91,19 @@ int main(void){for(long v=-64;v<=64;v++)for(long d=-16;d<=16;d++){struct object 
  assert 'inttoptr i64 %native0' in word_ir
  run('address-word-link',['clang-18','-O2',word,o/'driver.c','-DENTRY=root','-o',o/'address-word'])
  assert run('address-word-oracle',[o/'oracle'])==run('address-word-run',[o/'address-word'])
+ # An address word needs only the source/native fields actually embedded in
+ # its complete use graph. Renaming an unused field preserves the accessed
+ # value field; renaming or moving that value field must refuse the draft.
+ field_view=address.replace('name: "guard"','name: "unused_source_guard"')
+ checked_word=transform('address-used-field',field_view,'registers_restored')
+ checked_report=json.loads((o/'address-used-field.json').read_bytes())[0]
+ assert checked_report['address_field_layout_formals']==1
+ run('address-used-field-link',['clang-18','-O2',checked_word,o/'driver.c','-DENTRY=root','-o',o/'address-used-field'])
+ assert run('address-used-field-oracle',[o/'oracle'])==run('address-used-field-run',[o/'address-used-field'])
+ if a.abi:run('address-used-field-abi',[a.abi.resolve(),checked_word,o/'native',o/'members',o/'address-used-field-abi.json'])
+ refused=transform('address-changed-field',field_view.replace('name: "value"','name: "different_value"'),'address_field_layout')
+ refused_ir=run('address-changed-field-ir',['llvm-dis-18',refused,'-o','-']).decode()
+ assert '"ebpfos.scalar-tail"'in refused_ir and '@root.packed'not in refused_ir
  for label,descriptor in [('duplicate','i32 0, i32 0'),('outside','i32 2'),
                           ('register','i32 1'),('nonnumeric','!"0"')]:
   transform('address-'+label,address.replace('!99995 = !{i32 0}','!99995 = !{'+descriptor+'}'),
@@ -205,5 +218,5 @@ int main(void){for(long i=0;i<4096;++i)printf("%ld\\n",root(0,i%31-15,i%37-18,i%
     if label=='existing-caller':assert '@caller('in actual
    else:assert '"ebpfos.scalar-tail"='not in actual
    checks.append(dict(control=label+'-automatic',status='refused_without_mutation'if refused else'registers_restored'))
- result=dict(controls=checks,host_state_pairs=4*129*33+2*4096,return_and_state_match=True,eliminated_control_packet_allocas_after=0,eliminated_control_packet_casts_after=0,eliminated_control_extra_calls_after=0,retained_control_packet_allocas_after=retained_report['packet_allocas_remaining'],kvm=False);(o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(result))
+ result=dict(controls=checks,host_state_pairs=5*129*33+2*4096,return_and_state_match=True,eliminated_control_packet_allocas_after=0,eliminated_control_packet_casts_after=0,eliminated_control_extra_calls_after=0,retained_control_packet_allocas_after=retained_report['packet_allocas_remaining'],kvm=False);(o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(result))
 if __name__=='__main__':main()
