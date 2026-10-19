@@ -1,0 +1,2 @@
+feature_commit,removed_paths,logical_path_bytes,allocated_path_bytes,net_free_bytes,raw_analysis_pushed_before_deletion,archive,archive_sha256,readback,prior_archives_removed,prior_archive_bytes
+92365f3ea0986d9b1c10d07c09855fa71bab3384,31565,1253440256,1319895040,not inferred from hardlinks,1,.build/p-native-binding-bulk-20261014/record-results-20261018/receipts.tar.gz,3fb7580d3f8b2dcaf9baa06a1a15e2d5632b270b80bc84ee1df58d8a0d3ccf4b,32 verifier outcomes;18->0->18->0;SDK untouched;all retained hashes match,6,231235412
