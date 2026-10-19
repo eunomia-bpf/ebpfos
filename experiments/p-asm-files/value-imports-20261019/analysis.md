@@ -12,3 +12,4 @@ After ceea8c923 analysis/CSV push, retired 7194 owned raw/build paths (363,442,1
 
 The compressed raw archive was subsequently retired after analysis and extracts were pushed. The prior image, reusable native source/units and named payloads remain; its historical raw members are no longer available. [Retirement](../ignored-imports-20261019/old-archive-retired.csv).
 The obsolete old-image LTO intermediate was also retired after push; the boot image and BTF used by the matched check remain. [Intermediate retirement](../ignored-imports-20261019/old-intermediate-pruned.csv).
+After the ignored-argument rule pushed, the obsolete native source/unit/tool cache was retired;the original two proved bodies,prior boot image and BTF remain. [Cache retirement](../ignored-imports-20261019/retirement.csv).
