@@ -1,0 +1,2 @@
+commit,operation,initial_errno,initial_temporary_parent,corrected_temporary_parent,owned_paths,foreign_staged_before,foreign_staged_after,repaired_before_push,kvm_runs
+e1dddbadd,atomic_shared_index_replacement,18,/tmp,.git,4,2,2,1,0

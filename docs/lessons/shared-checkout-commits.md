@@ -10,6 +10,14 @@ only the owned lesson/evidence paths and extends main with a compare-and-swap
 of its observed parent,so concurrent commits cannot be replaced. Evidence:
 [readback and retirement](../../experiments/v-verifier/ENTRY-ADDRESS-REGRESSIONS-20261019/analysis.md).
 
+The [NULL-entry publication readback](../../experiments/v-verifier/ENTRY-NULL-DEPENDENCIES-20261019/publication.csv)
+records an index-replacement failure after cleanup commit e1dddbadd:the
+temporary index was under `/tmp`,so atomic rename into `.git/index` failed
+with EXDEV(18). Creating the preserved index inside `.git` repaired only the
+four owned entries before pushing;both foreign staged paths survived.
+An atomic index replacement needs a temporary file on the same filesystem.
+This was a host publication repair,with0 KVM/compiler runs.
+
 The [October19 packaged SQLite continuation](../../experiments/eval/sqlite-cli-agent-20261019/first-price/analysis.md)
 finds live RT acceptance-table edits while WK's row needs publication. The
 outside-owned-row comparison refuses whole-file staging. The small shared
