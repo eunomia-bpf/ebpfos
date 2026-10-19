@@ -1,0 +1,4 @@
+archive,bytes,CRC,canonical_copies
+results/wk-accounting-bulk-20261019T064028Z/readers.zip,12961,pass,0
+results/wk-accounting-bulk-20261019T064028Z/consumed-inputs.zip,5344626,pass,0
+results/wk-accounting-bulk-20261019T064028Z/derived-build.zip,2276165,pass,0

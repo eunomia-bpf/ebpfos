@@ -1,0 +1,17 @@
+arm,kind,requests,median_ns,min_ns,max_ns,scope
+counted,native_noop,6,42116.0,14471,1393452,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+counted,resident_compose_select,8,538442.5,469881,25627874,compose/select a view of already verified resident candidates plus IPC/journal; no fresh program load; not isolated pause
+counted,restore,10,63551.5,37611,2724213,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+counted,verify_materialize_link,2,725797459.0,723027095,728567823,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+priced,native_noop,6,41506.0,15970,4675044,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced,resident_compose_select,8,559292.5,482691,1401581,compose/select a view of already verified resident candidates plus IPC/journal; no fresh program load; not isolated pause
+priced,restore,10,57956.5,36111,388968,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced,verify_materialize_link,2,1603554982.5,1524415846,1682694119,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+priced-2,native_noop,6,39476.0,14420,838720,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced-2,resident_compose_select,8,500206.5,450291,20038135,compose/select a view of already verified resident candidates plus IPC/journal; no fresh program load; not isolated pause
+priced-2,restore,10,62486.0,36081,222255,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced-2,verify_materialize_link,2,657479586.0,589484859,725474313,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+priced-3,native_noop,6,35916.0,15240,499321,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced-3,resident_compose_select,8,500230.5,441629,1125665,compose/select a view of already verified resident candidates plus IPC/journal; no fresh program load; not isolated pause
+priced-3,restore,10,56281.0,37720,197804,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced-3,verify_materialize_link,2,851694670.5,757301047,946088294,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause

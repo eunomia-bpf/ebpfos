@@ -30,3 +30,25 @@ __bpf_trace_signal_generate,own,0,0,other: # is not a scalar,48,P/V
 __bpf_trace_signal_generate,complete,0,0,other: # is not a scalar,48,P/V
 kthread_use_mm,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
 kthread_use_mm,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+rcu_momentary_eqs,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+rcu_momentary_eqs,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+rcu_softirq_qs,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+rcu_softirq_qs,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+rcutree_report_cpu_dead,own,0,0,types: error: checked NULL use: rcutree_report_cpu_dead: undefined pointer requires a defined sou,,V
+rcutree_report_cpu_dead,complete,0,0,types: error: checked NULL use: rcutree_report_cpu_dead: undefined pointer requires a defined sou,,V
+__bpf_trace_dma_unmap_sg,own,0,0,other: # is not a scalar,46,P/V
+__bpf_trace_dma_unmap_sg,complete,0,0,other: # is not a scalar,46,P/V
+__bpf_trace_dma_unmap,own,0,0,other: # is not a scalar,47,P/V
+__bpf_trace_dma_unmap,complete,0,0,other: # is not a scalar,47,P/V
+__bpf_trace_dma_map_sg_err,own,0,0,other: # is not a scalar,58,P/V
+__bpf_trace_dma_map_sg_err,complete,0,0,other: # is not a scalar,58,P/V
+__bpf_trace_dma_map_sg,own,0,0,other: # is not a scalar,58,P/V
+__bpf_trace_dma_map_sg,complete,0,0,other: # is not a scalar,58,P/V
+__bpf_trace_dma_map,own,0,0,other: # is not a scalar,56,P/V
+__bpf_trace_dma_map,complete,0,0,other: # is not a scalar,56,P/V
+__bpf_trace_dma_free_class,own,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+__bpf_trace_dma_free_class,complete,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,10,V
+__bpf_trace_dma_alloc_class,own,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+__bpf_trace_dma_alloc_class,complete,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,10,V
+__bpf_trace_dma_alloc_sgt,own,0,0,other: # is not a scalar,57,P/V
+__bpf_trace_dma_alloc_sgt,complete,0,0,other: # is not a scalar,57,P/V

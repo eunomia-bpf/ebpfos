@@ -1,0 +1,7 @@
+boot,matched_pairs,original_over_native,proposal_over_native,proposal_over_original,native_ns_per_call,scope
+counted,48,1.4586569748038176,0.44085297501769,0.300582849257643,68506.36328125,probe-free priced arms separated fromcounted/native shams
+native-before,48,1.0055235354340049,1.0088122446653944,1.0056082382403475,68192.4267578125,probe-free priced arms separated fromcounted/native shams
+priced,48,1.453584283100652,0.42201859710208856,0.28621220487524024,69428.263671875,probe-free priced arms separated fromcounted/native shams
+native-after,48,1.0029476194263,1.0042061442488022,1.0021035416559572,67837.40625,probe-free priced arms separated fromcounted/native shams
+priced-2,48,1.4426821884321082,0.43825253257711894,0.3003471470757878,68439.3271484375,probe-free priced arms separated fromcounted/native shams
+priced-3,48,1.4769497426983178,0.4276044021455268,0.28918946450559996,68061.576171875,probe-free priced arms separated fromcounted/native shams

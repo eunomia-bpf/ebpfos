@@ -1,0 +1,7 @@
+boot,median_gain,wins,samples,kept,charged_cost_ns,projected_credit_ns,known_cost_ns,qualification_ns,scope
+counted,-0.174217,11,48,0,24351545581,0,5355922251,18995623330,full BusyBox selected-process wall;faster matched native/unchanged reference;native-only arms are shams
+native-before,-0.0669161,9,48,0,19200956696,0,5355922251,13845034445,full BusyBox selected-process wall;faster matched native/unchanged reference;native-only arms are shams
+priced,-0.283098,2,48,0,24196935175,0,5355922251,18841012924,full BusyBox selected-process wall;faster matched native/unchanged reference;native-only arms are shams
+native-after,-0.0305293,14,48,0,19615513838,0,5355922251,14259591587,full BusyBox selected-process wall;faster matched native/unchanged reference;native-only arms are shams
+priced-2,-0.299377,2,48,0,22157965492,0,5355922251,16802043241,full BusyBox selected-process wall;faster matched native/unchanged reference;native-only arms are shams
+priced-3,-0.178536,2,48,0,21838235248,0,5355922251,16482312997,full BusyBox selected-process wall;faster matched native/unchanged reference;native-only arms are shams

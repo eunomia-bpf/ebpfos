@@ -1,0 +1,4 @@
+scope,elapsed_ns,clock,limit
+"six actual guest rounds;qualification,future,peers,control boots included",635337453816,CLOCK_MONOTONIC,outer VM boot/transport andprior RT source-authoring/build excluded
+current host intake andclient/common measurement build,5355922251,CLOCK_MONOTONIC,not prior RT source-authoring/build
+current measured execution andpreparation lower bound;not per-trial decision charge,640693376067,CLOCK_MONOTONIC,no keep/no projected savings;outer transport andprior RT work excluded

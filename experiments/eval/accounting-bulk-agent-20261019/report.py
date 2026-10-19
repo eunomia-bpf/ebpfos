@@ -45,7 +45,7 @@ def report(raw,out):
    assert len(e)==5000 and all(r['compiled_entries']==r['peer_compiled_entries']=='0'for r in e);hits=0
   future.append(dict(boot=label,kept=d['keep'],future_jobs=5000,variant=f[0]['variant'],selected_compiled_calls=hits,native_peer_jobs=5000,outputs_checked=10000,scope='actual future applications aftershared controller decision;native/observed arms cannot keep'))
   if label.startswith('native'):continue
-  for p in (boot/'server').glob('*.load-attempts.csv.gz'):
+  for p in sorted((boot/'server').glob('*.load-attempts.csv.gz')):
    for r in rows(p):assert r['load_rc']=='0';loads.append(dict(boot=label,file=p.name,target_candidate=int(p.name.startswith('candidate')),**r))
   assert len(list((boot/'server').glob('candidate*.load-attempts.csv.gz')))==2
   journal=rows(boot/'server/task-journal.csv.gz');assert all(int(r['result'])>=0 and r['pending']=='0'for r in journal)
