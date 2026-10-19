@@ -11,7 +11,7 @@ struct StaticAllocation { std::string name,section; uint64_t offset,bytes; };
 // visibility changes no lifetime, but duplicate ELF names cannot be bound
 // through a name-based typed ksym. Keep the existing extent/section checks.
 class StaticDataIdentities {
-  struct Entry { unsigned count=0,binding=0,kind=0; uint64_t bytes=0,address=0,offset=0; std::string section; bool valid=false,allocated=false; };
+  struct Entry { unsigned count=0,binding=0; uint64_t bytes=0,address=0,offset=0; std::string section; bool valid=false,allocated=false; };
   std::map<std::string,Entry> symbols;
   struct Area { unsigned count=0; uint64_t bytes=0; bool allocated=false; };
   std::map<std::string,Area> areas;
@@ -41,14 +41,14 @@ public:
       auto &entry=symbols[name->str()];++entry.count;
       object::ELFSymbolRef native(symbol);
       entry.binding=native.getBinding();
-      entry.kind=native.getELFType();
+      unsigned kind=native.getELFType();
       auto address=symbol.getAddress();
       if(!address){consumeError(address.takeError());return;}
       entry.address=*address;
       auto section=symbol.getSection();
       if(!section){consumeError(section.takeError());return;}
       entry.bytes=native.getSize();
-      if((entry.kind!=ELF::STT_OBJECT && entry.kind!=ELF::STT_NOTYPE) ||
+      if((kind!=ELF::STT_OBJECT && kind!=ELF::STT_NOTYPE) ||
           *section==elf->section_end())continue;
       auto flags=object::ELFSectionRef(**section).getFlags();
       auto sectionName=(**section).getName();
@@ -58,9 +58,9 @@ public:
       if(*address<start || *address-start>size || entry.bytes>size-(*address-start))continue;
       entry.offset=*address-start;
       entry.allocated=(flags&ELF::SHF_ALLOC) && !(flags&(ELF::SHF_TLS|ELF::SHF_EXECINSTR)) &&
-          (entry.kind==ELF::STT_OBJECT || !entry.bytes);
-      entry.valid=entry.allocated && entry.kind==ELF::STT_OBJECT && native.getBinding()==ELF::STB_LOCAL;
-      if(entry.allocated && entry.kind==ELF::STT_OBJECT && entry.bytes)intervals.push_back({name->str(),entry.address,entry.bytes});
+          (kind==ELF::STT_OBJECT || !entry.bytes);
+      entry.valid=entry.allocated && kind==ELF::STT_OBJECT && native.getBinding()==ELF::STB_LOCAL;
+      if(entry.allocated && kind==ELF::STT_OBJECT && entry.bytes)intervals.push_back({name->str(),entry.address,entry.bytes});
     }
     valid=true;
   }
@@ -83,12 +83,14 @@ public:
     if(!valid || !bytes || found==symbols.end())return {};
     const auto &alias=found->second;
     if(!alignment || alias.address%alignment || alias.count!=1 || alias.binding!=ELF::STB_GLOBAL || alias.bytes ||
-        !alias.allocated || (alias.kind!=ELF::STT_OBJECT && alias.kind!=ELF::STT_NOTYPE) ||
+        !alias.allocated ||
         StringRef(alias.section).starts_with(".init") || StringRef(alias.section).starts_with(".exit") ||
         StringRef(alias.section).contains("percpu"))return {};
     std::optional<StaticAllocation> result;
     for(const auto &[target,entry]:symbols) {
-      if(entry.kind!=ELF::STT_OBJECT || !entry.allocated || !entry.bytes ||
+      // Positive allocated extents are OBJECTs; zero extents may also be
+      // NOTYPE labels. Keep that distinction without changing Entry's layout.
+      if(!entry.allocated || !entry.bytes ||
           entry.address!=alias.address || entry.section!=alias.section)continue;
       if(result || entry.count!=1 || entry.bytes!=bytes ||
           (entry.binding!=ELF::STB_LOCAL && entry.binding!=ELF::STB_GLOBAL))return {};

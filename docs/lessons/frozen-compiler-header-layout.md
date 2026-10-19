@@ -1155,3 +1155,5 @@ after the current module has gained its complete-field reader. Include that
 shared reader in the watcher's existing reload dependencies. A fresh collection
 andresident refresh then agree at3,547 linked;the5 existing receipt controls
 pass. The stale traceback is not evidence that the newly installed reader fails.
+
+The [scalar-alias header control](../../experiments/u-imports/scalar-linker-aliases-20261019/analysis.md) reproduces a mixed retained/rebuilt plugin problem with a real symbol table:adding an unnecessary private Entry field makes the rebuilt consumer refuse a valid alias produced by the retained header. Keeping the existing layout restores the same alias lookup. The initial complete compiler pair was internally coherent and loaded no runtime entries;the corrected pair repeats admission before shared entry preparation. Rebuild dependencies coherently,and preserve a shared layout when the new fact can be represented without adding a field.

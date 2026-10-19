@@ -1,0 +1,3 @@
+producer,consumer,alias_resolved,expected,kernel_execution
+retained before header,initial,False,False,False
+retained before header,corrected,True,True,False
