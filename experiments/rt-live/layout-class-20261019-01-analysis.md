@@ -111,3 +111,13 @@ readbacks retain71 rows,64 objects' verdicts,18 admissions,3 offers,2 links,
 final restoration,the initial refused attempt andboth passing control suites.
 [Retired artifacts](layout-class-20261019-01-data/retirement.csv),
 [archive readback](layout-class-20261019-01-data/expanded-raw-retirement.csv).
+
+
+Publication:the class gain/background forwarding is pushed inef48b9cc0;the
+shared quoted-selector repair andfull default-path repeat are pushed infc5ed1365.
+Afterwards,620 completed quote-replay build files(153,065,218 logical bytes)
+are removed. Its2,553 expanded raw files(9,477,313 bytes)are packed into
+quoted.tar.gz(8,190,254 bytes). Readback retainsall71 results,64 compilations,
+18 complete admissions,4 commands,2 links,final restoration andpassing controls.
+Two RT roots remain236MiB/698MiB;active compiler,SDK andimage inputs stay.
+[Final retirement](layout-class-20261019-01-data/quoted-retirement.csv).

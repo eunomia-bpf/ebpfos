@@ -1,0 +1,4 @@
+kind,path,files,logical_bytes,retained_archive_bytes,pushed_result
+build,.build/rt-signature-20261019-01/layout-class/pipeline-quoted,494,98518789,0,fc5ed1365
+build,.build/rt-signature-20261019-01/layout-class/quote-sources,126,54546429,0,fc5ed1365
+expanded raw,results/rt-layout-class-20261019-01/quoted,2553,9477313,8190254,fc5ed1365
