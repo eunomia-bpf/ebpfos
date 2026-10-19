@@ -1,0 +1,7 @@
+command,function,reason,stage,errno,applied,candidate
+0,utf8_to_utf32,not_verified_current_image,program_load,-13,False,0
+0,_find_first_zero_bit,not_verified_current_image,catalog,-2,False,0
+0,_find_first_bit,not_verified_current_image,catalog,-2,False,0
+0,vga_set_palette,not_verified_current_image,program_load,-13,False,0
+1,utf8_to_utf32,not_owned,selection,0,False,0
+1,vga_set_palette,not_owned,selection,0,False,0

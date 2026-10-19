@@ -1,0 +1,5 @@
+id,function,input_sha256,before_body,after_body,before_entry,after_entry,newly_linked,before_inserted_null_checks,after_inserted_null_checks,address_dependencies,before_root_slots,after_root_slots,root_code_sha256,passthrough_trial_identical,compiled_calls
+15012,utf8_to_utf32,7e2b2456e8a31c8c230af21ac7970417526426d134700e71d25e84f3c5cadb89,admitted,admitted,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first",linked,1,3,3,1,108,107,a772e04b84950c8debeac9d2f9556d74b14284bdd179353aa79d5ac1c36159ae,1,0
+15275,_find_first_zero_bit,1709330239273c259c00f0c409401c53a1bd57f3f1e453138040f8e95e04fd60,admitted,admitted,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,0,3,3,1,,,,,0
+15276,_find_first_bit,b6834598c642ad8dc4b8df09e085e965f169b1b0251f1807238cfd2df371abc5,admitted,admitted,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,0,3,3,1,,,,,0
+15892,vga_set_palette,40e1196e4bba23168371f8a55836dfd5e7950cf6ea8703eac4f08669eed555a6,admitted,admitted,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",linked,1,6,5,5,62,65,46ee69fa87318b21d0e91c268ec1881ec6291b6c060e35093b7aa660d2dc610f,1,130

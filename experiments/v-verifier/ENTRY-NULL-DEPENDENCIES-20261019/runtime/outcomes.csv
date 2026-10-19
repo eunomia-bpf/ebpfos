@@ -1,0 +1,5 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+15012,utf8_to_utf32,,emitted,1,linked,linked,linked,0,
+15275,_find_first_zero_bit,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15276,_find_first_bit,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15892,vga_set_palette,,emitted,1,linked,linked,linked,0,

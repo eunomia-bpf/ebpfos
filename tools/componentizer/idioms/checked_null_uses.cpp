@@ -44,8 +44,19 @@ bool checkedArgument(const Argument &argument) {
     }
   return trusted && !nullable;
 }
+// A tied-register empty asm is an identity, not a pointer producer. Its
+// sideeffect flag keeps the compiler dependency on the checked CFG path.
+Value *addressDependencyInput(Value *value) {
+  auto *call=dyn_cast<CallInst>(value);
+  if (!call || call->arg_size()!=1 || call->hasOperandBundles() ||
+      call->getArgOperand(0)->getType()!=call->getType())return nullptr;
+  auto *identity=dyn_cast<InlineAsm>(call->getCalledOperand());
+  return identity && identity->hasSideEffects() && identity->getAsmString().empty() &&
+      identity->getConstraintString()=="=r,0" ? call->getArgOperand(0) : nullptr;
+}
 bool sourceNonnull(Value *pointer,Instruction &use,DominatorTree &dominance) {
   pointer=pointer->stripPointerCasts();
+  if (Value *input=addressDependencyInput(pointer))return sourceNonnull(input,use,dominance);
   // Every nonzero GEP's base is checked separately before its arithmetic.
   // Its SSA users reuse that check; the verifier still checks every offset.
   if (isa<GetElementPtrInst>(pointer))return true;
@@ -322,12 +333,38 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       if(exception)mayThrow.insert(exception);
       component_link::invalidateFailureEffects(module,mayThrow);
     }
+    // Keep checked address construction dependent on its original block.
+    // Otherwise LLVM's loop strength reduction can form base+constant in a
+    // preheader before the dominating NULL check. A tied-register empty asm
+    // keeps the identity on that path through loop strength reduction; the
+    // pure BPF passthrough intrinsic is removed before that optimization.
+    // The empty asm emits no instruction or helper call.
+    // It supplies no pointer fact: the original branch and every offset are
+    // still checked by the verifier.
+    DenseMap<Function *,unsigned> addressDependencies;
+    unsigned dependencyTotal=0;
+    for (Function &function:module)for (Instruction &instruction:instructions(function)) {
+      auto *gep=dyn_cast<GetElementPtrInst>(&instruction);
+      if (!gep || gep->hasAllZeroIndices())continue;
+      Value *base=gep->getPointerOperand();
+      Value *origin=base->stripPointerCasts();
+      if (base->getType()->getPointerAddressSpace() || isa<AllocaInst>(origin) ||
+          isa<GlobalValue>(origin) || isa<GetElementPtrInst>(origin) ||
+          addressDependencyInput(origin))continue;
+      if (auto *argument=dyn_cast<Argument>(origin);argument && checkedArgument(*argument))continue;
+      IRBuilder<> retain(gep);retain.SetCurrentDebugLocation(gep->getDebugLoc());
+      auto *identity=InlineAsm::get(FunctionType::get(base->getType(),{base->getType()},false),
+          "","=r,0",true);
+      gep->setOperand(0,retain.CreateCall(identity,{base},"checked.address.base"));
+      ++addressDependencies[&function];++dependencyTotal;
+    }
     if (verifyModule(module,&errs()))report_fatal_error("invalid checked NULL use lowering");
     json::Array functions;
     for (Function &function:module)if (!function.isDeclaration()) {
       unsigned checks=inserted.lookup(&function);
       functions.push_back(json::Object{{"function",function.getName()},
           {"sunk_address_computations",sunk.lookup(&function)},
+          {"address_dependencies",addressDependencies.lookup(&function)},
           {"inserted_checks",checks},{"proven_nonnull_uses",proven.lookup(&function)},
           {"null_contract_conflicts",conflicting.lookup(&function)},
           {"argument_checks_before_scopes",scopeGuards.lookup(&function)},
@@ -341,8 +378,9 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
         {"iterator_failure_releases",releaseTotal},
         {"unresolved_iterator_failures",unresolvedTotal},
         {"sunk_address_computations",sunkTotal},
+        {"address_dependencies",dependencyTotal},
         {"null_contract_conflicts",conflicts},{"functions",std::move(functions)}})<<'\n';
-    return count || sunkTotal ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    return count || sunkTotal || dependencyTotal ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 }

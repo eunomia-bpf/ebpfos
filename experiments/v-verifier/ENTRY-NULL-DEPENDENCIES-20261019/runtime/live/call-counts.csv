@@ -1,0 +1,9 @@
+function,version,cpu,calls
+utf8_to_utf32,1,0,0
+utf8_to_utf32,1,1,0
+utf8_to_utf32,1,2,0
+utf8_to_utf32,1,3,0
+vga_set_palette,1,0,130
+vga_set_palette,1,1,0
+vga_set_palette,1,2,0
+vga_set_palette,1,3,0

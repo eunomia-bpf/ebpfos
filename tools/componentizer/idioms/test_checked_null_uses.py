@@ -70,6 +70,12 @@ define i64 @required_offset(ptr %p) {
   %value = load i64, ptr %field
   ret i64 %value
 }
+define i64 @zero_alias_offset(ptr %p) {
+  %alias = getelementptr i8, ptr %p, i64 0
+  %field = getelementptr i64, ptr %alias, i64 1
+  %value = load i64, ptr %field
+  ret i64 %value
+}
 define i64 @nested_offset(ptr %p) {
 entry:
   %array = getelementptr inbounds %guard.object, ptr %p, i64 0, i32 1
@@ -266,7 +272,7 @@ def main():
         '-o',args.out/'offset-guards.bc']))
     offset_rows={row['function']:row for row in offsets['functions']}
     expected_offsets={'optional_offset':(0,1),'nested_offset':(0,2),
-        'required_offset':(1,0),'phi_offset':(1,0),'shared_offset':(1,0),
+        'required_offset':(1,0),'zero_alias_offset':(1,0),'phi_offset':(1,0),'shared_offset':(1,0),
         'returned_offset':(1,0)}
     for name,(checks,sunk) in expected_offsets.items():
         row=offset_rows[name]
@@ -274,7 +280,18 @@ def main():
     offset_repeat=json.loads(run('offset-repeat',[*command,args.out/'offset-guards.bc',
         '-o',args.out/'offset-repeat.bc']))
     assert offset_repeat['checked_null_uses']==offset_repeat['sunk_address_computations']==0,offset_repeat
+    assert offset_repeat['address_dependencies']==0,offset_repeat
     run('offset-unchanged',['llvm-diff-18',args.out/'offset-guards.bc',args.out/'offset-repeat.bc'])
+    # The identity belongs to the checked use, not to the original argument:
+    # its NULL observations and optional path must keep their original value.
+    offset_ir=run('offset-ir',['llvm-dis-18',args.out/'offset-guards.bc','-o','-'])
+    optional=re.search(r'define i64 @optional_offset\b.*?\n}',offset_ir,re.S)[0]
+    assert 'icmp eq ptr %p, null' in optional,optional
+    assert 'asm sideeffect "", "=r,0"(ptr %p)' in optional,optional
+    assert optional.index('label %read')<optional.index('asm sideeffect'),optional
+    assert offset_rows['optional_offset']['address_dependencies']==1,offset_rows
+    assert offset_rows['nested_offset']['address_dependencies']==1,offset_rows
+    assert offset_rows['zero_alias_offset']['address_dependencies']==1,offset_rows
     # An unused native formal can legally receive poison after IPO. Its new
     # boundary check must refuse, rather than introduce a poison branch that
     # subsequent optimization can hide from both the verifier and late audit.

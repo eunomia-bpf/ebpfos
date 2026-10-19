@@ -1,0 +1,3 @@
+function,version,slot,rc
+utf8_to_utf32,1,0,0
+vga_set_palette,1,1,0

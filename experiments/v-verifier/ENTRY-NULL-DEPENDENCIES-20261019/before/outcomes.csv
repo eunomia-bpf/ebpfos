@@ -1,0 +1,5 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+15012,utf8_to_utf32,,emitted,0,program_load,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first",program_load:pointer_provenance,-13,candidate1.verifier.gz
+15275,_find_first_zero_bit,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15276,_find_first_bit,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15892,vga_set_palette,,emitted,0,program_load,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",program_load:pointer_provenance,-13,candidate2.verifier.gz

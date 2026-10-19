@@ -39,3 +39,16 @@ The October17 RT [mutex_spin_on_owner runtime fault](../../experiments/rt-live/r
 The October17 RT [corrective compiler replay](../../experiments/rt-live/null-placement-analysis.md) sinks single-use nonzero GEPs to their consuming instruction before guard placement,leaving PHI-edge/shared/same-block addresses unchanged. The before object exactly matches the prior real mutex fault.22 host controls pass;the after body records8966 real compiled entries against7088 native observations with no final fault,while original memory/call checks remain. Root JIT99→90 instructions,not measured nanoseconds. The before kernel fault still invalidates its guest even though the controller reports one physical entry restoration:caller-held resources and state are not undone by restoring instructions. Multi-use/pure arithmetic NULL cases and general exception recovery remain open.
 
 The [seventh WK entry intake](../../experiments/wk-whole-kernel/ready-entry-round7/analysis.md) re-executes the already recorded `will_become_orphaned_pgrp` object SHA256 `067e0104…`. The first faulting RIP is that JIT body at+0x1ab;the compiled guest exports neither complete workload nor rollback. [Fault extract](../../experiments/wk-whole-kernel/ready-entry-round7/initial-runtime-fault.csv) and compressed serial retain0 credit. WK's wrapper omitted RT's existing `--runtime-failures` argument. It now passes a compressed index materialized from the committed actual-failure CSV and preserves scoped additions,so retiring the producer's raw tree cannot lose the known exclusion. This is a shared-runner integration repair,not a function-name exception or a repaired nullable transformation. The existing hash filter permits changed objects to be checked normally. No verifier or source NULL condition is weakened.
+
+The [October19 entry replay](../../experiments/v-verifier/ENTRY-NULL-DEPENDENCIES-20261019/analysis.md)
+reproduces a later loss of the same control dependency: LLVM18 code generation
+hoists base+1/base+706 above the NULL guard in two real entry bodies. Stock
+BPF passthrough identities leave both rejected root instruction streams
+unchanged. Empty tied-register identities at address construction retain
+the checked path instead: both entries verify and link, with130 compiled
+VT palette calls and matching separate-native ioctl output. The identity
+grants no pointer fact and emits no machine operation; existing NULL and
+offset checks remain. Two other class members still lack native patch sites.
+Raw: `results/v-entry-null-20261019/`; the adjacent CSVs retain exact input,
+plugin, code and verdict identities. This is a scoped compiler repair, not a
+whole-image admission count or a measured cycle saving.
