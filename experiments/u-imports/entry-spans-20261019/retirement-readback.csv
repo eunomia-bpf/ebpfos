@@ -1,0 +1,9 @@
+check,result,value
+before retirement before normalized cohort,pass,17
+before retirement after normalized cohort,pass,17
+after retirement before normalized cohort,pass,17
+after retirement after normalized cohort,pass,17
+retained input hashes,pass,300
+program and authority pairs,pass,34
+prepared entry pairs,pass,29
+whole-image reader after retirement,pass,3580
