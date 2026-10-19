@@ -115,6 +115,31 @@ remains separate;this entry-class step adds no timing study or policy-benefit
 claim. Next coverage work needs real caller/argument contracts or an entry ABI
 that handles the still-used formals,with verification preserved.
 
-Completed owned build and expanded raw outputs retire after analysis/CSV push.
-The step's own inputs and all raw receipts remain compressed;borrowed SDK/image
-paths are left untouched and remain required for a fresh KVM replay.
+The reporting fix is landed as `fadce2095`;the separate refresh evidence and
+historical-directory correction are landed as `1e423bd43`. The first publication
+reused the earlier register-class report/data directory. That naming mistake
+was corrected by restoring the earlier report and all22 historical CSVs byte
+for byte from its parent commit,and moving this43-name refresh to its own
+`register-refresh` namespace. The17 newly generated core CSVs are the current
+refresh;historical tables are not included in its readback count. Surviving
+earlier raw files and collision-era receipts are retained together in
+`earlier-and-collision-receipts.zip`;that archive does not reconstruct any
+older top-level filename overwritten before the collision was detected.
+
+After both evidence commits were pushed,the inactive own nested build and
+expanded receipts were retired:3,818 regular files,32 symlinks and107,271,782
+logical bytes,including1,736 earlier/collision-directory regular files. These
+are logical removed bytes,not a net disk-space claim. Borrowed SDK/image inputs
+are untouched;the two remaining RT build roots are below3GB each.
+[Retirement](register-refresh-20261019-01-data/retirement.csv).
+
+The raw directory retains `inputs.zip`,`outputs.zip`,the earlier-receipt archive,
+member SHA256/kind manifest `archives.json.gz`,and `retirement.json.gz`.
+All archive CRCs and member hashes pass. Extracting `outputs.zip` to a temporary
+repository-shaped directory and running the command above with `--raw` pointing
+to that extracted run reproduces all17 core CSVs exactly,before and after
+retirement,with zero compiler/KVM invocations. For a new KVM run,restore inputs
+at their repository-relative paths,preserving archived Unix executable modes
+and symlink contents as links;the unchanged borrowed SDK/image paths in the
+recorded commands are also required. Ordinary ZIP extraction suffices for the
+offline output-only readback,not for executable/symlink restoration.

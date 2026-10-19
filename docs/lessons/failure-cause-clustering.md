@@ -415,3 +415,12 @@ The [October18 P bulk-binding diagnostic readback/CSV](../../experiments/p-asm-f
 The [extended October18 checkpoint](../history/wk-runs/wk-current-closures-20261018T2032Z/analysis.md) finds a mandatory-row alias bug:four real narrow-atomic codegen failures use legacy “unsupported LLVM opcode”,while the display searches only “unimplemented opcode” and reports0. Normalize the equivalent codegen labels before clustering;preserve the real diagnostics and separate assembly mechanisms. The four-record opcode-correction.csv and70 host-method results retain the evidence. This changes no compiler/verifier outcome.
 
 The [October19 NULL-guard cause replay](../../experiments/wk-whole-kernel/open-image/wk-open-image-20261019T033119Z/delta/null-guard-normalization-counts.csv) finds seven current source refusals,including three scheduler admission losses,split by the original function name and then clipped at different positions in `undefined pointer requires a defined source operand`. Normalize that exact diagnostic before clipping and recognize the saved clipped labels as the same cause;keep literal-NULL conflicts distinct. All26 cause/5 prefix controls pass. The adjacent per-function before/after CSV and actual immutable prefix retain unchanged compilation,own/load verdicts andinstruction positions;this is a reporting correction,not seven admissions or compiler progress. Raw under the active epoch's `delta/` retains the old reader and frozen input-prefix comparison.
+
+The [October19 runtime preparation refresh](../../experiments/rt-live/register-refresh-20261019-01-analysis.md)
+finds eight real ABI refusals flattened to `emit: 1` despite retained register
+reports. Preserve ABI-selection JSON during cleanup and prefer a specific root
+register/ABI refusal over its generic closure wrapper;never substitute a helper's
+failure for the root. The shared live interface carries the preparation strings
+while retaining the same eligibility refusal and errno. Four KVM boots retain
+43 refused names,one already-linked control and zero new coverage;better failure
+reporting is not an admission gain. Seventeen generated CSVs replay exactly.
