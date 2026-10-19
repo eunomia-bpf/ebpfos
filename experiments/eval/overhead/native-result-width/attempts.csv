@@ -1,0 +1,8 @@
+attempt,arm,errors,windows,passing_windows,active_checks,restored_checks
+pilot,compiled-plain,1,1,0,1,1
+pilot,native-plain,0,1,1,0,0
+diagnostic,compiled-plain,1,1,0,1,1
+fixed-pilot,compiled-observed,0,1,1,1,1
+fixed-pilot,compiled-plain,0,1,1,1,1
+fixed-pilot,native-observed,0,1,1,0,0
+fixed-pilot,native-plain,0,1,1,0,0

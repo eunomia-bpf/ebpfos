@@ -22,6 +22,8 @@
 #include <linux/bpf.h>
 #include <time.h>
 #include <vector>
+#include <string>
+#include <dirent.h>
 
 static int waited(pid_t p) {
  int status = 0; pid_t r;
@@ -174,6 +176,62 @@ static int controls() {
  printf("controls 128 unchanged pipe-max-size writes (%u), readbacks and kernel-log end seeks checked\n", value);
  puts("sysfs 128 same-mode changes; mode, uid and gid checked"); return 0;
 }
+static int sysfs_write(const std::string &path, const char *value) {
+ int fd=open(path.c_str(),O_WRONLY); if(fd<0) return 1;
+ size_t size=strlen(value); ssize_t written=write(fd,value,size); int rc=close(fd);
+ return written!=ssize_t(size) || rc;
+}
+static std::string sysfs_text(const std::string &path) {
+ FILE *f=fopen(path.c_str(),"r"); if(!f) return {};
+ char value[256]{}; bool read=fgets(value,sizeof(value),f); int rc=fclose(f);
+ if(!read || rc) return {};
+ value[strcspn(value,"\n")]=0; return value;
+}
+static std::string sysfs_driver(const std::string &port) {
+ char target[256]{}; ssize_t size=readlink((port+"/driver").c_str(),target,sizeof(target)-1);
+ return size<0?std::string():std::string(target,size);
+}
+static std::vector<std::string> sysfs_input_names(const std::string &port) {
+ std::vector<std::string> names; DIR *d=opendir((port+"/input").c_str()); if(!d) return names;
+ while(auto *entry=readdir(d)) if(!strncmp(entry->d_name,"input",5))
+  names.push_back(sysfs_text(port+"/input/"+entry->d_name+"/name"));
+ closedir(d); return names;
+}
+static int serio() {
+ const std::string base="/sys/bus/serio/devices/"; std::string port,driver;
+ DIR *d=opendir(base.c_str()); if(!d) return 1;
+ while(auto *entry=readdir(d)) {
+  auto path=base+entry->d_name, target=sysfs_driver(path);
+  if(target.size()>=8 && target.substr(target.size()-8)=="/psmouse") {port=path;driver=target;break;}
+ }
+ closedir(d); if(port.empty()) {fputs("no bound PS/2 mouse found\n",stderr);return 1;}
+ auto mode=sysfs_text(port+"/bind_mode"); auto names=sysfs_input_names(port);
+ if((mode!="auto" && mode!="manual") || names.size()!=1 || names[0].empty()) return 1;
+ if(sysfs_write(port+"/bind_mode","manual")) return 1;
+ unsigned errors=0;
+ for(unsigned i=0;i<8 && !errors;++i) {
+  int disconnected=sysfs_write(port+"/drvctl","none"); errors+=disconnected;
+  auto detached_driver=sysfs_driver(port); auto detached_names=sysfs_input_names(port);
+  if(!detached_driver.empty() || !detached_names.empty()) ++errors;
+  int rc=sysfs_write(port+"/drvctl","psmouse"); errors+=rc;
+  auto actual_driver=sysfs_driver(port); auto actual_names=sysfs_input_names(port);
+  if(actual_driver!=driver || actual_names!=names) ++errors;
+  if(errors) {
+   fprintf(stderr,"serio cycle %u: disconnect=%d detached_driver=%s detached_inputs=%zu bind=%d driver=%s expected_driver=%s inputs=%zu expected_inputs=%zu\n",
+    i,disconnected,detached_driver.c_str(),detached_names.size(),rc,actual_driver.c_str(),driver.c_str(),actual_names.size(),names.size());
+   for(auto &name:actual_names) fprintf(stderr,"actual input name: %s\n",name.c_str());
+   for(auto &name:names) fprintf(stderr,"expected input name: %s\n",name.c_str());
+  }
+ }
+ // Restore the original driver and automatic-binding mode even after a failed check.
+ if(sysfs_driver(port)!=driver) errors+=sysfs_write(port+"/drvctl","psmouse");
+ errors+=sysfs_write(port+"/bind_mode",mode.c_str());
+ if(sysfs_driver(port)!=driver || sysfs_text(port+"/bind_mode")!=mode ||
+    sysfs_input_names(port)!=names) ++errors;
+ if(errors) return 1;
+ puts("serio 8 PS/2 mouse disconnect/bind cycles; driver, input name and final mode checked");
+ return files() || pipes() || processes();
+}
 static int percpu() {
  long cpus = sysconf(_SC_NPROCESSORS_CONF);
  if (cpus <= 0 || cpus > 4096) return 1;
@@ -310,6 +368,7 @@ int main(int argc, char **argv) {
  if (!strcmp(argv[1], "devices")) return devices();
  if (!strcmp(argv[1], "perf")) return perf();
  if (!strcmp(argv[1], "controls")) return controls();
+ if (!strcmp(argv[1], "serio")) return serio();
  if (!strcmp(argv[1], "percpu")) return percpu();
  if (!strcmp(argv[1], "timers")) return timers();
  if (!strcmp(argv[1], "jit")) return jit();

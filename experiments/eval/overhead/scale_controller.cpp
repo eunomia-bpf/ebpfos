@@ -155,6 +155,7 @@ int main(int argc, char **argv) {
   {"syscalls", "/scale-workload syscalls"}, {"devices", "/scale-workload devices"}, {"perf", "/scale-workload perf"},
   {"jit", "/scale-workload jit"}, {"balance", "/scale-workload balance"}};
  if (const char *job = getenv("SCALE_ONLY_JOB")) work = {{job, std::string("/scale-workload ")+job}};
+ if (const char *job = getenv("SCALE_EXTRA_JOB")) work.push_back({job, std::string("/scale-workload ")+job});
  unsigned sequence = 0;
  unsigned rounds = getenv("SCALE_ROUNDS") ? strtoul(getenv("SCALE_ROUNDS"), nullptr, 10) : 5;
  for (unsigned round = 0; round < rounds; ++round) for (auto &job : work) {

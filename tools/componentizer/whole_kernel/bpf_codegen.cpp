@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "bpf_spill_layout.h"
+#include "native_scalar_results.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/CodeGen/MachineModuleInfo.h"
 #include "llvm/CodeGen/Passes.h"
@@ -43,6 +44,7 @@ int main(int argc,char **argv) {
  if(!Triple(module->getTargetTriple()).isBPF() || module->getDataLayout()!=machine->createDataLayout()) {
   errs()<<"BPF codegen requires the lowered target and data layout\n";return 4;
  }
+ ebpfos::normalizeNativeScalarResults(*module);
  std::error_code ec;raw_fd_ostream output(outputPath,ec,sys::fs::OF_None);
  if(ec){errs()<<ec.message()<<'\n';return 5;}
  legacy::PassManager passes;passes.add(createTargetTransformInfoWrapperPass(machine->getTargetIRAnalysis()));

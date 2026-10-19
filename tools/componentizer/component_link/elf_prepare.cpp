@@ -9,6 +9,7 @@
 #include "../idioms/finite_effect_loops.h"
 #include "../idioms/binary_call_results.h"
 #include "../idioms/atomic_success_branches.h"
+#include "../whole_kernel/native_scalar_results.h"
 #include "llvm/Transforms/InstCombine/InstCombine.h"
 #include "llvm/Transforms/Scalar/SimplifyCFG.h"
 #include "llvm/IR/Module.h"
@@ -120,6 +121,7 @@ struct ElfPrepare : llvm::PassInfoMixin<ElfPrepare> {
   changed |= ebpfos::lowerBinaryCallResults(module)!=0;
   changed |= ebpfos::lowerAtomicSuccessBranches(module)!=0;
   changed |= component_link::lowerCodeAddressArguments(module)!=0;
+  changed |= ebpfos::normalizeNativeScalarResults(module)!=0;
   for (auto &function : module) {
    // BPF calls have no exception-unwind ABI. New compiler-generated C
    // helpers can lack nounwind and otherwise produce native .eh_frame even

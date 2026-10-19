@@ -1,0 +1,3 @@
+repeat,arm,function,entries,exits,selected,completed,overwritten,unpaired,migrated,read_failed,omitted,retained
+repeat-00,compiled-observed,kernfs_activate_one,232,232,59,59,0,0,0,0,0,59
+repeat-00,native-observed,kernfs_activate_one,232,232,54,54,0,0,0,0,0,54

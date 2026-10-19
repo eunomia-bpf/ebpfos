@@ -28,7 +28,8 @@ def main():
     p.add_argument('--repeat', type=int, default=2)
     p.add_argument('--fixed-addresses', action='store_true', help='disable ASLR in workload children equally in both arms')
     p.add_argument('--domain', choices=['native-entry', 'task'], default='native-entry')
-    p.add_argument('--only-job', choices=['files','pipes','processes','memory','syscalls','devices','perf','controls','percpu','timers','jit','jitpack','balance'])
+    p.add_argument('--only-job', choices=['files','pipes','processes','memory','syscalls','devices','perf','controls','serio','percpu','timers','jit','jitpack','balance'])
+    p.add_argument('--extra-job', choices=['controls','serio','percpu','timers','jitpack'], help='append a focused job to the ordinary workload suite')
     p.add_argument('--arm', action='append', choices=['native-plain', 'compiled-plain', 'native-observed', 'compiled-observed'])
     a = p.parse_args()
     for name, value in vars(a).items():
@@ -116,7 +117,8 @@ def main():
             if (out/arm/'summary.json.gz').is_file(): raise ValueError('refuse overwriting an executed guest: '+str(out/arm))
             launch = ('/bin/busybox --install -s /bin\nmkdir -p /tmp /dev/pts\n/bin/busybox mount -t devpts devpts /dev/pts\n'
                 f'SCALE_ROUNDS={a.rounds} '+('SCALE_FIXED_ADDRESSES=1 ' if a.fixed_addresses else '')+
-                (f'SCALE_ONLY_JOB={a.only_job} ' if a.only_job else '')+f'/bin/busybox taskset -c 0 /controller {mode} {observation}'
+                (f'SCALE_ONLY_JOB={a.only_job} ' if a.only_job else '')+
+                (f'SCALE_EXTRA_JOB={a.extra_job} ' if a.extra_job else '')+f'/bin/busybox taskset -c 0 /controller {mode} {observation}'
                 ' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n')
             packed(out/(arm+'-launch.sh.gz'), launch.encode())
             guest(a.work/f'repeat-{repeat:02d}', out, a.image, files, launch, arm,
