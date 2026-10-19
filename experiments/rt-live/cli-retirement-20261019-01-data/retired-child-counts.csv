@@ -1,0 +1,5 @@
+group,role,version,pid,calls,scope
+0,old,1,77,37,"whole child lifetime,including loader;not phase-specific call counts"
+0,new,2,79,36,"whole child lifetime,including loader;not phase-specific call counts"
+1,old,1,76,37,"whole child lifetime,including loader;not phase-specific call counts"
+1,new,2,78,36,"whole child lifetime,including loader;not phase-specific call counts"

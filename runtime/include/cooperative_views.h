@@ -79,6 +79,22 @@ static inline int rt_cooperative_begin(struct rt_cooperative_views *state,unsign
  if(index>=state->count)return -EINVAL;
  return rt_task_view_trial_begin(&state->owner,state->manager,state->descriptors[index]);
 }
+/* Retire an offered capability, not a task selection. Selected/current and
+ * previous-trial pins are independent duplicates, and forked tasks hold their
+ * own kernel view leases. They remain valid until normal restoration/drain.
+ * Keep the slot as an invalid tombstone: reusing its index must not silently
+ * select native (-1), including after a failed close. Aliased offered slots
+ * share one fd; only the last retires it. No component-call work is added. */
+static inline int rt_cooperative_retire(struct rt_cooperative_views *state,unsigned index)
+{
+ int error=rt_task_view_owner_check(&state->owner);if(error)return error;
+ if(index>=state->count)return -EINVAL;
+ int descriptor=state->descriptors[index];if(descriptor < -1)return -EBADF;
+ state->descriptors[index]=-2;
+ if(descriptor < 0)return 0;
+ for(unsigned i=0;i<state->count;++i)if(state->descriptors[i]==descriptor)return 0;
+ return close(descriptor)?-errno:0;
+}
 static inline int rt_cooperative_finish(struct rt_cooperative_views *state,int keep)
 {return rt_task_view_trial_finish(&state->owner,state->manager,keep);}
 /* Recover an unacknowledged begin/rollback/close with a fresh cold transport.

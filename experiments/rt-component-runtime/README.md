@@ -3289,3 +3289,12 @@ the common producer journals roll back after descendant drain. See the
 beat the declared uniform catalogue by7.05%/7.35% median with all losing tails
 retained. Existing real entries1/new names0; per-call cost and independent
 compiled mutable-algorithm PoC6 remain unaccepted.
+
+`rt_cooperative_retire(&views, index)` drops an offered capability on the cold
+path while independently pinned current/trial/previous selections remain valid.
+Retired indices return EBADF; duplicate offered slots share their fd until the
+last retires it. Task leases inherited by fork/exec children remain their own.
+The existing SQLite plan's `--sqlite-cli PATH --retire-views` checks this through
+the same shared runner: owners retire both offers, roll back and close while
+their packaged children continue querying under different versions, then drain.
+[Evidence and limits](../rt-live/cli-retirement-20261019-01-analysis.md).

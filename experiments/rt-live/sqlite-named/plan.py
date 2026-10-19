@@ -11,6 +11,7 @@ def main():
     parser.add_argument('--blocks',type=int,choices=[1,32],default=32)
     parser.add_argument('--worker-threads',action='store_true')
     parser.add_argument('--recover-views',action='store_true')
+    parser.add_argument('--retire-views',action='store_true',help='retire offered slots while fork/exec CLI children retain their selected versions')
     parser.add_argument('--sqlite-cli',type=Path,help='unchanged packaged sqlite3 executable; fork/exec from each selected process-group owner')
     args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True)
     files={'controller':str(args.controller.resolve()),'manager.o':str(args.manager.resolve()),'task-manager.o':str(args.task_manager.resolve()),'sqlite-app':str(args.application.resolve()),'shared.db':str(args.database.resolve())}
@@ -19,6 +20,9 @@ def main():
     commands=[dict(op='link',functions=[name],catalog=str(args.original.resolve()),require_all=True),dict(op='link',functions=[name],catalog=str(args.eager.resolve()),require_all=True),dict(op='exec',argv=['/sqlite-app',str(args.blocks)],inherit_views=[0,1,2],stdout='/output/workload.stdout'),dict(op='rollback'),dict(op='rollback')]
     if args.worker_threads:commands[2]['argv'].append('--worker-threads')
     if args.recover_views:commands[2]['argv'].append('--recover-views')
+    if args.retire_views:
+        if not args.sqlite_cli:parser.error('--retire-views needs --sqlite-cli')
+        commands[2]['argv'].append('--retire-views')
     if args.sqlite_cli:
         if args.worker_threads:parser.error('--sqlite-cli needs single-threaded process-group owners')
         commands[2]['argv'].append('--sqlite-cli')
@@ -34,11 +38,12 @@ def main():
     checks.extend(dict(arm=arm,file=f'checks-{g}.csv',equals=dict(errors=0))for arm in ['native','compiled']for g in range(2))
     if args.worker_threads:checks.extend(dict(arm=arm,file=f'leaders-{g}.csv',equals=dict(errors=0,calls=8))for arm in ['native','compiled']for g in range(2))
     if args.recover_views:checks.extend(dict(arm=arm,file=f'recovery-{g}.csv',equals=dict(errors=0))for arm in ['native','compiled']for g in range(2))
+    if args.retire_views:checks.extend(dict(arm=arm,file=f'retirement-{g}.csv',equals=dict(errors=0))for arm in ['native','compiled']for g in range(2))
     tables=[dict(file=f'applications-{g}.csv',columns=['block','cell','sequence','group','units','queries','checksum','errors'])for g in range(2)]
     comparisons=[dict(native='workload.stdout',compiled='workload.stdout')]
     comparisons.extend(dict(native=name,compiled=name)for name in ['database-before.sha256','database-after.sha256'])
     comparisons.append(dict(native='database-before.sha256',compiled='database-after.sha256'))
-    plan=dict(image=str(args.image.resolve()),controller='controller',manager='manager.o',task_manager='task-manager.o',files=files,sessions=[session],native=f'/sqlite-app {args.blocks}'+(' --worker-threads'if args.worker_threads else'')+(' --recover-views'if args.recover_views else'')+(' --sqlite-cli'if args.sqlite_cli else'')+' > /output/workload.stdout\n',compare=comparisons,table_checks=checks,compare_tables=tables,memory_mib=4096,timeout_seconds=600,policy_oracle='Separate native Linux performs the same SQLite queries and mapping/error checks. MAP_POPULATE intentionally changes residency/resource work; equal application outputs are not unchanged-argument resource equivalence.')
+    plan=dict(image=str(args.image.resolve()),controller='controller',manager='manager.o',task_manager='task-manager.o',files=files,sessions=[session],native=f'/sqlite-app {args.blocks}'+(' --worker-threads'if args.worker_threads else'')+(' --recover-views'if args.recover_views else'')+(' --sqlite-cli'if args.sqlite_cli else'')+(' --retire-views'if args.retire_views else'')+' > /output/workload.stdout\n',compare=comparisons,table_checks=checks,compare_tables=tables,memory_mib=4096,timeout_seconds=600,policy_oracle='Separate native Linux performs the same SQLite queries and mapping/error checks. MAP_POPULATE intentionally changes residency/resource work; equal application outputs are not unchanged-argument resource equivalence.')
     (args.out/'plan.json').write_text(json.dumps(plan,indent=2));print(args.out/'plan.json')
 
 if __name__=='__main__':main()

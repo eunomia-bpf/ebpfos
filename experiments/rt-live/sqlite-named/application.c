@@ -23,6 +23,7 @@ struct channel {int command[2],start[2],report[2];};
 static pthread_barrier_t *worker_boundary;
 static int recover_views;
 static int sqlite_cli;
+static int retire_views;
 static int boundary(void){int rc=pthread_barrier_wait(worker_boundary);return rc&&rc!=PTHREAD_BARRIER_SERIAL_THREAD;}
 static uint64_t now(void){struct timespec t;if(clock_gettime(CLOCK_MONOTONIC_RAW,&t))_exit(80);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
 static int token(int fd,char value){ssize_t n;do{n=write(fd,&value,1);}while(n<0&&errno==EINTR);return n!=1;}
@@ -60,15 +61,16 @@ static int cli_script(unsigned group,unsigned units,char *path,size_t length){
  }
  return fclose(script)!=0;
 }
+static pid_t cli_start(int input,int output[2]){
+ pid_t child=fork();if(child)return child;
+ if(dup2(input,0)<0||dup2(output[1],1)<0)_exit(126);
+ close(input);close(output[0]);close(output[1]);
+ execl("/ld.so","/ld.so","--library-path","/","/sqlite3","-batch",NULL);_exit(127);
+}
 static int cli_batch(unsigned group,unsigned units,struct sample *result){
  char path[128];snprintf(path,sizeof(path),"/tmp/sqlite-%u-%u.sql",group,units);
  int input=open(path,O_RDONLY|O_CLOEXEC),output[2];if(input<0||pipe2(output,O_CLOEXEC))return 1;
- pid_t child=fork();if(child<0){close(input);close(output[0]);close(output[1]);return 1;}
- if(!child){
-  if(dup2(input,0)<0||dup2(output[1],1)<0)_exit(126);
-  close(input);close(output[0]);close(output[1]);
-  execl("/ld.so","/ld.so","--library-path","/","/sqlite3","-batch",NULL);_exit(127);
- }
+ pid_t child=cli_start(input,output);if(child<0){close(input);close(output[0]);close(output[1]);return 1;}
  close(input);close(output[1]);FILE *stream=fdopen(output[0],"r");int errors=!stream;
  if(stream){
   char *line=NULL;size_t capacity=0;
@@ -85,6 +87,61 @@ static int cli_batch(unsigned group,unsigned units,struct sample *result){
   errors+=extra||ferror(stream);free(line);errors+=fclose(stream)!=0;
  }else close(output[0]);
  int status=0;errors+=waitpid(child,&status,0)!=child||status!=0;return errors;
+}
+struct held_cli {pid_t pid;FILE *input,*output;};
+static int cli_hold(struct held_cli *client){
+ int input[2],output[2];if(pipe2(input,O_CLOEXEC)||pipe2(output,O_CLOEXEC))return 1;
+ client->pid=cli_start(input[0],output);if(client->pid<0)return 1;
+ close(input[0]);close(output[1]);
+ client->input=fdopen(input[1],"w");client->output=fdopen(output[0],"r");
+ return !client->input||!client->output;
+}
+static int cli_submit(struct held_cli *client){
+ if(fputs(".bail on\n.open --readonly 'file:/shared.db?immutable=1&vfs=unix-none'\nPRAGMA cache_size=-64;\nPRAGMA mmap_size=1073741824;\nSELECT v FROM data WHERE id=37;\n",client->input)<0)return 1;
+ return fflush(client->input)!=0;
+}
+static int cli_reply(struct held_cli *client){
+ char *line=NULL;size_t capacity=0;int bad=getline(&line,&capacity,client->output)<0||strcmp(line,"1073741824\n");
+ if(!bad)bad=getline(&line,&capacity,client->output)<0||strcmp(line,"632\n");free(line);return bad;
+}
+static int cli_end(struct held_cli *client){
+ int errors=fclose(client->input)!=0,status=0;char byte;
+ errors+=fread(&byte,1,1,client->output)!=0||ferror(client->output);errors+=fclose(client->output)!=0;
+ errors+=waitpid(client->pid,&status,0)!=client->pid||status!=0;return errors;
+}
+/* Cold capability retirement while ordinary fork/exec children retain their
+ * independently inherited task selections. No child uses the copied owner. */
+static int retirement_controls(unsigned group,int backing,struct rt_cooperative_views *views,int compiled){
+ char path[128];snprintf(path,sizeof(path),"/output/retirement-%u.csv",group);FILE *out=fopen(path,"w");if(!out)return 97;
+ fprintf(out,"group,check,rc,expected,child_pid,version,errors\n");int errors=0;
+#define RETIRE_CHECK(label,expr,wanted,valid,pid,version) do{int rt_rc=(expr),rt_wanted=(wanted),rt_bad=rt_rc!=rt_wanted||!(valid);fprintf(out,"%u,%s,%d,%d,%d,%d,%d\n",group,label,rt_rc,rt_wanted,(int)(pid),compiled?(version):0,rt_bad);fflush(out);errors+=rt_bad;}while(0)
+ if(choose(views,1,compiled))return 97;
+ unsigned char expected[4096];if(pread(backing,expected,sizeof(expected),4096)!=sizeof(expected))return 97;
+ void *alias=mmap(NULL,sizeof(expected),PROT_READ,MAP_SHARED,backing,4096);sqlite3 *db=open_database(backing);uint64_t sum=0;
+ if(alias==MAP_FAILED||!db)return 97;
+ struct held_cli old={},incoming={};if(cli_hold(&old))return 97;
+ RETIRE_CHECK("old-child-before-retire",cli_submit(&old)||cli_reply(&old),0,1,old.pid,1);
+ int offered=compiled?views->descriptors[1]:-1,previous=compiled?views->owner.current:-1;
+ RETIRE_CHECK("retire-selected-offer",compiled?rt_cooperative_retire(views,1):0,0,!compiled||(views->descriptors[1]==-2&&fcntl(offered,F_GETFD)==-1&&fcntl(previous,F_GETFD)>=0),old.pid,1);
+ RETIRE_CHECK("retired-index-refuses",compiled?rt_cooperative_begin(views,1):0,compiled?-EBADF:0,!compiled||(!views->owner.active&&views->owner.current==previous),old.pid,1);
+ RETIRE_CHECK("incoming-trial",compiled?rt_cooperative_begin(views,2):0,0,!compiled||(views->owner.active&&views->owner.published&&views->owner.previous==previous),0,2);
+ int current=compiled?views->owner.current:-1;offered=compiled?views->descriptors[2]:-1;
+ RETIRE_CHECK("retire-trial-offer",compiled?rt_cooperative_retire(views,2):0,0,!compiled||(views->descriptors[2]==-2&&fcntl(offered,F_GETFD)==-1&&fcntl(previous,F_GETFD)>=0&&fcntl(current,F_GETFD)>=0),0,2);
+ if(cli_hold(&incoming))return 97;
+ int submitted=cli_submit(&old)||cli_submit(&incoming);
+ RETIRE_CHECK("old-child-during-new-trial",submitted||cli_reply(&old),0,1,old.pid,1);
+ RETIRE_CHECK("new-child-during-trial",cli_reply(&incoming),0,1,incoming.pid,2);
+ RETIRE_CHECK("rollback-after-offer-retirement",compiled?rt_cooperative_finish(views,0):0,0,!compiled||(!views->owner.active&&views->owner.current==previous&&fcntl(previous,F_GETFD)>=0&&fcntl(current,F_GETFD)==-1),0,1);
+ RETIRE_CHECK("retired-incoming-refuses",compiled?rt_cooperative_begin(views,2):0,compiled?-EBADF:0,!compiled||!views->owner.active,0,1);
+ RETIRE_CHECK("owner-native",compiled?choose(views,0,1):0,0,!compiled||(views->owner.current==-1&&fcntl(previous,F_GETFD)==-1),0,0);
+ RETIRE_CHECK("owner-close-with-live-children",compiled?rt_cooperative_close(views):0,0,!compiled||(!views->owner.initialized&&!views->manager&&!views->descriptors),0,0);
+ RETIRE_CHECK("old-child-after-owner-close",cli_submit(&old)||cli_reply(&old),0,1,old.pid,1);
+ RETIRE_CHECK("new-child-after-owner-close",cli_submit(&incoming)||cli_reply(&incoming),0,1,incoming.pid,2);
+ RETIRE_CHECK("original-live-objects",query(db,group,37,&sum),0,!memcmp(alias,expected,sizeof(expected)),0,0);
+ RETIRE_CHECK("old-child-drained",cli_end(&old),0,1,old.pid,1);
+ RETIRE_CHECK("new-child-drained",cli_end(&incoming),0,1,incoming.pid,2);
+ errors+=sqlite3_close(db)!=SQLITE_OK;errors+=munmap(alias,sizeof(expected))!=0;fclose(out);return errors;
+#undef RETIRE_CHECK
 }
 static struct sample application(unsigned group,unsigned units,int fd){
  struct sample result={};struct rusage before,after;if(getrusage(RUSAGE_SELF,&before))_exit(81);
@@ -177,6 +234,7 @@ static int worker(unsigned group,int backing,struct shared *state,struct channel
   fprintf(out,"%u,%s,%u,%u,%d,%d,%u,%u,%u,%llu,%llu,%llu,%ld,%d,%u,%ld\n",block,cells[cell],state->sequence,group,getpid(),getpgrp(),compiled?version:0,units,result.queries,(unsigned long long)result.begin,(unsigned long long)result.end,(unsigned long long)result.checksum,result.faults,result.cpu,result.errors,syscall(SYS_gettid));fflush(out);errors+=result.errors;
   if(token(channel->report[1],'D'))return 92;
  }
+ if(retire_views&&(errors+=retirement_controls(group,backing,&views,compiled)))return 97;
  if(compiled&&rt_cooperative_close(&views))return 93;fclose(out);close(backing);return errors;
 }
 struct thread_work {unsigned group;int backing;struct shared *state;struct channel *channels;int compiled;};
@@ -199,9 +257,10 @@ static int threaded_worker(unsigned group,int backing,struct shared *state,struc
  fclose(out);pthread_barrier_destroy(&barrier);worker_boundary=NULL;return errors;
 }
 int main(int argc,char **argv){
- if(argc<2||argc>5)return 2;int worker_threads=0;
- for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else if(!strcmp(argv[i],"--sqlite-cli"))sqlite_cli=1;else return 2;}
+ if(argc<2||argc>6)return 2;int worker_threads=0;
+ for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else if(!strcmp(argv[i],"--sqlite-cli"))sqlite_cli=1;else if(!strcmp(argv[i],"--retire-views"))retire_views=1;else return 2;}
  if(sqlite_cli&&worker_threads)return 2; /* fork/exec from a single-threaded owner */
+ if(retire_views&&!sqlite_cli)return 2;
  unsigned blocks=strtoul(argv[1],NULL,10);if(!blocks||blocks>32)return 2;
  int compiled=getenv("RT_WORKLOAD_VIEW_FDS")!=NULL;struct rt_cooperative_views root={};
  if(compiled&&rt_cooperative_open(&root,"/task-manager.o"))return 3;

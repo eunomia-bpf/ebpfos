@@ -10,7 +10,9 @@ from analyze import table,bootstrap
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--observed-only',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
- runs=['observed']if a.observed_only else['observed','priced-1','priced-2'];pairs=[];applications=[];checks=[];objects=[];diffs=[];clocks=[];inputs=[]
+ runs=['observed']if a.observed_only else['observed','priced-1','priced-2'];pairs=[];applications=[];checks=[];objects=[];diffs=[];clocks=[];inputs=[];retirement=[]
+ observed_plan=json.loads(gzip.decompress((a.raw/'observed/plan.json.gz').read_bytes()))
+ retiring='--retire-views'in observed_plan['native']
  for run in runs:
   root=a.raw/run;plan=json.loads(gzip.decompress((root/'plan.json.gz').read_bytes()));check_plan(plan,root)
   assert ('observer.o'in plan['files'])==(run=='observed') and '--sqlite-cli'in plan['native']
@@ -35,6 +37,14 @@ def main():
      assert int(r['version'])==(version if arm=='compiled'else 0)
      applications.append(dict(run=run,arm=arm,**r))
     control=table(root,arm,f'checks-{group}.csv');assert len(control)==16 and all(r['errors']=='0'for r in control);checks.extend(dict(run=run,arm=arm,**r)for r in control)
+    if retiring:
+     controls=table(root,arm,f'retirement-{group}.csv');assert len(controls)==16
+     assert len({r['check']for r in controls})==16
+     for r in controls:
+      wanted=-9 if arm=='compiled'and r['check']in ['retired-index-refuses','retired-incoming-refuses']else 0
+      assert int(r['rc'])==int(r['expected'])==wanted and r['errors']=='0'and int(r['group'])==group
+      assert int(r['version'])in ([0]if arm=='native'else[0,1,2])
+      retirement.append(dict(run=run,arm=arm,**r))
     obj=table(root,arm,f'object-{group}.csv');assert len(obj)==1 and obj[0]['access']=='0'and obj[0]['bytes']=='67268608'
     ids.add((obj[0]['device'],obj[0]['inode']));objects.extend(dict(run=run,arm=arm,**r)for r in obj)
    assert len(ids)==1 and groups[0][0]['pid']!=groups[1][0]['pid']
@@ -53,9 +63,19 @@ def main():
   group=workers.get(parents.get(r['tgid'],''))
   kind='CLI descendant including dynamic loader'if group is not None else'worker diagnostics'if r['tgid']in workers else'root setup'
   calls.append(dict(kind=kind,group=group if group is not None else workers.get(r['tgid'],''),**r))
- cli=[r for r in calls if r['kind'].startswith('CLI')];assert len(cli)==8
+ cli=[r for r in calls if r['kind'].startswith('CLI')];assert len(cli)==(12 if retiring else 8)
  assert {(r['group'],r['version'])for r in cli}=={(g,v)for g in ['0','1']for v in ['1','2']}
  assert sum(int(r['calls'])for r in calls)==metrics['positive_compiled_calls']
+ retired_children=[]
+ if retiring:
+  for group in ['0','1']:
+   records={r['check']:r for r in retirement if r['arm']=='compiled'and r['group']==group}
+   for prefix,version in [('old','1'),('new','2')]:
+    pid=records[prefix+'-child-after-owner-close']['child_pid']
+    assert records[prefix+'-child-drained']['child_pid']==pid
+    observed=[r for r in cli if r['tgid']==pid]
+    assert len(observed)==1 and observed[0]['group']==group and observed[0]['version']==version and int(observed[0]['calls'])>0
+    retired_children.append(dict(group=group,role=prefix,version=version,pid=pid,calls=int(observed[0]['calls']),scope='whole child lifetime,including loader;not phase-specific call counts'))
  comparisons=[];summaries=[];distributions=[]
  for run in runs:
   for arm in ['native','compiled']:
@@ -75,6 +95,9 @@ def main():
    m=statistics.median(int(r['makespan_ns'])for r in mixed);b=statistics.median(int(r['makespan_ns'])for r in baseline)
    comparisons.append(dict(run=run,uniform=uniform,matched_blocks=32,mixed_median_ns=m,uniform_median_ns=b,gain_percent=100*(1-m/b),paired_ratio_median=statistics.median(ratios),paired_bootstrap_low=low,paired_bootstrap_high=high,paired_wins=sum(v<1 for v in ratios),worst_paired_ratio=max(ratios),median_win=m<b,interval_below_parity=high<1))
  summary=dict(KVM_boots=2*len(runs),measured_CLI_batches=len(applications),checked_SQL_queries=sum(int(r['queries'])for r in applications),compatibility_checks=len(checks),stdout_hash_comparisons=len(diffs),nonoverlapping_pairs=sum(int(r['overlap_ns'])<=0 for r in pairs),compiled_calls=metrics['positive_compiled_calls'],CLI_descendant_calls=sum(int(r['calls'])for r in cli),new_linked_names=0,independent_mutable_algorithms='unaccepted',per_call_cost='unmeasured',all_uniform_medians_beaten=bool(comparisons)and all(r['median_win']for r in comparisons),all_paired_intervals_below_parity=bool(comparisons)and all(r['interval_below_parity']for r in comparisons))
+ if retiring:
+  summary.update(retirement_checks=len(retirement),actual_retired_offers=4,rollbacks_after_retirement=2,live_CLI_tasks_after_owner_close=len(retired_children),extra_held_CLI_queries=20)
+  write(a.out/'capability-retirement.csv',retirement);write(a.out/'retired-child-counts.csv',retired_children)
  for name,data in [('applications',applications),('pairs',pairs),('checks',checks),('objects',objects),('differentials',diffs),('clocks',clocks),('entry-attribution',calls),('summary',summaries),('acceptance',[summary]),('inputs',inputs)]:write(a.out/(name+'.csv'),data)
  if comparisons:write(a.out/'comparisons.csv',comparisons)
  if distributions:write(a.out/'application-distributions.csv',distributions)

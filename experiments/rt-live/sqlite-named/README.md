@@ -72,3 +72,11 @@ probe-free pairs. Extract their complete results with
 `--observed-only` extracts the functional pair without benefit credit. This
 read-only mapping policy case does not establish two independent compiled
 mutable allocation algorithms. [Evidence](../sqlite-cli-20261019-01-analysis.md).
+
+Add `--retire-views` to the CLI plan for the cold capability-retirement control.
+Each owner retires its two offered slots, rolls back the pending trial and
+closes its manager while two packaged CLI children retain distinct inherited
+versions. Further queries succeed before both children drain. Retired indices
+refuse EBADF, including for native slots once retired; no index silently becomes
+native. This is not a physical reclamation or arbitrary-stack quiescence claim.
+[Public API/KVM evidence](../cli-retirement-20261019-01-analysis.md).
