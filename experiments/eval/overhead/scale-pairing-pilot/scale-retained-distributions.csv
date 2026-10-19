@@ -1,0 +1,9 @@
+repeat,function,form,context_switched,retained,median_ns,p95_ns,p99_ns,min_ns,max_ns
+repeat-00,__x64_sys_mmap,compiled,0,2,2330.0,2510,2510,2150,2510
+repeat-00,__x64_sys_mmap,native,0,2,2655.0,2930,2930,2380,2930
+repeat-00,arch_align_stack,compiled,0,272,50.0,150,160,20,2900
+repeat-00,arch_align_stack,native,0,272,80.0,130,140,20,220
+repeat-00,irq_enter_rcu,compiled,0,632,150.0,360,980,30,1130
+repeat-00,irq_enter_rcu,native,0,623,150,530,1050,50,1360
+repeat-00,sched_cpu_starting,compiled,0,1,780,780,780,780,780
+repeat-00,sched_cpu_starting,native,0,1,580,580,580,580,580

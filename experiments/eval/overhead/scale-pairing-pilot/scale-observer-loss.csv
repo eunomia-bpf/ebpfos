@@ -1,0 +1,17 @@
+repeat,arm,function,program_id,recursion_misses
+repeat-00,compiled-observed,sched_cpu_starting,30,0
+repeat-00,compiled-observed,sched_cpu_starting,31,0
+repeat-00,compiled-observed,irq_enter_rcu,23,0
+repeat-00,compiled-observed,irq_enter_rcu,24,0
+repeat-00,compiled-observed,arch_align_stack,16,0
+repeat-00,compiled-observed,arch_align_stack,17,0
+repeat-00,compiled-observed,__x64_sys_mmap,9,0
+repeat-00,compiled-observed,__x64_sys_mmap,10,0
+repeat-00,native-observed,sched_cpu_starting,14,0
+repeat-00,native-observed,sched_cpu_starting,15,0
+repeat-00,native-observed,irq_enter_rcu,11,0
+repeat-00,native-observed,irq_enter_rcu,12,0
+repeat-00,native-observed,arch_align_stack,8,0
+repeat-00,native-observed,arch_align_stack,9,0
+repeat-00,native-observed,__x64_sys_mmap,5,0
+repeat-00,native-observed,__x64_sys_mmap,6,0

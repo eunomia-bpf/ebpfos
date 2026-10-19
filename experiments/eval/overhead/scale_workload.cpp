@@ -16,6 +16,8 @@
 #include <cstring>
 #include <cstdlib>
 #include <signal.h>
+#include <termios.h>
+#include <linux/perf_event.h>
 
 static int waited(pid_t p) {
  int status = 0; pid_t r;
@@ -90,8 +92,75 @@ static int syscalls() {
   if (getrusage(RUSAGE_SELF, &ru) || syscall(SYS_getcpu, &cpu, nullptr, nullptr) || cpu >= 4) return 1;
   errno = 0; if (syscall(SYS_fallocate, -1, 0, 0LL, 4096LL) != -1 || errno != EBADF) return 1;
   errno = 0; if (syscall(SYS_readahead, -1, 0LL, 4096) != -1 || errno != EBADF) return 1;
+  if (sched_get_priority_max(SCHED_OTHER) != 0 || sched_get_priority_min(SCHED_OTHER) != 0 ||
+      sched_get_priority_max(SCHED_FIFO) != 99 || sched_get_priority_min(SCHED_FIFO) != 1) { puts("priority range mismatch"); return 1; }
+  errno = 0; long unshare_rc = syscall(SYS_unshare, 0); int unshare_error = errno;
+  if (unshare_rc && !(unshare_rc == -1 && unshare_error == ENOSYS)) { printf("unshare rc=%ld errno=%d\n", unshare_rc, unshare_error); return 1; }
+  errno = 0; long iopl_rc = syscall(SYS_iopl, 4); int iopl_error = errno;
+  if (iopl_rc != -1 || (iopl_error != EINVAL && iopl_error != ENOSYS && iopl_error != EPERM)) { printf("iopl rc=%ld errno=%d\n", iopl_rc, iopl_error); return 1; }
+  errno = 0; long ioperm_rc = syscall(SYS_ioperm, 65536UL, 1UL, 1UL); int ioperm_error = errno;
+  if (ioperm_rc != -1 || (ioperm_error != EINVAL && ioperm_error != ENOSYS && ioperm_error != EPERM)) { printf("ioperm rc=%ld errno=%d\n", ioperm_rc, ioperm_error); return 1; }
+  if (!i) printf("availability unshare=%ld/%d iopl=%ld/%d ioperm=%ld/%d\n", unshare_rc, unshare_error, iopl_rc, iopl_error, ioperm_rc, ioperm_error);
  }
  puts("syscalls 256 credential, signal-zero, CPU and error-path sets; results checked"); return 0;
+}
+static int devices() {
+ unsigned char value = 37, copy = 0;
+ int input = open("/dev/null", O_RDONLY), output = open("/dev/null", O_WRONLY), full = open("/dev/full", O_WRONLY);
+ if (input < 0 || output < 0 || full < 0) return 1;
+ for (unsigned i = 0; i < 256; ++i) {
+  if (read(input, &copy, 1) != 0 || write(output, &value, 1) != 1) return 1;
+  errno = 0; if (write(full, &value, 1) != -1 || errno != ENOSPC) return 1;
+ }
+ close(input); close(output); close(full);
+ int master = open("/dev/ptmx", O_RDWR | O_NOCTTY); if (master < 0) return 1;
+ unsigned number = 0; int locked = 0;
+ if (ioctl(master, TIOCGPTN, &number) || ioctl(master, TIOCSPTLCK, &locked)) return 1;
+ char path[64]; snprintf(path, sizeof(path), "/dev/pts/%u", number);
+ int slave = open(path, O_RDWR | O_NOCTTY); if (slave < 0) return 1;
+ termios modes{}; if (tcgetattr(slave, &modes)) return 1; cfmakeraw(&modes);
+ if (tcsetattr(slave, TCSANOW, &modes)) return 1;
+ for (unsigned i = 0; i < 256; ++i) {
+  value = (i * 11 + 7) & 255;
+  if (write(master, &value, 1) != 1 || read(slave, &copy, 1) != 1 || copy != value ||
+      write(slave, &value, 1) != 1 || read(master, &copy, 1) != 1 || copy != value) return 1;
+ }
+ if (close(slave) || close(master)) return 1;
+ int console = open("/dev/console", O_WRONLY | O_NOCTTY); if (console < 0) return 1;
+ if (write(console, "SCALE_UART_CHECK\n", 17) != 17 || close(console)) return 1;
+ puts("devices 256 null/full and 512 PTY roundtrips; contents, EOF and ENOSPC checked"); return 0;
+}
+static int perf() {
+ unsigned available = 0;
+ for (unsigned i = 0; i < 8; ++i) {
+  perf_event_attr attr{}; attr.size = sizeof(attr); attr.type = PERF_TYPE_SOFTWARE;
+  attr.config = PERF_COUNT_SW_CPU_CLOCK; attr.sample_period = 1000000; attr.disabled = 1; attr.exclude_hv = 1;
+  int fd = syscall(SYS_perf_event_open, &attr, 0, -1, -1, 0UL);
+  if (fd < 0) {
+   if (errno != EACCES && errno != EPERM && errno != ENOSYS && errno != ENODEV && errno != EOPNOTSUPP) return 1;
+   continue;
+  }
+  ++available;
+  if (ioctl(fd, PERF_EVENT_IOC_RESET, 0) || ioctl(fd, PERF_EVENT_IOC_ENABLE, 0)) return 1;
+  for (unsigned j = 0; j < 8192; ++j) if (syscall(SYS_getpid) <= 0) return 1;
+  uint64_t count = 0;
+  if (ioctl(fd, PERF_EVENT_IOC_DISABLE, 0) || read(fd, &count, sizeof(count)) != sizeof(count) || close(fd)) return 1;
+ }
+ printf("perf %u/8 counters opened; valid fd or kernel permission/availability refusal checked\n", available); return 0;
+}
+static int controls() {
+ unsigned value = 0; FILE *source = fopen("/proc/sys/fs/pipe-max-size", "r");
+ if (!source || fscanf(source, "%u", &value) != 1 || !value || fclose(source)) return 1;
+ char text[32]; int length = snprintf(text, sizeof(text), "%u\n", value);
+ for (unsigned i = 0; i < 128; ++i) {
+  int fd = open("/proc/sys/fs/pipe-max-size", O_WRONLY);
+  if (fd < 0 || write(fd, text, length) != length || close(fd)) return 1;
+  source = fopen("/proc/sys/fs/pipe-max-size", "r"); unsigned actual = 0;
+  if (!source || fscanf(source, "%u", &actual) != 1 || actual != value || fclose(source)) return 1;
+  fd = open("/dev/kmsg", O_RDONLY | O_NONBLOCK);
+  if (fd < 0 || lseek(fd, 0, SEEK_END) < 0 || close(fd)) return 1;
+ }
+ printf("controls 128 unchanged pipe-max-size writes (%u), readbacks and kernel-log end seeks checked\n", value); return 0;
 }
 int main(int argc, char **argv) {
  if (argc != 2) return 2;
@@ -100,5 +169,8 @@ int main(int argc, char **argv) {
  if (!strcmp(argv[1], "processes")) return processes();
  if (!strcmp(argv[1], "memory")) return memory();
  if (!strcmp(argv[1], "syscalls")) return syscalls();
+ if (!strcmp(argv[1], "devices")) return devices();
+ if (!strcmp(argv[1], "perf")) return perf();
+ if (!strcmp(argv[1], "controls")) return controls();
  return 2;
 }

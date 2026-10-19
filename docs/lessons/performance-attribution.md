@@ -944,3 +944,32 @@ unknown groups, missing/conflicting parents and cross-session/version claims
 still refuse. Native sibling leaders share the selected workers’ mm but receive
 no compiled hits. This is calling-task selection, not process-wide sibling
 replacement; it adds no component-call routing or new linked name.
+
+
+## RQ2 register values, IRQ pairing and helper work, October 19
+
+The [266-name timing study](../../experiments/eval/overhead/scale-analysis.md)
+first compared entire machine registers for narrow C values and void returns.
+Mask the observer's logical values to native BTF widths and ignore void return
+bits; this does not license changing the compiler's physical register effects.
+The first corrected pilot retains 667 samples across four real KVM boots.
+
+A task/interrupt-context key then loses irq_enter_rcu returns because the
+function itself changes interrupt nesting. A per-task LIFO observation stack
+pairs all 744 native and 732 compiled pilot calls; overflow remains a reported
+lost observation, never a source execution bound. Source context-switch and
+migration distinctions remain explicit. The expanded protocol retains 210850
+samples with real recursion losses; none of its missing names receives zero
+cost or completion credit.
+
+Coarse pointer classes also overstate apparent compiler gaps. push_rt_tasks
+has 120.6-517.81x ratios in two observed copies, yet a separate same-clock
+parent/helper diagnostic sees one-helper-call medians of 130ns in both forms.
+Calls making two to four helper invocations can spend tens/hundreds of
+microseconds in that real native helper; a 201205ns native outlier also has
+149974ns outside its helper interval. Retain the work mixture and unexplained
+time instead of assigning the entire gap to 11-to-35 root instructions or
+subtracting tracing as a production binding price. The diagnostic has 1522
+records and 96 native-equal workload windows, with no observer recursion loss.
+Historical protocols are not pooled into a favorable headline. The complete
+145/266 coverage table keeps unmeasured contexts, entries and input states open.

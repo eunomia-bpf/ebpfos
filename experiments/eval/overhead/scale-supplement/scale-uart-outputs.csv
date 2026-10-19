@@ -1,0 +1,9 @@
+repeat,arm,uart_markers
+repeat-00,compiled-observed,3
+repeat-00,compiled-plain,3
+repeat-00,native-observed,3
+repeat-00,native-plain,3
+repeat-01,compiled-observed,3
+repeat-01,compiled-plain,3
+repeat-01,native-observed,3
+repeat-01,native-plain,3

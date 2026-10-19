@@ -1,0 +1,9 @@
+repeat,arm,function,prepared,load_rc,cold_rc,switch_rc,observer_rc,active
+repeat-00,compiled-observed,__x64_sys_mmap,1,0,0,0,0,1
+repeat-00,compiled-observed,arch_align_stack,1,0,0,0,0,1
+repeat-00,compiled-observed,irq_enter_rcu,1,0,0,0,0,1
+repeat-00,compiled-observed,sched_cpu_starting,1,0,0,0,0,1
+repeat-00,compiled-plain,__x64_sys_mmap,1,0,0,0,0,1
+repeat-00,compiled-plain,arch_align_stack,1,0,0,0,0,1
+repeat-00,compiled-plain,irq_enter_rcu,1,0,0,0,0,1
+repeat-00,compiled-plain,sched_cpu_starting,1,0,0,0,0,1

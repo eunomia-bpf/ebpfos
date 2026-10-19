@@ -77,6 +77,16 @@ class ScaleReadback(unittest.TestCase):
         self.alter('compiled-observed', 'input-classes.csv', lambda r: r[0].update(arg0_mask='255'))
         self.report(False)
 
+    def test_child_time_cannot_exceed_parent(self):
+        relative = 'repeat-00/compiled-observed/call-samples.csv.gz'
+        reader = csv.DictReader(io.StringIO(gzip.decompress((self.raw/relative).read_bytes()).decode()))
+        fields = reader.fieldnames + ['child_calls','child_ns']; values = list(reader)
+        for r in values: r.update(child_calls='0', child_ns='0')
+        values[0].update(child_calls='1', child_ns=str(int(values[0]['ns'])+1))
+        out = io.StringIO(); writer = csv.DictWriter(out, fields); writer.writeheader(); writer.writerows(values)
+        self.replace(relative, out.getvalue().encode())
+        self.report(False)
+
     def test_zero_samples_never_means_zero_cost(self):
         self.alter('compiled-observed', 'call-samples.csv', lambda r: r.clear())
         self.alter('compiled-observed', 'sample-counts.csv', lambda r: [x.update(retained='0') for x in r])

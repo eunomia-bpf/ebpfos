@@ -1,0 +1,267 @@
+function,module,status,active,native_retained,compiled_retained,matched_classes,native_class_median_ns,compiled_class_median_ns,delta_ns,ratio,pointer_mask
+__do_softirq,kernel,not active on this image,0,0,0,0,,,,,0
+__file_ref_put,fs,not active on this image,0,0,0,0,,,,,1
+__finish_swait,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+__flush_tlb_all,arch/x86/mm,no completed compiled sample,1,0,0,0,,,,,0
+__kernfs_setattr,fs/kernfs,not active on this image,0,0,0,0,,,,,3
+__kthread_bind_mask,kernel,not active on this image,0,0,0,0,,,,,3
+__local_bh_enable_ip,kernel,no completed compiled sample,1,0,0,0,,,,,0
+__remove_shared_vm_struct,mm,not active on this image,0,0,0,0,,,,,3
+__set_cpus_allowed_ptr,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+__sysvec_call_function_single,arch/x86/kernel,no completed compiled sample,1,0,0,0,,,,,1
+__try_to_del_timer_sync,kernel/time,no completed compiled sample,1,0,0,0,,,,,1
+__vma_link_file,mm,not active on this image,0,0,0,0,,,,,3
+__x64_sys_arch_prctl,arch/x86/kernel,no completed compiled sample,1,0,0,0,,,,,1
+__x64_sys_dup3,fs,not active on this image,0,0,0,0,,,,,1
+__x64_sys_exit,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_exit_group,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_fallocate,fs,not active on this image,0,0,0,0,,,,,1
+__x64_sys_fchown,fs,not active on this image,0,0,0,0,,,,,1
+__x64_sys_fdatasync,fs,not active on this image,0,0,0,0,,,,,1
+__x64_sys_fsync,fs,not active on this image,0,0,0,0,,,,,1
+__x64_sys_ftruncate,fs,not active on this image,0,0,0,0,,,,,1
+__x64_sys_getcpu,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_getegid,kernel,not active on this image,0,0,0,0,,,,,0
+__x64_sys_geteuid,kernel,not active on this image,0,0,0,0,,,,,0
+__x64_sys_getgid,kernel,not active on this image,0,0,0,0,,,,,0
+__x64_sys_getgroups,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_getresgid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_getresuid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_getuid,kernel,not active on this image,0,0,0,0,,,,,0
+__x64_sys_ioperm,arch/x86/kernel,no completed compiled sample,1,0,0,0,,,,,1
+__x64_sys_iopl,arch/x86/kernel,no completed compiled sample,1,0,0,0,,,,,1
+__x64_sys_mlock,mm,not active on this image,0,0,0,0,,,,,1
+__x64_sys_mlock2,mm,not active on this image,0,0,0,0,,,,,1
+__x64_sys_mmap,arch/x86,no completed compiled sample,1,0,0,0,,,,,1
+__x64_sys_mprotect,mm,not active on this image,0,0,0,0,,,,,1
+__x64_sys_mseal,mm,not active on this image,0,0,0,0,,,,,1
+__x64_sys_munmap,mm,not active on this image,0,0,0,0,,,,,1
+__x64_sys_pause,kernel,not active on this image,0,0,0,0,,,,,0
+__x64_sys_personality,kernel,no completed compiled sample,1,0,0,0,,,,,1
+__x64_sys_pkey_mprotect,mm,not active on this image,0,0,0,0,,,,,1
+__x64_sys_readahead,mm,not active on this image,0,0,0,0,,,,,1
+__x64_sys_restart_syscall,kernel,not active on this image,0,0,0,0,,,,,0
+__x64_sys_rseq,kernel,no completed compiled sample,1,0,0,0,,,,,1
+__x64_sys_rt_sigsuspend,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_sched_get_priority_max,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+__x64_sys_sched_get_priority_min,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+__x64_sys_sched_getscheduler,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+__x64_sys_setfsgid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_setfsuid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_setgid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_setregid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_setresgid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_setresuid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_setreuid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_settimeofday,kernel/time,not active on this image,0,0,0,0,,,,,1
+__x64_sys_setuid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_sync_file_range,fs,not active on this image,0,0,0,0,,,,,1
+__x64_sys_tgkill,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_time,kernel/time,not active on this image,0,0,0,0,,,,,1
+__x64_sys_tkill,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_unshare,kernel,no completed compiled sample,1,0,0,0,,,,,1
+_raw_read_lock,kernel/locking,no completed compiled sample,1,0,0,0,,,,,1
+_raw_read_unlock,kernel/locking,no completed compiled sample,1,0,0,0,,,,,1
+account_process_tick,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+account_system_time,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+activate_task,kernel/sched,not active on this image,0,0,0,0,,,,,3
+add_wait_queue,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+amd_e400_c1e_apic_setup,arch/x86/kernel,not active on this image,0,0,0,0,,,,,0
+apic_ack_irq,arch/x86,no completed compiled sample,1,0,0,0,,,,,1
+arch_align_stack,arch/x86/kernel,no completed compiled sample,1,0,0,0,,,,,0
+arch_cpu_idle,arch/x86/kernel,not active on this image,0,0,0,0,,,,,0
+arch_cpu_idle_exit,kernel/sched,no completed compiled sample,1,0,0,0,,,,,0
+arch_cpu_idle_prepare,kernel/sched,no completed compiled sample,1,0,0,0,,,,,0
+arch_pick_mmap_layout,arch/x86/mm,no completed compiled sample,1,0,0,0,,,,,3
+arch_scale_freq_tick,arch/x86,no completed compiled sample,1,0,0,0,,,,,0
+arch_setup_new_exec,arch/x86/kernel,no completed compiled sample,1,0,0,0,,,,,0
+atime_needs_update,fs,not active on this image,0,0,0,0,,,,,3
+avg_vruntime,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+balance_push_set,kernel/sched,no completed compiled sample,1,0,0,0,,,,,0
+balance_stop,kernel/sched,no completed compiled sample,1,0,0,0,,,,,7
+bpf_get_current_pid_tgid,kernel/bpf,no completed compiled sample,1,0,0,0,,,,,0
+bprm_stack_limits,fs,no completed compiled sample,1,0,0,0,,,,,1
+build_open_flags,fs,not active on this image,0,0,0,0,,,,,3
+cache_ap_offline,arch/x86/kernel/cpu,no completed compiled sample,1,0,0,0,,,,,0
+calc_global_load,kernel/sched,no completed compiled sample,1,0,0,0,,,,,0
+calc_global_load_tick,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+call_function_single_prep_ipi,kernel/sched,no completed compiled sample,1,0,0,0,,,,,0
+can_vma_merge_left,mm,not active on this image,0,0,0,0,,,,,1
+can_vma_merge_right,mm,not active on this image,0,0,0,0,,,,,1
+chacha_permute,kernel-src/lib/crypto,no completed compiled sample,1,0,0,0,,,,,1
+check_same_owner,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+choose_idle_cpu,kernel/sched,no completed compiled sample,1,0,0,0,,,,,2
+clear_inode,fs,not active on this image,0,0,0,0,,,,,1
+complete_all,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+complete_with_flags,kernel/sched,not active on this image,0,0,0,0,,,,,1
+core_kernel_text,kernel,not active on this image,0,0,0,0,,,,,0
+cpuhp_kick_ap,kernel,no completed compiled sample,1,0,0,0,,,,,2
+cputime_adjust,kernel/sched,no completed compiled sample,1,0,0,0,,,,,15
+create_init_stack_vma,mm,not active on this image,0,0,0,0,,,,,7
+current_save_fsgs,arch/x86/kernel,no completed compiled sample,1,0,0,0,,,,,0
+d_flags_for_inode,fs,no completed compiled sample,1,0,0,0,,,,,1
+d_op_flags,fs,no completed compiled sample,1,0,0,0,,,,,1
+deactivate_super,fs,no completed compiled sample,1,0,0,0,,,,,1
+default_idle_call,kernel/sched,not active on this image,0,0,0,0,,,,,0
+default_send_IPI_single_phys,arch/x86,not active on this image,0,0,0,0,,,,,0
+dequeue_task_fair,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+dequeue_task_stop,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+disable_TSC,arch/x86/kernel,not active on this image,0,0,0,0,,,,,0
+dl_server_stop,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+dl_task_check_affinity,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+do_proc_uint_conv_pipe_maxsz,fs,matched sampled call classes,1,768,768,12,30.0,40.0,10.0,1.3333333333333333,11
+do_sched_yield,kernel/sched,not active on this image,0,0,0,0,,,,,0
+dput,fs,not active on this image,0,0,0,0,,,,,1
+drivers_autoprobe_store,drivers/base,not active on this image,0,0,0,0,,,,,3
+dup_mm_exe_file,kernel,no completed compiled sample,1,0,0,0,,,,,3
+end_local_APIC_setup,arch/x86/kernel/apic,not active on this image,0,0,0,0,,,,,0
+enqueue_task_stop,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+fault_in_kernel_space,arch/x86,no completed compiled sample,1,0,0,0,,,,,0
+finish_rcuwait,kernel/rcu,no completed compiled sample,1,0,0,0,,,,,1
+finish_swait,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+finish_wait,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+flush_smp_call_function_queue,kernel,no completed compiled sample,1,0,0,0,,,,,0
+flush_tlb_batched_pending,mm,not active on this image,0,0,0,0,,,,,1
+fpstate_reset,arch/x86/kernel/fpu,no completed compiled sample,1,0,0,0,,,,,1
+fpu__init_cpu_xstate,kernel-src/arch/x86/kernel/fpu,not active on this image,0,0,0,0,,,,,0
+futex_cleanup,kernel/futex,no completed compiled sample,1,0,0,0,,,,,1
+futex_exec_release,kernel/futex,no completed compiled sample,1,0,0,0,,,,,1
+futex_exit_release,kernel/futex,no completed compiled sample,1,0,0,0,,,,,1
+generic_file_rw_checks,fs,not active on this image,0,0,0,0,,,,,3
+generic_update_time,fs,not active on this image,0,0,0,0,,,,,1
+generic_write_checks,fs,not active on this image,0,0,0,0,,,,,3
+get_next_ino,fs,no completed compiled sample,1,0,0,0,,,,,0
+get_rr_interval_fair,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+get_rr_interval_rt,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+has_pid_permissions,fs/proc,not active on this image,0,0,0,0,,,,,3
+hrtimer_active,kernel/time,no completed compiled sample,1,0,0,0,,,,,1
+init_scattered_cpuid_features,arch/x86/kernel/cpu,not active on this image,0,0,0,0,,,,,1
+inode_just_drop,fs,no completed compiled sample,1,0,0,0,,,,,1
+inode_update_time,fs,not active on this image,0,0,0,0,,,,,1
+intel_unlock_cpuid_leafs,arch/x86/kernel/cpu,no completed compiled sample,1,0,0,0,,,,,1
+internal_add_timer,kernel/time,no completed compiled sample,1,0,0,0,,,,,3
+io_serial_in,drivers/tty,no completed compiled sample,1,0,0,0,,,,,1
+io_serial_out,drivers/tty,no completed compiled sample,1,0,0,0,,,,,1
+irq_enter_rcu,kernel,no completed compiled sample,1,0,0,0,,,,,0
+irq_fpu_usable,arch/x86,no completed compiled sample,1,0,0,0,,,,,0
+is_mergeable_anon_vma,mm,no completed compiled sample,1,0,0,0,,,,,1
+is_valid_gup_args,mm,not active on this image,0,0,0,0,,,,,7
+kernel_fpu_end,kernel-src/arch/x86/kernel/fpu,not active on this image,0,0,0,0,,,,,0
+kernfs_activate_one,fs/kernfs,not active on this image,0,0,0,0,,,,,1
+kernfs_active,fs/kernfs,no completed compiled sample,1,0,0,0,,,,,1
+ktime_expiry_to_cycles,kernel/time,no completed compiled sample,1,0,0,0,,,,,4
+ktime_get_coarse_real_ts64_mg,kernel/time,no completed compiled sample,1,0,0,0,,,,,1
+local_clock,kernel/sched,no completed compiled sample,1,0,0,0,,,,,0
+lock_vector_lock,arch/x86/kernel/apic,no completed compiled sample,1,0,0,0,,,,,0
+lru_add_drain,mm,no completed compiled sample,1,0,0,0,,,,,0
+memalloc_apply_gfp_scope,mm,no completed compiled sample,1,0,0,0,,,,,0
+migrate_task_rq_fair,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+mlock_drain_local,mm,not active on this image,0,0,0,0,,,,,0
+mlock_drain_remote,mm,not active on this image,0,0,0,0,,,,,0
+mmap_action_prepare,mm,not active on this image,0,0,0,0,,,,,1
+mmap_read_lock_maybe_expand,mm,not active on this image,0,0,0,0,,,,,3
+name_to_int,fs/proc,no completed compiled sample,1,0,0,0,,,,,1
+native_send_call_func_single_ipi,arch/x86,not active on this image,0,0,0,0,,,,,0
+native_smp_send_reschedule,arch/x86,not active on this image,0,0,0,0,,,,,0
+need_active_balance,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+noop_dirty_folio,mm,no completed compiled sample,1,0,0,0,,,,,3
+notify_cpu_starting,kernel,no completed compiled sample,1,0,0,0,,,,,0
+pcpu_block_update,mm,no completed compiled sample,1,0,0,0,,,,,1
+pcpu_next_fit_region,mm,no completed compiled sample,1,0,0,0,,,,,25
+pcpu_next_md_free_region,mm,no completed compiled sample,1,0,0,0,,,,,7
+perf_event_validate_size,whole-image prefix admission gains,no completed compiled sample,1,0,0,0,,,,,1
+perf_swevent_overflow,kernel/events,not active on this image,0,0,0,0,,,,,13
+pid_child_should_wake,kernel,no completed compiled sample,1,0,0,0,,,,,3
+pid_delete_dentry,fs/proc,no completed compiled sample,1,0,0,0,,,,,1
+pipe_lock,fs,not active on this image,0,0,0,0,,,,,1
+pipe_unlock,fs,not active on this image,0,0,0,0,,,,,1
+place_entity,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+post_init_entity_util_avg,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+prb_next_seq,kernel/printk,matched sampled call classes,1,768,768,6,50.0,50.0,0.0,1.0,1
+preempt_schedule_irq,kernel/sched,no completed compiled sample,1,0,0,0,,,,,0
+prepare_to_swait_event,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+prepare_to_wait_event,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+prio_changed_fair,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+prio_changed_stop,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+proc_tgid_stat,fs/proc,not active on this image,0,0,0,0,,,,,15
+ptrace_may_access,kernel,no completed compiled sample,1,0,0,0,,,,,1
+push_rt_tasks,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+put_pipe_info,fs,not active on this image,0,0,0,0,,,,,3
+put_prev_task_idle,kernel/sched,no completed compiled sample,1,0,0,0,,,,,7
+random_online_cpu,drivers/char,no completed compiled sample,1,0,0,0,,,,,0
+randomize_page,mm,no completed compiled sample,1,0,0,0,,,,,0
+randomize_stack_top,mm,no completed compiled sample,1,0,0,0,,,,,0
+raw_irqentry_exit_cond_resched,kernel/entry,no completed compiled sample,1,0,0,0,,,,,0
+rcu_core_si,kernel/rcu,no completed compiled sample,1,0,0,0,,,,,0
+rcu_gp_slow,kernel/rcu,no completed compiled sample,1,0,0,0,,,,,0
+rcu_gpnum_ovf,kernel/rcu,no completed compiled sample,1,0,0,0,,,,,3
+rcu_is_cpu_rrupt_from_idle,kernel/rcu,no completed compiled sample,1,0,0,0,,,,,0
+read_null,drivers/char,no completed compiled sample,1,0,0,0,,,,,11
+recalc_sigpending_tsk,kernel,no completed compiled sample,1,0,0,0,,,,,1
+rq_offline_fair,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+rq_online_fair,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+rw_verify_area,fs,not active on this image,0,0,0,0,,,,,6
+sched_balance_trigger,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+sched_clock,arch/x86/kernel,not active on this image,0,0,0,0,,,,,0
+sched_clock_cpu,kernel/sched,no completed compiled sample,1,0,0,0,,,,,0
+sched_clock_tick,kernel/sched,no completed compiled sample,1,0,0,0,,,,,0
+sched_cpu_starting,kernel/sched,no completed compiled sample,1,0,0,0,,,,,0
+schedule,kernel/sched,no completed compiled sample,1,0,0,0,,,,,0
+sd_degenerate,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+set_cpu_online,kernel,no completed compiled sample,1,0,0,0,,,,,0
+set_cpus_allowed_common,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+set_cpus_allowed_fair,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+set_dumpable,fs,no completed compiled sample,1,0,0,0,,,,,1
+set_next_task_idle,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+set_next_task_stop,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+set_normalized_timespec64,kernel/time,no completed compiled sample,1,0,0,0,,,,,1
+set_task_cpu,kernel/sched,not active on this image,0,0,0,0,,,,,1
+shmem_truncate_range,mm,no completed compiled sample,1,0,0,0,,,,,1
+sigaction_compat_abi,kernel,no completed compiled sample,1,0,0,0,,,,,3
+siginfo_layout,kernel,not active on this image,0,0,0,0,,,,,0
+signal_setup_done,kernel,no completed compiled sample,1,0,0,0,,,,,2
+signal_wake_up_state,kernel,no completed compiled sample,1,0,0,0,,,,,1
+slub_cpu_dead,mm,not active on this image,0,0,0,0,,,,,0
+slub_cpu_setup,mm,not active on this image,0,0,0,0,,,,,0
+swake_up_one,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+switching_from_fair,kernel/sched,not active on this image,0,0,0,0,,,,,3
+sync_lazytime,fs,not active on this image,0,0,0,0,,,,,1
+task_dead_fair,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+task_fork_fair,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+task_tick_idle,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+task_tick_stop,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+task_woken_rt,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+tick_handle_periodic,kernel/time,no completed compiled sample,1,0,0,0,,,,,1
+tick_nohz_user_enter_prepare,arch/x86/entry,not active on this image,0,0,0,0,,,,,0
+tnum_step,kernel/bpf,not active on this image,0,0,0,0,,,,,0
+topology_is_visible,drivers/base,no completed compiled sample,1,0,0,0,,,,,3
+truncate_inode_pages_final,mm,no completed compiled sample,1,0,0,0,,,,,1
+ttwu_queue_wakelist,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+tty_lock,drivers/tty,not active on this image,0,0,0,0,,,,,1
+tty_lock_interruptible,drivers/tty,not active on this image,0,0,0,0,,,,,1
+tty_port_default_wakeup,drivers/tty,no completed compiled sample,1,0,0,0,,,,,1
+tty_unlock,drivers/tty,not active on this image,0,0,0,0,,,,,1
+tty_unlock_slave,drivers/tty,not active on this image,0,0,0,0,,,,,1
+tty_unthrottle,drivers/tty,not active on this image,0,0,0,0,,,,,1
+tty_write_lock,drivers/tty,not active on this image,0,0,0,0,,,,,1
+uart_flush_chars,drivers/tty,no completed compiled sample,1,0,0,0,,,,,1
+unlock_vector_lock,arch/x86/kernel/apic,no completed compiled sample,1,0,0,0,,,,,0
+update_curr_fair,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+update_curr_idle,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+update_deadline,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+update_other_load_avgs,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+update_per_cpu_data_slice_size,drivers/base,not active on this image,0,0,0,0,,,,,4
+update_process_times,kernel/time,no completed compiled sample,1,0,0,0,,,,,0
+update_rq_clock,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+update_spec_ctrl,kernel-src/arch/x86/kernel/cpu,not active on this image,0,0,0,0,,,,,0
+update_vsyscall,kernel/time,no completed compiled sample,1,0,0,0,,,,,1
+uprobe_munmap,kernel/events,no completed compiled sample,1,0,0,0,,,,,1
+vfs_statx_path,fs,no completed compiled sample,1,0,0,0,,,,,5
+vm_stat_account,mm,no completed compiled sample,1,0,0,0,,,,,1
+vm_unmapped_area,mm,no completed compiled sample,1,0,0,0,,,,,1
+vmstat_cpu_down_prep,mm,not active on this image,0,0,0,0,,,,,0
+vruntime_eligible,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+wakeup_preempt_idle,kernel/sched,no completed compiled sample,1,0,0,0,,,,,3
+workingset_activation,mm,no completed compiled sample,1,0,0,0,,,,,1
+write_full,drivers/char,no completed compiled sample,1,0,0,0,,,,,11
+write_null,drivers/char,no completed compiled sample,1,0,0,0,,,,,11

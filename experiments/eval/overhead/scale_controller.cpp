@@ -4,9 +4,10 @@
 #undef main
 #include "scale_observe.h"
 #include <time.h>
+#include <sys/personality.h>
 
 struct ScaleWatch { bpf_object *object = nullptr; std::vector<bpf_link *> links; int control = -1, buckets = -1; };
-struct ScaleFunction { Candidate c; Loaded manager; rt_entry_request request{}; ScaleWatch watch; bool active = false; int load_rc = 0, link_rc = 0, watch_rc = 0; };
+struct ScaleFunction { Candidate c; Loaded manager; rt_entry_request request{}; ScaleWatch watch; std::vector<std::pair<std::string, ScaleWatch>> children; bool active = false; int load_rc = 0, link_rc = 0, watch_rc = 0; };
 static unsigned long long mono_ns() { timespec t{}; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1000000000ULL + t.tv_nsec; }
 static scale_config signature(const btf *types, const std::string &name) {
  scale_config cfg{}; cfg.period = 8;
@@ -28,9 +29,12 @@ static scale_config signature(const btf *types, const std::string &name) {
  cfg.result_mask = !proto->type ? 0 : result_size > 0 && result_size < 8 ? (1ULL << (result_size * 8)) - 1 : ~0ULL;
  return cfg;
 }
-static int observe(ScaleWatch &w, int fd, const std::string &name, scale_config cfg) {
+static int observe(ScaleWatch &w, int fd, const std::string &name, scale_config cfg, ScaleWatch *parent = nullptr) {
  w.object = bpf_object__open_file("/observer.o", nullptr);
  int rc = libbpf_get_error(w.object); if (rc) { w.object = nullptr; return rc; }
+ if (parent) for (const char *name : {"control", "buckets", "starts", "empty_stack"}) {
+  if (!rc) rc = bpf_map__reuse_fd(bpf_object__find_map_by_name(w.object, name), bpf_object__find_map_fd_by_name(parent->object, name));
+ }
  bpf_map *m; bpf_object__for_each_map(m, w.object) {
   size_t size = 0; auto *initial = bpf_map__initial_value(m, &size);
   if (!rc && initial && bpf_map__is_internal(m) && size == sizeof(cfg)) rc = bpf_map__set_initial_value(m, &cfg, size);
@@ -58,7 +62,7 @@ static int dump(ScaleWatch &w, const std::string &name, const std::string &job, 
   counts << name << ',' << job << ',' << window << ',' << cpu << ',' << v.entries << ',' << v.exits << ',' << v.selected << ',' << v.completed << ',' << v.overwritten << ',' << v.unpaired << ',' << v.migrated << ',' << v.read_failed << ',' << v.omitted << ',' << v.count << '\n';
   for (unsigned i = 0; i < v.count && i < SCALE_SAMPLES; ++i) {
    auto &s = v.sample[i]; samples << name << ',' << job << ',' << window << ',' << cpu << ',' << i << ',' << s.ns << ',' << s.switched << ',' << s.pid_tgid;
-   for (auto a : s.args) samples << ',' << a; samples << ',' << s.result << '\n';
+   for (auto a : s.args) samples << ',' << a; samples << ',' << s.result << ',' << s.child_calls << ',' << s.child_ns << '\n';
   }
  }
  std::fill(values.begin(), values.end(), scale_bucket{});
@@ -72,7 +76,14 @@ static void unobserve(ScaleWatch &w, const std::string &name, std::ofstream &mis
 }
 static int run_job(const std::string &command, const std::string &output) {
  pid_t child = fork(); if (child < 0) return -1;
- if (!child) { if (!freopen(output.c_str(), "w", stdout)) _exit(126); dup2(1, 2); execl("/bin/busybox", "busybox", "sh", "-c", command.c_str(), (char *)nullptr); _exit(127); }
+ if (!child) {
+  if (!freopen(output.c_str(), "w", stdout)) _exit(126); dup2(1, 2);
+  if (getenv("SCALE_FIXED_ADDRESSES")) {
+   int current = personality(0xffffffffUL);
+   if (current < 0 || personality(current | ADDR_NO_RANDOMIZE) < 0) _exit(125);
+  }
+  execl("/bin/busybox", "busybox", "sh", "-c", command.c_str(), (char *)nullptr); _exit(127);
+ }
  int status = 0; pid_t got; do { got = waitpid(child, &status, 0); } while (got < 0 && errno == EINTR);
  return got == child && WIFEXITED(status) ? WEXITSTATUS(status) : -1;
 }
@@ -88,7 +99,7 @@ int main(int argc, char **argv) {
  admissions << "function,prepared,load_rc,cold_rc,switch_rc,observer_rc,active\n";
  journal << "step,transport_rc,result,active_version,descriptor,recovery\n";
  bytes << "phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix\n";
- samples << "function,job,window,cpu,sample,ns,context_switched,pid_tgid,arg0,arg1,arg2,arg3,arg4,result\n";
+ samples << "function,job,window,cpu,sample,ns,context_switched,pid_tgid,arg0,arg1,arg2,arg3,arg4,result,child_calls,child_ns\n";
  counts << "function,job,window,cpu,entries,exits,selected,completed,overwritten,unpaired,migrated,read_failed,omitted,retained\n";
  jobs << "job,window,begin_ns,end_ns,duration_ns,rc\n"; misses << "function,program_id,recursion_misses\n";
  signatures << "function,argument_count,pointer_mask,result_pointer,sampling_period,arg0_mask,arg1_mask,arg2_mask,arg3_mask,arg4_mask,result_mask\n";
@@ -96,7 +107,9 @@ int main(int argc, char **argv) {
  for (auto &value : *parsed->getAsArray()) {
   auto *row = value.getAsObject(); if (!row) return 6;
   ScaleFunction f; f.c.name = row->getString("function")->str(); f.c.module = row->getString("module")->str();
-  auto cfg = signature(types, f.c.name); signatures << f.c.name << ',' << cfg.argc << ',' << cfg.pointers << ',' << cfg.result_pointer << ',' << cfg.period;
+  auto cfg = signature(types, f.c.name);
+  if (auto period = row->getInteger("sampling_period")) cfg.period = *period;
+  signatures << f.c.name << ',' << cfg.argc << ',' << cfg.pointers << ',' << cfg.result_pointer << ',' << cfg.period;
   for (auto mask : cfg.masks) signatures << ',' << mask; signatures << ',' << cfg.result_mask << '\n';
   bool prepared = row->getString("status") == "emitted"; int cold = 0, switched = 0;
   if (!native && prepared) {
@@ -116,10 +129,19 @@ int main(int argc, char **argv) {
     if (f.active) errors += !code(f.manager, r, journal, bytes, f.c, 1, "active");
    }
   }
-  if (observed && ((native && prepared) || f.active)) {
+  if (observed && row->getBoolean("observe").value_or(true) && ((native && prepared) || f.active)) {
    // Reserved notrace entries are not safe fentry probe sites.
    auto *site = row->getObject("site"); bool reserved = site && site->getString("entry_site_kind") == "reserved_instruction";
    f.watch_rc = reserved ? -EOPNOTSUPP : observe(f.watch, native ? 0 : f.c.first.fd, f.c.name, cfg);
+   if (!f.watch_rc) if (auto *children = row->getArray("observe_native_children")) {
+    for (auto &child : *children) {
+     auto name = child.getAsString(); if (!name) return 8;
+     ScaleWatch watch; scale_config child_cfg{}; child_cfg.child = 1;
+     int rc = observe(watch, 0, name->str(), child_cfg, &f.watch);
+     if (rc) { f.watch_rc = rc; ++errors; break; }
+     f.children.push_back({name->str(), std::move(watch)});
+    }
+   }
   }
   admissions << f.c.name << ',' << prepared << ',' << f.load_rc << ',' << cold << ',' << switched << ',' << f.watch_rc << ',' << f.active << '\n'; admissions.flush();
   functions.push_back(std::move(f));
@@ -129,7 +151,8 @@ int main(int argc, char **argv) {
   {"busybox", "RT_CPU_HOTPLUG=1 /bin/busybox sh /workload"},
   {"files", "/scale-workload files"}, {"pipes", "/scale-workload pipes"},
   {"processes", "/scale-workload processes"}, {"memory", "/scale-workload memory"},
-  {"syscalls", "/scale-workload syscalls"}};
+  {"syscalls", "/scale-workload syscalls"}, {"devices", "/scale-workload devices"}, {"perf", "/scale-workload perf"}};
+ if (const char *job = getenv("SCALE_ONLY_JOB")) work = {{job, std::string("/scale-workload ")+job}};
  unsigned sequence = 0;
  unsigned rounds = getenv("SCALE_ROUNDS") ? strtoul(getenv("SCALE_ROUNDS"), nullptr, 10) : 5;
  for (unsigned round = 0; round < rounds; ++round) for (auto &job : work) {
@@ -143,7 +166,9 @@ int main(int argc, char **argv) {
   if (rc) break;
  }
  for (auto it = functions.rbegin(); it != functions.rend(); ++it) {
-  auto &f = *it; unobserve(f.watch, f.c.name, misses);
+  auto &f = *it;
+  for (auto &child : f.children) unobserve(child.second, child.first, misses);
+  unobserve(f.watch, f.c.name, misses);
   if (f.active) { f.request.operation = 4; errors += !!request(f.manager, f.request, journal, f.c.name + "-restore"); errors += !code(f.manager, f.request, journal, bytes, f.c, 0, "restored"); }
   if (f.manager.fd >= 0) { f.request.operation = 3; request(f.manager, f.request, journal, f.c.name + "-release"); }
   close(f.manager); close(f.c.first);

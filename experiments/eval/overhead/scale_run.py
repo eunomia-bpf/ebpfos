@@ -26,10 +26,14 @@ def main():
     p.add_argument('--select', help='comma-separated pilot cut; omitted for the complete frozen selection')
     p.add_argument('--rounds', type=int, default=5)
     p.add_argument('--repeat', type=int, default=2)
+    p.add_argument('--fixed-addresses', action='store_true', help='disable ASLR in workload children equally in both arms')
+    p.add_argument('--only-job', choices=['files','pipes','processes','memory','syscalls','devices','perf','controls'])
     p.add_argument('--arm', action='append', choices=['native-plain', 'compiled-plain', 'native-observed', 'compiled-observed'])
     a = p.parse_args()
     for name, value in vars(a).items():
         if isinstance(value, Path): setattr(a, name, value.resolve())
+    if (a.out/'inputs.zip').exists():
+        raise ValueError('retain the consumed inputs and executed attempts; use a fresh output directory')
     a.work.mkdir(parents=True, exist_ok=True)
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
@@ -93,7 +97,7 @@ def main():
     packed(a.out/'method.json.gz', json.dumps(dict(argv=sys.argv, functions=len(rows),
         clock='CLOCK_MONOTONIC / bpf_ktime_get_ns; actual TSC clocksource checked by shared KVM transport',
         input_classes='exact first five scalar argument words; pointers normalized to NULL/non-NULL; pointer contents not equated',
-        samples_per_cpu_window=128, sampling='one in eight entries, then uniform completed-call reservoir',
+        samples_per_cpu_window=128, sampling='per-function manifest period (default eight), then uniform completed-call reservoir',
         no_return='no completed span; remains in coverage and end-to-end timing',
         ordinary='separate boots with all call probes absent', image=str(a.image)), indent=2).encode())
     arms = a.arm or ['native-plain', 'compiled-plain', 'native-observed', 'compiled-observed']
@@ -102,8 +106,9 @@ def main():
             mode, observation = arm.split('-')
             out = a.out/f'repeat-{repeat:02d}'
             if (out/arm/'summary.json.gz').is_file(): raise ValueError('refuse overwriting an executed guest: '+str(out/arm))
-            launch = ('/bin/busybox --install -s /bin\nmkdir -p /tmp\n'
-                f'SCALE_ROUNDS={a.rounds} /bin/busybox taskset -c 0 /controller {mode} {observation}'
+            launch = ('/bin/busybox --install -s /bin\nmkdir -p /tmp /dev/pts\n/bin/busybox mount -t devpts devpts /dev/pts\n'
+                f'SCALE_ROUNDS={a.rounds} '+('SCALE_FIXED_ADDRESSES=1 ' if a.fixed_addresses else '')+
+                (f'SCALE_ONLY_JOB={a.only_job} ' if a.only_job else '')+f'/bin/busybox taskset -c 0 /controller {mode} {observation}'
                 ' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n')
             packed(out/(arm+'-launch.sh.gz'), launch.encode())
             guest(a.work/f'repeat-{repeat:02d}', out, a.image, files, launch, arm,

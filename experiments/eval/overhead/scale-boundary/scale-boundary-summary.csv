@@ -1,0 +1,12 @@
+repeat,form,child_calls,retained,parent_median_ns,child_median_ns,other_observed_median_ns
+repeat-00,compiled,1,253,130,40,90
+repeat-00,compiled,2,7,49771,48711,1100
+repeat-00,native,1,356,130.0,40.0,80.0
+repeat-00,native,2,2,123178.0,47226.0,75952.0
+repeat-00,native,3,1,84552,82422,2130
+repeat-01,compiled,1,383,130,50,90
+repeat-01,compiled,4,1,156854,154064,2790
+repeat-01,native,1,515,130,50,90
+repeat-01,native,2,2,140188.0,138257.5,1930.5
+repeat-01,native,3,1,93002,91292,1710
+repeat-01,native,4,1,125593,123333,2260

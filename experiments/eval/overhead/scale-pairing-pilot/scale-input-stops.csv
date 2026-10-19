@@ -1,0 +1,5 @@
+function,preparation_status,preparation_stage,preparation_reason,load_errnos,cold_errnos,observer_errnos
+__x64_sys_mmap,emitted,,,,,
+arch_align_stack,emitted,,,,,
+irq_enter_rcu,emitted,,,,,
+sched_cpu_starting,emitted,,,,,

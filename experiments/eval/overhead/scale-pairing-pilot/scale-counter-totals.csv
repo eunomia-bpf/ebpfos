@@ -1,0 +1,9 @@
+repeat,arm,function,entries,exits,selected,completed,overwritten,unpaired,migrated,read_failed,omitted,retained
+repeat-00,compiled-observed,__x64_sys_mmap,2,2,2,2,0,0,0,0,0,2
+repeat-00,compiled-observed,arch_align_stack,512,512,512,512,0,0,0,0,240,272
+repeat-00,compiled-observed,irq_enter_rcu,732,732,732,732,0,0,0,0,100,632
+repeat-00,compiled-observed,sched_cpu_starting,1,1,1,1,0,0,0,0,0,1
+repeat-00,native-observed,__x64_sys_mmap,2,2,2,2,0,0,0,0,0,2
+repeat-00,native-observed,arch_align_stack,512,512,512,512,0,0,0,0,240,272
+repeat-00,native-observed,irq_enter_rcu,744,744,744,744,0,0,0,0,121,623
+repeat-00,native-observed,sched_cpu_starting,1,1,1,1,0,0,0,0,0,1

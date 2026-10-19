@@ -5,10 +5,12 @@ import csv
 import gzip
 import io
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT/'experiments/rt-live'))
@@ -33,6 +35,7 @@ def main():
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--largest', type=int, default=12)
     p.add_argument('--function', action='append', default=[], help='additional diagnostic control with a measured input class')
+    p.add_argument('--ir-archive', type=Path, help='retained derived IR; permits readback after build retirement')
     a = p.parse_args()
     a.work.mkdir(parents=True, exist_ok=True); a.out.mkdir(parents=True, exist_ok=True)
     manifest = {r['function']:r for r in json.loads(read(a.manifest))}
@@ -46,11 +49,19 @@ def main():
         parts = line.split()
         if len(parts) >= 3 and parts[1].lower() == 't': native_symbols[int(parts[0], 16)] = parts[2]
     counts, edges = [], []
+    archive = zipfile.ZipFile(a.ir_archive) if a.ir_archive else None
     for cost in selected:
         name = cost['function']
         row = manifest[name]
         terminal = Path(row['object']).with_name('component-final.bc')
-        body = ir_body(terminal, name) if terminal.is_file() else ''
+        body = ''
+        if archive and 'prepared/'+name+'.bc' in archive.namelist():
+            descriptor = os.memfd_create('scale-code-ir')
+            try:
+                with os.fdopen(descriptor,'wb',closefd=False) as stream: stream.write(archive.read('prepared/'+name+'.bc'))
+                body = ir_body(Path('/proc')/str(os.getpid())/'fd'/str(descriptor), name)
+            finally: os.close(descriptor)
+        elif terminal.is_file(): body = ir_body(terminal, name)
         root_calls = re.findall(r'\bcall\b[^\n]*?@([^\s(]+)\(', body)
         checked_reads = sum(n.startswith('__ebpfos_read_') for n in root_calls)
         checked_writes = sum(n.startswith('__ebpfos_write_') for n in root_calls)
@@ -96,13 +107,15 @@ def main():
                     conditional_branches=sum(m.startswith('j') and not m.startswith('jmp') for _,_,m in insns), backward_branches=backward,
                     push_pop_instructions=sum(m.startswith(('push','pop')) for _,_,m in insns),
                     stack_memory_instructions=sum(bool(re.search(r'\(%r(?:sp|bp)\)',m)) for _,_,m in insns),
-                    root_checked_read_calls=checked_reads if form == 'compiled' else '',
-                    root_checked_write_calls=checked_writes if form == 'compiled' else '',
-                    root_explicit_null_guards=null_guards if form == 'compiled' else '',
-                    root_loop_state_mentions=loop_lines if form == 'compiled' else '',
-                    root_loop_frame_bytes=frame_bytes if form == 'compiled' else '',
+                    root_ir_available=int(bool(body)) if form == 'compiled' else '',
+                    root_checked_read_calls=checked_reads if form == 'compiled' and body else '',
+                    root_checked_write_calls=checked_writes if form == 'compiled' and body else '',
+                    root_explicit_null_guards=null_guards if form == 'compiled' and body else '',
+                    root_loop_state_mentions=loop_lines if form == 'compiled' and body else '',
+                    root_loop_frame_bytes=frame_bytes if form == 'compiled' and body else '',
                     observed_class_delta_ns=cost['delta_ns'], observed_class_ratio=cost['ratio']))
             binary.unlink()
+    if archive: archive.close()
     for name, values in [('scale-code-counts.csv', counts), ('scale-code-edges.csv', edges)]:
         if not values: continue
         with (a.out/name).open('w') as stream:

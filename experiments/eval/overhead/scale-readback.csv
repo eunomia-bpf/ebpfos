@@ -1,0 +1,16 @@
+check,protocol,items,result,raw
+report CSV replay,primary,15,byte identical,results/u-overhead-scale-20261019/final-readback.json.gz
+report CSV replay,supplement-v2,15,byte identical,results/u-overhead-scale-20261019/final-readback.json.gz
+report CSV replay,pairing-pilot,14,byte identical,results/u-overhead-scale-20261019/final-readback.json.gz
+report CSV replay,boundary,16,byte identical,results/u-overhead-scale-20261019/final-readback.json.gz
+report CSV replay,controls,14,byte identical,results/u-overhead-scale-20261019/final-readback.json.gz
+code CSV replay,primary,2,byte identical,results/u-overhead-scale-20261019/code-readback.json.gz
+code CSV replay,supplement-v2,2,byte identical,results/u-overhead-scale-20261019/code-readback.json.gz
+retained archive CRC readback,selected IR,625,pass,results/u-overhead-scale-20261019/derived-ir.zip
+retained archive CRC readback,primary,361,pass,results/u-overhead-scale-20261019/primary/inputs.zip
+retained archive CRC readback,supplement-v2,361,pass,results/u-overhead-scale-20261019/supplement-v2/inputs.zip
+retained archive CRC readback,pairing-pilot,15,pass,results/u-overhead-scale-20261019/pairing-pilot/inputs.zip
+retained archive CRC readback,boundary,361,pass,results/u-overhead-scale-20261019/boundary/inputs.zip
+retained archive CRC readback,controls,361,pass,results/u-overhead-scale-20261019/controls/inputs.zip
+reused output refuses before replacing inputs,pilot-v2,1,pass,results/u-overhead-scale-20261019/existing-output-control.json.gz
+report fault controls,reader,9,pass,results/u-overhead-scale-20261019/report-tests.log.gz

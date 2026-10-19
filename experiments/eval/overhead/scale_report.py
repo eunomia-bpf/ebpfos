@@ -37,7 +37,7 @@ def main():
         offered = {r['function']:r for r in json.loads(archive.read('functions.json'))}
     scope = list(csv.DictReader((HERE/'scale-scope.csv').open()))
     by_name = {r['function']: r for r in scope}
-    boots, jobs, counts, offers, losses = [], [], [], [], []
+    boots, jobs, counts, offers, losses, boundaries = [], [], [], [], [], []
     spans = collections.defaultdict(lambda: collections.defaultdict(list))
     results = collections.defaultdict(set)
     samples_by_name = collections.Counter()
@@ -109,6 +109,13 @@ def main():
                     spans[key][form].append(int(r['ns']))
                     results[key, form].add(int(r['result']))
                     distributions[repeat.name, name, form, r['context_switched']].append(int(r['ns']))
+                    if 'child_calls' in r:
+                        child_ns = int(r['child_ns'])
+                        if child_ns < 0 or child_ns > int(r['ns']):
+                            raise ValueError('child interval falls outside parent: '+str(boot))
+                        if offered[name].get('observe_native_children'):
+                            boundaries.append(dict(repeat=repeat.name, form=form, **r,
+                                other_observed_ns=int(r['ns'])-child_ns))
                 for r in local_counts:
                     key = r['function'], r['job'], r['window'], r['cpu']
                     if actual_counts.pop(key, 0) != int(r['retained']):
@@ -200,6 +207,18 @@ def main():
             median_ns=statistics.median(values), p95_ns=values[max(0,(95*len(values)+99)//100-1)],
             p99_ns=values[max(0,(99*len(values)+99)//100-1)], min_ns=values[0], max_ns=values[-1]))
     write(a.out/'scale-retained-distributions.csv', tails, ['repeat','function','form','context_switched','retained','median_ns','p95_ns','p99_ns','min_ns','max_ns'])
+    if boundaries:
+        write(a.out/'scale-boundary-samples.csv', boundaries, list(boundaries[0]))
+        grouped = collections.defaultdict(list)
+        for r in boundaries:
+            if r['context_switched'] == '0': grouped[r['repeat'],r['form'],int(r['child_calls'])].append(r)
+        summary = []
+        for (repeat,form,child_calls), values in sorted(grouped.items()):
+            summary.append(dict(repeat=repeat,form=form,child_calls=child_calls,retained=len(values),
+                parent_median_ns=statistics.median(int(r['ns']) for r in values),
+                child_median_ns=statistics.median(int(r['child_ns']) for r in values),
+                other_observed_median_ns=statistics.median(int(r['other_observed_ns']) for r in values)))
+        write(a.out/'scale-boundary-summary.csv', summary, ['repeat','form','child_calls','retained','parent_median_ns','child_median_ns','other_observed_median_ns'])
     aggregate = collections.defaultdict(collections.Counter)
     counters = ['entries','exits','selected','completed','overwritten','unpaired','migrated','read_failed','omitted','retained']
     for r in counts:

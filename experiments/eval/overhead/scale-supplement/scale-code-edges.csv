@@ -1,0 +1,185 @@
+function,repeat,arm,form,address,instruction,target,native_boundary,loop_check,outlined_loop_group
+push_rt_tasks,repeat-00,compiled-observed,native,0xffffffff81288132,call   ffffffff81286390 <push_rt_task>,push_rt_task,0,0,0
+push_rt_tasks,repeat-00,compiled-observed,compiled,0xffffffffa0060b83,call   0xffffffff81286390,push_rt_task,1,0,0
+push_rt_tasks,repeat-00,compiled-observed,compiled,0xffffffffa0060ba5,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+push_rt_tasks,repeat-00,compiled-plain,native,0xffffffff81288132,call   ffffffff81286390 <push_rt_task>,push_rt_task,0,0,0
+push_rt_tasks,repeat-00,compiled-plain,compiled,0xffffffffa00225b7,call   0xffffffff81286390,push_rt_task,1,0,0
+push_rt_tasks,repeat-00,compiled-plain,compiled,0xffffffffa00225d9,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+push_rt_tasks,repeat-01,compiled-observed,native,0xffffffff81288132,call   ffffffff81286390 <push_rt_task>,push_rt_task,0,0,0
+push_rt_tasks,repeat-01,compiled-observed,compiled,0xffffffffa0060e37,call   0xffffffff81286390,push_rt_task,1,0,0
+push_rt_tasks,repeat-01,compiled-observed,compiled,0xffffffffa0060e59,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+push_rt_tasks,repeat-01,compiled-plain,native,0xffffffff81288132,call   ffffffff81286390 <push_rt_task>,push_rt_task,0,0,0
+push_rt_tasks,repeat-01,compiled-plain,compiled,0xffffffffa0022577,call   0xffffffff81286390,push_rt_task,1,0,0
+push_rt_tasks,repeat-01,compiled-plain,compiled,0xffffffffa0022599,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+migrate_task_rq_fair,repeat-00,compiled-observed,native,0xffffffff812115ec,call   ffffffff8133d7d0 <remove_entity_load_avg>,remove_entity_load_avg,0,0,0
+migrate_task_rq_fair,repeat-00,compiled-observed,compiled,0xffffffffa004c019,call   0xffffffff8133d7d0,remove_entity_load_avg,1,0,0
+migrate_task_rq_fair,repeat-00,compiled-plain,native,0xffffffff812115ec,call   ffffffff8133d7d0 <remove_entity_load_avg>,remove_entity_load_avg,0,0,0
+migrate_task_rq_fair,repeat-00,compiled-plain,compiled,0xffffffffa001a059,call   0xffffffff8133d7d0,remove_entity_load_avg,1,0,0
+migrate_task_rq_fair,repeat-01,compiled-observed,native,0xffffffff812115ec,call   ffffffff8133d7d0 <remove_entity_load_avg>,remove_entity_load_avg,0,0,0
+migrate_task_rq_fair,repeat-01,compiled-observed,compiled,0xffffffffa004c1e5,call   0xffffffff8133d7d0,remove_entity_load_avg,1,0,0
+migrate_task_rq_fair,repeat-01,compiled-plain,native,0xffffffff812115ec,call   ffffffff8133d7d0 <remove_entity_load_avg>,remove_entity_load_avg,0,0,0
+migrate_task_rq_fair,repeat-01,compiled-plain,compiled,0xffffffffa001a055,call   0xffffffff8133d7d0,remove_entity_load_avg,1,0,0
+swake_up_one,repeat-00,compiled-observed,native,0xffffffff812167ff,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+swake_up_one,repeat-00,compiled-observed,native,0xffffffff8121680c,call   ffffffff81216820 <swake_up_locked>,swake_up_locked,0,0,0
+swake_up_one,repeat-00,compiled-observed,native,0xffffffff8121681a,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+swake_up_one,repeat-00,compiled-observed,compiled,0xffffffffa007c144,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+swake_up_one,repeat-00,compiled-observed,compiled,0xffffffffa007c151,call   0xffffffff81216820,swake_up_locked,1,0,0
+swake_up_one,repeat-00,compiled-observed,compiled,0xffffffffa007c15c,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+swake_up_one,repeat-00,compiled-plain,native,0xffffffff812167ff,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+swake_up_one,repeat-00,compiled-plain,native,0xffffffff8121680c,call   ffffffff81216820 <swake_up_locked>,swake_up_locked,0,0,0
+swake_up_one,repeat-00,compiled-plain,native,0xffffffff8121681a,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+swake_up_one,repeat-00,compiled-plain,compiled,0xffffffffa002bf54,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+swake_up_one,repeat-00,compiled-plain,compiled,0xffffffffa002bf61,call   0xffffffff81216820,swake_up_locked,1,0,0
+swake_up_one,repeat-00,compiled-plain,compiled,0xffffffffa002bf6c,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+swake_up_one,repeat-01,compiled-observed,native,0xffffffff812167ff,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+swake_up_one,repeat-01,compiled-observed,native,0xffffffff8121680c,call   ffffffff81216820 <swake_up_locked>,swake_up_locked,0,0,0
+swake_up_one,repeat-01,compiled-observed,native,0xffffffff8121681a,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+swake_up_one,repeat-01,compiled-observed,compiled,0xffffffffa007c3fc,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+swake_up_one,repeat-01,compiled-observed,compiled,0xffffffffa007c409,call   0xffffffff81216820,swake_up_locked,1,0,0
+swake_up_one,repeat-01,compiled-observed,compiled,0xffffffffa007c414,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+swake_up_one,repeat-01,compiled-plain,native,0xffffffff812167ff,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+swake_up_one,repeat-01,compiled-plain,native,0xffffffff8121680c,call   ffffffff81216820 <swake_up_locked>,swake_up_locked,0,0,0
+swake_up_one,repeat-01,compiled-plain,native,0xffffffff8121681a,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+swake_up_one,repeat-01,compiled-plain,compiled,0xffffffffa002bf40,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+swake_up_one,repeat-01,compiled-plain,compiled,0xffffffffa002bf4d,call   0xffffffff81216820,swake_up_locked,1,0,0
+swake_up_one,repeat-01,compiled-plain,compiled,0xffffffffa002bf58,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+set_cpus_allowed_common,repeat-00,compiled-observed,native,0xffffffff81260a94,call   ffffffff81206f40 <__sw_hweight64>,__sw_hweight64,0,0,0
+set_cpus_allowed_common,repeat-00,compiled-observed,compiled,0xffffffffa0072ad6,jmp    0xffffffffa0072bc4,0xffffffffa0072bc4,0,0,0
+set_cpus_allowed_common,repeat-00,compiled-plain,native,0xffffffff81260a94,call   ffffffff81206f40 <__sw_hweight64>,__sw_hweight64,0,0,0
+set_cpus_allowed_common,repeat-00,compiled-plain,compiled,0xffffffffa0028d32,jmp    0xffffffffa0028e20,0xffffffffa0028e20,0,0,0
+set_cpus_allowed_common,repeat-01,compiled-observed,native,0xffffffff81260a94,call   ffffffff81206f40 <__sw_hweight64>,__sw_hweight64,0,0,0
+set_cpus_allowed_common,repeat-01,compiled-observed,compiled,0xffffffffa0072d0a,jmp    0xffffffffa0072df8,0xffffffffa0072df8,0,0,0
+set_cpus_allowed_common,repeat-01,compiled-plain,native,0xffffffff81260a94,call   ffffffff81206f40 <__sw_hweight64>,__sw_hweight64,0,0,0
+set_cpus_allowed_common,repeat-01,compiled-plain,compiled,0xffffffffa0028d12,jmp    0xffffffffa0028e00,0xffffffffa0028e00,0,0,0
+io_serial_out,repeat-00,compiled-observed,compiled,0xffffffffa0041e91,call   0xffffffff81628c20,__outb,1,0,0
+io_serial_out,repeat-00,compiled-plain,compiled,0xffffffffa0016891,call   0xffffffff81628c20,__outb,1,0,0
+io_serial_out,repeat-01,compiled-observed,compiled,0xffffffffa003c6dd,call   0xffffffff81628c20,__outb,1,0,0
+io_serial_out,repeat-01,compiled-plain,compiled,0xffffffffa001685d,call   0xffffffff81628c20,__outb,1,0,0
+random_online_cpu,repeat-00,compiled-observed,compiled,0xffffffffa005ec24,call   0xffffffff8137e9a0,__ebpfos_cpu_instance_6972715f72616e646f6d6e657373,1,0,0
+random_online_cpu,repeat-00,compiled-plain,compiled,0xffffffffa0022edc,call   0xffffffff8137e9a0,__ebpfos_cpu_instance_6972715f72616e646f6d6e657373,1,0,0
+random_online_cpu,repeat-01,compiled-observed,compiled,0xffffffffa00629fc,call   0xffffffff8137e9a0,__ebpfos_cpu_instance_6972715f72616e646f6d6e657373,1,0,0
+random_online_cpu,repeat-01,compiled-plain,compiled,0xffffffffa0022eb8,call   0xffffffff8137e9a0,__ebpfos_cpu_instance_6972715f72616e646f6d6e657373,1,0,0
+balance_push_set,repeat-00,compiled-observed,native,0xffffffff81283cae,call   ffffffff816337f0 <_raw_spin_lock>,_raw_spin_lock,0,0,0
+balance_push_set,repeat-00,compiled-observed,native,0xffffffff81283ce8,call   ffffffff81633820 <_raw_spin_unlock>,_raw_spin_unlock,0,0,0
+balance_push_set,repeat-00,compiled-observed,compiled,0xffffffffa001a811,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+balance_push_set,repeat-00,compiled-observed,compiled,0xffffffffa001a81f,call   0xffffffff816289b0,native_irq_disable,1,0,0
+balance_push_set,repeat-00,compiled-observed,compiled,0xffffffffa001a855,call   0xffffffff816337f0,_raw_spin_lock,1,0,0
+balance_push_set,repeat-00,compiled-observed,compiled,0xffffffffa001a8ba,call   0xffffffff81633820,_raw_spin_unlock,1,0,0
+balance_push_set,repeat-00,compiled-observed,compiled,0xffffffffa001a8cf,call   0xffffffff816289a0,native_irq_enable,1,0,0
+balance_push_set,repeat-00,compiled-plain,native,0xffffffff81283cae,call   ffffffff816337f0 <_raw_spin_lock>,_raw_spin_lock,0,0,0
+balance_push_set,repeat-00,compiled-plain,native,0xffffffff81283ce8,call   ffffffff81633820 <_raw_spin_unlock>,_raw_spin_unlock,0,0,0
+balance_push_set,repeat-00,compiled-plain,compiled,0xffffffffa0008b89,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+balance_push_set,repeat-00,compiled-plain,compiled,0xffffffffa0008b97,call   0xffffffff816289b0,native_irq_disable,1,0,0
+balance_push_set,repeat-00,compiled-plain,compiled,0xffffffffa0008bcd,call   0xffffffff816337f0,_raw_spin_lock,1,0,0
+balance_push_set,repeat-00,compiled-plain,compiled,0xffffffffa0008c32,call   0xffffffff81633820,_raw_spin_unlock,1,0,0
+balance_push_set,repeat-00,compiled-plain,compiled,0xffffffffa0008c47,call   0xffffffff816289a0,native_irq_enable,1,0,0
+balance_push_set,repeat-01,compiled-observed,native,0xffffffff81283cae,call   ffffffff816337f0 <_raw_spin_lock>,_raw_spin_lock,0,0,0
+balance_push_set,repeat-01,compiled-observed,native,0xffffffff81283ce8,call   ffffffff81633820 <_raw_spin_unlock>,_raw_spin_unlock,0,0,0
+balance_push_set,repeat-01,compiled-observed,compiled,0xffffffffa001a795,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+balance_push_set,repeat-01,compiled-observed,compiled,0xffffffffa001a7a3,call   0xffffffff816289b0,native_irq_disable,1,0,0
+balance_push_set,repeat-01,compiled-observed,compiled,0xffffffffa001a7d9,call   0xffffffff816337f0,_raw_spin_lock,1,0,0
+balance_push_set,repeat-01,compiled-observed,compiled,0xffffffffa001a83e,call   0xffffffff81633820,_raw_spin_unlock,1,0,0
+balance_push_set,repeat-01,compiled-observed,compiled,0xffffffffa001a853,call   0xffffffff816289a0,native_irq_enable,1,0,0
+balance_push_set,repeat-01,compiled-plain,native,0xffffffff81283cae,call   ffffffff816337f0 <_raw_spin_lock>,_raw_spin_lock,0,0,0
+balance_push_set,repeat-01,compiled-plain,native,0xffffffff81283ce8,call   ffffffff81633820 <_raw_spin_unlock>,_raw_spin_unlock,0,0,0
+balance_push_set,repeat-01,compiled-plain,compiled,0xffffffffa0008bd1,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+balance_push_set,repeat-01,compiled-plain,compiled,0xffffffffa0008bdf,call   0xffffffff816289b0,native_irq_disable,1,0,0
+balance_push_set,repeat-01,compiled-plain,compiled,0xffffffffa0008c15,call   0xffffffff816337f0,_raw_spin_lock,1,0,0
+balance_push_set,repeat-01,compiled-plain,compiled,0xffffffffa0008c7a,call   0xffffffff81633820,_raw_spin_unlock,1,0,0
+balance_push_set,repeat-01,compiled-plain,compiled,0xffffffffa0008c8f,call   0xffffffff816289a0,native_irq_enable,1,0,0
+update_vsyscall,repeat-00,compiled-observed,compiled,0xffffffffa008e27d,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+update_vsyscall,repeat-00,compiled-observed,compiled,0xffffffffa008e288,jmp    0xffffffffa008e3de,0xffffffffa008e3de,0,0,0
+update_vsyscall,repeat-00,compiled-observed,compiled,0xffffffffa008e3cf,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+update_vsyscall,repeat-00,compiled-plain,compiled,0xffffffffa0032731,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+update_vsyscall,repeat-00,compiled-plain,compiled,0xffffffffa003273c,jmp    0xffffffffa0032892,0xffffffffa0032892,0,0,0
+update_vsyscall,repeat-00,compiled-plain,compiled,0xffffffffa0032883,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+update_vsyscall,repeat-01,compiled-observed,compiled,0xffffffffa008e5b5,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+update_vsyscall,repeat-01,compiled-observed,compiled,0xffffffffa008e5c0,jmp    0xffffffffa008e716,0xffffffffa008e716,0,0,0
+update_vsyscall,repeat-01,compiled-observed,compiled,0xffffffffa008e707,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+update_vsyscall,repeat-01,compiled-plain,compiled,0xffffffffa0032715,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+update_vsyscall,repeat-01,compiled-plain,compiled,0xffffffffa0032720,jmp    0xffffffffa0032876,0xffffffffa0032876,0,0,0
+update_vsyscall,repeat-01,compiled-plain,compiled,0xffffffffa0032867,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+name_to_int,repeat-00,compiled-observed,compiled,0xffffffffa004ce08,call   0xffffffffa0043910,name_to_int.bounded.group1,0,0,1
+name_to_int,repeat-00,compiled-plain,compiled,0xffffffffa001a480,call   0xffffffffa001a4dc,name_to_int.bounded.group1,0,0,1
+name_to_int,repeat-01,compiled-observed,compiled,0xffffffffa004d06c,call   0xffffffffa004d0d0,name_to_int.bounded.group1,0,0,1
+name_to_int,repeat-01,compiled-plain,compiled,0xffffffffa001a494,call   0xffffffffa001a4cc,name_to_int.bounded.group1,0,0,1
+chacha_permute,repeat-00,compiled-observed,compiled,0xffffffffa0021d4f,call   0xffffffffa0021d98,chacha_permute.bounded.group1,0,0,1
+chacha_permute,repeat-00,compiled-plain,compiled,0xffffffffa000b26f,call   0xffffffffa000b2d8,chacha_permute.bounded.group1,0,0,1
+chacha_permute,repeat-01,compiled-observed,compiled,0xffffffffa0021e6f,call   0xffffffffa001b458,chacha_permute.bounded.group1,0,0,1
+chacha_permute,repeat-01,compiled-plain,compiled,0xffffffffa000b227,call   0xffffffffa000b294,chacha_permute.bounded.group1,0,0,1
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa00449c8,call   0xffffffffa0044b68,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa00449de,call   0xffffffffa0044bd4,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa00449ed,call   0xffffffffa0044b68,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0044a03,call   0xffffffffa0044b68,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0044a12,call   0xffffffffa0044b68,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0044a41,call   0xffffffffa0044c4c,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0044a5b,call   0xffffffffa0044b68,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0044a6e,jmp    0xffffffffa0044afd,0xffffffffa0044afd,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0044a7a,call   0xffffffffa0044bd4,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0044a8e,call   0xffffffffa0044c4c,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0044aa4,call   0xffffffffa0044b68,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0044abf,call   0xffffffffa0044bd4,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0044ad3,call   0xffffffffa0044c4c,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0044ae7,call   0xffffffffa0044b68,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa0017544,call   0xffffffffa00176e8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa001755a,call   0xffffffffa001774c,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa0017569,call   0xffffffffa00176e8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa001757f,call   0xffffffffa00176e8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa001758e,call   0xffffffffa00176e8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa00175bd,call   0xffffffffa00177d0,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa00175d7,call   0xffffffffa00176e8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa00175ea,jmp    0xffffffffa0017679,0xffffffffa0017679,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa00175f6,call   0xffffffffa001774c,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa001760a,call   0xffffffffa00177d0,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa0017620,call   0xffffffffa00176e8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa001763b,call   0xffffffffa001774c,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa001764f,call   0xffffffffa00177d0,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa0017663,call   0xffffffffa00176e8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0044a98,call   0xffffffffa0044c0c,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0044aae,call   0xffffffffa0044c88,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0044abd,call   0xffffffffa0044c0c,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0044ad3,call   0xffffffffa0044c0c,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0044ae2,call   0xffffffffa0044c0c,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0044b11,call   0xffffffffa0044d10,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0044b2b,call   0xffffffffa0044c0c,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0044b3e,jmp    0xffffffffa0044bcd,0xffffffffa0044bcd,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0044b4a,call   0xffffffffa0044c88,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0044b5e,call   0xffffffffa0044d10,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0044b74,call   0xffffffffa0044c0c,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0044b8f,call   0xffffffffa0044c88,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0044ba3,call   0xffffffffa0044d10,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0044bb7,call   0xffffffffa0044c0c,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa0017564,call   0xffffffffa00176e8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa001757a,call   0xffffffffa0017754,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa0017589,call   0xffffffffa00176e8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa001759f,call   0xffffffffa00176e8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa00175ae,call   0xffffffffa00176e8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa00175dd,call   0xffffffffa00177ec,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa00175f7,call   0xffffffffa00176e8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa001760a,jmp    0xffffffffa0017699,0xffffffffa0017699,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa0017616,call   0xffffffffa0017754,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa001762a,call   0xffffffffa00177ec,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa0017640,call   0xffffffffa00176e8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa001765b,call   0xffffffffa0017754,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa001766f,call   0xffffffffa00177ec,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa0017683,call   0xffffffffa00176e8,__ebpfos_read_64_a8,0,0,0
+cputime_adjust,repeat-00,compiled-observed,native,0xffffffff812d5339,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+cputime_adjust,repeat-00,compiled-observed,native,0xffffffff812d53cb,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+cputime_adjust,repeat-00,compiled-observed,compiled,0xffffffffa0026db8,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+cputime_adjust,repeat-00,compiled-observed,compiled,0xffffffffa0026fd0,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+cputime_adjust,repeat-00,compiled-observed,compiled,0xffffffffa0026ffa,jmp    0xffffffffa0026f75,0xffffffffa0026f75,0,0,0
+cputime_adjust,repeat-00,compiled-plain,native,0xffffffff812d5339,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+cputime_adjust,repeat-00,compiled-plain,native,0xffffffff812d53cb,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+cputime_adjust,repeat-00,compiled-plain,compiled,0xffffffffa000d2d4,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+cputime_adjust,repeat-00,compiled-plain,compiled,0xffffffffa000d4ec,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+cputime_adjust,repeat-00,compiled-plain,compiled,0xffffffffa000d516,jmp    0xffffffffa000d491,0xffffffffa000d491,0,0,0
+cputime_adjust,repeat-01,compiled-observed,native,0xffffffff812d5339,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+cputime_adjust,repeat-01,compiled-observed,native,0xffffffff812d53cb,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+cputime_adjust,repeat-01,compiled-observed,compiled,0xffffffffa0026e68,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+cputime_adjust,repeat-01,compiled-observed,compiled,0xffffffffa0027080,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+cputime_adjust,repeat-01,compiled-observed,compiled,0xffffffffa00270aa,jmp    0xffffffffa0027025,0xffffffffa0027025,0,0,0
+cputime_adjust,repeat-01,compiled-plain,native,0xffffffff812d5339,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+cputime_adjust,repeat-01,compiled-plain,native,0xffffffff812d53cb,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+cputime_adjust,repeat-01,compiled-plain,compiled,0xffffffffa000d288,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+cputime_adjust,repeat-01,compiled-plain,compiled,0xffffffffa000d4a0,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+cputime_adjust,repeat-01,compiled-plain,compiled,0xffffffffa000d4ca,jmp    0xffffffffa000d445,0xffffffffa000d445,0,0,0

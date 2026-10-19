@@ -1,5 +1,101 @@
 # RQ2: call costs across the witnessed functions
 
+**Current coverage: 145/266 functions have common sampled scalar/NULL-state
+classes, and 151 have completed compiled-call samples. RQ2 remains incomplete.**
+[All 266 names and the observation protocols](scale-coverage.csv),
+[coverage counts](scale-coverage-summary.csv). Prices from different observation
+protocols remain separate; no faster copy or protocol is selected for a pooled
+headline. Pointer contents are not matched, so these descriptive body/callee
+spans are not a causal compiler-tax estimate for arbitrary mutable objects.
+
+The expanded protocol adds eight matched KVM boots and 192 complete checked
+windows. All 162 bindings restore and all workload outputs match native.
+It samples every entry for names with at most 2,048 entry observations in the
+first primary repeat, retaining one-in-eight sampling for busier names. This
+choice uses counts, not favorable timings. Workload children disable ASLR in
+both arms so stack-address arguments can match. Device work adds 256 null/full
+checks, 512 PTY roundtrips and an actual UART write per job; all eight serial
+logs contain all three UART markers. Eight software performance counters per
+job open successfully. [Expanded per-function data](scale-supplement/scale-functions.csv),
+[all 192 windows](scale-supplement/scale-workloads.csv),
+[ordinary/observed ratios](scale-supplement/scale-workload-ratios.csv).
+The ordinary pipe ratios are 1.110–1.147, file ratios 1.112–1.143, and device
+ratios 1.001–1.006. Other job families retain substantial run variation, including
+the syscall mixture's 1.130–2.785 range; these are two repeat medians, not bounds.
+
+Entry/return pairing now uses a per-task stack of eight observed calls. IRQ
+entry functions can change interrupt nesting inside their body, so the original
+interrupt-context key could not find their start record at return. Stack
+overflow discards timing records and increments a loss counter; it does not
+bound kernel execution. The separate four-boot pilot pairs all 744 native and
+732 compiled irq_enter_rcu calls, with no pairing/recursion losses, and supplies
+1,805 retained samples across four functions. [Pilot](scale-pairing-pilot/scale-summary.csv),
+[counters](scale-pairing-pilot/scale-counter-totals.csv). The expanded protocol
+retains 210,850 samples from 148 compiled functions, with common classes for
+142; its 8,907 observer recursion misses remain explicit. Together with the
+primary protocol this gives 143 common-class names, not 266.
+
+The first expanded native-only control fails three syscall windows because
+it expected EINVAL from iopl/ioperm. Actual image disassembly and the corrected
+native control show ENOSYS: these configured implementations return -38.
+The corrected client records exact availability/error results and requires
+native/compiled output equality. The failed native boot remains under
+`results/u-overhead-scale-20261019/supplement/`; it launches no compiled arm and
+receives no cost credit. Corrected raw is in `supplement-v2/` under that parent.
+
+A focused four-boot call-tree diagnostic keeps the same 162 active compiled
+functions but observes only push_rt_tasks and its real native callee,
+push_rt_task. All 96 workload windows pass. Parent and callee timestamps use
+the same monotonic clock; nested child intervals are counted as a union rather
+than added twice. All 1,522 records fit inside their parent interval, and
+observer recursion misses are zero. [All records](scale-boundary/scale-boundary-samples.csv),
+[per-call-count summary](scale-boundary/scale-boundary-summary.csv).
+Most calls invoke the helper once: native/compiled parent medians are both
+130 ns, helper medians 40–50 ns and remaining observed time 80–90 ns. Equal
+rounded medians do not establish zero overhead. Calls with two to four helper
+invocations can spend tens to hundreds of microseconds in that helper. One
+native 201,205 ns outlier retains 149,974 ns outside the helper interval.
+This demonstrates unequal helper-work mixtures and unisolated delays; it does
+not retroactively explain every earlier sample or turn the residual, which
+includes probes, into an isolated binding price.
+
+The largest expanded coarse-class gap is push_rt_tasks: 50/15,960.25 ns, with
+per-repeat compiled/native ratios 517.81 and 120.6. Actual root code is only
+11→35 instructions, one added NULL guard and one static JIT loop-check call;
+both versions call the same native helper. The call-tree observations above
+show why that coarse pointer class cannot support attributing a 120–518×
+penalty to code generation. [Expanded code counts](scale-supplement/scale-code-counts.csv)
+and [decoded edges](scale-supplement/scale-code-edges.csv) preserve this negative
+alongside the earlier structural attribution. chacha_permute separately carries
+a 168-byte loop context and generated group call; its 220/485 ns class medians
+include that work. Its smaller root excludes generated callees, so it does not
+mean the complete graph is smaller than native.
+
+Four additional native/compiled KVM boots exercise two otherwise unobserved
+core functions through 128 unchanged pipe-max-size writes/readbacks and 128
+kernel-log end seeks per window. All 12 windows match. do_proc_uint_conv_pipe_maxsz
+has 768 native and 768 compiled samples, with 30/40 ns class medians;
+prb_next_seq has the same counts and 50/50 ns medians. These remain observed
+body/callee spans, not zero-overhead or binding-price claims.
+[Control data](scale-controls/scale-functions.csv),
+[workloads](scale-controls/scale-workloads.csv). The coverage union becomes
+145; control prices are separate columns rather than pooled with earlier jobs.
+
+Across the comparison protocols and the two focused diagnostics there are
+24 real KVM boots and 540 passing workload windows; pilots, source-admission
+guests and the failed native control are additional, separate records. The
+remaining 121 names comprise 104 not active on this image, 11 active without a
+completed observed call, and six with no common sampled input class. Two of
+the active names have reserved notrace entries. Some syscall names still have
+no entry observations despite explicit userspace syscall requests; actual
+x64_sys_call disassembly has no direct transfer to those retained named
+bodies. A symbol/binding receipt cannot manufacture a call sample. Context-
+appropriate loading, callable entry coverage and stronger object-state matching
+remain required before claiming all 266 per-call costs. No verifier rule,
+budget, native registration, compiler lowering or source contract annotation
+is changed to obtain these results. Nine report checks pass, including rejection
+of a child duration outside its parent.
+
 **The first scaled comparison measures 112 functions on common sampled input
 classes, from 132 functions with compiled call samples. The 266-function target
 is not yet met.** Eight real KVM boots offer every name, link 162 functions on
@@ -38,7 +134,7 @@ are kept separately; their disturbance is never subtracted from call spans.
 
 The raw call observer samples one in eight entries and keeps a reservoir of
 128 completions per CPU and window. Comparisons match workload, repeat, window,
-CPU, context-switch status and logical scalar argument words; pointers are
+CPU, context-switch status and the first five logical ABI argument words; pointers are
 classified as NULL or non-NULL. Narrow values are masked to BTF widths and void
 return bits are ignored. Pointer contents and allocation histories are **not**
 equated. Call durations include tracing and actual callees; the entry binding
@@ -104,62 +200,42 @@ at most 1 MB. Eight reporting checks pass: altered clocks, type widths,
 checked output, failed jobs, missing samples and bad restoration refuse;
 zero samples leave prices blank. No extra KVM run is used for report tests.
 
-The measurement scope is every original function with a positive compiled-entry
-witness in the linked-function ledger at the start of this study: **266 names**.
-[The frozen scope](scale-scope.csv) retains their source modules and preceding
-execution evidence. This is a union across scoped images, not a claim that all
-266 functions were active together. The existing small timing studies remain
-historical results; their numbers are not new measurements for this scope.
+The [frozen 266-name scope](scale-scope.csv) comes from the original positive
+compiled-entry ledger. It is a historical union across images, not concurrent
+execution of every name on this image. Only this named cut was extracted,
+compiled or loaded; no whole-image batch or canonical IR/BTF/image copy ran.
 
-Measurement is in progress. Each real-entry comparison must use the same original
-implementation and image in its native and compiled arms, the same workload
-inputs, and CLOCK_MONOTONIC (including bpf_ktime_get_ns in removable probes).
-Sampled windows retain counts, input classes, CPU, migration, pairing failures
-and context-switch observations. Calls that never return cannot supply a
-completed entry/return duration; they stay visible instead of receiving a
-fabricated zero cost. Workload comparisons use separately booted native runs.
+The corrected initial pilot uses four KVM boots, passes 24 workload windows
+and retains 667 samples with three common-class functions.
+[Pilot extract](scale-pilot/scale-summary.csv). Raw is
+`results/u-overhead-scale-20261019/pilot-v2/`. The earlier four-boot diagnostic
+at `pilot/` compares unused upper register bits and undefined void-return
+bits. The corrected observer masks logical values to BTF widths. Its first
+reader also matched return values; the larger studies retain return ranges
+separately so different correct clock readings cannot suppress comparisons.
+No pilot is promoted into the 266-function target.
 
-Complete BusyBox scripts, file operations, pipes and process creation are
-priced with probes detached as well as in diagnostic observed runs. The
-observed/unobserved difference describes measurement disturbance and is not
-subtracted from individual call times. Loaded copies and reversed run orders
-retain placement and shared-host variation. Static instruction/check/call/loop
-counts can explain plausible costs but cannot alone establish causal timing
-attribution. No source semantics, checks, authority or verifier budget changes
-are part of this experiment. Only the selected witnessed-function cut is
-compiled or loaded; no whole-image batch is run.
+All raw remains under `results/u-overhead-scale-20261019/`, including selected
+source recovery, complete loader refusals, consumed source/input archives,
+actual commands and compressed serial/output. `derived-ir.zip` retains only the
+266 selected original definitions, 179 lowered units, 177 prepared units and
+three manifests; no complete canonical IR, BTF or image is copied. Its 625
+members pass CRC readback. [Report replay checks](scale-readback.csv) retain
+byte-for-byte regeneration of all five final report protocols and both code
+tables. `scale_report.py --raw results/u-overhead-scale-20261019/primary --out OUT`
+reads a completed protocol without compiler/KVM calls; substitute
+`supplement-v2`, `pairing-pilot`, `boundary` or `controls` for other protocols.
+`scale_coverage.py` joins the named
+coverage tables without pooling prices. The runner requires a fresh output
+directory so another attempt cannot replace already consumed inputs.
 
-The timing transport now passes a four-function pilot in four separate real
-KVM boots: native and compiled, each with and without probes. All four bodies
-load, bind and restore; all 24 complete workload windows return success and
-their checked outputs agree. The corrected observer retains 667 call samples.
-Three functions have common sampled scalar/NULL-state classes; arch_align_stack
-has none because stack addresses and randomized results differ. Its cost stays
-blank. This validates the measurement path, **not the 266-function objective**.
-[Pilot counts](scale-pilot/scale-summary.csv),
-[per-function coverage](scale-pilot/scale-functions.csv),
-[workloads](scale-pilot/scale-workload-ratios.csv).
-
-Raw: `results/u-overhead-scale-20261019/pilot-v2/`, including actual commands,
-compressed serial/export output, code bytes, entry journals, samples and the
-consumed source/input archives. The initial four-boot diagnostic remains at
-`results/u-overhead-scale-20261019/pilot/`: its reader compared unused upper
-register bits for narrow C values and undefined void-return registers.
-The corrected reader masks to the native BTF scalar widths and omits void
-return bits. It reads arguments before the entry timestamp and records
-NULL/non-NULL for pointers; it does not equate pointee state. CPU, workload,
-window, logical argument words and context-switch status define each
-comparison class. The table takes the median of the matched class medians,
-with equal class weighting; it is not a population-weighted mean or an
-isolated binding price. Probes include unrelated activity in marked windows.
-The first pilot reader also matched returned values. For the larger study,
-returns are recorded separately: a clock-reading function must not lose its
-entire comparison merely because its two correct time values differ. Sampled
-result ranges and set equality remain in each class row; they are bounded
-observations, not a per-function semantic proof.
-
-Pilot image: L1 Linux 7.1.8, aa8331b8475b, four CPUs/4GiB, the approved verifier
-extensions, unchanged one-million instruction limit and inherited 2,048
-subprogram ceiling (upstream 256). LLVM18.1.3 emits BPFv4 bodies and BPFv3
-manager/probes. These are partial-kernel measurements on L1, not a complete
-compiled kernel or an unmodified upstream verifier. No annotations are added.
+Actual substrate throughout: L1 Linux7.1.8 #6, image aa8331b8475b, four CPUs and
+4GiB, actual TSC before/after readbacks, the approved verifier extensions,
+unchanged one-million instruction budget and inherited 2,048-subprogram ceiling
+(upstream 256). LLVM18.1.3 emits BPFv4 bodies and BPFv3 manager/probes;
+GCC13.3 builds the shared scheduling client. Native means the original Linux
+paths on that same L1 image. These are partial-kernel measurements, not a
+complete compiled kernel or unmodified-upstream-verifier result. Source
+contract annotations added: **0**. One observation-only type relocation attribute
+lets the probe read the native task layout; it states no NULL, lifetime or
+write-authority invariant.
