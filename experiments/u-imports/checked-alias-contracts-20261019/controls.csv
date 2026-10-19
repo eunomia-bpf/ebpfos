@@ -1,0 +1,6 @@
+suite,checks,passed,KVM
+checked_alias_before,28,1,0
+checked_alias_after,28,1,0
+forwarded_contracts,130,1,0
+fixed_point,7,1,0
+object_arguments,40,1,0

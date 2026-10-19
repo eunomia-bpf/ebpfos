@@ -134,3 +134,5 @@ The October16 [fixed callback replay](../../experiments/p-asm-files/native-callb
 
 
 The [October18 native-binding diagnostics/CSV](../../experiments/p-asm-files/static-prototype-bulk-20261018/analysis.md) repeats the missing -lbpf development-alias failure in the discarded annotation census. Link the existing libbpf.so.1 for this non-shared CLI. Both1791-unit screens yield0 candidates;neither changes product code or supplies admission evidence. The failed link and exact diagnostic tools remain in the compressed raw.
+
+The [October 19 checked-alias repair](../../experiments/u-imports/checked-alias-contracts-20261019/analysis.md) repeats the executable-archive trap: the retained native libbpf archive fails a diagnostic shared-plugin link with `R_X86_64_TPOFF32` against `buf.0`. Linking the host `libbpf.so.1` repairs both matched plugins; the static archive remains appropriate for the standalone differential client. The original linker log is retained under `results/u-const-forwarding-20261019/build.log.gz`. This host failure precedes every new guest result.

@@ -25,6 +25,13 @@ four invalid callers rejected and2,048 separate-native representative matches;
 actual caller lifetimes and containing WK acceptance remain open. Manual
 annotations added0; total1.
 
+Source aliases can retain a different binding name from their native
+declaration while naming the same checked image function and prototype.
+Object-requirement forwarding uses the existing checked-call resolver for
+that comparison, preserving its ABI and inconsistent-record refusals. It
+adds a caller obligation and grants no loaded-pointer or field fact.
+[Two regression recoveries and controls](../../experiments/u-imports/checked-alias-contracts-20261019/analysis.md).
+
 The [private construction source check/CSV](../../experiments/u-imports/private-construction-20261013.md)
 distinguishes self-links from publication using an existing guarded source
 return-noalias object. Earlier helper reads and writes must exclude the

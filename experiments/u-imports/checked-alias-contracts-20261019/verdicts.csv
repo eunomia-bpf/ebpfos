@@ -1,0 +1,5 @@
+arm,function,own_body,complete_admitted,source_instructions_changed,authority_sha256,load_instructions,processed,first_PC,message,raw
+before,lapic_timer_broadcast,rejected,0,0,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,12,10,9,R1 must be referenced or trusted,results/u-const-forwarding-20261019/kvm/regressions.tar.gz
+before,nmi_raise_cpu_backtrace,rejected,0,0,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,12,10,9,R1 must be referenced or trusted,results/u-const-forwarding-20261019/kvm/regressions.tar.gz
+after,lapic_timer_broadcast,admitted,1,0,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,14,11,,,results/u-const-forwarding-20261019/kvm/regressions.tar.gz
+after,nmi_raise_cpu_backtrace,admitted,1,0,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,14,11,,,results/u-const-forwarding-20261019/kvm/regressions.tar.gz

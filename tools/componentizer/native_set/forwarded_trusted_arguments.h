@@ -3,6 +3,7 @@
 #include "../btf_image_types.h"
 #include "../btf_object_layout.h"
 #include "../idioms/object_writes.h"
+#include "call_witness.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -463,8 +464,10 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         if(!call || found==required.end() || call->isMustTailCall() ||
             call->hasOperandBundles() || call->getFunctionType()!=callee->getFunctionType() ||
             call->getCallingConv()!=callee->getCallingConv())continue;
-        if(callee->isDeclaration() && call->getMetadata("ebpfos.native.entry")!=
-            callee->getMetadata("ebpfos.native.entry"))continue;
+        // A source alias and its declaration can retain different source
+        // binding names for the same checked image function/prototype.
+        // Reuse import validation rather than comparing metadata identity.
+        if(callee->isDeclaration() && !checkedNativeCall(*call))continue;
         for(auto [i,nativeType]:found->second) {
           Value *value=call->getArgOperand(i);APInt offset(64,0);bool exact=true;
           while(auto *gep=dyn_cast<GEPOperator>(value)) {
@@ -559,7 +562,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
               call->isMustTailCall() || call->hasOperandBundles() ||
               call->getFunctionType()!=callee->getFunctionType() ||
               call->getCallingConv()!=callee->getCallingConv() ||
-              (callee->isDeclaration() && call->getMetadata("ebpfos.native.entry")!=callee->getMetadata("ebpfos.native.entry"))) {
+              (callee->isDeclaration() && !checkedNativeCall(*call))) {
             valid=false;break;
           }
           for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==value) {

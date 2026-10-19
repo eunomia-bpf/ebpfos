@@ -1,0 +1,2 @@
+cases,record_bytes,source_queries,different_records,raw
+2048,96,22528,0,results/u-const-forwarding-20261019/differential
