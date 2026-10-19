@@ -11,3 +11,5 @@ Both original native bodies [compare unchanged](body-parity.csv);original/adapte
 After d24bc50c2 analysis/CSV push, retired 18154 owned raw/build paths and 623,108,096 allocated path bytes (not net freed space); all 2619 retained hashes and16-entry/80-byte-check rollback readback pass. [Retirement](retirement.csv),[archive](retained-archive.csv),[readback](retirement-readback.csv). The obsolete native source/unit/tool cache is retired;the prior boot image/BTF,current image,22-function source/object/authority triples and16 live payloads remain.
 
 The unused compressed archive was later retired after this evidence pushed;[retirement](../readonly-imports-20261019/prior-archive-retired.csv).
+
+The obsolete LTO intermediate vmlinux.o was retired after the next verified step pushed;the boot image/BTF remain. [Manifest](../readonly-imports-20261019/retirement.csv).
