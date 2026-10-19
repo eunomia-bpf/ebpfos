@@ -150,3 +150,17 @@ only rebuilds generated build inputs; no new native image or whole-image eBPF ba
 is built. For replay, restore the compact inputs with executable/symlink modes,
 rebase the recorded paths and use fresh output/work directories. Output-only
 extraction suffices for the report. Each extracted CSV is below 1 MB.
+
+Landed evidence: `aa461de22`. After push, retired 13,488 own
+completed regular files/29 symlinks, 354,897,804 logical
+bytes. All 31 core CSVs reproduce byte-for-byte from CRC/member-SHA-checked
+outputs.zip before and after deletion, with zero new compiler/KVM calls.
+inputs.zip retains exact scoped code, image, programs, client, database, native
+configuration, header variants, diagnostic tools, borrowed recipe/tools and plans.
+Two RT roots remain, each below 3 GB. [Cleanup](memory-source-20261019-01-data/retirement.csv).
+
+Largest older inactive RT outputs retired first: the pushed memory-helper
+outputs.zip (55,608,678 bytes), after all 38 core CSVs reproduce exactly.
+Its analysis and extract remain committed and its inputs.zip remains; the old
+output archive is no longer available for a complete old report replay.
+This run retains its own complete outputs archive.

@@ -147,3 +147,10 @@ is20,495 regular files/46 symlinks and
 1,680,528,977 logical bytes,not net physical disk savings.
 Both remaining RT roots are below3GB. [Step cleanup](memory-helper-20261019-01-data/retirement.csv),
 [older output](memory-helper-20261019-01-data/older-output-retirement.csv).
+
+On the later complete-policy step `aa461de22`, retired this run's pushed
+outputs.zip (55,608,678 bytes) after all 38 core CSVs reproduced byte-for-byte.
+The analysis and extract remain committed;inputs.zip remains. Earlier statements
+about retained complete raw-output replay describe the pre-retirement state:
+this old output archive is no longer present. See the later
+[retirement receipt](memory-source-20261019-01-data/retirement.csv).
