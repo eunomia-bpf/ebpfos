@@ -1,0 +1,33 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+1,__d_alloc,fs,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/v-entry-steps-20261019/identity/verified.json.gz#function=__d_alloc
+2,__get_wchan,arch/x86/kernel,native,0,admission,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [338] section: -2,source:missing_native_import,-2,
+3,__inode_lru_list_add,fs,native,0,admission,libbpf: failed to find BTF for extern 'list_lru_add_obj' [111] section: -2,source:missing_native_import,-2,
+4,__rhltable_init_noprof,lib,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+5,__sysvec_reboot,arch/x86/kernel,native,0,admission,Possibly NULL pointer passed to trusted arg0,source:pointer_provenance,-2,
+6,count_shadow_nodes,mm,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+7,d_lru_add,fs,native,0,admission,libbpf: failed to find BTF for extern 'list_lru_add_obj' [81] section: -2,source:missing_native_import,-2,
+8,d_lru_del,fs,native,0,admission,libbpf: failed to find BTF for extern 'list_lru_del_obj' [81] section: -2,source:missing_native_import,-2,
+9,do_truncate,fs,native,0,admission,"arg#2 pointer type STRUCT iattr must point to scalar, or struct with scalar",source:btf_prototype,-2,
+10,fair_server_pick_task,kernel/sched,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+11,get_locked_pte,mm,native,0,admission,"arg#3 pointer type PTR  must point to scalar, or struct with scalar",source:btf_prototype,-2,
+13,hrtimers_resume_local,kernel/time,native,0,admission,Possibly NULL pointer passed to trusted arg0,source:pointer_provenance,-2,
+12,handle_pte_marker,mm,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+14,iput,fs,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/v-entry-steps-20261019/identity/verified.json.gz#function=iput
+15,kthread_use_mm,kernel,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+16,leave_mm,arch/x86/mm,native,0,admission,libbpf: failed to find BTF for extern 'switch_mm' [355] section: -2,source:missing_native_import,-2,
+17,list_lru_add_obj,mm,native,0,admission,Possibly NULL pointer passed to trusted arg3,source:pointer_provenance,-2,
+18,list_lru_del_obj,mm,native,0,admission,Possibly NULL pointer passed to trusted arg3,source:pointer_provenance,-2,
+19,pagecache_get_page,mm,native,0,admission,Possibly NULL pointer passed to trusted arg4,source:pointer_provenance,-2,
+20,pick_next_task_fair,kernel/sched,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/v-entry-steps-20261019/identity/verified.json.gz#function=pick_next_task_fair
+22,rcu_momentary_eqs,kernel/rcu,native,0,admission,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,source:offset_bounds,-2,
+21,proc_alloc_inode,fs/proc,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+23,rcu_softirq_qs,kernel/rcu,emitted,1,linked,linked,linked,0,
+24,rcutree_report_cpu_dead,kernel/rcu,native,0,admission,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,source:offset_bounds,-2,
+25,sched_cpu_wait_empty,kernel/sched,native,0,admission,libbpf: failed to find BTF for extern '__trace_set_current_state' [254] section: -2,source:missing_native_import,-2,
+26,shmem_alloc_inode,mm,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+27,simple_write_begin,fs,native,0,admission,Possibly NULL pointer passed to trusted arg4,source:pointer_provenance,-2,
+28,smp_stop_nmi_callback,arch/x86/kernel,native,0,admission,Possibly NULL pointer passed to trusted arg0,source:pointer_provenance,-2,
+29,switch_mm,arch/x86/mm,native,0,admission,Possibly NULL pointer passed to trusted arg0,source:pointer_provenance,-2,
+30,tracefs_alloc_inode,fs/tracefs,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+32,workingset_update_node,mm,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/v-entry-steps-20261019/identity/verified.json.gz#function=workingset_update_node
+31,user_page_pipe_buf_try_steal,fs,emitted,1,linked,linked,linked,0,

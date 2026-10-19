@@ -1,0 +1,3 @@
+rule,selected,compiled,advanced,complete_before,complete_after,new_complete,lost,linked_here,new_linked_names,baseline_linked_union,linked_union,scheduler_linked,added_runtime_checks,added_BPF_slots,compiled_RCU_calls,matching_procfs_readbacks
+follow exact checked pointer identity in source write declarations,32,28,2,2,3,1,0,2,0,3672,3672,297,0,0,139,192
+shared source intake keeps selected toolkit frontend siblings,32,28,32 past intake; not compiler credit,not measured before intake repair,3,0,not a paired source proof,2,0,3672,3672,297,0,0,139,192

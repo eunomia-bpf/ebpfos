@@ -13,6 +13,35 @@ from unittest.mock import patch
 from runtime import source
 
 class SourcePipelineTests(unittest.TestCase):
+    def test_source_plugin_symlink_keeps_selected_frontend_siblings(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);toolkit=root/'toolkit';storage=root/'binary-storage'
+            toolkit.mkdir();storage.mkdir()
+            plugin=storage/'boundaries.so';plugin.write_bytes(b'host packaging control')
+            (toolkit/'source-boundaries.so').symlink_to(plugin)
+            (toolkit/'source-declarations.so').write_bytes(b'selected declarations')
+            (toolkit/'source-context.so').write_bytes(b'selected context')
+            manifest=root/'manifest.json';manifest.write_text('[]')
+            argv=['source','--manifest',str(manifest),'--source-plugin',
+                  str(toolkit/'source-boundaries.so'),'--work',str(root/'work'),
+                  '--out',str(root/'out'),'--compiler-tools',str(toolkit),
+                  '--runtime-tools',str(toolkit),'--btf',str(root/'vmlinux'),
+                  '--image',str(root/'bzImage'),'--native-set',str(root/'native.def'),
+                  '--through','compile']
+            def intake(args,rows):
+                self.assertEqual(args.source_plugin.resolve(),plugin)
+                self.assertEqual(args.source_plugin.with_name('source-declarations.so').read_bytes(),
+                                 b'selected declarations')
+                self.assertEqual(args.source_plugin.with_name('source-context.so').read_bytes(),
+                                 b'selected context')
+                return rows
+            with patch('sys.argv',argv),\
+                 patch.object(source,'configure',return_value=SimpleNamespace(NATIVE_UNITS=None)),\
+                 patch('runtime.source_completion.native_text_tool',return_value=root/'audit'),\
+                 patch.object(source,'prepare_sources',side_effect=intake)as prepare:
+                source.main()
+            self.assertEqual(prepare.call_count,1)
+
     def test_borrowed_and_compressed_inputs_keep_exact_bytes_without_disk_copies(self):
         with tempfile.TemporaryDirectory()as temporary:
             root=Path(temporary);data=b'scoped compiler input\x00'*10000

@@ -10,6 +10,7 @@
 #include "atomic_memory_footprint.h"
 #include "scalar_write_region.h"
 #include "scalar_store_authority_widths.h"
+#include "checked_address_identity.h"
 #include "bulk_write_region.h"
 #include "bitfield_writes.h"
 #include "pointer_field_postconditions.h"
@@ -438,6 +439,16 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
   if (!active.insert(pointer).second) { result.reason="pointer_cycle";return result; }
   const auto &layout=function.getParent()->getDataLayout();
   Value *base=GetPointerBaseWithConstantOffset(pointer,result.offset,layout);
+  if (result.offset>=0)if (Value *input=ebpfos::addressDependencyInput(base)) {
+    auto original=pointerBinding(input,function,signature,image,active);
+    // Carry only the source's existing destination and exact displacement.
+    // Unknown roots remain unknown; all-writer/lifetime uncertainty survives.
+    if (__builtin_add_overflow(original.offset,result.offset,&original.offset) ||
+        original.offset<0) {
+      original.root=0;original.reason="checked_address_offset_overflow";
+    }
+    active.erase(pointer);return original;
+  }
   if(auto *formal=dyn_cast<Argument>(base);formal && formal->getParent()==&function)
     if(auto view=ebpfos::containerArgument(*formal)) {
       result.origin="argument";result.argument=formal->getArgNo();

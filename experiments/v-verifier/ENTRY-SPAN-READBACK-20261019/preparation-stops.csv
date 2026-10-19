@@ -1,0 +1,7 @@
+attempt,functions,stop,credit
+initial frontend,32,missing source-declarations.so beside resolved plugin,0
+stale importer,32,frontend native-boundary declarations with older consumer; reproduced then rebuilt,0
+initial entry measurement,8,loaders killed without verdicts; individual shared retries complete,0
+first writer controls,9,C asm adds flag clobbers; use exact compiler-inserted LLVM identity and source-span oracle,0
+matched driver replay,1,missing EBPFOS_TYPE_BTF changed driver output; restored matching environment,0
+NULL controls setup,0,"unbound input, wrong exception expectation and incompatible historical-before flag retained; corrected current suite passes",0

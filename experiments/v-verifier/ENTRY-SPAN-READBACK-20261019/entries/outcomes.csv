@@ -1,0 +1,10 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+2673,detect_insn_reg_usage,,emitted,0,program_load,"invalid access to memory, mem_size=1 off=0 size=4",program_load:memory_bounds,-22,candidate1.verifier.gz
+15152,__bitmap_xor,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15153,__bitmap_weighted_xor,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15154,__bitmap_weighted_or,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15161,__bitmap_replace,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15163,__bitmap_or,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15166,__bitmap_complement,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15168,__bitmap_andnot,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15169,__bitmap_and,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,

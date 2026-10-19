@@ -3,6 +3,7 @@
 #include "../btf_image_types.h"
 #include "../btf_debug_types.h"
 #include "image_nonnull_arguments.h"
+#include "checked_address_identity.h"
 #include "percpu_store_footprint.h"
 #include "atomic_memory_footprint.h"
 #include "locked_bits_footprint.h"
@@ -44,16 +45,7 @@ bool checkedArgument(const Argument &argument) {
     }
   return trusted && !nullable;
 }
-// A tied-register empty asm is an identity, not a pointer producer. Its
-// sideeffect flag keeps the compiler dependency on the checked CFG path.
-Value *addressDependencyInput(Value *value) {
-  auto *call=dyn_cast<CallInst>(value);
-  if (!call || call->arg_size()!=1 || call->hasOperandBundles() ||
-      call->getArgOperand(0)->getType()!=call->getType())return nullptr;
-  auto *identity=dyn_cast<InlineAsm>(call->getCalledOperand());
-  return identity && identity->hasSideEffects() && identity->getAsmString().empty() &&
-      identity->getConstraintString()=="=r,0" ? call->getArgOperand(0) : nullptr;
-}
+using ebpfos::addressDependencyInput;
 bool sourceNonnull(Value *pointer,Instruction &use,DominatorTree &dominance) {
   pointer=pointer->stripPointerCasts();
   if (Value *input=addressDependencyInput(pointer))return sourceNonnull(input,use,dominance);

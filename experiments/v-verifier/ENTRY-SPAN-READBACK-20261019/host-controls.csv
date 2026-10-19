@@ -1,0 +1,10 @@
+group,controls,passed,before
+shared source runner,26,True,new packaging control fails with old runner
+field analyzer,44,True,existing controls
+checked-address field writers,10,True,old analyzer misses scalar source span
+NULL basic controls,26,True,shared predicate refactor
+NULL scopes,5,True,unchanged scope guards
+NULL iterators,8,True,unchanged iterator guards
+undefined operands,6,True,refusals retained
+unobserved inputs,2,True,refusals retained
+complete NULL-pass byte comparison,28,True,identical IR

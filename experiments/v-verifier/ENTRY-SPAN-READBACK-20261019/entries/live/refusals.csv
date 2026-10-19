@@ -1,0 +1,10 @@
+function,reason,stage,errno,applied,candidate
+__bitmap_xor,not_verified_current_image,catalog,-2,False,0
+detect_insn_reg_usage,not_verified_current_image,program_load,-22,False,0
+__bitmap_weighted_or,not_verified_current_image,catalog,-2,False,0
+__bitmap_weighted_xor,not_verified_current_image,catalog,-2,False,0
+__bitmap_replace,not_verified_current_image,catalog,-2,False,0
+__bitmap_or,not_verified_current_image,catalog,-2,False,0
+__bitmap_complement,not_verified_current_image,catalog,-2,False,0
+__bitmap_andnot,not_verified_current_image,catalog,-2,False,0
+__bitmap_and,not_verified_current_image,catalog,-2,False,0

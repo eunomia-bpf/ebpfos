@@ -364,7 +364,12 @@ def main():
     parser.add_argument('--from-phase',choices=['compile','verify','prepare','run'],default='compile')
     args=parser.parse_args()
     for name,value in vars(args).items():
-        if isinstance(value,Path):setattr(args,name,value.resolve())
+        if isinstance(value,Path):
+            # The selected toolkit supplies sibling frontend plugins. Resolving
+            # just this symlink first retargets those siblings to the binary's
+            # storage directory; preserve the toolkit location until each
+            # actual plugin is passed to Clang by preserve_source().
+            setattr(args,name,value.absolute()if name=='source_plugin'else value.resolve())
     args.workload_file=[path.resolve()for path in args.workload_file]
     for directory in [args.work,args.out]:directory.mkdir(parents=True,exist_ok=True)
     phases=['compile','verify','prepare','run'];first=phases.index(args.from_phase);last=phases.index(args.through)
