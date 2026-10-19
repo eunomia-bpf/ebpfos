@@ -1,0 +1,11 @@
+function,source,source_sha256,compiled,prepared,stage,reason
+__x64_sys_getegid,/workspaces/repository/.build/u-overhead-scale-20261019/source-units/3308.bc,438ca6445ca8afe6d66bd0e4b39e586339d277878a1193dedd050668a42c3e35,0,native,kernel-globals,Per-CPU original symbols: 0 matching storage layouts
+__x64_sys_geteuid,/workspaces/repository/.build/u-overhead-scale-20261019/source-units/3306.bc,407518489b7edc92388e74ab0f4078c024abb809fbaf1689cd3884d3618f15d4,0,native,kernel-globals,Per-CPU original symbols: 0 matching storage layouts
+__x64_sys_getgid,/workspaces/repository/.build/u-overhead-scale-20261019/source-units/3307.bc,1d6aa87ce369c498356f6a49bf9cd9d8c9ca95e788b3abcd4a02a487e09d1f75,0,native,kernel-globals,Per-CPU original symbols: 0 matching storage layouts
+__x64_sys_getuid,/workspaces/repository/.build/u-overhead-scale-20261019/source-units/3305.bc,443314b5ec9fd5b8927f7537f755ed8285e57a4062c14e67192d5c9486a2571f,0,native,kernel-globals,Per-CPU original symbols: 0 matching storage layouts
+__x64_sys_ioperm,/workspaces/repository/.build/u-overhead-scale-20261019/source-units/953.bc,72616b3ebae821716511de6a2264f505d6521fb8425a235affd9017c9ee91fe2,1,emitted,,
+__x64_sys_iopl,/workspaces/repository/.build/u-overhead-scale-20261019/source-units/954.bc,230783373d904bd53a4e41db4bec0ed5e0cf941bc70e5e0e7efde59b5f36a5b2,1,emitted,,
+__x64_sys_personality,/workspaces/repository/.build/u-overhead-scale-20261019/source-units/2784.bc,653732b29c1e7998702731a570a01d02c138fe9dc6167bcfc95df9e503cea082,0,native,kernel-globals,Per-CPU original symbols: 0 matching storage layouts
+__x64_sys_sched_get_priority_max,/workspaces/repository/.build/u-overhead-scale-20261019/source-units/4748.bc,77b40c05df3c7406902109a218c84a964e8e7e7e49616f9a026a04f411a77373,1,emitted,,
+__x64_sys_sched_get_priority_min,/workspaces/repository/.build/u-overhead-scale-20261019/source-units/4749.bc,b8be0c3bd59d96a1a81a97acffd1d97d93dfe5568c8b57fd8c2baeafcaaa6a18,1,emitted,,
+__x64_sys_unshare,/workspaces/repository/.build/u-overhead-scale-20261019/source-units/2780.bc,deac6c083cc75fdb73835b8fc2784f83d3c6e9006ba29654b17d3a6d28180bcc,1,native,admission,libbpf: failed to find BTF for extern 'ksys_unshare' [21] section: -2

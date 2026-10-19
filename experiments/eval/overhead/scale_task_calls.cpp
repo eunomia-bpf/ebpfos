@@ -9,7 +9,9 @@
 #include <cstdint>
 #include <fcntl.h>
 #include <sys/mman.h>
+#include <sys/personality.h>
 #include <sys/syscall.h>
+#include <sched.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -35,6 +37,7 @@ int main() {
  // The host's older libc headers omit mseal; the image's x86-64 syscall table
  // assigns 462. Invalid flags reject before changing the fixed mapping.
  constexpr long mseal_number = 462;
+ const long expected_personality = getenv("SCALE_FIXED_ADDRESSES") ? ADDR_NO_RANDOMIZE : 0;
  const Case cases[] = {
   {"__x64_sys_setfsgid","root_noop",SYS_setfsgid,{0},0,0},
   {"__x64_sys_setfsuid","root_noop",SYS_setfsuid,{0},0,0},
@@ -60,7 +63,17 @@ int main() {
   {"__x64_sys_sync_file_range","invalid_fd",SYS_sync_file_range,{-1,0,4096,0},-1,EBADF},
   {"__x64_sys_dup3","invalid_fd",SYS_dup3,{-1,201,0},-1,EBADF},
   {"__x64_sys_mseal","invalid_flags_no_mapping_change",mseal_number,{address,4096,1},-1,EINVAL},
-  {"__x64_sys_munmap","unaligned_address_no_mapping_change",SYS_munmap,{address+1,4096},-1,EINVAL}
+  {"__x64_sys_munmap","unaligned_address_no_mapping_change",SYS_munmap,{address+1,4096},-1,EINVAL},
+  {"__x64_sys_getuid","root_identity",SYS_getuid,{0},0,0},
+  {"__x64_sys_geteuid","root_identity",SYS_geteuid,{0},0,0},
+  {"__x64_sys_getgid","root_identity",SYS_getgid,{0},0,0},
+  {"__x64_sys_getegid","root_identity",SYS_getegid,{0},0,0},
+  {"__x64_sys_ioperm","configured_unavailable",SYS_ioperm,{0,0,0},-1,ENOSYS},
+  {"__x64_sys_iopl","configured_unavailable",SYS_iopl,{0},-1,ENOSYS},
+  {"__x64_sys_personality","query_unchanged",SYS_personality,{0xffffffffUL},expected_personality,0},
+  {"__x64_sys_sched_get_priority_max","fifo_policy",SYS_sched_get_priority_max,{SCHED_FIFO},99,0},
+  {"__x64_sys_sched_get_priority_min","fifo_policy",SYS_sched_get_priority_min,{SCHED_FIFO},1,0},
+  {"__x64_sys_unshare","zero_flags",SYS_unshare,{0},0,0}
  };
  FILE *out = fopen("/output/syscall-windows.csv","a"); if (!out) return 4;
  if (ftell(out) == 0) fputs("window,function,fixture,batch,calls,begin_ns,end_ns,empty_begin_ns,empty_end_ns,arg0,arg1,arg2,arg3,arg4,arg5,result,errno,errors\n",out);

@@ -1,0 +1,6 @@
+function,module,status,stage,reason
+__x64_sys_geteuid,kernel,native,image-link,image-link: 7
+__x64_sys_getegid,kernel,native,image-link,image-link: 7
+__x64_sys_getgid,kernel,native,image-link,image-link: 7
+__x64_sys_getuid,kernel,native,image-link,image-link: 7
+__x64_sys_personality,kernel,native,source-fields,source-fields: 6
