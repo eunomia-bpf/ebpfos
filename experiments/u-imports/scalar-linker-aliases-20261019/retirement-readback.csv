@@ -1,0 +1,15 @@
+check,value
+all_retained_artifacts_match_origin_main,1
+live_checked_links,27
+live_entry_byte_checks,135
+live_sampled_compiled_calls,20
+fresh-live_checked_links,1
+fresh-live_entry_byte_checks,5
+fresh-live_sampled_compiled_calls,256
+fresh-samples-live_checked_links,1
+fresh-samples-live_entry_byte_checks,5
+fresh-samples-live_sampled_compiled_calls,256
+six_windows_complete_perf_records,768
+retained_named_receipts_read_after_retirement,3
+owned_build_trees_remaining,7
+retired_paths_absent,2
