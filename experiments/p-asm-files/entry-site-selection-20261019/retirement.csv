@@ -1,0 +1,4 @@
+root,removed_paths,allocated_path_bytes,logical_path_bytes,scope
+.build/p-native-binding-bulk-20261014/entry-site-image-20261019,12317,687697920,667158859,"allocated path bytes,not net freed;canonical inputs untouched"
+.build/p-native-permissions-20261019/entry-site-selection,17,7553024,7506020,"allocated path bytes,not net freed;canonical inputs untouched"
+results/p-entry-site-selection-20261019,1404,34222080,30010176,"allocated path bytes,not net freed;canonical inputs untouched"
