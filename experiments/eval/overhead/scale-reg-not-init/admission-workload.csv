@@ -1,0 +1,9 @@
+repeat,arm,admission_windows,checks,accepted,rejected,observed_entries,retained_samples
+repeat-00,compiled-observed,3,1248,672,576,13824,384
+repeat-00,compiled-plain,3,1248,672,576,0,0
+repeat-00,native-observed,3,1248,672,576,13824,384
+repeat-00,native-plain,3,1248,672,576,0,0
+repeat-01,compiled-observed,3,1248,672,576,13824,384
+repeat-01,compiled-plain,3,1248,672,576,0,0
+repeat-01,native-observed,3,1248,672,576,13824,384
+repeat-01,native-plain,3,1248,672,576,0,0

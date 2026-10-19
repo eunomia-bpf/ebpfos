@@ -1,0 +1,7 @@
+repeat,function,job,window,cpu,context_switched,native_samples,compiled_samples,native_median_ns,compiled_median_ns,delta_ns,ratio,arg0,arg1,arg2,arg3,arg4,native_result_min,native_result_max,compiled_result_min,compiled_result_max,sampled_result_sets_equal
+repeat-00,bpf_mark_reg_not_init,admission,10,0,0,128,128,30.0,40.0,10.0,1.3333333333333333,1,1,0,0,0,0,0,0,0,1
+repeat-00,bpf_mark_reg_not_init,admission,21,0,0,128,128,30.0,30.0,0.0,1.0,1,1,0,0,0,0,0,0,0,1
+repeat-00,bpf_mark_reg_not_init,admission,32,0,0,128,128,30.0,30.0,0.0,1.0,1,1,0,0,0,0,0,0,0,1
+repeat-01,bpf_mark_reg_not_init,admission,10,0,0,128,128,30.0,30.0,0.0,1.0,1,1,0,0,0,0,0,0,0,1
+repeat-01,bpf_mark_reg_not_init,admission,21,0,0,128,128,30.0,30.0,0.0,1.0,1,1,0,0,0,0,0,0,0,1
+repeat-01,bpf_mark_reg_not_init,admission,32,0,0,128,128,30.0,30.0,0.0,1.0,1,1,0,0,0,0,0,0,0,1

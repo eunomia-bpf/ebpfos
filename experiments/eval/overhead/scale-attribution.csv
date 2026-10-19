@@ -79,3 +79,5 @@ verifier-state,1,repeat-00,__mark_reg_unknown,3,96,96,40.0,85.0,45.0,2.125,1,0,s
 verifier-state,1,repeat-01,__mark_reg_unknown,3,96,96,80.0,70.0,-10.0,0.875,1,0,scale-verifier-state/scale-code-counts.csv,2,27,27,123,123,0,0,0,0,0,0,,,,,,,,,,,2,84,84,374,374,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0
 verifier-state,2,repeat-00,mark_reg_invalid,3,384,384,30.0,35.0,5.0,1.1666666666666667,1,0,scale-verifier-state/scale-code-counts.csv,2,32,32,141,141,0,0,0,0,0,0,,,,,,,,,,,2,99,99,443,443,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0
 verifier-state,2,repeat-01,mark_reg_invalid,3,384,384,30.0,30.0,0.0,1.0,1,0,scale-verifier-state/scale-code-counts.csv,2,32,32,141,141,0,0,0,0,0,0,,,,,,,,,,,2,99,99,443,443,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0
+reg-not-init,1,repeat-00,bpf_mark_reg_not_init,3,384,384,30.0,30.0,0.0,1.0,1,0,scale-reg-not-init/scale-code-counts.csv,2,29,29,130,130,0,0,0,0,0,0,,,,,,,,,,,2,86,86,384,384,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0
+reg-not-init,1,repeat-01,bpf_mark_reg_not_init,3,384,384,30.0,30.0,0.0,1.0,1,0,scale-reg-not-init/scale-code-counts.csv,2,29,29,130,130,0,0,0,0,0,0,,,,,,,,,,,2,86,86,384,384,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0

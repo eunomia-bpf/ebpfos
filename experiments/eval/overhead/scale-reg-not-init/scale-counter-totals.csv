@@ -1,0 +1,5 @@
+repeat,arm,function,entries,exits,selected,completed,overwritten,unpaired,migrated,read_failed,omitted,retained
+repeat-00,compiled-observed,bpf_mark_reg_not_init,13824,13824,1736,1736,0,0,0,0,1352,384
+repeat-00,native-observed,bpf_mark_reg_not_init,13824,13824,1749,1749,0,0,0,0,1365,384
+repeat-01,compiled-observed,bpf_mark_reg_not_init,13824,13824,1717,1717,0,0,0,0,1333,384
+repeat-01,native-observed,bpf_mark_reg_not_init,13824,13824,1670,1670,0,0,0,0,1286,384

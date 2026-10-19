@@ -200,3 +200,10 @@ The October16 [bulk scalar-load publication](../../experiments/p-asm-files/nativ
 The [October18 scheduled WK epoch](../../experiments/wk-whole-kernel/open-image/wk-open-image-20261018T152115Z/analysis.md) repeats the converse safe-path trap:the adopted supervisor spends twelve hours without importing its sibling publisher,then python -P omits that helper directory at the first scheduled launch. It disappears after the initial manifest/analysis but before a controller PID;the original traceback is unavailable. A fresh safe-path frozen-source reproducer fails with ModuleNotFoundError(publication),while the explicit trusted repository helper path passes. Eleven controls include a fresh interpreter rather than unittest discovery alone. Resume the same recorded epoch andargv;do not create a second census or rerun an existing guest. Keep generated compiler/plugin directories excluded from Python import paths.
 
 The October19 [pointer-entry controls/CSV](../../experiments/v-verifier/ENTRY-PROTOTYPES-20261019/setup.csv) repeat PyInit_types when a temporary host helper runs beside types.so. Moving that helper to /tmp restores the same20 CLI controls/4096 native-state pairs. The failed import precedes tests and adds no KVM verdict;raw transport-shadowing.log.gz remains separate.
+
+The [October19 RQ2 initializer report](../../experiments/eval/overhead/scale-reg-not-init/analysis.md)
+repeats the exact `types.so`/`PyInit_types` collision when a finalizer sits beside
+its LLVM pass. The eight completed KVM runs are unaffected. `python3 -P`
+replays all14 report tables and eight decoded roots from the same raw data;
+[the setup extract](../../experiments/eval/overhead/scale-reg-not-init/setup-refusals.csv)
+and compressed import failure remain separate from verifier outcomes.

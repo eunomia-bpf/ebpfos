@@ -1,0 +1,3 @@
+function,old_load_rc,new_load_rc,authority_same,old_bpf_text_bytes,new_bpf_text_bytes,bpf_text_same
+__mark_reg_unknown,0,0,1,432,432,1
+mark_reg_invalid,0,0,1,472,472,1

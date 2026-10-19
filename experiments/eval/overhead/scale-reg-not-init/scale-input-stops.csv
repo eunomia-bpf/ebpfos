@@ -1,0 +1,2 @@
+function,preparation_status,preparation_stage,preparation_reason,load_errnos,cold_errnos,observer_errnos
+bpf_mark_reg_not_init,emitted,,,,,

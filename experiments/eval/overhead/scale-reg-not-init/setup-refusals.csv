@@ -1,0 +1,2 @@
+attempt,stage,reason,new_kvm,recovery
+first finalizer invocation,host import,compiler types.so shadows Python standard-library types,0,python3 -P; full report readback passes

@@ -81,6 +81,7 @@ id,function,module,source,evidence_sources
 4435,balance_push_set,kernel/sched,kernel-src/kernel/sched/core.c,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4933,balance_stop,kernel/sched,kernel-src/kernel/sched/stop_task.c,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 8978,bpf_get_current_pid_tgid,kernel/bpf,kernel-src/kernel/bpf/helpers.c,RT-batch-38;WK-framework-measurement;WK-kernel-call-costs
+8596,bpf_mark_reg_not_init,kernel/bpf,kernel-src/kernel/bpf/verifier.c,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-BULK-NULL-20261019-before;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before
 8502,bpf_prog_load_check_attach,kernel/bpf,kernel-src/kernel/bpf/syscall.c,P-entry-layout-bulk-20261019
 13065,bprm_stack_limits,fs,kernel-src/fs/exec.c,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 12790,build_open_flags,fs,kernel-src/fs/open.c,RT-gap-reserved-01

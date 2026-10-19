@@ -1,0 +1,4 @@
+function,attempt,compiled,admitted,prepared,stage,reason
+__mark_reg_unknown,fresh configured C; current scalar fills and field copies,1,1,emitted,prepared,
+bpf_mark_reg_not_init,fresh configured C; current scalar fills and field copies,1,1,emitted,prepared,
+mark_reg_invalid,fresh configured C; current scalar fills and field copies,1,1,emitted,prepared,

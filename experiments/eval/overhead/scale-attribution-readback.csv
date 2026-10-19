@@ -1,8 +1,8 @@
 check,count,result
-complete table byte replay,80,pass
-repeat rows equal their actual source,80,pass
+complete table byte replay,82,pass
+repeat rows equal their actual source,82,pass
 actual decoded copies per repeat and form,2,retained
-separate observation protocols,19,retained
+separate observation protocols,20,retained
 source archive CRC,1,pass
 new KVM executions,0,unchanged
 all missing names have recorded protocol/source rows,65,pass
