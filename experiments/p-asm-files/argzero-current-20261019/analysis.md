@@ -13,3 +13,5 @@ The earlier native133 recipe lacked [trace helper registrations](registrations.c
 [Native callback protocol](callback-protocol.csv) agrees with the source: bpf_trace_run1 and bpf_probe_register use bpf_raw_tp_link (96 bytes), while the callback entry declares void*. Current and original configured bpf_trace.c hashes match. This host diagnostic rules out that suspected protocol drift; it does not establish exhaustive registration, lifetime or entry-context obligations.
 
 After 34f4c66030 pushed, [retirement](retirement.csv) removes 18229 files/208 symlinks, 361686277 logical path bytes. The [checked compressed archive](retained-archive.csv), 12 prepared object/authority pairs, 26 patch-site callback inputs and final live receipts remain. [Shared readback](retirement-readback.csv) is unchanged; two P build roots remain below 3 GB each.
+
+The compressed raw/build archive was later retired after analysis and CSVs were pushed to fit the current boundary rebuild. Reusable payloads and small CSVs remain; historical archive members are no longer available. [Archive retirement](../value-imports-20261019/old-archive-retired.csv).

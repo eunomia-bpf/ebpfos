@@ -1,0 +1,23 @@
+function,original_entry_class,affected
+__native_set_fixmap,emit: nonregister_argument,False
+amd_fill_cpuid4_info,previously linked control,False
+bpf_allow_tail_call_in_subprogs,emit: source_prototype_layout,False
+bpf_verifier_inlines_helper_call,emit: source_prototype_layout,False
+cacheinfo_hygon_init_llc_id,previously linked control,False
+coerce_reg_to_size_sx,emit: logical_argument_layout,False
+cpu_detect_tlb_amd,previously linked control,False
+cpu_detect_tlb_hygon,previously linked control,False
+init_func_state,emit: logical_argument_layout,False
+init_scattered_cpuid_features,previously linked control,False
+intel_get_platform_id,previously linked control,False
+intel_unlock_cpuid_leafs,previously linked control,False
+map_set_for_each_callback_args,emit: source_prototype_layout,False
+mprotect_folio_pte_batch,emit: argument_register_type,True
+native_set_fixmap,emit: nonregister_argument,False
+remap_pfn_range,emit: nonregister_argument,False
+set_task_work_schedule_callback_state,emit: source_prototype_layout,False
+set_timer_callback_state,emit: source_prototype_layout,False
+set_user_ringbuf_callback_state,emit: logical_argument_layout,False
+update_per_cpu_data_slice_size,previously linked control,False
+vfsgid_in_group_p,emit: nonregister_argument,False
+xfeature_size,previously linked control,False

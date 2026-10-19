@@ -2,6 +2,7 @@
 #pragma once
 #include "native_entry_convention.h"
 #include "scalar_result_layout.h"
+#include <llvm/ADT/STLFunctionalExtras.h>
 #include <llvm/Analysis/ValueTracking.h>
 #include <llvm/Analysis/InstructionSimplify.h>
 #include <llvm/IR/CFG.h>
@@ -18,7 +19,8 @@ namespace ebpfos::native_set {
 // memory(none) calls: inspect every instruction, poison-producing flag and
 // source annotation, then let the ordinary ABI exporter and verifier check
 // the actual interface. No source body is rewritten here.
-inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = false) {
+inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = false,
+    llvm::function_ref<bool(llvm::Type *,llvm::DIType *)> sourceValue = {}) {
   using namespace llvm;
   auto scalar=[](Type *t) { return t->isIntegerTy(1) || t->isIntegerTy(8) || t->isIntegerTy(16) || t->isIntegerTy(32) || t->isIntegerTy(64); };
   if(f.isDeclaration() || f.isVarArg() || f.hasFnAttribute(Attribute::NoReturn) || f.arg_size()>5 ||
@@ -27,16 +29,23 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = 
   if(f.getSection().starts_with(".init") || f.getSection().starts_with(".exit") ||
      f.getSection().starts_with(".meminit") || f.getSection().starts_with(".memexit") ||
      f.getSection().starts_with(".discard"))return "source body has an expiring lifetime";
-  auto attrs=[](AttributeSet set) {
+  auto unusedPointer=[](Argument &argument) {
+    return argument.getType()->isPointerTy() && !argument.getType()->getPointerAddressSpace() &&
+        llvm::all_of(argument.users(),[](User *user){return isa<DbgInfoIntrinsic>(user);});
+  };
+  auto attrs=[](AttributeSet set,bool unusedPointer=false) {
     for(Attribute a:set)
       if(a.isStringAttribute() || !(a.hasAttribute(Attribute::NoUndef) ||
           a.hasAttribute(Attribute::SExt) || a.hasAttribute(Attribute::ZExt) ||
-          a.hasAttribute(Attribute::Returned)))return false;
+          a.hasAttribute(Attribute::Returned) ||
+          (unusedPointer && (a.hasAttribute(Attribute::NoCapture) ||
+                             a.hasAttribute(Attribute::ReadNone)))))return false;
     return true;
   };
   if(!attrs(f.getAttributes().getRetAttrs()))return "result contract needs a declaration";
   for(auto &a:f.args())
-    if(!scalar(a.getType()) || !attrs(f.getAttributes().getParamAttrs(a.getArgNo())))
+    if(!(scalar(a.getType()) || unusedPointer(a)) ||
+        !attrs(f.getAttributes().getParamAttrs(a.getArgNo()),unusedPointer(a)))
       return "argument contract needs a declaration";
   auto *scope=f.getSubprogram();
   if(!scope || !scope->getAnnotations().empty())return "source context needs a declaration";
@@ -45,7 +54,8 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = 
     return "source scalar prototype is incomplete";
   auto sourceScalar=[&](Type *physical,Metadata *metadata) {
     auto *type=dyn_cast_or_null<DIType>(metadata);
-    if(!NativeEntryConvention::sourceRegister(physical,type))return false;
+    if(!NativeEntryConvention::sourceRegister(physical,type) &&
+        !(sourceValue && sourceValue(physical,type)))return false;
     std::set<DIType *> seen;
     while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
       if(!seen.insert(type).second || !derived->getAnnotations().empty())return false;

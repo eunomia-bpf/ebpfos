@@ -183,6 +183,20 @@ static SmallVector<RecordField, 4> recordFields(DIType *type) {
   return fields;
 }
 
+// The ordinary ABI projector already proves the entire record's layout.
+// Pure native-contract inference additionally excludes pointer-bearing leaves
+// and partial representations; it never treats an integer carrier as proof
+// that the source value or its object has an integer-only contract.
+static bool scalarValueRecord(Type *physical, DIType *source) {
+  if(!physical->isIntegerTy() || physical->getIntegerBitWidth()>64)return false;
+  auto fields=recordFields(source);
+  if(fields.empty() || fields.back().offset+fields.back().width!=physical->getIntegerBitWidth())return false;
+  for(auto field:fields)
+    if(!ebpfos::native_set::scalarResultInteger(field.type,
+        IntegerType::get(physical->getContext(),field.width)))return false;
+  return true;
+}
+
 // A scalar-only C value record can be passed in one machine integer register.
 // Describe that actual optimized register at the native entry, without
 // reconstructing a record or erasing any pointer-valued member capability.
@@ -497,7 +511,7 @@ int main(int argc, char **argv) {
     if(scalarImports) {
       auto *body=native->getFunction(name);
       std::string reason=list.sources.count(name)?"already declared; retain its existing contracts":
-          !body?"no native source body":ebpfos::native_set::scalarBoundaryRefusal(*body);
+          !body?"no native source body":ebpfos::native_set::scalarBoundaryRefusal(*body,false,scalarValueRecord);
       if(!reason.empty()) {
         rows.push_back(json::Object{{"function",name},{"status","refused"},{"reason",reason}});continue;
       }

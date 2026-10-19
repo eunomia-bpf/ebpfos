@@ -93,6 +93,22 @@ __attribute__((noinline)) struct pair record(unsigned x){return (struct pair){x,
    self.assertNotEqual(rebuilt,written)
    self.assertIn('@llvm.compiler.used',subprocess.check_output(['llvm-dis-18',rebuilt,'-o','-'],text=True))
    subprocess.run(['llvm-diff-18',unit,rebuilt,'first','later'],check=True,capture_output=True)
+   # Rebuilding from the original TU must regenerate the registered result
+   # adapter. A known name alone is not a retained native implementation.
+   refreshed, fresh = export_scalar_imports(receipts=[receipt],registry=combined,image=image,
+       base=base,source=source,work=root/'fresh',out=out,helper=helper,replacements=[],run=run)
+   self.assertEqual(refreshed.read_text(), combined.read_text())
+   self.assertEqual(len(fresh),1)
+   written=Path(fresh[0].split('=',1)[1])
+   ir=subprocess.check_output(['llvm-dis-18',written,'-o','-'],text=True)
+   self.assertIn('@__ebpfos_native_result_record(',ir)
+   subprocess.run(['llvm-diff-18',unit,written,'first','later','record'],check=True,capture_output=True)
+   # An earlier checked stage may already have supplied that projection.
+   # Reuse its real module without making a second colliding definition.
+   carried, reuse = export_scalar_imports(receipts=[receipt],registry=refreshed,image=image,
+       base=base,source=source,work=root/'carried',out=out,helper=helper,replacements=fresh,run=run)
+   self.assertEqual(carried.read_text(),refreshed.read_text())
+   self.assertEqual(reuse,fresh)
 
 
 if __name__=='__main__':unittest.main()

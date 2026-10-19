@@ -1,0 +1,14 @@
+role,path,sha256
+before image,.build/p-native-permissions-20261019/record-imports/image-build/image/arch/x86/boot/bzImage,8102914581ee2654a0f82874f915fc725a30a55903ef8a07bebd9d55edccb11f
+before BTF,.build/p-native-permissions-20261019/record-imports/image-build/image/vmlinux,ffdf4ffbbda11b9c5d36cc9de9cd276f763925ea8b4f0553b69c472fd28db862
+before native definitions,.build/p-native-permissions-20261019/record-imports/image-build/image/kernel/ebpfos/native_inline.o,3c214dd1f700a66a2df6952a16c5d35e23de45454924f7eed8be386d01a454a9
+after image,.build/p-native-permissions-20261019/value-imports/image-build/image/arch/x86/boot/bzImage,359566616c0a88a5b00cebfdb0286384b51039ce9461d7ab908056ab600e1414
+after BTF,.build/p-native-permissions-20261019/value-imports/image-build/image/vmlinux,ba550fbc80ce39f560099c0179986a98b569b91ac87280bba7390cfc5544f432
+after native definitions,.build/p-native-permissions-20261019/value-imports/image-build/image/kernel/ebpfos/native_inline.o,e38699e2ffe9e5e034137c632668db0b76fd516147d1f80949b5cdb10e6895ff
+tested frozen source,.build/p-native-permissions-20261019/value-imports/framework/tools/componentizer/native_set/scalar_boundary.h,cd988ec6c6d8b3c3ca68a6a8ee4effe2e8e643dbecf2029ef26bc6210e186f5f
+image producer source,.build/p-native-permissions-20261019/value-imports/image-build/tools/componentizer/native_set/scalar_boundary.h,cd988ec6c6d8b3c3ca68a6a8ee4effe2e8e643dbecf2029ef26bc6210e186f5f
+tested frozen source,.build/p-native-permissions-20261019/value-imports/framework/tools/componentizer/native_set/export_body_abi.cpp,6913cfc718cf6994adda85d3388fa01146b8095cbac4e1e179ae22b452933a5a
+image producer source,.build/p-native-permissions-20261019/value-imports/image-build/tools/componentizer/native_set/export_body_abi.cpp,6913cfc718cf6994adda85d3388fa01146b8095cbac4e1e179ae22b452933a5a
+tested frozen source,.build/p-native-permissions-20261019/value-imports/framework/tools/componentizer/native_set/test_scalar_imports.py,fe01cf434ff92a354388067f035d8a553c910999087b3606e27235963725d01f
+tested frozen source,.build/p-native-permissions-20261019/value-imports/framework/runtime/native_abi.py,04989ec81ac4b32ca85079fe4267be89606aa80e9031d9ed6bc9853a41765521
+tested frozen source,.build/p-native-permissions-20261019/value-imports/framework/runtime/test_native_abi.py,4ac0eb27b4b81f655a92307885eacba60e6a66a4c91a6d20e95b8d4afb8b4e51

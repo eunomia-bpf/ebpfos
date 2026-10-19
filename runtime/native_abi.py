@@ -110,12 +110,25 @@ def export_scalar_imports(*, receipts, registry, image, base, source, work, out,
     """
     from runtime.imports import records, REGISTRATIONS
     from runtime.source_names import source_manifest
-    known = {part for _, kind, parts in records(Path(registry).read_text())
+    declarations = list(records(Path(registry).read_text()))
+    known = {part for _, kind, parts in declarations
              if kind in REGISTRATIONS or kind == 'NATIVE_ALIAS' for part in parts[:2]}
+    contracted = {parts[0] for _, kind, parts in declarations
+                  if kind not in REGISTRATIONS | {'NATIVE_ALIAS', 'NATIVE_PROTOTYPE'}}
+    # A fresh native TU does not contain yesterday's generated adapter. Reprove
+    # contract-free pure projections from their original source bodies; never
+    # reverse or erase parameter/reference/context declarations here.
+    projections = {parts[0]: parts[1] for _, kind, parts in declarations
+                   if kind == 'NATIVE_FUNCTION' and parts[2] == 'KF_DESTRUCTIVE'
+                   and parts[0] not in contracted and parts[1] not in contracted
+                   and parts[1] in {'__ebpfos_native_abi_'+parts[0],
+                                    '__ebpfos_native_result_'+parts[0]}}
+    projected_sources = {target: name for name, target in projections.items()}
     symbols = run('scalar-import-image', ['llvm-nm-18', '--defined-only',
                   '--format=posix', image]).decode()
     functions = {fields[0] for line in symbols.splitlines()
                  if len(fields := line.split()) >= 2 and fields[1] in ('t', 'T', 'w', 'W')}
+    available = functions-known | {name for name, target in projections.items() if name in functions or target in functions}
     wanted = defaultdict(set)
     for receipt in receipts:
         path = Path(receipt)
@@ -127,8 +140,10 @@ def export_scalar_imports(*, receipts, registry, image, base, source, work, out,
                 '--undefined-only', '--format=posix', row['object']]).decode()
             for line in output.splitlines():
                 fields = line.split()
-                if len(fields) >= 2 and fields[1] == 'U' and fields[0] in functions-known:
-                    wanted[fields[0]].add(row['function'])
+                if len(fields) >= 2 and fields[1] == 'U':
+                    name = projected_sources.get(fields[0], fields[0])
+                    if name in available:
+                        wanted[name].add(row['function'])
     work.mkdir(parents=True, exist_ok=True)
     rows = source_manifest(sorted(wanted), base, (base/'source').resolve()) if wanted else []
     units = defaultdict(list)
@@ -140,7 +155,8 @@ def export_scalar_imports(*, receipts, registry, image, base, source, work, out,
             command = Path(row['source_command'])
             units[command.parent/command.name.removeprefix('.').removesuffix('.cmd')].append(row['function'])
     (out/'scalar-import-requests.json.gz').write_bytes(gzip.compress(json.dumps(
-        [dict(function=n, callers=sorted(v)) for n, v in sorted(wanted.items())]).encode()))
+        [dict(function=n, callers=sorted(v), replayed_projection=n in projections)
+         for n, v in sorted(wanted.items())]).encode()))
     tool, merge, result_tool = interface_tools(work, helper, run, scalar_results=True)
     current = dict(item.split('=', 1) for item in replacements)
     empty = work/'empty.def'
@@ -148,6 +164,18 @@ def export_scalar_imports(*, receipts, registry, image, base, source, work, out,
     fragments = []
     for index, (member, names) in enumerate(sorted(units.items())):
         original = str(base/member)
+        if any(name in projections for name in names):
+            symbols = run('scalar-import-projections-'+str(index), ['llvm-nm-18',
+                '--defined-only', '--format=posix', current.get(original, original)]).decode()
+            defined = {fields[0] for line in symbols.splitlines()
+                       if len(fields := line.split()) >= 2 and fields[1] in ('t', 'T', 'w', 'W')}
+            present = {name for name in names if projections.get(name) in defined}
+            reports.extend(dict(function=name, member=str(member), status='retained',
+                native_symbol=projections[name], interface='existing projected source interface')
+                for name in sorted(present))
+            names = [name for name in names if name not in present]
+            if not names:
+                continue
         requests = work/(str(index)+'.functions')
         requests.write_text(''.join(n+'\n' for n in names))
         exported, fragment = work/(str(index)+'.o'), work/(str(index)+'.def')
