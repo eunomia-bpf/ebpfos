@@ -5,6 +5,27 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_memory_path_price_excludes_counted_arm_and_retains_natural_path_scope(self):
+        source=coverage.ROOT/'experiments/eval/mprotect-path-cost-20261019'
+        value=coverage.memory_path_call_cost(source)
+        self.assertIn('1.068–1.177× ordinary syscall loop',value)
+        self.assertIn('binding unmeasured',value)
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary)
+            for name in ['call-summary.csv','engagement.csv']:shutil.copyfile(source/name,root/name)
+            # The actual counted original/native ratio is 1.460,which must
+            # never replace the separate probe-free prices in the headline.
+            data=coverage.rows(root/'call-summary.csv')
+            for row in data:
+                if row['boot']=='counted':row['original_over_native']='999'
+            coverage.write(root/'call-summary.csv',data)
+            self.assertEqual(coverage.memory_path_call_cost(root),value)
+            hits=coverage.rows(root/'engagement.csv')
+            for row in hits:
+                if row['variant']=='original'and row['mode']=='unlocked':row['calls']='0'
+            coverage.write(root/'engagement.csv',hits)
+            with self.assertRaises(AssertionError):coverage.memory_path_call_cost(root)
+
     def test_plain_raw_citations_retain_checked_lane_sources(self):
         cases=[('Raw: results/u-source-effects-20261018/ (paired queries).','results/u-source-effects-20261018'),
                ('Raw:results/u-storage-layout-20261019/;captured compiler.','results/u-storage-layout-20261019'),

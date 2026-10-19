@@ -1,0 +1,8 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-agent-applications-20261019T051054Z,completed;exact analysis/key CSV pushed;actual derived inputs andoriginal packed outputs retained,184,15187968,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-applications-20261019T051054Z/kvm/counted,completed;exact analysis/key CSV pushed;actual derived inputs andoriginal packed outputs retained,2437,9998336,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-applications-20261019T051054Z/kvm/priced-2,completed;exact analysis/key CSV pushed;actual derived inputs andoriginal packed outputs retained,2431,9973760,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-applications-20261019T051054Z/kvm/priced-3,completed;exact analysis/key CSV pushed;actual derived inputs andoriginal packed outputs retained,2431,9973760,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-applications-20261019T051054Z/kvm/priced,completed;exact analysis/key CSV pushed;actual derived inputs andoriginal packed outputs retained,2431,9973760,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-applications-20261019T051054Z/kvm/native-after,completed;exact analysis/key CSV pushed;actual derived inputs andoriginal packed outputs retained,2412,9895936,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-applications-20261019T051054Z/kvm/native-before,completed;exact analysis/key CSV pushed;actual derived inputs andoriginal packed outputs retained,2412,9895936,"allocated path bytes,not unique storage or net reclamation"

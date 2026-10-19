@@ -148,6 +148,24 @@ def kernel_measurement_call_cost(directory=None):
     priced=[r for r in rows(directory/'kernel-contrasts.csv')if r['arm']=='priced'];assert len(priced)==1
     return f'PID getter {float(priced[0]["paired_ratio_median"]):.3f}× ordinary kernel-call loop; binding unmeasured'
 
+def memory_path_call_cost(directory=None):
+    """Natural mprotect path cost stays distinct from its source predicate."""
+    directory=directory or ROOT/'experiments/eval/mprotect-path-cost-20261019'
+    if not(directory/'call-summary.csv').exists():return None
+    samples=rows(directory/'call-summary.csv')
+    priced=[r for r in samples if r['boot'].startswith('priced')and r['mode']=='unlocked']
+    assert {r['boot']for r in priced}=={'priced','priced-2','priced-3'}
+    assert all(r['pairs']=='16'for r in priced)
+    # These actual probe counts prevent pricing a path that never reaches the
+    # component,while the timing rows must be the separate probe-free arms.
+    hits=rows(directory/'engagement.csv')
+    for variant in ['original','proposal']:
+        selected=[r for r in hits if r['variant']==variant and r['mode']=='unlocked']
+        assert selected and all(r['linked']=='1'and int(r['calls'])>=8192 for r in selected)
+    assert all(r['calls']=='0'for r in hits if r['linked']=='0')
+    ratios=[float(r['original_over_native'])for r in priced]
+    return f'mprotect path {min(ratios):.3f}–{max(ratios):.3f}× ordinary syscall loop (memory predicate); binding unmeasured'
+
 def scoped_call_cost(label,directory=None):
     """Retain a priced syscall scope without projecting it onto the module."""
     file_cost=dup3_task_call_cost()if directory is None else None
@@ -190,7 +208,8 @@ def scoped_call_cost(label,directory=None):
         leaf_cost=named_file_call_cost()if label=='Whole image'and include_specialization else None
         success_cost=successful_file_task_cost()if label=='Whole image'and include_specialization else None
         kernel_cost=kernel_measurement_call_cost()if label=='Whole image'and include_specialization else None
-        return '; '.join(([kernel_cost]if kernel_cost else[])+[value]+([exec_cost]if exec_cost and label=='Whole image'else[])+([accounting_cost]if accounting_cost else[])+([file_cost]if file_cost and label=='Whole image'else[])+([direct_file_cost]if direct_file_cost and label=='Whole image'else[])+([named_cost]if named_cost else[])+([leaf_cost]if leaf_cost else[])+([success_cost]if success_cost else[]))
+        memory_cost=memory_path_call_cost()if label=='Whole image'and include_specialization else None
+        return '; '.join(([memory_cost]if memory_cost else[])+([kernel_cost]if kernel_cost else[])+[value]+([exec_cost]if exec_cost and label=='Whole image'else[])+([accounting_cost]if accounting_cost else[])+([file_cost]if file_cost and label=='Whole image'else[])+([direct_file_cost]if direct_file_cost and label=='Whole image'else[])+([named_cost]if named_cost else[])+([leaf_cost]if leaf_cost else[])+([success_cost]if success_cost else[]))
     return f'1 function: sched_yield {min(ratios):.2f}–{max(ratios):.2f}× syscall; binding unmeasured'
 
 def leading_classes(data,limit=8):
@@ -902,7 +921,8 @@ The October18 refresh encountered a checked live CSV before its source analysis 
     total_scope=next(r for r in data['scopes']if r['scope']=='Whole image')
     # Keep the one-page headline readable; the complete scoped cost record
     # remains in scopes.csv rather than accumulating every historical study.
-    representative=[v for v in total_scope['per_call_cost_against_native'].split('; ')if v.startswith(('PID getter ','fsync task-view '))]
+    representative=[v for v in total_scope['per_call_cost_against_native'].split('; ')if v.startswith('mprotect path ')]
+    if not representative:representative=[v for v in total_scope['per_call_cost_against_native'].split('; ')if v.startswith(('PID getter ','fsync task-view '))]
     cost='; '.join(representative)+'; binding unmeasured'if representative else total_scope['per_call_cost_against_native']
     table=marker+f'\n\n**Whole image: {total_scope["linked_in_place"]:,}/{total_scope["denominator"]:,} functions linked in place.** ≥{total_scope["observed_compiled_entries"]} witnessed at real entry across waves. Cost: {cost}. [All scoped costs](linked-coverage/scopes.csv).\n\nSecondary cuts (intersections of the whole-image union):\n\n| Scope | Linked in place | Running at real entry | Per-call cost against native |\n|---|---:|---|---|\n'
     table=table.replace('\n\nSecondary cuts','\n\n'+headline_change_line(changes)+'Secondary cuts',1)

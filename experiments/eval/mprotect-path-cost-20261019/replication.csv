@@ -1,0 +1,4 @@
+mode,probe_free_boots,matched_pairs,min_original_over_native,max_original_over_native,min_original_minus_native_ns,max_original_minus_native_ns,min_proposal_over_native,max_proposal_over_native,scope
+unlocked,3,48,1.0676190975063453,1.1765318708961057,75.880126953125,189.7896728515625,0.41565698091316794,0.42788005201576995,range ofthree independent per-boot medians;not isolated binding cost
+locked,3,48,1.0244997315258324,1.1419936283466297,24.97052001953125,152.06427001953125,0.444296224963162,0.47511794788844064,range ofthree independent per-boot medians;not isolated binding cost
+noop,3,48,1.0139345653708305,1.0278425408407812,2.32672119140625,4.6912841796875,1.0059305281779225,1.0396905576258564,range ofthree independent per-boot medians;not isolated binding cost

@@ -1,0 +1,4 @@
+archive,bytes,CRC,canonical_copies
+results/wk-mprotect-cost-20261019T053854Z/readers.zip,12269,pass,0
+results/wk-mprotect-cost-20261019T053854Z/consumed-inputs.zip,5209112,pass,0
+results/wk-mprotect-cost-20261019T053854Z/derived-build.zip,6446986,pass,0

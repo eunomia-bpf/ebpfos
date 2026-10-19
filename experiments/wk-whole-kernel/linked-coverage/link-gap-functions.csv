@@ -1415,7 +1415,7 @@ __bitmap_complement,runtime_refusal,KVM_link,Caller passes invalid args into fun
 __bitmap_andnot,runtime_refusal,KVM_link,Caller passes invalid args into func#4 ('__bitmap_andnot.bounded.step'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
 __bitmap_and,runtime_refusal,KVM_link,Caller passes invalid args into func#4 ('__bitmap_and.bounded.step'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
 sg_miter_stop,linked,KVM_link,linked,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,1
-sg_nents_for_dma,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,0
+sg_nents_for_dma,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,1
 __sg_page_iter_start,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 __uuid_parse,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
 uuid_is_valid,linked,KVM_link,linked,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,1
@@ -1428,17 +1428,17 @@ __ctzsi2,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/nativ
 __ctzdi2,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
 __clzsi2,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
 __clzdi2,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
-_find_next_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
-_find_next_zero_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
-_find_next_or_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
-_find_next_andnot_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
-_find_next_and_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+_find_next_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
+_find_next_zero_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
+_find_next_or_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
+_find_next_andnot_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
+_find_next_and_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 _find_last_bit,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 _find_first_zero_bit,runtime_refusal,KVM_link,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
 _find_first_bit,runtime_refusal,KVM_link,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
-_find_first_andnot_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
-_find_first_and_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
-_find_first_and_and_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+_find_first_andnot_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
+_find_first_and_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
+_find_first_and_and_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 __kfifo_skip_r,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 __kfifo_out_linear_r,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 __kfifo_out_linear,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
@@ -1474,8 +1474,8 @@ kstrtoint,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/r
 kstrtobool,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
 _kstrtoul,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 _kstrtol,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
-reciprocal_value_adv,entry_check,preparation,native-entry: emitted_native_contract_result,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-reciprocal_value,entry_check,preparation,native-entry: emitted_native_contract_result,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
+reciprocal_value_adv,entry_check,preparation,native-entry: emitted_native_contract_result,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,1
+reciprocal_value,entry_check,preparation,native-entry: emitted_native_contract_result,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,1
 blake2s_mod_init,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 chacha_permute,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 sha256_mod_exit,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
