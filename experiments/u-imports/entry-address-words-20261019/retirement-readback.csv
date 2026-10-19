@@ -1,0 +1,13 @@
+check,result,value
+pre-retirement before,pass,0
+pre-retirement after,pass,1
+pre-retirement combined,pass,8
+pre-retirement current-base,pass,0
+post-retirement before,pass,0
+post-retirement after,pass,1
+post-retirement combined,pass,8
+post-retirement current-base,pass,0
+retained input hashes,pass,47
+reusable object and authority pairs,pass,10
+new link remains in checked receipts,pass,1
+shared whole-image reader after retirement,pass,3568
