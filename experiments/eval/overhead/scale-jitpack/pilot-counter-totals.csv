@@ -1,0 +1,3 @@
+repeat,arm,function,entries,exits,selected,completed,overwritten,unpaired,migrated,read_failed,omitted,retained
+repeat-00,compiled-observed,__flush_tlb_all,56,56,56,56,0,0,0,0,0,56
+repeat-00,native-observed,__flush_tlb_all,56,56,56,56,0,0,0,0,0,56

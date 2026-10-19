@@ -245,6 +245,38 @@ static int jit() {
  puts("jit 128 two-instruction syscall programs loaded, run and closed; every result checked");
  return 0;
 }
+static int jitpack() {
+ // Keep enough generated code live to require more than one Linux code pack.
+ // Straight-line additions make every program's result independently checkable.
+ constexpr unsigned count=128, length=8192;
+ const char license[]="GPL";
+ bpf_insn code[length]{};
+ code[0]={__u8(BPF_ALU64|BPF_MOV|BPF_K),BPF_REG_0,0,0,0};
+ for(unsigned i=1;i+1<length;++i)
+  code[i]={__u8(BPF_ALU64|BPF_ADD|BPF_K),BPF_REG_0,0,0,1};
+ code[length-1]={__u8(BPF_JMP|BPF_EXIT),0,0,0,0};
+ int descriptors[count]; unsigned made=0,errors=0; uint64_t bytes=0;
+ for(;made<count;++made) {
+  union bpf_attr attr{}; attr.prog_type=BPF_PROG_TYPE_SYSCALL;
+  attr.insn_cnt=length; attr.insns=(uintptr_t)code; attr.license=(uintptr_t)license;
+  attr.prog_flags=BPF_F_SLEEPABLE;
+  int fd=syscall(SYS_bpf,BPF_PROG_LOAD,&attr,sizeof(attr)); if(fd<0) {++errors;break;}
+  descriptors[made]=fd;
+  attr={}; attr.test.prog_fd=fd;
+  if(syscall(SYS_bpf,BPF_PROG_TEST_RUN,&attr,sizeof(attr)) || attr.test.retval!=length-2)
+   ++errors;
+  struct bpf_prog_info info{}; attr={}; attr.info.bpf_fd=fd;
+  attr.info.info_len=sizeof(info); attr.info.info=(uintptr_t)&info;
+  if(syscall(SYS_bpf,BPF_OBJ_GET_INFO_BY_FD,&attr,sizeof(attr)) || !info.jited_prog_len)
+   ++errors;
+  bytes+=info.jited_prog_len;
+ }
+ for(unsigned i=0;i<made;++i) errors+=close(descriptors[i])!=0;
+ if(!errors && made==count)
+  printf("jitpack 128 concurrent 8192-instruction programs; %llu JIT bytes; every result and close checked\n",
+         (unsigned long long)bytes);
+ return errors || made!=count?1:0;
+}
 static int balance() {
  pid_t children[4]; unsigned made=0;
  for(;made<4;++made) {
@@ -281,6 +313,7 @@ int main(int argc, char **argv) {
  if (!strcmp(argv[1], "percpu")) return percpu();
  if (!strcmp(argv[1], "timers")) return timers();
  if (!strcmp(argv[1], "jit")) return jit();
+ if (!strcmp(argv[1], "jitpack")) return jitpack();
  if (!strcmp(argv[1], "balance")) return balance();
  return 2;
 }
