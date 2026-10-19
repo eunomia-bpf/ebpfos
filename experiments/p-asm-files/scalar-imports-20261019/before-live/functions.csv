@@ -1,0 +1,13 @@
+function,module,linked,first_target,trace_address,jit_version,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns
+__native_set_fixmap,arch/x86/mm,1,18446744072098939380,18446744071581300228,1,0,not measured,,
+amd_fill_cpuid4_info,arch/x86/kernel/cpu,1,18446744072098940752,18446744071581200464,1,0,not measured,,
+cacheinfo_hygon_init_llc_id,arch/x86/kernel/cpu,1,18446744072098943476,18446744071581200980,1,0,not measured,,
+cpu_detect_tlb_amd,arch/x86/kernel/cpu,1,18446744072098946908,18446744071581230004,1,0,not measured,,
+cpu_detect_tlb_hygon,arch/x86/kernel/cpu,1,18446744072098945060,18446744071581231396,1,0,not measured,,
+init_scattered_cpuid_features,arch/x86/kernel/cpu,1,18446744072098949548,18446744071581203284,1,2,not measured,,
+intel_unlock_cpuid_leafs,arch/x86/kernel/cpu,1,18446744072098954088,18446744071581225748,1,2,not measured,,
+native_set_fixmap,arch/x86/mm,1,18446744072098955804,18446744071581300276,1,0,not measured,,
+remap_pfn_range,mm,1,18446744072098960276,18446744071580986932,1,0,not measured,,
+update_per_cpu_data_slice_size,drivers/base,1,18446744072098957732,18446744071584532240,1,4,not measured,,
+vfsgid_in_group_p,fs,1,18446744072098956184,18446744071583512308,1,0,not measured,,
+xfeature_size,arch/x86/kernel/fpu,1,18446744072098963668,18446744071581191028,1,0,not measured,,

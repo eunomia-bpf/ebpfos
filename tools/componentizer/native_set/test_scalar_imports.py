@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Source-derived scalar boundaries retain bodies and refuse hidden duties."""
+import argparse,json,subprocess,tempfile
+from pathlib import Path
+
+p=argparse.ArgumentParser();p.add_argument('--tool',type=Path,required=True)
+p.add_argument('--out',type=Path);a=p.parse_args()
+with tempfile.TemporaryDirectory()as temporary:
+ d=a.out.resolve()if a.out else Path(temporary);d.mkdir(parents=True,exist_ok=True)
+ source=r'''
+extern unsigned global;
+extern unsigned effect(unsigned);
+__attribute__((noinline,used)) unsigned identity(unsigned x){return x;}
+__attribute__((noinline,used)) unsigned bounded(unsigned x){return (x & 255)+15;}
+__attribute__((noinline,used)) unsigned disjoint(unsigned x){return (x & 15)|((x>>8)&240);}
+__attribute__((noinline,used)) unsigned branch(unsigned x){return x>100?x^15:x&31;}
+__attribute__((noinline,used)) unsigned read_global(unsigned x){return global+x;}
+__attribute__((noinline,used)) unsigned read_pointer(unsigned *x){return *x;}
+__attribute__((noinline,used)) unsigned *pointer_result(unsigned *x){return x;}
+__attribute__((noinline,used)) unsigned call(unsigned x){return effect(x);}
+__attribute__((noinline,used)) unsigned divide(unsigned x,unsigned y){return x/(y|1);}
+__attribute__((noinline,used)) int overflow(int x){return x+1;}
+__attribute__((noinline,used)) unsigned shift(unsigned x,unsigned y){return x<<y;}
+__attribute__((noinline,used)) unsigned assembly(unsigned x){asm volatile("" : "+r"(x));return x;}
+__attribute__((noinline,used)) _Bool boolean(unsigned x){return x!=0;}
+__attribute__((noinline,used)) unsigned six(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f){return a^b^c^d^e^f;}
+'''
+ (d/'source.c').write_text(source)
+ subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',d/'source.c','-o',d/'source.bc'],check=True,capture_output=True)
+ text=subprocess.check_output(['llvm-dis-18',d/'source.bc','-o','-'],text=True)
+ checks=[]
+ def check(label,body,names,expected,registry=''):
+  folder=d/label;folder.mkdir();(folder/'input.ll').write_text(body)
+  (folder/'registry.def').write_text(registry);(folder/'requests').write_text('\n'.join(names)+'\n')
+  argv=[a.tool.resolve(),folder/'input.ll',folder/'registry.def','--scalar-interfaces='+str(folder/'requests'),folder/'output.bc',folder/'fragment.def']
+  result=subprocess.run(argv,capture_output=True,text=True)
+  assert result.returncode==0,(label,result.stderr)
+  report=json.loads(result.stdout);(folder/'report.json').write_text(result.stdout)
+  accepted={x['function']for x in report['entries']if x['status']in['retained','exported']}
+  assert accepted==set(expected),(label,report)
+  subprocess.run(['opt-18','-passes=verify','-disable-output',folder/'output.bc'],check=True,capture_output=True)
+  for name in accepted:
+   subprocess.run(['llvm-diff-18',folder/'input.ll',folder/'output.bc',name],check=True,capture_output=True)
+  checks.append(dict(control=label,accepted=len(accepted),refused=len(names)-len(accepted),passed=True))
+  return report
+ names=['identity','bounded','disjoint','branch','read_global','read_pointer','pointer_result','call','divide','overflow','shift','assembly','boolean','six']
+ report=check('source-bodies',text,names,['identity','bounded','disjoint','branch'])
+ assert all(x['status']=='retained'for x in report['entries']if x['function']in['identity','bounded','disjoint','branch'])
+ check('existing-contract',text,['identity'],[], 'NATIVE_FUNCTION(identity, identity, KF_SLEEPABLE)\nNATIVE_ARG(identity, 0, "arg:max:7")\n')
+ annotation='\n!99990 = !{!"btf_decl_tag", !"context_require:lock"}\n!99991 = !{!99990}\n'
+ scope=next(line for line in text.splitlines()if 'distinct !DISubprogram(name: "identity",'in line)
+ check('source-context',text.replace(scope,scope[:-1]+', annotations: !99991)')+annotation,['identity'],[])
+ identity_scope=scope.split(' = ',1)[0]
+ variable=next(line for line in text.splitlines()if '!DILocalVariable('in line and 'scope: '+identity_scope+','in line)
+ check('source-argument',text.replace(variable,variable[:-1]+', annotations: !99991)')+annotation,['identity'],[])
+ # Keep the real source/debug signature while changing one instruction fact.
+ start=text.index('define ')
+ begin=text.index('{',start);end=text.index('\n}',begin)
+ original=text[begin+1:end]
+ ret=next(line for line in original.splitlines()if 'ret i32'in line)
+ operand=ret.split('ret i32 ',1)[1].split(',',1)[0].strip()
+ guarded=next(line for line in text.splitlines()if 'distinct !DISubprogram(name: "bounded",'in line)
+ location=ret.rsplit('!dbg ',1)[1]
+ inline=text.replace(guarded,guarded[:-1]+', annotations: !99991)')
+ inline=inline.replace(ret,ret.rsplit('!dbg ',1)[0]+'!dbg !99992',1)
+ inline+=annotation+'\n!99992 = !DILocation(line: 1, scope: '+guarded.split(' = ',1)[0]+', inlinedAt: '+location+')\n'
+ inline_report=check('inlined-source-context',inline,['identity'],[])
+ assert inline_report['entries'][0]['reason']=='inlined source context needs a declaration',inline_report
+ def variant(label,code):
+  changed=text[:begin+1]+'\n'+code.replace('$x',operand)+'\n'+text[end:]
+  return check(label,changed,['identity'],[])
+ variant('poison-return','ret i32 poison')
+ variant('undefined-return','ret i32 undef')
+ variant('flagged-overflow','%v = add nsw i32 $x, 1\nret i32 %v')
+ variant('disjoint-overlap','%v = or disjoint i32 $x, 1\nret i32 %v')
+ variant('exact-shift','%v = lshr exact i32 $x, 1\nret i32 %v')
+ variant('negative-extension','%v = trunc i32 $x to i8\n%wide = zext nneg i8 %v to i32\nret i32 %wide')
+ variant('shift-width','%v = lshr i32 $x, 32\nret i32 %v')
+ variant('loop','br label %again\nagain:\nbr label %again')
+ variant('dead-block','ret i32 $x\ndead:\nret i32 0')
+ # memory(none) inherited from identity is deliberately false here. Attributes
+ # alone cannot justify a boundary with native shared-state requirements.
+ variant('false-memory-attribute','%v = load i32, ptr @global\nret i32 %v')
+ (d/'controls.json').write_text(json.dumps(checks,indent=2))
+ print(json.dumps(dict(controls=len(checks),source_cases=len(names),passed=True)))

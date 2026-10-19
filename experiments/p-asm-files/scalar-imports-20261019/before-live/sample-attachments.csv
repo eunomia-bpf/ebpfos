@@ -1,0 +1,13 @@
+function,version,slot,rc
+__native_set_fixmap,1,7,0
+amd_fill_cpuid4_info,1,0,0
+cacheinfo_hygon_init_llc_id,1,1,0
+cpu_detect_tlb_hygon,1,3,0
+cpu_detect_tlb_amd,1,2,0
+init_scattered_cpuid_features,1,4,0
+intel_unlock_cpuid_leafs,1,5,0
+native_set_fixmap,1,8,0
+update_per_cpu_data_slice_size,1,9,0
+remap_pfn_range,1,11,0
+vfsgid_in_group_p,1,10,0
+xfeature_size,1,6,0

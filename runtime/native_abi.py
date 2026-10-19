@@ -7,6 +7,28 @@ from collections import defaultdict
 from pathlib import Path
 
 
+def interface_tools(work, helper, run):
+    flags = shlex.split(subprocess.check_output(
+        ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', '--system-libs'], text=True))
+    result = []
+    for name, unit in [('export-body-abi', 'export_body_abi.cpp'),
+                       ('merge-exports', 'merge_exports.cpp')]:
+        target = work/name
+        run('native-abi-tool-'+name, ['clang++-18', '-O1', *flags, '-std=c++17',
+            '-fexceptions', helper/unit, '-o', target])
+        result.append(target)
+    return result
+
+
+def compose_interfaces(registry, fragments, work, merge, run):
+    combined = work/'native-set.def'
+    if fragments:
+        run('native-abi-compose', [merge, '--extend', registry, combined, *fragments])
+    else:
+        combined.write_bytes(Path(registry).read_bytes())
+    return combined
+
+
 def export_interfaces(*, catalog, registry, base, source, work, out, helper,
                       replacements, run):
     from runtime.imports import records, REGISTRATIONS
@@ -31,11 +53,7 @@ def export_interfaces(*, catalog, registry, base, source, work, out, helper,
         command = Path(row['source_command'])
         units[command.parent/command.name.removeprefix('.').removesuffix('.cmd')].append(row['function'])
     work.mkdir(parents=True, exist_ok=True)
-    flags = shlex.split(subprocess.check_output(
-        ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', '--system-libs'], text=True))
-    tool = work/'export-body-abi'
-    run('native-abi-tool', ['clang++-18', '-O1', *flags, '-std=c++17', '-fexceptions',
-        helper/'export_body_abi.cpp', '-o', tool])
+    tool, merge = interface_tools(work, helper, run)
     current = dict(item.split('=', 1) for item in replacements)
     fragments = []
     reports = []
@@ -49,10 +67,70 @@ def export_interfaces(*, catalog, registry, base, source, work, out, helper,
             current.get(original, original), catalog, '--interfaces='+str(requests), exported, fragment]))
         reports.append(dict(member=str(member), functions=functions, result=result))
         (out/'native-abi-interfaces.json.gz').write_bytes(gzip.compress(json.dumps(reports).encode()))
-        if any(row['status'] == 'exported' for row in result['entries']):
-            current[original] = str(exported)
         if any(row['status'] in {'exported', 'retained'} for row in result['entries']):
-            fragments.append(fragment.read_text())
-    combined = work/'native-set.def'
-    combined.write_text(Path(registry).read_text().rstrip()+'\n'+''.join(fragments))
+            current[original] = str(exported)
+            fragments.append(fragment)
+    combined = compose_interfaces(registry, fragments, work, merge, run)
     return combined, [name+'='+target for name, target in current.items()]
+
+
+def export_scalar_imports(*, receipts, registry, image, base, source, work, out,
+                          helper, replacements, run):
+    """Recover every missing scalar-only provider in a scoped object list.
+
+    ELF distinguishes code imports from data. The C++ exporter derives the
+    native contract from the entire body; other imports retain explicit
+    refusals. This neither registers arbitrary symbols nor changes a caller.
+    """
+    from runtime.imports import records, REGISTRATIONS
+    from runtime.source_names import source_manifest
+    known = {part for _, kind, parts in records(Path(registry).read_text())
+             if kind in REGISTRATIONS or kind == 'NATIVE_ALIAS' for part in parts[:2]}
+    symbols = run('scalar-import-image', ['llvm-nm-18', '--defined-only',
+                  '--format=posix', image]).decode()
+    functions = {fields[0] for line in symbols.splitlines()
+                 if len(fields := line.split()) >= 2 and fields[1] in ('t', 'T', 'w', 'W')}
+    wanted = defaultdict(set)
+    for receipt in receipts:
+        path = Path(receipt)
+        data = gzip.decompress(path.read_bytes()) if path.suffix == '.gz' else path.read_bytes()
+        for row in json.loads(data):
+            if not row.get('ready'):
+                continue
+            output = run('scalar-import-object-'+str(row['id']), ['llvm-nm-18',
+                '--undefined-only', '--format=posix', row['object']]).decode()
+            for line in output.splitlines():
+                fields = line.split()
+                if len(fields) >= 2 and fields[1] == 'U' and fields[0] in functions-known:
+                    wanted[fields[0]].add(row['function'])
+    work.mkdir(parents=True, exist_ok=True)
+    rows = source_manifest(sorted(wanted), base, (base/'source').resolve()) if wanted else []
+    units = defaultdict(list)
+    reports = []
+    for row in rows:
+        if row.get('source_error'):
+            reports.append(dict(function=row['function'], status='refused', reason=row['source_error']))
+        else:
+            command = Path(row['source_command'])
+            units[command.parent/command.name.removeprefix('.').removesuffix('.cmd')].append(row['function'])
+    (out/'scalar-import-requests.json.gz').write_bytes(gzip.compress(json.dumps(
+        [dict(function=n, callers=sorted(v)) for n, v in sorted(wanted.items())]).encode()))
+    tool, merge = interface_tools(work, helper, run)
+    current = dict(item.split('=', 1) for item in replacements)
+    empty = work/'empty.def'
+    empty.write_text('')
+    fragments = []
+    for index, (member, names) in enumerate(sorted(units.items())):
+        original = str(base/member)
+        requests = work/(str(index)+'.functions')
+        requests.write_text(''.join(n+'\n' for n in names))
+        exported, fragment = work/(str(index)+'.o'), work/(str(index)+'.def')
+        result = json.loads(run('scalar-import-export-'+str(index), [tool,
+            current.get(original, original), empty, '--scalar-interfaces='+str(requests), exported, fragment]))
+        reports.extend(dict(row, member=str(member)) for row in result['entries'])
+        if any(row['status'] in {'exported', 'retained'} for row in result['entries']):
+            current[original] = str(exported)
+            fragments.append(fragment)
+    (out/'scalar-import-interfaces.json.gz').write_bytes(gzip.compress(json.dumps(reports).encode()))
+    native = compose_interfaces(registry, fragments, work, merge, run)
+    return native, [name+'='+target for name, target in current.items()]

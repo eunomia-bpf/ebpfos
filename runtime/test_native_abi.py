@@ -1,0 +1,62 @@
+"""Real ELF imports compose native C interfaces without losing old contracts."""
+import gzip,json,subprocess,tempfile,unittest
+from pathlib import Path
+from runtime.native_abi import export_interfaces,export_scalar_imports
+
+
+class NativeInterfaces(unittest.TestCase):
+ def test_missing_imports_and_repeated_retained_interfaces(self):
+  with tempfile.TemporaryDirectory()as directory:
+   root=Path(directory);base=root/'base';source=root/'source';out=root/'out'
+   for p in [base,source,out]:p.mkdir()
+   (base/'source').symlink_to(source,target_is_directory=True)
+   code=source/'provider.c';code.write_text('''unsigned native_data;
+__attribute__((noinline)) unsigned first(unsigned x){return (x&255)+15;}
+__attribute__((noinline)) unsigned later(unsigned x){return x>>3;}
+__attribute__((noinline)) unsigned known(unsigned x){return x^15;}
+__attribute__((noinline)) unsigned effectful(unsigned x){return native_data+x;}
+''')
+   unit=base/'provider.o'
+   subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',code,'-o',unit],check=True,capture_output=True)
+   (base/'.provider.o.cmd').write_text('saved := clang-18 -O2 -g -emit-llvm -c -o provider.o '+str(code)+'\nsource_provider.o := '+str(code)+'\n')
+   subprocess.run(['llvm-ar-18','cDPrST',base/'vmlinux.a',unit],check=True,capture_output=True)
+   image=root/'image'
+   subprocess.run(['clang-18','-O2','-nostdlib','-static','-Wl,-e,first',code,'-o',image],check=True,capture_output=True)
+   caller=root/'caller.c';caller.write_text('extern unsigned first(unsigned),later(unsigned),known(unsigned),effectful(unsigned),native_data; unsigned caller(unsigned x){return first(x)+later(x)+known(x)+effectful(x)+native_data;}')
+   obj=root/'caller.o';subprocess.run(['clang-18','-O2','-c',caller,'-o',obj],check=True,capture_output=True)
+   receipt=root/'compiled.json';receipt.write_text(json.dumps([dict(id=1,function='caller',ready=True,object=str(obj))]))
+   registry=root/'old.def';registry.write_text('NATIVE_FUNCTION(known, known, KF_SLEEPABLE)\nNATIVE_ARG(known, 0, "arg:max:7")\nNATIVE_PROTOTYPE(known)\n')
+   helper=Path(__file__).resolve().parents[1]/'tools/componentizer/native_set'
+   def run(label,argv):return subprocess.check_output(list(map(str,argv)),stderr=subprocess.PIPE)
+   native,replacements=export_scalar_imports(receipts=[receipt],registry=registry,image=image,
+       base=base,source=source,work=root/'scalar',out=out,helper=helper,replacements=[],run=run)
+   text=native.read_text()
+   self.assertEqual(text.count('NATIVE_FUNCTION('),3,
+       json.load(gzip.open(out/'scalar-import-interfaces.json.gz','rt')))
+   for line in registry.read_text().splitlines():self.assertIn(line,text)
+   self.assertIn('NATIVE_FUNCTION(first, first, KF_DESTRUCTIVE)',text)
+   self.assertIn('NATIVE_FUNCTION(later, later, KF_DESTRUCTIVE)',text)
+   self.assertNotIn('NATIVE_FUNCTION(effectful',text)
+   requests=json.load(gzip.open(out/'scalar-import-requests.json.gz','rt'))
+   self.assertEqual({v['function']for v in requests},{'first','later','effectful'})
+   rows=json.load(gzip.open(out/'scalar-import-interfaces.json.gz','rt'))
+   self.assertEqual({v['function']for v in rows if v['status']=='retained'},{'first','later'})
+   self.assertEqual(len(replacements),1)
+   written=Path(replacements[0].split('=',1)[1])
+   ir=subprocess.check_output(['llvm-dis-18',written,'-o','-'],text=True)
+   self.assertIn('@llvm.compiler.used',ir)
+   subprocess.run(['llvm-diff-18',unit,written,'first','later'],check=True,capture_output=True)
+   catalog=root/'original.def';catalog.write_text('NATIVE_FUNCTION(first, first, KF_DESTRUCTIVE)\n')
+   # A second image build must carry the retained module and merge an already
+   # registered C interface once, keeping unrelated requirements verbatim.
+   combined,again=export_interfaces(catalog=catalog,registry=native,base=base,
+       source=source,work=root/'repeat',out=out,helper=helper,replacements=replacements,run=run)
+   self.assertEqual(combined.read_text().count('NATIVE_FUNCTION(first,'),1)
+   self.assertIn('NATIVE_ARG(known, 0, "arg:max:7")',combined.read_text())
+   rebuilt=Path(again[0].split('=',1)[1])
+   self.assertNotEqual(rebuilt,written)
+   self.assertIn('@llvm.compiler.used',subprocess.check_output(['llvm-dis-18',rebuilt,'-o','-'],text=True))
+   subprocess.run(['llvm-diff-18',unit,rebuilt,'first','later'],check=True,capture_output=True)
+
+
+if __name__=='__main__':unittest.main()

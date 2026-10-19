@@ -1,0 +1,5 @@
+suite,checks,source_cases,rc,scope
+scalar source family,15,14,0,"host eligibility; 28 positive/negative cases, no KVM claim"
+existing native ABI exporter,65,,0,host ABI/result/store controls
+ELF imports and repeated interfaces,1,,0,"real host ELF/LTO; bodies retained, contracts preserved"
+existing import and image orchestration,13,,0,host

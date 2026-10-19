@@ -44,3 +44,6 @@ credentials or `-ENOENT` and selects by name, rather than identifying the
 particular linked C definition. Those semantics differ from a constant source
 function reference. The raw `helper-audit-correction.json.gz` retains the
 actual helper body/prototype; no new execution or admission is claimed.
+
+
+October 19 [scalar import composition](../../experiments/p-asm-files/scalar-imports-20261019/analysis.md) scans every saved ELF function import, excluding data and existing aliases. An interface reported as `retained` can still add `llvm.compiler.used`; discarding its generated module loses that retention. Forward both exported and retained modules, and merge against the complete existing catalog rather than appending duplicate registrations. The real ELF/LTO integration control preserves original bodies and the existing sleep/argument contracts across a repeated export ([controls](../../experiments/p-asm-files/scalar-imports-20261019/controls.csv)).

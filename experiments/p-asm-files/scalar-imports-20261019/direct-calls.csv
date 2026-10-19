@@ -1,0 +1,4 @@
+function,instruction,native_target,symbol,direct,wrapper_or_indirection,executed
+intel_get_platform_id,0xffffffffa0002a66,0xffffffff81211900,x86_family,True,False,False
+intel_get_platform_id,0xffffffffa0002a71,0xffffffff81211930,x86_model,True,False,False
+intel_get_platform_id,0xffffffffa0002a8a,0xffffffff813aba60,__rdmsr,True,False,False

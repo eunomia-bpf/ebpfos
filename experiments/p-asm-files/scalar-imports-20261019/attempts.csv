@@ -1,0 +1,6 @@
+stage,status,detail
+initial host tool build,failed before kernel execution,missing direct llvm/IR/Module.h include; fixed
+initial orchestration fixture,failed before kernel execution,fixture lacked the Kbuild source_ recipe record; corrected
+image selection,"3 selected,3 refused",release rule also checks inlined source annotations; re-audit of all6 gives identical selection and unchanged bodies
+initial diagnostic disassembly,host assertion stopped,adjusted-vma filtering and omitted objcopy contents flag; final section round-trip bytes match
+final KVM,passed,both matched arms have real complete-load/switch receipts; no failed KVM arm

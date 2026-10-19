@@ -4,6 +4,7 @@
 #include "declarations.h"
 #include "debug_scalar_arguments.h"
 #include "source_formal_annotations.h"
+#include "scalar_boundary.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/TargetParser/Triple.h"
 
@@ -464,7 +465,7 @@ static bool registerFragment(DbgValueInst &value, Argument *&argument, uint64_t 
 
 int main(int argc, char **argv) {
   if (argc != 6 && argc != 7) {
-    errs() << "usage: export-body-abi NATIVE_MEMBER BASE_DEF FUNCTIONS_OR_--all_OR_--all-interfaces_OR_--interfaces=FILE OUTPUT_BC DEFINITION_FRAGMENT [SYMBOL_PREFIX]\n";
+    errs() << "usage: export-body-abi NATIVE_MEMBER BASE_DEF FUNCTIONS_OR_--all_OR_--all-interfaces_OR_--interfaces=FILE_OR_--scalar-interfaces=FILE OUTPUT_BC DEFINITION_FRAGMENT [SYMBOL_PREFIX]\n";
     return 2;
   }
   LLVMContext context; SMDiagnostic error;
@@ -473,7 +474,8 @@ int main(int argc, char **argv) {
   auto list = ebpfos::native_set::read(argv[2]);
   SmallVector<std::string, 32> requests;
   StringRef selection(argv[3]);
-  bool interfaces = selection == "--all-interfaces" || selection.starts_with("--interfaces=");
+  bool scalarImports=selection.starts_with("--scalar-interfaces=");
+  bool interfaces = scalarImports || selection == "--all-interfaces" || selection.starts_with("--interfaces=");
   if (selection == "--all" || selection == "--all-interfaces") {
     // One physical boundary per registered native symbol. Source aliases
     // share its export; matching ordinary C ABIs retain their direct entry.
@@ -481,8 +483,8 @@ int main(int argc, char **argv) {
       if (auto *body = native->getFunction(symbol); interfaces || (body && !body->isDeclaration()))
         requests.push_back(registration.arguments[0]);
   } else {
-    std::ifstream names((selection.starts_with("--interfaces=") ?
-        selection.drop_front(StringRef("--interfaces=").size()) : selection).str());
+    std::ifstream names((scalarImports ? selection.drop_front(StringRef("--scalar-interfaces=").size()) :
+        selection.starts_with("--interfaces=") ? selection.drop_front(StringRef("--interfaces=").size()) : selection).str());
     if (!names) return 1;
     std::string name;
     while (std::getline(names, name)) if (!name.empty()) requests.push_back(name);
@@ -492,6 +494,16 @@ int main(int argc, char **argv) {
   DIBuilder debug(*native, true);
   unsigned exported = 0, keptInterfaces = 0; json::Array rows;
   for (auto &name : requests) {
+    if(scalarImports) {
+      auto *body=native->getFunction(name);
+      std::string reason=list.sources.count(name)?"already declared; retain its existing contracts":
+          !body?"no native source body":ebpfos::native_set::scalarBoundaryRefusal(*body);
+      if(!reason.empty()) {
+        rows.push_back(json::Object{{"function",name},{"status","refused"},{"reason",reason}});continue;
+      }
+      list.sources[name]=name;
+      list.entries.emplace(name,ebpfos::native_set::Row{"NATIVE_FUNCTION",{name,name,"KF_DESTRUCTIVE"}});
+    }
     auto binding = list.sources.find(name);
     if (binding == list.sources.end()) {
       rows.push_back(json::Object{{"function", name}, {"status", "refused"}, {"reason", "no declared native binding"}}); continue;

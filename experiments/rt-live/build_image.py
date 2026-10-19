@@ -44,6 +44,8 @@ def main():
  p.add_argument('--variadic-profiles',type=Path,help='Checked literal variadic profiles; export all eligible interfaces in their owning native units')
  p.add_argument('--variadic-catalog',type=Path,help='Existing native declarations/effects for variadic originals')
  p.add_argument('--abi-catalog',type=Path,help='Original C boundary declarations; export checked register ABIs together in their owning native units')
+ p.add_argument('--scalar-import-objects',type=Path,action='append',default=[],help='Scoped compiled receipts; derive declarations for total memory-free integer providers from their original native bodies')
+ p.add_argument('--scalar-import-image',type=Path,help='Current ELF identifying native function imports separately from data')
  p.add_argument('--import-image',type=Path,help='Current native image providing the existing checked callees')
  p.add_argument('--image-output',type=Path,help='Fresh destination for the linked image; permits resuming native objects while retaining the current image')
  p.add_argument('--support-unit',action='append',default=[],help='Additional landed L1 C unit,without .c; reuse its saved recipe or the configured native-set recipe')
@@ -168,6 +170,13 @@ def main():
   native,replacements=export_interfaces(catalog=a.abi_catalog.resolve(),registry=native,
       base=base,source=source,work=w/'native-abi',out=o,helper=helper,
       replacements=replacements,run=run)
+ if a.scalar_import_objects:
+  if not a.scalar_import_image:p.error('--scalar-import-objects requires --scalar-import-image')
+  from runtime.native_abi import export_scalar_imports
+  native,replacements=export_scalar_imports(receipts=a.scalar_import_objects,registry=native,
+      image=a.scalar_import_image.resolve(),base=base,source=source,work=w/'scalar-imports',out=o,
+      helper=helper,replacements=replacements,run=run)
+ elif a.scalar_import_image:p.error('--scalar-import-image requires --scalar-import-objects')
  tool_hashes={str(path.relative_to(tool_root)):hashlib.sha256(path.read_bytes()).hexdigest()
               for path in tool_root.rglob('*') if path.is_file()}
  record=dict(kernel=pin,parent=parent,tools=tool_hashes,base=str(base),archive=str(archive),native_set=str(native),declarations=str(a.native_set.resolve()),replacements=replacements,extra_objects=list(map(str,extras)),canonical_inputs_copied=False)

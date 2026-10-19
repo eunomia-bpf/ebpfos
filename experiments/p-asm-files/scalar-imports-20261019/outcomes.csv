@@ -1,0 +1,15 @@
+function,before_compiled,after_compiled,before_complete,after_complete,advanced,before_entry_status,after_entry_status,after_entry_reason,before_linked,after_linked,newly_linked,execution_hits
+__native_set_fixmap,True,True,True,True,False,emitted,emitted,,True,True,False,0
+amd_fill_cpuid4_info,True,True,True,True,False,emitted,emitted,,True,True,False,0
+cacheinfo_hygon_init_llc_id,True,True,True,True,False,emitted,emitted,,True,True,False,0
+cpu_detect,True,True,False,True,True,native,native,native-entry: no_entry_trace_site,False,False,False,not measured
+cpu_detect_tlb_amd,True,True,True,True,False,emitted,emitted,,True,True,False,0
+cpu_detect_tlb_hygon,True,True,True,True,False,emitted,emitted,,True,True,False,0
+init_scattered_cpuid_features,True,True,True,True,False,emitted,emitted,,True,True,False,2
+intel_get_platform_id,True,True,False,True,True,native,emitted,,False,True,True,0
+intel_unlock_cpuid_leafs,True,True,True,True,False,emitted,emitted,,True,True,False,2
+native_set_fixmap,True,True,True,True,False,emitted,emitted,,True,True,False,0
+remap_pfn_range,True,True,True,True,False,emitted,emitted,,True,True,False,0
+update_per_cpu_data_slice_size,True,True,True,True,False,emitted,emitted,,True,True,False,4
+vfsgid_in_group_p,True,True,True,True,False,emitted,emitted,,True,True,False,0
+xfeature_size,True,True,True,True,False,emitted,emitted,,True,True,False,0

@@ -1,0 +1,19 @@
+role,path,sha256
+before image,.build/p-native-permissions-20261019/rcu-field-duty/bindings-image/image/arch/x86/boot/bzImage,074ace886ea4681aa8bcdd438e5fc4005b1fd7aacf262777ac618356a819a6ac
+before BTF,.build/p-native-permissions-20261019/rcu-field-duty/bindings-image/image/vmlinux,0d8859dd5e241fa93a844453cd7d5775faa8e7a77b3d99bdc4b99c0b0743b008
+before inline definitions,.build/p-native-permissions-20261019/rcu-field-duty/bindings-image/image/kernel/ebpfos/native_inline.o,72c32ed2650afb04c00e118fc0c8715f400cdd175127ddb6065ea3607ffafbfb
+after image,.build/p-native-permissions-20261019/scalar-imports/image-build/image/arch/x86/boot/bzImage,a60aa2c2717d814984c895beb2f44cdb732359d019d1003ef8652370ea434019
+after BTF,.build/p-native-permissions-20261019/scalar-imports/image-build/image/vmlinux,7baa44885f4cd4577b417af211bdf9b1fde10714682cc0cd3e5b1627e697408e
+after inline definitions,.build/p-native-permissions-20261019/scalar-imports/image-build/image/kernel/ebpfos/native_inline.o,41f02ff00a69f5aa75e640d90047b3e8d7d970843a398b6682e1b8bc8f6a831f
+before registry,.build/p-native-permissions-20261019/rcu-field-duty/bindings-image/native-set.def,00acb249458d66fa8c29a5b340d0c2c9ec5c4eede36b74cb6f13b8c5d2fceec5
+after registry,.build/p-native-permissions-20261019/scalar-imports/image-build/scalar-imports/native-set.def,6d168b88c2ca0b43faf0aa5d16462852fd6ca9d60633af2a1697a44e3bddcb0f
+release inference header,tools/componentizer/native_set/scalar_boundary.h,20d6ea5e1e4d46aee015748765aea765651cc8633d057daa28574fe6a9e32d8b
+image producer inference header,.build/p-native-permissions-20261019/scalar-imports/framework/tools/componentizer/native_set/scalar_boundary.h,b8bd4851121f30071e9133bbdefc3009eaf71e5ac2572ec0b51d3c1cb0a00032
+release audit tool,.build/p-native-permissions-20261019/scalar-imports/export-body-abi-final-audit,e37a5c30ee0062654bcb3410e1b57f63a7fb6d3519a115e732ea438d7804ff4b
+image producer exporter,.build/p-native-permissions-20261019/scalar-imports/image-build/scalar-imports/export-body-abi,4eff233338fbf3021836a6b20baf24dc7453c73acc8e8d0016aea1f3f0add69e
+release code,tools/componentizer/native_set/scalar_boundary.h,20d6ea5e1e4d46aee015748765aea765651cc8633d057daa28574fe6a9e32d8b
+release code,tools/componentizer/native_set/export_body_abi.cpp,6b046114578503721fa182a543d8a355410923fe8f244b7be6a4191a96c21591
+release code,tools/componentizer/native_set/test_scalar_imports.py,3393cb5c99b446ef56bdea9b28c1eb2c303fd1dc551d8cba2b6bc8f453731581
+release code,runtime/native_abi.py,dc9eb9a8207baf9dec2cfbedbb3c4d3d37e80dc3af3ce0c3d21b58d8fadfcf87
+release code,experiments/rt-live/build_image.py,82f95606d5e232e5d788d5266b8c1e295672712171caaf9227a342a38e38908a
+release code,runtime/test_native_abi.py,79ce435ef82b695aa7b43e1a48b82786d5cd9fe3d76a8723bda046b556c46eca

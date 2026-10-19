@@ -1,0 +1,16 @@
+control,accepted,refused,passed
+source-bodies,4,10,True
+existing-contract,0,1,True
+source-context,0,1,True
+source-argument,0,1,True
+inlined-source-context,0,1,True
+poison-return,0,1,True
+undefined-return,0,1,True
+flagged-overflow,0,1,True
+disjoint-overlap,0,1,True
+exact-shift,0,1,True
+negative-extension,0,1,True
+shift-width,0,1,True
+loop,0,1,True
+dead-block,0,1,True
+false-memory-attribute,0,1,True

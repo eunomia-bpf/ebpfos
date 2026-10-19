@@ -1,0 +1,135 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "native_entry_convention.h"
+#include <llvm/Analysis/ValueTracking.h>
+#include <llvm/Analysis/InstructionSimplify.h>
+#include <llvm/IR/CFG.h>
+#include <llvm/IR/IntrinsicInst.h>
+#include <llvm/IR/Module.h>
+#include <llvm/Support/KnownBits.h>
+#include <set>
+#include <string>
+
+namespace ebpfos::native_set {
+// A missing declaration is recoverable without guessing a native context
+// contract only for a total, finite integer computation. This does not bless
+// memory(none) calls: inspect every instruction, poison-producing flag and
+// source annotation, then let the ordinary ABI exporter and verifier check
+// the actual interface. No source body is rewritten here.
+inline std::string scalarBoundaryRefusal(llvm::Function &f) {
+  using namespace llvm;
+  auto scalar=[](Type *t) { return t->isIntegerTy(8) || t->isIntegerTy(16) || t->isIntegerTy(32) || t->isIntegerTy(64); };
+  if(f.isDeclaration() || f.isVarArg() || f.hasFnAttribute(Attribute::NoReturn) || f.arg_size()>5 ||
+     !scalar(f.getReturnType()))return "not a scalar register interface";
+  auto attrs=[](AttributeSet set) {
+    for(Attribute a:set)
+      if(a.isStringAttribute() || !(a.hasAttribute(Attribute::NoUndef) ||
+          a.hasAttribute(Attribute::SExt) || a.hasAttribute(Attribute::ZExt) ||
+          a.hasAttribute(Attribute::Returned)))return false;
+    return true;
+  };
+  if(!attrs(f.getAttributes().getRetAttrs()))return "result contract needs a declaration";
+  for(auto &a:f.args())
+    if(!scalar(a.getType()) || !attrs(f.getAttributes().getParamAttrs(a.getArgNo())))
+      return "argument contract needs a declaration";
+  auto *scope=f.getSubprogram();
+  if(!scope || !scope->getAnnotations().empty())return "source context needs a declaration";
+  auto *signature=scope->getType();
+  if(!signature || signature->getTypeArray().size()!=f.arg_size()+1)
+    return "source scalar prototype is incomplete";
+  auto sourceScalar=[&](Type *physical,Metadata *metadata) {
+    auto *type=dyn_cast_or_null<DIType>(metadata);
+    if(!NativeEntryConvention::sourceRegister(physical,type))return false;
+    std::set<DIType *> seen;
+    while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+      if(!seen.insert(type).second || !derived->getAnnotations().empty())return false;
+      type=derived->getBaseType();
+    }
+    auto *record=dyn_cast_or_null<DICompositeType>(type);
+    return !record || record->getAnnotations().empty();
+  };
+  if(!sourceScalar(f.getReturnType(),signature->getTypeArray()[0]))
+    return "source result needs a declaration";
+  for(auto &a:f.args())
+    if(!sourceScalar(a.getType(),signature->getTypeArray()[a.getArgNo()+1]))
+      return "source argument needs a declaration";
+  auto variable=[](DILocalVariable *v) { return v->getAnnotations().empty(); };
+  for(auto *node:scope->getRetainedNodes())
+    if(auto *v=dyn_cast<DILocalVariable>(node);v && !variable(v))
+      return "source argument needs a declaration";
+  std::set<BasicBlock *> visiting,done;
+  auto finite=[&](BasicBlock *b,auto &&self)->bool {
+    if(visiting.count(b))return false;
+    if(done.count(b))return true;
+    visiting.insert(b);
+    for(auto *next:successors(b))if(!self(next,self))return false;
+    visiting.erase(b);done.insert(b);return true;
+  };
+  if(!finite(&f.getEntryBlock(),finite) || done.size()!=f.size())return "cyclic or unreachable control flow";
+  const auto &dl=f.getParent()->getDataLayout();
+  SimplifyQuery query(dl);
+  for(auto &b:f)for(auto &i:b) {
+    for(auto *location=i.getDebugLoc().get();location;location=location->getInlinedAt())
+      if(auto *parent=location->getScope()->getSubprogram();parent && !parent->getAnnotations().empty())
+        return "inlined source context needs a declaration";
+    if(auto *debug=dyn_cast<DbgVariableIntrinsic>(&i)) {
+      if(!variable(debug->getVariable()))return "source argument needs a declaration";
+      continue;
+    }
+    if(isa<DbgInfoIntrinsic>(i))continue;
+    for(auto &record:i.getDbgValueRange())
+      if(!variable(record.getVariable()))return "source argument needs a declaration";
+    for(const Use &u:i.operands())
+      if(!(isa<ConstantInt>(u) || isa<Argument>(u) || isa<Instruction>(u) || isa<BasicBlock>(u)))
+        return "noninteger or undefined operand";
+    if(isa<ReturnInst>(i) || isa<BranchInst>(i) || isa<SwitchInst>(i))continue;
+    if(!i.getType()->isIntegerTy() || i.getType()->getIntegerBitWidth()>64)
+      return "memory, pointer or aggregate operation";
+    if(auto *extend=dyn_cast<ZExtInst>(&i)) {
+      if(extend->hasNonNeg() && !computeKnownBits(extend->getOperand(0),dl).isNonNegative())
+        return "unproved nonnegative integer contract";
+      continue;
+    }
+    if(isa<PHINode>(i) || isa<SelectInst>(i) || isa<ICmpInst>(i) ||
+       isa<TruncInst>(i) || isa<SExtInst>(i) || isa<FreezeInst>(i))continue;
+    auto *op=dyn_cast<BinaryOperator>(&i);
+    if(!op)return "call or unsupported integer operation";
+    const Value *a=op->getOperand(0),*c=op->getOperand(1);
+    switch(op->getOpcode()) {
+    case Instruction::And: case Instruction::Xor: break;
+    case Instruction::Or:
+      if(cast<PossiblyDisjointInst>(op)->isDisjoint() &&
+         !(computeKnownBits(a,dl).Zero | computeKnownBits(c,dl).Zero).isAllOnes())
+        return "unproved disjoint integer operands";
+      break;
+    case Instruction::Add:
+      if((op->hasNoUnsignedWrap() && computeOverflowForUnsignedAdd(a,c,query)!=OverflowResult::NeverOverflows) ||
+         (op->hasNoSignedWrap() && computeOverflowForSignedAdd(a,c,query)!=OverflowResult::NeverOverflows))
+        return "unproved integer overflow contract";
+      break;
+    case Instruction::Sub:
+      if((op->hasNoUnsignedWrap() && computeOverflowForUnsignedSub(a,c,query)!=OverflowResult::NeverOverflows) ||
+         (op->hasNoSignedWrap() && computeOverflowForSignedSub(a,c,query)!=OverflowResult::NeverOverflows))
+        return "unproved integer overflow contract";
+      break;
+    case Instruction::Mul:
+      if((op->hasNoUnsignedWrap() && computeOverflowForUnsignedMul(a,c,query)!=OverflowResult::NeverOverflows) ||
+         (op->hasNoSignedWrap() && computeOverflowForSignedMul(a,c,query)!=OverflowResult::NeverOverflows))
+        return "unproved integer overflow contract";
+      break;
+    case Instruction::Shl: case Instruction::LShr: case Instruction::AShr: {
+      auto *shift=dyn_cast<ConstantInt>(c);
+      if(!shift || shift->getValue().uge(op->getType()->getIntegerBitWidth()))return "unproved shift domain";
+      if(op->getOpcode()==Instruction::Shl && (op->hasNoUnsignedWrap() || op->hasNoSignedWrap()))
+        return "shift overflow contract needs a declaration";
+      if(op->getOpcode()!=Instruction::Shl && op->isExact() &&
+         computeKnownBits(a,dl).countMinTrailingZeros()<shift->getZExtValue())
+        return "unproved exact shift contract";
+      break;
+    }
+    default:return "potentially trapping integer operation";
+    }
+  }
+  return {};
+}
+}
