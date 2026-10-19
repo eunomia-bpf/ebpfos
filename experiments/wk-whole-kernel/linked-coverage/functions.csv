@@ -135,7 +135,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 11933,__mmap_lock_do_trace_start_locking,mm,kernel-src/mm/mmap_lock.c,False,False,False,False,RT-batch-38
 13683,__mnt_is_readonly,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
 6221,__msecs_to_jiffies,kernel/time,kernel-src/kernel/time/time.c,False,False,False,False,RT-batch-38
-2489,__native_set_fixmap,arch/x86/mm,kernel-src/arch/x86/mm/pgtable.c,False,False,False,False,P-entry-record-rollout-20261019;P-rcu-field-duty-20261019
+2489,__native_set_fixmap,arch/x86/mm,kernel-src/arch/x86/mm/pgtable.c,False,False,False,False,P-entry-record-rollout-20261019;P-native-entry-tail-20261019;P-rcu-field-duty-20261019
 20914,__ndelay,arch/x86/lib,kernel-src/arch/x86/lib/delay.c,False,False,False,False,RT-batch-38
 5825,__note_gp_changes,kernel/rcu,kernel-src/kernel/rcu/tree.c,False,False,True,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 3930,__ns_common_free,kernel,kernel-src/kernel/nscommon.c,False,False,False,False,RT-batch-38
@@ -935,6 +935,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 254,amd_brs_reset,arch/x86/events/amd,kernel-src/arch/x86/events/amd/../perf_event.h,False,False,False,False,RT-gap-reserved-01
 1314,amd_e400_c1e_apic_setup,arch/x86/kernel,kernel-src/arch/x86/kernel/process.c,False,False,False,True,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 273,amd_event_sysfs_show,arch/x86/events/amd,kernel-src/arch/x86/events/amd/core.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
+1458,amd_fill_cpuid4_info,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,False,P-native-entry-tail-20261019
 255,amd_pmu_brs_add,arch/x86/events/amd,kernel-src/arch/x86/events/amd/../perf_event.h,False,False,False,False,RT-gap-reserved-01
 256,amd_pmu_brs_del,arch/x86/events/amd,kernel-src/arch/x86/events/amd/../perf_event.h,False,False,False,False,RT-gap-reserved-01
 251,amd_pmu_brs_sched_task,arch/x86/events/amd,kernel-src/arch/x86/events/amd/../perf_event.h,False,False,False,False,RT-gap-reserved-01
@@ -1329,6 +1330,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1454,cache_cpu_init,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,False,RT-batch-38
 1453,cache_rendezvous_handler,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,False,RT-batch-38
 19063,cache_setup_acpi,drivers/base,kernel-src/drivers/base/cacheinfo.c,False,False,False,False,RT-batch-38
+1459,cacheinfo_hygon_init_llc_id,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,False,P-native-entry-tail-20261019
 2348,cachemode2protval,arch/x86/mm,kernel-src/arch/x86/mm/init.c,False,False,False,False,RT-batch-38
 4884,calc_global_load,kernel/sched,kernel-src/kernel/sched/loadavg.c,True,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4885,calc_global_load_tick,kernel/sched,kernel-src/kernel/sched/loadavg.c,True,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
@@ -1449,6 +1451,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 10693,cpu_clock_event_update,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-38;U-array-access-20261018;U-global-spans-20261018;U-native-source-effects-20261018-live;U-opaque-storage-20261018;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-store-widths-20261018;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-fields-20261018;U-write-once-final-20261019-live;U-write-once-proof-20261018
 4909,cpu_cluster_flags,kernel/sched,kernel-src/kernel/sched/topology.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4911,cpu_core_flags,kernel/sched,kernel-src/kernel/sched/topology.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+1709,cpu_detect_tlb_amd,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/amd.c,False,False,False,False,P-native-entry-tail-20261019
+1722,cpu_detect_tlb_hygon,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/hygon.c,False,False,False,False,P-native-entry-tail-20261019
 2902,cpu_device_down,kernel,kernel-src/kernel/cpu.c,False,False,False,False,RT-batch-38
 18848,cpu_device_release,drivers/base,kernel-src/drivers/base/cpu.c,False,False,False,False,RT-batch-38
 2906,cpu_device_up,kernel,kernel-src/kernel/cpu.c,False,False,False,False,RT-batch-38
@@ -2019,6 +2023,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4568,init_dl_rq_bw_ratio,kernel/sched,kernel-src/kernel/sched/deadline.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 19066,init_of_cache_level,drivers/base,kernel-src/drivers/base/cacheinfo.c,False,False,False,False,RT-batch-38
 4575,init_rt_rq,kernel/sched,kernel-src/kernel/sched/rt.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+1470,init_scattered_cpuid_features,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/scattered.c,False,False,False,True,P-native-entry-tail-20261019
 1714,init_spectral_chicken,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/amd.c,False,False,False,False,RT-batch-38
 5779,init_srcu_struct,kernel/rcu,kernel-src/kernel/rcu/srcutree.c,False,False,False,False,RT-batch-38
 5778,init_srcu_struct_fast,kernel/rcu,kernel-src/kernel/rcu/srcutree.c,False,False,False,False,RT-batch-38
@@ -2101,6 +2106,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 692,intel_pt_handle_vmx,arch/x86/events/intel,kernel-src/arch/x86/events/intel/pt.c,False,False,False,False,RT-batch-38
 447,intel_set_tfa,kernel-src/arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data
 371,intel_tfa_commit_scheduling,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
+1697,intel_unlock_cpuid_leafs,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/intel.c,False,False,False,True,P-native-entry-tail-20261019
 6312,internal_add_timer,kernel/time,kernel-src/kernel/time/timer.c,False,False,True,True,P-binding-class-20261018;RT-batch-38;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial;SCH-cpu-offset-joins;WK-EV364
 15440,intlog10,lib/math,kernel-src/lib/math/int_log.c,False,False,False,False,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 15439,intlog2,lib/math,kernel-src/lib/math/int_log.c,False,False,False,False,U-write-once-final-20261019-live;U-write-once-final-20261019-uprobe-live
@@ -2418,7 +2424,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1945,native_play_dead,arch/x86/kernel,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,False,RT-batch-38
 1249,native_sched_clock_from_tsc,arch/x86/kernel,kernel-src/arch/x86/kernel/tsc.c,False,False,False,False,RT-gap-reserved-02
 2081,native_send_call_func_single_ipi,arch/x86,kernel-src/arch/x86/kernel/apic/ipi.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
-2490,native_set_fixmap,arch/x86/mm,kernel-src/arch/x86/mm/pgtable.c,False,False,False,False,P-entry-record-rollout-20261019;P-rcu-field-duty-20261019
+2490,native_set_fixmap,arch/x86/mm,kernel-src/arch/x86/mm/pgtable.c,False,False,False,False,P-entry-record-rollout-20261019;P-native-entry-tail-20261019;P-rcu-field-duty-20261019
 2080,native_smp_send_reschedule,arch/x86,kernel-src/arch/x86/kernel/apic/ipi.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 1489,native_write_cr0,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/common.c,False,False,False,False,RT-gap-reserved-02
 1493,native_write_cr4,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/common.c,False,False,False,False,RT-gap-reserved-02
@@ -2861,7 +2867,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1787,release_evntsel_nmi,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,False,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 1786,release_perfctr_nmi,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,False,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 733,release_thread,arch/x86/kernel,kernel-src/arch/x86/kernel/process_64.c,False,False,False,False,RT-batch-38
-11986,remap_pfn_range,mm,kernel-src/mm/memory.c,False,False,False,False,P-entry-record-rollout-20261019;P-rcu-field-duty-20261019
+11986,remap_pfn_range,mm,kernel-src/mm/memory.c,False,False,False,False,P-entry-record-rollout-20261019;P-native-entry-tail-20261019;P-rcu-field-duty-20261019
 12029,remap_pfn_range_complete,mm,kernel-src/mm/memory.c,False,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 12028,remap_pfn_range_prepare,mm,kernel-src/mm/memory.c,False,False,False,False,RT-batch-38
 14360,remap_verify_area,fs,kernel-src/fs/remap_range.c,False,True,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
@@ -3419,7 +3425,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4484,update_deadline,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,True,True,P-binding-class-20261018;P-cold-entry-selection-20261017;RT-batch-38;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial;SCH-cpu-offset-joins;WK-EV364
 4527,update_max_interval,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4633,update_other_load_avgs,kernel/sched,kernel-src/kernel/sched/pelt.c,True,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
-19046,update_per_cpu_data_slice_size,drivers/base,kernel-src/drivers/base/cacheinfo.c,False,False,False,True,P-rcu-field-duty-20261019
+19046,update_per_cpu_data_slice_size,drivers/base,kernel-src/drivers/base/cacheinfo.c,False,False,False,True,P-native-entry-tail-20261019;P-rcu-field-duty-20261019
 6331,update_process_times,kernel/time,kernel-src/kernel/time/timer.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 17986,update_region,drivers/tty/vt,kernel-src/drivers/tty/vt/vt.c,False,False,False,False,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 4382,update_rq_avg_idle,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
@@ -3461,7 +3467,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 13325,vfs_pressure_ratio,fs,kernel-src/fs/dcache.c,False,True,False,False,RT-batch-38
 12836,vfs_setpos,fs,kernel-src/fs/read_write.c,False,True,False,False,RT-named-file-abi-data
 13019,vfs_statx_path,fs,kernel-src/fs/stat.c,False,True,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
-14346,vfsgid_in_group_p,fs,kernel-src/fs/mnt_idmapping.c,False,True,False,False,P-entry-record-rollout-20261019;P-rcu-field-duty-20261019
+14346,vfsgid_in_group_p,fs,kernel-src/fs/mnt_idmapping.c,False,True,False,False,P-entry-record-rollout-20261019;P-native-entry-tail-20261019;P-rcu-field-duty-20261019
 13628,vfsmount_to_propagation_flags,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
 15861,vgacon_clear,drivers/video/console,kernel-src/drivers/video/console/vgacon.c,False,False,False,False,RT-batch-38
 15863,vgacon_cursor,drivers/video/console,kernel-src/drivers/video/console/vgacon.c,False,False,False,False,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -3576,6 +3582,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2115,x86_vector_select,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/vector.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 1555,x86_virt_spec_ctrl,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/bugs.c,False,False,False,False,RT-batch-38
 1391,xfeature_get_offset,arch/x86/kernel/fpu,kernel-src/arch/x86/kernel/fpu/xstate.c,False,False,False,False,RT-batch-38
+1384,xfeature_size,arch/x86/kernel/fpu,kernel-src/arch/x86/kernel/fpu/xstate.c,False,False,False,False,P-native-entry-tail-20261019
 10800,xol_mremap,kernel/events,kernel-src/kernel/events/uprobes.c,False,False,False,False,RT-batch-38
 1416,xstate_get_guest_group_perm,arch/x86/kernel/fpu,kernel-src/arch/x86/kernel/fpu/xstate.c,False,False,False,False,RT-batch-38
 15540,xxh64_reset,lib,kernel-src/lib/xxhash.c,False,False,False,False,RT-gap-reserved-03
