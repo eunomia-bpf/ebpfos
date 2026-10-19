@@ -1,0 +1,5 @@
+case,stage,reason,raw
+unpublished mixed first candidate,scoped entry preparation; no runtime,register_entry.cpp included P concurrent packet-slot fallback; results not credited; isolated compiler rebuilt from frozen63570e2a7 plus own audit only,results/v-entry-address-domains-20261019/after/
+__region_intersects,actual shared runtime program_load,-E2BIG: The sequence of8193 jumps is too complex; limits unchanged,results/v-entry-address-domains-20261019/pipeline/runtime/compiled/candidate1.verifier.gz
+count_strings_kernel,actual shared runtime cold_link,-EPROTOTYPE(-91): entry_check after219 processed verifier instructions; compiler preflight is not live acceptance,results/v-entry-address-domains-20261019/pipeline/runtime/compiled/command-replies.jsonl.gz
+fresh source vs saved optimized WK input,source/admission,two earlier compile failures andthree actual load failures retained; no cross-input regression or causal admission claim,results/v-entry-address-domains-20261019/pipeline/verified.json.gz

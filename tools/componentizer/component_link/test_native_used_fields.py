@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check used-field layout proofs against real native ELF BTF."""
 import argparse
+import ctypes
 import gzip
 import json
 import os
@@ -39,7 +40,7 @@ int main(void){return 0;}
     run('btf', ['pahole', '-J', out / 'native'])
     source = '''struct child {long stable;char flag;char added;};
 struct object {long value;struct child child;char tail;};
-extern void unknown(struct object *);extern void *escape;
+extern void unknown(struct object *);extern int unknown_bits(unsigned long);extern void *escape;
 __attribute__((noinline)) long read_field(const long *p){return *p;}
 __attribute__((noinline)) int read_byte(const char *p){return *p;}
 __attribute__((noinline)) long read_next(const long *p){return p[1];}
@@ -62,7 +63,11 @@ int root(struct object *o,int index){BODY}
         ('bulk-write', '__builtin_memset(o,0,sizeof(*o));return 0;', False),
         ('pointer-escape', 'escape=o;return o->value;', False),
         ('unknown-call', 'unknown(o);return o->value;', False),
-        ('integer-address', 'return (unsigned long)o+o->value;', False),
+        ('integer-address', 'return (unsigned long)o+o->value;', True),
+        ('integer-address-only', 'return (unsigned long)o;', True),
+        ('interior-address', 'return (unsigned long)&o->child.flag;', False),
+        ('integer-rebuild', 'return *(volatile long*)((unsigned long)o+index);', False),
+        ('integer-unknown-call', 'return unknown_bits((unsigned long)o);', False),
         ('renamed-field', 'return o->renamed;', False),
         ('changed-signedness', 'return o->value;', False),
         ('changed-offset', 'return o->value;', False),
@@ -82,6 +87,7 @@ int root(struct object *o,int index){BODY}
     ]
     (out / 'members').write_text('root\n')
     checks = []
+    host_pairs = 0
     for name, body, accepted in cases:
         text = source.replace('BODY', body)
         function = 'root_const' if name.startswith('const-') else 'root'
@@ -104,7 +110,7 @@ int root(struct object *o,int index){BODY}
             text = text.replace('struct child', 'union child')
         path = out / (name + '.c')
         path.write_text(text)
-        run(name + '-compile', ['clang-18', '-g', '-O1', '-fno-eliminate-unused-debug-types',
+        run(name + '-compile', ['clang-18', '-g', '-O1', '-fPIC', '-fno-eliminate-unused-debug-types',
                                '-emit-llvm', '-c', path, '-o', out / (name + '.bc')])
         original = (out / (name + '.bc')).read_bytes()
         for arm, tool, expected in [('before', args.before, False), ('after', args.tool, accepted)]:
@@ -122,13 +128,44 @@ int root(struct object *o,int index){BODY}
             definition = next(line for line in (out / (name + '-contract.ll')).read_text().splitlines()
                               if re.match(r'define .*@' + function + r'\(', line))
             typed = '"ebpfos.typed.object"' in definition
-            expected = accepted and name not in ['scalar-write', 'nested-write', 'volatile-read']
+            expected = accepted and name not in ['scalar-write', 'nested-write', 'volatile-read',
+                                                 'integer-address', 'integer-address-only']
             assert typed == expected, (name, definition, expected)
             checks.append(dict(control=name, arm='object-contract', compatible=int(typed),
                                expected=int(expected), status='typed' if typed else 'unchanged'))
         assert (out / (name + '.bc')).read_bytes() == original
+        if name in ['integer-address', 'integer-address-only']:
+            oracle = out / (name + '-oracle.c')
+            oracle.write_text(native.split('int root(')[0] +
+                              'int root(struct object *o,int index){' + body + '}\n')
+            support = out / 'host-support.c'
+            support.write_text('void *escape;void unknown(void *p){}'
+                               'int unknown_bits(unsigned long v){return v;}\n')
+            run(name + '-oracle', ['clang-18', '-O1', '-shared', '-fPIC',
+                                  oracle, '-o', out / (name + '-oracle.so')])
+            run(name + '-host', ['clang-18', '-O1', '-shared', '-fPIC',
+                                out / (name + '.bc'), support, '-o', out / (name + '-host.so')])
+            functions = [ctypes.CDLL(str(out / (name + suffix))).root
+                         for suffix in ['-oracle.so', '-host.so']]
+            for function in functions:
+                function.argtypes = [ctypes.c_void_p, ctypes.c_int]
+                function.restype = ctypes.c_int
+            for seed in range(32):
+                memory = (ctypes.c_uint64 * 4)(*(seed * 71 + i * 0x101010101010101
+                                               for i in range(4)))
+                for index in [-2147483648, -2, -1, 0, 1, 7, 31, 2147483647]:
+                    before = bytes(memory)
+                    assert functions[0](memory, index) == functions[1](memory, index)
+                    assert bytes(memory) == before
+                    host_pairs += 1
+            if name == 'integer-address-only':
+                assert functions[0](None, 0) == functions[1](None, 0) == 0
+                host_pairs += 1
     (out / 'summary.json.gz').write_bytes(gzip.compress(json.dumps(checks).encode()))
+    (out / 'host-differential.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+        pairs=host_pairs, differences=0, writes=0, execution='host native ABI only')).encode()))
     print(f'used fields: {len(checks)} CLI controls pass; input bitcode unchanged')
+    print(f'host native ABI: {host_pairs} result/state pairs match; not BPF execution')
 
 
 if __name__ == '__main__':

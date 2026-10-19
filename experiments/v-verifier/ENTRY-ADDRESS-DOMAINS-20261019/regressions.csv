@@ -1,0 +1,60 @@
+function,prior_v_loss,prior_resolution,fresh_complete
+__bpf_trace_dma_alloc_class,1,prior pushed scoped recovery; no new claim,
+__bpf_trace_dma_free_class,1,prior pushed scoped recovery; no new claim,
+__bpf_trace_kmalloc,1,prior pushed scoped recovery; no new claim,
+__bpf_trace_kmem_cache_alloc,1,prior pushed scoped recovery; no new claim,
+__bpf_trace_xdp_redirect_template,1,prior pushed scoped recovery; no new claim,
+__d_alloc,1,prior pushed scoped recovery; no new claim,
+__get_wchan,1,prior pushed scoped recovery; no new claim,
+__inode_lru_list_add,1,prior pushed scoped recovery; no new claim,
+__rhltable_init_noprof,1,prior pushed scoped recovery; no new claim,
+__sysvec_reboot,1,prior pushed scoped recovery; no new claim,
+amd_pmu_lbr_hw_config,1,prior pushed scoped recovery; no new claim,
+cea_set_pte,1,prior pushed scoped recovery; no new claim,
+count_shadow_nodes,1,prior pushed scoped recovery; no new claim,
+d_lru_add,1,prior pushed scoped recovery; no new claim,
+d_lru_del,1,prior pushed scoped recovery; no new claim,
+device_pm_move_to_tail,1,unmodified C clears NULL diagnostic; missing __srcu_read_lock export; not admitted,
+do_truncate,1,prior pushed scoped recovery; no new claim,
+ds_clear_cea,1,prior pushed scoped recovery; no new claim,
+fair_server_pick_task,1,prior pushed scoped recovery; no new claim,
+faux_bus_init,1,prior pushed scoped recovery; no new claim,
+get_locked_pte,1,prior pushed scoped recovery; no new claim,
+handle_pte_marker,1,prior pushed scoped recovery; no new claim,
+hrtimers_resume_local,1,prior pushed scoped recovery; no new claim,
+iput,1,prior pushed scoped recovery; no new claim,
+kthread_use_mm,1,prior pushed scoped recovery; no new claim,
+leave_mm,1,prior pushed scoped recovery; no new claim,
+list_lru_add_obj,1,prior pushed scoped recovery; no new claim,
+list_lru_del_obj,1,prior pushed scoped recovery; no new claim,
+pagecache_get_page,1,prior pushed scoped recovery; no new claim,
+pick_next_task_fair,1,prior pushed scoped recovery; no new claim,
+proc_alloc_inode,1,prior pushed scoped recovery; no new claim,
+rcu_momentary_eqs,1,prior pushed scoped recovery; no new claim,
+rcu_softirq_qs,1,prior pushed scoped recovery; no new claim,
+rcutree_report_cpu_dead,1,prior pushed scoped recovery; no new claim,
+sched_cpu_wait_empty,1,prior pushed scoped recovery; no new claim,
+shmem_alloc_inode,1,prior pushed scoped recovery; no new claim,
+simple_inode_init_ts,1,prior pushed scoped recovery; no new claim,
+simple_write_begin,1,prior pushed scoped recovery; no new claim,
+smp_stop_nmi_callback,1,prior pushed scoped recovery; no new claim,
+switch_mm,1,prior pushed scoped recovery; no new claim,
+tracefs_alloc_inode,1,prior pushed scoped recovery; no new claim,
+tty_termios_encode_baud_rate,1,prior pushed scoped recovery; no new claim,
+user_page_pipe_buf_try_steal,1,prior pushed scoped recovery; no new claim,
+workingset_update_node,1,prior pushed scoped recovery; no new claim,
+__bpf_trace_signal_generate,1,existing source/argument recipe restores complete admission,1
+__bpf_trace_sched_compute_energy_tp,1,existing source/argument recipe restores complete admission,1
+__bpf_trace_dma_unmap_sg,1,existing source/argument recipe restores complete admission,1
+__bpf_trace_dma_unmap,1,existing source/argument recipe restores complete admission,1
+__bpf_trace_dma_map_sg_err,1,existing source/argument recipe restores complete admission,1
+__bpf_trace_dma_map_sg,1,existing source/argument recipe restores complete admission,1
+__bpf_trace_dma_map,1,existing source/argument recipe restores complete admission,1
+__bpf_trace_dma_alloc_sgt,1,existing source/argument recipe restores complete admission,1
+__bpf_trace_xdp_devmap_xmit,1,existing source/argument recipe restores complete admission,1
+__bpf_trace_reclaim_retry_zone,1,existing source/argument recipe restores complete admission,1
+__bpf_trace_mm_page_alloc_extfrag,1,existing source/argument recipe restores complete admission,1
+__bpf_trace_balance_dirty_pages,1,existing source/argument recipe restores complete admission,1
+__bpf_trace_cap_capable,1,existing source/argument recipe restores complete admission,1
+fprop_global_init,1,fresh source restores key operand; real global VAR binding missing,0
+fprop_local_init_percpu,1,fresh source restores key operand; real global VAR binding missing,0

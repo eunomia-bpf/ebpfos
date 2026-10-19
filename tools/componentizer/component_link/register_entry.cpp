@@ -292,7 +292,7 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  unsigned fieldCount=0;
  for(unsigned i=0;i<count;++i)if(fieldWords[i]) {
   if(!ebpfos::nativeUsedFieldLayout(types,btf_params(prototype)[i].type,
-      dyn_cast_or_null<DIType>(logical->getTypeArray()[i+1]),*entry->getArg(i)))
+      dyn_cast_or_null<DIType>(logical->getTypeArray()[i+1]),*entry->getArg(i),true))
    return "address_field_layout";
   ++fieldCount;
  }

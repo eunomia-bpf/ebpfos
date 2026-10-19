@@ -1,0 +1,21 @@
+arm,cause,functions
+before,emit: address_field_layout,16
+before,native-entry: emitted_native_contract_argument_0,173
+before,emitted,2
+before,native-entry: emitted_native_contract_argument_1,3
+before,native-entry: no_entry_trace_site,1
+before,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,1
+before,Per-CPU original symbols: 0 matching storage layouts,1
+before,libbpf: failed to find BTF for extern '__free_pages' [39] section: -2,1
+before,access beyond struct rb_node at off 24 size 8,1
+before,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,1
+after,native-entry: emitted_native_contract_argument_0,183
+after,emit: address_field_layout,6
+after,emitted,2
+after,native-entry: emitted_native_contract_argument_1,3
+after,native-entry: no_entry_trace_site,1
+after,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,1
+after,Per-CPU original symbols: 0 matching storage layouts,1
+after,libbpf: failed to find BTF for extern '__free_pages' [39] section: -2,1
+after,access beyond struct rb_node at off 24 size 8,1
+after,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,1

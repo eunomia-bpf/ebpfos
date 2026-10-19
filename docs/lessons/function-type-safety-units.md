@@ -262,3 +262,6 @@ refuse those inputs. Unique extracted constructors and table publications can
 be selected without supplied names; ambiguous choices refuse. These are source
 association checks, not ownership, initialization or lifetime proofs. The valid
 Linux projection and constructor bitcode and object remain byte-identical.
+
+
+The [October19 numeric-entry audit/CSVs](../../experiments/v-verifier/ENTRY-ADDRESS-DOMAINS-20261019/analysis.md) separates observing a full address from consuming its pointee layout. A closed numeric graph can carry the original register into an existing checked scalar native boundary;it supplies no embedded offsets or pointer capability. Enable this only in ABI comparison,keeping typed-object inference strict. Across the whole200-name argument class,10 of16 field-audit stops advance to the real native-void/typed-context refusal;195 body admissions retain andnew links0.108 controls preserve the inference negatives and513 host native result/state pairs match. The real shared KVM workload has0 active targets,so its matching output is native fallback,not a representative compiled-body differential.

@@ -1,0 +1,17 @@
+role,path,bytes,sha256
+framework-pin,/workspaces/repository/.build/v-entry-address-domains-20261019/identity.json,107,71dfccd905753d29893583ae148d1da429f52d7426ac732eb5422b5d874233fb
+owned-entry-audit,/workspaces/repository/.build/v-entry-address-domains-20261019/isolated-entry-abi,177120,1888524522cc406c150a0f823c18ddd2f7ca5704f2c046cc81ee083c72f104fb
+owned-register-entry,/workspaces/repository/.build/v-entry-address-domains-20261019/isolated-register-entry-tested,348952,dab63d8e980f5b6583f5f4b553edd0c1b51a38c563be792407500ff8792b6ced
+host-strict-object-inference,/workspaces/repository/.build/v-entry-address-domains-20261019/isolated-types.so,2576144,043fb9424ed60610691b420ae377c9b936e7061ddf9277087061f8b988265561
+mixed-uncredited-register-entry,/workspaces/repository/.build/v-entry-address-domains-20261019/candidate-register-entry-tested,353048,525f866cce18b31b3020cf7304bc1f2b4ffefdd54fe1c0561a8e5d1fb833361a
+isolated-source,/workspaces/repository/.build/v-entry-address-domains-20261019/isolated-code/idioms/native_used_fields.h,9284,26900223d6694ffd97280c41d64a31af91cc444681dd73f69f58e43b870453a0
+isolated-source,/workspaces/repository/.build/v-entry-address-domains-20261019/isolated-code/component_link/entry_abi.cpp,8390,30bca213bba95482dc304c8fa7bbecd08a9ae908aee452d1506c485715b1fc64
+isolated-source,/workspaces/repository/.build/v-entry-address-domains-20261019/isolated-code/component_link/register_entry.cpp,24530,76cecc535a30f03dac92ef9d273fb389a0286cff5f833b4c271cb4a809cace77
+executed-controls,/workspaces/repository/tools/componentizer/component_link/test_native_used_fields.py,10089,bf27d8aaeaee485b846095c666b08b2784fb1ad2d5715bb2b140bd74f48cc984
+borrowed-canonical,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+borrowed-canonical,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+borrowed-canonical,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,846100,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562
+scoped-receipt,/workspaces/repository/results/v-entry-address-domains-20261019/pipeline/compiled.json.gz,25427,57695d24a6d657c97adab3ff5883203b665e59cd4b9946b5ee7f25ba06dbd0b5
+scoped-receipt,/workspaces/repository/results/v-entry-address-domains-20261019/pipeline/verified.json.gz,214630,8ecc267c70e350e7a20f45e6153ad748172ea6a77e6f24ba8ed162fcbc510aae
+scoped-receipt,/workspaces/repository/results/v-entry-address-domains-20261019/pipeline/prepared.json.gz,5072,b8f90e1fce8e700e64a3c2147e10791760ad9a98acb604f5032112a78a9e9876
+scoped-receipt,/workspaces/repository/results/v-entry-address-domains-20261019/isolated/prepared.json.gz,4790,5f3e1019730a6b77b0ba6e394f6a4b601571dadc1c1b4380422b2b787b796026

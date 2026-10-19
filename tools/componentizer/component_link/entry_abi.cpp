@@ -88,7 +88,7 @@ int main(int argc,char **argv) {
       bool pointerTransport=ebpfos::component_link::nativePointerTransportLayout(
           types,nativeId,original,argument);
       bool usedFields=!pointerTransport && ebpfos::nativeUsedFieldLayout(
-          types,nativeId,original,argument);
+          types,nativeId,original,argument,true);
       if(!btf_is_ptr(native) || !(identityAddress||unusedObject||pointerTransport||usedFields)){
        reason="logical_argument_layout";break;
       }

@@ -1,0 +1,7 @@
+control,arm,compatible,expected,status
+integer-address,before,0,0,logical_argument_layout
+integer-address,after,1,1,compatible
+integer-address,object-contract,0,0,unchanged
+integer-address-only,before,0,0,logical_argument_layout
+integer-address-only,after,1,1,compatible
+integer-address-only,object-contract,0,0,unchanged

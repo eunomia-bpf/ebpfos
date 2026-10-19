@@ -1,0 +1,9 @@
+category,functions
+source:emit,193
+source:indirect_target_set,1
+program_load:verifier_limit,1
+source:native-boundary,1
+source:missing_native_import,1
+source:memory_bounds,1
+source:btf_prototype,1
+cold_link:entry_check,1

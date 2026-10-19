@@ -594,3 +594,6 @@ The same WK follow-up replaces the one-off note waiter with optional durable not
 
 
 October19 [retirement manifest pagination](../../experiments/p-asm-files/value-imports-20261019/analysis.md) finds that the cleanup publisher selected retained-0*.csv and omitted retained-10.csv. Its743 rows match six surviving artifacts and737 hashes in the later pushed retirement extract. Select every generated manifest part and compare the complete part inventory before committing;an explicit-path commit still omits evidence if its inventory filter is incomplete. No new compiler/KVM run is claimed.
+
+
+The [October19 numeric-entry publication/readback](../../experiments/v-verifier/ENTRY-ADDRESS-DOMAINS-20261019/analysis.md) catches the same race before committing:a copied register_entry.cpp also contains P’s pending packet-slot fallback. Keep that first snapshot uncredited as a causal comparison,rebuild from frozen63570e2a7 plus only the owned audit hunk,and stage shared C++ consumers as HEAD plus those exact lines. After P independently lands its hunk,the combined measured snapshot matches current HEAD plus the owned change;all200 preparation verdicts andboth offered ELF/authority pairs agree with the isolated control. The owned header/test andall shared source readbacks remain explicit;no foreign working hunk is removed.

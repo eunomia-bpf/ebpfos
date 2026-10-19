@@ -2,6 +2,7 @@
 #pragma once
 #include "../native_set/pointer_argument_layout.h"
 #include "checked_address_identity.h"
+#include "numeric_address_uses.h"
 #include <llvm/IR/IntrinsicInst.h>
 #include <llvm/ADT/DenseSet.h>
 #include <llvm/IR/Operator.h>
@@ -65,7 +66,7 @@ inline bool nativeFieldRange(ImageTypes &types,unsigned id,llvm::DIType *source,
 // bulk operations and merged address origins retain their existing refusal.
 // The body is still verified with the actual image's BTF and writer authority.
 inline bool nativeUsedFieldValue(ImageTypes &types,unsigned id,llvm::DIType *source,
-                                 const llvm::Value &input) {
+                                 const llvm::Value &input,bool numericObservations=false) {
  using namespace llvm;
  auto *pointer=types.image.type(types.image.strip(id));
  auto representation=[](Type *type) {
@@ -91,6 +92,12 @@ inline bool nativeUsedFieldValue(ImageTypes &types,unsigned id,llvm::DIType *sou
  for(unsigned i=0;i<pending.size();++i) {
   auto state=pending[i];auto *value=state.value;uint64_t offset=state.offset;
   if(!seen.insert({value,offset}).second)continue;
+  // The complete address may be observed as bits, including at an already
+  // checked native scalar boundary. Its closed numeric graph embeds no
+  // pointee offsets and acquires no pointer capability. Interior addresses
+  // still need their ordinary field-layout proof.
+  if(numericObservations && !offset && value->getType()->isIntegerTy(64) &&
+      numericAddressUses(*const_cast<Value *>(value)))continue;
   for(const Use &use:value->uses()) {
    auto *user=use.getUser();
    if(isa<DbgInfoIntrinsic>(user))continue;
@@ -145,7 +152,7 @@ inline bool nativeUsedFieldValue(ImageTypes &types,unsigned id,llvm::DIType *sou
  return true;
 }
 inline bool nativeUsedFieldLayout(ImageTypes &types,unsigned id,llvm::DIType *source,
-                                  const llvm::Argument &argument) {
+                                  const llvm::Argument &argument,bool numericObservations=false) {
  if(argument.hasByValAttr() || argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
      argument.hasAttribute(llvm::Attribute::ByRef) || argument.hasPreallocatedAttr())return false;
  // An address word stays an integer through this audit. It is already part
@@ -154,6 +161,9 @@ inline bool nativeUsedFieldLayout(ImageTypes &types,unsigned id,llvm::DIType *so
  if(!argument.getType()->isPointerTy() &&
      !(argument.getType()->isIntegerTy(64) && argument.getParent()->getAttributes().
          hasParamAttr(argument.getArgNo(),"ebpfos.address.word")))return false;
- return nativeUsedFieldValue(types,id,source,argument);
+ // ABI comparison can retain numeric observations of the original register.
+ // Object inference uses the stricter default: observed address bits cannot
+ // establish a typed-object capability.
+ return nativeUsedFieldValue(types,id,source,argument,numericObservations);
 }
 }
