@@ -1,0 +1,2 @@
+cause,scientific_table_parts_retained,priced_pairs_retained,interrupted_pairs_unpriced,standard_Git_patch_preflight,shared_patch_paths,new_compiler_calls,new_KVM_calls,decisions_changed,horizons_changed,original_study_clock_snapshot_retained
+shared document patch added blank line at EOF; Git whitespace rejection,22,2,1,1,4,0,0,0,0,1

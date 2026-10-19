@@ -498,7 +498,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 20907,__udelay,arch/x86/lib,kernel-src/arch/x86/lib/delay.c,False,False,False,False,RT-batch-38
 4520,__update_idle_core,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4626,__update_load_avg_blocked_se,kernel/sched,kernel-src/kernel/sched/pelt.c,True,False,True,False,RT-batch-38
-8812,__update_reg32_bounds,kernel/bpf,kernel-src/kernel/bpf/verifier.c,False,False,False,False,P-byte-swap-20261019;P-entry-argument-layout-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019;P-shift-domain-20261019
+8812,__update_reg32_bounds,kernel/bpf,kernel-src/kernel/bpf/verifier.c,False,False,False,False,P-byte-swap-20261019;P-entry-argument-layout-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019;P-shift-callers-20261019;P-shift-domain-20261019
 6220,__usecs_to_jiffies,kernel/time,kernel-src/kernel/time/time.c,False,False,False,False,RT-batch-38
 12389,__vma_link_file,mm,kernel-src/mm/vma.c,False,False,True,True,P-native-conditional-20261017
 5151,__wake_up_klogd,kernel/printk,kernel-src/kernel/printk/printk.c,False,False,False,False,RT-batch-38
@@ -3690,7 +3690,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 11411,zero_pipe_buf_get,mm,kernel-src/mm/shmem.c,False,False,False,False,RT-batch-38
 11409,zero_pipe_buf_release,mm,kernel-src/mm/shmem.c,False,False,False,False,RT-batch-38
 11410,zero_pipe_buf_try_steal,mm,kernel-src/mm/shmem.c,False,False,False,False,RT-batch-38
-8661,zext_32_to_64,kernel/bpf,kernel-src/kernel/bpf/verifier.c,False,False,False,False,P-byte-swap-20261019;P-entry-argument-layout-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019;P-shift-domain-20261019
+8661,zext_32_to_64,kernel/bpf,kernel-src/kernel/bpf/verifier.c,False,False,False,False,P-byte-swap-20261019;P-entry-argument-layout-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019;P-shift-callers-20261019;P-shift-domain-20261019
 704,zhaoxin_event_sysfs_show,arch/x86/events/zhaoxin,kernel-src/arch/x86/events/zhaoxin/core.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 698,zhaoxin_pmu_disable_all,arch/x86/events/zhaoxin,kernel-src/arch/x86/events/zhaoxin/core.c,False,False,False,False,RT-batch-38
 710,zhaoxin_pmu_disable_fixed,arch/x86/events/zhaoxin,kernel-src/arch/x86/events/zhaoxin/core.c,False,False,False,False,RT-batch-38

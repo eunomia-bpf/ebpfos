@@ -44,6 +44,8 @@ priced-3: native benefit 9.049%, best-uniform benefit 9.049%, 26/32 qualifying w
 
 
 
+
+
 The original779.467s fee ends immediately before the interrupted first primary pair. The later interruption/recovery record supersedes it with2402.846s before the untouched copies;this includes intervening report work and the lost attempt once. Work after that new prefix remains excluded fromindividual decision fees andretained inwhole-study wall;there isno end-to-end net profit claim. The actual shared workload source andits build arguments remain compressed under `actual-workload-source.c.gz` and `build.json.gz`;the source-derived kernel graphs themselves areexisting unchanged objects.
 
 The durable driver watch observes a terminal stop: `driver disappeared with partial pair; no automatic repeat`. Actual prefix remains;no unexecuted suffix orrepeat iscredited.
@@ -70,6 +72,10 @@ All available predeclared primary pairs are complete; interrupted copies remain 
 
 Actual driver stop: `RuntimeError: /workspaces/repository/experiments/eval/sqlite-scan-heavy-agent-20261019/complete.py returned 1`. Compressed receipt: `results/wk-sqlite-scan-heavy-agent-20261019T202539Z/driver-failure-1792451865311257116.log.gz`. The actual prefix isretained;no absent suffix orrepeat iscredited.
 
+
+
+The durable driver watch observes a terminal stop: `RuntimeError: /workspaces/repository/experiments/eval/sqlite-scan-heavy-agent-20261019/complete.py returned 1`. Actual prefix remains;no unexecuted suffix orrepeat iscredited.
+
 <!-- CURRENT KVM READBACK -->
 
 Completed priced pairs:2/3;corrected counted pilot passes. Runtime native/compiled KVM boots:7. [Every attempt](attempts.csv),[decisions](decisions.csv),[functional totals](functional.csv),[real-body loads](loads.csv),[actual future choices](future.csv). Auxiliary native-default controls have their own attempt tables. Failed pilots receive0 application/price credit.
@@ -81,3 +87,6 @@ priced-3:gain 8.967072150849%;26/32 conservative5%-wins;rollback;charged 2434.52
 Prices are complete paired application windows;[ordinary mapping cycles](ordinary-contrasts.csv) and[selection API walls](selection-api-01.csv) remain separate,all CLOCK_MONOTONIC_RAW. Ordinary rows contain128 cycles/256 syscalls,not128 syscalls. Counted-pilot prices are not primary estimates. All source/callee/native boundary limitations above remain.0 newlinked names;all-eBPF closure,private inner-helper process selection,isolated binding/pause andmutable algorithms remain unproved.
 
 <!-- END CURRENT KVM READBACK -->
+
+
+The initial owned shared-document publication failed on a blank line at EOF afterall22 scientific tables hadreplayed. [Publication recovery](publication-recovery.csv) retains the actual compressed failure at `results/wk-sqlite-scan-heavy-agent-20261019T202539Z/publication-whitespace-failure.log.gz`;standard Git checks normalized blob-backed patches in a disposable private index. Both primary prices,all failed controls andthe original9507.383s through-replay clock remain;0compiler/KVM reruns ordecision/horizon changes. This ispublication recovery,not a new failed application copy.

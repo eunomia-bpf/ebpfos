@@ -1519,6 +1519,13 @@ P-semantic-entry-20261018,controller_errors,0
 P-semantic-entry-20261018,normal_restored,33
 P-semantic-entry-20261018,named_workload_windows,6
 P-semantic-entry-20261018,forced_failure_guests,0
+P-shift-callers-20261019,functions,2
+P-shift-callers-20261019,entry_byte_checks,10
+P-shift-callers-20261019,decoded_nonzero_targets,4
+P-shift-callers-20261019,controller_errors,0
+P-shift-callers-20261019,normal_restored,2
+P-shift-callers-20261019,named_workload_windows,6
+P-shift-callers-20261019,forced_failure_guests,0
 P-shift-domain-20261019,functions,2
 P-shift-domain-20261019,entry_byte_checks,10
 P-shift-domain-20261019,decoded_nonzero_targets,4
