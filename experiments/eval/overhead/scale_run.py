@@ -27,6 +27,7 @@ def main():
     p.add_argument('--rounds', type=int, default=5)
     p.add_argument('--repeat', type=int, default=2)
     p.add_argument('--fixed-addresses', action='store_true', help='disable ASLR in workload children equally in both arms')
+    p.add_argument('--domain', choices=['native-entry', 'task'], default='native-entry')
     p.add_argument('--only-job', choices=['files','pipes','processes','memory','syscalls','devices','perf','controls'])
     p.add_argument('--arm', action='append', choices=['native-plain', 'compiled-plain', 'native-observed', 'compiled-observed'])
     a = p.parse_args()
@@ -67,18 +68,22 @@ def main():
     files['functions.json'] = a.work/'functions.json'
     includes = sdk_includes(a.sdk, a.work, run)
     defines = ['-DRT_ENTRY_CAPACITY='+str(max(1, len(inputs))), '-DRT_INDEPENDENT_OBJECTS']
+    if a.domain == 'task': defines.append('-DRT_TASK_EXPORTS='+str(max(1, len(inputs))))
+    controller_source = HERE/('scale_task_controller.cpp' if a.domain == 'task' else 'scale_controller.cpp')
     llvm = shlex.split(subprocess.check_output(['llvm-config-18', '--link-static', '--ldflags', '--system-libs', '--libs', 'support'], text=True))
     run('controller-build', ['clang++-18', '-static', '-O2', '-std=c++17', *defines, *includes,
-        '-I/usr/lib/llvm-18/include', '-MD', '-MF', a.work/'controller.d', HERE/'scale_controller.cpp',
+        '-I/usr/lib/llvm-18/include', '-MD', '-MF', a.work/'controller.d', controller_source,
         a.compiler/'field_authority.o', a.compiler/'field_authority_load.o', a.libbpf,
         *llvm, '-lelf', '-lz', '-lzstd', '-o', a.work/'controller'])
     files['controller'] = a.work/'controller'
-    for label, source in [('scale-workload', HERE/'scale_workload.cpp'),
-                          ('scheduler-load', ROOT/'experiments/rt-live/scheduler_load.c')]:
+    clients = [('scale-workload', HERE/'scale_workload.cpp'),
+               ('scheduler-load', ROOT/'experiments/rt-live/scheduler_load.c')]
+    if a.domain == 'task': clients.append(('scale-task-calls', HERE/'scale_task_calls.cpp'))
+    for label, source in clients:
         driver = 'clang++-18' if source.suffix == '.cpp' else 'gcc'
         run(label+'-build', [driver, '-static', '-O2', source, '-o', a.work/label])
         files[label] = a.work/label
-    for label, source in [('manager', ROOT/'experiments/rt-live/function_entries.bpf.c'),
+    for label, source in [('manager', ROOT/'experiments/rt-live'/('task_views.bpf.c' if a.domain == 'task' else 'function_entries.bpf.c')),
                           ('observer', HERE/'scale_observe.bpf.c')]:
         run(label+'-build', ['clang-18', '-target', 'bpf', '-mcpu=v3', '-O2', '-g', *defines,
             *includes, '-I/usr/include/x86_64-linux-gnu', '-c', source, '-o', a.work/(label+'.o')])
@@ -87,6 +92,7 @@ def main():
     dependencies = shlex.split((a.work/'controller.d').read_text().replace('\\\n', ' ').split(':', 1)[1])
     sources = {Path(v).resolve() for v in dependencies if v.startswith(str(ROOT))}
     sources.update(HERE/name for name in ['scale_run.py', 'scale_observe.bpf.c', 'scale_observe.h', 'scale_workload.cpp'])
+    if a.domain == 'task': sources.add(HERE/'scale_task_calls.cpp')
     sources.update([ROOT/'runtime/pipeline.py', ROOT/'tools/kvm_guest.py', files['workload'], ROOT/'experiments/rt-live/scheduler_load.c'])
     with tarfile.open(a.out/'source.tar.gz', 'w:gz') as archive:
         for source in sorted(sources): archive.add(source, arcname=source.relative_to(ROOT), recursive=False)
@@ -94,10 +100,12 @@ def main():
         for name, path in files.items(): archive.write(path, name)
     packed(a.out/'inputs.json.gz', json.dumps([dict(guest=name, path=str(path), bytes=path.stat().st_size,
         sha256=hashlib.sha256(path.read_bytes()).hexdigest()) for name, path in files.items()], indent=2).encode())
-    packed(a.out/'method.json.gz', json.dumps(dict(argv=sys.argv, functions=len(rows),
+    packed(a.out/'method.json.gz', json.dumps(dict(argv=sys.argv, functions=len(rows), domain=a.domain,
         clock='CLOCK_MONOTONIC / bpf_ktime_get_ns; actual TSC clocksource checked by shared KVM transport',
-        input_classes='exact first five scalar argument words; pointers normalized to NULL/non-NULL; pointer contents not equated',
-        samples_per_cpu_window=128, sampling='per-function manifest period (default eight), then uniform completed-call reservoir',
+        input_classes=('first five x86-64 syscall words read from actual BTF pt_regs offsets; fixture mapping and bytes checked separately' if a.domain == 'task' else
+                       'exact first five scalar argument words; pointers normalized to NULL/non-NULL; pointer contents not equated'),
+        samples_per_cpu_window=128, sampling=('every task entry, then uniform completed-call reservoir' if a.domain == 'task' else
+                                             'per-function manifest period (default eight), then uniform completed-call reservoir'),
         no_return='no completed span; remains in coverage and end-to-end timing',
         ordinary='separate boots with all call probes absent', image=str(a.image)), indent=2).encode())
     arms = a.arm or ['native-plain', 'compiled-plain', 'native-observed', 'compiled-observed']

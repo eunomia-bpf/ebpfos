@@ -972,4 +972,16 @@ time instead of assigning the entire gap to 11-to-35 root instructions or
 subtracting tracing as a production binding price. The diagnostic has 1522
 records and 96 native-equal workload windows, with no observer recursion loss.
 Historical protocols are not pooled into a favorable headline. The complete
-145/266 coverage table keeps unmeasured contexts, entries and input states open.
+then-145/266 coverage table keeps unmeasured contexts, entries and input states open.
+
+The [task-context extension](../../experiments/eval/overhead/scale-task-analysis.md)
+captures the actual first five syscall words from BTF-resolved pt_regs fields
+before its body timestamp. Eight KVM boots pass120 workload windows and retain
+38304 samples across21 functions, moving the common-class union to166/266.
+Whole-request windows remain distinct: rounded fsync body medians30/30ns
+coexist with ordinary 256-call window additions0.799/0.822ns per request.
+setgid's whole-request ratio reverses2.241→0.961 across repeats despite the
+same static root size and100/100ns fixture body medians. Keep both copies,
+user-loop/entry/exit work and unmatched mutable kernel state explicit rather
+than subtracting these different brackets into a binding price. The newly
+refused legal-NULL wrapper remains an unpriced native functional control.

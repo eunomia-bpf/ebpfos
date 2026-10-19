@@ -1,0 +1,169 @@
+function,repeat,arm,form,address,instruction,target,native_boundary,loop_check,outlined_loop_group
+__x64_sys_mprotect,repeat-00,compiled-observed,native,0xffffffff8140fb8d,call   ffffffff8140fba0 <do_mprotect_pkey>,do_mprotect_pkey,0,0,0
+__x64_sys_mprotect,repeat-00,compiled-observed,compiled,0xffffffffa00060ca,call   0xffffffff8140fba0,do_mprotect_pkey,1,0,0
+__x64_sys_mprotect,repeat-00,compiled-plain,native,0xffffffff8140fb8d,call   ffffffff8140fba0 <do_mprotect_pkey>,do_mprotect_pkey,0,0,0
+__x64_sys_mprotect,repeat-00,compiled-plain,compiled,0xffffffffa0000dbe,call   0xffffffff8140fba0,do_mprotect_pkey,1,0,0
+__x64_sys_mprotect,repeat-01,compiled-observed,native,0xffffffff8140fb8d,call   ffffffff8140fba0 <do_mprotect_pkey>,do_mprotect_pkey,0,0,0
+__x64_sys_mprotect,repeat-01,compiled-observed,compiled,0xffffffffa00060b6,call   0xffffffff8140fba0,do_mprotect_pkey,1,0,0
+__x64_sys_mprotect,repeat-01,compiled-plain,native,0xffffffff8140fb8d,call   ffffffff8140fba0 <do_mprotect_pkey>,do_mprotect_pkey,0,0,0
+__x64_sys_mprotect,repeat-01,compiled-plain,compiled,0xffffffffa0000dba,call   0xffffffff8140fba0,do_mprotect_pkey,1,0,0
+__x64_sys_fchown,repeat-00,compiled-observed,native,0xffffffff81431be4,call   ffffffff81431b70 <ksys_fchown>,ksys_fchown,0,0,0
+__x64_sys_fchown,repeat-00,compiled-observed,compiled,0xffffffffa0001388,call   0xffffffff81431b70,ksys_fchown,1,0,0
+__x64_sys_fchown,repeat-00,compiled-plain,native,0xffffffff81431be4,call   ffffffff81431b70 <ksys_fchown>,ksys_fchown,0,0,0
+__x64_sys_fchown,repeat-00,compiled-plain,compiled,0xffffffffa00007fc,call   0xffffffff81431b70,ksys_fchown,1,0,0
+__x64_sys_fchown,repeat-01,compiled-observed,native,0xffffffff81431be4,call   ffffffff81431b70 <ksys_fchown>,ksys_fchown,0,0,0
+__x64_sys_fchown,repeat-01,compiled-observed,compiled,0xffffffffa000136c,call   0xffffffff81431b70,ksys_fchown,1,0,0
+__x64_sys_fchown,repeat-01,compiled-plain,native,0xffffffff81431be4,call   ffffffff81431b70 <ksys_fchown>,ksys_fchown,0,0,0
+__x64_sys_fchown,repeat-01,compiled-plain,compiled,0xffffffffa0000784,call   0xffffffff81431b70,ksys_fchown,1,0,0
+__x64_sys_setregid,repeat-00,compiled-observed,native,0xffffffff81270a0f,jmp    ffffffff81270910 <__sys_setregid>,__sys_setregid,0,0,0
+__x64_sys_setregid,repeat-00,compiled-observed,compiled,0xffffffffa0009fd6,call   0xffffffff81270910,__sys_setregid,1,0,0
+__x64_sys_setregid,repeat-00,compiled-plain,native,0xffffffff81270a0f,jmp    ffffffff81270910 <__sys_setregid>,__sys_setregid,0,0,0
+__x64_sys_setregid,repeat-00,compiled-plain,compiled,0xffffffffa00012fe,call   0xffffffff81270910,__sys_setregid,1,0,0
+__x64_sys_setregid,repeat-01,compiled-observed,native,0xffffffff81270a0f,jmp    ffffffff81270910 <__sys_setregid>,__sys_setregid,0,0,0
+__x64_sys_setregid,repeat-01,compiled-observed,compiled,0xffffffffa000a20e,call   0xffffffff81270910,__sys_setregid,1,0,0
+__x64_sys_setregid,repeat-01,compiled-plain,native,0xffffffff81270a0f,jmp    ffffffff81270910 <__sys_setregid>,__sys_setregid,0,0,0
+__x64_sys_setregid,repeat-01,compiled-plain,compiled,0xffffffffa0001356,call   0xffffffff81270910,__sys_setregid,1,0,0
+__x64_sys_fallocate,repeat-00,compiled-observed,native,0xffffffff81431119,call   ffffffff814310a0 <ksys_fallocate>,ksys_fallocate,0,0,0
+__x64_sys_fallocate,repeat-00,compiled-observed,compiled,0xffffffffa000066c,call   0xffffffff814310a0,ksys_fallocate,1,0,0
+__x64_sys_fallocate,repeat-00,compiled-plain,native,0xffffffff81431119,call   ffffffff814310a0 <ksys_fallocate>,ksys_fallocate,0,0,0
+__x64_sys_fallocate,repeat-00,compiled-plain,compiled,0xffffffffa0000680,call   0xffffffff814310a0,ksys_fallocate,1,0,0
+__x64_sys_fallocate,repeat-01,compiled-observed,native,0xffffffff81431119,call   ffffffff814310a0 <ksys_fallocate>,ksys_fallocate,0,0,0
+__x64_sys_fallocate,repeat-01,compiled-observed,compiled,0xffffffffa0000674,call   0xffffffff814310a0,ksys_fallocate,1,0,0
+__x64_sys_fallocate,repeat-01,compiled-plain,native,0xffffffff81431119,call   ffffffff814310a0 <ksys_fallocate>,ksys_fallocate,0,0,0
+__x64_sys_fallocate,repeat-01,compiled-plain,compiled,0xffffffffa000067c,call   0xffffffff814310a0,ksys_fallocate,1,0,0
+__x64_sys_fdatasync,repeat-00,compiled-observed,native,0xffffffff8146d8c1,call   ffffffff8146d850 <do_fsync>,do_fsync,0,0,0
+__x64_sys_fdatasync,repeat-00,compiled-observed,compiled,0xffffffffa0002c17,call   0xffffffff8146d850,do_fsync,1,0,0
+__x64_sys_fdatasync,repeat-00,compiled-plain,native,0xffffffff8146d8c1,call   ffffffff8146d850 <do_fsync>,do_fsync,0,0,0
+__x64_sys_fdatasync,repeat-00,compiled-plain,compiled,0xffffffffa000091f,call   0xffffffff8146d850,do_fsync,1,0,0
+__x64_sys_fdatasync,repeat-01,compiled-observed,native,0xffffffff8146d8c1,call   ffffffff8146d850 <do_fsync>,do_fsync,0,0,0
+__x64_sys_fdatasync,repeat-01,compiled-observed,compiled,0xffffffffa0002cd7,call   0xffffffff8146d850,do_fsync,1,0,0
+__x64_sys_fdatasync,repeat-01,compiled-plain,native,0xffffffff8146d8c1,call   ffffffff8146d850 <do_fsync>,do_fsync,0,0,0
+__x64_sys_fdatasync,repeat-01,compiled-plain,compiled,0xffffffffa0000913,call   0xffffffff8146d850,do_fsync,1,0,0
+__x64_sys_ftruncate,repeat-00,compiled-observed,native,0xffffffff81431094,call   ffffffff81431010 <ksys_ftruncate>,ksys_ftruncate,0,0,0
+__x64_sys_ftruncate,repeat-00,compiled-observed,compiled,0xffffffffa000390c,call   0xffffffff81431010,ksys_ftruncate,1,0,0
+__x64_sys_ftruncate,repeat-00,compiled-plain,native,0xffffffff81431094,call   ffffffff81431010 <ksys_ftruncate>,ksys_ftruncate,0,0,0
+__x64_sys_ftruncate,repeat-00,compiled-plain,compiled,0xffffffffa0000a40,call   0xffffffff81431010,ksys_ftruncate,1,0,0
+__x64_sys_ftruncate,repeat-01,compiled-observed,native,0xffffffff81431094,call   ffffffff81431010 <ksys_ftruncate>,ksys_ftruncate,0,0,0
+__x64_sys_ftruncate,repeat-01,compiled-observed,compiled,0xffffffffa0003910,call   0xffffffff81431010,ksys_ftruncate,1,0,0
+__x64_sys_ftruncate,repeat-01,compiled-plain,native,0xffffffff81431094,call   ffffffff81431010 <ksys_ftruncate>,ksys_ftruncate,0,0,0
+__x64_sys_ftruncate,repeat-01,compiled-plain,compiled,0xffffffffa0000a48,call   0xffffffff81431010,ksys_ftruncate,1,0,0
+__x64_sys_mlock,repeat-00,compiled-observed,native,0xffffffff81409e26,call   ffffffff81409e30 <do_mlock>,do_mlock,0,0,0
+__x64_sys_mlock,repeat-00,compiled-observed,compiled,0xffffffffa0004610,call   0xffffffff81409e30,do_mlock,1,0,0
+__x64_sys_mlock,repeat-00,compiled-plain,native,0xffffffff81409e26,call   ffffffff81409e30 <do_mlock>,do_mlock,0,0,0
+__x64_sys_mlock,repeat-00,compiled-plain,compiled,0xffffffffa0000b4c,call   0xffffffff81409e30,do_mlock,1,0,0
+__x64_sys_mlock,repeat-01,compiled-observed,native,0xffffffff81409e26,call   ffffffff81409e30 <do_mlock>,do_mlock,0,0,0
+__x64_sys_mlock,repeat-01,compiled-observed,compiled,0xffffffffa0004608,call   0xffffffff81409e30,do_mlock,1,0,0
+__x64_sys_mlock,repeat-01,compiled-plain,native,0xffffffff81409e26,call   ffffffff81409e30 <do_mlock>,do_mlock,0,0,0
+__x64_sys_mlock,repeat-01,compiled-plain,compiled,0xffffffffa0000b48,call   0xffffffff81409e30,do_mlock,1,0,0
+__x64_sys_pkey_mprotect,repeat-00,compiled-observed,native,0xffffffff8141007b,call   ffffffff8140fba0 <do_mprotect_pkey>,do_mprotect_pkey,0,0,0
+__x64_sys_pkey_mprotect,repeat-00,compiled-observed,compiled,0xffffffffa0006e28,call   0xffffffff8140fba0,do_mprotect_pkey,1,0,0
+__x64_sys_pkey_mprotect,repeat-00,compiled-plain,native,0xffffffff8141007b,call   ffffffff8140fba0 <do_mprotect_pkey>,do_mprotect_pkey,0,0,0
+__x64_sys_pkey_mprotect,repeat-00,compiled-plain,compiled,0xffffffffa0000f1c,call   0xffffffff8140fba0,do_mprotect_pkey,1,0,0
+__x64_sys_pkey_mprotect,repeat-01,compiled-observed,native,0xffffffff8141007b,call   ffffffff8140fba0 <do_mprotect_pkey>,do_mprotect_pkey,0,0,0
+__x64_sys_pkey_mprotect,repeat-01,compiled-observed,compiled,0xffffffffa0006e28,call   0xffffffff8140fba0,do_mprotect_pkey,1,0,0
+__x64_sys_pkey_mprotect,repeat-01,compiled-plain,native,0xffffffff8141007b,call   ffffffff8140fba0 <do_mprotect_pkey>,do_mprotect_pkey,0,0,0
+__x64_sys_pkey_mprotect,repeat-01,compiled-plain,compiled,0xffffffffa0000f1c,call   0xffffffff8140fba0,do_mprotect_pkey,1,0,0
+__x64_sys_readahead,repeat-00,compiled-observed,native,0xffffffff813de196,jmp    ffffffff813de0b0 <ksys_readahead>,ksys_readahead,0,0,0
+__x64_sys_readahead,repeat-00,compiled-observed,compiled,0xffffffffa0007b34,call   0xffffffff813de0b0,ksys_readahead,1,0,0
+__x64_sys_readahead,repeat-00,compiled-plain,native,0xffffffff813de196,jmp    ffffffff813de0b0 <ksys_readahead>,ksys_readahead,0,0,0
+__x64_sys_readahead,repeat-00,compiled-plain,compiled,0xffffffffa000107c,call   0xffffffff813de0b0,ksys_readahead,1,0,0
+__x64_sys_readahead,repeat-01,compiled-observed,native,0xffffffff813de196,jmp    ffffffff813de0b0 <ksys_readahead>,ksys_readahead,0,0,0
+__x64_sys_readahead,repeat-01,compiled-observed,compiled,0xffffffffa0007b90,call   0xffffffff813de0b0,ksys_readahead,1,0,0
+__x64_sys_readahead,repeat-01,compiled-plain,native,0xffffffff813de196,jmp    ffffffff813de0b0 <ksys_readahead>,ksys_readahead,0,0,0
+__x64_sys_readahead,repeat-01,compiled-plain,compiled,0xffffffffa0001084,call   0xffffffff813de0b0,ksys_readahead,1,0,0
+__x64_sys_setfsgid,repeat-00,compiled-observed,native,0xffffffff812713cc,jmp    ffffffff81271310 <__sys_setfsgid>,__sys_setfsgid,0,0,0
+__x64_sys_setfsgid,repeat-00,compiled-observed,compiled,0xffffffffa000368e,call   0xffffffff81271310,__sys_setfsgid,1,0,0
+__x64_sys_setfsgid,repeat-00,compiled-plain,native,0xffffffff812713cc,jmp    ffffffff81271310 <__sys_setfsgid>,__sys_setfsgid,0,0,0
+__x64_sys_setfsgid,repeat-00,compiled-plain,compiled,0xffffffffa0001166,call   0xffffffff81271310,__sys_setfsgid,1,0,0
+__x64_sys_setfsgid,repeat-01,compiled-observed,native,0xffffffff812713cc,jmp    ffffffff81271310 <__sys_setfsgid>,__sys_setfsgid,0,0,0
+__x64_sys_setfsgid,repeat-01,compiled-observed,compiled,0xffffffffa0008852,call   0xffffffff81271310,__sys_setfsgid,1,0,0
+__x64_sys_setfsgid,repeat-01,compiled-plain,native,0xffffffff812713cc,jmp    ffffffff81271310 <__sys_setfsgid>,__sys_setfsgid,0,0,0
+__x64_sys_setfsgid,repeat-01,compiled-plain,compiled,0xffffffffa000114e,call   0xffffffff81271310,__sys_setfsgid,1,0,0
+__x64_sys_setfsuid,repeat-00,compiled-observed,native,0xffffffff812712fc,jmp    ffffffff81271230 <__sys_setfsuid>,__sys_setfsuid,0,0,0
+__x64_sys_setfsuid,repeat-00,compiled-observed,compiled,0xffffffffa0009326,call   0xffffffff81271230,__sys_setfsuid,1,0,0
+__x64_sys_setfsuid,repeat-00,compiled-plain,native,0xffffffff812712fc,jmp    ffffffff81271230 <__sys_setfsuid>,__sys_setfsuid,0,0,0
+__x64_sys_setfsuid,repeat-00,compiled-plain,compiled,0xffffffffa0001226,call   0xffffffff81271230,__sys_setfsuid,1,0,0
+__x64_sys_setfsuid,repeat-01,compiled-observed,native,0xffffffff812712fc,jmp    ffffffff81271230 <__sys_setfsuid>,__sys_setfsuid,0,0,0
+__x64_sys_setfsuid,repeat-01,compiled-observed,compiled,0xffffffffa0009516,call   0xffffffff81271230,__sys_setfsuid,1,0,0
+__x64_sys_setfsuid,repeat-01,compiled-plain,native,0xffffffff812712fc,jmp    ffffffff81271230 <__sys_setfsuid>,__sys_setfsuid,0,0,0
+__x64_sys_setfsuid,repeat-01,compiled-plain,compiled,0xffffffffa0001216,call   0xffffffff81271230,__sys_setfsuid,1,0,0
+__x64_sys_setgid,repeat-00,compiled-observed,native,0xffffffff81270aec,jmp    ffffffff81270a20 <__sys_setgid>,__sys_setgid,0,0,0
+__x64_sys_setgid,repeat-00,compiled-observed,compiled,0xffffffffa000ac92,call   0xffffffff81270a20,__sys_setgid,1,0,0
+__x64_sys_setgid,repeat-00,compiled-plain,native,0xffffffff81270aec,jmp    ffffffff81270a20 <__sys_setgid>,__sys_setgid,0,0,0
+__x64_sys_setgid,repeat-00,compiled-plain,compiled,0xffffffffa00013de,call   0xffffffff81270a20,__sys_setgid,1,0,0
+__x64_sys_setgid,repeat-01,compiled-observed,native,0xffffffff81270aec,jmp    ffffffff81270a20 <__sys_setgid>,__sys_setgid,0,0,0
+__x64_sys_setgid,repeat-01,compiled-observed,compiled,0xffffffffa0001e4e,call   0xffffffff81270a20,__sys_setgid,1,0,0
+__x64_sys_setgid,repeat-01,compiled-plain,native,0xffffffff81270aec,jmp    ffffffff81270a20 <__sys_setgid>,__sys_setgid,0,0,0
+__x64_sys_setgid,repeat-01,compiled-plain,compiled,0xffffffffa0001412,call   0xffffffff81270a20,__sys_setgid,1,0,0
+__x64_sys_setresgid,repeat-00,compiled-observed,native,0xffffffff812711a4,jmp    ffffffff81271060 <__sys_setresgid>,__sys_setresgid,0,0,0
+__x64_sys_setresgid,repeat-00,compiled-observed,compiled,0xffffffffa000b9bc,call   0xffffffff81271060,__sys_setresgid,1,0,0
+__x64_sys_setresgid,repeat-00,compiled-plain,native,0xffffffff812711a4,jmp    ffffffff81271060 <__sys_setresgid>,__sys_setresgid,0,0,0
+__x64_sys_setresgid,repeat-00,compiled-plain,compiled,0xffffffffa00014f4,call   0xffffffff81271060,__sys_setresgid,1,0,0
+__x64_sys_setresgid,repeat-01,compiled-observed,native,0xffffffff812711a4,jmp    ffffffff81271060 <__sys_setresgid>,__sys_setresgid,0,0,0
+__x64_sys_setresgid,repeat-01,compiled-observed,compiled,0xffffffffa000b970,call   0xffffffff81271060,__sys_setresgid,1,0,0
+__x64_sys_setresgid,repeat-01,compiled-plain,native,0xffffffff812711a4,jmp    ffffffff81271060 <__sys_setresgid>,__sys_setresgid,0,0,0
+__x64_sys_setresgid,repeat-01,compiled-plain,compiled,0xffffffffa0001534,call   0xffffffff81271060,__sys_setresgid,1,0,0
+__x64_sys_setresuid,repeat-00,compiled-observed,native,0xffffffff81270fd4,jmp    ffffffff81270e20 <__sys_setresuid>,__sys_setresuid,0,0,0
+__x64_sys_setresuid,repeat-00,compiled-observed,compiled,0xffffffffa000c70c,call   0xffffffff81270e20,__sys_setresuid,1,0,0
+__x64_sys_setresuid,repeat-00,compiled-plain,native,0xffffffff81270fd4,jmp    ffffffff81270e20 <__sys_setresuid>,__sys_setresuid,0,0,0
+__x64_sys_setresuid,repeat-00,compiled-plain,compiled,0xffffffffa00015fc,call   0xffffffff81270e20,__sys_setresuid,1,0,0
+__x64_sys_setresuid,repeat-01,compiled-observed,native,0xffffffff81270fd4,jmp    ffffffff81270e20 <__sys_setresuid>,__sys_setresuid,0,0,0
+__x64_sys_setresuid,repeat-01,compiled-observed,compiled,0xffffffffa000c5b8,call   0xffffffff81270e20,__sys_setresuid,1,0,0
+__x64_sys_setresuid,repeat-01,compiled-plain,native,0xffffffff81270fd4,jmp    ffffffff81270e20 <__sys_setresuid>,__sys_setresuid,0,0,0
+__x64_sys_setresuid,repeat-01,compiled-plain,compiled,0xffffffffa000166c,call   0xffffffff81270e20,__sys_setresuid,1,0,0
+__x64_sys_setuid,repeat-00,compiled-observed,native,0xffffffff81270e0c,jmp    ffffffff81270d20 <__sys_setuid>,__sys_setuid,0,0,0
+__x64_sys_setuid,repeat-00,compiled-observed,compiled,0xffffffffa0006b62,call   0xffffffff81270d20,__sys_setuid,1,0,0
+__x64_sys_setuid,repeat-00,compiled-plain,native,0xffffffff81270e0c,jmp    ffffffff81270d20 <__sys_setuid>,__sys_setuid,0,0,0
+__x64_sys_setuid,repeat-00,compiled-plain,compiled,0xffffffffa0001852,call   0xffffffff81270d20,__sys_setuid,1,0,0
+__x64_sys_setuid,repeat-01,compiled-observed,native,0xffffffff81270e0c,jmp    ffffffff81270d20 <__sys_setuid>,__sys_setuid,0,0,0
+__x64_sys_setuid,repeat-01,compiled-observed,compiled,0xffffffffa000df56,call   0xffffffff81270d20,__sys_setuid,1,0,0
+__x64_sys_setuid,repeat-01,compiled-plain,native,0xffffffff81270e0c,jmp    ffffffff81270d20 <__sys_setuid>,__sys_setuid,0,0,0
+__x64_sys_setuid,repeat-01,compiled-plain,compiled,0xffffffffa0001866,call   0xffffffff81270d20,__sys_setuid,1,0,0
+__x64_sys_sync_file_range,repeat-00,compiled-observed,native,0xffffffff8146da49,call   ffffffff8146d9d0 <ksys_sync_file_range>,ksys_sync_file_range,0,0,0
+__x64_sys_sync_file_range,repeat-00,compiled-observed,compiled,0xffffffffa000e9f4,call   0xffffffff8146d9d0,ksys_sync_file_range,1,0,0
+__x64_sys_sync_file_range,repeat-00,compiled-plain,native,0xffffffff8146da49,call   ffffffff8146d9d0 <ksys_sync_file_range>,ksys_sync_file_range,0,0,0
+__x64_sys_sync_file_range,repeat-00,compiled-plain,compiled,0xffffffffa00019c0,call   0xffffffff8146d9d0,ksys_sync_file_range,1,0,0
+__x64_sys_sync_file_range,repeat-01,compiled-observed,native,0xffffffff8146da49,call   ffffffff8146d9d0 <ksys_sync_file_range>,ksys_sync_file_range,0,0,0
+__x64_sys_sync_file_range,repeat-01,compiled-observed,compiled,0xffffffffa000ec9c,call   0xffffffff8146d9d0,ksys_sync_file_range,1,0,0
+__x64_sys_sync_file_range,repeat-01,compiled-plain,native,0xffffffff8146da49,call   ffffffff8146d9d0 <ksys_sync_file_range>,ksys_sync_file_range,0,0,0
+__x64_sys_sync_file_range,repeat-01,compiled-plain,compiled,0xffffffffa00019b4,call   0xffffffff8146d9d0,ksys_sync_file_range,1,0,0
+__x64_sys_tgkill,repeat-00,compiled-observed,native,0xffffffff8126f874,call   ffffffff8126f880 <do_tkill>,do_tkill,0,0,0
+__x64_sys_tgkill,repeat-00,compiled-observed,compiled,0xffffffffa000f709,call   0xffffffff8126f880,do_tkill,1,0,0
+__x64_sys_tgkill,repeat-00,compiled-plain,native,0xffffffff8126f874,call   ffffffff8126f880 <do_tkill>,do_tkill,0,0,0
+__x64_sys_tgkill,repeat-00,compiled-plain,compiled,0xffffffffa0001afd,call   0xffffffff8126f880,do_tkill,1,0,0
+__x64_sys_tgkill,repeat-01,compiled-observed,native,0xffffffff8126f874,call   ffffffff8126f880 <do_tkill>,do_tkill,0,0,0
+__x64_sys_tgkill,repeat-01,compiled-observed,compiled,0xffffffffa000fa05,call   0xffffffff8126f880,do_tkill,1,0,0
+__x64_sys_tgkill,repeat-01,compiled-plain,native,0xffffffff8126f874,call   ffffffff8126f880 <do_tkill>,do_tkill,0,0,0
+__x64_sys_tgkill,repeat-01,compiled-plain,compiled,0xffffffffa0001b09,call   0xffffffff8126f880,do_tkill,1,0,0
+__x64_sys_tkill,repeat-00,compiled-observed,native,0xffffffff8126f9d5,call   ffffffff8126f880 <do_tkill>,do_tkill,0,0,0
+__x64_sys_tkill,repeat-00,compiled-observed,compiled,0xffffffffa001040e,call   0xffffffff8126f880,do_tkill,1,0,0
+__x64_sys_tkill,repeat-00,compiled-plain,native,0xffffffff8126f9d5,call   ffffffff8126f880 <do_tkill>,do_tkill,0,0,0
+__x64_sys_tkill,repeat-00,compiled-plain,compiled,0xffffffffa0001bd6,call   0xffffffff8126f880,do_tkill,1,0,0
+__x64_sys_tkill,repeat-01,compiled-observed,native,0xffffffff8126f9d5,call   ffffffff8126f880 <do_tkill>,do_tkill,0,0,0
+__x64_sys_tkill,repeat-01,compiled-observed,compiled,0xffffffffa0010716,call   0xffffffff8126f880,do_tkill,1,0,0
+__x64_sys_tkill,repeat-01,compiled-plain,native,0xffffffff8126f9d5,call   ffffffff8126f880 <do_tkill>,do_tkill,0,0,0
+__x64_sys_tkill,repeat-01,compiled-plain,compiled,0xffffffffa0001bd6,call   0xffffffff8126f880,do_tkill,1,0,0
+__x64_sys_fsync,repeat-00,compiled-observed,native,0xffffffff8146d83e,call   ffffffff8146d850 <do_fsync>,do_fsync,0,0,0
+__x64_sys_fsync,repeat-00,compiled-observed,compiled,0xffffffffa0002010,call   0xffffffff8146d850,do_fsync,1,0,0
+__x64_sys_fsync,repeat-00,compiled-plain,native,0xffffffff8146d83e,call   ffffffff8146d850 <do_fsync>,do_fsync,0,0,0
+__x64_sys_fsync,repeat-00,compiled-plain,compiled,0xffffffffa0000520,call   0xffffffff8146d850,do_fsync,1,0,0
+__x64_sys_fsync,repeat-01,compiled-observed,native,0xffffffff8146d83e,call   ffffffff8146d850 <do_fsync>,do_fsync,0,0,0
+__x64_sys_fsync,repeat-01,compiled-observed,compiled,0xffffffffa0002020,call   0xffffffff8146d850,do_fsync,1,0,0
+__x64_sys_fsync,repeat-01,compiled-plain,native,0xffffffff8146d83e,call   ffffffff8146d850 <do_fsync>,do_fsync,0,0,0
+__x64_sys_fsync,repeat-01,compiled-plain,compiled,0xffffffffa000081c,call   0xffffffff8146d850,do_fsync,1,0,0
+__x64_sys_setreuid,repeat-00,compiled-observed,native,0xffffffff81270d0f,jmp    ffffffff81270b00 <__sys_setreuid>,__sys_setreuid,0,0,0
+__x64_sys_setreuid,repeat-00,compiled-observed,compiled,0xffffffffa00050be,call   0xffffffff81270b00,__sys_setreuid,1,0,0
+__x64_sys_setreuid,repeat-00,compiled-plain,native,0xffffffff81270d0f,jmp    ffffffff81270b00 <__sys_setreuid>,__sys_setreuid,0,0,0
+__x64_sys_setreuid,repeat-00,compiled-plain,compiled,0xffffffffa0001746,call   0xffffffff81270b00,__sys_setreuid,1,0,0
+__x64_sys_setreuid,repeat-01,compiled-observed,native,0xffffffff81270d0f,jmp    ffffffff81270b00 <__sys_setreuid>,__sys_setreuid,0,0,0
+__x64_sys_setreuid,repeat-01,compiled-observed,compiled,0xffffffffa000d27e,call   0xffffffff81270b00,__sys_setreuid,1,0,0
+__x64_sys_setreuid,repeat-01,compiled-plain,native,0xffffffff81270d0f,jmp    ffffffff81270b00 <__sys_setreuid>,__sys_setreuid,0,0,0
+__x64_sys_setreuid,repeat-01,compiled-plain,compiled,0xffffffffa000178e,call   0xffffffff81270b00,__sys_setreuid,1,0,0
+__x64_sys_mlock2,repeat-00,compiled-observed,native,0xffffffff8140a651,call   ffffffff81409e30 <do_mlock>,do_mlock,0,0,0
+__x64_sys_mlock2,repeat-00,compiled-observed,compiled,0xffffffffa0005344,call   0xffffffff81409e30,do_mlock,1,0,0
+__x64_sys_mlock2,repeat-00,compiled-plain,native,0xffffffff8140a651,call   ffffffff81409e30 <do_mlock>,do_mlock,0,0,0
+__x64_sys_mlock2,repeat-00,compiled-plain,compiled,0xffffffffa0000c8c,call   0xffffffff81409e30,do_mlock,1,0,0
+__x64_sys_mlock2,repeat-01,compiled-observed,native,0xffffffff8140a651,call   ffffffff81409e30 <do_mlock>,do_mlock,0,0,0
+__x64_sys_mlock2,repeat-01,compiled-observed,compiled,0xffffffffa0005348,call   0xffffffff81409e30,do_mlock,1,0,0
+__x64_sys_mlock2,repeat-01,compiled-plain,native,0xffffffff8140a651,call   ffffffff81409e30 <do_mlock>,do_mlock,0,0,0
+__x64_sys_mlock2,repeat-01,compiled-plain,compiled,0xffffffffa0000c78,call   0xffffffff81409e30,do_mlock,1,0,0

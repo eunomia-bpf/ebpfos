@@ -21,6 +21,7 @@ class ScaleReadback(unittest.TestCase):
         self.raw = self.directory/'raw'
         self.raw.mkdir()
         (self.raw/'inputs.zip').symlink_to((RAW/'inputs.zip').resolve())
+        (self.raw/'method.json.gz').symlink_to((RAW/'method.json.gz').resolve())
         for source in RAW.glob('repeat-*/*/*.gz'):
             target = self.raw/source.relative_to(RAW)
             target.parent.mkdir(parents=True, exist_ok=True)

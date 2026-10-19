@@ -35,6 +35,8 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(a.raw/'inputs.zip') as archive:
         offered = {r['function']:r for r in json.loads(archive.read('functions.json'))}
+    method = json.loads(gzip.decompress((a.raw/'method.json.gz').read_bytes()))
+    task_domain = method.get('domain') == 'task'
     scope = list(csv.DictReader((HERE/'scale-scope.csv').open()))
     by_name = {r['function']: r for r in scope}
     boots, jobs, counts, offers, losses, boundaries = [], [], [], [], [], []
@@ -59,10 +61,20 @@ def main():
             native, observed = bool(summary['native']), bool(summary['observed'])
             boots.append(dict(repeat=repeat.name, arm=boot.name, functions=summary['functions'], errors=summary['errors']))
             admitted = rows(boot/'admissions.csv.gz')
-            patches = rows(boot/'entry-bytes.csv.gz')
+            patches = [] if task_domain else rows(boot/'entry-bytes.csv.gz')
             if any(r['matched'] != '1' for r in patches):
                 raise ValueError('entry code or restoration mismatch: '+str(boot))
-            if not native:
+            if task_domain:
+                selection = rows(boot/'task-selection.csv.gz')
+                if [v['phase'] for v in selection] != ['active','restored'] or any(int(v['result']) or int(v['pending']) for v in selection):
+                    raise ValueError('task selection/restoration failed: '+str(boot))
+                if int(selection[-1]['descriptor']) != -1 or int(selection[-1]['exports']) != 0:
+                    raise ValueError('task selection not restored to native: '+str(boot))
+                active_count = sum(int(v['active']) for v in admitted)
+                prepared_count = sum(v['status'] == 'emitted' for v in offered.values())
+                if int(selection[0]['exports']) != active_count or (not native and active_count != prepared_count):
+                    raise ValueError('task graph does not contain the offered functions: '+str(boot))
+            elif not native:
                 for r in admitted:
                     if r['active'] == '1':
                         phases = {v['phase'] for v in patches if v['function'] == r['function']}
@@ -245,6 +257,9 @@ def main():
         input_matched_functions=sum(r['matched_classes']>0 for r in functions),
         retained_call_samples=sum(samples_by_name.values()), observer_recursion_misses=sum(int(r['recursion_misses']) for r in losses), workload_windows=len(jobs), errors=0)
     write(a.out/'scale-summary.csv', [summary], list(summary))
+    if task_domain:
+        from scale_task_report import syscall_windows
+        syscall_windows(a.raw, a.out, offered, boots)
     print(json.dumps(summary))
 
 

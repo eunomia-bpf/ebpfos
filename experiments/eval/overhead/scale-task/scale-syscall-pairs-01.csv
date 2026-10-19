@@ -1,0 +1,17 @@
+repeat,observation,window,function,fixture,batch,calls,native_ns,compiled_ns,delta_ns,ratio,native_empty_ns,compiled_empty_ns
+repeat-01,plain,5,__x64_sys_tgkill,missing_tid_signal_zero,0,64,63.75,67.96875,4.21875,1.0661764705882353,0.625,0.625
+repeat-01,plain,5,__x64_sys_tgkill,missing_tid_signal_zero,1,256,63.2421875,67.3828125,4.140625,1.0654725138974677,0.390625,0.390625
+repeat-01,plain,5,__x64_sys_tgkill,missing_tid_signal_zero,2,64,63.59375,67.65625,4.0625,1.0638820638820639,0.625,0.78125
+repeat-01,plain,5,__x64_sys_tgkill,missing_tid_signal_zero,3,256,74.1015625,67.3046875,-6.796875,0.908276225619399,0.3515625,0.390625
+repeat-01,plain,5,__x64_sys_tgkill,missing_tid_signal_zero,4,64,63.609375,67.65625,4.046875,1.063620732006878,0.625,0.78125
+repeat-01,plain,5,__x64_sys_tgkill,missing_tid_signal_zero,5,256,63.1640625,78.05078125,14.88671875,1.2356833642547929,0.390625,0.390625
+repeat-01,plain,5,__x64_sys_tgkill,missing_tid_signal_zero,6,64,63.59375,67.65625,4.0625,1.0638820638820639,0.78125,0.625
+repeat-01,plain,5,__x64_sys_tgkill,missing_tid_signal_zero,7,256,63.1640625,67.3046875,4.140625,1.0655534941249227,0.390625,0.390625
+repeat-01,plain,5,__x64_sys_tkill,missing_tid_signal_zero,0,256,64.53515625,65.04296875,0.5078125,1.0078687730766902,0.390625,0.4296875
+repeat-01,plain,5,__x64_sys_tkill,missing_tid_signal_zero,1,64,65.0,65.625,0.625,1.0096153846153846,0.78125,0.78125
+repeat-01,plain,5,__x64_sys_tkill,missing_tid_signal_zero,2,256,74.8046875,65.0,-9.8046875,0.8689295039164491,0.390625,0.390625
+repeat-01,plain,5,__x64_sys_tkill,missing_tid_signal_zero,3,64,65.0,65.3125,0.3125,1.0048076923076923,0.78125,0.625
+repeat-01,plain,5,__x64_sys_tkill,missing_tid_signal_zero,4,256,64.49609375,74.76953125,10.2734375,1.1592877475622312,0.4296875,0.390625
+repeat-01,plain,5,__x64_sys_tkill,missing_tid_signal_zero,5,64,64.84375,67.96875,3.125,1.0481927710843373,0.625,0.78125
+repeat-01,plain,5,__x64_sys_tkill,missing_tid_signal_zero,6,256,64.4921875,64.9609375,0.46875,1.0072683222289522,0.390625,0.390625
+repeat-01,plain,5,__x64_sys_tkill,missing_tid_signal_zero,7,64,65.0,65.46875,0.46875,1.0072115384615385,0.625,0.625

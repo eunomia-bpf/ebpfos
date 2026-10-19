@@ -87,6 +87,7 @@ static int run_job(const std::string &command, const std::string &output) {
  int status = 0; pid_t got; do { got = waitpid(child, &status, 0); } while (got < 0 && errno == EINTR);
  return got == child && WIFEXITED(status) ? WEXITSTATUS(status) : -1;
 }
+#ifndef SCALE_CONTROLLER_LIBRARY
 int main(int argc, char **argv) {
  if (argc != 3) return 2;
  bool native = !strcmp(argv[1], "native"), observed = !strcmp(argv[2], "observed"); int errors = 0;
@@ -176,3 +177,4 @@ int main(int argc, char **argv) {
  std::ofstream("/output/summary.json") << "{\"functions\":" << functions.size() << ",\"errors\":" << errors << ",\"native\":" << native << ",\"observed\":" << observed << "}\n";
  return errors ? 1 : 0;
 }
+#endif

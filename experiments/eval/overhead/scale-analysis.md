@@ -1,12 +1,28 @@
 # RQ2: call costs across the witnessed functions
 
-**Current coverage: 145/266 functions have common sampled scalar/NULL-state
-classes, and 151 have completed compiled-call samples. RQ2 remains incomplete.**
+**Current coverage: 166/266 functions have common sampled input classes,
+and 172 have completed compiled-call samples. RQ2 remains incomplete.**
 [All 266 names and the observation protocols](scale-coverage.csv),
 [coverage counts](scale-coverage-summary.csv). Prices from different observation
 protocols remain separate; no faster copy or protocol is selected for a pooled
-headline. Pointer contents are not matched, so these descriptive body/callee
-spans are not a causal compiler-tax estimate for arbitrary mutable objects.
+headline. The earlier 145 use scalar/NULL-state classes. The additional 21
+use actual syscall words and checked fixed user-page contents; arbitrary mutable
+kernel objects remain unmatched. These descriptive body/callee spans do not
+establish a causal compiler tax for every source input.
+
+The [task-context extension](scale-task-analysis.md) adds 21 real-entry functions
+on an existing image with the required native helper registrations. Eight new
+KVM boots pass 120 workload windows, retain 38,304 call samples with zero observer
+recursion losses, and provide both ordinary whole-syscall windows and observed
+body/callee spans. A legal NULL call exposes an unsound inserted trap; the
+[generic compiler repair](task-null-contract/analysis.md) retains strict refusal
+instead of publishing that version. Its native control gets no compiled price.
+Across the separate profiles, 183 names have active bindings, 172 have samples
+and 166 have common classes; these are unions rather than simultaneous counts.
+The remaining 100 comprise 83 inactive, 11 active without completed samples
+and six without matching classes. The completed comparison/diagnostic protocols
+now total 32 KVM boots and 660 passing workload windows; pilots, admission runs
+and failed attempts remain separate. No complete compiled-kernel cost is claimed.
 
 The expanded protocol adds eight matched KVM boots and 192 complete checked
 windows. All 162 bindings restore and all workload outputs match native.
@@ -81,7 +97,7 @@ body/callee spans, not zero-overhead or binding-price claims.
 [workloads](scale-controls/scale-workloads.csv). The coverage union becomes
 145; control prices are separate columns rather than pooled with earlier jobs.
 
-Across the comparison protocols and the two focused diagnostics there are
+Before the task-context extension, the comparison protocols and two diagnostics have
 24 real KVM boots and 540 passing workload windows; pilots, source-admission
 guests and the failed native control are additional, separate records. The
 remaining 121 names comprise 104 not active on this image, 11 active without a

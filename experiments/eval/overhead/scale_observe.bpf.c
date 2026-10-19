@@ -56,10 +56,17 @@ SEC("fentry") int enter(void *ctx) {
  if (configuration.period > 1 && bpf_get_prandom_u32() % configuration.period) return 0;
  ++b->selected;
  if (epoch(k.task, &s->epoch)) { ++b->read_failed; return 0; }
+ __u64 frame = 0;
+ if (configuration.frame_arguments && bpf_get_func_arg(ctx, 0, &frame)) { ++b->read_failed; return 0; }
  #pragma unroll
  for (int i = 0; i < 5; ++i) {
   __u64 value = 0;
-  if (i < configuration.argc && bpf_get_func_arg(ctx, i, &value)) { ++b->read_failed; return 0; }
+  if (i < configuration.argc) {
+   int rc = configuration.frame_arguments ?
+    bpf_probe_read_kernel(&value, sizeof(value), (const char *)frame + configuration.frame_offsets[i]) :
+    bpf_get_func_arg(ctx, i, &value);
+   if (rc) { ++b->read_failed; return 0; }
+  }
   s->args[i] = configuration.pointers & (1u << i) ? value != 0 : value & configuration.masks[i];
  }
  s->window = ctl->window; s->cpu = cpu; s->begin = bpf_ktime_get_ns(); s->valid = 1;

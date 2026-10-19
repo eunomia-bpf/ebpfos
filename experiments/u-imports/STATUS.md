@@ -5,7 +5,10 @@ settimeofday(NULL,NULL) call traps in the frozen compiled wrapper. Generic
 select/PHI NULL-conflict handling preserves the source call for strict refusal;
 matched22-source KVM admission22→21,other21 emitted ELFs exact,annotations+0.
 Four corrected task timing pilots pass20 workload windows;containing WK pending.
-RQ2 remains the standing task;the existing266-name scale report stays incomplete.
+[RQ2 task costs](../eval/overhead/scale-task-analysis.md): eight further KVM boots
+pass120 workload windows;21 actual-entry functions/38304 samples/exact syscall
+words,zero observer recursion loss. Common-class union166/266 remains incomplete;
+whole-request and observed-body costs are separate,source annotations+0.
 
 [Checked source aliases](checked-alias-contracts-20261019/analysis.md): both
 current WK U regressions recover: lapic_timer_broadcast and

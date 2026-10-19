@@ -1,0 +1,9 @@
+check,protocol,items,result,raw
+report CSV replay,primary,21,byte identical,results/u-overhead-task-20261019/report-readback.json.gz
+report CSV replay,pilot-fixed-v2,17,byte identical,results/u-overhead-task-20261019/report-readback.json.gz
+code CSV replay from retained IR,primary,2,byte identical,results/u-overhead-task-20261019/code-readback.json.gz
+retained archive CRC readback,primary,50,pass,results/u-overhead-task-20261019/primary/inputs.zip
+retained archive CRC readback,pilot-fixed-v2,50,pass,results/u-overhead-task-20261019/pilot-fixed-v2/inputs.zip
+retained archive CRC readback,u-overhead-task-20261019,316,pass,results/u-overhead-task-20261019/null-contract-inputs.zip
+retained archive CRC readback,u-overhead-task-20261019,21,pass,results/u-overhead-task-20261019/task-derived-ir.zip
+report fault controls,reader,14,pass,results/u-overhead-task-20261019/report-tests.log.gz
