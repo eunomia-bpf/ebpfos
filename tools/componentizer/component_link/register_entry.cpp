@@ -135,13 +135,18 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
   if(arg.getType()!=arguments[index]){
    bool unused=llvm::all_of(arg.users(),[](const User *u){return isa<DbgInfoIntrinsic>(u);});
    if(!arguments[index]->isPointerTy()||!arg.getType()->isIntegerTy(64)||!unused)return "register_type";
+   // The admitted body erased this unobserved address to a scalar. Keep that
+   // physical ABI: reconstructing a pointer invents a pointee capability (and
+   // an opaque void input cannot be checked by the live global-call loader).
+   // Its register position and saved logical source signature stay intact.
+   arguments[index]=arg.getType();
    erased[i]=true;
   }
   auto attrs=source.getAttributes().getParamAttrs(i);
   for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::StructRet,Attribute::InAlloca,Attribute::Preallocated,
       Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError,Attribute::SwiftAsync})
    if(attrs.hasAttribute(kind))return "special_argument_abi";
-  attributes[index]=erased[i]?AttributeSet():attrs;
+  attributes[index]=attrs;
  }
  for(unsigned i=0;i<plan.indices.size();++i){
   auto *type=arguments[plan.indices[i]];
@@ -207,7 +212,7 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  if(ebpfos::component_link::singleScalarRecordBits(types.image.data,prototype->type))
   publicTypes[0]=physicalTypes[0];
  for(unsigned physical=0;physical<plan.registers.size();++physical)
-  if(!erased[physical])publicTypes[plan.registers[physical]+1]=physicalTypes[physical+1];
+  publicTypes[plan.registers[physical]+1]=physicalTypes[physical+1];
  for(unsigned i=0;i<count;++i) {
   unsigned bits=ebpfos::component_link::singleScalarRecordBits(types.image.data,btf_params(prototype)[i].type);
   if(opaque[i] || addressWords[i] || bits)
@@ -241,7 +246,7 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
   // this compiler-private transport before verification/code generation.
   ir.CreateStore(value,ir.CreateConstInBoundsGEP2_32(storage,frame,0,i))->setAlignment(Align(8));
  }
- SmallVector<Value *,5> values;for(unsigned i=0;i<plan.registers.size();++i)values.push_back(erased[i]?static_cast<Value *>(ir.getInt64(0)):entry->getArg(plan.registers[i]));values.push_back(frame);
+ SmallVector<Value *,5> values;for(unsigned i=0;i<plan.registers.size();++i)values.push_back(entry->getArg(plan.registers[i]));values.push_back(frame);
  auto *call=ir.CreateCall(&source,values);call->setCallingConv(source.getCallingConv());call->setAttributes(source.getAttributes());
  if(result->isVoidTy())ir.CreateRetVoid();else ir.CreateRet(call);
  debug.finalize();

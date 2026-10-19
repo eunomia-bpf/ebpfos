@@ -1,0 +1,3 @@
+function,reason,stage,errno,applied,candidate
+irq_forced_thread_fn,not_verified_current_image,catalog,-2,False,0
+handle_irq_event_percpu,not_verified_current_image,catalog,-2,False,0

@@ -1,0 +1,5 @@
+command,function,reason,stage,errno,applied,candidate
+0,umount_check,linked,current_image_verified,0,True,1
+0,irq_forced_thread_fn,not_verified_current_image,catalog,-2,False,0
+0,handle_irq_event_percpu,not_verified_current_image,catalog,-2,False,0
+1,umount_check,unlinked,resident,0,True,0

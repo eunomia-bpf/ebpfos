@@ -45,8 +45,9 @@ int main(void){for(long v=-64;v<=64;v++)for(long d=-16;d<=16;d++){struct object 
  # A real existing caller must not silently continue through a private copy.
  extra='\ndefine i64 @caller(i64 %delta,ptr %packet){ %v=call i64 @root(i64 %delta,ptr %packet)\n ret i64 %v\n}\n';transform('existing-caller',text+extra,'existing_packed_callers')
  transform('no-packet',text.replace(' "ebpfos.scalar-tail"="r1,;0:i64;"',''),'already_registers')
- # An erased integer formal may receive a native pointer only when every
- # original use is debug. A used scalar address must still refuse.
+ # Preserve an erased integer formal when every original use is debug. The
+ # native pointer is passed in the same register without adding a capability.
+ # A used scalar address must still refuse.
  unused_native=native.replace('long delta','void *ignored').replace('o->value+=delta;','')
  (o/'unused-native.c').write_text(unused_native+'int main(void){return 0;}\n');run('unused-native',['clang-18','-g','-O1','-fno-eliminate-unused-debug-types','-fno-pie','-no-pie',o/'unused-native.c','-o',o/'unused-native']);run('unused-btf',['pahole','-J',o/'unused-native'])
  unused_source=physical.replace('logical(struct object *o,long delta)','logical(struct object *o,void *ignored)').replace('o->value+=delta;','')
@@ -54,9 +55,24 @@ int main(void){for(long v=-64;v<=64;v++)for(long d=-16;d<=16;d++){struct object 
  line=next(x for x in unused.splitlines()if x.startswith('define ')and'@logical('in x);scope=re.search(r'!dbg !(\d+)',line)[1];meta=next(x for x in unused.splitlines()if x.startswith('!'+scope+' ='));signature=re.search(r'type: !(\d+)',meta)[1]
  unused='\n'.join(x.replace(' !dbg',' "ebpfos.scalar-tail"="r1,;0:i64;" !dbg').replace(' {',' !ebpfos.source.value-abi !99999 {')if x.startswith('define ')and'@root('in x else x for x in unused.splitlines())+'\n!99999 = !{!'+signature+'}\n'
  restored_unused=transform('unused-pointer',unused,'registers_restored',o/'unused-native')
- inspect=run('unused-restored-ir',['llvm-dis-18',restored_unused,'-o','-']).decode();assert re.search(r'define i64 @root\(ptr %native0, ptr %native1\)',inspect)
- unused_driver=driver.replace('*,long);','*,void *);').replace('v++)for(long d=-16;d<=16;d++)','v++)').replace('ENTRY(&o,d)','ENTRY(&o,(void*)0)')
+ inspect=run('unused-restored-ir',['llvm-dis-18',restored_unused,'-o','-']).decode();assert re.search(r'define i64 @root\(ptr %native0, i64(?: noundef)? %native1\)',inspect)
+ # Check emitted BTF as well as IR: a stale pointer debug type would recreate
+ # the live-loader failure even if the LLVM register stayed integer.
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+ from test_abi_frame_types import btf_types
+ run('unused-object',['llc-18','-mtriple=bpf','-filetype=obj',restored_unused,'-o',o/'unused.o'])
+ types=btf_types(o/'unused.o');root_btf=next(t for t in types.values()if t['kind']==12 and t['name']=='root')
+ prototype=types[root_btf['target']];argument_type=struct.unpack_from('<II',prototype['payload'],8)[1]
+ assert types[argument_type]['kind']==1 and types[argument_type]['target']==8,types[argument_type]
+ if a.abi:run('unused-pointer-abi',[a.abi.resolve(),restored_unused,o/'unused-native',o/'members',o/'unused-pointer-abi.json'])
+ unused_driver=driver.replace('*,long);','*,void *);').replace('ENTRY(&o,d)','ENTRY(&o,(void*)(unsigned long)d)')
  (o/'unused-driver.c').write_text(unused_driver);run('unused-oracle-obj',['clang-18','-O2','-c',o/'unused-native.c','-Dmain=unused_main','-o',o/'unused-native.o']);run('unused-oracle-link',['clang-18','-O2',o/'unused-native.o',o/'unused-driver.c','-DENTRY=root','-o',o/'unused-oracle']);run('unused-restored-link',['clang-18','-O2',restored_unused,o/'unused-driver.c','-DENTRY=root','-o',o/'unused-restored']);assert run('unused-oracle-run',[o/'unused-oracle'])==run('unused-restored-run',[o/'unused-restored'])
+ # Even an unused register cannot discard a declared caller obligation.
+ definition=next(x for x in unused.splitlines()if x.startswith('define ')and'@root('in x)
+ root_scope=re.search(r'!dbg !(\d+)',definition)[1]
+ variable=next(x for x in unused.splitlines()if '!DILocalVariable('in x and 'arg: 1,'in x and 'scope: !'+root_scope+','in x)
+ contracted=unused.replace(variable,variable[:-1]+', annotations: !99994)')+'!99994 = !{!99993}\n!99993 = !{!"btf_decl_tag", !"arg:max:7"}\n'
+ transform('unused-pointer-contract',contracted,'erased_argument_contract',o/'unused-native')
  used=unused
  # Add a real arithmetic use to the otherwise erased physical integer formal.
  definition=next(x for x in used.splitlines()if x.startswith('define ')and'@root('in x);first=re.search(r'@root\(i64(?: [^%,]+)* (%[0-9A-Za-z_.]+),',definition)[1]
@@ -146,7 +162,7 @@ int main(void){for(long v=-64;v<=64;v++)for(long d=-16;d<=16;d++){struct object 
   lowered=transform('unused-'+kind+'-register',source,'registers_restored',o/(kind+'-native'))
   native_ir=run(kind+'-lowered-ir',['llvm-dis-18',lowered,'-o','-']).decode()
   header=next(line for line in native_ir.splitlines()if line.startswith('define ')and'@root('in line)
-  assert header.count(',')==4 and 'ptr 'in header,header
+  assert header.count(',')==4 and re.search(r'@root\(i64(?: noundef)? %native0,',header),header
   (o/(kind+'-driver.c')).write_text('''#include <stdio.h>
 struct hidden;extern long root(struct hidden*,long,long,long,long,long);
 int main(void){for(long i=0;i<4096;++i)printf("%ld\\n",root(0,i%31-15,i%37-18,i%41-20,i%43-21,i));return 0;}
@@ -169,12 +185,13 @@ int main(void){for(long i=0;i<4096;++i)printf("%ld\\n",root(0,i%31-15,i%37-18,i%
   import os
   # The automatic producer applies the identical checked restoration and
   # refuses an existing packed caller without publishing a partial draft.
-  for label in ['positive','address-word','address-duplicate','address-outside',
+  for label in ['positive','unused-pointer','used-pointer-bits','address-word','address-duplicate','address-outside',
                 'address-register','address-nonnumeric',
                 'retained-contracts','permuted-size-contract','existing-caller',
                 'unused-opaque-register','used-opaque-register',
                 'unused-record-register','used-record-register']:
    image=o/('sized-native'if label=='permuted-size-contract'else'native')
+   if label in ['unused-pointer','used-pointer-bits']:image=o/'unused-native'
    if label.startswith(('unused-','used-')) and label.endswith('-register'):image=o/(label.split('-')[1]+'-native')
    refused=label=='existing-caller' or label.startswith('used-') or (label.startswith('address-') and label!='address-word')
    output=o/(label+'-plugin.bc');command=['opt-18','-mtriple=bpf','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-native-register-arguments,verify',str(o/(label+'.bc')),'-o',str(output)]
@@ -188,5 +205,5 @@ int main(void){for(long i=0;i<4096;++i)printf("%ld\\n",root(0,i%31-15,i%37-18,i%
     if label=='existing-caller':assert '@caller('in actual
    else:assert '"ebpfos.scalar-tail"='not in actual
    checks.append(dict(control=label+'-automatic',status='refused_without_mutation'if refused else'registers_restored'))
- result=dict(controls=checks,host_state_pairs=3*129*33+129+2*4096,return_and_state_match=True,eliminated_control_packet_allocas_after=0,eliminated_control_packet_casts_after=0,eliminated_control_extra_calls_after=0,retained_control_packet_allocas_after=retained_report['packet_allocas_remaining'],kvm=False);(o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(result))
+ result=dict(controls=checks,host_state_pairs=4*129*33+2*4096,return_and_state_match=True,eliminated_control_packet_allocas_after=0,eliminated_control_packet_casts_after=0,eliminated_control_extra_calls_after=0,retained_control_packet_allocas_after=retained_report['packet_allocas_remaining'],kvm=False);(o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(result))
 if __name__=='__main__':main()

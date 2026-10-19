@@ -1,0 +1,5 @@
+command,function,reason,stage,errno,applied,candidate
+0,umount_check,not_verified_current_image,program_load,-22,False,0
+0,irq_forced_thread_fn,not_verified_current_image,catalog,-2,False,0
+0,handle_irq_event_percpu,not_verified_current_image,catalog,-2,False,0
+1,umount_check,not_owned,selection,0,False,0

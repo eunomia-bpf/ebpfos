@@ -1,0 +1,5 @@
+arm,kind,image_sha256,command,serial
+before,native,994f0021e4dae1e11fc039cd105d11f4065a98a05049979e84d620b3668dff24,link-run/native-command.json.gz,link-run/native-serial.log.gz
+before,compiled,994f0021e4dae1e11fc039cd105d11f4065a98a05049979e84d620b3668dff24,link-run/compiled-command.json.gz,link-run/compiled-serial.log.gz
+after,native,994f0021e4dae1e11fc039cd105d11f4065a98a05049979e84d620b3668dff24,after-link-run/native-command.json.gz,after-link-run/native-serial.log.gz
+after,compiled,994f0021e4dae1e11fc039cd105d11f4065a98a05049979e84d620b3668dff24,after-link-run/compiled-command.json.gz,after-link-run/compiled-serial.log.gz

@@ -1,0 +1,90 @@
+symbol,status,func_id,proto_id,abi_signature,return_type_id,arg_type_ids
+__pick_root_entity,abi_shape,34246,15078,ptr (ptr),4979,5081
+__pick_first_entity,abi_shape,34244,15078,ptr (ptr),4979,5081
+__pick_last_entity,abi_shape,34245,15078,ptr (ptr),4979,5081
+pick_next_pushable_task,abi_shape,67104,19686,ptr (ptr),249,263
+pick_task_rt,abi_shape,67109,21483,"ptr (ptr, ptr)",249,"263,267"
+pick_earliest_pushable_dl_task,abi_shape,67100,21479,"ptr (ptr, i32)",249,"263,61309"
+pick_next_pushable_dl_task,abi_shape,67103,19686,ptr (ptr),249,263
+pick_task_stop,abi_shape,67110,21483,"ptr (ptr, ptr)",249,"263,267"
+irqd_cfg,abi_shape,62100,20326,ptr (ptr),4197,3358
+pgd_page_get_mm,abi_shape,67054,21466,ptr (ptr),237,408
+lookup_address_in_pgd_attr,abi_shape,63352,20722,"ptr (ptr, i64, ptr, ptr, ptr)",1173,"243,76156,1468,1382,1382"
+r_next,abi_shape,68969,14683,"ptr (ptr, ptr, ptr)",4,"713,4,305"
+lookup_resource,abi_shape,63373,20736,"ptr (ptr, i64)",3483,"3483,69996"
+wq_worker_last_func,abi_shape,77452,23838,ptr (ptr),77354,249
+task_active_pid_ns,abi_shape,72867,22950,ptr (ptr),293,249
+pid_task,abi_shape,67134,19683,"ptr (ptr, i32)",249,"287,67135"
+kthread_func,abi_shape,62877,20624,ptr (ptr),4,249
+kthread_data,abi_shape,62866,20624,ptr (ptr),4,249
+__ns_tree_adjoined_rcu,abi_shape,33851,15039,"ptr (ptr, ptr, i1)",569,"569,4908,40783"
+handle_irq_event_percpu,abi_shape,60006,14858,i32 (ptr),62117,3352
+irq_forced_thread_fn,abi_shape,61973,20286,"i32 (ptr, ptr)",62117,"3352,3425"
+irqchip_fwnode_get_name,abi_shape,62096,16002,ptr (ptr),17,520
+irqchip_fwnode_get_parent,abi_shape,62097,16132,ptr (ptr),511,520
+rcu_segcblist_first_cb,abi_shape,69446,22019,ptr (ptr),219,5562
+rcu_segcblist_first_pend_cb,abi_shape,69447,22019,ptr (ptr),219,5562
+bpf_internal_load_pointer_neg_helper,abi_shape,41558,17268,"ptr (ptr, i32, i32)",4,"2269,61309,76155"
+map_seq_start,abi_shape,63496,14687,"ptr (ptr, ptr)",4,"713,305"
+bpf_cast_to_kern_ctx,abi_shape,40913,17063,ptr (ptr),4,4
+bpf_list_back,abi_shape,50708,17354,ptr (ptr),7036,7078
+bpf_list_front,abi_shape,50709,17354,ptr (ptr),7036,7078
+bpf_rbtree_first,abi_shape,51118,17503,ptr (ptr),7038,7068
+bpf_rbtree_left,abi_shape,51119,17504,"ptr (ptr, ptr)",7038,"7068,7038"
+bpf_rbtree_right,abi_shape,51121,17504,"ptr (ptr, ptr)",7038,"7068,7038"
+bpf_rbtree_root,abi_shape,51122,17503,ptr (ptr),7038,7068
+bpf_rdonly_cast,abi_shape,51125,17505,"ptr (ptr, i32)",4,"7,75827"
+array_map_lookup_elem,abi_shape,40299,14878,"ptr (ptr, ptr)",4,"847,4"
+bpf_array_map_seq_start,abi_shape,40871,17046,"ptr (ptr, ptr)",4,"713,305"
+percpu_array_map_lookup_elem,abi_shape,66171,14878,"ptr (ptr, ptr)",4,"847,4"
+array_of_map_lookup_elem,abi_shape,40309,14878,"ptr (ptr, ptr)",4,"847,4"
+insn_array_lookup_elem,abi_shape,61264,14878,"ptr (ptr, ptr)",4,"847,4"
+ebpfos_binding_descriptor,abi_shape,55951,18913,ptr (ptr),7569,7571
+ebpfos_binding_map,abi_shape,55957,18919,ptr (ptr),847,7571
+perf_event_groups_next,abi_shape,66541,21371,"ptr (ptr, ptr)",447,"447,448"
+perf_event_attrs,abi_shape,66508,21358,ptr (ptr),3719,447
+perf_get_aux,abi_shape,66627,21395,ptr (ptr),4,612
+folio_mapping,abi_shape,58609,19297,ptr (ptr),115,2624
+folio_anon_vma,abi_shape,58593,19291,ptr (ptr),1167,2624
+next_zone,abi_shape,64657,21111,ptr (ptr),7950,7950
+vmstat_next,abi_shape,77034,19349,"ptr (ptr, ptr, ptr)",4,"713,4,305"
+vma_interval_tree_iter_first,abi_shape,76916,23687,"ptr (ptr, i64, i64)",231,"5232,76156,76156"
+anon_vma_interval_tree_iter_first,abi_shape,39903,16739,"ptr (ptr, i64, i64)",8344,"5232,76156,76156"
+special_mapping_name,abi_shape,71921,16846,ptr (ptr),17,231
+mm_find_pmd,abi_shape,64026,20950,"ptr (ptr, i64)",1169,"237,76156"
+reusable_anon_vma,abi_shape,70043,22187,"ptr (ptr, ptr, ptr)",1167,"231,231,231"
+fixup_red_left,abi_shape,58490,19264,"ptr (ptr, ptr)",4,"320,4"
+exact_match,abi_shape,57910,16976,"ptr (i32, ptr, ptr)",62,"54830,975,4"
+umount_check,abi_shape,76005,19239,"i32 (ptr, ptr)",54341,"4,128"
+mntns_owner,abi_shape,64134,20971,ptr (ptr),321,569
+mnt_ns_from_dentry,abi_shape,64113,20963,ptr (ptr),359,128
+m_start,abi_shape,63437,14687,"ptr (ptr, ptr)",4,"713,305"
+m_next,abi_shape,63434,14683,"ptr (ptr, ptr, ptr)",4,"713,4,305"
+seq_list_next_rcu,abi_shape,70687,22371,"ptr (ptr, ptr, ptr)",60,"4,60,305"
+seq_list_next,abi_shape,70686,22371,"ptr (ptr, ptr, ptr)",60,"4,60,305"
+seq_hlist_next_rcu,abi_shape,70680,22367,"ptr (ptr, ptr, ptr)",177,"4,1585,305"
+seq_hlist_next,abi_shape,70678,22367,"ptr (ptr, ptr, ptr)",177,"4,1585,305"
+simple_get_link,abi_shape,71600,16950,"ptr (ptr, ptr, ptr)",17,"128,116,1295"
+proc_get_parent_data,abi_shape,68250,21737,ptr (ptr),4,4627
+kernfs_root_from_sb,abi_shape,62502,20464,ptr (ptr),1414,168
+kernfs_super_ns,abi_shape,62519,20473,ptr (ptr),572,168
+kernfs_node_from_dentry,abi_shape,62477,20456,ptr (ptr),1410,128
+kernfs_next_descendant_post,abi_shape,62472,20454,"ptr (ptr, ptr)",1410,"1410,1410"
+sysfs_file_ops,abi_shape,72732,22922,ptr (ptr),91,1410
+devpts_get_priv,abi_shape,55110,18600,ptr (ptr),4,128
+acpi_ev_low_get_gpe_info,abi_shape,37625,15896,"ptr (i32, ptr)",10073,"75827,10070"
+acpi_ev_find_region_handler,abi_shape,37599,15886,"ptr (i8, ptr)",10049,"37152,10049"
+acpi_ps_get_parent_scope,abi_shape,38798,16301,ptr (ptr),10056,10097
+tty_name,abi_shape,75728,23339,ptr (ptr),17,10583
+screen_pos,abi_shape,70583,22323,"ptr (ptr, i32, i1)",3128,"10630,61309,40783"
+uart_console_device,abi_shape,75848,23396,"ptr (ptr, ptr)",2520,"5397,975"
+misc_seq_next,abi_shape,63993,17045,"ptr (ptr, ptr, ptr)",4,"713,4,305"
+class_dir_child_ns_type,abi_shape,52809,17975,ptr (ptr),563,74
+dev_uevent_name,abi_shape,54833,18479,ptr (ptr),17,74
+class_child_ns_type,abi_shape,52789,17975,ptr (ptr),563,74
+attribute_container_classdev_to_container,abi_shape,40471,16923,ptr (ptr),11066,449
+input_devices_seq_next,abi_shape,61143,17045,"ptr (ptr, ptr, ptr)",4,"713,4,305"
+psmouse_from_serio,abi_shape,68630,21824,ptr (ptr),11227,11123
+power_supply_get_maintenance_charging_setting,abi_shape,67622,21618,"ptr (ptr, i32)",10286,"10285,61309"
+power_supply_find_ocv2cap_table,abi_shape,67614,21611,"ptr (ptr, i32, ptr)",10289,"10285,61309,975"
+fw_mbox_index_xlate,abi_shape,59492,19552,"ptr (ptr, ptr)",10013,"10014,10029"

@@ -1,0 +1,3 @@
+arm,selected,compiled,admitted,linked,observed_functions,observed_calls,new_names,frozen_previous_union,frozen_union,entry_byte_checks,restored,workload_windows,guest_wall_seconds,new_links_per_guest_hour,scope,per_function_differential,per_call_cost
+before,3,2,1,0,0,0,0,3623,3623,0,0,6,17.735490076243877,0.0,"guest staging, boot, execution and export; excludes build/preparation and differential readback",not measured; aggregate workload equality only,unmeasured
+after,3,2,1,1,1,16,1,3623,3624,5,1,6,17.992501080967486,200.08335604926484,"guest staging, boot, execution and export; excludes build/preparation and differential readback",not measured; aggregate workload equality only,unmeasured
