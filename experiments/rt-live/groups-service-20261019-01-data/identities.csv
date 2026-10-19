@@ -1,0 +1,11 @@
+run,kind,path,sha256
+observed-service-overlap,controller,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/controller/controller,f73702e028330be99236bbd64279ca89a64d2dd30b6bab2714ccf49898a2c4d2
+observed-service-overlap,manager.o,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/controller/function_entries.bpf.o,e21a1dc857e0f0413c349c2b90cabb709a40c2343cf95e7e9efe6017b2efdba6
+observed-service-overlap,task-manager.o,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/controller/task_views.bpf.o,684153dd494246481f0a4bcba39fd83e1f8e1ecf93b3ab579efd25886b7f3a46
+observed-service-overlap,group-app,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/application-service,864cee548357ba8521504c1f4fd6fc2f8e2caffe0381bbbf680e9b8deb2b7ea3
+observed-service-overlap,observer.o,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/observer.o,b3b502bb926915d14d53fd0a90591d78ba5f3dde283c0cb59f7369756e94f33e
+observed-service-overlap,sample.json,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/observed-service-overlap-plan/sample.json,bd4655fa0bbf0ad06abdf51d7c7b4d604498efedced788226091a0ac9d6cbf47
+cost-service-pipe,controller,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/controller/controller,f73702e028330be99236bbd64279ca89a64d2dd30b6bab2714ccf49898a2c4d2
+cost-service-pipe,manager.o,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/controller/function_entries.bpf.o,e21a1dc857e0f0413c349c2b90cabb709a40c2343cf95e7e9efe6017b2efdba6
+cost-service-pipe,task-manager.o,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/controller/task_views.bpf.o,684153dd494246481f0a4bcba39fd83e1f8e1ecf93b3ab579efd25886b7f3a46
+cost-service-pipe,group-app,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/application-service,864cee548357ba8521504c1f4fd6fc2f8e2caffe0381bbbf680e9b8deb2b7ea3

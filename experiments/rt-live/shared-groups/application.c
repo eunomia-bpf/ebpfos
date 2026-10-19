@@ -121,6 +121,56 @@ static struct job identity_job(unsigned count,unsigned group)
  value=(struct job){child,process[1],now()-begin,digest,length,!!okay,!!allowed,!forbidden};
  free(buffer);return value;
 }
+struct request {unsigned serial,gid;};
+struct response {unsigned count,match,correct,reserved;uint64_t digest;};
+static uint64_t group_digest(const gid_t *ids,unsigned count,int *okay)
+{
+ uint64_t value=1469598103934665603ULL;
+ for(unsigned i=0;i<count;++i){
+  *okay&=ids[i]==2*i+1;value^=ids[i];value*=1099511628211ULL;
+ }
+ return value;
+}
+/* Persistent inventory/authorization service. A client sends real requests over
+ * pipes; the selected server refreshes credentials for every request. */
+static uint64_t service_jobs(FILE *table,unsigned count,unsigned jobs,unsigned group)
+{
+ gid_t *ids=malloc(count*sizeof(*ids));if(!ids)abort();
+ for(unsigned i=0;i<count;++i)ids[i]=2*i+1;
+ int okay=1;uint64_t expected=group_digest(ids,count,&okay);
+ int input[2],output[2];if(pipe2(input,O_CLOEXEC)||pipe2(output,O_CLOEXEC)||fflush(table))abort();
+ fflush(stdout);pid_t child=fork();if(child<0)abort();
+ if(!child){
+  close(input[0]);close(output[1]);unsigned failed=0;
+  for(unsigned i=0;i<jobs;++i){
+   struct request request={i,group&&i%2?2*count:2*count-1};
+   struct response response={};uint64_t first=now();
+   if(exchange(input[1],&request,sizeof(request),1)||exchange(output[0],&response,sizeof(response),0))_exit(122);
+   unsigned match=request.gid&1;
+   unsigned correct=response.correct&&response.count==count&&response.digest==expected&&response.match==match;
+   uint64_t last=now();failed+=!correct;
+   fprintf(table,"%u,%d,%d,%llu,%zu,%llu,%u,%u,%u,%u,%u\n",i,getpid(),getpgrp(),
+     (unsigned long long)(last-first),sizeof(response),(unsigned long long)response.digest,
+     correct,response.match==match,response.digest==expected,request.gid,response.match);
+  }
+  if(fclose(table))_exit(123);close(input[1]);close(output[0]);free(ids);_exit(failed?1:0);
+ }
+ close(input[1]);close(output[0]);uint64_t digest=1469598103934665603ULL;
+ for(unsigned i=0;i<jobs;++i){
+  struct request request;
+  if(exchange(input[0],&request,sizeof(request),0))abort();
+  okay=request.serial==i&&syscall(SYS_getgroups,count,ids)==count;
+  struct response response={count,0,0,0,0};
+  response.digest=group_digest(ids,count,&okay);
+  for(unsigned j=0;j<count;++j)response.match|=ids[j]==request.gid;
+  response.correct=!!okay;errors+=!okay;
+  digest^=response.digest;digest*=1099511628211ULL;
+  if(exchange(output[1],&response,sizeof(response),1))abort();
+ }
+ close(input[0]);close(output[1]);int status;
+ if(waitpid(child,&status,0)!=child||!WIFEXITED(status)||WEXITSTATUS(status))++errors;
+ free(ids);return digest;
+}
 int main(int argc,char **argv)
 {
  if(argc>=4&&!strcmp(argv[1],"launch")){
@@ -130,7 +180,7 @@ int main(int argc,char **argv)
   if(setgroups(count,ids)){perror("setgroups");return 2;}free(ids);
   execvp(argv[3],argv+3);perror("exec launch");return 2;
  }
- if(argc!=5)return 2;
+ if(argc!=5&&!(argc==6&&!strcmp(argv[5],"service")))return 2;
  unsigned group=strtoul(argv[1],NULL,10),count=strtoul(argv[3],NULL,10),jobs=strtoul(argv[4],NULL,10);
  const char *phase=argv[2];if(group>1||count<257||count>65536||!jobs||jobs>4096)return 2;
  if(getpgrp()!=getpid()&&setpgid(0,0))return 2;
@@ -140,14 +190,16 @@ int main(int argc,char **argv)
  if(rendezvous(phase,group))return 2;
  char path[256];snprintf(path,sizeof(path),"/output/app-%u-%s-jobs.csv",group,phase);
  FILE *table=fopen(path,"w");if(!table)return 2;
- fprintf(table,"job,child_pid,child_pgrp,elapsed_ns,bytes,digest,correct,allow,deny\n");
+ fprintf(table,"job,child_pid,child_pgrp,elapsed_ns,bytes,digest,correct,allow,deny,input_gid,decision\n");
  uint64_t begin=now(),digest=1469598103934665603ULL;
- for(unsigned i=0;i<jobs;++i){
-  struct job value=identity_job(count,group);if(!value.correct)++errors;
-  digest^=value.digest;digest*=1099511628211ULL;
-  fprintf(table,"%u,%d,%d,%llu,%u,%llu,%u,%u,%u\n",i,value.child,value.pgid,
-    (unsigned long long)value.ns,value.bytes,(unsigned long long)value.digest,value.correct,value.allow,value.deny);
- }
+ if(argc==6)digest=service_jobs(table,count,jobs,group);
+ else for(unsigned i=0;i<jobs;++i){
+   struct job value=identity_job(count,group);if(!value.correct)++errors;
+   digest^=value.digest;digest*=1099511628211ULL;
+   fprintf(table,"%u,%d,%d,%llu,%u,%llu,%u,%u,%u,%u,%u\n",i,value.child,value.pgid,
+     (unsigned long long)value.ns,value.bytes,(unsigned long long)value.digest,value.correct,value.allow,value.deny,
+     count*2-1,value.allow);
+  }
  uint64_t end=now();if(fclose(table))return 2;
  snprintf(path,sizeof(path),"/output/app-%u-%s-process.csv",group,phase);table=fopen(path,"w");if(!table)return 2;
  fprintf(table,"group,pid,pgrp,begin_ns,end_ns,jobs,checks,errors\n%u,%d,%d,%llu,%llu,%u,%u,%u\n",

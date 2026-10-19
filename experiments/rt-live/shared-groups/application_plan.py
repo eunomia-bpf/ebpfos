@@ -18,6 +18,7 @@ def main():
     p.add_argument('--observer',type=Path)
     p.add_argument('--groups',type=int,default=4097)
     p.add_argument('--jobs',type=int,default=128)
+    p.add_argument('--transport',choices=['exec','service'],default='exec')
     a=p.parse_args();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     original=a.original.read_bytes()
     rows=json.loads(gzip.decompress(original)if a.original.suffix=='.gz'else original)
@@ -45,7 +46,7 @@ def main():
             if phase=='03-mixed':
                 commands.append(dict(op='link',functions=[function],catalog=catalogs['incompatible'],
                                      require_all=True,expect_errno=-125))
-            commands.append(dict(op='exec',argv=['/group-app',str(group),phase,str(a.groups),str(a.jobs)],
+            commands.append(dict(op='exec',argv=['/group-app',str(group),phase,str(a.groups),str(a.jobs)]+(['service']if a.transport=='service'else[]),
                                  stdout=f'/output/g{group}-{phase}.csv'))
         while history:commands.append(dict(op='rollback'));selected=history.pop()
         assert selected is None
@@ -57,13 +58,13 @@ def main():
     native=[]
     for phase,_ in PHASES:
         for group in range(2):
-            native.extend([f'/group-app {group} {phase} {a.groups} {a.jobs} > /output/g{group}-{phase}.csv &',f'p{group}=$!'])
+            native.extend([f'/group-app {group} {phase} {a.groups} {a.jobs}'+(' service'if a.transport=='service'else'')+f' > /output/g{group}-{phase}.csv &',f'p{group}=$!'])
         native.extend(['wait "$p0" || exit 1','wait "$p1" || exit 1'])
     plan=dict(image=str(a.image.resolve()),controller='controller',manager='manager.o',task_manager='task-manager.o',
         launch_prefix=['/group-app','launch',str(a.groups)],memory_mib=4096,timeout_seconds=600,files=files,
         native='\n'.join(native)+'\n',sessions=sessions,
         compare=[dict(native=f'g{g}-{phase}.csv',compiled=f'g{g}-{phase}.csv')for phase,_ in PHASES for g in range(2)],
-        compare_tables=[dict(file=f'app-{g}-{phase}-jobs.csv',columns=['job','bytes','digest','correct','allow','deny'])
+        compare_tables=[dict(file=f'app-{g}-{phase}-jobs.csv',columns=['job','bytes','digest','correct','allow','deny','input_gid','decision'])
                         for phase,_ in PHASES for g in range(2)],
         table_checks=[dict(arm=arm,file=f'app-{g}-{phase}-process.csv',equals=dict(errors=0,jobs=a.jobs))
                       for arm in ['native','compiled']for phase,_ in PHASES for g in range(2)])

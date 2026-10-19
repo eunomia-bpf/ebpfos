@@ -1,0 +1,5 @@
+attempt,rc,seconds,qualification
+observed-service,1,31.120851,failed native startup:CONFIG_NET disabled
+observed-service-pipe,0,19.53318,outputs pass;short windows do not establish overlap
+cost-service-pipe,0,26.250737,final accepted workload pair
+observed-service-overlap,0,30.856861,final accepted workload pair

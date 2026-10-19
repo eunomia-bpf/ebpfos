@@ -76,3 +76,18 @@ client initialization, switch commands and final metadata export. It does not
 measure an isolated binding or per-call price. The current mixed assignment
 does not establish an application benefit or conflicting best policies;
 full acceptance remains open. Every result, native sham and tail is retained.
+
+The [persistent service follow-up](../groups-service-20261019-01-analysis.md)
+adds `--transport service --jobs 1024` to that same plan command. One client
+requests complete identity manifests; the other alternates allowed and denied
+membership requests. Their selected servers refresh the entire group array
+for each request and reply through anonymous pipes. The request client checks
+the count, full-array checksum and decision. Native/compiled request GIDs and
+decisions are also compared. Each batch includes one client fork and drain;
+per-request latency includes the request/response transport and validation.
+This provided local-service workload replaces per-job BusyBox process creation;
+it is not a benchmark of an isolated syscall or a third-party production server.
+The paired server improves request latency in the observed windows, but the
+unchanged scalar server regresses and the mixed choice loses jointly. Uniform
+paired selection wins for both clients, so conflicting-policy acceptance stays
+open. The verifier and all compatibility obligations remain unchanged.

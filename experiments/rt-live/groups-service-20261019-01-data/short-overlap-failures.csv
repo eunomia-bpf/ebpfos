@@ -1,0 +1,15 @@
+arm,phase,overlap_ns
+native,01-scalar,-497800
+native,02-pairs,-1360368
+native,03-mixed,-982760
+native,05-native,-1589502
+native,10-copy,-142343
+native,11-native,-3396240
+compiled,00-native,-4416924
+compiled,02-pairs,-1147224
+compiled,03-mixed,-900991
+compiled,05-native,-39961
+compiled,08-pairs,-792680
+compiled,09-scalar,-525907
+compiled,10-copy,-920102
+compiled,11-native,-1277956

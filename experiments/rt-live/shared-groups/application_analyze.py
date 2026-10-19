@@ -7,7 +7,7 @@ import io
 import json
 import math
 import statistics
-from collections import Counter,defaultdict
+from collections import Counter
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
@@ -19,12 +19,13 @@ def rows(path):return list(csv.DictReader(io.StringIO(gzip.decompress(path.read_
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--observed',default='observed-versions');p.add_argument('--cost',default='cost-versions')
     a=p.parse_args();raw=a.raw.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     jobs=[];processes=[];overlap=[];commands=[];counts=[];objects=[];attachments=[];checks=[];arms=[]
-    states={};roots={};owners={};all_counts=Counter();used_counts=Counter()
-    for run in ['observed-versions','cost-versions']:
+    states={};roots={};owners={};all_counts=Counter();used_counts=Counter();kinds={}
+    for run in [a.observed,a.cost]:
         r=raw/run;plan=read(r/'plan.json.gz');check_plan(plan,r)
-        assert ('observer.o'in plan['files'])==(run=='observed-versions')
+        assert ('observer.o'in plan['files'])==(run==a.observed)
         phases=[]
         for session in range(2):
             requests=[json.loads(x)for x in gzip.decompress((r/f'session-{session}-requests.jsonl.gz').read_bytes()).splitlines()]
@@ -34,6 +35,7 @@ def main():
             for index,(request,reply)in enumerate(zip(requests,replies)):
                 commands.append(dict(run=run,session=session,command=index,request=json.dumps(request),reply=json.dumps(reply)))
                 if request['op']=='exec':
+                    kinds[run]='credential-service request'if request['argv'][-1]=='service'else'BusyBox job'
                     phase=request['argv'][2];pid=int(reply['pid']);assert reply['children_drained']
                     states[run,session,phase]=bindings;roots[run,session,phase]=pid
                     if session==0:phases.append(phase)
@@ -60,17 +62,19 @@ def main():
                     version=int(bindings[0]['version'])if bindings else 0
                     for job in local:
                         assert job['correct']==job['allow']==job['deny']=='1'and int(job['child_pgrp'])==pid
+                        if 'input_gid'in job:
+                            assert int(job['decision'])==(int(job['input_gid'])&1)
                         child=int(job['child_pid']);assert int(job['elapsed_ns'])>0
                         jobs.append(dict(run=run,arm=arm,phase=phase,group=group,version=version,**job))
-                        if run=='observed-versions'and arm=='compiled':owners[group,child]=(phase,version,'BusyBox child')
-                    if run=='observed-versions'and arm=='compiled':owners[group,pid]=(phase,version,'client')
+                        if run==a.observed and arm=='compiled':owners[group,child]=(phase,version,'request child')
+                    if run==a.observed and arm=='compiled':owners[group,pid]=(phase,version,'client/server')
                     processes.append(dict(run=run,arm=arm,phase=phase,version=version,elapsed_ns=end-begin,**process))
                     current.append((begin,end))
                 shared=min(x[1]for x in current)-max(x[0]for x in current)
                 assert shared>0
                 overlap.append(dict(run=run,arm=arm,phase=phase,overlap_ns=shared,
                                     makespan_ns=max(x[1]for x in current)-min(x[0]for x in current)))
-    run=raw/'observed-versions/compiled'
+    run=raw/a.observed/'compiled'
     for session in range(2):
         local=rows(run/f'session-{session}/sample-attachments.csv.gz')
         assert {int(x['version'])for x in local}=={1,2,3}
@@ -100,8 +104,8 @@ def main():
     for arm in ['native','compiled']:
         for group in range(2):
             for phase in sorted({x['phase']for x in jobs}):
-                population=[int(x['elapsed_ns'])for x in jobs if x['run']=='cost-versions'and x['arm']==arm and x['group']==group and x['phase']==phase]
-                population.sort();assert len(population)==128
+                population=[int(x['elapsed_ns'])for x in jobs if x['run']==a.cost and x['arm']==arm and x['group']==group and x['phase']==phase]
+                population.sort();assert population
                 distributions.append(dict(arm=arm,group=group,phase=phase,samples=len(population),
                     median_ns=statistics.median(population),p95_ns=population[math.ceil(.95*len(population))-1],
                     p99_ns=population[math.ceil(.99*len(population))-1],max_ns=max(population)))
@@ -113,10 +117,15 @@ def main():
             ratios=[by['compiled',group,x]['median_ns']/by['native',group,x]['median_ns']for x in phases]
             contrasts.append(dict(group=group,policy=policy,windows=len(ratios),
                 median_matched_native_ratio=statistics.median(ratios),min_ratio=min(ratios),max_ratio=max(ratios),
-                scope='whole BusyBox job; two chronological windows, not a causal benefit proof'))
+                scope='whole '+kinds[a.cost]+'; two chronological windows, not a causal benefit proof'))
+    batches=[];windows={(x['arm'],x['phase']):x for x in overlap if x['run']==a.cost}
+    for phase in sorted({x['phase']for x in overlap if x['run']==a.cost}):
+        n,c=windows['native',phase]['makespan_ns'],windows['compiled',phase]['makespan_ns']
+        batches.append(dict(phase=phase,native_makespan_ns=n,compiled_makespan_ns=c,ratio=c/n,
+                            scope='both clients complete;includes request/client setup and drain inside the measured batch'))
     for name,data in [('jobs',jobs),('processes',processes),('overlap',overlap),('commands',commands),
                       ('counts',counts),('objects',objects),('attachments',attachments),('checks',checks),
-                      ('arms',arms),('distributions',distributions),('contrasts',contrasts)]:table(out,name,data)
+                      ('arms',arms),('distributions',distributions),('contrasts',contrasts),('batch-contrasts',batches)]:table(out,name,data)
     summary=dict(compiled_calls_attributed=sum(used_counts.values()),
         other_calls_excluded=sum(all_counts.values())-sum(used_counts.values()),shared_group_info_objects=1,
         workload_processes=len(processes),checked_jobs=len(jobs),compatibility_checks=sum(x['checks']for x in checks),
