@@ -152,3 +152,14 @@ python3 experiments/rt-live/file_trial_analyze.py \
   --out experiments/rt-live/file-recovery-20261019-01-data/application
 python3 -m unittest runtime.test_failure_rollback runtime.test_native_oracle runtime.test_task_workload
 ```
+
+
+After evidence `d91c7ac93` was pushed, retirement removed **2,333 inactive
+owned files /22,519,211 logical bytes across34 paths**, largest first.
+The frozen build snapshot, duplicate staging/plans, raw guest-arm directories,
+serial/tar and oracle copies, and superseded file-oracle controller are retired.
+Current controller, original objects/fields, application, observer, matching
+image/SDK, source archives, input/build/run receipts and original plan data
+remain. Both RT roots stay below3GiB. Raw arm paths above are historical;
+all36 host controls and both compact named readbacks still pass after cleanup.
+[Retirement inventory](file-recovery-20261019-01-data/retirement.csv).
