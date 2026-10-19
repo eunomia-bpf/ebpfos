@@ -1,0 +1,3 @@
+protocol,arm,controller_rc,workload_windows,reason
+WK task-view pilot,native-plain,5,0,bpf_ebpfos_task_view_open absent from kernel BTF
+RT query fault pilot,compiled-plain,kernel Oops,0,"getresuid(NULL,NULL,NULL): compiler NULL guard traps at invalid opcode; native-plain passes five windows"

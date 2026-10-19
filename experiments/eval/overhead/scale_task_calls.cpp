@@ -19,7 +19,7 @@ static uint64_t now() {
  timespec t{}; if (clock_gettime(CLOCK_MONOTONIC, &t)) std::abort();
  return uint64_t(t.tv_sec)*1000000000+t.tv_nsec;
 }
-struct Case { const char *name, *fixture; long number, args[6], result; int error; };
+struct Case { const char *name, *fixture; long number, args[6], result; int error; unsigned output_bytes = 0; };
 struct Result { long value; int error; };
 static Result invoke(const Case &c) {
  errno = 0; long value = syscall(c.number,c.args[0],c.args[1],c.args[2],c.args[3],c.args[4],c.args[5]);
@@ -38,6 +38,8 @@ int main() {
  // assigns 462. Invalid flags reject before changing the fixed mapping.
  constexpr long mseal_number = 462;
  const long expected_personality = getenv("SCALE_FIXED_ADDRESSES") ? ADDR_NO_RANDOMIZE : 0;
+ const long expected_groups = syscall(SYS_getgroups,0,nullptr);
+ if(expected_groups < 0) return 3;
  const Case cases[] = {
   {"__x64_sys_setfsgid","root_noop",SYS_setfsgid,{0},0,0},
   {"__x64_sys_setfsuid","root_noop",SYS_setfsuid,{0},0,0},
@@ -68,6 +70,13 @@ int main() {
   {"__x64_sys_geteuid","root_identity",SYS_geteuid,{0},0,0},
   {"__x64_sys_getgid","root_identity",SYS_getgid,{0},0,0},
   {"__x64_sys_getegid","root_identity",SYS_getegid,{0},0,0},
+  {"__x64_sys_getresuid","null_outputs",SYS_getresuid,{0,0,0},-1,EFAULT},
+  {"__x64_sys_getresgid","null_outputs",SYS_getresgid,{0,0,0},-1,EFAULT},
+  {"__x64_sys_getresuid","root_outputs",SYS_getresuid,{address,address+4,address+8},0,0,12},
+  {"__x64_sys_getresgid","root_outputs",SYS_getresgid,{address,address+4,address+8},0,0,12},
+  {"__x64_sys_getcpu","optional_outputs_omitted",SYS_getcpu,{0,0,0},0,0},
+  {"__x64_sys_getgroups","group_count_query",SYS_getgroups,{0,0},expected_groups,0},
+  {"__x64_sys_time","invalid_output",SYS_time,{1},-1,EFAULT},
   {"__x64_sys_ioperm","configured_unavailable",SYS_ioperm,{0,0,0},-1,ENOSYS},
   {"__x64_sys_iopl","configured_unavailable",SYS_iopl,{0},-1,ENOSYS},
   {"__x64_sys_personality","query_unchanged",SYS_personality,{0xffffffffUL},expected_personality,0},
@@ -80,8 +89,16 @@ int main() {
  unsigned window = getenv("SCALE_WINDOW") ? strtoul(getenv("SCALE_WINDOW"),nullptr,10) : 0;
  unsigned errors = 0, index = 0;
  for (auto &c : cases) {
+  auto output_error = [&] {
+   if(!c.output_bytes) return false;
+   for(unsigned i=0;i<4096;++i)
+    if(((unsigned char*)page)[i] != (i<c.output_bytes?0:37)) return true;
+   return false;
+  };
   for (unsigned i = 0; i < 64; ++i) { auto v=invoke(c); errors += v.value!=c.result || v.error!=c.error; }
+  errors += output_error();
   for (unsigned batch = 0; batch < 8; ++batch) {
+   if(c.output_bytes) memset(page,37,4096);
    unsigned count = ((batch+index+window)&1) ? 64 : 256;
    std::array<Result,256> values{};
    volatile long empty_values[256];
@@ -92,6 +109,7 @@ int main() {
    if (!((batch+window)&1)) empty();
    unsigned failed=0;
    for(unsigned i=0;i<count;++i) failed += values[i].value!=c.result || values[i].error!=c.error;
+   failed += output_error();
    errors += failed;
    fprintf(out,"%u,%s,%s,%u,%u,%llu,%llu,%llu,%llu",window,c.name,c.fixture,batch,count,
     (unsigned long long)begin,(unsigned long long)end,(unsigned long long)empty_begin,(unsigned long long)empty_end);
@@ -99,6 +117,7 @@ int main() {
    fprintf(out,",%ld,%d,%u\n",c.result,c.error,failed);
   }
   printf("%s %s return=%ld errno=%d; 64 warmups and 1280 timed results checked\n",c.name,c.fixture,c.result,c.error);
+  if(c.output_bytes) memset(page,37,4096);
   ++index;
  }
  if (fclose(out)) ++errors;

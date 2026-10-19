@@ -1,0 +1,26 @@
+image,function,compiled,admitted,prepared,stage,reason
+task catalog,__x64_sys_getgroups,0,0,native,source-image,image-link: unmatched source storage type 72935 task_struct
+task catalog,__x64_sys_getresgid,0,0,native,source-image,image-link: unmatched source storage type 72935 task_struct
+task catalog,__x64_sys_getresuid,0,0,native,source-image,image-link: unmatched source storage type 72935 task_struct
+task catalog,__x64_sys_getcpu,1,0,native,admission,calling kernel function ebpfos_native_put_user_4 is not allowed
+task catalog,__x64_sys_time,1,0,native,admission,calling kernel function ebpfos_native_put_user_8 is not allowed
+WK runtime358,__x64_sys_getcpu,1,1,emitted,prepared,
+WK runtime358,__x64_sys_getgroups,1,1,emitted,prepared,
+WK runtime358,__x64_sys_getresgid,1,1,emitted,prepared,
+WK runtime358,__x64_sys_getresuid,1,1,emitted,prepared,
+WK runtime358,__x64_sys_time,1,1,emitted,prepared,
+RT imports71 rt-configured,__x64_sys_getcpu,1,1,emitted,prepared,
+RT imports71 rt-configured,__x64_sys_getgroups,1,1,emitted,prepared,
+RT imports71 rt-configured,__x64_sys_getresgid,1,1,emitted,prepared,
+RT imports71 rt-configured,__x64_sys_getresuid,1,1,emitted,prepared,
+RT imports71 rt-configured,__x64_sys_time,1,0,native,admission,libbpf: failed to find BTF for extern 'ktime_get_real_seconds' [23] section: -2
+RT imports71 rt-time,__x64_sys_time,1,1,emitted,prepared,
+RT imports71 null-before,__x64_sys_getgroups,1,1,emitted,prepared,
+RT imports71 null-before,__x64_sys_getcpu,1,1,emitted,prepared,
+RT imports71 null-before,__x64_sys_getresgid,1,1,emitted,prepared,
+RT imports71 null-before,__x64_sys_getresuid,1,1,emitted,prepared,
+RT imports71 null-after,__x64_sys_getcpu,1,1,emitted,prepared,
+RT imports71 null-after,__x64_sys_getgroups,1,1,emitted,prepared,
+RT imports71 null-after,__x64_sys_getresuid,1,1,emitted,prepared,
+RT imports71 null-after,__x64_sys_getresgid,1,1,emitted,prepared,
+RT imports71 time-after,__x64_sys_time,1,1,emitted,prepared,

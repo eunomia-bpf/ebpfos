@@ -48,3 +48,22 @@ guards. Four corrected KVM pilot arms complete 20 workload windows, retaining
 the refused wrapper as a native functional control with no compiled cost.
 No nullable annotation or verifier relaxation is inferred from source shape.
 The actual optional-callee closure and containing WK acceptance remain open.
+
+## A user address was guarded as kernel memory, October 19
+
+The [query-wrapper comparison](../../experiments/eval/overhead/scale-queries/analysis.md)
+finds another legal-NULL failure: native `getresuid(NULL,NULL,NULL)` returns
+`EFAULT`, while compiled execution hits an inserted invalid-instruction trap.
+The actual native user-write helper already has an `arg:address` parameter.
+It observes address bits, including zero, and performs its own user-access
+fault handling. The compiler's mandatory-pointer classifier forgot that role.
+
+The generic NULL pass now honors the image's existing address-word contract.
+Seven before/after controls preserve NULL address calls and keep guards on
+actual loads and kernel-pointer calls, including uses following an address
+call. Matched four-source KVM admissions remain four/four; the baseline
+objects match the failed pilot byte for byte. Four repaired pilot boots pass
+20 windows with separate native runs, legal NULL errors, valid output bytes
+and ordinary workloads. No annotation, registration or verifier rule changes.
+Containing WK acceptance remains pending. The NULL-join refusal above still
+applies to a true pointer boundary lacking a nullable contract.

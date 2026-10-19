@@ -143,8 +143,12 @@ bool requiredCallArgument(CallBase &call,unsigned index,ebpfos::ImageTypes &type
   if (!pointer || !btf_is_ptr(pointer))return false;
   StringRef name=btf__name_by_offset(types.image.data,btf_params(proto)[index].name_off);
   if (name.ends_with("__nullable") || name.ends_with("__opt"))return false;
+  // An address-value input observes representation bits, including zero. It
+  // is not a dereferenceable kernel pointer; the actual native boundary keeps
+  // its user access/fault handling and the verifier checks that contract.
   for (auto [flag,argument,tag]:types.image.storageDeclTags[ids.front()])
-    if (!flag && argument==int(index) && (tag=="arg:nullable" || tag=="arg:untrusted"))return false;
+    if (!flag && argument==int(index) &&
+        (tag=="arg:nullable" || tag=="arg:untrusted" || tag=="arg:address"))return false;
   return true;
 }
 // x86 stock exceptions require the native ORC unwinder. BTF registration

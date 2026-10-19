@@ -51,8 +51,8 @@ def syscall_windows(raw, out, offered, boots):
                 if value['function'] not in eligible: continue
                 key = value['window'],value['function']
                 needed[key] += int(value['calls'])
-                warmups.add(key)
-            for key in warmups: needed[key] += 64
+                warmups.add((*key,value['fixture']))
+            for window,name,fixture in warmups: needed[window,name] += 64
             for key,count in needed.items():
                 if counters[key] < count:
                     raise ValueError('compiled entry observations do not cover requested calls: '+str(key))

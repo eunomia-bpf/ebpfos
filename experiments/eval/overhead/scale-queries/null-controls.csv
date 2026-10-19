@@ -1,0 +1,15 @@
+function,variant,checks,conflicts
+address_unknown,before,1,0
+address_unknown,after,0,0
+address_null,before,0,1
+address_null,after,0,0
+address_join,before,0,1
+address_join,after,0,0
+kernel_pointer,before,1,0
+kernel_pointer,after,1,0
+address_then_load,before,1,0
+address_then_load,after,1,0
+address_then_kernel,before,1,0
+address_then_kernel,after,1,0
+kernel_guarded,before,0,0
+kernel_guarded,after,0,0

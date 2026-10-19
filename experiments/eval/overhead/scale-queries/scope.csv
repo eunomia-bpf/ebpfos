@@ -1,0 +1,6 @@
+id,function,module,source,evidence_sources
+3339,__x64_sys_getcpu,kernel,kernel-src/kernel/sys.c,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase
+4112,__x64_sys_getgroups,kernel,kernel-src/kernel/groups.c,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-named-distinct-components-20261018-01-data-groups;RT-named-groups-inflight-20261019-01-data;RT-named-groups-uniform-20261019-01-data
+3291,__x64_sys_getresgid,kernel,kernel-src/kernel/sys.c,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase
+3288,__x64_sys_getresuid,kernel,kernel-src/kernel/sys.c,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase
+6222,__x64_sys_time,kernel/time,kernel-src/kernel/time/time.c,RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
