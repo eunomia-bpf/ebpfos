@@ -8,9 +8,17 @@ class ModuleScopeTests(unittest.TestCase):
     def test_complete_member_selection_and_missing_body_refusal(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d);m=p/'members.csv';o=p/'original.tsv'
-            m.write_text('module,function\na,inside\nb,outside\n');o.write_text('function\ninside\noutside\n')
+            m.write_text('module,function,unit\na,inside,a.c\nb,outside,b.c\n');o.write_text('function\ninside\noutside\n')
             self.assertEqual(scoped.module_scope(m,'a',o),({'inside'},{'inside','outside'}))
             with self.assertRaises(ValueError):scoped.module_scope(m,'absent',o)
+    def test_missing_source_unit_refuses_before_tool_preparation(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);m=p/'members.csv';o=p/'original.tsv'
+            o.write_text('function\ninside\n')
+            m.write_text('module,function\na,inside\n')
+            with self.assertRaisesRegex(ValueError,'unit columns'):scoped.module_scope(m,'a',o)
+            m.write_text('module,function,unit\na,inside,\n')
+            with self.assertRaisesRegex(ValueError,'original source unit'):scoped.module_scope(m,'a',o)
     def test_native_edges_are_satisfied_but_outside_bpf_support_is_refused(self):
         record=dict(callees='inside,outside,native,generated',native_callees='native',native_entry='')
         self.assertEqual(scoped.outside_bpf_dependencies(record,{'inside'},{'inside','outside','native'}),['outside'])

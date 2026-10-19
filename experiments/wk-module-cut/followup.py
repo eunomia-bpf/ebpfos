@@ -14,6 +14,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
 sys.path.insert(1,str(ROOT/'experiments/wk-module-cut'))
 from publication import digest,published,submit
+CANONICAL_ROOT=Path('/workspaces/canonical')
 
 
 def packed(path,value):
@@ -63,6 +64,7 @@ def wait_for_publication(state):
 def carry_native_inline(previous, work, raw, image):
     """Retain native frame source when a derived image omits build objects."""
     source=Path(image)/'kernel/ebpfos/native_inline.o'
+    borrowed=source.is_file() and source.resolve().is_relative_to(CANONICAL_ROOT.resolve())
     if source.is_file():
         data=source.read_bytes()
     else:
@@ -71,7 +73,8 @@ def carry_native_inline(previous, work, raw, image):
         data=gzip.decompress(source.read_bytes())
     target=Path(work)/'inputs/native-inline.bc'
     target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_bytes(data)
+    if borrowed:target.symlink_to(source.resolve())
+    else:target.write_bytes(data)
     receipt=dict(source=str(source),destination=str(target),bytes=len(data),sha256=digest(data))
     packed(Path(raw)/'native-inline-handoff.json.gz',receipt)
     return receipt

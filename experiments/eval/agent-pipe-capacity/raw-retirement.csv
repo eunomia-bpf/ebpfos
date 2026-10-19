@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-agent-pipe-20261019T011132Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,479,15282176,"allocated path bytes,not unique storage or net reclamation"

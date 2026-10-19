@@ -3,6 +3,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 15710,FSE_versionNumber,lib/zstd/common,kernel-src/lib/zstd/common/entropy_common.c,False,False,False,False,RT-batch-38
 15713,HUF_isError,lib/zstd/common,kernel-src/lib/zstd/common/entropy_common.c,False,False,False,False,RT-batch-38
 15591,HUF_selectDecoder,lib/zstd/decompress,kernel-src/lib/zstd/decompress/huf_decompress.c,False,False,False,False,RT-batch-38
+15556,LZ4_setStreamDecode,lib/lz4,kernel-src/lib/lz4/lz4_decompress.c,False,False,False,False,V-ENTRY-UNUSED-REGISTERS-20261019-matched;V-ENTRY-UNUSED-REGISTERS-20261019-restored
 15681,ZSTD_DCtx_getParameter,lib/zstd/decompress,kernel-src/lib/zstd/decompress/zstd_decompress.c,False,False,False,False,RT-batch-38
 15679,ZSTD_DCtx_setFormat,lib/zstd/decompress,kernel-src/lib/zstd/decompress/zstd_decompress.c,False,False,False,False,RT-batch-38
 15677,ZSTD_DCtx_setMaxWindowSize,lib/zstd/decompress,kernel-src/lib/zstd/decompress/zstd_decompress.c,False,False,False,False,RT-batch-38
@@ -483,6 +484,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1905,__sysvec_call_function_single,arch/x86/kernel,kernel-src/arch/x86/kernel/smp.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 1056,__sysvec_irq_work,arch/x86/kernel,kernel-src/arch/x86/kernel/irq_work.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 2048,__sysvec_spurious_apic_interrupt,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
+19853,__thermal_thresholds_cmp,drivers/thermal,kernel-src/drivers/thermal/thermal_thresholds.c,False,False,False,False,V-ENTRY-UNUSED-REGISTERS-20261019-restored
 6623,__tick_broadcast_oneshot_control,kernel/time,kernel-src/kernel/time/tick-broadcast.c,False,False,False,False,RT-batch-38
 6307,__timer_delete,kernel/time,kernel-src/kernel/time/timer.c,False,False,False,False,RT-batch-38
 7646,__trace_graph_retaddr_entry,kernel/trace,kernel-src/kernel/trace/trace_functions_graph.c,False,False,False,False,RT-gap-reserved-01
@@ -603,7 +605,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3804,__x64_sys_migrate_pages,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-38
 12052,__x64_sys_mlock,mm,kernel-src/mm/mlock.c,False,False,False,True,RT-named-task-catalog-20261018-01-data
 12057,__x64_sys_mlock2,mm,kernel-src/mm/mlock.c,False,False,False,True,RT-named-cow-policy-20261019-01-data;RT-named-residency-policy-20261019-01-data-application;RT-named-session-ownership-20261019-01-data;RT-named-task-catalog-20261018-01-data
-1070,__x64_sys_mmap,arch/x86,kernel-src/arch/x86/kernel/sys_x86_64.c,False,False,True,True,RT-batch-38;RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-named-cli-retirement-20261019-01-data;RT-named-cooperative-recovery-20261019-01-data;RT-named-mutable-cli-20261019-01-data;RT-named-sqlite-cli-20261019-01-data;RT-named-sqlite-named-20261019-01-data;RT-named-sqlite-threads-20261019-01-data;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare;SCH-cpu-offset-joins;WK-EV364;WK-task-agent-cold-horizon;WK-task-agent-component;WK-task-agent-demand;WK-task-agent-live;WK-task-agent-preflight;WK-task-agent-profile-size;WK-task-agent-transport
+1070,__x64_sys_mmap,arch/x86,kernel-src/arch/x86/kernel/sys_x86_64.c,False,False,True,True,RT-batch-38;RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-named-cli-retirement-20261019-01-data;RT-named-cooperative-recovery-20261019-01-data;RT-named-crash-cli-20261019-01-data;RT-named-effect-cli-20261019-01-data;RT-named-mutable-cli-20261019-01-data;RT-named-sqlite-cli-20261019-01-data;RT-named-sqlite-named-20261019-01-data;RT-named-sqlite-threads-20261019-01-data;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare;SCH-cpu-offset-joins;WK-EV364;WK-task-agent-cold-horizon;WK-task-agent-component;WK-task-agent-demand;WK-task-agent-live;WK-task-agent-preflight;WK-task-agent-profile-size;WK-task-agent-transport
 12093,__x64_sys_mmap_pgoff,mm,kernel-src/mm/mmap.c,False,False,False,False,WK-ready-entry-round2
 3838,__x64_sys_modify_ldt,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-38
 3805,__x64_sys_move_pages,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-38
@@ -1274,6 +1276,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 8607,bpf_prog_has_kfunc_call,kernel/bpf,kernel-src/kernel/bpf/verifier.c,False,False,False,False,RT-named-entry-classes-20261018-02-data
 8608,bpf_prog_has_kop_call,kernel/bpf,kernel-src/kernel/bpf/verifier.c,False,False,False,False,RT-named-entry-classes-20261018-02-data
 9548,bpf_prog_has_trampoline,kernel/bpf,kernel-src/kernel/bpf/trampoline.c,False,False,False,False,RT-named-entry-classes-20261018-02-data
+8502,bpf_prog_load_check_attach,kernel/bpf,kernel-src/kernel/bpf/syscall.c,False,False,False,True,P-entry-layout-bulk-20261019
 9584,bpf_prog_type_to_kfunc_hook,kernel/bpf,kernel-src/kernel/bpf/btf.c,False,False,False,False,RT-batch-38
 8999,bpf_put_buffers,kernel/bpf,kernel-src/kernel/bpf/helpers.c,False,False,False,False,RT-batch-38
 8031,bpf_put_raw_tracepoint,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,RT-gap-reserved-01
@@ -2086,6 +2089,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 19386,input_poller_attrs_visible,drivers/input,kernel-src/drivers/input/input-poller.c,False,False,False,False,RT-batch-38
 19286,input_reset_device,drivers/input,kernel-src/drivers/input/input.c,False,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost
 19285,input_scancode_to_scalar,drivers/input,kernel-src/drivers/input/input.c,False,False,False,False,RT-batch-38
+19351,input_seq_stop,drivers/input,kernel-src/drivers/input/input.c,False,False,False,True,V-ENTRY-UNUSED-REGISTERS-20261019-restored
 19280,input_set_timestamp,drivers/input,kernel-src/drivers/input/input.c,False,False,False,False,RT-batch-38
 3037,insert_resource,kernel,kernel-src/kernel/resource.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 9428,insn_array_alloc_check,kernel/bpf,kernel-src/kernel/bpf/bpf_insn_array.c,False,False,False,False,RT-batch-38
@@ -2145,6 +2149,9 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6312,internal_add_timer,kernel/time,kernel-src/kernel/time/timer.c,False,False,True,True,P-binding-class-20261018;RT-batch-38;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial;SCH-cpu-offset-joins;WK-EV364
 15440,intlog10,lib/math,kernel-src/lib/math/int_log.c,False,False,False,False,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 15439,intlog2,lib/math,kernel-src/lib/math/int_log.c,False,False,False,False,U-write-once-final-20261019-live;U-write-once-final-20261019-uprobe-live
+12242,invalid_folio_referenced_vma,mm,kernel-src/mm/rmap.c,False,False,False,False,V-ENTRY-UNUSED-REGISTERS-20261019-restored
+12262,invalid_migration_vma,mm,kernel-src/mm/rmap.c,False,False,False,False,V-ENTRY-UNUSED-REGISTERS-20261019-restored
+12218,invalid_mkclean_vma,mm,kernel-src/mm/rmap.c,False,False,False,False,V-ENTRY-UNUSED-REGISTERS-20261019-restored
 4348,io_schedule,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4427,io_schedule_finish,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4426,io_schedule_prepare,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364

@@ -83,6 +83,19 @@ class FollowupPublication(unittest.TestCase):
             self.assertIsNone(module.carry_native_inline(root/'previous',root/'work',root,root/'image'))
             self.assertFalse((root/'work/inputs/native-inline.bc').exists())
 
+    def test_canonical_native_frame_handoff_borrows_through_an_image_alias(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);canonical=root/'canonical';image=canonical/'image'
+            source=image/'kernel/ebpfos/native_inline.o'
+            source.parent.mkdir(parents=True);source.write_bytes(b'canonical fixture')
+            alias=root/'borrowed-image';alias.symlink_to(image)
+            raw=root/'raw';raw.mkdir();work=root/'work'
+            with patch.object(module,'CANONICAL_ROOT',canonical):
+                receipt=module.carry_native_inline(root/'previous',work,raw,alias)
+            self.assertTrue((work/'inputs/native-inline.bc').is_symlink())
+            self.assertEqual((work/'inputs/native-inline.bc').resolve(),source)
+            self.assertEqual(receipt['sha256'],module.digest(source.read_bytes()))
+
     def test_rt_registration_report_does_not_relabel_an_old_boot(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[2]) as directory:
             root=Path(directory);raw=root/'results/old';output=root/'docs/old';image=root/'new-image'

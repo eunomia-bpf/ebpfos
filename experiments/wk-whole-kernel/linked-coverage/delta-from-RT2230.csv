@@ -1,4 +1,5 @@
 change,function,scheduler,VFS_core,BusyBox,source_ids,baseline
+addition,LZ4_setStreamDecode,False,False,False,V-ENTRY-UNUSED-REGISTERS-20261019-matched;V-ENTRY-UNUSED-REGISTERS-20261019-restored,former RT2230 headline
 addition,ZSTD_frameHeaderSize_internal,False,False,False,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback,former RT2230 headline
 addition,ZSTD_freeDStream,False,False,False,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,ZSTD_getDictID_fromDict,False,False,False,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback,former RT2230 headline
@@ -140,6 +141,7 @@ addition,__swiotlb_sync_single_for_device,False,False,False,P-binding-class-2026
 addition,__sysvec_call_function,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,__sysvec_irq_work,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,__sysvec_spurious_apic_interrupt,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
+addition,__thermal_thresholds_cmp,False,False,False,V-ENTRY-UNUSED-REGISTERS-20261019-restored,former RT2230 headline
 addition,__trace_graph_retaddr_entry,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,__try_to_del_timer_sync,False,False,True,RT-batch-38;WK-ready-scheduler,former RT2230 headline
 addition,__vma_link_file,False,False,True,P-native-conditional-20261017,former RT2230 headline
@@ -370,6 +372,7 @@ addition,bpf_prog_get_stats,False,False,False,RT-named-entry-classes-20261018-02
 addition,bpf_prog_has_kfunc_call,False,False,False,RT-named-entry-classes-20261018-02-data,former RT2230 headline
 addition,bpf_prog_has_kop_call,False,False,False,RT-named-entry-classes-20261018-02-data,former RT2230 headline
 addition,bpf_prog_has_trampoline,False,False,False,RT-named-entry-classes-20261018-02-data,former RT2230 headline
+addition,bpf_prog_load_check_attach,False,False,False,P-entry-layout-bulk-20261019,former RT2230 headline
 addition,bpf_put_raw_tracepoint,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_ringbuf_query,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_session_is_return,False,False,False,RT-gap-reserved-01,former RT2230 headline
@@ -724,6 +727,7 @@ addition,inode_set_flags,False,True,False,WK-ready-entry-round4,former RT2230 he
 addition,inode_sub_bytes,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,input_get_new_minor,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost,former RT2230 headline
 addition,input_reset_device,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost,former RT2230 headline
+addition,input_seq_stop,False,False,False,V-ENTRY-UNUSED-REGISTERS-20261019-restored,former RT2230 headline
 addition,insert_resource,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,intel_event_sysfs_show,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,intel_find_matching_signature,False,False,False,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback,former RT2230 headline
@@ -757,6 +761,9 @@ addition,intel_tfa_commit_scheduling,False,False,False,P-binding-class-20261018;
 addition,intel_unlock_cpuid_leafs,False,False,False,P-ignored-imports-20261019;P-native-entry-tail-20261019;P-readonly-imports-20261019;P-record-imports-20261019;P-scalar-imports-20261019;P-scalar-rollout-20261019;P-value-imports-20261019,former RT2230 headline
 addition,intlog10,False,False,False,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,intlog2,False,False,False,U-write-once-final-20261019-live;U-write-once-final-20261019-uprobe-live,former RT2230 headline
+addition,invalid_folio_referenced_vma,False,False,False,V-ENTRY-UNUSED-REGISTERS-20261019-restored,former RT2230 headline
+addition,invalid_migration_vma,False,False,False,V-ENTRY-UNUSED-REGISTERS-20261019-restored,former RT2230 headline
+addition,invalid_mkclean_vma,False,False,False,V-ENTRY-UNUSED-REGISTERS-20261019-restored,former RT2230 headline
 addition,ioapic_suspend,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,iomem_is_exclusive,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,ioport_unmap,False,False,False,RT-gap-reserved-02,former RT2230 headline

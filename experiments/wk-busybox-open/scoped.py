@@ -239,7 +239,13 @@ def admitted_support(previous):
 def module_scope(manifest, module, original_inventory):
     """Select complete original module bodies; never import an outside BPF body."""
     with Path(manifest).open() as stream:
-        members={row['function'] for row in csv.DictReader(stream) if row['module']==module}
+        reader=csv.DictReader(stream)
+        if not {'function','module','unit'}<=set(reader.fieldnames or []):
+            raise ValueError('module manifest requires function, module and unit columns')
+        selected=[row for row in reader if row['module']==module]
+        if any(not row['unit'] for row in selected):
+            raise ValueError('module manifest requires each original source unit')
+        members={row['function'] for row in selected}
     with Path(original_inventory).open() as stream:
         originals={row['function'] for row in csv.DictReader(stream,delimiter='\t')}
     if not members or not members<=originals:
@@ -414,7 +420,10 @@ def measure(args):
     inline=runner.native_inline_ir(build)
     if inline:
         identity['input']['native-inline.bc']=runner.digest(inline)
-        packed(raw/'native-inline.bc.gz',inline.read_bytes())
+        if hasattr(runner,'capture_native_inline'):
+            runner.capture_native_inline(raw,inline)
+        elif not inline.resolve().is_relative_to(runner.CANONICAL.parent.resolve()):
+            packed(raw/'native-inline.bc.gz',inline.read_bytes())
     if args.inventory_reader:
         identity['inventory_reader']=dict(path=str(args.inventory_reader.resolve()),sha256=runner.digest(args.inventory_reader))
     packed(raw/'identity.json.gz',identity)

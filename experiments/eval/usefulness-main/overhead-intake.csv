@@ -1,0 +1,25 @@
+kind,metric,value,repeat,native_ns,compiled_ns,scope,source
+coverage,requested,266,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
+coverage,active,207,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
+coverage,compiled_sampled,196,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
+coverage,input_matched,191,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
+coverage,suspended_only_matched,2,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
+coverage,any_matched_span,193,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
+ordinary workload,busybox,1.0041613184807834,repeat-00,590439307,592896313,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,devices,0.9855810732136534,repeat-00,60361774,59491422,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,files,1.0382698901992706,repeat-00,2990053,3104482,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,memory,1.3816749484342772,repeat-00,4266400,5894778,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,perf,0.5437067001704126,repeat-00,19466878,10584272,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,pipes,1.1015707057325241,repeat-00,2419231,2664954,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,processes,1.1381718991932184,repeat-00,84396068,96057233,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,syscalls,1.9450838800730599,repeat-00,2358069,4586642,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,busybox,1.0531836736513205,repeat-01,549204784,578413512,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,devices,1.0530033571398185,repeat-01,59403841,62552444,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,files,1.3918249060264338,repeat-01,2474100,3443514,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,memory,3.2045273776347294,repeat-01,3184625,10205218,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,perf,1.2055683483810016,repeat-01,9257359,11160379,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,pipes,1.2428743770450217,repeat-01,2321797,2885702,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,processes,1.2365089484692209,repeat-01,94794705,117214501,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+ordinary workload,syscalls,1.5943343570367825,repeat-01,1583792,2525094,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
+published study,KVM boots,68,,,,U primary and helper diagnostics;pilots/admissions/refusals excluded;not new WK execution,experiments/eval/overhead/scale-analysis.md
+published study,passing windows,1116,,,,U primary and helper diagnostics;pilots/admissions/refusals excluded;not new WK execution,experiments/eval/overhead/scale-analysis.md

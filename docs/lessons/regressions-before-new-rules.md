@@ -2,6 +2,8 @@
 
 A compiler that gains functions while losing previously admitted ones needs explicit regression ownership. Net improvement alone can hide a damaged common-kernel path.
 
+The [October 19 scheduler loss readback](../../experiments/wk-whole-kernel/scheduler-loss-refresh/analysis.md) locates actual pointer poison at three callers' checked native boundaries: `switch_mm_irqs_off` argument 0 and `pick_task_fair` argument 1. Debug-only poison is excluded from its [three source-unit extracts](../../experiments/wk-whole-kernel/scheduler-loss-refresh/native-undefined-operands.csv). An unobserved source formal does not satisfy the selected native BTF contract; removing the undefined-pointer refusal or filling an arbitrary address is not recovery. Real callee composition must also satisfy the callee's own storage and global pointer-return obligations. The readback adds no compiler/KVM verdict; the independently frozen four-name scoped check reports its actual result separately. These are admission losses, not evidence that four live links were removed.
+
 The [October 15 walk-interface readback/CSV](../history/wk-runs/wk-walk-admission-regressions-20261015.md)
 finds two lost own-body admissions while the closure total stays 78. Actual
 saved ELF BTF changes each generated step's `nameidata *` requirement from

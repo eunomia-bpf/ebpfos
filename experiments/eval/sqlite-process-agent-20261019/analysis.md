@@ -41,3 +41,5 @@ Prices are complete paired application windows;[ordinary mapping cycles](ordinar
 <!-- END CURRENT KVM READBACK -->
 
 The complete three-pair cohort isfinished. [Final replay](final-replay.csv) reproduces every primary table part byte-for-byte fromthe original raw exports with0 compiler/KVM reruns. [Derived reconstruction readback](reconstruction-readback.csv) checks every compressed member;canonical IR/BTF/images andload objects/intermediate units areexcluded. Raw/build retirement waits for exact pushed recursive analysis/CSV readback.
+
+After exact origin/main readback ofall 49 recursive analyses/key CSVs,[retirement](retirement.csv) removes the finished raw/build,largest first:112005120 allocated regular-file path bytes. Canonical inputs andtwo full census corpora stay;replay archives cited above are nowhistorical/deleted. Source,analyses,key extracts andthe exact historical replay result remain committed;a new raw replay isunavailable.

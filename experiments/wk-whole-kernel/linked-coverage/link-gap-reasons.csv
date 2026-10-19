@@ -11,7 +11,7 @@ entry_check,emit: native_omits_used_formal,30
 entry_check,replacement_result_not_scalar_or_void,29
 entry_check,emit: logical_argument_layout,28
 entry_check,emit: poison_control,28
-entry_check,emit: source_prototype_layout,26
+entry_check,emit: source_prototype_layout,25
 entry_check,native-entry: emitted_native_contract_argument_1,15
 entry_check,native-text-variants: 1,15
 runtime_refusal,runtime native kfunc is not registered for this compiled call,14
@@ -36,7 +36,6 @@ runtime_refusal,Caller passes invalid args into func#1 ('__ioread64_lo_hi'),1
 runtime_refusal,Caller passes invalid args into func#1 ('__ioread64be_hi_lo'),1
 runtime_refusal,Caller passes invalid args into func#1 ('__ioread64be_lo_hi'),1
 runtime_refusal,Caller passes invalid args into func#1 ('__lapic_timer_propagate_broadcast'),1
-runtime_refusal,Caller passes invalid args into func#1 ('__thermal_thresholds_cmp'),1
 runtime_refusal,Caller passes invalid args into func#1 ('__wait_on_bit'),1
 runtime_refusal,Caller passes invalid args into func#1 ('_aggregate_choices'),1
 runtime_refusal,Caller passes invalid args into func#1 ('_remove_hidden_choices'),1
@@ -46,10 +45,6 @@ runtime_refusal,Caller passes invalid args into func#1 ('devm_ioremap_match'),1
 runtime_refusal,Caller passes invalid args into func#1 ('devm_irq_match'),1
 runtime_refusal,Caller passes invalid args into func#1 ('devm_region_match'),1
 runtime_refusal,Caller passes invalid args into func#1 ('dmam_match'),1
-runtime_refusal,Caller passes invalid args into func#1 ('input_seq_stop'),1
-runtime_refusal,Caller passes invalid args into func#1 ('invalid_folio_referenced_vma'),1
-runtime_refusal,Caller passes invalid args into func#1 ('invalid_migration_vma'),1
-runtime_refusal,Caller passes invalid args into func#1 ('invalid_mkclean_vma'),1
 runtime_refusal,Caller passes invalid args into func#1 ('ioread16'),1
 runtime_refusal,Caller passes invalid args into func#1 ('ioread16be'),1
 runtime_refusal,Caller passes invalid args into func#1 ('ioread32'),1
@@ -76,4 +71,3 @@ runtime_refusal,R1 invalid mem access 'scalar',1
 runtime_refusal,sleepable global function bpf_vlog_reset() called in non-sleepable prog,1
 runtime_refusal,sleepable global function get_tsc_mode() called in non-sleepable prog,1
 runtime_refusal,sleepable global function unwind_user_next_common() called in non-sleepable prog,1
-runtime_refusal,value -2147483648 makes mem pointer be out of bounds,1

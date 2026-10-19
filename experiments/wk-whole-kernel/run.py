@@ -110,6 +110,18 @@ def image_binary():
     return KERNEL_BUILD/'arch/x86/boot/bzImage' if KERNEL_BUILD else CANONICAL/'image.bzImage'
 
 
+def canonical_input(path):
+    return Path(path).resolve().is_relative_to(CANONICAL.parent.resolve())
+
+
+def capture_native_inline(run, source):
+    # Canonical inputs are durable borrowed assets, including the small native
+    # frame IR. Its digest is already in identity.json; do not duplicate it in
+    # raw output. Noncanonical derived inputs can disappear with lane scratch.
+    if not canonical_input(source):
+        packed(run/'native-inline.bc.gz', Path(source).read_bytes())
+
+
 def native_inline_ir(build=None):
     if not NATIVE_SET or not KERNEL_BUILD:
         return None
@@ -121,6 +133,10 @@ def native_inline_ir(build=None):
         return None
     if frozen is None:
         return emitted
+    if canonical_input(emitted):
+        frozen.parent.mkdir(parents=True, exist_ok=True)
+        frozen.symlink_to(emitted.resolve())
+        return frozen
     # This derived compiler input may be borrowed through a lane's build
     # symlink. Keep its actual bytes before that lane retires its scratch.
     data = emitted.read_bytes()
@@ -1352,9 +1368,8 @@ def run_once(args):
             packed(run/'native-preparation.def.gz', preparation_input.read_bytes())
         inline = native_inline_ir()
         if inline:
-            inline_input = build/'inputs/native-inline.bc'
-            inline_input.write_bytes(inline.read_bytes())
-            packed(run/'native-inline.bc.gz', inline_input.read_bytes())
+            inline_input = native_inline_ir(build)
+            capture_native_inline(run, inline_input)
     from cache import Cache
     CACHE = Cache(ROOT/'results/wk-cache',run)
     CACHE.context = dict(image=digest(image_binary()),btf=digest(image_btf()),

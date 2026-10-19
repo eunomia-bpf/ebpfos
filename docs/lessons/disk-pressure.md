@@ -1,5 +1,7 @@
 # Shared disk filled with duplicate inputs and raw runs
 
+The [October 19 scheduler loss refresh](../../experiments/wk-whole-kernel/scheduler-loss-refresh/analysis.md) finds a smaller recurrence: the common runner copied a canonical native-frame IR object into scratch and compressed raw. Canonical durability applies to this component input too. The runner now uses a resolved canonical symlink and its existing content digest, without a raw duplicate; module follow-up does the same through image aliases. Noncanonical derived inputs still retain bytes so producer scratch retirement cannot break their consumers. Image/input, handoff and compilation-cache suites pass 73 controls; none is a new kernel execution. The already-started old-recipe scope records its two copies honestly and retires them after pushed evidence, rather than claiming the fix applied retroactively.
+
 The [October18 file-cost intake](../../experiments/eval/named-file-costs/analysis.md)
 stops before KVM when its producer retires pushed scratch just before intake.
 A previously observed path is not a retained input. Preserve the actual small

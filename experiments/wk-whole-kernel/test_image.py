@@ -16,6 +16,32 @@ import run
 
 
 class ImageSelection(unittest.TestCase):
+    def test_canonical_native_ir_is_borrowed_without_a_raw_copy(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);canonical=root/'canonical';image=canonical/'image'
+            source=image/'kernel/ebpfos/native_inline.o'
+            source.parent.mkdir(parents=True);source.write_bytes(b'canonical fixture')
+            build=root/'build';raw=root/'raw';raw.mkdir()
+            run.NATIVE_SET=Path('native.def');run.KERNEL_BUILD=image
+            with patch.object(run,'CANONICAL',canonical/'base'):
+                frozen=run.native_inline_ir(build)
+                self.assertTrue(frozen.is_symlink())
+                self.assertEqual(frozen.resolve(),source)
+                self.assertEqual(run.digest(frozen),run.digest(source))
+                run.capture_native_inline(raw,frozen)
+                self.assertFalse((raw/'native-inline.bc.gz').exists())
+            # Scratch and raw contain only the link, not another regular copy.
+            self.assertFalse(any(p.is_file() and not p.is_symlink() for p in build.rglob('*')))
+
+    def test_noncanonical_native_ir_keeps_its_compressed_retirement_input(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);source=root/'derived.bc';source.write_bytes(b'derived fixture')
+            raw=root/'raw';raw.mkdir()
+            with patch.object(run,'CANONICAL',root/'canonical/base'):
+                run.capture_native_inline(raw,source)
+            source.unlink()
+            self.assertEqual(gzip.decompress((raw/'native-inline.bc.gz').read_bytes()),b'derived fixture')
+
     def tearDown(self):
         run.KERNEL_BUILD = None
         run.BPF_CPU = None
