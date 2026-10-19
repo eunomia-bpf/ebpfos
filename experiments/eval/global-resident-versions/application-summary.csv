@@ -1,0 +1,7 @@
+boot,samples,median_gain,wins_5pct,scope
+native-before,16,-0.016826854076382514,0,control;not application price
+offer-counted,16,0.3503333683425843,16,control;not application price
+resident-counted,16,0.33793892723594043,16,control;not application price
+offer-priced,16,0.367808486728566,16,probe-free within-boot benefit
+resident-priced,16,0.3736585485167648,16,probe-free within-boot benefit
+native-after,16,-0.011268443904671743,0,control;not application price

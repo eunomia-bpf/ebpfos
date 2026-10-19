@@ -10,17 +10,16 @@ from retire import remove
 from object_closure import published_rows
 from runtime.measurement import table
 from publication import locked, submit_locked
+from open_image_watch import published_run
 
 
 def main():
     name=sys.argv[1]
     raw=ROOT/'results'/name
     out=ROOT/'experiments/wk-whole-kernel/open-image'/name
-    current=json.loads((ROOT/'.build/wk-whole-kernel/open-image-current.json').read_text())
-    while (ROOT/current['raw']).resolve()==raw.resolve():
+    while published_run(raw).resolve()==raw.resolve():
         assert '--watch' in sys.argv,'preserve the active RT-offer source'
         time.sleep(30)
-        current=json.loads((ROOT/'.build/wk-whole-kernel/open-image-current.json').read_text())
     terminal=json.loads(gzip.decompress((raw/'result.json.gz').read_bytes()))
     assert terminal['pending']==0
     wanted={str(p.relative_to(ROOT)):p for p in out.rglob('*')

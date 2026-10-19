@@ -229,18 +229,22 @@ and native noops. These are complete API/IPC/journal walls, not isolated pause
 or binding-only cost. Multiple proposed versions require explicit version
 selection and are refused by this measurement mode.
 
-For task evolution with explicit catalog phases, set `"resident_versions": true`.
+For task or global evolution with explicit catalog phases, set `"resident_versions": true`.
 Preflight offers each catalog normally and retains its actual candidate numbers.
 Subsequent phases use the named service's existing `link` request with a
 `"candidates": {"function_name": candidate_number}` object instead of a catalog.
 The service accepts only its already verified candidates for the requested
-native symbol, composes a view with the existing kernel operation, and selects
-it through the existing owner/recovery journal. Program leases remain owned by
+native symbol. Task selection composes a view with the existing kernel operation;
+global selection switches the retained entry journal to the requested logical
+version. Both retain their existing recovery path. Program leases remain owned by
 the service; there is no new verifier, JIT or code cache. This mode also supports
 the fixed evolution decision and future jobs. The reader checks each phase
-against its real preflight binding and labels `resident_compose_select`
-separately: view composition, selection and IPC/journal, with no fresh program
-load. It is not an isolated switching pause.
+against its real preflight binding and labels `resident_compose_select` (task)
+or `resident_entry_select` (global) separately from catalog offers. These
+include selection and IPC/journal, with no fresh program load. They are not
+isolated switching pauses or ordinary-call costs. Global candidate numbers
+start at one; task candidate numbers may start at zero. Always use the numbers
+returned by that service's preflight, rather than carrying them across sessions.
 
 Stock function-graph event readback is available through
 `runtime.kernel_trace.report_switch_trace(boot, events, cpus)`. The caller

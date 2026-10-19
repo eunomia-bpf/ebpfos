@@ -1,0 +1,7 @@
+arm,kind,requests,median_ns,min_ns,max_ns,scope
+counted,resident_entry_select,8,1578789.5,1366610,1787429,select an already owned verified function version through its entry journal plus IPC/readback; no fresh program load; not isolated pause orordinary-call price
+counted,restore_or_native_noop,14,103245396.5,33680,198926189,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+counted,verify_materialize_link,2,435652359.5,328723947,542580772,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+priced,resident_entry_select,8,1421281.0,1321594,2453324,select an already owned verified function version through its entry journal plus IPC/readback; no fresh program load; not isolated pause orordinary-call price
+priced,restore_or_native_noop,14,105479203.5,21721,203082084,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced,verify_materialize_link,2,460423481.0,447371369,473475593,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause

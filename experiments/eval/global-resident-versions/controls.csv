@@ -1,0 +1,5 @@
+check,observations,result,KVM_calls
+shared timing/transaction/cohort controls,41,pass,0
+named global/task transcript controls,22,pass,0
+actual original/proposal objects andauthority unchanged,4,byte-identical,0
+untimed compiled manager syscall instructions unchanged,1216,byte-identical,0

@@ -57,6 +57,9 @@ experiments/p-asm-files/source-prototypes-20261018/live/functions.csv,linked,5,5
 experiments/p-asm-files/stock-source-scopes-20261017/scheduler-links.csv,linked_together,9,9,,
 experiments/p-asm-files/unused-tail-20261018/entry-outcomes.csv,linked,33,33,,
 experiments/p-asm-files/unused-tail-20261018/live/functions.csv,linked,33,33,,
+experiments/p-asm-files/variadic-bindings-20261019/after-live/functions.csv,linked,7,7,,
+experiments/p-asm-files/variadic-bindings-20261019/before-live/functions.csv,linked,2,2,,
+experiments/p-asm-files/variadic-bindings-20261019/fixed-live/functions.csv,linked,7,7,,
 experiments/p-asm-files/variadic-bulk-20261018/live/candidates.csv,linked,41,41,,
 experiments/p-asm-files/variadic-bulk-20261018/live/functions.csv,linked,41,41,,
 experiments/p-asm-files/variadic-bulk-20261019/after2-live/functions.csv,linked,2,2,,
@@ -127,6 +130,8 @@ experiments/u-imports/union-pointer-writers-20261018/live/outcomes.csv,linked,27
 experiments/u-imports/write-once-fields-20261018/live/functions.csv,linked,11,11,,
 experiments/u-imports/write-once-final-20261019/live/live/functions.csv,linked,33,27,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2;ktime_get_coarse_ts64,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2;ktime_get_coarse_ts64
 experiments/u-imports/write-once-final-20261019/live/outcomes.csv,linked,33,27,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2;ktime_get_coarse_ts64,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2;ktime_get_coarse_ts64
+experiments/u-imports/write-once-final-20261019/uprobe-live/live/functions.csv,linked,5,0,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2
+experiments/u-imports/write-once-final-20261019/uprobe-live/outcomes.csv,linked,5,0,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2,char2uni;inat_get_last_prefix_id;inat_get_opcode_attribute;index_update;intlog2
 experiments/u-imports/write-once-proof-20261018/live/functions.csv,linked,10,10,,
 experiments/sch-file-link/admitted-intake-20261016/arrivals.csv,linked_in_place,1,1,,
 experiments/sch-file-link/admitted-intake-20261016/functions.csv,linked_in_place,237,234,double_rq_lock;raw_spin_rq_lock_nested;raw_spin_rq_trylock,

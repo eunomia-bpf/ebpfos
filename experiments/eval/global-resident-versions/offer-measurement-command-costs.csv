@@ -1,0 +1,5 @@
+arm,kind,requests,median_ns,min_ns,max_ns,scope
+counted,restore_or_native_noop,14,50631095.0,17120,178961619,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+counted,verify_materialize_link,10,35364849.5,29753044,658435609,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+priced,restore_or_native_noop,14,69903809.0,32511,161005322,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced,verify_materialize_link,10,39342599.0,30141401,773445440,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause

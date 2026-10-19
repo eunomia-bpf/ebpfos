@@ -33,6 +33,15 @@ class Cadence(unittest.TestCase):
    self.assertEqual(watch.published_run(old,state),new)
    # Both epochs may publish batch zero: the cursor must include the raw path.
    self.assertNotEqual((str(old),0),(str(watch.published_run(old,state)),0))
+ def test_retirement_keeps_consumer_source_when_new_epoch_has_no_batch(self):
+  import json,sys
+  import retire_open_intermediates as retire
+  with tempfile.TemporaryDirectory()as temporary:
+   root=Path(temporary);old=root/'results/old';new=root/'results/new';old.mkdir(parents=True);new.mkdir()
+   state=root/'.build/wk-whole-kernel/open-image-current.json';state.parent.mkdir(parents=True);state.write_text(json.dumps(dict(raw='results/new')))
+   with patch.object(watch,'ROOT',root),patch.object(retire,'ROOT',root),patch.object(sys,'argv',['retire','old']):
+    with self.assertRaisesRegex(AssertionError,'active RT-offer source'):retire.main()
+   self.assertTrue(old.is_dir());self.assertTrue(new.is_dir())
  def test_duplicate_supervisor_lease_refuses_without_wait_and_releases(self):
   with tempfile.TemporaryDirectory()as temporary:
    first=watch.supervisor_lease(Path(temporary));self.assertIsNotNone(first)

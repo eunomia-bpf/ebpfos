@@ -1,0 +1,5 @@
+command,op,errno,requested,actual_bindings,scope
+0,link,0,{},"[{""candidate"": 1, ""function"": ""is_mergeable_anon_vma"", ""physical"": 1}]",actual old controller silently ignores candidate-only request;new shared transaction reader refuses it
+1,link,0,{},"[{""candidate"": 2, ""function"": ""is_mergeable_anon_vma"", ""physical"": 2}]",actual old controller silently ignores candidate-only request;new shared transaction reader refuses it
+2,link,0,"{""is_mergeable_anon_vma"": 1}","[{""candidate"": 2, ""function"": ""is_mergeable_anon_vma"", ""physical"": 2}]",actual old controller silently ignores candidate-only request;new shared transaction reader refuses it
+3,unlink,0,{},[],actual old controller silently ignores candidate-only request;new shared transaction reader refuses it

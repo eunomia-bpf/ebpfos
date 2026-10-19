@@ -1,0 +1,109 @@
+[
+  {
+    "op": "link",
+    "functions": [
+      "is_mergeable_anon_vma"
+    ],
+    "catalog": "/catalog-v0.json"
+  },
+  {
+    "op": "link",
+    "functions": [
+      "is_mergeable_anon_vma"
+    ],
+    "catalog": "/catalog-v1.json"
+  },
+  {
+    "op": "link",
+    "functions": [
+      "is_mergeable_anon_vma"
+    ],
+    "candidates": {
+      "is_mergeable_anon_vma": 0
+    }
+  },
+  {
+    "op": "link",
+    "functions": [
+      "is_mergeable_anon_vma"
+    ],
+    "candidates": {
+      "is_mergeable_anon_vma": -1
+    }
+  },
+  {
+    "op": "link",
+    "functions": [
+      "is_mergeable_anon_vma"
+    ],
+    "candidates": {
+      "is_mergeable_anon_vma": 999999
+    }
+  },
+  {
+    "op": "link",
+    "functions": [
+      "is_mergeable_anon_vma"
+    ],
+    "candidates": {}
+  },
+  {
+    "op": "link",
+    "functions": [
+      "not_owned"
+    ],
+    "candidates": {
+      "not_owned": 1
+    }
+  },
+  {
+    "op": "link",
+    "functions": [
+      "is_mergeable_anon_vma"
+    ],
+    "candidates": [],
+    "expect_errno": -22
+  },
+  {
+    "op": "link",
+    "functions": [
+      "is_mergeable_anon_vma"
+    ],
+    "candidates": {
+      "is_mergeable_anon_vma": 1
+    },
+    "catalog": "/catalog-v0.json",
+    "expect_errno": -22
+  },
+  {
+    "op": "unlink",
+    "functions": [
+      "is_mergeable_anon_vma"
+    ],
+    "candidates": {
+      "is_mergeable_anon_vma": 1
+    },
+    "expect_errno": -22
+  },
+  {
+    "op": "link",
+    "functions": [
+      "is_mergeable_anon_vma"
+    ],
+    "candidates": {
+      "is_mergeable_anon_vma": 1
+    }
+  },
+  {
+    "op": "rollback"
+  },
+  {
+    "op": "unlink",
+    "functions": [
+      "is_mergeable_anon_vma"
+    ]
+  },
+  {
+    "op": "rollback"
+  }
+]

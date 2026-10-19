@@ -1,0 +1,5 @@
+mode,arm,actual_boot,warm_link_requests,warm_link_median_ns,warm_link_total_ns,all_command_wall_ns,full_guest_round_ns,target_loads,scope
+offer,counted,offer-counted,8,32853286.5,285619193,2338762660,4115981695,10,matched argv/clocks;API includes IPC/journal/readback;not isolated kernel pause orordinary-call cost
+offer,priced,offer-priced,8,37327982.0,407028074,2478300116,4439355378,10,matched argv/clocks;API includes IPC/journal/readback;not isolated kernel pause orordinary-call cost
+resident,counted,resident-counted,8,1578789.5,12680787,2139434392,3933293440,2,matched argv/clocks;API includes IPC/journal/readback;not isolated kernel pause orordinary-call cost
+resident,priced,resident-priced,8,1421281.0,12564689,2272396737,4027353201,2,matched argv/clocks;API includes IPC/journal/readback;not isolated kernel pause orordinary-call cost

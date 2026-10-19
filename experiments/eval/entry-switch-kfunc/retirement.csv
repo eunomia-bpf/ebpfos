@@ -1,0 +1,8 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-entry-switch-kfunc-20261019T023516Z,completed;exact analysis/key CSV pushed;packed outputs/derived inputs retained,848,32698368,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-kfunc-20261019T023516Z/kvm/counted,completed;exact analysis/key CSV pushed;packed outputs/derived inputs retained,485,1990656,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-kfunc-20261019T023516Z/kvm/timed-1,completed;exact analysis/key CSV pushed;packed outputs/derived inputs retained,479,1966080,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-kfunc-20261019T023516Z/kvm/priced,completed;exact analysis/key CSV pushed;packed outputs/derived inputs retained,479,1966080,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-kfunc-20261019T023516Z/kvm/timed-0,completed;exact analysis/key CSV pushed;packed outputs/derived inputs retained,479,1966080,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-kfunc-20261019T023516Z/kvm/native-before,completed;exact analysis/key CSV pushed;packed outputs/derived inputs retained,412,1691648,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-kfunc-20261019T023516Z/kvm/native-after,completed;exact analysis/key CSV pushed;packed outputs/derived inputs retained,412,1691648,"allocated path bytes,not unique storage or net reclamation"

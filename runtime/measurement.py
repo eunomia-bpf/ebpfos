@@ -34,7 +34,7 @@ def report(raw,out):
  with zipfile.ZipFile(raw/'consumed-inputs.zip')as z:plan=json.loads(z.read('build/plan.json'))
  if plan.get('resident_reuse') and (plan.get('scope')!='task' or 'phases'in plan or plan.get('evolution')):
   raise ValueError('resident reuse requires the single-candidate task protocol')
- if plan.get('resident_versions')and(plan.get('scope')!='task'or not plan.get('phases')or plan.get('resident_reuse')):
+ if plan.get('resident_versions')and(not plan.get('phases')or plan.get('resident_reuse')):
   raise ValueError('resident versions require explicit task phases')
  if 'phases'in plan or plan.get('scope')=='task':
   plan.setdefault('phases',[{'name':'native'},{'name':'compiled','catalog':'initial'},{'name':'native'}])
@@ -178,7 +178,7 @@ def report_versions(raw,out,plan):
      else:assert binding==resident_binding, 'warm selection changed the resident candidate'
     assert int(c['end_ns'])-int(c['begin_ns'])==int(c['elapsed_ns'])>0
     kind='resident_select'if reuse and c['operation']=='rollback'else'verify_materialize_link'if c['operation']=='link'else('restore'if last else'native_noop')if task else'restore_or_native_noop'
-    if index in warm_versions:kind='resident_compose_select'
+    if index in warm_versions:kind='resident_compose_select'if task else'resident_entry_select'
     commands.append(dict(arm=boot.name,kind=kind,**c));last=set(r['active'])
    if task:
     if reuse:
@@ -199,6 +199,7 @@ def report_versions(raw,out,plan):
    scope='resident task-view selection plus IPC/journal; no fresh program load; not isolated pause'if plan.get('resident_reuse')and kind=='resident_select'else'actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause'
    if plan.get('resident_reuse')and kind=='verify_materialize_link':scope='first command including service initialization, verify/materialize/link and IPC/journal; not isolated verifier cost'
    if kind=='resident_compose_select':scope='compose/select a view of already verified resident candidates plus IPC/journal; no fresh program load; not isolated pause'
+   if kind=='resident_entry_select':scope='select an already owned verified function version through its entry journal plus IPC/readback; no fresh program load; not isolated pause orordinary-call price'
    if kind in ['restore','native_noop','restore_or_native_noop']:scope='restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause'
    costs.append(dict(arm=arm,kind=kind,requests=len(values),median_ns=statistics.median(values),min_ns=min(values),max_ns=max(values),scope=scope))
  for name,data in [('measurement-jobs',jobs),('measurement-commands',commands),('measurement-runs',runs),('measurement-phases',groups),('measurement-contrasts',contrasts),('measurement-command-costs',costs),('measurement-decisions',decisions),('measurement-task-engagement',engagement),('measurement-peers',peers)]:table(out,name,data)

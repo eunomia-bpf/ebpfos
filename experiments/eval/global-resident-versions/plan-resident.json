@@ -1,0 +1,43 @@
+{
+  "functions": [
+    "is_mergeable_anon_vma"
+  ],
+  "clock": "CLOCK_MONOTONIC",
+  "rounds": 4,
+  "samples": 4,
+  "warmups": 1,
+  "reverse_rounds": true,
+  "phases": [
+    {
+      "name": "native"
+    },
+    {
+      "name": "original",
+      "catalog": "/catalog-v0.json"
+    },
+    {
+      "name": "native"
+    },
+    {
+      "name": "proposal",
+      "catalog": "/catalog-v1.json"
+    },
+    {
+      "name": "native"
+    }
+  ],
+  "workloads": [
+    {
+      "name": "crypto",
+      "argv": [
+        "/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/",
+        "/crypto-client",
+        "@OUTPUT@",
+        "unlocked"
+      ]
+    }
+  ],
+  "resident_versions": true
+}

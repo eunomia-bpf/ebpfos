@@ -1,0 +1,6 @@
+archive,bytes,CRC,canonical_copies
+results/wk-global-resident-20261019T030441Z/baseline-inputs.zip,2786123,pass,0
+results/wk-global-resident-20261019T030441Z/readers.zip,12885,pass,0
+results/wk-global-resident-20261019T030441Z/consumed-inputs.zip,7773038,pass,0
+results/wk-global-resident-20261019T030441Z/readers-before-duplicate-control.zip,12869,pass,0
+results/wk-global-resident-20261019T030441Z/derived-build.zip,14946267,pass,0

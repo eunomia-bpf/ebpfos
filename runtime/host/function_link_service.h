@@ -171,6 +171,8 @@ public:
    if(!pending.empty())error=-EOWNERDEAD;
    else{
     RtCommandCatalog offered(command,catalog);if(offered.error)error=offered.error;if(op=="unlink"&&command.get("catalog"))error=-EINVAL;
+    auto *resident=command.getObject("candidates");
+    if(command.get("candidates")&&(!resident||op!="link"||command.get("catalog")))error=-EINVAL;
     std::vector<std::string> names;
     if(op=="link_all"){for(auto &v:*offered.rows)if(auto *r=v.getAsObject())if(auto name=r->getString("function"))names.push_back(name->str());}
     else if(auto *list=command.getArray("functions")){for(auto &v:*list){auto name=v.getAsString();if(!name){error=-EINVAL;break;}names.push_back(name->str());}}else error=-EINVAL;
@@ -179,7 +181,14 @@ public:
     if(!error)for(auto &name:names){
      if(!seen.insert(name).second){results.push_back({name,"duplicate_request","selection",0});continue;}
      auto found=members.find(name);Outcome result{name,"ready","resident",0};
-     if(op!="unlink")result=prepare(name,*offered.rows,offered.supplied());
+     if(op!="unlink"){
+      if(resident){
+       auto version=resident->getInteger(name);
+       if(found==members.end()||!version||*version<=0||uint64_t(*version)>found->second->versions.size())
+        result={name,"invalid_resident_candidate","selection",-EINVAL};
+       else result.version=unsigned(*version);
+      }else result=prepare(name,*offered.rows,offered.supplied());
+     }
      else if(found==members.end())result=btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC)<=0?Outcome{name,"missing_native_entry","native_entry",-ENOENT}:Outcome{name,"not_owned","selection",0};
      found=members.find(name);
      if(result.result)refused=true;

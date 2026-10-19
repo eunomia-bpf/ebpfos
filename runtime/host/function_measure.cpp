@@ -103,7 +103,7 @@ int main(int argc,char **argv){
  bool resident_reuse=plan->getBoolean("resident_reuse").value_or(false);
  if(resident_reuse&&(!task||extended||evolution))return 2;
  bool resident_versions=plan->getBoolean("resident_versions").value_or(false);
- if(resident_versions&&(!task||!extended||resident_reuse))return 2;
+ if(resident_versions&&(!extended||resident_reuse))return 2;
  if(evolution&&!extended)return 2;
  uint64_t known_cost=0;
  if(evolution){auto file=evolution->getString("known_cost_file");if(!file)return 2;std::ifstream in(file->str());if(!(in>>known_cost))return 2;}

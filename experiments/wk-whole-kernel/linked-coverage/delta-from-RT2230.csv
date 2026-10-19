@@ -199,7 +199,7 @@ withdrawal,_raw_spin_unlock_irq,False,False,True,,former RT2230 headline
 withdrawal,_raw_spin_unlock_irqrestore,False,False,True,,former RT2230 headline
 withdrawal,_raw_write_lock_irq,False,False,True,,former RT2230 headline
 withdrawal,_raw_write_unlock_irq,False,False,True,,former RT2230 headline
-addition,account_pipe_buffers,False,True,False,RT-named-distinct-components-20261018-01-data;RT-named-pipe-compiler-refresh-20261018-01-data-baseline;RT-named-pipe-compiler-refresh-20261018-01-data-imports71;RT-named-pipe-imports-20261018-01-data;RT-named-pipe-imports-20261018-01-data-fifo;WK-ready-entry-round4,former RT2230 headline
+addition,account_pipe_buffers,False,True,False,RT-named-distinct-components-20261018-01-data;RT-named-functional-provider-class-20261019-01-data-baseline;RT-named-functional-provider-class-20261019-01-data-complete;RT-named-functional-provider-class-20261019-01-data-final;RT-named-pipe-compiler-refresh-20261018-01-data-baseline;RT-named-pipe-compiler-refresh-20261018-01-data-imports71;RT-named-pipe-imports-20261018-01-data;RT-named-pipe-imports-20261018-01-data-fifo;WK-ready-entry-round4,former RT2230 headline
 addition,acpi_bus_unregister_driver,False,False,False,RT-batch-38,former RT2230 headline
 addition,acpi_cpc_valid,False,False,False,RT-batch-38,former RT2230 headline
 addition,acpi_decode_space,False,False,False,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
@@ -893,7 +893,7 @@ addition,pidfs_prepare_pid,False,True,False,RT-batch-38;WK-ready-entry-round4,fo
 addition,pipe_clear_nowait,False,True,False,RT-named-entry-classes-20261018-02-data-logical,former RT2230 headline
 addition,pipe_double_lock,False,True,False,U-object-writers-20261018,former RT2230 headline
 addition,pipe_lock,False,True,True,RT-named-file-abi-data;RT-named-file-arrivals-data,former RT2230 headline
-addition,pipe_unlock,False,True,True,RT-named-file-abi-data;RT-named-file-arrivals-data;RT-named-pipe-compiler-refresh-20261018-01-data-baseline;RT-named-pipe-compiler-refresh-20261018-01-data-imports71;RT-named-pipe-imports-20261018-01-data;RT-named-pipe-imports-20261018-01-data-fifo,former RT2230 headline
+addition,pipe_unlock,False,True,True,RT-named-file-abi-data;RT-named-file-arrivals-data;RT-named-functional-provider-class-20261019-01-data-baseline;RT-named-functional-provider-class-20261019-01-data-complete;RT-named-functional-provider-class-20261019-01-data-final;RT-named-pipe-compiler-refresh-20261018-01-data-baseline;RT-named-pipe-compiler-refresh-20261018-01-data-imports71;RT-named-pipe-imports-20261018-01-data;RT-named-pipe-imports-20261018-01-data-fifo,former RT2230 headline
 addition,platform_dev_attrs_visible,False,False,False,RT-gap-batch-04,former RT2230 headline
 addition,platform_device_put,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data,former RT2230 headline
 addition,platform_device_unregister,False,False,False,RT-gap-batch-05,former RT2230 headline

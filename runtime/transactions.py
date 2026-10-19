@@ -61,5 +61,14 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
    declared={row['function']:row['candidate']for row in reply['bindings']}
    if len(declared)!=len(reply['bindings']):raise RuntimeError('duplicate selected binding')
    if declared!=selected:raise RuntimeError('named versions differ from applied transition history')
+  if not reply.get('errno')and 'candidates'in command:
+   choices=command['candidates']
+   if op!='link'or not isinstance(choices,dict):raise RuntimeError('unsupported resident selector acknowledged')
+   for name in set(command.get('functions',[])):
+    outcomes=[r for r in reply.get('functions',[])if r.get('function')==name and r.get('reason')!='duplicate_request']
+    if not outcomes:raise RuntimeError('missing resident selection outcome')
+    if any(r.get('errno')==0 for r in outcomes):
+     actual={r['function']:r['candidate']for r in reply.get('bindings',[])}
+     if name not in choices or actual.get(name)!=choices[name]:raise RuntimeError('requested resident candidate was not selected')
  if pending:raise RuntimeError("run ends with pending recovery")
  return dict(commands=len(replies),history_depth=len(history),active=selected,pending_recoveries=recoveries)
