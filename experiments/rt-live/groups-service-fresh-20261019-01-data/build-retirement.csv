@@ -1,0 +1,3 @@
+scope,files,logical_bytes,archive_bytes
+pushed provider-wave pipeline/run; compressed archive retained and every file read back,2228,9329087,9168020
+pushed failed initial guest initramfs; original diagnostic serials retained,2,9176736,0

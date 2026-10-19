@@ -99,3 +99,12 @@ checks, process windows, all request quantiles/contrasts and joint intervals;
 each CSV is below1MB. Avoid a second duplicate multi-megabyte sample extract.
 Disk: two RT build roots749MiB/877MiB; no raw from this repeat is retired before
 its analysis and extract are pushed.
+
+After fc1ef1fc5 is confirmed pushed,retire2230 inactive pushed raw/build files
+(18505823 logical bytes): predecessor provider pipeline/run is compressed in
+results/rt-provider-wave-20261019-01/retired-pipeline-run.tar.gz with every member
+read back;failed initial guest initramfs is removed,keeping original diagnostic
+serials. Current fresh raw,source/component/controller inputs and native images
+remain. [Retirement summary](groups-service-fresh-20261019-01-data/build-retirement.csv);
+full inventory is raw fresh-retirement.json.gz. Logical bytes are not net disk
+savings;the retained archive has9168020 bytes.
