@@ -34,6 +34,9 @@ local credential-service fixtures, not third-party production applications.
 Both clients inherit one real immutable group_info; ordinary syscall callers
 use the selected real getgroups entry.
 
+Uniform selection means both selected process groups use the same implementation;
+it does not globally rebind every kernel caller.
+
 Fourteen chronological windows retain native restoration three times, paired
 and batch uniform selection twice each, adaptive twice, mixed and its opposite
 twice each, and a separately loaded paired copy. All windows have positive
@@ -152,5 +155,12 @@ python3 -m unittest runtime.test_application_comparison runtime.test_task_worklo
 ```
 
 Repeat extraction with `--cost cost-repeat`. Do not sum the two reader summaries:
-they share the same observed pair. Compact key tables are committed; per-request
-raw tables remain untracked until this analysis and its extracts are pushed.
+they share the same observed pair. Compact key tables are committed.
+
+After evidence commit `1c86da2b8` was pushed, inactive owned outputs were retired
+largest first: **1,091 files /118,860,064 logical path bytes across28 paths**.
+These include duplicate per-request extracts, raw arm tables/serial archives and
+this step’s build staging. The raw workload paths are now historical; source
+snapshots, command/input/build receipts, compact analyses/CSVs, actual component
+objects and the matching image/SDK remain. Both retained RT build roots stay
+below3GiB. [Retirement inventory](groups-uniform-20261019-01-data/retirement.csv).
