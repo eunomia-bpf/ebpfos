@@ -100,6 +100,13 @@ steps reuse it without reopening the native archive or the name-list file.
 This scans native symbol metadata, then compiles only the named cut. Entry,
 execution-context and current-image verification checks remain unchanged.
 
+Entry preparation also checks the emitted argument requirements against the
+native declaration, using the same rules as L1's cold callable matcher.
+`emitted_native_contract_argument_requirement_N` reports an additional requirement
+on zero-based argument N, such as a scalar bound absent from the native
+interface. A matching register layout does not discharge that requirement;
+the function keeps its native binding.
+
 For a functional component whose configured C translation unit contains its
 helpers, add `source --component-closure`. The normal source importer prepares
 that real TU, then standard `llvm-extract --recursive` keeps the selected root

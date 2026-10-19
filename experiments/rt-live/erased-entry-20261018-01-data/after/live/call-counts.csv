@@ -1,0 +1,17 @@
+function,version,cpu,calls
+find_equiv_id,1,0,0
+find_equiv_id,1,1,0
+find_equiv_id,1,2,0
+find_equiv_id,1,3,0
+is_rlimit_overlimit,1,0,0
+is_rlimit_overlimit,1,1,0
+is_rlimit_overlimit,1,2,0
+is_rlimit_overlimit,1,3,0
+linked_regs_pack,1,0,0
+linked_regs_pack,1,1,0
+linked_regs_pack,1,2,0
+linked_regs_pack,1,3,0
+pid_nr_ns,1,0,0
+pid_nr_ns,1,1,0
+pid_nr_ns,1,2,0
+pid_nr_ns,1,3,0

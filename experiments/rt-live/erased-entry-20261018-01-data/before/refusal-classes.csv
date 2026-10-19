@@ -1,0 +1,7 @@
+category,functions
+source:emit,195
+source:image-link,6
+program_load:memory_bounds,6
+program_load:verifier_limit,1
+source:source-fields,1
+cold_link:entry_check,1

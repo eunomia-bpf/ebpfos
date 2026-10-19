@@ -1,0 +1,6 @@
+category,functions
+source:emit,196
+source:image-link,6
+program_load:memory_bounds,6
+program_load:verifier_limit,1
+source:source-fields,1

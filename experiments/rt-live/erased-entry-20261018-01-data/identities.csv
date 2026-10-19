@@ -1,0 +1,6 @@
+kind,path,sha256
+native-image,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/image-imports71/arch/x86/boot/bzImage,fdc2a01f8a48d25aff4810d8987e2003edc977f1e6e41d0d5388905f6a269e13
+native-BTF,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/image-imports71/vmlinux,b4ebb48bbee0230130b4716854a5e5a8b827f3af45ac183ae423aba679dd5c05
+producer-BTF,/workspaces/repository/.build/rt-entry-contracts-20261018-03/erased-entry/source-vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+argument-matcher,/workspaces/repository/tools/componentizer/component_link/native_argument_requirements.h,348e69ff942dd750a4443e7c34c6a4e79d12cab13a346fd5c31593b2fd645dba
+process-workload,/workspaces/repository/experiments/rt-live/workloads/process-census.sh,ac31e88519d1d8ba2619ebd04510c46623bc202b2518f4a515161fdadf5e78d9

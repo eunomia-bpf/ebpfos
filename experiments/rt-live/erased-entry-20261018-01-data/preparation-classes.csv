@@ -1,0 +1,7 @@
+stage,reason,functions
+emit,native-entry: emitted_native_contract_argument_0,178
+emit,needs_register_abi_lowering,16
+image-link,image-link: 7,6
+source-fields,source-fields: 6,1
+emit,native-entry: no_entry_trace_site,1
+emit,native-entry: emitted_native_contract_argument_requirement_1,1

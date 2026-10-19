@@ -1,0 +1,3 @@
+family,cases,rc,scope
+existing native pointee recovery,35,0,host only; instructions and argument annotations retained
+host versus actual cold kernel argument matcher,24,0,host real BTF parity; pinned kernel header

@@ -11,6 +11,7 @@
 #include "native_scalar_record_abi.h"
 #include "native_register_prefix.h"
 #include "native_context_requirements.h"
+#include "native_argument_requirements.h"
 
 namespace ebpfos::component_link {
 inline bool entryLayout(const btf *a, unsigned ai, const btf *b, unsigned bi,
@@ -143,6 +144,6 @@ inline std::string entryTypeRefusal(const btf *native, unsigned ni,
     if (!a || !b || !entryRegisterType(native, a, compiled, b, true))
       return "argument_" + std::to_string(i);
   }
-  return {};
+  return entryArgumentRefusal(native,ni,compiled,ci);
 }
 } // namespace ebpfos::component_link

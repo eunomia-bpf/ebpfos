@@ -1,0 +1,13 @@
+run,arm,phase,checks,failures
+before,native,0,303,0
+before,compiled,0,1106,0
+before,compiled,1,659,0
+before,compiled,2,254,0
+before,compiled,3,660,0
+before,compiled,4,252,0
+after,native,0,304,0
+after,compiled,0,1098,0
+after,compiled,1,656,0
+after,compiled,2,247,0
+after,compiled,3,644,0
+after,compiled,4,254,0
