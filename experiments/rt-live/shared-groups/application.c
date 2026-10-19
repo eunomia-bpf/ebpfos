@@ -227,7 +227,7 @@ int main(int argc,char **argv)
  }
  if(argc!=5&&!(argc==6&&(!strcmp(argv[5],"service")||!strcmp(argv[5],"wire"))))return 2;
  unsigned group=strtoul(argv[1],NULL,10),count=strtoul(argv[3],NULL,10),jobs=strtoul(argv[4],NULL,10);
- const char *phase=argv[2];if(group>1||count<257||count>65536||!jobs||jobs>4096)return 2;
+ const char *phase=argv[2];if(group>1||count<257||count>65536||!jobs||jobs>32768)return 2;
  if(getpgrp()!=getpid()&&setpgid(0,0))return 2;
  cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(group+1,&cpus);if(sched_setaffinity(0,sizeof(cpus),&cpus))return 2;
  compatibility(count);if(errors)return 1;
@@ -236,6 +236,10 @@ int main(int argc,char **argv)
  char path[256];snprintf(path,sizeof(path),"/output/app-%u-%s-jobs.csv",group,phase);
  FILE *table=fopen(path,"w");if(!table)return 2;
  fprintf(table,"job,child_pid,child_pgrp,elapsed_ns,bytes,digest,correct,allow,deny,input_gid,decision\n");
+ /* Optional generic spawn handshake. All compatibility work is complete;
+  * the shared controller can now mutate its own view while this worker runs. */
+ const char *ready=getenv("RT_WORKLOAD_READY_FD");
+ if(ready){int fd=atoi(ready);int64_t pid=getpid();if(write(fd,&pid,sizeof(pid))!=sizeof(pid)||close(fd))return 2;unsetenv("RT_WORKLOAD_READY_FD");}
  uint64_t begin=now(),digest=1469598103934665603ULL;
  if(argc==6)digest=service_jobs(table,count,jobs,group,!strcmp(argv[5],"wire"));
  else for(unsigned i=0;i<jobs;++i){

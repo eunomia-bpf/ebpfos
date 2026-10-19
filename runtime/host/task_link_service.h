@@ -11,7 +11,7 @@ class RtTaskLinkService {
  struct Saved {int descriptor;Selection bindings;};
  const llvm::json::Array &catalog;btf *native;Loaded manager;std::string output,manager_path;
  std::vector<RtFunctionCandidate> candidates;Selection selected;
- rt_task_view_owner owner=RT_TASK_VIEW_OWNER_INITIALIZER;
+ rt_task_view_owner owner=RT_TASK_VIEW_OWNER_INITIALIZER;RtLinkWorkload workload;
  std::vector<Saved> history;RtObserver observer;bool observing=false;unsigned serial=0;
  std::ofstream journal,selection_times;
  unsigned version(size_t position)const{
@@ -68,7 +68,9 @@ public:
  bool observe(){auto *p=getenv("RT_LINK_COUNT_PLAN"),*o=getenv("RT_LINK_COUNT_OBJECT");if(!p&&!o)return true;if(!p||!o)return false;std::ofstream(output+"/sample-attachments.csv")<<"function,version,slot,rc\n";observing=observer.open(p,o,true,output);return observing;}
  llvm::json::Object execute(const llvm::json::Object &command){
   std::string op=command.getString("op").value_or("").str();int error=0;bool partial=false;llvm::json::Array outcomes;
-  if(op=="exec"){if(owner.active)return llvm::json::Object{{"op",op},{"errno",-EOWNERDEAD},{"reason","recovery_required"},{"recovery_pending",true},{"selection_known",false}};return rt_link_exec(command,output);}
+  if(op=="join")return workload.join();
+  if(op=="job_status")return workload.status();
+  if(op=="exec"||op=="spawn"){if(owner.active)return llvm::json::Object{{"op",op},{"errno",-EOWNERDEAD},{"reason","recovery_required"},{"recovery_pending",true},{"selection_known",false}};return workload.start(command,output,op=="spawn");}
   bool recovering=op=="rollback"&&owner.active;
   RtSelectionTransport transport(command,manager_path.c_str(),manager,output+"/transport"+std::to_string(++serial));
   error=transport.error;
@@ -126,7 +128,7 @@ public:
   return llvm::json::Object{{"op",op},{"scope","task"},{"errno",error},{"reason",owner.active?"recovery_required":error?"runtime_refusal":partial?"partial":"complete"},
    {"recovery_pending",bool(owner.active)},{"selection_known",!owner.active},{"recovered_pending",recovering&&!error},{"history_depth",int64_t(history.size())},{"partial",partial&&!error},{"active",std::move(active)},{"bindings",std::move(bindings)},{"functions",std::move(outcomes)}};
  }
- int finish(){int rc=owner.active?rt_task_view_trial_finish(&owner,manager.object,0):0;if(!rc)rc=rt_task_view_owner_close(&owner,manager.object);if(observing)observer.finish();for(auto &s:history)if(s.descriptor>=0)::close(s.descriptor);for(auto &c:candidates)close(c.program);close(manager);return rc;}
+ int finish(){int drained=workload.finish();int rc=owner.active?rt_task_view_trial_finish(&owner,manager.object,0):0;if(!rc)rc=rt_task_view_owner_close(&owner,manager.object);if(observing)observer.finish();for(auto &s:history)if(s.descriptor>=0)::close(s.descriptor);for(auto &c:candidates)close(c.program);close(manager);return rc?rc:drained;}
 };
 static int rt_task_link_service(const char *catalog,const char *manager,const char *commands,const char *output){
  auto bytes=llvm::MemoryBuffer::getFile(catalog);if(!bytes)return 2;auto parsed=llvm::json::parse((*bytes)->getBuffer());if(!parsed||!parsed->getAsArray())return 2;

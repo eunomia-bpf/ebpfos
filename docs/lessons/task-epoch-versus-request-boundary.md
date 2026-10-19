@@ -21,3 +21,14 @@ The universal black-box promise was withdrawn, but the restricted worker/request
 ## Notice it early
 
 Run two requests on the same worker, switch between their reads, and observe task identity and the retained generation. Separately test a request longer than a lease and an update between two opens; distinguish publication atomicity from read-session consistency.
+
+
+The October19 [in-flight service case](../../experiments/rt-live/groups-inflight-20261019-01-analysis.md)
+keeps two long-lived workers on their inherited versions while their parents
+select, refuse and roll back other views. All24 final liveness checks fall
+inside request-loop intervals;16,992 compiled calls match each worker's binding
+at birth. The generic reader must retain that birth binding, rather than
+relabel old calls with the parent's current selection. This demonstrates
+generational ownership on one immutable shared group_info. It does not remotely
+update an existing worker, make task lifetime equal request lifetime, or supply
+black-box request-boundary detection.

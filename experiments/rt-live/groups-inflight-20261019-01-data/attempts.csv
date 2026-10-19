@@ -1,0 +1,6 @@
+run,KVM_boots,interface_result,live_statuses,finished_statuses,scope
+observed,2,1,2,10,diagnostic: malformed host expectations and cold load outlasts worker
+observed-resident,2,0,12,0,intermediate resident controller; no final cost or causal credit
+cost-resident,2,0,12,0,intermediate resident controller; no final cost or causal credit
+observed-final,2,0,12,0,"primary observed; cold status event times, not cost credit"
+cost-final,2,0,12,0,primary observer-free whole-workload costs

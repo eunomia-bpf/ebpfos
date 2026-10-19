@@ -1,0 +1,8 @@
+metric,value
+functions,1
+positive_compiled_calls,16992
+named_commands,64
+workload_differentials,14
+selected_workload_processes,14
+native_workload_processes,0
+forced_failure_guests,0

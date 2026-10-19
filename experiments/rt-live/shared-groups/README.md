@@ -149,3 +149,26 @@ Extract each observer-free repeat against the same observed pair with
 shared observed pair twice. Mixed selection beats both fixed choices in this
 case; the adaptive uniform control wins three of four joint windows. Benefit
 over all uniform choices and mutable-writer acceptance remain open.
+
+The [in-flight follow-up](../groups-inflight-20261019-01-analysis.md) uses the
+same components with the shared task service's `spawn`, `job_status` and `join`.
+Generate its plan with `inflight_plan.py` (see `--help`), then use the same
+`tools/rt.py run` command. The plan preloads all three versions, starts the two
+long request loops, changes and rolls back the parent selections, and explicitly
+joins each old-view workload before later exec controls. This checks inherited
+view ownership while the old work is alive, not remote replacement of a child.
+
+Extract the final application data with:
+
+```sh
+python3 experiments/rt-live/shared-groups/application_analyze.py \
+  --raw results/rt-groups-inflight-20261019-01 \
+  --observed observed-final --cost cost-final --concurrent-phase 12-inflight \
+  --out EXTRACT
+python3 tools/rt.py report-task \
+  --run results/rt-groups-inflight-20261019-01/observed-final --out LIVE
+```
+
+Only the long background phase has a concurrency obligation. All actual short
+control intervals are exported too, including nonoverlap. Without an explicit
+`--concurrent-phase`, the reader still requires every phase to overlap.

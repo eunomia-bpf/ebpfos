@@ -1,0 +1,15 @@
+session,function,version,tgid,pid,calls
+0,__x64_sys_getgroups,2,110,110,48
+0,__x64_sys_getgroups,3,123,123,48
+0,__x64_sys_getgroups,2,78,78,48
+0,__x64_sys_getgroups,1,65,65,48
+0,__x64_sys_getgroups,2,134,134,48
+0,__x64_sys_getgroups,2,98,98,8208
+0,__x64_sys_getgroups,3,91,91,48
+1,__x64_sys_getgroups,1,62,62,48
+1,__x64_sys_getgroups,1,115,115,48
+1,__x64_sys_getgroups,1,99,99,8208
+1,__x64_sys_getgroups,3,86,86,48
+1,__x64_sys_getgroups,2,74,74,48
+1,__x64_sys_getgroups,3,122,122,48
+1,__x64_sys_getgroups,1,136,136,48

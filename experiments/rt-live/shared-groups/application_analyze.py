@@ -20,6 +20,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     p.add_argument('--observed',default='observed-versions');p.add_argument('--cost',default='cost-versions')
+    p.add_argument('--concurrent-phase',action='append',help='require overlap only in these workload phases; default: every phase')
     a=p.parse_args();raw=a.raw.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     jobs=[];processes=[];overlap=[];commands=[];counts=[];objects=[];attachments=[];checks=[];arms=[]
     states={};roots={};owners={};all_counts=Counter();used_counts=Counter();kinds={};expected_versions={}
@@ -34,13 +35,14 @@ def main():
             bindings=[]
             for index,(request,reply)in enumerate(zip(requests,replies)):
                 commands.append(dict(run=run,session=session,command=index,request=json.dumps(request),reply=json.dumps(reply)))
-                if request['op']=='exec':
+                if request['op']in ['exec','spawn']:
+                    if reply['errno']:continue
                     kinds[run]=('credential-wire request'if request['argv'][-1]=='wire'else
                                 'credential-service request'if request['argv'][-1]=='service'else'BusyBox job')
-                    phase=request['argv'][2];pid=int(reply['pid']);assert reply['children_drained']
+                    phase=request['argv'][2];pid=int(reply['pid']);assert reply['children_drained']==(request['op']=='exec')
                     states[run,session,phase]=bindings;roots[run,session,phase]=pid
                     if session==0:phases.append(phase)
-                else:bindings=reply['bindings']
+                elif request['op']not in ['join','job_status']:bindings=reply['bindings']
             assert not bindings
             expected_versions[run,session]={int(b['version'])for key,value in states.items()
                 if key[0]==run and key[1]==session for b in value}
@@ -74,9 +76,11 @@ def main():
                     processes.append(dict(run=run,arm=arm,phase=phase,version=version,elapsed_ns=end-begin,**process))
                     current.append((begin,end))
                 shared=min(x[1]for x in current)-max(x[0]for x in current)
-                assert shared>0
-                overlap.append(dict(run=run,arm=arm,phase=phase,overlap_ns=shared,
+                required=a.concurrent_phase is None or phase in a.concurrent_phase
+                if required:assert shared>0
+                overlap.append(dict(run=run,arm=arm,phase=phase,overlap_ns=shared,concurrency_required=required,
                                     makespan_ns=max(x[1]for x in current)-min(x[0]for x in current)))
+    if a.concurrent_phase:assert set(a.concurrent_phase)<=set(phases)
     run=raw/a.observed/'compiled'
     for session in range(2):
         local=rows(run/f'session-{session}/sample-attachments.csv.gz')
@@ -100,7 +104,7 @@ def main():
     for session in range(2):
         for version in expected_versions[a.observed,session]:assert used_counts[session,version]>0
     group_objects={x['address']for x in objects if x['tag']=='1'};assert len(group_objects)==1
-    for phase in ['03-mixed','04-opposite','06-opposite','07-mixed']:
+    for phase in plan.get('mixed_phases',['03-mixed','04-opposite','06-opposite','07-mixed']):
         assert {int(x['session'])for x in objects if x['phase']==phase and x['tag']=='1'}=={0,1}
         assert {int(x['version'])for x in objects if x['phase']==phase and x['tag']=='1'}=={1,2}
     distributions=[]
@@ -116,12 +120,12 @@ def main():
     by={(x['arm'],x['group'],x['phase']):x for x in distributions}
     uniform_policies=[phase.split('-',1)[1]for phase in phases if phase.startswith(('01-','02-'))]
     for group in range(2):
-        for policy in [*uniform_policies,'mixed','opposite']:
+        for policy in plan.get('comparison_policies',[*uniform_policies,'mixed','opposite']):
             policy_phases=[x for x in sorted({v['phase']for v in distributions})if x.endswith('-'+policy)]
             ratios=[by['compiled',group,x]['median_ns']/by['native',group,x]['median_ns']for x in policy_phases]
             contrasts.append(dict(group=group,policy=policy,windows=len(ratios),
                 median_matched_native_ratio=statistics.median(ratios),min_ratio=min(ratios),max_ratio=max(ratios),
-                scope='whole '+kinds[a.cost]+'; two chronological windows, not a causal benefit proof'))
+                scope='whole '+kinds[a.cost]+'; matched chronological windows, not a causal benefit proof'))
     batches=[];windows={(x['arm'],x['phase']):x for x in overlap if x['run']==a.cost}
     for phase in sorted({x['phase']for x in overlap if x['run']==a.cost}):
         n,c=windows['native',phase]['makespan_ns'],windows['compiled',phase]['makespan_ns']

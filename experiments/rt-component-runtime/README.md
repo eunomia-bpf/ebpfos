@@ -2998,3 +2998,40 @@ Explicit source-version manifests retain their existing entries and IDs when
 bound to the original manifest. This requests compilation, not permission to
 call the refused native function. The compiler, full verifier, source/ABI join
 and execution-context checks remain mandatory. [Scoped manifest replay](../rt-live/manifest-providers-20261019-01-analysis.md).
+
+Task sessions can keep one workload tree running while the service selects or
+rolls back its own view:
+
+```json
+{"op":"spawn","argv":["/application","arguments"],"stdout":"/output/job.log","ready":true}
+{"op":"job_status"}
+{"op":"link","functions":["FUNCTION"],"candidates":{"FUNCTION":1}}
+{"op":"rollback"}
+{"op":"join"}
+```
+
+Use the candidate numbers returned by preflight; the example assumes candidate1
+is already loaded. The command remains `python3 tools/rt.py run --plan PLAN.json
+--work BUILD/run --out RESULTS/run`. `spawn` is task-scoped. Global sessions
+refuse these background operations with `-EOPNOTSUPP`. An outstanding tree
+makes another `exec` or `spawn` return `-EBUSY`, so the common descendant drain
+cannot reap another workload's children. `join` waits for its leader and all
+adopted descendants. EOF also drains before service cleanup; explicit join is
+required for a successful exported command history.
+
+Readiness is optional. A cooperating application using `ready:true` writes its
+native-endian signed64-bit PID to `RT_WORKLOAD_READY_FD`, closes that descriptor
+and removes the variable. The service checks the acknowledgement before
+returning. Missing/malformed acknowledgements fail, cancel the owned process
+group and drain it; the handshake times out after10 seconds. `job_status`
+reports the owned leader's liveness without reaping it and records a cold
+CLOCK_MONOTONIC_RAW check time. These are workload-control operations, with
+nothing added to ordinary component calls.
+
+A running child retains its inherited immutable task view. A parent selection
+changes the parent and future descendants; it does not remotely replace the
+running child's view. The [in-flight service case](../rt-live/groups-inflight-20261019-01-analysis.md)
+checks that distinction with actual version observations, parent refusal/
+rollback, live request-loop brackets and complete descendant drain. It does
+not establish remote process-group switching or kernel-stack quiescence for an
+arbitrary interior function.

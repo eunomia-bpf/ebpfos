@@ -3,7 +3,7 @@ import json
 
 def check_replies(commands,replies,*,require_bindings=False,scope="global"):
  if len(replies)!=len(commands):raise RuntimeError('missing named command reply')
- selected={};history=[];pending=False;recoveries=0
+ selected={};history=[];pending=False;recoveries=0;job=None
  for command,reply in zip(commands,replies):
   expected=command.get('expect_errno',0)
   if 'allow_empty_history'in command:
@@ -22,7 +22,26 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
    active=set(reply.get('active',[]))
    if (op=='link' and not requested<=active) or (op=='unlink' and requested&active):
     raise RuntimeError('complete component selection is incomplete')
+  if op in ['spawn','join','job_status']:
+   if scope!='task':
+    if reply.get('errno')!=-95:raise RuntimeError('background workload allowed outside task scope')
+    continue
+   if reply.get('errno') and reply.get('pid'):
+    if reply.get('children_drained')is not True:raise RuntimeError('failed workload retained an undrained tree')
+    if op=='join':
+     if job!=reply['pid']:raise RuntimeError('failed join reaped another workload')
+     job=None
+   if not reply.get('errno'):
+    if op=='spawn':
+     if pending or job is not None or int(reply.get('pid',0))<=0 or reply.get('children_drained')is not False:raise RuntimeError('invalid background workload start')
+     job=reply['pid']
+    elif op=='join':
+     if job!=reply.get('pid')or reply.get('children_drained')is not True:raise RuntimeError('background workload not drained')
+     job=None
+    elif job!=reply.get('pid')or not isinstance(reply.get('running'),bool):raise RuntimeError('invalid background workload status')
+   continue
   if op=='exec':
+   if job is not None and reply.get('errno')!=-16:raise RuntimeError('exec overlapped owned background process tree')
    if pending and (reply.get('errno')!=-130 or reply.get('recovery_pending')is not True or reply.get('selection_known')is not False):raise RuntimeError('pending recovery permitted workload execution')
    if not reply.get('errno')and reply.get('children_drained')is not True:raise RuntimeError('workload children not drained')
    continue
@@ -70,5 +89,6 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
     if any(r.get('errno')==0 for r in outcomes):
      actual={r['function']:r['candidate']for r in reply.get('bindings',[])}
      if name not in choices or actual.get(name)!=choices[name]:raise RuntimeError('requested resident candidate was not selected')
+ if job is not None:raise RuntimeError("run ends with unjoined workload")
  if pending:raise RuntimeError("run ends with pending recovery")
  return dict(commands=len(replies),history_depth=len(history),active=selected,pending_recoveries=recoveries)

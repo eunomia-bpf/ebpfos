@@ -1,0 +1,17 @@
+run,session,command,op,errno,reason,binding
+observed-final,0,9,exec,-16,,[]
+observed-final,0,10,spawn,-16,,[]
+observed-final,0,13,link,-125,runtime_refusal,"[{""candidate"": 2, ""function"": ""__x64_sys_getgroups"", ""version"": 3}]"
+observed-final,0,22,join,-2,,[]
+observed-final,1,9,exec,-16,,[]
+observed-final,1,10,spawn,-16,,[]
+observed-final,1,13,link,-125,runtime_refusal,"[{""candidate"": 2, ""function"": ""__x64_sys_getgroups"", ""version"": 3}]"
+observed-final,1,22,join,-2,,[]
+cost-final,0,9,exec,-16,,[]
+cost-final,0,10,spawn,-16,,[]
+cost-final,0,13,link,-125,runtime_refusal,"[{""candidate"": 2, ""function"": ""__x64_sys_getgroups"", ""version"": 3}]"
+cost-final,0,22,join,-2,,[]
+cost-final,1,9,exec,-16,,[]
+cost-final,1,10,spawn,-16,,[]
+cost-final,1,13,link,-125,runtime_refusal,"[{""candidate"": 2, ""function"": ""__x64_sys_getgroups"", ""version"": 3}]"
+cost-final,1,22,join,-2,,[]

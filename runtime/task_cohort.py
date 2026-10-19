@@ -17,13 +17,14 @@ def checked_tables(directory):
         requests=[json.loads(r['request'])for r in sequence];replies=[json.loads(r['reply'])for r in sequence]
         receipt=check_replies(requests,replies,require_bindings=True,scope='task')
         assert not receipt['active']
-        active=set()
+        active={}
         for request,reply in zip(requests,replies):
-            if request['op']=='exec':
-                pid=int(reply['pid']);assert reply['errno']==0 and reply['children_drained']
-                assert pid not in executing;executing[pid]=set(active)
-            else:
-                active=set(reply['active']);selected.update(active)
+            if request['op']in ['exec','spawn']:
+                if reply['errno']:continue
+                pid=int(reply['pid']);assert reply['children_drained']==(request['op']=='exec')
+                assert pid not in executing;executing[pid]=dict(active)
+            elif request['op']not in ['join','job_status']:
+                active={r['function']:str(r['version'])if 'version'in r else None for r in reply['bindings']};selected.update(active)
                 verified.update(r['function']for r in reply.get('functions',[])
                                 if r.get('stage')=='current_image_verified'and r.get('applied')and not r['errno'])
         commands+=len(sequence)
@@ -36,6 +37,8 @@ def checked_tables(directory):
         calls=int(r['calls']);assert calls>=0
         if calls:
             pid=int(r['pid']);assert int(r['tgid'])==pid and r['function']in executing[pid]
+            expected=executing[pid][r['function']]
+            if expected is not None:assert r['version']==expected
             hits[r['function']]+=calls
     for r in functions:assert r['linked']=='1'and int(r['execution_hits'])==hits[r['function']]>0
     differentials=rows(directory/'task-differentials.csv');assert differentials
@@ -58,7 +61,7 @@ def collect(run,directory):
     def table(arm,name):
         import csv,io
         return list(csv.DictReader(io.StringIO(read(arm,name).decode())))
-    records=[];counts=[];attachments=[];selected=set()
+    records=[];counts=[];attachments=[];selected=set();executing=set()
     for session in range(len(plan['sessions'])):
         prefix=f'session-{session}/'
         requests=[json.loads(r)for r in gzip.decompress((run/f'session-{session}-requests.jsonl.gz').read_bytes()).splitlines()]
@@ -66,10 +69,14 @@ def collect(run,directory):
         for index,(request,reply)in enumerate(zip(requests,replies)):
             records.append(dict(scope='task',session=session,command=index,request=json.dumps(request),reply=json.dumps(reply)))
             selected.update(reply.get('active',[]))
+            if request['op']in ['exec','spawn']and not reply['errno']:executing.add(int(reply['pid']))
         for name,target in [('call-counts-pid.csv',counts),('sample-attachments.csv',attachments)]:
             path=run/'compiled'/(prefix+name+'.gz')
             if path.exists():target.extend(dict(session=session,**r)for r in table('compiled',prefix+name))
     write(directory/'named-commands.csv',records)
+    excluded=[r for r in counts if int(r['pid'])not in executing]
+    counts=[r for r in counts if int(r['pid'])in executing]
+    write(directory/'task-counts-excluded.csv',excluded,['session','function','version','tgid','pid','calls'])
     write(directory/'task-counts.csv',counts,['session','function','version','tgid','pid','calls'])
     write(directory/'task-observers.csv',attachments,['session','function','version','slot','rc'])
     hits=Counter()

@@ -1,0 +1,4 @@
+check,observations,result,scope
+shared workload/transaction controls,35,pass,host process and transcript controls; not KVM execution
+birth-version and historical task report,2,pass,actual exported tables; no KVM calls
+all-phase concurrency default,1,expected refusal,actual short control windows do not all overlap; long-phase override explicit
