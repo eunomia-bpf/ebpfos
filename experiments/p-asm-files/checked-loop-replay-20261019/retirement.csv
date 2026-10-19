@@ -1,0 +1,2 @@
+pushed_analysis_commit,removed_paths,logical_path_bytes,raw_archive,archive_sha256,readback
+a90629af048007f2dac84f57cf7e3649ae154099,2032,83693638,/workspaces/repository/.build/p-native-binding-bulk-20261014/checked-loop-replay-20261019/receipts.tar.gz,704242cc5628a6feb385c07d3e778ac273354baecbecb90f5d3913d34e76e9be,26 verdicts;14 own/complete admissions;4->0->4->0;17 producer checks;all archive members
