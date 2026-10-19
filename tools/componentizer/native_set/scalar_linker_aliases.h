@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "static_data_identity.h"
+#include "global_storage_views.h"
+#include "../btf_object_layout.h"
+
+namespace ebpfos::native_set {
+// An integer alias observes the backing object's exact bits. C typedef names
+// and top-level access qualifiers need not be identical declarations; retain
+// every original load/store, including volatile and atomic operations. Pointer
+// cells, type tags, record layouts and partial scalar views do not participate.
+inline bool scalarLinkerAliasLayout(ImageTypes &types,unsigned id,llvm::DIType *source) {
+  using namespace llvm;
+  SmallPtrSet<DIType *,8> seen;
+  while(auto *derived=dyn_cast_or_null<DIDerivedType>(source)) {
+    if(!seen.insert(source).second || !derived->getAnnotations().empty() ||
+        derived->getDWARFAddressSpace())return false;
+    auto tag=derived->getTag();
+    if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+        tag!=dwarf::DW_TAG_volatile_type)return false;
+    source=derived->getBaseType();
+  }
+  std::set<unsigned> native;
+  while(id && native.insert(id).second) {
+    auto *type=types.image.type(id);
+    if(!type || types.declarationTags.count(id))return false;
+    if(btf_is_typedef(type) || btf_is_const(type) || btf_is_volatile(type))id=type->type;
+    else {
+      auto *integer=dyn_cast_or_null<DIBasicType>(source);
+      if(!btf_is_int(type) || !integer || btf_int_offset(type) ||
+          btf_int_bits(type)!=type->size*8 || integer->getSizeInBits()!=uint64_t(type->size)*8 ||
+          (btf_int_encoding(type)&BTF_INT_BOOL))return false;
+      auto encoding=integer->getEncoding();
+      bool signedValue=encoding==dwarf::DW_ATE_signed || encoding==dwarf::DW_ATE_signed_char;
+      bool unsignedValue=encoding==dwarf::DW_ATE_unsigned || encoding==dwarf::DW_ATE_unsigned_char;
+      return (signedValue || unsignedValue) &&
+          signedValue==bool(btf_int_encoding(type)&BTF_INT_SIGNED);
+    }
+  }
+  return false;
+}
+inline std::optional<std::string> scalarLinkerAlias(llvm::GlobalVariable &global,
+    ImageTypes &types,const StaticDataIdentities &allocations) {
+  using namespace llvm;
+  if(!global.isDeclaration() || !global.hasExternalLinkage() || global.isThreadLocal() ||
+      global.getAddressSpace() || !global.getValueType()->isIntegerTy() ||
+      global.getSection().contains("percpu"))return {};
+  auto bits=global.getValueType()->getIntegerBitWidth();
+  if(bits!=8 && bits!=16 && bits!=32 && bits!=64)return {};
+  auto actual=allocations.linkerAlias(global.getName(),bits/8,global.getAlign().valueOrOne().value());
+  if(!actual || global.getParent()->getNamedValue(actual->name))return {};
+  auto ids=types.image.storageVariables(actual->name);
+  if(ids.size()!=1 || types.declarationTags.count(ids.front()))return {};
+  auto *variable=types.image.type(ids.front());
+  if(btf_var(variable)->linkage==BTF_VAR_GLOBAL_EXTERN)return {};
+  unsigned value=globalStorageValue(types.image.data,variable->type);
+  if(!value)value=variable->type;
+  if(btf__resolve_size(types.image.data,value)!=int64_t(bits/8))return {};
+  // A mutable declaration cannot turn a const backing object into writable
+  // storage. Top-level volatile remains an operation property in the IR.
+  unsigned qualified=value;std::set<unsigned> seen;bool constant=false;
+  while(qualified) {
+    if(!seen.insert(qualified).second)return {};
+    auto *type=types.image.type(qualified);
+    if(!type)return {};
+    if(btf_is_typedef(type) || btf_is_const(type) || btf_is_volatile(type)) {
+      constant |= btf_is_const(type);qualified=type->type;
+    } else break;
+  }
+  if(!qualified || global.isConstant()!=constant)return {};
+  return actual->name;
+}
+} // namespace ebpfos::native_set

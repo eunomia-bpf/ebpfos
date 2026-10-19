@@ -150,3 +150,15 @@ WK work; raw: `results/sc-retention-symbols-20261013/evidence.tar.gz`.
 ## Live numeric boundary observations, 2026-10-15
 
 The [scheduler class comparison/CSVs](../../experiments/u-imports/kernel-symbol-addresses-20261015/analysis.md) distinguishes five boundary-using functions from real allocations. The generic C++ import requires an unambiguous zero-sized global `STT_NOTYPE` in allocated executable-image storage, no BTF VAR, and complete address-use chains ending in comparisons. It emits upstream const-void `.ksyms` metadata while preserving the unsized LLVM declaration; libbpf resolves the live symbol, without embedding native image addresses. Six representative shapes admit, nineteen host refusal cases remain, and an actual scalar byte read rejects at the ordinary verifier. The initial read fixture stopped at an uninitialized argument; only its corrected second guest establishes memory rejection. Across all twelve original storage cases, errors19→13 and advanced2/admitted2/lost0, with three admission controls retained. Scheduler-class traversal still needs typed allocation views. This is admission evidence, with no caller switching, original execution or per-call cost result; the historical native-address replacement remains retired. Raw: `results/u-kernel-addresses-20261015/`.
+
+## Extracted scalar alias recurrence, 2026-10-19
+
+The source-preparation assignment can disappear from extracted units while
+the image retains the exact alias. All18 current U storage failures reference
+`jiffies`: zero-sized global OBJECT at the same ELF address as the complete
+eight-byte `jiffies_64` object and its BTF VAR. The scalar source description
+can have a synthesized spelling rather than the native C typedef. Comparing
+the actual integer representation recovers that storage identity without a
+private initializer, fabricated boundary extent or integer-built pointer.
+The existing [memory rule](../idioms/memory-model.md) retains the independent
+write/value obligations. [Paired controls and selected cohort](../../experiments/u-imports/scalar-linker-aliases-20261019/analysis.md) distinguish host binding/instruction checks from subsequent real KVM admission and linking.

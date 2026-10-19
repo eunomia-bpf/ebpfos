@@ -1,0 +1,3 @@
+symbol,address,bytes,kind,binding,section_index
+jiffies_64,ffffffff82007a40,8,OBJECT,LOCAL,18
+jiffies,ffffffff82007a40,0,OBJECT,GLOBAL,18

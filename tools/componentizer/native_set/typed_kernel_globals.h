@@ -11,6 +11,7 @@
 #include "bound_cpu_nulls.h"
 #include "kernel_symbol_addresses.h"
 #include "kernel_linker_arrays.h"
+#include "scalar_linker_aliases.h"
 #include "flexible_storage_extent.h"
 #include "kernel_storage_assembly.h"
 #include "data_descriptions.h"
@@ -265,8 +266,12 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     }
     unsigned id=0,value=0,storage=0;
     std::optional<EncodedStorageValues::Proof> encoded;
-    std::string sourceSymbol=global.getName().str();bool renamed=false;
+    std::string sourceSymbol=global.getName().str();bool renamed=false,linkerAlias=false;
     auto ids=types.image.storageVariables(symbol);
+    if(ids.empty() && !capture && refusal.empty())
+      if(auto native=scalarLinkerAlias(global,types,locals)) {
+        symbol=*native;ids=types.image.storageVariables(symbol);renamed=true;linkerAlias=true;
+      }
     if(ids.empty() && !capture && refusal.empty())
       if(auto native=sourceStatics.find(global);native && !module.getNamedValue(*native)) {
         symbol=*native;ids=types.image.storageVariables(symbol);renamed=!ids.empty();
@@ -303,7 +308,8 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
             identityScalarStorage(expression,bytes);
         if((description->getExpression()->getNumElements() && !identity) ||
             !description->getVariable()->getAnnotations().empty() ||
-            !objectParameterLayout(types,value,type,btf_is_ptr(native))) {
+            !(linkerAlias ? scalarLinkerAliasLayout(types,value,type) :
+                objectParameterLayout(types,value,type,btf_is_ptr(native)))) {
           refusal="source layout mismatch";break;
         }
       }
@@ -363,6 +369,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     rows.push_back(json::Object{{"symbol",bound->getName().str()},{"status","typed kernel symbol"},
         {"var",id},{"storage",storage},{"value",value},{"storage_view",storage!=value}});
     if(renamed)rows.back().getAsObject()->insert({"source_symbol",sourceSymbol});
+    if(linkerAlias)rows.back().getAsObject()->insert({"linker_alias",true});
     if(encoded) {
       auto *row=rows.back().getAsObject();row->insert({"encoded_value",true});
       row->insert({"checked_loads",encoded->sourceBits<encoded->storageBits ? unsigned(encoded->loads.size()):0});

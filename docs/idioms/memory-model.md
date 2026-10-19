@@ -51,6 +51,13 @@ unsupported assembly still needs its own lowering and verifier checks. This
 representation establishes no field nullability, bound, trust or lifetime.
 [Complete storage comparison](../../experiments/u-imports/opaque-storage-20261018/analysis.md).
 
+A scalar linker alias may refer to the same complete real allocation through
+its existing BTF VAR. The compiler requires a strong zero-sized ELF alias at
+the exact base of one persistent object, matching integer width/signedness,
+alignment and const storage. It preserves the source accesses and ordinary
+write checks; it supplies no field invariant or pointer capability.
+[Alias controls and scoped results](../../experiments/u-imports/scalar-linker-aliases-20261019/analysis.md).
+
 Kernel code loads pointers from objects and writes through them. Stock
 `PTR_TO_MEM` loads return scalars; supported BTF walks retain pointee types.
 Component arguments use actual BTF global contracts, trusted only where source
