@@ -1,0 +1,102 @@
+id,function,group,prior_admission,before_compiled,after_compiled,before_admitted,after_admitted,advanced,lost,before_stage,after_stage,before_stop,after_stop
+443,__icl_update_topdown_event,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+331,msr_event_init,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+601,intel_pmu_lbr_init_core,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+565,intel_perf_event_update_pmc,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+1267,detect_art,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+1452,cache_ap_offline,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+1784,reserve_perfctr_nmi,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+1682,topology_hotunplug_apic,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+1785,reserve_evntsel_nmi,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+1786,release_perfctr_nmi,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+1787,release_evntsel_nmi,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+1796,acpi_unmap_cpu,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+1843,x86_default_set_root_pointer,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+2257,ftrace_call_replace,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+2349,x86_has_pat_wp,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+2350,pgprot2cachemode,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+2370,update_cache_mode_entry,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+2861,cpuhp_kick_ap,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+2904,notify_cpu_starting,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+2913,set_cpu_online,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+2914,set_cpu_possible,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+2915,boot_cpu_init,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+2916,boot_cpu_hotplug_init,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+3508,bh_worker,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R1 must be referenced or trusted
+3412,worker_thread,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R1 must be referenced or trusted
+3929,__ns_common_init,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+4316,__resched_curr,scheduler control,0,0,0,0,0,0,0,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4328,task_rq_unlock,scheduler control,1,1,1,1,1,0,0,ready,ready,ready,ready
+4336,finish_task_switch,scheduler control,0,0,0,0,0,0,0,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4443,dump_cpu_task,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4377,dup_user_cpus_ptr,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4465,put_prev_task_fair,scheduler control,0,0,0,0,0,0,0,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4466,set_next_task_fair,scheduler control,0,0,0,0,0,0,0,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4472,task_tick_fair,scheduler control,0,0,0,0,0,0,0,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4476,switched_from_fair,scheduler control,0,0,0,0,0,0,0,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4503,__sched_balance_update_blocked_averages,scheduler control,0,0,0,0,0,0,0,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4508,detach_task,scheduler control,0,0,0,0,0,0,0,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4518,update_curr_common,scheduler control,0,1,1,0,0,0,0,ready,ready,R2 must be referenced or trusted,R2 must be referenced or trusted
+4543,task_rq_unlock.4934,scheduler control,1,1,1,1,1,0,0,ready,ready,ready,ready
+4546,dl_rq_change_utilization,scheduler control,0,0,0,0,0,0,0,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4544,sched_dl_overflow,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4604,update_curr_rt,scheduler control,0,1,1,0,0,0,0,ready,ready,R2 must be referenced or trusted,R2 must be referenced or trusted
+4643,migrate_task_rq_dl,scheduler control,0,0,0,0,0,0,0,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4665,task_non_contending,scheduler control,0,0,0,0,0,0,0,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4655,update_curr_dl,scheduler control,0,1,1,0,0,0,0,ready,ready,R2 must be referenced or trusted,R2 must be referenced or trusted
+4688,thread_group_cputime_adjusted,scheduler control,0,1,1,0,0,0,0,ready,ready,R2 must be referenced or trusted,R2 must be referenced or trusted
+4692,dl_server_update_idle,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4694,dl_server_start,scheduler control,0,0,0,0,0,0,0,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation
+4693,dl_server_update,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4699,__dl_server_attach_root,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4698,dl_server_apply_params,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4713,dl_bw_manage,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4702,dl_add_task_root_domain,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4717,can_nice,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4718,__x64_sys_nice,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4809,housekeeping_any_cpu,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4851,get_next_freq,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4852,sugov_kthread_stop,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4917,sched_init_domains,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4927,housekeeping_update,scheduler control,0,1,1,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted
+4935,put_prev_task_stop,scheduler control,0,1,1,0,0,0,0,ready,ready,R2 must be referenced or trusted,R2 must be referenced or trusted
+5301,_prb_read_valid,hub control,0,1,1,0,0,0,0,ready,ready,libbpf: failed to find BTF for extern 'desc_read_finalized_seq' [42] section: -2,libbpf: failed to find BTF for extern 'desc_read_finalized_seq' [42] section: -2
+5753,srcu_schedule_cbs_sdp,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R2 must be referenced or trusted
+5765,srcu_reschedule,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R1 must be referenced or trusted
+5816,rcu_start_this_gp,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R1 must be referenced or trusted
+5883,rcu_gp_init,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R1 must be referenced or trusted
+6336,run_timer_softirq,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R1 must be referenced or trusted
+5885,rcu_gp_cleanup,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R1 must be referenced or trusted
+6419,ktime_get_coarse_ts64,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+6460,ntp_clear,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+6466,ntp_adjtimex,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+6596,tick_check_replacement,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+10141,bpf_ebpfos_effect_cpu_feature,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+10402,perf_swevent_event,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+10412,perf_swevent_overflow,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+10681,task_clock_event_update,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+10693,cpu_clock_event_update,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+11116,do_writepages,linker alias class,0,0,0,0,0,1,0,kernel-globals,types,LLVM ERROR: live Linux allocation lacks real kernel storage,LLVM ERROR: unresolved indirect call target set before BPF code generation
+11528,__mod_zone_page_state,hub control,0,1,1,0,0,0,0,ready,ready,"R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_","R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+11574,vmstat_update,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R2 must be referenced or trusted
+11697,pcpu_chunk_refresh_hint,hub control,0,1,1,0,0,0,0,ready,ready,libbpf: failed to find BTF for extern 'pcpu_block_update' [37] section: -2,libbpf: failed to find BTF for extern 'pcpu_block_update' [37] section: -2
+11575,vmstat_shepherd,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R2 must be referenced or trusted
+11698,pcpu_next_md_free_region,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+11871,workingset_eviction,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+11872,workingset_test_recent,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+13094,put_pipe_info,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+13344,select_collect2,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+14094,wb_wait_for_completion,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R1 must be referenced or trusted
+14113,__mark_inode_dirty,linker alias class,0,0,0,0,0,1,0,kernel-globals,types,LLVM ERROR: live Linux allocation lacks real kernel storage,LLVM ERROR: unresolved indirect call target set before BPF code generation
+14127,start_dirtytime_writeback,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R2 must be referenced or trusted
+15764,task_current_syscall,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+16296,ec_parse_io_ports,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+16452,acpi_ds_exec_begin_control_op,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,libbpf: failed to find BTF for extern 'acpi_debug_print' [112] section: -2
+16453,acpi_ds_exec_end_control_op,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,libbpf: failed to find BTF for extern 'acpi_debug_print' [112] section: -2
+16649,acpi_ex_do_debug_object,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,libbpf: failed to find BTF for extern 'acpi_os_printf' [117] section: -2
+16679,acpi_ex_opcode_0A_0T_1R,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,libbpf: failed to find BTF for extern 'acpi_error' [201] section: -2
+17819,tty_encode_baud_rate,prior admission,1,1,1,1,1,0,0,ready,ready,ready,ready
+19378,input_dev_poller_queue_work,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R2 must be referenced or trusted
+19469,psmouse_set_state,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R1 must be referenced or trusted
+19599,byd_reset_touchpad,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R1 must be referenced or trusted
+19743,thermal_zone_device_set_polling,linker alias class,0,0,1,0,0,1,0,kernel-globals,ready,LLVM ERROR: live Linux allocation lacks real kernel storage,R2 must be referenced or trusted

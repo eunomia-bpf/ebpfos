@@ -1,0 +1,2 @@
+function,argument,compiled_requirement,native_requirement,saved_nonzero_phi,current_stage,current_reason,current_linked,prior_entry_credit
+perf_swevent_overflow,1,arg:max:1,absent,1,emit,emitted_native_contract_argument_requirement_1,0,withheld pending unrestricted source readmission
