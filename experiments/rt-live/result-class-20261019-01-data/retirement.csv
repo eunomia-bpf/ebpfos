@@ -1,0 +1,12 @@
+path,status,files,logical_bytes,consumer_pids
+.build/rt-entry-contracts-20261018-03,retired,35967,1050102742,
+results/rt-register-class-20261019-01/intake,retired,52,11208252,
+results/rt-register-class-20261019-01/authorities,retired,50,3484,
+results/rt-register-class-20261019-01/prepare,retired,414,114743,
+results/rt-register-class-20261019-01/run-after,retired,63,56888,
+results/rt-result-class-20261019-01/intake,retired,118,23794250,
+results/rt-result-class-20261019-01/authorities,retired,116,8011,
+results/rt-result-class-20261019-01/prepare,retired,3541,937440,
+results/rt-result-class-20261019-01/run,retired,82,73188,
+results/rt-erased-entry-20261018-01/authorities,retired,214,14862,
+.build/rt-distinct-components-image-20261018-01,retained_active_image,0,0,2118683;2118684

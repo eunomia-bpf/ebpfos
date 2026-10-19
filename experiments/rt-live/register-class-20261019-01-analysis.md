@@ -51,3 +51,5 @@ entry tools and both active class inputs stay in two build roots below3GB.
 [Exact retirement](register-class-20261019-01-data/retirement.csv).
 PoC5,broad mutable-state PoC6 andcomplete pipe/allocation units remain open;
 this class replay changes none of their acceptance criteria.
+
+Landed shared-interface fix andKVM evidence: `d7afc1192`. The next full120-name return class adds2 checked bindings in `7141892cb`;the [follow-up](result-class-20261019-01-analysis.md) retains the remaining failures andfinal disk retirement.

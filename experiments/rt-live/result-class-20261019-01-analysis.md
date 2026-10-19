@@ -64,3 +64,5 @@ separate scope. No new per-process compatibility or component-unit acceptance
 is claimed here. Runtime only gains the observed all-refused-catalog repair;
 source/native safety refusals remain visible. Current build/raw inputs are
 retired after this analysis andall extracts are pushed.
+
+Landed result: `7141892cb`;all-refused framework/KVM: `d7afc1192`;argument-contract rule/KVM: `df47772b5`. After all three were pushed,40,617 additional inactive own build/raw files were retired(1,086,313,860 logical bytes). With the preceding19,503-file retirement,this turn removes60,120 files/1,415,944,782 logical bytes. One698MB RT image tree remains because a running KVM guest still references it;the compiler/runtime scratch tree is gone. All four retained common readbacks still validate(4/4/0/2 bindings,20/20/0/10 entry checks). [Final retirement](result-class-20261019-01-data/retirement.csv).
