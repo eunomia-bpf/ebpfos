@@ -1,0 +1,4 @@
+boot,matched_pairs,original_over_native,proposal_over_native,adaptive_over_native,scope
+counted,32,1.4558322902705672,0.4296962227007906,0.42070442555407006,probe-free priced arms separate fromcounted/native controls;different algorithms
+native-before,32,1.007435515562589,1.0134002941900688,1.00488353651249,probe-free priced arms separate fromcounted/native controls;different algorithms
+priced,32,1.4505789335960886,0.42741056418334633,0.436174889936643,probe-free priced arms separate fromcounted/native controls;different algorithms

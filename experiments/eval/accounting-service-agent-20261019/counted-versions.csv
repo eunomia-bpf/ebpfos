@@ -1,0 +1,4 @@
+boot,variant,execution_version,selected_processes,compiled_root_calls,native_peer_root_calls,scope
+counted,original,1,72,28224,0,actual selected TGID;four compatibility BusyBox descendants per service job are separate/unattributed;not priced
+counted,proposal,2,72,28224,0,actual selected TGID;four compatibility BusyBox descendants per service job are separate/unattributed;not priced
+counted,adaptive,3,72,28224,0,actual selected TGID;four compatibility BusyBox descendants per service job are separate/unattributed;not priced

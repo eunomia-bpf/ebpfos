@@ -135,7 +135,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 11933,__mmap_lock_do_trace_start_locking,mm,kernel-src/mm/mmap_lock.c,False,False,False,False,RT-batch-38
 13683,__mnt_is_readonly,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
 6221,__msecs_to_jiffies,kernel/time,kernel-src/kernel/time/time.c,False,False,False,False,RT-batch-38
-2489,__native_set_fixmap,arch/x86/mm,kernel-src/arch/x86/mm/pgtable.c,False,False,False,False,P-entry-record-rollout-20261019
+2489,__native_set_fixmap,arch/x86/mm,kernel-src/arch/x86/mm/pgtable.c,False,False,False,False,P-entry-record-rollout-20261019;P-rcu-field-duty-20261019
 20914,__ndelay,arch/x86/lib,kernel-src/arch/x86/lib/delay.c,False,False,False,False,RT-batch-38
 5825,__note_gp_changes,kernel/rcu,kernel-src/kernel/rcu/tree.c,False,False,True,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 3930,__ns_common_free,kernel,kernel-src/kernel/nscommon.c,False,False,False,False,RT-batch-38
@@ -1644,7 +1644,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6505,do_proc_int_conv_userhz_jiffies,kernel/time,kernel-src/kernel/time/jiffies.c,False,False,False,False,RT-batch-38
 3086,do_proc_uint_conv,kernel,kernel-src/kernel/sysctl.c,False,False,False,False,RT-batch-38
 3084,do_proc_uint_conv_minmax,kernel,kernel-src/kernel/sysctl.c,False,False,False,False,RT-batch-38
-13083,do_proc_uint_conv_pipe_maxsz,fs,kernel-src/fs/pipe.c,False,True,False,False,WK-ready-entry-round7
+13083,do_proc_uint_conv_pipe_maxsz,fs,kernel-src/fs/pipe.c,False,True,False,True,RT-named-pipe-conversion-20261019-01-data-callback-checked-run;RT-named-pipe-conversion-20261019-01-data-retained-run;WK-ready-entry-round7
 4535,do_sched_yield,kernel/sched,kernel-src/kernel/sched/syscalls.c,True,False,False,True,RT-batch-38;U-mixed-storage-calls-20261017;U-opaque-storage-20261018
 12033,do_set_pmd,mm,kernel-src/mm/memory.c,False,False,False,False,RT-batch-38
 1208,do_sync_core,arch/x86/kernel,kernel-src/arch/x86/kernel/alternative.c,False,False,False,False,RT-batch-38
@@ -2418,7 +2418,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1945,native_play_dead,arch/x86/kernel,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,False,RT-batch-38
 1249,native_sched_clock_from_tsc,arch/x86/kernel,kernel-src/arch/x86/kernel/tsc.c,False,False,False,False,RT-gap-reserved-02
 2081,native_send_call_func_single_ipi,arch/x86,kernel-src/arch/x86/kernel/apic/ipi.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
-2490,native_set_fixmap,arch/x86/mm,kernel-src/arch/x86/mm/pgtable.c,False,False,False,False,P-entry-record-rollout-20261019
+2490,native_set_fixmap,arch/x86/mm,kernel-src/arch/x86/mm/pgtable.c,False,False,False,False,P-entry-record-rollout-20261019;P-rcu-field-duty-20261019
 2080,native_smp_send_reschedule,arch/x86,kernel-src/arch/x86/kernel/apic/ipi.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 1489,native_write_cr0,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/common.c,False,False,False,False,RT-gap-reserved-02
 1493,native_write_cr4,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/common.c,False,False,False,False,RT-gap-reserved-02
@@ -2699,7 +2699,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 14766,proc_sys_revalidate,fs/proc,kernel-src/fs/proc/proc_sysctl.c,False,False,False,False,RT-batch-38
 14666,proc_tgid_stat,fs/proc,kernel-src/fs/proc/array.c,False,False,False,True,RT-batch-38
 14664,proc_tid_stat,fs/proc,kernel-src/fs/proc/array.c,False,False,False,False,RT-batch-38
-3087,proc_uint_k2u_conv,kernel,kernel-src/kernel/sysctl.c,False,False,False,False,RT-batch-38
+3087,proc_uint_k2u_conv,kernel,kernel-src/kernel/sysctl.c,False,False,False,False,RT-batch-38;RT-named-pipe-conversion-20261019-01-data-after-run;RT-named-pipe-conversion-20261019-01-data-before-run;RT-named-pipe-conversion-20261019-01-data-callback-checked-run;RT-named-pipe-conversion-20261019-01-data-retained-run
 11034,process_shares_mm,mm,kernel-src/mm/oom_kill.c,False,False,False,False,RT-batch-38
 17362,profile_class_registered,drivers/acpi,kernel-src/drivers/acpi/platform_profile.c,False,False,False,False,RT-gap-batch-05
 944,profile_pc,arch/x86/kernel,kernel-src/arch/x86/kernel/time.c,False,False,False,False,RT-batch-38
@@ -2861,7 +2861,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1787,release_evntsel_nmi,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,False,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 1786,release_perfctr_nmi,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,False,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 733,release_thread,arch/x86/kernel,kernel-src/arch/x86/kernel/process_64.c,False,False,False,False,RT-batch-38
-11986,remap_pfn_range,mm,kernel-src/mm/memory.c,False,False,False,False,P-entry-record-rollout-20261019
+11986,remap_pfn_range,mm,kernel-src/mm/memory.c,False,False,False,False,P-entry-record-rollout-20261019;P-rcu-field-duty-20261019
 12029,remap_pfn_range_complete,mm,kernel-src/mm/memory.c,False,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 12028,remap_pfn_range_prepare,mm,kernel-src/mm/memory.c,False,False,False,False,RT-batch-38
 14360,remap_verify_area,fs,kernel-src/fs/remap_range.c,False,True,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
@@ -3419,6 +3419,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4484,update_deadline,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,True,True,P-binding-class-20261018;P-cold-entry-selection-20261017;RT-batch-38;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial;SCH-cpu-offset-joins;WK-EV364
 4527,update_max_interval,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4633,update_other_load_avgs,kernel/sched,kernel-src/kernel/sched/pelt.c,True,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+19046,update_per_cpu_data_slice_size,drivers/base,kernel-src/drivers/base/cacheinfo.c,False,False,False,True,P-rcu-field-duty-20261019
 6331,update_process_times,kernel/time,kernel-src/kernel/time/timer.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 17986,update_region,drivers/tty/vt,kernel-src/drivers/tty/vt/vt.c,False,False,False,False,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 4382,update_rq_avg_idle,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
@@ -3460,7 +3461,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 13325,vfs_pressure_ratio,fs,kernel-src/fs/dcache.c,False,True,False,False,RT-batch-38
 12836,vfs_setpos,fs,kernel-src/fs/read_write.c,False,True,False,False,RT-named-file-abi-data
 13019,vfs_statx_path,fs,kernel-src/fs/stat.c,False,True,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
-14346,vfsgid_in_group_p,fs,kernel-src/fs/mnt_idmapping.c,False,True,False,False,P-entry-record-rollout-20261019
+14346,vfsgid_in_group_p,fs,kernel-src/fs/mnt_idmapping.c,False,True,False,False,P-entry-record-rollout-20261019;P-rcu-field-duty-20261019
 13628,vfsmount_to_propagation_flags,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
 15861,vgacon_clear,drivers/video/console,kernel-src/drivers/video/console/vgacon.c,False,False,False,False,RT-batch-38
 15863,vgacon_cursor,drivers/video/console,kernel-src/drivers/video/console/vgacon.c,False,False,False,False,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial

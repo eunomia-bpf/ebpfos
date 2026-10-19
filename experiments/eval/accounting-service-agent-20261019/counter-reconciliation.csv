@@ -1,0 +1,4 @@
+boot,variant,execution_version,CPU_EOF_calls,CPU_interval_calls,selected_root_calls,other_interval_calls,native_root_calls,sibling_root_calls,scope
+counted,original,1,28656,28656,28224,432,0,0,"all EOF counts reconcile with serial windows;432 non-root interval calls perversion,consistent withcompatibility descendants;not root/sibling credit"
+counted,proposal,2,28656,28656,28224,432,0,0,"all EOF counts reconcile with serial windows;432 non-root interval calls perversion,consistent withcompatibility descendants;not root/sibling credit"
+counted,adaptive,3,28656,28656,28224,432,0,0,"all EOF counts reconcile with serial windows;432 non-root interval calls perversion,consistent withcompatibility descendants;not root/sibling credit"

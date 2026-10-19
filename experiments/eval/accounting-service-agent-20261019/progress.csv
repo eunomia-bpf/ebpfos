@@ -1,2 +1,2 @@
-stage,actual_KVM_attempts,eligible_primary_KVM_boots,host_controls,keeps,new_linked_names
-map-ID diagnostic passed;long job-interval cohort pending,5,0,40,0,0
+stage,actual_KVM_attempts,eligible_KVM_boots,zero_KVM_staging_refusals,primary_jobs,native_sibling_jobs,service_processes_checked,requests_checked,compatibility_checks,ordinary_syscalls,keeps,new_source_variants,new_linked_names
+checked primary prefix;pricing incomplete,8,3,1,16512,16512,31512,8067072,535704,774144,0,0,0

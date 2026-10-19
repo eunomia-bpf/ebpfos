@@ -1,0 +1,4 @@
+boot,service_job_pairs,inner_overlapping_pairs,nonoverlapping_pairs,qualification_nonoverlap,future_nonoverlap,maximum_gap_ns,all_jobs_simultaneous_acceptance,scope
+counted,5252,5252,0,0,0,0,1,all pairs retained;configured agentgain/payback decision unchanged;stronger every-inner-window concurrency claim fails when any nonoverlap
+native-before,5252,5251,1,0,1,3188300,0,all pairs retained;configured agentgain/payback decision unchanged;stronger every-inner-window concurrency claim fails when any nonoverlap
+priced,5252,5252,0,0,0,0,1,all pairs retained;configured agentgain/payback decision unchanged;stronger every-inner-window concurrency claim fails when any nonoverlap

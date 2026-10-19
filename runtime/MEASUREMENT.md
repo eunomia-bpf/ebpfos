@@ -211,6 +211,27 @@ counted-arm check runs before pricing. Native and priced arms attach no observer
 Old observer objects without the PID map retain aggregate-only behavior;they
 cannot establish this task-isolation measurement.
 
+For a long task study that recycles Linux PIDs, set `"job_counts": true` in
+the workload plan. In the counted resident arm, the unselected measurement
+client snapshots the observer's CPU and PID counters before launching either
+process and after both owned trees drain. It writes `job-N-counts.json` with
+positive deltas, the actual job number and an enclosing interval in the chosen
+clock. Maps are never reset. The loader exports its actual counter-map IDs in
+`server/sample-maps.csv`; the client opens those maps read-only and checks
+their shapes. Kernel map-info names can be empty even when the ELF maps have
+names, so they are not used to distinguish equally shaped maps.
+
+The reader requires ordered, disjoint job intervals, CPU/PID agreement, the
+offered execution version, and zero compiled root calls in native phases or
+the unselected sibling. Other descendant calls remain separate from root
+credit. End-of-run counters still reconcile across CPUs and PIDs. Without
+this option the legacy counted reader continues to refuse ambiguous reused
+root PIDs. Priced/native arms have exec and peer receipts but no call
+observations. These snapshots run outside the priced call path and do not
+measure binding overhead. The [credential-service counted control](../experiments/eval/accounting-service-agent-20261019/analysis.md)
+checks 5,504 job intervals across 76 recycled root PIDs; its EOF and interval
+totals agree, while the earlier PID-only control remains refused.
+
 Build that observer through the shared builder,or include it with the client:
 
 ```sh

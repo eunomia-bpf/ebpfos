@@ -1,0 +1,25 @@
+arm,workload,variant,jobs,median_ns,min_ns,max_ns,scope
+counted,credential-service,native,128,91726161.5,76202776,188002264,complete subprocess wall; probe-free pricing is a separate arm
+counted,credential-service,original,32,103539359.5,60651979,548986089,complete subprocess wall; probe-free pricing is a separate arm
+counted,credential-service,proposal,32,75798167.0,69420995,99545126,complete subprocess wall; probe-free pricing is a separate arm
+counted,credential-service,adaptive,32,79039579.5,71034781,92625351,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-getgroups,native,128,36576684.0,35682104,53954331,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-getgroups,original,32,52172701.5,51105377,153030786,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-getgroups,proposal,32,17207463.0,15852553,32605956,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-getgroups,adaptive,32,17269019.5,15678939,19042534,complete subprocess wall; probe-free pricing is a separate arm
+native-before,credential-service,native,128,90441496.5,48963941,283850045,complete subprocess wall; probe-free pricing is a separate arm
+native-before,credential-service,original,32,94459935.0,87923002,105780513,complete subprocess wall; probe-free pricing is a separate arm
+native-before,credential-service,proposal,32,89867359.5,75445389,103092504,complete subprocess wall; probe-free pricing is a separate arm
+native-before,credential-service,adaptive,32,92503732.5,83791322,151262747,complete subprocess wall; probe-free pricing is a separate arm
+native-before,ordinary-getgroups,native,128,35980197.0,35363113,63283843,complete subprocess wall; probe-free pricing is a separate arm
+native-before,ordinary-getgroups,original,32,36058153.5,35528197,36846805,complete subprocess wall; probe-free pricing is a separate arm
+native-before,ordinary-getgroups,proposal,32,36496557.5,35472675,58188262,complete subprocess wall; probe-free pricing is a separate arm
+native-before,ordinary-getgroups,adaptive,32,35710675.5,35304032,60402940,complete subprocess wall; probe-free pricing is a separate arm
+priced,credential-service,native,128,90245851.5,48361019,104036034,complete subprocess wall; probe-free pricing is a separate arm
+priced,credential-service,original,32,103925536.0,88495494,115937585,complete subprocess wall; probe-free pricing is a separate arm
+priced,credential-service,proposal,32,80045178.0,67403312,91937349,complete subprocess wall; probe-free pricing is a separate arm
+priced,credential-service,adaptive,32,87178340.5,68781808,120944828,complete subprocess wall; probe-free pricing is a separate arm
+priced,ordinary-getgroups,native,128,36500118.5,35631892,42981639,complete subprocess wall; probe-free pricing is a separate arm
+priced,ordinary-getgroups,original,32,52418199.0,50934957,53781739,complete subprocess wall; probe-free pricing is a separate arm
+priced,ordinary-getgroups,proposal,32,16468716.5,15843305,47132636,complete subprocess wall; probe-free pricing is a separate arm
+priced,ordinary-getgroups,adaptive,32,17177419.5,16160740,19670816,complete subprocess wall; probe-free pricing is a separate arm

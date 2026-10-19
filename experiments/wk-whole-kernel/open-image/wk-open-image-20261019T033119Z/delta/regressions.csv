@@ -54,3 +54,7 @@ __bpf_trace_dma_alloc_sgt,own,0,0,other: # is not a scalar,57,P/V
 __bpf_trace_dma_alloc_sgt,complete,0,0,other: # is not a scalar,57,P/V
 hrtimers_resume_local,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
 hrtimers_resume_local,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+__bpf_trace_xdp_redirect_template,own,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+__bpf_trace_xdp_redirect_template,complete,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,9,V
+__bpf_trace_xdp_devmap_xmit,own,0,0,other: # is not a scalar,48,P/V
+__bpf_trace_xdp_devmap_xmit,complete,0,0,other: # is not a scalar,48,P/V

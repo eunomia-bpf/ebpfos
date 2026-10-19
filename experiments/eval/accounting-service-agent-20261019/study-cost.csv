@@ -1,0 +1,2 @@
+host_preparation_ns,all_guest_rounds_ns,total_measured_lower_bound_ns,clock,scope
+1994864157494,1598141691642,3593005849136,CLOCK_MONOTONIC,current measured prep/all actual control+priced guest rounds;prior RT source work andouter VM/transport excluded;not per-trial charge

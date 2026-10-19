@@ -59,6 +59,7 @@ experiments/p-asm-files/pointer-transport-entry-20261019/live/functions.csv,link
 experiments/p-asm-files/pointer-transport-entry-20261019/outcomes.csv,linked,1,1,,
 experiments/p-asm-files/rcu-call-composition-20261017/scheduler-links.csv,linked_together,9,9,,
 experiments/p-asm-files/rcu-field-duty-20261019/before-live/functions.csv,linked,4,4,,
+experiments/p-asm-files/rcu-field-duty-20261019/live/functions.csv,linked,5,5,,
 experiments/p-asm-files/record-registers-20261018/entry-outcomes.csv,linked,4,4,,
 experiments/p-asm-files/record-registers-20261018/live/functions.csv,linked,4,4,,
 experiments/p-asm-files/record-results-20261018/live/functions.csv,linked,18,18,,

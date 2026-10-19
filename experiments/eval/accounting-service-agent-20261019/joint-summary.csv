@@ -1,0 +1,10 @@
+boot,metric,matched_pairs,proposal_over_native,proposal_over_original,proposal_over_adaptive,scope
+counted,primary_ns,32,0.9154024092913655,0.7542954148360599,0.9845484281097923,probe-free priced copies separate fromcounted/native shams;fixed alternative retained
+counted,native_peer_ns,32,1.050366034438294,0.9370047395610926,0.9948894837268643,probe-free priced copies separate fromcounted/native shams;fixed alternative retained
+counted,joint_ns,32,1.0438301929952167,0.8774033997620725,0.9946908737107072,probe-free priced copies separate fromcounted/native shams;fixed alternative retained
+native-before,primary_ns,32,1.1484452221379864,0.9544212017649828,0.9543514472478904,probe-free priced copies separate fromcounted/native shams;fixed alternative retained
+native-before,native_peer_ns,32,1.114950336189911,0.9571416839770631,0.9614183605164877,probe-free priced copies separate fromcounted/native shams;fixed alternative retained
+native-before,joint_ns,32,1.1328933878393697,0.957589974053889,0.9587069564626209,probe-free priced copies separate fromcounted/native shams;fixed alternative retained
+priced,primary_ns,32,0.9669587547545933,0.7717476085577573,0.8945301665411088,probe-free priced copies separate fromcounted/native shams;fixed alternative retained
+priced,native_peer_ns,32,1.0834992338856178,0.9710792238449231,0.9369498229806175,probe-free priced copies separate fromcounted/native shams;fixed alternative retained
+priced,joint_ns,32,1.0882094058821585,0.8905777126674896,0.9267818733141193,probe-free priced copies separate fromcounted/native shams;fixed alternative retained
