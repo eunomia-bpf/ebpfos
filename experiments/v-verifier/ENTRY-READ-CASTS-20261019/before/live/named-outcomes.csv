@@ -1,0 +1,78 @@
+command,function,reason,stage,errno,applied,candidate,preparation_reason,preparation_stage
+0,__bitmap_and,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,__bitmap_andnot,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,__bitmap_or,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,__bitmap_complement,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,__bitmap_replace,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,__bitmap_weighted_or,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,__bitmap_xor,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,__bitmap_weighted_xor,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,__ioread64_hi_lo,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,should_flush_tlb,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+0,__ioread64_lo_hi,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,__ioread64be_hi_lo,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,__ioread64be_lo_hi,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,__lapic_timer_propagate_broadcast,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+0,_aggregate_choices,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+0,_remove_hidden_choices,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+0,array_map_gen_lookup,not_verified_current_image,program_load,-13,False,0,,
+0,array_of_map_gen_lookup,not_verified_current_image,program_load,-13,False,0,,
+0,detect_insn_reg_usage,not_verified_current_image,program_load,-22,False,0,,
+0,devm_input_device_match,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+0,devm_ioport_map_match,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,devm_ioremap_match,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,devm_irq_match,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+0,devm_region_match,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+0,dmam_match,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+0,ioread16,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,ioread16be,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,ioread32,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,ioread32be,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,ioread8,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,ncpus_cmp_func,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,kernfs_encode_fh,not_verified_current_image,program_load,-13,False,0,,
+0,nsfs_encode_fh,not_verified_current_image,program_load,-13,False,0,,
+0,pidfs_encode_fh,not_verified_current_image,program_load,-13,False,0,,
+0,rhashtable_jhash2,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+0,rb_wait_once,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+0,wait_pipe_cond,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+0,__wait_on_bit,not_verified_current_image,catalog,-2,False,0,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in __wait_on_bit: i32 (ptr, i32) line=52
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""field_memory_operations"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":4,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",types
+0,irq_finalize_oneshot,not_verified_current_image,catalog,-2,False,0,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in irq_finalize_oneshot: void (ptr) line=153
+unresolved indirect call in irq_finalize_oneshot: void (ptr) line=159
+unresolved indirect call in irq_finalize_oneshot: void (ptr) line=159
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""field_memory_operations"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",types
+0,proc_int_k2u_conv_kop,not_verified_current_image,catalog,-2,False,0,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in proc_int_k2u_conv_kop: i64 (i64) line=481
+unresolved indirect call in proc_int_k2u_conv_kop: i64 (i64) line=484
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":3,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":3,""field_memory_operations"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",types
+0,proc_int_u2k_conv_uop,not_verified_current_image,catalog,-2,False,0,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in proc_int_u2k_conv_uop: i64 (i64) line=504
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":3,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":1,""field_memory_operations"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",types
+0,proc_uint_u2k_conv_uop,not_verified_current_image,catalog,-2,False,0,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in proc_uint_u2k_conv_uop: i64 (i64) line=373
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":1,""field_memory_operations"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",types
+0,percpu_array_map_gen_lookup,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'bpf_jit_supports_percpu_insn' [14] section: -2,admission
+1,array_map_gen_lookup,not_owned,selection,0,False,0,,
+1,array_of_map_gen_lookup,not_owned,selection,0,False,0,,
+1,detect_insn_reg_usage,not_owned,selection,0,False,0,,
+1,kernfs_encode_fh,not_owned,selection,0,False,0,,
+1,nsfs_encode_fh,not_owned,selection,0,False,0,,
+1,pidfs_encode_fh,not_owned,selection,0,False,0,,

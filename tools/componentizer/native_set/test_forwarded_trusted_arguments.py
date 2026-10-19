@@ -172,6 +172,9 @@ long erased_scalar(void *p) { return scalar_consume(p); }
 '''.replace('__attribute__((noinline)) long outer','long inner(struct item *p);\n__attribute__((noinline)) long outer').replace('__attribute__((noinline)) long nullable_outer','long nullable_inner(struct item *p);\n__attribute__((noinline)) long nullable_outer')
 SOURCE+=r'''
 long source_cast_read(void *p) { struct item *object=p; return p ? object->value : 7; }
+long source_cast_compare(void *p,void *q) { struct item *a=p,*b=q; return p && q ? a->next==b->next : 7; }
+long source_cast_volatile(void *p) { struct item *object=p; return p ? *(volatile long *)&object->value : 7; }
+long source_cast_chain(void *p) { struct item *object=p; return p && object->next ? object->next->value : 7; }
 long source_cast_write(void *p,long n) { struct item *object=p; if(!p)return 7;object->value=n;return object->value; }
 static __attribute__((always_inline)) inline long source_cast_inline_read(void *p) { struct item *object=p;return p ? object->value : 7; }
 long source_cast_inline(void *p) { return source_cast_inline_read(p); }
@@ -274,7 +277,10 @@ def main():
  run('object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'types.bc','-o',a.out/'program.o'])
  types=btf_types(a.out/'program.o');names={i:x['name'] for i,x in types.items() if x['kind']==12};tags={(names.get(x['target']),x['name'],struct.unpack('<i',x['payload'])[0]) for x in types.values() if x['kind']==17}
  positive={'source_guarded_caller','source_closed','direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'};negative={'scalar_guarded_caller','scalar_closed','optimization_nonnull','load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_bad_offset','displaced_past','displaced_dynamic','displaced_negative','displaced_conditional','union_member','conditional_read','unguarded_member_read','guarded_value_escape','guarded_user_void_input'}
- positive.update({'source_cast_read','source_cast_write','source_cast_inline','source_cast_loaded','source_cast_forward'})
+ positive.update({'source_cast_write','source_cast_loaded','source_cast_forward'})
+ # A closed read graph needs the existing checked read ABI, not an incoming
+ # trusted allocation. Actual native consumers and writes above still do.
+ negative.update({'source_cast_read','source_cast_inline','source_cast_compare','source_cast_volatile','source_cast_chain'})
  negative.update({'source_cast_const','source_cast_explicit','source_cast_scalar','source_cast_shift','source_cast_reload','source_cast_user'})
  positive.update({'nonnull_object','nonnull_embedded','nonnull_conditional','nonnull_nullable','late_write_conditional'})
  positive.add('guarded_displaced_compare')
@@ -334,7 +340,7 @@ def main():
  nullable.update({'erased_cast_read','erased_cast_guarded','erased_cast_inline'})
  nullable.update({'erased_direct','erased_guarded','erased_inner','erased_outer'})
  nullable.update({'direct','inner','outer','guard_too_late','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member'})
- nullable.update({'source_cast_read','source_cast_write','source_cast_inline','source_cast_loaded','source_cast_forward'})
+ nullable.update({'source_cast_write','source_cast_loaded','source_cast_forward'})
  nullable.update({'scalar_union_forward','scalar_union_alias_forward','delayed_read','delayed_inferred','late_write_conditional'})
  nullable.add('guarded_displaced_compare')
  nullable.update({'compiled_direct','compiled_member','inferred_lock_owner','conditional_lock_owner','nominal_scalar_late','nominal_scalar_conditional'})

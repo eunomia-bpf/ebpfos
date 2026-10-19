@@ -1,0 +1,13 @@
+# Closed read graphs at native entries
+
+| Rule | Functions newly admitted / linked | Differential test |
+| --- | --- | --- |
+| Check the complete read graph before inferring trust from a local `void *` cast | Advanced 8, body admitted 0, newly linked 6, lost 0; frozen linked union 3701→3707 | `should_flush_tlb`: 2,052 compiled calls; two active workload windows equal separate native; 30 entry-byte checks |
+
+The [43-function cohort](scope.csv) contains every remaining historical call-argument/memory runtime refusal in WK’s link-gap table (36+7). Both arms compile 38 and completely admit 37. Eight changed objects receive fresh KVM checks; 30 unchanged ready objects reuse exact ELF+authority receipts. The initial baseline misses eight bitmap replies; shared scoped retries complete them. Five indirect-call compiler stops, one missing-import open failure and six live entry-verifier failures remain unchanged. Two changed wait callbacks advance to missing trace sites. [All outcomes and hashes](functions.csv). WK’s two existing V losses were already repaired by e562534e7; containing full-run acceptance remains pending.
+
+The rule reuses the existing closed-use proof. Reads remain checked and loaded addresses remain observed bits. Writes, atomics, escapes, native object consumers and stronger source contracts retain their obligations. All [133 host controls](controls.csv) pass. No kernel, per-CPU, budget or KOperation changes. [Per-function checks and code](checks-and-code.csv): generated NULL tests across the eight terminal modules increase 16→37, including helpers; root tests change 15→14. Scalar-tail checks appear in the separate total-root column. Instruction counts include the synthetic load driver; per-call cycles are unmeasured.
+
+Both arms use the shared source/named-batch/report pipeline at source pin 001825b400. Candidate bindings follow 6→0→6→0 with matching bytes. Each window performs 512 shared-mm permission changes with a remote reader, 16 blocking trace reads and 32 proc checks; all 49 assertions pass and all window bytes equal native. The other five linked bodies have no observed calls. The [union gain](after/headline.csv) is checked coverage across named cohorts, not simultaneous activation. Scheduler gain 0; hints remain paused.
+
+Raw: `results/v-entry-caller-inputs-20261019/`, with compressed manifests, guests, source IR, commands and controls. [Identities](identities.csv), dependency CSVs and [summary](summary.csv) retain key data. LLVM 18.1.3, BPF v4, canonical Linux 7.1.8 #6, 4 CPUs/4 GiB; canonical IR/BTF/images borrowed. Completed owned raw/build retirement follows pushed analysis and CSV readback.

@@ -1,0 +1,5 @@
+category,functions
+source:emit,31
+program_load:memory_bounds,6
+source:indirect_target_set,5
+source:missing_native_import,1

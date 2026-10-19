@@ -1,0 +1,7 @@
+function,version,slot,rc
+should_flush_tlb,1,0,0
+__lapic_timer_propagate_broadcast,1,2,0
+devm_input_device_match,1,3,0
+devm_irq_match,1,9,0
+devm_region_match,1,6,0
+dmam_match,1,8,0

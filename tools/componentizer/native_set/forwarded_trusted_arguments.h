@@ -3,6 +3,7 @@
 #include "../btf_image_types.h"
 #include "../btf_object_layout.h"
 #include "../idioms/object_writes.h"
+#include "../idioms/checked_pointer_reads.h"
 #include "call_witness.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
@@ -433,6 +434,14 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
       for(Argument &argument:function.args()) {
         if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
             !erasedObjectPointer(dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1])))continue;
+        // A source cast does not require trust when every resulting address
+        // stays in the existing closed read/representation graph. Keep that
+        // graph available to ordinary read outlining and address-word
+        // lowering; no loaded bits acquire a pointer capability. A native
+        // object consumer, write or escape fails this complete use proof and
+        // retains the checked nominal requirement below.
+        SmallVector<LoadInst *,8> reads;
+        if(ebpfos::chainReads(argument,function,reads,true,true))continue;
         std::set<unsigned> candidates;
         auto observe=[&](Value *value,DILocalVariable *variable,DIExpression *expression) {
           if(value!=&argument || variable->getArg() || expression->getNumElements())return;

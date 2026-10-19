@@ -1,0 +1,44 @@
+function,classification,stage,reason_class,batch,reason_extract,native_entry_status,native_obligations,currently_linked
+__bitmap_and,runtime_refusal,KVM_link,Caller passes invalid args into func#4 ('__bitmap_and.bounded.step'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+__bitmap_andnot,runtime_refusal,KVM_link,Caller passes invalid args into func#4 ('__bitmap_andnot.bounded.step'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+__bitmap_complement,runtime_refusal,KVM_link,Caller passes invalid args into func#4 ('__bitmap_complement.bounded.step'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+__bitmap_or,runtime_refusal,KVM_link,Caller passes invalid args into func#4 ('__bitmap_or.bounded.step'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+__bitmap_replace,runtime_refusal,KVM_link,Caller passes invalid args into func#4 ('__bitmap_replace.bounded.step'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+__bitmap_weighted_or,runtime_refusal,KVM_link,Caller passes invalid args into func#4 ('__bitmap_weighted_or.bounded.step'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+__bitmap_weighted_xor,runtime_refusal,KVM_link,Caller passes invalid args into func#4 ('__bitmap_weighted_xor.bounded.step'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+__bitmap_xor,runtime_refusal,KVM_link,Caller passes invalid args into func#4 ('__bitmap_xor.bounded.step'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+__wait_on_bit,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('__wait_on_bit'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+irq_finalize_oneshot,runtime_refusal,KVM_link,R1 invalid mem access 'scalar',batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+proc_int_k2u_conv_kop,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('proc_int_k2u_conv_kop'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+proc_int_u2k_conv_uop,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('proc_int_u2k_conv_uop'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+proc_uint_u2k_conv_uop,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('proc_uint_u2k_conv_uop'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+should_flush_tlb,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('should_flush_tlb'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+__ioread64_hi_lo,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('__ioread64_hi_lo'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+__ioread64_lo_hi,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('__ioread64_lo_hi'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+__ioread64be_hi_lo,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('__ioread64be_hi_lo'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+__ioread64be_lo_hi,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('__ioread64be_lo_hi'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+__lapic_timer_propagate_broadcast,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('__lapic_timer_propagate_broadcast'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+_aggregate_choices,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('_aggregate_choices'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+_remove_hidden_choices,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('_remove_hidden_choices'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+array_map_gen_lookup,runtime_refusal,KVM_link,R6 min value is outside of the allowed memory range,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+array_of_map_gen_lookup,runtime_refusal,KVM_link,R6 min value is outside of the allowed memory range,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+detect_insn_reg_usage,runtime_refusal,KVM_link,Caller passes invalid args into func#4 ('detect_insn_reg_usage.bounded.step'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+devm_input_device_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_input_device_match'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+devm_ioport_map_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_ioport_map_match'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+devm_ioremap_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_ioremap_match'),reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+devm_irq_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_irq_match'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+devm_region_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_region_match'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+dmam_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('dmam_match'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+ioread16,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('ioread16'),reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0
+ioread16be,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('ioread16be'),reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0
+ioread32,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('ioread32'),reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0
+ioread32be,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('ioread32be'),reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0
+ioread8,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('ioread8'),reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0
+kernfs_encode_fh,runtime_refusal,KVM_link,R6 min value is outside of the allowed memory range,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
+ncpus_cmp_func,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('ncpus_cmp_func'),reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0
+nsfs_encode_fh,runtime_refusal,KVM_link,R6 min value is outside of the allowed memory range,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
+percpu_array_map_gen_lookup,runtime_refusal,KVM_link,R6 min value is outside of the allowed memory range,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
+pidfs_encode_fh,runtime_refusal,KVM_link,R6 min value is outside of the allowed memory range,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
+rb_wait_once,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('rb_wait_once'),reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0
+rhashtable_jhash2,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('rhashtable_jhash2'),reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0
+wait_pipe_cond,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('wait_pipe_cond'),reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,0
