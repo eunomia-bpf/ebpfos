@@ -1,0 +1,6 @@
+path,bytes,sha256
+.build/p-native-permissions-20261019/binding-followup/receipts.tar.gz,49753046,4e8717d286712abbb4e58a0c90097260fd43090ce396bd0e055758265ecce496
+.build/p-native-permissions-20261019/binding-followup/image-build/image/vmlinux,71458048,2558423ae67b00a90f754165dd1b1cd60210b1c721158417f976bb0031908330
+.build/p-native-permissions-20261019/binding-followup/image-build/image/arch/x86/boot/bzImage,3032064,c46dd20557f8d9b3c5bc0b8a852dc4c6c0f1e1f158a793587b3f404a0fc3493f
+.build/p-native-permissions-20261019/binding-followup/guarded-compiler/null-checks.so,392608,44610378396648255e2faa459ea5700d0cd287c9be1a10c06579f44fafbb9320
+.build/p-native-permissions-20261019/binding-followup/retirement-details.csv.gz,178616,7fb1b2bfaf276bb6021f849878e83bc50ae5d04d50eb6158011d655d855efbf4
