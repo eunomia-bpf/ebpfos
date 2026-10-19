@@ -65,3 +65,10 @@ products,including the baseline provider-wave products after5832e74c8 is
 confirmed pushed. Keep both RT roots below3GiB,the current active build and
 native image,and raw inputs/extracts used by the comparison.
 [Build retirement](source-interfaces-20261019-01-data/build-retirement.csv).
+
+After the [manifest/provider replay](manifest-providers-20261019-01-analysis.md)
+is pushed,its predecessor build andconsumed raw pipeline/runtime products retire.
+The original manifest,complete verdicts,source selection/provider requests and
+summary remain active comparison inputs. Committed extracts retain this
+historical run;its full raw-output extraction is no longer available. Actual
+callback metadata diagnostic inputs are copied to the new run before retirement.

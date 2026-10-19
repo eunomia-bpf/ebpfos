@@ -87,3 +87,13 @@ report-batch reader generates these key CSVs below1MB each. Disk: two RT roots
 remain below3GiB; this step's raw is retained until analysis/extract publication.
 The previous26 duplicate extracts/24,949,567 logical bytes were retired after
 pushed1262baf89; no foreign raw or build tree is removed.
+
+After1e2e60f44 andthe predecessor analysis are confirmed pushed, retire
+2771 inactive owned build/raw files/87,203,166 logical bytes
+from the predecessor source-interfaces work. Keep its manifest, complete verdicts,
+source selection/provider requests andsummary, plus the current76-row build/raw.
+The actual callback caller/provider IR andoriginal callback definition remain
+compressed in this run's metadata-diagnostic/ for the next compiler repair.
+Earlier full raw-output extraction is now historical;its committed analysis/CSVs
+remain. [Retirement](manifest-providers-20261019-01-data/retirement.csv);full inventory
+is raw retirement.json.gz. Two RT roots remain below3GiB.
