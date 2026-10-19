@@ -1,0 +1,13 @@
+reason,functions,scope
+native-entry: emitted_native_contract_argument_0,41,"current join of frozen1735 offer gap,before this U batch"
+outside_live_core_text,10,"current join of frozen1735 offer gap,before this U batch"
+replacement requires a scalar or void result,8,"current join of frozen1735 offer gap,before this U batch"
+no_entry_trace_site,6,"current join of frozen1735 offer gap,before this U batch"
+emit: poison_control,3,"current join of frozen1735 offer gap,before this U batch"
+native_symbol,3,"current join of frozen1735 offer gap,before this U batch"
+emit: native_register_limit,2,"current join of frozen1735 offer gap,before this U batch"
+Attaching tracing programs to function 'migrate_enable' is rejected.,1,"current join of frozen1735 offer gap,before this U batch"
+Attaching tracing programs to function 'migrate_disable' is rejected.,1,"current join of frozen1735 offer gap,before this U batch"
+native-entry: emitted_native_contract_argument_2,1,"current join of frozen1735 offer gap,before this U batch"
+emit: physical_result_register,1,"current join of frozen1735 offer gap,before this U batch"
+Caller passes invalid args into func#1 ('__wait_on_bit'),1,"current join of frozen1735 offer gap,before this U batch"

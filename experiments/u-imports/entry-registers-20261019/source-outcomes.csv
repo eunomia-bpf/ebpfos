@@ -1,0 +1,152 @@
+function,module,source,compiled,own_body,complete,stage,diagnostic,entry,entry_stage,entry_reason
+__bpf_trace_vector_mod,arch/x86/kernel,/workspaces/repository/kernel/arch/x86/kernel/irq.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/arch/x86/include/asm/trace/irq_vectors.h:151:1: in function __bpf_trace_vector_mod void (ptr, i32, i32, i32, ptr): 0x5c2e311bef70: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/arch/x86/include/asm/trace/irq_vectors.h:151:1 too many arguments
+
+bpf_natural_spills __bpf_trace_vector_mod slots=2
+",native,codegen,"/workspaces/repository/kernel/arch/x86/include/asm/trace/irq_vectors.h:151:1: in function __bpf_trace_vector_mod void (ptr, i32, i32, i32, ptr): 0x5c2e311bef70: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/arch/x86/include/asm/trace/irq_vectors.h:151:1 too many arguments
+
+bpf_natural_spills __bpf_trace_vector_mod slots=2"
+__bpf_trace_sched_compute_energy_tp,kernel/sched,/workspaces/repository/kernel/kernel/sched/core.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/sched.h:877:1: in function __bpf_trace_sched_compute_energy_tp void (ptr, i32, i64, i64, ptr): 0x57a32283f900: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/sched.h:877:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/sched.h:877:1: in function __bpf_trace_sched_compute_energy_tp void (ptr, i32, i64, i64, ptr): 0x57a32283f900: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/sched.h:877:1 too many arguments"
+__probestub_sched_compute_energy_tp,kernel/sched,/workspaces/repository/kernel/kernel/sched/core.c,True,admitted,admitted,ready,,emitted,,
+__bpf_trace_task_prctl_unknown,kernel,/workspaces/repository/kernel/kernel/fork.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/task.h:69:1: in function __bpf_trace_task_prctl_unknown void (ptr, i32, i64, i64, ptr): 0x5c0f913f23d0: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/task.h:69:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/task.h:69:1: in function __bpf_trace_task_prctl_unknown void (ptr, i32, i64, i64, ptr): 0x5c0f913f23d0: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/task.h:69:1 too many arguments"
+proc_uint_conv,kernel,/workspaces/repository/kernel/kernel/sysctl.c,False,not_compiled,,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in proc_uint_conv: i32 (ptr, ptr) line=420
+unresolved indirect call in proc_uint_conv: i32 (ptr, ptr) line=428
+unresolved indirect call in proc_uint_conv: i32 (ptr, ptr) line=438
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+",native,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in proc_uint_conv: i32 (ptr, ptr) line=420
+unresolved indirect call in proc_uint_conv: i32 (ptr, ptr) line=428
+unresolved indirect call in proc_uint_conv: i32 (ptr, ptr) line=438
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+__bpf_trace_cpuhp_multi_enter,kernel,/workspaces/repository/kernel/kernel/cpu.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/cpuhp.h:37:1: in function __bpf_trace_cpuhp_multi_enter void (ptr, i32, i32, i32, ptr): 0x6115e92cf670: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/cpuhp.h:37:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/cpuhp.h:37:1: in function __bpf_trace_cpuhp_multi_enter void (ptr, i32, i32, i32, ptr): 0x6115e92cf670: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/cpuhp.h:37:1 too many arguments"
+proc_int_conv,kernel,/workspaces/repository/kernel/kernel/sysctl.c,False,not_compiled,,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in proc_int_conv: i32 (ptr, ptr, ptr) line=524
+unresolved indirect call in proc_int_conv: i32 (ptr, ptr, ptr) line=531
+unresolved indirect call in proc_int_conv: i32 (ptr, ptr, ptr) line=539
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":1,""unused_pointer_operands"":0,""user_address_copies"":0}
+",native,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in proc_int_conv: i32 (ptr, ptr, ptr) line=524
+unresolved indirect call in proc_int_conv: i32 (ptr, ptr, ptr) line=531
+unresolved indirect call in proc_int_conv: i32 (ptr, ptr, ptr) line=539
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":1,""unused_pointer_operands"":0,""user_address_copies"":0}"
+__bpf_trace_signal_generate,kernel,/workspaces/repository/kernel/kernel/signal.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/signal.h:50:1: in function __bpf_trace_signal_generate void (ptr, i32, i32, i32, ptr): 0x62d7bbb892f0: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/signal.h:50:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/signal.h:50:1: in function __bpf_trace_signal_generate void (ptr, i32, i32, i32, ptr): 0x62d7bbb892f0: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/signal.h:50:1 too many arguments"
+__probestub_signal_generate,kernel,/workspaces/repository/kernel/kernel/signal.c,True,admitted,admitted,ready,,emitted,,
+irq_domain_xlate_onetwocell,kernel/irq,/workspaces/repository/kernel/kernel/irq/irqdomain.c,True,admitted,admitted,ready,,native,emit,emit: 1
+__bpf_trace_dma_unmap_sg,kernel/dma,/workspaces/repository/kernel/kernel/dma/mapping.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:375:1: in function __bpf_trace_dma_unmap_sg void (ptr, i32, i32, i64, ptr): 0x6156404f5cf0: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/dma.h:375:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:375:1: in function __bpf_trace_dma_unmap_sg void (ptr, i32, i32, i64, ptr): 0x6156404f5cf0: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/dma.h:375:1 too many arguments"
+irq_domain_xlate_onecell,kernel/irq,/workspaces/repository/kernel/kernel/irq/irqdomain.c,True,admitted,admitted,ready,,native,emit,emit: 1
+__bpf_trace_dma_unmap,kernel/dma,/workspaces/repository/kernel/kernel/dma/mapping.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:80:1: in function __bpf_trace_dma_unmap void (ptr, i64, i64, i32, ptr): 0x6234f74bc4f0: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/dma.h:80:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:80:1: in function __bpf_trace_dma_unmap void (ptr, i64, i64, i32, ptr): 0x6234f74bc4f0: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/dma.h:80:1 too many arguments"
+__bpf_trace_dma_map_sg_err,kernel/dma,/workspaces/repository/kernel/kernel/dma/mapping.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:340:1: in function __bpf_trace_dma_map_sg_err void (ptr, i32, i32, i32, ptr): 0x57d2feeb1270: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/dma.h:340:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:340:1: in function __bpf_trace_dma_map_sg_err void (ptr, i32, i32, i32, ptr): 0x57d2feeb1270: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/dma.h:340:1 too many arguments"
+__bpf_trace_dma_map_sg,kernel/dma,/workspaces/repository/kernel/kernel/dma/mapping.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:283:1: in function __bpf_trace_dma_map_sg void (ptr, i32, i32, i32, ptr): 0x5f2cea480250: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/dma.h:283:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:283:1: in function __bpf_trace_dma_map_sg void (ptr, i32, i32, i32, ptr): 0x5f2cea480250: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/dma.h:283:1 too many arguments"
+__bpf_trace_dma_map,kernel/dma,/workspaces/repository/kernel/kernel/dma/mapping.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:40:1: in function __bpf_trace_dma_map void (ptr, i64, i64, i64, ptr): 0x5ec782163de0: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/dma.h:40:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:40:1: in function __bpf_trace_dma_map void (ptr, i64, i64, i64, ptr): 0x5ec782163de0: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/dma.h:40:1 too many arguments"
+__bpf_trace_dma_free_class,kernel/dma,/workspaces/repository/kernel/kernel/dma/mapping.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:205:1: in function __bpf_trace_dma_free_class void (ptr, i64, i64, i32, ptr): 0x5c59dd191350: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/dma.h:205:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:205:1: in function __bpf_trace_dma_free_class void (ptr, i64, i64, i32, ptr): 0x5c59dd191350: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/dma.h:205:1 too many arguments"
+__bpf_trace_dma_alloc_class,kernel/dma,/workspaces/repository/kernel/kernel/dma/mapping.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:117:1: in function __bpf_trace_dma_alloc_class void (ptr, i64, i64, i32, ptr): 0x5f348b04dcc0: i64 = GlobalAddress<ptr @bpf_trace_run7> 0, /workspaces/repository/kernel/include/trace/events/dma.h:117:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:117:1: in function __bpf_trace_dma_alloc_class void (ptr, i64, i64, i32, ptr): 0x5f348b04dcc0: i64 = GlobalAddress<ptr @bpf_trace_run7> 0, /workspaces/repository/kernel/include/trace/events/dma.h:117:1 too many arguments"
+__bpf_trace_dma_alloc_sgt,kernel/dma,/workspaces/repository/kernel/kernel/dma/mapping.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:164:1: in function __bpf_trace_dma_alloc_sgt void (ptr, i64, i32, i32, ptr): 0x558b0db14be0: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/dma.h:164:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/dma.h:164:1: in function __bpf_trace_dma_alloc_sgt void (ptr, i64, i32, i32, ptr): 0x558b0db14be0: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/dma.h:164:1 too many arguments"
+__bpf_trace_pstate_sample,kernel/trace,/workspaces/repository/kernel/kernel/trace/power-traces.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/power.h:104:1: in function __bpf_trace_pstate_sample void (ptr, i32, i32, i32, ptr): 0x647395c0b750: i64 = GlobalAddress<ptr @bpf_trace_run9> 0, /workspaces/repository/kernel/include/trace/events/power.h:104:1 too many arguments
+
+bpf_natural_spills __bpf_trace_pstate_sample slots=2
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/power.h:104:1: in function __bpf_trace_pstate_sample void (ptr, i32, i32, i32, ptr): 0x647395c0b750: i64 = GlobalAddress<ptr @bpf_trace_run9> 0, /workspaces/repository/kernel/include/trace/events/power.h:104:1 too many arguments
+
+bpf_natural_spills __bpf_trace_pstate_sample slots=2"
+mktime64,kernel/time,/workspaces/repository/kernel/kernel/time/time.c,True,admitted,admitted,ready,,native,emit,emit: 1
+__probestub_pstate_sample,kernel/trace,/workspaces/repository/kernel/kernel/trace/power-traces.c,True,admitted,admitted,ready,,native,emit,native-entry: no_entry_trace_site
+__probestub_xdp_redirect_err,kernel/bpf,/workspaces/repository/kernel/kernel/bpf/core.c,True,admitted,admitted,ready,,emitted,,
+__probestub_xdp_redirect,kernel/bpf,/workspaces/repository/kernel/kernel/bpf/core.c,True,admitted,admitted,ready,,emitted,,
+__probestub_xdp_devmap_xmit,kernel/bpf,/workspaces/repository/kernel/kernel/bpf/core.c,True,admitted,admitted,ready,,emitted,,
+__bpf_trace_xdp_cpumap_kthread,kernel/bpf,/workspaces/repository/kernel/kernel/bpf/core.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/xdp.h:172:1: in function __bpf_trace_xdp_cpumap_kthread void (ptr, i32, i32, i32, ptr): 0x5703ec4d5780: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/xdp.h:172:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/xdp.h:172:1: in function __bpf_trace_xdp_cpumap_kthread void (ptr, i32, i32, i32, ptr): 0x5703ec4d5780: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/xdp.h:172:1 too many arguments"
+__bpf_trace_xdp_redirect_template,kernel/bpf,/workspaces/repository/kernel/kernel/bpf/core.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/xdp.h:90:1: in function __bpf_trace_xdp_redirect_template void (ptr, i32, i32, i32, ptr): 0x644f8aee0250: i64 = GlobalAddress<ptr @bpf_trace_run7> 0, /workspaces/repository/kernel/include/trace/events/xdp.h:90:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/xdp.h:90:1: in function __bpf_trace_xdp_redirect_template void (ptr, i32, i32, i32, ptr): 0x644f8aee0250: i64 = GlobalAddress<ptr @bpf_trace_run7> 0, /workspaces/repository/kernel/include/trace/events/xdp.h:90:1 too many arguments"
+__bpf_trace_xdp_devmap_xmit,kernel/bpf,/workspaces/repository/kernel/kernel/bpf/core.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/xdp.h:250:1: in function __bpf_trace_xdp_devmap_xmit void (ptr, i32, i32, i32, ptr): 0x60e5edd70d90: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/xdp.h:250:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/xdp.h:250:1: in function __bpf_trace_xdp_devmap_xmit void (ptr, i32, i32, i32, ptr): 0x60e5edd70d90: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/xdp.h:250:1 too many arguments"
+bpf_adj_delta_to_imm,kernel/bpf,/workspaces/repository/kernel/kernel/bpf/core.c,True,admitted,admitted,ready,,native,emit,emit: 1
+__bpf_trace_reclaim_retry_zone,mm,/workspaces/repository/kernel/mm/oom_kill.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/oom.h:34:1: in function __bpf_trace_reclaim_retry_zone void (ptr, i32, i64, i64, ptr): 0x5ef64e987990: i64 = GlobalAddress<ptr @bpf_trace_run7> 0, /workspaces/repository/kernel/include/trace/events/oom.h:34:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/oom.h:34:1: in function __bpf_trace_reclaim_retry_zone void (ptr, i32, i64, i64, ptr): 0x5ef64e987990: i64 = GlobalAddress<ptr @bpf_trace_run7> 0, /workspaces/repository/kernel/include/trace/events/oom.h:34:1 too many arguments"
+__bpf_trace_mm_vmscan_lru_shrink_inactive,mm,/workspaces/repository/kernel/mm/vmscan.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/vmscan.h:425:1: in function __bpf_trace_mm_vmscan_lru_shrink_inactive void (ptr, i32, i64, i64, ptr): 0x6244ea8ce4e0: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/vmscan.h:425:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/vmscan.h:425:1: in function __bpf_trace_mm_vmscan_lru_shrink_inactive void (ptr, i32, i64, i64, ptr): 0x6244ea8ce4e0: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/vmscan.h:425:1 too many arguments"
+bpf_link_init_sleepable,kernel/bpf,/workspaces/repository/kernel/kernel/bpf/syscall.c,True,admitted,admitted,ready,,native,emit,emit: 1
+__bpf_trace_mm_vmscan_lru_shrink_active,mm,/workspaces/repository/kernel/mm/vmscan.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/vmscan.h:476:1: in function __bpf_trace_mm_vmscan_lru_shrink_active void (ptr, i32, i64, i64, ptr): 0x55902e1949e0: i64 = GlobalAddress<ptr @bpf_trace_run7> 0, /workspaces/repository/kernel/include/trace/events/vmscan.h:476:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/vmscan.h:476:1: in function __bpf_trace_mm_vmscan_lru_shrink_active void (ptr, i32, i64, i64, ptr): 0x55902e1949e0: i64 = GlobalAddress<ptr @bpf_trace_run7> 0, /workspaces/repository/kernel/include/trace/events/vmscan.h:476:1 too many arguments"
+__bpf_trace_mm_vmscan_lru_isolate,mm,/workspaces/repository/kernel/mm/vmscan.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/vmscan.h:312:1: in function __bpf_trace_mm_vmscan_lru_isolate void (ptr, i32, i32, i64, ptr): 0x56b0282138c0: i64 = GlobalAddress<ptr @bpf_trace_run7> 0, /workspaces/repository/kernel/include/trace/events/vmscan.h:312:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/vmscan.h:312:1: in function __bpf_trace_mm_vmscan_lru_isolate void (ptr, i32, i32, i64, ptr): 0x56b0282138c0: i64 = GlobalAddress<ptr @bpf_trace_run7> 0, /workspaces/repository/kernel/include/trace/events/vmscan.h:312:1 too many arguments"
+__bpf_trace_mm_page_alloc_extfrag,mm,/workspaces/repository/kernel/mm/slab_common.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/kmem.h:269:1: in function __bpf_trace_mm_page_alloc_extfrag void (ptr, i32, i32, i32, ptr): 0x5e32563d8450: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/kmem.h:269:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/kmem.h:269:1: in function __bpf_trace_mm_page_alloc_extfrag void (ptr, i32, i32, i32, ptr): 0x5e32563d8450: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/kmem.h:269:1 too many arguments"
+__bpf_trace_kmalloc,mm,/workspaces/repository/kernel/mm/slab_common.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/kmem.h:57:1: in function __bpf_trace_kmalloc void (ptr, i64, i64, i64, ptr): 0x6375dc2fb590: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/kmem.h:57:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/kmem.h:57:1: in function __bpf_trace_kmalloc void (ptr, i64, i64, i64, ptr): 0x6375dc2fb590: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/kmem.h:57:1 too many arguments"
+__bpf_trace_kmem_cache_alloc,mm,/workspaces/repository/kernel/mm/slab_common.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/kmem.h:12:1: in function __bpf_trace_kmem_cache_alloc void (ptr, i64, i32, i32, ptr): 0x5a7c96a4d650: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/kmem.h:12:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/kmem.h:12:1: in function __bpf_trace_kmem_cache_alloc void (ptr, i64, i32, i32, ptr): 0x5a7c96a4d650: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/kmem.h:12:1 too many arguments"
+__bpf_trace_mm_migrate_pages,mm,/workspaces/repository/kernel/mm/rmap.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/migrate.h:49:1: in function __bpf_trace_mm_migrate_pages void (ptr, i64, i64, i64, ptr): 0x60fc34f2b9d0: i64 = GlobalAddress<ptr @bpf_trace_run8> 0, /workspaces/repository/kernel/include/trace/events/migrate.h:49:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/migrate.h:49:1: in function __bpf_trace_mm_migrate_pages void (ptr, i64, i64, i64, ptr): 0x60fc34f2b9d0: i64 = GlobalAddress<ptr @bpf_trace_run8> 0, /workspaces/repository/kernel/include/trace/events/migrate.h:49:1 too many arguments"
+__bpf_trace_alloc_vmap_area,mm,/workspaces/repository/kernel/mm/vmalloc.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/vmalloc.h:23:1: in function __bpf_trace_alloc_vmap_area void (ptr, i64, i64, i64, ptr): 0x59436a42b2d0: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/vmalloc.h:23:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/vmalloc.h:23:1: in function __bpf_trace_alloc_vmap_area void (ptr, i64, i64, i64, ptr): 0x59436a42b2d0: i64 = GlobalAddress<ptr @bpf_trace_run6> 0, /workspaces/repository/kernel/include/trace/events/vmalloc.h:23:1 too many arguments"
+numa_migrate_check,mm,/workspaces/repository/kernel/mm/memory.c,True,admitted,admitted,ready,,native,emit,emit: 1
+bad_inode_rename2,fs,/workspaces/repository/kernel/fs/bad_inode.c,True,admitted,admitted,ready,,native,emit,emit: 1
+__zone_watermark_ok,mm,/workspaces/repository/kernel/mm/page_alloc.c,True,admitted,admitted,ready,,native,emit,emit: 1
+simple_write_begin,fs,/workspaces/repository/kernel/fs/libfs.c,True,rejected,verifier_failure,ready,Possibly NULL pointer passed to trusted arg4,native,admission,Possibly NULL pointer passed to trusted arg4
+__bpf_trace_balance_dirty_pages,fs,/workspaces/repository/kernel/fs/fs-writeback.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/writeback.h:656:1: in function __bpf_trace_balance_dirty_pages void (ptr, i64, i64, i64, ptr): 0x5bff64cbc710: i64 = GlobalAddress<ptr @bpf_trace_run8> 0, /workspaces/repository/kernel/include/trace/events/writeback.h:656:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/writeback.h:656:1: in function __bpf_trace_balance_dirty_pages void (ptr, i64, i64, i64, ptr): 0x5bff64cbc710: i64 = GlobalAddress<ptr @bpf_trace_run8> 0, /workspaces/repository/kernel/include/trace/events/writeback.h:656:1 too many arguments"
+__bpf_trace_cap_capable,security,/workspaces/repository/kernel/security/commoncap.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/include/trace/events/capability.h:26:1: in function __bpf_trace_cap_capable void (ptr, i32, i32, ptr): 0x5a7e5ec435e0: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/capability.h:26:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/include/trace/events/capability.h:26:1: in function __bpf_trace_cap_capable void (ptr, i32, i32, ptr): 0x5a7e5ec435e0: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/include/trace/events/capability.h:26:1 too many arguments"
+vgacon_build_attr,drivers/video/console,/workspaces/repository/kernel/drivers/video/console/vgacon.c,True,admitted,admitted,ready,,native,emit,emit: 1
+__bpf_trace_devres,drivers/base,/workspaces/repository/kernel/drivers/base/trace.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/drivers/base/trace.h:19:1: in function __bpf_trace_devres void (ptr, i64, ptr): 0x6329a2a985e0: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/drivers/base/trace.h:19:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/drivers/base/trace.h:19:1: in function __bpf_trace_devres void (ptr, i64, ptr): 0x6329a2a985e0: i64 = GlobalAddress<ptr @bpf_trace_run5> 0, /workspaces/repository/kernel/drivers/base/trace.h:19:1 too many arguments"
+n_null_read,drivers/tty,/workspaces/repository/kernel/drivers/tty/n_null.c,True,admitted,admitted,ready,,emitted,,
+__bpf_trace_amd_pstate_perf,drivers/cpufreq,/workspaces/repository/kernel/drivers/cpufreq/amd-pstate-trace.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/drivers/cpufreq/amd-pstate-trace.h:25:1: in function __bpf_trace_amd_pstate_perf void (ptr, i8, i8, i8, ptr): 0x5a30fee868e0: i64 = GlobalAddress<ptr @bpf_trace_run9> 0, /workspaces/repository/kernel/drivers/cpufreq/amd-pstate-trace.h:25:1 too many arguments
+
+",native,codegen,"/workspaces/repository/kernel/drivers/cpufreq/amd-pstate-trace.h:25:1: in function __bpf_trace_amd_pstate_perf void (ptr, i8, i8, i8, ptr): 0x5a30fee868e0: i64 = GlobalAddress<ptr @bpf_trace_run9> 0, /workspaces/repository/kernel/drivers/cpufreq/amd-pstate-trace.h:25:1 too many arguments"
+__bpf_trace_amd_pstate_epp_perf,drivers/cpufreq,/workspaces/repository/kernel/drivers/cpufreq/amd-pstate-trace.c,False,not_compiled,,codegen,"/workspaces/repository/kernel/drivers/cpufreq/amd-pstate-trace.h:86:1: in function __bpf_trace_amd_pstate_epp_perf void (ptr, i32, i8, i8, ptr): 0x559db68b82b0: i64 = GlobalAddress<ptr @bpf_trace_run7> 0, /workspaces/repository/kernel/drivers/cpufreq/amd-pstate-trace.h:86:1 too many arguments
+
+bpf_natural_spills __bpf_trace_amd_pstate_epp_perf slots=1
+",native,codegen,"/workspaces/repository/kernel/drivers/cpufreq/amd-pstate-trace.h:86:1: in function __bpf_trace_amd_pstate_epp_perf void (ptr, i32, i8, i8, ptr): 0x559db68b82b0: i64 = GlobalAddress<ptr @bpf_trace_run7> 0, /workspaces/repository/kernel/drivers/cpufreq/amd-pstate-trace.h:86:1 too many arguments
+
+bpf_natural_spills __bpf_trace_amd_pstate_epp_perf slots=1"

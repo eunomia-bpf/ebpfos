@@ -1,0 +1,5 @@
+role,path,bytes,sha256
+native image,/workspaces/repository/.build/p-native-permissions-20261019/variadic-bulk/binding-image-fixed/vmlinux,71455840,9c773d833a5862dc7d58a367137ec10733fcf6aaa79cb0b6ee4ba635bb106dce
+boot image,/workspaces/repository/.build/p-native-permissions-20261019/variadic-bulk/binding-image-fixed/arch/x86/boot/bzImage,3027968,b07a2f4c9a72cc2ccb29eb6de11832cc1411fbd26058a6b8cd9e9a24b04fe9e7
+native selector,/workspaces/repository/.build/u-entry-registers-20261019/native-set.def,1210433,707f4d6d14724222a195b5e6ed2d8303a7a9b39103211296d01214e3d2ab93f7
+before entry restoration,/workspaces/repository/.build/u-entry-registers-20261019/runtime-tools/register-entry,349128,07ff76610fb47bd87cc4662c606db48a11b3a3291d01c252bef74908387853b9
