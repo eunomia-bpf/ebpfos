@@ -1,0 +1,14 @@
+control,before_accept,after_accept,passed,scope
+ordinary equality,True,True,True,host diagnostic
+frozen integer equality,False,True,True,host diagnostic
+frozen pointer inequality,False,True,True,host diagnostic
+frozen cast chain,False,True,True,host diagnostic
+ordering refuses,False,False,True,host diagnostic
+arithmetic refuses,False,False,True,host diagnostic
+truncation refuses,False,False,True,host diagnostic
+read refuses,False,False,True,host diagnostic
+write refuses,False,False,True,host diagnostic
+escape refuses,False,False,True,host diagnostic
+call refuses,False,False,True,host diagnostic
+select refuses,False,False,True,host diagnostic
+narrow word refuses,False,False,True,host diagnostic

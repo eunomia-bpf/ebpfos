@@ -1,0 +1,15 @@
+role,path,sha256
+before proof,.build/p-native-permissions-20261019/entry-layout-bulk/opaque-probe/tools/componentizer/component_link/opaque_address.h,60d15575cb07d50e71d3a15dba04ee973bfd502facebdb1b61df1876477aa8c3
+after proof,.build/p-native-permissions-20261019/entry-layout-bulk/freeze/after-componentizer/component_link/opaque_address.h,40fd492ca7247665b777286f472f2439fad0e101ca4028cdca782915db15b107
+test source,tools/componentizer/component_link/test_opaque_identity.cpp,94874d6a009ead76c523d879ae30da980f0e4024c2557452324a2c3fd4221ef4
+workload source,runtime/host/prog_load_workload.cpp,cbd1f6991ae4f2213333a81d274aff10c47c9080191c0dc162cd9fa0416bf48d
+workload executable,.build/p-native-permissions-20261019/entry-layout-bulk/freeze/prog-load-workload,15f9f405eb7246107ec969ca21acb50b4718b1e34e5c152299987fc50dc1544a
+workload script,.build/p-native-permissions-20261019/entry-layout-bulk/freeze/workload.sh,4cce36240db4f86ee359fa5c532fe02898dc4106b767a88cd6a8f70c3a253289
+before entry-abi,.build/p-native-permissions-20261019/entry-layout-bulk/freeze/before-tools/entry-abi,9a5a034ac17d5b4a777fb3ccd3d7cdf4cf6e893694b817e000d8c2de0634ab0a
+before register-entry-tested,.build/p-native-permissions-20261019/entry-layout-bulk/freeze/before-tools/register-entry-tested,b1bdc58fc3adb7c586ef1cd03421ebc3407498500ebf74fa24a58a2e0c7f7351
+after entry-abi,.build/p-native-permissions-20261019/entry-layout-bulk/freeze/after-tools/entry-abi,7c46d1ca5468271247ce4a0de1cd8ef85d28dabe7a98fecc3889b7ba3733dd04
+after register-entry-tested,.build/p-native-permissions-20261019/entry-layout-bulk/freeze/after-tools/register-entry-tested,bb09c6d73f031a8256f3df33313c70a56bebf505f6d5f257a07a83c9ae082da4
+same image,.build/p-native-permissions-20261019/readonly-imports/image-build/image/arch/x86/boot/bzImage,ca4acdd2869396dd097628fa5012e1349d12ebde788ed105b340a45f5e1734eb
+same BTF,.build/p-native-permissions-20261019/readonly-imports/image-build/image/vmlinux,65a34bafc4f985b37c18202648153b4d0a72531fca0f7e477b21827057f71392
+same native inline,.build/p-native-permissions-20261019/readonly-imports/image-build/image/kernel/ebpfos/native_inline.o,3f37b5918f85ae619917ae73b9f06e072677d611ae1c52aafa0e36298af72985
+same catalog,experiments/p-asm-files/readonly-imports-20261019/native-set.def,f71f24376ccceac6b5466be772821034a73d79bcea848de77f7c7767f9541875

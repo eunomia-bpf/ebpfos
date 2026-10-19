@@ -1,0 +1,2 @@
+function,version,slot,rc
+bpf_prog_load_check_attach,1,0,0

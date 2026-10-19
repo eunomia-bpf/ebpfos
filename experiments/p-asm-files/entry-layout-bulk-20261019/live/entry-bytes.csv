@@ -1,0 +1,6 @@
+phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix
+link_all-bpf_prog_load_check_attach,kernel/bpf,bpf_prog_load_check_attach,1,18446744071582245376,8415403746038640617,17978932662415046694,18446744072098939380,1,/output/candidate1
+unlink-bpf_prog_load_check_attach,kernel/bpf,bpf_prog_load_check_attach,0,18446744071582245376,8415403613769441039,17978932662415046694,0,1,
+recover-bpf_prog_load_check_attach,kernel/bpf,bpf_prog_load_check_attach,1,18446744071582245376,8415403746038640617,17978932662415046694,18446744072098939380,1,/output/candidate1
+recover-bpf_prog_load_check_attach,kernel/bpf,bpf_prog_load_check_attach,0,18446744071582245376,8415403613769441039,17978932662415046694,0,1,
+shutdown-bpf_prog_load_check_attach,kernel/bpf,bpf_prog_load_check_attach,0,18446744071582245376,8415403613769441039,17978932662415046694,0,1,

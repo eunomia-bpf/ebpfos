@@ -1,0 +1,157 @@
+function,compiled,stage,complete_load,entry_before,reason_before,entry_after,reason_after,newly_linked,compiled_calls
+__bpf_trace_file_check_and_advance_wb_err,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'bpf_trace_run2' [105] section: -2,native,libbpf: failed to find BTF for extern 'bpf_trace_run2' [105] section: -2,False,not measured
+__bpf_trace_xdp_bulk_tx,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'bpf_trace_run4' [426] section: -2,native,libbpf: failed to find BTF for extern 'bpf_trace_run4' [426] section: -2,False,not measured
+__bpf_trace_xdp_exception,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'bpf_trace_run3' [454] section: -2,native,libbpf: failed to find BTF for extern 'bpf_trace_run3' [454] section: -2,False,not measured
+__check_sticky,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'make_vfsuid' [448] section: -2,native,libbpf: failed to find BTF for extern 'make_vfsuid' [448] section: -2,False,not measured
+__mark_reg_unknown,True,ready,verifier_failure,native,R2 invalid mem access 'trusted_ptr_or_null_',native,R2 invalid mem access 'trusted_ptr_or_null_',False,not measured
+__reg_deduce_bounds,False,codegen,not checked,native,/workspaces/repository/kernel/kernel/bpf/verifier.c:2327:18: in function __reg_deduce_bounds void (ptr): only small returns supported,native,/workspaces/repository/kernel/kernel/bpf/verifier.c:2327:18: in function __reg_deduce_bounds void (ptr): only small returns supported,False,not measured
+__update_reg32_bounds,False,codegen,not checked,native,/workspaces/repository/kernel/kernel/bpf/verifier.c:1952:26: in function __update_reg32_bounds void (ptr): only small returns supported,native,/workspaces/repository/kernel/kernel/bpf/verifier.c:1952:26: in function __update_reg32_bounds void (ptr): only small returns supported,False,not measured
+backing_file_user_path,True,ready,verifier_failure,native,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),native,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False,not measured
+bpf_explored_state,True,ready,admitted,native,native-entry: replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False,not measured
+bpf_find_containing_subprog,True,ready,admitted,native,native-entry: replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False,not measured
+bpf_jit_binary_pack_hdr,True,ready,admitted,native,native-entry: replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False,not measured
+bpf_jit_get_prog_name,True,ready,admitted,native,native-entry: replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False,not measured
+bpf_mark_reg_not_init,True,ready,verifier_failure,native,R2 invalid mem access 'trusted_ptr_or_null_',native,R2 invalid mem access 'trusted_ptr_or_null_',False,not measured
+bpf_prog_get_assoc_struct_ops,True,ready,admitted,native,native-entry: replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False,not measured
+bpf_prog_get_target_btf,True,ready,admitted,native,native-entry: replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False,not measured
+bpf_prog_load_check_attach,True,ready,admitted,native,emit: 1,emitted,,True,4094
+bpf_prog_mark_insn_arrays_ready,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'bpf_insn_array_ready' [109] section: -2,native,libbpf: failed to find BTF for extern 'bpf_insn_array_ready' [109] section: -2,False,not measured
+coerce_reg_to_size_sx,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,native,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,False,not measured
+coerce_subreg_to_size_sx,False,codegen,not checked,native,"/workspaces/repository/kernel/kernel/bpf/verifier.c:6434:17: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:6479:18: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported",native,"/workspaces/repository/kernel/kernel/bpf/verifier.c:6434:17: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:6479:18: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported",False,not measured
+do_truncate,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'dentry_needs_remove_privs' [153] section: -2,native,libbpf: failed to find BTF for extern 'dentry_needs_remove_privs' [153] section: -2,False,not measured
+ebpfos_binding_prog,True,ready,admitted,native,native-entry: replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False,not measured
+generic_permission,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'make_vfsuid' [211] section: -2,native,libbpf: failed to find BTF for extern 'make_vfsuid' [211] section: -2,False,not measured
+generic_setlease,False,source-intake,not checked,native,ambiguous configured C source recipes,native,ambiguous configured C source recipes,False,not measured
+get_pipe_info,True,ready,admitted,native,native-entry: replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False,not measured
+in_group_or_capable,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [109] section: -2,native,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [109] section: -2,False,not measured
+init_func_state,True,ready,verifier_failure,native,pointer store: field authority missing for func#1 type=33694 off=1248 size=8,native,pointer store: field authority missing for func#1 type=33694 off=1248 size=8,False,not measured
+lookup_one_common,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'lookup_noperm_common' [87] section: -2,native,libbpf: failed to find BTF for extern 'lookup_noperm_common' [87] section: -2,False,not measured
+map_set_for_each_callback_args,True,ready,verifier_failure,native,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,native,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,False,not measured
+mark_reg_invalid,True,ready,verifier_failure,native,R2 invalid mem access 'trusted_ptr_or_null_',native,R2 invalid mem access 'trusted_ptr_or_null_',False,not measured
+may_create_dentry,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'from_vfsuid' [477] section: -2,native,libbpf: failed to find BTF for extern 'from_vfsuid' [477] section: -2,False,not measured
+memfd_check_seals_mmap,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'shmem_mapping' [119] section: -2,native,libbpf: failed to find BTF for extern 'shmem_mapping' [119] section: -2,False,not measured
+memfd_get_seals,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'shmem_mapping' [116] section: -2,native,libbpf: failed to find BTF for extern 'shmem_mapping' [116] section: -2,False,not measured
+mode_strip_sgid,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,native,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,False,not measured
+offset_dir_llseek,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'vfs_setpos' [134] section: -2,native,libbpf: failed to find BTF for extern 'vfs_setpos' [134] section: -2,False,not measured
+pe_prog_convert_ctx_access,True,ready,admitted,native,native-entry: no_entry_trace_site,native,native-entry: no_entry_trace_site,False,not measured
+perf_get_event,True,ready,admitted,native,native-entry: replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False,not measured
+pidfd_pid,True,ready,admitted,native,native-entry: replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False,not measured
+ptm_unix98_lookup,True,ready,admitted,native,native-entry: replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False,not measured
+pts_unix98_lookup,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'devpts_get_priv' [138] section: -2,native,libbpf: failed to find BTF for extern 'devpts_get_priv' [138] section: -2,False,not measured
+regs_refine_cond_op,False,codegen,not checked,native,"/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17340:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17337:17: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17337:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17338:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17323:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17320:16: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17320:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17321:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17258:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:23: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:51: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17246:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17247:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported",native,"/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17340:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17337:17: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17337:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17338:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17323:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17320:16: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17320:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17321:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17258:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:23: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:51: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17246:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17247:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported",False,not measured
+set_loop_callback_state,True,ready,verifier_failure,native,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,native,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,False,not measured
+set_task_work_schedule_callback_state,True,ready,verifier_failure,native,pointer store: field authority missing for func#1 type=33694 off=123 size=1,native,pointer store: field authority missing for func#1 type=33694 off=123 size=1,False,not measured
+set_timer_callback_state,True,ready,verifier_failure,native,pointer store: field authority missing for func#1 type=33694 off=123 size=1,native,pointer store: field authority missing for func#1 type=33694 off=123 size=1,False,not measured
+set_user_ringbuf_callback_state,True,ready,verifier_failure,native,R6 invalid mem access 'trusted_ptr_or_null_',native,R6 invalid mem access 'trusted_ptr_or_null_',False,not measured
+setattr_should_drop_sgid,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,native,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,False,not measured
+shmem_create,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'shmem_mknod' [146] section: -2,native,libbpf: failed to find BTF for extern 'shmem_mknod' [146] section: -2,False,not measured
+shmem_file_open,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'generic_file_open' [732] section: -2,native,libbpf: failed to find BTF for extern 'generic_file_open' [732] section: -2,False,not measured
+shmem_writeout,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'folio_mark_dirty' [122] section: -2,native,libbpf: failed to find BTF for extern 'folio_mark_dirty' [122] section: -2,False,not measured
+simple_setattr,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'setattr_prepare' [109] section: -2,native,libbpf: failed to find BTF for extern 'setattr_prepare' [109] section: -2,False,not measured
+tgid_pidfd_to_pid,True,ready,admitted,native,native-entry: replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False,not measured
+tracing_open_generic,True,ready,verifier_failure,native,pointer store: stored value is not a BTF pointer,native,pointer store: stored value is not a BTF pointer,False,not measured
+vfs_symlink,False,types,not checked,native,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in vfs_symlink: i32 (ptr, ptr, ptr, ptr) line=5657
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",native,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in vfs_symlink: i32 (ptr, ptr, ptr, ptr) line=5657
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",False,not measured
+zext_32_to_64,False,codegen,not checked,native,/workspaces/repository/kernel/kernel/bpf/verifier.c:6308:17: in function zext_32_to_64 void (ptr): only small returns supported,native,/workspaces/repository/kernel/kernel/bpf/verifier.c:6308:17: in function zext_32_to_64 void (ptr): only small returns supported,False,not measured
+zstd_reset_dstream,True,ready,libbpf_failure,native,libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2,native,libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2,False,not measured

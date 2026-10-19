@@ -77,6 +77,14 @@ inline bool addressIdentityOnly(const llvm::Value &value) {
   for(auto *user:next->users()) {
    if(isa<DbgInfoIntrinsic>(user))continue;
    if(auto *compare=dyn_cast<ICmpInst>(user);compare && compare->isEquality())continue;
+   // Packet cleanup can freeze the incoming word before a NULL/identity
+   // comparison. Keep the freeze itself; it grants no pointee capability.
+   if(auto *freeze=dyn_cast<FreezeInst>(user)) {
+    if(freeze->getType()!=next->getType() ||
+       !(next->getType()->isIntegerTy(64) ||
+         (next->getType()->isPointerTy() && !next->getType()->getPointerAddressSpace())))return false;
+    pending.push_back(freeze);continue;
+   }
    auto *cast=dyn_cast<CastInst>(user);if(!cast)return false;
    auto pointer=[](Type *type){return type->isPointerTy() && !type->getPointerAddressSpace();};
    auto *from=cast->getSrcTy(),*to=cast->getDestTy();

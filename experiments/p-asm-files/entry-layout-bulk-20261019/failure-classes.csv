@@ -1,0 +1,12 @@
+classification,functions
+load: unresolved_symbol,22
+native-entry: replacement_result_not_scalar_or_void,12
+compile: codegen,5
+load: pointer_provenance,4
+load: field_authority,3
+load: memory_bounds,2
+native-entry: no_entry_trace_site,1
+load: btf_metadata,1
+compile: source-intake,1
+load: return_abi,1
+compile: types,1

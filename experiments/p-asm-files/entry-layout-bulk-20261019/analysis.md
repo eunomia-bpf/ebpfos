@@ -1,0 +1,9 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Follow a retained freeze through pointer-identity comparisons during native register restoration | Advanced1 entry refusal; new body admissions0; **newly linked1**, lost0 | 2,048 program-load API cases per window; six identical native/compiled KVM windows;4,094 observed compiled calls |
+
+`bpf_prog_load_check_attach` now links through the shared named pipeline and switches1→0→1→0, with5 entry-byte checks,2 decoded targets and complete restoration. The proof follows64-bit/ordinary-pointer freeze values only to the existing allowed casts/equality uses;it keeps the instruction and grants no object capability. All13 positive/refusal host controls pass. No verifier/kernel change, new KOperation or timing study. API-output agreement is a bounded workload differential, not a direct comparison of every internal function return. [Live receipts](live/readback.csv), [calls](live/call-counts.csv), [differential](differential.csv).
+
+The entire remaining54-name logical/prototype-layout class was refreshed in one scoped source run:47 compile and14 complete-load verify. Matched entry preparation uses identical verified receipts and differs only in the address-identity header;one entry changes0→1,all53 other outcomes retain. Frozen published-name union3,624→3,625;this is a union of scoped cohorts,not simultaneous residency. The source refresh uses a94-record image,so its binding stops are not causal regressions against WK's different catalog. Pointer-result,missing-site,binding,memory and source-intake refusals remain explicit. [Every outcome](outcomes.csv), [scope](scope.csv), [counts](counts.csv), [identities](identities.csv).
+
+Raw:`results/p-entry-layout-bulk-20261019/`;outputs are compressed and canonical inputs borrowed in place. A host-only split-record exploration was withdrawn and contributes no gain ([diagnostics](diagnostics.csv)). PoCs2/4 remain unaccepted.

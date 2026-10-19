@@ -1,0 +1,7 @@
+arm,file,cases,accepted,refused,sha256
+native,results/p-entry-layout-bulk-20261019/after-entry/runtime/native/workload-0.log.gz,2048,320,1728,cde1fbef6912ee8d9e5793ea6ecbfb283294a0f7879099374b106a4e0e71e0a2
+compiled,results/p-entry-layout-bulk-20261019/after-entry/runtime/compiled/workload-0.log.gz,2048,320,1728,cde1fbef6912ee8d9e5793ea6ecbfb283294a0f7879099374b106a4e0e71e0a2
+compiled,results/p-entry-layout-bulk-20261019/after-entry/runtime/compiled/workload-1.log.gz,2048,320,1728,cde1fbef6912ee8d9e5793ea6ecbfb283294a0f7879099374b106a4e0e71e0a2
+compiled,results/p-entry-layout-bulk-20261019/after-entry/runtime/compiled/workload-2.log.gz,2048,320,1728,cde1fbef6912ee8d9e5793ea6ecbfb283294a0f7879099374b106a4e0e71e0a2
+compiled,results/p-entry-layout-bulk-20261019/after-entry/runtime/compiled/workload-3.log.gz,2048,320,1728,cde1fbef6912ee8d9e5793ea6ecbfb283294a0f7879099374b106a4e0e71e0a2
+compiled,results/p-entry-layout-bulk-20261019/after-entry/runtime/compiled/workload-4.log.gz,2048,320,1728,cde1fbef6912ee8d9e5793ea6ecbfb283294a0f7879099374b106a4e0e71e0a2
