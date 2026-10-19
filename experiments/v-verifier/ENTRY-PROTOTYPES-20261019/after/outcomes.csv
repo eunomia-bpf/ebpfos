@@ -1,0 +1,29 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+2,coerce_reg_to_size_sx,kernel/bpf,native,0,admission,libbpf: failed to find BTF for extern 'tnum_const' [42] section: -2,source:missing_native_import,-2,
+1,init_func_state,kernel/bpf,native,0,admission,libbpf: failed to find BTF for extern 'tnum_const' [163] section: -2,source:missing_native_import,-2,
+3,coerce_subreg_to_size_sx,kernel/bpf,native,0,codegen,"/workspaces/repository/kernel/kernel/bpf/verifier.c:6479:18: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported",source:codegen,-2,results/v-entry-prototypes-20261019/after/pipeline/verified.json.gz#function=coerce_subreg_to_size_sx
+4,zext_32_to_64,kernel/bpf,native,0,codegen,/workspaces/repository/kernel/kernel/bpf/verifier.c:6308:17: in function zext_32_to_64 void (ptr): only small returns supported,source:codegen,-2,results/v-entry-prototypes-20261019/after/pipeline/verified.json.gz#function=zext_32_to_64
+5,regs_refine_cond_op,kernel/bpf,native,0,codegen,"/workspaces/repository/kernel/kernel/bpf/verifier.c:17247:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported",source:codegen,-2,results/v-entry-prototypes-20261019/after/pipeline/verified.json.gz#function=regs_refine_cond_op
+6,__mark_reg_unknown,kernel/bpf,native,0,emit,needs_register_abi_lowering,source:emit,-2,
+7,mark_reg_invalid,kernel/bpf,native,0,emit,needs_register_abi_lowering,source:emit,-2,
+8,set_user_ringbuf_callback_state,kernel/bpf,native,0,admission,libbpf: failed to find BTF for extern 'tnum_const' [164] section: -2,source:missing_native_import,-2,
+9,__reg_deduce_bounds,kernel/bpf,native,0,codegen,/workspaces/repository/kernel/kernel/bpf/verifier.c:2327:18: in function __reg_deduce_bounds void (ptr): only small returns supported,source:codegen,-2,results/v-entry-prototypes-20261019/after/pipeline/verified.json.gz#function=__reg_deduce_bounds
+10,__update_reg32_bounds,kernel/bpf,native,0,codegen,/workspaces/repository/kernel/kernel/bpf/verifier.c:1952:26: in function __update_reg32_bounds void (ptr): only small returns supported,source:codegen,-2,results/v-entry-prototypes-20261019/after/pipeline/verified.json.gz#function=__update_reg32_bounds
+11,shmem_writeout,mm,native,0,emit,logical_argument_layout,source:emit,-2,
+13,generic_setlease,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,results/v-entry-prototypes-20261019/after/pipeline/verified.json.gz#function=generic_setlease
+12,shmem_file_open,mm,native,0,admission,libbpf: failed to find BTF for extern 'generic_file_open' [731] section: -2,source:missing_native_import,-2,
+14,shmem_create,mm,emitted,1,linked,linked,linked,0,
+15,memfd_get_seals,mm,native,0,admission,libbpf: failed to find BTF for extern 'shmem_mapping' [115] section: -2,source:missing_native_import,-2,
+16,memfd_check_seals_mmap,mm,native,0,admission,libbpf: failed to find BTF for extern 'shmem_mapping' [118] section: -2,source:missing_native_import,-2,
+17,__check_sticky,fs,native,0,admission,libbpf: failed to find BTF for extern 'make_vfsuid' [441] section: -2,source:missing_native_import,-2,
+19,vfs_symlink,fs,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/v-entry-prototypes-20261019/after/pipeline/verified.json.gz#function=vfs_symlink
+18,generic_permission,fs,native,0,admission,libbpf: failed to find BTF for extern 'make_vfsuid' [213] section: -2,source:missing_native_import,-2,
+20,may_create_dentry,fs,native,0,admission,libbpf: failed to find BTF for extern 'from_vfsuid' [470] section: -2,source:missing_native_import,-2,
+21,lookup_one_common,fs,emitted,1,linked,linked,linked,0,
+23,in_group_or_capable,fs,native,0,admission,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [127] section: -2,source:missing_native_import,-2,
+22,mode_strip_sgid,fs,native,0,admission,libbpf: failed to find BTF for extern 'make_vfsgid' [215] section: -2,source:missing_native_import,-2,
+24,setattr_should_drop_sgid,fs,native,0,admission,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,source:missing_native_import,-2,
+25,simple_setattr,fs,emitted,1,linked,linked,linked,0,
+27,zstd_reset_dstream,lib/zstd,native,0,admission,libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2,source:missing_native_import,-2,
+26,offset_dir_llseek,fs,native,0,admission,libbpf: failed to find BTF for extern 'vfs_setpos' [133] section: -2,source:missing_native_import,-2,
+28,ptm_unix98_lookup,drivers/tty,native,0,emit,native-entry: replacement_result_not_scalar_or_void,source:emit,-2,

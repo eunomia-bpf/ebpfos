@@ -1,0 +1,4 @@
+attempt,status,evidence
+C asm checked-pin control,initial refusal retained;normalize Clang flag clobbers to exact compiler dependency,forwarding-controls-initial/checked-pin-after.json.gz
+byval negative control IR order,initial assembly failure retained;put type definition after module directives,forwarding-controls-second/byval-assemble.json.gz
+host helper beside types.so,PyInit_types before tests;run helper from tmp,transport-shadowing.log.gz

@@ -1,0 +1,4 @@
+suite,checks,result,scope
+checked native forwarding,36,pass,"4 positive/14 refusal cases,both before and after;input bitcode unchanged"
+existing pointer transport CLI,20,pass,store-only behavior retained in both arms;4096 host native state pairs
+pointer use graph,17,pass,host read-only use graph controls

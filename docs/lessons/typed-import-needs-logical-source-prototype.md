@@ -275,3 +275,5 @@ load,but lacks its own native image symbol andgains no entry link or established
 linked-caller coverage. Do not promote source composition orcomplete graph
 admission to native-entry execution. The incomplete-record source join still
 refuses equal physical registers.
+
+The October19 [whole pointer-entry group/CSVs](../../experiments/v-verifier/ENTRY-PROTOTYPES-20261019/analysis.md) finds that configured source still retains only mnt_idmap forward declarations in three forwarding bodies. Requiring complete pointee layout there blocks a real native pointer despite no local field access. Audit the complete value-use graph and revalidate each checked native consumer against the actual image prototype and same pointer type;keep every verifier argument obligation. All28 original refusals are offered,three newly link,seven complete admissions remain unchanged and13 compiled shmem_create calls accompany192 native-equal filesystem/procfs readbacks. Loads,offsets,unknown calls and stale witnesses remain refusals;this supplies no field,extent,trust or non-NULL fact.

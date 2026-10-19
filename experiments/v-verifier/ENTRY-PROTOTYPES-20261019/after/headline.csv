@@ -1,0 +1,2 @@
+previous_union,new_count,new_names,linked_union,offered,prepared,linked_here,refused,scope
+3683,3,lookup_one_common;shmem_create;simple_setattr,3686,28,3,3,25,checked named-cohort union; not simultaneous whole-image activation

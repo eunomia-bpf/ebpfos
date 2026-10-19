@@ -1,0 +1,10 @@
+role,path,sha256
+source pin,git,81428c3f55518299a5548f0f3dca41f67919bed2
+owned product/test source,tools/componentizer/component_link/native_pointer_transport.h,508c1192aaa4050a23a91be9bea4b15f139421f0a671bfd8724142dffe151917
+owned product/test source,tools/componentizer/component_link/test_native_pointer_forwarding.py,179a925281441d222f45964f7b385d6c044b7fd635367e055f4e6cee7f2a46be
+before entry audit,/workspaces/repository/.build/v-entry-prototypes-20261019/entry-abi-before,6e076a9892148db49b50bb326acc5efe2f42af3c5835f26e53834254ce497f91
+after entry audit,/workspaces/repository/.build/v-entry-prototypes-20261019/entry-abi-after,4bb7868f9615850bcc085d0f3e294754cd1ca94bf7d81837164201075720a0eb
+final entry audit,/workspaces/repository/.build/v-entry-prototypes-20261019/entry-abi-final,4bb7868f9615850bcc085d0f3e294754cd1ca94bf7d81837164201075720a0eb
+borrowed native image/catalog,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+borrowed native image/catalog,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+borrowed native image/catalog,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562

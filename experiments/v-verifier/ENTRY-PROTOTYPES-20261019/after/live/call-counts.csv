@@ -1,0 +1,13 @@
+function,version,cpu,calls
+shmem_create,1,0,10
+shmem_create,1,1,3
+shmem_create,1,2,0
+shmem_create,1,3,0
+lookup_one_common,1,0,0
+lookup_one_common,1,1,0
+lookup_one_common,1,2,0
+lookup_one_common,1,3,0
+simple_setattr,1,0,0
+simple_setattr,1,1,0
+simple_setattr,1,2,0
+simple_setattr,1,3,0

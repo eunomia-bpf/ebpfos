@@ -1,0 +1,4 @@
+function,version,slot,rc
+shmem_create,1,2,0
+lookup_one_common,1,0,0
+simple_setattr,1,1,0
