@@ -148,3 +148,5 @@ python3 experiments/rt-live/evolving-credentials/analyze.py \
   --negative results/rt-credentials-20261019-01/stale \
   --out experiments/rt-live/credentials-20261019-01-data
 ```
+
+After f25adabf9 and its extracts were pushed, retired 2,313 own build/raw files (52,674,108 logical bytes) under the six recorded paths. inputs.zip andoutputs.zip passed CRC and exact member/hash readback before removal. Existing borrowed kernel/candidates remain;the two RT roots stay below3GiB each.
