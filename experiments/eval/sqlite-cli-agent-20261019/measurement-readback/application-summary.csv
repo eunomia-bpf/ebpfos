@@ -1,4 +1,13 @@
 arm,workload,pairs,original_over_native,proposal_over_native,conservative_gain_percent,qualifying_wins,scope
 counted,sqlite-scan,32,1.065431657636367,1.0664296462630558,-9.436559352581565,6,complete controlled CLI subprocess wall;faster matched native andunchanged body references
 counted,sqlite-lookup,32,1.0456419486814608,1.8601262871143045,-86.76245963970395,0,complete controlled CLI subprocess wall;faster matched native andunchanged body references
-counted,ordinary-mmap,32,1.2931761404510898,1.2057802836372145,-20.578028363721433,0,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,32,1.2931761404510898,1.2057802836372145,-20.578028363721433,0,128-mapping-cycle loop ns/cycle incl mmap/read/munmap/user loop/clock;256syscalls;not binding-only
+native-after,sqlite-scan,32,1.1273791790104988,1.0440595899074063,-8.818629059125826,7,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+native-after,sqlite-lookup,32,1.033174239921396,1.044231391584444,-5.081656397507173,0,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+native-after,ordinary-mmap,32,1.0275523040585768,1.0319074380996769,-5.859727749025945,3,128-mapping-cycle loop ns/cycle incl mmap/read/munmap/user loop/clock;256syscalls;not binding-only
+native-before,sqlite-scan,32,1.0759238885221554,1.0736195202635634,-9.34629499186398,1,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+native-before,sqlite-lookup,32,1.028960706051694,1.037176675932968,-5.047470502785812,2,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+native-before,ordinary-mmap,32,1.0390748258695799,1.0555732528211026,-7.8585629092152605,1,128-mapping-cycle loop ns/cycle incl mmap/read/munmap/user loop/clock;256syscalls;not binding-only
+priced,sqlite-scan,32,1.0737805258465496,1.037421168898691,-4.161544166407937,5,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+priced,sqlite-lookup,32,1.0324003357665175,1.8315035797477552,-84.39163820690607,0,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+priced,ordinary-mmap,32,1.124913205881104,1.0048802977514892,-0.48802977514893486,10,128-mapping-cycle loop ns/cycle incl mmap/read/munmap/user loop/clock;256syscalls;not binding-only

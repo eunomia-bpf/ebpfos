@@ -1,5 +1,22 @@
 # Concurrent Git operations needed explicit-path commits and retries
 
+The [October19 packaged SQLite continuation](../../experiments/eval/sqlite-cli-agent-20261019/first-price/analysis.md)
+finds live RT acceptance-table edits while WK's row needs publication. The
+outside-owned-row comparison refuses whole-file staging. The small shared
+`owned_rows.py` publisher instead copies the cached index,applies only WK's
+row to HEAD for the commit,and rebases any staged foreign rows onto that
+owned change in the preserved index. It leaves the working document intact.
+Four real local-Git controls retain foreign staged/working rows and an unrelated
+staged file,and refuse a missing owned row without changing HEAD orindex.
+The pagination control first catches differing rename-detection defaults in
+cached diff versus diff-tree;both inventories now use explicit no-renames.
+Its failed local test isretained,andpost-commit diagnostics run after the
+preserved shared index isinstalled,so a diagnostic failure cannot leave it
+at the old HEAD. No shared-repository commit was made by that failed control.
+[Host controls](../../experiments/eval/sqlite-cli-agent-20261019/publication-controls.csv)
+are0 KVM/compiler calls. This implements the existing ownership rule;it does
+not add a repository branch/worktree orcapture another lane's draft result.
+
 U's [October18 optional-input publication/readback](../../experiments/u-imports/object-writers-20261018/analysis.md)
 repeats the source-file race in64fc56dbf:two concurrent PublishedContracts guards
 arrived after the measured caller snapshot and were captured by explicit-path

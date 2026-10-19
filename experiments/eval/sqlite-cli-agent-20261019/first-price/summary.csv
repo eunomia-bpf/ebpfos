@@ -1,0 +1,4 @@
+arm,workload,pairs,original_over_native,proposal_over_native,conservative_gain_percent,qualifying_wins,scope
+priced,sqlite-scan,32,1.0737805258465496,1.037421168898691,-4.161544166407937,5,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+priced,sqlite-lookup,32,1.0324003357665175,1.8315035797477552,-84.39163820690607,0,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+priced,ordinary-mmap,32,1.124913205881104,1.0048802977514892,-0.48802977514893486,10,128-mapping-cycle loop ns/cycle incl mmap/read/munmap/user loop/clock;256syscalls;not binding-only

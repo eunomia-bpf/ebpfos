@@ -1,0 +1,6 @@
+control,result,compiler_calls,KVM_calls
+foreign staged/working rows plus unrelated stagedfile survive,passed,0,0
+missing owned row refuses withHEAD/index unchanged,passed,0,0
+paginated keyextract addition andretirement useexplicit paths,passed,0,0
+actual local push clears stale ordinary hashes andforeign-row metadata;newer whole-status data remains queued,passed,0,0
+initial pagination test cached-diff/diff-tree rename inventory mismatch,failed local test retained;fixed explicit no-renames andshared-index repair precedes postcommit diagnostics,0,0

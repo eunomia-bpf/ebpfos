@@ -32,9 +32,9 @@ def report(raw,out,view):
    else:
     assert j['workload']=='ordinary-mmap';rr=list(csv.DictReader(io.StringIO(value.decode())));assert len(rr)==1;c=rr[0]
     assert c['calls']=='128'and c['checksum']=='10624'and c['clock']==plan['clock']and int(c['elapsed_ns'])>0
-    loop[j['job']]=int(c['elapsed_ns'])/128;ordinary_count+=1;calls.append(dict(arm=name,job=j['job'],round=j['round'],variant=j['variant'],ns_per_call=loop[j['job']],**c))
+    loop[j['job']]=int(c['elapsed_ns'])/128;ordinary_count+=1;calls.append(dict(arm=name,job=j['job'],round=j['round'],variant=j['variant'],mapping_cycles=128,syscalls=256,ns_per_mapping_cycle=loop[j['job']],raw_calls_unit='one mmap/read/munmap cycle',**c))
   assert(scan_count,lookup_count,ordinary_count)==(5180,180,180)
-  summaries.append(dict(arm=name,jobs=5540,scan_CLI_jobs=scan_count,scan_connections=8*scan_count,indexed_CLI_jobs=lookup_count,indexed_queries=100*lookup_count,ordinary_jobs=ordinary_count,ordinary_syscalls=128*ordinary_count,all_stdout_exact=1,database_sha256=db_hash))
+  summaries.append(dict(arm=name,jobs=5540,scan_CLI_jobs=scan_count,scan_connections=8*scan_count,indexed_CLI_jobs=lookup_count,indexed_queries=100*lookup_count,ordinary_jobs=ordinary_count,ordinary_mapping_cycles=128*ordinary_count,ordinary_syscalls=256*ordinary_count,all_stdout_exact=1,database_sha256=db_hash))
   for workload in plan['workloads']:
    label=workload['name'];contrasts=[]
    for round in range(plan['rounds']):
@@ -42,7 +42,7 @@ def report(raw,out,view):
     for i,p in enumerate(groups['proposal']):
      elapsed=lambda j:loop[j['job']]if label=='ordinary-mmap'else int(j['elapsed_ns'])
      native=min(elapsed(j)for j in groups['native'][i::plan['samples']]);original=elapsed(groups['original'][i]);proposal=elapsed(p)
-     row=dict(arm=name,workload=label,round=round,sample=i,native_ns=native,original_ns=original,proposal_ns=proposal,original_over_native=original/native,proposal_over_native=proposal/native,conservative_gain=1-proposal/min(native,original),scope='128-call loop ns/call incl read/munmap/user loop/clock;not binding-only'if label=='ordinary-mmap'else'complete controlled CLI subprocess wall;faster matched native andunchanged body references')
+     row=dict(arm=name,workload=label,round=round,sample=i,native_ns=native,original_ns=original,proposal_ns=proposal,original_over_native=original/native,proposal_over_native=proposal/native,conservative_gain=1-proposal/min(native,original),scope='128-mapping-cycle loop ns/cycle incl mmap/read/munmap/user loop/clock;256syscalls;not binding-only'if label=='ordinary-mmap'else'complete controlled CLI subprocess wall;faster matched native andunchanged body references')
      contrasts.append(row);pairs.append(row)
    assert len(contrasts)==32
    application.append(dict(arm=name,workload=label,pairs=32,original_over_native=statistics.median(c['original_over_native']for c in contrasts),proposal_over_native=statistics.median(c['proposal_over_native']for c in contrasts),conservative_gain_percent=100*statistics.median(c['conservative_gain']for c in contrasts),qualifying_wins=sum(c['conservative_gain']>=.05 for c in contrasts),scope=contrasts[0]['scope']))
@@ -62,7 +62,7 @@ def report(raw,out,view):
  with zipfile.ZipFile(source/'consumed-inputs.zip')as z:known=int(z.read('build/known-cost.ns'))
  guest=sum(int(r['round_ns'])for r in table_rows(out,'measurement-runs'))
  table(out,'study-cost',[dict(known_preparation_ns=known,all_primary_guest_round_ns=guest,total_measured_lower_bound_ns=known+guest,clock=plan['clock'],scope='actual recorded preparation/pilot/source command walls plusall primary controller rounds;reasoning/prior infrastructure andprimary outer VMtransport excluded unamortized')])
- return dict(**result,scan_CLI_jobs=sum(s['scan_CLI_jobs']for s in summaries),scan_connections=sum(s['scan_connections']for s in summaries),lookup_queries=sum(s['indexed_queries']for s in summaries),ordinary_syscalls=sum(s['ordinary_syscalls']for s in summaries))
+ return dict(**result,scan_CLI_jobs=sum(s['scan_CLI_jobs']for s in summaries),scan_connections=sum(s['scan_connections']for s in summaries),lookup_queries=sum(s['indexed_queries']for s in summaries),ordinary_mapping_cycles=sum(s['ordinary_mapping_cycles']for s in summaries),ordinary_syscalls=sum(s['ordinary_syscalls']for s in summaries))
 
 if __name__=='__main__':
  import argparse

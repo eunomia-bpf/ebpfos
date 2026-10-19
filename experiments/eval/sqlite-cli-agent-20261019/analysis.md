@@ -1,6 +1,6 @@
 # Packaged SQLite deployment: qualified global route, pricing pending
 
-Raw: `results/wk-sqlite-cli-20261019T111747Z/`. The fresh original mmap body **compiles and admits on aa8331** (25 load instructions,two real global functions),and both matched original/policy entry objects load in a real KVM global pilot. Its15 jobs pass exact packaged SQLite scan/indexed outputs andordinary-loop checks. Primary application pricing remains pending;no benefit,keep ornew name isclaimed. [Source verdicts](source-qualification.csv),[per-subprogram attribution](source-subprograms.csv),[actual checkpoint](checkpoint.csv),[pilot tables](pilot-readback/measurement-runs.csv).
+Raw: `results/wk-sqlite-cli-20261019T111747Z/`. The fresh original mmap body **compiles and admits on aa8331** (25 load instructions,two real global functions),and both matched original/policy entry objects load in a real KVM global pilot. Its15 jobs pass exact packaged SQLite scan/indexed outputs andordinary-loop checks. Probe-free primary prices anddecisions are reported below;no new source target orlinked name isclaimed. [Source verdicts](source-qualification.csv),[per-subprogram attribution](source-subprograms.csv),[preflight checkpoint](checkpoint.csv),[pilot tables](pilot-readback/measurement-runs.csv).
 
 The per-process route is **unaccepted**. The retained fdc2 credential image compiles the wrapper butlibbpf refuses unexported `ksys_mmap_pgoff` before verifier invocation. The census aa8331 image exports the checked packet mapping boundary andadmits the body,butits task pilot refuses absent `bpf_ebpfos_task_view_open` before any selected job. A native task pilot separately completesfive exact scan/native-lookup pairs. The two missing interfaces are neither policy verifier rejections norper-process compiled application execution. [Route refusals](route-refusals.csv). Historical e927 SQLite inputs have retired;these are new configured-source/image cohorts,not a causal rerun ofthe earlier study. No image iscopied ormodified.
 
@@ -14,16 +14,22 @@ Known pre-primary charge is108.147954s fromactual source qualification,package i
 
 The whole-image batch continues independently atits twice-daily cadence. This repeated mmap target adds0 source targets/linked names. Analysis/key CSVs mustbe pushed before finished owned raw/build retirement.
 
+
+
+[Count-unit correction](count-units.csv):the first functional extract called23,040 mapping cycles syscalls. Each cycle hasboth mmap andmunmap,so the corrected total is46,080 syscalls perprimary boot. The raw128-loop output andtiming ratios stay unchanged. The old extract isretained compressed;0 additional KVM/compiler calls.
+
+[Shared-row host controls](publication-controls.csv):four real local-Git controls pass for the cached-index owned-line publisher. Foreign staged/working rows andan unrelated staged file remain;missing owned rows refuse before commit. This resolves the observed shared acceptance-file staging conflict without waiting for another lane orcapturing its draft. These arehost Git controls,not execution evidence.
+
 <!-- CLI RESULTS -->
 ## Checked current measurement
 
-Completed primary boots:1/6;**5,540 exact-output jobs**,41,440 scan connections,18,000 indexed queries,23,040 ordinary mapping cycles. Counted/native control prices remain separate fromthe probe-free priced arms. [Every job anddecision](measurement-readback/measurement-runs.csv),[functional totals](measurement-readback/functional.csv),[future choices](measurement-readback/future.csv).
+Completed primary boots:4/6;**22,160 exact-output jobs**,165,760 scan connections,72,000 indexed queries,92,160 ordinary mapping cycles (184,320 syscalls). Counted/native control prices remain separate fromthe probe-free priced arms. [Every job anddecision](measurement-readback/measurement-runs.csv),[functional totals](measurement-readback/functional.csv),[future choices](measurement-readback/future.csv).
 
 | Probe-free copy | Conservative scan gain | Wins | Decision | Charged / projected credit | Lookup/native | Ordinary unchanged / policy/native |
 |---|---:|---:|---|---:|---:|---:|
-| pending | pending | pending | pending | pending | pending | pending |
+|priced|-4.162%|5/32|rollback|129.665s / 0.000s|1.832×|1.125 / 1.005×|
 
-Scan andlookup prices are complete CLI subprocess windows. Ordinary prices are matched128-call mmap/read/munmap loop medians,including user loop andclock;they are not application orbinding-only gains. [All32 contrasts perarm/workload](measurement-readback/matched-pairs.csv),[summary](measurement-readback/application-summary.csv),[selection API](measurement-readback/measurement-command-costs.csv),[study cost](measurement-readback/study-cost.csv). Both real candidate loads pass ineach compiled boot. Aggregate removable counts include non-application entries andcannot establish per-job/PID lifetime orcandidate-version engagement. No per-process claim follows. [Loads](measurement-readback/loads.csv),[aggregate counts](measurement-readback/global-counts.csv).
+Scan andlookup prices are complete CLI subprocess windows. Ordinary prices are matched128-cycle mmap/read/munmap loop medians (256syscalls),including user loop andclock;they are not application orbinding-only gains. [All32 contrasts perarm/workload](measurement-readback/matched-pairs.csv),[summary](measurement-readback/application-summary.csv),[selection API](measurement-readback/measurement-command-costs.csv),[study cost](measurement-readback/study-cost.csv). Both real candidate loads pass ineach compiled boot. Aggregate removable counts include non-application entries andcannot establish per-job/PID lifetime orcandidate-version engagement. No per-process claim follows. [Loads](measurement-readback/loads.csv),[aggregate counts](measurement-readback/global-counts.csv).
 
 The remaining primary arms are pending;this prefix is not the completed study.
 <!-- END CLI RESULTS -->

@@ -1,5 +1,14 @@
 # Call-shape and noisy timings did not establish product speed
 
+The [October19 packaged SQLite study](../../experiments/eval/sqlite-cli-agent-20261019/analysis.md)
+repeats the unit problem in a syscall-loop extract. Its128 iterations each
+perform mmap,read andmunmap:128 mapping cycles are256 syscalls. The first
+functional CSV mislabeled23,040 cycles as syscalls;the corrected count is
+46,080 syscalls perboot. Raw outputs andtiming ratios are unchanged,andprices
+are explicitly ns per complete mapping cycle,not isolated mmap orbinding
+latency. [Unit correction](../../experiments/eval/sqlite-cli-agent-20261019/count-units.csv)
+retains the old label/count and0 additional KVM/compiler calls.
+
 The [October19 accounting agent round/CSVs](../../experiments/eval/agent-evolution-memory-20261018/accounting/analysis.md)
 confirms that its proposed namespace shortcut folds away: CONFIG_USER_NS is
 absent from the actual autoconf header, and the emitted conversion helper takes
