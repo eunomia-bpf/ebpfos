@@ -1,0 +1,13 @@
+check,result
+all previously published report bytes retained,pass
+218 reusable input hashes after retirement,pass
+48 canonical program object and authority hashes,pass
+seven canonical entry objects and fields available,pass
+50 register-limit and31 layout names retained,pass
+six prior entry and authority pairs unchanged,pass
+live-before actual named receipts,pass
+live-after actual named receipts,pass
+layout-live actual named receipts,pass
+all28 post-rule CPU counters remain zero,pass
+CSV extracts below1MB,pass
+owned completed build and raw roots absent,pass
