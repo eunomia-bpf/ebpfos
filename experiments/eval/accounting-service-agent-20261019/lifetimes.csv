@@ -1,4 +1,7 @@
 boot,jobs,distinct_root_PIDs,reused_root_PIDs,count_scope,checked_counter_windows,scope
 counted,5504,5428,76,serial exec counter deltas,5504,PID reuse isnot lifetime identity;counter windows start before peerfork andend after both trees drain
+native-after,5504,5430,74,exec andpeer receipts;no call counters,0,PID reuse isnot lifetime identity;counter windows start before peerfork andend after both trees drain
 native-before,5504,5431,73,exec andpeer receipts;no call counters,0,PID reuse isnot lifetime identity;counter windows start before peerfork andend after both trees drain
 priced,5504,5424,80,exec andpeer receipts;no call counters,0,PID reuse isnot lifetime identity;counter windows start before peerfork andend after both trees drain
+priced-2,5504,5437,67,exec andpeer receipts;no call counters,0,PID reuse isnot lifetime identity;counter windows start before peerfork andend after both trees drain
+priced-3,5504,5425,79,exec andpeer receipts;no call counters,0,PID reuse isnot lifetime identity;counter windows start before peerfork andend after both trees drain

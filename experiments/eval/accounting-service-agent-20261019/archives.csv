@@ -1,0 +1,12 @@
+archive,bytes,CRC,canonical_copies
+results/wk-accounting-service-20261019T074439Z/readers.zip,113530,pass,0
+results/wk-accounting-service-20261019T074439Z/consumed-inputs.zip,5847782,pass,0
+results/wk-accounting-service-20261019T074439Z/derived-build.zip,14274501,pass,0
+results/wk-accounting-service-20261019T074439Z/pid-reuse-control/consumed-inputs.zip,5804764,pass,0
+results/wk-accounting-service-20261019T074439Z/pid-reuse-control/intake-and-readers.zip,26444,pass,0
+results/wk-accounting-service-20261019T074439Z/full-table-pilot/consumed-inputs.zip,5804630,pass,0
+results/wk-accounting-service-20261019T074439Z/full-table-pilot/intake-and-readers.zip,16150,pass,0
+results/wk-accounting-service-20261019T074439Z/map-name-control/consumed-inputs.zip,5841881,pass,0
+results/wk-accounting-service-20261019T074439Z/counter-diagnostic-1/consumed-inputs.zip,5844063,pass,0
+results/wk-accounting-service-20261019T074439Z/staging-collision/consumed-inputs.zip,5804764,pass,0
+results/wk-accounting-service-20261019T074439Z/counter-diagnostic-2/consumed-inputs.zip,5847645,pass,0

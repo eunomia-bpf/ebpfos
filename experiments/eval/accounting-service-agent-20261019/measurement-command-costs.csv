@@ -7,3 +7,11 @@ priced,native_noop,6,35061.0,22470,536330,restore native selection or leave it u
 priced,resident_compose_select,12,533255.0,459719,1314225,compose/select a view of already verified resident candidates plus IPC/journal; no fresh program load; not isolated pause
 priced,restore,15,90421,42460,980648,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
 priced,verify_materialize_link,3,634362060,575780890,14480426722,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+priced-2,native_noop,6,37395.5,23290,1553450,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced-2,resident_compose_select,12,518070.0,467569,754955,compose/select a view of already verified resident candidates plus IPC/journal; no fresh program load; not isolated pause
+priced-2,restore,15,62011,40441,140533,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced-2,verify_materialize_link,3,705112004,587932065,12193516088,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+priced-3,native_noop,6,38420.5,15850,44891,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced-3,resident_compose_select,12,585823.0,467040,752077,compose/select a view of already verified resident candidates plus IPC/journal; no fresh program load; not isolated pause
+priced-3,restore,15,72962,43451,236565,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced-3,verify_materialize_link,3,434488838,187458558,15011062111,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause

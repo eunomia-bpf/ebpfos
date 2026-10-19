@@ -1,4 +1,7 @@
 boot,median_gain,wins,samples,kept,charged_cost_ns,projected_credit_ns,known_cost_ns,qualification_ns,scope
 counted,0.0753887,17,32,0,2044907428556,3.4672e+10,1994864157494,50043271062,full selected service process wall;RPC/fork/compatibility/IPC/output/wait included;faster matched native/unchanged reference;native/observed arms are controls
+native-after,-0.0167623,6,32,0,2027846840471,0,1994864157494,32982682977,full selected service process wall;RPC/fork/compatibility/IPC/output/wait included;faster matched native/unchanged reference;native/observed arms are controls
 native-before,-0.148445,4,32,0,2027847054596,0,1994864157494,32982897102,full selected service process wall;RPC/fork/compatibility/IPC/output/wait included;faster matched native/unchanged reference;native/observed arms are controls
 priced,0.0330412,12,32,0,2044196818077,1.37342e+10,1994864157494,49332660583,full selected service process wall;RPC/fork/compatibility/IPC/output/wait included;faster matched native/unchanged reference;native/observed arms are controls
+priced-2,0.0624491,20,32,0,2043333729159,3.0995e+10,1994864157494,48469571665,full selected service process wall;RPC/fork/compatibility/IPC/output/wait included;faster matched native/unchanged reference;native/observed arms are controls
+priced-3,-0.0223426,10,32,0,2045009826829,0,1994864157494,50145669335,full selected service process wall;RPC/fork/compatibility/IPC/output/wait included;faster matched native/unchanged reference;native/observed arms are controls

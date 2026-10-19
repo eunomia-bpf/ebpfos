@@ -1,3 +1,5 @@
 boot,warm_requests,warm_API_median_ns,full_guest_round_ns,scope
 counted,12,509651.5,546017531776,actual task compose/select API includingIPC/journal;round includespeers/qualification/future;not isolated pause orbinding price
 priced,12,533255.0,531837495116,actual task compose/select API includingIPC/journal;round includespeers/qualification/future;not isolated pause orbinding price
+priced-2,12,518070.0,535210249372,actual task compose/select API includingIPC/journal;round includespeers/qualification/future;not isolated pause orbinding price
+priced-3,12,585823.0,535663870135,actual task compose/select API includingIPC/journal;round includespeers/qualification/future;not isolated pause orbinding price

@@ -1,2 +1,2 @@
 stage,actual_KVM_attempts,eligible_KVM_boots,zero_KVM_staging_refusals,primary_jobs,native_sibling_jobs,service_processes_checked,requests_checked,compatibility_checks,ordinary_syscalls,keeps,new_source_variants,new_linked_names
-checked primary prefix;pricing incomplete,8,3,1,16512,16512,31512,8067072,535704,774144,0,0,0
+six checked primary KVM boots andpacked replay complete,11,6,1,33024,33024,63024,16134144,1071408,1548288,0,0,0

@@ -1,0 +1,2 @@
+boot,job,round,warmup,variant,primary_ns,native_peer_ns,joint_ns,service_overlap_ns,services_overlap,service_gap_ns,clock,scope
+native-before,4375,4,0,native,134811977,109773389,134811977,-3188300,0,3188300,CLOCK_MONOTONIC,"both full subprocess windows includingprimary RPC;inner overlap isobserved,not guaranteed;not isolated service/request orbinding cost"
