@@ -1,0 +1,9 @@
+cohort,id,function,compiled,own_body,complete_load,first_stop,failed_subprogram,linked
+verified,1,round_pipe_size,True,admitted,admitted,,,0
+verified,2,round_pipe_size,True,admitted,admitted,,,0
+verified,4,pipe_fcntl,True,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'capable' [108] section: -2,,0
+verified,3,pipe_fcntl,True,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'capable' [108] section: -2,,0
+composed,7,pipe_fcntl,True,rejected,verifier_failure,"arg#0 pointer type STRUCT mutex must point to scalar, or struct with scalar",pipe_fcntl,0
+composed,8,pipe_fcntl,True,rejected,verifier_failure,"arg#0 pointer type STRUCT mutex must point to scalar, or struct with scalar",pipe_fcntl,0
+mutex-composed,9,pipe_fcntl,True,rejected,verifier_failure,Caller passes invalid args into func#2 ('__wk_btf_6d757465785f6c6f636b'),pipe_fcntl,0
+mutex-composed,10,pipe_fcntl,True,rejected,verifier_failure,Caller passes invalid args into func#2 ('__wk_btf_6d757465785f6c6f636b'),pipe_fcntl,0

@@ -1,0 +1,19 @@
+{
+  "function": "round_pipe_size",
+  "proposal": "64 KiB requests receive 1 MiB; original fallback retained",
+  "workload": "unmodified BusyBox dd | cmp on an 8 MiB file",
+  "native_tuned_control": "same pipeline requesting 1 MiB",
+  "native_default_request": 65536,
+  "proposal_capacity": 1048576,
+  "stream_bytes": 8388608,
+  "rounds": 4,
+  "samples": 6,
+  "warmups": 1,
+  "future_jobs": 5000,
+  "minimum_gain": 0.05,
+  "minimum_win_fraction": 0.75,
+  "clock": "CLOCK_MONOTONIC",
+  "scope": "global native entry activation;not per-process private-helper selection",
+  "safety": "existing pipe_set_size limits/accounting/allocation checks unchanged;no new verifier contract",
+  "limitation": "native userspace can already request 1 MiB;control must prevent a novel-kernel-only benefit claim"
+}

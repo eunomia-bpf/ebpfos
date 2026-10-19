@@ -324,6 +324,7 @@ addition,bpf_is_reg64,False,False,False,RT-named-entry-classes-20261018-02-data,
 addition,bpf_iter_map_show_fdinfo,False,False,False,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,bpf_iter_task_new,False,False,False,WK-entry-fresh-sites,former RT2230 headline
 addition,bpf_jit_compile,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data,former RT2230 headline
+addition,bpf_jit_get_kop_payload,False,False,False,RT-named-layout-class-20261019-01-data;RT-named-layout-class-20261019-01-data-quoted,former RT2230 headline
 addition,bpf_kprobe_multi_link_attach,False,False,False,WK-entry-reserved-source,former RT2230 headline
 addition,bpf_ktime_get_coarse_ns,False,False,False,P-binding-tail-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,bpf_link_inc,False,False,False,RT-named-entry-classes-20261018-02-data-logical,former RT2230 headline
@@ -881,6 +882,7 @@ addition,perf_swevent_overflow,False,False,False,U-array-access-20261018;U-globa
 addition,pfnmap_untrack,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,pgprot_writecombine,False,False,False,P-record-results-20261018,former RT2230 headline
 addition,pgprot_writethrough,False,False,False,P-record-results-20261018,former RT2230 headline
+addition,phys_mem_access_prot,False,False,False,RT-named-layout-class-20261019-01-data;RT-named-layout-class-20261019-01-data-quoted,former RT2230 headline
 addition,phys_mem_access_prot_allowed,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data,former RT2230 headline
 addition,phys_package_first_cpu,False,False,False,RT-batch-38,former RT2230 headline
 addition,pid_nr_ns,False,False,False,RT-named-erased-entry-20261018-01-data-after;RT-named-erased-entry-20261018-01-data-before,former RT2230 headline

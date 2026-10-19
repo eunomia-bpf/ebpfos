@@ -938,3 +938,14 @@ pass;all64 compiled ELF objects andauthorities match the structured comparison
 byte-for-byte. Real KVM repeats18 complete admissions and2→0→2→0 withno extra
 unique-name credit. Both metadata formats now preserve each measured body;
 the source-root guard still refuses any native substitution.
+
+The [October19 pipe caller run](../../experiments/eval/agent-pipe-capacity/analysis.md)
+exposes quoted native definitions in the same per-root exclusion path. The old
+filter recognized bare identifiers only, leaving `pipe_fcntl` declared native;
+the existing retained-root guard correctly refused. Accepting both identifier
+spellings removes only the selected boundary and its aliases/contracts. Six
+controls pass; the same two frontend units now compile as real roots without
+relaxing the guard. Complete KVM loads still stop at missing `capable` before
+analysis. Real-body composition advances both versions to a named mutex
+argument refusal at caller instruction23, not an admission. Source-provider
+failure, missing import and later verifier stop remain separate CSV classes.

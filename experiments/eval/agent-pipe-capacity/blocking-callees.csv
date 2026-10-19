@@ -1,0 +1,3 @@
+callee,original_functions_blocked,variants_blocked,first_visible,after_composition
+capable,1,2,True,advanced to mutex_lock instruction23
+__wake_up,1,2,False,advanced to mutex_lock instruction23

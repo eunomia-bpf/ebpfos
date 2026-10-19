@@ -1,0 +1,3 @@
+id,function,compiled,stage,first_stop,source,configured_command
+5,capable,False,native-boundary,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO,/workspaces/repository/kernel/kernel/capability.c,kernel/.capability.o.cmd
+6,__wake_up,True,ready,,/workspaces/repository/kernel/kernel/sched/build_utility.c,kernel/sched/.build_utility.o.cmd

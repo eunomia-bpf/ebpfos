@@ -1,0 +1,2 @@
+raw,real_KVM_boots,compiled_variants,own_admitted_variants,complete_loads,new_links,native_application_jobs,compiled_policy_application_jobs,provider_source_compiles,provider_source_ready,canonical_capable_reused,status
+results/wk-agent-pipe-20261019T011132Z,5,8,2,2,0,104,0,2,1,1,partial;real mutex bodies still reject scalar private_data at caller instruction23;full agent loop unaccepted

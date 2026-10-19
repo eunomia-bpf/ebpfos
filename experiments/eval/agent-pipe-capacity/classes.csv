@@ -1,0 +1,8 @@
+cohort,cause,original_functions,variants,owner,detail
+before composition,dependency not compiled,1,2,WK composition,capable first;__wake_up also undefined
+composed,native pointee restriction,1,2,V;WK measurement,pipe_fcntl instruction23 mutex_lock arg0 struct mutex
+source provider diagnostic,source/native FUNC_PROTO ABI mismatch,1,1,P,capable component retains ns_capable_common _printk path;retained canonical capable body compiles instead
+mutex-composed,reference/trust obligation,1,2,U/V;WK measurement,pipe_fcntl instruction23: private_data remains scalar;typed mutex pointer required
+composed,inline asm,0,0,P,not first stop
+composed,unimplemented opcode,0,0,U,not first stop
+composed,dependency not compiled,0,0,WK,actual capable/__wake_up bodies supplied;next verifier stop remains

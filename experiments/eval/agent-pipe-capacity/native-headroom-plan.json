@@ -1,0 +1,13 @@
+{
+  "boots": 2,
+  "warmup_pairs": 2,
+  "measured_pairs": 24,
+  "sizes": [
+    65536,
+    1048576
+  ],
+  "reverse_alternate_pairs": true,
+  "stream_bytes": 8388608,
+  "clock": "CLOCK_MONOTONIC",
+  "scope": "native Linux only;no compiled proposal or entry witness;setup API and full dd|cmp pipeline distinct"
+}

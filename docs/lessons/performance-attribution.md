@@ -781,3 +781,13 @@ The [October18 four-link source-gain run](../history/wk-runs/wk-current-closures
 The [October18 memory resource control](../../experiments/eval/agent-evolution-memory-20261018/resource-control/analysis.md) repeats the VMA-growth failure without lowering max_map_count:three readonly source versions admit andlink in KVM,butthe deliberately unbounded policy stops after65,518/65,658 protection pairs withENOMEM. Native,original andthe kept64-cap finish;allfive clients retain data andfree their region. Atfailure /proc/maps has65,531 lines withconfigured limit65,530;these counts are not equated tothe internal counter. The control demonstrates functional rejection after bytecode admission,not a memory-verifier denial. Cleanup precedes code restore,so generic state rollback isnot established. The primary35.817% crypto gain remains scoped toexplicitly unlocked buffers andglobal activation.
 
 The [October19 VMA call-interface inspection](../../experiments/eval/agent-evolution-memory-20261018/cost-interfaces.csv) finds CONFIG_MODULES unset on the actual pricing image,and no exact private-predicate/caller entry in its selected native definition. Its raw kernel clock is declared. An external module harness and a direct declared-kfunc fixture therefore cannot supply the missing probe-free private-call price through those interfaces. Configuration/declaration inspection is not an attempted module load,a timing run,or proof that all measurement methods are impossible. Do not change the image configuration or add an unchecked call merely to fill a cost cell. Actual frozen inputs remain in the application study raw root.
+
+The [October19 pipe policy control](../../experiments/eval/agent-pipe-capacity/analysis.md)
+measures104 actual BusyBox dd/cmp jobs in two native KVM boots. Ordinary
+userspace requests for1MiB rather than64KiB improve paired pipeline times
+8.006%/8.185%;this is a native tuning result,not a live replacement benefit.
+The linked round_pipe_size helper is inlined in the actual native pipe_fcntl
+path. Its two admitted replacement bodies therefore cannot establish proposal
+execution on that path. Real caller composition is required and retains its
+mutex argument rejection. Both native tuning and compiled execution must be
+measured before attributing application benefit to kernel replacement.

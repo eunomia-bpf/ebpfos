@@ -1194,6 +1194,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 8393,bpf_jit_bypass_spec_v1,kernel/bpf,kernel-src/kernel/bpf/core.c,False,False,False,False,RT-batch-38
 8394,bpf_jit_bypass_spec_v4,kernel/bpf,kernel-src/kernel/bpf/core.c,False,False,False,False,RT-batch-38
 8390,bpf_jit_compile,kernel/bpf,kernel-src/kernel/bpf/core.c,False,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
+9471,bpf_jit_get_kop_payload,kernel/bpf,kernel-src/kernel/bpf/fixups.c,False,False,False,False,RT-named-layout-class-20261019-01-data;RT-named-layout-class-20261019-01-data-quoted
 8395,bpf_jit_inlines_helper_call,kernel/bpf,kernel-src/kernel/bpf/core.c,False,False,False,False,RT-batch-38
 8392,bpf_jit_needs_zext,kernel/bpf,kernel-src/kernel/bpf/core.c,False,False,False,False,RT-batch-38
 2682,bpf_jit_supports_arena,arch/x86/net,kernel-src/arch/x86/net/bpf_jit_comp.c,False,False,False,False,RT-batch-38
@@ -2553,6 +2554,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2632,pfnmap_untrack,arch/x86/mm/pat,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 2613,pgprot_writecombine,arch/x86/mm/pat,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,False,P-record-results-20261018
 2612,pgprot_writethrough,arch/x86/mm/pat,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,False,P-record-results-20261018
+2628,phys_mem_access_prot,arch/x86/mm/pat,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,False,RT-named-layout-class-20261019-01-data;RT-named-layout-class-20261019-01-data-quoted
 2629,phys_mem_access_prot_allowed,arch/x86/mm/pat,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 17257,phys_package_first_cpu,drivers/acpi,kernel-src/drivers/acpi/processor_thermal.c,False,False,False,False,RT-batch-38
 2250,physflat_acpi_madt_oem_check,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic_flat_64.c,False,False,False,False,RT-batch-38

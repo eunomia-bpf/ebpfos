@@ -382,3 +382,14 @@ name. Do not overwrite the consumed archive or disable the readback. Four
 fresh matched arms complete using the same actual bodies, entries and client
 binary, with no recompilation. The parent analysis and measurement-attempts.csv
 retain the failed and successful cohorts separately.
+
+The [October19 pipe source attempt](../../experiments/eval/agent-pipe-capacity/analysis.md)
+starts from a borrowed SDK that its owner retires after the preceding step.
+Retaining just a driver or one plugin is insufficient:the matching source
+orchestrator expects DeclaredUnits,source-declarations andsource-control
+companions. Those host failures are retained separately from KVM verdicts.
+Configured source resolution also maps __wake_up to its actual unity TU,
+kernel/sched/build_utility.c,not a nonexistent standalone wait.o recipe.
+Borrow canonical images/BTF/IR in place;retain the small compatible frontend
+bundle needed by an active scoped run rather than depending on another lane's
+rebuildable tree. The actual mixed frontend/backend identities remain scoped.

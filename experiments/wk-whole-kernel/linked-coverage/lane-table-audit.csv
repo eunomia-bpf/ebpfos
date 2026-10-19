@@ -101,6 +101,8 @@ experiments/u-imports/ownership-extension-20261017/live/failure-linked.csv,linke
 experiments/u-imports/ownership-extension-20261017/live-checked/functions.csv,linked,14,14,,
 experiments/u-imports/pointer-observations-20261018/live/functions.csv,linked,15,15,,
 experiments/u-imports/pointer-observations-20261018/outcomes.csv,linked,15,15,,
+experiments/u-imports/scalar-linker-aliases-20261019/fresh-live/live/functions.csv,linked,1,1,,
+experiments/u-imports/scalar-linker-aliases-20261019/fresh-live/outcomes.csv,linked,1,1,,
 experiments/u-imports/scalar-linker-aliases-20261019/live/live/functions.csv,linked,27,26,ktime_get_coarse_ts64,ktime_get_coarse_ts64
 experiments/u-imports/scalar-linker-aliases-20261019/live/outcomes.csv,linked,27,26,ktime_get_coarse_ts64,ktime_get_coarse_ts64
 experiments/u-imports/scalar-observations-20261018/live/functions.csv,linked,15,15,,

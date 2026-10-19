@@ -1,0 +1,3 @@
+boot,jobs,measured_pairs,native_64K_ns_median,native_1M_ns_median,median_paired_gain,wins_5pct,clock,scope
+0,52,24,109552739.0,100597338.0,0.08005690422830458,22,CLOCK_MONOTONIC,native-only capacity tuning;not live replacement benefit
+1,52,24,108918543.0,100000141.0,0.08185119758954174,23,CLOCK_MONOTONIC,native-only capacity tuning;not live replacement benefit

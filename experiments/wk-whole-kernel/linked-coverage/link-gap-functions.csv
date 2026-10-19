@@ -441,7 +441,7 @@ pgprot_writethrough,entry_check,preparation,emit: nonregister_argument,batch-04,
 pgprot_writecombine,entry_check,preparation,emit: nonregister_argument,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,1
 pat_get_cache_mode,entry_check,native_entry_report,replacement_result_not_scalar_or_void,,raw/native-sites-reserved629.json.gz,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void;outside_live_core_text,0
 pagerange_is_ram_callback,entry_check,preparation,native-entry: emitted_native_contract_argument_2,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
-phys_mem_access_prot,entry_check,preparation,emit: logical_argument_layout,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
+phys_mem_access_prot,entry_check,preparation,emit: logical_argument_layout,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,1
 phys_mem_access_prot_allowed,entry_check,preparation,emit: logical_argument_layout,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 setup_init_pkru,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 __initstub__kmod_pkeys__345_183_create_init_pkru_value7,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
@@ -1022,7 +1022,7 @@ ringbuf_map_mem_usage,linked,KVM_link,linked,reserved-03,experiments/rt-live/lin
 bpf_insn_array_release,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
 insn_array_lookup_elem,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 kfunc_desc_cmp_by_imm_off,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('kfunc_desc_cmp_by_imm_off'),batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
-bpf_jit_get_kop_payload,entry_check,preparation,emit: source_prototype_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+bpf_jit_get_kop_payload,entry_check,preparation,emit: source_prototype_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bpf_tcp_sock_convert_ctx_access,entry_check,preparation,emit: logical_argument_layout,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 bpf_xdp_sock_convert_ctx_access,entry_check,preparation,emit: logical_argument_layout,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 bpf_sock_convert_ctx_access,entry_check,preparation,emit: logical_argument_layout,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1

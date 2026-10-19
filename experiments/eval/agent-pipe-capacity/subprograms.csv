@@ -1,0 +1,7 @@
+cohort,id,function,raw_function,subprogram,verdict,message,instruction
+verified,1,round_pipe_size,__wk_btf_726f756e645f706970655f73697a65,1,admitted,,
+verified,2,round_pipe_size,__wk_btf_726f756e645f706970655f73697a65,1,admitted,,
+composed,7,pipe_fcntl,__wk_btf_706970655f66636e746c,1,rejected,"arg#0 pointer type STRUCT mutex must point to scalar, or struct with scalar",23
+composed,8,pipe_fcntl,__wk_btf_706970655f66636e746c,1,rejected,"arg#0 pointer type STRUCT mutex must point to scalar, or struct with scalar",23
+mutex-composed,9,pipe_fcntl,__wk_btf_706970655f66636e746c,1,rejected,Caller passes invalid args into func#2 ('__wk_btf_6d757465785f6c6f636b'),23
+mutex-composed,10,pipe_fcntl,__wk_btf_706970655f66636e746c,1,rejected,Caller passes invalid args into func#2 ('__wk_btf_6d757465785f6c6f636b'),23
