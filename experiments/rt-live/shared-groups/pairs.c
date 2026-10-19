@@ -4,7 +4,7 @@
 #include <linux/syscalls.h>
 #include <linux/user_namespace.h>
 #include <linux/uaccess.h>
-static noinline gid_t component_convert_gid(struct user_namespace *ns, kgid_t gid)
+static __always_inline gid_t component_convert_gid(struct user_namespace *ns, kgid_t gid)
 {
  return from_kgid_munged(ns, gid);
 }

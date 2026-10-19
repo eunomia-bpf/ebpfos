@@ -94,3 +94,11 @@ and rollback checks, but does not confirm the earlier request speedup. Paired
 request medians are near native; the scalar peer regresses and mixed assignments
 lose jointly. Measured-benefit and conflicting-policy acceptance remain open.
 The verifier and all compatibility obligations remain unchanged.
+
+The [conversion-inline step](../groups-inline-20261019-01-analysis.md) removes
+forced private conversion calls from pairs.c while preserving sentinel handling
+and ordered fault retry. Its fresh shared-pipeline KVM pair shows18–21% shorter
+paired-service requests,including with a scalar peer. Mixed completion still
+loses and conflicting-policy acceptance remains open;all native shams andtails
+are retained. The separate original scalar version and incompatible writer
+keep their earlier verified objects.

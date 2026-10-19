@@ -1,0 +1,22 @@
+version,function,form,instructions,bytes
+before,__wk_load_component,loaded native JIT,11,39
+before,__x64_sys_getgroups,loaded native JIT,51,201
+before,__x64_sys_getgroups.bounded.group2,loaded native JIT,50,160
+before,__x64_sys_getgroups.bounded.group1,loaded native JIT,50,160
+before,__x64_sys_getgroups.bounded.callback,loaded native JIT,191,702
+before,__ebpfos_read_64_a8,loaded native JIT,20,65
+before,__ebpfos_read_32_a4,loaded native JIT,20,64
+before,component_convert_gid,loaded native JIT,21,71
+inline,__wk_load_component,loaded native JIT,11,39
+inline,__x64_sys_getgroups,loaded native JIT,51,201
+inline,__x64_sys_getgroups.bounded.group2,loaded native JIT,50,160
+inline,__x64_sys_getgroups.bounded.group1,loaded native JIT,50,160
+inline,__x64_sys_getgroups.bounded.callback,loaded native JIT,213,783
+inline,__ebpfos_read_64_a8,loaded native JIT,20,65
+inline,__ebpfos_read_32_a4,loaded native JIT,20,64
+native Linux,__x64_sys_getgroups,linked native image,40,127
+native Linux,groups_to_user,linked native image,0,0
+native Linux,__put_user_4,linked native image,12,21
+native Linux,__put_user_8,linked native image,12,22
+native Linux,ebpfos_native_put_user_4,linked native image,9,25
+native Linux,ebpfos_native_put_user_8,linked native image,9,26
