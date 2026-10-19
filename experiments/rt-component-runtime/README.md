@@ -2910,3 +2910,9 @@ recorded, so the checked reply must retain the service's actual−ENOENT. After
 any recorded transition rollback must still succeed; explicit rollback requests
 remain strict. This changes neither the service nor its binding eligibility and
 never counts an all-refused run as activation.
+
+The cold entry binder accepts an independently verified untrusted void-address
+input from an unqualified native pointer. This input has zero extent and
+probe-only access; it grants no writable memory or object lifetime. Typed
+outputs, qualified address spaces and additional preconditions keep their
+normal checks.

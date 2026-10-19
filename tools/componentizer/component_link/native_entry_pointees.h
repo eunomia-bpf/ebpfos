@@ -68,6 +68,10 @@ inline unsigned restoreNativePointees(llvm::Function &function,
         btf_is_enum(record) || btf_is_enum64(record));
     if (!concrete || !record->size ||
         !ebpfos::objectParameterLayout(types,nativeId,source))continue;
+    // A probe-only erased address needs no named kernel type. Reconstructing
+    // an anonymous record forces stock candidate lookup with no name. Keep
+    // its original zero-extent untrusted input; the cold binder checks it.
+    if(erased && btf_is_struct(record) && types.image.name(types.image.strip(pointer->type)).empty())continue;
     bool described=false,conflict=false;
     auto inspect=[&](DILocalVariable *variable) {
       if (variable->getScope()!=scope || variable->getArg()!=index)return;

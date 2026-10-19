@@ -9,11 +9,12 @@ using namespace llvm;
 int main(int argc,char **argv) {
   assert(argc==2);
   unsigned checks=0;
-  for (unsigned variant=0;variant<35;++variant) {
-    bool writer=variant>=25;
+  for (unsigned variant=0;variant<37;++variant) {
+    bool writer=variant>=25 && variant!=35;
     auto *btf=btf__new_empty();
     int word=btf__add_int(btf,"unsigned long",8,0);
-    int record=variant==12 ? btf__add_union(btf,"object",16) : btf__add_struct(btf,"object",16);
+    const char *nativeName=variant>=35 ? "":"object";
+    int record=variant==12 ? btf__add_union(btf,nativeName,16) : btf__add_struct(btf,nativeName,16);
     assert(btf__add_field(btf,"first",word,0,0)==0);
     assert(btf__add_field(btf,"second",word,variant==12 ? 0:64,0)==0);
     int pointer=btf__add_ptr(btf,(variant==11 || variant==33) ? 0:record);
@@ -35,7 +36,7 @@ int main(int argc,char **argv) {
     auto *integer=debug.createBasicType("unsigned long",64,dwarf::DW_ATE_unsigned);
     // Source and native layouts must agree, including same-sized field order.
     // The recovered description comes from actual BTF and keeps its spelling.
-    auto *sourceRecord=debug.createStructType(file,(variant==2 || variant==30) ? "wrong":"object",file,1,
+    auto *sourceRecord=debug.createStructType(file,(variant==2 || variant==30) ? "wrong":nativeName,file,1,
         variant==16 ? 64:128,64,DINode::FlagZero,nullptr,debug.getOrCreateArray({}));
     sourceRecord=MDNode::replaceWithDistinct(sourceRecord->clone());
     SmallVector<Metadata *,2> fields;
@@ -91,7 +92,7 @@ int main(int argc,char **argv) {
     ebpfos::ImageTypes types(path.c_str(),module.getDataLayout());
     unsigned changed=component_link::restoreNativePointees(*function,types);
     bool expected=variant==0 || variant==5 || variant==13 || variant==19 ||
-        variant==20 || variant==23 || variant==25 || variant==32;
+        variant==20 || variant==23 || variant==25 || variant==32 || variant==36;
     if (changed!=unsigned(expected))std::fprintf(stderr,"variant %u changed %u expected %u\n",variant,changed,unsigned(expected));
     assert(changed==unsigned(expected));
     assert(function->getInstructionCount()==instructionsBefore);

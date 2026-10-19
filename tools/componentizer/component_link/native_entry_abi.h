@@ -12,6 +12,7 @@
 #include "native_register_prefix.h"
 #include "native_context_requirements.h"
 #include "native_argument_requirements.h"
+#include "native_untrusted_address.h"
 
 namespace ebpfos::component_link {
 inline bool entryLayout(const btf *a, unsigned ai, const btf *b, unsigned bi,
@@ -141,7 +142,8 @@ inline std::string entryTypeRefusal(const btf *native, unsigned ni,
   if(btf_vlen(n)!=btf_vlen(c) && !entryNativePrefix(native,n,c))return "arity";
   for (unsigned i = 0; i < btf_vlen(c); ++i) {
     unsigned a = btf_params(n)[i].type, b = btf_params(c)[i].type;
-    if (!a || !b || !entryRegisterType(native, a, compiled, b, true))
+    if (!a || !b || (!entryRegisterType(native, a, compiled, b, true) &&
+        !entryUntrustedAddressInput(native,a,compiled,b,ci,i)))
       return "argument_" + std::to_string(i);
   }
   return entryArgumentRefusal(native,ni,compiled,ci);

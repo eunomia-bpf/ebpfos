@@ -1,0 +1,3 @@
+family,cases,rc,scope
+untrusted-address binding,23,0,host versus actual new L1 cold helper; no KVM claim
+native-pointee recovery,37,0,IR instructions and annotations retained; includes anonymous cases

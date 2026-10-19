@@ -43,3 +43,34 @@ probe-only reads andall qualifiers,not manufacture anonymous nominal identity,
 valid memory or ownership. Broad mutable-state PoC6,PoC5 andcomplete pipe/allocation
 units remain open. Two RT build roots remain below3GB;the current inputs are
 active andwill be retired after the completed step is pushed.
+
+## Preserve anonymous probe-only address inputs
+
+The two actual anonymous-candidate failures above motivate a cold binding rule.
+A verified `void *` input with only arg:untrusted(andoptionally arg:nonnull)
+is a zero-extent,read-only,probe-only address. It acquires no object,writable
+bytes or lifetime. A native unqualified pointer may supply those same bits;
+qualified user/percpu/RCU targets,typed compiled targets,stronger contracts and
+pointer returns do not enter this rule. Existing context/argument compatibility,
+independent global verification andprogram lifetime checks still run. No
+verifier semantics,budget,instruction family or per-call path changes.
+
+The compiler preserves original erased untrusted formals for anonymous native
+records rather than forcing a named-kernel candidate lookup. Named records
+andwriter views retain their previous recovery. Sixty host controls pass:
+23 against the actual new cold helper,37 over pointee recovery,including the
+anonymous-address/anonymous-writer distinction. Every tested instruction,
+source signature andannotation remains. A first control expectation incorrectly
+excluded the already-supported native-pointer-to-scalar input;the corrected
+control retains that old behavior andthe initial failure remains raw.
+[Controls](signature-20261019-01-data/address-controls.csv).
+
+Kernel bb9c7a44d is pushed before the parent gitlink. Image/KVM replay is still
+pending at this code checkpoint;current admitted/linked gain remains0. The
+first image command used a frozen kernel SDK without its own Git repository
+andfails kernel-pin lookup before compilation. The actual framework image
+entry is repeated from the repository,with the frozen native-linker tool tree
+passed explicitly;the failed command remains raw. The corrected build freezes
+current committed kernel bb9c7a44d atop0b2271a7e,so it also includes previously
+landed changes beyond the older baseline ed435a749. Subsequent KVM results must
+identify that image refresh rather than attribute everything to one patch.
