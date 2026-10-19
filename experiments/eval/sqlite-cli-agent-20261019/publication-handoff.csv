@@ -1,0 +1,3 @@
+commit,kind,owned_rows_included,reason
+62de4be48,normal batched data prefix,0,data submission precedes separate owned-row publisher
+613cd634e,normal batched full data,0,normal batch path acquired publication phase while row publisher waited

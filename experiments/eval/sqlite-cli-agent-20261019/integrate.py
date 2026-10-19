@@ -61,7 +61,7 @@ This reuses the existing bounded MAP_POPULATE policy andadds0 original source ta
  ordinary_paths.update(subprocess.check_output(['git','ls-files','--',str(HERE.relative_to(ROOT))],cwd=ROOT,text=True).splitlines())
  ordinary_paths.update(str(p.relative_to(ROOT))for p in [main/'RESULTS.md',main/'results.csv',main/'research-questions.csv'])
  # The shared helper itself has already passed real local-Git controls.
- ordinary_paths.update(['experiments/wk-whole-kernel/owned_rows.py','experiments/wk-whole-kernel/test_owned_rows.py'])
+ ordinary_paths.update(['experiments/wk-whole-kernel/owned_rows.py','experiments/wk-whole-kernel/test_owned_rows.py','experiments/wk-whole-kernel/publication.py'])
  # Isolate this multiline lesson addition as a standard three-way Git patch;
  # another lane may have added its own paragraphs meanwhile.
  lesson='docs/lessons/performance-attribution.md';base=subprocess.check_output(['git','show','HEAD:'+lesson],cwd=ROOT).decode()
@@ -72,7 +72,13 @@ This reuses the existing bounded MAP_POPULATE policy andadds0 original source ta
   updated=base.replace(anchor,anchor+block)
   oldid=subprocess.check_output(['git','hash-object','--stdin'],cwd=ROOT,input=base.encode()).decode().strip();newid=subprocess.check_output(['git','hash-object','-w','--stdin'],cwd=ROOT,input=updated.encode()).decode().strip()
   patches[lesson]=('diff --git a/'+lesson+' b/'+lesson+'\nindex '+oldid+'..'+newid+' 100644\n'+''.join(difflib.unified_diff(base.splitlines(keepends=True),updated.splitlines(keepends=True),fromfile='a/'+lesson,tofile='b/'+lesson))).encode()
- note='WK applies the complete agent loop to an unchanged packaged SQLite CLI using real mmap bodies;'+statement+' Allthree copies/fullfuture workloads,ordinary cycle/API costs andboth refused task routes retained.0new targets/names. Minimal generic cached-index owned-line/hunk publisher avoids waiting for another lane andpreserves its staged/working paragraphs;five local-Git controls pass. Explicit evidence pathspecs only.'
+ lesson='docs/lessons/shared-checkout-commits.md';base=subprocess.check_output(['git','show','HEAD:'+lesson],cwd=ROOT).decode();marker='The [October19 packaged SQLite continuation]';start=base.index(marker);stop=base.index('\n\n',start)
+ working=(ROOT/lesson).read_text();a=working.index(marker);b=working.index('\n\n',a);owned=working[a:b]
+ updated=base[:start]+owned+base[stop:]
+ if updated!=base:
+  oldid=subprocess.check_output(['git','hash-object','--stdin'],cwd=ROOT,input=base.encode()).decode().strip();newid=subprocess.check_output(['git','hash-object','-w','--stdin'],cwd=ROOT,input=updated.encode()).decode().strip()
+  patches[lesson]=('diff --git a/'+lesson+' b/'+lesson+'\nindex '+oldid+'..'+newid+' 100644\n'+''.join(difflib.unified_diff(base.splitlines(keepends=True),updated.splitlines(keepends=True),fromfile='a/'+lesson,tofile='b/'+lesson))).encode()
+ note='WK applies the complete agent loop to an unchanged packaged SQLite CLI using real mmap bodies;'+statement+' Allthree copies/fullfuture workloads,ordinary cycle/API costs andboth refused task routes retained.0new targets/names. Minimal generic cached-index owned-line/hunk publisher avoids waiting for another lane andpreserves its staged/working paragraphs;six local-Git controls plus18 publication compatibility controls pass. OS-lifetime priority lock fixes observed normal-batch slot starvation;no KVM/compiler rerun. Explicit evidence pathspecs only.'
  commit=publish(ROOT,sorted(ordinary_paths),edits,note,pending_whole_files=('experiments/wk-whole-kernel/STATUS.md',),patch_edits=patches)
  state_path=ROOT/'.build/wk-whole-kernel/sqlite-cli-current.json';s=json.loads(state_path.read_text());s.update(phase='six primary KVM/packed replay andmain integration pushed;retirement pending',integrated_commit=commit);state_path.write_text(json.dumps(s));print(commit,flush=True)
 

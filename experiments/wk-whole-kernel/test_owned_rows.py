@@ -1,6 +1,6 @@
 """Real local-Git controls for the observed concurrent shared-row trap."""
 from pathlib import Path
-import json,subprocess,tempfile,unittest
+import difflib,fcntl,json,subprocess,tempfile,unittest
 from unittest.mock import patch
 from owned_rows import commit_selected,publish
 
@@ -53,5 +53,33 @@ class OwnedRowTests(unittest.TestCase):
    with patch.object(publication,'INTERVAL',0):commit=publish(r,['data.csv'],{n:('| WK |','| WK | new |')for n in ['table.md','status.md']},'local checked control',pending_whole_files=('status.md',))
    queued=json.loads(state.read_text());self.assertEqual(queued['paths'],{'status.md':publication.digest((r/'status.md').read_bytes())})
    self.assertEqual(git('show','origin/main:table.md'),b'| WK | new |\n| RT | old |\n');self.assertEqual(git('rev-parse','origin/main').decode().strip(),commit)
+
+ def test_owned_multiline_patch_merges_committed_staged_and_working_foreign_text(self):
+  with tempfile.TemporaryDirectory(prefix='wk-owned-patch-')as d:
+   r=Path(d)
+   def git(*args):return subprocess.check_output(['git',*args],cwd=r,stderr=subprocess.DEVNULL)
+   git('init','-b','main');git('config','user.email','test@example.invalid');git('config','user.name','control')
+   old='heading\n\na\nb\nc\nd\ne\nf\nforeign-old\n';new=old.replace('heading\n','heading\nWK first\nWK second\n')
+   (r/'lesson.md').write_text(old);git('add','--','lesson.md');git('commit','-m','initial')
+   a=git('rev-parse','HEAD:lesson.md').decode().strip();b=subprocess.check_output(['git','hash-object','-w','--stdin'],cwd=r,input=new.encode()).decode().strip()
+   patch_bytes=('diff --git a/lesson.md b/lesson.md\nindex '+a+'..'+b+' 100644\n'+''.join(difflib.unified_diff(old.splitlines(keepends=True),new.splitlines(keepends=True),fromfile='a/lesson.md',tofile='b/lesson.md'))).encode()
+   (r/'lesson.md').write_text(old.replace('foreign-old','foreign-committed'));git('add','--','lesson.md');git('commit','-m','foreign committed')
+   (r/'lesson.md').write_text((r/'lesson.md').read_text()+'foreign-staged\n');git('add','--','lesson.md');(r/'lesson.md').write_text((r/'lesson.md').read_text()+'foreign-working\n');working=(r/'lesson.md').read_bytes()
+   commit=commit_selected(r,[],{},'WK: owned multiline',patch_edits={'lesson.md':patch_bytes})
+   expected=new.replace('foreign-old','foreign-committed').encode();self.assertEqual(git('show',commit+':lesson.md'),expected);self.assertEqual(git('show',':lesson.md'),expected+b'foreign-staged\n');self.assertEqual((r/'lesson.md').read_bytes(),working)
+
+ def test_regular_watcher_defers_to_live_owned_publisher_then_resumes(self):
+  import publication
+  with tempfile.TemporaryDirectory(prefix='wk-owned-priority-')as d:
+   r=Path(d)/'repository';r.mkdir();remote=Path(d)/'origin.git'
+   def git(*args):return subprocess.check_output(['git',*args],cwd=r,stderr=subprocess.DEVNULL)
+   git('init','-b','main');git('config','user.email','test@example.invalid');git('config','user.name','control');(r/'data.csv').write_text('count\n0\n');git('add','--','data.csv');git('commit','-m','initial');git('init','--bare',str(remote));git('remote','add','origin',str(remote));git('push','-u','origin','main');before=git('rev-parse','HEAD');(r/'data.csv').write_text('count\n1\n')
+   directory=r/'.build/wk-whole-kernel';directory.mkdir(parents=True)
+   with (directory/'publication-owned.lock').open('a')as owner:
+    fcntl.flock(owner,fcntl.LOCK_EX)
+    with patch.object(publication,'INTERVAL',0):publication.submit(r,['data.csv'])
+    self.assertEqual(git('rev-parse','HEAD'),before)
+   with patch.object(publication,'INTERVAL',0):publication.submit(r,['data.csv'])
+   self.assertEqual(git('show','origin/main:data.csv'),b'count\n1\n')
 
 if __name__=='__main__':unittest.main()

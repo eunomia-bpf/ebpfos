@@ -18,7 +18,7 @@ The whole-image batch continues independently atits twice-daily cadence. This re
 
 [Count-unit correction](count-units.csv):the first functional extract called23,040 mapping cycles syscalls. Each cycle hasboth mmap andmunmap,so the corrected total is46,080 syscalls perprimary boot. The raw128-loop output andtiming ratios stay unchanged. The old extract isretained compressed;0 additional KVM/compiler calls.
 
-[Shared-row host controls](publication-controls.csv):five real local-Git controls pass for the cached-index owned-line publisher. Foreign staged/working rows andan unrelated staged file remain;missing owned rows refuse before commit. This resolves the observed shared acceptance-file staging conflict without waiting for another lane orcapturing its draft. These arehost Git controls,not execution evidence.
+[Shared-row host controls](publication-controls.csv):six real local-Git controls pass for the cached-index owned-line publisher. Foreign staged/working rows andan unrelated staged file remain;missing owned rows refuse before commit. This resolves the observed shared acceptance-file staging conflict without waiting for another lane orcapturing its draft. These arehost Git controls,not execution evidence.
 
 
 
@@ -49,3 +49,5 @@ Allsix primary boots are complete;allthree predeclared probe-free copies andthei
 <!-- END CLI RESULTS -->
 
 All18 primary tables reproduce byte forbyte fromthe original packed KVM exports andfrozen readers with0 new compiler/KVM calls. [Packed replay](packed-replay.csv). Derived per-function objects/source andgenerated application inputs are compressed;canonical IR/BTF/images are not archived. Retirement waits for exact analysis/CSV push.
+
+[Publication handoff](publication-handoff.csv):normal batch paths publish the data in62de4be48/613cd634e before the owned-row step. Only waiting publication isrestarted withan OS-lifetime priority lock;six owned-Git plus18 existing publisher controls pass. Allsix KVM arms and18 replayed tables are unchanged;0 new compiler/KVM calls.

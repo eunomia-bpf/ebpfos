@@ -100,6 +100,14 @@ def _flush(root, path, state, now, completed_run=None):
     paths = state.get('paths', {})
     if not paths:
         return False
+    # An owned-row publisher has a concrete shared-document step pending.
+    # Let it take the next interval rather than repeatedly losing to this
+    # watcher. Kernel releases this lock if that worker exits or is stopped.
+    with state_path(root).with_name('publication-owned.lock').open('a') as priority:
+        try:
+            fcntl.flock(priority, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return False
     # Every WK publisher shares this limit, including completed full runs.
     # The state timestamp avoids even a Git history read during cooldown.
     if now-state.get('last', 0) < INTERVAL:

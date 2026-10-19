@@ -1,6 +1,6 @@
 """Commit explicit evidence paths and owned table rows without foreign hunks."""
 from pathlib import Path
-import json,os,shutil,subprocess,tempfile,time
+import fcntl,json,os,shutil,subprocess,tempfile,time
 
 def _git(root,*args,index=None,data=None):
  env=dict(os.environ)
@@ -14,13 +14,13 @@ def replace_row(data,prefix,row):
  if len(found)!=1 or not row.startswith(prefix)or'\n'in row.rstrip('\n'):raise ValueError('owned table row is missing,ambiguous ormultiline')
  i=found[0];lines[i]=row.rstrip('\n')+'\n';return ''.join(lines).encode()
 
-def commit_selected(root,paths,row_edits,message):
+def commit_selected(root,paths,row_edits,message,*,patch_edits=None):
  """Use a cached private index; preserve foreign staged and working changes.
 
  paths are explicit ordinary pathspecs; row_edits maps shared paths to
  (owned prefix,new complete row). No branch/worktree or worktree rewrite.
  """
- root=Path(root);gitdir=root/'.git';lock=gitdir/'index.lock'
+ patch_edits=patch_edits or{};root=Path(root);gitdir=root/'.git';lock=gitdir/'index.lock'
  while True:
   try:fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);break
   except FileExistsError:time.sleep(1)
@@ -32,7 +32,7 @@ def commit_selected(root,paths,row_edits,message):
   selected,preserved=temporary
   staged=_git(root,'diff','--cached','--name-only','-z',index=selected).split(b'\0');staged=[p.decode()for p in staged if p]
   if staged:_git(root,'restore','--staged','--source=HEAD','--',*staged,index=selected)
-  paths=sorted(set(paths));assert not set(paths)&set(row_edits)
+  paths=sorted(set(paths));assert not set(paths)&(set(row_edits)|set(patch_edits))and not set(row_edits)&set(patch_edits)
   if paths:_git(root,'add','--',*paths,index=selected)
   def blob(path,data,index):
    oid=_git(root,'hash-object','-w','--stdin',data=data).decode().strip()
@@ -42,9 +42,13 @@ def commit_selected(root,paths,row_edits,message):
    blob(path,replace_row(old,prefix,row),selected)
    # Rebase any staged foreign rows onto the newly committed owned row.
    blob(path,replace_row(kept,prefix,row),preserved)
-  _git(root,'diff','--cached','--check','--',*paths,*sorted(row_edits),index=selected)
+  for path,patch in patch_edits.items():
+   # Standard Git three-way application preserves committed and staged
+   # foreign paragraphs;conflicts remain only in these disposable indexes.
+   for index in [selected,preserved]:_git(root,'apply','--cached','--3way','--whitespace=error','-',index=index,data=patch)
+  _git(root,'diff','--cached','--check','--',*paths,*sorted(row_edits),*sorted(patch_edits),index=selected)
   changed=_git(root,'diff','--cached','--no-renames','--name-only','-z',index=selected).split(b'\0');changed={p.decode()for p in changed if p}
-  assert changed<=set(paths)|set(row_edits),'private index contains a foreign path'
+  assert changed<=set(paths)|set(row_edits)|set(patch_edits),'private index contains a foreign path'
   if not changed:return parent
   assert _git(root,'rev-parse','HEAD').decode().strip()==parent,'HEAD moved during owned staging'
   # Every index mutation above names an explicit path. A pathspec on commit
@@ -69,10 +73,16 @@ def commit_selected(root,paths,row_edits,message):
    p.unlink(missing_ok=True);p.with_name(p.name+'.lock').unlink(missing_ok=True)
   lock.unlink(missing_ok=True)
 
-def publish(root,paths,row_edits,note,*,pending_whole_files=()):
+def publish(root,paths,row_edits,note,*,pending_whole_files=(),patch_edits=None):
+ priority=Path(root)/'.build/wk-whole-kernel/publication-owned.lock';priority.parent.mkdir(parents=True,exist_ok=True)
+ with priority.open('a')as own:
+  fcntl.flock(own,fcntl.LOCK_EX)
+  return _publish_reserved(root,paths,row_edits,note,pending_whole_files=pending_whole_files,patch_edits=patch_edits)
+
+def _publish_reserved(root,paths,row_edits,note,*,pending_whole_files=(),patch_edits=None):
  """Honor the existing WK interval and pending-push recovery."""
  from publication import locked,save,state_path,last_publication,INTERVAL,_push,digest
- root=Path(root)
+ root=Path(root);patch_edits=patch_edits or{}
  while True:
   with locked(root)as phase:
    state=json.loads(phase.read_text());now=time.time()
@@ -83,13 +93,13 @@ def publish(root,paths,row_edits,note,*,pending_whole_files=()):
     # Otherwise the regular watcher can win every publication deadline.
     time.sleep(delay);now=time.time();delay=INTERVAL-(now-max(state.get('last',0),last_publication(root)))
    if delay<=0:
-    commit=commit_selected(root,paths,row_edits,'WK: publish checked usefulness evidence and owned status rows\n\n'+note)
+    commit=commit_selected(root,paths,row_edits,'WK: publish checked usefulness evidence and owned status rows\n\n'+note,patch_edits=patch_edits)
     expected={}
-    for path in sorted(set(paths)|set(row_edits)):
+    for path in sorted(set(paths)|set(row_edits)|set(patch_edits)):
      present=_git(root,'ls-tree','--name-only',commit,'--',path)
      expected[path]=digest(_git(root,'show',commit+':'+path))if present else None
     for name in paths:state.setdefault('paths',{})[name]=expected[name]
-    for name in row_edits:
+    for name in set(row_edits)|set(patch_edits):
      # A formerly queued shared document must not later publish foreign rows.
      # Explicit whole-file owners (e.g.the WK census status) retain their
      # newer outside-line data with its actual live hash.

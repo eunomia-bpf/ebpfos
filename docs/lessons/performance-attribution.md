@@ -8,6 +8,12 @@ functional CSV mislabeled23,040 cycles as syscalls;the corrected count is
 are explicitly ns per complete mapping cycle,not isolated mmap orbinding
 latency. [Unit correction](../../experiments/eval/sqlite-cli-agent-20261019/count-units.csv)
 retains the old label/count and0 additional KVM/compiler calls.
+The same study's preparation-era contract still called indexed work a native
+sibling after the task route closed. The frozen primary plan always ran that
+work as a separate serial global control. Its [scope correction](../../experiments/eval/sqlite-cli-agent-20261019/scope-correction.csv)
+preserves the old task contract andupdates only the current metadata;no
+execution plan,timing orselection changes. Regenerate descriptive contracts
+from the actual frozen plan when a route changes,as well as input hashes.
 
 The [October19 accounting agent round/CSVs](../../experiments/eval/agent-evolution-memory-20261018/accounting/analysis.md)
 confirms that its proposed namespace shortcut folds away: CONFIG_USER_NS is
