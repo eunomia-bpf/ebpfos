@@ -12,7 +12,7 @@ class RtObserver {
 public:
  unsigned long long count=0,calls=0;
  bool open(const std::string &file,const std::string &object,bool countsOnly=false,const std::string &out="/output"){
-  directory=out;path=object;countOnly=countsOnly;if(file.empty())return true;auto input=llvm::MemoryBuffer::getFile(file);if(!input)return false;
+  directory=out;path=object;countOnly=countsOnly;if(countOnly)std::ofstream(directory+"/sample-maps.csv")<<"name,id,type,key_bytes,value_bytes,max_entries\n";if(file.empty())return true;auto input=llvm::MemoryBuffer::getFile(file);if(!input)return false;
   auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed||!parsed->getAsArray())return false;
   for(auto &item:*parsed->getAsArray()){
    auto *r=item.getAsObject();if(!r)return false;auto name=r->getString("function");auto bits=r->getInteger("result_bits"),slot=r->getInteger("slot");auto scalar=r->getBoolean("scalar_differential");
@@ -62,6 +62,14 @@ public:
     if(samples<0)samples=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"samples")));
     if(starts<0)starts=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"starts")));
     if(records<0)records=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"records")));
+   }
+   if(countOnly){
+    std::ofstream maps(directory+"/sample-maps.csv",std::ios::app);bpf_map *map;
+    bpf_object__for_each_map(map,obj){std::string name=bpf_map__name(map);
+     if(name!="calls"&&name!="pid_calls")continue;
+     bpf_map_info info{};unsigned size=sizeof(info);int fd=bpf_map__fd(map);
+     if(fd>=0&&!bpf_obj_get_info_by_fd(fd,&info,&size))maps<<name<<','<<info.id<<','<<info.type<<','<<info.key_size<<','<<info.value_size<<','<<info.max_entries<<'\n';
+    }
    }
    watches.push_back(watch);
    // Copies of one compiled name intentionally share an aggregate counter.

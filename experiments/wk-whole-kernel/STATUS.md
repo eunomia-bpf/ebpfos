@@ -21,9 +21,9 @@ Secondary cuts (intersections of the whole-image union):
 [One named union](linked-coverage/analysis.md):RT2,481 +1122 distinct scoped lane names;scheduler +27 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,481,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
-Open-boundary whole image: **2,192 own admitted /4,248 compiled /7,104 completed of20,965**;13,861 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261019T033119Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **2,307 own admitted /4,603 compiled /7,872 completed of20,965**;13,093 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261019T033119Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
-unverified: hint-able 849 / not hint-able 1,118 / unknown 89; hint ceiling 849 additional (conditional upper bound; later stops censored; 7,104/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261019T033119Z-hint-triage/analysis.md).
+unverified: hint-able 951 / not hint-able 1,221 / unknown 124; hint ceiling 951 additional (conditional upper bound; later stops censored; 7,872/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261019T033119Z-hint-triage/analysis.md).
 
 Current emitted closure: [completed 20,965-name census](open-image/wk-open-image-20261018T152115Z/closure-completed/analysis.md) establishes1,585 artifact closures;1,585 exact-receipt reuse/0 fresh audits. Source equivalence and linked-artifact closure remain unproved;0 new links.
 
@@ -52,4 +52,4 @@ Dependency0 belongs tothe open-boundary recipe. [Current source-only blockers](.
 
 Disk60%;P9 cache190/200GB,collector active. Latest two full corpora retained;canonical inputs borrowed. Pushed raw/build retirement:666,112,000 +1,053,417,472 +74,899,456 +31,260,672 allocated path bytes;source analyses retain readbacks. Minisign build/ten duplicate exports retired 66236416 allocated path bytes after push;33 tables replay. Accounting build/six duplicate exports retired 944115712 allocated path bytes after push;35 tables replay. One active census build<3GB remains.
 
-**Current epoch prefix:** 7,104/20,965 measured;4,248 compiled/2,192 own/2,177 complete loads. Matched own +26/−27,complete +29/−28;100 position changes. BusyBox matched360:own +0/−1,complete +0/−1. [First stops andcrossed classes](open-image/wk-open-image-20261019T033119Z/delta/analysis.md). Scheduler logic +0/−3;trace wrappers +0/−1. [Losses, stops andowners](open-image/wk-open-image-20261019T033119Z/delta/regressions.csv).
+**Current epoch prefix:** 7,872/20,965 measured;4,603 compiled/2,307 own/2,289 complete loads. Matched own +26/−27,complete +29/−28;103 position changes. BusyBox matched360:own +0/−1,complete +0/−1. [First stops andcrossed classes](open-image/wk-open-image-20261019T033119Z/delta/analysis.md). Scheduler logic +0/−3;trace wrappers +0/−1. [Losses, stops andowners](open-image/wk-open-image-20261019T033119Z/delta/regressions.csv).

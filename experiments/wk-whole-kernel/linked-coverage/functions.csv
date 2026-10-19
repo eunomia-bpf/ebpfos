@@ -599,7 +599,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3832,__x64_sys_memfd_secret,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-38
 3804,__x64_sys_migrate_pages,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-38
 12052,__x64_sys_mlock,mm,kernel-src/mm/mlock.c,False,False,False,True,RT-named-task-catalog-20261018-01-data
-12057,__x64_sys_mlock2,mm,kernel-src/mm/mlock.c,False,False,False,True,RT-named-task-catalog-20261018-01-data
+12057,__x64_sys_mlock2,mm,kernel-src/mm/mlock.c,False,False,False,True,RT-named-residency-policy-20261019-01-data-application;RT-named-task-catalog-20261018-01-data
 1070,__x64_sys_mmap,arch/x86,kernel-src/arch/x86/kernel/sys_x86_64.c,False,False,True,True,RT-batch-38;RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare;SCH-cpu-offset-joins;WK-EV364;WK-task-agent-cold-horizon;WK-task-agent-component;WK-task-agent-demand;WK-task-agent-live;WK-task-agent-preflight;WK-task-agent-profile-size;WK-task-agent-transport
 12093,__x64_sys_mmap_pgoff,mm,kernel-src/mm/mmap.c,False,False,False,False,WK-ready-entry-round2
 3838,__x64_sys_modify_ldt,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-38

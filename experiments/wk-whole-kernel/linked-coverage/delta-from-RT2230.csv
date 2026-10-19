@@ -157,7 +157,7 @@ addition,__x64_sys_getresgid,False,False,False,RT-file-exit;RT-file-handover;RT-
 addition,__x64_sys_getresuid,False,False,False,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase,former RT2230 headline
 addition,__x64_sys_getuid,False,False,False,RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare,former RT2230 headline
 addition,__x64_sys_mlock,False,False,False,RT-named-task-catalog-20261018-01-data,former RT2230 headline
-addition,__x64_sys_mlock2,False,False,False,RT-named-task-catalog-20261018-01-data,former RT2230 headline
+addition,__x64_sys_mlock2,False,False,False,RT-named-residency-policy-20261019-01-data-application;RT-named-task-catalog-20261018-01-data,former RT2230 headline
 addition,__x64_sys_mmap_pgoff,False,False,False,WK-ready-entry-round2,former RT2230 headline
 addition,__x64_sys_mprotect,False,False,False,RT-named-task-catalog-20261018-01-data,former RT2230 headline
 addition,__x64_sys_ni_syscall,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data,former RT2230 headline

@@ -256,11 +256,33 @@ def task_observed_versions(boot,plan):
   versions[phase['name']]=current
  return versions
 
+def job_interval_counts(boot,job,peer,clock,slots,previous_end):
+ """A serial exec interval disambiguates reused PIDs without resetting counters."""
+ from collections import Counter
+ observation=json.loads(gzip.decompress((boot/('job-'+job['job']+'-counts.json.gz')).read_bytes()))
+ assert observation['complete']is True and str(observation['job'])==job['job']and observation['clock']==clock
+ begin,end=int(observation['begin_ns']),int(observation['end_ns'])
+ assert previous_end<=begin<=int(job['begin_ns'])<int(job['end_ns'])<=end
+ if peer:assert begin<=int(peer['begin_ns'])<int(peer['end_ns'])<=end
+ aggregate=Counter();by_pid=Counter();counts={};versions={};seen=set()
+ for r in observation['calls']:
+  slot=int(r['slot']);assert slot in slots and int(r['calls'])>0 and slot not in seen;seen.add(slot)
+  aggregate[slots[slot]]+=int(r['calls'])
+ seen=set()
+ for r in observation['pids']:
+  slot=int(r['slot']);assert slot in slots and int(r['tgid'])>0 and int(r['pid'])>0 and int(r['calls'])>0
+  function,version=slots[slot];key=(function,version,int(r['pid']));assert key not in seen;seen.add(key)
+  group=(function,int(r['tgid']));counts[group]=counts.get(group,0)+int(r['calls']);versions.setdefault(group,set()).add(int(version));by_pid[function,version]+=int(r['calls'])
+ assert aggregate==by_pid
+ return counts,versions,aggregate,end
+
 def checked_task_measurement_boot(boot,plan):
  """Join real service descendants and unselected peer PIDs to removable counts."""
  jobs=rows(boot/'measurement-jobs.csv.gz');clock=plan.get('clock','CLOCK_MONOTONIC_RAW')
  native=rows(boot/'measurement-summary.csv.gz')[0]['native']=='1';counted=boot.name=='counted'
- pids=[int(r['pid'])for r in jobs];assert len(set(pids))==len(pids)and all(p>0 for p in pids)
+ pids=[int(r['pid'])for r in jobs];assert all(p>0 for p in pids)and len({r['job']for r in jobs})==len(jobs)
+ job_scoped=counted and plan.get('job_counts',False)
+ if counted and not job_scoped:assert len(set(pids))==len(pids)
  assert all(r['scope']=='task'for r in jobs)
  if not native:
   replies=[json.loads(line)for line in gzip.decompress((boot/'workload-replies.jsonl.gz').read_bytes()).decode().splitlines()]
@@ -281,26 +303,40 @@ def checked_task_measurement_boot(boot,plan):
    group=(r['function'],int(r['tgid']));counts[group]=counts.get(group,0)+int(r['calls']);by_pid[r['function'],r['version']]+=int(r['calls'])
    if int(r['calls']):version_counts.setdefault(group,set()).add(int(r['version']))
   assert aggregate==by_pid and sum(aggregate.values())>0
+ from collections import Counter
+ slot_labels={};interval_total=Counter();previous_end=0
+ if job_scoped:
+  for r in rows(boot/'server/sample-attachments.csv.gz'):
+   key=int(r['slot']);value=(r['function'],r['version']);assert r['rc']=='0'and value[0]in names
+   assert value in allowed if versions else value[1]=='1'
+   assert key not in slot_labels or slot_labels[key]==value
+   slot_labels[key]=value
  engagement=[];peers=[]
  for job in jobs:
   peer=None
   if plan.get('native_peer'):
    pp=rows(boot/('job-'+job['job']+'-peer-receipt.csv.gz'));assert len(pp)==1;peer=pp[0]
-   assert int(peer['pid'])>0 and int(peer['pid'])not in pids and peer['exit_status']=='0'and peer['clock']==clock
+   assert int(peer['pid'])>0 and int(peer['pid'])!=int(job['pid'])and peer['exit_status']=='0'and peer['clock']==clock
+   if counted and not job_scoped:assert int(peer['pid'])not in pids
    assert int(peer['end_ns'])-int(peer['begin_ns'])==int(peer['elapsed_ns'])>0
    peers.append(dict(job=job['job'],**peer))
+  local_counts,local_versions=counts,version_counts
+  if job_scoped:
+   local_counts,local_versions,delta,previous_end=job_interval_counts(boot,job,peer,clock,slot_labels,previous_end);interval_total.update(delta)
   for function in sorted(names):
-   hits=counts.get((function,int(job['pid'])),0)if counted else''
-   peer_hits=counts.get((function,int(peer['pid'])),0)if counted and peer else''
+   hits=local_counts.get((function,int(job['pid'])),0)if counted else''
+   peer_hits=local_counts.get((function,int(peer['pid'])),0)if counted and peer else''
    if counted:
     if job['linked']=='0':assert hits==0
     elif versions:
      expected=versions[job['variant']][function]
-     assert version_counts.get((function,int(job['pid'])),set())<={expected}
+     assert local_versions.get((function,int(job['pid'])),set())<={expected}
     if peer:assert peer_hits==0
    record=dict(job=job['job'],round=job['round'],variant=job['variant'],workload=job['workload'],linked=job['linked'],function=function,pid=job['pid'],compiled_entries=hits,peer_pid=peer['pid']if peer else'',peer_compiled_entries=peer_hits,scope='counted process-group/TGID membership; probe-free rows have no counters')
    if versions:record['execution_version']=versions[job['variant']][function]if job['linked']=='1'else''
+   if plan.get('job_counts'):record['count_scope']='serial job interval delta'if counted else'not observed'
    engagement.append(record)
+ if job_scoped:assert all(value<=aggregate[key]for key,value in interval_total.items())
  return dict(engagement=engagement,peers=peers)
 
 def main():

@@ -21,6 +21,7 @@
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <time.h>
+#include "job_counts.h"
 
 static clockid_t timing_clock=CLOCK_MONOTONIC_RAW;
 static const char *timing_name="CLOCK_MONOTONIC_RAW";
@@ -119,6 +120,8 @@ int main(int argc,char **argv){
   }}
   else if(!server.command("link",names,true)||!server.command("unlink",names,false))return 4;
  }
+ bool job_counts=task&&!native&&plan->getBoolean("job_counts").value_or(false)&&getenv("RT_MEASURE_OBSERVED");
+ RtJobCounts counter;if(job_counts&&!counter.open(std::string(argv[4])+"/server/sample-maps.csv"))return 5;
  unsigned serial=0;int errors=0;
  // Actual paired subprocess windows, indexed by round/workload/phase/sample.
  std::map<std::string,std::map<std::string,std::vector<double>>> times;
@@ -138,6 +141,8 @@ int main(int argc,char **argv){
    std::vector<char*> command;for(auto &s:strings)command.push_back(s.data());command.push_back(nullptr);
    // The unselected sibling is forked by this client, which never selects a
    // task view. The service alone forks selected descendants through exec.
+   RtJobCounts::Snapshot counts_before,counts_after;uint64_t observation_begin=0;
+   if(job_counts){observation_begin=now();if(!counter.snapshot(counts_before))return false;}
    pid_t peer=-1;
    if(task&&plan->getBoolean("native_peer").value_or(false)){
     peer=fork();if(!peer){cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(1,&affinity);if(sched_setaffinity(0,sizeof(affinity),&affinity))_exit(125);
@@ -155,6 +160,7 @@ int main(int argc,char **argv){
     rc=child<0?255:waited(child);
    }
    auto end=now();int peer_rc=peer<0?0:waited(peer);
+   if(job_counts&&(!counter.snapshot(counts_after)||!counter.write(prefix,job,counts_before,counts_after,observation_begin,now(),timing_name)))return false;
    jobs<<job<<','<<round<<','<<phase<<','<<linked<<','<<label->str()<<','<<(sample<warmups)<<','<<start<<','<<end<<','<<end-start<<','<<rc<<','<<timing_name;if(extended||task)jobs<<','<<variant;if(task)jobs<<','<<child<<",task";jobs<<'\n';jobs.flush();
    if(peer_rc)return false;
    if(rc)return false;

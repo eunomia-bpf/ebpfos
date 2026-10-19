@@ -27,7 +27,7 @@ def run_plan(plan,base,work,out,arm=None,*,execution_directory='kvm'):
     else:
         with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED)as z:
             for name,path in files.items():z.write(path,'build/'+name)
-            for path in ['runtime/measure.py','runtime/measurement.py','runtime/kernel_switch.py','runtime/measurement_build.py','runtime/host/function_measure.cpp','runtime/pipeline.py','tools/kvm_guest.py']:
+            for path in ['runtime/measure.py','runtime/measurement.py','runtime/kernel_switch.py','runtime/measurement_build.py','runtime/host/function_measure.cpp','runtime/host/job_counts.h','runtime/pipeline.py','tools/kvm_guest.py']:
                 z.write(ROOT/path,'source/'+path)
             # The common reader consumes this standard name independently of
             # the workload's guest plan filename.

@@ -45,7 +45,7 @@ def main():
  for label in sys.argv[1:]or ['counted','native-before','priced','native-after','priced-2','priced-3']:
   if(raw/'kvm'/label).exists():raise ValueError('retain first actual attempt '+label)
   (raw/(label+'-study-driver.py.gz')).write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
-  run_plan(session,ROOT,work/'compact-runs',raw,label)
+  run_plan(session,ROOT,work/'map-runs',raw,label)
   output=checks(raw/'kvm'/label);table(HERE,'functional-'+label,output)
   (raw/(label+'-functional.json.gz')).write_bytes(gzip.compress(json.dumps(dict(root_jobs=len(output),requests=256*len(output),compatibility_checks=17*len(output),all_correct=1)).encode(),mtime=0))
   state['phase']=label+' actual KVM andIPC/compatibility outputs passed';state_path.write_text(json.dumps(state));print(state['phase'],flush=True)

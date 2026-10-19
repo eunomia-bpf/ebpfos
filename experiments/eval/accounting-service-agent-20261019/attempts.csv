@@ -1,3 +1,7 @@
 attempt,eligible,stage,results_marker,complete_marker,serial_bytes,host_elapsed_ns,clock,charged_to_all_agent_trials_ns,scope
 full-table-pilot/counted,0,archive export,1,0,20932050,1204772707852,CLOCK_MONOTONIC,1204772707852,results export began;workload completion not established;incomplete archive meansno timing/functional completion credit
 staging-collision,0,before QEMU,0,0,0,200514,CLOCK_MONOTONIC,200514,retained first guest fs caused FileExistsError;zero new KVM launches;fresh compact staging namespace used
+pid-reuse-control/counted,0,counter attribution,1,1,retained compressed,614134667798,CLOCK_MONOTONIC,614134667798,real complete KVM andbounded IPC checks;77 reused identifiers;no per-lifetime engagement orpricing credit
+map-name-control,0,counter map identification,1,1,retained compressed,38222735174,CLOCK_MONOTONIC,38222735174,"short diagnostic,not primary application timing/benefit"
+counter-diagnostic-1,0,map telemetry diagnostic,1,1,retained compressed,42014135965,CLOCK_MONOTONIC,42014135965,"short diagnostic,not primary application timing/benefit"
+counter-diagnostic-2,0,map telemetry diagnostic,1,1,retained compressed,38673515500,CLOCK_MONOTONIC,38673515500,"short diagnostic,not primary application timing/benefit"

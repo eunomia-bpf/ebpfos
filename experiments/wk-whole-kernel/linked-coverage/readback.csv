@@ -369,6 +369,14 @@ RT-named-registration-class-20261019-01-data,controller_errors,0
 RT-named-registration-class-20261019-01-data,normal_restored,2
 RT-named-registration-class-20261019-01-data,named_workload_windows,6
 RT-named-registration-class-20261019-01-data,forced_failure_guests,0
+RT-named-residency-policy-20261019-01-data-application,functions,1
+RT-named-residency-policy-20261019-01-data-application,positive_compiled_calls,308
+RT-named-residency-policy-20261019-01-data-application,named_commands,44
+RT-named-residency-policy-20261019-01-data-application,workload_differentials,16
+RT-named-residency-policy-20261019-01-data-application,selected_workload_processes,14
+RT-named-residency-policy-20261019-01-data-application,native_workload_processes,2
+RT-named-residency-policy-20261019-01-data-application,workload_failures,0
+RT-named-residency-policy-20261019-01-data-application,forced_failure_guests,0
 RT-named-result-class-20261019-01-data,functions,2
 RT-named-result-class-20261019-01-data,entry_byte_checks,10
 RT-named-result-class-20261019-01-data,decoded_nonzero_targets,4

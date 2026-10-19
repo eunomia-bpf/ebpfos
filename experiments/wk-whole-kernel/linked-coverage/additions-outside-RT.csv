@@ -147,7 +147,7 @@ __x64_sys_getresgid,3291,kernel-src/kernel/sys.c,False,False,False,other module,
 __x64_sys_getresuid,3288,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase
 __x64_sys_getuid,3299,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
 __x64_sys_mlock,12052,kernel-src/mm/mlock.c,False,False,False,other module,RT-named-task-catalog-20261018-01-data
-__x64_sys_mlock2,12057,kernel-src/mm/mlock.c,False,False,False,other module,RT-named-task-catalog-20261018-01-data
+__x64_sys_mlock2,12057,kernel-src/mm/mlock.c,False,False,False,other module,RT-named-residency-policy-20261019-01-data-application;RT-named-task-catalog-20261018-01-data
 __x64_sys_mmap_pgoff,12093,kernel-src/mm/mmap.c,False,False,False,other module,WK-ready-entry-round2
 __x64_sys_mprotect,12148,kernel-src/mm/mprotect.c,False,False,False,other module,RT-named-task-catalog-20261018-01-data
 __x64_sys_ni_syscall,1320,kernel-src/arch/x86/kernel/process.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
