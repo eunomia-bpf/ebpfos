@@ -72,3 +72,42 @@ sustained throughput. [Intervals](layout-class-20261019-01-data/pipeline-interva
 PoC5,mutable-worker/IRQ compatibility andcomplete pipe/allocation units remain
 open. Both RT roots stay below3GiB;completed new intermediates/raw are retired
 only after this analysis andits CSV extracts are pushed.
+
+## Default quoted-catalog selector repaired and replayed
+
+The generic quoted-identifier selector was already present as shared P work.
+RT independently checks andadopts it in the frozen framework,andlands the
+reviewed source/tests with attribution instead of depending on another lane's
+run. Both quoted andbare identifiers are recognized in function,alias and
+argument-contract records. Only the selected root's native binding andrelated
+native aliases/contracts are removed;unrelated lines andtheir original line
+endings remain. The existing source-root graph guard is unchanged. Four host
+controls cover quoted canonical input,mixed spelling,similar names,prototype
+retention,unrelated declarations andparallel source roots.
+
+The default **text-catalog** source path now completes all71 names on the same
+KVM image:64 compile,18 completely admit,3 prepare andthe same2 link. All64
+whole compiled ELF objects andauthority tables are byte-identical to the
+structured run. No admission is lost andno return,input,context or field check
+is relaxed. [Complete comparison](layout-class-20261019-01-data/quoted-comparison.csv).
+
+The repeat again settles **2→0→2→0**,with10 matching entry checks,6 native-equal
+BusyBox windows,zero controller errors andzero sampled calls. Its continuous
+process checks pass in both guests andevery compiled command phase. It adds
+**0 new names**;the shared linked count stays3,549/260 witnessed. The earlier
+2-name gain is landed inef48b9cc0 andis not counted twice. Individual equivalence
+andper-call median/tail remain unmeasured.
+[Repeat readback](layout-class-20261019-01-data/quoted/live/readback.csv),
+[repeat outcomes](layout-class-20261019-01-data/quoted/outcomes.csv),
+[background summary](layout-class-20261019-01-data/quoted/background-summary.csv).
+
+After ef48b9cc0 andits extracts are pushed,retirement removes3,705 completed
+build/old raw paths totaling354,701,363 logical bytes,including the obsolete
+43MiB preceding signature archive. Active compiler/SDK/boot-image inputs and
+the older image shared by other consumers remain. Two RT roots are below3GiB.
+The first completed layout run is packed ascompleted.tar.gz(22,435,637 bytes);
+4,057 expanded raw files totaling25,505,359 bytes are removed. Nine archive
+readbacks retain71 rows,64 objects' verdicts,18 admissions,3 offers,2 links,
+final restoration,the initial refused attempt andboth passing control suites.
+[Retired artifacts](layout-class-20261019-01-data/retirement.csv),
+[archive readback](layout-class-20261019-01-data/expanded-raw-retirement.csv).

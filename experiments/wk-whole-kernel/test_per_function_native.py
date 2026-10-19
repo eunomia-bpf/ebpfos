@@ -6,10 +6,31 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 
-from per_function_native import NativeUnits
+from per_function_native import NativeUnits, without_root
 
 
 class NativeUnitTests(unittest.TestCase):
+    def test_quoted_canonical_root_is_not_replaced_by_a_native_declaration(self):
+        root='NATIVE_FUNCTION("pipe_fcntl", "pipe_fcntl", "KF_DESTRUCTIVE")\n'
+        root+='NATIVE_ALIAS("pipe_alias", "pipe_fcntl")\n'
+        root+='NATIVE_ARG("pipe_fcntl", 0, "arg:trusted")\n'
+        root+='NATIVE_POINTEE_TAG("pipe_fcntl", 0, "owner")\n'
+        root+='NATIVE_COUNT_MAX("pipe_fcntl", 1, 42)\n'
+        kept='/* pipe_fcntl remains a source body */\n'
+        kept+='NATIVE_FUNCTION("pipe_fcntl2", "pipe_fcntl2", "KF_DESTRUCTIVE")\n'
+        kept+='NATIVE_ARG("pipe_fcntl2", 0, "arg:trusted")\n'
+        kept+='NATIVE_PROTOTYPE("pipe_fcntl")\n'
+        self.assertEqual(without_root(root+kept,'pipe_fcntl'),kept)
+        self.assertEqual(without_root(root+kept,'unrelated'),root+kept)
+
+    def test_mixed_spellings_remove_only_matching_aliases_and_contracts(self):
+        text='NATIVE_INLINE_FUNCTION("original", native, KF_DESTRUCTIVE)\r\n'
+        text+='NATIVE_ALIAS(alias, "native")\r\nNATIVE_ENUM_MAX("native", 0, 3)\r\n'
+        kept='NATIVE_STATIC_CALL("other", "other", 0)\r\nNATIVE_ARG(other, 0, "x")\r\n'
+        self.assertEqual(without_root(text+kept,'original'),kept)
+        self.assertEqual(without_root(text+kept,'native'),kept)
+        self.assertEqual(without_root(text+kept,'alias'),(text+kept).replace('NATIVE_ALIAS(alias, "native")\r\n',''))
+
     def test_parallel_roots_keep_their_own_body_and_real_support(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)

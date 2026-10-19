@@ -1,0 +1,14 @@
+category,functions
+source:missing_native_import,22
+source:emit,15
+source:native_call_permission,13
+source:codegen,5
+source:pointer_provenance,5
+source:btf_metadata,2
+source:return_abi,1
+source:source-intake,1
+source:other,1
+cold_link:execution_context,1
+source:field_authority,1
+source:memory_bounds,1
+source:indirect_target_set,1

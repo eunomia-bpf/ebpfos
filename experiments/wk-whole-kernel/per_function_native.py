@@ -96,15 +96,17 @@ def without_root(text, root):
     contracts and checks their prototypes against the execution image.
     """
     lines=text.splitlines(keepends=True)
-    entry=re.compile(r'\s*NATIVE_(?:INLINE_FUNCTION|FUNCTION|STATIC_CALL)\(\s*([A-Za-z_]\w*)\s*,\s*([A-Za-z_]\w*)\s*[,)]')
-    alias=re.compile(r'\s*NATIVE_ALIAS\(\s*([A-Za-z_]\w*)\s*,\s*([A-Za-z_]\w*)\s*\)')
-    contract=re.compile(r'\s*NATIVE_(?:ARG|POINTEE_TAG|ENUM_MAX|COUNT_MAX)\(\s*([A-Za-z_]\w*)\s*[,)]')
-    removed={m[2] for line in lines if (m:=entry.match(line)) and root in m.groups()}
+    identifier=r'(?:"[A-Za-z_]\w*"|[A-Za-z_]\w*)'
+    entry=re.compile(r'\s*NATIVE_(?:INLINE_FUNCTION|FUNCTION|STATIC_CALL)\(\s*('+identifier+r')\s*,\s*('+identifier+r')\s*[,)]')
+    alias=re.compile(r'\s*NATIVE_ALIAS\(\s*('+identifier+r')\s*,\s*('+identifier+r')\s*\)')
+    contract=re.compile(r'\s*NATIVE_(?:ARG|POINTEE_TAG|ENUM_MAX|COUNT_MAX)\(\s*('+identifier+r')\s*[,)]')
+    def name(match,index):return match[index].strip('"')
+    removed={name(m,2) for line in lines if (m:=entry.match(line)) and root in [name(m,1),name(m,2)]}
     kept=[]
     for line in lines:
-        if (m:=entry.match(line)) and m[2] in removed:continue
-        if (m:=alias.match(line)) and (m[1]==root or m[2] in removed):continue
-        if (m:=contract.match(line)) and m[1] in removed:continue
+        if (m:=entry.match(line)) and name(m,2) in removed:continue
+        if (m:=alias.match(line)) and (name(m,1)==root or name(m,2) in removed):continue
+        if (m:=contract.match(line)) and name(m,1) in removed:continue
         kept.append(line)
     return ''.join(kept)
 

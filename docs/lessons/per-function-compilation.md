@@ -930,3 +930,11 @@ prototype rows when representing it structurally;the complete normalized
 records match. Reusing the exact28 configured C units then compiles64/admit18
 andlinks2 from all71 selected names. This metadata repair does not establish
 new body admission relative to a matched canonical-source compiler baseline.
+
+
+That same RT replay subsequently adopts the shared quoted-name selector and
+repeats all71 names through the default text-catalog API. Four selector controls
+pass;all64 compiled ELF objects andauthorities match the structured comparison
+byte-for-byte. Real KVM repeats18 complete admissions and2→0→2→0 withno extra
+unique-name credit. Both metadata formats now preserve each measured body;
+the source-root guard still refuses any native substitution.

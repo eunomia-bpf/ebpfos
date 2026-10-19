@@ -1,0 +1,13 @@
+path,files,logical_bytes,reason,evidence
+.build/rt-signature-20261019-01/layout-class/pipeline,400,103820388,pushed completed step; no active process/fd or retained new-compiler symlink references,ef48b9cc0
+.build/rt-signature-20261019-01/layout-class/pipeline-structured,494,98518941,pushed completed step; no active process/fd or retained new-compiler symlink references,ef48b9cc0
+.build/rt-signature-20261019-01/source,2722,20876074,pushed completed step; no active process/fd or retained new-compiler symlink references,ef48b9cc0
+.build/rt-signature-20261019-01/tools,21,8632741,pushed completed step; no active process/fd or retained new-compiler symlink references,ef48b9cc0
+.build/rt-signature-20261019-01/tools-before,19,1480,pushed completed step; no active process/fd or retained new-compiler symlink references,ef48b9cc0
+.build/rt-signature-20261019-01/controls,43,505015,pushed completed step; no active process/fd or retained new-compiler symlink references,ef48b9cc0
+.build/rt-signature-20261019-01/source-vmlinux,1,77518520,pushed completed step; no active process/fd or retained new-compiler symlink references,ef48b9cc0
+.build/rt-signature-20261019-01/build-inputs.json,1,469,pushed completed step; no active process/fd or retained new-compiler symlink references,ef48b9cc0
+.build/rt-signature-20261019-01/field_authority.o,1,2400,pushed completed step; no active process/fd or retained new-compiler symlink references,ef48b9cc0
+.build/rt-signature-20261019-01/field_authority_load.o,1,4384,pushed completed step; no active process/fd or retained new-compiler symlink references,ef48b9cc0
+.build/rt-signature-20261019-01/signal-round,1,790776,pushed completed step; no active process/fd or retained new-compiler symlink references,ef48b9cc0
+results/rt-signature-20261019-01/completed.tar.gz,1,44030175,pushed completed step; no active process/fd or retained new-compiler symlink references,b27d36992;90bfbeebd
