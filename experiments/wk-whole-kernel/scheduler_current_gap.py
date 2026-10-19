@@ -3,14 +3,14 @@ from pathlib import Path
 from collections import Counter,defaultdict
 import csv,gzip,io,json,sys
 ROOT=Path(__file__).resolve().parents[2];sys.path[:0]=[str(ROOT),str(Path(__file__).parent)]
-from runtime.measurement import table
+from runtime.measurement import table,table_rows
 from publication import locked,submit_locked
 
 def main():
  state=json.loads((ROOT/'.build/wk-whole-kernel/open-image-current.json').read_text());raw=ROOT/state['raw'];source=ROOT/'experiments/wk-whole-kernel/open-image'/raw.name;out=source/'scheduler-current-gap';out.mkdir(exist_ok=True)
  with locked(ROOT)as phase:
   read=lambda p:list(csv.DictReader(io.StringIO(p.read_text())))
-  frozen=[r for r in read(source/'delta/functions.csv')if r['scheduler']=='1'];assert len(frozen)==len({r['function']for r in frozen})==827
+  frozen=[r for r in table_rows(source/'delta','functions')if r['scheduler']=='1'];assert len(frozen)==len({r['function']for r in frozen})==827
   names={r['function']for r in read(ROOT/'experiments/wk-whole-kernel/linked-coverage/functions.csv')}
   intake={r['function']:r for r in read(ROOT/'experiments/wk-whole-kernel/linked-coverage/link-gap-functions.csv')if r['currently_linked']=='0'}
   batches={r['function']:r for p in sorted(source.glob('batch-*.csv'))for r in read(p)}

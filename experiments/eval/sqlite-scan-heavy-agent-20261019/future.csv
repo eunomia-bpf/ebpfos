@@ -3,3 +3,5 @@ counted,native,8,16,0,8,control
 counted,compiled,8,16,0,8,control
 priced-2,native,10000,20000,0,10000,control
 priced-2,compiled,10000,20000,0,10000,agent
+priced-3,native,10000,20000,0,10000,control
+priced-3,compiled,10000,20000,0,10000,agent

@@ -11,7 +11,7 @@ STATE=ROOT/'.build/wk-whole-kernel/sqlite-scan-heavy-agent-current.json'
 def main():
  s=json.loads(STATE.read_text());raw=Path(s['raw']);runs=[name for name in ['counted','priced-1','priced-2','priced-3']if(raw/(name+'-exit.json.gz')).exists()and json.loads(gzip.decompress((raw/(name+'-exit.json.gz')).read_bytes()))['rc']==0]
  archives=[p for name in runs for p in sorted((raw/name).glob('*-output.tar.gz'))];normalized=[check_archive(p)for p in archives]
- files=['runtime/transactions.py','runtime/measurement.py','runtime/pipeline.py','tools/kvm_guest.py','experiments/wk-whole-kernel/publication.py','experiments/eval/sqlite-process-agent-20261019/report.py']
+ files=['runtime/transactions.py','runtime/measurement.py','runtime/pipeline.py','tools/kvm_guest.py','experiments/wk-whole-kernel/publication.py','experiments/eval/sqlite-process-agent-20261019/report.py','experiments/eval/sqlite-scan-heavy-agent-20261019/price_context.py']
  with zipfile.ZipFile(raw/'frozen-readers.zip','w',zipfile.ZIP_DEFLATED)as z:
   z.writestr('runtime/__init__.py','')
   for name in files:z.write(ROOT/name,name)
@@ -35,6 +35,11 @@ def main():
   state=dict(s,raw=str(mirror));statepath=temp/'state.json';statepath.write_text(json.dumps(state));out=frozen/'tables';out.mkdir();shutil.copyfile(HERE/'analysis.md',out/'analysis.md')
   p=subprocess.run([sys.executable,str(frozen/'experiments/eval/sqlite-process-agent-20261019/report.py'),'--directory',str(out),'--state',str(statepath),'--no-publish'],cwd=frozen,capture_output=True)
   (raw/'packed-table-replay.log.gz').write_bytes(gzip.compress(p.stdout+p.stderr,mtime=0));assert p.returncode==0,p.stderr.decode()
+  # Derive native-only comparisons andcost scopes from regenerated decisions,
+  # not the current published main-intake or the first-copy snapshot.
+  code='import sys;from pathlib import Path;sys.path[:0]=[sys.argv[1],sys.argv[2]];from runtime.measurement import table_rows;from price_context import summarize_prices;out=Path(sys.argv[3]);summarize_prices(out,[dict(run=r["run"])for r in table_rows(out,"decisions")if r["arm"]=="compiled"and r["run"].startswith("priced")])'
+  p=subprocess.run([sys.executable,'-c',code,str(frozen),str(frozen/'experiments/eval/sqlite-scan-heavy-agent-20261019'),str(out)],cwd=frozen,capture_output=True)
+  (raw/'packed-cost-context-replay.log.gz').write_bytes(gzip.compress(p.stdout+p.stderr,mtime=0));assert p.returncode==0,p.stderr.decode()
   for p in sorted(out.rglob('*.csv')):
    name=str(p.relative_to(out));assert p.read_bytes()==(HERE/name).read_bytes(),name
    checks.append(dict(table=name,bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),match='byte-identical from original packed guest exports',new_compiler_calls=0,new_KVM_calls=0))

@@ -3,3 +3,5 @@ counted,1,__x64_sys_mmap,current_image_verified andlinked,1,1,0
 counted,2,__x64_sys_mmap,current_image_verified andlinked,1,1,0
 priced-2,1,__x64_sys_mmap,current_image_verified andlinked,1,1,0
 priced-2,2,__x64_sys_mmap,current_image_verified andlinked,1,1,0
+priced-3,1,__x64_sys_mmap,current_image_verified andlinked,1,1,0
+priced-3,2,__x64_sys_mmap,current_image_verified andlinked,1,1,0

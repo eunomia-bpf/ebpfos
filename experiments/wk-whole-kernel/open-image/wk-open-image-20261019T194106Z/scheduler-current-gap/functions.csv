@@ -494,7 +494,7 @@ tell_cpu_to_push,0,0,0,0,0,,,,current per-function verifier/artifact receipt
 move_queued_task_locked,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,no_entry_trace_site,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
 update_rt_rq_load_avg,0,0,0,0,0,,,,current per-function verifier/artifact receipt
 push_rt_tasks,1,1,1,1,0,,,,current per-function verifier/artifact receipt
-__accumulate_pelt_segments,1,1,1,0,1,historical link refusal: missing_native_entry,RT/P,native_symbol,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+__accumulate_pelt_segments,1,1,1,1,0,,,,current per-function verifier/artifact receipt
 __do_trace_pelt_rt_tp,1,0,0,0,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,btf_prototype: native argument pointee must be scalar or a scalar-only struct,current per-function verifier/artifact receipt
 requeue_task_rt,1,0,0,0,1,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,"memory_bounds: invalid access to map value, value_size=# off=# size=#",current per-function verifier/artifact receipt
 dequeue_pushable_task,1,0,0,0,1,other: # is ptr_<type> invalid negative access: off=-#,V,other: # is ptr_<type> invalid negative access: off=-#,current per-function verifier/artifact receipt

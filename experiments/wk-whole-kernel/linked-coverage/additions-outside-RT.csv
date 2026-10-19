@@ -27,6 +27,7 @@ __UNIQUE_ID_old_ich_force_enable_hpet_user_365,1136,kernel-src/arch/x86/kernel/q
 __UNIQUE_ID_vt8237_force_enable_hpet_371,1135,kernel-src/arch/x86/kernel/quirks.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 __UNIQUE_ID_vt8237_force_enable_hpet_373,1134,kernel-src/arch/x86/kernel/quirks.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 __UNIQUE_ID_vt8237_force_enable_hpet_375,1132,kernel-src/arch/x86/kernel/quirks.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
+__accumulate_pelt_segments,4610,kernel-src/kernel/sched/pelt.c,True,False,True,scheduler logic and initialization,RT-named-scheduler-arrivals-20261019-01-data;RT-named-scheduler-arrivals-20261019-01-data-groups-final
 __bitmap_equal,15156,kernel-src/lib/bitmap.c,False,False,False,other module,RT-gap-reserved-01
 __bitmap_intersects,15155,kernel-src/lib/bitmap.c,False,False,False,other module,RT-gap-reserved-01
 __bitmap_or_equal,15153,kernel-src/lib/bitmap.c,False,False,False,other module,RT-gap-reserved-01
@@ -55,6 +56,7 @@ __kfifo_max_r,15289,kernel-src/lib/kfifo.c,False,False,False,other module,RT-gap
 __kfifo_out_linear,15287,kernel-src/lib/kfifo.c,False,False,False,other module,RT-gap-reserved-01
 __kfifo_out_linear_r,15286,kernel-src/lib/kfifo.c,False,False,False,other module,RT-gap-reserved-01
 __kfifo_skip_r,15281,kernel-src/lib/kfifo.c,False,False,False,other module,RT-gap-reserved-01
+__lapic_timer_propagate_broadcast,17267,kernel-src/drivers/acpi/processor_idle.c,False,False,False,other module,V-ENTRY-READ-CASTS-20261019-after
 __lapic_update_tsc_freq,2000,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 __mark_reg_unknown,8691,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,V-ENTRY-FIELD-LAYOUT-20261019
 __migrate_enable,7044,kernel-src/include/linux/sched.h,False,False,False,other module,RT-gap-reserved-01
@@ -136,7 +138,7 @@ __sysvec_irq_work,1056,kernel-src/arch/x86/kernel/irq_work.c,False,False,False,o
 __sysvec_spurious_apic_interrupt,2048,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 __thermal_thresholds_cmp,19853,kernel-src/drivers/thermal/thermal_thresholds.c,False,False,False,other module,V-ENTRY-UNUSED-REGISTERS-20261019-restored
 __trace_graph_retaddr_entry,7646,kernel-src/kernel/trace/trace_functions_graph.c,False,False,False,other module,RT-gap-reserved-01
-__update_reg32_bounds,8812,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,P-byte-swap-20261019;P-entry-argument-layout-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019
+__update_reg32_bounds,8812,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,P-byte-swap-20261019;P-entry-argument-layout-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019;P-shift-domain-20261019
 __vma_link_file,12389,kernel-src/mm/vma.c,False,False,True,other module,P-native-conditional-20261017
 __x64_sys_exit,2934,kernel-src/kernel/exit.c,False,False,False,other module,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-snapshot-fork;RT-file-threadbase
 __x64_sys_exit_group,2936,kernel-src/kernel/exit.c,False,False,True,other module,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-snapshot-fork;RT-file-threadbase
@@ -432,11 +434,14 @@ device_match_type,18566,kernel-src/drivers/base/core.c,False,False,False,other m
 device_set_node,18523,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-02
 devm_arch_io_free_memtype_wc_release,15538,kernel-src/lib/devres.c,False,False,False,other module,RT-gap-reserved-01
 devm_arch_phys_ac_add_release,15536,kernel-src/lib/devres.c,False,False,False,other module,RT-gap-reserved-01
+devm_input_device_match,19273,kernel-src/drivers/input/input.c,False,False,False,other module,V-ENTRY-READ-CASTS-20261019-after
 devm_ioport_map_release,15532,kernel-src/lib/devres.c,False,False,False,other module,RT-gap-reserved-01
 devm_irq_desc_release,5518,kernel-src/kernel/irq/devres.c,False,False,False,other module,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback
+devm_irq_match,5516,kernel-src/kernel/irq/devres.c,False,False,False,other module,V-ENTRY-READ-CASTS-20261019-after
 devm_kmalloc_match,18901,kernel-src/drivers/base/devres.c,False,False,False,other module,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback
 devm_memremap_match,10832,kernel-src/kernel/iomem.c,False,False,False,other module,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback
 devm_pages_release,18907,kernel-src/drivers/base/devres.c,False,False,False,other module,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback
+devm_region_match,3061,kernel-src/kernel/resource.c,False,False,False,other module,V-ENTRY-READ-CASTS-20261019-after
 devm_resource_match,3043,kernel-src/kernel/resource.c,False,False,False,other module,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback
 devmem_is_allowed,2364,kernel-src/arch/x86/mm/init.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 devpts_show_options,14977,kernel-src/fs/devpts/inode.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -457,6 +462,7 @@ dma_pgprot,6086,kernel-src/kernel/dma/mapping.c,False,False,False,other module,P
 dma_set_coherent_mask,6046,kernel-src/kernel/dma/mapping.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 dma_unmap_page_attrs,6044,kernel-src/kernel/dma/mapping.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 dma_unmap_resource,6041,kernel-src/kernel/dma/mapping.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
+dmam_match,6031,kernel-src/kernel/dma/mapping.c,False,False,False,other module,V-ENTRY-READ-CASTS-20261019-after
 dmam_pool_match,12710,kernel-src/mm/dmapool.c,False,False,False,other module,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback
 dmi_setup,1028,kernel-src/include/linux/dmi.h,False,False,False,other module,RT-gap-reserved-01
 do_flush_tlb_all,2524,kernel-src/arch/x86/mm/tlb.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -564,7 +570,7 @@ get_params,4731,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler lo
 get_pi_state,6679,kernel-src/kernel/futex/pi.c,False,False,False,other module,WK-entry-inline-source
 get_si_code,801,kernel-src/arch/x86/include/asm/traps.h,False,False,False,other module,P-entry-argument-layout-20261019;P-entry-reservations-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019;P-split-records-20261019
 get_topology_cpu_type,1472,kernel-src/arch/x86/kernel/cpu/topology_common.c,False,False,False,other module,P-enum-entry-20261018
-groups_search,4111,kernel-src/kernel/groups.c,False,False,False,other module,P-checked-loop-replay-20261019;P-integer-record-entry-20261019;RT-named-entry-contracts-20261018-03-data
+groups_search,4111,kernel-src/kernel/groups.c,False,False,False,other module,P-checked-loop-replay-20261019;P-integer-record-entry-20261019;RT-named-entry-contracts-20261018-03-data;RT-named-scheduler-arrivals-20261019-01-data-groups-final
 guid_gen,15196,kernel-src/lib/uuid.c,False,False,False,other module,RT-gap-reserved-02
 handle_irq_desc,5344,kernel-src/kernel/irq/irqdesc.c,False,False,False,other module,U-ownership-class-20261017
 has_capability_noaudit,3112,kernel-src/kernel/capability.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -1008,6 +1014,7 @@ shmem_create,11414,kernel-src/mm/shmem.c,False,False,False,other module,V-ENTRY-
 shmem_match,11458,kernel-src/mm/shmem.c,False,False,False,other module,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback
 shmem_show_options,11454,kernel-src/mm/shmem.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 shmem_writeout,11377,kernel-src/mm/shmem.c,False,False,False,other module,P-entry-argument-layout-20261019
+should_flush_tlb,2520,kernel-src/arch/x86/mm/tlb.c,False,False,False,other module,V-ENTRY-READ-CASTS-20261019-after
 shrinker_register,11370,kernel-src/mm/shrinker.c,False,False,False,other module,P-variadic-bulk-20261018
 siginfo_layout,3170,kernel-src/kernel/signal.c,False,False,False,other module,P-enum-entry-20261018
 silvermont_get_scaling,20148,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data
@@ -1214,7 +1221,7 @@ xxh64_reset,15540,kernel-src/lib/xxhash.c,False,False,False,other module,RT-gap-
 xz_dec_bcj_reset,15751,kernel-src/lib/xz/xz_dec_bcj.c,False,False,False,other module,P-enum-entry-20261018
 yield,4534,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 zenbleed_check_cpu,1718,kernel-src/arch/x86/kernel/cpu/amd.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-zext_32_to_64,8661,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,P-byte-swap-20261019;P-entry-argument-layout-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019
+zext_32_to_64,8661,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,P-byte-swap-20261019;P-entry-argument-layout-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019;P-shift-domain-20261019
 zhaoxin_event_sysfs_show,704,kernel-src/arch/x86/events/zhaoxin/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 zlib_inflateEnd,15551,kernel-src/lib/zlib_inflate/inflate.c,False,False,False,other module,P-entry-pointee-20261018;P-entry-tags-20261018;P-entry-writer-20261018
 zstd_get_error_code,15574,kernel-src/lib/zstd/zstd_decompress_module.c,False,False,False,other module,RT-named-result-class-20261019-01-data

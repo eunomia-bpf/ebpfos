@@ -1,2 +1,2 @@
 stage,completed_or_interrupted_KVM_boots,unpaired_guest_exports,eligible_runtime_boots,interrupted_primary_pairs,auxiliary_native_compatibility_boots,auxiliary_failed_boots,completed_priced_pairs,keeps,actual_future_selected_pairs,actual_future_native_pairs,new_source_graphs,new_source_function_targets,new_linked_names
-real KVM pair running;verdicts pending,7,0,4,1,2,1,1,0,0,10000,0,0,0
+available fixed copies complete,9,0,6,1,2,1,2,0,0,20000,0,0,0

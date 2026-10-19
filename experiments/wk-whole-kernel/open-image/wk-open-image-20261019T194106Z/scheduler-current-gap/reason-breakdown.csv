@@ -20,10 +20,10 @@ return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr
 complete load admitted; no checked link receipt,,RT/P,4
 other: arg1 expected pointer to func,other: arg1 expected pointer to func,V,4
 other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,V,4
-historical link refusal: missing_native_entry,native_symbol,RT/P,3
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,3
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,3
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),V,3
+historical link refusal: missing_native_entry,native_symbol,RT/P,2
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#","memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,2
 other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,V,2
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,2

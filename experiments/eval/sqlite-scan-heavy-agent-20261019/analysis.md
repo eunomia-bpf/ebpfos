@@ -1,4 +1,4 @@
-# Packaged per-process SQLite: deployment decision pending
+# Scan-heavy SQLite: 2 priced decisions; 1 interrupted
 
 Raw:`results/wk-sqlite-scan-heavy-agent-20261019T202539Z/`. The fixed [plan](plan.json) reuses RT's real source-derived mmap versions through the public runtime. An agent offers eager mapping to the scan group andunchanged mapping to the lookup group;native Linux andall uniform policies are priced before a keep/rollback decision and10,000 actual future job pairs. Three probe-free native/compiled pairs andone separate counted pilot are predeclared. No new source target orlinked name isclaimed.
 
@@ -24,12 +24,17 @@ Before all primary prices,the [plan](plan.json) sets only the outer guest wall t
 
 The first frozen standalone replay omits the common pipeline checker's dynamic `runtime.transactions` import and raises ModuleNotFoundError,withzero compiler/KVM calls. Its actual compressed refusal isretained as `packed-table-replay-initial-missing-transactions.log.gz`. Including the exact existing transaction reader in the bundle reproduces [all11 pilot table parts](packed-replay.csv) fromthe two original packed runtime guest outputs. The checker andraw inputs areunchanged;this isreader dependency closure,not a weaker check.
 <!-- SCAN HEAVY SUMMARY -->
-Completed probe-free pairs: **1/3**. [Actual decisions](main-intake.csv), [all default/control attempts](setup-refusals.csv), [all query totals](functional.csv), [ordinary loops](ordinary-contrasts.csv), [worker API walls](selection-costs.csv), [future choices](future.csv). Completed or interrupted KVM boots: 7, including two native-default compatibility boots (one failed), 0 unpaired guest exports and 1 interrupted primary copies without exit/output receipts. Still-running guests are excluded; pilots, unpaired arms and interruptions are not primary prices.
+Completed probe-free pairs: **2/3**. [Actual decisions](main-intake.csv), [all default/control attempts](setup-refusals.csv), [all query totals](functional.csv), [ordinary loops](ordinary-contrasts.csv), [worker API walls](selection-costs.csv), [future choices](future.csv). Completed or interrupted KVM boots: 9, including two native-default compatibility boots (one failed), 0 unpaired guest exports and 1 interrupted primary copies without exit/output receipts. Still-running guests are excluded; pilots, unpaired arms and interruptions are not primary prices.
 
 priced-2: native benefit 8.142%, best-uniform benefit 8.142%, 24/32 qualifying wins; rollback; charge 2434.292s / projected credit 119.271s.
 
-The 32-scan cohort is separate from the historical eight-scan population. No new source proposal, target or linked name is counted. Complete paired application wall, ordinary 128-cycle mmap/read/munmap loops and cooperative APIs retain separate CLOCK_MONOTONIC_RAW scopes; isolated binding/pause, private inner-helper selection, independent mutable algorithms and net research profit remain unproved.
+priced-3: native benefit 9.049%, best-uniform benefit 9.049%, 26/32 qualifying wins; rollback; charge 2434.520s / projected credit 151.436s.
+
+[Each price and cost scope](decision-cost-context.csv) keeps matched native-policy gain, conservative decision gates, worst paired tail, ordinary unchanged/native loops andcomplete worker API prices separate. [Every separate-native baseline](separate-native-baselines.csv) retains allfive native-only sham labels for each completed copy;cross-boot differences aredescriptive,not matched causal gains orreplacement decision gates. The 32-scan cohort is separate from the historical eight-scan population. No new source proposal, target or linked name is counted. Complete paired application wall, ordinary 128-cycle mmap/read/munmap loops and cooperative APIs retain separate CLOCK_MONOTONIC_RAW scopes; isolated binding/pause, private inner-helper selection, independent mutable algorithms and net research profit remain unproved.
 <!-- END SCAN HEAVY SUMMARY -->
+
+
+
 
 
 
@@ -55,14 +60,24 @@ The first surviving primary native arm (`priced-2`) completes **20,320 SQLite CL
 
 During the long primary trial, [inactive WK raw retirement](inactive-raw-retirement.csv) removes eleven older scoped corpora, largest first: 37031936 allocated regular-file path bytes after each primary analysis andkey data matched origin/main andno active reader remained. Individual removal receipts arecompressed under this active raw root as `retired-*.json.gz`;the source analyses carry their own retirement notices andcommitted extracts. The two newest full corpora,active census/SQLite build inputs andcanonical assets remain. Path allocations are not net reclaimed bytes.0newcompiler/KVM calls.
 
+
+
+After exact origin/main readback ofall 48 analyses/key CSVs,[inactive staging retirement](inactive-staging-retirement.csv) removes both completed native-default staging directories andthe interrupted first-primary staging: 287203328 allocated regular-file path bytes,not net reclamation. Actual init/command/catalog scripts arecompressed in `results/wk-sqlite-scan-heavy-agent-20261019T202539Z/retired-staging-scripts.zip`;allfour default binary copies match retained legacy/configurable-default inputs. Packed guest exports,original interrupted evidence,active priced-3 staging andshared reconstruction inputs remain. [Readback](inactive-staging-readback.csv) adds0compiler/KVM calls;the interrupted copy still hasno exit/price credit.
+
+
+
+All available predeclared primary pairs are complete; interrupted copies remain unpriced and are never repeated. [Packed replay](packed-replay.csv) regenerates the common tables from original packed guest exports using frozen readers,withzero compiler/KVM reruns. [Every native-only baseline](separate-native-baselines.csv) retains all five sham labels percompleted copy;these cross-boot differences aredescriptive,not matched causal gains oragent gates. [Each decision andcost scope](decision-cost-context.csv) reports ordinary unchanged/native loops,complete selection APIs,worst paired tails andall three decision gates separately fromapplication benefit. [Derived archive readback](derived-input-readback.csv) checks actual reconstruction inputs without canonical assets. [Whole current study wall](whole-study-wall.csv) remains separate fromper-copy fees/projected savings. No isolated switching pause,source-equivalence orall-eBPF closure claim ismade.
+
+Actual driver stop: `RuntimeError: /workspaces/repository/experiments/eval/sqlite-scan-heavy-agent-20261019/complete.py returned 1`. Compressed receipt: `results/wk-sqlite-scan-heavy-agent-20261019T202539Z/driver-failure-1792451865311257116.log.gz`. The actual prefix isretained;no absent suffix orrepeat iscredited.
+
 <!-- CURRENT KVM READBACK -->
 
-Completed priced pairs:1/3;corrected counted pilot passes. Runtime native/compiled KVM boots:5. [Every attempt](attempts.csv),[decisions](decisions.csv),[functional totals](functional.csv),[real-body loads](loads.csv),[actual future choices](future.csv). Auxiliary native-default controls have their own attempt tables. Failed pilots receive0 application/price credit.
+Completed priced pairs:2/3;corrected counted pilot passes. Runtime native/compiled KVM boots:7. [Every attempt](attempts.csv),[decisions](decisions.csv),[functional totals](functional.csv),[real-body loads](loads.csv),[actual future choices](future.csv). Auxiliary native-default controls have their own attempt tables. Failed pilots receive0 application/price credit.
 
 priced-2:gain 7.195129475059%;24/32 conservative5%-wins;rollback;charged 2434.292s /credit 119.271s.
+
+priced-3:gain 8.967072150849%;26/32 conservative5%-wins;rollback;charged 2434.520s /credit 151.436s.
 
 Prices are complete paired application windows;[ordinary mapping cycles](ordinary-contrasts.csv) and[selection API walls](selection-api-01.csv) remain separate,all CLOCK_MONOTONIC_RAW. Ordinary rows contain128 cycles/256 syscalls,not128 syscalls. Counted-pilot prices are not primary estimates. All source/callee/native boundary limitations above remain.0 newlinked names;all-eBPF closure,private inner-helper process selection,isolated binding/pause andmutable algorithms remain unproved.
 
 <!-- END CURRENT KVM READBACK -->
-
-After exact origin/main readback ofall 48 analyses/key CSVs,[inactive staging retirement](inactive-staging-retirement.csv) removes both completed native-default staging directories andthe interrupted first-primary staging: 287203328 allocated regular-file path bytes,not net reclamation. Actual init/command/catalog scripts arecompressed in `results/wk-sqlite-scan-heavy-agent-20261019T202539Z/retired-staging-scripts.zip`;allfour default binary copies match retained legacy/configurable-default inputs. Packed guest exports,original interrupted evidence,active priced-3 staging andshared reconstruction inputs remain. [Readback](inactive-staging-readback.csv) adds0compiler/KVM calls;the interrupted copy still hasno exit/price credit.

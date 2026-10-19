@@ -2,7 +2,7 @@ cause,reason,remaining_unlinked
 entry_check,native-entry: emitted_native_contract_argument_0,207
 missing_native_entry,outside_live_core_text,196
 runtime_refusal,replacement requires a scalar or void result,88
-missing_native_entry,native_symbol,79
+missing_native_entry,native_symbol,78
 missing_native_entry,no_entry_trace_site,54
 entry_check,emit: native_register_limit,43
 entry_check,native-entry: emitted_native_contract_argument_2,41
@@ -34,16 +34,11 @@ runtime_refusal,Caller passes invalid args into func#1 ('__ioread64_hi_lo'),1
 runtime_refusal,Caller passes invalid args into func#1 ('__ioread64_lo_hi'),1
 runtime_refusal,Caller passes invalid args into func#1 ('__ioread64be_hi_lo'),1
 runtime_refusal,Caller passes invalid args into func#1 ('__ioread64be_lo_hi'),1
-runtime_refusal,Caller passes invalid args into func#1 ('__lapic_timer_propagate_broadcast'),1
 runtime_refusal,Caller passes invalid args into func#1 ('__wait_on_bit'),1
 runtime_refusal,Caller passes invalid args into func#1 ('_aggregate_choices'),1
 runtime_refusal,Caller passes invalid args into func#1 ('_remove_hidden_choices'),1
-runtime_refusal,Caller passes invalid args into func#1 ('devm_input_device_match'),1
 runtime_refusal,Caller passes invalid args into func#1 ('devm_ioport_map_match'),1
 runtime_refusal,Caller passes invalid args into func#1 ('devm_ioremap_match'),1
-runtime_refusal,Caller passes invalid args into func#1 ('devm_irq_match'),1
-runtime_refusal,Caller passes invalid args into func#1 ('devm_region_match'),1
-runtime_refusal,Caller passes invalid args into func#1 ('dmam_match'),1
 runtime_refusal,Caller passes invalid args into func#1 ('ioread16'),1
 runtime_refusal,Caller passes invalid args into func#1 ('ioread16be'),1
 runtime_refusal,Caller passes invalid args into func#1 ('ioread32'),1
@@ -55,7 +50,6 @@ runtime_refusal,Caller passes invalid args into func#1 ('proc_int_u2k_conv_uop')
 runtime_refusal,Caller passes invalid args into func#1 ('proc_uint_u2k_conv_uop'),1
 runtime_refusal,Caller passes invalid args into func#1 ('rb_wait_once'),1
 runtime_refusal,Caller passes invalid args into func#1 ('rhashtable_jhash2'),1
-runtime_refusal,Caller passes invalid args into func#1 ('should_flush_tlb'),1
 runtime_refusal,Caller passes invalid args into func#1 ('wait_pipe_cond'),1
 runtime_refusal,Caller passes invalid args into func#4 ('__bitmap_and.bounded.step'),1
 runtime_refusal,Caller passes invalid args into func#4 ('__bitmap_andnot.bounded.step'),1

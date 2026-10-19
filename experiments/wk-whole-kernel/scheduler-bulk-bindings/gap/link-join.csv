@@ -1,7 +1,7 @@
 id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner,linked_in_union,linked_in_RT
 3766,___migrate_enable,1,rejected,-13,"other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",66,14,U / V,False,False
 3725,___task_rq_lock,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),52,52,P / V,False,False
-4032,__accumulate_pelt_segments,1,admitted,0,,,,,False,False
+4032,__accumulate_pelt_segments,1,admitted,0,,,,,True,False
 3825,__balance_callbacks,1,rejected,-13,other: pointer store: destination is not writable,21,21,U / V,False,False
 3824,__balance_push_cpu_stop,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,P / V,False,False
 3720,__bpf_trace_ipi_send_cpu,1,admitted,0,,,,,False,False

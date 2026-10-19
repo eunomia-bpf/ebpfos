@@ -1,0 +1,2 @@
+priced_copies,source_row_readbacks,scan_heavy_completed_copies,scan_heavy_interrupted_unpriced,matplotlib,visually_inspected,new_compiler_calls,new_KVM_calls,new_keep_decisions,new_linked_names,scope
+14,14,2,1,3.11.2,1,0,0,0,0,host figure only;actual prices unchanged;SQLite native-policy within-guest baseline andseparate-boot descriptive baselines distinct;no net-profit claim

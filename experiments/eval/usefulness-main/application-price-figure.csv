@@ -2,12 +2,14 @@ application,copy,native_gain_percent,qualifying_wins,samples,keep,future_horizon
 CPython credential client,priced,14.230466404389809,31,32,0,1024,jobs,69.728033421,9.25186,experiments/eval/accounting-python-agent-20261019/application-summary.csv
 CPython credential client,priced-2,15.778700938211898,29,32,0,1024,jobs,67.204488702,10.3903,experiments/eval/accounting-python-agent-20261019/application-summary.csv
 CPython credential client,priced-3,12.592217195256872,31,32,0,1024,jobs,66.109332278,8.06608,experiments/eval/accounting-python-agent-20261019/application-summary.csv
-Packaged SQLite CLI pair,priced-1,6.9527270322105705,22,32,0,10000,pairs,249.027048123,23.47652,experiments/eval/sqlite-process-agent-20261019/main-intake.csv
-Packaged SQLite CLI pair,priced-2,6.753936325296451,18,32,0,10000,pairs,251.041283242,21.67268,experiments/eval/sqlite-process-agent-20261019/main-intake.csv
-Packaged SQLite CLI pair,priced-3,9.212814602574792,22,32,0,10000,pairs,248.446400794,28.90453,experiments/eval/sqlite-process-agent-20261019/main-intake.csv
+SQLite CLI pair (8 scans),priced-1,6.9527270322105705,22,32,0,10000,pairs,249.027048123,23.47652,experiments/eval/sqlite-process-agent-20261019/main-intake.csv
+SQLite CLI pair (8 scans),priced-2,6.753936325296451,18,32,0,10000,pairs,251.041283242,21.67268,experiments/eval/sqlite-process-agent-20261019/main-intake.csv
+SQLite CLI pair (8 scans),priced-3,9.212814602574792,22,32,0,10000,pairs,248.446400794,28.90453,experiments/eval/sqlite-process-agent-20261019/main-intake.csv
 Packaged GNU id CLI,priced,-57.97797045155613,4,32,0,1024,jobs,150.471148059,0.0,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv
 Packaged GNU id CLI,priced-2,-45.82899299017758,0,32,0,1024,jobs,146.642133037,0.0,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv
 Packaged GNU id CLI,priced-3,-6.88264440765426,8,32,0,1024,jobs,146.888319513,0.0,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv
 Packaged Git CLI,priced,-1.3786071105970077,0,32,0,256,jobs,624.065799842,0.0,experiments/eval/git-mmap-agent-20261019/application-summary.csv
 Packaged Git CLI,priced-2,-0.06281625378125044,0,32,0,256,jobs,623.214944429,0.0,experiments/eval/git-mmap-agent-20261019/application-summary.csv
 Packaged Git CLI,priced-3,0.005196183281686029,1,32,0,256,jobs,628.00581632,0.0383356,experiments/eval/git-mmap-agent-20261019/application-summary.csv
+SQLite CLI pair (32 scans),priced-2,8.141510967405818,24,32,0,10000,pairs,2434.291912505,119.27063,experiments/eval/sqlite-scan-heavy-agent-20261019/main-intake.csv
+SQLite CLI pair (32 scans),priced-3,9.04920845166659,26,32,0,10000,pairs,2434.519790947,151.43591,experiments/eval/sqlite-scan-heavy-agent-20261019/main-intake.csv

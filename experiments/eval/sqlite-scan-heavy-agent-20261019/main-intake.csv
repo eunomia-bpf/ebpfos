@@ -1,2 +1,3 @@
 run,native_gain_percent,best_uniform,best_uniform_gain_percent,conservative_gain_percent,conservative_five_percent_wins,samples,keep,future_pairs,future_CLI_jobs,charged_seconds,projected_credit_seconds
 priced-2,8.141510967405818,native,8.141510967405818,7.195129475059,24,32,0,10000,20000,2434.291912505,119.27063
+priced-3,9.04920845166659,native,9.04920845166659,8.967072150849,26,32,0,10000,20000,2434.519790947,151.43591
