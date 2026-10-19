@@ -12,10 +12,10 @@ function-link,/workspaces/repository/.build/rt-distinct-components-image-2026101
 manager.o,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/controller/function_entries.bpf.o,18048,e21a1dc857e0f0413c349c2b90cabb709a40c2343cf95e7e9efe6017b2efdba6
 task-manager.o,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/controller/task_views.bpf.o,18736,684153dd494246481f0a4bcba39fd83e1f8e1ecf93b3ab579efd25886b7f3a46
 observer.o,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/observer.o,12192,b3b502bb926915d14d53fd0a90591d78ba5f3dde283c0cb59f7369756e94f33e
-function-measure,/workspaces/repository/.build/wk-whole-kernel/wk-accounting-service-20261019T074439Z/groups-init,794024,7d47a8b9c4654ed72f77cb0fae5b477579669c17cf41929173f55dba1d582a07
+function-measure,/workspaces/repository/.build/wk-whole-kernel/wk-accounting-service-20261019T074439Z/groups-init-compact,794032,f83171bceca7225b4c505cf66a3b92c54c98570480df7d524bdc242b90a179e2
 function-measure-real,/workspaces/repository/.build/wk-whole-kernel/wk-accounting-service-20261019T074439Z/measurement/function-measure,4109096,8ab0a66d8f6663396f7f6642f7905c8c6d30636ab90eed2241a967d8cba0cc42
 getgroups-cost,/workspaces/repository/.build/wk-whole-kernel/wk-accounting-service-20261019T074439Z/getgroups-cost,793720,bf85e3128cf4e31cacbbe197e733abe72b0713d0c91c6f2a2978df687140e80f
-group-app,/workspaces/repository/.build/wk-whole-kernel/wk-accounting-service-20261019T074439Z/group-app,855768,e7047f81bebb4269de15ac6d912ff4aab6991ae1d0cc629b4045019133487924
+group-app,/workspaces/repository/.build/wk-whole-kernel/wk-accounting-service-20261019T074439Z/group-app-compact,855848,56fcdfface7305376326b5545e11051a90052a186ef95d6d0d036ff08b4ab156
 sample-plan.json,/workspaces/repository/.build/wk-whole-kernel/wk-accounting-service-20261019T074439Z/sample-plan.json,97,bd4655fa0bbf0ad06abdf51d7c7b4d604498efedced788226091a0ac9d6cbf47
-known-cost.ns,/workspaces/repository/.build/wk-whole-kernel/wk-accounting-service-20261019T074439Z/known-cost.ns,10,d9fcc99cdf8cc7de8c3a78374d2a1fe41a42718baed66b90d7795e50d0daa76a
+known-cost.ns,/workspaces/repository/.build/wk-whole-kernel/wk-accounting-service-20261019T074439Z/known-cost-compact.ns,13,46c1a6706536aeda75d93c598c5d5d3d9b241257f448a960efa09b3127039939
 plan.json,/workspaces/repository/.build/wk-whole-kernel/wk-accounting-service-20261019T074439Z/plan.json,902,e1a0852d313c15d863a20db146767c4631fa771437db53886e28a5a4141e8ed6

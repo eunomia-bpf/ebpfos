@@ -1,2 +1,2 @@
-stage,actual_KVM_boots,keeps,new_linked_names
-prepared;KVM pending,0,0,0
+stage,actual_KVM_attempts,eligible_KVM_boots,keeps,new_linked_names
+full-table pilot incomplete;compact cohort prepared;KVM pending,1,0,0,0

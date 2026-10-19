@@ -1,0 +1,3 @@
+attempt,eligible,stage,results_marker,complete_marker,serial_bytes,host_elapsed_ns,clock,charged_to_all_agent_trials_ns,scope
+full-table-pilot/counted,0,archive export,1,0,20932050,1204772707852,CLOCK_MONOTONIC,1204772707852,results export began;workload completion not established;incomplete archive meansno timing/functional completion credit
+staging-collision,0,before QEMU,0,0,0,200514,CLOCK_MONOTONIC,200514,retained first guest fs caused FileExistsError;zero new KVM launches;fresh compact staging namespace used

@@ -54,6 +54,7 @@ __kfifo_skip_r,15281,kernel-src/lib/kfifo.c,False,False,False,other module,RT-ga
 __lapic_update_tsc_freq,2000,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 __migrate_enable,7044,kernel-src/include/linux/sched.h,False,False,False,other module,RT-gap-reserved-01
 __mnt_is_readonly,13683,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
+__native_set_fixmap,2489,kernel-src/arch/x86/mm/pgtable.c,False,False,False,other module,P-entry-record-rollout-20261019
 __note_gp_changes,5825,kernel-src/kernel/rcu/tree.c,False,False,True,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 __ns_common_init,3929,kernel-src/kernel/nscommon.c,False,False,False,other module,U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 __ns_tree_gen_id,3927,kernel-src/kernel/nstree.c,False,False,False,other module,U-field-writer-spans-20261017
@@ -689,6 +690,7 @@ native_apic_mem_read,2248,kernel-src/arch/x86/include/asm/apic.h,False,False,Fal
 native_cpu_disable,1940,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 native_machine_shutdown,1872,kernel-src/arch/x86/kernel/reboot.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 native_sched_clock_from_tsc,1249,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-02
+native_set_fixmap,2490,kernel-src/arch/x86/mm/pgtable.c,False,False,False,other module,P-entry-record-rollout-20261019
 native_write_cr0,1489,kernel-src/arch/x86/kernel/cpu/common.c,False,False,False,other module,RT-gap-reserved-02
 native_write_cr4,1493,kernel-src/arch/x86/kernel/cpu/common.c,False,False,False,other module,RT-gap-reserved-02
 next_signal,3198,kernel-src/kernel/signal.c,False,False,False,other module,RT-named-signature-20261019-01-data-image-after
@@ -832,6 +834,7 @@ register_vt_notifier,17995,kernel-src/drivers/tty/vt/vt.c,False,False,False,othe
 release_child_resources,3062,kernel-src/kernel/resource.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 release_evntsel_nmi,1787,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 release_perfctr_nmi,1786,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+remap_pfn_range,11986,kernel-src/mm/memory.c,False,False,False,other module,P-entry-record-rollout-20261019
 remap_pfn_range_complete,12029,kernel-src/mm/memory.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 remap_verify_area,14360,kernel-src/fs/remap_range.c,False,True,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 reserve_evntsel_nmi,1785,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
@@ -1082,6 +1085,7 @@ vfs_fileattr_get,14399,kernel-src/fs/file_attr.c,False,True,False,other module,U
 vfs_get_fsid,14243,kernel-src/fs/statfs.c,False,True,False,other module,P-binding-next-20261018;P-live-prototype-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 vfs_listxattr,13831,kernel-src/fs/xattr.c,False,True,False,other module,U-object-layout-application-20261017
 vfs_setpos,12836,kernel-src/fs/read_write.c,False,True,False,other module,RT-named-file-abi-data
+vfsgid_in_group_p,14346,kernel-src/fs/mnt_idmapping.c,False,True,False,other module,P-entry-record-rollout-20261019
 vfsmount_to_propagation_flags,13628,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
 vgacon_cursor,15863,kernel-src/drivers/video/console/vgacon.c,False,False,False,other module,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 vgacon_resize,15869,kernel-src/drivers/video/console/vgacon.c,False,False,False,other module,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial

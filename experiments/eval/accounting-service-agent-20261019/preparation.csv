@@ -1,2 +1,2 @@
-elapsed_ns,clock,scope,kernel_source_recompiles,new_source_variants,new_linked_names
-4127331351,CLOCK_MONOTONIC,current reused-object intake andcommon measurement/application/client build;prior RT source-authoring/build excluded unamortized,0,0,0
+initial_intake_ns,failed_pilot_host_ns,compact_build_ns,elapsed_ns,clock,scope,kernel_source_recompiles,new_source_variants,new_linked_names,staging_collision_host_ns
+4127331351,1204772707852,491390654,1209391630371,CLOCK_MONOTONIC,initial intake plusactual failed-pilot host wall andcompact rebuild;prior RT authored-source cost excluded unamortized;zero-KVM staging refusal host wall also charged,0,0,0,200514

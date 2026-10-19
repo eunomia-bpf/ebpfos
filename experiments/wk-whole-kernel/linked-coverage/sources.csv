@@ -141,6 +141,7 @@ P-cold-entry-selection-20261017,P,results/p-cold-entry-selection-20261017,experi
 P-context-transfer-20261018,P,results/p-context-transfer-20261018,experiments/p-asm-files/context-transfer-20261018/live/functions.csv,experiments/p-asm-files/context-transfer-20261018/analysis.md,33,0,33,3,30,0,1,0,0
 P-direct-varargs-20261018,P,results/p-direct-varargs-20261018,experiments/p-asm-files/direct-varargs-20261018/live/functions.csv,experiments/p-asm-files/direct-varargs-20261018/analysis.md,3,0,3,1,2,0,0,3,0
 P-entry-pointee-20261018,P,results/p-entry-pointee-20261018,experiments/p-asm-files/entry-pointee-20261018/live/functions.csv,experiments/p-asm-files/entry-pointee-20261018/analysis.md,4,0,4,2,2,0,0,1,0
+P-entry-record-rollout-20261019,P,results/p-entry-record-rollout-20261019,experiments/p-asm-files/entry-record-rollout-20261019/live/functions.csv,experiments/p-asm-files/entry-record-rollout-20261019/analysis.md,4,0,4,0,4,0,1,0,0
 P-entry-refusals-20261019,P,results/p-entry-refusals-20261019,experiments/p-asm-files/entry-refusals-20261019/live/functions.csv,experiments/p-asm-files/entry-refusals-20261019/analysis.md,1,0,1,0,1,0,1,0,0
 P-entry-rest-20261019,P,results/p-entry-rest-20261019,experiments/p-asm-files/entry-rest-20261019/live/functions.csv,experiments/p-asm-files/entry-rest-20261019/analysis.md,18,0,18,1,17,0,5,0,0
 P-entry-tags-20261018,P,results/p-entry-tags-20261018,experiments/p-asm-files/entry-tags-20261018/live/functions.csv,experiments/p-asm-files/entry-tags-20261018/analysis.md,4,0,4,4,0,0,0,1,0

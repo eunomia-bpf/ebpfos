@@ -156,6 +156,16 @@ static uint64_t group_digest(const void *ids,unsigned count,int *okay)
  }
  return value;
 }
+static int latency_order(const void *left,const void *right)
+{
+ uint64_t a=*(const uint64_t*)left,b=*(const uint64_t*)right;
+ return (a>b)-(a<b);
+}
+static int compact_measurement(void)
+{
+ const char *value=getenv("RT_MEASURE_COMPACT");
+ return value&&!strcmp(value,"1");
+}
 /* Persistent inventory/authorization service. A client sends real requests over
  * pipes; the selected server refreshes credentials for every request. */
 static uint64_t service_jobs(FILE *table,unsigned count,unsigned jobs,unsigned group,int wire)
@@ -172,6 +182,9 @@ static uint64_t service_jobs(FILE *table,unsigned count,unsigned jobs,unsigned g
  fflush(stdout);pid_t child=fork();if(child<0)abort();
  if(!child){
   close(input[0]);close(output[1]);unsigned failed=0;
+  int compact=compact_measurement();uint64_t *latencies=compact?calloc(jobs,sizeof(*latencies)):NULL;
+  if(compact&&!latencies)_exit(125);
+  uint64_t input_sum=0,decision_sum=0,response_digest=1469598103934665603ULL;
   for(unsigned i=0;i<jobs;++i){
    struct request request={i,group&&i%2?2*count:2*count-1};
    struct response response={};uint64_t first=now();
@@ -187,9 +200,18 @@ static uint64_t service_jobs(FILE *table,unsigned count,unsigned jobs,unsigned g
     correct&=valid&&digest==expected&&found==match&&response.reserved==i;
    }
    uint64_t last=now();failed+=!correct;
-   fprintf(table,"%u,%d,%d,%llu,%zu,%llu,%u,%u,%u,%u,%u\n",i,getpid(),getpgrp(),
+   if(compact){latencies[i]=last-first;input_sum+=request.gid;decision_sum+=response.match;
+    response_digest^=response.digest;response_digest*=1099511628211ULL;
+   }else fprintf(table,"%u,%d,%d,%llu,%zu,%llu,%u,%u,%u,%u,%u\n",i,getpid(),getpgrp(),
      (unsigned long long)(last-first),sizeof(response)+(wire?wire_bytes:0),(unsigned long long)response.digest,
      correct,response.match==match,response.digest==expected,request.gid,response.match);
+  }
+  if(compact){qsort(latencies,jobs,sizeof(*latencies),latency_order);
+   fprintf(table,"%u,%d,%d,%zu,%u,%u,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu\n",
+    jobs,getpid(),getpgrp(),sizeof(struct response)+(wire?wire_bytes:0),jobs-failed,failed,
+    (unsigned long long)input_sum,(unsigned long long)decision_sum,(unsigned long long)response_digest,
+    (unsigned long long)latencies[0],(unsigned long long)latencies[jobs/2],
+    (unsigned long long)latencies[(95*jobs+99)/100-1],(unsigned long long)latencies[(99*jobs+99)/100-1],(unsigned long long)latencies[jobs-1]);free(latencies);
   }
   if(fclose(table))_exit(123);close(input[1]);close(output[0]);free(record);free(ids);_exit(failed?1:0);
  }
@@ -237,7 +259,8 @@ int main(int argc,char **argv)
  if(rendezvous(phase,group))return 2;
  char path[256];snprintf(path,sizeof(path),"/output/app-%u-%s-jobs.csv",group,phase);
  FILE *table=fopen(path,"w");if(!table)return 2;
- fprintf(table,"job,child_pid,child_pgrp,elapsed_ns,bytes,digest,correct,allow,deny,input_gid,decision\n");
+ if(argc==6&&compact_measurement())fprintf(table,"requests,child_pid,child_pgrp,bytes,correct,errors,input_gid_sum,decision_sum,response_digest,min_ns,median_ns,p95_ns,p99_ns,max_ns\n");
+ else fprintf(table,"job,child_pid,child_pgrp,elapsed_ns,bytes,digest,correct,allow,deny,input_gid,decision\n");
  /* Optional generic spawn handshake. All compatibility work is complete;
   * the shared controller can now mutate its own view while this worker runs. */
  const char *ready=getenv("RT_WORKLOAD_READY_FD");

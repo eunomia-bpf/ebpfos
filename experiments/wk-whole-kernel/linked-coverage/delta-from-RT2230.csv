@@ -59,6 +59,7 @@ addition,__kfifo_skip_r,False,False,False,RT-gap-reserved-01,former RT2230 headl
 addition,__lapic_update_tsc_freq,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,__migrate_enable,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,__mnt_is_readonly,False,True,False,WK-ready-entry-round4,former RT2230 headline
+addition,__native_set_fixmap,False,False,False,P-entry-record-rollout-20261019,former RT2230 headline
 addition,__note_gp_changes,False,False,True,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,__ns_common_init,False,False,False,U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live,former RT2230 headline
 addition,__ns_tree_gen_id,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
@@ -854,6 +855,7 @@ addition,native_apic_mem_read,False,False,False,RT-gap-reserved-02,former RT2230
 addition,native_cpu_disable,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,native_machine_shutdown,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,native_sched_clock_from_tsc,False,False,False,RT-gap-reserved-02,former RT2230 headline
+addition,native_set_fixmap,False,False,False,P-entry-record-rollout-20261019,former RT2230 headline
 addition,native_write_cr0,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,native_write_cr4,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,need_mlock_drain,False,False,False,RT-batch-38;WK-ready-entry-round2,former RT2230 headline
@@ -1050,6 +1052,7 @@ addition,register_vt_notifier,False,False,False,RT-named-file-entry-20261018-02-
 addition,release_child_resources,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,release_evntsel_nmi,False,False,False,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live,former RT2230 headline
 addition,release_perfctr_nmi,False,False,False,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live,former RT2230 headline
+addition,remap_pfn_range,False,False,False,P-entry-record-rollout-20261019,former RT2230 headline
 addition,remap_pfn_range_complete,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data,former RT2230 headline
 addition,remap_verify_area,False,True,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data,former RT2230 headline
 addition,reserve_evntsel_nmi,False,False,False,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live,former RT2230 headline
@@ -1353,6 +1356,7 @@ addition,vfs_fileattr_get,False,True,False,U-object-layout-application-20261017,
 addition,vfs_get_fsid,False,True,False,P-binding-next-20261018;P-live-prototype-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,vfs_listxattr,False,True,False,U-object-layout-application-20261017,former RT2230 headline
 addition,vfs_setpos,False,True,False,RT-named-file-abi-data,former RT2230 headline
+addition,vfsgid_in_group_p,False,True,False,P-entry-record-rollout-20261019,former RT2230 headline
 addition,vfsmount_to_propagation_flags,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,vgacon_cursor,False,False,False,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,vgacon_resize,False,False,False,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
