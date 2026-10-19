@@ -403,7 +403,7 @@ initmem_init,missing_native_entry,native_entry_report,outside_live_core_text,,ra
 paging_init,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 set_memory_block_size_order,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 __bpf_trace_exceptions,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-04,experiments/rt-live/link-gap-data/reserved-04/link-outcomes.csv,prepared,,0
-spurious_kernel_fault_check,entry_check,preparation,native-entry: emitted_native_contract_argument_1,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+spurious_kernel_fault_check,entry_check,preparation,native-entry: emitted_native_contract_argument_1,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 is_early_ioremap_ptep,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 task_size_64bit,entry_check,preparation,native-text-variants: 1,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
 pgd_page_get_mm,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
@@ -486,7 +486,7 @@ __bpf_trace_signal_generate,entry_check,preparation,emit: native_register_limit,
 __bpf_trace_signal_deliver,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-05,experiments/rt-live/link-gap-data/reserved-05/link-outcomes.csv,prepared,,0
 __set_task_blocked,entry_check,preparation,native-entry: emitted_native_contract_argument_1,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 siginfo_layout,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,1
-next_signal,entry_check,preparation,native-entry: emitted_native_contract_argument_1,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
+next_signal,entry_check,preparation,native-entry: emitted_native_contract_argument_1,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 __x64_sys_rt_sigsuspend,runtime_refusal,KVM_link,sleepable global function __x64_sys_rt_sigsuspend() called in non-sleepable prog,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 arch_vma_name,entry_check,preparation,native-entry: emitted_native_contract_result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 __x64_sys_getresuid,runtime_refusal,KVM_link,sleepable global function __x64_sys_getresuid() called in non-sleepable prog,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
@@ -1295,7 +1295,7 @@ bad_inode_mkdir,entry_check,preparation,native-entry: emitted_native_contract_re
 bad_inode_rename2,entry_check,preparation,emit: native_register_limit,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
 bad_inode_atomic_open,entry_check,preparation,emit: logical_argument_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bad_inode_tmpfile,entry_check,preparation,emit: logical_argument_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
-__file_ref_put_badval,entry_check,preparation,emit: physical_result_register,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+__file_ref_put_badval,entry_check,preparation,emit: physical_result_register,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 file_seek_cur_needs_f_lock,entry_check,preparation,emit: source_prototype_layout,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 mntns_owner,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 mnt_ns_from_dentry,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0

@@ -1,0 +1,11 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-agent-accounting-20261019T001555Z/matched/kvm/counted,pushed duplicate normalized guest export; original packed raw retained,17115,70266880,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-accounting-20261019T001555Z/matched-v2/kvm/counted,pushed duplicate normalized guest export; original packed raw retained,17115,70266880,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-accounting-20261019T001555Z/matched-v2/kvm/priced,pushed duplicate normalized guest export; original packed raw retained,17109,70242304,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-accounting-20261019T001555Z/matched-v2/kvm/native-after,pushed duplicate normalized guest export; original packed raw retained,17093,70139904,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-accounting-20261019T001555Z/matched-v2/kvm/native-before,pushed duplicate normalized guest export; original packed raw retained,17093,70139904,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-accounting-20261019T001555Z/measurement/kvm/counted,pushed duplicate normalized guest export; original packed raw retained,15815,64937984,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-accounting-20261019T001555Z/measurement/kvm/priced,pushed duplicate normalized guest export; original packed raw retained,15809,64913408,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-accounting-20261019T001555Z/measurement/kvm/native-after,pushed duplicate normalized guest export; original packed raw retained,15793,64806912,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-accounting-20261019T001555Z/measurement/kvm/native-before,pushed duplicate normalized guest export; original packed raw retained,15793,64806912,"allocated path bytes,not unique storage or net reclamation"
+.build/wk-whole-kernel/wk-agent-accounting-20261019T001555Z,pushed owned accounting build; compressed actual inputs retained,99,16199680,"allocated path bytes,not unique storage or net reclamation"

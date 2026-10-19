@@ -29,6 +29,8 @@ experiments/p-asm-files/entry-tags-20261018/live/functions.csv,linked,4,4,,
 experiments/p-asm-files/entry-writer-20261018/baseline/functions.csv,linked,4,4,,
 experiments/p-asm-files/entry-writer-20261018/live/functions.csv,linked,4,4,,
 experiments/p-asm-files/enum-entry-20261018/live/functions.csv,linked,17,17,,
+experiments/p-asm-files/erased-returns-20261019/live/functions.csv,linked,1,1,,
+experiments/p-asm-files/erased-returns-20261019/outcomes.csv,linked,1,1,,
 experiments/p-asm-files/external-constant-scopes-20261017/scheduler-links.csv,linked_together,9,9,,
 experiments/p-asm-files/live-prototype-bulk-20261018/live/candidates.csv,linked,13,13,,
 experiments/p-asm-files/live-prototype-bulk-20261018/live/functions.csv,linked,13,13,,
@@ -78,6 +80,7 @@ experiments/u-imports/mixed-storage-calls-20261017/live/compiled-linked.csv,link
 experiments/u-imports/mixed-storage-calls-20261017/live/failure-linked.csv,linked,1,1,,
 experiments/u-imports/mixed-storage-calls-20261017/live-checked/functions.csv,linked,1,1,,
 experiments/u-imports/native-source-effects-20261018/live/live/functions.csv,linked,28,27,ktime_get_coarse_ts64,ktime_get_coarse_ts64
+experiments/u-imports/native-source-effects-20261018/live/outcomes.csv,linked,28,27,ktime_get_coarse_ts64,ktime_get_coarse_ts64
 experiments/u-imports/nominal-read-inputs-20261018/live/candidates.csv,linked,2,2,,
 experiments/u-imports/nominal-read-inputs-20261018/live/functions.csv,linked,2,2,,
 experiments/u-imports/null-iterator-exits-20261018/live/candidates.csv,linked,4,4,,
@@ -98,6 +101,8 @@ experiments/u-imports/ownership-extension-20261017/live/failure-linked.csv,linke
 experiments/u-imports/ownership-extension-20261017/live-checked/functions.csv,linked,14,14,,
 experiments/u-imports/pointer-observations-20261018/live/functions.csv,linked,15,15,,
 experiments/u-imports/pointer-observations-20261018/outcomes.csv,linked,15,15,,
+experiments/u-imports/scalar-linker-aliases-20261019/live/live/functions.csv,linked,27,26,ktime_get_coarse_ts64,ktime_get_coarse_ts64
+experiments/u-imports/scalar-linker-aliases-20261019/live/outcomes.csv,linked,27,26,ktime_get_coarse_ts64,ktime_get_coarse_ts64
 experiments/u-imports/scalar-observations-20261018/live/functions.csv,linked,15,15,,
 experiments/u-imports/scalar-observations-20261018/outcomes.csv,linked,15,15,,
 experiments/u-imports/sized-object-contracts-20261017/live/compiled-linked.csv,linked,3,3,,

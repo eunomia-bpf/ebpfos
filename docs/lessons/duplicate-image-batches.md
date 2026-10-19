@@ -73,3 +73,14 @@ report cursor,and give each hint epoch separate CSV shards. A newly launched
 but unpublished census does not erase the completed hint frontier. This
 changes reporting only;the one compiler and its content-addressed caches
 continue without another full run.
+
+The [October19 accounting cleanup/readback](../../experiments/eval/agent-evolution-memory-20261018/accounting/analysis.md)
+finds a different worker-lifetime failure: the yielded execution session can no
+longer be resumed, no cleaner process matches its exact argv, and its output
+log is empty. All9 duplicate guest exports and the build still exist. The cause
+of disappearance is not established; do not report a completed cleanup or
+attribute it to OOM. A detached replacement with file-backed output repeats
+the pushed analysis/CSV checks, then retires duplicates and replays the packed
+evidence. Raw retirement-worker-loss.json.gz retains the observed refusal and
+pre-restart state. Retain an explicit process identity and check actual work,
+rather than assuming a yielded execution session remains a durable worker.

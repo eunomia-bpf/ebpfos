@@ -2,11 +2,11 @@
 
 <!-- WK REAL ENTRY -->
 
-**Whole image: 3,544/20,965 functions linked in place.** ≥260 witnessed at real entry across waves. Cost: PID getter 1.440–1.461× ordinary kernel-call loop; fsync task-view 1.049× syscall window (tmpfs); binding unmeasured. [All scoped costs](linked-coverage/scopes.csv).
+**Whole image: 3,547/20,965 functions linked in place.** ≥260 witnessed at real entry across waves. Cost: PID getter 1.440–1.461× ordinary kernel-call loop; fsync task-view 1.049× syscall window (tmpfs); binding unmeasured. [All scoped costs](linked-coverage/scopes.csv).
 
-Since the last distinct value **3,536→3,544: +8/−0 linked; witnesses +0/−0** (RT +5, P +2, P;RT +1). [Named changes and loss owners](linked-coverage/headline-rounds.csv). Recent withdrawal: 3,572→3,526, −46 links/−14 witnesses; recount after entry checks (P/SC; WK accounting). No runtime unlink or new verifier rejection is inferred.
+Since the last distinct value **3,544→3,547: +3/−0 linked; witnesses +0/−0** (P +1, RT +2). [Named changes and loss owners](linked-coverage/headline-rounds.csv). Recent withdrawal: 3,572→3,526, −46 links/−14 witnesses; recount after entry checks (P/SC; WK accounting). No runtime unlink or new verifier rejection is inferred.
 
-[Link-gap intake](../rt-live/link-gap-analysis.md): frozen 1,735 offers: 394 links, 709 entry checks (argument-zero 220), 338 missing native entries, 294 runtime refusals. [Current named join](linked-coverage/link-gap-classes.csv): 571 entry checks (argument-zero 210), 221 runtime refusals; **337 missing-native-entry functions counted separately**. [RT caller evidence](../rt-live/entry-contract-20261018-01-analysis.md): 7 have statically linked direct callers; inlined-body execution remains unestablished. Later links supersede frozen refusals.
+[Link-gap intake](../rt-live/link-gap-analysis.md): frozen 1,735 offers: 394 links, 709 entry checks (argument-zero 220), 338 missing native entries, 294 runtime refusals. [Current named join](linked-coverage/link-gap-classes.csv): 568 entry checks (argument-zero 210), 221 runtime refusals; **337 missing-native-entry functions counted separately**. [RT caller evidence](../rt-live/entry-contract-20261018-01-analysis.md): 7 have statically linked direct callers; inlined-body execution remains unestablished. Later links supersede frozen refusals.
 
 P/SC context tightening, WK recount: **46 historical linked names withheld pending fresh body/entry readmission** ([source receipts](linked-coverage/context-receipts-withheld.csv));this is an eligibility withdrawal,not 46 newly observed verifier rejections.
 
@@ -15,10 +15,10 @@ Secondary cuts (intersections of the whole-image union):
 | Scope | Linked in place | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
 | Target kernel/sched | 296/827 | ≥73 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured |
-| VFS core fs/*.c | 210/1,684 | ≥29 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured |
+| VFS core fs/*.c | 211/1,684 | ≥29 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured |
 | BusyBox paths | 160/1,012 | ≥134 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,481 +1063 distinct scoped lane names;scheduler +27 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,481,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,481 +1066 distinct scoped lane names;scheduler +27 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,481,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 [Fresh context readmission](context-readmission/wk-context-readmission-20261018T230626Z/analysis.md):46 roots→22 context-entry/24 layout refusals. One real KVM checks22 compiled/12 own/11 complete;0 links. Native-call permission rejects11 objects,queued-write slowpath5.
@@ -54,4 +54,4 @@ Dependency-not-compiled is0 inthis open-boundary recipe. [Inline-asm breakdown](
 
 **Agent evolution:** [two-round loop](../eval/agent-evolution-memory-20261018/analysis.md),8KVM/42,080 real libsodium client jobs. Hook-free VMA predicate:35.817% lower full-job wall vs native/unchanged,48/48 wins;profile-derived cap64 kept for5,000 actual jobs (all retain33 VMAs;native31). Cap128 first gains36.586% butrolls back(payback). Incremental preparation/qualification14.697s vs32.008s projected;61.844s cumulative bootstrap unamortized. Global/explicit-unlock scope. [Real caller composition](../eval/agent-evolution-memory-20261018/callers/analysis.md):2new linked/witnessed names,27,806 compiled calls,5native-equal outputs. [2extra KVM](../eval/agent-evolution-memory-20261018/resource-control/analysis.md):admitted unbounded policy hitsENOMEM;cap64 completes65,658 protection pairs at unchanged default map limit. [Accounting per-task loop](../eval/agent-evolution-memory-20261018/accounting/analysis.md):−19.260% BusyBox gain,7/48 wins→rollback;5,000 future jobs native. Ordinary syscall0.979812×native;95ns selection bracket/502.211µs API. Broader PoC8 unaccepted;binding price,isolated pause andprivate memory-helper selection open. [File costs](../eval/task-select-timing/analysis.md) retain280ns cold span/51.306µs API,fsync1.049×native;not binding price.
 
-Disk:62%;cache190/200GB,collector active. Older full-run units/objects retired4,914,323,456 allocated path bytes after1,003 pushed analysis/CSV checks;all20,965 verdict counts replay. Older cost duplicate exports retired12,296,192 bytes;20 tables replay. Two owned builds:completed census<1GB+accounting<20MB;readmission retired 23752704 allocated path bytes after push,6 tables replayed;post-push retirement queued. Two latest compressed full verdict corpora/current RT-offer source retained;canonical inputs borrowed. One WK publication per30minutes.
+Disk:62%;cache190/200GB,collector active. Older full-run units/objects retired4,914,323,456 allocated path bytes after1,003 pushed analysis/CSV checks;all20,965 verdict counts replay. Older cost duplicate exports retired12,296,192 bytes;20 tables replay. One owned build:completed census<1GB;accounting build/9 duplicate views retired626720768 allocated path bytes after push,28 tables replay;readmission retired 23752704 allocated path bytes after push,6 tables replayed;post-push retirement queued. Two latest compressed full verdict corpora/current RT-offer source retained;canonical inputs borrowed. One WK publication per30minutes.

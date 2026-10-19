@@ -39,6 +39,7 @@ addition,__dma_need_sync,False,False,False,P-binding-class-20261018;RT-named-gue
 addition,__do_softirq,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,__execute_only_pkey,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,__file_ref_put,False,True,True,P-binding-next-20261018;P-live-prototype-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
+addition,__file_ref_put_badval,False,True,False,P-erased-returns-20261019,former RT2230 headline
 addition,__flush_tlb_all,False,False,False,U-opaque-storage-20261018,former RT2230 headline
 addition,__free_pages,False,False,False,RT-batch-38;WK-ready-entry-round3,former RT2230 headline
 addition,__ftrace_modify_code,False,False,False,RT-gap-reserved-01,former RT2230 headline
@@ -820,6 +821,7 @@ addition,native_sched_clock_from_tsc,False,False,False,RT-gap-reserved-02,former
 addition,native_write_cr0,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,native_write_cr4,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,need_mlock_drain,False,False,False,RT-batch-38;WK-ready-entry-round2,former RT2230 headline
+addition,next_signal,False,False,False,RT-named-signature-20261019-01-data-image-after,former RT2230 headline
 addition,nmi_cpu_backtrace_handler,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,nmi_raise_cpu_backtrace,False,False,False,WK-open-entry-wave,former RT2230 headline
 addition,no_action,False,False,False,P-enum-entry-20261018,former RT2230 headline
@@ -1117,6 +1119,7 @@ addition,smp_kick_mwait_play_dead,False,False,False,P-variadic-bulk-20261018;RT-
 addition,smp_shutdown_nonboot_cpus,False,False,False,P-variadic-bulk-20261018,former RT2230 headline
 addition,speculation_ctrl_update,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,speculation_ctrl_update_current,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
+addition,spurious_kernel_fault_check,False,False,False,RT-named-signature-20261019-01-data-image-after,former RT2230 headline
 addition,srcu_readers_active,False,False,False,RT-batch-38,former RT2230 headline
 addition,srso_alias_return_thunk,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,srso_return_thunk,False,False,False,RT-gap-reserved-03,former RT2230 headline

@@ -38,6 +38,7 @@ __dma_need_sync,6085,kernel-src/kernel/dma/mapping.c,False,False,False,other mod
 __do_softirq,2994,kernel-src/kernel/softirq.c,False,False,False,other module,RT-gap-reserved-01
 __execute_only_pkey,2635,kernel-src/arch/x86/mm/pkeys.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 __file_ref_put,13590,kernel-src/fs/file.c,False,True,True,other module,P-binding-next-20261018;P-live-prototype-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
+__file_ref_put_badval,13591,kernel-src/fs/file.c,False,True,False,other module,P-erased-returns-20261019
 __flush_tlb_all,2525,kernel-src/arch/x86/mm/tlb.c,False,False,False,other module,U-opaque-storage-20261018
 __ftrace_modify_code,6927,kernel-src/kernel/trace/ftrace.c,False,False,False,other module,RT-gap-reserved-01
 __get_type_size,9738,kernel-src/kernel/bpf/btf.c,False,False,False,other module,WK-wk-current-closures-20261018T2032Z;WK-wk-entry-witness-20261018T2102Z
@@ -654,6 +655,7 @@ native_machine_shutdown,1872,kernel-src/arch/x86/kernel/reboot.c,False,False,Fal
 native_sched_clock_from_tsc,1249,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-02
 native_write_cr0,1489,kernel-src/arch/x86/kernel/cpu/common.c,False,False,False,other module,RT-gap-reserved-02
 native_write_cr4,1493,kernel-src/arch/x86/kernel/cpu/common.c,False,False,False,other module,RT-gap-reserved-02
+next_signal,3198,kernel-src/kernel/signal.c,False,False,False,other module,RT-named-signature-20261019-01-data-image-after
 nmi_cpu_backtrace_handler,2160,kernel-src/arch/x86/kernel/apic/hw_nmi.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 nmi_raise_cpu_backtrace,2162,kernel-src/arch/x86/kernel/apic/hw_nmi.c,False,False,False,other module,WK-open-entry-wave
 no_action,5354,kernel-src/kernel/irq/handle.c,False,False,False,other module,P-enum-entry-20261018
@@ -886,6 +888,7 @@ smp_kick_mwait_play_dead,1943,kernel-src/arch/x86/kernel/smpboot.c,False,False,F
 smp_shutdown_nonboot_cpus,2903,kernel-src/kernel/cpu.c,False,False,False,other module,P-variadic-bulk-20261018
 speculation_ctrl_update,1300,kernel-src/arch/x86/kernel/process.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 speculation_ctrl_update_current,1304,kernel-src/arch/x86/kernel/process.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
+spurious_kernel_fault_check,2441,kernel-src/arch/x86/mm/fault.c,False,False,False,other module,RT-named-signature-20261019-01-data-image-after
 srso_alias_return_thunk,1612,kernel-src/arch/x86/include/asm/nospec-branch.h,False,False,False,other module,RT-gap-reserved-03
 srso_return_thunk,1613,kernel-src/arch/x86/include/asm/nospec-branch.h,False,False,False,other module,RT-gap-reserved-03
 start_poll_synchronize_rcu_expedited_full,5830,kernel-src/kernel/rcu/tree_exp.h,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial

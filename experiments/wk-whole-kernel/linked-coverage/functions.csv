@@ -92,6 +92,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 5375,__enable_irq,kernel/irq,kernel-src/kernel/irq/manage.c,False,False,False,False,RT-batch-38
 2635,__execute_only_pkey,arch/x86/mm,kernel-src/arch/x86/mm/pkeys.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 13590,__file_ref_put,fs,kernel-src/fs/file.c,False,True,True,True,P-binding-next-20261018;P-live-prototype-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
+13591,__file_ref_put_badval,fs,kernel-src/fs/file.c,False,True,False,False,P-erased-returns-20261019
 4770,__finish_swait,kernel/sched,kernel-src/kernel/sched/swait.c,True,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 2525,__flush_tlb_all,arch/x86/mm,kernel-src/arch/x86/mm/tlb.c,False,False,False,True,U-opaque-storage-20261018
 10950,__folio_lock,mm,kernel-src/mm/filemap.c,False,False,False,False,RT-batch-38
@@ -2389,6 +2390,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 5271,nbcon_seq_read,kernel/printk,kernel-src/kernel/printk/nbcon.c,False,False,False,False,RT-batch-38
 4509,need_active_balance,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 12048,need_mlock_drain,mm,kernel-src/mm/mlock.c,False,False,False,False,RT-batch-38;WK-ready-entry-round2
+3198,next_signal,kernel,kernel-src/kernel/signal.c,False,False,False,False,RT-named-signature-20261019-01-data-image-after
 355,nhm_limit_period,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-38
 2160,nmi_cpu_backtrace_handler,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/hw_nmi.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 2162,nmi_raise_cpu_backtrace,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/hw_nmi.c,False,False,False,False,WK-open-entry-wave
@@ -3049,6 +3051,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1300,speculation_ctrl_update,arch/x86/kernel,kernel-src/arch/x86/kernel/process.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 1304,speculation_ctrl_update_current,arch/x86/kernel,kernel-src/arch/x86/kernel/process.c,False,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 1305,speculation_ctrl_update_tif,arch/x86/kernel,kernel-src/arch/x86/kernel/process.c,False,False,False,False,RT-batch-38
+2441,spurious_kernel_fault_check,arch/x86/mm,kernel-src/arch/x86/mm/fault.c,False,False,False,False,RT-named-signature-20261019-01-data-image-after
 5772,srcu_batches_completed,kernel/rcu,kernel-src/kernel/rcu/srcutree.c,False,False,False,False,RT-batch-38
 3956,srcu_init_notifier_head,kernel,kernel-src/kernel/notifier.c,False,False,False,False,RT-batch-38
 5782,srcu_readers_active,kernel/rcu,kernel-src/kernel/rcu/srcutree.c,False,False,False,False,RT-batch-38
