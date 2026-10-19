@@ -59,7 +59,10 @@ build, `full-user-*` the configured production attempt,
 `compiler-source.zip` retains relative compiler headers and sources.
 The adjacent [CSV](TYPE-CLOSURE-USER-MEMORY-20261019.csv) extracts results.
 Failed direct full-module extraction and an aborted postprocessing attempt
-remain in raw logs; neither reached a guest. All three continuation reports'
+remain in raw logs; neither reached a guest. The latter continued from
+zero-byte failed emission into driver-only linking, then failed on a
+`license` symbol/section collision. It supplies no source emission result.
+All three continuation reports'
 raw member paths are also retained in
 `results/v-type-closure-refresh-20261019.tar.gz` after publication.
 

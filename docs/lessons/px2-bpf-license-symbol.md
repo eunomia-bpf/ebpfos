@@ -1,5 +1,14 @@
 # A BPF section name can collide with a global symbol
 
+The [October19 user-memory continuation](../../experiments/v-verifier/TYPE-CLOSURE-USER-MEMORY-20261019.md)
+repeats the `license` symbol/section collision in an aborted diagnostic driver.
+An earlier emission refusal had left zero-byte output; the ad-hoc shell
+continued into driver-only linking before code generation failed on the
+colliding name. No usable source object, load or guest followed. Retain the
+failed logs and stop dependent processing at the source refusal; do not count
+successful intermediate commands as source emission. The unused driver was
+removed, while the separate adjusted-view KVM result is unaffected.
+
 The recorded failure or scope limit shows why a BPF section name can collide with a global symbol.
 
 ## What happened
