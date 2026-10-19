@@ -90,7 +90,8 @@ the successful peer remains on version2. Counts for the failed PID are credited
 to its version at birth, before applying the nested restoration to later PIDs.
 All final journals end native with zero history. A failed or unacknowledged
 restoration receives no success credit from the reader.
-[Rollback receipts](file-trial-20261019-01-data/application/rollbacks.csv),
+[All final commands](file-trial-20261019-01-data/application/commands.csv),
+[rollback receipts](file-trial-20261019-01-data/application/rollbacks.csv),
 [generic named readback](file-trial-20261019-01-data/live/readback.csv),
 [per-entry execution](file-trial-20261019-01-data/live/functions.csv).
 
@@ -134,7 +135,8 @@ full-width signed arguments and explicit process-group creation pass two
 intermediate pairs. The final two pairs add transaction-sequence export so
 interleaving is observed rather than inferred; intermediate timing is not
 pooled into the final numbers. All actual clocks are retained.
-[All attempts](file-trial-20261019-01-data/attempts.csv).
+[All attempts](file-trial-20261019-01-data/attempts.csv),
+[initial failed checks](file-trial-20261019-01-data/initial-errors.csv).
 
 An initial host snapshot followed the SDK symlink and refused dangling non-x86
 header links; preserving symlinks repaired that copy before any build/guest.

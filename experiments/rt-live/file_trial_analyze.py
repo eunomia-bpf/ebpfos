@@ -9,14 +9,16 @@ def rows(path):return list(csv.DictReader(io.StringIO(gzip.decompress(path.read_
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--runs',nargs='+',default=['observed-history','cost-history']);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
- processes=[];jobs=[];windows=[];rollbacks=[];distributions=[];admissions=[]
+ processes=[];jobs=[];windows=[];rollbacks=[];distributions=[];admissions=[];commands=[]
  phases=['00-before','01-trial','02-after','03-native']
  for run in a.runs:
   root=a.raw/run;plan=json.loads(gzip.decompress((root/'plan.json.gz').read_bytes()));check_plan(plan,root)
   for session in range(2):
+   requests=[json.loads(x)for x in gzip.decompress((root/f'session-{session}-requests.jsonl.gz').read_bytes()).splitlines()]
    replies=[json.loads(x)for x in gzip.decompress((root/'compiled'/f'session-{session}/commands.jsonl.gz').read_bytes()).splitlines()]
    assert replies[-1]['active']==[]and replies[-1]['history_depth']==0
    for i,r in enumerate(replies):
+    commands.append(dict(run=run,session=session,command=i,request=json.dumps(requests[i]),reply=json.dumps(r)))
     if r['op']=='link':
      admissions.extend(dict(run=run,session=session,command=i,**f)for f in r['functions'])
     if 'failure_rollback'in r:
@@ -48,6 +50,6 @@ def main():
    assert len(identities)==1 and max(switches)>1
  assert len(rollbacks)==len(a.runs)
  summary=dict(eligible_boots=2*len(a.runs),transactions=len(jobs),checks=sum(int(x['checks'])for x in processes),stdout_comparisons=8*len(a.runs),automatic_rollbacks=len(rollbacks),roots=3,new_linked_names=0,scope='same-source wrappers with checked native state-changing helpers; code rollback preserves committed file effects')
- for name,data in [('processes',processes),('jobs',jobs),('windows',windows),('rollbacks',rollbacks),('distributions',distributions),('admissions',admissions),('summary',[dict(metric=k,value=v)for k,v in summary.items()])]:table(a.out,name,data)
+ for name,data in [('processes',processes),('jobs',jobs),('windows',windows),('rollbacks',rollbacks),('distributions',distributions),('admissions',admissions),('commands',commands),('summary',[dict(metric=k,value=v)for k,v in summary.items()])]:table(a.out,name,data)
  print(json.dumps(summary))
 if __name__=='__main__':main()
