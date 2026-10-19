@@ -1,0 +1,2 @@
+pushed_analysis_commit,removed_paths,logical_path_bytes,archive,archive_sha256,readback
+af6dce61dc18452b36900f3ce239999f4862d03c,4709,70291888,/workspaces/repository/.build/p-native-binding-bulk-20261014/scalar-pointees-20261019/receipts.tar.gz,3db6e458b9bb14a869e00f49bb8ea324ee86c252a84ed9cb5b88d76c55769579,39 source verdicts;38 admissions;37 actual bounds refusals;0 active;55 host controls;all archive members
