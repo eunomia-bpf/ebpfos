@@ -1,0 +1,5 @@
+run,phase,native_makespan_ns,compiled_makespan_ns,ratio,scope
+cost,03-mixed,248405123,152150456,0.6125093321847472,both clients complete;includes request/client setup and drain inside the measured batch
+cost,07-mixed,174922792,150052553,0.8578216210955517,both clients complete;includes request/client setup and drain inside the measured batch
+cost-repeat,03-mixed,166232080,139540541,0.8394320819423062,both clients complete;includes request/client setup and drain inside the measured batch
+cost-repeat,07-mixed,159944360,277764363,1.7366311822436251,both clients complete;includes request/client setup and drain inside the measured batch

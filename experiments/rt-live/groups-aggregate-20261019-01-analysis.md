@@ -96,3 +96,47 @@ checks,quantiles,ratios and joint intervals below1MB each,without another large
 expanded sample duplicate. Disk:two RT roots below3GiB;no new raw retired before
 this analysis and extract are pushed. Previous 28 duplicate extracts/26,041,530
 logical bytes retired after pushed 5e13ab40c.
+
+## Independent repeat: whole-batch benefit is not stable
+
+After cd8b11679 is pushed, two more native/compiled KVM boots rerun the same
+2:1 plan, objects, controller and application as cost-repeat. The strict reader
+passes again, reusing the first observed pair only for version/object evidence.
+Six distinct workload boots total **221,184 requests, 1,152 compatibility checks
+and 72 native-equal output comparisons**. The 27,774 witnessed compiled calls
+are counted once, not once per extraction. [Unique runs](groups-aggregate-20261019-01-data/unique-runs.csv).
+
+Repeated mixed joint completion is **139.54/277.76ms** versus native
+166.23/159.94ms: ratios **0.83943/1.73663**. Thus the second mixed window
+regresses73.7%, despite a faster median paired-service request. Across all four
+mixed windows the median matched-native ratio is0.84862685 (15.1% lower),
+with3 of4 windows below native. This does **not** pass a reliable mixed joint
+benefit criterion; retain the adverse tail, rather than accepting on that median.
+The request-median ratio for paired inventory remains0.89364, while scalar
+peer1.45306 regresses. Uniform paired joint0.86482/0.95178 remains below native
+in this repeat. [All four mixed windows](groups-aggregate-20261019-01-data/mixed-all-windows.csv),
+[repeat request distributions](groups-aggregate-20261019-01-data/repeat/distributions.csv),
+[repeat ratios](groups-aggregate-20261019-01-data/repeat/contrasts.csv),
+[complete repeat joint intervals](groups-aggregate-20261019-01-data/repeat/batch-contrasts.csv).
+
+The native-restored compiled sham05 is2.14978 times the separate native arm;
+its paired client p95 is778.5us versus95.9us in the native arm. Other sham
+ratios are0.96396/0.60954. These outliers also occur without a selected component,
+but their cause is not instrumented here. They cannot be assigned to the
+component or subtracted from its samples. The unfavorable mixed window keeps
+its actual p95/p99/maxima. One139.54ms mixed interval also beats the neighboring
+142.81ms uniform interval; that isolated chronological result does not establish
+conflicting best policies or a general mixed-policy win. Equal request inputs,
+all compatibility/refusal checks, positive overlap and rollback still pass.
+
+This step closes the missing whole-batch measurement for the supplied services;
+it does not close reliable joint benefit, conflicting-policy usefulness2 or
+mutable shared-writer PoC6. No extra timing repeat is used to select a favorable
+sample. New own-entry names0 and isolated per-call cost remain unmeasured.
+
+Disk: after cd8b11679 publication, retire13 duplicate expanded first-pair
+sample parts/12,214,402 logical bytes. Original compressed
+per-arm request rows and all current component/source inputs remain; the common
+reader can regenerate the extract. Repeat-derived samples remain until this
+analysis is pushed. [Retirement](groups-aggregate-20261019-01-data/sample-retirement.csv).
+Two RT roots stay below3GiB each.

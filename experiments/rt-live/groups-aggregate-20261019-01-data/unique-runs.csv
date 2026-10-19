@@ -1,0 +1,4 @@
+run,kvm_boots,requests,compatibility_checks,output_comparisons,observed_compiled_calls,scope
+observed,2,73728,384,24,27774,one separate native/compiled pair; reused observed pair counted once
+cost,2,73728,384,24,,one separate native/compiled pair; reused observed pair counted once
+cost-repeat,2,73728,384,24,,one separate native/compiled pair; reused observed pair counted once

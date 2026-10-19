@@ -110,3 +110,8 @@ checks whole-batch completion with paired inventory andscalar authorization
 active together. Its first pair improves joint completion versus native,with
 all native outliers retained. Both clients still prefer paired;this is not
 a conflicting-policy win or isolated per-call measurement.
+
+The independent2:1 repeat retains a mixed joint ratio1.737 despite the paired
+client's faster median. Whole-batch benefit is therefore not stable. The report
+keeps all four mixed windows and native-restored shams;neither a favorable
+median nor changing request volume closes conflicting-policy acceptance.

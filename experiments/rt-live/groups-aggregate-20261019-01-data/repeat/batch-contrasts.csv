@@ -1,0 +1,13 @@
+phase,native_makespan_ns,compiled_makespan_ns,ratio,scope
+00-native,171839314,165645571,0.9639561934005393,both clients complete;includes request/client setup and drain inside the measured batch
+01-scalar,229167790,376391298,1.6424267040320109,both clients complete;includes request/client setup and drain inside the measured batch
+02-pairs,165131526,142808242,0.8648151292443091,both clients complete;includes request/client setup and drain inside the measured batch
+03-mixed,166232080,139540541,0.8394320819423062,both clients complete;includes request/client setup and drain inside the measured batch
+04-opposite,171180300,481806074,2.814611693051128,both clients complete;includes request/client setup and drain inside the measured batch
+05-native,188480884,405192847,2.1497821869298956,both clients complete;includes request/client setup and drain inside the measured batch
+06-opposite,165948133,664886646,4.00659310822135,both clients complete;includes request/client setup and drain inside the measured batch
+07-mixed,159944360,277764363,1.7366311822436251,both clients complete;includes request/client setup and drain inside the measured batch
+08-pairs,209275367,199183575,0.9517774492781083,both clients complete;includes request/client setup and drain inside the measured batch
+09-scalar,232098885,230579211,0.9934524717772771,both clients complete;includes request/client setup and drain inside the measured batch
+10-copy,226566211,226669915,1.0004577205027276,both clients complete;includes request/client setup and drain inside the measured batch
+11-native,269144270,164054277,0.6095402922752173,both clients complete;includes request/client setup and drain inside the measured batch
