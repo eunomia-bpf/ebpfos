@@ -1,0 +1,45 @@
+arm,function,status,reason,native_symbol
+before,tnum_const,exported,,__ebpfos_native_result_tnum_const
+before,tnum_range,refused,noninteger or undefined operand,
+before,tnum_lshift,refused,source scalar prototype is incomplete,
+before,tnum_rshift,refused,source scalar prototype is incomplete,
+before,tnum_arshift,refused,source scalar prototype is incomplete,
+before,tnum_add,refused,source scalar prototype is incomplete,
+before,tnum_sub,refused,source scalar prototype is incomplete,
+before,tnum_neg,refused,source scalar prototype is incomplete,
+before,tnum_and,refused,source scalar prototype is incomplete,
+before,tnum_or,refused,source scalar prototype is incomplete,
+before,tnum_xor,refused,source scalar prototype is incomplete,
+before,tnum_mul,refused,source scalar prototype is incomplete,
+before,tnum_union,refused,source scalar prototype is incomplete,
+before,tnum_intersect,refused,source scalar prototype is incomplete,
+before,tnum_cast,refused,source scalar prototype is incomplete,
+before,tnum_subreg,refused,source scalar prototype is incomplete,
+before,tnum_clear_subreg,refused,source scalar prototype is incomplete,
+before,tnum_with_subreg,refused,source scalar prototype is incomplete,
+before,tnum_const_subreg,refused,source scalar prototype is incomplete,
+before,tnum_bswap16,refused,source scalar prototype is incomplete,
+before,tnum_bswap32,refused,source scalar prototype is incomplete,
+before,tnum_bswap64,refused,source scalar prototype is incomplete,
+after,tnum_const,exported,,__ebpfos_native_result_tnum_const
+after,tnum_range,refused,noninteger or undefined operand,
+after,tnum_lshift,refused,unproved shift domain,
+after,tnum_rshift,refused,unproved shift domain,
+after,tnum_arshift,refused,unproved shift domain,
+after,tnum_add,exported,,__ebpfos_native_result_tnum_add
+after,tnum_sub,exported,,__ebpfos_native_result_tnum_sub
+after,tnum_neg,exported,,__ebpfos_native_result_tnum_neg
+after,tnum_and,exported,,__ebpfos_native_result_tnum_and
+after,tnum_or,exported,,__ebpfos_native_result_tnum_or
+after,tnum_xor,exported,,__ebpfos_native_result_tnum_xor
+after,tnum_mul,refused,cyclic or unreachable control flow,
+after,tnum_union,exported,,__ebpfos_native_result_tnum_union
+after,tnum_intersect,exported,,__ebpfos_native_result_tnum_intersect
+after,tnum_cast,refused,shift overflow contract needs a declaration,
+after,tnum_subreg,exported,,__ebpfos_native_result_tnum_subreg
+after,tnum_clear_subreg,exported,,__ebpfos_native_result_tnum_clear_subreg
+after,tnum_with_subreg,exported,,__ebpfos_native_result_tnum_with_subreg
+after,tnum_const_subreg,exported,,__ebpfos_native_result_tnum_const_subreg
+after,tnum_bswap16,refused,noninteger or undefined operand,
+after,tnum_bswap32,refused,noninteger or undefined operand,
+after,tnum_bswap64,refused,noninteger or undefined operand,

@@ -198,6 +198,48 @@ int main(void) { for(word i=0;i<8192;i++) {
           readonly_source.replace('word value, other;', 'word value; word *other;'),inferred=True)
     check('inference refuses native input name contract',readonly_source.replace(
           ' *input)', ' *input__ign)').replace('input->','input__ign->'),inferred=True)
+    # Optimized by-value records use two complete debug fragments rather
+    # than entry allocas. The inference and exporter share this exact proof.
+    fragmented = """typedef unsigned long word;
+struct input { word first,second; };
+struct result { long first; word second; };
+__attribute__((noinline)) struct result original(struct input value,word key) {
+ return (struct result){(long)(value.first^key),value.second+key*3};
+}
+"""
+    (work/'fragment-source.c').write_text(fragmented)
+    subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',work/'fragment-source.c',
+                    '-o',work/'fragment-source.bc'],check=True,capture_output=True)
+    fragment_ir=subprocess.check_output(['llvm-dis-18',work/'fragment-source.bc','-o','-'],text=True)
+    assert 'DW_OP_LLVM_fragment, 0, 64' in fragment_ir and 'DW_OP_LLVM_fragment, 64, 64' in fragment_ir
+    def fragment_check(label,text,accept=False):
+        (work/'fragments.ll').write_text(text);(work/'fragment-empty.def').write_text('')
+        p=subprocess.run([tool,work/'fragments.ll',work/'fragment-empty.def',
+            '--scalar-interfaces='+str(work/'names'),work/'fragment-output.bc',work/'fragment-output.def'],
+            check=True,capture_output=True)
+        report=json.loads(p.stdout);assert report['exported']==int(accept),(label,report)
+        if accept:
+            subprocess.run(['llvm-diff-18',work/'fragment-source.bc',work/'fragment-output.bc','original'],
+                            check=True,capture_output=True)
+        checks.append({'check':label,'exported':accept,'report':report})
+    fragment_check('infer complete optimized record fragments',fragment_ir,True)
+    (work/'fragment-valid.bc').write_bytes((work/'fragment-output.bc').read_bytes())
+    high=next(line for line in fragment_ir.splitlines() if '@llvm.dbg.value' in line and 'DW_OP_LLVM_fragment, 64, 64' in line)
+    fragment_check('missing optimized word refuses',fragment_ir.replace(high,''))
+    fragment_check('partial optimized word refuses',fragment_ir.replace('DW_OP_LLVM_fragment, 64, 64','DW_OP_LLVM_fragment, 64, 32'))
+    fragment_check('misaligned optimized word refuses',fragment_ir.replace('DW_OP_LLVM_fragment, 64, 64','DW_OP_LLVM_fragment, 32, 64'))
+    fragment_check('repeated optimized register refuses',fragment_ir.replace(high,high.replace('metadata i64 %1,','metadata i64 %0,')))
+    (work/'fragment-source.c').write_text(fragmented.replace('word key','unsigned char key'))
+    subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',work/'fragment-source.c',
+                    '-o',work/'fragment-source.bc'],check=True,capture_output=True)
+    small_ir=subprocess.check_output(['llvm-dis-18',work/'fragment-source.bc','-o','-'],text=True)
+    fragment_check('complete record fragments with small scalar register',small_ir,True)
+    tagged=fragmented.replace('word key)', 'word key, int __attribute__((btf_type_tag("rcu"))) *unused)')
+    (work/'fragment-source.c').write_text(tagged)
+    subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',work/'fragment-source.c',
+                    '-o',work/'fragment-source.bc'],check=True,capture_output=True)
+    tagged_ir=subprocess.check_output(['llvm-dis-18',work/'fragment-source.bc','-o','-'],text=True)
+    fragment_check('record inference retains pointer type contracts',tagged_ir)
     (work / 'checks.json').write_text(json.dumps(checks, indent=2) + '\n')
     print(f'{len(checks)} controls passed; 24576 host pairs; KVM execution remains separate')
 

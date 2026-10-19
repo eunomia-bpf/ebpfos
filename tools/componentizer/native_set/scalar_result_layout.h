@@ -21,7 +21,9 @@ inline bool scalarResultInteger(DIType *source, Type *physical) {
   auto *basic = dyn_cast_or_null<DIBasicType>(scalarResultUnqualified(source));
   return basic && physical->isIntegerTy(basic->getSizeInBits()) &&
       (basic->getEncoding() == dwarf::DW_ATE_signed ||
-       basic->getEncoding() == dwarf::DW_ATE_unsigned);
+       basic->getEncoding() == dwarf::DW_ATE_unsigned ||
+       basic->getEncoding() == dwarf::DW_ATE_signed_char ||
+       basic->getEncoding() == dwarf::DW_ATE_unsigned_char);
 }
 inline llvm::DICompositeType *scalarResultRecord(DIType *source, Type *physical,
                                      const DataLayout &layout) {

@@ -2,6 +2,7 @@
 #pragma once
 #include "native_entry_convention.h"
 #include "scalar_result_layout.h"
+#include "scalar_result_arguments.h"
 #include "scalar_input_layout.h"
 #include <llvm/ADT/STLFunctionalExtras.h>
 #include <llvm/Analysis/ValueTracking.h>
@@ -59,7 +60,15 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = 
         !attrs(f.getAttributes().getParamAttrs(a.getArgNo()),scalarBoundaryUnusedPointer(a),inputs.count(&a)))
       return "argument contract needs a declaration";
   if(!scope || !scope->getAnnotations().empty())return "source context needs a declaration";
-  if(!signature || signature->getTypeArray().size()!=f.arg_size()+1)
+  bool splitArguments=false;
+  if(recordResult && signature && signature->getTypeArray().size()!=f.arg_size()+1) {
+    SmallVector<DILocalVariable *,4> variables(f.arg_size(),nullptr);
+    SmallVector<DIType *,4> descriptions(f.arg_size(),nullptr);
+    SmallVector<unsigned,4> origins(f.arg_size(),0);std::set<unsigned> split;
+    splitArguments=scalarResultArgumentDescriptions(f,signature->getTypeArray(),
+        variables,descriptions,origins,split) && !split.empty();
+  }
+  if(!signature || (signature->getTypeArray().size()!=f.arg_size()+1 && !splitArguments))
     return "source scalar prototype is incomplete";
   auto sourceScalar=[&](Type *physical,Metadata *metadata) {
     auto *type=dyn_cast_or_null<DIType>(metadata);
@@ -78,7 +87,7 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = 
       !sourceScalar(f.getReturnType(),signature->getTypeArray()[0]))
     return "source result needs a declaration";
   for(auto &a:f.args())
-    if(!sourceScalar(a.getType(),signature->getTypeArray()[a.getArgNo()+1]))
+    if(!splitArguments && !sourceScalar(a.getType(),signature->getTypeArray()[a.getArgNo()+1]))
       return "source argument needs a declaration";
   auto variable=[&](DILocalVariable *v) {
     // Source parameter names can carry stock kfunc contracts (__ign, __sz,

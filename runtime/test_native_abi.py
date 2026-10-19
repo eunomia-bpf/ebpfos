@@ -64,6 +64,19 @@ __attribute__((noinline)) struct pair record(unsigned x){return (struct pair){x,
    def run(label,argv):return subprocess.check_output(list(map(str,argv)),stderr=subprocess.PIPE)
    native,replacements=export_scalar_imports(receipts=[receipt],registry=registry,image=image,
        base=base,source=source,work=root/'scalar',out=out,helper=helper,replacements=[],run=run)
+   # A real aggregate-result call may stop BPF codegen before ELF emission.
+   # Its LLVM declarations must enter the same bulk dependency selection.
+   pre=root/'caller.bc';subprocess.run(['clang-18','-O2','-emit-llvm','-c',caller,'-o',pre],check=True,capture_output=True)
+   pending=root/'pending.json';pending.write_text(json.dumps([
+       dict(id=2,function='caller',ready=False,stage='codegen',native_dependency_ir=str(pre)),
+       dict(id=3,function='not_lowered',ready=False,stage='types',native_dependency_ir=str(pre))]))
+   pending_out=root/'pending-out';pending_out.mkdir()
+   pre_native,pre_replacements=export_scalar_imports(receipts=[pending],registry=registry,image=image,
+       base=base,source=source,work=root/'pending-native',out=pending_out,helper=helper,replacements=[],run=run)
+   self.assertEqual(pre_native.read_text(),native.read_text())
+   requests=json.load(gzip.open(pending_out/'scalar-import-requests.json.gz','rt'))
+   self.assertTrue(requests)
+   self.assertTrue(all(row['callers']==['caller']for row in requests))
    text=native.read_text()
    self.assertEqual(text.count('NATIVE_FUNCTION('),4,
        json.load(gzip.open(out/'scalar-import-interfaces.json.gz','rt')))
@@ -103,6 +116,20 @@ __attribute__((noinline)) struct pair record(unsigned x){return (struct pair){x,
    ir=subprocess.check_output(['llvm-dis-18',written,'-o','-'],text=True)
    self.assertIn('@__ebpfos_native_result_record(',ir)
    subprocess.run(['llvm-diff-18',unit,written,'first','later','record'],check=True,capture_output=True)
+   # A smaller new caller cut must still rebuild every retained projection.
+   only=root/'only-first.c';only.write_text('extern unsigned first(unsigned); unsigned caller(unsigned x){return first(x);}')
+   only_obj=root/'only-first.o';subprocess.run(['clang-18','-O2','-c',only,'-o',only_obj],check=True,capture_output=True)
+   reduced=root/'reduced.json';reduced.write_text(json.dumps([dict(id=4,function='caller',ready=True,object=str(only_obj))]))
+   retained,retained_modules=export_scalar_imports(receipts=[reduced],registry=refreshed,image=image,
+       base=base,source=source,work=root/'retained',out=out,helper=helper,replacements=[],run=run)
+   self.assertEqual(retained.read_text(),refreshed.read_text())
+   restored_ir=subprocess.check_output(['llvm-dis-18',retained_modules[0].split('=',1)[1],'-o','-'],text=True)
+   from runtime.imports import records,REGISTRATIONS
+   targets=[parts[1]for _,kind,parts in records(refreshed.read_text())
+            if kind in REGISTRATIONS and parts[0]in ['first','later','record']]
+   self.assertEqual(len(targets),3)
+   for symbol in targets:
+    self.assertRegex(restored_ir,r'define[^\n]*@'+symbol+r'\(')
    # An earlier checked stage may already have supplied that projection.
    # Reuse its real module without making a second colliding definition.
    carried, reuse = export_scalar_imports(receipts=[receipt],registry=refreshed,image=image,

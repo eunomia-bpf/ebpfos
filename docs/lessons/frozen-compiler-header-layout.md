@@ -1200,3 +1200,6 @@ configuration;the ordinary full-layout check andchecked read producer then
 work without granting storage rights. The matched two-helper cut compiles 1→2
 but admits 0:missing checked native imports remain. Keep that boundary result
 separate from the six-boot, two-export application-benefit measurement.
+
+
+October19 [resumed native image/CSVs](../../experiments/p-asm-files/split-records-20261019/analysis.md): --resume reuses compiled objects,butthe ordinary relinker still needs a fresh --image-output. LLVM ar also retains omitted members when updating an existing archive: expanding an entry-reservation TU set left old separate objects beside their new aggregate,causing duplicate native definitions. Recreate both derived native/initcall archives before populating them. A real expanded-set relink control passes;the prior image andcanonical inputs remain untouched.

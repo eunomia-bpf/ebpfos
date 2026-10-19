@@ -192,7 +192,14 @@ def compile_input(wk,args,row,source,digest):
     tools=args.compiler_tools.resolve();planned=wk.stages(tools,source,work)
     stage,diagnostic,obj=wk.lower(tools,source,work,logs,planned,completed)
     result.update(stage=stage,diagnostic=diagnostic)
-    if obj is None:return result
+    if obj is None:
+        # A by-value native result can fail BPF codegen before an ELF exists.
+        # Retain the last lowered unit for checked dependency discovery only;
+        # this receipt stays uncompiled and cannot become a load/entry offer.
+        if stage=='codegen':
+            dependency=wk.final_lowered_unit(work,planned)
+            if dependency.is_file():result['native_dependency_ir']=str(dependency)
+        return result
     terminal=wk.final_lowered_unit(work,planned)
     result=load_unit(args,result,source,terminal,work,logs,command)
     if not result['ready']:return result

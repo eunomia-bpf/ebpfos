@@ -1,0 +1,9 @@
+step,failure,action
+native image initial,retained pte_mkwrite declaration without rebuilt provider,regenerate every retained checked projection
+native image first resume,image output directory already exists,use existing --image-output with a fresh output directory
+native image second resume,llvm-ar retained omitted TU members beside expanded reservation aggregate;duplicate definitions,recreate both derived reservation archives;real expanded-cut relink control passes
+native ABI host control initial,test assumed prefixed scalar adapters although matching ABI retains original symbols,derive expected provider symbols from actual generated registry
+negative initialization control,control loaded; no valid refusal,retain raw;do not execute it
+negative C-subobject control,destination fp-16 still spans a valid16-byte BPF frame region,use actual out-of-frame destination;stock check rejects
+family map update,userspace updates to component-owned map return EPERM,BPF generates deterministic inputs;userspace only reads and compares
+whole-class link_all,__update_reg32_bounds reports active but expected ELF fentry bytes stay native;atomic rollback succeeds,retain refusal;all nine prior controls switch independently;no new linked credit

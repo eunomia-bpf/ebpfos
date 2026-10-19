@@ -130,14 +130,24 @@ def export_scalar_imports(*, receipts, registry, image, base, source, work, out,
                  if len(fields := line.split()) >= 2 and fields[1] in ('t', 'T', 'w', 'W')}
     available = functions-known | {name for name, target in projections.items() if name in functions or target in functions}
     wanted = defaultdict(set)
+    # Keeping a declaration in the rebuilt registry also keeps its provider
+    # obligation, even when today's caller cut never references that helper.
+    for name in projections:
+        if name in available:
+            wanted[name].add('retained checked interface')
     for receipt in receipts:
         path = Path(receipt)
         data = gzip.decompress(path.read_bytes()) if path.suffix == '.gz' else path.read_bytes()
         for row in json.loads(data):
-            if not row.get('ready'):
+            dependency = row.get('object') if row.get('ready') else (
+                row.get('native_dependency_ir') if row.get('stage') == 'codegen' else None)
+            if not dependency:
                 continue
+            # LLVM's symbol reader also handles the retained pre-codegen IR.
+            # Native image membership distinguishes code from data; the same
+            # whole-body/effect/ABI checks still decide every export below.
             output = run('scalar-import-object-'+str(row['id']), ['llvm-nm-18',
-                '--undefined-only', '--format=posix', row['object']]).decode()
+                '--undefined-only', '--format=posix', dependency]).decode()
             for line in output.splitlines():
                 fields = line.split()
                 if len(fields) >= 2 and fields[1] == 'U':

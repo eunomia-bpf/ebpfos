@@ -70,3 +70,6 @@ return/full-state pairs include recursive and aliased callers; these are host
 evidence, not original scheduler execution. CloneFunction leaves recursive
 calls pointing to its source: rebind only the temporary comparison clone to
 itself before comparing instruction payloads.
+
+
+October19 [split-record caller switch/CSVs](../../experiments/p-asm-files/split-records-20261019/analysis.md): __update_reg32_bounds emits ENDBR,an LLVM reservation,andasecond ELF fentry NOP. The live journal reports activation butthe descriptor's second NOP remains native;the unchanged byte check rejects androlls the whole request back. Nine previous controls still switch/restore. A complete body load andnative entry reservation do not establish that an ELF fentry address is the actual running-kernel patch site. Preserve this refusal andboth restoration receipts;do not suppress the byte check orcredit either new admission as linked.

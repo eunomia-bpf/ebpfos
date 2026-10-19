@@ -89,6 +89,23 @@ class SourcePipelineTests(unittest.TestCase):
                 if path==compressed:self.assertFalse(borrowed.exists())
             self.assertEqual({p.name for p in root.iterdir()},{'input.bc','input.bc.gz'})
 
+    def test_codegen_dependency_ir_does_not_become_a_load_offer(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);unit=root/'input.bc';unit.write_bytes(b'orchestration diagnostic')
+            args=SimpleNamespace(work=root/'work',out=root/'out',compiler_tools=root/'tools',
+                                 source_btf=None,btf=root/'image')
+            for index,stage in enumerate(['codegen','types'],1):
+                def lower(tools,source_unit,work,logs,planned,completed):
+                    (work/'terminal.bc').write_bytes(b'not execution evidence')
+                    return stage,'observed failure',None
+                wk=SimpleNamespace(stages=lambda *a:[],lower=lower,
+                                   final_lowered_unit=lambda work,planned:work/'terminal.bc')
+                with patch.object(source,'load_unit')as load:
+                    row=source.compile_one(wk,args,dict(id=index,function='f',source=str(unit)))
+                load.assert_not_called();self.assertFalse(row['ready'])
+                self.assertEqual('native_dependency_ir'in row,stage=='codegen')
+                self.assertNotIn('object',row);self.assertNotIn('fields',row)
+
     def test_erased_native_text_stops_before_load_driver(self):
         with tempfile.TemporaryDirectory()as temporary:
             root=Path(temporary);original=root/'original.bc'

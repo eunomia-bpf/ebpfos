@@ -1,0 +1,7 @@
+compile_stage,complete_load,entry_status,functions
+ready,admitted,emitted,12
+ready,admitted,native,12
+ready,libbpf_failure,native,24
+ready,verifier_failure,native,12
+source-intake,,native,1
+types,,native,1

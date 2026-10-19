@@ -1,0 +1,13 @@
+role,path,bytes,sha256
+BTF/native ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/split-records-image-20261019/image-final/vmlinux,70666664,635cb6e49299ac1c6a5f3c0e1b2bfdb0fa1e6bb65b542f953bf71cef4371aceb
+native image,/workspaces/repository/.build/p-native-binding-bulk-20261014/split-records-image-20261019/image-final/arch/x86/boot/bzImage,3036160,81fb180e739e6a449565b3fa189789afb350e189b4f81d633e5a0ed40d9473ed
+native inline IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/split-records-image-20261019/image-final/kernel/ebpfos/native_inline.o,56960,e34b07a36a40a257272d605c1d3fce81645b7a54ba3fc153e77e695d3f0d8d63
+native registry,/workspaces/repository/experiments/p-asm-files/split-records-20261019/native-set.def,7972,b9e3f707cbf8be1e849c642708fe75f7aeb9fc182c7d72745bb261762ddebd89
+compiler type plugin,/workspaces/repository/.build/p-native-permissions-20261019/current-producer/compiler/types.so,2501576,573a9403b0d54fec5226158b193452d604f36eca5adb5e27d94a285f5b3e5a64
+entry tool,/workspaces/repository/.build/p-native-permissions-20261019/entry-layout-bulk/freeze/after-tools/register-entry-tested,353824,bb09c6d73f031a8256f3df33313c70a56bebf505f6d5f257a07a83c9ae082da4
+family generator,/workspaces/repository/.build/p-native-permissions-20261019/split-records/family-generator,66912,dc914995fc3d3a9cda2b5cc128759a6eb0de92f6b75175f61251b82a766ccf63
+family BPF,/workspaces/repository/.build/p-native-permissions-20261019/split-records/family.bpf.o,18096,1e3b8ee19e06d3dfcc387ef4fc3c260ff6824040c7653678ac926e5e99f47c10
+negative family BPF,/workspaces/repository/.build/p-native-permissions-20261019/split-records/family-negative.bpf.o,18520,56796884b43deeda1477c4ca840f7b661656b78c8ae3baf455f9e0e1a14d6f0a
+family executor,/workspaces/repository/.build/p-native-permissions-20261019/split-records/record-family,3794160,40e491506a5c9c9892ced0c77204c89aba131d9cfbc1eb0030cdf5200d0dc01d
+original native family,/var/tmp/sc-native-inline-cr4-20261012/image/kernel/bpf/tnum.o,27564,f67bc37e257aa445eeba794eb7b9d279d02fc730fe06c290169e299132b4f39b
+exported family,/workspaces/repository/.build/p-native-permissions-20261019/split-records/tnum.bc,35004,a4a53d4accd52b0f23d3b5edde93e1f1df75d420ab6715f72d698ae99ccb9f2e

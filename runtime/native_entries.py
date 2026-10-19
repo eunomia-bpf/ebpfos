@@ -69,6 +69,10 @@ def reserve_archive(*, rows, base, archive, replacements, work, out, helper, run
         dict(intake=rows, reservations=report)).encode()))
     combined, ordered = aggregate_members(members, replacements, selected, reserved)
     native_archive, order_archive = work / 'native.a', work / 'initcalls.a'
+    # llvm-ar replaces named members but retains omitted ones on a resumed
+    # build. Recreate both derived archives when the selected TU set changes.
+    for derived in (native_archive, order_archive):
+        derived.unlink(missing_ok=True)
     run('entry-native-archive', ['llvm-ar-18', 'cDPrST', native_archive, *combined])
     run('entry-initcall-archive', ['llvm-ar-18', 'cDPrST', order_archive, *ordered])
     # Every archive-member replacement is already incorporated above. Separate

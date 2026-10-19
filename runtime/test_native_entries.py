@@ -73,6 +73,20 @@ class EntryArchives(unittest.TestCase):
             command('link', ['clang-18', '-fuse-ld=lld', '-flto', driver, '-Wl,--whole-archive', native,
                             '-Wl,--no-whole-archive', '-o', root/'check'])
             command('execute-host', [root/'check'])
+            # Reusing the reservation directory with a larger TU set must not
+            # retain its formerly separate member alongside the aggregate.
+            native, order, _ = reserve_archive(rows=[
+                dict(function='entry_'+name, source_command='.'+name+'.o.cmd')
+                for name in ('a', 'b', 'c')], base=base, archive=archive,
+                replacements=[str(base/'a.o')+'='+str(replacement)],
+                work=root/'entries', out=out,
+                helper=repository/'tools/componentizer/native_set', run=command)
+            self.assertEqual(subprocess.check_output(
+                ['llvm-ar-18', 't', native], text=True).splitlines(),
+                [str(root/'entries/reserved.bc')])
+            command('relink', ['clang-18', '-fuse-ld=lld', '-flto', driver,
+                '-Wl,--whole-archive', native, '-Wl,--no-whole-archive', '-o', root/'check'])
+            command('execute-host-resumed', [root/'check'])
 
 
 if __name__ == '__main__':

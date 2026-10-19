@@ -1,0 +1,68 @@
+function,cohort,same_source,compiled_before,compiled,compile_stage,complete_before,complete_load,new_complete,entry_status,entry_reason,later_stop,linked_control,new_link
+__bpf_trace_file_check_and_advance_wb_err,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'bpf_trace_run2' [105] section: -2,libbpf: failed to find BTF for extern 'bpf_trace_run2' [105] section: -2,False,False
+__bpf_trace_xdp_bulk_tx,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'bpf_trace_run4' [426] section: -2,libbpf: failed to find BTF for extern 'bpf_trace_run4' [426] section: -2,False,False
+__bpf_trace_xdp_exception,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'bpf_trace_run3' [454] section: -2,libbpf: failed to find BTF for extern 'bpf_trace_run3' [454] section: -2,False,False
+__check_sticky,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'make_vfsuid' [212] section: -2,libbpf: failed to find BTF for extern 'make_vfsuid' [212] section: -2,False,False
+__native_tlb_flush_global,linked control,True,True,True,ready,admitted,admitted,False,emitted,,,True,False
+__mark_reg_unknown,refusal class,True,True,True,ready,verifier_failure,verifier_failure,False,native,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',False,False
+__reg_deduce_bounds,refusal class,True,False,True,ready,,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'tnum_range' [43] section: -2,libbpf: failed to find BTF for extern 'tnum_range' [43] section: -2,False,False
+__update_reg32_bounds,refusal class,True,False,True,ready,,admitted,True,emitted,,,False,False
+backing_file_user_path,refusal class,True,True,True,ready,verifier_failure,verifier_failure,False,native,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False,False
+bpf_explored_state,refusal class,True,True,True,ready,admitted,admitted,False,native,native-entry: replacement_result_not_scalar_or_void,,False,False
+bpf_find_containing_subprog,refusal class,True,True,True,ready,admitted,admitted,False,native,native-entry: replacement_result_not_scalar_or_void,,False,False
+bpf_jit_binary_pack_hdr,refusal class,True,True,True,ready,admitted,admitted,False,native,native-entry: replacement_result_not_scalar_or_void,,False,False
+bpf_jit_get_prog_name,refusal class,True,True,True,ready,admitted,admitted,False,native,native-entry: replacement_result_not_scalar_or_void,,False,False
+bpf_mark_reg_not_init,refusal class,True,True,True,ready,verifier_failure,verifier_failure,False,native,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',False,False
+bpf_prog_get_assoc_struct_ops,refusal class,True,True,True,ready,admitted,admitted,False,native,native-entry: replacement_result_not_scalar_or_void,,False,False
+bpf_prog_get_target_btf,refusal class,True,True,True,ready,admitted,admitted,False,native,native-entry: replacement_result_not_scalar_or_void,,False,False
+bpf_prog_mark_insn_arrays_ready,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'bpf_insn_array_ready' [109] section: -2,libbpf: failed to find BTF for extern 'bpf_insn_array_ready' [109] section: -2,False,False
+coerce_reg_to_size_sx,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,False,False
+coerce_subreg_to_size_sx,refusal class,True,False,True,ready,,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,False,False
+do_truncate,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'dentry_needs_remove_privs' [153] section: -2,libbpf: failed to find BTF for extern 'dentry_needs_remove_privs' [153] section: -2,False,False
+ebpfos_binding_prog,refusal class,True,True,True,ready,admitted,admitted,False,native,native-entry: replacement_result_not_scalar_or_void,,False,False
+first_iovec_segment,linked control,True,True,True,ready,admitted,admitted,False,emitted,,,True,False
+generic_setlease,refusal class,True,False,False,source-intake,,,False,native,ambiguous configured C source recipes,,False,False
+generic_permission,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'make_vfsuid' [211] section: -2,libbpf: failed to find BTF for extern 'make_vfsuid' [211] section: -2,False,False
+get_pipe_info,refusal class,True,True,True,ready,admitted,admitted,False,native,native-entry: replacement_result_not_scalar_or_void,,False,False
+get_si_code,linked control,True,True,True,ready,admitted,admitted,False,emitted,,,True,False
+hash_contains_ip,linked control,True,True,True,ready,admitted,admitted,False,emitted,,,True,False
+in_group_or_capable,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [109] section: -2,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [109] section: -2,False,False
+init_func_state,refusal class,True,True,True,ready,verifier_failure,verifier_failure,False,native,pointer store: field authority missing for func#1 type=33710 off=1248 size=8,pointer store: field authority missing for func#1 type=33710 off=1248 size=8,False,False
+io_idle,linked control,True,True,True,ready,admitted,admitted,False,emitted,,,True,False
+irq_work_claim,linked control,True,True,True,ready,admitted,admitted,False,emitted,,,True,False
+lookup_one_common,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'lookup_noperm_common' [87] section: -2,libbpf: failed to find BTF for extern 'lookup_noperm_common' [87] section: -2,False,False
+map_set_for_each_callback_args,refusal class,True,True,True,ready,verifier_failure,verifier_failure,False,native,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,False,False
+mark_reg_invalid,refusal class,True,True,True,ready,verifier_failure,verifier_failure,False,native,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',False,False
+may_create_dentry,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'from_vfsuid' [241] section: -2,libbpf: failed to find BTF for extern 'from_vfsuid' [241] section: -2,False,False
+memfd_check_seals_mmap,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'shmem_mapping' [119] section: -2,libbpf: failed to find BTF for extern 'shmem_mapping' [119] section: -2,False,False
+memfd_get_seals,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'shmem_mapping' [116] section: -2,libbpf: failed to find BTF for extern 'shmem_mapping' [116] section: -2,False,False
+mode_strip_sgid,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,False,False
+offset_dir_llseek,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'vfs_setpos' [134] section: -2,libbpf: failed to find BTF for extern 'vfs_setpos' [134] section: -2,False,False
+pe_prog_convert_ctx_access,refusal class,True,True,True,ready,admitted,admitted,False,emitted,,,False,False
+perf_get_event,refusal class,True,True,True,ready,admitted,admitted,False,native,native-entry: replacement_result_not_scalar_or_void,,False,False
+pidfd_pid,refusal class,True,True,True,ready,admitted,admitted,False,native,native-entry: replacement_result_not_scalar_or_void,,False,False
+ptm_unix98_lookup,refusal class,True,True,True,ready,admitted,admitted,False,native,native-entry: replacement_result_not_scalar_or_void,,False,False
+pts_unix98_lookup,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'devpts_get_priv' [138] section: -2,libbpf: failed to find BTF for extern 'devpts_get_priv' [138] section: -2,False,False
+rb_event_length,linked control,True,True,True,ready,admitted,admitted,False,emitted,,,True,False
+select_comparison_fn,linked control,True,True,True,ready,admitted,admitted,False,emitted,,,True,False
+regs_refine_cond_op,refusal class,True,False,True,ready,,verifier_failure,False,native,pointer store: field authority missing for func#1 type=35070 off=80 size=8,pointer store: field authority missing for func#1 type=35070 off=80 size=8,False,False
+set_loop_callback_state,refusal class,True,True,True,ready,verifier_failure,verifier_failure,False,native,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,False,False
+set_task_work_schedule_callback_state,refusal class,True,True,True,ready,verifier_failure,verifier_failure,False,native,pointer store: field authority missing for func#1 type=33710 off=123 size=1,pointer store: field authority missing for func#1 type=33710 off=123 size=1,False,False
+set_timer_callback_state,refusal class,True,True,True,ready,verifier_failure,verifier_failure,False,native,pointer store: field authority missing for func#1 type=33710 off=123 size=1,pointer store: field authority missing for func#1 type=33710 off=123 size=1,False,False
+set_user_ringbuf_callback_state,refusal class,True,True,True,ready,verifier_failure,verifier_failure,False,native,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',False,False
+setattr_should_drop_sgid,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,False,False
+shmem_create,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'shmem_mknod' [146] section: -2,libbpf: failed to find BTF for extern 'shmem_mknod' [146] section: -2,False,False
+shmem_file_open,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'generic_file_open' [732] section: -2,libbpf: failed to find BTF for extern 'generic_file_open' [732] section: -2,False,False
+shmem_writeout,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'folio_mark_dirty' [122] section: -2,libbpf: failed to find BTF for extern 'folio_mark_dirty' [122] section: -2,False,False
+simple_setattr,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'setattr_prepare' [109] section: -2,libbpf: failed to find BTF for extern 'setattr_prepare' [109] section: -2,False,False
+tgid_pidfd_to_pid,refusal class,True,True,True,ready,admitted,admitted,False,native,native-entry: replacement_result_not_scalar_or_void,,False,False
+tracing_open_generic,refusal class,True,True,True,ready,verifier_failure,verifier_failure,False,native,pointer store: stored value is not a BTF pointer,pointer store: stored value is not a BTF pointer,False,False
+tree_contains_unbindable,linked control,True,True,True,ready,admitted,admitted,False,emitted,,,True,False
+vfs_symlink,refusal class,True,False,False,types,,,False,native,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in vfs_symlink: i32 (ptr, ptr, ptr, ptr) line=5657
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",,False,False
+zstd_reset_dstream,refusal class,True,True,True,ready,libbpf_failure,libbpf_failure,False,native,libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2,libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2,False,False
+zext_32_to_64,refusal class,True,False,True,ready,,admitted,True,emitted,,,False,False

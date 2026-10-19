@@ -1,0 +1,7 @@
+phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix
+link_all-__native_tlb_flush_global,arch/x86/kernel,__native_tlb_flush_global,1,18446744071580977172,9892247973582722025,553908259067,18446744072098939372,1,/output/candidate1
+link_all-__update_reg32_bounds,kernel/bpf,__update_reg32_bounds,1,18446744071580978105,1749519812377452303,14882505984456019851,18446744072098939016,0,/output/candidate3
+recover-__update_reg32_bounds,kernel/bpf,__update_reg32_bounds,0,18446744071580978105,1749519812377452303,14882505984456019851,0,1,
+recover-__native_tlb_flush_global,arch/x86/kernel,__native_tlb_flush_global,0,18446744071580977172,9892247875348602639,553908259067,0,1,
+shutdown-__native_tlb_flush_global,arch/x86/kernel,__native_tlb_flush_global,0,18446744071580977172,9892247875348602639,553908259067,0,1,
+shutdown-__update_reg32_bounds,kernel/bpf,__update_reg32_bounds,0,18446744071580978105,1749519812377452303,14882505984456019851,0,1,

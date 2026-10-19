@@ -1,0 +1,7 @@
+guest,phase,functions,pairs,different,negative,raw
+native,0,13,53248,0,out-of-frame refused,results/p-split-records-20261019/callers/runtime-controls/native/record-family.csv.gz
+compiled,0,13,53248,0,out-of-frame refused,results/p-split-records-20261019/callers/runtime-controls/compiled/record-family.csv.gz
+compiled,1,13,53248,0,out-of-frame refused,results/p-split-records-20261019/callers/runtime-controls/compiled/record-family.csv.gz
+compiled,2,13,53248,0,out-of-frame refused,results/p-split-records-20261019/callers/runtime-controls/compiled/record-family.csv.gz
+compiled,3,13,53248,0,out-of-frame refused,results/p-split-records-20261019/callers/runtime-controls/compiled/record-family.csv.gz
+compiled,4,13,53248,0,out-of-frame refused,results/p-split-records-20261019/callers/runtime-controls/compiled/record-family.csv.gz
