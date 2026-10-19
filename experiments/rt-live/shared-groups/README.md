@@ -102,3 +102,11 @@ paired-service requests,including with a scalar peer. Mixed completion still
 loses and conflicting-policy acceptance remains open;all native shams andtails
 are retained. The separate original scalar version and incompatible writer
 keep their earlier verified objects.
+
+For unequal request volumes add `--jobs-per-group 2048 1024`; this overrides
+`--jobs` for inventory/authorization respectively in both native andcompiled
+commands andexpected output counts. The [declared2:1 run](../groups-aggregate-20261019-01-analysis.md)
+checks whole-batch completion with paired inventory andscalar authorization
+active together. Its first pair improves joint completion versus native,with
+all native outliers retained. Both clients still prefer paired;this is not
+a conflicting-policy win or isolated per-call measurement.

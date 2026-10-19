@@ -1,0 +1,2 @@
+rc,plan_semantically_identical,command_files_byte_identical,scope
+0,True,2,host plan-data backward compatibility only; not an execution claim
