@@ -1,0 +1,1 @@
+Shared named after arm for the [packet-field ABI rule](../analysis.md). Checked scoped links:fixup_vdso_exception and select_idle_core;all restore. These receipts establish no individual replacement-body equivalence orper-call cost. Raw:`results/p-entry-middle-20261019/after-live/`. [Readback](live/readback.csv),[functions](live/functions.csv).
