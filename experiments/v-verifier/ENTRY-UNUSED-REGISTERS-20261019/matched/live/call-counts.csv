@@ -1,0 +1,5 @@
+function,version,cpu,calls
+LZ4_setStreamDecode,1,0,0
+LZ4_setStreamDecode,1,1,0
+LZ4_setStreamDecode,1,2,0
+LZ4_setStreamDecode,1,3,0

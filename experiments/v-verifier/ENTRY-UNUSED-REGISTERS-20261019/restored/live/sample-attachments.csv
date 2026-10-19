@@ -1,0 +1,7 @@
+function,version,slot,rc
+__thermal_thresholds_cmp,1,1,0
+LZ4_setStreamDecode,1,0,0
+invalid_folio_referenced_vma,1,3,0
+input_seq_stop,1,2,0
+invalid_migration_vma,1,4,0
+invalid_mkclean_vma,1,5,0

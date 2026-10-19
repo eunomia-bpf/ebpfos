@@ -1,0 +1,3 @@
+rule,class_size,advanced,new_body_admissions,new_entry_admissions,new_linked,lost,inserted_NULL_checks_before,inserted_NULL_checks_after,entry_BPF_slots_before,entry_BPF_slots_after,compiled_observed_calls,cycles
+preserve admitted unused scalar arguments; landed b0da5edeb,5,5,0,5,5,0,8,8,233,238,64,unmeasured
+apply address-word packet metadata beff0a7e0,1,1,0,1,1,0,0,1,22,26,0,unmeasured

@@ -1,0 +1,8 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+19869,__thermal_thresholds_cmp,,emitted,1,linked,linked,linked,0,
+15572,LZ4_setStreamDecode,,emitted,1,linked,linked,linked,0,
+12251,invalid_folio_referenced_vma,,emitted,1,linked,linked,linked,0,
+19367,input_seq_stop,,emitted,1,linked,linked,linked,0,
+12271,invalid_migration_vma,,emitted,1,linked,linked,linked,0,
+12227,invalid_mkclean_vma,,emitted,1,linked,linked,linked,0,
+5387,irq_finalize_oneshot,,native,0,emit,runtime_targets_unestablished,source:emit,-2,

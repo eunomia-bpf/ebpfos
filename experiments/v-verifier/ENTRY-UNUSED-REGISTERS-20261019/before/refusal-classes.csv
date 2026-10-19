@@ -1,0 +1,4 @@
+category,functions
+program_load:btf_prototype,5
+program_load:offset_bounds,1
+source:emit,1

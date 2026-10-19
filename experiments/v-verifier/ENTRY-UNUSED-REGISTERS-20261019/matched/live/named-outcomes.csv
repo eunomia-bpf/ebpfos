@@ -1,0 +1,14 @@
+command,function,reason,stage,errno,applied,candidate
+0,LZ4_setStreamDecode,linked,current_image_verified,0,True,1
+0,__thermal_thresholds_cmp,not_verified_current_image,program_load,-22,False,0
+0,invalid_folio_referenced_vma,not_verified_current_image,program_load,-22,False,0
+0,input_seq_stop,not_verified_current_image,program_load,-22,False,0
+0,invalid_migration_vma,not_verified_current_image,program_load,-22,False,0
+0,invalid_mkclean_vma,not_verified_current_image,program_load,-22,False,0
+0,irq_finalize_oneshot,not_verified_current_image,catalog,-2,False,0
+1,LZ4_setStreamDecode,unlinked,resident,0,True,0
+1,__thermal_thresholds_cmp,not_owned,selection,0,False,0
+1,input_seq_stop,not_owned,selection,0,False,0
+1,invalid_folio_referenced_vma,not_owned,selection,0,False,0
+1,invalid_migration_vma,not_owned,selection,0,False,0
+1,invalid_mkclean_vma,not_owned,selection,0,False,0

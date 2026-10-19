@@ -1,0 +1,8 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+19869,__thermal_thresholds_cmp,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate2.verifier.gz
+15572,LZ4_setStreamDecode,,emitted,0,program_load,value -2147483648 makes mem pointer be out of bounds,program_load:offset_bounds,-22,candidate1.verifier.gz
+12251,invalid_folio_referenced_vma,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate3.verifier.gz
+19367,input_seq_stop,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate4.verifier.gz
+12271,invalid_migration_vma,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate5.verifier.gz
+12227,invalid_mkclean_vma,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate6.verifier.gz
+5387,irq_finalize_oneshot,,native,0,emit,runtime_targets_unestablished,source:emit,-2,

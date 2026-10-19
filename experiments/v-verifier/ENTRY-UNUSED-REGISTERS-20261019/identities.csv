@@ -1,0 +1,16 @@
+role,path,sha256
+entry_before,/workspaces/repository/.build/v-entry-bounds-20261019/register-entry-matched-before,df2619005b6c54a5ff2f89f4d8c2d885ed5a4bdac4e22e2c0f338fccb25a8060
+entry_after,/workspaces/repository/.build/v-entry-bounds-20261019/register-entry-current,f7b9533ff8f2b5b3132d3798dba18cca49f45dca9afff4a0d8323e28591632c9
+entry_borrowed,/workspaces/repository/.build/p-native-permissions-20261019/entry-record-rollout/runtime-tools/register-entry-tested,c58dd67447b8bbcde94c078e771644ca2a37f7a7932558b395149a26714b34da
+packets_before,/workspaces/repository/.build/v-entry-bounds-20261019/before-tools/arg-packets.so,49a80092bf7e0c6bdbcd360840227ba5db306d61af2891546cad461858ef219d
+packets_after,/workspaces/repository/.build/v-entry-bounds-20261019/tools/arg-packets.so,ace534a5fa96286ca103c00c9cbead35ed1afa95f2681b677aba7eb09e266e51
+entry_before_source,/workspaces/repository/.build/v-entry-bounds-20261019/source/tools/componentizer/component_link/register_entry.cpp,d5f15e6e96da1498e2503b0a03b7fbdd75fbd3496aa0e6a7ed34739076c27b63
+entry_after_source,/workspaces/repository/tools/componentizer/component_link/register_entry.cpp,7a5f5e917731380c2ee00f09d5fae73fec9eecd04e4470e79f810f737c954050
+workload,/workspaces/repository/experiments/rt-live/workloads/proc-readback.sh,b8d670bbbff7f9396aeed14a465bdd5030ce3b72d68070d2ba886e38d3d147a4
+image_btf,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+boot_image,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+native_catalog,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562
+regression_frontend,/workspaces/repository/.build/p-native-permissions-20261019/rcu-field-duty/compiler/source-boundaries.so,075206da8c795018fb50f6b3f80b321dce1767437a46523f57c240ffcc608d0c
+regression_types,/workspaces/repository/.build/p-native-permissions-20261019/rcu-field-duty/compiler/types.so,aad8f7f1d4f3df66896b83a15d9ec9bab84ddb2872b2f05c8b7dbd0087dbc019
+regression_C,/workspaces/repository/kernel/fs/tracefs/inode.c,eb0649553659646a212774a7665082ce21f911f9befccfb6d305b7ce091dd973
+regression_command,/var/tmp/sc-native-inline-cr4-20261012/image/fs/tracefs/.inode.o.cmd,daf738cfbdcbb4b798b52783e28d63795a0bebfd11d05a71770cbcfa4cf142c4

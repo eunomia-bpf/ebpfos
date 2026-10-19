@@ -1,0 +1,8 @@
+function,reason,stage,errno,applied,candidate
+LZ4_setStreamDecode,not_verified_current_image,program_load,-22,False,0
+__thermal_thresholds_cmp,not_verified_current_image,program_load,-22,False,0
+invalid_folio_referenced_vma,not_verified_current_image,program_load,-22,False,0
+input_seq_stop,not_verified_current_image,program_load,-22,False,0
+invalid_migration_vma,not_verified_current_image,program_load,-22,False,0
+invalid_mkclean_vma,not_verified_current_image,program_load,-22,False,0
+irq_finalize_oneshot,not_verified_current_image,catalog,-2,False,0
