@@ -164,3 +164,10 @@ prior memory-generation outputs.zip (2,929,649 bytes), was
 also retired after 41 exact core CSV readbacks. Its inputs.zip,analysis and
 extract remain; complete prior raw-output replay is no longer available.
 [Retirement](memory-writer-20261019-01-data/retirement.csv).
+
+On subsequent name-only discovery repair `2bbadc11c`, this run's pushed
+outputs.zip (5,812,965 bytes), the largest inactive RT
+output archive, was retired after 24 core CSVs reproduced byte-for-byte. The
+analysis,extract and inputs.zip remain; earlier full-output replay statements
+describe the pre-retirement state. See the later
+[retirement receipt](named-source-20261019-01-data/retirement.csv).

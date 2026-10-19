@@ -128,3 +128,13 @@ python3 experiments/rt-live/named-source/analyze.py \
 The input/output bundles retain actual source, compiler/SDK, native ownership
 index, images, programs, applications, setup failures and all successful outputs.
 CSV replay uses no guest or compiler. Each committed CSV is below 1 MB.
+
+Landed runtime/evidence: `2bbadc11c`. After push, retired 18,968
+own regular files/34 symlinks (430,039,186 logical bytes).
+All 22 core CSVs reproduce exactly from SHA/CRC-checked outputs.zip before and
+after deletion with zero new compiler/KVM calls. Input/output bundles remain;
+two RT roots remain, each below 3GB. The largest inactive RT output archive,
+prior memory-writer outputs.zip (5,812,965 bytes), was
+also retired after 24 exact core CSV readbacks. Its inputs.zip,analysis and
+extract remain; complete prior raw-output replay is no longer available.
+[Retirement](named-source-20261019-01-data/retirement.csv).
