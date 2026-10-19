@@ -1,0 +1,5 @@
+root,regular_files,symlinks,logical_path_bytes,allocated_path_bytes,pushed_commit
+.build/v-entry-prototypes-20261019,2720,71,74108309,80486400,398b1dc7b7ba98e12042d1e2fece77503cb4dc3f
+.build/v-tty-bounds-20261019,84,90,27232447,27836416,398b1dc7b7ba98e12042d1e2fece77503cb4dc3f
+results/v-entry-prototypes-20261019,1748,0,9652675,15925248,398b1dc7b7ba98e12042d1e2fece77503cb4dc3f
+results/v-tty-bounds-20261019,426,0,3190156,4743168,398b1dc7b7ba98e12042d1e2fece77503cb4dc3f
