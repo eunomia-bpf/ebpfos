@@ -35,7 +35,9 @@ def main():
   status=ROOT/'experiments/wk-whole-kernel/STATUS.md';lines=status.read_text().splitlines()
   stopped=s.get('rc')==1
   summary=f'**Latest application proposal:** [32scan/100lookup SQLite](../eval/sqlite-scan-heavy-agent-20261019/analysis.md): {len(prices)}/3 priced copies complete;{len(s.get("interrupted_primary",[]))} interrupted/unpriced. Counted pair passes. '+('Current attempt stopped;failure retained.'if stopped else'Untouched fixed copies remain under the durable owner.')
-  if prices:summary+=' Measured keeps '+str(sum(int(r['keep'])for r in prices))+'/'+str(len(prices))+'.'
+  if prices:
+   gains=[float(r['native_gain_percent'])for r in prices];fees=[float(r['charged_seconds'])for r in prices];credits=[float(r['projected_credit_seconds'])for r in prices]
+   summary+=f' Matched native-policy benefit {min(gains):.3f}–{max(gains):.3f}%;keeps '+str(sum(int(r['keep'])for r in prices))+'/'+str(len(prices))+f';charge {min(fees):.3f}–{max(fees):.3f}s/credit {min(credits):.3f}–{max(credits):.3f}s.'
   else:summary+=' No price gain claimed.'
   summary+=' Whole failed-attempt/recovery prefix charged;32blocks/10000futurepairs fixed,0newtargets/names.'
   for i,line in enumerate(lines):

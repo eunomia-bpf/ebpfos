@@ -1,10 +1,10 @@
 scope,verdict,previous_cause,now_admitted,interpretation
+published prefix,own,other: # is not a scalar,2,same-name admission crosses this prior stop; recipe effects not isolated
+published prefix,own,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,2,same-name admission crosses this prior stop; recipe effects not isolated
 published prefix,own,ownership: # must be referenced or trusted,2,same-name admission crosses this prior stop; recipe effects not isolated
-published prefix,own,other: # is not a scalar,1,same-name admission crosses this prior stop; recipe effects not isolated
-published prefix,own,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,1,same-name admission crosses this prior stop; recipe effects not isolated
+published prefix,complete,other: # is not a scalar,2,same-name admission crosses this prior stop; recipe effects not isolated
+published prefix,complete,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,2,same-name admission crosses this prior stop; recipe effects not isolated
 published prefix,complete,ownership: # must be referenced or trusted,2,same-name admission crosses this prior stop; recipe effects not isolated
-published prefix,complete,other: # is not a scalar,1,same-name admission crosses this prior stop; recipe effects not isolated
 published prefix,complete,"memory_bounds: invalid access to map value, value_size=# off=# size=#",1,same-name admission crosses this prior stop; recipe effects not isolated
-published prefix,complete,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,1,same-name admission crosses this prior stop; recipe effects not isolated
 scheduler in prefix,own,other: # is not a scalar,1,same-name admission crosses this prior stop; recipe effects not isolated
 scheduler in prefix,complete,other: # is not a scalar,1,same-name admission crosses this prior stop; recipe effects not isolated

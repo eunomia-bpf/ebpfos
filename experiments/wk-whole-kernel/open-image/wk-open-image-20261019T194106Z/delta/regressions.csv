@@ -1,1 +1,5 @@
 function,verdict,scheduler,BusyBox,cause,first_PC,owner
+capable_wrt_inode_uidgid,own,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+capable_wrt_inode_uidgid,complete,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),25,V
+privileged_wrt_inode_uidgid,own,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+privileged_wrt_inode_uidgid,complete,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),25,V

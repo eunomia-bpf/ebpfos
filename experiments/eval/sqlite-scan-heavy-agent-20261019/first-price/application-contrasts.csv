@@ -1,0 +1,4 @@
+run,arm,price_credit,reference,matched_blocks,candidate_upper_median_ns,reference_upper_median_ns,gain_percent,median_paired_ratio,worst_paired_ratio,below_parity_wins,five_percent_wins
+priced-2,compiled,1,native,32,153838724,167473606,8.141510967405818,0.9187206469700776,2.651776662014519,30,27
+priced-2,compiled,1,unchanged,32,153838724,168545690,8.725803667836296,0.9146030895318829,2.764082409840096,30,26
+priced-2,compiled,1,eager,32,153838724,211075728,27.116809944154262,0.7298518238411285,1.923845939336309,31,31

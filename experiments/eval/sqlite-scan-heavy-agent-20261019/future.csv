@@ -1,3 +1,5 @@
 run,arm,pairs,CLI_jobs,selected_pairs,native_pairs,decision_scope
 counted,native,8,16,0,8,control
 counted,compiled,8,16,0,8,control
+priced-2,native,10000,20000,0,10000,control
+priced-2,compiled,10000,20000,0,10000,agent

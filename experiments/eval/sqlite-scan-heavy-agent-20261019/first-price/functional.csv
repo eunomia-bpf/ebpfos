@@ -1,0 +1,3 @@
+run,arm,CLI_jobs,scan_queries,indexed_queries,ordinary_cycles,ordinary_syscalls,errors
+priced-2,native,20320,325120,1016000,2560,5120,0
+priced-2,compiled,20320,325120,1016000,2560,5120,0

@@ -1,0 +1,6 @@
+native_only_cell_label,native_only_source_version,native_only_upper_median_ns,compiled_mixed_upper_median_ns,descriptive_gain_percent,samples_per_cell,clock,scope
+native,0,165248861,153838724,6.904820360607511,32,CLOCK_MONOTONIC_RAW,separate native-only andcompiled boots;all five native shams retained;not matched causal estimate oragent gate
+unchanged,0,163743719,153838724,6.049083934633237,32,CLOCK_MONOTONIC_RAW,separate native-only andcompiled boots;all five native shams retained;not matched causal estimate oragent gate
+eager,0,164619618,153838724,6.548972796182772,32,CLOCK_MONOTONIC_RAW,separate native-only andcompiled boots;all five native shams retained;not matched causal estimate oragent gate
+per-process,0,162774348,153838724,5.4895775100877735,32,CLOCK_MONOTONIC_RAW,separate native-only andcompiled boots;all five native shams retained;not matched causal estimate oragent gate
+reverse,0,162693078,153838724,5.442366761295158,32,CLOCK_MONOTONIC_RAW,separate native-only andcompiled boots;all five native shams retained;not matched causal estimate oragent gate

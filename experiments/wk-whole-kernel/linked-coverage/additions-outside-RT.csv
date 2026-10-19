@@ -387,6 +387,7 @@ core_get_scaling,20139,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,Fal
 core_get_val,20141,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-gap-batch-02
 core_kernel_text,3591,kernel-src/kernel/extable.c,False,False,False,other module,RT-gap-reserved-01
 core_pmu_enable_event,484,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
+count_strings_kernel,13064,kernel-src/fs/exec.c,False,True,False,other module,V-ENTRY-PROBE-WORDS-20261019-after
 cppc_perf_ctrs_in_pcc,17412,kernel-src/drivers/acpi/cppc_acpi.c,False,False,False,other module,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 cpu_clock_event_add,10688,kernel-src/kernel/events/core.c,False,False,False,other module,P-binding-tail-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 cpu_clock_event_del,10689,kernel-src/kernel/events/core.c,False,False,False,other module,P-binding-tail-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -971,7 +972,7 @@ sched_setattr_nocheck,4539,kernel-src/kernel/sched/syscalls.c,True,False,False,s
 sched_setscheduler,4722,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-source-prototypes-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 sched_setscheduler_nocheck,4724,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-source-prototypes-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 select_comparison_fn,7830,kernel-src/kernel/trace/trace_events_filter.c,False,False,False,other module,P-entry-argument-layout-20261019;P-entry-reservations-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019;P-split-records-20261019
-select_idle_core,4501,kernel-src/kernel/sched/fair.c,True,False,False,scheduler logic and initialization,P-entry-middle-20261019-after
+select_idle_core,4501,kernel-src/kernel/sched/fair.c,True,False,False,scheduler logic and initialization,P-entry-middle-20261019-after;P-sched-entry-intake-20261019
 serial8250_em485_start_tx,18359,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,other module,RT-gap-batch-05
 serial8250_fifo_wait_for_lsr_thre,18357,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,other module,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 serial8250_pnp_exit,18284,kernel-src/drivers/tty/serial/8250/8250_pnp.c,False,False,False,other module,RT-gap-batch-05

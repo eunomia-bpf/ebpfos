@@ -457,6 +457,7 @@ addition,core_get_scaling,False,False,False,RT-gap-reserved-01,former RT2230 hea
 addition,core_get_val,False,False,False,RT-gap-batch-02,former RT2230 headline
 addition,core_kernel_text,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,core_pmu_enable_event,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
+addition,count_strings_kernel,False,True,False,V-ENTRY-PROBE-WORDS-20261019-after,former RT2230 headline
 addition,cppc_allow_fast_switch,False,False,False,RT-batch-38,former RT2230 headline
 addition,cppc_perf_ctrs_in_pcc,False,False,False,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,cppc_perf_ctrs_in_pcc_cpu,False,False,False,RT-batch-38,former RT2230 headline
@@ -1194,7 +1195,7 @@ addition,schedule_timeout_killable,False,False,False,RT-batch-38,former RT2230 h
 addition,schedule_timeout_uninterruptible,False,False,False,RT-batch-38,former RT2230 headline
 addition,select_comparison_fn,False,False,False,P-entry-argument-layout-20261019;P-entry-reservations-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019;P-split-records-20261019,former RT2230 headline
 addition,select_estimate_accuracy,False,True,False,RT-batch-38,former RT2230 headline
-addition,select_idle_core,True,False,False,P-entry-middle-20261019-after,former RT2230 headline
+addition,select_idle_core,True,False,False,P-entry-middle-20261019-after;P-sched-entry-intake-20261019,former RT2230 headline
 addition,seq_put_decimal_ull,False,True,False,RT-batch-38;WK-ready-entry-round4,former RT2230 headline
 addition,serial8250_em485_start_tx,False,False,False,RT-gap-batch-05,former RT2230 headline
 addition,serial8250_fifo_wait_for_lsr_thre,False,False,False,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline

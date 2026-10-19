@@ -2,11 +2,11 @@
 
 <!-- WK REAL ENTRY -->
 
-**Whole image: 3,699/20,965 functions linked in place.** ≥281 witnessed at real entry across waves. Cost: mprotect path 1.068–1.177× ordinary syscall loop (memory predicate); binding unmeasured. [All scoped costs](linked-coverage/scopes.csv).
+**Whole image: 3,700/20,965 functions linked in place.** ≥281 witnessed at real entry across waves. Cost: mprotect path 1.068–1.177× ordinary syscall loop (memory predicate); binding unmeasured. [All scoped costs](linked-coverage/scopes.csv).
 
-Since the last distinct value **3,696→3,699: +3/−0 linked; witnesses +2/−0** (V +2, P +1). [Named changes and loss owners](linked-coverage/headline-rounds.csv).
+Since the last distinct value **3,699→3,700: +1/−0 linked; witnesses +0/−0** (V +1). [Named changes and loss owners](linked-coverage/headline-rounds.csv).
 
-[Link-gap intake](../rt-live/link-gap-analysis.md): frozen 1,735 offers: 394 links, 709 entry checks (argument-zero 220), 338 missing native entries, 294 runtime refusals. [Current named join](linked-coverage/link-gap-classes.csv): 505 entry checks (argument-zero 208), 152 runtime refusals; **329 missing-native-entry functions counted separately**. [RT caller evidence](../rt-live/entry-contract-20261018-01-analysis.md): 7 have statically linked direct callers; inlined-body execution remains unestablished. Later links supersede frozen refusals.
+[Link-gap intake](../rt-live/link-gap-analysis.md): frozen 1,735 offers: 394 links, 709 entry checks (argument-zero 220), 338 missing native entries, 294 runtime refusals. [Current named join](linked-coverage/link-gap-classes.csv): 504 entry checks (argument-zero 207), 152 runtime refusals; **329 missing-native-entry functions counted separately**. [RT caller evidence](../rt-live/entry-contract-20261018-01-analysis.md): 7 have statically linked direct callers; inlined-body execution remains unestablished. Later links supersede frozen refusals.
 
 P/SC context tightening, WK recount: **46 historical linked names withheld pending fresh body/entry readmission** ([source receipts](linked-coverage/context-receipts-withheld.csv));this is an eligibility withdrawal,not 46 newly observed verifier rejections.
 
@@ -15,42 +15,42 @@ Secondary cuts (intersections of the whole-image union):
 | Scope | Linked in place | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
 | Target kernel/sched | 298/827 | ≥73 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured |
-| VFS core fs/*.c | 225/1,684 | ≥31 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured |
+| VFS core fs/*.c | 226/1,684 | ≥31 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured |
 | BusyBox paths | 163/1,012 | ≥136 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,481 +1218 distinct scoped lane names;scheduler +28 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,481,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,481 +1219 distinct scoped lane names;scheduler +28 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,481,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
-Open-boundary whole image: **1,076 own admitted /1,800 compiled /3,200 completed of20,965**;17,765 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261019T194106Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **1,306 own admitted /2,330 compiled /4,096 completed of20,965**;16,869 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261019T194106Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
-unverified: hint-able 246 / not hint-able 446 / unknown 32; hint ceiling 246 additional (conditional upper bound; later stops censored; 3,200/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261019T194106Z-hint-triage/analysis.md).
+unverified: hint-able 373 / not hint-able 578 / unknown 45; hint ceiling 373 additional (conditional upper bound; later stops censored; 4,032/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261019T194106Z-hint-triage/analysis.md).
 
 **Last full census:** 11,229 compiled / 4,643 own admitted / 4,570 complete loads; own +46/−75 and complete +53/−77 versus its predecessor. [All 20,965 matched verdicts and loss owners](open-image/wk-open-image-20261019T033119Z/delta/analysis.md).
 
 Current emitted closure: [completed 20,965-name census](open-image/wk-open-image-20261019T033119Z/closure-completed/analysis.md) establishes1,599 artifact closures;1,429 exact-receipt reuse/170 fresh audits. Source equivalence and linked-artifact closure remain unproved;0 new links.
 
-[P9 epoch delta](open-image/wk-open-image-20261019T194106Z/delta/analysis.md): **Current epoch prefix: 3,200/20,965;1,800 compiled/1,076 own/1,068 complete loads.** Matched compiled +0;own +4/−0,complete +5/−0;344 position changes. Scheduler logic +0/−0;trace wrappers +1/−0. [Losses/stops/owners](open-image/wk-open-image-20261019T194106Z/delta/regressions.csv). Recipes differ,not isolated rule effects. Same aa8331 image,4CPU/4GiB,1M budget;inherited2048 subprogram cap versus upstream256. 17,765 pending,excluded from losses. [P9 load use](open-image/wk-open-image-20261019T194106Z/delta/cache-use.csv):904 reused/896 fresh verdicts;0 stop before load.
+[P9 epoch delta](open-image/wk-open-image-20261019T194106Z/delta/analysis.md): **Current epoch prefix: 4,032/20,965;2,295 compiled/1,299 own/1,291 complete loads.** Matched compiled +0;own +6/−2,complete +7/−2;446 position changes. Scheduler logic +0/−0;trace wrappers +1/−0. [Losses/stops/owners](open-image/wk-open-image-20261019T194106Z/delta/regressions.csv). Recipes differ,not isolated rule effects. Same aa8331 image,4CPU/4GiB,1M budget;inherited2048 subprogram cap versus upstream256. 16,933 pending,excluded from losses. [P9 load use](open-image/wk-open-image-20261019T194106Z/delta/cache-use.csv):1,137 reused/1,158 fresh verdicts;0 stop before load.
 
-[Current complete-object first causes](open-image/wk-open-image-20261019T194106Z/delta/complete-first-causes.csv),2,132 measured failures;ranked by normalized cause;idioms only a breakdown:
+[Current complete-object first causes](open-image/wk-open-image-20261019T194106Z/delta/complete-first-causes.csv),2,741 measured failures;ranked by normalized cause;idioms only a breakdown:
 
 | Cause | Functions | Owner |
 |---|---:|---|
-| Missing checked outside-original binding | 626 | P |
-| Source/native FUNC_PROTO ABI mismatch | 500 | P |
-| Live allocation lacks kernel storage | 189 | U |
-| Native pointee restriction | 172 | V |
-| Reference/trust obligation | 67 | U |
-| Inline asm | 59 | P |
+| Missing checked outside-original binding | 768 | P |
+| Source/native FUNC_PROTO ABI mismatch | 617 | P |
+| Live allocation lacks kernel storage | 241 | U |
+| Native pointee restriction | 226 | V |
+| Reference/trust obligation | 114 | U |
+| Inline asm | 64 | P |
 | Unimplemented opcode | 0 | U |
 | Dependency not compiled | 0 | P/U/V/SC (callees) |
 
 Dependency0 is the open-boundary recipe. [Source-only callee ranking](../../docs/history/wk-runs/wk-source-dependencies-20261019T0336Z/analysis.md): queued_spin_lock_slowpath blocks4,765 compiled/571 BusyBox roots;counts overlap,not predicted admissions. [Current scheduler gap](open-image/wk-open-image-20261019T194106Z/scheduler-current-gap/analysis.md):369 names;btf_prototype: native argument pointee must be scalar or a scalar-only struct 90(V),historical link refusal: entry_check 43(RT/P),ownership: # must be referenced or trusted 33(U). Prior link refusals/artifacts stay distinct. [Pipe cut](pipe-current-refresh/analysis.md):40/44 compiled,11 own,2 closures,0newlinks.
 
-**BusyBox:** 139/1,012 measured;106 compiled/48 own/48 complete loads,declared-native calls satisfied. **Own +0/−0;complete +0/−0.** Past classes: none;0 cause/38 position changes. [Each first stop](open-image/wk-open-image-20261019T194106Z/delta/functions.csv);[crossings](open-image/wk-open-image-20261019T194106Z/delta/admitted-past-class.csv). 80% target810;linked counts above;entry withdrawal remains separate.
+**BusyBox:** 210/1,012 measured;161 compiled/64 own/64 complete loads,declared-native calls satisfied. **Own +0/−0;complete +0/−0.** Past classes: none;1 cause/54 position changes. [Each first stop](open-image/wk-open-image-20261019T194106Z/delta/functions-01.csv);[crossings](open-image/wk-open-image-20261019T194106Z/delta/admitted-past-class.csv). 80% target810;linked counts above;entry withdrawal remains separate.
 
 **Main usefulness:** [Loop and all applications](../eval/usefulness-main/RESULTS.md): global memory policy35.817%,48/48 wins,kept5000;14.697s current charge/32.008s credit,61.844s cumulative round charge unrepaid. Packaged SQLite process loop6.754–9.213%,0/3keeps;30000 future pairs native;248.446–251.041s charge/21.673–28.905s credit. CPython accounting12.6–15.8%,0/3keeps;3072 future jobs native. Private inner-helper process selection andbroad profitable deployment remain open.
 
-**Latest application proposal:** [32scan/100lookup SQLite](../eval/sqlite-scan-heavy-agent-20261019/analysis.md): 0/3 priced copies complete;1 interrupted/unpriced. Counted pair passes. Untouched fixed copies remain under the durable owner. No price gain claimed. Whole failed-attempt/recovery prefix charged;32blocks/10000futurepairs fixed,0newtargets/names.
+**Latest application proposal:** [32scan/100lookup SQLite](../eval/sqlite-scan-heavy-agent-20261019/analysis.md): 1/3 priced copies complete;1 interrupted/unpriced. Counted pair passes. Untouched fixed copies remain under the durable owner. Matched native-policy benefit 8.142–8.142%;keeps 0/1;charge 2434.292–2434.292s/credit 119.271–119.271s. Whole failed-attempt/recovery prefix charged;32blocks/10000futurepairs fixed,0newtargets/names.
 
 **Costs and limits:** [U body costs](../eval/overhead/scale-analysis.md):218/279 current comparisons,scoped images/sets;binding unmeasured. [Matched mprotect](../eval/mprotect-path-cost-20261019/analysis.md):unchanged/native1.068–1.177×;policy0.416–0.428× intentionally reduces VMA work. Accounting batch/native0.422–0.438×;API0.500–0.559ms. These are syscall-loop/API prices;isolated binding/pause andprivate inner-helper selection remain open. [All application trials and costs](../eval/usefulness-main/RESULTS.md).
 

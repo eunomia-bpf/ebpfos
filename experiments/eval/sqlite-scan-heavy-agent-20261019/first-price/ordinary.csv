@@ -1,0 +1,17 @@
+run,arm,group,cell,matched_blocks,median_batch_ratio,min_ratio,max_ratio,scope
+priced-2,native,0,unchanged,2,0.9358228215586069,0.9314038365022048,0.9402418066150089,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,native,0,eager,2,0.896797448855633,0.8794172922885197,0.9141776054227461,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,native,0,per-process,2,0.9705576905085869,0.8797077416307374,1.0614076393864362,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,native,0,reverse,2,1.0075467523716104,0.9838705138641822,1.0312229908790385,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,native,1,unchanged,2,0.9725091080837449,0.9583331068690424,0.9866851092984474,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,native,1,eager,2,0.92891792248311,0.8774027408339031,0.9804331041323169,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,native,1,per-process,2,0.9829824255756334,0.894546268828694,1.0714185823225728,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,native,1,reverse,2,1.0168936005411573,1.01407810735277,1.0197090937295443,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,compiled,0,unchanged,2,0.9430584712013361,0.870751725578692,1.0153652168239804,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,compiled,0,eager,2,0.9863082446923586,0.9830286207160454,0.9895878686686719,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,compiled,0,per-process,2,0.9145217452904995,0.8864313770914304,0.9426121134895685,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,compiled,0,reverse,2,1.0298810721866065,0.882004960069168,1.1777571843040449,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,compiled,1,unchanged,2,0.9511298515895528,0.9098691863801145,0.992390516798991,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,compiled,1,eager,2,0.9661936722833118,0.9651856263265279,0.9672017182400956,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,compiled,1,per-process,2,0.9674575814010641,0.9586008535682317,0.9763143092338965,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only
+priced-2,compiled,1,reverse,2,0.9903332173017367,0.8912056862671671,1.0894607483363064,128 cycles each;2syscalls+read percycle;native arm is same-native sham;not binding-only

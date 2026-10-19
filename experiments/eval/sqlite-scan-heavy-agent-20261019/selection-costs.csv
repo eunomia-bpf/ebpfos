@@ -9,3 +9,13 @@ counted,compiled,1,same-version request,9,16641,18191,complete worker API wall;n
 counted,compiled,1,native-to-compiled request,2,18900.5,30831,complete worker API wall;not isolated global pause
 counted,compiled,1,compiled-version request,10,8380.0,26660,complete worker API wall;not isolated global pause
 counted,compiled,1,compiled-to-native request,2,8030.5,9351,complete worker API wall;not isolated global pause
+priced-2,native,0,native control,10170,250.0,56911,complete worker API wall;not isolated global pause
+priced-2,native,1,native control,10170,100.0,10940,complete worker API wall;not isolated global pause
+priced-2,compiled,0,same-version request,10038,24870.0,3216233,complete worker API wall;not isolated global pause
+priced-2,compiled,0,native-to-compiled request,32,15816.0,214175,complete worker API wall;not isolated global pause
+priced-2,compiled,0,compiled-version request,68,14690.0,1054274,complete worker API wall;not isolated global pause
+priced-2,compiled,0,compiled-to-native request,32,18285.0,67621,complete worker API wall;not isolated global pause
+priced-2,compiled,1,same-version request,10014,16860.0,642594,complete worker API wall;not isolated global pause
+priced-2,compiled,1,native-to-compiled request,32,20885.0,35431,complete worker API wall;not isolated global pause
+priced-2,compiled,1,compiled-version request,92,22531.0,561543,complete worker API wall;not isolated global pause
+priced-2,compiled,1,compiled-to-native request,32,14616.0,28120,complete worker API wall;not isolated global pause

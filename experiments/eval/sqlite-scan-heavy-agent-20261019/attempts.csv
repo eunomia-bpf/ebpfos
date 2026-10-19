@@ -1,3 +1,4 @@
 run,KVM_boots,rc,host_wall_ns,price_credit
 counted,2,0,42481249690,0
 priced-1,1,incomplete: owner disappeared without exit receipt,,0
+priced-2,2,0,3529701836254,1
