@@ -1,0 +1,19 @@
+arm,guest,phase,rc,result_store_pairs,differences,scope
+before,native,0,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+before,compiled,0,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+before,compiled,1,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+before,compiled,2,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+before,compiled,3,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+before,compiled,4,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+after,native,0,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+after,compiled,0,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+after,compiled,1,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+after,compiled,2,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+after,compiled,3,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+after,compiled,4,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+fixed,native,0,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+fixed,compiled,0,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+fixed,compiled,1,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+fixed,compiled,2,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+fixed,compiled,3,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved
+fixed,compiled,4,0,12288,0,KVM userspace ABI family;compiled kernel bodies unobserved

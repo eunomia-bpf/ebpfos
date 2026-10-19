@@ -1,0 +1,7 @@
+id,function,before_compiled,after_compiled,before_admitted,after_admitted,advanced,lost,before_stage,after_stage,before_class,after_class,before_message,after_message
+4556,sched_set_fifo,True,True,False,True,True,False,ready,ready,native_call_permission,,calling kernel function _sched_setscheduler is not allowed,
+4554,sched_set_fifo_low,True,True,False,True,True,False,ready,ready,native_call_permission,,calling kernel function _sched_setscheduler is not allowed,
+4731,sched_set_fifo_secondary,True,True,False,True,True,False,ready,ready,native_call_permission,,calling kernel function _sched_setscheduler is not allowed,
+4728,sched_setscheduler,True,True,False,True,True,False,ready,ready,native_call_permission,,calling kernel function _sched_setscheduler is not allowed,
+4730,sched_setscheduler_nocheck,True,True,False,True,True,False,ready,ready,native_call_permission,,calling kernel function _sched_setscheduler is not allowed,
+4264,setup_resched_latency_warn_ms,True,True,False,True,True,False,ready,ready,native_call_permission,,calling kernel function kstrtoll is not allowed,

@@ -64,8 +64,21 @@ inline llvm::json::Object inlineVariadicEntries(llvm::Module &module, const List
     auto *copy = CloneFunction(body, values);
     if (body->getSubprogram() && copy->getSubprogram() == body->getSubprogram())
       report_fatal_error("variadic clone shares its original debug scope");
-    copy->setName("__ebpfos_variadic_inline_body");
+    copy->setName("__ebpfos_variadic_inline_body_" + body->getName());
     copy->setLinkage(GlobalValue::InternalLinkage); copy->setComdat(nullptr);
+    // The clone's private va_state prototype must not share the original's
+    // DWARF name. Pahole drops that genuine native FUNC when the inlined
+    // abstract origin advertises a different prototype under the same name.
+    if (auto *scope=copy->getSubprogram()) {
+      auto *named=DISubprogram::getDistinct(module.getContext(),scope->getScope(),
+          copy->getName(),copy->getName(),scope->getFile(),scope->getLine(),
+          scope->getType(),scope->getScopeLine(),scope->getContainingType(),
+          scope->getVirtualIndex(),scope->getThisAdjustment(),scope->getFlags(),
+          scope->getSPFlags() | DISubprogram::SPFlagLocalToUnit,scope->getUnit(),
+          scope->getTemplateParams(),scope->getDeclaration(),nullptr,
+          scope->getThrownTypes(),scope->getAnnotations(),scope->getTargetFuncName());
+      ebpfos::rebaseDebugSubprogram(*copy,named);
+    }
     std::string name = copy->getName().str();
     for (auto *site : sites) site->setCalledFunction(copy);
     unsigned lowered = ebpfos::lowerNativeVarargs(module, copy);

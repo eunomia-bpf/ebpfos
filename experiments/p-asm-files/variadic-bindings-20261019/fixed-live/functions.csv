@@ -1,0 +1,8 @@
+function,module,linked,first_target,trace_address,jit_version,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns
+print_dl_rq,kernel/sched,1,18446744072098949032,18446744071581670164,1,0,not measured,,
+print_rt_rq,kernel/sched,1,18446744072098947208,18446744071581670020,1,0,not measured,,
+sched_set_fifo,kernel/sched,1,18446744072098939360,18446744071581620052,1,0,not measured,,
+sched_set_fifo_low,kernel/sched,1,18446744072098939212,18446744071581619876,1,0,not measured,,
+sched_set_fifo_secondary,kernel/sched,1,18446744072098945656,18446744071581653396,1,0,not measured,,
+sched_setscheduler,kernel/sched,1,18446744072098942348,18446744071581653300,1,0,not measured,,
+sched_setscheduler_nocheck,kernel/sched,1,18446744072098944036,18446744071581653364,1,0,not measured,,

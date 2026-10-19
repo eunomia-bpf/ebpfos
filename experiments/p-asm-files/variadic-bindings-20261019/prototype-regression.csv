@@ -1,0 +1,5 @@
+function,before_matches,after_matches,complete_graph_equal
+_printk,1,0,0
+_printk_deferred,1,0,0
+seq_printf,1,0,0
+trace_event_printf,1,0,0

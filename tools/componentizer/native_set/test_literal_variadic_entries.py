@@ -123,6 +123,8 @@ def main():
 
     native = run('native-ir', ['llvm-dis-18', source, '-o', '-'])
     for group in ('collect', 'collect_prefix'):
+        assert len(re.findall(r'DISubprogram\(name: "'+group+'"', native)) == 1
+        assert 'DISubprogram(name: "__ebpfos_variadic_inline_body_'+group+'"' in native
         for row in json.loads((w / (group + '.json')).read_text()):
             body = re.search(r'^define [^\n]*@' + row['native'] + r'\([^\n]*\{\n(.*?)^}', native, re.M | re.S)
             assert body and not re.search(r'call [^\n]*@(?:collect|collect_prefix)\(', body[1]), row
@@ -153,7 +155,7 @@ int main(void){before_reset_sink();reset_sink();
     run('family', ['clang-18', '-O2', '-static', linked, w / 'oracle.o', w / 'driver.c', '-o', w / 'family'])
     output = run('host', [w / 'family']); assert output == 'result_store_pairs,12288\ndifferences,0\n', output
     result = dict(entries=9, projected_calls=9, host_result_store_pairs=12288, differences=0,
-                  controls=14, repeat_changes=0, bulk_entries=9, KVM=False)
+                  controls=16, repeat_changes=0, bulk_entries=9, KVM=False)
     (w / 'summary.json').write_text(json.dumps(result, indent=2)); print(json.dumps(result))
 
 

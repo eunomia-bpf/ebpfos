@@ -1,0 +1,2 @@
+selected,before_compiled,after_compiled,before_admitted,after_admitted,advanced,new_scoped_admissions,lost,before_linked,after_linked,new_union_names,whole_image_delta,scheduler_delta,observed_calls,registered_before,registered_after,restored_original_prototypes,retained_interface_graphs,retained_registration_flags,native_executable_bodies_identical,abi_family_pairs_per_window,abi_differences,host_family_controls
+59,22,22,4,10,8,6,0,2,7,0,0,0,0,114,133,4,114,114,137,12288,0,16

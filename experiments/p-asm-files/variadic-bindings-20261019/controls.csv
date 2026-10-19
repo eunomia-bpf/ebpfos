@@ -1,0 +1,6 @@
+control,cases,result
+literal ABI family and original/private debug identity,16,pass
+original native complete prototypes restored,4,pass
+all old interface complete graphs and flags,114,pass
+native executable bytes unchanged by debug repair,137,pass
+KVM family executable text unchanged,1,pass

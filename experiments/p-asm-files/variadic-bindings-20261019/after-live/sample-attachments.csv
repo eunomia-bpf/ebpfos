@@ -1,0 +1,8 @@
+function,version,slot,rc
+sched_set_fifo_low,1,3,0
+sched_set_fifo,1,2,0
+sched_setscheduler,1,5,0
+sched_setscheduler_nocheck,1,6,0
+sched_set_fifo_secondary,1,4,0
+print_rt_rq,1,1,0
+print_dl_rq,1,0,0

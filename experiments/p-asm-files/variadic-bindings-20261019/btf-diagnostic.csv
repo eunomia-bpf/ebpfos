@@ -1,0 +1,13 @@
+image,function,id,linkage,prototype,parameters
+original52,__msecs_to_jiffies,26142,0,12726,1
+original52,_printk,29368,0,13352,2
+original52,_printk_deferred,29369,0,13352,2
+original52,dump_stack,39566,0,823,0
+original52,sched_dl_global_validate,54153,0,1665,0
+original52,seq_printf,54371,0,20121,3
+original52,trace_event_printf,57674,0,20880,3
+original52,trace_handle_return,58341,0,20897,1
+literal114,__msecs_to_jiffies,26215,0,12738,1
+literal114,dump_stack,39699,0,763,0
+literal114,sched_dl_global_validate,54286,0,1567,0
+literal114,trace_handle_return,58472,0,20906,1
