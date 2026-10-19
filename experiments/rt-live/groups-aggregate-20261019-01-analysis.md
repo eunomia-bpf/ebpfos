@@ -140,3 +140,9 @@ per-arm request rows and all current component/source inputs remain; the common
 reader can regenerate the extract. Repeat-derived samples remain until this
 analysis is pushed. [Retirement](groups-aggregate-20261019-01-data/sample-retirement.csv).
 Two RT roots stay below3GiB each.
+
+After63f18b981 is pushed,retire the repeat's13 expanded request-sample
+parts/12,735,165 logical bytes. Cumulative duplicate retirement
+for this run is26 files/24,949,567 logical bytes. All48 compressed repeat request
+tables andthe original observed/cost tables remain;the strict reader regenerates
+full extracts. No new execution orbenefit credit comes from this retention step.

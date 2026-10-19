@@ -839,5 +839,13 @@ removes4,097 dynamic helper calls per successful query;the callback grows
 including with a different scalar peer active,but no mixed win over uniform
 paired. Keep duplicate observed evidence counted once andall native outliers;
 static call removal alone does not establish a general speed guarantee.
+The [declared2:1 service workload](../../experiments/rt-live/groups-aggregate-20261019-01-analysis.md)
+then measures whole-batch completion rather than assuming a faster client
+improves the joint result. Six distinct KVM boots pass221,184 requests, but
+mixed ratios0.613/0.858/0.839/1.737 retain an adverse tail despite a0.849 median.
+A native-restored sham also reaches2.150;its cause is uninstrumented andcannot
+be subtracted. Keep all windows andthe equal-volume regression, count reused
+observation evidence once, andleave reliable joint/conflicting-policy benefit
+unaccepted.
 
 The [October19 retired-citation repair](../../experiments/u-imports/entry-citation-20261019/analysis.md) finds the same editorial-label dependency after cleanup: “Raw output was under” withheld seven otherwise checked links. Accept that explicit quoted orplain run citation while retaining every activation,decoded-target,rollback andworkload check. Paired receipt-only readback restores3559→3566 andscheduler296→297;28 controls pass,with no new compiler orKVM execution. This restores earlier credit rather than adding seven more links.
