@@ -1,0 +1,7 @@
+function,reason,stage,errno,applied,candidate,preparation_reason,preparation_stage
+pe_prog_convert_ctx_access,not_verified_current_image,program_load,-13,False,0,,
+__bpf_trace_file_check_and_advance_wb_err,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_xdp_bulk_tx,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_xdp_exception,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+shmem_create,not_verified_current_image,program_load,-22,False,0,,
+simple_setattr,not_verified_current_image,program_load,-22,False,0,,

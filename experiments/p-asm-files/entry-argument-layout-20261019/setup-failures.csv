@@ -1,0 +1,4 @@
+attempt,result,resolution
+old_snapshot_diagnostic,forwarding helper predates the current checked-native-call support;3 opaque forwards refuse,complete current source graph andentry tool build
+prototype_control_generator,CloneFunctionInto copied nocapture onto an i64 formal;LLVM verification failed,clear pointer parameter attributes after cloning;20 finalcontrols pass
+builder_compatibility,initial builder edit omitted existing targets/configuration;never published,preserve all5 targets andKERNEL_SRC;add only2 aliases;3 consumed binaries byte-identical to KVM-tested versions

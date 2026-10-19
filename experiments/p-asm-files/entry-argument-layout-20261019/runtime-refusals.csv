@@ -1,0 +1,3 @@
+function,reason,raw
+shmem_create,sleepable global function shmem_create() called in non-sleepable prog,live/compiled/candidate26.verifier.gz
+simple_setattr,sleepable global function simple_setattr() called in non-sleepable prog,live/compiled/candidate29.verifier.gz

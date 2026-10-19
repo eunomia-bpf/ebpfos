@@ -1,4 +1,6 @@
 #!/bin/sh
+# Build entry tools with their relative headers,then expose the names used by
+# the shared preparation pipeline without borrowing older alias targets.
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 output=${1:?output directory required}
@@ -13,3 +15,6 @@ for source in entry_abi entry_points register_entry private_arguments process_ve
   $("$llvm_config" --cxxflags --ldflags --system-libs --libs core irreader support bitwriter passes ipo linker) \
   -std=c++17 -fexceptions -O2 -l:libbpf.so.1 -lelf -lz -lzstd -o "$output/$name"
 done
+
+ln -sf entry-points "$output/entry-points-emitted"
+ln -sf register-entry "$output/register-entry-tested"

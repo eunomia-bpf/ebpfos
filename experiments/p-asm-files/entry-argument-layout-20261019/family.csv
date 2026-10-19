@@ -1,0 +1,7 @@
+arm,window,pairs,different,scope
+native,workload-0.log.gz,4096,0,independent native and scalar-register LLVM ABI executables;replacement-root hits unmeasured
+compiled,workload-0.log.gz,4096,0,independent native and scalar-register LLVM ABI executables;replacement-root hits unmeasured
+compiled,workload-1.log.gz,4096,0,independent native and scalar-register LLVM ABI executables;replacement-root hits unmeasured
+compiled,workload-2.log.gz,4096,0,independent native and scalar-register LLVM ABI executables;replacement-root hits unmeasured
+compiled,workload-3.log.gz,4096,0,independent native and scalar-register LLVM ABI executables;replacement-root hits unmeasured
+compiled,workload-4.log.gz,4096,0,independent native and scalar-register LLVM ABI executables;replacement-root hits unmeasured

@@ -1,0 +1,15 @@
+function,arm,rc,status,compatible
+__bpf_trace_file_check_and_advance_wb_err,before,6,needs_register_abi_lowering,0
+__bpf_trace_file_check_and_advance_wb_err,after,6,needs_register_abi_lowering,0
+__bpf_trace_xdp_bulk_tx,before,6,needs_register_abi_lowering,0
+__bpf_trace_xdp_bulk_tx,after,6,needs_register_abi_lowering,0
+__bpf_trace_xdp_exception,before,6,needs_register_abi_lowering,0
+__bpf_trace_xdp_exception,after,6,needs_register_abi_lowering,0
+lookup_one_common,before,0,compatible,1
+lookup_one_common,after,0,compatible,1
+shmem_create,before,0,compatible,1
+shmem_create,after,0,compatible,1
+shmem_writeout,before,6,logical_argument_layout,0
+shmem_writeout,after,0,compatible,1
+simple_setattr,before,0,compatible,1
+simple_setattr,after,0,compatible,1

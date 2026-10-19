@@ -48,6 +48,30 @@ inline bool unusedObjectAddressLayout(ImageTypes &types,unsigned id,llvm::DIType
     !pointer->getAnnotations().empty()||types.layout.getPointerSizeInBits(0)!=64)return false;
  auto *record=dyn_cast_or_null<DICompositeType>(strip(pointer->getBaseType()));
  auto *native=types.image.type(types.image.strip(id));
+ // An unused integer register can also carry a pointer to pointer storage.
+ // No pointer layer is dereferenced. Retain the complete nominal/qualified
+ // source chain, while requiring ordinary unannotated address representations
+ // at every pointer layer. The caller independently proves this formal has
+ // no executable uses; this audit grants no pointee extent or capability.
+ auto *nested=dyn_cast_or_null<DIDerivedType>(strip(pointer->getBaseType()));
+ if(native && btf_is_ptr(native) && nested &&
+     nested->getTag()==dwarf::DW_TAG_pointer_type) {
+  DIType *description=source;unsigned target=id;
+  SmallPtrSet<DIType *,8> seen;
+  while(auto *layer=dyn_cast_or_null<DIDerivedType>(strip(description))) {
+   if(layer->getTag()!=dwarf::DW_TAG_pointer_type)break;
+   auto *type=types.image.type(types.image.strip(target,false));
+   if(!seen.insert(layer).second || !type || !btf_is_ptr(type) ||
+       layer->getSizeInBits()!=64 || layer->getDWARFAddressSpace() ||
+       !layer->getAnnotations().empty() || !ImageTypes::pointerTags(layer).empty())return false;
+   description=layer->getBaseType();target=type->type;
+  }
+  if(target) {
+   auto *leaf=types.image.type(types.image.strip(target,false));
+   if(!leaf || btf_is_type_tag(leaf))return false;
+  }
+  return ebpfos::objectParameterLayout(types,id,source,true);
+ }
  if(!native||!btf_is_ptr(native)||!record||record->isForwardDecl()||
     record->getElements().empty()||!record->getSizeInBits())return false;
  auto *target=types.image.type(types.image.strip(native->type));
