@@ -222,3 +222,14 @@ Producer rollback does not revoke worker references: the KVM case re-selects
 received code after both producer journals have returned to native. Completed
 user copies and replies remain. This is bounded immutable-state evidence, not
 mutable graph migration or automatic reversal of completed effects.
+
+## Credential effects across a code trial, October 19
+
+[RT's evolving-credential KVM case](../../experiments/rt-live/credentials-20261019-01-analysis.md)
+updates real process credentials after trial publication, then restores only
+code. Both compiled getgroups algorithms observe the updated zero/17-ID or
+4,097-ID vectors after rollback; forked children retain the original aliased
+graph. A native test-only stale credential restoration makes both clients
+reject the next reply and the common named pipeline rejects the run. The
+kernel's native COW/reference machinery owns publication/lifetimes here; this
+does not establish compatibility of two compiled mutable writers or migration.

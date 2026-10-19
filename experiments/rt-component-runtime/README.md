@@ -3208,3 +3208,11 @@ remain valid. The creator serializes receive/switch/close at an idle boundary;
 this API does not interrupt remote frames. Ordinary component calls gain no
 operation. The [post-launch KVM case](../rt-live/delivery-20261019-01-analysis.md)
 uses `tools/rt.py run` and its shared task reader; no experiment runner is added.
+
+The [evolving-credential workload](../rt-live/credentials-20261019-01-analysis.md)
+uses the same post-launch interface while native setgroups replaces credentials.
+Retained children keep the old aliased graph; both compiled reader algorithms
+must observe current credentials after code rollback. A real KVM stale-snapshot
+control is rejected by the shared named receipts. Its plan is data only; its
+reader checks current and retained vectors separately. Native COW publication
+is not a pair of compiled mutable writers or a new usefulness result.

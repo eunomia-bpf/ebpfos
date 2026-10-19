@@ -1,0 +1,5 @@
+session,function,version,slot,rc
+0,__x64_sys_getgroups,1,0,0
+0,__x64_sys_getgroups,2,16,0
+1,__x64_sys_getgroups,1,0,0
+1,__x64_sys_getgroups,2,16,0

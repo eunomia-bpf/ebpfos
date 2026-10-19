@@ -1,0 +1,15 @@
+arm,phase,requests,overlap_ns,different_algorithms_selected,concurrent_different_algorithms
+native,0,128,13835254,False,False
+native,1,128,11313736,False,False
+native,2,128,-4777612,False,False
+native,3,128,-2836314,False,False
+native,4,128,6124047,False,False
+native,5,128,3519997,False,False
+native,6,128,5311621,False,False
+compiled,0,128,6753531,False,False
+compiled,1,128,6209630,True,True
+compiled,2,128,-761576,True,False
+compiled,3,128,-2810969,True,False
+compiled,4,128,4291250,False,False
+compiled,5,128,4144337,True,True
+compiled,6,128,5850392,False,False

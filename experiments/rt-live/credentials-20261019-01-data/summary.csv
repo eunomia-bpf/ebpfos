@@ -1,0 +1,2 @@
+functions,positive_compiled_calls,named_commands,workload_differentials,selected_workload_processes,native_workload_processes,workload_failures,forced_failure_guests,requests_per_guest,persistent_services,retained_children_per_guest,successful_credential_updates_per_guest,refused_credential_updates_per_guest,post_update_code_rollbacks_per_guest,checked_effect_transitions,initial_shared_group_objects,new_names,benefit_claim
+1,512,26,2,2,0,0,0,896,2,2,6,6,4,8,1,0,unmeasured;closed usefulness result unchanged
