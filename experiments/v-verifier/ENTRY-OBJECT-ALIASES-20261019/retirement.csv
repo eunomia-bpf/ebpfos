@@ -1,0 +1,3 @@
+kind,path,regular_files,symlinks,logical_bytes,allocated_bytes,pushed_evidence
+build,.build/v-entry-object-results-20261019,437,130,148076030,149184512,97cb067910ed92cbefdb3ac1ed332f6f0570e865
+raw,results/v-entry-object-results-20261019,2598,0,11403167,21037056,97cb067910ed92cbefdb3ac1ed332f6f0570e865
