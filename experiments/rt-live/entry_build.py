@@ -12,7 +12,12 @@ def entry_capacity(sites,independent):
     # snapshots of a resident. Size both protocol endpoints from that set.
     capacity=(len({row['function']for row in selection if row.get('status')=='emitted'})
               if independent else len(selection['entries']))
-    if not capacity:raise ValueError('empty link selection')
+    if not capacity:
+        # A nonempty refused catalog still needs the command service to report
+        # each refusal and preserve an empty rollback journal. One transport
+        # slot does not create an emitted entry or grant load permission.
+        if independent and selection:return 1
+        raise ValueError('empty link selection')
     return capacity
 
 def sdk_includes(sdk,work,run):

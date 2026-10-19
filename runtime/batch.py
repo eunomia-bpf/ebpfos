@@ -38,8 +38,7 @@ def build_runtime(snapshots, inputs, work, out):
  if 'source' in specification:
   arguments['source']=(inputs.parent/Path(specification['source'])).resolve()
  selection=work/'runtime-selection.json.gz'
- packed(selection,json.dumps([row for rows in snapshots for row in rows
-                              if row['status']=='emitted']).encode())
+ packed(selection,json.dumps([row for rows in snapshots for row in rows]).encode())
  runtime=work/'runtime-build'
  capacity=build(selection,work=runtime,out=out/'runtime-build',
                 independent=True,**arguments)

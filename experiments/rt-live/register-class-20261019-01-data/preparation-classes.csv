@@ -1,0 +1,12 @@
+stage,reason,functions
+emit,needs_register_abi_lowering,14
+image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5,13
+image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6,8
+image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run7,6
+image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run9,2
+image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run8,2
+emit,native-entry: no_entry_trace_site,1
+source-fields,source-fields: 6,1
+image-link,image-link: missing native entry: __ebpfos_checked_destructive_status_p4631,1
+image-link,image-link: missing native entry: __ebpfos_checked_destructive_status_p4620,1
+emit,poison_control,1

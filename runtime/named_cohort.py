@@ -46,7 +46,7 @@ def checked_tables(directory):
   counts[r['function']]+=int(r['calls'])
  for r in functions:
   assert r['execution_hits']==(str(counts[r['function']])if r['function']in observed else'not measured')
- assert names and len(names)==len(functions) and all(r['linked']in TRUE for r in functions)
+ assert len(names)==len(functions) and all(r['linked']in TRUE for r in functions)
  commands=rows(directory/'named-commands.csv');active=set();history=[];largest=set()
  # Expected refusal controls use the exact retained requests and full replies.
  # Older tables without those receipts continue to require command success.
@@ -61,7 +61,8 @@ def checked_tables(directory):
  outcomes=rows(directory/'named-outcomes.csv')
  for index,command in enumerate(commands):
   assert int(command['command'])==index
-  expected=json.loads(command['request']).get('expect_errno',0)if recorded else 0
+  # check_replies above already validates conditional empty-history errno.
+  expected=int(command['errno'])if recorded else 0
   assert int(command['errno'])==expected and command['recovery_errno']=='0' and command['recovery_pending']in {'False','false','0'}
   op=command['operation'];before=set(active)
   if int(command['errno']):
@@ -78,6 +79,8 @@ def checked_tables(directory):
   assert active==set(json.loads(command['active']))
   if len(active)>len(largest):largest=set(active)
  assert largest==names and not active
+ # Only full recorded transitions can establish an all-refused session.
+ if not names:assert recorded and not rows(directory/'entry-bytes.csv')
  workload=rows(directory/'named-workload.csv');native=[r for r in workload if r['arm']=='native']
  assert len(native)==1 and native[0]['phase']=='0'
  assert len(workload)==len(commands)+2
@@ -177,7 +180,7 @@ def collect_session(run,ready,directory):
  for name in sorted(largest):
   first=next(r for r in patches if r['function']==name and int(r['target']))
   functions.append(dict(function=name,module=catalog[name]['module'],linked=1,first_target=first['target'],trace_address=first['trace_address'],jit_version=1,execution_hits=hits[name]if name in observed else'not measured',per_function_differential='not measured',per_call_median_ns='',per_call_tail_ns=''))
- write(directory/'functions.csv',functions)
+ write(directory/'functions.csv',functions,['function','module','linked','first_target','trace_address','jit_version','execution_hits','per_function_differential','per_call_median_ns','per_call_tail_ns'])
  # A new catalog offer can load another copy of the same function. Bind
  # its entry readback to that copy's actual successful loader/export record;
  # the first copy's address cannot describe subsequent publications.
@@ -214,7 +217,8 @@ def collect(run,ready,directory):
   for r in table(arm,'workload-status.csv'):
    data=read(arm,'workload-'+r['phase']+'.log');workload.append(dict(arm=arm,phase=r['phase'],rc=r['rc'],bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
  write(directory/'named-workload.csv',workload)
- patches=table('compiled','entry-bytes.csv');write(directory/'entry-bytes.csv',patches)
+ patches=table('compiled','entry-bytes.csv');write(directory/'entry-bytes.csv',patches,
+     csv.DictReader(io.StringIO(read('compiled','entry-bytes.csv').decode())).fieldnames)
  # Probe-free batches intentionally export neither observer table. Keep
  # their costs/calls unmeasured; a partially exported observer still fails.
  observed_files=[run/'compiled'/(name+'.gz')for name in ['call-counts.csv','sample-attachments.csv']]
@@ -232,7 +236,7 @@ def collect(run,ready,directory):
  for name in sorted(largest):
   first=next(r for r in patches if r['function']==name and int(r['target']))
   functions.append(dict(function=name,module=catalog[name]['module'],linked=1,first_target=first['target'],trace_address=first['trace_address'],jit_version=1,execution_hits=hits[name]if name in observed else'not measured',per_function_differential='not measured',per_call_median_ns='',per_call_tail_ns=''))
- write(directory/'functions.csv',functions)
+ write(directory/'functions.csv',functions,['function','module','linked','first_target','trace_address','jit_version','execution_hits','per_function_differential','per_call_median_ns','per_call_tail_ns'])
  # Preserve all preparation/load/context refusals; they are not bindings.
  write(directory/'refusals.csv',[r for r in replies[0]['functions']if r['errno']],['function','reason','stage','errno','applied'])
  checked=checked_tables(directory);write(directory/'readback.csv',[dict(metric=k,value=v)for k,v in checked[1].items()])

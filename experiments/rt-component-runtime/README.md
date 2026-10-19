@@ -107,6 +107,10 @@ on zero-based argument N, such as a scalar bound absent from the native
 interface. A matching register layout does not discharge that requirement;
 the function keeps its native binding.
 
+A nonempty catalog whose functions all refuse still runs the shared command
+service and reports each refusal. It publishes no entry; rollback returns
+`-ENOENT` when no successful transition created history.
+
 For a functional component whose configured C translation unit contains its
 helpers, add `source --component-closure`. The normal source importer prepares
 that real TU, then standard `llvm-extract --recursive` keeps the selected root

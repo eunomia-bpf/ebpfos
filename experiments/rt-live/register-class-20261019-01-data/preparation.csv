@@ -1,0 +1,51 @@
+function,status,stage,reason
+__bpf_trace_amd_pstate_epp_perf,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run7
+__bpf_trace_amd_pstate_perf,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run9
+__bpf_trace_alloc_vmap_area,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+__bpf_trace_balance_dirty_pages,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run8
+__bpf_trace_cap_capable,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+__bpf_trace_dma_alloc_class,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run7
+__bpf_trace_devres,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+__bpf_trace_cpuhp_multi_enter,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+__bpf_trace_dma_alloc_sgt,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+__bpf_trace_dma_free_class,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+__bpf_trace_dma_map,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+__bpf_trace_dma_map_sg,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+__bpf_trace_dma_map_sg_err,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+__bpf_trace_dma_unmap,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+__bpf_trace_dma_unmap_sg,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+__bpf_trace_kmalloc,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+__bpf_trace_mm_migrate_pages,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run8
+__bpf_trace_kmem_cache_alloc,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+__bpf_trace_mm_page_alloc_extfrag,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+__bpf_trace_mm_vmscan_lru_isolate,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run7
+__bpf_trace_mm_vmscan_lru_shrink_inactive,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run6
+__bpf_trace_mm_vmscan_lru_shrink_active,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run7
+__bpf_trace_pstate_sample,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run9
+__bpf_trace_reclaim_retry_zone,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run7
+__bpf_trace_sched_compute_energy_tp,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+__bpf_trace_signal_generate,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+__bpf_trace_task_prctl_unknown,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+__bpf_trace_vector_mod,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+__bpf_trace_xdp_cpumap_kthread,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+__bpf_trace_xdp_devmap_xmit,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run5
+__bpf_trace_xdp_redirect_template,native,image-link,image-link: missing native entry: __ebpfos_native_packet_bpf_trace_run7
+__probestub_pstate_sample,native,emit,native-entry: no_entry_trace_site
+__probestub_sched_compute_energy_tp,native,emit,needs_register_abi_lowering
+__probestub_signal_generate,native,emit,needs_register_abi_lowering
+__probestub_xdp_devmap_xmit,native,emit,needs_register_abi_lowering
+__zone_watermark_ok,native,emit,needs_register_abi_lowering
+bad_inode_rename2,native,emit,needs_register_abi_lowering
+__probestub_xdp_redirect,native,emit,needs_register_abi_lowering
+bpf_link_init_sleepable,native,source-fields,source-fields: 6
+__probestub_xdp_redirect_err,native,emit,needs_register_abi_lowering
+bpf_adj_delta_to_imm,native,emit,needs_register_abi_lowering
+mktime64,native,emit,needs_register_abi_lowering
+irq_domain_xlate_onecell,native,emit,needs_register_abi_lowering
+irq_domain_xlate_onetwocell,native,emit,needs_register_abi_lowering
+proc_int_conv,native,image-link,image-link: missing native entry: __ebpfos_checked_destructive_status_p4631
+proc_uint_conv,native,image-link,image-link: missing native entry: __ebpfos_checked_destructive_status_p4620
+n_null_read,native,emit,needs_register_abi_lowering
+numa_migrate_check,native,emit,needs_register_abi_lowering
+simple_write_begin,native,emit,poison_control
+vgacon_build_attr,native,emit,needs_register_abi_lowering
