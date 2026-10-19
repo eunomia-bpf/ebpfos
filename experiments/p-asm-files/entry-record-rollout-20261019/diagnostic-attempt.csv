@@ -1,0 +1,8 @@
+function,stage,diagnostic,admitted,linked,scope
+__native_set_fixmap,native-boundary,LLVM ERROR: native-set set_pte_vaddr: source ABI differs from matching-image FUNC_PROTO,False,False,incompatible image diagnostic; no comparable ledger loss
+fixup_vdso_exception,kernel-globals,Per-CPU initializer violates field obligation: current_task,False,False,incompatible image diagnostic; no comparable ledger loss
+in_egroup_p,kernel-globals,Per-CPU initializer violates field obligation: current_task,False,False,incompatible image diagnostic; no comparable ledger loss
+native_set_fixmap,native-boundary,LLVM ERROR: native-set set_pte_vaddr: source ABI differs from matching-image FUNC_PROTO,False,False,incompatible image diagnostic; no comparable ledger loss
+in_group_p,kernel-globals,Per-CPU initializer violates field obligation: current_task,False,False,incompatible image diagnostic; no comparable ledger loss
+remap_pfn_range,native-boundary,LLVM ERROR: native-set __ebpfos_native_abi_do_remap_pfn_range: missing or ambiguous matching-image FUNC,False,False,incompatible image diagnostic; no comparable ledger loss
+vfsgid_in_group_p,native-boundary,LLVM ERROR: native-set __ebpfos_native_abi_in_group_p: missing or ambiguous matching-image FUNC,False,False,incompatible image diagnostic; no comparable ledger loss

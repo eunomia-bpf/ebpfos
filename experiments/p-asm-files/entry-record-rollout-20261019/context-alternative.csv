@@ -1,0 +1,4 @@
+function,compiled,stage,detail
+in_egroup_p,False,kernel-globals,Per-CPU initializer violates field obligation: current_task
+fixup_vdso_exception,False,kernel-globals,Per-CPU initializer violates field obligation: current_task
+in_group_p,False,kernel-globals,Per-CPU initializer violates field obligation: current_task

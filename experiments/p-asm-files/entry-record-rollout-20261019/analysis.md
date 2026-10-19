@@ -1,0 +1,13 @@
+Raw: `results/p-entry-record-rollout-20261019/`; shared `tools/rt.py source` compile/verify/prepare/named switch. Complete six-name prior successful-load/cold-link INTEGER-record refusal class plus one previously linked control; no whole-image batch. Kernel `7bd44b7b7660` uses the already-landed record matcher and execution-context guard. This step changes no kernel semantics.
+
+| Rule | Functions newly linked | Differential test |
+|---|---:|---|
+| Shared image builder composes checked original C register interfaces by owning translation unit (`--abi-catalog`); matching interfaces retain direct ABI | 4; all6 class roots pass their old ABI stop | Existing INTEGER-record family:12 KVM userspace return/state windows×4096 pairs; shared named BusyBox output matches native in6 windows |
+
+`outcomes.csv` records7 compile/7 driver loads/7 final entry loads. Four new entries switch4→0→4→0, with20 checked entry-byte receipts and final restoration (`live/`). The saved historical union3599 gains four names (3603); this is not a whole-image simultaneous replacement result. Call counts and cost are unmeasured where absent; sampled zero calls do not establish original function equivalence.
+
+Two class roots (`in_group_p`, `in_egroup_p`) and the old `fixup_vdso_exception` control refuse cold link−95 `execution_context` on this image. Therefore **lost0 is not established**. They load successfully but retain implicit RCU duty; the bare native entry cannot supply it. The previous control linked on a different image. An explicit inline-current-task alternative rejects all3 at the existing per-CPU initializer/storage obligation (`context-alternative.csv`); neither check is bypassed. PoCs2/4 remain unaccepted.
+
+The existing C++ generator performs all type/record transformation.65 host controls pass, including unchanged real instructions/direct matching ABI; three actual boundary exports register together (`native-exports.csv`). Four existing image-builder support controls pass. Native/ABI family comparison is reused from the pushed INTEGER-record experiment, not relabeled compiled-body execution.
+
+All attempts remain: initial relative native-object intake and missing frozen kernel pin are host setup failures; the old native133 image compiles0/7 due incompatible bindings/current-task storage (`diagnostic-attempt.csv`). The coherent derived image registers the original C body exports and its catalog/inline IR together. Canonical native archive, BTF and images are borrowed; no canonical disk copies. Fresh source/image results are not a paired admission delta against old optimized WK input. `identities.csv` records actual code/image identities. Regression8 recovery has separate pushed [matched evidence](../trace-recovery-20261019/analysis.md).

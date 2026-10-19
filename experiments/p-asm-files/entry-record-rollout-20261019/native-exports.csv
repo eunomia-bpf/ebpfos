@@ -1,0 +1,4 @@
+member,function,native_body,native_symbol,physical_arguments,pointer_record_registers,scalar_record_registers,source_arguments,status
+arch/x86/mm/init_64.o,set_pte_vaddr,set_pte_vaddr,__ebpfos_native_abi_set_pte_vaddr,2,0,True,2,exported
+kernel/groups.o,in_group_p,in_group_p,__ebpfos_native_abi_in_group_p,1,0,True,1,exported
+mm/memory.o,do_remap_pfn_range,do_remap_pfn_range,__ebpfos_native_abi_do_remap_pfn_range,5,0,True,5,exported

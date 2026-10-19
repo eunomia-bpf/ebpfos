@@ -1,0 +1,4 @@
+test,passed,scope
+existing C ABI generator with named-interface selection,65,host controls; includes llvm-diff unchanged-body check and 4096 return/state pairs
+existing image builder support controls,4,host diagnostics
+existing INTEGER-record family differential reused,12,12 KVM userspace ABI/state windows x4096 pairs; not original eBPF body execution

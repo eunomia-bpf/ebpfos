@@ -43,6 +43,7 @@ def main():
  p.add_argument('--native-catalog',type=Path,help='Existing checked declarations for scoped import selection; all metadata is retained')
  p.add_argument('--variadic-profiles',type=Path,help='Checked literal variadic profiles; export all eligible interfaces in their owning native units')
  p.add_argument('--variadic-catalog',type=Path,help='Existing native declarations/effects for variadic originals')
+ p.add_argument('--abi-catalog',type=Path,help='Original C boundary declarations; export checked register ABIs together in their owning native units')
  p.add_argument('--import-image',type=Path,help='Current native image providing the existing checked callees')
  p.add_argument('--image-output',type=Path,help='Fresh destination for the linked image; permits resuming native objects while retaining the current image')
  p.add_argument('--support-unit',action='append',default=[],help='Additional landed L1 C unit,without .c; reuse its saved recipe or the configured native-set recipe')
@@ -162,6 +163,11 @@ def main():
       catalog=a.variadic_catalog,base=base,source=source,work=w/'variadic',out=o,
       helper=helper,replacements=replacements,run=run)
  elif a.variadic_catalog:p.error('--variadic-catalog requires --variadic-profiles')
+ if a.abi_catalog:
+  from runtime.native_abi import export_interfaces
+  native,replacements=export_interfaces(catalog=a.abi_catalog.resolve(),registry=native,
+      base=base,source=source,work=w/'native-abi',out=o,helper=helper,
+      replacements=replacements,run=run)
  tool_hashes={str(path.relative_to(tool_root)):hashlib.sha256(path.read_bytes()).hexdigest()
               for path in tool_root.rglob('*') if path.is_file()}
  record=dict(kernel=pin,parent=parent,tools=tool_hashes,base=str(base),archive=str(archive),native_set=str(native),declarations=str(a.native_set.resolve()),replacements=replacements,extra_objects=list(map(str,extras)),canonical_inputs_copied=False)

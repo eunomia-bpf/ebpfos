@@ -1,0 +1,11 @@
+role,path,sha256
+tested source,runtime/native_abi.py,5090147047a2898973cc6e37511865a5de54aeb9bfa6d3788233c2a394722e8c
+tested source,experiments/rt-live/build_image.py,855d9565de7d55eac08fc0149650bcf1a44e5614f08b5c4be690632955ed5e3a
+tested source,tools/componentizer/native_set/export_body_abi.cpp,f5092579da603bfe6d9afdc5eda8b7866679e70118ae26efc2abe6ad565b2b59
+tested source,tools/componentizer/native_set/test_export_body_abi.py,43ab6f488adc83494e6542de13ccf66963f3c43560189efee9cbcc40204a3984
+image,.build/p-native-permissions-20261019/entry-record-rollout/image-build/image/arch/x86/boot/bzImage,994f0021e4dae1e11fc039cd105d11f4065a98a05049979e84d620b3668dff24
+BTF/native code,.build/p-native-permissions-20261019/entry-record-rollout/image-build/image/vmlinux,f286112dd656dc2f9235224dc5f245a9f198309af1896fa5d179046f0cefc96f
+compiler catalog,.build/p-native-permissions-20261019/entry-record-rollout/image-build/native-abi/native-set.def,d1d00c6cc32440b22c60cc7113766e88eb6a606a68a7004071c36b3cf8bfcea5
+inline definitions,.build/p-native-permissions-20261019/entry-record-rollout/image-build/image/kernel/ebpfos/native_inline.o,f8774ffd8dc7608b0d9494ea0efab4752fb7d59b7a677f0afc139b120362ecfa
+kernel git revision,kernel,7bd44b7b7660b0eb585e9580ba1c499aa7c06287
+frozen framework revision,framework,5dc83680e1e8c9a4372f0a9db52c87bebe03c344

@@ -935,3 +935,7 @@ compiler changes retarget_shared_pending import −6→0, then the real KVM load
 rejects its caller's task_struct requirement. An ABI repair supplies no missing
 object/lifetime permission. The separate bulk cut adds 17 links, with zero
 observed calls across four counted new functions and 13 unmeasured names.
+
+### 2026-10-19: close the image ABI and then check the native entry context
+
+The [complete record-entry refusal class/CSVs](../../experiments/p-asm-files/entry-record-rollout-20261019/analysis.md) advances all6 former cold ABI stops by composing the existing C++ original-body exporter in the shared image builder, by owning native TU. Three native exports, compiler catalog and inline definitions must describe the same derived image; reusing the older native133 image produces0/7 compiles and is an incompatible-recipe diagnostic.65 generator controls preserve directly matching ABIs and original body instructions. Seven real source/driver/final entry loads pass; four link together and restore exactly. The other two roots and the prior linked control refuse execution_context on kernel7bd: implicit RCU duty cannot transfer from a BPF runner to a bare native entry. Consequently this run cannot claim lost0. Removing the get_current boundary instead hits the existing current_task initializer/storage obligation for all3; neither obligation is bypassed. A historical union of linked names is not a simultaneously usable whole-image set, and zero sampled calls are not original-body equivalence.

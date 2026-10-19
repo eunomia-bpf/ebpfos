@@ -1,0 +1,13 @@
+run,arm,phase,pairs,passed,scope
+before,native,0,4096,True,native backend userspace ABI/state family; not named eBPF-body execution
+before,compiled,0,4096,True,native backend userspace ABI/state family; not named eBPF-body execution
+before,compiled,1,4096,True,native backend userspace ABI/state family; not named eBPF-body execution
+before,compiled,2,4096,True,native backend userspace ABI/state family; not named eBPF-body execution
+before,compiled,3,4096,True,native backend userspace ABI/state family; not named eBPF-body execution
+before,compiled,4,4096,True,native backend userspace ABI/state family; not named eBPF-body execution
+after,native,0,4096,True,native backend userspace ABI/state family; not named eBPF-body execution
+after,compiled,0,4096,True,native backend userspace ABI/state family; not named eBPF-body execution
+after,compiled,1,4096,True,native backend userspace ABI/state family; not named eBPF-body execution
+after,compiled,2,4096,True,native backend userspace ABI/state family; not named eBPF-body execution
+after,compiled,3,4096,True,native backend userspace ABI/state family; not named eBPF-body execution
+after,compiled,4,4096,True,native backend userspace ABI/state family; not named eBPF-body execution

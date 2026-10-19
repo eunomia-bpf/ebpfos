@@ -1,0 +1,8 @@
+function,previous_final_entry_load,previous_cold_link,control
+__native_set_fixmap,0,-91,False
+fixup_vdso_exception,0,0,True
+in_egroup_p,0,-91,False
+in_group_p,0,-91,False
+native_set_fixmap,0,-91,False
+remap_pfn_range,0,-91,False
+vfsgid_in_group_p,0,-91,False

@@ -87,6 +87,13 @@ unsigned long original(struct box *b) { return helper(42, b); }
         subprocess.run(['llvm-diff-18',work/'input.ll',work/'bulk.bc','original','helper'],
                        check=True,capture_output=True)
         checks.append('interface recovery retains complete C instructions and original entry')
+        (work/'selected-interfaces').write_text('original\n')
+        report=bulk(text,bulk_definition,'--interfaces='+str(work/'selected-interfaces'))
+        assert report['exported']==0 and report['retained']==1 and len(report['entries'])==1,report
+        assert (work/'bulk-fragment.def').read_text().count('NATIVE_FUNCTION(')==1
+        subprocess.run(['llvm-diff-18',work/'input.ll',work/'bulk.bc','original','helper'],
+                       check=True,capture_output=True)
+        checks.append('selected complete C interface keeps direct ABI and other bodies unchanged')
         report=bulk(text,bulk_definition+'NATIVE_ARG(original, 0, "__scalar")\n','--all-interfaces')
         assert report['retained']==1,report
         assert 'NATIVE_ARG("original", "0", "__scalar")' in (work/'bulk-fragment.def').read_text()

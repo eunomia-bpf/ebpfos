@@ -464,7 +464,7 @@ static bool registerFragment(DbgValueInst &value, Argument *&argument, uint64_t 
 
 int main(int argc, char **argv) {
   if (argc != 6 && argc != 7) {
-    errs() << "usage: export-body-abi NATIVE_MEMBER BASE_DEF FUNCTIONS_OR_--all_OR_--all-interfaces OUTPUT_BC DEFINITION_FRAGMENT [SYMBOL_PREFIX]\n";
+    errs() << "usage: export-body-abi NATIVE_MEMBER BASE_DEF FUNCTIONS_OR_--all_OR_--all-interfaces_OR_--interfaces=FILE OUTPUT_BC DEFINITION_FRAGMENT [SYMBOL_PREFIX]\n";
     return 2;
   }
   LLVMContext context; SMDiagnostic error;
@@ -472,15 +472,17 @@ int main(int argc, char **argv) {
   if (!native) { error.print("export-body-abi", errs()); return 1; }
   auto list = ebpfos::native_set::read(argv[2]);
   SmallVector<std::string, 32> requests;
-  bool interfaces = StringRef(argv[3]) == "--all-interfaces";
-  if (StringRef(argv[3]) == "--all" || interfaces) {
+  StringRef selection(argv[3]);
+  bool interfaces = selection == "--all-interfaces" || selection.starts_with("--interfaces=");
+  if (selection == "--all" || selection == "--all-interfaces") {
     // One physical boundary per registered native symbol. Source aliases
     // share its export; matching ordinary C ABIs retain their direct entry.
     for (auto &[symbol, registration] : list.entries)
       if (auto *body = native->getFunction(symbol); interfaces || (body && !body->isDeclaration()))
         requests.push_back(registration.arguments[0]);
   } else {
-    std::ifstream names(argv[3]);
+    std::ifstream names((selection.starts_with("--interfaces=") ?
+        selection.drop_front(StringRef("--interfaces=").size()) : selection).str());
     if (!names) return 1;
     std::string name;
     while (std::getline(names, name)) if (!name.empty()) requests.push_back(name);

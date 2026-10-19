@@ -1,0 +1,3 @@
+NATIVE_FUNCTION(set_pte_vaddr, set_pte_vaddr, KF_DESTRUCTIVE)
+NATIVE_FUNCTION(do_remap_pfn_range, do_remap_pfn_range, KF_DESTRUCTIVE)
+NATIVE_FUNCTION(in_group_p, in_group_p, KF_DESTRUCTIVE)
