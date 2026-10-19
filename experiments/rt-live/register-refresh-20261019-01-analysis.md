@@ -143,3 +143,10 @@ at their repository-relative paths,preserving archived Unix executable modes
 and symlink contents as links;the unchanged borrowed SDK/image paths in the
 recorded commands are also required. Ordinary ZIP extraction suffices for the
 offline output-only readback,not for executable/symlink restoration.
+
+On the later compiled-memory step `8353534b2`, retired this run's pushed
+outputs.zip (16,533,633 bytes) after all 17 core CSVs reproduced byte-for-byte.
+The analysis, extract, inputs.zip and earlier-and-collision-receipts.zip remain.
+Earlier statements about complete output replay describe the pre-retirement
+state;this old outputs.zip is no longer present. See the later
+[retirement receipt](memory-imports-20261019-01-data/retirement.csv).

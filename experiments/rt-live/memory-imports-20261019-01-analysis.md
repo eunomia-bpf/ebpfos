@@ -162,3 +162,19 @@ retains the initial setup/report errors as diagnostics, without new guest credit
 This change adds no per-call selection operation. Existing dispatch cost,
 arbitrary-stack quiescence, layout migration, physical code reclamation and
 joint shared-write inversion remain unmeasured or unaccepted.
+
+Landed evidence: `8353534b2`. After push, retired 31,328 own
+completed regular files/79 symlinks, 1,838,060,101 logical
+bytes. All 61 core CSVs reproduce byte-for-byte from CRC/member-SHA-checked
+outputs.zip before and after deletion, with zero new compiler/KVM calls.
+inputs.zip retains the scoped source, original/native image inputs, exact tools,
+programs, applications, databases, configurations and plans. source-versions.zip
+retains the initial/corrected-run/final host-checked source variants. Two RT build
+roots remain, each below 3 GB. [Cleanup](memory-imports-20261019-01-data/retirement.csv).
+
+Largest older inactive RT outputs retired first: the pushed register-refresh
+outputs.zip (16,533,633 bytes), after all 17 core CSVs reproduce exactly.
+Its analysis, extract, inputs and earlier-receipt archive remain;its complete
+output archive is no longer available. The previous memory-source output
+archive also reproduces all 31 core CSVs exactly with the updated reader,
+including its historical pre-fix host fixture.
