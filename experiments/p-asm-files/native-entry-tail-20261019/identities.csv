@@ -1,0 +1,65 @@
+role,path,sha256
+executed image,.build/p-native-permissions-20261019/rcu-field-duty/bindings-image/image/arch/x86/boot/bzImage,074ace886ea4681aa8bcdd438e5fc4005b1fd7aacf262777ac618356a819a6ac
+executed BTF,.build/p-native-permissions-20261019/rcu-field-duty/bindings-image/image/vmlinux,0d8859dd5e241fa93a844453cd7d5775faa8e7a77b3d99bdc4b99c0b0743b008
+inline definitions,.build/p-native-permissions-20261019/rcu-field-duty/bindings-image/image/kernel/ebpfos/native_inline.o,72c32ed2650afb04c00e118fc0c8715f400cdd175127ddb6065ea3607ffafbfb
+registration,.build/p-native-permissions-20261019/rcu-field-duty/bindings-image/native-set.def,00acb249458d66fa8c29a5b340d0c2c9ec5c4eede36b74cb6f13b8c5d2fceec5
+source orchestrator,.build/p-native-permissions-20261019/rcu-field-duty/framework/runtime/source.py,8853389964067d7d06dfbdda9cf0833e15731ec4dc68ac96b4faaa79a263828f
+source name resolver,.build/p-native-permissions-20261019/rcu-field-duty/framework/runtime/source_names.py,d6b4d73f7daa1663d321bd7908e723accedf2798e9a8c33d32de8f6c547101a6
+named orchestrator,.build/p-native-permissions-20261019/rcu-field-duty/framework/runtime/named_cohort.py,bdb2b86731c03e1d4e15ed2198bbe017608d59871cabf26cdf71460c09f1f5b4
+compiler orchestrator,.build/p-native-permissions-20261019/rcu-field-duty/framework/experiments/wk-whole-kernel/run.py,542d71e708f8ee9d066d31fa6cd290c96c1cf18bad49d76702b354cc93629bd7
+kernel verifier source,kernel/kernel/bpf/verifier.c,4bbe801739022db49b54fa17fdb556596d5164de6d5075148b6ced6d54e3c517
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/abi.so,4674fe1b93a6608ecf4f8d23d320e5570fafd695c5f3853658326fcd088756a2
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/arg-packets.so,557646cb2b041dd7a87b28dceccd23883784ce4f40e78851977b62e59a61531c
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/asm-files.so,8de36b296b748f7118ab206151ef952a7cbc3124239bae2411631419055a8353
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/assembly.so,68a0e66bcf7694bd2960592640b86d0d961d2f3e5bb0c9fd3220f00d76948ed5
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/bindings.so,4540b90503c091d1a057ca486aea64343196488c766acbc9965d8939afdd59fe
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/boundary-source-units,97b69e9f6a03c9123e8047e076e55f45b0151c0f0164c43335be7c2d64e9fe8f
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/bpf-codegen,7af8b7ce51f5a91cb5f31d89004bde200f48cb31810faf56ce8abdeb44882e65
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/cttz.so,14fc79d0f93745866d9374beb841692b8bc0e430bdd0bbfa93e972dd5f9769f5
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/driver,bcf7b5280f30ca4257bad52c5000d230eb2d4b61cfb9608cede545a9d4d0f55b
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/fences.so,29cfe6fc67be10a76c295f50b5a771be613d4c3dbbf7d668ec8d7eece724f0bd
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/field-tool,68193fadcc3a1293a894e2e6e543e0cf65ea47561edb2df585806428134bbc14
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/global-bounds.so,57bcef4323a33672ac6b10cf9ad8570e69e55ada53fb46e5ddfdaa929821203a
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/image-link,d337622cd409718ec0e4a49be43a1eb9ddca105a800f3c57d536bd458d8c1936
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/kernel-globals.so,4a7a81917a3bc9551505f65d69b2eb830a1d4fc1c0d96f1dae84796653ea10bd
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/kop-bindings.so,f13b4efd0f1f44d0b0128d3610af30c8ed0ac678b7297997148758ba5c5898a3
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/loop-counts.so,48eec94f418a2d012beab8c3bca68b751ccfa6fb7967dbc489a34ab0faf05699
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/memory.so,2aac277237beec94d7cd3756f8beb3dde8342acb79f70445b275ac1f61f94529
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/null-checks.so,44610378396648255e2faa459ea5700d0cd287c9be1a10c06579f44fafbb9320
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/percpu-bounds.so,4ba7337fa73a182310e2c33c7722840c1b26c54ed767974c248477c80fa581c9
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/result-codec,1a0ddf89047813e7cf769be7ed0e79dc48fbd2f83fdcb22e887489c5e83cc7ea
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/returns.so,b135c2936bb6dc817b2c3a3f8e624588d93af426739a4089b421e02137746634
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/source-boundaries.so,075206da8c795018fb50f6b3f80b321dce1767437a46523f57c240ffcc608d0c
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/source-context.so,bedc52eba930a38be1ed91edc9efd0a80196000727c2e2d148a47838c495c0e7
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/source-control.so,352dadc56b7d2742d46379c6a0f366b4f55fa24d85bac0c7537c77c1e92c5b15
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/source-declarations.so,90f2d3dc7f614b1d620920e564444083a8d38d2e39007c949508ae7d7d154a08
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/stack-records.so,b864d7c31030f9413cb86dca312ba1667412150285cf52a86ae6482096c502c0
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/subprograms.so,8e7f8b3efe54bfe968067cdc5b94d6fe362d3b343c551d729e163e01601c75f6
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/tables.so,b7b8a6fd1d8383a78e8a70c8752eb69ad8c568197f009f7f857f8be1f7576852
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/types.so,aad8f7f1d4f3df66896b83a15d9ec9bab84ddb2872b2f05c8b7dbd0087dbc019
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/units,c4c26bb3a8dba5a5482117cff48d9e116d6d1b19db7764a98fb06eb98358f13e
+compiler,.build/p-native-permissions-20261019/rcu-field-duty/compiler/wide-integers.so,5a40192ed6fe0d0cef5c0745765106f106d176c06824f15bc959e09b3ddf22cf
+entry toolkit,.build/p-native-permissions-20261019/rcu-field-duty/runtime-tools/compiled-imports,d57bcefe1326a1e8dd09dff2cce2a2f66f871c50d50bdf327a66e006f9158e9d
+entry toolkit,.build/p-native-permissions-20261019/rcu-field-duty/runtime-tools/component-driver-current,bcf7b5280f30ca4257bad52c5000d230eb2d4b61cfb9608cede545a9d4d0f55b
+entry toolkit,.build/p-native-permissions-20261019/rcu-field-duty/runtime-tools/constant-text-variants,39192d7d043f02a53c48b6fffd70f1bc6b8dfd8401c532d6dc1c8d4e8ff2be3a
+entry toolkit,.build/p-native-permissions-20261019/rcu-field-duty/runtime-tools/entry-abi,9a5a034ac17d5b4a777fb3ccd3d7cdf4cf6e893694b817e000d8c2de0634ab0a
+entry toolkit,.build/p-native-permissions-20261019/rcu-field-duty/runtime-tools/entry-points-emitted,d4856070443ffd08886ebf99b4b331fd8538dd424ac8eb8872d193acd19a659d
+entry toolkit,.build/p-native-permissions-20261019/rcu-field-duty/runtime-tools/export-abi,9453bcf5d071e3cc9253c649a4930c5342f87d1e6ce081f49dc130e16ef959c0
+entry toolkit,.build/p-native-permissions-20261019/rcu-field-duty/runtime-tools/field-relocate-allocated,98a2294e4d57a975b96ac42e5eaedbe047930bf66c491a37beccb7b4801eaf9d
+entry toolkit,.build/p-native-permissions-20261019/rcu-field-duty/runtime-tools/field-tool-published,68193fadcc3a1293a894e2e6e543e0cf65ea47561edb2df585806428134bbc14
+entry toolkit,.build/p-native-permissions-20261019/rcu-field-duty/runtime-tools/image-link-allocated,d337622cd409718ec0e4a49be43a1eb9ddca105a800f3c57d536bd458d8c1936
+entry toolkit,.build/p-native-permissions-20261019/rcu-field-duty/runtime-tools/library-audit-dispatch,27e5f99689954f2410538e78988460b3d993fcfb4bce39ba42d053caf2cf66c4
+entry toolkit,.build/p-native-permissions-20261019/rcu-field-duty/runtime-tools/prepare.so,0971ef004fa07d31af1233aa13fa3bd759e8eefbdd8958060f287ac43b3ca6af
+entry toolkit,.build/p-native-permissions-20261019/rcu-field-duty/runtime-tools/publication-current.so,c92612c7626aba0168fc2aa4d3ad483adcb5670857cc8e0d197c6fa1eb2a6c34
+entry toolkit,.build/p-native-permissions-20261019/rcu-field-duty/runtime-tools/register-entry-tested,c58dd67447b8bbcde94c078e771644ca2a37f7a7932558b395149a26714b34da

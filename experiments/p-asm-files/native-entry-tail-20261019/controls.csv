@@ -1,0 +1,3 @@
+suite,checks,rc,execution
+constant native text guard,5,0,current host
+CPUID pointer-output family,4096,0,reused historical KVM; see family-evidence.csv

@@ -1,0 +1,37 @@
+function,previous_class,control
+__native_set_fixmap,prior linked control,True
+acpi_processor_init_invariance_cppc,native-text-variants: 1,False
+amd_fill_cpuid4_info,native-boundary: -6,False
+amd_get_dr_addr_mask,native-text-variants: 1,False
+ap_init_aperfmperf,native-text-variants: 1,False
+arch_set_user_pkey_access,native-text-variants: 1,False
+cacheinfo_hygon_init_llc_id,native-boundary: -6,False
+check_null_seg_clears_base,native-boundary: -6,False
+cpu_cache_has_invalidate_memregion,native-text-variants: 1,False
+cpu_cache_invalidate_memregion,native-text-variants: 1,False
+cpu_detect,native-boundary: -6,False
+cpu_detect_cache_sizes,native-boundary: -6,False
+cpu_detect_tlb_amd,native-boundary: -6,False
+cpu_detect_tlb_hygon,native-boundary: -6,False
+emulate_vsyscall_gp,native-text-variants: 1,False
+floor_freq_visibility,native-text-variants: 1,False
+get_cpu_address_sizes,native-boundary: -6,False
+handle_xfd_event,native-text-variants: 1,False
+init_amd_cacheinfo,native-boundary: -6,False
+init_hygon_cacheinfo,native-boundary: -6,False
+init_scattered_cpuid_features,native-boundary: -6,False
+intel_get_platform_id,native-boundary: -6,False
+intel_pstate_disable_hwp_interrupt,native-text-variants: 1,False
+intel_unlock_cpuid_leafs,native-boundary: -6,False
+mm_free_global_asid,native-text-variants: 1,False
+native_calibrate_tsc,native-boundary: -6,False
+native_set_fixmap,prior linked control,True
+proc_pid_arch_status,native-text-variants: 1,False
+release_lbr_buffers,native-text-variants: 1,False
+remap_pfn_range,prior linked control,True
+reserve_lbr_buffers,native-text-variants: 1,False
+task_size_64bit,native-text-variants: 1,False
+update_gds_msr,native-boundary: -6,False
+update_per_cpu_data_slice_size,prior linked control,True
+vfsgid_in_group_p,prior linked control,True
+xfeature_size,native-boundary: -6,False

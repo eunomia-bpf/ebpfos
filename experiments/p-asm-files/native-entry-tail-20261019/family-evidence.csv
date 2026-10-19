@@ -1,0 +1,2 @@
+family,pairs,output_words,differences,evidence,reused,whole_function_equivalence
+CPUID scalar output frames,4096,16384,0,experiments/p-asm-files/pointer-native-frames-20261013.csv,True,False
