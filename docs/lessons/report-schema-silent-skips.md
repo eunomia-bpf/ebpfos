@@ -45,3 +45,6 @@ All 13 CSVs and the primary summary reproduce exactly without another KVM run.
 The initial reader and tool-returned diagnostic remain in
 `results/ev-eval-20261017-37/`; neither host extraction failure changes the
 completed guest outcomes or supplies admission/execution credit.
+
+
+The [October19 numeric-entry differential/CSVs](../../experiments/v-verifier/INFERRED-NUMERIC-REGRESSIONS-20261019/analysis.md) records a loud schema failure after successful KVM execution:the shared report mistook four-column stat output for assertion rows andrequired the file-size column tobe1. The generic report now has an explicit bytes mode,which compares every window byte-for-byte with the native reference andrequires successful exit status. Existing assertion-row mode retains its checks. Sixteen host report tests retain changed-byte andnonzero-status refusals,plus binary output;the saved KVM pair re-extracts without a rerun. Output equality remains distinct from execution:768 sampled calls witness one compiled target,while the other linked body has0 sampled calls.

@@ -122,3 +122,6 @@ the changed shared header;the application/verifier result remains separate.
 The first raw-BTF fixture lacks a64-bit pointer-size witness;the corrected
 fixture retains unsigned long before ImageTypes construction. Its failed and
 final host logs remain with the analysis;neither is a KVM execution claim.
+
+
+The [October19 current V regression replay/CSVs](../../experiments/v-verifier/INFERRED-NUMERIC-REGRESSIONS-20261019/analysis.md) separates nominal type failure from a changed body. The exact capable_wrt_inode_uidgid object admits in a cold guest,while privileged_wrt_inode_uidgid retains an arg1 FWD mnt_idmap refusal. Loading the FWD object first makes the unchanged complete-record object fail too. Current kernel candidate-cache lookup compares names without kinds;the scoped ordered replay establishes the cross-load effect without changing that cache or verifier semantics. Both source arguments only observe address bits. Rechecking their complete numeric graphs lets the existing scalar-word ABI drop inferred nominal roles,while reads,writes,escapes and stronger declaration contracts retain their interfaces. Both candidates admit and link again;768 compiled calls witness the capable representative. Both names were already in the linked union,so recovery adds0 headline names andstill needs WK's containing full run.

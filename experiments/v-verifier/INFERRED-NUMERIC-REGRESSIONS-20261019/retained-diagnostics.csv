@@ -1,0 +1,5 @@
+stage,diagnostic,raw
+host control,initial assertion expected a direct i64 parameter;existing ABI uses a caller-owned scalar tail;corrected control calls real wrappers,results/v-nominal-regression-20261019/v-nominal-controls.log.gz
+report only;no new KVM,legacy report parsed four-column stat data as assertion rows;explicit bytes mode compares all bytes and nonzero-status negatives remain refused,results/v-nominal-regression-20261019/v-nominal-report-live.log.gz
+native cache diagnostic,unchanged complete-record object admits cold but fails after the FWD object;candidate cache lookup omits kind in current kernel source;no kernel/cache change,results/v-nominal-regression-20261019/ordered/
+unwitnessed target,privileged_wrt_inode_uidgid links with0 sampled calls;768 calls witness the representative capable body only,results/v-nominal-regression-20261019/live/compiled/call-counts.csv.gz

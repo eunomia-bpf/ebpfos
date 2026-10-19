@@ -528,6 +528,12 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         return llvm::all_of(attributes, [&](Attribute attribute) {
           if (attribute.isStringAttribute())
             return attribute.getKindAsString() == "ebpfos.btf.pointee" ||
+                // A closed numeric graph observes only address bits. These
+                // inferred object roles must not pin that representation to
+                // a nominal pointer; declaration contracts below still
+                // exclude trusted, nonnull and other stronger interfaces.
+                (numeric && (attribute.getKindAsString() == "ebpfos.typed.object" ||
+                             attribute.getKindAsString() == "ebpfos.inferred.read.object")) ||
                 // Like LLVM nonnull, this compiler fact carries no value or
                 // capability once every non-debug use is absent. Declaration
                 // contracts below remain checked; live pointers keep the fact.

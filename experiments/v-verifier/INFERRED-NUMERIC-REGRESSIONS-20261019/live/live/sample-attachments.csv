@@ -1,0 +1,3 @@
+function,version,slot,rc
+privileged_wrt_inode_uidgid,1,1,0
+capable_wrt_inode_uidgid,1,0,0

@@ -1,0 +1,5 @@
+command,function,reason,stage,errno,applied,candidate
+0,privileged_wrt_inode_uidgid,linked,current_image_verified,0,True,1
+0,capable_wrt_inode_uidgid,linked,current_image_verified,0,True,1
+1,capable_wrt_inode_uidgid,unlinked,resident,0,True,0
+1,privileged_wrt_inode_uidgid,unlinked,resident,0,True,0

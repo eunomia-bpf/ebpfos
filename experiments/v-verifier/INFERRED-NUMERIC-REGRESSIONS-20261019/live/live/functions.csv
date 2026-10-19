@@ -1,0 +1,3 @@
+function,module,linked,first_target,trace_address,jit_version,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns
+capable_wrt_inode_uidgid,kernel,1,18446744072098942308,18446744071581670116,1,768,not measured,,
+privileged_wrt_inode_uidgid,kernel,1,18446744072098939608,18446744071581670228,1,0,not measured,,

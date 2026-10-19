@@ -2,9 +2,28 @@
 import gzip,json,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
-from runtime.batch_report import report,refusal_detail,throughput,source_refusal_category,source_refusal_reason
+from runtime.batch_report import report,refusal_detail,throughput,source_refusal_category,source_refusal_reason,workload_checks
 
 class BatchReportTests(unittest.TestCase):
+ def test_byte_output_does_not_guess_assertions_from_four_columns(self):
+  with tempfile.TemporaryDirectory()as temporary:
+   run=Path(temporary)
+   def packed(arm,name,body):
+    path=run/arm/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(body))
+   for arm in ['native','compiled']:
+    packed(arm,'workload-status.csv.gz',b'phase,rc\n0,0\n')
+    packed(arm,'workload-0.log.gz',b'65534,65534,6751,8\n0,0,640,8\n')
+   self.assertEqual([r['observations']for r in workload_checks(run,'bytes')],[2,2])
+   with self.assertRaises(AssertionError):workload_checks(run,'checks')
+   packed('compiled','workload-0.log.gz',b'65534,65534,6751,9\n0,0,640,8\n')
+   with self.assertRaises(AssertionError):workload_checks(run,'bytes')
+   packed('compiled','workload-0.log.gz',b'65534,65534,6751,8\n0,0,640,8\n')
+   packed('compiled','workload-status.csv.gz',b'phase,rc\n0,1\n')
+   with self.assertRaises(AssertionError):workload_checks(run,'bytes')
+   for arm in ['native','compiled']:
+    packed(arm,'workload-status.csv.gz',b'phase,rc\n0,0\n')
+    packed(arm,'workload-0.log.gz',b'\x00\xff\n')
+   self.assertEqual([r['bytes']for r in workload_checks(run,'bytes')],[3,3])
  def test_all_linked_catalog_has_an_empty_refusal_table(self):
   # Host reporting control only. Admission and runtime validation belong to
   # the collector; this isolates the all-success CSV branch it returned.

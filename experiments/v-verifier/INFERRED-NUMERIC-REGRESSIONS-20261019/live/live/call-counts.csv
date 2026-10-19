@@ -1,0 +1,9 @@
+function,version,cpu,calls
+privileged_wrt_inode_uidgid,1,0,0
+privileged_wrt_inode_uidgid,1,1,0
+privileged_wrt_inode_uidgid,1,2,0
+privileged_wrt_inode_uidgid,1,3,0
+capable_wrt_inode_uidgid,1,0,768
+capable_wrt_inode_uidgid,1,1,0
+capable_wrt_inode_uidgid,1,2,0
+capable_wrt_inode_uidgid,1,3,0

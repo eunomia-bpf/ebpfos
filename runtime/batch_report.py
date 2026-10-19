@@ -43,7 +43,30 @@ def throughput(report,offered,prepared,linked,new):
              linked_revalidations_per_hour=linked*3600/seconds,
              new_linked_per_hour=new*3600/seconds,scope=report['scope'])
 
-def report(manifest,prepared,run,out,baseline,previous=()):
+def workload_checks(run,output_format='checks'):
+ if output_format not in ('checks','bytes'):raise ValueError('unknown workload output format')
+ if output_format=='bytes':
+  native_status=list(csv.DictReader(gzip.decompress((run/'native/workload-status.csv.gz').read_bytes()).decode().splitlines()))
+  assert len(native_status)==1 and native_status[0]['rc']=='0'
+  reference=gzip.decompress((run/'native'/('workload-'+native_status[0]['phase']+'.log.gz')).read_bytes())
+ checks=[]
+ for arm in ['native','compiled']:
+  status=list(csv.DictReader(gzip.decompress((run/arm/'workload-status.csv.gz').read_bytes()).decode().splitlines()))
+  total=observations=byte_count=0
+  for phase in status:
+   raw=gzip.decompress((run/arm/('workload-'+phase['phase']+'.log.gz')).read_bytes())
+   if output_format=='bytes':
+    assert phase['rc']=='0'
+    assert raw==reference,arm+': workload bytes differ from native'
+   observations+=len(raw.splitlines());byte_count+=len(raw)
+   if output_format=='checks':
+    body=raw.decode()
+    values=list(csv.reader(line for line in body.splitlines()if line.count(',')==3))
+    assert all(row[3]=='1'for row in values);total+=len(values)
+  checks.append(dict(arm=arm,windows=len(status),checks=total,failures=0,output_format=output_format,observations=observations,bytes=byte_count))
+ return checks
+
+def report(manifest,prepared,run,out,baseline,previous=(),workload_format='checks'):
  out.mkdir(parents=True,exist_ok=True);source=read(manifest);ready=read(prepared)
  # The collector needs the exact prepared catalog, not inferred admissions.
  catalog=out/'catalog.json';catalog.write_text(json.dumps(ready))
@@ -94,15 +117,7 @@ def report(manifest,prepared,run,out,baseline,previous=()):
  timing=run/'guest-throughput.json.gz'
  if timing.exists():
   write(out/'throughput.csv',[throughput(read(timing),len(source),sum(r['status']=='emitted'for r in ready),len(linked),len(new))])
- checks=[]
- for arm in ['native','compiled']:
-  status=list(csv.DictReader(gzip.decompress((run/arm/'workload-status.csv.gz').read_bytes()).decode().splitlines()))
-  total=0
-  for phase in status:
-   body=gzip.decompress((run/arm/('workload-'+phase['phase']+'.log.gz')).read_bytes()).decode()
-   values=list(csv.reader(line for line in body.splitlines()if line.count(',')==3))
-   assert all(row[3]=='1'for row in values);total+=len(values)
-  checks.append(dict(arm=arm,windows=len(status),checks=total,failures=0))
+ checks=workload_checks(run,workload_format)
  write(out/'workload-checks.csv',checks)
  result=dict(offered=len(source),prepared=sum(r['status']=='emitted'for r in ready),linked=len(linked),refused=sum(counts.values()),new=len(new),union=len(names|linked),checks=sum(r['checks']for r in checks),entry_checks=metrics['entry_byte_checks'])
  print(json.dumps(result));return result
@@ -110,6 +125,8 @@ def report(manifest,prepared,run,out,baseline,previous=()):
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ['manifest','prepared','run','out','baseline']:p.add_argument('--'+name,type=Path,required=True)
- p.add_argument('--previous-linked',type=Path,action='append',default=[]);a=p.parse_args()
- report(a.manifest,a.prepared,a.run,a.out,a.baseline,a.previous_linked)
+ p.add_argument('--previous-linked',type=Path,action='append',default=[])
+ p.add_argument('--workload-format',choices=['checks','bytes'],default='checks',help='checks: four-column assertion rows; bytes: arbitrary native-equal output')
+ a=p.parse_args()
+ report(a.manifest,a.prepared,a.run,a.out,a.baseline,a.previous_linked,a.workload_format)
 if __name__=='__main__':main()

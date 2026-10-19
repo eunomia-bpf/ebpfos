@@ -1,0 +1,15 @@
+role,path,sha256
+measured-source,tools/componentizer/idioms/address_value_arguments.h,8c05708f46bb066f710bd417f0d80e63d8711890ce3e664cad1cb67a2249c11a
+measured-source,tools/componentizer/idioms/test_inferred_numeric_arguments.py,9e1ace10e2c6e7c5db7dc786a02329211fb5246862f7838a86a6a54a1cb80f9c
+measured-source,runtime/batch_report.py,1a0f7b5022233148247e8ea9de298e6e63ea7f3994e869e6628b58448b3d2ff5
+measured-source,runtime/test_batch_report.py,3a089ab36908916dc53efc78132a246d97249fea369eb8c2b182702d7e88703c
+binary-or-borrowed-input,/workspaces/repository/.build/v-nominal-regression-20261019/arg-packets.so,4e60aa71c79a4635526e163bfef661fa2590fca947799a366558332950579b19
+binary-or-borrowed-input,/workspaces/repository/.build/v-nominal-regression-20261019/types.so,523c45a015eabd4aeb37218e7cbc2a236294173eeb8ce6be6f0d4a55ac8ab886
+binary-or-borrowed-input,/workspaces/repository/.build/v-nominal-regression-20261019/entry-abi,1888524522cc406c150a0f823c18ddd2f7ca5704f2c046cc81ee083c72f104fb
+binary-or-borrowed-input,/workspaces/repository/.build/v-nominal-regression-20261019/register-entry-tested,f48936b993bf22ebdb9570248ee061e50c6e1489dfdac43a872039364af560af
+binary-or-borrowed-input,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261019T194106Z/driver,890f81cf885153ba4b1fbae1ae8ee8316841819d6d603cccde64b0222d73e882
+binary-or-borrowed-input,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261019T194106Z/bpf-codegen,c85eb15966a1710b4d6f1273e61b58251d3d792d121e79305c2a5420ecdc63d2
+binary-or-borrowed-input,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261019T194106Z/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+binary-or-borrowed-input,/workspaces/repository/.build/rt-signature-20261019-01/scheduler-load,f97fd0653d74f42fb05e5102c9d00eac2c4d461bc7095792b4ce69347a6c3f57
+binary-or-borrowed-input,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+binary-or-borrowed-input,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
