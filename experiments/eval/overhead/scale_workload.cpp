@@ -18,6 +18,8 @@
 #include <signal.h>
 #include <termios.h>
 #include <linux/perf_event.h>
+#include <linux/bpf.h>
+#include <vector>
 
 static int waited(pid_t p) {
  int status = 0; pid_t r;
@@ -160,7 +162,44 @@ static int controls() {
   fd = open("/dev/kmsg", O_RDONLY | O_NONBLOCK);
   if (fd < 0 || lseek(fd, 0, SEEK_END) < 0 || close(fd)) return 1;
  }
- printf("controls 128 unchanged pipe-max-size writes (%u), readbacks and kernel-log end seeks checked\n", value); return 0;
+ const char *online="/sys/devices/system/cpu/cpu3/online";
+ struct stat original{}, actual{};
+ if(stat(online,&original)) return 1;
+ for(unsigned i=0;i<128;++i)
+  if(chmod(online,original.st_mode&07777) || stat(online,&actual) ||
+     (actual.st_mode&07777)!=(original.st_mode&07777) ||
+     actual.st_uid!=original.st_uid || actual.st_gid!=original.st_gid) return 1;
+ printf("controls 128 unchanged pipe-max-size writes (%u), readbacks and kernel-log end seeks checked\n", value);
+ puts("sysfs 128 same-mode changes; mode, uid and gid checked"); return 0;
+}
+static int percpu() {
+ long cpus = sysconf(_SC_NPROCESSORS_CONF);
+ if (cpus <= 0 || cpus > 4096) return 1;
+ constexpr unsigned bytes = 16384, entries = 16, maps = 8, rounds = 4;
+ std::vector<unsigned char> expected(bytes*cpus), actual(expected.size());
+ for (unsigned round=0; round<rounds; ++round) {
+  int fds[maps]; for (auto &fd : fds) fd=-1;
+  int errors=0;
+  for (unsigned m=0; m<maps && !errors; ++m) {
+   union bpf_attr attr{}; attr.map_type=BPF_MAP_TYPE_PERCPU_ARRAY;
+   attr.key_size=sizeof(unsigned); attr.value_size=bytes; attr.max_entries=entries;
+   fds[m]=syscall(SYS_bpf,BPF_MAP_CREATE,&attr,sizeof(attr));
+   if(fds[m]<0) { errors=1; break; }
+   for(unsigned key=0; key<entries && !errors; ++key) {
+    for(long cpu=0;cpu<cpus;++cpu)
+     memset(expected.data()+cpu*bytes,(round*31+m*17+key*7+cpu)&255,bytes);
+    attr={}; attr.map_fd=fds[m]; attr.key=(uintptr_t)&key;
+    attr.value=(uintptr_t)expected.data(); attr.flags=BPF_ANY;
+    if(syscall(SYS_bpf,BPF_MAP_UPDATE_ELEM,&attr,sizeof(attr))) { errors=1; break; }
+    memset(actual.data(),0,actual.size()); attr.value=(uintptr_t)actual.data();
+    if(syscall(SYS_bpf,BPF_MAP_LOOKUP_ELEM,&attr,sizeof(attr)) || actual!=expected) errors=1;
+   }
+  }
+  for(unsigned m=maps;m>0;--m) if(fds[m-1]>=0 && close(fds[m-1])) errors=1;
+  if(errors) return 1;
+ }
+ printf("percpu 32 maps, 512 elements, %ld possible CPUs; every 16384-byte value checked\n",cpus);
+ return 0;
 }
 int main(int argc, char **argv) {
  if (argc != 2) return 2;
@@ -172,5 +211,6 @@ int main(int argc, char **argv) {
  if (!strcmp(argv[1], "devices")) return devices();
  if (!strcmp(argv[1], "perf")) return perf();
  if (!strcmp(argv[1], "controls")) return controls();
+ if (!strcmp(argv[1], "percpu")) return percpu();
  return 2;
 }

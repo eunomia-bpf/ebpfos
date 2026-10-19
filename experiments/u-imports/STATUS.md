@@ -1,6 +1,8 @@
 # U — generic effect compiler rules
 
 
+[RQ2 per-CPU offsets](../eval/overhead/scale-percpu/analysis.md):8 KVM boots/24 checked map workloads,6127 samples/zero observer recursion loss,520 common classes for pcpu_block_update;union186/266 common,191 sampled,205 active,80 unpriced. Actual root64→97 instructions;30/30ns rounded medians do not establish zero ordinary overhead. Main comparisons52 boots/972 windows. Source annotations+0.
+
 [RQ2 helper diagnostic](../eval/overhead/scale-arrivals-boundary/analysis.md):4 KVM boots/96 checked windows,24 actual parent/helper records,zero observer recursion loss. Root-specific summaries retain real formatter/cancellation work and unexplained delays;no binding-only price. Main comparisons44 boots/948 windows,coverage185/266. Source annotations+0.
 
 [RQ2 new retained bodies](../eval/overhead/scale-arrivals/analysis.md):29 newly available WK bodies,23 emitted/active/restored,19 new common-class prices. Eight KVM boots/192 matching workload windows,54347 call samples/zero observer recursion loss;96 native/JIT roots inspected. Union185/266 common,191 sampled,205 active across separate protocols;81 unpriced. Main comparisons40 boots/852 passing windows;pilots/refusals separate. Source annotations+0.

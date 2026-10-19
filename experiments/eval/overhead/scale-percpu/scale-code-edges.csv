@@ -1,0 +1,5 @@
+function,repeat,arm,form,address,instruction,target,native_boundary,loop_check,outlined_loop_group
+pcpu_block_update,repeat-00,compiled-observed,compiled,0xffffffffa000010a,jmp    0xffffffffa000019d,0xffffffffa000019d,0,0,0
+pcpu_block_update,repeat-00,compiled-plain,compiled,0xffffffffa0000106,jmp    0xffffffffa0000199,0xffffffffa0000199,0,0,0
+pcpu_block_update,repeat-01,compiled-observed,compiled,0xffffffffa000010e,jmp    0xffffffffa00001a1,0xffffffffa00001a1,0,0,0
+pcpu_block_update,repeat-01,compiled-plain,compiled,0xffffffffa000010a,jmp    0xffffffffa000019d,0xffffffffa000019d,0,0,0

@@ -1,6 +1,6 @@
 # RQ2: call costs across the witnessed functions
 
-**Current coverage: 185/266 functions have common sampled input classes,
+**Current coverage: 186/266 functions have common sampled input classes,
 and 191 have completed compiled-call samples. RQ2 remains incomplete.**
 [All 266 names and the observation protocols](scale-coverage.csv),
 [coverage counts](scale-coverage-summary.csv). Prices from different observation
@@ -9,6 +9,15 @@ headline. The earlier 145 use scalar/NULL-state classes. The additional 21
 use actual syscall words and checked fixed user-page contents; arbitrary mutable
 kernel objects remain unmatched. These descriptive body/callee spans do not
 establish a causal compiler tax for every source input.
+
+The [larger per-CPU allocation workload](scale-percpu/analysis.md) adds a
+comparison for pcpu_block_update on 520 common offset classes. Eight KVM boots
+pass 24 windows, retain 6,127 samples and restore the binding. The whole-job
+rankings reverse, and rounded body medians 30/30 ns do not establish zero cost.
+The union becomes 186 common/191 sampled/205 active, leaving 80 unpriced
+(61 inactive, 14 without completed samples, five without common unsuspended
+classes). Main comparison/diagnostic totals are 52 boots/972 checked windows;
+pilots/admissions/refusals stay separate. No source annotation is added.
 
 The [two-root call-tree diagnostic](scale-arrivals-boundary/analysis.md) adds
 four boots/96 matching windows, taking the main comparison/diagnostic total to

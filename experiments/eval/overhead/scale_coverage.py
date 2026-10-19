@@ -18,12 +18,18 @@ def main():
     p.add_argument('--controls', type=Path)
     p.add_argument('--task', type=Path)
     p.add_argument('--arrivals', type=Path)
+    p.add_argument('--additional', action='append', default=[], metavar='LABEL=DIRECTORY',
+                   help='another observation protocol, with separate price columns')
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args()
     tables = [{r['function']:r for r in read(path/'scale-functions.csv')} for path in [a.primary,a.supplement]]
     controls = {r['function']:r for r in read(a.controls/'scale-functions.csv')} if a.controls else {}
     tasks = {r['function']:r for r in read(a.task/'scale-functions.csv')} if a.task else {}
     arrivals = {r['function']:r for r in read(a.arrivals/'scale-functions.csv')} if a.arrivals else {}
+    extra = {}
+    for value in a.additional:
+        label, directory = value.split('=', 1)
+        extra[label] = {r['function']:r for r in read(Path(directory)/'scale-functions.csv')}
     scope = read(HERE/'scale-scope.csv')
     values = []
     for original in scope:
@@ -31,9 +37,10 @@ def main():
         control = controls.get(name,{})
         task = tasks.get(name,{})
         arrival = arrivals.get(name,{})
-        matched = any(int(r.get('matched_classes',0)) > 0 for r in [first,second,control,task,arrival])
-        sampled = any(int(r.get('compiled_retained',0)) > 0 for r in [first,second,control,task,arrival])
-        active = any(r.get('active') == '1' for r in [first,second,control,task,arrival])
+        observations = [first,second,control,task,arrival,*(table.get(name,{}) for table in extra.values())]
+        matched = any(int(r.get('matched_classes',0)) > 0 for r in observations)
+        sampled = any(int(r.get('compiled_retained',0)) > 0 for r in observations)
+        active = any(r.get('active') == '1' for r in observations)
         status = ('common sampled input classes' if matched else 'sampled inputs do not match' if sampled else
                   'active but no completed call sample' if active else 'not active in these runs')
         values.append(dict(function=name,module=original['module'],status=status,
@@ -47,6 +54,11 @@ def main():
             task_compiled_ns=task.get('compiled_class_median_ns',''),
             arrivals_classes=arrival.get('matched_classes',''),arrivals_native_ns=arrival.get('native_class_median_ns',''),
             arrivals_compiled_ns=arrival.get('compiled_class_median_ns','')))
+        for label,table in extra.items():
+            row = table.get(name,{})
+            values[-1].update({label+'_classes':row.get('matched_classes',''),
+                label+'_native_ns':row.get('native_class_median_ns',''),
+                label+'_compiled_ns':row.get('compiled_class_median_ns','')})
     a.out.mkdir(parents=True,exist_ok=True)
     with (a.out/'scale-coverage.csv').open('w') as stream:
         writer=csv.DictWriter(stream,list(values[0]),lineterminator='\n');writer.writeheader();writer.writerows(values)
