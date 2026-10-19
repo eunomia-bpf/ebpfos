@@ -10,6 +10,11 @@ active. [Historical prices](scale-coverage.csv), [historical counts](scale-cover
 The latest committed ledger adds [eight witnesses](scale-scope-additions.csv),
 three with new body comparisons and five still unpriced. Seventy-five names
 in the current task scope lack a body price.
+[The attribution summary](scale-attribution.md) and [58 repeat/code rows](scale-attribution.csv)
+put the largest differences beside actual checks, calls, loop state and code
+growth, with separate protocol/compiler versions and explicit causal limits.
+[Recorded stops and observation gaps](scale-current-stops.csv) cover every one
+of the 75 remaining names, retaining source and protocol distinctions.
 Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.

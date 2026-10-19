@@ -1,0 +1,70 @@
+# What the largest observed differences contain
+
+[The CSV](scale-attribution.csv) places actual repeat costs beside decoded
+native/JIT instruction counts, checked reads/writes, NULL guards, native calls,
+loop checks and loop-state sizes. It selects up to three largest reported body
+differences within each of fourteen protocols, retaining both repeats and count
+ranges across both actual code copies per form. Smaller protocols retain zero
+or negative differences too. Prices are not combined across workloads, images
+or compiler versions; no faster copy is selected. All 58 rows equal their source
+repeat tables. [Readback](scale-attribution-readback.csv).
+
+Examples show both the additional work and its attribution limits. Times are
+observed native→compiled body medians in ns, including probes and excluding
+the binding jump. Kernel object contents and helper work generally are not matched.
+
+| Function and protocol | Repeat 0 | Repeat 1 | Actual work and limit |
+|---|---:|---:|---|
+| push_rt_tasks, supplement | 50→25,890.5 | 50→6,030 | 11→35 root instructions; one NULL guard and one loop-check site. Both forms call push_rt_task; unequal helper-work mixtures prevent assigning the large ratio to these sites. |
+| need_active_balance, corrected serio | 505→897.5 | 920→1,505 | 70→355 instructions; twelve NULL guards/seven native boundaries, including five per-CPU/runqueue address helpers. No loop-state sites. Scheduler state remains a confounder. |
+| ktime_expiry_to_cycles, timers | 280→410 | 260→240 | 47→201 instructions/two JIT loop checks. The ranking reverses with identical code; no constant timing charge per loop check follows. |
+| proc_tgid_stat, arrivals | 5,120→4,731 | 4,730→6,161 | 4→22 root instructions/four NULL guards and a real formatter callee. Root size excludes that callee's work. |
+| vga_set_palette, witnesses | 2,044,534→2,108,925 | 2,141,185→2,144,884.5 | 39→75 instructions/four checked reads/four NULL guards/ten native boundaries. Port writes and I/O delays dominate these millisecond spans. |
+| no-fault predicate, nofault | 30→30 | 30→30 | 23→39 instructions, including a generated range guard around a CPU-state byte load. No calls or loop state. Rounded equality is not a zero-cost proof. |
+
+Inserted source checks and generated machine checks are different counts. The
+[no-fault code](scale-nofault/analysis.md) has a guarded load despite zero IR
+checked-read/NULL-guard sites. One native byte-load instruction corresponds to
+eleven JIT instructions including address setup and the failure path: ten of
+the net sixteen added static instructions occur around that load. This is a
+structural explanation without an individual timing price. Root counts exclude
+generated callees and are not dynamic instruction or branch frequencies.
+
+Loop counts distinguish inline JIT loop checks from saved state and outlined
+groups. The [earlier code analysis](scale-analysis.md) retains
+pcpu_next_md_free_region's 96-byte context and chacha_permute's 168-byte context,
+with actual generated group calls. Their generated callees are additional code;
+a smaller root does not imply a smaller complete graph. Sparse samples and
+unmeasured trip counts limit timing attribution.
+
+Separate [scheduler call-tree measurements](scale-boundary/scale-boundary-summary.csv)
+find native/compiled parent medians of 130 ns for common one-helper cases,
+with 40–50 ns inside that helper. Repeated helper calls can take tens or hundreds
+of microseconds. This shows why a coarse pointer class cannot establish a
+120–518× code-generation penalty. The
+[formatter/CPU-offline diagnostic](scale-arrivals-boundary/analysis.md) finds large
+delays both inside and outside helpers. Those separate runs do not retroactively
+price each earlier sample; subtracting traced helper intervals does not isolate
+ordinary binding cost.
+
+The source-version columns mark the native-result-width repair and its eight
+affected graphs. Older affected-graph prices remain historical; corrected
+serio/serial profiles give fresh comparisons. No check or verifier limit is
+removed for an ablation. Whole-workload tables retain their separate probe-free
+native runs; these body differences are not a completed eBPF-kernel overhead.
+
+This reads existing real KVM results, with **zero new executions**. Totals stay
+124 boots/2,220 checked windows and 199/274 body comparisons. [The reader](scale_attribution.py)
+and exact source tables are frozen in
+`results/u-overhead-witnesses-20261019/attribution-inputs.zip`, which passes CRC.
+No canonical whole IR, BTF or image is copied. Source annotations added: **0**.
+
+The [remaining-name table](scale-current-stops.csv) retains 313 recorded protocol
+and source outcomes for all 75 names lacking a body price: 64 never activate in
+these runs, seven activate without completed samples and four have no common
+non-suspended class. Two of those four have separate suspended wall comparisons.
+These are recorded outcomes on the existing images, not a new compiler replay
+or an assertion that every earlier diagnostic is the latest compiler failure.
+Missing registered callees, native entry/layout constraints and absent matching
+inputs remain explicit. [The collector](scale_remaining.py) replays byte for byte;
+its exact source tables are `results/u-overhead-witnesses-20261019/remaining-inputs.zip`.
