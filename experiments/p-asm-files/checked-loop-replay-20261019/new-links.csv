@@ -1,0 +1,4 @@
+function,linked,observed
+cpufreq_frequency_table_get_index,1,0
+cpufreq_table_index_unsorted,1,0
+is_rlimit_overlimit,1,0

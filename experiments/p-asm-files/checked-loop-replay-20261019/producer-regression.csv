@@ -1,0 +1,2 @@
+case,before_existing,before_replay,after_existing,after_replay,raw
+optimized groups_search prefix,2,4,2,2,old-producer-replay.json.gz;new-producer-replay.json.gz

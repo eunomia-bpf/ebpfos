@@ -1,0 +1,27 @@
+id,function,source,module,branches,prior
+1321,__get_wchan,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/1321.bc.gz,,2,emit: poison_control
+1463,init_amd_cacheinfo,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/1463.bc.gz,,1,native-boundary: -6
+1464,init_hygon_cacheinfo,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/1464.bc.gz,,1,native-boundary: -6
+2220,io_apic_level_ack_pending,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2220.bc.gz,,1,native-entry: emitted_native_contract_argument_0
+2383,ident_pmd_init,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2383.bc.gz,,1,native-entry: emitted_native_contract_argument_1
+3038,__region_intersects,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/3038.bc.gz,,3,native-entry: emitted_native_contract_argument_0
+4103,is_rlimit_overlimit,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/4103.bc.gz,,1,native-entry: emitted_native_contract_argument_0
+4111,in_group_p,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/4111.bc.gz,,2,emit: nonregister_argument
+4112,in_egroup_p,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/4112.bc.gz,,2,emit: nonregister_argument
+4117,groups_search,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/4117.bc.gz,,2,emit: nonregister_argument
+4444,sched_cpu_wait_empty,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/4444.bc.gz,,1,emit: poison_control
+4470,pick_next_task_fair,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/4470.bc.gz,,2,emit: poison_control
+4562,cpu_idle_poll,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/4562.bc.gz,,1,emit: physical_result_register
+6841,ftrace_lookup_ip,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/6841.bc.gz,,1,replacement_result_not_scalar_or_void
+7501,stat_seq_next,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/7501.bc.gz,,3,replacement_result_not_scalar_or_void
+8605,bpf_find_containing_subprog,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/8605.bc.gz,,1,emit: source_prototype_layout
+9041,tnum_mul,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/9041.bc.gz,,1,emit: native_omits_used_formal
+9364,trie_lookup_elem,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/9364.bc.gz,,2,replacement_result_not_scalar_or_void
+11850,vma_interval_tree_subtree_search,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/11850.bc.gz,,1,emit: no closed roots remain
+13480,iput,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/13480.bc.gz,,2,emit: poison_control
+13898,simple_write_begin,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/13898.bc.gz,,1,emit: native_register_limit
+14196,pipe_clear_nowait,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/14196.bc.gz,,1,emit: logical_argument_layout
+15965,acpi_map_vaddr_lookup,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/15965.bc.gz,,1,native-entry: emitted_native_contract_result
+19189,serio_match_port,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/19189.bc.gz,,1,emit: outer emit rc1; inner command rc0; root cause unresolved
+19995,cpufreq_table_index_unsorted,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/19995.bc.gz,,1,emit: instruction bindings refuse
+19998,cpufreq_frequency_table_get_index,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/19998.bc.gz,,1,emit: outer emit rc1; inner command rc0; root cause unresolved

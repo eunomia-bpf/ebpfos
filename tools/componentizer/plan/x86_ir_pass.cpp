@@ -1332,6 +1332,8 @@ struct Lower : PassInfoMixin<Lower> {
           // Compiler-emitted BPF proof calls already have an instruction ABI.
           // Do not feed the new helper's calls back to the x86 source lifter.
           if (ebpfos::koperationFunction(*call) || ebpfos::protectedCallTarget(*call)) continue;
+          if (!x86Source && !call->getMetadata("ebpfos.asm.mc-refusal") &&
+              ebpfos::CheckedLoopBackedges::operation(*call)) continue;
           if (x86Source && liftPushfPopKoperation(call, assembly, pushf64BtfId)) {
             ++changed; continue;
           }

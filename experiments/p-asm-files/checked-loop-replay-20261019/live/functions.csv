@@ -1,0 +1,5 @@
+function,module,linked,first_target,trace_address,jit_version,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns
+cpufreq_frequency_table_get_index,,1,18446744072098945864,18446744071584702452,1,0,not measured,,
+cpufreq_table_index_unsorted,,1,18446744072098943444,18446744071584701972,1,0,not measured,,
+groups_search,,1,18446744072098941264,18446744071581501044,1,0,not measured,,
+is_rlimit_overlimit,,1,18446744072098939144,18446744071581499956,1,0,not measured,,

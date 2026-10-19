@@ -43,6 +43,15 @@ def main():
  assert (a.out/'again.log').read_text().strip().endswith('total=0 source_proved=2')
  assert texts['after'].split('\n',1)[1]==texts['again'].split('\n',1)[1]
  checks.append(dict(case='idempotent',passed=True))
+ # O2 can merge the empty continuation into the loop header, or merge the
+ # gate with its predecessor. Those existing escapes must not be inserted twice.
+ run('optimized',['opt-18','-passes=default<O2>,verify',a.out/'after.bc','-o',a.out/'optimized.bc'])
+ run('optimized-dis',['llvm-dis-18',a.out/'optimized.bc','-o',a.out/'optimized.ll'])
+ run('optimized-replay',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-checked-loop-backedges,verify','-S',a.out/'optimized.bc','-o',a.out/'optimized-replay.ll'])
+ optimized=(a.out/'optimized.ll').read_text();replayed=(a.out/'optimized-replay.ll').read_text()
+ assert optimized.count('callbr void asm sideeffect')==replayed.count('callbr void asm sideeffect')
+ assert optimized.split('\n',1)[1]==replayed.split('\n',1)[1]
+ checks.append(dict(case='optimized-escape-idempotent',passed=True))
  # An unsigned OR upper test bounds its no-wrap source induction. Without
  # that source promise a wrapping counter must still get an explicit escape.
  for mode,flag in [('rank','nuw'),('wrapping','')]:

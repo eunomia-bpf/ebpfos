@@ -1,0 +1,16 @@
+function,source_branches,terminal_branches,duplicate_branches
+__region_intersects,3,3,0
+ident_pmd_init,1,1,0
+is_rlimit_overlimit,1,1,0
+groups_search,2,2,0
+ftrace_lookup_ip,1,1,0
+stat_seq_next,3,3,0
+tnum_mul,1,1,0
+bpf_find_containing_subprog,1,1,0
+vma_interval_tree_subtree_search,1,1,0
+trie_lookup_elem,2,2,0
+acpi_map_vaddr_lookup,1,1,0
+pipe_clear_nowait,1,1,0
+serio_match_port,1,1,0
+cpufreq_table_index_unsorted,1,1,0
+cpufreq_frequency_table_get_index,1,1,0

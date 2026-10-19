@@ -67,8 +67,7 @@ int main(int argc,char **argv) {
     // Use the producer's existing structural recognizer for stock may_goto.
     // It is a BPF branch, with no native binding. Unknown assembly and any
     // malformed marked descriptor still refuse below.
-    auto *branch=dyn_cast<CallBrInst>(call);
-    if(!marked && branch && ebpfos::CheckedLoopBackedges::guarded(branch->getDefaultDest())){
+    if(!marked && ebpfos::CheckedLoopBackedges::operation(*call)){
      ++loopBranches;continue;
     }
     if(ebpfos::protectedCallTarget(*call)) {

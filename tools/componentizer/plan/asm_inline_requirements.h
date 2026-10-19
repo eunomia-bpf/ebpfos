@@ -5,6 +5,7 @@
 #include "asm_object_assembler.h"
 #include "asm_sections.h"
 #include "koperation_result.h"
+#include "../idioms/checked_loop_backedges.h"
 #include "llvm/IR/InstIterator.h"
 
 namespace asm_lifter {
@@ -135,6 +136,11 @@ struct RequireLoweredInlineAssembly : PassInfoMixin<RequireLoweredInlineAssembly
       auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
       if (!assembly || assembly->getAsmString().empty() || ebpfos::koperationFunction(*call) ||
           ebpfos::protectedCallTarget(*call)) continue;
+      // Retained BPF prefixes already contain the producer's stock escape.
+      // A failed x86 lifting attempt with the same bytes is still source asm.
+      if (Triple(module.getTargetTriple()).isBPF() &&
+          !call->getMetadata("ebpfos.asm.mc-refusal") &&
+          ebpfos::CheckedLoopBackedges::operation(*call)) continue;
       // This is a compiler diagnostic, not a replacement for the instruction
       // or its fault path. Existing KOperation proof bytes remain untouched.
       if (!first) first=call;

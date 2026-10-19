@@ -22,15 +22,26 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
       "1:.byte 0xe5,0,1,0; .long 0\n"
       ".byte 0x05,0,1,0; .long 0\n"
       ".byte 0x06,0,0,0; .long (${0:l} - 1b - 24) / 8";
-  static bool guarded(llvm::BasicBlock *latch) {
+  // Optimization may merge the empty continuation into a populated header.
+  // Recognizing the emitted instruction ABI does not require that old CFG.
+  static bool operation(const llvm::CallBase &call) {
     using namespace llvm;
+    auto *branch=dyn_cast<CallBrInst>(&call);
+    auto *code=branch ? dyn_cast<InlineAsm>(branch->getCalledOperand()) : nullptr;
+    return code && code->getAsmString()==assembly &&
+        code->getConstraintString()=="!i" && code->hasSideEffects() &&
+        code->getDialect()==InlineAsm::AD_ATT && !code->canThrow() &&
+        !call.arg_size() && call.getType()->isVoidTy() &&
+        !call.getNumOperandBundles() && branch->getNumIndirectDests()==1;
+  }
+  static bool guarded(llvm::BasicBlock *latch,llvm::BasicBlock *header) {
+    using namespace llvm;
+    if (auto *branch=dyn_cast<CallBrInst>(latch->getTerminator()))
+      if (operation(*branch) && branch->getDefaultDest()==header) return true;
     if(latch->size()!=1)return false;
     auto *gate=latch->getSinglePredecessor();
     auto *branch=gate ? dyn_cast<CallBrInst>(gate->getTerminator()) : nullptr;
-    auto *operation=branch ? dyn_cast<InlineAsm>(branch->getCalledOperand()) : nullptr;
-    return operation && operation->getAsmString()==assembly &&
-        operation->getConstraintString()=="!i" && operation->hasSideEffects() &&
-        branch->getDefaultDest()==latch && branch->getNumIndirectDests()==1;
+    return branch && operation(*branch) && branch->getDefaultDest()==latch;
   }
   // A source unsigned upper test on an OR also bounds each operand.
   // Keep an existing no-wrap induction whole when SCEV cannot recover that
@@ -81,7 +92,7 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
         }
         SmallVector<BasicBlock *,4> latches;loop->getLoopLatches(latches);
         for(BasicBlock *latch:latches)
-          if(!guarded(latch))edges.push_back({latch,loop->getHeader()});
+          if(!guarded(latch,loop->getHeader()))edges.push_back({latch,loop->getHeader()});
       }
       if(edges.empty())continue;
       const char *path=std::getenv("EBPFOS_TYPE_BTF");

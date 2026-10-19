@@ -1,0 +1,5 @@
+attempt,result,KVM
+initial recognizer source-x86 negative,failed host negative;not published,0
+pre-optimization CFG recognizer,26 first stops retained;0 compile;no KVM verifier load,0
+failed-x86 prefix retry negative,failed host negative;not published,0
+final 26-source shared pipeline,15 compile;14 own/complete admit;shared named switch,3
