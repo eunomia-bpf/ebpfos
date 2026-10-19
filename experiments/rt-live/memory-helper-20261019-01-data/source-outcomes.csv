@@ -1,0 +1,12 @@
+phase,function,compiled,stage,verifier_attempted,admitted,entry_status,reason,load_instructions
+source,__vm_munmap,False,source-intake,False,False,native,extractor does not support --direct-call-closure,0
+source,vm_munmap,False,source-intake,False,False,native,extractor does not support --direct-call-closure,0
+source,__x64_sys_munmap,False,source-intake,False,False,native,extractor does not support --direct-call-closure,0
+source-current,__vm_munmap,False,kernel-globals,False,False,native,current_task: live allocation is not bound to kernel storage,0
+source-current,vm_munmap,True,ready,True,True,emitted,,11
+source-current,__x64_sys_munmap,True,ready,True,True,emitted,,14
+locking-source,__x64_sys_mmap,True,ready,True,True,emitted,,25
+locking-source,__x64_sys_munmap,True,ready,True,True,emitted,,14
+locking-source,__vm_munmap,False,kernel-globals,False,False,native,current_task: live allocation is not bound to kernel storage,0
+locking-source,vm_munmap,True,ready,True,True,emitted,,11
+locking-eager,__x64_sys_mmap,True,ready,True,True,emitted,,30

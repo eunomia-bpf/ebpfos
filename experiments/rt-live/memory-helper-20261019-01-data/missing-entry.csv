@@ -1,0 +1,7 @@
+command,applied,candidate,errno,function,reason,stage
+0,False,0,-125,__x64_sys_mmap,component_incomplete,current_image_verified
+0,False,1,-125,__x64_sys_munmap,component_incomplete,current_image_verified
+0,False,,-2,vm_munmap,missing_native_entry,cold_link
+1,False,2,-125,__x64_sys_mmap,component_incomplete,current_image_verified
+1,False,3,-125,__x64_sys_munmap,component_incomplete,current_image_verified
+1,False,,-2,vm_munmap,missing_native_entry,cold_link

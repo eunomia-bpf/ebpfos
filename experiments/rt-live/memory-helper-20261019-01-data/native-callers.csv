@@ -1,0 +1,6 @@
+caller,target,instruction
+vm_munmap,__vm_munmap,ffffffff81206deb: e9 d0 2a 00 00       	jmp	0xffffffff812098c0 <__vm_munmap>
+__x64_sys_munmap,__vm_munmap,ffffffff812081d6: e8 e5 16 00 00       	callq	0xffffffff812098c0 <__vm_munmap>
+x64_sys_call,__vm_munmap,ffffffff81210f99: e8 22 89 ff ff       	callq	0xffffffff812098c0 <__vm_munmap>
+load_elf_binary,__vm_munmap,ffffffff8147d852: e8 69 c0 d8 ff       	callq	0xffffffff812098c0 <__vm_munmap>
+elf_load,__vm_munmap,ffffffff8147e206: e8 b5 b6 d8 ff       	callq	0xffffffff812098c0 <__vm_munmap>

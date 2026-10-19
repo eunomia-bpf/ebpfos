@@ -3361,3 +3361,13 @@ keeps a stale-image-ID refusal and its unchanged empty selection alongside the
 successful whole-catalogue run. Source-derived objects must be rebuilt for a
 changed image when their compiled call IDs/extern classification require it;
 the live loader's refusal remains authoritative.
+
+The current `scope:"task"` substrate routes actual syscall-table exports. It
+does not supply per-task routing for arbitrary internal Linux functions. In
+the [writable memory-component run](../rt-live/memory-helper-20261019-01-analysis.md),
+vm_munmap has an ELF body and a found BTF FUNC,but task-view cold preparation
+returns ENOENT because it is not a syscall-table entry. The three-name
+require_all request refuses without partially publishing either valid syscall
+export. Global function linking has a different entry mechanism;this task
+refusal must not be counted as absent-body or linked-caller coverage. The
+accepted two-export component keeps require_all and uses this same interface.

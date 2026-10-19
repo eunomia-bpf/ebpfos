@@ -1,0 +1,10 @@
+phase,arm,image_sha256,receipt
+source-current,source,,source-current/verify/kvm/named-source-list.serial.gz
+locking-source,source,,locking-source/verify/kvm/named-source-list.serial.gz
+locking-eager,source,,locking-eager/verify/kvm/named-source-list.serial.gz
+failed-locking,native,512afa4a3379da2035b6012aaa76c3a1e0b6529b956d6a96bfa6a8e7e6eacf96,failed-locking/native-command.json.gz
+failed-locking,compiled,512afa4a3379da2035b6012aaa76c3a1e0b6529b956d6a96bfa6a8e7e6eacf96,failed-locking/compiled-command.json.gz
+missing-entry,native,3384ad26e22e7534c2a82ebe4d516aabd9c7bf94fc906fe6de7020d593aa9e40,missing-entry/native-command.json.gz
+missing-entry,compiled,3384ad26e22e7534c2a82ebe4d516aabd9c7bf94fc906fe6de7020d593aa9e40,missing-entry/compiled-command.json.gz
+final,native,3384ad26e22e7534c2a82ebe4d516aabd9c7bf94fc906fe6de7020d593aa9e40,final/native-command.json.gz
+final,compiled,3384ad26e22e7534c2a82ebe4d516aabd9c7bf94fc906fe6de7020d593aa9e40,final/compiled-command.json.gz

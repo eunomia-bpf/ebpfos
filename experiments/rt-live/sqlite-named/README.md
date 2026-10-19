@@ -150,3 +150,14 @@ repair preserves a deliberately reused address and the native neighboring
 aliases. The native baseline executes the same Linux resource-limit failure
 and ordinary cleanup. This changes only the isolated guest's resource limit;
 no verifier limit or kernel code changes.
+
+The writable planner and crash extractor accept `--memory-unmap`. They check
+zero-length/unaligned unmap rejection and retained neighbors around a real
+middle-page hole under each selected whole-component trial. Both original/eager
+catalogues derive all their names through the shared catalogue reader. The
+crash report attributes each selected function to each actual CLI child,so a
+two-export component is not reduced to a one-function count. The
+[writable two-export result](../memory-helper-20261019-01-analysis.md) uses
+`--crash-writer --effect-trials --inverse-failures --memory-unmap`;normal
+execution is `python3 tools/rt.py run --plan PLAN --work BUILD --out RUN
+--guest-jobs 2`. Runtime views retain their documented syscall-entry scope.

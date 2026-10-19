@@ -1,0 +1,2 @@
+total_KVM_boots,accepted_workload_boots,failed_prerequisite_boots,refused_component_boots,source_admission_boots,host_intake_failures,all_selected_exports_observed,full_mutable_writer_replacement,new_timing_study
+9,2,2,2,3,1,True,False,False

@@ -1,0 +1,3 @@
+arm,launch_rc,workload_status,reason
+native,4,4,FILE_LOCKING disabled; SQLite initial read locked
+compiled,0,1024,exec refused; producer restores native/history0

@@ -11,10 +11,12 @@
 #include "cli_process.h"
 #include "effect_trials.h"
 #include "inverse_trials.h"
+#include "memory_unmap.h"
 #define ROUNDS 4
 static int crash_writer;
 static int effect_trials;
 static int inverse_failures;
+static int memory_unmap;
 struct channels {int command[2],reply[2];};
 static int byte(int fd,char *value,int sending){
  ssize_t n;do{n=sending?write(fd,value,1):read(fd,value,1);}while(n<0&&errno==EINTR);return n!=1;
@@ -60,6 +62,7 @@ static int worker(unsigned group,int fd,struct channels channels[2],int compiled
  fprintf(waits,"group,round,child_pid,syscall\n");
  FILE *effects=NULL;if(effect_trials){snprintf(path,sizeof(path),"/output/effects-%u.csv",group);effects=fopen(path,"w");if(!effects)return 16;fprintf(effects,"group,round,check,exercised,rc,expected,errors\n");}
  FILE *inverse=NULL;if(inverse_failures){snprintf(path,sizeof(path),"/output/inverse-%u.csv",group);inverse=fopen(path,"w");if(!inverse)return 16;fprintf(inverse,"group,check,exercised,rc,expected,remaining,active,published,errors\n");}
+ FILE *unmap=NULL;if(memory_unmap){snprintf(path,sizeof(path),"/output/unmap-%u.csv",group);unmap=fopen(path,"w");if(!unmap)return 16;fprintf(unmap,"group,version,check,errors\n");}
 #define CHECK(name,expression) do{int bad=(expression)!=0;errors+=bad;fprintf(out,"%u,%u,%s,%d,%d,%d,%u,%d\n",group,round,name,getpid(),getpgrp(),cli.pid,compiled?selected:0,bad);fflush(out);if(bad)return 30;}while(0)
  CHECK("initial-alias",alias_check(fd,a,b));char response='R';if(byte(channels[group].reply[1],&response,1)||child_id(channels[group].reply[1],&cli.pid,1))return 17;
  for(;;){char command;if(byte(channels[group].command[0],&command,0))return 18;char sql[1024],expected[128];
@@ -86,6 +89,7 @@ static int worker(unsigned group,int fd,struct channels channels[2],int compiled
    int old=compiled?views.owner.current:-1;
    CHECK("trial-while-writers-live",compiled?rt_cooperative_begin(&views,3-selected):0);
    void *trial=mmap(NULL,4096,PROT_READ,MAP_SHARED,fd,0);CHECK("trial-existing-inode",trial==MAP_FAILED||memcmp(trial,a,4096));
+   if(memory_unmap){int bad=memory_unmap_checks(unmap,group,compiled?3-selected:0,fd,a);fflush(unmap);CHECK("trial-unmap-state",bad);}
    CHECK("rollback-while-writers-live",compiled?(rt_cooperative_finish(&views,0)||views.owner.current!=old):0);
    CHECK("trial-alias-release",munmap(trial,4096));
    if(effect_trials)CHECK("resource-journal-trial",resource_trial(group,round,fd,a,&views,selected,compiled,effects));
@@ -105,7 +109,7 @@ static int worker(unsigned group,int fd,struct channels channels[2],int compiled
    CHECK("owner-native",select_view(&views,0,compiled));CHECK("owner-close",compiled?rt_cooperative_close(&views):0);
    CHECK("selected-child-after-owner-close",send_sql(&cli,"SELECT sum(v) FROM counters;\n")||line(&cli,crash_writer?"18\n":"16\n"));
    CHECK("final-aliases",alias_check(fd,a,b));CHECK("child-drain",cli_end(&cli));
-   CHECK("alias-drain",munmap(a,4096)||munmap(b,4096));close(fd);fclose(out);fclose(waits);if(effects)fclose(effects);if(inverse)fclose(inverse);response='D';byte(channels[group].reply[1],&response,1);return errors;
+   CHECK("alias-drain",munmap(a,4096)||munmap(b,4096));close(fd);fclose(out);fclose(waits);if(effects)fclose(effects);if(inverse)fclose(inverse);if(unmap)fclose(unmap);response='D';byte(channels[group].reply[1],&response,1);return errors;
   default:return 19;
   }
   response='D';if(byte(channels[group].reply[1],&response,1))return 20;
@@ -114,7 +118,7 @@ static int worker(unsigned group,int fd,struct channels channels[2],int compiled
 }
 static int request(struct channels *channel,char op){char answer;return byte(channel->command[1],&op,1)||byte(channel->reply[0],&answer,0)||answer!='D';}
 int main(int argc,char **argv){
- for(int i=1;i<argc;++i){if(!strcmp(argv[i],"--crash-writer"))crash_writer=1;else if(!strcmp(argv[i],"--effect-trials"))effect_trials=1;else if(!strcmp(argv[i],"--inverse-failures"))inverse_failures=1;else return 1;}
+ for(int i=1;i<argc;++i){if(!strcmp(argv[i],"--crash-writer"))crash_writer=1;else if(!strcmp(argv[i],"--effect-trials"))effect_trials=1;else if(!strcmp(argv[i],"--inverse-failures"))inverse_failures=1;else if(!strcmp(argv[i],"--memory-unmap"))memory_unmap=1;else return 1;}
  int fd=open("/shared.db",O_RDWR|O_CLOEXEC);if(fd<0)return 1;
  struct channels channels[2];pid_t owners[2],children[2];for(unsigned g=0;g<2;++g)if(pipe2(channels[g].command,O_CLOEXEC)||pipe2(channels[g].reply,O_CLOEXEC))return 2;
  int compiled=getenv("RT_WORKLOAD_VIEW_FDS")!=NULL;

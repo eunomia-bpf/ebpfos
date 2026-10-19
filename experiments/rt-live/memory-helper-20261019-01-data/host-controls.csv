@@ -1,0 +1,4 @@
+check,cases,equal,new_KVM
+final attribution/ownership suite,30,True,0
+prior single-export inverse CSV readback,26,True,0
+prior two-export read-only CSV readback,26,True,0
