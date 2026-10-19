@@ -90,3 +90,5 @@ The positive packaged per-process policy benefit and capability-retirement
 checks remain in their preceding analyses. This additional real-entry link
 does not establish independent compiled mutable algorithms, joint effect
 rollback or full PoCs5/6 acceptance.
+
+After b0da5edeb reached origin/main, retired1,501 regular files/31,730,008 logical bytes and24 own symlinks from this completed step. CRC/SHA-checked inputs.zip and outputs.zip retain the exact scoped inputs,source snapshots,failed diagnostics and KVM exports. All25 evidence CSVs reproduce byte-for-byte after expanded-original removal,with0 new compiler/KVM calls. The earlier result-class evidence and borrowed images/tools remain unchanged. Both RT build roots stay below3GB. [Retirement/readback](unused-entry-20261019-01-data/retirement.csv). Restore both ZIPs at the repository root with unzip to retain executable and symlink modes;borrowed SDK/image paths are still required for a fresh execution.
