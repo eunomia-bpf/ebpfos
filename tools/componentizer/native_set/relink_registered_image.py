@@ -45,7 +45,7 @@ def capture_storage_declarations(flags, source, output, run):
     destination = plugins / "source.bc"
     environment = {key: value for key, value in os.environ.items()
                    if not key.startswith("EBPFOS_")}
-    run("storage-declarations", [*flags, "-I" + str(output / "native-list"),
+    run("storage-declarations", [flags[0], "-I" + str(output / "native-list"), *flags[1:],
         # This is metadata input only. IPO would delete unused externs after
         # consuming their witnesses, including assembly-defined allocations.
         "-O0", "-fno-lto", "-emit-llvm", "-fno-eliminate-unused-debug-types",

@@ -1,0 +1,177 @@
+id,function,group
+4699,__dl_server_attach_root,scheduler control
+4316,__resched_curr,scheduler control
+4503,__sched_balance_update_blocked_averages,scheduler control
+4718,__x64_sys_nice,scheduler control
+4717,can_nice,scheduler control
+4508,detach_task,scheduler control
+4702,dl_add_task_root_domain,scheduler control
+4713,dl_bw_manage,scheduler control
+4546,dl_rq_change_utilization,scheduler control
+4698,dl_server_apply_params,scheduler control
+4694,dl_server_start,scheduler control
+4693,dl_server_update,scheduler control
+4692,dl_server_update_idle,scheduler control
+4443,dump_cpu_task,scheduler control
+4377,dup_user_cpus_ptr,scheduler control
+4336,finish_task_switch,scheduler control
+4851,get_next_freq,scheduler control
+4809,housekeeping_any_cpu,scheduler control
+4927,housekeeping_update,scheduler control
+4643,migrate_task_rq_dl,scheduler control
+4465,put_prev_task_fair,scheduler control
+4935,put_prev_task_stop,scheduler control
+4544,sched_dl_overflow,scheduler control
+4917,sched_init_domains,scheduler control
+4466,set_next_task_fair,scheduler control
+4852,sugov_kthread_stop,scheduler control
+4476,switched_from_fair,scheduler control
+4665,task_non_contending,scheduler control
+4328,task_rq_unlock,scheduler control
+4543,task_rq_unlock.4934,scheduler control
+4472,task_tick_fair,scheduler control
+4688,thread_group_cputime_adjusted,scheduler control
+4518,update_curr_common,scheduler control
+4655,update_curr_dl,scheduler control
+4604,update_curr_rt,scheduler control
+2480,___p4d_free_tlb,automatic native scalar storage
+2478,___pmd_free_tlb,automatic native scalar storage
+2479,___pud_free_tlb,automatic native scalar storage
+2395,__kernel_physical_mapping_init,automatic native scalar storage
+11969,__p4d_alloc,automatic native scalar storage
+12545,__page_frag_alloc_align,automatic native scalar storage
+11971,__pmd_alloc,automatic native scalar storage
+12016,__pte_alloc_kernel,automatic native scalar storage
+11970,__pud_alloc,automatic native scalar storage
+10707,__rb_free_aux,automatic native scalar storage
+12680,__rcu_free_sheaf_prepare,automatic native scalar storage
+2557,alloc_pmd_page,automatic native scalar storage
+2562,alloc_pte_page,automatic native scalar storage
+11635,arch_setup_zero_pages,automatic native scalar storage
+12656,build_detached_freelist,automatic native scalar storage
+2352,early_alloc_pgt_buf,automatic native scalar storage
+12011,follow_pfnmap_start,automatic native scalar storage
+12669,free_deferred_objects,automatic native scalar storage
+12482,free_pages,automatic native scalar storage
+3047,free_resource,automatic native scalar storage
+15223,iov_iter_extract_kvec_pages,automatic native scalar storage
+12635,kfree,automatic native scalar storage
+12667,kfree_nolock,automatic native scalar storage
+12657,kmem_cache_free,automatic native scalar storage
+12632,krealloc_node_align_noprof,automatic native scalar storage
+12694,kvfree_rcu_cb,automatic native scalar storage
+12486,make_alloc_exact,automatic native scalar storage
+12559,memblock_free,automatic native scalar storage
+12543,page_frag_cache_drain,automatic native scalar storage
+12542,page_frag_free,automatic native scalar storage
+11718,per_cpu_ptr_to_phys,automatic native scalar storage
+10721,perf_mmap_to_page,automatic native scalar storage
+2482,pgd_alloc,automatic native scalar storage
+2483,pgd_free,automatic native scalar storage
+2396,phys_p4d_init,automatic native scalar storage
+2398,phys_pmd_init,automatic native scalar storage
+2397,phys_pud_init,automatic native scalar storage
+2497,pud_free_pmd_page,automatic native scalar storage
+10718,rb_alloc,automatic native scalar storage
+10717,rb_alloc_aux,automatic native scalar storage
+10720,rb_free,automatic native scalar storage
+7081,ring_buffer_free_read_page,automatic native scalar storage
+12721,sparse_buffer_alloc,automatic native scalar storage
+2561,try_to_free_pmd_page,automatic native scalar storage
+2473,valid_phys_addr_range,automatic native scalar storage
+12739,vmemmap_pgd_populate,automatic native scalar storage
+2555,__cpa_process_fault,automatic native scalar storage
+718,__early_make_pgtable,automatic native scalar storage
+2528,__get_current_cr3_fast,automatic native scalar storage
+2391,__init_extra_mapping,automatic native scalar storage
+2293,__initstub__kmod_uprobes__436_908_arch_uprobes_init7,automatic native scalar storage
+7132,__rb_map_vma,automatic native scalar storage
+1191,__text_poke,automatic native scalar storage
+2560,__unmap_pmd_range,automatic native scalar storage
+2504,__virt_addr_valid,automatic native scalar storage
+1854,acpi_mp_setup_reset,automatic native scalar storage
+11728,bpf_get_kmem_cache,automatic native scalar storage
+9909,btf_sysfs_vmlinux_mmap,automatic native scalar storage
+496,bts_buffer_setup_aux,automatic native scalar storage
+527,ds_update_cea,automatic native scalar storage
+1000,early_reserve_memory,automatic native scalar storage
+2375,ident_p4d_init,automatic native scalar storage
+2376,ident_pud_init,automatic native scalar storage
+816,idt_setup_apic_and_irq_gates,automatic native scalar storage
+531,init_arch_pebs_on_cpu,automatic native scalar storage
+2517,initialize_tlbstate_and_flush,automatic native scalar storage
+2374,kernel_ident_mapping_init,automatic native scalar storage
+12634,ksize,automatic native scalar storage
+153,map_vsyscall,automatic native scalar storage
+12157,move_pgt_entry,automatic native scalar storage
+10416,perf_prepare_sample,automatic native scalar storage
+11968,pmd_install,automatic native scalar storage
+11891,pmd_lock,automatic native scalar storage
+656,pt_buffer_setup_aux,automatic native scalar storage
+670,pt_config_buffer,automatic native scalar storage
+1005,reserve_brk,automatic native scalar storage
+2565,set_memory_uc,automatic native scalar storage
+2570,set_memory_wc,automatic native scalar storage
+717,set_real_mode_permissions,automatic native scalar storage
+1002,setup_kernel_resources,automatic native scalar storage
+716,setup_real_mode,automatic native scalar storage
+15300,setup_sgl_buf,automatic native scalar storage
+15176,sg_init_one,automatic native scalar storage
+11868,shadow_lru_isolate,automatic native scalar storage
+12728,sparse_buffer_fini,automatic native scalar storage
+12727,sparse_buffer_init,automatic native scalar storage
+2506,switch_mm_irqs_off,automatic native scalar storage
+662,topa_insert_table,automatic native scalar storage
+7229,tracing_buffers_splice_read,automatic native scalar storage
+8517,unpin_uptr_kaddr,automatic native scalar storage
+129,vdso_fault,automatic native scalar storage
+12738,vmemmap_p4d_populate,automatic native scalar storage
+12736,vmemmap_pmd_populate,automatic native scalar storage
+12735,vmemmap_pte_populate,automatic native scalar storage
+12737,vmemmap_pud_populate,automatic native scalar storage
+2409,vmemmap_set_pmd,automatic native scalar storage
+15491,vvar_fault,automatic native scalar storage
+721,x86_64_start_kernel,automatic native scalar storage
+443,__icl_update_topdown_event,prior complete admission
+11528,__mod_zone_page_state,hub control
+3929,__ns_common_init,prior complete admission
+5301,_prb_read_valid,hub control
+1796,acpi_unmap_cpu,prior complete admission
+2916,boot_cpu_hotplug_init,prior complete admission
+2915,boot_cpu_init,prior complete admission
+10141,bpf_ebpfos_effect_cpu_feature,prior complete admission
+1452,cache_ap_offline,prior complete admission
+10693,cpu_clock_event_update,prior complete admission
+2861,cpuhp_kick_ap,prior complete admission
+1267,detect_art,prior complete admission
+16296,ec_parse_io_ports,prior complete admission
+2257,ftrace_call_replace,prior complete admission
+565,intel_perf_event_update_pmc,prior complete admission
+601,intel_pmu_lbr_init_core,prior complete admission
+6419,ktime_get_coarse_ts64,prior complete admission
+331,msr_event_init,prior complete admission
+2904,notify_cpu_starting,prior complete admission
+6466,ntp_adjtimex,prior complete admission
+6460,ntp_clear,prior complete admission
+11697,pcpu_chunk_refresh_hint,hub control
+11698,pcpu_next_md_free_region,prior complete admission
+10402,perf_swevent_event,prior complete admission
+2350,pgprot2cachemode,prior complete admission
+13094,put_pipe_info,prior complete admission
+1787,release_evntsel_nmi,prior complete admission
+1786,release_perfctr_nmi,prior complete admission
+1785,reserve_evntsel_nmi,prior complete admission
+1784,reserve_perfctr_nmi,prior complete admission
+13344,select_collect2,prior complete admission
+2913,set_cpu_online,prior complete admission
+2914,set_cpu_possible,prior complete admission
+10681,task_clock_event_update,prior complete admission
+15764,task_current_syscall,prior complete admission
+6596,tick_check_replacement,prior complete admission
+1682,topology_hotunplug_apic,prior complete admission
+17819,tty_encode_baud_rate,prior complete admission
+2370,update_cache_mode_entry,prior complete admission
+11871,workingset_eviction,prior complete admission
+11872,workingset_test_recent,prior complete admission
+1843,x86_default_set_root_pointer,prior complete admission
+2349,x86_has_pat_wp,prior complete admission

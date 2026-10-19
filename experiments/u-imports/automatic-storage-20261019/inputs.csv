@@ -3,3 +3,4 @@ retained native object,/workspaces/repository/.build/rt-distinct-components-imag
 baseline image,/workspaces/repository/.build/u-storage-declarations-20261019/image-before/vmlinux,71421024,0e027595417e2c1701fb00b65294ef74064ac46aace7fa064a979c512dc86b8a
 candidate image,/workspaces/repository/.build/u-storage-declarations-20261019/image/vmlinux,71421016,d09a3b056bbe9f6b13a4f6de6bf31e91a3026631a17559a2d1f3003963d7ce36
 automatic declaration metadata,/workspaces/repository/.build/u-storage-declarations-20261019/image/storage-declarations/source.bc,756328,8b5c4c15aadbc5c522723db07093a294b11f51eae1da13ffc8ac3592b95fd636
+final candidate with selected header precedence,/workspaces/repository/.build/u-storage-declarations-20261019/image-final/vmlinux,71421024,02e813e693da8da83b95bdf5f96fe7b3a403b24119ab561044fa8d809b86d6d3
