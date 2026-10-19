@@ -1,0 +1,3 @@
+root,regular_files,symlinks,logical_path_bytes,allocated_path_bytes,pushed_commit
+.build/v-entry-domains-20261019,16110,143,815179286,845713408,58dd5aac87c898ba729e25bf6d7e02827c8e131c
+results/v-entry-domains-20261019,5144,0,45360994,63700992,58dd5aac87c898ba729e25bf6d7e02827c8e131c
