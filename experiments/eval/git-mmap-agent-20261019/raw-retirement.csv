@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-git-mmap-agent-20261019T193030Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,9595,153071616,"allocated path bytes,not unique storage or net reclamation"

@@ -1,0 +1,12 @@
+table,bytes,sha256,match,new_compiler_calls,new_KVM_calls
+application-contrasts.csv,837,326162e0c6c6910f7cfb486e616c39c4a3ca2d2e92ef8202b1bab1f2e11c58aa,byte-identical from original packed guest exports,0,0
+attempts.csv,69,6e618155a621a063d5562e2f4538b972c8d79f772c1e3a98869d6c5d40474c36,byte-identical from original packed guest exports,0,0
+decisions.csv,382,7a84960b5ddb95e2db56624ad9ea5f964679602970b46098b9345f26b9835628,byte-identical from original packed guest exports,0,0
+functional.csv,167,476a0a714ae2a5fd9171765b1639bc624c9e16c6279f8940a8fd8eb445f3b4bd,byte-identical from original packed guest exports,0,0
+future.csv,132,1881fe55a103f3e482ea39c0a5756d7483b4eb39a438b08ee2227ca18dcd6b50,byte-identical from original packed guest exports,0,0
+loads.csv,224,0b8ea52ddb2f7c9053bc8ce1bd015048b26733393fb3a2e17d0dec6f83d7337f,byte-identical from original packed guest exports,0,0
+ordinary-contrasts.csv,2849,61bb46066a2362961cbb93ce0a149a5dcdffed4a88f56f84a0d576183b26c805,byte-identical from original packed guest exports,0,0
+ordinary.csv,3496,49baa41d2bb257858ff43d47ece8306baf31a785de4b8194715f4e51d85a0a3e,byte-identical from original packed guest exports,0,0
+pairs.csv,3721,feb369e88ccea9f2205b3a8e9f7a9b64e0fa99f88134ba4abad0f7b07cdf24f5,byte-identical from original packed guest exports,0,0
+selection-api.csv,6746,dc9dc3f93081f7b91e47e3ab5f46bb23cc0817cf4ce85948be4c8b7485a2db67,byte-identical from original packed guest exports,0,0
+selection-costs.csv,1119,2e768b5e9126b8bfd9369ae9d00c99cf92d80cbdb99b5763b8339684fe480fe6,byte-identical from original packed guest exports,0,0

@@ -1,0 +1,5 @@
+table,rows,compared_fields,match,scope
+applications-0,13,block;cell;sequence;group;version;units;queries;checksum;errors,1,sequential native-only controls; no application price or verifier credit
+applications-1,13,block;cell;sequence;group;version;units;queries;checksum;errors,1,sequential native-only controls; no application price or verifier credit
+ordinary-0,10,block;cell;sequence;group;version;units;queries;checksum;errors,1,sequential native-only controls; no application price or verifier credit
+ordinary-1,10,block;cell;sequence;group;version;units;queries;checksum;errors,1,sequential native-only controls; no application price or verifier credit

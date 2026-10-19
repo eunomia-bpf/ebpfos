@@ -1,0 +1,3 @@
+stage,wall_ns,clock,scope
+whole current prefix before primary pricing,779466972409,CLOCK_MONOTONIC,one complete elapsed prefix; includes current authoring/failed controls/counting; not added again to full study wall
+counted complete runtime pair/transport,42481249690,CLOCK_MONOTONIC,full pair includes qualification/future/transport; counted prefix overlaps charged prefix; not isolated pause

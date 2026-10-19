@@ -1,0 +1,11 @@
+run,arm,group,kind,requests,median_ns,max_ns,scope
+counted,native,0,native control,23,70,500,complete worker API wall;not isolated global pause
+counted,native,1,native control,23,200,440,complete worker API wall;not isolated global pause
+counted,compiled,0,same-version request,13,21001,54351,complete worker API wall;not isolated global pause
+counted,compiled,0,native-to-compiled request,2,11280.0,15720,complete worker API wall;not isolated global pause
+counted,compiled,0,compiled-version request,6,6595.0,12420,complete worker API wall;not isolated global pause
+counted,compiled,0,compiled-to-native request,2,8995.5,12411,complete worker API wall;not isolated global pause
+counted,compiled,1,same-version request,9,16641,18191,complete worker API wall;not isolated global pause
+counted,compiled,1,native-to-compiled request,2,18900.5,30831,complete worker API wall;not isolated global pause
+counted,compiled,1,compiled-version request,10,8380.0,26660,complete worker API wall;not isolated global pause
+counted,compiled,1,compiled-to-native request,2,8030.5,9351,complete worker API wall;not isolated global pause

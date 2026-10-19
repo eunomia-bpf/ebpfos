@@ -1,0 +1,4 @@
+stage,actual_KVM_boots,cause,evidence
+default host byte-preservation assertion,0,default C text differs 16 bytes; byte identity claim withdrawn,legacy-default-binary-shapes.json.gz
+native default-control launch wrapper,0,JSON image str passed to Path-based guest API; stopped before GuestProcess,default-control-host-refusal.log.gz
+first native default compatibility guest,1,both programs rc6 before worker readiness; controls pass; missing /tmp in bare guest staging; no compatibility/application credit,default-control/native-defaults-output.tar.gz

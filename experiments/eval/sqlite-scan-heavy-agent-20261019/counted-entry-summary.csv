@@ -1,0 +1,2 @@
+CLI_descendants,compiled_CLI_calls,groups,versions,new_linked_names,scope
+8,800,2,2,0,"actual parent-map join to application worker PIDs; includes CLI startup/full lifetime, not isolated query-only interval"

@@ -1,0 +1,2 @@
+started_monotonic_ns,pre_primary_monotonic_ns,charged_preparation_ns,clock,scope
+6916858880595812,6917638347568221,779466972409,CLOCK_MONOTONIC,"whole current elapsed prefix once, including authoring, both native-default attempts, host failures, counted runtime pair, export and readback; preceding unmeasured inspection/historical construction remain excluded/unamortized"

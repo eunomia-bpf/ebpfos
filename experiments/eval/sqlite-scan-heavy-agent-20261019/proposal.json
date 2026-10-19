@@ -1,0 +1,20 @@
+{
+  "component": "__x64_sys_mmap",
+  "proposal": "offer existing eager read-only shared mapping graph to scan process; unchanged graph to indexed process",
+  "new_source_policy_graphs": 0,
+  "new_source_function_targets": 0,
+  "new_linked_names": 0,
+  "scan_units": 32,
+  "lookup_units": 100,
+  "qualification_blocks": 32,
+  "minimum_gain_percent": 5,
+  "minimum_wins": 24,
+  "future_pairs": 10000,
+  "replications": 3,
+  "counted_pilot_blocks": 1,
+  "counted_future_pairs": 8,
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "cost": "all elapsed current proposal preparation from state plus counted pilot host wall and guest qualification; historical construction and preceding unmeasured source inspection excluded/unamortized; not net research profit",
+  "deadline_UTC": "2026-10-20T02:25:39Z",
+  "scope": "new scan-heavy application population,not a rerun or relabeling of old eight-scan cohort; no new source variant/name"
+}

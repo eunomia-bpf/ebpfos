@@ -4,6 +4,18 @@
 #include "rt_application.c"
 #undef main
 
+#ifndef WK_SQLITE_SCAN_UNITS
+#define WK_SQLITE_SCAN_UNITS 8
+#endif
+#ifndef WK_SQLITE_LOOKUP_UNITS
+#define WK_SQLITE_LOOKUP_UNITS 100
+#endif
+_Static_assert(WK_SQLITE_SCAN_UNITS > 0 && WK_SQLITE_LOOKUP_UNITS > 0,
+               "both packaged application populations must be nonempty");
+static unsigned application_units(unsigned group){
+ return group ? WK_SQLITE_LOOKUP_UNITS : WK_SQLITE_SCAN_UNITS;
+}
+
 static uint64_t ordinary(unsigned fd,struct sample *r){
  unsigned char expected=0;if(pread(fd,&expected,1,0)!=1)return 1;
  r->cpu=sched_getcpu();r->begin=now();
@@ -22,7 +34,7 @@ static int agent_worker(unsigned group,int backing,struct shared *state,struct c
  struct channel *ch=&channels[group];struct rt_cooperative_views views={};
  if(compiled&&rt_cooperative_open(&views,"/task-manager.o"))return 86;
  if(controls(group,backing,&views,compiled))return 87;
- char script[128];if(cli_script(group,1,script,sizeof(script))||cli_script(group,group?100:8,script,sizeof(script)))return 96;
+ char script[128];if(cli_script(group,1,script,sizeof(script))||cli_script(group,application_units(group),script,sizeof(script)))return 96;
  struct sample warm=application(group,1,backing);if(warm.errors)return 88;
  char path[128];snprintf(path,sizeof(path),"/output/applications-%u.csv",group);FILE *app=fopen(path,"w");
  snprintf(path,sizeof(path),"/output/ordinary-%u.csv",group);FILE *calls=fopen(path,"w");
@@ -37,7 +49,7 @@ static int agent_worker(unsigned group,int backing,struct shared *state,struct c
   uint64_t begin=now();int rc=choose(&views,version,compiled);uint64_t end=now();
   fprintf(select,"%u,%u,%u,%d,%llu,%llu,%d\n",state->sequence,group,version,compiled,(unsigned long long)begin,(unsigned long long)end,rc);fflush(select);if(rc)return 92;
   if(token(ch->report[1],'S')||expect(ch->start[0],'G'))return 92;
-  unsigned units=command=='O'?128:group?100:8;struct sample r={};
+  unsigned units=command=='O'?128:application_units(group);struct sample r={};
   if(command=='O'){if(ordinary(backing,&r))r.errors++;}else r=application(group,units,backing);state->result[group]=r;
   fprintf(command=='O'?calls:app,"%u,%s,%u,%u,%d,%u,%u,%u,%llu,%llu,%llu,%d,%u\n",block,cells[cell],state->sequence,group,getpid(),compiled?version:0,units,r.queries,(unsigned long long)r.begin,(unsigned long long)r.end,(unsigned long long)r.checksum,r.cpu,r.errors);fflush(command=='O'?calls:app);errors+=r.errors;
   if(token(ch->report[1],'D'))return 92;
@@ -82,6 +94,6 @@ int main(int argc,char **argv){
  for(unsigned g=0;g<2;g++)if(token(ch[g].command[1],'F'))return 9;
  for(unsigned g=0;g<2;g++){int status=0;if(waitpid(pids[g],&status,0)!=pids[g]||status)errors++;}
  if(compiled&&rt_cooperative_close(&root))return 10;if(file_hash("/output/database-after.sha256"))return 10;
- printf("blocks,%u,future_pairs,%u,CLI_jobs,%u,scan_queries,%u,indexed_queries,%u,ordinary_cycles,2560,errors,%d\n",blocks,future,2*(blocks*5+future),8*(blocks*5+future),100*(blocks*5+future),errors);
+ printf("blocks,%u,future_pairs,%u,CLI_jobs,%u,scan_queries,%u,indexed_queries,%u,ordinary_cycles,2560,errors,%d\n",blocks,future,2*(blocks*5+future),application_units(0)*(blocks*5+future),application_units(1)*(blocks*5+future),errors);
  fclose(out);munmap(s,4096);close(backing);return errors?12:0;
 }

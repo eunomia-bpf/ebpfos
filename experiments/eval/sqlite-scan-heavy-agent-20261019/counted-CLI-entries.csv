@@ -1,0 +1,9 @@
+group,worker_pid,function,version,tgid,pid,calls,scope
+0,61,__x64_sys_mmap,2,69,69,66,counted CLI descendant lifetime; not isolated inner application interval
+0,61,__x64_sys_mmap,1,73,73,66,counted CLI descendant lifetime; not isolated inner application interval
+1,62,__x64_sys_mmap,2,70,70,134,counted CLI descendant lifetime; not isolated inner application interval
+1,62,__x64_sys_mmap,2,74,74,134,counted CLI descendant lifetime; not isolated inner application interval
+0,61,__x64_sys_mmap,1,67,67,66,counted CLI descendant lifetime; not isolated inner application interval
+0,61,__x64_sys_mmap,2,71,71,66,counted CLI descendant lifetime; not isolated inner application interval
+1,62,__x64_sys_mmap,1,68,68,134,counted CLI descendant lifetime; not isolated inner application interval
+1,62,__x64_sys_mmap,1,72,72,134,counted CLI descendant lifetime; not isolated inner application interval

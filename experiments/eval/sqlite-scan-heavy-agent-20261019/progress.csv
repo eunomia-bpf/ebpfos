@@ -1,0 +1,2 @@
+stage,actual_KVM_boots,eligible_runtime_boots,auxiliary_native_compatibility_boots,auxiliary_failed_boots,completed_priced_pairs,keeps,actual_future_selected_pairs,actual_future_native_pairs,new_source_graphs,new_source_function_targets,new_linked_names
+real KVM pair running;verdicts pending,4,2,2,1,0,0,0,0,0,0,0

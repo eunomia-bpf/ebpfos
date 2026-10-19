@@ -1,0 +1,3 @@
+run,arm,compiled,priced,blocks,future_pairs,prep_ns,qualification_ns,charged_ns,reference_median_ns,candidate_median_ns,gain_percent,wins,projected_credit_ns,keep,errors
+counted,native,0,0,1,8,60335349967,1058180709,61393530676,162691931,164169973,-0.908491276067,0,0,0,0
+counted,compiled,1,0,1,8,60335349967,1996957424,62332307391,160656165,150874660,6.088471612652,1,78252040,0,0

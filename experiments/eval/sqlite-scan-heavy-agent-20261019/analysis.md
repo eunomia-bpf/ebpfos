@@ -1,0 +1,39 @@
+# Packaged per-process SQLite: deployment decision pending
+
+Raw:`results/wk-sqlite-scan-heavy-agent-20261019T202539Z/`. The fixed [plan](plan.json) reuses RT's real source-derived mmap versions through the public runtime. An agent offers eager mapping to the scan group andunchanged mapping to the lookup group;native Linux andall uniform policies are priced before a keep/rollback decision and10,000 actual future job pairs. Three probe-free native/compiled pairs andone separate counted pilot are predeclared. No new source target orlinked name isclaimed.
+
+The unmodified packaged SQLite CLI andshared immutable RAM database retain the fixed 32 fresh scan connections and100 fresh indexed connections. This differs fromWK's serial global trial andits one-connection indexed control. Every stdout/query result,ordinary-loop byte anddatabase hash ischecked. Complete application pairs,128-cycle ordinary mmap/read/munmap windows,andcooperative selection API walls use CLOCK_MONOTONIC_RAW in separate scopes. Selection isat worker idle boundaries;no isolated binding price,whole-machine pause,arbitrary-stack switch orindependent mutable allocator isclaimed.
+
+[Image reuse](image-reuse.csv) borrows any surviving exact image;otherwise it restores the uniquely retired derived3MB image fromRT's archive,withno canonical image/BTF/IR copy. Existing real callee/native boundary contracts andverifier checks remain;4CPUs/4GiB,unchanged1M budget,inherited2048subprogram cap versusupstream256. Current common API headers are pinned separately fromretained runtime bytes ([inputs](inputs.csv)). Source equivalence/all-eBPF closure remain unproved.
+
+Known preparation charges measured current restoration andhost compilation. Historical source/compiler/kernel construction,untimed reasoning andarchive intake before this script remain unamortized;guest qualification isadded before decision. Full runtime/KVM/transport walls are reported separately after execution,not promoted toisolated switching cost ornet profit. All three future populations run regardless ofkeep. The ongoing whole-image controller isuntouched. No application result isclaimed before real KVM readback.
+
+<!-- CURRENT KVM READBACK -->
+
+Completed priced pairs:0/3;corrected counted pilot passes. Actual KVM boots:2. [Every attempt](attempts.csv),[decisions](decisions.csv),[functional totals](functional.csv),[real-body loads](loads.csv),[actual future choices](future.csv). Failed pilots receive0 application/price credit.
+
+Prices are complete paired application windows;[ordinary mapping cycles](ordinary-contrasts.csv) and[selection API walls](selection-api.csv) remain separate,all CLOCK_MONOTONIC_RAW. Ordinary rows contain128 cycles/256 syscalls,not128 syscalls. Counted-pilot prices are not primary estimates. All source/callee/native boundary limitations above remain.0 newlinked names;all-eBPF closure,private inner-helper process selection,isolated binding/pause andmutable algorithms remain unproved.
+
+<!-- END CURRENT KVM READBACK -->
+
+This is the separately predeclared32-scan population;the earlier eight-scan study andall its rejections remain unchanged. The counted KVM pair passes the runtime checks. [Parent-joined CLI entries](counted-CLI-entries.csv) identify8 actual CLI descendants and800 compiled mmap calls,withtwo descendants pergroup/version;worker/control calls stay outside this count. These are full child lifetimes,not query-only timed hits. No new source graph,target orlinked name iscredited.
+
+An additional host preservation assertion fails:the parameterized8-scan default has301,719 text bytes versus301,735 in the legacy binary. Both were built withthe same staged headers/libraries;byte identity isnot established. [Actual shapes](legacy-default-binary-shapes.csv) retain both hashes,without promoting the16-byte difference to a semantic orperformance change. A separate native-only KVM compatibility control compares all outputs/query counts/checksums at the unchanged8/100 default;its actual outcome isreported separately. It receives no primary price/admission credit,andits full wall ischarged before pricing.
+
+The native default-control wrapper initially passes the JSON image string to the Path-based guest API and stops before GuestProcess. [Setup refusals](setup-refusals.csv) record zero KVM calls for that attempt;its failed staging-only build is removed after compressing the traceback; the elapsed cost remains charged. Converting the argument to Path fixes the wrapper without changing guest semantics,limits orworkload. Its full elapsed preparation remains charged.
+
+The first actual native default-compatibility guest returns6 from both programs before worker readiness. All prior mapping controls pass,but no application/default compatibility iscredited. Its bare diagnostic wrapper omitted `/tmp`;the saved staging hasno such directory,and the shared product bootstrap normally creates it. The source script builder cannot open its SQL file there. The corrected diagnostic wrapper uses that same bootstrap step and writes a fresh `default-control-2/` receipt;the failed boot,zero-KVM wrapper andall their elapsed wall remain in the pre-price charge. No policy,criterion orverifier limit changes.
+
+The corrected native-default control passes: [46 table-row comparisons](legacy-default-functional.csv) retain the original8/100 query counts,checksums,versions andzero errors;both stdout summaries match. This is one successful native-only compatibility guest after one failed native-only guest,not primary pricing or byte-equivalence proof.
+
+Before all primary prices,the [plan](plan.json) sets only the outer guest wall timeout to2400s for the longer fixed32-scan/10000-future-pair workload. The earlier8-scan runner default remains900s. This is a transport/workload deadline,not a verifier budget or repair for a rejection. All primary arms share2400s;4CPU/4GiB,1M instructions andinherited2048-subprogram limit remain unchanged. The six-hour study deadline,threecopies,10000futurepairs and5%/24wins remain fixed.
+
+The first frozen standalone replay omits the common pipeline checker's dynamic `runtime.transactions` import and raises ModuleNotFoundError,withzero compiler/KVM calls. Its actual compressed refusal isretained as `packed-table-replay-initial-missing-transactions.log.gz`. Including the exact existing transaction reader in the bundle reproduces [all11 pilot table parts](packed-replay.csv) fromthe two original packed runtime guest outputs. The checker andraw inputs areunchanged;this isreader dependency closure,not a weaker check.
+
+<!-- SCAN HEAVY SUMMARY -->
+Completed probe-free pairs: **0/3**. [Actual decisions](main-intake.csv), [all default/control attempts](setup-refusals.csv), [all query totals](functional.csv), [ordinary loops](ordinary-contrasts.csv), [worker API walls](selection-costs.csv), [future choices](future.csv). Total exported KVM boots: 4, including two native-default compatibility boots (one failed); pilots are not primary prices.
+
+The 32-scan cohort is separate from the historical eight-scan population. No new source proposal, target or linked name is counted. Complete paired application wall, ordinary 128-cycle mmap/read/munmap loops and cooperative APIs retain separate CLOCK_MONOTONIC_RAW scopes; isolated binding/pause, private inner-helper selection, independent mutable algorithms and net research profit remain unproved.
+<!-- END SCAN HEAVY SUMMARY -->
+
+The known779.467s fee ends immediately before the first primary pair. Subsequent report/replay/reconstruction work isexcluded fromindividual decision fees andretained inwhole-study wall;there isno end-to-end net profit claim. The actual shared workload source andits build arguments remain compressed under `actual-workload-source.c.gz` and `build.json.gz`;the source-derived kernel graphs themselves areexisting unchanged objects.
