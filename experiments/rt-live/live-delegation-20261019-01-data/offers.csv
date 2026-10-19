@@ -1,0 +1,10 @@
+run,command,pid,index,bindings
+observed,4,60,3,"[{""candidate"": 4, ""function"": ""__x64_sys_mmap"", ""version"": 3}, {""candidate"": 5, ""function"": ""__x64_sys_munmap"", ""version"": 3}]"
+observed,6,60,4,"[{""candidate"": 6, ""function"": ""__x64_sys_mmap"", ""version"": 4}, {""candidate"": 7, ""function"": ""__x64_sys_munmap"", ""version"": 4}]"
+observed,10,60,5,[]
+priced-1,4,60,3,"[{""candidate"": 4, ""function"": ""__x64_sys_mmap"", ""version"": 3}, {""candidate"": 5, ""function"": ""__x64_sys_munmap"", ""version"": 3}]"
+priced-1,6,60,4,"[{""candidate"": 6, ""function"": ""__x64_sys_mmap"", ""version"": 4}, {""candidate"": 7, ""function"": ""__x64_sys_munmap"", ""version"": 4}]"
+priced-1,10,60,5,[]
+priced-2,4,60,3,"[{""candidate"": 4, ""function"": ""__x64_sys_mmap"", ""version"": 3}, {""candidate"": 5, ""function"": ""__x64_sys_munmap"", ""version"": 3}]"
+priced-2,6,60,4,"[{""candidate"": 6, ""function"": ""__x64_sys_mmap"", ""version"": 4}, {""candidate"": 7, ""function"": ""__x64_sys_munmap"", ""version"": 4}]"
+priced-2,10,60,5,[]

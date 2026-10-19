@@ -12,7 +12,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--observed-only',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  runs=['observed']if a.observed_only else['observed','priced-1','priced-2'];pairs=[];applications=[];checks=[];objects=[];diffs=[];clocks=[];inputs=[];retirement=[]
  observed_plan=json.loads(gzip.decompress((a.raw/'observed/plan.json.gz').read_bytes()))
- retiring='--retire-views'in observed_plan['native']
+ retiring='--retire-views'in observed_plan['native'];delegating='--live-offers'in observed_plan['native'];delegations=[]
  for run in runs:
   root=a.raw/run;plan=json.loads(gzip.decompress((root/'plan.json.gz').read_bytes()));check_plan(plan,root)
   assert ('observer.o'in plan['files'])==(run=='observed') and '--sqlite-cli'in plan['native']
@@ -35,8 +35,13 @@ def main():
      assert int(pair['begin_ns'])<=int(r['begin_ns'])<int(r['end_ns'])<=int(pair['end_ns'])
      version={'native':0,'unchanged':1,'eager':2,'per-process':1 if group else 2,'reverse':2 if group else 1}[r['cell']]
      assert int(r['version'])==(version if arm=='compiled'else 0)
+     if delegating:assert int(r['view_slot'])==(version+2 if version else 0)
      applications.append(dict(run=run,arm=arm,**r))
     control=table(root,arm,f'checks-{group}.csv');assert len(control)==16 and all(r['errors']=='0'for r in control);checks.extend(dict(run=run,arm=arm,**r)for r in control)
+    if delegating:
+     offered=table(root,arm,f'offers-{group}.csv');assert len(offered)==2 and [r['policy']for r in offered]==['1','2']and [r['index']for r in offered]==['3','4']
+     assert all(r['errors']=='0'and r['pid']==data[0]['pid']and r['group']==str(group)for r in offered)
+     delegations.extend(dict(run=run,arm=arm,actual_transfer=arm=='compiled',**r)for r in offered)
     if retiring:
      controls=table(root,arm,f'retirement-{group}.csv');assert len(controls)==16
      assert len({r['check']for r in controls})==16
@@ -68,7 +73,7 @@ def main():
  for name in names:
   function_calls=[r for r in cli if r['function']==name]
   assert len(function_calls)==(12 if retiring else 8)
-  assert {(r['group'],r['version'])for r in function_calls}=={(g,v)for g in ['0','1']for v in ['1','2']}
+  assert {(r['group'],r['version'])for r in function_calls}=={(g,v)for g in ['0','1']for v in (['3','4']if delegating else['1','2'])}
  assert {r['function']for r in cli}==names
  assert sum(int(r['calls'])for r in calls)==metrics['positive_compiled_calls']
  retired_children=[]
@@ -141,6 +146,21 @@ def main():
    assert len(initial)==16 and sum(int(r['errors'])for r in initial)==11
    summary.update(pre_fix_host_errors=11,priced_windows=False)
    write(a.out/'open-before-host.csv',initial)
+ if delegating:
+  summary.update(delegation_rows=len(delegations),actual_compiled_delegations=sum(r['actual_transfer']for r in delegations),native_protocol_rows=sum(not r['actual_transfer']for r in delegations),source='fresh versions linked after worker launch',worker_trial_rollbacks_per_compiled_guest=4,live_alias_checks_per_worker=5)
+  write(a.out/'delegations.csv',delegations)
+  conflicts=[]
+  for run in runs:
+   if run=='observed':continue
+   for group,baseline,peer,winner in [('0','unchanged','original','eager'),('1','eager','eager','original')]:
+    chosen=[r for r in applications if r['run']==run and r['arm']=='compiled'and r['group']==group and r['cell']=='per-process']
+    other=[r for r in applications if r['run']==run and r['arm']=='compiled'and r['group']==group and r['cell']==baseline]
+    assert [r['block']for r in chosen]==[r['block']for r in other]
+    duration=lambda r:int(r['end_ns'])-int(r['begin_ns'])
+    ratios=[duration(x)/duration(y)for x,y in zip(chosen,other)];low,high=bootstrap(ratios)
+    selected=statistics.median(map(duration,chosen));uniform=statistics.median(map(duration,other))
+    conflicts.append(dict(run=run,group=group,peer_policy_fixed=peer,chosen_policy=winner,baseline_cell=baseline,matched_blocks=len(ratios),chosen_median_ns=selected,baseline_median_ns=uniform,gain_percent=100*(1-selected/uniform),paired_low=low,paired_high=high,wins=sum(r<1 for r in ratios),worst_ratio=max(ratios)))
+  if conflicts:write(a.out/'policy-conflict.csv',conflicts)
  if retiring:
   summary.update(retirement_checks=len(retirement),actual_retired_offers=4,rollbacks_after_retirement=2,live_CLI_tasks_after_owner_close=len(retired_children),extra_held_CLI_queries=20)
   write(a.out/'capability-retirement.csv',retirement);write(a.out/'retired-child-counts.csv',retired_children)

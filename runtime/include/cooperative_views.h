@@ -156,6 +156,54 @@ static inline int rt_cooperative_receive(struct rt_cooperative_views *state,unsi
  int sent=rt_view_write(state->acknowledgement-1,&ack,sizeof(ack));
  return error?error:sent;
 }
+/* Cold outgoing lease. A copied record refuses before touching its FD.
+ * Begin duplicates the source before sending its number over the private pipe.
+ * Even a lost/error acknowledgement retains that pin: it can be released only
+ * after a valid reply or after the caller has drained the receiving task.
+ * Zero-initialize;serialize each channel and never reuse an uncertain channel. */
+struct rt_cooperative_transfer {int descriptor,owner;};
+static inline int rt_cooperative_delegate_begin(struct rt_cooperative_views *state,unsigned index,int channel,struct rt_cooperative_transfer *transfer)
+{
+ int error=rt_task_view_owner_check(&state->owner);if(error)return error;
+ if(state->owner.active||transfer->owner)return -EBUSY;
+ if(index>=state->count)return -EINVAL;
+ int source=state->descriptors[index];if(source < -1)return -EBADF;
+ int descriptor=source<0?-1:fcntl(source,F_DUPFD_CLOEXEC,0);if(source>=0&&descriptor<0)return -errno;
+ *transfer=(struct rt_cooperative_transfer){descriptor,state->owner.initialized};
+ return rt_view_send(channel,descriptor);
+}
+static inline int rt_cooperative_delegate_release(struct rt_cooperative_transfer *transfer)
+{
+ if(!transfer->owner)return -EINVAL;
+ if(transfer->owner!=syscall(SYS_gettid))return -EXDEV;
+ int fd=transfer->descriptor;*transfer=(struct rt_cooperative_transfer){0};
+ return fd>=0&&close(fd)?-errno:0;
+}
+static inline int rt_cooperative_delegate_finish(struct rt_cooperative_transfer *transfer,int channel,unsigned expected_index)
+{
+ if(!transfer->owner)return -EINVAL;
+ if(transfer->owner!=syscall(SYS_gettid))return -EXDEV;
+ struct rt_view_ack ack={0};ssize_t size;
+ do{size=read(channel,&ack,sizeof(ack));}while(size<0&&errno==EINTR);
+ if(size<0)return -errno;
+ if(size!=sizeof(ack)||ack.error>0||(!ack.error&&ack.index!=expected_index))return -EPROTO;
+ int error=rt_cooperative_delegate_release(transfer);return ack.error?ack.error:error;
+}
+/* Receipt does not select or assert compatibility. The ordinary begin call
+ * checks the immutable kernel view. A lost acknowledgement keeps the appended
+ * receiver lease as well as the sender's outstanding lease. */
+static inline int rt_cooperative_import(struct rt_cooperative_views *state,int channel,int acknowledgement,int producer,unsigned *index)
+{
+ int error=rt_task_view_owner_check(&state->owner);if(error)return error;
+ if(state->owner.active)return -EBUSY;
+ if(!index)return -EINVAL;
+ int *next=realloc(state->descriptors,(state->count+1)*sizeof(int));if(!next)return -ENOMEM;
+ state->descriptors=next;int descriptor=-1;
+ error=rt_view_receive(channel,producer,&descriptor);
+ struct rt_view_ack ack={error,state->count};
+ if(!error){*index=state->count;state->descriptors[state->count++]=descriptor;}
+ int sent=rt_view_write(acknowledgement,&ack,sizeof(ack));return error?error:sent;
+}
 static inline int rt_cooperative_close(struct rt_cooperative_views *state)
 {
  int error=state->owner.initialized?rt_task_view_owner_close(&state->owner,state->manager):0;

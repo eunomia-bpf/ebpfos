@@ -1,0 +1,8 @@
+obligation,checked,limit
+representation,same image/BTF;original/eager graphs;bothgroups same read-only inode with retained alias,lower VM writer still native;no independently compiled mutable algorithm
+synchronization and lock order,single cold owner andserialized pipes;alias equal during trial and afterrestore;concurrent CLI queries match native,native VM/SQLite synchronization;read-only database
+ownership and lifetimes,independent source transfer pin;CLOEXEC receiving leases;all producer/root leases released before query windows;final8 IDs ENOENT,lost-ack retention/FD reuse host controls;no physical-page reclamation
+callbacks,synchronous typed imports andremovable probes,queued compiled callbacks untested
+in-flight calls,two persistent worker PIDs trial/restore fresh versions at idle boundaries then ordinary CLI descendants execute bothfreshgraphs,no remote retargeting or held compiled kernel frame
+migration,layouts unchanged,migration unexercised
+rollback,four worker trial rollbacks percompiledguest retain aliases;producer journal commits before final release,no new shared-state effect inverse or SQL write rollback

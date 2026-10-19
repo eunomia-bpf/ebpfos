@@ -191,3 +191,19 @@ explicit unlink, commit and retirement release the final generation. Combine
 `--keep-retired-observer` with a functional run; use `--no-observer` separately
 for task-only ownership. This adds no component-call operation or new timing
 study. [Receipts](../memory-generation-20261019-01-analysis.md).
+
+`plan.py --live-offers --sqlite-cli PATH` loads fresh original/eager versions
+through named `link` commands after both workers have started. The workload root
+receives those two immutable capabilities and delegates each to both workers
+through the public cooperative API. Workers trial/restore at their idle boundary
+while a shared-file alias stays live, then use the fresh slots for all application
+windows. Producer unlink/commit/retire precedes a final native-view release
+message; ordinary CLI work starts after that message. The root closes its owner
+before the concurrent batches, and task-only leases keep the code alive.
+
+Policy labels1/2 in application tables still mean original/eager; `view_slot`
+records imported slots3/4. Actual BPF observer version numbers, independently
+checked against the named offer receipts, establish fresh-generation execution.
+Use a separate observed one-block pair and fixed32-block probe-free pairs for
+application prices. The plan continues to use `tools/rt.py run`; no new loader,
+verifier or timing path is added. [Evidence and limits](../live-delegation-20261019-01-analysis.md).

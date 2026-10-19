@@ -1,0 +1,2 @@
+KVM_boots,accepted_boots,diagnostic_boots,persistent_groups_per_guest,fresh_candidate_roots_after_worker_launch,retired_candidate_roots_per_compiled_guest,compiled_calls,CLI_calls,fresh_CLI_versions,source_policy_versions,new_names,per_call_cost,all_tested_uniform_medians_beaten,all_paired_intervals_below_parity,independent_mutable_algorithms,full_PoCs_5_6
+8,6,2,2,4,8,1208,1136,3;4,2,0,unmeasured,True,True,unaccepted,unaccepted

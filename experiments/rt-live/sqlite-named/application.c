@@ -22,12 +22,14 @@
 static const char *cells[]={"native","unchanged","eager","per-process","reverse"};
 struct sample {uint64_t begin,end,checksum;long faults;unsigned queries,errors;int cpu;};
 struct shared {struct sample result[2];unsigned sequence,cell,block;};
-struct channel {int command[2],start[2],report[2];};
+struct channel {int command[2],start[2],report[2],delegation[2],acknowledgement[2];};
 static pthread_barrier_t *worker_boundary;
 static int recover_views;
 static int sqlite_cli;
 static int retire_views;
 static int open_retry;
+static int live_offers;
+static int live_producer=-1;
 static int boundary(void){int rc=pthread_barrier_wait(worker_boundary);return rc&&rc!=PTHREAD_BARRIER_SERIAL_THREAD;}
 static uint64_t now(void){struct timespec t;if(clock_gettime(CLOCK_MONOTONIC_RAW,&t))_exit(80);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
 static int token(int fd,char value){ssize_t n;do{n=write(fd,&value,1);}while(n<0&&errno==EINTR);return n!=1;}
@@ -203,6 +205,7 @@ static int worker(unsigned group,int backing,struct shared *state,struct channel
  if(setpgid(0,0))return 85;
  for(unsigned g=0;g<2;++g){close(channels[g].command[1]);close(channels[g].start[1]);close(channels[g].report[0]);if(g!=group){close(channels[g].command[0]);close(channels[g].start[0]);close(channels[g].report[1]);}}
  struct channel *channel=&channels[group];struct rt_cooperative_views views={};
+ if(live_offers)for(unsigned g=0;g<2;++g){close(channels[g].delegation[1]);close(channels[g].acknowledgement[0]);if(g!=group){close(channels[g].delegation[0]);close(channels[g].acknowledgement[1]);}}
  if(open_retry){char path[96];snprintf(path,sizeof(path),"/output/open-%u.csv",group);FILE *audit=fopen(path,"w");if(!audit)return 98;int failures=open_retry_controls(audit,group,"/manager.o");fclose(audit);if(failures)return 98;}
  if(compiled&&rt_cooperative_open(&views,"/task-manager.o"))return 86;
  int errors=controls(group,backing,&views,compiled);if(errors)return 87;
@@ -210,20 +213,33 @@ static int worker(unsigned group,int backing,struct shared *state,struct channel
  if(sqlite_cli){char path[128];if(cli_script(group,1,path,sizeof(path))||cli_script(group,group?100:8,path,sizeof(path)))return 96;}
  struct sample warm=application(group,1,backing);if(warm.errors)return 88;
  char path[128];snprintf(path,sizeof(path),"/output/applications-%u.csv",group);FILE *out=fopen(path,"w");if(!out)return 89;
- fprintf(out,"block,cell,sequence,group,pid,pgrp,version,units,queries,begin_ns,end_ns,checksum,minor_faults,cpu,errors,tid\n");
+ fprintf(out,"block,cell,sequence,group,pid,pgrp,version,units,queries,begin_ns,end_ns,checksum,minor_faults,cpu,errors,tid,view_slot\n");
+ unsigned slots[]={0,1,2},imports=0;FILE *offers=NULL;void *offer_alias=MAP_FAILED;unsigned char expected_offer[4096];
+ if(live_offers){snprintf(path,sizeof(path),"/output/offers-%u.csv",group);offers=fopen(path,"w");if(!offers)return 99;fputs("group,pid,policy,index,errors\n",offers);offer_alias=mmap(NULL,4096,PROT_READ,MAP_SHARED,backing,4096);if(offer_alias==MAP_FAILED||pread(backing,expected_offer,4096,4096)!=4096||memcmp(offer_alias,expected_offer,4096))return 99;}
  if(token(channel->report[1],'R'))return 90;
- for(;;){char command;if(receive(channel->command[0],&command))return 90;if(command=='F')break;if(command!='C')return 90;
+ for(;;){char command;if(receive(channel->command[0],&command))return 90;if(command=='F')break;
+  if(command=='I'&&live_offers){
+   unsigned index=3+imports;if(imports>=2)return 99;
+   if(compiled&&(rt_cooperative_import(&views,channel->delegation[0],channel->acknowledgement[1],live_producer,&index)||index!=3+imports))return 99;
+   if(compiled&&rt_cooperative_begin(&views,index))return 99;
+   if(memcmp(offer_alias,expected_offer,4096))return 99;
+   if(compiled&&rt_cooperative_finish(&views,0))return 99;
+   if(memcmp(offer_alias,expected_offer,4096))return 99;
+   slots[++imports]=index;fprintf(offers,"%u,%d,%u,%u,0\n",group,getpid(),imports,index);fflush(offers);
+   if(token(channel->report[1],'I'))return 99;continue;
+  }
+  if(command!='C'||(live_offers&&imports!=2))return 90;
   unsigned cell=state->cell,block=state->block,version=cell==0?0:cell==1?1:cell==2?2:cell==3?(group?1:2):(group?2:1);
   cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(1+((group+block)%2),&cpus);if(sched_setaffinity(0,sizeof(cpus),&cpus))return 91;
-  if(choose(&views,version,compiled))return 92;
+  if(choose(&views,slots[version],compiled))return 92;
   if(worker_boundary&&(boundary()||boundary()))return 92;
   if(token(channel->report[1],'S')||expect(channel->start[0],'G'))return 92;
   unsigned units=group?100:8;struct sample result=application(group,units,backing);state->result[group]=result;
-  fprintf(out,"%u,%s,%u,%u,%d,%d,%u,%u,%u,%llu,%llu,%llu,%ld,%d,%u,%ld\n",block,cells[cell],state->sequence,group,getpid(),getpgrp(),compiled?version:0,units,result.queries,(unsigned long long)result.begin,(unsigned long long)result.end,(unsigned long long)result.checksum,result.faults,result.cpu,result.errors,syscall(SYS_gettid));fflush(out);errors+=result.errors;
+  fprintf(out,"%u,%s,%u,%u,%d,%d,%u,%u,%u,%llu,%llu,%llu,%ld,%d,%u,%ld,%u\n",block,cells[cell],state->sequence,group,getpid(),getpgrp(),compiled?version:0,units,result.queries,(unsigned long long)result.begin,(unsigned long long)result.end,(unsigned long long)result.checksum,result.faults,result.cpu,result.errors,syscall(SYS_gettid),slots[version]);fflush(out);errors+=result.errors;
   if(token(channel->report[1],'D'))return 92;
  }
  if(retire_views&&(errors+=retirement_controls(group,backing,&views,compiled)))return 97;
- if(compiled&&rt_cooperative_close(&views))return 93;fclose(out);close(backing);return errors;
+ if(compiled&&rt_cooperative_close(&views))return 93;if(offers)fclose(offers);if(live_offers){close(channel->delegation[0]);close(channel->acknowledgement[1]);close(live_producer);if(munmap(offer_alias,4096))return 99;}fclose(out);close(backing);return errors;
 }
 struct thread_work {unsigned group;int backing;struct shared *state;struct channel *channels;int compiled;};
 static void *thread_worker(void *opaque){struct thread_work *w=opaque;return (void*)(intptr_t)worker(w->group,w->backing,w->state,w->channels,w->compiled);}
@@ -245,18 +261,39 @@ static int threaded_worker(unsigned group,int backing,struct shared *state,struc
  fclose(out);pthread_barrier_destroy(&barrier);worker_boundary=NULL;return errors;
 }
 int main(int argc,char **argv){
- if(argc<2||argc>7)return 2;int worker_threads=0;
- for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else if(!strcmp(argv[i],"--sqlite-cli"))sqlite_cli=1;else if(!strcmp(argv[i],"--retire-views"))retire_views=1;else if(!strcmp(argv[i],"--open-retry"))open_retry=1;else return 2;}
+ if(argc<2||argc>8)return 2;int worker_threads=0;
+ for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else if(!strcmp(argv[i],"--sqlite-cli"))sqlite_cli=1;else if(!strcmp(argv[i],"--retire-views"))retire_views=1;else if(!strcmp(argv[i],"--open-retry"))open_retry=1;else if(!strcmp(argv[i],"--live-offers"))live_offers=1;else return 2;}
  if(sqlite_cli&&worker_threads)return 2; /* fork/exec from a single-threaded owner */
  if(retire_views&&!sqlite_cli)return 2;
+ if(live_offers&&(!sqlite_cli||worker_threads))return 2;
  unsigned blocks=strtoul(argv[1],NULL,10);if(!blocks||blocks>32)return 2;
  int compiled=getenv("RT_WORKLOAD_VIEW_FDS")!=NULL;struct rt_cooperative_views root={};
  if(compiled&&rt_cooperative_open(&root,"/task-manager.o"))return 3;
  if(file_hash("/output/database-before.sha256"))return 3;
  int backing=open("/shared.db",O_RDONLY);if(backing<0)return 4;struct shared *state=mmap(NULL,4096,PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0);if(state==MAP_FAILED)return 4;
- struct channel channels[2];for(unsigned g=0;g<2;++g)if(pipe2(channels[g].command,O_CLOEXEC)||pipe2(channels[g].start,O_CLOEXEC)||pipe2(channels[g].report,O_CLOEXEC))return 4;
+ struct channel channels[2];for(unsigned g=0;g<2;++g)if(pipe2(channels[g].command,O_CLOEXEC)||pipe2(channels[g].start,O_CLOEXEC)||pipe2(channels[g].report,O_CLOEXEC)||(live_offers&&(pipe2(channels[g].delegation,O_CLOEXEC)||pipe2(channels[g].acknowledgement,O_CLOEXEC))))return 4;
+ if(live_offers&&(live_producer=syscall(SYS_pidfd_open,getpid(),0))<0)return 4;
  pid_t pids[2];for(unsigned g=0;g<2;++g){pids[g]=fork();if(pids[g]<0)return 5;if(!pids[g])_exit(worker_threads?threaded_worker(g,backing,state,channels,compiled,blocks):worker(g,backing,state,channels,compiled));}
  for(unsigned g=0;g<2;++g){close(channels[g].command[0]);close(channels[g].start[0]);close(channels[g].report[1]);if(expect(channels[g].report[0],'R'))return 6;}
+ if(live_offers){
+  for(unsigned g=0;g<2;++g){close(channels[g].delegation[0]);close(channels[g].acknowledgement[1]);}
+  if(compiled){
+   const char *text=getenv("RT_WORKLOAD_READY_FD");char *end=NULL;errno=0;long fd=text?strtol(text,&end,10):-1;int64_t pid=getpid();
+   if(!text||errno||end==text||*end||fd<0||fd>INT_MAX||rt_view_write(fd,&pid,sizeof(pid))||close(fd))return 99;
+  }
+  for(unsigned offer=0;offer<2;++offer){
+   unsigned index=0;if(compiled&&(rt_cooperative_receive(&root,&index)||index!=3+offer))return 99;
+   for(unsigned g=0;g<2;++g){
+    struct rt_cooperative_transfer transfer={};
+    if(token(channels[g].command[1],'I'))return 99;
+    if(compiled&&(rt_cooperative_delegate_begin(&root,index,channels[g].delegation[1],&transfer)||rt_cooperative_delegate_finish(&transfer,channels[g].acknowledgement[0],3+offer)))return 99;
+    if(expect(channels[g].report[0],'I'))return 99;
+   }
+  }
+  // The producer retires its candidates before releasing application batches.
+  if(compiled){unsigned index=0;if(rt_cooperative_receive(&root,&index)||index!=5||root.descriptors[index]!=-1||rt_cooperative_close(&root))return 99;}
+  for(unsigned g=0;g<2;++g){close(channels[g].delegation[1]);close(channels[g].acknowledgement[0]);}close(live_producer);
+ }
  FILE *pairs=fopen("/output/pairs.csv","w");if(!pairs)return 7;fprintf(pairs,"block,cell,sequence,begin_ns,end_ns,makespan_ns,overlap_ns,errors\n");unsigned sequence=0,errors=0;uint64_t checksums[2]={};
  for(unsigned block=0;block<blocks;++block)for(unsigned order=0;order<5;++order){state->block=block;state->cell=(order+block)%5;state->sequence=++sequence;
   for(unsigned g=0;g<2;++g)if(token(channels[g].command[1],'C'))return 8;
@@ -268,7 +305,7 @@ int main(int argc,char **argv){
  }
  for(unsigned g=0;g<2;++g)if(token(channels[g].command[1],'F'))return 9;
  for(unsigned g=0;g<2;++g){int status=0;if(waitpid(pids[g],&status,0)!=pids[g]||status){fprintf(stderr,"worker %u status %d\n",g,status);errors++;}}
- if(compiled&&rt_cooperative_close(&root))return 10;
+ if(compiled&&!live_offers&&rt_cooperative_close(&root))return 10;
  if(file_hash("/output/database-after.sha256"))return 10;
  printf("blocks,%u,scans,%u,lookups,%u,scan_sum,%llu,lookup_sum,%llu,errors,%u\n",blocks,blocks*5*8,blocks*5*100,(unsigned long long)checksums[0],(unsigned long long)checksums[1],errors);
  FILE *version=fopen("/output/sqlite-version.txt","w");if(!version)return 11;fprintf(version,"%s\n%s\n",sqlite3_libversion(),sqlite3_sourceid());fclose(version);

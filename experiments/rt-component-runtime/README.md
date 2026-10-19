@@ -3523,3 +3523,28 @@ an accepted generation to remain selected while obsolete producer handles are
 retired and older workers finish through independent leases. Commit knowingly
 discards those controller undo points; it neither undoes shared-state effects
 nor asserts that any worker has drained. [KVM evidence and limits](../rt-live/memory-generation-20261019-01-analysis.md).
+
+Already owned view capabilities can be delegated between cooperating tasks over
+private offer/acknowledgement pipes and a producer pidfd opened before fork:
+
+```c
+struct rt_cooperative_transfer transfer = {0};
+rt_cooperative_delegate_begin(&producer, offered_index, offer_pipe, &transfer);
+/* The receiving task uses its own initialized owner at an idle boundary. */
+rt_cooperative_import(&worker, offer_pipe, ack_pipe, producer_pidfd, &worker_index);
+rt_cooperative_delegate_finish(&transfer, ack_pipe, expected_worker_index);
+```
+
+Begin independently duplicates the offered descriptor before sending its number.
+The receiver uses the existing pidfd_getfd permission check and gets a CLOEXEC
+lease. Receipt appends a worker slot and changes no selection; ordinary begin
+performs the L1 view/context checks. Native views carry no descriptor. Import
+asserts neither compatibility nor execution. Successful acknowledgement releases
+the outgoing lease; missing, malformed or wrong-index acknowledgement retains
+it. After failure, stop using that channel. Only after draining the receiving
+task may the caller explicitly `rt_cooperative_delegate_release(&transfer)`.
+There is no inferred remote quiescence. Caller-owned channels require one
+serialized producer and consumer; copied owners and pending trials refuse before
+sending/receiving. These cold operations introduce no component-call instruction,
+lookup or lock. The ordinary named `offer_view` remains the controller entry.
+[KVM application evidence](../rt-live/live-delegation-20261019-01-analysis.md).
