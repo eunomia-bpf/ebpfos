@@ -1,0 +1,11 @@
+function,before_complete,after_complete,source_equal,object_equal,fields_equal
+_find_next_bit,admitted,admitted,True,True,True
+sg_nents_for_dma,admitted,admitted,True,True,True
+lruvec_lru_size,admitted,admitted,True,True,True
+_find_next_or_bit,admitted,admitted,True,True,True
+_find_next_zero_bit,admitted,admitted,True,True,True
+_find_next_andnot_bit,admitted,admitted,True,True,True
+_find_next_and_bit,admitted,admitted,True,True,True
+_find_first_andnot_bit,admitted,admitted,True,True,True
+_find_first_and_bit,admitted,admitted,True,True,True
+_find_first_and_and_bit,admitted,admitted,True,True,True

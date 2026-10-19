@@ -1,0 +1,11 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+3,_find_next_bit,lib,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+2,sg_nents_for_dma,lib,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+1,lruvec_lru_size,mm,emitted,0,program_load,The sequence of 8193 jumps is too complex.,program_load:verifier_limit,-7,candidate1.verifier.gz
+4,_find_next_zero_bit,lib,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+5,_find_next_or_bit,lib,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+6,_find_next_andnot_bit,lib,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+8,_find_first_andnot_bit,lib,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+7,_find_next_and_bit,lib,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+9,_find_first_and_bit,lib,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+10,_find_first_and_and_bit,lib,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,

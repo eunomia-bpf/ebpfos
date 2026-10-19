@@ -4,7 +4,7 @@ import argparse,gzip,json,re,subprocess,sys,struct
 from pathlib import Path
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tool',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--plugin',type=Path);a=p.parse_args();o=a.out.resolve();o.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tool',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--plugin',type=Path);p.add_argument('--abi',type=Path);a=p.parse_args();o=a.out.resolve();o.mkdir(parents=True,exist_ok=True)
  def run(label,args,ok=True):
   cmd=list(map(str,args));r=subprocess.run(cmd,capture_output=True);(o/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=cmd,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr));assert(r.returncode==0)==ok,(label,r.stderr.decode());return r.stdout
  schema='struct object {long value;long guard;};\n';native=schema+'__attribute__((noinline)) long root(struct object *o,long delta){o->value+=delta;return o->value*7;}\n'
@@ -63,6 +63,28 @@ int main(void){for(long v=-64;v<=64;v++)for(long d=-16;d<=16;d++){struct object 
  start=used.index(definition);end=used.index('\n}',start);part=used[start:end];ret=re.search(r'ret i64 (%[0-9A-Za-z_.]+)',part)
  part=part[:ret.start()]+f'%used = add i64 {ret[1]}, {first}\n  ret i64 %used'+part[ret.end():];used=used[:start]+part+used[end:]
  transform('used-pointer-bits',used,'register_type',o/'unused-native')
+
+ # This payload was already an address word in the checked source body.
+ # Restoring a native entry must preserve its scalar register representation.
+ address=text.replace(' !ebpfos.source.value-abi !99999',
+     ' !ebpfos.scalar-tail.addresses !99995 !ebpfos.source.value-abi !99999')+'!99995 = !{i32 0}\n'
+ word=transform('address-word',address,'registers_restored')
+ word_ir=run('address-word-ir',['llvm-dis-18',word,'-o','-']).decode()
+ header=next(line for line in word_ir.splitlines()if line.startswith('define ')and'@root('in line)
+ assert re.search(r'@root\(i64 "ebpfos.address.word" %native0, i64(?: noundef)? %native1\)',header),header
+ assert 'inttoptr i64 %native0' in word_ir
+ run('address-word-link',['clang-18','-O2',word,o/'driver.c','-DENTRY=root','-o',o/'address-word'])
+ assert run('address-word-oracle',[o/'oracle'])==run('address-word-run',[o/'address-word'])
+ for label,descriptor in [('duplicate','i32 0, i32 0'),('outside','i32 2'),
+                          ('register','i32 1'),('nonnumeric','!"0"')]:
+  transform('address-'+label,address.replace('!99995 = !{i32 0}','!99995 = !{'+descriptor+'}'),
+      'packet_address_descriptor')
+ if a.abi:
+  run('address-word-abi',[a.abi.resolve(),word,o/'native',o/'members',o/'address-word-abi.json'])
+  stripped=word_ir.replace(' "ebpfos.address.word"','')
+  (o/'unmarked-address.ll').write_text(stripped)
+  run('unmarked-address-assemble',['llvm-as-18',o/'unmarked-address.ll','-o',o/'unmarked-address.bc'])
+  run('unmarked-address-abi',[a.abi.resolve(),o/'unmarked-address.bc',o/'native',o/'members',o/'unmarked-address-abi.json'],ok=False)
 
  # A retained scalar slot carries a checked caller bound and the source
  # scope can carry synchronization effects. Neither belongs to the temporary
@@ -147,12 +169,14 @@ int main(void){for(long i=0;i<4096;++i)printf("%ld\\n",root(0,i%31-15,i%37-18,i%
   import os
   # The automatic producer applies the identical checked restoration and
   # refuses an existing packed caller without publishing a partial draft.
-  for label in ['positive','retained-contracts','permuted-size-contract','existing-caller',
+  for label in ['positive','address-word','address-duplicate','address-outside',
+                'address-register','address-nonnumeric',
+                'retained-contracts','permuted-size-contract','existing-caller',
                 'unused-opaque-register','used-opaque-register',
                 'unused-record-register','used-record-register']:
    image=o/('sized-native'if label=='permuted-size-contract'else'native')
-   if label.endswith('-register'):image=o/(label.split('-')[1]+'-native')
-   refused=label=='existing-caller' or label.startswith('used-')
+   if label.startswith(('unused-','used-')) and label.endswith('-register'):image=o/(label.split('-')[1]+'-native')
+   refused=label=='existing-caller' or label.startswith('used-') or (label.startswith('address-') and label!='address-word')
    output=o/(label+'-plugin.bc');command=['opt-18','-mtriple=bpf','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-native-register-arguments,verify',str(o/(label+'.bc')),'-o',str(output)]
    process=subprocess.run(command,env={**os.environ,'EBPFOS_TYPE_BTF':str(image)},capture_output=True)
    (o/(label+'-plugin.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command,rc=process.returncode)).encode()+b'\n'+process.stdout+process.stderr));assert process.returncode==0,process.stderr.decode()
@@ -162,7 +186,7 @@ int main(void){for(long i=0;i<4096;++i)printf("%ld\\n",root(0,i%31-15,i%37-18,i%
    if refused:
     assert 'ebpfos.scalar-tail'in actual
     if label=='existing-caller':assert '@caller('in actual
-   else:assert 'ebpfos.scalar-tail'not in next(line for line in actual.splitlines()if line.startswith('define ')and'@root('in line)
+   else:assert '"ebpfos.scalar-tail"='not in actual
    checks.append(dict(control=label+'-automatic',status='refused_without_mutation'if refused else'registers_restored'))
- result=dict(controls=checks,host_state_pairs=2*129*33+129+2*4096,return_and_state_match=True,eliminated_control_packet_allocas_after=0,eliminated_control_packet_casts_after=0,eliminated_control_extra_calls_after=0,retained_control_packet_allocas_after=retained_report['packet_allocas_remaining'],kvm=False);(o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(result))
+ result=dict(controls=checks,host_state_pairs=3*129*33+129+2*4096,return_and_state_match=True,eliminated_control_packet_allocas_after=0,eliminated_control_packet_casts_after=0,eliminated_control_extra_calls_after=0,retained_control_packet_allocas_after=retained_report['packet_allocas_remaining'],kvm=False);(o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(result))
 if __name__=='__main__':main()

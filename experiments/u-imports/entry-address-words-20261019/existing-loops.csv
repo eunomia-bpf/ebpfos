@@ -1,0 +1,21 @@
+phase,function,existing_rule
+before,_find_next_bit,1 source_proved=0
+before,sg_nents_for_dma,0 source_proved=0
+before,lruvec_lru_size,1 source_proved=0
+before,_find_next_or_bit,1 source_proved=0
+before,_find_next_zero_bit,1 source_proved=0
+before,_find_next_andnot_bit,1 source_proved=0
+before,_find_next_and_bit,1 source_proved=0
+before,_find_first_andnot_bit,1 source_proved=0
+before,_find_first_and_bit,1 source_proved=0
+before,_find_first_and_and_bit,1 source_proved=0
+after,_find_next_bit,1 source_proved=0
+after,sg_nents_for_dma,0 source_proved=0
+after,lruvec_lru_size,1 source_proved=0
+after,_find_next_zero_bit,1 source_proved=0
+after,_find_next_or_bit,1 source_proved=0
+after,_find_next_andnot_bit,1 source_proved=0
+after,_find_first_andnot_bit,1 source_proved=0
+after,_find_next_and_bit,1 source_proved=0
+after,_find_first_and_bit,1 source_proved=0
+after,_find_first_and_and_bit,1 source_proved=0

@@ -136,6 +136,8 @@ def main():
                           if line.startswith('define') and '@six_with_reads(' in line)
     assert read_prototype.count('ptr ') == 5  # Four memory inputs and the tail.
     assert 'r1,2,3,4,;' in text  # The read address and seed occupy tail words.
+    assert '!ebpfos.scalar-tail.addresses' in read_prototype
+    assert '!ebpfos.scalar-tail.addresses' in address_prototype
     assert '__ebpfos_read_64_a8_volatile' in text and 'ebpfos.checked.read' in text
     chain_prototype = next(line for line in text.splitlines()
                            if line.startswith('define') and '@six_with_chain(' in line)
@@ -183,8 +185,11 @@ def main():
         '--system-libs', '--libs', 'core', 'irreader', 'bitwriter', 'analysis',
         'transformutils', 'ipo'], text=True).split()
     helper = a.out / 'parameter-debug'
-    run('empty-helper', ['clang++-18', *flags, '-O2',
-        HERE.parent / 'component_link/test-parameter-debug.cpp', '-o', helper])
+    root = HERE.parents[2]
+    run('empty-helper', ['clang++-18', *flags, '-I' + str(root / 'kernel/tools/lib'),
+        '-I' + str(root / 'kernel/tools/include'), '-O2',
+        HERE.parent / 'component_link/test-parameter-debug.cpp', '-o', helper,
+        '-l:libbpf.so.1', '-lelf', '-lz'])
     for variant in ('missing', 'fragment', 'binding-conflict'):
         source = a.out / ('empty-' + variant + '.bc')
         run('empty-' + variant, [helper, '--input', empty, '--parameter=a',

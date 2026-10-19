@@ -1,0 +1,8 @@
+function,object_equal,fields_equal
+__probestub_signal_generate,True,True
+__probestub_sched_compute_energy_tp,True,True
+__probestub_xdp_redirect_err,True,True
+bad_inode_rename2,True,True
+__probestub_xdp_redirect,True,True
+__probestub_xdp_devmap_xmit,True,True
+n_null_read,True,True

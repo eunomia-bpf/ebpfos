@@ -1,0 +1,52 @@
+suite,control,result
+native entry CLI/pass,positive,registers_restored
+native entry CLI/pass,retained-private-packet,registers_restored
+native entry CLI/pass,pointer-width,pointer_storage_size
+native entry CLI/pass,duplicate-index,packet_descriptor
+native entry CLI/pass,wrong-width,packet_native_type
+native entry CLI/pass,wrong-record,source_prototype_layout
+native entry CLI/pass,existing-caller,existing_packed_callers
+native entry CLI/pass,no-packet,already_registers
+native entry CLI/pass,unused-pointer,registers_restored
+native entry CLI/pass,used-pointer-bits,register_type
+native entry CLI/pass,address-word,registers_restored
+native entry CLI/pass,address-duplicate,packet_address_descriptor
+native entry CLI/pass,address-outside,packet_address_descriptor
+native entry CLI/pass,address-register,packet_address_descriptor
+native entry CLI/pass,address-nonnumeric,packet_address_descriptor
+native entry CLI/pass,retained-contracts,registers_restored
+native entry CLI/pass,permuted-size-contract,registers_restored
+native entry CLI/pass,count-in-packet,packet_size_contract
+native entry CLI/pass,unused-opaque-register,registers_restored
+native entry CLI/pass,used-opaque-register,source_prototype_layout
+native entry CLI/pass,unused-record-register,registers_restored
+native entry CLI/pass,used-record-register,source_prototype_layout
+native entry CLI/pass,positive-automatic,registers_restored
+native entry CLI/pass,address-word-automatic,registers_restored
+native entry CLI/pass,address-duplicate-automatic,refused_without_mutation
+native entry CLI/pass,address-outside-automatic,refused_without_mutation
+native entry CLI/pass,address-register-automatic,refused_without_mutation
+native entry CLI/pass,address-nonnumeric-automatic,refused_without_mutation
+native entry CLI/pass,retained-contracts-automatic,registers_restored
+native entry CLI/pass,permuted-size-contract-automatic,registers_restored
+native entry CLI/pass,existing-caller-automatic,refused_without_mutation
+native entry CLI/pass,unused-opaque-register-automatic,registers_restored
+native entry CLI/pass,used-opaque-register-automatic,refused_without_mutation
+native entry CLI/pass,unused-record-register-automatic,registers_restored
+native entry CLI/pass,used-record-register-automatic,refused_without_mutation
+scalar packet,mixed_width_tail,True
+scalar packet,nullable_packet_guard,True
+scalar packet,late_pointers_retained_in_registers,True
+scalar packet,idempotent,True
+scalar packet,unsupported_shapes_unchanged,True
+scalar packet,native_unchanged,True
+scalar packet,native_import_registers_preserved,True
+scalar packet,declaration_debug_scope,True
+scalar packet,public_empty_record,True
+scalar packet,incomplete_public_bindings_refused,True
+scalar packet,typed_linker_refuses_tail_width_and_extension_mismatches,True
+scalar packet,sequential_and_nested_packets_fit_stock_stack,True
+scalar packet,stock_admission_claim,False
+entry ABI,producer word accepted; removed marker rejected,True
+host oracle,result and state comparisons,21092
+framework,source names and batch reports,24 pass

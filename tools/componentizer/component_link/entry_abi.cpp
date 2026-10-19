@@ -94,10 +94,14 @@ int main(int argc,char **argv) {
      }
      Type *physical=argument.getType();
      if(btf_is_ptr(native)) {
+      auto *word=dyn_cast_or_null<DIBasicType>(debug->getType()->getTypeArray()[index+1]);
+      bool addressWord=source.getAttributes().hasParamAttr(index,"ebpfos.address.word") && physical->isIntegerTy(64) &&
+          word && word->getName()=="__ebpfos_address_bits" && word->getSizeInBits()==64 &&
+          word->getEncoding()==dwarf::DW_ATE_unsigned;
       // Preserve the checked physical formal and all original debug contracts.
       if(!physical->isPointerTy() && physical->isIntegerTy(64) && unused(argument)) ++changed;
       if(!physical->isPointerTy() && (!physical->isIntegerTy(64) ||
-         !(unused(argument) || (ebpfos::component_link::opaqueAddressLayout(types,nativeId,original) &&
+         !(addressWord || unused(argument) || (ebpfos::component_link::opaqueAddressLayout(types,nativeId,original) &&
             ebpfos::component_link::addressIdentityOnly(argument)))))reason="used_pointer_became_scalar";
       if(physical->isPointerTy() && physical->getPointerAddressSpace())reason="pointer_address_space";
      } else if(btf_is_int(native) || btf_is_enum(native) || btf_is_enum64(native)) {

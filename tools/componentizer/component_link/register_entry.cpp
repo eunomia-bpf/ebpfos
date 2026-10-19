@@ -92,6 +92,19 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  if(auto *record=source.getMetadata("ebpfos.source.value-abi"))
   if(record->getNumOperands()==1)logical=dyn_cast_or_null<DISubroutineType>(record->getOperand(0));
  if(!scope||!logical||logical->getTypeArray().size()!=count+1)return "source_prototype";
+ SmallVector<bool,5> addressWords(count,false);
+ if(auto *record=source.getMetadata("ebpfos.scalar-tail.addresses"))
+  for(const MDOperand &operand:record->operands()) {
+   auto *index=mdconst::dyn_extract_or_null<ConstantInt>(operand.get());
+   if(!index || index->getValue().getActiveBits()>32)return "packet_address_descriptor";
+   unsigned n=index->getZExtValue();
+   auto position=llvm::find(plan.indices,n);
+   if(n>=count || addressWords[n] || position==plan.indices.end())return "packet_address_descriptor";
+   unsigned slot=position-plan.indices.begin();
+   auto *native=types.image.type(types.image.strip(btf_params(prototype)[n].type));
+   if(!native || !btf_is_ptr(native) || plan.widths[slot]!=64 || !plan.flags[slot].empty())return "packet_address_descriptor";
+   addressWords[n]=true;
+  }
  SmallVector<bool,5> opaque(count,false);
  for(unsigned i=0;i<=count;++i)
   if(!ebpfos::objectParameterLayout(types,i?btf_params(prototype)[i-1].type:prototype->type,
@@ -116,7 +129,7 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  Type *result=registerType(types,prototype->type,c);
  if(result!=source.getReturnType())return "result_register_type";
  SmallVector<Type *,5> arguments;SmallVector<AttributeSet,5> attributes(count);SmallVector<bool,5> erased(plan.registers.size(),false);
- for(unsigned i=0;i<count;++i){auto *t=opaque[i]?Type::getInt64Ty(c):registerType(types,btf_params(prototype)[i].type,c);if(!t||t->isVoidTy())return "argument_register_type";arguments.push_back(t);}
+ for(unsigned i=0;i<count;++i){auto *t=opaque[i]||addressWords[i]?Type::getInt64Ty(c):registerType(types,btf_params(prototype)[i].type,c);if(!t||t->isVoidTy())return "argument_register_type";arguments.push_back(t);}
  for(unsigned i=0;i<plan.registers.size();++i){
   unsigned index=plan.registers[i];auto &arg=*source.getArg(i);
   if(arg.getType()!=arguments[index]){
@@ -135,6 +148,7 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
   if(opaque[plan.indices[i]] && (plan.widths[i]!=64 || !plan.flags[i].empty()))return "packet_native_type";
   if(type->isPointerTy()?(plan.widths[i]!=64||!plan.flags[i].empty()):!type->isIntegerTy(plan.widths[i]))return "packet_native_type";
   AttrBuilder abi(c);
+  if(addressWords[plan.indices[i]])abi.addAttribute("ebpfos.address.word");
   for(auto pair:{std::make_pair('s',Attribute::SExt),std::make_pair('z',Attribute::ZExt),std::make_pair('r',Attribute::InReg)})
    if(plan.flags[i].find(pair.first)!=std::string::npos)abi.addAttribute(pair.second);
   attributes[plan.indices[i]]=AttributeSet::get(c,abi);
@@ -196,8 +210,8 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
   if(!erased[physical])publicTypes[plan.registers[physical]+1]=physicalTypes[physical+1];
  for(unsigned i=0;i<count;++i) {
   unsigned bits=ebpfos::component_link::singleScalarRecordBits(types.image.data,btf_params(prototype)[i].type);
-  if(opaque[i] || bits)
-   publicTypes[i+1]=debug.createBasicType(opaque[i]?"unsigned long":"unsigned register",opaque[i]?64:bits,dwarf::DW_ATE_unsigned);
+  if(opaque[i] || addressWords[i] || bits)
+   publicTypes[i+1]=debug.createBasicType(addressWords[i]?"__ebpfos_address_bits":opaque[i]?"unsigned long":"unsigned register",opaque[i]||addressWords[i]?64:bits,dwarf::DW_ATE_unsigned);
  }
  // The physical word has no pointee capability. Keep the original pointer
  // signature separately in source.value-abi for the native logical audit.

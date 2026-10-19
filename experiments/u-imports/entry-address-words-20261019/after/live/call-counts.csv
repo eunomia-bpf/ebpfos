@@ -1,0 +1,5 @@
+function,version,cpu,calls
+lruvec_lru_size,1,0,0
+lruvec_lru_size,1,1,0
+lruvec_lru_size,1,2,0
+lruvec_lru_size,1,3,0

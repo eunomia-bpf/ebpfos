@@ -1,0 +1,11 @@
+function,reason,stage,errno,applied,candidate
+_find_next_bit,not_verified_current_image,catalog,-2,False,0
+sg_nents_for_dma,not_verified_current_image,catalog,-2,False,0
+lruvec_lru_size,not_verified_current_image,program_load,-7,False,0
+_find_next_zero_bit,not_verified_current_image,catalog,-2,False,0
+_find_next_andnot_bit,not_verified_current_image,catalog,-2,False,0
+_find_next_or_bit,not_verified_current_image,catalog,-2,False,0
+_find_next_and_bit,not_verified_current_image,catalog,-2,False,0
+_find_first_andnot_bit,not_verified_current_image,catalog,-2,False,0
+_find_first_and_bit,not_verified_current_image,catalog,-2,False,0
+_find_first_and_and_bit,not_verified_current_image,catalog,-2,False,0

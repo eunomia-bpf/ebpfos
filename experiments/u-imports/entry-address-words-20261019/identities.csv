@@ -1,0 +1,10 @@
+path,resolved,bytes,sha256
+.build/u-loop-entry-20261019/image/vmlinux,/workspaces/canonical/u-entry-registers-20261019/image/vmlinux,71455840,9c773d833a5862dc7d58a367137ec10733fcf6aaa79cb0b6ee4ba635bb106dce
+.build/u-loop-entry-20261019/image/arch/x86/boot/bzImage,/workspaces/canonical/u-entry-registers-20261019/image/arch/x86/boot/bzImage,3027968,b07a2f4c9a72cc2ccb29eb6de11832cc1411fbd26058a6b8cd9e9a24b04fe9e7
+.build/u-loop-entry-20261019/register-entry-after,/workspaces/repository/.build/u-loop-entry-20261019/register-entry-after,315664,a8d60bb78166bb2a1941c6208919fc54786934b827a50c8218abb1427a2d3651
+.build/u-loop-entry-20261019/entry-abi-after,/workspaces/repository/.build/u-loop-entry-20261019/entry-abi-after,123672,fc8e344786f34f6437427fe9a94ecfac77b88434c937b355b45673f6ee062b7e
+.build/u-loop-entry-20261019/arg-packets-after.so,/workspaces/repository/.build/u-loop-entry-20261019/arg-packets-after.so,481688,69fd1dcdf3f95ff05292b4a8647eb9933ea059f113afb04d014a9c823053d4c6
+.build/u-loop-entry-20261019/compiler/driver,/workspaces/repository/.build/u-loop-entry-20261019/compiler/driver,2630248,d837434c42cc5ed8c150d771aee025c55ecbd4196ed110e6567ccbc30badff99
+.build/u-loop-entry-20261019/compiler/linker,/workspaces/repository/.build/u-loop-entry-20261019/compiler/linker,2639208,16408c3d450d8f36c4c440c3d208dfc190beed0b2ca5e3341b4a2f31bd66e167
+.build/u-loop-entry-20261019/register-entry-current-base,/workspaces/repository/.build/u-loop-entry-20261019/register-entry-current-base,311320,8a665065445b504e9a98cf6579b49fdc65f5783570c199eba078d69e08b406e8
+.build/u-loop-entry-20261019/register-arguments-after.so,/workspaces/repository/.build/u-loop-entry-20261019/register-arguments-after.so,362632,92872db999b4fd67588758faa3a733f19f4e8fb08e78d37efcae228f76f0bff3

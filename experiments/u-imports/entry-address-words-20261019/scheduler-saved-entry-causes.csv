@@ -1,0 +1,13 @@
+reason,functions,scope
+native-entry: emitted_native_contract_argument_0,41,current77-unlinked join of frozen1735 entry offers; not all827 scheduler bodies
+outside_live_core_text,10,current77-unlinked join of frozen1735 entry offers; not all827 scheduler bodies
+replacement requires a scalar or void result,8,current77-unlinked join of frozen1735 entry offers; not all827 scheduler bodies
+no_entry_trace_site,6,current77-unlinked join of frozen1735 entry offers; not all827 scheduler bodies
+emit: poison_control,3,current77-unlinked join of frozen1735 entry offers; not all827 scheduler bodies
+native_symbol,3,current77-unlinked join of frozen1735 entry offers; not all827 scheduler bodies
+emit: native_register_limit,1,current77-unlinked join of frozen1735 entry offers; not all827 scheduler bodies
+Attaching tracing programs to function 'migrate_enable' is rejected.,1,current77-unlinked join of frozen1735 entry offers; not all827 scheduler bodies
+Attaching tracing programs to function 'migrate_disable' is rejected.,1,current77-unlinked join of frozen1735 entry offers; not all827 scheduler bodies
+native-entry: emitted_native_contract_argument_2,1,current77-unlinked join of frozen1735 entry offers; not all827 scheduler bodies
+emit: physical_result_register,1,current77-unlinked join of frozen1735 entry offers; not all827 scheduler bodies
+Caller passes invalid args into func#1 ('__wait_on_bit'),1,current77-unlinked join of frozen1735 entry offers; not all827 scheduler bodies

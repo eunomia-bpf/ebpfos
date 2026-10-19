@@ -293,6 +293,16 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
       next->setAttributes(packedAttributes(module.getContext(), old->getAttributes(), original));
       next->addFnAttr(Attribute::get(module.getContext(), "ebpfos.scalar-tail",
           tailABI(old->getFunctionType(), old->getAttributes())));
+      // A source pointer already lowered to address bits must remain a word
+      // at a native entry too. Packing must not erase that representation.
+      SmallVector<Metadata *, 4> addressWords;
+      for (unsigned index : plan.tail)
+        if (old->getAttributes().hasParamAttr(index, "ebpfos.address.word"))
+          addressWords.push_back(ConstantAsMetadata::get(ConstantInt::get(
+              Type::getInt32Ty(module.getContext()), index)));
+      if (!addressWords.empty())
+        next->setMetadata("ebpfos.scalar-tail.addresses",
+                          MDNode::get(module.getContext(), addressWords));
       next->removeFnAttr(Attribute::Speculatable);
       next->removeFnAttr(Attribute::NoReturn);
       next->setCallingConv(old->getCallingConv());
