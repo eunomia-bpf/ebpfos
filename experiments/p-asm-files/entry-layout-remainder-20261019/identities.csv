@@ -1,0 +1,7 @@
+role,path,sha256
+compiler types,/workspaces/repository/.build/p-native-permissions-20261019/current-producer/compiler/types.so,573a9403b0d54fec5226158b193452d604f36eca5adb5e27d94a285f5b3e5a64
+source pipeline,/workspaces/repository/.build/p-native-permissions-20261019/entry-layout-remainder/framework/runtime/source.py,8853389964067d7d06dfbdda9cf0833e15731ec4dc68ac96b4faaa79a263828f
+entry tool,/workspaces/repository/.build/p-native-permissions-20261019/entry-layout-bulk/freeze/after-tools/register-entry-tested,bb09c6d73f031a8256f3df33313c70a56bebf505f6d5f257a07a83c9ae082da4
+native BTF,/workspaces/repository/.build/p-native-binding-bulk-20261014/entry-reservations-image-20261019/image/vmlinux,fceb38672ff483406cbc257005ac6f9b31911faa84ccb3942e8fefe5c879b464
+native image,/workspaces/repository/.build/p-native-binding-bulk-20261014/entry-reservations-image-20261019/image/arch/x86/boot/bzImage,8522e2e5e1b066493c416698cc4c25f36a33490638fa4d5b1e9a02c0ce5e36a8
+native catalog,/workspaces/repository/.build/p-native-binding-bulk-20261014/entry-reservations-image-20261019/scalar-imports/native-set.def,f71f24376ccceac6b5466be772821034a73d79bcea848de77f7c7767f9541875

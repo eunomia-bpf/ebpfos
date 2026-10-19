@@ -1,0 +1,101 @@
+function,original_class,source_sha256,compiled,compile_stage,complete_load,entry_status,new_stage,reason,linked
+tracing_open_generic,emit: source_prototype_layout,c1ef534119201680c58542568036386be5cf38fe2f2415b040fa464ae13bf0b7,True,ready,verifier_failure,native,admission,pointer store: stored value is not a BTF pointer,False
+pe_prog_convert_ctx_access,emit: source_prototype_layout,017c5634a607390b9e2ce5de6ff0f311c5752400ae32e508aa62cf7323d62f71,True,ready,admitted,emitted,,current-image load refusal: output buffer access at offset10 size2 exceeds8-byte declared object,False
+__bpf_trace_xdp_exception,emit: source_prototype_layout,e2bc8231f2068d42f703fb9a33466e8aea95903ff38591888b604a32ad50110c,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'bpf_trace_run3' [454] section: -2,False
+__bpf_trace_xdp_bulk_tx,emit: source_prototype_layout,a52af869367e2e60be5622bdf86d3a507e956df3f328e6ffad33645695e1c40a,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'bpf_trace_run4' [426] section: -2,False
+bpf_jit_get_prog_name,emit: source_prototype_layout,efe1a3bf7ab726ca6fff7488b08d8e9994a9c091683eedaaa696487a52d031e2,True,ready,admitted,native,emit,native-entry: replacement_result_not_scalar_or_void,False
+bpf_jit_binary_pack_hdr,emit: source_prototype_layout,be6c6727a49f9c551420abca3d146f0045aeadced9b313e859251a61a5d76516,True,ready,admitted,native,emit,native-entry: replacement_result_not_scalar_or_void,False
+bpf_explored_state,emit: source_prototype_layout,23d62e217e3ce229b840c4c0f3ce1b2a9fe5a5ee393d7ee70f79d24d8f908456,True,ready,admitted,native,emit,native-entry: replacement_result_not_scalar_or_void,False
+bpf_prog_mark_insn_arrays_ready,emit: source_prototype_layout,7f703ba0a34a45450ef8d6596dfe985250ecd558d603af8c0155e43388bfeaef,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'bpf_insn_array_ready' [109] section: -2,False
+bpf_mark_reg_not_init,emit: source_prototype_layout,a165706be5948c34b63513c4eb076ba8964985545fbd861e53b38e3709c3a4e3,True,ready,verifier_failure,native,admission,R2 invalid mem access 'trusted_ptr_or_null_',False
+bpf_find_containing_subprog,emit: source_prototype_layout,1e291579f1e63a678cbd86175c167fb78ba8386767e26a6619a8d641cd90ce3c,True,ready,admitted,native,emit,native-entry: replacement_result_not_scalar_or_void,False
+map_set_for_each_callback_args,emit: source_prototype_layout,34abe858cc31c4ac058ea7c2962236ed23a61587af4b48728ac92db22d4c86b6,True,ready,verifier_failure,native,admission,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,False
+init_func_state,emit: logical_argument_layout,d190052510957b9061d22e5a2470bdf52491680e9fce0141407a0c2897714ee7,True,ready,verifier_failure,native,admission,pointer store: field authority missing for func#1 type=33694 off=1248 size=8,False
+coerce_subreg_to_size_sx,emit: logical_argument_layout,3f752dd4b9ea357190521820777644edf00440a37d6d2fd93381b7cdddadbdd3,False,codegen,,native,codegen,"/workspaces/repository/kernel/kernel/bpf/verifier.c:6434:17: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:6479:18: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported",False
+coerce_reg_to_size_sx,emit: logical_argument_layout,66451b4a39c827f0969771f67948b58a9c7d71600ce95cdda93e17a516a0cb19,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,False
+zext_32_to_64,emit: logical_argument_layout,f3f1fe01bb35e3e35ed4d36fa67b244754bc46fe18da0037cccaa429417e8be2,False,codegen,,native,codegen,/workspaces/repository/kernel/kernel/bpf/verifier.c:6308:17: in function zext_32_to_64 void (ptr): only small returns supported,False
+regs_refine_cond_op,emit: logical_argument_layout,c65899b7a7e2c8f52eae61955505f3bcd7685be041c038148bf84bc649e5baf1,False,codegen,,native,codegen,"/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17340:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17337:17: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17337:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17338:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17323:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17320:16: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17320:8: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17321:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:4316:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17258:20: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:23: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:17245:51: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported
+
+/workspaces/repository/kernel/k",False
+__mark_reg_unknown,emit: logical_argument_layout,4752b99f0c866285e0cd7b1ce0e312ee6183aded1802fbf66d4ac9899591b770,True,ready,verifier_failure,native,admission,R2 invalid mem access 'trusted_ptr_or_null_',False
+mark_reg_invalid,emit: logical_argument_layout,6b383aecb9338663bb8a58decdff68232af40b3d9e4cda1d400b945b6f8a01a4,True,ready,verifier_failure,native,admission,R2 invalid mem access 'trusted_ptr_or_null_',False
+set_timer_callback_state,emit: source_prototype_layout,6278c9359e970ba17b75e18b5644dfe529ee2da69d7c889e9d68d526ee4836aa,True,ready,verifier_failure,native,admission,pointer store: field authority missing for func#1 type=33694 off=123 size=1,False
+set_loop_callback_state,emit: source_prototype_layout,c6459203ddff8e830147d8f9a4893183e03c82883c831eacd620d61b3041eac1,True,ready,verifier_failure,native,admission,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,False
+set_task_work_schedule_callback_state,emit: source_prototype_layout,9bfc1291798581c26254b5f7a5148152e9104c3e6996f44626150d6463792e30,True,ready,verifier_failure,native,admission,pointer store: field authority missing for func#1 type=33694 off=123 size=1,False
+set_user_ringbuf_callback_state,emit: logical_argument_layout,4be475388bb54c1c149585209a86bda3ae17ad3448b523ef2340721f66acc8c4,True,ready,verifier_failure,native,admission,R6 invalid mem access 'trusted_ptr_or_null_',False
+__reg_deduce_bounds,emit: logical_argument_layout,02a5e0b91ecc0c619367a97a89ce979d696f41f5fe1c1391f6ca5be8a2d03378,False,codegen,,native,codegen,/workspaces/repository/kernel/kernel/bpf/verifier.c:2327:18: in function __reg_deduce_bounds void (ptr): only small returns supported,False
+__update_reg32_bounds,emit: logical_argument_layout,0a6822a97cb764cdbd574ce65415979cd815428551dc0ebb146647efea56bed5,False,codegen,,native,codegen,/workspaces/repository/kernel/kernel/bpf/verifier.c:1952:26: in function __update_reg32_bounds void (ptr): only small returns supported,False
+bpf_prog_get_assoc_struct_ops,emit: source_prototype_layout,04bc6fd9999d07a1fdab9475362f7b14c6bf269addff1406dd9985557585e1d4,True,ready,admitted,native,emit,native-entry: replacement_result_not_scalar_or_void,False
+bpf_prog_get_target_btf,emit: source_prototype_layout,ecb28b28951a35c5e0feab8db80eb9ff5c437604ea3dce75fb81b836624dcbdb,True,ready,admitted,native,emit,native-entry: replacement_result_not_scalar_or_void,False
+ebpfos_binding_prog,emit: source_prototype_layout,5150654386a594d2a61ba2fa72e16839d390c50991d256bf4ecdd7d5c442df54,True,ready,admitted,native,emit,native-entry: replacement_result_not_scalar_or_void,False
+perf_get_event,emit: source_prototype_layout,c0cf739224e204fba6f5566a0b3906246905c9e1d9a41958574dcb99760760d4,True,ready,admitted,native,emit,native-entry: replacement_result_not_scalar_or_void,False
+__bpf_trace_file_check_and_advance_wb_err,emit: source_prototype_layout,d70a242ef10b53b7004f4b6cbf966fe96baba80a560cd1781190bb38fe14fde0,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'bpf_trace_run2' [105] section: -2,False
+shmem_writeout,emit: logical_argument_layout,9c113dba420841d02e753ef94668864e8e557b3e7b928dc5d3fdfedb5b7de883,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'folio_mark_dirty' [122] section: -2,False
+generic_setlease,emit: logical_argument_layout,,False,source-intake,,native,source-intake,ambiguous configured C source recipes,False
+shmem_file_open,emit: logical_argument_layout,767aa88328dbe12035312a869412ef84f0c898adc65adcab94f0af0eba350901,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'generic_file_open' [732] section: -2,False
+shmem_create,emit: logical_argument_layout,8912a34706bc9984a9aee29ec5fa11887999fbc5f71ab958b0fefc4c3ba37b2c,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'shmem_mknod' [146] section: -2,False
+memfd_get_seals,emit: logical_argument_layout,0f91d297e97a139736b0b26f16299b8e88782666626450a8b126d0d231fd5833,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'shmem_mapping' [116] section: -2,False
+memfd_check_seals_mmap,emit: logical_argument_layout,89e3dfb031ae44e2aed010d97dfc20224767794733427ef473f56445f8820b62,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'shmem_mapping' [119] section: -2,False
+backing_file_user_path,emit: source_prototype_layout,251df50a9ee44d82dbd410c9e7bf61473a1f5a6fe7074bec76361e0d1c5e73db,True,ready,verifier_failure,native,admission,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+do_truncate,emit: source_prototype_layout,42eab693658850ad06bfd60339856413804237220ebb4899e5e2d99e643f50f2,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'dentry_needs_remove_privs' [153] section: -2,False
+get_pipe_info,emit: source_prototype_layout,a7c962d354ae298928b45512b819f822ba1bf772ec40e9d4f4a80dc8a2c306bd,True,ready,admitted,native,emit,native-entry: replacement_result_not_scalar_or_void,False
+__check_sticky,emit: logical_argument_layout,b8b28c1b7db7e4cbd5403e183760bb9693085ecb47ab403d16fa2e8bf4f7fb67,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'make_vfsuid' [212] section: -2,False
+vfs_symlink,emit: logical_argument_layout,cd6ef48a3dbf8f66906b507430050b1cb1d35790fc05e8de32657c77c24e48cb,False,types,,native,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in vfs_symlink: i32 (ptr, ptr, ptr, ptr) line=5657
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",False
+generic_permission,emit: logical_argument_layout,7ab7a32957ec7f8fe51aa6d4dab44efc1ddb61c8faf939e721f986aa2d5f690c,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'make_vfsuid' [211] section: -2,False
+may_create_dentry,emit: logical_argument_layout,176bcd921daeb209efd6e827337532c0e01359b17f70193b765ad4797de1e91a,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'from_vfsuid' [241] section: -2,False
+lookup_one_common,emit: logical_argument_layout,0fcfd57de52410a46156d2ad3a8d2c7eb45597b0292c6d1cfa781d5098ed2a80,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'lookup_noperm_common' [87] section: -2,False
+mode_strip_sgid,emit: logical_argument_layout,6ce46748810a6841476db1ba91ccf3da8171f77c47a47c72e907d1bb7f6832d9,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,False
+in_group_or_capable,emit: logical_argument_layout,bed3c5def836396bc9ab57c7b15cdb7dba5877cbbe460075ad8b5b497b1c8e5d,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [109] section: -2,False
+setattr_should_drop_sgid,emit: logical_argument_layout,42abb7d0e1e88320e6bea470750034edbecebe53ee3dfe7ff2b0e9cecd865631,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,False
+simple_setattr,emit: logical_argument_layout,ff778e79158bcc5b03d36a2c5fadcef63c73523bfd14b036f75778335bfa1d69,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'setattr_prepare' [109] section: -2,False
+offset_dir_llseek,emit: logical_argument_layout,23ede33f36c906e8c1e9621370135419f1c176b98812c66b9c22ed919482b1fa,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'vfs_setpos' [134] section: -2,False
+pidfd_pid,emit: source_prototype_layout,802a0c26e974c86d9b8a2b7f2520626c8ff1680e14fdfae0a93869827ccf2c92,True,ready,admitted,native,emit,native-entry: replacement_result_not_scalar_or_void,False
+tgid_pidfd_to_pid,emit: source_prototype_layout,a433814c293b79201d4ec247134344a5608a017c471dbad5f62c14b1e718b96b,True,ready,admitted,native,emit,native-entry: replacement_result_not_scalar_or_void,False
+zstd_reset_dstream,emit: logical_argument_layout,c7057085435d6d21324efcd4ef4a2f38a47082c9176df0d6aab52c236e61754d,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2,False
+pts_unix98_lookup,emit: source_prototype_layout,fb02dc4b70ff47f5929a80123d8a442cfb54e0f2cb3e203e3b55f1aa9d6389cd,True,ready,libbpf_failure,native,admission,libbpf: failed to find BTF for extern 'devpts_get_priv' [138] section: -2,False
+ptm_unix98_lookup,emit: logical_argument_layout,2c02e95f2a0084f755d1a8237373a93b98eb0fbc566e578087ca42a42900aebb,True,ready,admitted,native,emit,native-entry: replacement_result_not_scalar_or_void,False

@@ -133,3 +133,6 @@ trial refuses an old mmap object's fixed BTF call ID on the new image and leaves
 all bindings/history empty. Fresh per-version compilation then passes. Neither
 an earlier open failure nor a stale-ID rejection is a verifier-body regression,
 and neither can be repaired by relabeling the object current.
+
+
+October19 [remaining source/layout class replay/CSVs](../../experiments/p-asm-files/entry-layout-remainder-20261019/analysis.md): refreshing all53 retained ABI refusals yields13 complete source loads,but12 then stop on pointer returns andthe sole emitted candidate fails its actual output extent. Six equal native-fallback windows contain zero compiled execution. Count13 later entry checks,not53 removed ABI obligations ornew linked functions;failed fresh-source codegen cannot establish passage through a later ABI audit.
