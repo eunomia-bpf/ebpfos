@@ -99,3 +99,15 @@ quoted.tar.gz are retired largest first(30,625,891 bytes),afterfull gzip
 readback andchecking their analyses/extracts are ancestors oforigin/main.
 Active current-class source/objects,compiler,SDK andshared images remain;
 no new RT build root iscreated. [Retirement](native-class-20261019-02-data/old-raw-retirement.csv).
+
+Publication:the1-name gain is pushed in59e998bb8;the complete closure follow-up
+is pushed inc673598f5. A fresh shared-reader readback still computes3,550 linked
+and260 witnessed after old raw retirement:scheduler296,VFS211,BusyBox160.
+[Final scopes](native-class-20261019-02-data/final-scopes.csv).
+The superseded independent build retires189 files,
+19975377 logical bytes. Completed raw1622 files,
+16283440 bytes,ispacked into13977330 bytes,
+with both real1→0→1→0 journals,all17 outcomes andboth5-admission summaries
+read back. Current closure source/object/authority/prepared inputs remain for
+the native-provider repair. Two RT roots remain below3GiB.
+[Final retirement](native-class-20261019-02-data/final-retirement.csv).
