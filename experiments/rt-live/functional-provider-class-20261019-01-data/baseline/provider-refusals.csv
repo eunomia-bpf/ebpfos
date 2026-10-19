@@ -1,0 +1,7 @@
+function,stage,reason,raw
+fifo_open,compiled-imports,incompatible logical source prototype: pipe_lock physical=1 discarded=0 registers=1 complete=1 source=0,results/rt-functional-provider-class-20261019-01/pipeline/providers/1/compile/16/refusal.json.gz
+pipe_double_lock,compiled-imports,incompatible logical source prototype: pipe_lock physical=1 discarded=0 registers=1 complete=1 source=0,results/rt-functional-provider-class-20261019-01/pipeline/providers/1/compile/25/refusal.json.gz
+pipe_wait_readable,compiled-imports,incompatible logical source prototype: pipe_lock physical=1 discarded=0 registers=1 complete=1 source=0,results/rt-functional-provider-class-20261019-01/pipeline/providers/1/compile/36/refusal.json.gz
+pipe_wait_writable,compiled-imports,incompatible logical source prototype: pipe_lock physical=1 discarded=0 registers=1 complete=1 source=0,results/rt-functional-provider-class-20261019-01/pipeline/providers/1/compile/37/refusal.json.gz
+wait_for_partner,compiled-imports,incompatible logical source prototype: pipe_lock physical=1 discarded=0 registers=1 complete=1 source=0,results/rt-functional-provider-class-20261019-01/pipeline/providers/1/compile/45/refusal.json.gz
+u2k_pipe_maxsz,compiled-imports,incompatible logical source prototype: round_pipe_size_ul physical=1 discarded=0 registers=1 complete=0 source=1,results/rt-functional-provider-class-20261019-01/pipeline/providers/1/compile/46/refusal.json.gz
