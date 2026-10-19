@@ -127,3 +127,23 @@ The final host attribution/ownership controls and offline prior-run readbacks
 are recorded alongside the raw commands. The previous single-export inverse
 and previous two-export read-only runs each retain26 byte-identical core CSVs
 under the current readers;no guest is rerun for those controls.
+
+Landed component evidence: `150431211`. After that commit reached origin/main,
+retired20,494 own completed regular files and46 symlinks,
+1,646,226,907 logical bytes. CRC/member-SHA-checked inputs.zip and
+outputs.zip remain under the raw directory. All38 core CSVs reproduce exactly
+from extracted outputs before and after deletion,with zero new compiler/KVM
+calls. The inputs retain actual image/candidate/controller/client/database bytes,
+frozen compiler and image-builder sources,source stages and native configuration.
+Rebuilding the discarded native base requires the retained configured Linux
+source and recorded make/configuration commands. Restore executable modes and
+actual symlinks for fresh KVM replay.
+
+The largest inactive older output archive,
+results/rt-memory-component-20261019-01/outputs.zip (34,302,070 bytes),also retires
+after its pushed26-CSV readback. Its input archive and all committed analyses/
+extracts remain;complete historical output replay is retired. Combined removal
+is20,495 regular files/46 symlinks and
+1,680,528,977 logical bytes,not net physical disk savings.
+Both remaining RT roots are below3GB. [Step cleanup](memory-helper-20261019-01-data/retirement.csv),
+[older output](memory-helper-20261019-01-data/older-output-retirement.csv).

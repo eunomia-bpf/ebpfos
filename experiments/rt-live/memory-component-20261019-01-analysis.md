@@ -152,3 +152,9 @@ root and point the report command at its raw directory for offline readback.
 For fresh KVM replay,restore input paths with Unix executable modes and actual
 symlinks from the ZIP attributes;the retained canonical native base and compiler
 SDK remain required for source/image rebuilding.
+
+After the later writable component evidence150431211 was pushed and this
+run's26 core CSVs reproduced exactly with the current reader,the inactive
+outputs.zip archive was retired. inputs.zip,committed analyses/extracts and
+archive/retirement manifests remain;full historical output replay is retired.
+[Retirement record](memory-helper-20261019-01-data/older-output-retirement.csv).
