@@ -1,0 +1,4 @@
+arm,function,input_sha256,source_authority_sha256,complete_load_rc,own_body,BPF_slots,IR_null_checks,IR_range_normalizers,cause
+before,amd_pmu_lbr_hw_config,897e5a102ffb833c1b25db1456d7bf2c84e01f035098567fbbc1f8e69c32818b,8093427ccd5726321736f8a1ac14a901345db285aca1d0cc46153ccb7aaee55b,-13,admitted,127,4,0,"invalid access to map value, value_size=80 off=124 size=4"
+control,amd_pmu_lbr_hw_config,897e5a102ffb833c1b25db1456d7bf2c84e01f035098567fbbc1f8e69c32818b,8093427ccd5726321736f8a1ac14a901345db285aca1d0cc46153ccb7aaee55b,-13,admitted,127,4,0,"invalid access to map value, value_size=80 off=124 size=4"
+after,amd_pmu_lbr_hw_config,897e5a102ffb833c1b25db1456d7bf2c84e01f035098567fbbc1f8e69c32818b,8093427ccd5726321736f8a1ac14a901345db285aca1d0cc46153ccb7aaee55b,0,admitted,147,4,1,

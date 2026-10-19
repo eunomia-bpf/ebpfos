@@ -14,6 +14,7 @@ namespace ebpfos::returning_steps {
 struct IntegerCodec {
   unsigned bits=0;
   llvm::APInt base=llvm::APInt(64,0);
+  llvm::APInt maximum=llvm::APInt(64,0);
 };
 // A pending return is not a source return. The caller retains this private
 // record, the original arguments, their lifetimes and the execution context.
@@ -366,12 +367,16 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
         load->setOperand(0, fields[reserved + i]);
         if (auto codec=spillCodecs.lookup(allocation);codec.bits) {
           // Decode only compiler-private state. Every valid resume has the
-          // source-proved value; arbitrary incoming bits still decode to the
-          // complete containing bit interval instead of gaining a value fact.
+          // source-proved value. Normalize spare physical codes into the
+          // proved interval too: a rounded bit mask alone loses non-power-of-
+          // two bounds. This is real arithmetic, not a verifier assumption.
           SmallVector<Use *,8> users;
           for (Use &operand:load->uses())users.push_back(&operand);
           IRBuilder<> at(load->getNextNode());
           Value *decoded=at.CreateZExt(at.CreateTrunc(load,at.getIntNTy(codec.bits)),type);
+          if (!codec.maximum.isZero())
+            decoded=at.CreateBinaryIntrinsic(Intrinsic::umin,decoded,
+                ConstantInt::get(type,codec.maximum));
           decoded=at.CreateAdd(decoded,ConstantInt::get(type,codec.base));
           for (Use *operand:users)operand->set(decoded);
         }

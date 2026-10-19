@@ -434,3 +434,21 @@ mismatch; pair failure now retries the original two scalar writes in order,
 and both final native/compiled pairs pass both prefix parities. Equal successful
 outputs or equal return errno do not establish equal partial user-memory effects.
 This remains a bounded exclusive-output check, not all concurrent user faults.
+
+## Rounded private-state ranges, October19
+
+The [exact-state regression and CSV](../../experiments/v-verifier/ENTRY-EXACT-STATE-20261019/analysis.md)
+shows why a containing bit interval can still lose admission: the source index
+is0–19,but a five-bit reload also permits20–31. The unchanged verifier rejects
+the20-element table at offset124. Both the frozen compiler and a current-source
+control reproduce it on the same cached input. Decode unused physical codes
+with an unsigned minimum to the source-proved maximum before adding the base;
+all legal values still round-trip,and all20 source iterations remain. One real
+integer normalization replaces the lost bound;it grants no allocation or pointer
+fact. Complete admission recovers with the same writer authority and NULL sites,
+while the complete load grows127→147 BPF slots. A4096-case nonzero-base host
+control matches result and effects. The normal perf ABI attempt returns equal
+errors in separate native/compiled guests but records zero replacement calls:
+the individual body differential and cycle cost remain unmeasured. The function
+was already in the linked-name union,so this regression repair adds no headline
+name.

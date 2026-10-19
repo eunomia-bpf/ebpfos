@@ -1,0 +1,7 @@
+path,bytes,sha256
+/workspaces/repository/.build/v-entry-regression-class-20261019/loop-counts.so,1091816,4a8aefa268862504e05b33a0f2b546ffb07dc1d090d8af2077cb30af81068761
+/workspaces/repository/.build/v-entry-regression-class-20261019/control-loop-counts.so,1087392,118748b222745c5bfc2768ef207d2d7cf01bedaa75f205bb7d9020b9f7dd8c27
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261019T033119Z/loop-counts.so,1071400,f25be7f29a5d967a96db616193282c9372241bcf6f5bc39614fba84f4689e9f6
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,846100,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562

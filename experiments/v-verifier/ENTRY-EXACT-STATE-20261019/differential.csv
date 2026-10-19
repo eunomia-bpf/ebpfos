@@ -1,0 +1,7 @@
+arm,window,requests,successful_opens,EINVAL,EOPNOTSUPP,sha256,target_calls
+compiled,./workload-4.log,48,0,6,42,845df797fa3a983d39f86b04ff82eda57c2d49be7d5e6fac74833429569aeb1f,0
+compiled,./workload-3.log,48,0,6,42,845df797fa3a983d39f86b04ff82eda57c2d49be7d5e6fac74833429569aeb1f,0
+compiled,./workload-2.log,48,0,6,42,845df797fa3a983d39f86b04ff82eda57c2d49be7d5e6fac74833429569aeb1f,0
+compiled,./workload-1.log,48,0,6,42,845df797fa3a983d39f86b04ff82eda57c2d49be7d5e6fac74833429569aeb1f,0
+compiled,./workload-0.log,48,0,6,42,845df797fa3a983d39f86b04ff82eda57c2d49be7d5e6fac74833429569aeb1f,0
+native,./workload-0.log,48,0,6,42,845df797fa3a983d39f86b04ff82eda57c2d49be7d5e6fac74833429569aeb1f,0

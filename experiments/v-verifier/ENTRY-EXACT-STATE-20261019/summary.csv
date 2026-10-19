@@ -1,0 +1,2 @@
+group,group_size,advanced,new_complete_loads,new_root_admissions,entry_links,new_linked_names,lost,inserted_null_checks,inserted_integer_normalizers,load_BPF_slots_added,compiled_target_calls,per_function_differential,cycles
+non-power-of-two private-state bounds in WK map-memory failures,1,1,1,0,1,0,0,0,1,20,0,not measured,not measured

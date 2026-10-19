@@ -1,0 +1,5 @@
+test,cases,errors,evidence
+bounded loop existing return/state,370,0,host diagnostic
+ragged interval result and complete effects,4096,0,host diagnostic
+unchanged excluded source bodies,10,0,host IR diagnostic
+full-width source bounds,2,0,host IR diagnostic

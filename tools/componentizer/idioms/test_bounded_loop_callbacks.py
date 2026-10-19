@@ -279,5 +279,53 @@ __attribute__((noinline)) word incoming_pointer(volatile word *out,const volatil
     assert incoming.count('ptr ') == 3  # Original typed inputs stay separate from private state.
     print('checked_read_bit_state=2 retained_typed_inputs=1 excluded_write_escape_atomic=3 errors=0')
 
+    # Ragged intervals must survive private-state decoding exactly, including
+    # a nonzero lower bound. These reads would reject a rounded 0..31 index.
+    (args.out/'ragged.c').write_text(r'''
+typedef unsigned long long word;
+static const unsigned table[20]={2,1,0,508,280,288,16,3,5,7,4,9,64,8,11,13,0,0,0,0};
+__attribute__((noinline)) word ragged(volatile word *p,word flags) {
+ word sum=0;
+ for(unsigned i=17;i<37;++i) {
+  if(flags&(1ULL<<(i-17))) {
+   word x=table[i-17];sum=(x&4)?sum^x:sum+x;
+   if(x&16)*p+=x;else *p^=sum;
+  }
+ }
+ return sum;
+}
+''')
+    run(['clang-18','-O2','-g','-fno-unroll-loops','-emit-llvm','-c',
+         args.out/'ragged.c','-o',args.out/'ragged.bc'])
+    result=run(['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
+        '-passes=ebpfos-bounded-loop-callbacks,verify','-S',args.out/'ragged.bc',
+        '-o',args.out/'ragged-after.ll'])
+    text=(args.out/'ragged-after.ll').read_text()
+    assert 'ragged backedges=19 callbacks=20' in result.stderr
+    assert re.search(r'call i\d+ @llvm.umin.i\d+\(i\d+ [^,]+, i\d+ (19|20)\)',text),text
+    text=text.replace('inttoptr (i64 181 to ptr)','@host_bpf_loop')
+    text+='\ndeclare i64 @host_bpf_loop(i32,ptr,ptr,i64)\n'
+    (args.out/'ragged-host.ll').write_text(text)
+    run(['clang-18','-O2','-c',args.out/'ragged.bc','-o',args.out/'ragged-before.o'])
+    run(['llvm-objcopy-18','--redefine-sym','ragged=ragged_before',args.out/'ragged-before.o'])
+    run(['clang-18','-O2','-c',args.out/'ragged-host.ll','-o',args.out/'ragged-after.o'])
+    (args.out/'ragged-control.c').write_text(r'''
+#include <stdint.h>
+#include <stdio.h>
+extern uint64_t ragged(volatile uint64_t *,uint64_t),ragged_before(volatile uint64_t *,uint64_t);
+uint64_t host_bpf_loop(unsigned n,uint64_t (*cb)(unsigned,void*),void *ctx,uint64_t flags){
+ if(flags || n>8388608)return -7;
+ for(unsigned i=0;i<n;++i)if(cb(i,ctx))return i+1;return n;
+}
+int main(void){for(unsigned i=0;i<4096;++i){
+ volatile uint64_t a=i*0x9e3779b97f4a7c15ULL,b=a;
+ uint64_t flags=i==0?~0ULL:i*0xd6e8feb86659fd93ULL;
+ if(ragged_before(&a,flags)!=ragged(&b,flags)||a!=b)return 3;
+}puts("ragged_host_results=4096 complete_effects=4096 errors=0");return 0;}
+''')
+    run(['clang-18','-O2',args.out/'ragged-control.c',args.out/'ragged-before.o',
+         args.out/'ragged-after.o','-o',args.out/'ragged-control'])
+    run([args.out/'ragged-control'])
+
 
 if __name__=='__main__':main()

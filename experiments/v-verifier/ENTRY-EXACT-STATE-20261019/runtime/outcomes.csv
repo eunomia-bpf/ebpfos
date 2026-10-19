@@ -1,0 +1,2 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+286,amd_pmu_lbr_hw_config,,emitted,1,linked,linked,linked,0,

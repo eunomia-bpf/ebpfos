@@ -218,16 +218,19 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
       auto range=evolution.getUnsignedRange(evolution.getSCEV(&inst));
       if (range.isEmptySet() || range.isFullSet() || range.isWrappedSet())continue;
       APInt low=range.getUnsignedMin(),size=range.getUnsignedMax()-low+1;
-      // Use a containing bit interval, rounding upwards, never a source cap.
-      // Every legal v-low fits, so decoding reconstructs v exactly. Unused
-      // physical codes supply no source/allocation fact: the verifier checks
-      // the entire decoded interval. Keep full-width/wrapping envelopes out.
+      // Every legal v-low fits the bit interval. Decode spare physical codes
+      // with an unsigned minimum when the source interval is not a power of
+      // two; every actual source value round-trips exactly. This arithmetic
+      // covers all incoming codes without asserting a range or capping work.
+      // Keep full-width/wrapping envelopes out.
       unsigned bits=size.ceilLogBase2();
       unsigned width=inst.getType()->getIntegerBitWidth();
       if (!bits || bits>=width || APInt::getLowBitsSet(width,bits).ugt(
           APInt::getMaxValue(width)-low))continue;
-      integerCodecs[values.lookup(&inst)]={bits,low};
-      errs()<<"loop_integer_storage "<<source.getName()<<" bits="<<bits<<" base="<<low<<'\n';
+      APInt maximum=size.isPowerOf2() ? APInt(width,0) : size-1;
+      integerCodecs[values.lookup(&inst)]={bits,low,maximum};
+      errs()<<"loop_integer_storage "<<source.getName()<<" bits="<<bits<<" base="<<low
+            <<" maximum="<<maximum<<'\n';
     }
     SmallPtrSet<Value *,32> readAddresses;
     for(Instruction &inst:instructions(source))
