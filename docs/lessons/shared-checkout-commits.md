@@ -1,5 +1,15 @@
 # Concurrent Git operations needed explicit-path commits and retries
 
+The V address-regression readback a513c3e17 repeated this trap:an ordinary
+commit also consumed an EV performance lesson already staged in the shared
+index. Correction b360ed7df removes only that foreign committed hunk while
+leaving its live text and staged contents with the owner. Inspect the complete
+staged name list and stop on foreign paths;explicit earlier add commands are
+not an ownership boundary. The follow-up uses a temporary index containing
+only the owned lesson/evidence paths and extends main with a compare-and-swap
+of its observed parent,so concurrent commits cannot be replaced. Evidence:
+[readback and retirement](../../experiments/v-verifier/ENTRY-ADDRESS-REGRESSIONS-20261019/analysis.md).
+
 The [October19 packaged SQLite continuation](../../experiments/eval/sqlite-cli-agent-20261019/first-price/analysis.md)
 finds live RT acceptance-table edits while WK's row needs publication. The
 outside-owned-row comparison refuses whole-file staging. The small shared
