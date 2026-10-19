@@ -59,3 +59,12 @@ python3 experiments/rt-live/task-route-reason/analyze.py \
   --raw results/rt-task-route-reason-20261019-01 \
   --out experiments/rt-live/task-route-reason-20261019-01-data
 ```
+
+Landed reporting fix: `54ee5b215`. After push,retired2,200
+completed own regular files/0 symlinks and57,141,984
+logical bytes,not net freed space. All33 core CSVs reproduce exactly from the
+CRC/member-SHA-checked outputs.zip before and after deletion,with zero new
+compiler/KVM calls. inputs.zip retains matching image,candidates,controllers,
+client,database,pinned source and plans. Restore executable modes and actual
+symlinks for KVM replay;ordinary output-only ZIP extraction suffices for the
+reader. Both RT roots remain below3GB. [Cleanup](task-route-reason-20261019-01-data/retirement.csv).
