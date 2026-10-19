@@ -106,3 +106,5 @@ python3 experiments/rt-live/session-ownership/analyze.py \
   --run results/rt-session-ownership-20261019-01/run \
   --out experiments/rt-live/session-ownership-20261019-01-data
 ```
+
+After `ffbf7384f` and its extracted tables reached origin/main, retired 122 own build/raw files (16,145,052 logical bytes), largest directories first. The input/output ZIPs passed CRC and exact member SHA256 readback before removal. Borrowed canonical inputs remain; both RT build roots stay below 3 GiB.
