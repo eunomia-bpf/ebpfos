@@ -1,0 +1,7 @@
+function,call_sites,compiled,raw
+may_use_mount,1,True,results/p-current-producer-20261019/after/compile/27/native-boundary.gz
+perf_event_read_local,1,False,results/p-current-producer-20261019/after/compile/30/native-boundary.gz
+fixup_vdso_exception,1,True,results/p-current-producer-20261019/after/compile/16/native-boundary.gz
+in_group_p,1,True,results/p-current-producer-20261019/after/compile/21/native-boundary.gz
+in_egroup_p,1,True,results/p-current-producer-20261019/after/compile/20/native-boundary.gz
+__perf_event_header__init_id,1,False,results/p-current-producer-20261019/after/compile/6/native-boundary.gz

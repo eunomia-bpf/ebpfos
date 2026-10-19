@@ -1,0 +1,13 @@
+compiler,guest,phase,calls,different,nulls,raw
+before,native,0,4096,0,0,results/p-current-producer-20261019/before/runtime/native/current-task-observations.csv.gz
+before,compiled,0,4096,0,0,results/p-current-producer-20261019/before/runtime/compiled/current-task-observations.csv.gz
+before,compiled,1,4096,0,0,results/p-current-producer-20261019/before/runtime/compiled/current-task-observations.csv.gz
+before,compiled,2,4096,0,0,results/p-current-producer-20261019/before/runtime/compiled/current-task-observations.csv.gz
+before,compiled,3,4096,0,0,results/p-current-producer-20261019/before/runtime/compiled/current-task-observations.csv.gz
+before,compiled,4,4096,0,0,results/p-current-producer-20261019/before/runtime/compiled/current-task-observations.csv.gz
+after,native,0,4096,0,0,results/p-current-producer-20261019/after/runtime/native/current-task-observations.csv.gz
+after,compiled,0,4096,0,0,results/p-current-producer-20261019/after/runtime/compiled/current-task-observations.csv.gz
+after,compiled,1,4096,0,0,results/p-current-producer-20261019/after/runtime/compiled/current-task-observations.csv.gz
+after,compiled,2,4096,0,0,results/p-current-producer-20261019/after/runtime/compiled/current-task-observations.csv.gz
+after,compiled,3,4096,0,0,results/p-current-producer-20261019/after/runtime/compiled/current-task-observations.csv.gz
+after,compiled,4,4096,0,0,results/p-current-producer-20261019/after/runtime/compiled/current-task-observations.csv.gz

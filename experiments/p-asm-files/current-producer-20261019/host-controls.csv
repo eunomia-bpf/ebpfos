@@ -1,0 +1,13 @@
+control,passed,raw
+whole native body,1,results/p-current-producer-20261019/host-controls-final-02.log.gz
+getter spelling irrelevant,1,results/p-current-producer-20261019/host-controls-final-02.log.gz
+extra effect refuses,1,results/p-current-producer-20261019/host-controls-final-02.log.gz
+unmatched symbol refuses,1,results/p-current-producer-20261019/host-controls-final-02.log.gz
+missing getter type refuses,1,results/p-current-producer-20261019/host-controls-final-02.log.gz
+constant slot refuses,1,results/p-current-producer-20261019/host-controls-final-02.log.gz
+other section refuses,1,results/p-current-producer-20261019/host-controls-final-02.log.gz
+weak definition refuses,1,results/p-current-producer-20261019/host-controls-final-02.log.gz
+extra branch refuses,1,results/p-current-producer-20261019/host-controls-final-02.log.gz
+metadata revalidated,1,results/p-current-producer-20261019/host-controls-final-02.log.gz
+call substitution and valid debug,1,results/p-current-producer-20261019/host-controls-final-02.log.gz
+missing caller prototype refuses,1,results/p-current-producer-20261019/host-controls-final-02.log.gz

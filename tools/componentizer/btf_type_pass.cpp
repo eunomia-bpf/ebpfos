@@ -68,6 +68,7 @@
 #include "native_set/initializer_references.h"
 #include "native_set/memory_effects.h"
 #include "native_set/stock_helper_reads.h"
+#include "native_set/cpu_pointer_reads.h"
 #include "native_set/read_globals.h"
 #include "native_set/global_declarations.h"
 #include "native_set/object_arguments.h"
@@ -727,10 +728,11 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     const char *imagePath=std::getenv("EBPFOS_TYPE_BTF");
     if (!imagePath)report_fatal_error("ebpfos-native-set requires EBPFOS_TYPE_BTF");
     ImageTypes types(imagePath,module.getDataLayout());
-    SmallPtrSet<Function *,32> identityOnlyCallbacks;
+    unsigned nativePointerReads=ebpfos::native_set::importNativeCpuPointerReads(module,list,types,imagePath);
+    if(nativePointerReads)outs()<<"{\"native_cpu_pointer_reads\":"<<nativePointerReads<<"}\n";
     unsigned nativeIdentities=ebpfos::native_set::importNativeGlobalIdentities(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);},
-        imagePath,&identityOnlyCallbacks);
+        imagePath);
     if(nativeIdentities)outs()<<"{\"native_global_identities\":"<<nativeIdentities<<"}\n";
     unsigned nativeDataDescriptions=ebpfos::native_set::materializeImageDataDescriptions<DebugTypes>(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
@@ -871,16 +873,10 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     // metadata record does not substitute for the actual image prototype.
     for(auto &mapping:list.sources) {
       auto *source=module.getFunction(mapping.first);if(!source)continue;
-      // A checked identity-only allocation supplies its original stored
-      // callbacks. Metadata retains the source initializer, not an emitted
-      // function value. Do not import a now-unused callback declaration via
-      // its different direct-call adapter. Any remaining runtime use still
-      // goes through every ordinary prototype/callsite check below.
-      if(identityOnlyCallbacks.contains(source) && source->isDeclaration()) {
-        // Metadata can keep dead aggregate users as initializer evidence.
-        // Inspect liveness without destroying those retained constants.
-        if(source->hasZeroLiveUses())continue;
-      }
+      // Retained initializer metadata can mention unused callback declarations.
+      // With no live use there is no native call ABI to import. Any actual
+      // call/address use still goes through every ordinary check below.
+      if(source->isDeclaration() && source->hasZeroLiveUses())continue;
       auto ids=types.image.find(BTF_KIND_FUNC,mapping.second);
       if(ids.size()!=1)fail(mapping.second,"missing or ambiguous matching-image FUNC");
       auto *native=types.image.type(ids[0]);auto *proto=types.image.type(native->type);
@@ -1002,7 +998,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
         return PreservedAnalyses::none();
       }
       if(inlineRefusals)outs()<<"{\"native_inline_frames\":0,\"native_inline_refusals\":"<<inlineRefusals<<"}\n";
-      return discardedAddressability || nativeDataDescriptions ? PreservedAnalyses::none() : PreservedAnalyses::all();
+      return discardedAddressability || nativeDataDescriptions || nativePointerReads ? PreservedAnalyses::none() : PreservedAnalyses::all();
     }
     ebpfos::native_set::NativeMemoryEffects nativeEffects(imagePath);
     if(!module.getNamedMetadata("llvm.dbg.cu"))

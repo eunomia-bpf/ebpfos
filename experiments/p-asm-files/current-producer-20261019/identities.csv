@@ -1,0 +1,20 @@
+role,path,sha256
+tested product source,tools/componentizer/btf_type_pass.cpp,576f514161736f5b24b7901e00cd34b1d1ab7ee83c608b318261ff7bc9eb51d5
+tested product source,tools/componentizer/native_set/cpu_pointer_reads.h,3dfd67c949f81819ab0f448bd6305d379bcc20376feff5e7aaf94306a913a56c
+tested product source,tools/componentizer/native_set/test_cpu_pointer_reads.cpp,526ddd600334a73774844a0f7c1b9de171ed71abd0205b6e4dd9e20b2200a94f
+tested product source,runtime/host/current_task_workload.cpp,e4bfad907cb9c291fab40ffa5afc077e356e8efc015b3046dad2f0a03455156b
+tested product source,tools/componentizer/native_set/test_current_task.bpf.c,51e2856c7974c46069a516adef89d0ff84d6246d36a1f4356b7a369dc45d2aad
+before types,.build/p-native-permissions-20261019/current-producer/before-compiler/types.so,aac1471ce96f89a64ede7b5c0d70d93ab43db70605060ea56cb553445b1aef37
+after types,.build/p-native-permissions-20261019/current-producer/compiler/types.so,573a9403b0d54fec5226158b193452d604f36eca5adb5e27d94a285f5b3e5a64
+family executable,.build/p-native-permissions-20261019/current-producer/current-task-workload,9d07d80d1bc3e490633b4b95caac28baa2891b523f2b81338c9e1dbbbc671d72
+family BPF,.build/p-native-permissions-20261019/current-producer/current-task.bpf.o,912049e36ca40bd6de858053be619ff21e46040c79c681ce8df0419ed0b7249d
+native BTF type dump,.build/p-native-permissions-20261019/current-producer/current-task-types.h,23155ec153334ed5f44e4f6e58c2d1199b529d25bddbc20cc879b6e4bb5374d2
+workload,.build/p-native-permissions-20261019/current-producer/workload.sh,ec908698b4d67c7b7668052372d5a9dc1b55bcbbff846bcef897ba33dc153b66
+borrowed same native input,/workspaces/repository/.build/p-native-binding-bulk-20261014/entry-reservations-image-20261019/image/vmlinux,fceb38672ff483406cbc257005ac6f9b31911faa84ccb3942e8fefe5c879b464
+borrowed same native input,/workspaces/repository/.build/p-native-binding-bulk-20261014/entry-reservations-image-20261019/image/arch/x86/boot/bzImage,8522e2e5e1b066493c416698cc4c25f36a33490638fa4d5b1e9a02c0ce5e36a8
+borrowed same native input,/workspaces/repository/.build/p-native-binding-bulk-20261014/entry-reservations-image-20261019/image/kernel/ebpfos/native_inline.o,814abb9c7af06635a4bcd75a2ef3b49c3cd9867c4793863eb36b39276b50da0b
+borrowed same native input,/workspaces/repository/.build/p-native-binding-bulk-20261014/entry-reservations-image-20261019/image/../scalar-imports/native-set.def,f71f24376ccceac6b5466be772821034a73d79bcea848de77f7c7767f9541875
+isolated regression source,.build/p-native-permissions-20261019/current-producer/acpi-regressions/tested-btf_type_pass.cpp,6890e412869d0a3a9f0f88a449704b6c4710aa1d61f1f7c676dfecd7a136dbc5
+isolated regression plugin,.build/p-native-permissions-20261019/current-producer/acpi-regressions/compiler/types.so,5dde9a549408d6740e7bf8c6d8fd9445d95bb132cdfcab739997459655367444
+regression negative test,tools/componentizer/native_set/test_unused_declarations.py,bf05809297538778bcbcdae58bfc7f2e2572a950ef157ece7afcf47681e8c943
+KVM executed combined plugin before preservation-only rebuild,.build/p-native-permissions-20261019/current-producer/compiler/types-executed.so,3aa26aba3c2291199c054118717d81175c2a309c66dd9eca36001bef274b7e81

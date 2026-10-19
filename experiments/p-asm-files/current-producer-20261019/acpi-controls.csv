@@ -1,0 +1,5 @@
+arm,control,expected_accept,accepted,rc,diagnostic
+before,metadata_only,False,False,-6,source ABI differs
+before,live_address,False,False,-6,source ABI differs
+fixed,metadata_only,True,True,0,
+fixed,live_address,False,False,-6,source ABI differs

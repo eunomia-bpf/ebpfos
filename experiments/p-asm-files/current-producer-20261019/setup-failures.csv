@@ -1,0 +1,9 @@
+attempt,result,raw
+family runtime1,libbpf rejects incomplete task return type,before/runtime-failed-01
+family runtime2,libbpf rejects opaque void-pointer return type,before/runtime-failed-02
+family runtime3,getpid ELF symbol has no BTF FUNC; old map type fallback also diagnosed,before/runtime-failed-03
+family runtime4,ordinary tracing observer cannot call component-only native boundary,before/runtime-failed-04
+family final,component syscall compares native and helper158 within invocation;4096 equality/non-null checks per window,before/runtime and after/runtime
+initial compiler snapshot,frozen source differs from live header; caught before candidate guest; rebuilt matched snapshot,initial-snapshot-difference.json.gz
+host controls final first build,local variable name collision; corrected before final12 controls,host-build-final.log.gz
+final pass preservation,report mutation when last native getter call removed; final outputs compared with executed outputs,final-preservation-payloads.csv.gz
