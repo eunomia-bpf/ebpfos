@@ -84,3 +84,17 @@ the pushed analysis/CSV checks, then retires duplicates and replays the packed
 evidence. Raw retirement-worker-loss.json.gz retains the observed refusal and
 pre-restart state. Retain an explicit process identity and check actual work,
 rather than assuming a yielded execution session remains a durable worker.
+
+2026-10-19 retention recurrence: a following hint reader had moved to the
+published successor in memory while its process arguments still named the
+older raw corpus. The active-input check correctly refused deletion on
+`2850325:argv`. The [restart and refusal evidence](../../experiments/wk-whole-kernel/open-image/wk-open-image-20261019T194106Z/reader-retention/analysis.md)
+retains the actual process arguments and replaces only that owned reader at
+the published successor. Do not weaken the reader protection or infer that a
+follow flag makes the original path safe to delete. The sole compiler/guest
+and all verdicts continue unchanged.
+
+The generic reader repair permits `--follow-current` without a literal raw
+argument and chooses only an epoch with a published batch. This avoids a
+stale process-argument retention pin;24 host controls retain the unpublished
+successor behavior. The guard itself is unchanged.

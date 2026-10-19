@@ -1,0 +1,2 @@
+started_monotonic_ns,through_packed_readback_monotonic_ns,whole_observed_study_wall_ns,all_six_KVM_host_wall_ns,charged_prefix_ns,clock,scope
+6913549341302298,6915300964544002,1751623241704,977969938886,553920970784,CLOCK_MONOTONIC,elapsed wall from first current proposal state through completed six boots and final packed-table readback/render; includes current authoring/fixtures/failures/host transport and reader/report work; excludes historical construction/prior research and later publication waiting; not sum of per-copy charges or isolated switch pause

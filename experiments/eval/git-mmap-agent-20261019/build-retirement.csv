@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-git-mmap-agent-20261019T193030Z,finished rebuildable Git build including plot dependencies; consumed and derived inputs exactly archived; compressed KVM raw retained,6095,370667520,"allocated path bytes,not unique storage or net reclamation"

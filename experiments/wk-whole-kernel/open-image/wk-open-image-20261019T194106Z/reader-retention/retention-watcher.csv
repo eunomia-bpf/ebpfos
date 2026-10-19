@@ -1,0 +1,2 @@
+pid,argv,full_raw_corpora_present,compiler_calls,KVM_calls,scope
+3372882,python3 /workspaces/repository/.build/wk-whole-kernel/retire-superseded-open-watch.py ,2,0,0,"retention watcher restarted after prior active-input refusal; existing pushed-analysis/CSV, verdict and reader protections unchanged"

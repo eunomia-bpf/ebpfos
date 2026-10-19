@@ -8,3 +8,6 @@ Packaged SQLite CLI pair,priced-3,9.212814602574792,22,32,0,10000,pairs,248.4464
 Packaged GNU id CLI,priced,-57.97797045155613,4,32,0,1024,jobs,150.471148059,0.0,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv
 Packaged GNU id CLI,priced-2,-45.82899299017758,0,32,0,1024,jobs,146.642133037,0.0,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv
 Packaged GNU id CLI,priced-3,-6.88264440765426,8,32,0,1024,jobs,146.888319513,0.0,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv
+Packaged Git CLI,priced,-1.3786071105970077,0,32,0,256,jobs,624.065799842,0.0,experiments/eval/git-mmap-agent-20261019/application-summary.csv
+Packaged Git CLI,priced-2,-0.06281625378125044,0,32,0,256,jobs,623.214944429,0.0,experiments/eval/git-mmap-agent-20261019/application-summary.csv
+Packaged Git CLI,priced-3,0.005196183281686029,1,32,0,256,jobs,628.00581632,0.0383356,experiments/eval/git-mmap-agent-20261019/application-summary.csv

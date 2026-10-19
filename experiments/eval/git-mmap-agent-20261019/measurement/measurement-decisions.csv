@@ -1,2 +1,6 @@
 arm,proposal,reference,workload,wins,samples,median_gain,future_jobs,projected_credit_ns,known_cost_ns,predecision_guest_ns,charged_cost_ns,keep,native,observed,clock
+native-after,proposal,original,git-grep,0,32,-0.00372275,256,0,553920970784,66881408773,620802379557,0,1,0,CLOCK_MONOTONIC
 native-before,proposal,original,git-grep,0,32,-0.0044902,256,0,553920970784,67536321597,621457292381,0,1,0,CLOCK_MONOTONIC
+priced,proposal,original,git-grep,0,32,-0.0147226,256,0,553920970784,70144829058,624065799842,0,0,0,CLOCK_MONOTONIC
+priced-2,proposal,original,git-grep,0,32,-0.00151245,256,0,553920970784,69293973645,623214944429,0,0,0,CLOCK_MONOTONIC
+priced-3,proposal,original,git-grep,1,32,-0.00620343,256,3.83356e+07,553920970784,74084845536,628005816320,0,0,0,CLOCK_MONOTONIC

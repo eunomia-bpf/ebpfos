@@ -20,3 +20,5 @@ The files name the actual compressed final units, objects and linked write autho
 Per-batch verdicts are `batch-NNNN.csv`; cumulative counts/classes are adjacent CSVs.
 The remaining functions stay pending and are not counted as failures. This list refreshes after each batch;
 committed compiler changes trigger the next content-addressed refresh after the current census.
+
+After exact origin/main readback ofall 1024 recursive analyses/key CSVs,the [superseded build retirement](build-retirement.csv) removes 831987712 allocated regular-file path bytes. Actual compressed per-function units/objects,KVM receipts andclosure capsules remain;the newcensus andGit study arethe twoowned builds. [Readback](build-retirement-readback.csv) keeps all20,965 terminal counts and1,599 artifactclosures;0newcompiler/KVM calls. The terminal controller log isnow compressed inthis raw root.

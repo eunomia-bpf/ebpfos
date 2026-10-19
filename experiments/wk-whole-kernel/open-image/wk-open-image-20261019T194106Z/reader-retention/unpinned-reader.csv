@@ -1,0 +1,2 @@
+old_pid,new_pid,argv,compiler_calls,KVM_calls,scope
+3354728,3359132,"['python3', '-P', '/workspaces/repository/experiments/wk-whole-kernel/hint_triage.py', '--watch', '--commit', '--follow-current']",0,0,receipt reader chooses latest published epoch; original active-input protections retained

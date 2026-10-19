@@ -1,0 +1,5 @@
+kind,measured_functions,own_gained,own_lost,complete_gained,complete_lost
+trace-forwarding wrappers,42,1,0,1,0
+tracepoint/perf instrumentation,165,0,0,0,0
+boot initstub wrappers,5,0,0,0,0
+scheduler logic and initialization,300,0,0,0,0

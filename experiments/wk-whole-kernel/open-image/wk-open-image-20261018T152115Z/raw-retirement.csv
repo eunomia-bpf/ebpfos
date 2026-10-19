@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-open-image-20261018T152115Z,older completed full raw;analysis/key CSVs pushed;20965 verdict extracts replayed,49098,811028480,"allocated path bytes,not unique storage or net reclamation"

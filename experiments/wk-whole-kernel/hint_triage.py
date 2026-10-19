@@ -340,8 +340,19 @@ def refresh(raw,commit=False):
   return snapshot
 
 def out_files(out=OUT):return sorted(p for p in out.iterdir()if p.is_file())
+
+def initial_raw(raw,follow_current,root=ROOT):
+ """A following reader need not pin an obsolete corpus in its argv."""
+ if raw is not None:return Path(raw)
+ if not follow_current:raise ValueError('--raw is required without --follow-current')
+ published=sorted((Path(root)/'results').glob('wk-open-image-*/stream-publication.json.gz'))
+ if not published:raise ValueError('no published whole-image epoch is available')
+ return published[-1].parent
+
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--watch',action='store_true');p.add_argument('--commit',action='store_true');p.add_argument('--follow-current',action='store_true');a=p.parse_args();last=None
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path);p.add_argument('--watch',action='store_true');p.add_argument('--commit',action='store_true');p.add_argument('--follow-current',action='store_true');a=p.parse_args();last=None
+ try:a.raw=initial_raw(a.raw,a.follow_current)
+ except ValueError as error:p.error(str(error))
  while True:
   try:
    if a.follow_current:

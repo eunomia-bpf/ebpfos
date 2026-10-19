@@ -1,0 +1,7 @@
+group,boot,pairs,unchanged_over_native,proposal_over_native,scope
+preflight,counted,1,1.0538154479891342,0.9579968340103173,matched 256-cycle mmap/16-page-read/munmap loop; two syscalls per cycle; PTE control outside timer; not binding-only cost
+main,native-after,32,0.9790299912726629,1.0165051327577963,matched 256-cycle mmap/16-page-read/munmap loop; two syscalls per cycle; PTE control outside timer; not binding-only cost
+main,native-before,32,1.079877853325108,1.0978721538901262,matched 256-cycle mmap/16-page-read/munmap loop; two syscalls per cycle; PTE control outside timer; not binding-only cost
+main,priced,32,1.0379767555929449,1.0490561932536264,matched 256-cycle mmap/16-page-read/munmap loop; two syscalls per cycle; PTE control outside timer; not binding-only cost
+main,priced-2,32,1.0525942180715386,1.0211152896914715,matched 256-cycle mmap/16-page-read/munmap loop; two syscalls per cycle; PTE control outside timer; not binding-only cost
+main,priced-3,32,1.0727186846541348,1.0179206163001606,matched 256-cycle mmap/16-page-read/munmap loop; two syscalls per cycle; PTE control outside timer; not binding-only cost

@@ -1,10 +1,13 @@
-application,copy,source,native_gain_percent,qualifying_wins,charged_seconds,credit_seconds,source_fields_exact,new_compiler_calls,new_KVM_calls
-CPython credential client,priced,experiments/eval/accounting-python-agent-20261019/application-summary.csv,14.230466404389809,31,69.728033421,9.25186,True,0,0
-CPython credential client,priced-2,experiments/eval/accounting-python-agent-20261019/application-summary.csv,15.778700938211898,29,67.204488702,10.3903,True,0,0
-CPython credential client,priced-3,experiments/eval/accounting-python-agent-20261019/application-summary.csv,12.592217195256872,31,66.109332278,8.06608,True,0,0
-Packaged SQLite CLI pair,priced-1,experiments/eval/sqlite-process-agent-20261019/main-intake.csv,6.9527270322105705,22,249.027048123,23.47652,True,0,0
-Packaged SQLite CLI pair,priced-2,experiments/eval/sqlite-process-agent-20261019/main-intake.csv,6.753936325296451,18,251.041283242,21.67268,True,0,0
-Packaged SQLite CLI pair,priced-3,experiments/eval/sqlite-process-agent-20261019/main-intake.csv,9.212814602574792,22,248.446400794,28.90453,True,0,0
-Packaged GNU id CLI,priced,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv,-57.97797045155613,4,150.471148059,0.0,True,0,0
-Packaged GNU id CLI,priced-2,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv,-45.82899299017758,0,146.642133037,0.0,True,0,0
-Packaged GNU id CLI,priced-3,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv,-6.88264440765426,8,146.888319513,0.0,True,0,0
+application,copy,source,fields_checked,all_fields_equal,compiler_calls,KVM_calls
+CPython credential client,priced,experiments/eval/accounting-python-agent-20261019/application-summary.csv,native_gain_percent;charged_seconds;projected_credit_seconds;samples;keep;qualifying_wins;declared_future_horizon;horizon_unit,1,0,0
+CPython credential client,priced-2,experiments/eval/accounting-python-agent-20261019/application-summary.csv,native_gain_percent;charged_seconds;projected_credit_seconds;samples;keep;qualifying_wins;declared_future_horizon;horizon_unit,1,0,0
+CPython credential client,priced-3,experiments/eval/accounting-python-agent-20261019/application-summary.csv,native_gain_percent;charged_seconds;projected_credit_seconds;samples;keep;qualifying_wins;declared_future_horizon;horizon_unit,1,0,0
+Packaged SQLite CLI pair,priced-1,experiments/eval/sqlite-process-agent-20261019/main-intake.csv,native_gain_percent;charged_seconds;projected_credit_seconds;samples;keep;qualifying_wins;declared_future_horizon;horizon_unit,1,0,0
+Packaged SQLite CLI pair,priced-2,experiments/eval/sqlite-process-agent-20261019/main-intake.csv,native_gain_percent;charged_seconds;projected_credit_seconds;samples;keep;qualifying_wins;declared_future_horizon;horizon_unit,1,0,0
+Packaged SQLite CLI pair,priced-3,experiments/eval/sqlite-process-agent-20261019/main-intake.csv,native_gain_percent;charged_seconds;projected_credit_seconds;samples;keep;qualifying_wins;declared_future_horizon;horizon_unit,1,0,0
+Packaged GNU id CLI,priced,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv,native_gain_percent;charged_seconds;projected_credit_seconds;samples;keep;qualifying_wins;declared_future_horizon;horizon_unit,1,0,0
+Packaged GNU id CLI,priced-2,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv,native_gain_percent;charged_seconds;projected_credit_seconds;samples;keep;qualifying_wins;declared_future_horizon;horizon_unit,1,0,0
+Packaged GNU id CLI,priced-3,experiments/eval/group-search-agent-20261019/id-transfer/application-summary.csv,native_gain_percent;charged_seconds;projected_credit_seconds;samples;keep;qualifying_wins;declared_future_horizon;horizon_unit,1,0,0
+Packaged Git CLI,priced,experiments/eval/git-mmap-agent-20261019/application-summary.csv,native_gain_percent;charged_seconds;projected_credit_seconds;samples;keep;qualifying_wins;declared_future_horizon;horizon_unit,1,0,0
+Packaged Git CLI,priced-2,experiments/eval/git-mmap-agent-20261019/application-summary.csv,native_gain_percent;charged_seconds;projected_credit_seconds;samples;keep;qualifying_wins;declared_future_horizon;horizon_unit,1,0,0
+Packaged Git CLI,priced-3,experiments/eval/git-mmap-agent-20261019/application-summary.csv,native_gain_percent;charged_seconds;projected_credit_seconds;samples;keep;qualifying_wins;declared_future_horizon;horizon_unit,1,0,0

@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-open-image-20261019T033119Z,completed superseded WK census build;all recursive analysis/key CSVs exact onorigin/main;actual compressed raw/closure objects retained,1484,831987712,"allocated path bytes,not unique storage or net reclamation"

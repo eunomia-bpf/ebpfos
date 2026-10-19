@@ -1,4 +1,4 @@
-"""Plot nine published application prices; perform no new measurement."""
+"""Plot twelve application prices; perform no new measurement."""
 from pathlib import Path
 import csv
 
@@ -21,6 +21,7 @@ def main():
         ('CPython credential client', 'accounting-python-agent-20261019/application-summary.csv', 1024, 'jobs'),
         ('Packaged SQLite CLI pair', 'sqlite-process-agent-20261019/main-intake.csv', 10000, 'pairs'),
         ('Packaged GNU id CLI', 'group-search-agent-20261019/id-transfer/application-summary.csv', 1024, 'jobs'),
+        ('Packaged Git CLI', 'git-mmap-agent-20261019/application-summary.csv', 256, 'jobs'),
     ]:
         source = HERE.parent / relative
         for row in read(source):
@@ -37,7 +38,7 @@ def main():
                 projected_credit_seconds=float(row['projected_credit_seconds']),
                 source=str(source.relative_to(ROOT)),
             ))
-    assert len(prices) == 9
+    assert len(prices) == 12
     data = HERE / 'application-price-figure.csv'
     with data.open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(prices[0]), lineterminator='\n')
@@ -48,7 +49,7 @@ def main():
         'font.size': 10, 'svg.hashsalt': 'wk-application-prices-20261019',
         'axes.spines.top': False, 'axes.spines.right': False,
     })
-    fig, axes = plt.subplots(1, 3, figsize=(15, 7.5), sharey=True,
+    fig, axes = plt.subplots(1, 3, figsize=(15, 9), sharey=True,
                              gridspec_kw={'width_ratios': [1, 1, 1.5]})
     y = [i + i // 3 for i in range(len(prices))]
     labels = [f'{r["application"]}\ncopy {i % 3 + 1}' for i, r in enumerate(prices)]
@@ -70,14 +71,14 @@ def main():
         bars = axes[2].barh([v + delta for v in y], [r[field] for r in prices],
                             height=.3, color=color, label=label)
         axes[2].bar_label(bars, fmt='%.1fs', padding=4, fontsize=9)
-    axes[2].set(title='All nine decisions: rollback', xlabel='Seconds (each study’s declared horizon)', xlim=(0, 300))
+    axes[2].set(title='All twelve decisions: rollback', xlabel='Seconds (each study’s declared horizon)', xlim=(0, 740))
     axes[2].legend(loc='upper right', frameon=False, fontsize=8)
     for axis in axes:
-        for divider in [3, 7]:axis.axhline(divider, color='#DDDDDD', lw=.7)
+        for divider in [3, 7, 11]:axis.axhline(divider, color='#DDDDDD', lw=.7)
         axis.tick_params(axis='y', length=0)
     axes[0].invert_yaxis()
     fig.suptitle('Application speedups and priced deployment decisions', fontsize=14, y=.98)
-    fig.text(.5, .08, 'CPython: provided client. GNU id: unmodified CLI. Both: 1,024 future jobs/copy. SQLite: packaged pair, 10,000 future pairs/copy.',
+    fig.text(.5, .08, 'Fixed horizons per copy: CPython/GNU id 1,024 jobs; SQLite 10,000 pairs; Git 256 jobs. CPython uses a provided client.',
              ha='center', fontsize=9)
     fig.text(.5, .035, 'Complete matched application windows; within-study clocks. Decision wins use the retained conservative reference. No binding-only cost or switching pause.',
              ha='center', fontsize=8)

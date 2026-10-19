@@ -5,6 +5,18 @@ from unittest.mock import patch
 import hint_triage as triage
 
 class HintTriage(unittest.TestCase):
+ def test_following_reader_does_not_require_a_corpus_in_process_arguments(self):
+  with tempfile.TemporaryDirectory()as directory:
+   root=Path(directory)
+   with self.assertRaisesRegex(ValueError,'without --follow-current'):triage.initial_raw(None,False,root)
+   with self.assertRaisesRegex(ValueError,'no published'):triage.initial_raw(None,True,root)
+   old=root/'results/wk-open-image-20261018T152115Z';old.mkdir(parents=True);(old/'stream-publication.json.gz').write_bytes(b'published')
+   newer=root/'results/wk-open-image-20261019T194106Z';newer.mkdir()
+   self.assertEqual(triage.initial_raw(None,True,root),old)
+   (newer/'stream-publication.json.gz').write_bytes(b'published')
+   self.assertEqual(triage.initial_raw(None,True,root),newer)
+   self.assertEqual(triage.initial_raw(old,True,root),old)
+
  def test_status_heading_changes_do_not_stop_classification_publication(self):
   line='unverified: current classification'
   for text in ['All-eBPF closure-complete: pending\n\nother lane\n','Open-boundary whole image: pending\n\nother lane\n','# renamed status\n\nother lane\n','unverified: stale\n\nother lane\n']:
