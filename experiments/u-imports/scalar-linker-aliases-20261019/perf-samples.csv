@@ -1,0 +1,7 @@
+run,arm,phase,entry_active,page_fault_count,sample_period,complete_samples,touched_and_checked_pages,all_records_user_ip_in_executable,missing_or_extra_records
+runtime-samples,native,0,0,4096,32,128,4096,1,0
+runtime-samples,compiled,0,0,4096,32,128,4096,1,0
+runtime-samples,compiled,1,1,4096,32,128,4096,1,0
+runtime-samples,compiled,2,0,4096,32,128,4096,1,0
+runtime-samples,compiled,3,1,4096,32,128,4096,1,0
+runtime-samples,compiled,4,0,4096,32,128,4096,1,0

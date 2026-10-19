@@ -1,8 +1,30 @@
 """Successful admission logs must not replace a real later-stage refusal."""
-import unittest
-from runtime.batch_report import refusal_detail,throughput,source_refusal_category,source_refusal_reason
+import gzip,json,tempfile,unittest
+from pathlib import Path
+from unittest.mock import patch
+from runtime.batch_report import report,refusal_detail,throughput,source_refusal_category,source_refusal_reason
 
 class BatchReportTests(unittest.TestCase):
+ def test_all_linked_catalog_has_an_empty_refusal_table(self):
+  # Host reporting control only. Admission and runtime validation belong to
+  # the collector; this isolates the all-success CSV branch it returned.
+  with tempfile.TemporaryDirectory()as temporary:
+   root=Path(temporary);run=root/'run';out=root/'report'
+   def packed(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_bytes(gzip.compress(value if isinstance(value,bytes)else json.dumps(value).encode()))
+   packed(root/'manifest.gz',[dict(id=1,function='example')])
+   packed(root/'prepared.gz',[dict(function='example',status='emitted')])
+   packed(root/'baseline.gz',dict(baseline=[dict(function='example')]))
+   packed(run/'compiled/command-replies.jsonl.gz',json.dumps(dict(functions=[dict(function='example',stage='current_image_verified')])).encode()+b'\n')
+   packed(run/'snapshots.json.gz',[[dict(function='example',status='emitted')]])
+   for arm in ['native','compiled']:
+    packed(run/arm/'workload-status.csv.gz',b'phase,rc\n0,0\n')
+    packed(run/arm/'workload-0.log.gz',b'checked\n')
+   with patch('runtime.batch_report.collect',return_value=([dict(function='example')],dict(entry_byte_checks=5))):
+    result=report(root/'manifest.gz',root/'prepared.gz',run,out,root/'baseline.gz')
+   self.assertEqual((out/'refusal-classes.csv').read_text(),'category,functions\n')
+   self.assertEqual((result['linked'],result['refused'],result['new']),(1,0,0))
  def test_source_compiler_dump_uses_error_without_mutating_raw_record(self):
   raw='{"bindings":['+'{"symbol":"unused"},'*10000+']}\nLLVM ERROR: live Linux allocation lacks real kernel storage\ncrash frame 0x1234'
   item=dict(ready=False,diagnostic=raw)

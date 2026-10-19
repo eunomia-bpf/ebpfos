@@ -1,2 +1,3 @@
-function,argument,compiled_requirement,native_requirement,saved_nonzero_phi,current_stage,current_reason,current_linked,prior_entry_credit
-perf_swevent_overflow,1,arg:max:1,absent,1,emit,emitted_native_contract_argument_requirement_1,0,withheld pending unrestricted source readmission
+function,version,argument,compiled_requirement,native_requirement,saved_nonzero_phi,current_stage,current_reason,current_linked,prior_entry_credit
+perf_swevent_overflow,old optimized input,1,arg:max:1,absent,1,emit,emitted_native_contract_argument_requirement_1,0,withdrawn; never remove the requirement from the specialized body
+perf_swevent_overflow,fresh configured C,1,absent,absent,original unrestricted overflow argument,linked,current_image_verified,1,restored with newly admitted unrestricted body

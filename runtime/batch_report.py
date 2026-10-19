@@ -86,7 +86,7 @@ def report(manifest,prepared,run,out,baseline,previous=()):
   data.append(dict(id=item['id'],function=name,module=item.get('module',''),prepared=(r or{}).get('status','not_retained'),linked=int(name in linked),stage=stage,reason=reason,category=category,errno=o.get('errno',''),diagnostics=';'.join(log_names)))
  assert len(data)==len(source) and sum(r['linked']for r in data)==len(functions)
  write(out/'outcomes.csv',data);counts=collections.Counter(r['category']for r in data if not r['linked'])
- write(out/'refusal-classes.csv',[dict(category=c,functions=n)for c,n in counts.most_common()]);assert sum(counts.values())+len(functions)==len(source)
+ write(out/'refusal-classes.csv',[dict(category=c,functions=n)for c,n in counts.most_common()],['category','functions']);assert sum(counts.values())+len(functions)==len(source)
  baseline=read(baseline);names={r['function']for r in baseline['baseline']}
  for path in previous:names.update(r['function']for r in rows(path))
  new=linked-names

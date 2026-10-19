@@ -1,4 +1,4 @@
-scope,prior_checked_union,current_eligibility_withheld,new_links,current_accepted_union,note
-Whole image,3545,1,0,3544,frozen WK3544+previous U ktime receipt1;current native-entry bound refusal withholds old perf credit;not simultaneous activation
-Scheduler,296,0,0,296,827-member target;selected35 only
-BusyBox,160,0,0,160,1012-member execution set;scoped measurement only
+scope,prior_checked_union,current_eligibility_withheld,new_links,restored_links,current_accepted_union,note
+Whole image,3545,0,0,1,3545,"frozen WK3544 plus previous U ktime receipt1; unrestricted fresh perf restores the withheld name; checked cohort union, not simultaneous activation"
+Scheduler,296,0,0,0,296,827-member target; selected35 only
+BusyBox,160,0,0,0,160,1012-member execution set; scoped measurement only

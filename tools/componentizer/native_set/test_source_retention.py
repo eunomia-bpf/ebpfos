@@ -38,6 +38,12 @@ static __attribute__((noinline)) int discarded_result(unsigned int index)
     return index ^ 37;
 }
 void ignored_caller(unsigned int index) { (void)discarded_result(index); }
+static __attribute__((noinline)) unsigned long numeric_domain(unsigned long value)
+{
+    effect((unsigned int)value);
+    return value ? value * (value + 1) : 6;
+}
+unsigned long constant_numeric_caller(void) { return numeric_domain(1); }
 int entry(void) { return native_selected(7, (void *)0) + requested(11, (void *)0); }
 int untouched(unsigned int value) { return value * 13 + 17; }
 """)
@@ -45,7 +51,7 @@ int untouched(unsigned int value) { return value * 13 + 17; }
         selection.write_text("NATIVE_FUNCTION(native_selected, native_selected, 0)\n")
         selected_environment = {**environment, "EBPFOS_NATIVE_SET": str(selection)}
         requested = work / "requested.txt"
-        requested.write_text("requested\nnative_selected\nrequested\ndiscarded_result\n")
+        requested.write_text("requested\nnative_selected\nrequested\ndiscarded_result\nnumeric_domain\n")
         requested_environment = {**environment, "EBPFOS_SOURCE_ROOTS": str(requested)}
 
         def run(command, env):
@@ -74,6 +80,10 @@ int untouched(unsigned int value) { return value * 13 + 17; }
                 optimized = run(["opt-18", "-passes=default<O2>", baseline,
                                  "-S", "-o", "-"], environment).decode()
                 assert re.search(r"define [^\n]*void @discarded_result\(", optimized), optimized
+                # A native entry with an unrestricted integer formal cannot
+                # reuse a body specialized for its old constant callers.
+                assert not re.search(r"define [^\n]*i64 @numeric_domain\(i64", optimized), optimized
+                count += 1
                 for label, selected in (("named", requested_environment),
                                         ("combined", {**selected_environment, **requested_environment})):
                     named = work / (label + ".bc")
@@ -90,6 +100,11 @@ int untouched(unsigned int value) { return value * 13 + 17; }
                     body = re.search(r"define [^\n]*i32 @discarded_result\([^\n]*\).*?^}",
                                      optimized_named, re.M | re.S)
                     assert body and "xor i32" in body[0] and "ret i32" in body[0], optimized_named
+                    numeric = re.search(r"define [^\n]*i64 @numeric_domain\(i64[^\n]*\).*?^}",
+                                        optimized_named, re.M | re.S)
+                    assert numeric and "mul i64" in numeric[0], optimized_named
+                    assert not re.search(r"call [^\n]*@effect\(i32[^)]*\b1\)", numeric[0]), numeric[0]
+                    count += 1
                     one = work / (label + "-once.bc")
                     two = work / (label + "-twice.bc")
                     run(["opt-18", "-load-pass-plugin=" + str(plugin), "-passes=ebpfos-native-source,verify",
@@ -113,7 +128,7 @@ int untouched(unsigned int value) { return value * 13 + 17; }
                      once, "-o", twice], selected_environment)
                 assert once.read_bytes() == twice.read_bytes(), "retention was not idempotent"
                 count += 4
-        print(f"{count} host controls pass: constant-call ABI, absent selection, named private roots, native/named union, discarded-result recovery, untouched body, idempotence; O2/Os and LTO")
+        print(f"{count} host controls pass: constant-call ABI, numeric input domain, absent selection, named private roots, native/named union, discarded-result recovery, untouched body, idempotence; O2/Os and LTO")
 
 
 if __name__ == "__main__":

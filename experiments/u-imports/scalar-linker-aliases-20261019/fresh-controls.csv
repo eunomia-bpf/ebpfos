@@ -1,0 +1,3 @@
+check,kind,checks,rc,command
+source-retention,host,60,0,"[""python3"", ""tools/componentizer/native_set/test_source_retention.py"", ""--plugin"", ""/workspaces/repository/.build/u-storage-layout-20261019/source-tools/source-boundaries.so""]"
+shared-report,host,20,0,"[""python3"", ""-m"", ""unittest"", ""runtime.test_batch_report"", ""runtime.test_named_cohort""]"
