@@ -1,0 +1,4 @@
+path,files_and_symlinks,allocated_path_bytes,logical_path_bytes,evidence_commit,open_readers
+results/p-byte-swap-20261019,1666,38481920,33356046,5fc1cd71558f56b89982053c70189729a5671362,0
+.build/p-native-permissions-20261019/byte-swap,4468,57208832,47553954,5fc1cd71558f56b89982053c70189729a5671362,0
+.build/p-native-binding-bulk-20261014/byte-swap-image-20261019,12339,649965568,629379965,5fc1cd71558f56b89982053c70189729a5671362,0

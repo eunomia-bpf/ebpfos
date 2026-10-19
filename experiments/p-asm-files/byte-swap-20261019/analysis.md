@@ -9,3 +9,5 @@ Same-source adjust_scalar_min_max_vals clears the3 byte-swap aggregate-return er
 [Native adapter instructions](machine-code.csv) contain direct swaps andtwo result stores,without original-body calls;cost is unmeasured. [Identities](identities.csv),[setup failures](setup.csv),[tested code](tested-code.csv). Shared source/verify/named pipeline;no whole-image batch,new KOperation,kernel/verifier/budget change. Canonical inputs borrowed. PoCs2/4 remain unaccepted.
 
 The frozen four-column report reader rejects the family CSV as an assertion row;the shared explicit byte-output mode reproduces all6 whole native-equal logs ([reader](reader.csv),[setup](setup.csv)). This is extraction only;no execution orsource transformation reran.
+
+After 5fc1cd7155 evidence push,retired 18473 completed raw/build paths/745656320 allocated path bytes (not net freed);0 open readers andall34 retained hashes pass. Keep the small122-binding image,affected caller and2 control payloads for the next ABI step;two P roots remain below3GB.
