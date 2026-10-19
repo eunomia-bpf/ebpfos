@@ -1,3 +1,4 @@
 path,kind,files,logical_path_bytes,retained
 results/v-type-closure-refresh-20261019.tar.gz,pushed previous V raw archive,1,276529988,three pushed TYPE-CLOSURE reports and CSVs;498-member readback retained
 .build/v-entry-refusals-20261019,completed owned V build,774,165702333,199 selected input/program/authority/tool artifacts read back in current compressed raw
+results/v-entry-refusals-20261019,completed compressed raw;analysis and extracts pushed as9a2ec462e/069be77bd,3072,41154280,"committed30 outcomes,2 named links,203 RCU calls,199 input hashes,14 controls"
