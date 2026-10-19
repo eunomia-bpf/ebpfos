@@ -1,0 +1,18 @@
+metric,value
+eligible_kvm_boots,6
+excluded_kvm_boots,2
+checked_requests,946176
+compatibility_checks,2856
+exact_stdout_comparisons,84
+observed_compiled_calls,11616
+observed_warmup_calls_excluded,264
+shared_group_info_objects,1
+resident_algorithms,3
+resident_copies_per_session,4
+existing_root_names,1
+new_linked_names,0
+per_call_binding_cost,unmeasured
+uniform_comparison_rows,80
+host_controls,20
+strong_usefulness,failed; uniform adaptive counterexample in both independent cost loads
+mutable_shared_state,not demonstrated

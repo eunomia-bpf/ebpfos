@@ -1,0 +1,11 @@
+group,policy,windows,median_matched_native_ratio,min_ratio,max_ratio,scope
+0,pairs,2,0.8835062788960346,0.8803501223944811,0.8866624353975882,"whole credential-wire request; matched chronological windows, not a causal benefit proof"
+0,bulk,2,0.529491355116634,0.5122174356123772,0.5467652746208909,"whole credential-wire request; matched chronological windows, not a causal benefit proof"
+0,adaptive,2,0.4997190579471607,0.49960331852389156,0.49983479737042985,"whole credential-wire request; matched chronological windows, not a causal benefit proof"
+0,mixed,2,0.5033655810870136,0.5028842238610144,0.5038469383130127,"whole credential-wire request; matched chronological windows, not a causal benefit proof"
+0,opposite,2,0.8323606160847146,0.8280573029788096,0.8366639291906196,"whole credential-wire request; matched chronological windows, not a causal benefit proof"
+1,pairs,2,0.8895451557280929,0.887424304512134,0.8916660069440517,"whole credential-wire request; matched chronological windows, not a causal benefit proof"
+1,bulk,2,1.178514320947418,1.1503951838413717,1.2066334580534643,"whole credential-wire request; matched chronological windows, not a causal benefit proof"
+1,adaptive,2,0.7834566046638303,0.7789046192939468,0.7880085900337136,"whole credential-wire request; matched chronological windows, not a causal benefit proof"
+1,mixed,2,0.8345194072513908,0.8301538254853228,0.8388849890174589,"whole credential-wire request; matched chronological windows, not a causal benefit proof"
+1,opposite,2,1.1457897944779551,1.1331260214272745,1.1584535675286356,"whole credential-wire request; matched chronological windows, not a causal benefit proof"

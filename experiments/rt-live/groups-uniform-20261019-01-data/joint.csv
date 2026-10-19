@@ -1,0 +1,5 @@
+run,phase,native_ms,mixed_ms,mixed_native_ratio,pairs_early_ms,pairs_late_ms,bulk_early_ms,bulk_late_ms,adaptive_early_ms,adaptive_late_ms,mixed_best_adaptive_ratio,scope
+cost,03-mixed,790.093657,657.427643,0.8320882431789982,769.81986,671.353807,998.50276,977.828077,624.941442,674.818603,1.0519827920133356,8192 complete wire requests per client/window; every chronological uniform alternative retained separately
+cost,07-mixed,830.703662,658.225331,0.7923708069557059,769.81986,671.353807,998.50276,977.828077,624.941442,674.818603,1.053259212404736,8192 complete wire requests per client/window; every chronological uniform alternative retained separately
+cost-repeat,03-mixed,795.336978,647.486853,0.8141037961396032,653.641447,652.883339,901.179584,882.688636,605.344847,612.957984,1.0696165271891709,8192 complete wire requests per client/window; every chronological uniform alternative retained separately
+cost-repeat,07-mixed,776.294472,645.401396,0.8313873398289509,653.641447,652.883339,901.179584,882.688636,605.344847,612.957984,1.0661714544998844,8192 complete wire requests per client/window; every chronological uniform alternative retained separately

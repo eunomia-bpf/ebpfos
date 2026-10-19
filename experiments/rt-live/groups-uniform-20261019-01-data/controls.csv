@@ -1,0 +1,8 @@
+control,result,scope
+retain_actual_adaptive_counterexample,pass,host replay of previously committed actual KVM process/window tables; no additional guest
+reject_unequal_volume,pass,host replay of previously committed actual KVM process/window tables; no additional guest
+require_both_clients,pass,host replay of previously committed actual KVM process/window tables; no additional guest
+reject_nonoverlap,pass,host replay of previously committed actual KVM process/window tables; no additional guest
+require_all_uniform_policies,pass,host replay of previously committed actual KVM process/window tables; no additional guest
+reject_duplicate_windows,pass,host replay of previously committed actual KVM process/window tables; no additional guest
+task_workload_regressions_14,pass,14 existing host process/transaction controls; 20 total including the six table controls

@@ -1,0 +1,9 @@
+run,session,command,op,errno,reason,detail
+observed,0,9,link,-125,runtime_refusal,"[{""applied"": false, ""errno"": -2, ""function"": ""__x64_sys_getgroups"", ""reason"": ""not_verified_current_image"", ""stage"": ""catalog""}]"
+observed,1,9,link,-125,runtime_refusal,"[{""applied"": false, ""errno"": -2, ""function"": ""__x64_sys_getgroups"", ""reason"": ""not_verified_current_image"", ""stage"": ""catalog""}]"
+observed-final,0,9,link,-125,runtime_refusal,"[{""applied"": false, ""errno"": -2, ""function"": ""__x64_sys_getgroups"", ""reason"": ""not_verified_current_image"", ""stage"": ""catalog""}]"
+observed-final,1,9,link,-125,runtime_refusal,"[{""applied"": false, ""errno"": -2, ""function"": ""__x64_sys_getgroups"", ""reason"": ""not_verified_current_image"", ""stage"": ""catalog""}]"
+cost,0,9,link,-125,runtime_refusal,"[{""applied"": false, ""errno"": -2, ""function"": ""__x64_sys_getgroups"", ""reason"": ""not_verified_current_image"", ""stage"": ""catalog""}]"
+cost,1,9,link,-125,runtime_refusal,"[{""applied"": false, ""errno"": -2, ""function"": ""__x64_sys_getgroups"", ""reason"": ""not_verified_current_image"", ""stage"": ""catalog""}]"
+cost-repeat,0,9,link,-125,runtime_refusal,"[{""applied"": false, ""errno"": -2, ""function"": ""__x64_sys_getgroups"", ""reason"": ""not_verified_current_image"", ""stage"": ""catalog""}]"
+cost-repeat,1,9,link,-125,runtime_refusal,"[{""applied"": false, ""errno"": -2, ""function"": ""__x64_sys_getgroups"", ""reason"": ""not_verified_current_image"", ""stage"": ""catalog""}]"

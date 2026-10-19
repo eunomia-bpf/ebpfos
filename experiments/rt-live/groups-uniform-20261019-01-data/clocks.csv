@@ -1,0 +1,9 @@
+run,arm,clock-before,clock-after,clock-wait-seconds,tsc_calibration,workload_skipped
+observed,native,hpet,hpet,60,tsc: Unable to calibrate against PIT | tsc: HPET/PMTIMER calibration failed | tsc: Marking TSC unstable due to could not calculate TSC khz,True
+observed,compiled,tsc,tsc,3,tsc: Unable to calibrate against PIT | tsc: using HPET reference calibration | tsc: Detected 2199.612 MHz processor | tsc: Refined TSC clocksource calibration: 2199.953 MHz,False
+observed-final,native,tsc,tsc,1,tsc: Unable to calibrate against PIT | tsc: using HPET reference calibration | tsc: Detected 2199.086 MHz processor | tsc: Refined TSC clocksource calibration: 2199.953 MHz,False
+observed-final,compiled,tsc,tsc,1,tsc: Unable to calibrate against PIT | tsc: using HPET reference calibration | tsc: Detected 2199.518 MHz processor | tsc: Refined TSC clocksource calibration: 2199.941 MHz,False
+cost,native,tsc,tsc,1,tsc: Unable to calibrate against PIT | tsc: using HPET reference calibration | tsc: Detected 2199.472 MHz processor | tsc: Refined TSC clocksource calibration: 2199.958 MHz,False
+cost,compiled,tsc,tsc,0,tsc: Unable to calibrate against PIT | tsc: using HPET reference calibration | tsc: Detected 2199.803 MHz processor | tsc: Refined TSC clocksource calibration: 2199.952 MHz,False
+cost-repeat,native,tsc,tsc,0,tsc: Unable to calibrate against PIT | tsc: using HPET reference calibration | tsc: Detected 2199.377 MHz processor | tsc: Refined TSC clocksource calibration: 2199.952 MHz,False
+cost-repeat,compiled,tsc,tsc,1,tsc: Unable to calibrate against PIT | tsc: using HPET reference calibration | tsc: Detected 2200.037 MHz processor | tsc: Refined TSC clocksource calibration: 2199.949 MHz,False

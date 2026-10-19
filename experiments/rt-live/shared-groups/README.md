@@ -188,3 +188,10 @@ The comparison refuses unequal request volumes, missing peers or controls,
 duplicate windows and non-overlap. In particular, the32-request controls from
 the in-flight experiment cannot price its16,384-request workload. Existing
 reports omit this optional comparison and retain their original extraction.
+
+The [equal-volume follow-up](../groups-uniform-20261019-01-analysis.md) passes
+946,176 requests across six final KVM boots. Mixed selection improves on native
+but loses to an adaptive uniform control in both independent cost loads. This
+closes the stronger usefulness criterion for getgroups as failed; it preserves
+the bounded immutable-state and runtime lifetime evidence. New linked names0;
+per-call binding cost and full mutable acceptance remain open.

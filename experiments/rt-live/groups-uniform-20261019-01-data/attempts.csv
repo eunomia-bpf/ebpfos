@@ -1,0 +1,5 @@
+run,returncode,start,end,scope
+observed,1,2026-10-19 07:14:26.705568+00:00,2026-10-19 07:15:41.855179+00:00,excluded native clock preflight; workload skipped
+observed-final,0,2026-10-19 07:16:28.749014+00:00,2026-10-19 07:17:51.437703+00:00,observed version/object routing
+cost,0,2026-10-19 07:17:51.438380+00:00,2026-10-19 07:21:13.444418+00:00,observer-free equal-volume cost
+cost-repeat,0,2026-10-19 07:21:13.445019+00:00,2026-10-19 07:24:21.487713+00:00,observer-free equal-volume cost
