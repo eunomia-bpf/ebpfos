@@ -1,0 +1,5 @@
+command,checks,passed,scope,output
+record-parity,42,True,synthetic compiler/kernel parity and negatives,integer records: 42 synthetic parity/negative controls; 11 independent Clang ABI layouts pass
+record-parity,11,True,independent Clang native ABI layouts,integer records: 42 synthetic parity/negative controls; 11 independent Clang ABI layouts pass
+existing-single-record,36,True,existing scalar wrapper controls,"single-scalar argument/result records: 36 host controls; kernel parity; pointer, padding, qualifier and contract negatives retained"
+record-family-host,4096,True,native record/raw-word returned bits and state pairs,INTEGER_RECORD_ABI_PAIRS_4096_OK

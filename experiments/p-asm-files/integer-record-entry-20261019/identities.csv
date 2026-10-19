@@ -1,0 +1,10 @@
+artifact,path,sha256
+before-image,/workspaces/repository/.build/p-native-permissions-20261019/variadic-bulk/binding-image-fixed/vmlinux,9c773d833a5862dc7d58a367137ec10733fcf6aaa79cb0b6ee4ba635bb106dce
+after-image,/workspaces/repository/.build/p-native-permissions-20261019/integer-records/image-final/vmlinux,a019751c3a5486b492b146d4c523790794d32b0b15b51217efbfbc11794164ef
+before-boot,/workspaces/repository/.build/p-native-permissions-20261019/variadic-bulk/binding-image-fixed/arch/x86/boot/bzImage,b07a2f4c9a72cc2ccb29eb6de11832cc1411fbd26058a6b8cd9e9a24b04fe9e7
+after-boot,/workspaces/repository/.build/p-native-permissions-20261019/integer-records/image-final/arch/x86/boot/bzImage,12fc9c6f362b25ad552d32454693670921fa5ff500f6e6ca9944863df4d42a54
+family-executable,/workspaces/repository/.build/p-native-permissions-20261019/integer-records/records-native,1573ef7e05cf4924c036324d1220d7e97365f4c4db8e8273481b046ec5e7002a
+tested-source,tools/componentizer/component_link/native_scalar_record_abi.h,c45f0d1d06d8711ef75a22d6811d2fa9fdc61d726860c1e7ad27adbe461068b1
+tested-source,tools/componentizer/component_link/test_integer_record_abi.cpp,f265c65320a18e8f077078beb69e7448ce188a7b1994048614fd0f7e2ead5601
+tested-source,tools/componentizer/component_link/test_integer_record_abi.c,97c7a1ef7a4ac95303387faa8352c2354268ce8c281a0729a21862d48546c496
+kernel-source,kernel,7bd44b7b7660b0eb585e9580ba1c499aa7c06287

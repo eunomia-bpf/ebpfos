@@ -1,0 +1,17 @@
+function,version,slot,rc
+arch_check_zapped_pte,1,1,0
+arch_check_zapped_pmd,1,0,0
+arch_check_zapped_pud,1,2,0
+from_vfsgid,1,10,0
+from_vfsuid,1,11,0
+groups_search,1,15,0
+make_vfsgid,1,12,0
+make_vfsuid,1,13,0
+p4d_set_huge,1,3,0
+phys_mem_access_prot,1,9,0
+pmd_mkwrite,1,4,0
+pmd_set_huge,1,5,0
+proc_set_user,1,14,0
+pte_mkwrite,1,6,0
+ptep_set_access_flags,1,7,0
+pud_set_huge,1,8,0

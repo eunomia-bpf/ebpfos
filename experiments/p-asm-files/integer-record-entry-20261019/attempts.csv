@@ -1,0 +1,17 @@
+artifact,rc,meaning,evidence
+record-parity-build-first.json.gz,1,Missing LLVM Module definition in the new diagnostic test; include fixed,"/workspaces/repository/.build/p-native-permissions-20261019/integer-records/framework/tools/componentizer/component_link/test_integer_record_abi.cpp:45:20: error: variable has incomplete type 'llvm::LLVMContext'
+   45 |  llvm::LLVMContext context;llvm::SMDiagnostic error;
+      |                    ^
+/usr/lib/llvm-18/include/llvm/IR/Value.h:45:7: note: forward declaration of 'llvm::LLVMContext'
+   45 | class LLVMContext;
+      |       ^
+1 error generated."
+record-parity-first.json.gz,-6,Invalid nonzero union-member offset; fixture fixed before classification,"record-controls: /workspaces/repository/.build/p-native-permissions-20261019/integer-records/framework/tools/componentizer/component_link/test_integer_record_abi.cpp:32: int main(int, char **): Assertion `!btf__add_field(n,""second"",mode==0||mode==5?byte:leaf,offset,0)' failed."
+record-parity-float-first.json.gz,-6,Default fixture encoder represented float as INT; Linux-equivalent float encoder used,"native ABI case excluded_float: bits 64, expected 0
+record-controls: /workspaces/repository/.build/p-native-permissions-20261019/integer-records/framework/tools/componentizer/component_link/test_integer_record_abi.cpp:56: int main(int, char **): Assertion `bool(bits)==allowed' failed."
+record-parity-second.json.gz,-6,Retained intermediate float-negative failure,"record-controls: /workspaces/repository/.build/p-native-permissions-20261019/integer-records/framework/tools/componentizer/component_link/test_integer_record_abi.cpp:55: int main(int, char **): Assertion `bool(bits)==allowed' failed."
+record-parity-stride-first.json.gz,-6,Clang MEMORY array-of-packed-record case falsely classified as INTEGER; stride rule added,"native ABI case excluded_stride: bits 64, expected 0
+record-controls: /workspaces/repository/.build/p-native-permissions-20261019/integer-records/framework/tools/componentizer/component_link/test_integer_record_abi.cpp:70: int main(int, char **): Assertion `bool(bits)==allowed' failed."
+record-parity.json.gz,0,Final host parity and real-layout controls pass,integer records: 42 synthetic parity/negative controls; 11 independent Clang ABI layouts pass
+image-console.log.gz,1,First image setup used a partial kernel directory; fixed actual submodule git context,kernel pin could not resolve the committed kernel revision
+image-resume-console.log.gz,1,Depth-only resume rebuilt changed consumers but refused existing image output; no candidate execution,FileExistsError: image output directory already exists

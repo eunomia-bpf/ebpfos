@@ -1,0 +1,35 @@
+function,module,before_compiled,after_compiled,before_admitted,after_admitted,before_entry,after_entry,before_reason,after_reason,before_linked,after_linked,execution_hits
+__native_set_fixmap,arch/x86/mm,False,False,False,False,native,native,LLVM ERROR: native-set set_pte_vaddr: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set set_pte_vaddr: source ABI differs from matching-image FUNC_PROTO,False,False,not measured
+arch_check_zapped_pmd,arch/x86/mm,True,True,True,True,emitted,emitted,,,True,True,0
+arch_check_zapped_pte,arch/x86/mm,True,True,True,True,emitted,emitted,,,True,True,0
+arch_check_zapped_pud,arch/x86/mm,True,True,True,True,emitted,emitted,,,True,True,0
+cea_set_pte,arch/x86/mm,False,False,False,False,native,native,LLVM ERROR: native-set set_pte_vaddr: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set set_pte_vaddr: source ABI differs from matching-image FUNC_PROTO,False,False,not measured
+dma_pgprot,kernel/dma,True,True,True,True,emitted,emitted,,,True,True,not measured
+early_memremap_pgprot_adjust,mm,True,True,True,True,native,native,native-entry: outside_live_core_text,native-entry: outside_live_core_text,False,False,not measured
+folio_pte_batch,mm,True,True,True,True,emitted,emitted,,,True,True,not measured
+from_vfsgid,fs,True,True,True,True,emitted,emitted,,,True,True,0
+from_vfsuid,fs,True,True,True,True,emitted,emitted,,,True,True,0
+groups_search,kernel,True,True,True,True,emitted,emitted,,,True,True,0
+in_egroup_p,kernel,False,False,False,False,native,native,Per-CPU initializer violates field obligation: current_task,Per-CPU initializer violates field obligation: current_task,False,False,not measured
+in_group_or_capable,fs,True,True,False,False,native,native,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [127] section: -2,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [127] section: -2,False,False,not measured
+in_group_p,kernel,False,False,False,False,native,native,Per-CPU initializer violates field obligation: current_task,Per-CPU initializer violates field obligation: current_task,False,False,not measured
+make_vfsgid,fs,True,True,True,True,emitted,emitted,,,True,True,0
+make_vfsuid,fs,True,True,True,True,emitted,emitted,,,True,True,0
+mprotect_folio_pte_batch,mm,True,True,False,False,native,native,libbpf: failed to find BTF for extern 'pte_mkwrite' [59] section: -2,libbpf: failed to find BTF for extern 'pte_mkwrite' [59] section: -2,False,False,not measured
+native_set_fixmap,arch/x86/mm,False,False,False,False,native,native,LLVM ERROR: native-set set_pte_vaddr: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set set_pte_vaddr: source ABI differs from matching-image FUNC_PROTO,False,False,not measured
+p4d_set_huge,arch/x86/mm,True,True,True,True,emitted,emitted,,,True,True,0
+pgprot_writecombine,arch/x86/mm/pat,True,True,False,False,native,native,libbpf: failed to find BTF for extern 'cachemode2protval' [7] section: -2,libbpf: failed to find BTF for extern 'cachemode2protval' [7] section: -2,False,False,not measured
+pgprot_writethrough,arch/x86/mm/pat,True,True,False,False,native,native,libbpf: failed to find BTF for extern 'cachemode2protval' [7] section: -2,libbpf: failed to find BTF for extern 'cachemode2protval' [7] section: -2,False,False,not measured
+phys_mem_access_prot,arch/x86/mm/pat,True,True,True,True,emitted,emitted,,,True,True,0
+pmd_mkwrite,arch/x86/mm,True,True,True,True,emitted,emitted,,,True,True,0
+pmd_set_huge,arch/x86/mm,True,True,True,True,emitted,emitted,,,True,True,0
+proc_set_user,fs/proc,True,True,True,True,emitted,emitted,,,True,True,0
+pte_mkwrite,arch/x86/mm,True,True,True,True,emitted,emitted,,,True,True,0
+ptep_set_access_flags,arch/x86/mm,True,True,True,True,emitted,emitted,,,True,True,0
+pud_set_huge,arch/x86/mm,True,True,True,True,emitted,emitted,,,True,True,0
+reciprocal_value,lib/math,True,True,True,True,native,emitted,native-entry: replacement_result_not_scalar_or_void,,False,True,not measured
+reciprocal_value_adv,lib/math,True,True,True,True,native,emitted,native-entry: replacement_result_not_scalar_or_void,,False,True,not measured
+remap_pfn_range,mm,False,False,False,False,native,native,LLVM ERROR: native-set __ebpfos_native_abi_do_remap_pfn_range: missing or ambiguous matching-image FUNC,LLVM ERROR: native-set __ebpfos_native_abi_do_remap_pfn_range: missing or ambiguous matching-image FUNC,False,False,not measured
+serial8250_suspend,drivers/tty/serial/8250,True,True,False,False,native,native,libbpf: failed to find BTF for extern 'serial8250_get_port' [8] section: -2,libbpf: failed to find BTF for extern 'serial8250_get_port' [8] section: -2,False,False,not measured
+vfsgid_in_group_p,fs,False,False,False,False,native,native,LLVM ERROR: native-set __ebpfos_native_abi_in_group_p: missing or ambiguous matching-image FUNC,LLVM ERROR: native-set __ebpfos_native_abi_in_group_p: missing or ambiguous matching-image FUNC,False,False,not measured
+vm_get_page_prot,arch/x86/mm,True,True,True,True,native,native,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,False,False,not measured

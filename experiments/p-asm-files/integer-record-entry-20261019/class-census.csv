@@ -1,0 +1,15 @@
+function,record_result_bits,arity,record_argument_bits
+__native_set_fixmap,0,2,0|64
+native_set_fixmap,0,3,0|0|64
+cea_set_pte,0,3,0|0|64
+vm_get_page_prot,64,1,0
+in_group_p,0,1,32
+in_egroup_p,0,1,32
+remap_pfn_range,0,5,0|0|0|0|64
+mprotect_folio_pte_batch,0,5,0|0|64|0|0
+early_memremap_pgprot_adjust,64,3,0|0|64
+in_group_or_capable,0,3,0|0|32
+vfsgid_in_group_p,0,1,32
+reciprocal_value_adv,64,2,0|0
+reciprocal_value,64,1,0
+serial8250_suspend,0,2,0|32

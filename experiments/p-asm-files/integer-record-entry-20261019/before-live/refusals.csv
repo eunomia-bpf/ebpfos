@@ -1,0 +1,17 @@
+function,reason,stage,errno,applied,candidate
+early_memremap_pgprot_adjust,not_verified_current_image,catalog,-2,False,0
+reciprocal_value,not_verified_current_image,catalog,-2,False,0
+reciprocal_value_adv,not_verified_current_image,catalog,-2,False,0
+vm_get_page_prot,not_verified_current_image,catalog,-2,False,0
+__native_set_fixmap,not_verified_current_image,catalog,-2,False,0
+cea_set_pte,not_verified_current_image,catalog,-2,False,0
+in_egroup_p,not_verified_current_image,catalog,-2,False,0
+in_group_p,not_verified_current_image,catalog,-2,False,0
+in_group_or_capable,not_verified_current_image,catalog,-2,False,0
+native_set_fixmap,not_verified_current_image,catalog,-2,False,0
+mprotect_folio_pte_batch,not_verified_current_image,catalog,-2,False,0
+pgprot_writecombine,not_verified_current_image,catalog,-2,False,0
+pgprot_writethrough,not_verified_current_image,catalog,-2,False,0
+remap_pfn_range,not_verified_current_image,catalog,-2,False,0
+vfsgid_in_group_p,not_verified_current_image,catalog,-2,False,0
+serial8250_suspend,not_verified_current_image,catalog,-2,False,0

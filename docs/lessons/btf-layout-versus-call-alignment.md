@@ -44,3 +44,30 @@ also rewrote two native import prototypes: `.ksyms` declarations must keep
 their matching-image C interface. The corrected family matches 4,096 separate
 native records, but all 21 scoped roots retain blockers; containing WK gains
 remain pending.
+
+## INTEGER-record encoder and depth controls, 2026-10-19
+
+The [P whole-class entry repair/CSVs](../../experiments/p-asm-files/integer-record-entry-20261019/analysis.md)
+found that plain `pahole -J` encoded the floating negative as BTF INT.
+The independent Clang SysV signature still used floating registers and caught
+the fixture error. Encoding with `--btf_gen_floats`, as Linux Makefile.btf
+already does, retains FLOAT and the refusal; production BTF was not rewritten.
+The same control initially used a nonzero union-member offset (the existing
+[union-builder trap](btf-union-members-start-at-zero.md)); both failed attempts
+remain raw under `results/p-integer-records-20261019/`. Forty-two synthetic
+controls, eleven actual Clang layouts and 36 existing wrappers pass. Depth counts
+records before descending, preserving the old 17-wrapper acceptance and
+18-wrapper refusal. Classifier parity alone is insufficient: compare the
+frontend's actual physical argument/result ABI and the target encoder's
+structured BTF. Native ABI family execution remains distinct from named
+eBPF-body execution.
+
+The expanded negative found an eight-byte outer record containing two packed
+three-byte elements: the first element's fields align, but the second
+element's 16-bit field is unaligned. Clang passes it through memory while the
+initial recursive classifier admitted one INTEGER register. The final rule
+checks repeated-element stride modulo derived alignment;
+`record-parity-stride-first.json.gz` retains the observed false acceptance.
+No intermediate candidate was executed. A resume also retained the shared
+image builder's existing-output refusal; use a fresh image output directory
+when reusing compiled native objects.
