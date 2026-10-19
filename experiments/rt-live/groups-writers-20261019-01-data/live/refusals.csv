@@ -1,0 +1,7 @@
+function,reason,stage,errno,applied,candidate
+__x64_sys_setgroups,not_verified_current_image,catalog,-2,False,0
+set_current_groups,not_verified_current_image,catalog,-2,False,0
+set_groups,not_verified_current_image,catalog,-2,False,0
+groups_sort,not_verified_current_image,catalog,-2,False,0
+refcount_warn_saturate,not_verified_current_image,catalog,-2,False,0
+sort,not_verified_current_image,catalog,-2,False,0

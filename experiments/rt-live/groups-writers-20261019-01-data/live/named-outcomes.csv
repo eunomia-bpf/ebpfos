@@ -1,0 +1,9 @@
+command,function,reason,stage,errno,applied,candidate
+0,gid_cmp,linked,current_image_verified,0,True,1
+0,__x64_sys_setgroups,not_verified_current_image,catalog,-2,False,0
+0,set_current_groups,not_verified_current_image,catalog,-2,False,0
+0,set_groups,not_verified_current_image,catalog,-2,False,0
+0,groups_sort,not_verified_current_image,catalog,-2,False,0
+0,refcount_warn_saturate,not_verified_current_image,catalog,-2,False,0
+0,sort,not_verified_current_image,catalog,-2,False,0
+1,gid_cmp,unlinked,resident,0,True,0

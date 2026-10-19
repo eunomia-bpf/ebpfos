@@ -113,7 +113,9 @@ These limitations do not justify invented source, pointer ranges, native
 forwarders for selected component bodies or weaker verification.
 
 Only the original comparator admits and prepares; no constructor or shared
-mutable-writer replacement is credited. Callback admission alone does not make
+mutable-writer replacement is credited. The [next shared-interface step](groups-writers-20261019-01-analysis.md)
+links it and records136,300 actual callback calls; it adds an execution witness,
+not a new linked name or a compiled constructor. Callback admission alone does not make
 the sorting component complete. This bounds the constructor attempt and feeds
 the exact source/assembly/bounds stops back to the existing pipeline.
 [Every final outcome](cooperative-recovery-20261019-01-data/constructor-outcomes.csv),
