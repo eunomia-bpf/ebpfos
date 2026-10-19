@@ -17,11 +17,12 @@ def checked_tables(directory):
         requests=[json.loads(r['request'])for r in sequence];replies=[json.loads(r['reply'])for r in sequence]
         receipt=check_replies(requests,replies,require_bindings=True,scope='task')
         assert not receipt['active']
-        active={}
+        active={};job=None
         for request,reply in zip(requests,replies):
             if request['op']in ['exec','spawn']:
                 if not reply['errno']or(request['op']=='exec'and reply.get('pid')and reply.get('children_drained')is True):
                     pid=int(reply['pid']);assert reply['children_drained']==(request['op']=='exec')
+                    if request['op']=='spawn':job=pid
                     assert pid not in executing;executing[pid]=dict(active)
                     if 'inherited_views'in reply:
                         allowed={name:{value}for name,value in active.items()}
@@ -32,6 +33,14 @@ def checked_tables(directory):
                     workload_failures+=int(bool(reply['errno']))
                 undo=reply.get('failure_rollback')
                 if undo:active={r['function']:str(r['version'])if 'version'in r else None for r in undo['bindings']}
+            elif request['op']=='offer_view':
+                if not reply['errno']:
+                    assert job==int(reply['pid'])
+                    allowed=executing[job]
+                    for binding in reply['offered_view']['bindings']:
+                        previous=allowed.get(binding['function'],set())
+                        if not isinstance(previous,set):previous={previous}
+                        allowed[binding['function']]=previous|{str(binding['version'])}
             elif request['op']not in ['join','job_status']:
                 active={r['function']:str(r['version'])if 'version'in r else None for r in reply['bindings']};selected.update(active)
                 verified.update(r['function']for r in reply.get('functions',[])

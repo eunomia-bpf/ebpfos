@@ -7,6 +7,7 @@
 #define RT_TASK_EXPORTS 32
 #endif
 #include "../../experiments/rt-live/task_view_trial.h"
+#include "view_channel.h"
 /* One owner and manager per calling worker. The application chooses an idle
  * batch boundary: no signal-handler switches, concurrent writers or inherited
  * owner reuse. This API runs only on that cold path, never a component call.
@@ -19,6 +20,8 @@ struct rt_cooperative_views {
  struct rt_task_view_owner owner;
  int *descriptors;
  unsigned count;
+ int channel; /* Stored fd + 1, so a zero-initialized record has no channel. */
+ int acknowledgement,producer;
 };
 /* A mismatched request layout would make map_update read beyond the caller's
  * request object. Check the actual ELF map value before any BPF dispatch. */
@@ -44,6 +47,16 @@ static inline int rt_cooperative_open(struct rt_cooperative_views *state,const c
   if(!*end)break;p=end+1;
   if(!*p)return -EINVAL;
  }while(1);
+ const char *channel=getenv("RT_WORKLOAD_VIEW_CHANNEL");
+ if(channel){
+  int *slots[]={&state->channel,&state->acknowledgement,&state->producer};const char *p=channel;
+  for(unsigned i=0;i<3;++i){
+   char *end;errno=0;long fd=strtol(p,&end,10);
+   if(errno||end==p||fd<0||fd>=INT_MAX||(i<2?*end!=',':*end!=0))return -EINVAL;
+   int flags=fcntl(fd,F_GETFD);if(flags<0||fcntl(fd,F_SETFD,flags|FD_CLOEXEC))return -errno;
+   *slots[i]=fd+1;p=end+1;
+  }
+ }
  state->manager=bpf_object__open_file(manager_path,NULL);
  int error=libbpf_get_error(state->manager);
  if(error){state->manager=NULL;return error;}
@@ -61,11 +74,32 @@ static inline int rt_cooperative_begin(struct rt_cooperative_views *state,unsign
 }
 static inline int rt_cooperative_finish(struct rt_cooperative_views *state,int keep)
 {return rt_task_view_trial_finish(&state->owner,state->manager,keep);}
+/* Receive at the worker's idle boundary. The existing selection and journal
+ * stay untouched. Acknowledgement confirms ownership only; begin/finish perform
+ * the later switch. On a lost acknowledgement, the appended lease stays owned
+ * until close, even though the producer cannot know whether delivery completed. */
+static inline int rt_cooperative_receive(struct rt_cooperative_views *state,unsigned *index)
+{
+ int error=rt_task_view_owner_check(&state->owner);if(error)return error;
+ if(state->owner.active)return -EBUSY;
+ if(!state->channel)return -ENOTCONN;
+ int *next=realloc(state->descriptors,(state->count+1)*sizeof(int));
+ if(!next)return -ENOMEM;
+ state->descriptors=next;int descriptor=-1;
+ error=rt_view_receive(state->channel-1,state->producer-1,&descriptor);
+ struct rt_view_ack ack={error,state->count};
+ if(!error){*index=state->count;state->descriptors[state->count++]=descriptor;}
+ int sent=rt_view_write(state->acknowledgement-1,&ack,sizeof(ack));
+ return error?error:sent;
+}
 static inline int rt_cooperative_close(struct rt_cooperative_views *state)
 {
  int error=state->owner.initialized?rt_task_view_owner_close(&state->owner,state->manager):0;
  if(error)return error;
  if(state->manager)bpf_object__close(state->manager);
+ if(state->channel)close(state->channel-1);
+ if(state->acknowledgement)close(state->acknowledgement-1);
+ if(state->producer)close(state->producer-1);
  /* Fork gave this worker its own descriptor table. Native selections (-1)
   * own no fd; repeated capability entries may name the same inherited fd. */
  for(unsigned i=0;i<state->count;++i)if(state->descriptors[i]>=0){

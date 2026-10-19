@@ -3178,3 +3178,33 @@ The [persistent-service evidence](../rt-live/cooperative-20261019-01-analysis.md
 uses two existing algorithms with actual IPC and shared credentials. Its plan
 is data for `tools/rt.py run`; its reader uses `report-task`. This extends
 lifetime/switching evidence; previous negative usefulness results remain.
+
+A running cooperative worker can also receive views linked after its launch,
+through the same named interface:
+
+```json
+{"op":"spawn","argv":["/service"],"inherit_views":[0],"view_channel":true,"ready":true}
+{"op":"link","functions":["function_name"],"catalog":"/prepared.json","require_all":true}
+{"op":"offer_view","history":1}
+{"op":"rollback"}
+{"op":"join"}
+```
+
+Here history0 at launch is native. At its idle boundary the worker calls
+`rt_cooperative_receive(&views,&index)`, then uses the existing begin/finish
+operations with that index. Receiving leaves selection unchanged. The reply
+reports `delivered`, `acknowledged`, `view_index` and `offered_view` bindings;
+this acknowledges capability ownership, not execution or compatibility.
+An active trial refuses reception with EBUSY; a forked owner refuses EXDEV.
+
+The private channel uses two pipes and a producer pidfd pinned before fork.
+Linux `pidfd_getfd` checks ptrace permission and installs a CLOEXEC reference;
+the producer retains its offered descriptor until acknowledgement. Changed
+credentials or missing syscall support can refuse the handoff. A lost or
+invalid acknowledgement closes the channel; delivered worker leases survive
+until worker close. Existing code selection is unchanged by that transport
+failure. The producer may unwind its history after delivery; worker leases
+remain valid. The creator serializes receive/switch/close at an idle boundary;
+this API does not interrupt remote frames. Ordinary component calls gain no
+operation. The [post-launch KVM case](../rt-live/delivery-20261019-01-analysis.md)
+uses `tools/rt.py run` and its shared task reader; no experiment runner is added.

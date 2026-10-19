@@ -210,3 +210,15 @@ before accepting same-PID observations from multiple versions. Default32 and
 short8 request-map layouts receive actual ELF checks to prevent a short client
 buffer being read as a larger BPF map value. These bounded lifetime/state checks
 add no per-call operation and do not close mutable-writer or usefulness acceptance.
+
+## Views arriving after worker launch, October 19
+
+[RT's post-launch handoff](../../experiments/rt-live/delivery-20261019-01-analysis.md)
+uses a producer pidfd and private pipes to transfer immutable view references
+at a cooperative idle boundary. Receiving ownership leaves selection unchanged;
+ordinary trial begin/finish performs the later switch. Acknowledgement loss
+must retain any acquired worker lease while retiring the uncertain channel.
+Producer rollback does not revoke worker references: the KVM case re-selects
+received code after both producer journals have returned to native. Completed
+user copies and replies remain. This is bounded immutable-state evidence, not
+mutable graph migration or automatic reversal of completed effects.

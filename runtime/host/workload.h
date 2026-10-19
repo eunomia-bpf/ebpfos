@@ -3,11 +3,13 @@
 #define RT_LINK_WORKLOAD_H
 #include <poll.h>
 #include <time.h>
+#include "../include/view_channel.h"
 // One owned process tree at a time: drain uses waitpid(-1), so another exec
 // must not steal its children. Task view changes affect only this service;
 // the running tree retains the immutable view inherited at fork.
 class RtLinkWorkload {
  pid_t child=0;std::string output,directory,expected;bool compare_output=false;
+ int view_channel=-1,view_ack=-1;unsigned offered_views=0;
  llvm::json::Object reap(const std::string &op,bool terminate=false){
   if(!child)return llvm::json::Object{{"op",op},{"errno",-ENOENT}};
   if(terminate)kill(-child,SIGKILL);
@@ -26,9 +28,30 @@ class RtLinkWorkload {
    result["workload_errno"]=ok?0:-ECHILD;
    if(ok&&!equal){result["errno"]=read_ok?-EBADMSG:-EIO;result["reason"]="stdout_differential";}
   }
+  if(view_channel>=0){::close(view_channel);view_channel=-1;}
+  if(view_ack>=0){::close(view_ack);view_ack=-1;}
   child=0;return result;
  }
 public:
+ llvm::json::Object offer_view(int descriptor){
+  auto result=llvm::json::Object{{"op","offer_view"},{"errno",0},{"pid",int64_t(child)},{"delivered",false},{"acknowledged",false}};
+  if(!child||view_channel<0){result["errno"]=-ENOTCONN;return result;}
+  int error=rt_view_send(view_channel,descriptor);
+  if(!error){
+   result["delivered"]=true;pollfd wait{view_ack,POLLIN,0};int ready;
+   do{ready=poll(&wait,1,10000);}while(ready<0&&errno==EINTR);
+   struct rt_view_ack ack{};ssize_t count=-1;
+   if(ready>0)do{count=read(view_ack,&ack,sizeof(ack));}while(count<0&&errno==EINTR);
+   if(ready<=0)error=ready==0?-ETIMEDOUT:-errno;
+   else if(count!=sizeof(ack)||ack.error>0||(!ack.error&&ack.index!=offered_views))error=-EPROTO;
+   else if(ack.error)error=ack.error;
+   else{result["acknowledged"]=true;result["view_index"]=int64_t(offered_views++);}
+   // A lost reply leaves worker ownership uncertain. Close this channel so a
+   // later handoff cannot be mistaken for the missing acknowledgement.
+   if(error){::close(view_channel);::close(view_ack);view_channel=view_ack=-1;}
+  }
+  result["errno"]=error;return result;
+ }
  bool active()const{return child!=0;}
  llvm::json::Object join(){return reap("join");}
  llvm::json::Object status(){
@@ -42,6 +65,8 @@ public:
   auto failure=[&](int error){return llvm::json::Object{{"op",op},{"errno",error}};};
   if(active())return failure(-EBUSY);
   if(command.get("inherit_views")&&!views)return failure(-EINVAL);
+  if(command.get("view_channel")&&(!command.getBoolean("view_channel")||!views||!background))return failure(-EINVAL);
+  bool channel=command.getBoolean("view_channel").value_or(false);
   compare_output=false;expected.clear();
   if(command.get("expected_stdout")){
    auto reference=command.getString("expected_stdout");
@@ -60,6 +85,11 @@ public:
   int destination=open(output.c_str(),O_CREAT|O_TRUNC|O_WRONLY|O_CLOEXEC,0600);if(destination<0)return failure(-errno);
   int rc=rt_workload_subreaper();if(rc){::close(destination);return failure(rc);}
   int pipefd[2]={-1,-1};if(ready&&pipe2(pipefd,O_CLOEXEC)){rc=-errno;::close(destination);return failure(rc);}
+  int offers[2]={-1,-1},acks[2]={-1,-1},producer=-1;
+  auto close_channel=[&]{for(int fd:{offers[0],offers[1],acks[0],acks[1],producer})if(fd>=0)::close(fd);};
+  if(channel&&(pipe2(offers,O_CLOEXEC)||pipe2(acks,O_CLOEXEC)||(producer=syscall(SYS_pidfd_open,getpid(),0))<0)){
+   rc=-errno;close_channel();::close(destination);if(ready){::close(pipefd[0]);::close(pipefd[1]);}return failure(rc);
+  }
   child=fork();if(!child){
    setpgid(0,0);if(dup2(destination,1)<0)_exit(126);::close(destination);
    if(ready){::close(pipefd[0]);if(fcntl(pipefd[1],F_SETFD,0))_exit(126);
@@ -73,10 +103,17 @@ public:
     }
     if(setenv("RT_WORKLOAD_VIEW_FDS",descriptors.c_str(),1))_exit(126);
    }else unsetenv("RT_WORKLOAD_VIEW_FDS");
+   if(channel){
+    ::close(offers[1]);::close(acks[0]);
+    for(int fd:{offers[0],acks[1],producer})if(fcntl(fd,F_SETFD,0))_exit(126);
+    auto fd=std::to_string(offers[0])+","+std::to_string(acks[1])+","+std::to_string(producer);
+    if(setenv("RT_WORKLOAD_VIEW_CHANNEL",fd.c_str(),1))_exit(126);
+   }else unsetenv("RT_WORKLOAD_VIEW_CHANNEL");
    std::vector<char*> argv;for(auto &s:arguments)argv.push_back(s.data());argv.push_back(nullptr);execvp(argv[0],argv.data());_exit(127);
   }
   rc=errno;::close(destination);
-  if(child<0){child=0;if(ready){::close(pipefd[0]);::close(pipefd[1]);}return failure(-rc);}
+  if(child<0){child=0;if(ready){::close(pipefd[0]);::close(pipefd[1]);}close_channel();return failure(-rc);}
+  if(channel){::close(offers[0]);::close(acks[1]);::close(producer);view_channel=offers[1];view_ack=acks[0];offered_views=views->size();}
   setpgid(child,child);
   if(ready){
    ::close(pipefd[1]);pollfd descriptor{pipefd[0],POLLIN,0};int polled;do{polled=poll(&descriptor,1,10000);}while(polled<0&&errno==EINTR);
@@ -86,7 +123,7 @@ public:
    }
   }
   if(!background)return reap(op);
-  return llvm::json::Object{{"op",op},{"errno",0},{"pid",int64_t(child)},{"ready",ready},{"children_drained",false},{"stdout",output}};
+  return llvm::json::Object{{"op",op},{"errno",0},{"pid",int64_t(child)},{"ready",ready},{"view_channel",channel},{"children_drained",false},{"stdout",output}};
  }
  int finish(){if(!active())return 0;auto result=join();return result.getInteger("errno").value_or(-EIO);}
 };

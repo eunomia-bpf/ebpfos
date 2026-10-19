@@ -3,7 +3,16 @@ import json
 
 def check_replies(commands,replies,*,require_bindings=False,scope="global"):
  if len(replies)!=len(commands):raise RuntimeError('missing named command reply')
- selected={};history=[];pending=False;recoveries=0;job=None;versions={}
+ selected={};history=[];pending=False;recoveries=0;job=None;versions={};job_channel=False;job_views=0
+ def check_view(position,view):
+  if type(position)is not int or position<0 or position>len(history)or view.get('history')!=position:
+   raise RuntimeError('invalid inherited view history')
+  expected_view=selected if position==len(history)else history[position]
+  exports=view.get('bindings',[])
+  if not isinstance(exports,list)or {r['function']:r['candidate']for r in exports}!=expected_view or len(exports)!=len(expected_view):
+   raise RuntimeError('inherited view differs from checked history')
+  if any(versions.get((r['function'],r['candidate']))!=r.get('version')for r in exports):
+   raise RuntimeError('inherited view version differs')
  for command,reply in zip(commands,replies):
   expected=command.get('expect_errno',0)
   if 'allow_empty_history'in command:
@@ -29,16 +38,20 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
     if scope!='task'or not reply.get('pid')or not isinstance(positions,list)or not positions or not isinstance(inherited,list)or len(inherited)!=len(positions):
      raise RuntimeError('invalid inherited view receipt')
     for position,view in zip(positions,inherited):
-     if type(position)is not int or position<0 or position>len(history)or view.get('history')!=position:
-      raise RuntimeError('invalid inherited view history')
-     expected_view=selected if position==len(history)else history[position]
-     exports=view.get('bindings',[])
-     if not isinstance(exports,list)or {r['function']:r['candidate']for r in exports}!=expected_view or len(exports)!=len(expected_view):
-      raise RuntimeError('inherited view differs from checked history')
-     if any(versions.get((r['function'],r['candidate']))!=r.get('version')for r in exports):
-      raise RuntimeError('inherited view version differs')
+     check_view(position,view)
    elif 'inherit_views'in command and reply.get('pid'):
     raise RuntimeError('missing inherited view receipt')
+  if op=='offer_view':
+   if scope!='task':
+    if reply.get('errno')!=-95:raise RuntimeError('view handoff allowed outside task scope')
+    continue
+   if not reply.get('errno'):
+    if pending or not job_channel or job!=reply.get('pid') or reply.get('delivered')is not True or reply.get('acknowledged')is not True:
+     raise RuntimeError('unacknowledged worker view handoff')
+    if type(reply.get('view_index'))is not int or reply['view_index']!=job_views:raise RuntimeError('worker view index differs')
+    check_view(command.get('history'),reply.get('offered_view',{}));job_views+=1
+   elif reply.get('acknowledged')or 'offered_view'in reply:raise RuntimeError('failed handoff claimed ownership')
+   continue
   if op in ['spawn','join','job_status']:
    if scope!='task':
     if reply.get('errno')!=-95:raise RuntimeError('background workload allowed outside task scope')
@@ -52,6 +65,8 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
     if op=='spawn':
      if pending or job is not None or int(reply.get('pid',0))<=0 or reply.get('children_drained')is not False:raise RuntimeError('invalid background workload start')
      job=reply['pid']
+     job_channel=command.get('view_channel')is True;job_views=len(command.get('inherit_views',[]))
+     if reply.get('view_channel',False)!=job_channel:raise RuntimeError('worker channel receipt differs')
     elif op=='join':
      if job!=reply.get('pid')or reply.get('children_drained')is not True:raise RuntimeError('background workload not drained')
      job=None

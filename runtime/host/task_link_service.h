@@ -70,6 +70,19 @@ public:
   std::string op=command.getString("op").value_or("").str();int error=0;bool partial=false;llvm::json::Array outcomes;
   if(op=="join")return workload.join();
   if(op=="job_status")return workload.status();
+  if(op=="offer_view"){
+   if(owner.active)return llvm::json::Object{{"op",op},{"errno",-EOWNERDEAD},{"reason","recovery_required"}};
+   auto position=command.getInteger("history");
+   if(!position||*position<0||uint64_t(*position)>history.size())return llvm::json::Object{{"op",op},{"errno",-EINVAL}};
+   bool current=uint64_t(*position)==history.size();
+   auto result=workload.offer_view(current?owner.current:history[*position].descriptor);
+   if(result.getBoolean("acknowledged").value_or(false)){
+    auto &bindings=current?selected:history[*position].bindings;llvm::json::Array exports;
+    for(auto &[name,index]:bindings)exports.push_back(llvm::json::Object{{"function",name},{"candidate",int64_t(index)},{"version",int64_t(version(index))}});
+    result["offered_view"]=llvm::json::Object{{"history",*position},{"bindings",std::move(exports)}};
+   }
+   return result;
+  }
   if((op=="exec"||op=="spawn")&&command.get("rollback_on_failure")&&(op!="exec"||!command.getBoolean("rollback_on_failure")))
    return llvm::json::Object{{"op",op},{"errno",-EINVAL},{"reason","rollback_requires_synchronous_exec"}};
   if(op=="exec"||op=="spawn"){
