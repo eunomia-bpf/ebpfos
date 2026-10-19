@@ -1,0 +1,13 @@
+function,repeat,arm,form,address,instruction,target,native_boundary,loop_check,outlined_loop_group
+umount_check,repeat-00,compiled-observed,compiled,0xffffffffa0001245,call   0xffffffffa000129c,__ebpfos_read_64_a8_volatile,0,0,0
+umount_check,repeat-00,compiled-plain,compiled,0xffffffffa0000119,call   0xffffffffa00007e0,__ebpfos_read_64_a8_volatile,0,0,0
+umount_check,repeat-01,compiled-observed,compiled,0xffffffffa0001241,call   0xffffffffa00012a4,__ebpfos_read_64_a8_volatile,0,0,0
+umount_check,repeat-01,compiled-plain,compiled,0xffffffffa0000101,call   0xffffffffa0000464,__ebpfos_read_64_a8_volatile,0,0,0
+siginfo_layout,repeat-00,compiled-observed,compiled,0xffffffffa0000203,call   0xffffffffa0000320,__ebpfos_scalar_computation.siginfo_layout.1,0,0,0
+siginfo_layout,repeat-00,compiled-observed,compiled,0xffffffffa000021b,call   0xffffffffa00003b0,__ebpfos_scalar_computation.siginfo_layout,0,0,0
+siginfo_layout,repeat-00,compiled-plain,compiled,0xffffffffa0000203,call   0xffffffffa0000314,__ebpfos_scalar_computation.siginfo_layout.1,0,0,0
+siginfo_layout,repeat-00,compiled-plain,compiled,0xffffffffa000021b,call   0xffffffffa0000388,__ebpfos_scalar_computation.siginfo_layout,0,0,0
+siginfo_layout,repeat-01,compiled-observed,compiled,0xffffffffa0000213,call   0xffffffffa0000318,__ebpfos_scalar_computation.siginfo_layout.1,0,0,0
+siginfo_layout,repeat-01,compiled-observed,compiled,0xffffffffa000022b,call   0xffffffffa000039c,__ebpfos_scalar_computation.siginfo_layout,0,0,0
+siginfo_layout,repeat-01,compiled-plain,compiled,0xffffffffa000020b,call   0xffffffffa000030c,__ebpfos_scalar_computation.siginfo_layout.1,0,0,0
+siginfo_layout,repeat-01,compiled-plain,compiled,0xffffffffa0000223,call   0xffffffffa00003b0,__ebpfos_scalar_computation.siginfo_layout,0,0,0

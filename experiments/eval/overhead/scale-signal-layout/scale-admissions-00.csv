@@ -1,0 +1,9 @@
+repeat,arm,function,prepared,load_rc,cold_rc,switch_rc,observer_rc,active
+repeat-00,compiled-observed,siginfo_layout,1,0,0,0,0,1
+repeat-00,compiled-observed,umount_check,1,0,0,0,0,1
+repeat-00,compiled-plain,siginfo_layout,1,0,0,0,0,1
+repeat-00,compiled-plain,umount_check,1,0,0,0,0,1
+repeat-01,compiled-observed,siginfo_layout,1,0,0,0,0,1
+repeat-01,compiled-observed,umount_check,1,0,0,0,0,1
+repeat-01,compiled-plain,siginfo_layout,1,0,0,0,0,1
+repeat-01,compiled-plain,umount_check,1,0,0,0,0,1

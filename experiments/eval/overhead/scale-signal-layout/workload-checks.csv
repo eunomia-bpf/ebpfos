@@ -1,0 +1,9 @@
+repeat,arm,passing_windows,signal_windows,user_records,queued_records,child_exit_records,group_sorts,ramfs_cycles,palette_readbacks,siginfo_layout_observed_entries,umount_check_observed_entries
+repeat-00,compiled-observed,36,3,96,96,96,192,96,96,240,96
+repeat-00,compiled-plain,36,3,96,96,96,192,96,96,0,0
+repeat-00,native-observed,36,3,96,96,96,192,96,96,240,96
+repeat-00,native-plain,36,3,96,96,96,192,96,96,0,0
+repeat-01,compiled-observed,36,3,96,96,96,192,96,96,240,96
+repeat-01,compiled-plain,36,3,96,96,96,192,96,96,0,0
+repeat-01,native-observed,36,3,96,96,96,192,96,96,240,96
+repeat-01,native-plain,36,3,96,96,96,192,96,96,0,0

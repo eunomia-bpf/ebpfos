@@ -1,0 +1,3 @@
+function,stage,compiled,admitted,prepared,reason
+siginfo_layout,original source and entry,1,1,1,fresh configured original C emits scalar return; prior enum-return refusal retained in original profile
+umount_check,retained file-core entry,1,1,1,existing object and authority unchanged; dual-IR observation roles only

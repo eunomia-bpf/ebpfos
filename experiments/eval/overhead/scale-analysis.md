@@ -1,26 +1,26 @@
 # RQ2: call costs across the witnessed functions
 
-**214/279 witnessed functions have common body classes without task suspension;
+**216/279 witnessed functions have common body classes without task suspension;
 two further functions have matched wall spans across suspension. Compiled call
-samples cover 219 functions and active bindings cover 225. RQ2 remains
+samples cover 220 functions and active bindings cover 226. RQ2 remains
 incomplete.** [Current prices](scale-current-coverage.csv),
 [counts](scale-current-coverage-summary.csv), [scope](scale-scope-summary.csv).
 The original 266-name reports remain frozen at 196 common, 200 sampled and 207
 active. [Historical prices](scale-coverage.csv), [historical counts](scale-coverage-summary.csv).
 The latest committed ledger adds [thirteen witnesses](scale-scope-additions.csv),
-seven with new body comparisons and six still unpriced. Sixty-five names
+eight with new body comparisons and five still unpriced. Sixty-three names
 in the current task scope lack a body price.
-[The attribution summary](scale-attribution.md) and [82 repeat/code rows](scale-attribution.csv)
+[The attribution summary](scale-attribution.md) and [86 repeat/code rows](scale-attribution.csv)
 put the largest differences beside actual checks, calls, loop state and code
 growth, with separate protocol/compiler versions and explicit causal limits.
-[Recorded stops and observation gaps](scale-current-stops.csv) retain 291 rows covering every one
-of the 65 remaining names, retaining source and protocol distinctions.
+[Recorded stops and observation gaps](scale-current-stops.csv) retain 284 rows covering every one
+of the 63 remaining names, retaining source and protocol distinctions.
 Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.
 
-The main comparisons and helper diagnostics comprise **172 real KVM boots and
-3,516 passing workload windows**, with native Linux booted separately for each
+The main comparisons and helper diagnostics comprise **180 real KVM boots and
+3,804 passing workload windows**, with native Linux booted separately for each
 comparison. Pilots, admissions and refused attempts are additional, excluded
 records. Both forms use one monotonic clock, checked against the TSC clocksource
 before and after each boot. Ordinary workload boots have no call probes;
@@ -57,8 +57,17 @@ source input. Prices from different protocols are never pooled.
 | VMA merge predicates and serial baud changes | 8 | 264 | [3 additional functions; original local helper closure retained](scale-vma-serial/analysis.md) |
 | Verifier register-state helpers | 8 | 264 | [2 additional functions; fixed initializer widths and bounded BPF-load differential](scale-verifier-state/analysis.md) |
 | Further witnessed verifier initializer | 8 | 264 | [1 additional function; two original-body controls unchanged](scale-reg-not-init/analysis.md) |
+| Signal layout and source-based unmount argument roles | 8 | 288 | [2 additional functions; same unmount object and authority](scale-signal-layout/analysis.md) |
 | Scheduler helper call tree | 4 | 96 | [Real helper work](scale-boundary/scale-boundary-summary.csv) |
 | Formatter/CPU-offline call trees | 4 | 96 | [Real helper work and unexplained delays](scale-arrivals-boundary/analysis.md) |
+
+The [signal/unmount comparison](scale-signal-layout/analysis.md) adds two body
+prices after 288 passing windows and 1,344 samples. Both repeat orders agree on
+2,304 checked signal/child records and 768 ramfs cycles. Generic source/entry
+argument analysis repairs the unmount observation classes without changing its
+object or authority. The signal body measures 40→30/30→30 ns; the unmount body
+100→120/70→70 ns. Their complete generated graphs have 143/35 instructions,
+respectively. No fixed cost per check or whole-command speedup follows.
 
 The [query comparison](scale-queries/analysis.md) adds five original syscall
 entries with exact request words and checked user-output bytes. A legal NULL
@@ -83,7 +92,8 @@ generic_file_rw_checks and is_valid_gup_args after 264 passing windows and
 the original copy check. Its 30→40 ns body medians accompany four NULL guards
 and 31→113 root instructions. Refreshing an older entry tool applies the
 already committed unused-register rule to umount_check: it executes and
-restores, but its full address words do not match and it remains unpriced.
+restores, but its full address words do not match in that historical study.
+The later signal/unmount study derives actual argument roles and adds its price.
 Six other selected roots retain native-callee admission refusals.
 
 The [VMA/serial comparison](scale-vma-serial/analysis.md) adds three prices after

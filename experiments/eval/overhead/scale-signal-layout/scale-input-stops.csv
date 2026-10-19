@@ -1,0 +1,3 @@
+function,preparation_status,preparation_stage,preparation_reason,load_errnos,cold_errnos,observer_errnos
+siginfo_layout,emitted,,,,,
+umount_check,emitted,,,,,
