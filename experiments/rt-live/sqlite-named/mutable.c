@@ -6,9 +6,11 @@
 #include <sys/syscall.h>
 #include <string.h>
 #include <stdint.h>
+#include <signal.h>
 #include "../../../runtime/include/cooperative_views.h"
 #include "cli_process.h"
 #define ROUNDS 4
+static int crash_writer;
 struct channels {int command[2],reply[2];};
 static int byte(int fd,char *value,int sending){
  ssize_t n;do{n=sending?write(fd,value,1):read(fd,value,1);}while(n<0&&errno==EINTR);return n!=1;
@@ -56,6 +58,17 @@ static int worker(unsigned group,int fd,struct channels channels[2],int compiled
  CHECK("initial-alias",alias_check(fd,a,b));char response='R';if(byte(channels[group].reply[1],&response,1)||child_id(channels[group].reply[1],&cli.pid,1))return 17;
  for(;;){char command;if(byte(channels[group].command[0],&command,0))return 18;char sql[1024],expected[128];
   switch(command){
+  case 'J':
+   CHECK("spill-uncommitted-writer",send_sql(&cli,"PRAGMA cache_size=10; BEGIN IMMEDIATE; UPDATE counters SET v=v+1000 WHERE id IN (0,2); UPDATE padding SET v=randomblob(length(v));\n.print SPILLED\n")||line(&cli,"SPILLED\n"));break;
+  case 'K':{
+   int status;CHECK("kill-held-writer",kill(cli.pid,SIGKILL)||waitpid(cli.pid,&status,0)!=cli.pid||!WIFSIGNALED(status)||WTERMSIG(status)!=SIGKILL);
+   CHECK("killed-writer-stream-drain",fclose(cli.input)||fclose(cli.output));break;}
+  case 'R':
+   CHECK("replacement-child-start",cli_hold(&cli));
+   CHECK("replacement-child-recovered-state",send_sql(&cli,".bail on\n.open /shared.db\n.timeout 15000\nPRAGMA mmap_size=1073741824; SELECT sum(v) FROM counters;\n")||line(&cli,"1073741824\n")||line(&cli,"18\n"));break;
+  case 'Z':
+   CHECK("crash-recovered-shared-state",send_sql(&cli,"SELECT group_concat(v,',') FROM (SELECT v FROM counters ORDER BY id); SELECT count(*) FROM padding WHERE v!=zeroblob(length(v)); PRAGMA quick_check;\n")||line(&cli,"4,5,9\n")||line(&cli,"0\n")||line(&cli,"ok\n"));
+   CHECK("crash-recovered-aliases",alias_check(fd,a,b));break;
   case 'H':
    ++round;snprintf(sql,sizeof(sql),"BEGIN IMMEDIATE; UPDATE counters SET v=v+1 WHERE id IN (%u,2);\n.print HELD\n",group);
    CHECK("writer-held",send_sql(&cli,sql)||line(&cli,"HELD\n"));break;
@@ -82,7 +95,7 @@ static int worker(unsigned group,int fd,struct channels channels[2],int compiled
    CHECK("retained-fd-and-two-aliases",alias_check(fd,a,b));break;
   case 'X':
    CHECK("owner-native",select_view(&views,0,compiled));CHECK("owner-close",compiled?rt_cooperative_close(&views):0);
-   CHECK("selected-child-after-owner-close",send_sql(&cli,"SELECT sum(v) FROM counters;\n")||line(&cli,"16\n"));
+   CHECK("selected-child-after-owner-close",send_sql(&cli,"SELECT sum(v) FROM counters;\n")||line(&cli,crash_writer?"18\n":"16\n"));
    CHECK("final-aliases",alias_check(fd,a,b));CHECK("child-drain",cli_end(&cli));
    CHECK("alias-drain",munmap(a,4096)||munmap(b,4096));close(fd);fclose(out);fclose(waits);response='D';byte(channels[group].reply[1],&response,1);return errors;
   default:return 19;
@@ -92,7 +105,8 @@ static int worker(unsigned group,int fd,struct channels channels[2],int compiled
 #undef CHECK
 }
 static int request(struct channels *channel,char op){char answer;return byte(channel->command[1],&op,1)||byte(channel->reply[0],&answer,0)||answer!='D';}
-int main(void){
+int main(int argc,char **argv){
+ if(argc==2&&!strcmp(argv[1],"--crash-writer"))crash_writer=1;else if(argc!=1)return 1;
  int fd=open("/shared.db",O_RDWR|O_CLOEXEC);if(fd<0)return 1;
  struct channels channels[2];pid_t owners[2],children[2];for(unsigned g=0;g<2;++g)if(pipe2(channels[g].command,O_CLOEXEC)||pipe2(channels[g].reply,O_CLOEXEC))return 2;
  int compiled=getenv("RT_WORKLOAD_VIEW_FDS")!=NULL;
@@ -110,8 +124,28 @@ int main(void){
   if(request(&channels[holding],'C')||request(&channels[pending],'D'))return 8;
   for(unsigned g=0;g<2;++g)if(request(&channels[g],'A')||request(&channels[g],'V'))return 8;
  }
+ if(crash_writer){
+  unsigned char before[4096],during[4096],magic[8];
+  const unsigned char expected[]={0xd9,0xd5,0x05,0xf9,0x20,0xa1,0x63,0xd7};
+  /* Sample an overflow payload page. The table-root page can remain dirty
+   * in SQLite's cache until commit even after other pages have spilled. */
+  const off_t payload_offset=4*1024*1024;
+  if(pread(fd,before,sizeof(before),payload_offset)!=sizeof(before)||request(&channels[0],'J')||request(&channels[1],'P'))return 21;
+  int journal=open("/shared.db-journal",O_RDONLY|O_CLOEXEC);struct stat saved={};
+  int stat_bad=journal<0||fstat(journal,&saved),header_bad=journal<0||pread(journal,magic,8,0)!=8||memcmp(magic,expected,8);
+  int page_bad=pread(fd,during,sizeof(during),payload_offset)!=sizeof(during)||!memcmp(before,during,sizeof(before));
+  int bad=stat_bad||saved.st_size<=8192||header_bad||page_bad;
+  FILE *crash=fopen("/output/crash.csv","w");if(!crash)return 21;
+  fprintf(crash,"check,errors\njournal-exists-and-has-pages,%d\nsynced-journal-header,%d\nuncommitted-database-page-differs,%d\n",stat_bad||saved.st_size<=8192,header_bad,page_bad);fflush(crash);
+  if(bad){fprintf(stderr,"journal bytes=%lld header=",(long long)saved.st_size);for(unsigned j=0;j<8;++j)fprintf(stderr,"%02x",magic[j]);fprintf(stderr," page_bad=%d\n",page_bad);return 21;}close(journal);
+  for(unsigned g=0;g<2;++g)if(request(&channels[g],'S'))return 22;
+  if(request(&channels[0],'K')||request(&channels[1],'D')||request(&channels[0],'R'))return 23;
+  for(unsigned g=0;g<2;++g)if(request(&channels[g],'Z'))return 24;
+  bad=access("/shared.db-journal",F_OK)!=-1||errno!=ENOENT;
+  fprintf(crash,"hot-journal-removed,%d\n",bad);fclose(crash);if(bad)return 25;
+ }
  fclose(locks);for(unsigned g=0;g<2;++g)if(request(&channels[g],'X'))return 9;
  for(unsigned g=0;g<2;++g){int status;if(waitpid(owners[g],&status,0)!=owners[g]||status)return 9;}
  struct flock lock={.l_type=F_WRLCK,.l_whence=SEEK_SET,.l_start=0x40000001,.l_len=1};if(fcntl(fd,F_GETLK,&lock)||lock.l_type!=F_UNLCK)return 9;
- close(fd);puts("mutable,commits,8,1\nmutable,aborts,8,1\nmutable,view-rollbacks,8,1\nmutable,final-sum,16,1");return 0;
+ close(fd);if(crash_writer)puts("crash,commits,9,1\ncrash,killed-writers,1,1\ncrash,view-rollbacks,10,1\ncrash,final-sum,18,1");else puts("mutable,commits,8,1\nmutable,aborts,8,1\nmutable,view-rollbacks,8,1\nmutable,final-sum,16,1");return 0;
 }

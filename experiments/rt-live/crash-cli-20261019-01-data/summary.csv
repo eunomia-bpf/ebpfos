@@ -1,0 +1,2 @@
+KVM_boots,accepted_boots,failed_observation_boots,worker_checks,crash_checks,lock_checks,killed_writers,compiled_owner_rollbacks,compiled_calls,CLI_calls,CLI_processes,existing_entry_names,versions,new_entry_names,per_call_cost,independent_compiled_mutable_algorithms,joint_runtime_effect_undo
+6,2,4,210,8,8,2,10,135,117,3,1,2,0,unmeasured,unaccepted,unaccepted

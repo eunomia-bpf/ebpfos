@@ -1,0 +1,7 @@
+phase,arm,launch_rc,accepted,observation_errors
+failed-journal-observation,native,21,False,1
+failed-journal-observation,compiled,0,False,1
+detail,native,21,False,1
+detail,compiled,0,False,1
+final,native,0,True,0
+final,compiled,0,True,0

@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Extract the bounded hot-journal recovery extension of the shared workload."""
+import argparse,gzip,json,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+from runtime.pipeline import check_plan
+from runtime.task_cohort import collect
+from runtime.named_cohort import rows,write
+from mutable_analyze import read,table
+
+def main():
+ p=argparse.ArgumentParser(description=__doc__)
+ p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+ a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);run=a.raw/'final'
+ check_plan(read(run/'plan.json.gz'),run);_,metrics=collect(run,a.out/'live')
+ checks=[];objects=[];locks=[];waits=[];crashes=[];arms=[]
+ for arm in ['native','compiled']:
+  identities=[]
+  for group in range(2):
+   values=table(run,arm,f'mutable-{group}.csv');assert len(values)==[54,51][group]
+   assert all(r['errors']=='0'and r['group']==str(group)and r['pid']==r['pgrp']for r in values)
+   assert len({r['pid']for r in values})==1
+   assert {r['version']for r in values}=={str(group+1)if arm=='compiled'else'0'}
+   assert len({r['child_pid']for r in values})==[2,1][group]
+   for label,count in [('trial-while-writers-live',5),('rollback-while-writers-live',5),('aborted-writes-absent',4),('crash-recovered-shared-state',1),('crash-recovered-aliases',1),('selected-child-after-owner-close',1),('child-drain',1)]:
+    assert sum(r['check']==label for r in values)==count
+   if group==0:
+    labels=[r['check']for r in values]
+    assert labels.index('kill-held-writer')<labels.index('replacement-child-start')<labels.index('replacement-child-recovered-state')
+    assert next(r['child_pid']for r in values if r['check']=='kill-held-writer')!=next(r['child_pid']for r in values if r['check']=='replacement-child-start')
+   checks.extend(dict(arm=arm,**r)for r in values)
+   local=table(run,arm,f'waits-{group}.csv');assert len(local)==[2,3][group]
+   assert all(r['syscall']in ['35','230']and r['child_pid']==values[0]['child_pid']for r in local)
+   waits.extend(dict(arm=arm,**r)for r in local)
+   identity=table(run,arm,f'object-{group}.csv');assert len(identity)==1 and identity[0]['aliases']=='2'and identity[0]['errors']=='0'
+   identities.extend(identity);objects.extend(dict(arm=arm,**r)for r in identity)
+  assert len({(r['device'],r['inode'])for r in identities})==1 and all(r['bytes']=='8409088'for r in identities)
+  local=table(run,arm,'locks.csv');assert len(local)==4
+  assert all(r['errors']=='0'and r['lock_owner']==r['expected_owner']and int(r['holder'])==i%2 for i,r in enumerate(local))
+  locks.extend(dict(arm=arm,**r)for r in local)
+  local=table(run,arm,'crash.csv');assert [r['check']for r in local]==['journal-exists-and-has-pages','synced-journal-header','uncommitted-database-page-differs','hot-journal-removed']
+  assert all(r['errors']=='0'for r in local);crashes.extend(dict(arm=arm,**r)for r in local)
+  command=read(run/(arm+'-command.json.gz'));assert '-enable-kvm'in command['argv']
+  arms.append(dict(arm=arm,image_sha256=command['image_sha256'],worker_checks=105,crash_checks=4,commits=9,SQL_aborts=8,killed_writers=1,final_counter_sum=18))
+ assert len({r['image_sha256']for r in arms})==1
+ parents={r['pid']:r['parent']for r in rows(a.out/'live/task-parents.csv')}
+ children={r['child_pid']:(r['group'],r['pid'])for r in checks if r['arm']=='compiled'}
+ attribution=[]
+ for r in rows(a.out/'live/task-counts.csv'):
+  group='';kind='owner or workload-root setup'
+  if r['tgid']in children:
+   group,owner=children[r['tgid']];assert parents[r['tgid']]==owner and int(r['version'])==int(group)+1
+   kind='packaged CLI including loader'
+  attribution.append(dict(group=group,kind=kind,**r))
+ cli=[r for r in attribution if r['kind'].startswith('packaged')];assert len(cli)==3 and all(int(r['calls'])>0 for r in cli)
+ assert sum(int(r['calls'])for r in attribution)==metrics['positive_compiled_calls']
+ attempts=[]
+ for phase in ['failed-journal-observation','detail','final']:
+  for arm in ['native','compiled']:
+   command=read(a.raw/phase/(arm+'-command.json.gz'));assert '-enable-kvm'in command['argv']
+   attempts.append(dict(phase=phase,arm=arm,launch_rc=gzip.decompress((a.raw/phase/arm/'launch.rc.gz').read_bytes()).decode().strip(),accepted=phase=='final',observation_errors=sum(int(r['errors'])for r in table(a.raw/phase,arm,'crash.csv'))))
+ for name,values in [('checks',checks),('objects',objects),('locks',locks),('waits',waits),('crashes',crashes),('arms',arms),('entry-attribution',attribution),('attempts',attempts),('inputs',read(a.raw/'inputs.json.gz')),('differentials',read(run/'differential.json.gz'))]:write(a.out/(name+'.csv'),values)
+ obligations=[
+  ('representation','same current-image admitted objects and native layouts; both groups retain one inode','no layout migration'),
+  ('synchronization and lock order','8 lock-owner checks and10 pending sleep snapshots; pending writer progresses after SIGKILL','native Linux/SQLite locks; bounded schedule'),
+  ('ownership and lifetimes','killed CLI reaped with SIGKILL status; replacement inherits group0 version; aliases/fds and survivors drain','no physical code reclamation'),
+  ('callbacks','unchanged synchronous mmap wrapper and checked native helper','queued compiled callbacks untested'),
+  ('in-flight work','10 compiled owner trials/rollbacks while held/pending writers live, including spilled journal case','no held compiled kernel frame'),
+  ('migration','unchanged layouts','unexercised'),
+  ('rollback','actual uncommitted database bytes, valid journal header, SIGKILL, restored full zero blob and counters4/5/9; journal removed','SQLite performs native hot-journal undo; code rollback is not a generic effect inverse')]
+ write(a.out/'compatibility.csv',[dict(obligation=k,checked=e,limit=l)for k,e,l in obligations])
+ summary=dict(KVM_boots=6,accepted_boots=2,failed_observation_boots=4,worker_checks=len(checks),crash_checks=len(crashes),lock_checks=len(locks),killed_writers=2,compiled_owner_rollbacks=10,compiled_calls=metrics['positive_compiled_calls'],CLI_calls=sum(int(r['calls'])for r in cli),CLI_processes=3,existing_entry_names=1,versions=2,new_entry_names=0,per_call_cost='unmeasured',independent_compiled_mutable_algorithms='unaccepted',joint_runtime_effect_undo='unaccepted')
+ write(a.out/'summary.csv',[summary]);print(json.dumps(summary))
+
+if __name__=='__main__':main()

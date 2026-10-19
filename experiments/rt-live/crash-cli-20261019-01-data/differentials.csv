@@ -1,0 +1,2 @@
+native,compiled,equal,native_sha256,compiled_sha256
+workload.stdout,workload.stdout,True,5aadfd32419c76e22bccbe5177546715bb68ac159289a8733922ec5bd5a45569,5aadfd32419c76e22bccbe5177546715bb68ac159289a8733922ec5bd5a45569

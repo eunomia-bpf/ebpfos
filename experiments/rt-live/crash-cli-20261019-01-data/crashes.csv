@@ -1,0 +1,9 @@
+arm,check,errors
+native,journal-exists-and-has-pages,0
+native,synced-journal-header,0
+native,uncommitted-database-page-differs,0
+native,hot-journal-removed,0
+compiled,journal-exists-and-has-pages,0
+compiled,synced-journal-header,0
+compiled,uncommitted-database-page-differs,0
+compiled,hot-journal-removed,0

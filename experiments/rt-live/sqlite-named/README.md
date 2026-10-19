@@ -92,6 +92,25 @@ python3 experiments/rt-live/sqlite-named/mutable_plan.py --inputs INPUTS \
 python3 tools/rt.py run --plan PLAN/plan.json --work BUILD --out RUN --guest-jobs 2
 ```
 
+Add `--crash-writer` to the plan generator to extend those four rounds with
+hot-journal recovery. The holding CLI changes an 8 MiB payload with a small
+SQLite page cache. The workload requires a synchronized journal header and
+different uncommitted database bytes before it rolls back both owners' view
+trials and kills that CLI with SIGKILL. The waiting CLI recovers and commits;
+a replacement child inherits its owner's original version. Both clients check
+the complete restored payload, counters, quick_check and retained aliases before
+the owners close and the children drain. SQLite supplies the transaction undo;
+the runtime restores code views. This does not establish a generic effect
+inverse, physical code reclamation or an independent compiled mutable algorithm.
+
+Extract that extension's receipts with:
+
+```sh
+python3 experiments/rt-live/sqlite-named/crash_analyze.py \
+  --raw results/rt-crash-cli-20261019-01 \
+  --out experiments/rt-live/crash-cli-20261019-01-data
+```
+
 The two packaged CLI children use SQLite's normal unix VFS and share one inode.
 A writer holds a real reserved-byte lock while the other retries; both owners
 try the other offered view and roll back before that lock releases. The reader
