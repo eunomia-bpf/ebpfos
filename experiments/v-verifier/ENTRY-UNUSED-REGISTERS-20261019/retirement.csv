@@ -1,0 +1,3 @@
+path,regular_files,symlinks,logical_bytes,allocated_path_bytes,evidence_commit,action
+.build/v-entry-bounds-20261019,742,178,53055232,55402496,9eea90b36c61705ad5ec70127e245a6befd17fa5,removed after pushed analysis and CSVs; no active step readers
+results/v-entry-bounds-20261019,1616,0,9545506,15609856,9eea90b36c61705ad5ec70127e245a6befd17fa5,removed after pushed analysis and CSVs; no active step readers

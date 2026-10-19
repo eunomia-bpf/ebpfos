@@ -10,3 +10,5 @@ The borrowed entry tool predates RT's unused-register repair. A matched rebuild 
 The5-entry repair adds no NULL checks(8→8),adds5 BPF slots(233→238);cycles unmeasured. The address-word application adds1 guard and4 slots(22→26). Final shared RT switches6→0→6→0,checks30 entry-byte states and restores all6. The generic procfs workload uses existing Linux callers;individual return comparisons remain unmeasured.23 host refusal/positive controls and25,220 native-backend state pairs pass;these are not BPF executions.
 
 [Regression readback](regression-readback.csv):source retention advances `tracefs_alloc_inode` past the saved undefined operand to `R1 must be referenced or trusted`,PC13. This reproduces its earlier30-root source test;new recovery credit0. The trust obligation remains.
+
+After9eea90b36 was pushed,retired this step's owned build and compressed raw;[counts](retirement.csv). No canonical input removed.
