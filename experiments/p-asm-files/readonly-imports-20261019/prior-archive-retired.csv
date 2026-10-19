@@ -1,0 +1,4 @@
+path,bytes,sha256,evidence_pushed,active_input
+.build/p-native-permissions-20261019/ignored-imports/completed-receipts.tar.gz,258837427,9ff573ca318b44ebeda38ac6f7576013fbe33751f35ae3d29a5a5e028e203039,5f5b99cf0,False
+.build/p-native-permissions-20261019/integer-records/retained-receipts.tar.gz,114639480,83a844d1518847818c3fc621235a4f433b47db36ac78d4f7857e0dd2bbeb1d91,origin/main:experiments/p-asm-files/integer-record-entry-20261019/retained-archive.csv,False
+.build/p-native-permissions-20261019/entry-layouts/retained-receipts.tar.gz,75485899,0dc36e5914630668e17272856456b09714d27e78b17bf34da3cda5379c4d4fd6,origin/main:experiments/p-asm-files/pointer-transport-entry-20261019/retained-archive.csv,False

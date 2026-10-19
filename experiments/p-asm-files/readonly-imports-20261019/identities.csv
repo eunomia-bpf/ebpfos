@@ -1,0 +1,13 @@
+role,path,sha256
+before image,.build/p-native-permissions-20261019/ignored-imports/image/arch/x86/boot/bzImage,ff3d1f9c7882841ca84cdeaf6a537a3a6de9f6accb5982d15c768a5847438c1d
+before BTF,.build/p-native-permissions-20261019/ignored-imports/image/vmlinux,66808f35435101efff2b4ac71acad083cf799101a9240166437bb0ada6b0d128
+before native definitions,.build/p-native-permissions-20261019/ignored-imports/image/kernel/ebpfos/native_inline.o,a5042584d5e3d9e659e6efcfbfbb0aa30e1eea8c19adc4617b8bc6a7df35ff11
+after image,.build/p-native-permissions-20261019/readonly-imports/image-build/image/arch/x86/boot/bzImage,ca4acdd2869396dd097628fa5012e1349d12ebde788ed105b340a45f5e1734eb
+after BTF,.build/p-native-permissions-20261019/readonly-imports/image-build/image/vmlinux,65a34bafc4f985b37c18202648153b4d0a72531fca0f7e477b21827057f71392
+after native definitions,.build/p-native-permissions-20261019/readonly-imports/image-build/image/kernel/ebpfos/native_inline.o,3f37b5918f85ae619917ae73b9f06e072677d611ae1c52aafa0e36298af72985
+tested frozen source,.build/p-native-permissions-20261019/readonly-imports/framework/tools/componentizer/native_set/scalar_input_layout.h,e789e01abcc3898ee623b25514f7ade779696a85fe9b14b027931fc4286035da
+image producer source,.build/p-native-permissions-20261019/readonly-imports/image-build/tools/componentizer/native_set/scalar_input_layout.h,e789e01abcc3898ee623b25514f7ade779696a85fe9b14b027931fc4286035da
+tested frozen source,.build/p-native-permissions-20261019/readonly-imports/framework/tools/componentizer/native_set/scalar_boundary.h,e87517e0a5ff266cbf2b49bb768602b2f4776eae51ca508d81f2d19f69e60ac3
+image producer source,.build/p-native-permissions-20261019/readonly-imports/image-build/tools/componentizer/native_set/scalar_boundary.h,e87517e0a5ff266cbf2b49bb768602b2f4776eae51ca508d81f2d19f69e60ac3
+tested frozen source,.build/p-native-permissions-20261019/readonly-imports/framework/tools/componentizer/native_set/test_scalar_imports.py,1e701a6e554bcb7a61079876bf8c1464c16d1df3a012814858f9a5d5c5a733ba
+tested frozen source,.build/p-native-permissions-20261019/readonly-imports/framework/tools/componentizer/native_set/test_scalar_results.py,3304cb42038e2afcfe647198e21d83862035bd9215e8e68dfd0c037691cd0565

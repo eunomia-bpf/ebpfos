@@ -1,0 +1,6 @@
+function,instruction,native_target,symbols,target_kind,direct,executed
+atomic_ptr_type_ok,0xffffffffa0001957,0xffffffffa0001a4c,__ebpfos_read_64_a8,JIT subprogram,True,False
+atomic_ptr_type_ok,0xffffffffa0001976,0xffffffffa0001ad4,__ebpfos_read_32_a8,JIT subprogram,True,False
+atomic_ptr_type_ok,0xffffffffa0001996,0xffffffffa0001a4c,__ebpfos_read_64_a8,JIT subprogram,True,False
+atomic_ptr_type_ok,0xffffffffa00019bb,0xffffffffa0001ad4,__ebpfos_read_32_a8,JIT subprogram,True,False
+atomic_ptr_type_ok,0xffffffffa0001a09,0xffffffff812082e0,bpf_jit_supports_insn,native,True,False

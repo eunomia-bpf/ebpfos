@@ -1,0 +1,41 @@
+arm,function,offset,instruction,machine_instruction,is_call
+before,bpf_jit_supports_insn,0,1,endbr64,False
+before,bpf_jit_supports_insn,4,2,"nopl	(%rax,%rax)",False
+before,bpf_jit_supports_insn,9,3,"movb	$0x1, %al",False
+before,bpf_jit_supports_insn,11,4,"testl	%esi, %esi",False
+before,bpf_jit_supports_insn,13,5,je	SELF+0x39 <bpf_jit_supports_insn+0x39>,False
+before,bpf_jit_supports_insn,15,6,"movzbl	(%rdi), %eax",False
+before,bpf_jit_supports_insn,18,7,"cmpl	$0xdb, %eax",False
+before,bpf_jit_supports_insn,23,8,je	SELF+0x20 <bpf_jit_supports_insn+0x20>,False
+before,bpf_jit_supports_insn,25,9,"cmpl	$0xc3, %eax",False
+before,bpf_jit_supports_insn,30,10,jne	SELF+0x37 <bpf_jit_supports_insn+0x37>,False
+before,bpf_jit_supports_insn,32,11,"movl	0x4(%rdi), %ecx",False
+before,bpf_jit_supports_insn,35,12,"xorl	%eax, %eax",False
+before,bpf_jit_supports_insn,37,13,"cmpl	$0x41, %ecx",False
+before,bpf_jit_supports_insn,40,14,je	SELF+0x39 <bpf_jit_supports_insn+0x39>,False
+before,bpf_jit_supports_insn,42,15,"cmpl	$0x51, %ecx",False
+before,bpf_jit_supports_insn,45,16,je	SELF+0x39 <bpf_jit_supports_insn+0x39>,False
+before,bpf_jit_supports_insn,47,17,"cmpl	$0xa1, %ecx",False
+before,bpf_jit_supports_insn,53,18,je	SELF+0x39 <bpf_jit_supports_insn+0x39>,False
+before,bpf_jit_supports_insn,55,19,"movb	$0x1, %al",False
+before,bpf_jit_supports_insn,57,20,retq,False
+after,bpf_jit_supports_insn,0,1,endbr64,False
+after,bpf_jit_supports_insn,4,2,"nopl	(%rax,%rax)",False
+after,bpf_jit_supports_insn,9,3,"movb	$0x1, %al",False
+after,bpf_jit_supports_insn,11,4,"testl	%esi, %esi",False
+after,bpf_jit_supports_insn,13,5,je	SELF+0x39 <bpf_jit_supports_insn+0x39>,False
+after,bpf_jit_supports_insn,15,6,"movzbl	(%rdi), %eax",False
+after,bpf_jit_supports_insn,18,7,"cmpl	$0xdb, %eax",False
+after,bpf_jit_supports_insn,23,8,je	SELF+0x20 <bpf_jit_supports_insn+0x20>,False
+after,bpf_jit_supports_insn,25,9,"cmpl	$0xc3, %eax",False
+after,bpf_jit_supports_insn,30,10,jne	SELF+0x37 <bpf_jit_supports_insn+0x37>,False
+after,bpf_jit_supports_insn,32,11,"movl	0x4(%rdi), %ecx",False
+after,bpf_jit_supports_insn,35,12,"xorl	%eax, %eax",False
+after,bpf_jit_supports_insn,37,13,"cmpl	$0x41, %ecx",False
+after,bpf_jit_supports_insn,40,14,je	SELF+0x39 <bpf_jit_supports_insn+0x39>,False
+after,bpf_jit_supports_insn,42,15,"cmpl	$0x51, %ecx",False
+after,bpf_jit_supports_insn,45,16,je	SELF+0x39 <bpf_jit_supports_insn+0x39>,False
+after,bpf_jit_supports_insn,47,17,"cmpl	$0xa1, %ecx",False
+after,bpf_jit_supports_insn,53,18,je	SELF+0x39 <bpf_jit_supports_insn+0x39>,False
+after,bpf_jit_supports_insn,55,19,"movb	$0x1, %al",False
+after,bpf_jit_supports_insn,57,20,retq,False

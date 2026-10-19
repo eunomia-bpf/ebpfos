@@ -1,0 +1,8 @@
+function,reason,stage,errno,applied,candidate
+atomic_ptr_type_ok,not_verified_current_image,catalog,-2,False,0
+coerce_reg_to_size_sx,not_verified_current_image,catalog,-2,False,0
+init_func_state,not_verified_current_image,catalog,-2,False,0
+map_set_for_each_callback_args,not_verified_current_image,catalog,-2,False,0
+set_task_work_schedule_callback_state,not_verified_current_image,catalog,-2,False,0
+set_timer_callback_state,not_verified_current_image,catalog,-2,False,0
+set_user_ringbuf_callback_state,not_verified_current_image,catalog,-2,False,0

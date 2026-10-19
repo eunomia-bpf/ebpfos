@@ -2,6 +2,7 @@
 #pragma once
 #include "native_entry_convention.h"
 #include "scalar_result_layout.h"
+#include "scalar_input_layout.h"
 #include <llvm/ADT/STLFunctionalExtras.h>
 #include <llvm/Analysis/ValueTracking.h>
 #include <llvm/Analysis/InstructionSimplify.h>
@@ -18,8 +19,9 @@ inline bool scalarBoundaryUnusedPointer(llvm::Argument &argument) {
   return argument.getType()->isPointerTy() && !argument.getType()->getPointerAddressSpace() &&
       llvm::all_of(argument.users(),[](llvm::User *user){return llvm::isa<llvm::DbgInfoIntrinsic>(user);});
 }
-// A missing declaration is recoverable without guessing a native context
-// contract only for a total, finite integer computation. This does not bless
+// A missing declaration is recoverable without guessing an ambient context
+// only for a total, finite integer computation over scalar input records.
+// Normal kfunc checks retain each input's type, extent and lifetime. This does not bless
 // memory(none) calls: inspect every instruction, poison-producing flag and
 // source annotation, then let the ordinary ABI exporter and verifier check
 // the actual interface. No source body is rewritten here.
@@ -33,23 +35,30 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = 
   if(f.getSection().starts_with(".init") || f.getSection().starts_with(".exit") ||
      f.getSection().starts_with(".meminit") || f.getSection().starts_with(".memexit") ||
      f.getSection().starts_with(".discard"))return "source body has an expiring lifetime";
-  auto attrs=[](AttributeSet set,bool unusedPointer=false) {
+  auto *scope=f.getSubprogram();
+  auto *signature=scope?scope->getType():nullptr;
+  std::map<Argument *,uint64_t> inputs;
+  if(signature && signature->getTypeArray().size()==f.arg_size()+1)
+    for(auto &a:f.args())if(a.getType()->isPointerTy() && !a.getType()->getPointerAddressSpace())
+      if(uint64_t bytes=scalarInputBytes(dyn_cast_or_null<DIType>(signature->getTypeArray()[a.getArgNo()+1])))
+        inputs[&a]=bytes;
+  auto attrs=[](AttributeSet set,bool unusedPointer=false,bool input=false) {
     for(Attribute a:set)
       if(a.isStringAttribute() || !(a.hasAttribute(Attribute::NoUndef) ||
           a.hasAttribute(Attribute::SExt) || a.hasAttribute(Attribute::ZExt) ||
           a.hasAttribute(Attribute::Returned) ||
           (unusedPointer && (a.hasAttribute(Attribute::NoCapture) ||
-                             a.hasAttribute(Attribute::ReadNone)))))return false;
+                             a.hasAttribute(Attribute::ReadNone))) ||
+          (input && (a.hasAttribute(Attribute::NoCapture) ||
+                     a.hasAttribute(Attribute::ReadOnly)))))return false;
     return true;
   };
   if(!attrs(f.getAttributes().getRetAttrs()))return "result contract needs a declaration";
   for(auto &a:f.args())
-    if(!(scalar(a.getType()) || scalarBoundaryUnusedPointer(a)) ||
-        !attrs(f.getAttributes().getParamAttrs(a.getArgNo()),scalarBoundaryUnusedPointer(a)))
+    if(!(scalar(a.getType()) || scalarBoundaryUnusedPointer(a) || inputs.count(&a)) ||
+        !attrs(f.getAttributes().getParamAttrs(a.getArgNo()),scalarBoundaryUnusedPointer(a),inputs.count(&a)))
       return "argument contract needs a declaration";
-  auto *scope=f.getSubprogram();
   if(!scope || !scope->getAnnotations().empty())return "source context needs a declaration";
-  auto *signature=scope->getType();
   if(!signature || signature->getTypeArray().size()!=f.arg_size()+1)
     return "source scalar prototype is incomplete";
   auto sourceScalar=[&](Type *physical,Metadata *metadata) {
@@ -85,6 +94,13 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = 
   };
   if(!finite(&f.getEntryBlock(),finite) || done.size()!=f.size())return "cyclic or unreachable control flow";
   const auto &dl=f.getParent()->getDataLayout();
+  auto inputAccess=[&](Value *pointer,uint64_t bytes) {
+    int64_t offset=0;
+    auto *base=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(pointer,offset,dl));
+    auto found=inputs.find(base);
+    return found!=inputs.end() && offset>=0 && uint64_t(offset)<=found->second &&
+        bytes<=found->second-uint64_t(offset);
+  };
   SimplifyQuery query(dl);
   // An insertvalue may start from poison only when every escaping word is
   // overwritten. Prove each word through all PHI/select alternatives; never
@@ -135,6 +151,19 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = 
         if(!wordDefined(ret->getReturnValue(),word,wordDefined))return "undefined scalar result word";
     }
     if(isa<ReturnInst>(i) || isa<BranchInst>(i) || isa<SwitchInst>(i))continue;
+    if(auto *address=dyn_cast<GetElementPtrInst>(&i)) {
+      if(!inputAccess(address,0))return "input address exceeds its fixed scalar object";
+      continue;
+    }
+    if(auto *load=dyn_cast<LoadInst>(&i)) {
+      if(!scalar(load->getType()) || load->getType()->isIntegerTy(1) ||
+          load->isVolatile() || load->isAtomic() || load->getMetadata(LLVMContext::MD_range) ||
+          load->getMetadata(LLVMContext::MD_invariant_load) ||
+          f.doesNotAccessMemory() ||
+          !inputAccess(load->getPointerOperand(),dl.getTypeStoreSize(load->getType())))
+        return "read requires an explicit memory or execution-context contract";
+      continue;
+    }
     if(recordResult && i.getType()==f.getReturnType()) {
       if(auto *insert=dyn_cast<InsertValueInst>(&i)) {
         if(insert->getNumIndices()!=1 || *insert->idx_begin()>=2 ||

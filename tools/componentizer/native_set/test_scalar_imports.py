@@ -25,6 +25,16 @@ __attribute__((noinline,used)) unsigned assembly(unsigned x){asm volatile("" : "
 __attribute__((noinline,used)) _Bool boolean(unsigned x){return x!=0;}
 __attribute__((noinline,used)) _Bool boolean_input(_Bool x){return !x;}
 __attribute__((noinline,used)) unsigned six(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f){return a^b^c^d^e^f;}
+struct bits { unsigned char code; unsigned char a:4,b:4; short off; unsigned imm; };
+struct holder { unsigned value; void *pointer; };
+__attribute__((noinline,used)) unsigned read_record(struct bits *p){return p->code==61?(p->imm&255)^p->a:(unsigned short)p->off;}
+__attribute__((noinline,used)) unsigned read_capability(struct holder *p){return p->value;}
+__attribute__((noinline,used)) unsigned read_volatile(volatile unsigned *p){return *p;}
+__attribute__((noinline,used)) unsigned read_atomic(_Atomic unsigned *p){return *p;}
+__attribute__((noinline,used)) unsigned read_boolean(_Bool *p){return *p;}
+__attribute__((noinline,used)) unsigned write_pointer(unsigned *p){*p=7;return 1;}
+__attribute__((noinline,used)) unsigned read_variable(unsigned *p,unsigned x){return p[x];}
+__attribute__((noinline,used)) unsigned read_outside(unsigned *p){return p[1];}
 struct word { unsigned long value; };
 struct nested { struct word word; };
 struct padded { unsigned char first; unsigned second; };
@@ -61,8 +71,9 @@ __attribute__((noinline,used)) unsigned address_space(unsigned x,void __attribut
   checks.append(dict(control=label,accepted=len(accepted),refused=len(names)-len(accepted),passed=True))
   return report
  names=['identity','bounded','disjoint','branch','read_global','read_pointer','pointer_result','call','divide','overflow','shift','assembly','boolean','boolean_input','six',
+        'read_record','read_capability','read_volatile','read_atomic','read_boolean','write_pointer','read_variable','read_outside',
         'ignored_pointer','tested_pointer','contracted_pointer','value_word','nested_word','padded_word','pointer_word','boolean_word','tagged_word','address_space']
- report=check('source-bodies',text,names,['identity','bounded','disjoint','branch','boolean','boolean_input','ignored_pointer','value_word','nested_word'])
+ report=check('source-bodies',text,names,['identity','bounded','disjoint','branch','boolean','boolean_input','ignored_pointer','value_word','nested_word','read_pointer','read_record'])
  assert all(x['status']=='retained'for x in report['entries']if x['function']in['identity','bounded','disjoint','branch','boolean','boolean_input'])
  assert all(x['status']=='exported'for x in report['entries']if x['function']in['value_word','nested_word'])
  assert all(x['status']=='exported'and x['ignored_arguments']==[1]
@@ -84,12 +95,20 @@ __attribute__((noinline,used)) unsigned address_space(unsigned x,void __attribut
  (d/'driver.c').write_text(r'''
 unsigned global; unsigned effect(unsigned x){return x+3;}
 struct word { unsigned long value; }; struct nested { struct word word; };
+struct bits { unsigned char code; unsigned char a:4,b:4; short off; unsigned imm; };
+extern unsigned read_pointer(unsigned *);
+extern unsigned read_record(struct bits *);
 extern struct word value_word(struct word,void *);
 extern struct nested nested_word(struct nested);
 extern unsigned long __ebpfos_native_abi_value_word(unsigned long,void *);
 extern unsigned long __ebpfos_native_abi_nested_word(unsigned long);
 int main(void){for(unsigned long i=0;i<8192;i++){
- unsigned long x=i*0x9e3779b97f4a7c15UL; void *p=i&1?(void *)&global:(void *)0;
+ unsigned long x=i*0x9e3779b97f4a7c15UL;
+ unsigned v=(unsigned)x;
+ struct bits b={(unsigned char)(i&1?61:i),(unsigned char)(i&15),(unsigned char)((i>>4)&15),(short)x,(unsigned)(x>>32)};
+ if(read_pointer(&v)!=v)return 3;
+ if(read_record(&b)!=(b.code==61?((b.imm&255)^b.a):(unsigned short)b.off))return 4;
+ void *p=i&1?(void *)&global:(void *)0;
  if(value_word((struct word){x},p).value!=__ebpfos_native_abi_value_word(x,p))return 1;
  if(nested_word((struct nested){{x}}).word.value!=__ebpfos_native_abi_nested_word(x))return 2;
  }return global!=0;}
@@ -133,5 +152,19 @@ int main(void){for(unsigned long i=0;i<8192;i++){
  # memory(none) inherited from identity is deliberately false here. Attributes
  # alone cannot justify a boundary with native shared-state requirements.
  variant('false-memory-attribute','%v = load i32, ptr @global\nret i32 %v')
+ rstart=text.index(next(line for line in text.splitlines()if line.startswith('define ')and '@read_pointer('in line))
+ rbegin=text.index('{',rstart);rend=text.index('\n}',rbegin)
+ rbody=text[rbegin+1:rend]
+ rload=next(line for line in rbody.splitlines()if ' = load i32,'in line)
+ # Optimizer promises about loaded values need their own proof.
+ for label,tail in [('load-range',', !range !99995'),('load-invariant',', !invariant.load !99996')]:
+  changed=text.replace(rload,rload+tail,1)+'\n!99995 = !{i32 0, i32 16}\n!99996 = !{}\n'
+  check(label,changed,['read_pointer'],[])
+ header=text[rstart:rbegin]
+ attrs_id=header.split(' #',1)[1].split()[0]
+ attrline=next(line for line in text.splitlines()if line.startswith('attributes #'+attrs_id+' ='))
+ changed=text.replace(attrline,attrline.replace('memory(argmem: read)','memory(none)'))
+ assert changed!=text
+ check('false-input-memory-attribute',changed,['read_pointer'],[])
  (d/'controls.json').write_text(json.dumps(checks,indent=2))
- print(json.dumps(dict(controls=len(checks),source_cases=len(names),host_pairs=16384,passed=True)))
+ print(json.dumps(dict(controls=len(checks),source_cases=len(names),host_pairs=32768,passed=True)))

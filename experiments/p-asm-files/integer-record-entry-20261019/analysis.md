@@ -11,3 +11,5 @@ Only cold compiler/L1 ABI matching changes. Naturally aligned integer/enum leave
 After b7f1ab722e pushed, [retirement](retirement.csv) removes 21746 files/88 symlinks, 1273251265 logical path bytes. The [checked archive](retained-archive.csv), final native ELF/boot image, 20 entry object/authority pairs and final live receipts remain; [both live readbacks](retirement-readback.csv) are unchanged. Two P build roots remain below3GB each.
 
 [Shared coverage discovery](pipeline-discovery.csv) validates the same 20 names/100 byte checks under the framework’s `live/` table namespace; the initial `after-live/` name was outside WK’s literal discovery glob. This moves the existing receipts, with no new execution.
+
+The unused compressed archive was later retired after this evidence pushed;[retirement](../readonly-imports-20261019/prior-archive-retired.csv).

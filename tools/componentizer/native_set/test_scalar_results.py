@@ -172,8 +172,32 @@ ret { i64, i64 } %result'''
     inferred_body('undefined extracted word refuses','%a = insertvalue { i64, i64 } poison, i64 %0, 0\n%x = extractvalue { i64, i64 } %a, 1\n%b = insertvalue { i64, i64 } %a, i64 %x, 1\nret { i64, i64 } %b')
     inferred_body('defined extraction retained',complete+'%x = extractvalue { i64, i64 } %a, 0\n%c = insertvalue { i64, i64 } %b, i64 %x, 1\nret { i64, i64 } %c',True)
     inferred_body('record select requires both alternatives',complete+'%c = icmp eq i64 %0, 0\n%s = select i1 %c, { i64, i64 } %a, { i64, i64 } %b\nret { i64, i64 } %s')
+    # The shared input proof must compose with the existing two-word result
+    # adapter, preserving the native input pointer and both output words.
+    readonly_source=source.replace('struct result {', 'struct input { word value, other; };\nstruct result {').replace(
+        'original(word x)', 'original(const struct input *input)').replace(
+        ' return (struct result)', ' word x=input->value; return (struct result)')
+    check('infer fixed scalar input with complete record result',readonly_source,exported=True,inferred=True)
+    (work/'readonly-valid.bc').write_bytes((work/'output.bc').read_bytes())
+    (work/'readonly-driver.c').write_text('''typedef unsigned long word;
+struct input { word value, other; }; struct result { long first; word second; };
+extern struct result original(const struct input *);
+extern void __ebpfos_native_result_original(const struct input *,struct result *);
+int main(void) { for(word i=0;i<8192;i++) {
+ struct input input={i*0x9e3779b97f4a7c15UL,i};
+ struct result a=original(&input),b={0,0};
+ __ebpfos_native_result_original(&input,&b);
+ if(a.first!=b.first || a.second!=b.second)return 1;
+ } return 0; }
+''')
+    subprocess.run(['clang-18','-no-pie',work/'readonly-valid.bc',work/'readonly-driver.c',
+                    '-o',work/'readonly-compare'],check=True,capture_output=True)
+    subprocess.run([work/'readonly-compare'],check=True)
+    checks.append({'check':'8192 scalar input and complete record result host pairs','pairs':8192})
+    check('inference refuses pointer-bearing input with scalar result',
+          readonly_source.replace('word value, other;', 'word value; word *other;'),inferred=True)
     (work / 'checks.json').write_text(json.dumps(checks, indent=2) + '\n')
-    print(f'{len(checks)} controls passed; 16384 host pairs; KVM execution remains separate')
+    print(f'{len(checks)} controls passed; 24576 host pairs; KVM execution remains separate')
 
 
 if __name__ == '__main__':

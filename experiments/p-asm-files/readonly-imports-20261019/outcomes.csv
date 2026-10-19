@@ -1,0 +1,24 @@
+function,affected,replayed_projection_control,compiled_before,compiled_after,complete_before,complete_after,before_reason,after_reason,entry_before,entry_after,entry_after_reason,linked_before,linked_after,newly_linked,execution_hits
+__native_set_fixmap,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+amd_fill_cpuid4_info,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+atomic_ptr_type_ok,True,False,True,True,False,True,libbpf: failed to find BTF for extern 'bpf_jit_supports_insn' [19] section: -2,,native,emitted,,False,True,True,0
+bpf_allow_tail_call_in_subprogs,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+bpf_verifier_inlines_helper_call,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+cacheinfo_hygon_init_llc_id,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+coerce_reg_to_size_sx,False,True,True,True,False,False,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,native,native,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,False,False,False,not measured
+cpu_detect_tlb_amd,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+cpu_detect_tlb_hygon,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+init_func_state,False,True,True,True,False,False,pointer store: field authority missing for func#1 type=33694 off=1248 size=8,pointer store: field authority missing for func#1 type=33694 off=1248 size=8,native,native,pointer store: field authority missing for func#1 type=33694 off=1248 size=8,False,False,False,not measured
+init_scattered_cpuid_features,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,2
+intel_get_platform_id,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+intel_unlock_cpuid_leafs,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,2
+map_set_for_each_callback_args,False,True,True,True,False,False,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,native,native,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,False,False,False,not measured
+mprotect_folio_pte_batch,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,1882
+native_set_fixmap,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+remap_pfn_range,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,not measured
+set_task_work_schedule_callback_state,False,True,True,True,False,False,pointer store: field authority missing for func#1 type=33694 off=123 size=1,pointer store: field authority missing for func#1 type=33694 off=123 size=1,native,native,pointer store: field authority missing for func#1 type=33694 off=123 size=1,False,False,False,not measured
+set_timer_callback_state,False,True,True,True,False,False,pointer store: field authority missing for func#1 type=33694 off=123 size=1,pointer store: field authority missing for func#1 type=33694 off=123 size=1,native,native,pointer store: field authority missing for func#1 type=33694 off=123 size=1,False,False,False,not measured
+set_user_ringbuf_callback_state,False,True,True,True,False,False,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',native,native,R6 invalid mem access 'trusted_ptr_or_null_',False,False,False,not measured
+update_per_cpu_data_slice_size,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,4
+vfsgid_in_group_p,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,0
+xfeature_size,False,False,True,True,True,True,,,emitted,emitted,,True,True,False,0

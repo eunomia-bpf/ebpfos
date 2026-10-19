@@ -1,0 +1,6 @@
+function,native_symbol,structural_BTF_unchanged
+set_pte_vaddr,__ebpfos_native_abi_set_pte_vaddr,True
+pte_mkwrite,__ebpfos_native_abi_pte_mkwrite,True
+tnum_const,__ebpfos_native_result_tnum_const,True
+in_group_p,__ebpfos_native_abi_in_group_p,True
+do_remap_pfn_range,__ebpfos_native_abi_do_remap_pfn_range,True

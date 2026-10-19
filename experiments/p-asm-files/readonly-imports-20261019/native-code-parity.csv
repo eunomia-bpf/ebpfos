@@ -1,0 +1,2 @@
+function,instructions_before,instructions_after,same_complete_symbol,extra_calls,timing_study
+bpf_jit_supports_insn,20,20,True,0,False
