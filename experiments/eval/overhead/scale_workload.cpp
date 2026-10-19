@@ -33,6 +33,31 @@ static int waited(pid_t p) {
  do { r = waitpid(p, &status, 0); } while (r < 0 && errno == EINTR);
  return r != p || !WIFEXITED(status) || WEXITSTATUS(status);
 }
+static int signals() {
+ sigset_t requested, original;
+ sigemptyset(&requested); sigaddset(&requested, SIGUSR1); sigaddset(&requested, SIGRTMIN);
+ if (sigprocmask(SIG_BLOCK, &requested, &original)) return 1;
+ unsigned errors = 0;
+ for (unsigned i = 0; i < 32 && !errors; ++i) {
+  siginfo_t info{};
+  if (kill(getpid(), SIGUSR1) || sigwaitinfo(&requested, &info) != SIGUSR1 ||
+      info.si_signo != SIGUSR1 || info.si_code != SI_USER ||
+      info.si_pid != getpid() || info.si_uid != getuid()) { ++errors; break; }
+  sigval value{}; value.sival_int = 1000 + i;
+  if (sigqueue(getpid(), SIGRTMIN, value) || sigwaitinfo(&requested, &info) != SIGRTMIN ||
+      info.si_signo != SIGRTMIN || info.si_code != SI_QUEUE ||
+      info.si_pid != getpid() || info.si_uid != getuid() ||
+      info.si_value.sival_int != value.sival_int) { ++errors; break; }
+  pid_t child = fork();
+  if (!child) _exit(i);
+  if (child < 0 || waitid(P_PID, child, &info, WEXITED) ||
+      info.si_signo != SIGCHLD || info.si_code != CLD_EXITED ||
+      info.si_pid != child || info.si_uid != getuid() || info.si_status != int(i)) ++errors;
+ }
+ errors += sigprocmask(SIG_SETMASK, &original, nullptr) != 0;
+ if (!errors) puts("signals 32 user, 32 queued and 32 child-exit records; sender, code, payload and status checked");
+ return errors ? 1 : 0;
+}
 static int files() {
  unsigned char expected[4096], actual[4096];
  for (unsigned i = 0; i < sizeof(expected); ++i) expected[i] = (i * 37 + 11) & 255;
@@ -502,6 +527,7 @@ static int balance() {
 int main(int argc, char **argv) {
  if (argc != 2) return 2;
  if (!strcmp(argv[1], "files")) return files();
+ if (!strcmp(argv[1], "signals")) return signals();
  if (!strcmp(argv[1], "pipes")) return pipes();
  if (!strcmp(argv[1], "processes")) return processes();
  if (!strcmp(argv[1], "memory")) return memory();

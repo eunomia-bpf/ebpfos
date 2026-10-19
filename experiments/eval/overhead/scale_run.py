@@ -27,11 +27,14 @@ def main():
     p.add_argument('--rounds', type=int, default=5)
     p.add_argument('--repeat', type=int, default=2)
     p.add_argument('--fixed-addresses', action='store_true', help='disable ASLR in workload children equally in both arms')
+    p.add_argument('--argument-role-tool', type=Path, help='derive observation classes from original and prepared IR; native entries only')
     p.add_argument('--domain', choices=['native-entry', 'task'], default='native-entry')
-    p.add_argument('--only-job', choices=['files','pipes','processes','memory','syscalls','devices','perf','controls','serial-controls','serio','witnesses','percpu','timers','jit','faultreads','jitpack','balance'])
-    p.add_argument('--extra-job', choices=['controls','serial-controls','serio','witnesses','percpu','timers','faultreads','jitpack','admission'], help='append a focused job to the ordinary workload suite')
+    p.add_argument('--only-job', choices=['files','pipes','processes','memory','syscalls','devices','perf','controls','serial-controls','serio','witnesses','percpu','timers','jit','faultreads','jitpack','balance','signals'])
+    p.add_argument('--extra-job', action='append', default=[], choices=['controls','serial-controls','serio','witnesses','percpu','timers','faultreads','jitpack','admission','signals'], help='append a focused job; repeat for separate windows')
     p.add_argument('--arm', action='append', choices=['native-plain', 'compiled-plain', 'native-observed', 'compiled-observed'])
     a = p.parse_args()
+    if a.argument_role_tool and a.domain != 'native-entry':
+        p.error('original-formal roles do not describe task-frame syscall words')
     for name, value in vars(a).items():
         if isinstance(value, Path): setattr(a, name, value.resolve())
     if (a.out/'inputs.zip').exists():
@@ -60,6 +63,11 @@ def main():
     for index, original in enumerate(rows):
         row = dict(original)
         if row.get('status') == 'emitted':
+            if a.argument_role_tool:
+                original_ir = Path(row['source_ir'])
+                entry_ir = Path(row['object']).with_name('component-final.bc')
+                row['argument_roles'] = json.loads(run('argument-roles-'+str(index),
+                    [a.argument_role_tool, original_ir, entry_ir, row['function']]))
             for key, suffix in [('object', '.o'), ('fields', '.tsv')]:
                 name = f'function-{index}'+suffix
                 files[name] = Path(row[key])
@@ -79,7 +87,7 @@ def main():
     files['controller'] = a.work/'controller'
     clients = [('scale-workload', HERE/'scale_workload.cpp'),
                ('scheduler-load', ROOT/'experiments/rt-live/scheduler_load.c')]
-    if a.extra_job == 'admission':
+    if 'admission' in a.extra_job:
         clients.append(('bpf-admission', ROOT/'experiments/rt-live/workloads/bpf-admission.c'))
     if a.domain == 'task': clients.append(('scale-task-calls', HERE/'scale_task_calls.cpp'))
     for label, source in clients:
@@ -96,6 +104,9 @@ def main():
     dependencies = shlex.split((a.work/'controller.d').read_text().replace('\\\n', ' ').split(':', 1)[1])
     sources = {Path(v).resolve() for v in dependencies if v.startswith(str(ROOT))}
     sources.update(HERE/name for name in ['scale_run.py', 'scale_observe.bpf.c', 'scale_observe.h', 'scale_workload.cpp'])
+    if a.argument_role_tool:
+        sources.add(HERE/'scale_argument_roles.cpp')
+        packed(a.out/'argument-role-tool.gz', a.argument_role_tool.read_bytes())
     if a.domain == 'task': sources.add(HERE/'scale_task_calls.cpp')
     sources.update([ROOT/'runtime/pipeline.py', ROOT/'tools/kvm_guest.py', files['workload'], ROOT/'experiments/rt-live/scheduler_load.c'])
     sources.update(source for _, source in clients)
@@ -108,7 +119,8 @@ def main():
     packed(a.out/'method.json.gz', json.dumps(dict(argv=sys.argv, functions=len(rows), domain=a.domain,
         clock='CLOCK_MONOTONIC / bpf_ktime_get_ns; actual TSC clocksource checked by shared KVM transport',
         input_classes=('first five x86-64 syscall words read from actual BTF pt_regs offsets; fixture mapping and bytes checked separately' if a.domain == 'task' else
-                       'exact first five scalar or compiler address words; other pointers normalized to NULL/non-NULL; pointer contents not equated'),
+                       ('first five formals; unused in both IRs ignored; memory/NULL-only pointers use NULL state; numerical or unresolved addresses retain full words; pointer contents not equated' if a.argument_role_tool else
+                        'exact first five scalar or compiler address words; other pointers normalized to NULL/non-NULL; pointer contents not equated')),
         samples_per_cpu_window=128, sampling=('every task entry, then uniform completed-call reservoir' if a.domain == 'task' else
                                              'per-function manifest period (default eight), then uniform completed-call reservoir'),
         no_return='no completed span; remains in coverage and end-to-end timing',
@@ -122,7 +134,7 @@ def main():
             launch = ('/bin/busybox --install -s /bin\nmkdir -p /tmp /dev/pts\n/bin/busybox mount -t devpts devpts /dev/pts\n'
                 f'SCALE_ROUNDS={a.rounds} '+('SCALE_FIXED_ADDRESSES=1 ' if a.fixed_addresses else '')+
                 (f'SCALE_ONLY_JOB={a.only_job} ' if a.only_job else '')+
-                (f'SCALE_EXTRA_JOB={a.extra_job} ' if a.extra_job else '')+f'/bin/busybox taskset -c 0 /controller {mode} {observation}'
+                (f'SCALE_EXTRA_JOB={",".join(a.extra_job)} ' if a.extra_job else '')+f'/bin/busybox taskset -c 0 /controller {mode} {observation}'
                 ' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n')
             packed(out/(arm+'-launch.sh.gz'), launch.encode())
             guest(a.work/f'repeat-{repeat:02d}', out, a.image, files, launch, arm,

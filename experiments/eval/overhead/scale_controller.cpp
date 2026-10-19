@@ -5,6 +5,7 @@
 #include "scale_observe.h"
 #include <time.h>
 #include <sys/personality.h>
+#include <sstream>
 
 struct ScaleWatch { bpf_object *object = nullptr; std::vector<bpf_link *> links; int control = -1, buckets = -1; };
 struct ScaleFunction { Candidate c; Loaded manager; rt_entry_request request{}; ScaleWatch watch; std::vector<std::pair<std::string, ScaleWatch>> children; bool active = false; int load_rc = 0, link_rc = 0, watch_rc = 0; };
@@ -127,6 +128,14 @@ int main(int argc, char **argv) {
   }
   auto cfg = signature(types, f.c.name, physical);
   btf__free(physical);
+  if (auto *roles = row->getObject("argument_roles")) {
+   if (roles->getInteger("argc") != cfg.argc) return 8;
+   unsigned unused = roles->getInteger("unused_mask").value_or(0);
+   unsigned memory = roles->getInteger("memory_mask").value_or(0);
+   unsigned numerical = roles->getInteger("numerical_mask").value_or(0);
+   cfg.pointers = (cfg.pointers & ~(unused | numerical)) | memory;
+   for (unsigned i = 0; i < cfg.argc; ++i) if (unused & (1u << i)) cfg.masks[i] = 0;
+  }
   if (auto period = row->getInteger("sampling_period")) cfg.period = *period;
   signatures << f.c.name << ',' << cfg.argc << ',' << cfg.pointers << ',' << cfg.result_pointer << ',' << cfg.period;
   for (auto mask : cfg.masks) signatures << ',' << mask; signatures << ',' << cfg.result_mask << '\n';
@@ -173,8 +182,11 @@ int main(int argc, char **argv) {
   {"syscalls", "/scale-workload syscalls"}, {"devices", "/scale-workload devices"}, {"perf", "/scale-workload perf"},
   {"jit", "/scale-workload jit"}, {"balance", "/scale-workload balance"}};
  if (const char *job = getenv("SCALE_ONLY_JOB")) work = {{job, std::string("/scale-workload ")+job}};
- if (const char *job = getenv("SCALE_EXTRA_JOB"))
-  work.push_back({job, !strcmp(job,"admission") ? "/bpf-admission" : std::string("/scale-workload ")+job});
+ if (const char *jobs = getenv("SCALE_EXTRA_JOB")) {
+  std::istringstream extra(jobs); std::string job;
+  while (std::getline(extra, job, ','))
+   work.push_back({job, job == "admission" ? "/bpf-admission" : std::string("/scale-workload ")+job});
+ }
  unsigned sequence = 0;
  unsigned rounds = getenv("SCALE_ROUNDS") ? strtoul(getenv("SCALE_ROUNDS"), nullptr, 10) : 5;
  for (unsigned round = 0; round < rounds; ++round) for (auto &job : work) {

@@ -1023,7 +1023,7 @@ suppression leaves the separate return probe active, producing 3,108 misses,
 1,554 unmatched returns per observed arm and zero usable spans despite passing
 workloads. Reading those fields directly through the verifier's typed current-task
 pointer restores pairing; eight matched KVM boots retain 4,896 samples with no
-losses. Physical address-word formals also require their full bits in input
+losses. Numerically used physical address-word formals require their full bits in input
 joins: NULL-state matching erases values observed by numeric address predicates.
 The unused second source formal has an incidental native register value, so
 the workload establishes its fixed helper request independently. Generated JIT
@@ -1031,3 +1031,15 @@ memory guards can remain when source-IR check counts are zero; inspect actual
 machine code before attributing code growth or assigning a cost per check.
 
 The [October19 RT controller-unlink reader](../../experiments/rt-live/memory-retirement-20261019-01-analysis.md) initially compared all322 observer calls with306 workload-only PID calls and failed readback. Sixteen controller setup calls belong to the excluded PID set. Compare cumulative snapshots with the full per-CPU export, then keep workload/excluded totals separate; use an explicit idle boundary for phase deltas. The corrected209-call post-history-drain delta receives no timing credit. The failed reader is retained;no guest reruns or new identity gate. Raw: `results/rt-memory-retirement-20261019-01/`.
+
+The [October19 argument-role follow-up](../../experiments/eval/overhead/input-argument-roles/analysis.md)
+finds the converse measurement trap: umount_check transports an unused formal
+and a memory-only pointer through integer registers, so comparing both full
+words suppresses all common classes. The same object/authority now matches
+when both original and prepared IR establish the actual roles; native code
+confirms the unused first register and one memory read. Numerical address
+predicates still retain full bits. Eighteen counterexample controls and four
+KVM boots/48 checked windows pass. Pointer contents remain unmatched, and
+neither rounded equality nor the coarser pointer class proves a universal
+compiler tax. The pilot's older descriptive method sentence is retained beside
+its actual role/configuration tables; the main metadata states the new policy.

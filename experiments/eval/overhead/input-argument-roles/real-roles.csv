@@ -1,0 +1,3 @@
+argc,function,memory_mask,numerical_mask,unused_mask
+2,umount_check,2,0,1
+2,copy_from_kernel_nofault_allowed,0,1,2
