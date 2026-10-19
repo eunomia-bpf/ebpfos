@@ -1,0 +1,3 @@
+root,regular_files,symlinks,logical_path_bytes,allocated_path_bytes,pushed_commit
+.build/v-entry-record-bounds-20261019,4558,213,261898241,274763776,1ead30a361c40435c06356788e4347e36a942ab1
+results/v-entry-record-bounds-20261019,9423,0,22293973,57810944,1ead30a361c40435c06356788e4347e36a942ab1
